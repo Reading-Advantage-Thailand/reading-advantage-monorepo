@@ -1,0 +1,4 @@
+CMD=python recompute of m._eslint_type_aware_count(), cross-checked by rg -l over packages/config/eslint and apps, packages, services eslint.config.*
+PATTERN=projectService|\bproject\s*:|\w*TypeChecked\b
+ESLINT_CONFIG_FILES=45
+ESLINT_TYPE_AWARE_CONFIGS=0

@@ -1,0 +1,39 @@
+GATE=P7.3-parity
+CMD=node measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/parity-www.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+START_EPOCH=1796250339
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=12.16
+MEMAVAIL_MB_START=17164
+SWAPFREE_KIB_START=3558256
+DISK_FREE_MB=483552
+PARITY_FILE=apps/www-reading-advantage/src/__tests__/phase-3-group-b-types.test.ts
+PARITY_CASE=pos-value-assertion CLASS=positive OLD=hits=1@as NEW=hits=1@as
+PARITY_CASE=pos-direct-assertion CLASS=positive OLD=hits=1@as NEW=hits=1@as
+PARITY_CASE=pos-chained-assertions CLASS=positive OLD=hits=2@as+as NEW=hits=2@as+as
+PARITY_CASE=pos-type-assertion CLASS=positive OLD=hits=1@angle NEW=hits=1@angle
+PARITY_CASE=pos-non-null CLASS=positive OLD=hits=1@non-null NEW=hits=1@non-null
+PARITY_CASE=pos-satisfies CLASS=positive OLD=hits=1@satisfies NEW=hits=1@satisfies
+PARITY_CASE=pos-alias-bypass CLASS=positive OLD=hits=1@as NEW=hits=1@as
+PARITY_CASE=pos-tsx-assertion CLASS=tsx OLD=hits=1@as NEW=hits=1@as
+PARITY_CASE=as-const CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=clean-call CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=comment CLASS=comment OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=string CLASS=string OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=template CLASS=template OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=syntax-error CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASES=14
+PARITY_AGREE=14
+REAL_FILES=241
+REAL_FILES_WITH_HITS=84
+REAL_DIFFS=0
+MUTANT_TARGET=apps/www-reading-advantage/src/__tests__/blog-figure-natural-size.test.ts
+MUTANT_OLD_KILLED=1
+MUTANT_UNMODIFIED_REPORTS=0
+MUTANT_KILLED=1
+SWAPFREE_KIB_END=3558256
+DISK_FREE_MB_END=483552
+EXIT=0
+ELAPSED_S=1

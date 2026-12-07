@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "c9af499b33d1a99ec2a67782406b7fe4105e0100",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "role_base_sha": "c9af499b33d1a99ec2a67782406b7fe4105e0100",
+  "audited_head_sha": "c9af499b33d1a99ec2a67782406b7fe4105e0100",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "No new key. The candidate dependency changes match the approved exact versions and pin scope. The live root and CI files remain unchanged. H2 retains baseline exception BE-1.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Initial and final role HEAD equal c9af499b33d1a99ec2a67782406b7fe4105e0100. The phase base is an ancestor. The candidate HEAD equals 209007ee2269c3ae4635b8908ace64c1c9da6e08.",
+    "The phase base comes from plan.md:1899 and package-record.json. The phase delta contains 219 paths: 33 measure/runs, one measure/tests, and 185 measure/tracks paths. No product path changed on the role branch.",
+    "Test-strategy.md:2690-2709 requires narrow security review for the dependency and pin changes. The stored P6-all.patch exactly matches git diff 37caa96df..209007ee2 (cmp exit 0).",
+    "CLOSEOUT-C3-lock-scan.log and an independent replay report 2350 package keys on each tree. Added and removed package and snapshot keys, added install scripts, and added binaries all equal zero.",
+    "The YAML comparison confirms the entire packages section is equal. The importer additions are exact oxc-parser 0.148.0 in config and activity-react devDependencies and activity-tutorial dependencies. Domain gains exact esbuild 0.28.1 in devDependencies.",
+    "The only importer removal is activity-tutorial dependencies.typescript (candidate resolution 7.0.2). Two additional lock changes remove optional: true from existing oxc-parser and @oxc-project/types 0.148.0 snapshots. These do not change keys or dependency edges.",
+    "The parser, esbuild and OXC native binding entries retain SHA-512 integrity. Esbuild already has hasBin: true. The package metadata is equal, so there is no new binary, install script, git, URL, or tarball dependency.",
+    "Candidate root package.json, pnpm-workspace.yaml, turbo.json, CI, .npmrc and .husky match the Phase 5 candidate. No blanket override or new registry alias appears. The existing typescript5 alias points to typescript@5.9.3.",
+    "The manifest declarations match package-record.json. The ui and utils changes combine existing dev and dev:dts commands with a fixed onSuccess command. They add no install hook.",
+    "CLOSEOUT-C3-install.log records frozen install exit 0. CLOSEOUT-C4-resolution.log records PIN_ROWS_HOLD=1 and all three approved tool pins at 5.9.3. The TypeScript owner map loses only activity-tutorial.",
+    "Independent JSON comparison of analyzer-reconciliation.v2.json confirms only analyzerImplementationTreeSha256, implementationAndTestTreeSha256, and reviewSubjectSha256 changed. P6.6-pin-refresh.log records REFRESH_OK=1, no new field, path expansion, or hash.",
+    "The package record preserves the stale input snapshot and report hashes for later phases. The pin scope test passed. This review does not claim the full analyzer refresh is complete.",
+    "Git diff from the phase base to role HEAD gives exit 0 for packages, apps, services, tests, root manifests, lockfile, CI, turbo.json, .npmrc and .husky. The frozen Phase 5 candidate keeps its original HEAD and clean tree.",
+    "No remote-tracking ref contains candidate HEAD. A read-only origin query lists no candidate branch and no advertised branch at candidate HEAD. No push occurred in this review; remote history is not independently established.",
+    "A credential pattern scan of all 130 Phase 6 raw log files found no recognized private key, provider token, credential-bearing URL, credential assignment, or bearer value. No credential values were emitted.",
+    "CLOSEOUT-H2.log retains exit 1, the single image-size 2. advisory row and 29 passing tests. closeout.json lists all six BE-1 checks as true. No advisory resolution is claimed.",
+    "Twelve targeted read-only guard tests passed, including exact declarations, lock scope, pin scope, and frozen roots. No publish transition or registry change occurs in the phase delta (A2 and A6).",
+    "The role delta contains only evidence and tests. Candidate changes add no request, authorization, tenant query, migration, persistence, or secret-handling path. The narrow dependency and analyzer pin review is applicable."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD; git diff --name-only 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD",
+    "git -C ../ts7-candidate-p6 rev-parse HEAD; git -C ../ts7-candidate-p6 diff 37caa96df HEAD | cmp - measure/tracks/typescript7_native_migration_20260710/evidence/phase6/patches/P6-all.patch",
+    "git -C ../ts7-candidate-p6 diff 37caa96df HEAD -- pnpm-lock.yaml ':(glob)**/package.json' packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json",
+    "python3 -I measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/closeout-lock-scan.py ../ts7-candidate ../ts7-candidate-p6",
+    "Python read-only YAML structural comparison of both committed lockfiles, integrity checks, analyzer JSON key comparison, and raw log credential pattern scan",
+    "git diff --exit-code 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json; git diff --exit-code 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD -- package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json .github .npmrc .husky measure/tracks.md",
+    "git -C ../ts7-candidate-p6 diff --exit-code 37caa96df HEAD -- package.json pnpm-workspace.yaml turbo.json .github .npmrc .husky; git branch -r --contains 209007ee2; git -C ../ts7-candidate-p6 ls-remote --heads origin refs/heads/ts7/candidate-p6; git -C ../ts7-candidate-p6 ls-remote --heads origin",
+    "PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_phase_base_capture measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_p5_candidate_unmoved measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests.test_role_branch_root_files_equal_phase5_base measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_root_files measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests.test_cand6_lock_scope measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests.test_config_pin_intact measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests.test_domain_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests.test_ar_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests.test_at_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests.test_ae_alias_declared measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests.test_ae_pin_scope (12 passed)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-c9af499.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-c9af499.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The YAML comparison confirms exact importer changes and equal package metadata."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 12 focused tests passed, including test_cand6_lock_scope and test_ae_pin_scope; the review did not rerun failing-first gates."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The candidate patch matches the committed delta, and the role branch has no product paths in its phase diff."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent lock and JSON comparisons confirm the CLOSEOUT-C3-lock-scan.log and P6.6-pin-refresh.log records."}
+  ]
+}

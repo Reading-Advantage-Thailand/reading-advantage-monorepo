@@ -1,0 +1,51 @@
+GATE=P7.3-prebuild-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 www-reading-advantage^...
+START_EPOCH=1796250104
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.75
+MEMAVAIL_MB_START=17792
+SWAPFREE_KIB_START=3552332
+DISK_FREE_MB=483692
+BUILD_PACKAGE_COUNT=3
+Scope: 3 of 49 workspace projects
+$ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+[34mCLI[39m Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/chunk-XLMR5Y6E.js   [22m[32m161.00 B[39m
+[32mESM[39m [1mdist/structured-error.js [22m[32m93.00 B[39m
+[32mESM[39m [1mdist/chunk-EXLYIKGK.js   [22m[32m433.00 B[39m
+[32mESM[39m [1mdist/cn.js               [22m[32m61.00 B[39m
+[32mESM[39m [1mdist/hooks/index.js      [22m[32m2.75 KB[39m
+[32mESM[39m [1mdist/index.js            [22m[32m143.00 B[39m
+[32mESM[39m [1mdist/ffmpeg-process.js   [22m[32m1.92 KB[39m
+[32mESM[39m ⚡️ Build success in 32ms
+$ tsup && tsc -p tsconfig.build.json --emitDeclarationOnly
+[34mCLI[39m Building entry: {"index":"src/index.ts"}
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m Building entry: {"client":"src/client.ts"}
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Using tsup config: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/packages/ui/tsup.config.ts
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Using tsup config: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/packages/ui/tsup.config.ts
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/client.js [22m[32m1.52 KB[39m
+[32mESM[39m ⚡️ Build success in 15ms
+[32mESM[39m [1mdist/index.js [22m[32m25.73 KB[39m
+[32mESM[39m ⚡️ Build success in 54ms
+PREBUILD_EXIT=0
+PREBUILD_TSC_VERSION=Version 7.0.2
+DIST_CHECKER_IMPORT=oxc-parser
+SWAPFREE_KIB_END=3552428
+DISK_FREE_MB_END=483692
+EXIT=0
+ELAPSED_S=4

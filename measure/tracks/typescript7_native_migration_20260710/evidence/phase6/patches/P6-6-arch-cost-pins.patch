@@ -1,0 +1,91 @@
+From ace4739f676326acb9a2d8ab688b13d87ba4fa47 Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Wed, 2 Dec 2026 21:17:21 +0700
+Subject: [PATCH] chore(ts7): p6.6 arch cost mock and tree pins (track_id:
+ typescript7_native_migration_20260710)
+
+---
+ .../src/__tests__/architecture-analyzer-cost.test.ts | 12 ++++++------
+ .../src/config/analyzer-reconciliation.v2.json       |  6 +++---
+ packages/architecture-enforcement/tsconfig.json      |  3 ++-
+ 3 files changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts b/packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts
+index 5ee8505a1..2f31a27d2 100644
+--- a/packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts
++++ b/packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts
+@@ -5,7 +5,7 @@ import { dirname, join, resolve } from "node:path";
+ import { tmpdir } from "node:os";
+ import { fileURLToPath } from "node:url";
+ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+-import ts from "typescript";
++import ts from "typescript5";
+ import { analyzeArchitectureSources } from "../analyzer.js";
+ import { mainArchitectureCheckCli } from "../architecture-check-cli.js";
+ import { runArchitecturePinRefreshCli } from "../architecture-pin-refresh-cli.js";
+@@ -58,13 +58,13 @@ const seams = vi.hoisted(() => ({
+ /** Source paths whose whole-file walks the TypeScript wrapper counts. */
+ const walkTargets = vi.hoisted(() => new Set<string>());
+ 
+-vi.mock("typescript", async (importOriginal) => {
++vi.mock("typescript5", async (importOriginal) => {
+   const actual =
+-    await importOriginal<typeof import("typescript")>();
++    await importOriginal<typeof import("typescript5")>();
+   const realTs =
+     (
+-      actual as { default?: typeof import("typescript") }
+-    ).default ?? (actual as typeof import("typescript"));
++      actual as { default?: typeof import("typescript5") }
++    ).default ?? (actual as typeof import("typescript5"));
+   const realForEachChild = realTs.forEachChild;
+   function wrappedForEachChild(...args: unknown[]): unknown {
+     const node = args[0] as
+@@ -99,7 +99,7 @@ vi.mock("typescript", async (importOriginal) => {
+       if (property === "forEachChild") return wrappedForEachChild;
+       return Reflect.get(object, property, receiver);
+     },
+-  }) as typeof import("typescript");
++  }) as typeof import("typescript5");
+ });
+ 
+ vi.mock("node:child_process", async (importOriginal) => {
+diff --git a/packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json b/packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json
+index 0a93e35a8..84edd721a 100644
+--- a/packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json
++++ b/packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json
+@@ -34,14 +34,14 @@
+       "sha256": "f192aaa6949641d69fb0c174ba57111c6a3a1b4f825a0bc9d2a0062dc8c491fe"
+     }
+   ],
+-  "analyzerImplementationTreeSha256": "cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f",
+-  "implementationAndTestTreeSha256": "cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb",
++  "analyzerImplementationTreeSha256": "1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f",
++  "implementationAndTestTreeSha256": "efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f",
+   "analyzerInputSnapshotSha256": "3508deaa34907d9e3d9b4835c1508571f8f22aadd1b7ba0dcf4b40f8d68ae6f7",
+   "reportSha256s": [
+     "ef67f547b56dbcd5e4c9b03f657b0535a951645fe73fd2ecfafb621015fcf68c",
+     "ef67f547b56dbcd5e4c9b03f657b0535a951645fe73fd2ecfafb621015fcf68c"
+   ],
+-  "reviewSubjectSha256": "c313017c0de714841d510e3dcc6529d78ff49bce93f9c80b6b3ef4af0fc1786e",
++  "reviewSubjectSha256": "608ca56b2837b4ae0d355a3b0d259032c0ef3a4a6a9dcca11e9375bd215d5d72",
+   "reviews": [],
+   "baselineAdditions": [
+     {
+diff --git a/packages/architecture-enforcement/tsconfig.json b/packages/architecture-enforcement/tsconfig.json
+index c17da14a9..3e7dc6d43 100644
+--- a/packages/architecture-enforcement/tsconfig.json
++++ b/packages/architecture-enforcement/tsconfig.json
+@@ -2,7 +2,8 @@
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
+     "outDir": "./dist",
+-    "rootDir": "./src"
++    "rootDir": "./src",
++    "types": ["node"]
+   },
+   "include": ["src/**/*"],
+   "exclude": ["node_modules", "dist"]
+-- 
+2.53.0
+

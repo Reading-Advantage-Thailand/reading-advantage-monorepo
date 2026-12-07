@@ -1,0 +1,21 @@
+Measure Review A re-review; Route openai/gpt-6.2-sol#high; picker run_id 7197.
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: c862362cb24e474165d854ad07b00d7b9f014344
+audited_head_sha: c862362cb24e474165d854ad07b00d7b9f014344 (verified)
+Candidate 30de2a8f26cac89312c3948f14fd9b03d6369755; frozen P5 37caa96df37c53f2b60c5bc05d701f3931c86c65.
+Exact Green command exit 0, Ran 113 tests in 43.429s, OK.
+F2 closed: actual guard and the original j10 fixture now agree. Config and activity-react use the actual guard code of each tree.
+F1 partially closed: required class exists, missing record and log fail. Raw C1 EXIT mismatch and old 100-test C7 log still pass the new guards.
+Candidate history and eight patch exports match. Cumulative patch matches. Scoped rerun is acceptable for unchanged inputs. All six package report multisets agree.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: none
+tests_run: exact 113-test command exit 0; independent missing-deliverable and wrong-exit fixtures; replay/patch and six report comparisons pass
+files_changed: review-a-c862362.json and .log
+plan_updates: none
+known_failures: F1 incomplete closeout defense: raw exit mismatch and stale C7 result pass
+handoff: F2 closed. F1 remains a blocker in remediation lines. Route to Green. Scoped closeout rerun is accepted for the actual unchanged inputs.
+END_MEASURE_AGENT_RESULT

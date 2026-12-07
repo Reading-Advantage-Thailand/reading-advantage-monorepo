@@ -1,0 +1,158 @@
+{
+  "schema_version": "p5-control-gates-1",
+  "gates": [
+    {
+      "id": "N1",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N1 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N1.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N1'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N1.log",
+      "start_epoch": 1796191064,
+      "elapsed_s": 11,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 7.26,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N1-control-tests.json",
+      "note": "cd apps/science-advantage && corepack pnpm@11.8.0 exec vitest run --config vitest.unit.config.ts lib/observability/__tests__/eslint-no-console.test.ts lib/observability/__tests__/eslint-no-console.exclusions.test.ts lib/observability/__tests__/eslint-no-console.adversarial.test.ts --maxWorkers=1",
+      "deviation": "The strategy command has no --config flag. The default vitest config runs a Drizzle migration that needs Postgres on 127.0.0.1:5432, and loopback refused the connection in this role (first attempt: raw-logs/N1-attempt1-db.log, exit 1, no test file ran). The unit config is DB-free and names this contract test. Task 2 must use the same flag."
+    },
+    {
+      "id": "N2",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N2 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N2.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N2'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N2.log",
+      "start_epoch": 1796190977,
+      "elapsed_s": 3,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 5.45,
+      "noisy": false,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N2-control-tests.json",
+      "note": "cd packages/architecture-enforcement && corepack pnpm@11.8.0 exec vitest run src/__tests__/analyzer-resolution.test.ts src/__tests__/inventory.test.ts src/__tests__/analyzer-hardening.test.ts src/__tests__/database-counterexamples.test.ts --maxWorkers=1"
+    },
+    {
+      "id": "N3",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N3 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N3.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N3'\"",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N3.log",
+      "start_epoch": 1796191088,
+      "elapsed_s": 8,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 9.04,
+      "noisy": true,
+      "control_red": true,
+      "failing_tests": [
+        "tests/security-upgrade-adversarial.test.ts::the real guard implementation runs on a synthetic bad fixture fails a next copy of 16.2.9 with every required label",
+        "tests/security-upgrade-adversarial.test.ts::the real guard implementation runs on a synthetic bad fixture passes the real lockfile of the repository",
+        "tests/security-upgrade-adversarial.test.ts::the guard floors agree with the audit file passes the real audit file of the repository",
+        "tests/security-upgrade-p2-adversarial.test.ts::the predates-track verdict of the amendment passes every predates row of the real ledger",
+        "tests/security-upgrade-p2-adversarial.test.ts::the predates-track verdict of the amendment holds the master commit of every real predates row at the pre-upgrade versions",
+        "tests/security-upgrade-p2-adversarial.test.ts::a pass row cannot hide a failure behind an exit code of zero passes every pass row of the real ledger",
+        "tests/security-upgrade-p2-adversarial.test.ts::a pass row cannot hide a failure behind an exit code of zero holds one exit code label in every pass log of the real ledger",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard fails a lockfile that holds two copies of next and one sits below the floor",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard records that an npm alias copy hides below the floor when a good copy is present",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard passes the real lockfile of the repository"
+      ],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N3-control-tests.json",
+      "note": "cd packages/domain && corepack pnpm@11.8.0 exec vitest run src/primary-books/__tests__/sync-print-kit.test.ts --maxWorkers=1; then, at the tree root, CI=true corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts --maxWorkers=1",
+      "deviation": "Two commands ran in one heavy job (step 1 domain test, step 2 root tests). STEP_EXIT_1 and STEP_EXIT_2 are in the log. EXIT is the first non-zero step."
+    },
+    {
+      "id": "N4",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N4 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N4.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N4'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N4.log",
+      "start_epoch": 1796191108,
+      "elapsed_s": 5,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 12.37,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N4-control-tests.json",
+      "note": "cd apps/marketing && corepack pnpm@11.8.0 exec vitest run app/__tests__/phase-7-i18n-lang.red.test.tsx --maxWorkers=1"
+    },
+    {
+      "id": "N5",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N5 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N5.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N5.log",
+      "start_epoch": 1796191114,
+      "elapsed_s": 2,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 12.75,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N5-control-tests.json",
+      "note": "cd packages/activity-tutorial && corepack pnpm@11.8.0 exec vitest run src/__tests__/protocol.test.ts --maxWorkers=1"
+    },
+    {
+      "id": "N6",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N6 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N6.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N6'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N6.log",
+      "start_epoch": 1796191121,
+      "elapsed_s": 4,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 12.37,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": null,
+      "note": "cd apps/reading-advantage && corepack pnpm@11.8.0 exec jest --showConfig; the same in apps/advantage-games; then corepack pnpm@11.8.0 exec tsx <temp file outside the repository>",
+      "deviation": "Three commands ran in one heavy job (two jest --showConfig runs, then the tsx loader check). EXIT is the first non-zero step. The extra probe with ts-node blocked is raw-logs/N6-probe.log."
+    },
+    {
+      "id": "N7",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N7 measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N7.log <control tree> 'bash measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N7.log",
+      "start_epoch": 1796191126,
+      "elapsed_s": 5,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 12.98,
+      "noisy": true,
+      "control_red": false,
+      "failing_tests": [],
+      "test_list": null,
+      "note": "cd packages/game-contracts && corepack pnpm@11.8.0 run build, then test -f dist/index.d.ts"
+    }
+  ],
+  "h2_version_guard": {
+    "id": "H2",
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/H2-version-guard.log",
+    "exit": 1,
+    "control_red": true,
+    "failing_tests": [
+      "tests/security-upgrade-version-guard.test.ts::live version guard fails while any locked version sits below the fixed version of a critical or high advisory"
+    ],
+    "override_pin_test_status": [
+      "passed"
+    ],
+    "cause": "the live lockfile guard reports advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2.; no typescript line is involved"
+  }
+}

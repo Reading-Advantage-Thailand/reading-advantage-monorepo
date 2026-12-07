@@ -1,0 +1,24 @@
+GATE=K1
+START_EPOCH=1796201001
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+CANDIDATE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate
+ARCH_FLAGS=--config.supportedArchitectures.os=linux --config.supportedArchitectures.cpu=x64 --config.supportedArchitectures.libc=glibc
+FIRST_EXIT=0
+FROZEN_EXIT=0
+--- first install (Progress lines removed)
+Scope: all 49 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1h ago)
+Lockfile is up to date, resolution step is skipped
+Packages: -355
+--------------------------------------------------------------------------------
+
+. prepare$ husky
+. prepare: Done
+Done in 3.2s using pnpm v11.8.0
+--- frozen replay (Progress lines removed)
+Scope: all 49 workspace projects
+Already up to date
+Done in 338ms using pnpm v11.8.0
+END_EPOCH=1796201005

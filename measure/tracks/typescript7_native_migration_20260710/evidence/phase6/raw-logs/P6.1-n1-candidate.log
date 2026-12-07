@@ -1,0 +1,38 @@
+GATE=P6.1-n1-candidate
+CMD=P5_JSON_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6 P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N1 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+START_EPOCH=1796210523
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.69
+MEMAVAIL_MB_START=18462
+SWAPFREE_KIB_START=2170664
+DISK_FREE_MB=455354
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/apps/science-advantage
+
+ ✓ lib/observability/__tests__/eslint-no-console.adversarial.test.ts (4 tests) 3121ms
+     ✓ flags a known production-code `console.info` site (proves the main rule is active, not just the fixture override)  1051ms
+     ✓ reports severity=error (not warning) on the production-code site  702ms
+     ✓ does NOT flag the legitimate logger sink (`lib/observability/logger.ts`)  687ms
+     ✓ flags `console.log`, `console.info`, AND `console.debug` on a per-fixture variant (boundary coverage for spec FR-7)  680ms
+ ✓ lib/observability/__tests__/eslint-no-console.test.ts (2 tests) 1375ms
+     ✓ exits non-zero on bad.ts (raw `console.log` must be flagged by the rule)  708ms
+     ✓ exits zero on good.ts (`logger.info` must NOT be flagged by the rule)  665ms
+ ✓ lib/observability/__tests__/eslint-no-console.exclusions.test.ts (2 tests) 1445ms
+     ✓ scripts/** files are excluded from no-console (CLI tools use console.log)  685ms
+     ✓ vitest.integration.global-setup.ts is excluded from no-console (test infrastructure)  759ms
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  18:22:07
+   Duration  8.59s (transform 138ms, setup 166ms, import 131ms, tests 5.94s, environment 1.78s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/N1-candidate-1.json
+STEP_EXIT_1=0
+COMBINED_EXIT=0
+SWAPFREE_KIB_END=2171076
+DISK_FREE_MB_END=455354
+EXIT=0
+ELAPSED_S=13

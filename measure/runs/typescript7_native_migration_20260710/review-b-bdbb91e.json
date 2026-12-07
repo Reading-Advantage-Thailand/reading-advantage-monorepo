@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "bdbb91e9499a1b7597bcb625b09c950c36efc957",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "role_base_sha": "bdbb91e9499a1b7597bcb625b09c950c36efc957",
+  "audited_head_sha": "bdbb91e9499a1b7597bcb625b09c950c36efc957",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The test-only Red round preserves the previous security result. No new key, dependency, pin, or product input changes.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Initial and final role HEAD equal bdbb91e9499a1b7597bcb625b09c950c36efc957. The phase base 39af6fb5df2c5c3393b1c115202b894905aca449 remains an ancestor.",
+    "The previous review-b-c862362.json records pass and the same phase base. Test-strategy.md:2690-2709 still requires narrow security review of the phase dependency and pin changes.",
+    "The c862362cb..bdbb91e94 diff contains exactly three paths: measure/tests/test_typescript7_native_migration_phase6_packages.py, measure/tracks/typescript7_native_migration_20260710/plan.md, and measure/runs/typescript7_native_migration_20260710/red-c862362-p6ra2.log.",
+    "The test diff adds read-only validation of raw EXIT lines and recorded test names and counts. It adds no network, install, execution of external input, or product data flow.",
+    "Both the previous-review-to-HEAD and phase-base-to-HEAD comparisons of product paths, root manifests, lockfile, CI, turbo.json, .npmrc, .husky and measure/tracks.md exit 0.",
+    "Candidate HEAD remains 30de2a8f26cac89312c3948f14fd9b03d6369755. Its committed and working tree comparisons exit 0, and its worktree is clean. The frozen Phase 5 candidate remains 37caa96df37c53f2b60c5bc05d701f3931c86c65.",
+    "No candidate lock, analyzer pin, or patch changed. The previous independent package-key scan, exact-version checks and guard-loader review remain valid on the same candidate.",
+    "The new Red log has 42 lines. A credential pattern scan finds no recognized private keys, provider tokens, credential-bearing URLs, credential assignments or bearer values.",
+    "The Red log reports exit 0 and 113 passing tests. This confirmation reads the record but does not rerun the tests. The 18 tests from the prior security review passed on the same candidate.",
+    "No publishing transition or registry change occurs in the delta (A2 and A6). The existing H2 BE-1 exception and held analyzer pins remain unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log -2 --oneline; git diff --name-status c862362cb HEAD; git merge-base --is-ancestor 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD",
+    "git diff c862362cb HEAD -- measure/tests/test_typescript7_native_migration_phase6_packages.py measure/tracks/typescript7_native_migration_20260710/plan.md",
+    "git diff --exit-code c862362cb HEAD -- packages apps services tests pnpm-lock.yaml pnpm-workspace.yaml package.json .github turbo.json .npmrc .husky measure/tracks.md; git diff --exit-code 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD -- same paths",
+    "git -C ../ts7-candidate-p6 rev-parse HEAD; git -C ../ts7-candidate-p6 diff --exit-code 30de2a8f; git -C ../ts7-candidate-p6 status --porcelain; git -C ../ts7-candidate rev-parse HEAD; git -C ../ts7-candidate status --porcelain",
+    "Python read-only parse of prior audit and credential pattern scan of red-c862362-p6ra2.log; read Red log"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-bdbb91e.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-bdbb91e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The candidate commit and security inputs are unchanged from review-b-c862362.json."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The new Red log reports a passing full module and added record checks; this confirmation does not repeat the test run."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The c862362cb..HEAD diff names exactly the three permitted files."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Both frozen-input comparisons and the candidate comparison exit 0."}
+  ]
+}

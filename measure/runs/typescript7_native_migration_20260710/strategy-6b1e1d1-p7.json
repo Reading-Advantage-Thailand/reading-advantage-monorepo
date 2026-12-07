@@ -1,0 +1,118 @@
+{
+  "role": "strategy",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 7: App regressions (future, 1 to 2 working days)",
+  "status": "complete",
+  "baseline_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "strategy_commit": "99ee81a9b6ea11646e11243179c0ef648954f6ae",
+  "branch": "ts7/phase5-20261202",
+  "worktree": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+  "strategy_file": "measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "strategy_section": "7c",
+  "phase_base_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "phase_base_sha_source": "fixed by the orchestrator before the strategy commit; equals the role base and the parent of the strategy commit; the strategy file holds no value for it",
+  "phase_base_sha_capture": "P7_PHASE_BASE is the orchestrator value (never recompute). P7_STRATEGY_COMMIT: git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md, right after the strategy commit",
+  "phase_base_sha_rule": "three checks: merge-base --is-ancestor base strategy exits 0; the diff base..strategy touches only plan.md and test-strategy.md; the base holds no '## 7c.' heading and the strategy commit holds '## 7c. Phase 7'",
+  "deviation": "Phases 5 and 6 used the strategy commit as the phase base. Phase 7 uses the role base that the orchestrator fixed, because the strategy commit changes no code. Section 7c.3 records this.",
+  "earlier_phase_bases_changed": false,
+  "candidate_trees": {
+    "control": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5 (TypeScript 5.9.3, state A)",
+    "p5_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate (branch ts7/candidate-p5, commit 37caa96df37c53f2b60c5bc05d701f3931c86c65, never moved)",
+    "p6_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 (branch ts7/candidate-p6, commit 30de2a8f26cac89312c3948f14fd9b03d6369755, never moved)",
+    "p7_candidate": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 (branch ts7/candidate-p7, created by P7.0 from the last Phase 6 task commit, never pushed)"
+  },
+  "test_module": "measure/tests/test_typescript7_native_migration_phase7_apps.py",
+  "frozen_modules": [
+    "measure/tests/test_typescript7_native_migration_phase1.py",
+    "measure/tests/test_typescript7_native_migration_phase2.py",
+    "measure/tests/test_typescript7_native_migration_phase3_trial.py",
+    "measure/tests/test_typescript7_native_migration_phase3_vinext.py",
+    "measure/tests/test_typescript7_native_migration_phase5_tooling.py",
+    "measure/tests/test_typescript7_native_migration_phase6_packages.py"
+  ],
+  "tasks": [
+    {
+      "task": "P7.0 Create the Phase 7 candidate tree and apply the residual app-scope fixes",
+      "marker": "[~]",
+      "risk": "medium",
+      "owned_rows": [],
+      "class": "P7SetupTests",
+      "red_command": "T7 $L7 $M7.P7SetupTests",
+      "green_gate": "Red command again, then P7.0-install (candidate), P7.0-ctl (control), P7.0-types (five workspaces, both trees), P7.0-jest (two apps)"
+    },
+    {
+      "task": "P7.1 Fix app regressions: accounts",
+      "marker": "[ ]",
+      "risk": "high",
+      "owned_rows": ["accounts-tests", "accounts-types"],
+      "class": "P7AccountsTests",
+      "red_command": "T7 $L7 $M7.P7SetupTests $M7.P7AccountsTests",
+      "green_gate": "Red command again, then P7.1-prebuild, P7.1-tests, P7.1-build, P7.1-types, P7.1-parity, P7.1-res, P7.1-lint"
+    },
+    {
+      "task": "P7.2 Fix app regressions: Storytime",
+      "marker": "[ ]",
+      "risk": "high",
+      "owned_rows": ["storytime-tests", "storytime-types"],
+      "class": "P7StorytimeTests",
+      "red_command": "T7 $L7 $M7.P7SetupTests $M7.P7AccountsTests $M7.P7StorytimeTests",
+      "green_gate": "Red command again, then P7.2-prebuild, P7.2-tests (BE-P7-1), P7.2-build, P7.2-types, P7.2-parity, P7.2-resolve, P7.2-res, P7.2-lint",
+      "decision_gate": "G7.1"
+    },
+    {
+      "task": "P7.3 Fix app regressions: www-reading-advantage",
+      "marker": "[ ]",
+      "risk": "medium",
+      "owned_rows": ["www-reading-advantage-tests", "www-reading-advantage-types"],
+      "class": "P7WwwTests",
+      "red_command": "T7 $L7 <classes of P7.0 to P7.3>",
+      "green_gate": "Red command again, then P7.3-prebuild, P7.3-tests (BE-P7-2), P7.3-build, P7.3-types, P7.3-parity, P7.3-dryrun, P7.3-res, P7.3-lint",
+      "decision_gate": "G7.3"
+    },
+    {
+      "task": "P7.4 Fix app regressions: marketing",
+      "marker": "[ ]",
+      "risk": "high",
+      "owned_rows": ["marketing-tests", "marketing-types"],
+      "class": "P7MarketingTests",
+      "red_command": "T7 $L7 <classes of P7.0 to P7.4>",
+      "green_gate": "Red command again, then P7.4-prebuild, P7.4-tests, P7.4-build (vinext and runtime smoke), P7.4-types, P7.4-parity, P7.4-oxc, P7.4-res, P7.4-lint"
+    },
+    {
+      "task": "P7.5 Fix app regressions: Primary Advantage (last)",
+      "marker": "[ ]",
+      "risk": "high",
+      "owned_rows": [],
+      "class": "P7PrimaryTests",
+      "red_command": "T7 $L7 <classes of P7.0 to P7.5>",
+      "green_gate": "Red command again, then P7.5-prebuild, P7.5-tests (BE-P7-3), P7.5-build, P7.5-types, P7.5-oxc, P7.5-standalone, P7.5-consumers, P7.5-res, P7.5-lint, P7.5-install",
+      "decision_gates": ["G7.2", "G7.4"]
+    }
+  ],
+  "closeout": "7c.6, nine steps: fresh app gates at the final head; P7.0 gates; dist probes of the 8 consumer apps; frozen replay and lock scan; instance map and pin resolution; N1, N4, N6; H2 under BE-1; the Phase 5 and Phase 6 commands; the Phase 7 module (T7 $L7 all classes plus P7PhaseTests)",
+  "review": {
+    "review_a": "yes, all six tasks",
+    "security_b": "narrow: lock and manifest scan, three guard-integrity logs (accounts, marketing inventory, storytime boundary), next.config.ts edits",
+    "ux_api_c": "not applicable: no route, exported type, or UI file changes",
+    "adversarial": "once after P7.5, 14 attacks (7c.9)",
+    "browser": "not applicable"
+  },
+  "baseline_exceptions": {
+    "carried": ["BE-1 (gate H2, closeout step 7)"],
+    "new_record_only": ["BE-P7-1 Storytime control tests", "BE-P7-2 www control test", "BE-P7-3 Primary control tests"],
+    "not_covered": "a control build; a failing control build is blocked"
+  },
+  "open_questions": [
+    {"row": 59, "question": "Phase base predates the strategy commit. Which rule binds?", "default": "the orchestrator's fixed value; P7_STRATEGY_COMMIT as the second value; three checks"},
+    {"row": 60, "question": "A16 and the new worktree $CAND7", "default": "yes, exception recorded; removed at Phase 9 with $CAND and $CAND6"},
+    {"row": 62, "question": "Owner of the residual G1 and G2 hunks and the typescript5 declarations", "default": "P7.0; non-named consumer apps get the dist probe only, builds in Phase 9"},
+    {"row": 63, "question": "Storytime phase1-boundary resolver members (G7.1)", "default": "resolver-swap with a lock-held resolver; else blocked and the orchestrator names one alias"},
+    {"row": 64, "question": "Two unassigned importers (G7.3)", "default": "i18n-update.ts joins P7.3; mastery-engine-import-contract.test.ts stays unassigned until Phase 9"},
+    {"row": 65, "question": "ts-node declarations (G7.2)", "default": "remove only the Primary declaration"},
+    {"row": 66, "question": "How to prove the compiler of next build", "default": "preload spawn record plus .tsbuildinfo version; blocked if neither can be read"},
+    {"row": 68, "question": "Native parser in the standalone output (G7.4)", "default": "one next.config.ts key on a failed proof; a second key or an output change is blocked"},
+    {"row": 70, "question": "Control build failure or cap hit", "default": "blocked; only the orchestrator names a new exception; caps accounts 900, marketing 900, storytime 1200, www 1200, primary 1700 s"},
+    {"row": "71 to 73", "question": "Control test failures of Storytime, www, and Primary", "default": "BE-P7-1, BE-P7-2, BE-P7-3 (record-only)"}
+  ],
+  "facts_changed_company_facing": []
+}

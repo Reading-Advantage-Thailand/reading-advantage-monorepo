@@ -1,0 +1,64 @@
+GATE=P7.3-prebuild-control
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 www-reading-advantage^...
+START_EPOCH=1796249810
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=16.89
+MEMAVAIL_MB_START=19162
+SWAPFREE_KIB_START=3529592
+DISK_FREE_MB=483690
+BUILD_PACKAGE_COUNT=3
+Scope: 3 of 49 workspace projects
+$ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm --dts
+[34mCLI[39m Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/cn.js               [22m[32m61.00 B[39m
+[32mESM[39m [1mdist/ffmpeg-process.js   [22m[32m1.92 KB[39m
+[32mESM[39m [1mdist/structured-error.js [22m[32m93.00 B[39m
+[32mESM[39m [1mdist/index.js            [22m[32m143.00 B[39m
+[32mESM[39m [1mdist/chunk-XLMR5Y6E.js   [22m[32m161.00 B[39m
+[32mESM[39m [1mdist/hooks/index.js      [22m[32m2.75 KB[39m
+[32mESM[39m [1mdist/chunk-EXLYIKGK.js   [22m[32m433.00 B[39m
+[32mESM[39m ⚡️ Build success in 57ms
+[34mDTS[39m Build start
+[32mDTS[39m ⚡️ Build success in 3496ms
+[32mDTS[39m [1mdist/index.d.ts            [22m[32m173.00 B[39m
+[32mDTS[39m [1mdist/ffmpeg-process.d.ts   [22m[32m942.00 B[39m
+[32mDTS[39m [1mdist/cn.d.ts               [22m[32m292.00 B[39m
+[32mDTS[39m [1mdist/structured-error.d.ts [22m[32m1.05 KB[39m
+[32mDTS[39m [1mdist/hooks/index.d.ts      [22m[32m781.00 B[39m
+$ tsup
+[34mCLI[39m Building entry: {"index":"src/index.ts"}
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m Building entry: {"client":"src/client.ts"}
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Using tsup config: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/ui/tsup.config.ts
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Using tsup config: /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/ui/tsup.config.ts
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/client.js [22m[32m1.52 KB[39m
+[32mESM[39m ⚡️ Build success in 8ms
+[32mESM[39m [1mdist/index.js [22m[32m25.73 KB[39m
+[32mESM[39m ⚡️ Build success in 23ms
+[34mDTS[39m Build start
+[34mDTS[39m Build start
+[32mDTS[39m ⚡️ Build success in 1456ms
+[32mDTS[39m [1mdist/client.d.ts [22m[32m923.00 B[39m
+[32mDTS[39m ⚡️ Build success in 1973ms
+[32mDTS[39m [1mdist/index.d.ts [22m[32m15.13 KB[39m
+PREBUILD_EXIT=0
+PREBUILD_TSC_VERSION=Version 5.9.3
+DIST_CHECKER_IMPORT=typescript
+SWAPFREE_KIB_END=3529756
+DISK_FREE_MB_END=483691
+EXIT=0
+ELAPSED_S=8

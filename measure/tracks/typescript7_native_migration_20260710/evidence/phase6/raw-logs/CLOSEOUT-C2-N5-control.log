@@ -1,0 +1,28 @@
+GATE=C2-N5-control
+CMD=P5_JSON_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c P5_TREE_TAG=control bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N5 /home/daniebo/Desktop/rama-worktrees/ts7-phase5
+START_EPOCH=1796228315
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=17.03
+MEMAVAIL_MB_START=16886
+SWAPFREE_KIB_START=1977324
+DISK_FREE_MB=470753
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/activity-tutorial
+
+ ✓ src/__tests__/protocol.test.ts (16 tests) 108ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  23:18:36
+   Duration  637ms (transform 187ms, setup 0ms, import 431ms, tests 108ms, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c/N5-control-1.json
+STEP_EXIT_1=0
+COMBINED_EXIT=0
+SWAPFREE_KIB_END=1977360
+DISK_FREE_MB_END=470753
+EXIT=0
+ELAPSED_S=2

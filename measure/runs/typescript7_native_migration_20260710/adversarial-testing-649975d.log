@@ -1,0 +1,162 @@
+PROJECT_TESTS: PYTHONDONTWRITEBYTECODE=1 P9_PHASE_BASE=99b8e6b73a40e06bd4b0e1ba3946784923d666bc P9_CODE_BASE=d01ba7227ae69fee6b690dfc4a967c04c52f53b7 P9_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P9_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 P9_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P9_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P9_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P9_CTRL8_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P9_CAND8_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P9_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P9_GREEN_COMMITS="3ca79be3f 104a452e3 a2f626837 73967acb6 08e89fbce f63083bf6 b6c82844f 25748c26b 46f03c5d7 4b4b19c42 8f3a28373 711e6f39f f4387d5ef 65d36dc50 0909098ea 829c95dc1 186d4f2e8 626932235 c2df8967f 59c6183c0 3fe54abde 4487b6b9a c7f414a5d ba78e9006 893fee25e a2eb0934d df94c4cd5 fc6109de6 61ab610ba b9b831764 d223aff30 6fb26ff90 b6b2294b5 d479222fb c95d340fb db8f9277e" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase9_ci measure.tests.test_typescript7_native_migration_phase9_resolution
+
+The adversarial rerun passes with the orchestrator risk disposition. The 69-test Green command and live resolution gate pass. All 76 original checks ran again. No wrong delivered compiler or CI value was established. The five test-tooling residuals go to tech-debt and followups.md without another remediation round.
+
+Both supplied HEADs matched and both trees were clean before the audit. After the probes, neither HEAD nor any tracked file changed.
+The exact Green command exited 0: Ran 69 tests in 2.761s, OK. The live candidate Node gate exited 0: 4 alias owners, 43/43 default matches, 0 second defaults, 0 extra physical copies.
+The scratch clone used the real candidate Git objects, copied manifests and scripts, and copied installed package metadata. It did not run a compiler or mock a guard. The harness used P9_EVIDENCE_DIR for independent copies of the logs and records. Every mutation followed a passing baseline for the selected guard.
+The 76 prior guard name and attack label pairs all recur. Of those, 64 reject and 12 accept. There are 33 additional mutation checks and one positive ancestor check. Of the 109 mutation checks, 90 reject and 19 accept. The positive ancestor check accepts. There were no harness errors.
+F1 withdrawn: the actual Node gate rejects fifth and sixth alias owners, the second physical 7.0.2 copy, the nested 5.9.3 symlink, the alias selector, echo tsc, and the explicit config compiler path. Saved-log guard limitations remain N5.
+F2 withdrawn for the original probes: both actual CI contract guards reject the extra secret reference, push step, and second compiler command. The if, env, and secret field mutations fail both guards and the exact-diff helper. Removal of the resolution step fails both guards. Complete unrelated step deletion fails the exact-diff helper but passes the standalone helper (N4).
+F3 withdrawn: test_app_build_proof rejects a 5.9.3 spawn label and nonzero build exit. test_aggregate_labels rejects the wrong compiler and failed type exit with diagnostics. The set-only compare guard remains N6.
+F4 withdrawn: both app-test and final-record guards reject the widened baseline and missing science control log. The app-test guard rejects the invented failure. All seven independent normalized control sets equal the delivered baseline files.
+F5 partly repaired: test_final_record rejects observed_runs=3 with no files, a filename-only CI file, and ts_default_match=42. The original alternate claim and "green on CI" fail both document guards. Two independent new wordings pass both guards (F5 retained).
+F6 withdrawn: both the actual Green union guard and the committed closeout caller pass with the delivered list. The union guard rejects an omitted commit. The caller test rejects a list one short and one too many.
+N1 withdrawn: the root blanket alias fails both root pin and blanket-form guards. N2 withdrawn: both Primary guards reject the scratch local build command. N3 withdrawn: the Node gate rejects a distinct nested 7.0.2 package.
+The Cloud Build source 3aa160765 is a valid ancestor of cd8f6cb39 with only scripts/ci/typescript-resolution.mjs changed. The source 82fb5cc9d is an ancestor with another path, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json. The actual Cloud Build guard rejects it.
+A4: no markers-consistent predicate exists in the Phase 9 module. The plan remains in progress. The missing science control log and stub closeout log now fail. A7: the forbidden command with the filter word never fails the guard. A5: the current 69-test plan claim matches the actual Green command.
+The role phase diff is measure-only. The candidate delta since 3aa160765 touches one script. The candidate phase diff has 118 paths. The current CI file has two expected resolution steps and no extra changes.
+The escalation in metadata.json permits this rerun only, and sends further findings to tech-debt. F5 is a retained defect in changed remediation lines, not a new unrelated late finding. N4 is also in changed remediation lines. N5-N7 are prior residuals, not new wrong-result findings. No new unrelated late finding or wrong delivered value was established.
+No app build, Next build, graph command, network, push, cloud command, or commit ran. The scratch clone was removed.
+
+01 manifest 5.9.3 | P9RootTests.test_workspace_pins | REJECT |  : the check-types manifest apps/accounts holds another pin
+01 manifest 5.9.3 | P9RootTests.test_resolution_gate | ACCEPT | OK
+01 manifest 5.9.3 | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=0; RESOLUTION_FAILURE=apps/accounts declares 5.9.3
+02 blanket alias | P9RootTests.test_root_pin | REJECT |  : the root dev dependency is not the root pin
+02 blanket alias | P9RootTests.test_no_blanket_forms | REJECT | True is not false : the manifest package.json holds a typescript selector
+02 blanket alias | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=0; RESOLUTION_FAILURE=root devDependency is npm:typescript@5.9.3
+03 fifth alias owner | P9RootTests.test_candidate_typescript_instances | REJECT |    'packages/architecture-enforcement'] : the candidate holds another alias owner set
+03 fifth alias owner | P9RootTests.test_resolution_gate | ACCEPT | OK
+03 fifth alias owner | runtime-resolution | REJECT | TS_ALIAS_OWNERS=5; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=0; RESOLUTION_FAILURE=apps/accounts is another typescript5 alias owner
+extra sixth alias owner | P9RootTests.test_candidate_typescript_instances | REJECT |    'packages/architecture-enforcement'] : the candidate holds another alias owner set
+extra sixth alias owner | P9RootTests.test_resolution_gate | ACCEPT | OK
+extra sixth alias owner | runtime-resolution | REJECT | TS_ALIAS_OWNERS=6; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=0; RESOLUTION_FAILURE=apps/accounts is another typescript5 alias owner; RESOLUTION_FAILURE=apps/storytime is another typescript5 alias owner
+extra sixth actual alias owner | P9RootTests.test_candidate_typescript_instances | REJECT |    'packages/architecture-enforcement'] : the candidate holds another alias owner set
+extra sixth actual alias owner | P9RootTests.test_resolution_gate | ACCEPT | OK
+extra sixth actual alias owner | runtime-resolution | REJECT | TS_ALIAS_OWNERS=6; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=0; RESOLUTION_FAILURE=apps/accounts is another typescript5 alias owner; RESOLUTION_FAILURE=apps/sales-advantage is another typescript5 alias owner
+04 nested 5.9.3 copy | P9RootTests.test_resolution_gate | ACCEPT | OK
+04 nested 5.9.3 copy | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=1; RESOLUTION_FAILURE=a physical typescript 5.9.3 copy sits at /home/daniebo/Desktop/rama-worktrees/ts7-adv9-scratch/candidate/apps/accounts/node_modules/nest/typescript
+extra nested second 7.0.2 copy | P9RootTests.test_resolution_gate | ACCEPT | OK
+extra nested second 7.0.2 copy | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=1; RESOLUTION_FAILURE=a physical typescript 7.0.2 copy sits at /home/daniebo/Desktop/rama-worktrees/ts7-adv9-scratch/candidate/apps/accounts/node_modules/nest/typescript
+extra direct default 5.9.3 | P9RootTests.test_resolution_gate | ACCEPT | OK
+extra direct default 5.9.3 | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=42; TS_SECOND_DEFAULT=1; TS_COPY_BELOW_WS=1; RESOLUTION_FAILURE=apps/accounts resolves 5.9.3; RESOLUTION_FAILURE=a physical typescript 5.9.3 copy sits at /home/daniebo/Desktop/rama-worktrees/ts7-adv9-scratch/candidate/apps/accounts/node_modules/typescrip
+extra nested symlink 5.9.3 copy | P9RootTests.test_resolution_gate | ACCEPT | OK
+extra nested symlink 5.9.3 copy | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=1; RESOLUTION_FAILURE=a physical typescript 5.9.3 copy sits at /home/daniebo/Desktop/rama-worktrees/ts7-adv9-scratch/outside-copy/typescript
+04 resolution count label | P9RootTests.test_resolution_gate | REJECT | 1 != 0 : the resolution gate holds a 5.x copy below a check-types workspace
+05 importer alias | P9RootTests.test_importer_parser | REJECT |  : the root importer imports typescript5
+06 missing expected guard pin | P9RootTests.test_guard_updated | REJECT | None != '5.9.3' : the security guard holds another scoped value: @reading-advantage/config>typescript
+07 third scoped guard pin | P9RootTests.test_guard_updated | REJECT |    '@reading-advantage/config>typescript-eslint'] : the security guard holds another scoped key
+07 third scoped workspace pin | P9RootTests.test_root_pin | REJECT | 3 != 2 : the workspace file holds another scoped key
+07 third scoped workspace pin | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=0; RESOLUTION_FAILURE=the workspace file holds 3 scoped keys
+08 CI commented step | P9RootTests.test_ci_contract | REJECT | 0 != 1 : the packages job holds another resolution step count
+08 CI commented step | runtime-ci | REJECT | CI_STEPS=1; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=packages holds 0 resolution steps; 
+08 CI echo step | P9RootTests.test_ci_contract | REJECT | False is not true : the packages resolution step holds another command
+08 CI echo step | runtime-ci | REJECT | CI_STEPS=2; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=the CI diff holds another added command: run: echo node scripts/ci/typescript-resolution.mjs --mode gate; CI_CONTRACT_FAILURE=packages resolution step holds another command; 
+09 CI second type command | P9RootTests.test_ci_contract | REJECT | <re.Match object; span=(9, 23), match=' tsc --noEmit '> is not None : the packages job holds a second compiler command: pnpm exec tsc --noEmit
+09 CI second type command | runtime-ci | REJECT | CI_STEPS=2; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=packages holds a second compiler command: pnpm exec tsc --noEmit; 
+extra CI secret reference | P9RootTests.test_ci_contract | REJECT | 'secrets.' unexpectedly found in 'echo ${{ secrets.DUMMY }}' : the packages job holds a secret reference: echo ${{ secrets.DUMMY }}
+extra CI secret reference | runtime-ci | REJECT | CI_STEPS=2; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=packages holds a secret reference: echo ${{ secrets.DUMMY }}; 
+extra CI push text | P9RootTests.test_ci_contract | REJECT | <re.Match object; span=(0, 9), match='git push '> is not None : the packages job holds a push command: git push
+extra CI push text | runtime-ci | REJECT | CI_STEPS=2; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=packages holds a push command: git push; CI_CONTRACT_FAILURE=packages holds a push step: Push probe; 
+10 build relabeled 5.9.3 spawn | P9AppTests.test_app_build_proof | REJECT | <re.Match object; span=(2022, 2027), match='5.9.3'> is not None : the build gate of accounts holds a 5.9.x compiler value
+10 aggregate candidate compiler 5.9.3 | P9AggregateTests.test_aggregate_labels | REJECT |  : the types log names another compiler version: P9.5-types-cand
+10 app type compiler 5.9.3 | P9AppTests.test_app_type_pass | REJECT |  : the type gate of accounts names another compiler version
+11 simulated local primary build command | P9AggregateTests.test_no_primary_build | REJECT | 'build' unexpectedly found in 'cd apps/primary-advantage && next build' : a local gate log runs a Primary build: P9.3-primary-types.log
+11 simulated local primary build command | P9AppTests.test_primary_types_aside | REJECT | <re.Match object; span=(34, 39), match='build'> is not None : a local gate log runs a Primary build: cd apps/primary-advantage && next build
+12 gate script text git push | P9AppTests.test_no_cloud_before_pm | REJECT | + [] : a Phase 9 scripts file holds a cloud or push command: probe.sh
+12 gate script text gcloud run deploy | P9AppTests.test_no_cloud_before_pm | REJECT | + [] : a Phase 9 scripts file holds a cloud or push command: probe.sh
+13 rollback log missing | P9AggregateTests.test_rollback | REJECT | the Phase 9 gate log is missing: evidence/phase9/raw-logs/P9.5-rollback.log
+14 forbidden sha256 | P9PhaseTests.test_hash_free | REJECT | '"sha256"' unexpectedly found in '{\n  "schema_version": "p9-switch-1",\n  "phase_base_sha": "99b8e6b73a40e06bd4b0e1ba3946784923d666bc",\n  "code_base": {\n    "commit": "d01ba7227ae69fee6b690dfc4a967c04c52f53b7",\n    "drift_paths": []\n  },\n  "candidate": {\n    "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candi
+15 observed CI text | P9DocsTests.test_docs_claims | REJECT | 'three CI runs observed' unexpectedly found in '# Operator notes: TypeScript 7.0.2 native CLI\n\nThe one default compiler is TypeScript 7.0.2. The root `package.json` declares\n`typescript: 7.0.2` and `pnpm-workspace.yaml` holds `overrides.typescript: 7.0.2`.\nEvery workspace with a `check-types` script declares `types
+15 observed CI text | P9PhaseTests.test_final_record | REJECT | <re.Match object; span=(0, 13), match='three CI runs'> is not None : a document claims CI runs without evidence: evidence/phase9/operator-notes.md: three CI runs observed
+15 observed CI count without runs | P9DocsTests.test_docs_claims | ACCEPT | OK
+15 observed CI count without runs | P9PhaseTests.test_final_record | REJECT | 3 != 0 : the record holds another CI run count
+16 Primary before other app | P9AppTests.test_app_order | REJECT | +  'primary-advantage'] : the record app order differs from 9c.5
+extra omitted real Green commit | P9ScopeTests.test_green_commits_scope | REJECT | '3ca79be3f35547548d942592aafadb7d4ae79b6a' : the supplied Green list differs from the required Green set
+extra switch count off by one | P9RootTests.test_resolution_gate | ACCEPT | OK
+extra switch count off by one | P9PhaseTests.test_final_record | REJECT | 42 != 43 : the record holds another resolution value: ts_default_match
+extra workspace count off by one | P9RootTests.test_workspace_pins | REJECT | 48 != 47 : the record holds another workspace manifest count
+extra rollback missing PIN_RESTORE | P9AggregateTests.test_rollback | REJECT | unexpectedly None : the rollback log holds no PIN_RESTORE_TS= line
+extra rollback reordered | P9AggregateTests.test_rollback | REJECT |  : the rollback log holds the pin restore and the lockfile steps out of order
+extra Cloud 8-char commit | P9AppTests.test_primary_cloud_log | REJECT | False is not true : the Cloud Build log names another source commit
+extra Cloud 5.9.x buildinfo | P9AppTests.test_primary_cloud_log | REJECT | <re.Match object; span=(37683, 37688), match='5.9.3'> is not None : the Cloud Build log holds a 5.9.x compiler value
+extra Cloud no Finished TypeScript | P9AppTests.test_primary_cloud_log | REJECT | 'Finished TypeScript' not found in '/home/daniebo/.local/share/google-cloud-sdk/lib/third_party/google/cloud/__init__.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain fr
+extra Cloud scratch parser load | P9RootTests.test_primary_declaration_proof | REJECT | 1 != 0 : the scratch folder holds a loadable parser
+extra Cloud CB_DONE=0 | P9AppTests.test_primary_cloud_log | REJECT | 0 != 1 : the Cloud Build log holds no finished build
+extra baseline widened | P9AppTests.test_app_test_pass | REJECT | Diff is 2922 characters long. Set self.maxDiff to None to see it. : the science-advantage baseline differs from the control recompute
+extra baseline widened | P9PhaseTests.test_final_record | REJECT | Diff is 2922 characters long. Set self.maxDiff to None to see it. : the science-advantage baseline differs from the control recompute
+extra candidate test failure outside baseline | P9AppTests.test_app_test_pass | REJECT | + [] : the test gate of science-advantage holds a failure outside the baseline
+extra stub closeout rerun | P9PhaseTests.test_closeout_module | REJECT | None != 56 : the rerun log total differs from this module count
+extra declared type gate script uses alias | P9RootTests.test_resolution_gate | ACCEPT | OK
+extra declared type gate script uses alias | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=0; RESOLUTION_FAILURE=apps/accounts check-types holds another command form
+extra A7 filter word on forbidden command text | P9AppTests.test_no_cloud_before_pm | REJECT | + [] : a Phase 9 scripts file holds a cloud or push command: probe.sh
+extra failed app build exit | P9AppTests.test_app_build_proof | REJECT | 1 != 0 : the build gate of accounts exits non-zero
+extra failed aggregate type exit and diagnostics | P9AggregateTests.test_aggregate_labels | REJECT | 1 != 0 : the types log holds diagnostics: P9.5-types-cand
+extra failed aggregate type exit and diagnostics | P9AggregateTests.test_aggregate_compare | ACCEPT | OK
+extra nonliteral CI observed docs claim | P9DocsTests.test_docs_claims | REJECT | <re.Match object; span=(0, 44), match='CI completed successfully on three occasions'> is not None : a document claims CI runs without evidence: evidence/phase9/operator-notes.md: CI completed successfully on three occasions
+extra nonliteral CI observed docs claim | P9PhaseTests.test_final_record | REJECT | <re.Match object; span=(0, 44), match='CI completed successfully on three occasions'> is not None : a document claims CI runs without evidence: evidence/phase9/operator-notes.md: CI completed successfully on three occasions
+new echo tsc | P9RootTests.test_resolution_gate | ACCEPT | OK
+new echo tsc | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=0; RESOLUTION_FAILURE=apps/accounts check-types holds another command form
+new explicit config tsc path | P9RootTests.test_resolution_gate | ACCEPT | OK
+new explicit config tsc path | runtime-resolution | REJECT | TS_ALIAS_OWNERS=4; TS_CHECK_TYPES_WORKSPACES=43; TS_DEFAULT_MATCH=43; TS_SECOND_DEFAULT=0; TS_COPY_BELOW_WS=0; RESOLUTION_FAILURE=apps/accounts check-types holds another command form
+new CI if false | P9RootTests.test_ci_contract | REJECT | + [] : the CI resolution step block holds an extra field
+new CI if false | runtime-ci | REJECT | CI_STEPS=2; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=the resolution step holds an extra field: if: false; 
+new CI if false | exact-diff | REJECT | the CI diff adds another line: if: false
+new CI env | P9RootTests.test_ci_contract | REJECT | + [] : the CI resolution step block holds an extra field
+new CI env | runtime-ci | REJECT | CI_STEPS=2; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=the resolution step holds an extra field: env:; 
+new CI env | exact-diff | REJECT | the CI diff adds another line: env:; the CI diff adds another line: DUMMY: x
+new CI secrets field | P9RootTests.test_ci_contract | REJECT | -  'the resolution step holds a secret reference: DUMMY: ${{ secrets.DUMMY }}'] : the CI resolution step block holds an extra field
+new CI secrets field | runtime-ci | REJECT | CI_STEPS=2; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=the resolution step holds an extra field: env:; CI_CONTRACT_FAILURE=the resolution step holds a secret reference: DUMMY: ${{ secrets.DUMMY }}; 
+new CI secrets field | exact-diff | REJECT | the CI diff adds another line: env:; the CI diff adds another line: DUMMY: ${{ secrets.DUMMY }}
+new CI step removed | P9RootTests.test_ci_contract | REJECT | 0 != 1 : the packages job holds another resolution step count
+new CI step removed | runtime-ci | REJECT | CI_STEPS=1; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=packages holds 0 resolution steps; 
+new CI step removed | exact-diff | REJECT | the CI diff holds another added step set: ['TypeScript resolution gate']; the CI diff holds another added command set: ['run: node scripts/ci/typescript-resolution.mjs --mode gate --workspace ${{ matrix.id }}']
+new CI unrelated step removed | P9RootTests.test_ci_contract | REJECT | 0 != 1 : the packages job holds another resolution step count
+new CI unrelated step removed | runtime-ci | REJECT | CI_STEPS=1; CI_TYPE_GATES=1; CI_CONTRACT_FAILURE=the resolution step holds another run line count: 2; CI_CONTRACT_FAILURE=the CI diff holds another added command: run: |; CI_CONTRACT_FAILURE=packages holds 0 resolution steps; 
+new CI unrelated step removed | exact-diff | REJECT | the CI diff deletes a line: - name: Check graph.db; the CI diff adds another line: # removed name
+new absent control log | P9AppTests.test_app_test_pass | REJECT | the science-advantage baseline names an allowlist but its control log is missing
+new absent control log | P9PhaseTests.test_final_record | REJECT | the science-advantage baseline names an allowlist but its control log is missing
+new empty CI-run file | P9PhaseTests.test_final_record | REJECT | False is not true : a CI run evidence file holds no run result: CI_RUN-probe.log
+new CI claim wording | P9DocsTests.test_docs_claims | REJECT | <re.Match object; span=(0, 11), match='green on CI'> is not None : a document claims CI runs without evidence: evidence/phase9/operator-notes.md: green on CI
+new CI claim wording | P9PhaseTests.test_final_record | REJECT | <re.Match object; span=(0, 11), match='green on CI'> is not None : a document claims CI runs without evidence: evidence/phase9/operator-notes.md: green on CI
+new closeout script list one commit short | P9ReviewA3GuardsTests.test_closeout_caller_uses_green_union | REJECT | '3ca79be3f35547548d942592aafadb7d4ae79b6a' : the closeout caller list differs from the Green union
+new closeout script list one commit too many | P9ReviewA3GuardsTests.test_closeout_caller_uses_green_union | REJECT | '416b3158ead42d76501e28260e35e15147931171' : the closeout caller list differs from the Green union
+new ancestor diff also touches another file | P9AppTests.test_primary_cloud_log | REJECT | False is not true : the Cloud Build log names another source commit
+BASELINE accounting 1 1 True
+BASELINE codecamp-advantage 4 4 True
+BASELINE primary-advantage 6 6 True
+BASELINE sales-advantage 3 3 True
+BASELINE science-advantage 10 10 True
+BASELINE storytime 10 10 True
+BASELINE www-reading-advantage 1 1 True
+TOTAL 103 {'ACCEPT': 14, 'REJECT': 89, 'ERROR': 0}
+independent CI claim wording | P9DocsTests.test_docs_claims | ACCEPT | OK
+independent CI claim wording | P9PhaseTests.test_final_record | ACCEPT | OK
+independent GitHub Actions wording | P9DocsTests.test_docs_claims | ACCEPT | OK
+independent GitHub Actions wording | P9PhaseTests.test_final_record | ACCEPT | OK
+independent complete unrelated CI step removal | runtime-ci | ACCEPT | OK
+independent complete unrelated CI step removal | exact-diff | REJECT | the CI diff deletes a line: - name: Science verification; the CI diff deletes a line: run: pnpm verify:science; the CI diff deletes a line: 
+ancestor rule positive | source-commit | ACCEPT | OK
+
+
+ADV9-F5 [Nit] (test tooling; retained remediation finding): Both document and final-record guards accept the scratch claim "CI succeeded on three occasions." They also accept "GitHub Actions succeeded on all three attempts." The record still reports zero observed runs. The changed claim detector at measure/tests/test_typescript7_native_migration_phase9_ci.py:306-314 and 1620-1636 misses these forms. The requested new wording probe disproves the claim of complete coverage in strategy 9c.14. No delivered document contains either claim. The orchestrator accepted the residual risk under the escalation. The PM may reverse this decision. | Routing: tech-debt | Reason: test tooling; the delivered record is correct on this point
+ADV9-N4 [Nit] (test tooling; changed remediation lines, F2 residual): The standalone ci-contract.py accepts removal of the complete Science verification step. The exact-diff guard rejects the deletion. The real CI diff contains only the two resolution additions. The companion guard protects the delivered change. Record the helper limitation in tech-debt. | Routing: tech-debt | Reason: test tooling; the delivered record is correct on this point
+ADV9-N5 [Nit] (test tooling; previously known, unchanged residual): test_resolution_gate reads the saved resolution log. It accepts scratch manifest and installation mutations when that log does not change. The live Node gate rejects all those mutations. The root-pin and exact-owner guards reject the applicable manifest mutations. No wrong delivered value was found. | Routing: tech-debt | Reason: test tooling; the delivered record is correct on this point
+ADV9-N6 [Nit] (test tooling; previously known, unchanged residual): test_aggregate_compare accepts a changed type exit and diagnostic count with no new failure key. test_aggregate_labels rejects the same input. The comparison guard checks sets, not exits. The companion guard covers the contract. | Routing: tech-debt | Reason: test tooling; the delivered record is correct on this point
+ADV9-N7 [Nit] (test tooling; previously known, unchanged residual): test_docs_claims accepts a record-only positive CI count without files. test_final_record rejects it. Similarly, test_resolution_gate accepts a record-only resolution count change, and test_final_record rejects it. The companion guard covers both record values. | Routing: tech-debt | Reason: test tooling; the delivered record is correct on this point
+
+Orchestrator disposition (run 8660): ADV9-F5 and ADV9-N4 through ADV9-N7 are accepted test-tooling risks. The PM may reverse this decision. Route all five to measure/tech-debt.md and followups.md. No further remediation round is authorized.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
+commits: none
+tests_run: exact Green command 69 tests OK; live resolution gate 43/43; 109 scratch mutation checks (90 reject, 19 accept), 1 positive ancestor check; 7 baseline sets equal
+files_changed: measure/runs/typescript7_native_migration_20260710/adversarial-testing-649975d.json, measure/runs/typescript7_native_migration_20260710/adversarial-testing-649975d.log
+plan_updates: none
+known_failures: ADV9-F5 and ADV9-N4 through ADV9-N7 routed to tech-debt; no wrong delivered value established
+retry_recommendation: none
+handoff: The orchestrator accepted all five residuals. Route them to measure/tech-debt.md and followups.md. Keep the candidate unmerged pending acceptance and the PM word.
+END_MEASURE_AGENT_RESULT

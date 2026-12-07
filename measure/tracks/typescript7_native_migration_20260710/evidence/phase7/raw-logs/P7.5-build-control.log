@@ -1,0 +1,420 @@
+GATE=P7.5-build-control
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-next-inline.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/primary-advantage 1700 4401 NEXT_PUBLIC_STORAGE_BUCKET_NAME=placeholder-bucket
+START_EPOCH=1796256411
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=17.78
+MEMAVAIL_MB_START=17928
+SWAPFREE_KIB_START=4809740
+DISK_FREE_MB=479958
+COLD_STATE=1
+TREE_CLEAN_BEFORE=1
+BUILD_ENV_NAMES=NODE_ENV,NEXT_TELEMETRY_DISABLED,NEXT_PUBLIC_STORAGE_BUCKET_NAME
+BUILD_PORT=4401
+BUILD_SCRIPT=NODE_OPTIONS=--max-old-space-size=4096 next build
+BUILD_NODE_OPTIONS=--max-old-space-size=4096 --require /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-probe.js
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 259ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 36.3s
+  Running TypeScript ...
+  Finished TypeScript in 52s ...
+  Collecting page data using 11 workers ...
+[FSRS-6]auto fill w from 19 to 21 length
+[FSRS-6]auto fill w from 19 to 21 length
+[FSRS-6]auto fill w from 19 to 21 length
+[FSRS-6]auto fill w from 19 to 21 length
+  Generating static pages using 11 workers (0/62) ...
+  Generating static pages using 11 workers (15/62) 
+  Generating static pages using 11 workers (30/62) 
+  Generating static pages using 11 workers (46/62) 
+✓ Generating static pages using 11 workers (62/62) in 394ms
+Turbopack build encountered 4 warnings:
+./packages/codecamp-knowledge/dist/cli.js:48:35
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m46 |[0m ...
+  [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+[33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+  [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m49 |[0m ...ileSync([32m"git"[0m, [
+  [90m50 |[0m ...
+  [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  App Route:
+    ./packages/codecamp-knowledge/dist/cli.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/activity/codecamp-activity-service.js
+    ./packages/domain/dist/activity/index.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/app/api/users/me/school/admins/route.ts
+
+  Server Component:
+    ./packages/codecamp-knowledge/dist/cli.js
+    ./packages/codecamp-knowledge/dist/index.js
+    ./packages/domain/dist/activity/codecamp-activity-service.js
+    ./packages/domain/dist/activity/index.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/app/[locale]/(student)/student/read/[articleId]/page.tsx
+
+
+./packages/sales-knowledge/dist/evidence.js:80:32
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m78 |[0m ...ytes() {
+  [90m79 |[0m ...
+[33m[1m>[0m [90m80 |[0m ...c(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m, [36mimport[0m....
+  [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m81 |[0m ...ePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.meta.url))),
+  [90m82 |[0m ...kagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.url))),
+  [90m83 |[0m ...
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/binding-data.js
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+
+  #2 [App Route]:
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/index.js
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/app/api/users/[id]/route.ts
+
+  #3 [Server Component]:
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/binding-data.js
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/actions/flashcard.ts
+    ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+
+
+./packages/sales-knowledge/dist/evidence.js:81:24
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m79 |[0m ...
+  [90m80 |[0m ...adFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m..[36m.[0m
+[33m[1m>[0m [90m81 |[0m ...nc(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.me...
+  [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m82 |[0m ...esolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.ur...
+  [90m83 |[0m ...
+  [90m84 |[0m ...
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/binding-data.js
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+
+  #2 [App Route]:
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/index.js
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/app/api/users/[id]/route.ts
+
+  #3 [Server Component]:
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/binding-data.js
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/actions/flashcard.ts
+    ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+
+
+./packages/sales-knowledge/dist/evidence.js:82:20
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m80 |[0m ...s: readFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate....[0m
+  [90m81 |[0m ...ileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimpo..[0m.
+[33m[1m>[0m [90m82 |[0m ...ync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.me...
+  [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m83 |[0m ...
+  [90m84 |[0m ...
+  [90m85 |[0m ...
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/binding-data.js
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+
+  #2 [App Route]:
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/index.js
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/app/api/users/[id]/route.ts
+
+  #3 [Server Component]:
+    ./packages/sales-knowledge/dist/evidence.js
+    ./packages/sales-knowledge/dist/binding-data.js
+    ./packages/domain/dist/sales-mastery.js
+    ./packages/domain/dist/index.js
+    ./apps/primary-advantage/actions/flashcard.ts
+    ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/[...not-found]
+├ ƒ /[locale]/about
+├ ƒ /[locale]/admin
+├ ƒ /[locale]/admin/dashboard
+├ ƒ /[locale]/admin/import-data
+├ ƒ /[locale]/admin/reedy
+├ ƒ /[locale]/admin/students
+├ ƒ /[locale]/admin/students/add
+├ ƒ /[locale]/admin/students/classrooms
+├ ƒ /[locale]/admin/teachers
+├ ƒ /[locale]/admin/teachers/add
+├ ƒ /[locale]/auth/card
+├ ƒ /[locale]/auth/error
+├ ƒ /[locale]/auth/forgot-password
+├ ƒ /[locale]/auth/signin
+├ ƒ /[locale]/auth/signup
+├ ƒ /[locale]/authors
+├ ƒ /[locale]/b/[book]/[n]
+├ ƒ /[locale]/b/[book]/[n]/[...rest]
+├ ƒ /[locale]/b/[book]/[n]/writing
+├ ƒ /[locale]/books
+├ ƒ /[locale]/contact
+├ ƒ /[locale]/privacy-policy
+├ ƒ /[locale]/settings/school-profile
+├ ƒ /[locale]/settings/user-profile
+├ ƒ /[locale]/student/assignments
+├ ƒ /[locale]/student/avatar
+├ ƒ /[locale]/student/avatar/poses
+├ ƒ /[locale]/student/avatar/shop
+├ ƒ /[locale]/student/books/[classBookId]
+├ ƒ /[locale]/student/games
+├ ƒ /[locale]/student/games/apk/[cartridgeId]
+├ ƒ /[locale]/student/games/sentences/[gameId]
+├ ƒ /[locale]/student/games/story
+├ ƒ /[locale]/student/games/vocabulary/[gameId]
+├ ƒ /[locale]/student/history
+├ ƒ /[locale]/student/home
+├ ƒ /[locale]/student/lesson/[id]
+├ ƒ /[locale]/student/quest/battle
+├ ƒ /[locale]/student/read
+├ ƒ /[locale]/student/read/[articleId]
+├ ƒ /[locale]/student/read/[articleId]/writing
+├ ƒ /[locale]/student/read/stories
+├ ƒ /[locale]/student/read/stories/[storyId]
+├ ƒ /[locale]/student/read/stories/[storyId]/[chapterNumber]
+├ ƒ /[locale]/student/reedy
+├ ƒ /[locale]/student/reports
+├ ƒ /[locale]/student/sentences
+├ ƒ /[locale]/student/stories/[[...path]]
+├ ƒ /[locale]/student/vocabulary
+├ ƒ /[locale]/system/dashboard
+├ ƒ /[locale]/system/help
+├ ƒ /[locale]/system/licenses
+├ ƒ /[locale]/system/licenses/create-licenses
+├ ƒ /[locale]/system/schools
+├ ƒ /[locale]/teacher/assignments
+├ ƒ /[locale]/teacher/assignments/[id]
+├ ƒ /[locale]/teacher/class-roster
+├ ƒ /[locale]/teacher/class-roster/[classroomId]
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/avatars
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/projector
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/rehearsal
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/progress
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/progress/[studentId]
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/class-sheet
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/enrollment
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/qr-cards
+├ ƒ /[locale]/teacher/class-roster/[classroomId]/reedy
+├ ƒ /[locale]/teacher/dashboard
+├ ƒ /[locale]/teacher/game-challenges
+├ ƒ /[locale]/teacher/help
+├ ƒ /[locale]/teacher/manual
+├ ƒ /[locale]/teacher/my-classes
+├ ƒ /[locale]/teacher/my-students
+├ ƒ /[locale]/teacher/quest
+├ ƒ /[locale]/teacher/quest/[questId]/live
+├ ƒ /[locale]/teacher/reports
+├ ƒ /[locale]/teacher/student-progress/[id]
+├ ƒ /[locale]/terms
+├ ƒ /[locale]/unauthorized
+├ ƒ /api/articles
+├ ƒ /api/articles/[articleId]
+├ ƒ /api/articles/questions/[articleId]
+├ ƒ /api/articles/questions/feedback
+├ ƒ /api/assignments
+├ ƒ /api/assignments/[id]
+├ ƒ /api/assignments/[id]/progress
+├ ƒ /api/assignments/activity/[id]
+├ ƒ /api/assistant/lesson-chatbot
+├ ƒ /api/auth/impersonate
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/register
+├ ƒ /api/auth/reset-password
+├ ƒ /api/auth/session
+├ ƒ /api/auth/student/card-token/issue
+├ ƒ /api/auth/student/card-token/rotate
+├ ƒ /api/auth/student/class-passwords/reset
+├ ƒ /api/auth/student/class-session/end
+├ ƒ /api/auth/student/class-session/start
+├ ƒ /api/auth/student/code
+├ ƒ /api/auth/student/code-only
+├ ƒ /api/auth/student/lockouts
+├ ƒ /api/auth/student/picture
+├ ƒ /api/auth/student/picture-password/assign
+├ ƒ /api/auth/student/picture-password/reset
+├ ƒ /api/auth/student/picture-password/setting
+├ ƒ /api/auth/student/qr
+├ ƒ /api/auth/student/roster
+├ ƒ /api/auth/student/student-password/reset
+├ ƒ /api/auth/temporary-password
+├ ƒ /api/class-books/[classBookId]/progress
+├ ƒ /api/classroom
+├ ƒ /api/classroom/[id]
+├ ƒ /api/classroom/[id]/available-students
+├ ƒ /api/classroom/[id]/enroll
+├ ƒ /api/classroom/[id]/generate-code
+├ ƒ /api/classroom/[id]/unenroll
+├ ƒ /api/classroom/students
+├ ƒ /api/classrooms
+├ ƒ /api/flashcard/cards/[cardId]/review
+├ ƒ /api/flashcard/deck-id
+├ ƒ /api/flashcard/decks/[deckId]/due
+├ ƒ /api/flashcard/decks/[deckId]/sentences-for-cloze
+├ ƒ /api/flashcard/decks/[deckId]/sentences-for-matching
+├ ƒ /api/flashcard/decks/[deckId]/sentences-for-ordering
+├ ƒ /api/flashcard/decks/[deckId]/words-for-ordering
+├ ƒ /api/flashcard/save/[id]
+├ ƒ /api/lessons/[articleId]
+├ ƒ /api/lessons/[articleId]/activity
+├ ƒ /api/lessons/[articleId]/progress
+├ ƒ /api/licenses
+├ ƒ /api/licenses/[id]
+├ ƒ /api/schools
+├ ƒ /api/schools/ranking
+├ ƒ /api/send
+├ ƒ /api/students
+├ ƒ /api/students/[id]
+├ ƒ /api/students/[id]/assignments
+├ ƒ /api/students/leaderboard
+├ ƒ /api/teachers
+├ ƒ /api/teachers/[id]
+├ ƒ /api/teachers/[id]/move
+├ ƒ /api/teachers/assignments
+├ ƒ /api/upload/classes
+├ ƒ /api/upload/csv
+├ ƒ /api/upload/csv/cleanup
+├ ƒ /api/users/[id]
+├ ƒ /api/users/[id]/activity
+├ ƒ /api/users/[id]/article-records
+├ ƒ /api/users/[id]/reminder-reread
+├ ƒ /api/users/activitylog/[id]
+├ ƒ /api/users/me
+├ ƒ /api/users/me/school
+├ ƒ /api/users/me/school/admins
+├ ƒ /api/users/me/school/admins/[adminId]
+├ ƒ /api/users/me/school/seat-holders
+├ ƒ /api/users/search
+├ ƒ /api/v1/apk/challenges
+├ ƒ /api/v1/apk/challenges/classes
+├ ƒ /api/v1/apk/challenges/runs
+├ ƒ /api/v1/apk/challenges/teacher-classes
+├ ƒ /api/v1/apk/complete
+├ ƒ /api/v1/apk/content
+├ ƒ /api/v1/apk/practice
+├ ƒ /api/v1/apk/rpg
+├ ƒ /api/v1/avatar
+├ ƒ /api/v1/avatar/catalog
+├ ƒ /api/v1/avatar/loadout
+├ ƒ /api/v1/avatar/purchase
+├ ƒ /api/v1/avatar/shop
+├ ƒ /api/v1/classroom/[classroomId]/avatars
+├ ƒ /api/v1/classroom/[classroomId]/avatars/[userId]/reset
+├ ƒ /api/v1/help/events
+├ ƒ /api/v1/quest
+├ ƒ /api/v1/quest/[questId]
+├ ƒ /api/v1/quest/[questId]/state
+├ ƒ /api/v1/quest/[questId]/status
+├ ƒ /api/v1/quest/battle
+├ ƒ /api/v1/quest/heartbeat
+├ ƒ /api/voice/entitlement
+├ ƒ /api/voice/sessions
+├ ƒ /api/voice/sessions/[sessionId]/connected
+├ ƒ /api/voice/sessions/[sessionId]/end
+└ ○ /manifest.webmanifest
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+BUILD_MAX_RSS_KB=5181320
+BUILD_SECONDS=109
+BUILD_EXIT=0
+BUILD_TSC_SPAWNS=2
+BUILD_TSC_ARGV1=/home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/typescript/bin/tsc
+BUILD_TSC_PKG_VERSION=5.9.3
+BUILD_TS_API_REQUESTS=0
+BUILD_TS_REQUESTS_TOTAL=3
+BUILD_BUILDINFO_VERSION=5.9.3
+NEXT_ENV_RESTORED=0
+TRACKED_DRIFT=0
+SWAPFREE_KIB_END=4812404
+DISK_FREE_MB_END=477719
+EXIT=0
+ELAPSED_S=109

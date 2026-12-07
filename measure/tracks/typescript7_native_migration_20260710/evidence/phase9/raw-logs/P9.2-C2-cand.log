@@ -1,0 +1,17 @@
+GATE=P9.2-C2-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/root-test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 tests/security-upgrade-version-guard.test.ts
+START_EPOCH=1796605673
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.86
+MEMAVAIL_MB_START=20731
+DISK_FREE_MB=380830
+JSON report written to /tmp/tmp.bCTuunxFnb
+FAIL tests/security-upgrade-version-guard.test.ts :: live version guard fails while any locked version sits below the fixed version of a critical or high advisory :: Error: version-guard failures (1):
+Tests  29 passed
+TESTS_EXIT=1
+MEMAVAIL_MB_END=20645
+EXIT=1
+ELAPSED_S=1

@@ -1,0 +1,130 @@
+GATE=P8-closeout-phase8-module-rerun
+CMD=P8_CLOSEOUT_RERUN=1 bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/closeout-phase8-module.sh
+START_EPOCH=1796422227
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=
+HEAVY_PRIORITY=
+NODE_VERSION=24.19.0
+LOAD1_START=2.92
+MEMAVAIL_MB_START=25198
+SWAPFREE_KIB_START=11010328
+DISK_FREE_MB=411307
+test_common_helpers (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests.test_common_helpers)
+Labeled parsers, the config probe, and the name folder. ... ok
+test_earlier_modules_frozen (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests.test_earlier_modules_frozen)
+The Phase 1, 2, 3, 5, 6, and 7 modules equal the phase base. ... ok
+test_frozen_candidates_unmoved (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests.test_frozen_candidates_unmoved)
+The frozen Phase 5, 6, and 7 candidates keep their commits. ... ok
+test_role_root_frozen (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests.test_role_root_frozen)
+Only Measure paths differ between the phase base and HEAD. ... ok
+test_row_set_recompute (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests.test_row_set_recompute)
+The 40 row ids split into 18 R, 18 F, and 4 P rows. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8ScopeTests.test_green_commits_scope)
+Every Green commit touches only Phase 8 paths. ... ok
+test_alias_closed_set (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_alias_closed_set)
+A whole-tree scan closes the typescript5 importer set. ... ok
+test_cand8_chain (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_cand8_chain)
+The candidate tree holds exactly the three patch commits. ... ok
+test_cand8_instances (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_cand8_instances)
+The candidate instance map equals the frozen map. ... ok
+test_capture_values (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_capture_values)
+The phase base and code base name the strategy pair. ... ok
+test_cold_state_prelude (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_cold_state_prelude)
+The prelude removes stale state and reports labeled counts. ... ok
+test_ctrl8_real_5_9_3 (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_ctrl8_real_5_9_3)
+The control lock holds one 5.9.3 key and no alias. ... ok
+test_ctrl8_tree (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_ctrl8_tree)
+The control tree is a clean worktree at the code base. ... ok
+test_installs_frozen (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_installs_frozen)
+Both install logs show a frozen lockfile install. ... ok
+test_isolation_pairs (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_isolation_pairs)
+The five before and after root diffs are equal and empty pairs. ... ok
+test_no_escape_in_candidate (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_no_escape_in_candidate)
+The candidate diff adds no type escape. ... ok
+test_probes_selftest (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_probes_selftest)
+The config probe and the R11 preload stub catch fixtures. ... ok
+test_root_chain (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests.test_root_chain)
+Every candidate commit keeps the root files unchanged. ... ok
+test_pkg_domain_integration (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests.test_pkg_domain_integration)
+The drizzle integration passes on both trees. ... ok
+test_pkg_exceptions (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests.test_pkg_exceptions)
+BE-P6-1, BE-P6-2, and BE-P6-3 hold their pass rules. ... ok
+test_pkg_extra_gates (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests.test_pkg_extra_gates)
+Each carried package gate prints its labels. ... ok
+test_pkg_parity_executed (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests.test_pkg_parity_executed)
+Executed parity lines, not script text, prove the parity run. ... ok
+test_pkg_prebuild (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests.test_pkg_prebuild)
+The prebuild uses the tree compiler on each tree (Q8). ... ok
+test_pkg_row_set (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests.test_pkg_row_set)
+The 10 ids equal the recompute with a control and candidate log. ... ok
+test_pkg_rows_recompute (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests.test_pkg_rows_recompute)
+Each package class is recomputed from the two fresh logs. ... ok
+test_app_builds (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_builds)
+The four app builds prove the tree compiler on both trees. ... ok
+test_app_cold_logs (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_cold_logs)
+Each app gate log holds the cold-state labels. ... ok
+test_app_config_probe (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_config_probe)
+The AST probe gives equal values on both trees. ... ok
+test_app_exceptions (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_exceptions)
+BE-P7-1 holds the exact ten pairs; BE-P7-2 holds its one. ... ok
+test_app_extra_gates (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_extra_gates)
+The resolve, dry-run, and oxc gates print their labels. ... ok
+test_app_parity_executed (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_parity_executed)
+The executed app parity lines prove the run. ... ok
+test_app_res (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_res)
+No typescript copy sits below the four app folders (Q7). ... ok
+test_app_row_set (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_row_set)
+The 8 ids equal the recompute with two logs for each row. ... ok
+test_app_rows_recompute (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_rows_recompute)
+Each app class is recomputed from the two fresh logs. ... ok
+test_app_types_order (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_types_order)
+The type gates run after the build gates of the same tree. ... ok
+test_f_commands_equal_manifest (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8FixedRowTests.test_f_commands_equal_manifest)
+The logged segments equal the manifest script segments. ... ok
+test_f_dual_green (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8FixedRowTests.test_f_dual_green)
+Each fixed row is green on both trees. ... ok
+test_f_row_set (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8FixedRowTests.test_f_row_set)
+The 18 ids equal the recompute. ... ok
+test_f_types_narrow (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8FixedRowTests.test_f_types_narrow)
+Each group F types list is narrow, resolves, and holds no baseUrl. ... ok
+test_carry_items (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests.test_carry_items)
+C1 to C4 each hold both exits, both lists, a class, and an owner. ... ok
+test_consumers_top_level (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests.test_consumers_top_level)
+The consumers list sits at the top level with 8 apps. ... ok
+test_p_exact_failure (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests.test_p_exact_failure)
+baseline-equal holds only on equal file, name, and message. ... ok
+test_p_no_exception (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests.test_p_no_exception)
+No group P row hides behind an exception. ... ok
+test_p_row_set (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests.test_p_row_set)
+The 4 ids equal the recompute. ... ok
+test_drift_recorded (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_drift_recorded)
+code_base.drift_paths equals the recompute. ... ok
+test_final_resolution (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_final_resolution)
+Q7 holds in the two final resolution logs. ... ok
+test_findings_owned (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_findings_owned)
+Each uncounted row and migration-caused item has an owner. ... ok
+test_gate_entries_valid (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_gate_entries_valid)
+Each gate entry holds the Q2 fields with a fresh epoch. ... ok
+test_hash_free (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_hash_free)
+No forbidden hash key exists in the record. ... ok
+test_no_cloud_or_deploy (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_no_cloud_or_deploy)
+No Phase 8 gate, script, or record holds a cloud or deploy command. ... ok
+test_no_historical_proof (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_no_historical_proof)
+No row cites a log of Phases 1 to 7. ... ok
+test_plan_claims (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_plan_claims)
+The plan says revalidated only after the record exists. ... ok
+test_record_complete (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_record_complete)
+Q1, Q3, Q4, and Q6 recompute from the logs. ... ok
+test_trees_unmoved_after_gates (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests.test_trees_unmoved_after_gates)
+The five trees keep their recorded heads after the gates. ... ok
+test_closeout_step5_phase8_module (measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PhaseTests.test_closeout_step5_phase8_module)
+Step 5: the first run fails only this test, and the rerun passes all. ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 10.693s
+
+OK
+SWAPFREE_KIB_END=11010336
+DISK_FREE_MB_END=411311
+EXIT=0
+ELAPSED_S=11

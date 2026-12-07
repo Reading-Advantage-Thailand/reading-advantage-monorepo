@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)",
+  "phase_base_sha": "99b8e6b73a40e06bd4b0e1ba3946784923d666bc",
+  "role_base_sha": "2bab91e20c58bf7918233541767ecfb7ea41a276",
+  "audited_head_sha": "2bab91e20c58bf7918233541767ecfb7ea41a276",
+  "candidate_head": "e201c3bd2ce935c8c0adc0c64b45e135c02ae745",
+  "status": "fail",
+  "summary": "Both Phase 9 modules pass all 61 tests. The live candidate resolution gate reports 43/43 at 7.0.2 and no second default or extra physical copy. The ancestor rule passes seven independent cases. Five findings remain in the remediation: compiler selection, the CI diff guard, missing control evidence, CI run evidence, and the closeout caller. The current compiler evidence is correct, but the gate coverage is incomplete.",
+  "blocking_findings": [
+    "F1 [Blocker] (remediation): scripts/ci/typescript-resolution.mjs:233-243, 312-320 treats any token or path segment named tsc as compiler selection. The actual selector accepts echo tsc and a command that explicitly selects packages/config/node_modules/typescript/bin/tsc. Neither proves the default compiler runs. All real 43 scripts use the five valid command forms. The four original regression fixtures now pass, but the stated check-types selection contract is incomplete. Require the actual supported command forms and add a negative control.",
+    "F2 [Blocker] (remediation): measure/tests/test_typescript7_native_migration_phase9_ci.py:2471-2498 checks only added name and run lines, not the exact CI diff. An in-memory fixture that adds if: false to the resolution step passes test_ci_contract with the matching diff. The actual candidate CI diff is correct. The helper at evidence/phase9/scripts/ci-contract.py:14-35, 48-76 also ignores conditions. Require that only the two permitted steps are added, with no extra fields or deletions.",
+    "F4 [Blocker] (remediation, A4): measure/tests/test_typescript7_native_migration_phase9_ci.py:1360-1417 makes the control log optional when an allowlist exists. With the science control log absent, both test_app_test_pass and test_final_record still pass. This violates the required baseline recompute. Require the named control deliverable when the baseline is used.",
+    "F5 [Blocker] (remediation): measure/tests/test_typescript7_native_migration_phase9_ci.py:1420-1437, 4009-4018 counts CI evidence by filename alone. A fixture with one named file and no CI run content accepts observed_runs=1 in test_final_record. The actual record reports zero, and observed_runs=3 without files now fails. Require a valid distinct CI run result for each recorded run, or assert zero until the PM supplies the approved evidence format. The claim detector at 306-311 also accepts the alternate wording CI completed successfully on three occasions.",
+    "F6 [Blocker] (changed caller): evidence/phase9/scripts/closeout-phase9-module.sh:16 still supplies 25 commits. The required union now holds 31. The actual test_green_commits_scope with the script list fails and names the six missing commits. The union itself is sound at this HEAD, and the final Green command passes. Update the closeout caller to use the exact union and preserve historical run evidence."
+  ],
+  "nonblocking_findings": [
+    "Round 1 N1 remains: switch-record.json:788,800,818 name the candidate for the two control logs and generate log. The actual TREE_DIR labels name ts7-control-p8 and ts7-phase5. No regression; correct the record during closeout.",
+    "Round 1 N2 remains: plan.md:4383 says three shards per tree. P9.5-test-cand.log:4 names seven and P9.5-test-ctl.log:4 names nine. No change to the actual comparison.",
+    "Round 1 N3 remains an unrecorded deviation: P9.4-doctor.log:4 uses the candidate. The pin refresh requires that tree. The earlier review rationale still applies.",
+    "Round 1 N4 remains: test-strategy.md:4998 says one pin refresh; the candidate history proves three. The gate-only fix adds no hash or pin change.",
+    "Round 1 N5 remains an accepted implementation difference: commit 463414511 uses a Jest bridge and parser externalization. The candidate delta does not touch those files.",
+    "Round 1 N6 is partly resolved: the union check rejects an omitted listed commit. The final list equals the 31-commit union. The closeout caller still has the older list (F6)."
+  ],
+  "evidence": [
+    "Provenance: role HEAD 2bab91e20c58bf7918233541767ecfb7ea41a276 equals the supplied SHA; candidate HEAD e201c3bd2ce935c8c0adc0c64b45e135c02ae745 equals the supplied SHA. Both trees are clean. The full role phase-base diff contains only measure/ paths. The candidate delta from 3aa160765 changes only scripts/ci/typescript-resolution.mjs.",
+    "Live candidate resolution gate: TS_ALIAS_OWNERS=4, TS_CHECK_TYPES_WORKSPACES=43, TS_DEFAULT_MATCH=43, TS_SECOND_DEFAULT=0, TS_COPY_BELOW_WS=0; exit 0. The refreshed P9.1-res.log:63-70 matches.",
+    "Both modules ran with the exact final GREEN_TEST_COMMAND: Ran 61 tests in 2.230s, OK. The four F1 negative fixtures and the positive fixture pass. All 43 actual check-types scripts match the five observed command forms.",
+    "F1: the real selector function returns a set that passes rule four for echo tsc and the explicit config compiler path. The new physical scan follows directory symlinks, deduplicates real paths, and rejects the second physical 7.0.2 fixture (N3 closed). The named alias owner check rejects the extra-owner fixture.",
+    "F2: the actual candidate CI diff contains only two resolution steps. The helper prints CI_STEPS=2 and CI_TYPE_GATES=1. The Red log reports rejection of the original secret, push, and second compiler mutations. The new disabled-step fixture passes the actual phase guard with both text and diff inputs changed in memory.",
+    "F3 closed for the routed probes: test_app_build_proof at 3139-3158 now rejects BUILD_EXIT=1 and 5.9.x; test_aggregate_labels at 3553-3592 rejects candidate 5.9.3, nonzero diagnostics and the nonzero type exit without a named control failure. Independent mutations rejected the build exit, candidate compiler and type exit.",
+    "F4: the actual science candidate and baseline sets are equal. Both actual test methods accept the missing-control fixture. Red round 5 records rejection of widened allowlists and invented candidate failures when the control is present.",
+    "F5: independent final-record mutations reject observed_runs=3 without files and ts_default_match=42. A filename-only fixture with no content accepts observed_runs=1. The real record says observed_runs=0 (switch-record.json:142). The current documents make no CI run claim.",
+    "F6: independent parsing of Green logs gives list sizes 16,14,0,25,31 and union 31. The final supplied set equals that union; all unlisted history is Red tests or log commits. Removing 08e89fbce fails the actual guard. Candidate e201c3bd2 is in switch-record.json:27 and not in the role list. The committed closeout script supplies 25 and fails the same guard with six missing commits.",
+    "N1 (adversarial) closed: test_no_blanket_forms:2257 scans ROOT_MANIFEST plus workspace manifests. N2 closed: test_primary_types_aside:3167-3174 rejects a local build command. N3 closed for a second physical copy by the new resolution fixture.",
+    "Ancestor rule: actual function at 534-561 passed seven cases. It accepted 3aa160765 and the same HEAD, rejected the eight-character value, nonancestor 99b8e6b73, older ancestor 82fb5cc9d (extra analyzer-config path), reverse ancestry, and missing value. Git diff confirms exactly one allowed path on the valid range. The real Cloud Build test passes.",
+    "Current plan evidence: round 5 and round 6 logs record the four failing-first resolution tests, corrected Cloud Build rule and 61-test claim. First closeout log records 56 tests and one failure; marked rerun records 56 and OK. These historical logs remain true; current closeout caller is stale. Plan shard count is the prior N2.",
+    "A3: changed assertions use labeled values and integers. A4: clean fixture passes, four forbidden fixtures fail the gate; missing science control evidence passes two actual test guards (F4). A5: the current 61-test claim matches the actual run. No app build, Next build, network, gcloud or push ran. No exported TypeScript symbol changed in the remediation, so no graph caller query is applicable.",
+    "Late-finding rule: F1, F2, F4 and F5 are defects in the lines changed to remediate routed findings. F6 is a changed caller that fails now. These are remediation findings, not new out-of-scope late findings. The prior N1-N6 notes stay nonblocking."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat 99b8e6b73..HEAD; git diff --name-only 99b8e6b73..HEAD -- . :(exclude)measure",
+    "git -C ../ts7-candidate-p9 rev-parse HEAD; git status --short; git diff 3aa160765..HEAD -- scripts/ci/typescript-resolution.mjs; git diff d01ba7227..HEAD -- .github/workflows/ci.yml; git branch -r --contains e201c3bd2",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <exact GREEN_TEST_COMMAND from green-d223aff30-p9r4.log> (61 tests, OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c candidate node scripts/ci/typescript-resolution.mjs --mode gate (exit 0, 43/43)",
+    "python3 evidence/phase9/scripts/ci-contract.py ../ts7-candidate-p9 (2 resolution steps, 1 type gate)",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -c: actual _p9_source_commit_ok on seven Git cases; Git diff on valid and invalid ancestor ranges (7/7 expected)",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -c: in-memory unittest probes for missing science control, filename-only CI evidence, disabled CI step, and omitted Green commit (first three accepted; omitted commit rejected)",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -c: actual guard probes for build exit, aggregate compiler and aggregate type exit, CI run count and root resolution count (all rejected)",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -c: read actual selector function and run it under Node for three commands; enumerate actual check-types manifest scripts",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -c: independent Green log union, role history, candidate evidence commit list and CI record",
+    "PYTHONDONTWRITEBYTECODE=1 P9_PHASE_BASE=99b8e6b73a40e06bd4b0e1ba3946784923d666bc P9_GREEN_COMMITS=<committed closeout script list> python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase9_ci.P9ScopeTests.test_green_commits_scope (exit 1; six missing)",
+    "git worktree list; git branch -a --list ts7/*; status checks (no cleanup in audit-only role)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-2bab91e.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-2bab91e.log"
+  ],
+  "test_strategy_violations": [
+    "Q3: the script selector accepts tokens that do not select the default compiler (F1).",
+    "9c.14: the CI diff guard accepts an extra condition that disables the resolution step (F2).",
+    "Q6 and A4: the app baseline control log can be absent while the guards pass (F4).",
+    "Q14: the final record counts a CI filename without proof of a run (F5).",
+    "F6: current closeout caller uses an incomplete list and fails the exact union guard."
+  ],
+  "live_contract_violations": [
+    "The new gate does not prove check-types selects the default compiler for the command forms in F1. The current real scripts are correct."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, picker run_id 8644",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The live resolution gate reports 43/43, but selectedCompilers at lines 233-243 accepts a non-compiler command."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "Both test_app_test_pass and test_final_record pass the missing science control fixture."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The role phase-base diff is measure-only and the candidate remediation diff contains one gate file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "The 61-test run is real, but the committed closeout caller fails the exact union guard."
+    }
+  ]
+}

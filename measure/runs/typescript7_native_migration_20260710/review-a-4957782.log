@@ -1,0 +1,54 @@
+# Review A audit log — Phase 9, track typescript7_native_migration_20260710
+# role: review-a (opencode-go/glm-5.3#high), run 8385, 2026-12-06
+# audited_head_sha 4957782ea4cc3459cbe5cf3c174cb0321b2adab0 (role branch ts7/phase5-20261202, tree clean)
+# phase_base_sha 99b8e6b73a40e06bd4b0e1ba3946784923d666bc; P9_CODE_BASE d01ba7227; candidate ts7/phase9-20261205 at 3aa160765 (never pushed)
+# This is the canonical Phase 9 Review A artifact pair. An earlier round at this path held a rejected form; the corrected form
+# was briefly written over the tracked Phase 7 files review-a-5498560.json/.log by mistake and then restored with
+# `git checkout --`; the verdict and the six findings are unchanged throughout.
+
+## Provenance checks
+- git rev-parse HEAD -> 4957782ea4cc3459cbe5cf3c174cb0321b2adab0; git status --porcelain -> empty except the measure/runs artifacts under repair (clean product tree). audited_head_sha equals HEAD.
+- git diff --stat 99b8e6b73..HEAD -- package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json .github apps packages services tests scripts -> empty. Root, manifests, lock, and CI on the role branch equal the phase base; the switch lives on the candidate only. `git diff --name-only 99b8e6b73..HEAD | grep -v '^measure/'` -> no output (the whole role range is measure-only).
+- Candidate: HEAD 3aa160765ab66ec6cfd2e4ce8b1f5156b3258984, branch ts7/phase9-20261205, status clean; `git branch -r --contains 3aa160765` -> empty (never pushed); 15 commits above d01ba7227 (3 patches, switch 425869223, 11 fix/refresh commits).
+
+## Read artifacts
+- plan.md Phase 9 section (lines 4333-4401), test-strategy.md 9c (lines 4335-4861, rows 99-116 at 4971-5000).
+- evidence/phase9: switch-record.json, closeout.json, operator-notes.md, raw-logs (39 gate logs + shards), scripts (incl. rollback.sh, test-gate.sh, build-gate.sh, doctor-gate.sh, run-closeout-module.py, test-keys.py).
+- Red logs red-52d8c3bb3-p9, red-d94c7638e-p9r2, red-086427d4b-p9r3, red-104a452e-p9r4; Green log green-893fee25e-p9r3.
+- The Phase 9 module measure/tests/test_typescript7_native_migration_phase9_ci.py (3720 lines), read in sections.
+
+## Correctness checks performed
+1. One default compiler at 7.0.2: P9.1-res.log holds 43 RESOLVED_typescript_* lines at 7.0.2, TS_CHECK_TYPES_WORKSPACES=43, TS_DEFAULT_MATCH=43, TS_SECOND_DEFAULT=0, TS_COPY_BELOW_WS=0, RESOLVED_typescript_packages/config=5.9.3, four RESOLVED_typescript5_* alias lines at 5.9.3. The module recomputes the workspace set from the candidate manifests and compares (test_resolution_gate, test_workspace_pins, test_root_pin). Verified.
+2. No second compiler in the CI type gate: candidate diff of .github/workflows/ci.yml (switch commit 425869223) adds exactly two resolution steps; the packages type gate stays the single `pnpm turbo run check-types`; module test_ci_contract enforces step order, simple-command form, and no second compiler command. Verified.
+3. Five named 5.9.3 exceptions isolated: switch-record.json exceptions EX-1..EX-5; test_candidate_typescript_instances recomputes the alias owner set and the config host pin from the candidate manifests; no blanket alias (test_no_blanket_forms). Verified.
+4. Per-app rows in 9c.5 order with honest baselines: record apps list is the 13 apps in the 9c.5 order with primary-advantage last; the 7 baseline JSON files equal the recomputed control failing sets exactly (accounting 1, codecamp 4, primary 6, sales 3, science 10, storytime 10, www 1; recomputed with scripts/test-keys.py over the P9.3-*-test-ctl logs; all EQUAL). Aggregate test comparison: control 41 failure keys, candidate 30, extra = none (candidate is a subset). Verified.
+5. oxc-parser build and Jest fixes narrow: candidate commits bac35e586 (codecamp next.config serverExternalPackages +1), 8568e312a (sales +1), 29bdea22e (workbooks +1), and the reading series b06a959c2/e59780fcc/feb38744a/463414511 ending in a jest-scoped moduleNameMapper bridge (test-support/oxc-parser.cjs, 8 lines, test-only) plus one serverExternalPackages entry. No runtime logic changed; packaging only. Reading jest gate: 158 suites, 1078 tests, TESTS_EXIT=0. Verified.
+6. Primary declaration and Cloud Build evidence sound: P9.3-primary-cloudbuild.log holds CB_SOURCE_COMMIT=3aa160765 (9-hex prefix of the candidate HEAD), TSC_VERSION=Version 7.0.2, BUILD_TSC_SPAWNS=0, BUILD_BUILDINFO_VERSION=7.0.2, "Finished TypeScript in 11.3s", STANDALONE_OXC_PKG=1, STANDALONE_OXC_LOAD_OK=1, STANDALONE_SCRATCH_OXC_LOAD_OK=0, CB_BUILD_ID=752e6995-..., CB_DONE=1, and zero 5.9.x matches. A4 falsification run (python3 -c, scratch copies in memory): real log passes; 8-char commit, 5.9.3 buildinfo, missing Finished TypeScript, scratch parser load 1, CB_DONE=0, wrong parser version, and a timestamped 5.9.3 line all fail the mirrored guard logic; the prefix/timestamp stripping reads labels correctly. 10/10 expected outcomes. Not vacuous. The marketing runtime smoke is embedded in the declared build script (`vinext build && node scripts/verify-vinext-runtime.mjs`), which fetches / for 200 and /api/campaigns for 401 and exits 1 on failure; BUILD_EXIT=0 proves the smoke passed.
+7. Rollback truly returns 5.9.3: P9.5-rollback.log holds the ordered labels ROLLBACK_COMMIT=425869223, PIN_RESTORE_TS=5.9.3, PIN_RESTORE_ROOT=^5.8.3, LOCK_REGENERATE_EXIT=0, FROZEN_EXIT=0, TSC_VERSION=Version 5.9.3, RESOLVED_typescript=5.9.3 (resolved from apps/accounts), APP_GATE_EXIT=0; the module recomputes both pin values from the phase-base files and enforces label order. The failed first attempt is recorded honestly (P9.5-rollback-attempt1.log, LOCK_REGENERATE_EXIT=1, TSC 7.0.2). Verified.
+8. Phase 8 owned items closed: F2 (both row ids absent from the Phase 9 app rows; aggregate test tasks still include codecamp-knowledge and mastery-runtime-compat), C1 (P9.2-C1-cand failing set equals control, 8 passed, no TypeError/Latest; residual 5 failures owned by the mastery track), C2 (P9.2-C2 equal sets, override contract failure gone; BE-1 residual named), step-4 drift (P9.5-closeout-earlier.log: PHASE5_EXIT=0, PHASE6_EXIT=1 on exactly test_ai_types_and_tests and test_p62_gates, PHASE7_EXIT=0), F4/F5 dispositions in findings_closed. Verified.
+9. Analyzer pin refreshes narrow: candidate commits 1519593ea, 22070506c, 3aa160765 each touch only packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json and only the existing pin values (analyzerInputSnapshotSha256, reportSha256s, reviewSubjectSha256); no new field, no wider path, no new hash (hash policy respected). Each refresh was forced by a later product edit; the final refresh (3aa160765) follows the last product edit (82fb5cc9d).
+10. Red corrections did not weaken a guard: r2 strengthens the rollback guard to the ordered sequence (B2 breakage proofs) and adds measure/tech-stack.md to the scope list with a README.md deny proof; r3 adds measure/doctor.sh to the scope list with a README.md deny proof (the doctor.sh edit 711e6f39f is the strategy-required drift-line removal); r4 adds the Cloud Build reader with the short-SHA rule and the compiler-proof alternative plus four breakage proofs, which I reproduced independently. Verified.
+11. tech-stack.md and operator-notes.md true: tech-stack.md:48 "TypeScript 7.0.2 (native CLI)", One-compiler block at 245-257 names the root pins, the five exceptions, the CI gate, and one rollback sequence; operator-notes.md names the same facts, the pin paths, and the rollback evidence path; no "three CI runs observed" or deploy claim for Phase 9 (the ci record row says observed_runs 0 with owner pm). Verified.
+12. Full Phase 9 module run (GREEN_TEST_COMMAND of green-893fee25e-p9r3.log): Ran 56 tests in 1.715s, OK, exit 0 at audited HEAD. Verified.
+13. A3: the module parses labeled integers and labeled values throughout (_labeled_int, _labeled_line_value, _p9_cloud_labeled_int); no bare-digit matching found in the read sections.
+14. A5: every plan result line matched its log except the "three shards per tree" count (nonblocking N2); the P9.4-doctor log holds DOCTOR_EXIT=0, ANALYSIS_ERRORS=0, BE_P6_3=PASS (12 tests), matching the plan claim; P9.4-generate ran on the role tree with GENERATE_EXIT=0.
+
+## Findings
+No Blocker. No Major. Six nonblocking findings N1 to N6; the full text is in review-a-4957782.json.
+
+## Verdict
+PASS. The work meets the phase contract: one default compiler at 7.0.2 with the five named exceptions isolated, the CI change proven without a push, 13 app gates with honest baseline comparisons, Primary last via Cloud Build with a sound compiler proof, a verified rollback, closed Phase 8 items, true operator documents, and a fully green 56-test module at the audited HEAD.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: pass
+track: typescript7_native_migration_20260710
+phase: Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
+commits: none
+tests_run: full Phase 9 module once (GREEN_TEST_COMMAND of green-893fee25e-p9r3.log): Ran 56 tests, OK, exit 0 at audited HEAD 4957782ea; A4 falsification of the Cloud Build guards 10 of 10 expected outcomes; seven baseline JSON files EQUAL to recomputed control failing sets; aggregate test comparison control 41 keys vs candidate 30 with no extra failure
+files_changed: measure/runs/typescript7_native_migration_20260710/review-a-4957782.json; measure/runs/typescript7_native_migration_20260710/review-a-4957782.log
+plan_updates: none
+known_failures: six nonblocking findings only (N1 record gates tree_dir wrong for P9.2-C1-ctl, P9.2-C2-ctl, P9.4-generate; N2 plan says three shards, logs record 7 and 9; N3 doctor gate ran on the candidate, justified by the pin refresh; N4 three pin refresh commits, not once at the end; N5 reading fix ends as a jest bridge, not the env-scoped form; N6 the scope guard trusts the P9_GREEN_COMMITS list, verified no escape at this HEAD); no Blocker, no Major
+retry_recommendation: none
+handoff: the switch is proven and reversible; the merge and the three real CI runs stay PM-word items; the six nonblocking findings can be fixed by a record or plan edit in a later evidence commit or at closeout; the tracked Phase 7 files review-a-5498560.json/.log were restored to their committed content after an accidental overwrite
+END_MEASURE_AGENT_RESULT

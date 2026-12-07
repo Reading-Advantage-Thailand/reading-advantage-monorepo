@@ -1,0 +1,1370 @@
+
+   • Packages in scope: @reading-advantage/api, @reading-advantage/auth, @reading-advantage/auth-client, @reading-advantage/config, @reading-advantage/storage, @reading-advantage/types, @reading-advantage/ui, @reading-advantage/utils, @reading-advantage/webhooks
+   • Running test in 9 packages
+   • Remote caching disabled, using shared worktree cache
+
+@reading-advantage/config:test: cache hit, replaying logs 945bfa80192bfa5e
+@reading-advantage/config:test: $ vitest run
+@reading-advantage/config:test: 
+@reading-advantage/config:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/config[39m
+@reading-advantage/config:test: 
+@reading-advantage/config:test:  [32m✓[39m __tests__/config-drift.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/config:test:  [32m✓[39m src/__tests__/wave2-test-signal-inventory.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/config:test:  [32m✓[39m __tests__/config.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/config:test:  [32m✓[39m src/__tests__/wave2-observability-provider-guard.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 638[2mms[22m[39m
+@reading-advantage/config:test:      [33m[2m✓[22m[39m regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter [33m 634[2mms[22m[39m
+@reading-advantage/config:test: 
+@reading-advantage/config:test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+@reading-advantage/config:test: [2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+@reading-advantage/config:test: [2m   Start at [22m 02:31:29
+@reading-advantage/config:test: [2m   Duration [22m 791ms[2m (transform 106ms, setup 0ms, import 151ms, tests 658ms, environment 0ms)[22m
+@reading-advantage/config:test: 
+@reading-advantage/ai:build: cache hit, replaying logs b877bcd2eda49b90
+@reading-advantage/ai:build: $ tsc
+@reading-advantage/activity-tutorial:build: cache hit, replaying logs 004a30b8ba8ce53e
+@reading-advantage/activity-tutorial:build: $ tsc
+@reading-advantage/game-contracts:build: cache hit, replaying logs 66569241d6378daf
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/game-contracts:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/game-contracts:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-contracts:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-contracts:build: [34mESM[39m Build start
+@reading-advantage/game-contracts:build: [32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+@reading-advantage/game-contracts:build: [32mESM[39m ⚡️ Build success in 20ms
+@reading-advantage/utils:test: cache hit, replaying logs 804da35fbbe965f7
+@reading-advantage/utils:test: $ vitest run
+@reading-advantage/utils:test: 
+@reading-advantage/utils:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/utils[39m
+@reading-advantage/utils:test: 
+@reading-advantage/utils:test:  [32m✓[39m src/__tests__/ffmpeg-process.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/utils:test:  [32m✓[39m src/__tests__/structured-error.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/utils:test:  [32m✓[39m src/__tests__/cn.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/utils:test:  [32m✓[39m src/__tests__/useLocalStorage.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/utils:test: 
+@reading-advantage/utils:test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+@reading-advantage/utils:test: [2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+@reading-advantage/utils:test: [2m   Start at [22m 02:31:31
+@reading-advantage/utils:test: [2m   Duration [22m 748ms[2m (transform 83ms, setup 0ms, import 214ms, tests 57ms, environment 1.49s)[22m
+@reading-advantage/utils:test: 
+@reading-advantage/utils:build: cache hit, replaying logs 451368bf7bbaa207
+@reading-advantage/utils:build: $ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/utils:build: [34mCLI[39m Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+@reading-advantage/utils:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/utils:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/utils:build: [34mCLI[39m Target: es2022
+@reading-advantage/utils:build: [34mESM[39m Build start
+@reading-advantage/utils:build: [32mESM[39m [1mdist/cn.js               [22m[32m61.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/ffmpeg-process.js   [22m[32m1.92 KB[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/chunk-EXLYIKGK.js   [22m[32m433.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/hooks/index.js      [22m[32m2.75 KB[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/structured-error.js [22m[32m93.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/index.js            [22m[32m143.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m [1mdist/chunk-XLMR5Y6E.js   [22m[32m161.00 B[39m
+@reading-advantage/utils:build: [32mESM[39m ⚡️ Build success in 17ms
+@reading-advantage/types:test: cache hit, replaying logs 5c7d7e8257f7c822
+@reading-advantage/types:test: $ vitest run
+@reading-advantage/types:test: 
+@reading-advantage/types:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/types[39m
+@reading-advantage/types:test: 
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/response-envelopes.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/program.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/shared-contracts.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/role-parity.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/auth-response-validation.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/types:test:  [32m✓[39m src/__tests__/wave2-types-regression-guard.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 476[2mms[22m[39m
+@reading-advantage/types:test:      [33m[2m✓[22m[39m remains test-bearing with at least 88 test cases [33m 472[2mms[22m[39m
+@reading-advantage/types:test: 
+@reading-advantage/types:test: [2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+@reading-advantage/types:test: [2m      Tests [22m [1m[32m92 passed[39m[22m[90m (92)[39m
+@reading-advantage/types:test: [2m   Start at [22m 02:31:32
+@reading-advantage/types:test: [2m   Duration [22m 652ms[2m (transform 250ms, setup 0ms, import 405ms, tests 629ms, environment 1ms)[22m
+@reading-advantage/types:test: 
+@reading-advantage/avatar-kit:build: cache hit, replaying logs c439a6546e1e6e21
+@reading-advantage/avatar-kit:build: $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/avatar-kit:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/avatar-kit:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/avatar-kit:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/avatar-kit:build: [34mCLI[39m Target: es2022
+@reading-advantage/avatar-kit:build: [34mESM[39m Build start
+@reading-advantage/avatar-kit:build: [32mESM[39m [1mdist/index.js [22m[32m84.91 KB[39m
+@reading-advantage/avatar-kit:build: [32mESM[39m ⚡️ Build success in 19ms
+@reading-advantage/storage:test: cache hit, replaying logs d1828f63c5a38308
+@reading-advantage/storage:test: $ vitest run
+@reading-advantage/storage:test: 
+@reading-advantage/storage:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/storage[39m
+@reading-advantage/storage:test: 
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/finance-task3-adversarial.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/factory.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/finance-task3-security-review-v2.red.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/urls.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/finance-task3-review-b.red.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/finance-private-evidence-read.red.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/wave2-storage-contract.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/storage:test:  [32m✓[39m src/__tests__/s3-driver.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+@reading-advantage/storage:test: 
+@reading-advantage/storage:test: [2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+@reading-advantage/storage:test: [2m      Tests [22m [1m[32m82 passed[39m[22m[90m (82)[39m
+@reading-advantage/storage:test: [2m   Start at [22m 02:31:33
+@reading-advantage/storage:test: [2m   Duration [22m 374ms[2m (transform 270ms, setup 0ms, import 915ms, tests 478ms, environment 1ms)[22m
+@reading-advantage/storage:test: 
+@reading-advantage/db:build: cache hit, replaying logs 04d52287058169ce
+@reading-advantage/db:build: $ tsc --project tsconfig.build.json
+@reading-advantage/knowledge-space-core:build: cache hit, replaying logs 1d92630658a3c11e
+@reading-advantage/knowledge-space-core:build: $ tsc
+@reading-advantage/types:build: cache hit, replaying logs 37763be541033190
+@reading-advantage/types:build: $ tsc
+@reading-advantage/integrations-github:build: cache hit, replaying logs 409aca7d6bb04611
+@reading-advantage/integrations-github:build: $ tsc
+@reading-advantage/practice-core:build: cache hit, replaying logs 2a8ba35f2145e0c4
+@reading-advantage/practice-core:build: $ tsc
+@reading-advantage/advantage-play-kit:build: cache hit, replaying logs acb3edbec1261f3c
+@reading-advantage/advantage-play-kit:build: $ tsc
+@reading-advantage/ui:test: cache hit, replaying logs 2da14aa6fc756d60
+@reading-advantage/ui:test: $ vitest run
+@reading-advantage/ui:test: 
+@reading-advantage/ui:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/ui[39m
+@reading-advantage/ui:test: 
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/entries.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Card.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 46[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Input.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Tabs.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 153[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Button.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 152[2mms[22m[39m
+@reading-advantage/ui:test: [90mstderr[2m | src/__tests__/Progress.test.tsx[2m > [22m[2mProgress[2m > [22m[2muses the Radix default when the maximum is invalid
+@reading-advantage/ui:test: [22m[39mInvalid prop `max` of value `0` supplied to `Progress`. Only numbers greater than 0 are valid max values. Defaulting to `100`.
+@reading-advantage/ui:test: 
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Progress.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Dialog.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 143[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/StatePanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+@reading-advantage/ui:test:  [32m✓[39m src/__tests__/Motion.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[32m 147[2mms[22m[39m
+@reading-advantage/ui:test: 
+@reading-advantage/ui:test: [2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+@reading-advantage/ui:test: [2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+@reading-advantage/ui:test: [2m   Start at [22m 02:32:51
+@reading-advantage/ui:test: [2m   Duration [22m 1.25s[2m (transform 477ms, setup 522ms, import 1.70s, tests 949ms, environment 5.44s)[22m
+@reading-advantage/ui:test: 
+@reading-advantage/auth:test: cache miss, executing 66711ae7bf71c20a
+@reading-advantage/auth:test: $ vitest run
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/auth[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/session.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/company-identity/__tests__/cookies.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/session-student-policy.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/public-url.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/company-identity/__tests__/environment-contracts.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/auth:test:  [31m❯[39m src/__tests__/phase-7-closeout.test.ts [2m([22m[2m13 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 285[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m tech-debt.md exists at the expected path[32m 2[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the recorded closeout revision contains the resolved registry row[32m 6[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the recorded closeout row records a closed status[32m 6[2mms[22m[39m
+@reading-advantage/auth:test: [31m     [31m×[31m tech-debt.md stays within the 50-line working-memory cap after the new row is added[39m[32m 3[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md exists at the expected path[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md contains a 2026-06-06 entry tagged with this track id[32m 1[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md entry mentions at least one of the two flagged non-obvious topics[32m 1[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md stays within the 50-line working-memory cap after the new entry is added[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the track dir is moved to measure/archive/[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the track dir is no longer at measure/tracks/[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m measure/tracks.md no longer has a pending [ ] entry for this track[32m 3[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the most recent commit that touched the track dir has a git notes note[32m 149[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the git notes note mentions this track id by name[32m 112[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/session-auth-strength.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-store.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/permissions.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/phase-2-intern-role-widening.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/phase-1-docs.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/company-identity/__tests__/client.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 462[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/phase-6-quality-gates.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit-retention-config.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/assert.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/server.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-readme.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/tenant.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/wave0-phase2-rate-limit-architecture.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/roles.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-fastpath-adversarial.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/rate-limit-cleanup-adversarial.test.ts
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/password-schema.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/rate-limit-cleanup.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-adversarial.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/product-scope.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-cleanup.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/rate-limit-cleanup-adversarial.test.ts[2m > [22m[2mrate-limit cleanup — adversarial boundary probes[2m > [22m[2mrunCleanupWithLock returns a { deleted: number } shape on lock-miss
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-cleanup-adversarial.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/auth-security-phase4-readme.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/credential-account.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/credential-account.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention-job.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit-retention-job.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-captcha.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/auth-security-phase1-session-contracts.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/auth-security-phase1-session-contracts.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention-boundary.integration.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [2m[90m↓[39m[22m src/__tests__/audit-retention-boundary.integration.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit-retention.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention-job.integration.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [2m[90m↓[39m[22m src/__tests__/audit-retention-job.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention.integration.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [2m[90m↓[39m[22m src/__tests__/audit-retention.integration.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/password.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1751[2mms[22m[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [41m[1m FAIL [22m[49m src/__tests__/phase-7-closeout.test.ts[2m > [22mPhase 7 — Task 1: measure/tech-debt.md records retention/DSAR delivery[2m > [22mtech-debt.md stays within the 50-line working-memory cap after the new row is added
+@reading-advantage/auth:test: [31m[1mAssertionError[22m: tech-debt.md is the working-memory registry and must stay ≤ 50 lines per AGENTS.md. Current line count is 55; the closeout work adds a new row for "audit_log_retention_dsar_20260605", so the file must be pruned to fit.: expected 55 to be less than or equal to 50[39m
+@reading-advantage/auth:test: [36m [2m❯[22m src/__tests__/phase-7-closeout.test.ts:[2m188:7[22m[39m
+@reading-advantage/auth:test:     [90m186|[39m         [32m`[39m[36m${[39mlineCount[36m}[39m[32m; the closeout work adds a new row for `[39m [33m+[39m
+@reading-advantage/auth:test:     [90m187|[39m         [32m`"[39m[36m${[39m[33mTRACK_ID[39m[36m}[39m[32m", so the file must be pruned to fit.`[39m[33m,[39m
+@reading-advantage/auth:test:     [90m188|[39m     )[33m.[39m[34mtoBeLessThanOrEqual[39m([34m50[39m)[33m;[39m
+@reading-advantage/auth:test:     [90m   |[39m       [31m^[39m
+@reading-advantage/auth:test:     [90m189|[39m   })[33m;[39m
+@reading-advantage/auth:test:     [90m190|[39m })[33m;[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m34 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (38)[39m
+@reading-advantage/auth:test: [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m353 passed[39m[22m[2m | [22m[33m9 skipped[39m[90m (363)[39m
+@reading-advantage/auth:test: [2m   Start at [22m 02:36:43
+@reading-advantage/auth:test: [2m   Duration [22m 2.95s[2m (transform 2.85s, setup 0ms, import 12.34s, tests 3.07s, environment 4ms)[22m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [ELIFECYCLE] Test failed. See above for more details.
+@reading-advantage/auth#test:  WARNING  command finished with error, but continuing...
+@reading-advantage/auth:build: cache hit, replaying logs dfbe486c9b572a3e
+@reading-advantage/auth:build: $ tsc
+@reading-advantage/sales-knowledge:build: cache hit, replaying logs ca2ac14e854fd9e5
+@reading-advantage/sales-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/auth-client:test: cache hit, replaying logs e725438a50459ded
+@reading-advantage/auth-client:test: $ vitest run
+@reading-advantage/auth-client:test: 
+@reading-advantage/auth-client:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/auth-client[39m
+@reading-advantage/auth-client:test: 
+@reading-advantage/auth-client:test:  [32m✓[39m src/__tests__/auth-security-phase1-contracts.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/auth-client:test: [90mstderr[2m | src/__tests__/hooks.test.tsx[2m > [22m[2museAuth[2m > [22m[2mreturns auth context when used within AuthProvider
+@reading-advantage/auth-client:test: [22m[39mAn update to AuthProvider inside a test was not wrapped in act(...).
+@reading-advantage/auth-client:test: 
+@reading-advantage/auth-client:test: When testing, code that causes React state updates should be wrapped into act(...):
+@reading-advantage/auth-client:test: 
+@reading-advantage/auth-client:test: act(() => {
+@reading-advantage/auth-client:test:   /* fire events that update state */
+@reading-advantage/auth-client:test: });
+@reading-advantage/auth-client:test: /* assert on the output */
+@reading-advantage/auth-client:test: 
+@reading-advantage/auth-client:test: This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+@reading-advantage/auth-client:test: 
+@reading-advantage/auth-client:test:  [32m✓[39m src/__tests__/hooks.test.tsx [2m([22m[2m24 tests[22m[2m)[22m[33m 922[2mms[22m[39m
+@reading-advantage/auth-client:test: 
+@reading-advantage/auth-client:test: [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+@reading-advantage/auth-client:test: [2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+@reading-advantage/auth-client:test: [2m   Start at [22m 02:32:54
+@reading-advantage/auth-client:test: [2m   Duration [22m 1.57s[2m (transform 76ms, setup 0ms, import 171ms, tests 925ms, environment 867ms)[22m
+@reading-advantage/auth-client:test: 
+@reading-advantage/srs-engine:build: cache hit, replaying logs be40477e579bff56
+@reading-advantage/srs-engine:build: $ tsc
+@reading-advantage/activity-runtime:build: cache hit, replaying logs 0c681cddfe0b001d
+@reading-advantage/activity-runtime:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/codecamp-knowledge:build: cache hit, replaying logs 4110ac601cc50cdd
+@reading-advantage/codecamp-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/domain:build: cache hit, replaying logs ca7823bca396c8e9
+@reading-advantage/domain:build: $ tsc
+@reading-advantage/api:test: cache miss, executing bd6f85c2dfb620eb
+@reading-advantage/api:test: $ vitest run
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api[39m
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-security-phase3-app-routes.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/routes/auth/__tests__/client-ip-adversarial.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-security-phase1-route-contracts.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 135[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/reset-password.test.ts[2m > [22m[2mauthorizeTarget path: atomic reset and no existence oracle[2m > [22m[2mkeeps the password unchanged when session revocation fails (L-1)
+@reading-advantage/api:test: [22m[39mReset password error: boom
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-security-phase3-signup-removal.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 346[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/reset-password.test.ts[2m > [22m[2mauthorizeTarget path: atomic reset and no existence oracle[2m > [22m[2mstill resets and logs the session role when auditActorRole throws
+@reading-advantage/api:test: [22m[39mAudit actor role failed: rank lookup failed
+@reading-advantage/api:test: 
+@reading-advantage/api:test:      [33m[2m✓[22m[39m scans apps/** and reports zero auth-client register consumers [33m 342[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/reset-password.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mlooks up credential accounts deterministically during login
+@reading-advantage/api:test: [22m[39mAudit event auth:login failed: Failed to record audit event: [vitest] No "auditEvents" export is defined on the "@reading-advantage/db/schema" mock. Did you forget to return it from "vi.mock"?
+@reading-advantage/api:test: If you need to partially mock a module, you can use "importOriginal" helper inside:
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2msucceeds with credential login even when user has multiple provider accounts
+@reading-advantage/api:test: [22m[39mAudit event auth:login failed: Failed to record audit event: [vitest] No "auditEvents" export is defined on the "@reading-advantage/db/schema" mock. Did you forget to return it from "vi.mock"?
+@reading-advantage/api:test: If you need to partially mock a module, you can use "importOriginal" helper inside:
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mreturns 503 when user lookup throws a DB error (FR-5)
+@reading-advantage/api:test: [22m[39mLogin DB error (user lookup): connection refused
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mreturns 503 when account lookup throws a DB error (FR-5)
+@reading-advantage/api:test: [22m[39mLogin DB error (account lookup): connection timeout
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mreturns 401 when verifyPassword throws (not 500)
+@reading-advantage/api:test: [22m[39mLogin verify error: hash parse error
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mauth route handlers[2m > [22m[2mreturns 401 and does not create a session when password verification fails
+@reading-advantage/api:test: [22m[39mAudit event auth:login_failed failed: Failed to record audit event: [vitest] No "auditEvents" export is defined on the "@reading-advantage/db/schema" mock. Did you forget to return it from "vi.mock"?
+@reading-advantage/api:test: If you need to partially mock a module, you can use "importOriginal" helper inside:
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mPhase 2 — Task 14: FR-4/FR-5/FR-6/FR-11 in the auth route handlers[2m > [22m[2mFR-5: DB infrastructure failures return 503, do not touch the rate limiter[2m > [22m[2mreturns 503 (not 401) and does not call recordFailure when user lookup throws
+@reading-advantage/api:test: [22m[39mLogin DB error (user lookup): connection refused
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mPhase 2 — Task 14: FR-4/FR-5/FR-6/FR-11 in the auth route handlers[2m > [22m[2mFR-5: DB infrastructure failures return 503, do not touch the rate limiter[2m > [22m[2mreturns 503 (not 401) when account lookup throws
+@reading-advantage/api:test: [22m[39mLogin DB error (account lookup): connection timeout
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-routes.test.ts[2m > [22m[2mPhase 2 — Task 35: FR-12 handleLogin returns the full AuthUser shape[2m > [22m[2mthe response body's user includes xp, level, cefrLevel, email, image
+@reading-advantage/api:test: [22m[39mAudit event auth:login failed: Failed to record audit event: [vitest] No "auditEvents" export is defined on the "@reading-advantage/db/schema" mock. Did you forget to return it from "vi.mock"?
+@reading-advantage/api:test: If you need to partially mock a module, you can use "importOriginal" helper inside:
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-routes.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-audit.test.ts[2m > [22m[2mPhase 2 — Task 16: FR-9 audit events in handleLogin and handleResetPassword[2m > [22m[2mdoes NOT emit 'auth:login_failed' on a DB infrastructure error
+@reading-advantage/api:test: [22m[39mLogin DB error (user lookup): connection refused
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-audit.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave2-api-contract-kit.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/dashboard-cache.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase4-reports-delegation.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase3-contract-adoption.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/temporary-password.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase4-router-test-quality.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/adversarial-admin-jobs.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/sales-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-review-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/wave0-phase3-typed-errors.test.ts[2m > [22m[2mWave 0 Phase 3 — Typed error mapping[2m > [22m[2mdomain exports typed error classes that routers should use
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/login-real-password.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 354[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/users.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmodules[2m > [22m[2mreturns modules with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.modules","type":"query","latencyMs":2,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlessons[2m > [22m[2mreturns lessons for a module
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.lessons","type":"query","latencyMs":1,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlessons[2m > [22m[2mmaps 'Module not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Module not found","stack":"Error: Module not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:159:56\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlessons[2m > [22m[2mmaps 'Module not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.lessons","type":"query","latencyMs":4,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlesson[2m > [22m[2mreturns lesson with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.lesson","type":"query","latencyMs":1,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlesson[2m > [22m[2mmaps 'Lesson not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Lesson not found","stack":"Error: Lesson not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:196:57\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlesson[2m > [22m[2mmaps 'Lesson not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.lesson","type":"query","latencyMs":1,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitExercise[2m > [22m[2mreturns exercise result
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.submitExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseId":"550e8400-e29b-41d4-a716-446655440003","code":"print('hello')"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitExercise[2m > [22m[2mmaps 'Exercise not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Exercise not found","stack":"Error: Exercise not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:225:58\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitExercise[2m > [22m[2mmaps 'Exercise not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.submitExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseId":"550e8400-e29b-41d4-a716-446655440003","code":""}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitQuiz[2m > [22m[2mreturns quiz result
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.submitQuiz","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002","answers":[{"questionId":"550e8400-e29b-41d4-a716-446655440004","answer":"A"}]}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitQuiz[2m > [22m[2mmaps 'No quiz questions found' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"No quiz questions found for this lesson","stack":"Error: No quiz questions found for this lesson\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:264:54\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msubmitQuiz[2m > [22m[2mmaps 'No quiz questions found' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.submitQuiz","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002","answers":[]}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msaveChatMessage[2m > [22m[2mreturns conversation and message
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.saveChatMessage","type":"mutation","latencyMs":0,"status":"ok","input":{"message":"Hello"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msaveChatMessage[2m > [22m[2mmaps 'Conversation not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.saveChatMessage","type":"mutation","latencyMs":0,"status":"ok","input":{"message":"Hi","conversationId":"550e8400-e29b-41d4-a716-446655440005"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2msaveChatMessage[2m > [22m[2mmaps 'Conversation not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Conversation not found","stack":"Error: Conversation not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:293:52\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mchatHistory[2m > [22m[2mreturns conversation with messages
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.chatHistory","type":"query","latencyMs":0,"status":"ok","input":{"conversationId":"550e8400-e29b-41d4-a716-446655440005"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/api-architecture-boundary.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mconversations[2m > [22m[2mreturns user's conversations
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.conversations","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdateProgress[2m > [22m[2mreturns updated progress
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.updateProgress","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"550e8400-e29b-41d4-a716-446655440002","status":"completed","score":100}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mdashboard[2m > [22m[2mreturns dashboard data with phase grouping
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.dashboard","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mexerciseRepos[2m > [22m[2mreturns exercise repos for a module
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.exerciseRepos","type":"query","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlinkExerciseRepo[2m > [22m[2mlinks a repo to a module
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.linkExerciseRepo","type":"mutation","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001","repoUrl":"https://github.com/org/repo1","description":"Exercise repo 1","order":1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlinkExerciseRepo[2m > [22m[2mmaps 'A repo with this URL already exists' to BAD_REQUEST
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlinkExerciseRepo[2m > [22m[2mmaps AuthError to FORBIDDEN for non-admin
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"A repo with this URL already exists","stack":"Error: A repo with this URL already exists\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:463:53\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.linkExerciseRepo","type":"mutation","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001","repoUrl":"https://github.com/org/repo1","description":"Exercise repo 1","order":1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlinkExerciseRepo[2m > [22m[2mmaps 'A repo with this URL already exists' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.linkExerciseRepo","type":"mutation","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001","repoUrl":"https://github.com/org/repo1","description":"Exercise repo 1","order":1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mprReviews[2m > [22m[2mreturns PR reviews for the current user
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.prReviews","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mmaps 'A review for this PR URL already exists' to BAD_REQUEST
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mcreates a pending PR review
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createPrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseRepoId":"550e8400-e29b-41d4-a716-446655440010","prUrl":"https://github.com/org/repo1/pull/1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mmaps 'A review for this PR URL already exists' to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createPrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseRepoId":"550e8400-e29b-41d4-a716-446655440010","prUrl":"https://github.com/org/repo1/pull/1"}}
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"A review for this PR URL already exists","stack":"Error: A review for this PR URL already exists\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:530:51\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mmaps 'Exercise repo not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Exercise repo not found","stack":"Error: Exercise repo not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:542:51\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreatePrReview[2m > [22m[2mmaps 'Exercise repo not found' to NOT_FOUND
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdatePrReview[2m > [22m[2mmaps 'Review not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createPrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"exerciseRepoId":"550e8400-e29b-41d4-a716-446655440010","prUrl":"https://github.com/org/repo1/pull/1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdatePrReview[2m > [22m[2mupdates review status and summary
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.updatePrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"reviewId":"550e8400-e29b-41d4-a716-446655440011","reviewStatus":"approved","llmReviewSummary":"Great work!"}}
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Review not found","stack":"Error: Review not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:580:51\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdatePrReview[2m > [22m[2mmaps 'Review not found' to NOT_FOUND
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.updatePrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"reviewId":"550e8400-e29b-41d4-a716-446655440011","reviewStatus":"approved"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mupdatePrReview[2m > [22m[2mmaps AuthError to FORBIDDEN for non-admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.updatePrReview","type":"mutation","latencyMs":0,"status":"ok","input":{"reviewId":"550e8400-e29b-41d4-a716-446655440011","reviewStatus":"approved"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mprReviewByPrUrl[2m > [22m[2mreturns review by PR URL
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.prReviewByPrUrl","type":"query","latencyMs":0,"status":"ok","input":{"prUrl":"https://github.com/org/repo1/pull/1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mprReviewByPrUrl[2m > [22m[2mreturns null when no review found
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.prReviewByPrUrl","type":"query","latencyMs":0,"status":"ok","input":{"prUrl":"https://github.com/org/repo1/pull/99"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmodulesByPhase[2m > [22m[2mreturns modules for a given phase
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.modulesByPhase","type":"query","latencyMs":0,"status":"ok","input":{"phase":"A"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmoduleWithExercises[2m > [22m[2mreturns module with exercise repos
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.moduleWithExercises","type":"query","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmoduleWithExercises[2m > [22m[2mmaps 'Module not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Module not found","stack":"Error: Module not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:701:59\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mmoduleWithExercises[2m > [22m[2mmaps 'Module not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.moduleWithExercises","type":"query","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcheckPrerequisite[2m > [22m[2mreturns canStart status
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.checkPrerequisite","type":"query","latencyMs":0,"status":"ok","input":{"moduleId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreateIntern[2m > [22m[2mreturns the centralized Accounts onboarding handoff for admins
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createIntern","type":"mutation","latencyMs":0,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreateIntern[2m > [22m[2mdenies the Accounts handoff to non-admin users
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createIntern","type":"mutation","latencyMs":0,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mcreateIntern[2m > [22m[2mrejects legacy credential payloads before they enter the domain
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.createIntern","type":"mutation","latencyMs":1,"status":"ok","input":{"username":"intern1","name":"Intern One","password":"[REDACTED]"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlistInterns[2m > [22m[2mreturns cohort overview
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listInterns","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mlistInterns[2m > [22m[2mmaps AuthError to FORBIDDEN for non-admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listInterns","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mgetInternProgress[2m > [22m[2mreturns detailed progress for an intern
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.getInternProgress","type":"query","latencyMs":0,"status":"ok","input":{"userId":"u1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mgetInternProgress[2m > [22m[2mmaps 'Intern not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Intern not found","stack":"Error: Intern not found\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:843:54\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mgetInternProgress[2m > [22m[2mmaps 'Intern not found' to NOT_FOUND
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.getInternProgress","type":"query","latencyMs":0,"status":"ok","input":{"userId":"u1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mgetInternProgress[2m > [22m[2mmaps AuthError to FORBIDDEN for non-admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.getInternProgress","type":"query","latencyMs":0,"status":"ok","input":{"userId":"u1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mrecordPrReviewOverride[2m > [22m[2mrecords an append-only correction for an admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.recordPrReviewOverride","type":"mutation","latencyMs":0,"status":"ok","input":{"attemptId":"27bc82f7-27bb-4815-9855-3e20d7f5a513","correctedDisposition":"revise","reason":"The deterministic CI artifact shows the required accessibility failure.","correctedObjectives":[]}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mreviewExercise[2m > [22m[2mreturns review result for admin
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;","moduleId":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mreviewExercise[2m > [22m[2mreturns review result for SYSTEM user
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2mreviewExercise[2m > [22m[2mrejects non-admin with FORBIDDEN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2merror mapping[2m > [22m[2mmaps AuthError to FORBIDDEN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.modules","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2merror mapping[2m > [22m[2mmaps unknown errors to INTERNAL_SERVER_ERROR
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"Something broke","stack":"Error: Something broke\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-router.test.ts:930:59\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-router.test.ts[2m > [22m[2mcodecamp router[2m > [22m[2merror mapping[2m > [22m[2mmaps unknown errors to INTERNAL_SERVER_ERROR
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.modules","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/codecamp-router.test.ts [2m([22m[2m46 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/activity-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/login-legacy-password.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/sales-router-audio-contract.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/assignments-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase3-typed-errors.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 1778[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/sales-auth-context.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/progress-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mderives learner and tenant identity from authenticated context
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"start","type":"mutation","latencyMs":1,"status":"ok","input":{"activityId":"activity-1","activityVersion":"1.0.0"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2muses the server-owned Codecamp tenant and rejects caller identity fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"start","type":"mutation","latencyMs":0,"status":"ok","input":{"activityId":"activity-1","activityVersion":"1.0.0"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2muses the server-owned Codecamp tenant and rejects caller identity fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"start","type":"mutation","latencyMs":0,"status":"ok","input":{"activityId":"activity-1","activityVersion":"1.0.0","learnerId":"attacker"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mexposes teacher summaries only to school-scoped educators
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"teacherGet","type":"query","latencyMs":1,"status":"ok","input":{"learnerId":"learner-1","sessionId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mexposes teacher summaries only to school-scoped educators
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"teacherGet","type":"query","latencyMs":0,"status":"ok","input":{"learnerId":"learner-1","sessionId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mexposes Codecamp learner evidence to platform administrators
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"teacherGet","type":"query","latencyMs":0,"status":"ok","input":{"learnerId":"learner-1","sessionId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mderives tutorial report ownership from the authenticated context
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reportTutorial","type":"mutation","latencyMs":1,"status":"ok","input":{"submissionId":"submission-1","credential":"credential","repositoryStateId":"snapshot-1","localResult":{"schemaVersion":"activity-tutorial-result.v1","repositoryId":"repo-1","activityId":"activity-1","stepId":"step-1","passed":true,"checkedAt":"2026-07-10T00:00:00Z","evidenceDigest":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","checks":[]}}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mderives repository-capture ownership before issuing a tutorial credential
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"prepareTutorial","type":"mutation","latencyMs":0,"status":"ok","input":{"sessionId":"00000000-0000-4000-8000-000000000001","submissionId":"submission-1","repositoryId":"repo.apk.guided","stepId":"wedo.apk.manifest"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/activity-router.test.ts[2m > [22m[2mactivity tRPC adapter[2m > [22m[2mreissues an expired credential against the same authenticated snapshot
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reissueTutorialCredential","type":"mutation","latencyMs":0,"status":"ok","input":{"sessionId":"00000000-0000-4000-8000-000000000001","submissionId":"submission-1","repositoryStateId":"snapshot-1","stepId":"wedo.apk.manifest"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/activity-router.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/articles-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/phase-4-admin-requeue-review-job.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/articles-router.test.ts[2m > [22m[2marticles router[2m > [22m[2mlist[2m > [22m[2mreturns articles with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"articles.list","type":"query","latencyMs":1,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/progress-router.test.ts[2m > [22m[2mprogress router[2m > [22m[2mrecordActivity[2m > [22m[2mreturns activity with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"progress.recordActivity","type":"mutation","latencyMs":1,"status":"ok","input":{"activityType":"read","xpEarned":10}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mcreate[2m > [22m[2mreturns created assignment with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.create","type":"mutation","latencyMs":1,"status":"ok","input":{"title":"HW1","classroomId":"550e8400-e29b-41d4-a716-446655440002","type":"article"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2minvokes the injected AIClient (not the inline OpenRouter call) to generate the review
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":2,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mme[2m > [22m[2mreturns current user with safe columns
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.me","type":"query","latencyMs":2,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/progress-router.test.ts[2m > [22m[2mprogress router[2m > [22m[2mgetStudentProgress[2m > [22m[2mreturns progress report with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"progress.getStudentProgress","type":"query","latencyMs":0,"status":"ok","input":{"studentId":"st1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/articles-router.test.ts[2m > [22m[2marticles router[2m > [22m[2mget[2m > [22m[2mreturns article by id with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"articles.get","type":"query","latencyMs":0,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2mpasses the reviewResultSchema to the AIClient.generateObject call
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mlist[2m > [22m[2mreturns assignments with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.list","type":"query","latencyMs":0,"status":"ok","input":{"classroomId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/progress-router.test.ts[2m > [22m[2mprogress router[2m > [22m[2mgetLessonProgress[2m > [22m[2mreturns lesson progress with branded lessonId
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"progress.getLessonProgress","type":"query","latencyMs":1,"status":"ok","input":{"lessonId":"lesson-1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/articles-router.test.ts[2m > [22m[2marticles router[2m > [22m[2mcreate[2m > [22m[2mreturns created article with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"articles.create","type":"mutation","latencyMs":1,"status":"ok","input":{"title":"New Article","content":"Content"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-auth-context.test.ts[2m > [22m[2mSales auth context integration[2m > [22m[2madmin procedures reject a SALES_REP caller
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":1,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2mreturns the AIClient's review output through the procedure (proves the callback wired through the AIClient seam)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mget[2m > [22m[2mreturns user by id with safe columns
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.get","type":"query","latencyMs":1,"status":"ok","input":{"id":"u2"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/progress-router.test.ts[2m > [22m[2mprogress router[2m > [22m[2mupdateLessonProgress[2m > [22m[2mreturns updated lesson progress
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"progress.updateLessonProgress","type":"mutation","latencyMs":1,"status":"ok","input":{"lessonId":"lesson-1","status":"completed","progress":100}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mget[2m > [22m[2mreturns assignment with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.get","type":"query","latencyMs":0,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/articles-router.test.ts[2m > [22m[2marticles router[2m > [22m[2mupdate[2m > [22m[2mreturns updated article with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"articles.update","type":"mutation","latencyMs":1,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001","title":"Updated Article"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2mreturns the AIClient's review output for SYSTEM user (adminProcedure allows SYSTEM)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-auth-context.test.ts[2m > [22m[2mSales auth context integration[2m > [22m[2mlegacy shared Sales roles cannot enter the Sales API root
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mupdate[2m > [22m[2mreturns updated assignment with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.update","type":"mutation","latencyMs":0,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001","title":"Updated HW"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2mdelete[2m > [22m[2mreturns success shape
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.delete","type":"mutation","latencyMs":0,"status":"ok","input":{"id":"550e8400-e29b-41d4-a716-446655440001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/assignments-router.test.ts[2m > [22m[2massignments router[2m > [22m[2msubmit[2m > [22m[2mreturns submission with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"assignments.submit","type":"mutation","latencyMs":0,"status":"ok","input":{"assignmentId":"550e8400-e29b-41d4-a716-446655440001","score":85}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mget[2m > [22m[2mscopes lookup to caller tenant
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.get","type":"query","latencyMs":1,"status":"ok","input":{"id":"u2"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2mrejects non-admin (STUDENT) callers with FORBIDDEN before reaching the AIClient
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":0,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/progress-router.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/sales-auth-context.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/articles-router.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mlist[2m > [22m[2mscopes results to caller's school when no schoolId provided
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.list","type":"query","latencyMs":1,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mlist[2m > [22m[2mrejects non-system query for another school
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.list","type":"query","latencyMs":1,"status":"ok","input":{"schoolId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mlist[2m > [22m[2mallows system to query a specific school
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.list","type":"query","latencyMs":0,"status":"ok","input":{"schoolId":"550e8400-e29b-41d4-a716-446655440002"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mlist[2m > [22m[2mfilters by role when specified
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.list","type":"query","latencyMs":0,"status":"ok","input":{"role":"STUDENT"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mupdate[2m > [22m[2mallows user to update their own profile
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.update","type":"mutation","latencyMs":1,"status":"ok","input":{"id":"u1","name":"New Name"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mupdate[2m > [22m[2mallows system to update any profile
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.update","type":"mutation","latencyMs":0,"status":"ok","input":{"id":"u2","name":"Admin Updated"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2msurfaces an AIClient error as INTERNAL_SERVER_ERROR via mapDomainError
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"domain_error","message":"[MockFixture] model timed out","stack":"Error: [MockFixture] model timed out\n    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/api/src/__tests__/codecamp-review-router.test.ts:208:41\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/codecamp-review-router.test.ts[2m > [22m[2mcodecamp router — reviewExercise uses the AIClient abstraction[2m > [22m[2msurfaces an AIClient error as INTERNAL_SERVER_ERROR via mapDomainError
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.reviewExercise","type":"mutation","latencyMs":3,"status":"ok","input":{"prDiff":"diff --git a/file.ts b/file.ts\n+const x = 1;"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router-audio-contract.test.ts[2m > [22m[2mSales router audio contract[2m > [22m[2mattemptHistory returns attempts with null audioStorageKey
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.attemptHistory","type":"query","latencyMs":4,"status":"ok","input":{"scenarioId":"d7f0fc0c-1111-1111-1111-111111111111"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/assignments-router.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/users.test.ts[2m > [22m[2musers router[2m > [22m[2mupdate[2m > [22m[2mthrows FORBIDDEN when user tries to update another user's profile
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"users.update","type":"mutation","latencyMs":8,"status":"ok","input":{"id":"u2","name":"Hacked"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/codecamp-review-router.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/sales-router-audio-contract.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/users.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mrejects an anonymous Sales caller with UNAUTHORIZED
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.modules","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmodules calls getModules domain function
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.modules","type":"query","latencyMs":2,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmoduleBySlug passes slug through
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.moduleBySlug","type":"query","latencyMs":1,"status":"ok","input":{"slug":"onboarding"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmoduleBySlug maps unmet learning prerequisites to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.moduleBySlug","type":"query","latencyMs":1,"status":"ok","input":{"slug":"advanced"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmoduleBySlug maps unmet learning prerequisites to BAD_REQUEST
+@reading-advantage/api:test: [22m[39m{"level":"error","event":"sales_operation_failed","errorName":"Error","detail":"advanced"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2msubmitQuiz returns the quiz result
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.submitQuiz","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"l1","answers":{}}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mmarkTheoryLessonComplete uses the protected domain mutation
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.markTheoryLessonComplete","type":"mutation","latencyMs":0,"status":"ok","input":{"lessonId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2msaveChatMessage returns message + conversationId
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.saveChatMessage","type":"mutation","latencyMs":0,"status":"ok","input":{"role":"user","content":"hi"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.cohortOverview requires SALES_ADMIN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.cohortOverview requires SALES_ADMIN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mallows explicit legacy-school admins and rejects mismatched schools
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2mallows explicit legacy-school admins and rejects mismatched schools
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.cohortOverview","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.repDetail returns the exact typed reporting contract
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.repDetail","type":"query","latencyMs":0,"status":"ok","input":{"repId":"rep-1"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.curriculum exposes the full review model only to SALES_ADMIN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.curriculum","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/sales-router.test.ts[2m > [22m[2msalesRouter[2m > [22m[2madmin.curriculum exposes the full review model only to SALES_ADMIN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"sales.admin.curriculum","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/sales-router.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/trpc.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/routes/auth/__tests__/client-ip.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=0 is rejected by Zod (min 1)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":1,"status":"ok","input":{"status":"dead","limit":0}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=-1 is rejected by Zod (min 1)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":-1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=10000 is rejected by Zod (max 100)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":10000}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=100 is accepted (boundary)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":1,"status":"ok","input":{"status":"dead","limit":100}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=101 is rejected (just above the cap)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":101}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mlimit=1 is accepted (lower boundary)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mfractional limit is rejected (Zod int() guard)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":1.5}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2moffset=-1 is rejected (min 0)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","offset":-1}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2moffset=0 is accepted (lower boundary)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","offset":0}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mstring limit is rejected (Zod number() guard)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":"10"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2minvalid status enum value is rejected
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"not_a_status"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mlistDeadReviewJobs input validation (Zod clamps/rejects)[2m > [22m[2mextra unknown fields are tolerated (Zod default behavior)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","cursor":"abc"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mSTUDENT → FORBIDDEN on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mSTUDENT → FORBIDDEN on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mTEACHER → FORBIDDEN on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mTEACHER → FORBIDDEN on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mINTERN → FORBIDDEN on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mINTERN → FORBIDDEN on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/login-student-session-policy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-security-phase2-role-casts.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mGUARDIAN → FORBIDDEN on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mGUARDIAN → FORBIDDEN on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mINTERN role is explicitly FORBIDDEN (not just STUDENT/TEACHER)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrole discrimination: every non-admin role → FORBIDDEN[2m > [22m[2mSYSTEM role is allowed (worker identity bypass)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2munauthenticated → UNAUTHORIZED[2m > [22m[2munauthenticated caller is rejected on listDeadReviewJobs
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2munauthenticated → UNAUTHORIZED[2m > [22m[2munauthenticated caller is rejected on requeueReviewJob
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2mmalformed UUID is rejected by Zod
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"not-a-uuid"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2mUUID with extra characters is rejected
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001-extra"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2muppercase UUID is accepted (Zod accepts uppercase)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"AAAAAAAA-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2mempty jobId is rejected
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":""}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2mrequeueReviewJob input validation[2m > [22m[2mnumeric jobId is rejected (not a UUID format)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"12345"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2merror-code discrimination (UNAUTHORIZED vs FORBIDDEN vs BAD_REQUEST)[2m > [22m[2mUNAUTHORIZED (no auth) precedes FORBIDDEN (wrong role)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2merror-code discrimination (UNAUTHORIZED vs FORBIDDEN vs BAD_REQUEST)[2m > [22m[2mnon-admin auth → FORBIDDEN (with auth context present)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/adversarial-admin-jobs.test.ts[2m > [22m[2mAdversarial — admin DLQ endpoint boundary / failure paths[2m > [22m[2merror-code discrimination (UNAUTHORIZED vs FORBIDDEN vs BAD_REQUEST)[2m > [22m[2madmin with bad input → Zod error (BAD_REQUEST, not UNAUTHORIZED/FORBIDDEN)
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead","limit":0}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/adversarial-admin-jobs.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts[2m > [22m[2mPhase 4 — admin list dead review jobs[2m > [22m[2mlistDeadReviewJobs exists and is wired to adminProcedure
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":1,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts[2m > [22m[2mPhase 4 — admin list dead review jobs[2m > [22m[2mrejects non-admin callers
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":0,"status":"ok","input":{"status":"dead"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts[2m > [22m[2mPhase 4 — admin list dead review jobs[2m > [22m[2mvalidates the status input
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.listDeadReviewJobs","type":"query","latencyMs":1,"status":"ok","input":{"status":"not_a_status"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/phase-4-admin-list-dead-review-jobs.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-requeue-review-job.test.ts[2m > [22m[2mPhase 4 — admin requeue dead review job[2m > [22m[2mrequeueReviewJob resets a dead job to pending with attempts=0
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":1,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-requeue-review-job.test.ts[2m > [22m[2mPhase 4 — admin requeue dead review job[2m > [22m[2mrejects non-admin callers
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"00000000-0000-4000-8000-000000000001"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/phase-4-admin-requeue-review-job.test.ts[2m > [22m[2mPhase 4 — admin requeue dead review job[2m > [22m[2mvalidates the jobId input
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"codecamp.requeueReviewJob","type":"mutation","latencyMs":0,"status":"ok","input":{"jobId":"not-a-uuid"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/phase-4-admin-requeue-review-job.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/auth.test.ts[2m > [22m[2mauth router[2m > [22m[2msession[2m > [22m[2mreturns user and tenant when authenticated
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"session","type":"query","latencyMs":1,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/auth.test.ts[2m > [22m[2mauth router[2m > [22m[2msession[2m > [22m[2mthrows UNAUTHORIZED when not authenticated
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"session","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/wave0-phase2-context-role-acceptance.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/reports.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/classes-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/wave0-phase2-context-role-acceptance.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/students-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/auth-router.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/context.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/context.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/api:test: [90mstderr[2m | src/__tests__/codecamp-root.test.ts
+@reading-advantage/api:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/reports.test.ts[2m > [22m[2mreports router[2m > [22m[2mteacherDashboard[2m > [22m[2mdelegates to reports.getTeacherDashboard domain function
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reports.teacherDashboard","type":"query","latencyMs":1,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/reports.test.ts[2m > [22m[2mreports router[2m > [22m[2mteacherDashboard[2m > [22m[2mreturns empty dashboard when domain function returns no classes
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reports.teacherDashboard","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/reports.test.ts[2m > [22m[2mreports router[2m > [22m[2mteacherDashboard[2m > [22m[2mpropagates domain FORBIDDEN errors as TRPC FORBIDDEN
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"reports.teacherDashboard","type":"query","latencyMs":2,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/reports.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/classes-router.test.ts[2m > [22m[2mclasses router[2m > [22m[2mcreate[2m > [22m[2mreturns created classroom with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"classes.create","type":"mutation","latencyMs":1,"status":"ok","input":{"name":"Math"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/classes-router.test.ts[2m > [22m[2mclasses router[2m > [22m[2mlist[2m > [22m[2mreturns classrooms scoped to tenant
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"classes.list","type":"query","latencyMs":0,"status":"ok","input":{}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/classes-router.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/students-router.test.ts[2m > [22m[2mstudents router[2m > [22m[2mlist[2m > [22m[2mreturns students with safe fields
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"students.list","type":"query","latencyMs":1,"status":"ok","input":{"classroomId":"550e8400-e29b-41d4-a716-446655440000"}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/students-router.test.ts[2m > [22m[2mstudents router[2m > [22m[2mimportRoster[2m > [22m[2mreturns import results
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"students.importRoster","type":"mutation","latencyMs":0,"status":"ok","input":{"classroomId":"550e8400-e29b-41d4-a716-446655440000","students":[{"name":"Alice","username":"alice"}]}}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/students-router.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/auth-router.test.ts[2m > [22m[2mauth router[2m > [22m[2msession[2m > [22m[2mreturns user and tenant
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"auth.session","type":"query","latencyMs":1,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [90mstdout[2m | src/__tests__/auth-router.test.ts[2m > [22m[2mauth router[2m > [22m[2msession[2m > [22m[2mstrips extraneous fields from user
+@reading-advantage/api:test: [22m[39m{"level":"info","event":"trpc_request","path":"auth.session","type":"query","latencyMs":0,"status":"ok"}
+@reading-advantage/api:test: 
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/auth-router.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/api:test:  [32m✓[39m src/__tests__/codecamp-root.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+@reading-advantage/api:test: 
+@reading-advantage/api:test: [2m Test Files [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+@reading-advantage/api:test: [2m      Tests [22m [1m[32m355 passed[39m[22m[90m (355)[39m
+@reading-advantage/api:test: [2m   Start at [22m 02:36:47
+@reading-advantage/api:test: [2m   Duration [22m 5.22s[2m (transform 12.74s, setup 0ms, import 41.05s, tests 3.22s, environment 5ms)[22m
+@reading-advantage/api:test: 
+@reading-advantage/webhooks:test: cache miss, executing 2beea2a596bf0687
+@reading-advantage/webhooks:test: $ vitest run
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/webhooks[39m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [31m❯[39m src/__tests__/phase-7-closeout.test.ts [2m([22m[2m16 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 71[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m tech-debt.md exists at the expected Measure path[32m 2[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m tech-debt.md row tagged 2026-05-15 codecamp_review is flipped to Resolved[32m 6[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m tech-debt.md 2026-05-15 row references the resolving commit (3dc3167a) and the Phase 1 preflight commit (92eeca19)[32m 5[2mms[22m[39m
+@reading-advantage/webhooks:test: [31m     [31m×[31m tech-debt.md stays within the bounded-memory cap (≤ 51 lines incl. trailing newline)[39m[32m 4[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m lessons-learned.md exists at the expected Measure path[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m contains an entry tagged (2026-06-12, codecamp_review_ai_consolidation_20260605)[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m entry captures the adapter-factory DI-seam lesson (AIClient ↔ reviewExercise bridge)[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m entry captures at least one of: OpenRouter-as-OpenAI-variant, blast-radius, credential-gated preflight[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m lessons-learned.md stays within the bounded-memory cap (≤ 51 lines incl. trailing newline)[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the track dir is moved to measure/archive/[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the track dir is no longer at measure/tracks/[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the archive dir preserves the full artefact set (plan/spec/metadata/test-strategy)[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m tracks.md flips the codecamp_review_ai_consolidation_20260605 entry to [x] with the archive link[32m 1[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the archive move commit has a git notes note[32m 32[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the git notes note mentions this track id by name[32m 7[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the git notes note references the resolving commit (3dc3167a)[32m 9[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when secret is not set
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] GITHUB_WEBHOOK_SECRET is not set
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when signature is valid but timestamp is stale (>300s)
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796498813 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when timestamp exceeds boundary by 1 second
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796499112 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when timestamp is NaN even with a valid signature
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp NaN is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when timestamp is infinite even with a valid signature
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp Infinity is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mfetchPrDiff[2m > [22m[2mreturns mock diff when no token is provided
+@reading-advantage/webhooks:test: [22m[39m[GitHub Client] No token provided; returning mock diff for development
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mpostPrComment[2m > [22m[2mreturns early when no token is provided
+@reading-advantage/webhooks:test: [22m[39m[GitHub Client] No token provided; skipping PR comment
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mpostReviewComment[2m > [22m[2mreturns early when no token is provided
+@reading-advantage/webhooks:test: [22m[39m[GitHub Client] No token provided; skipping review comment
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-client.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-claim-cas.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/incident-review-worker-supersession.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-6-acceptance.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-enqueue.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-review.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-success-settle.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-retry-then-succeed.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-enqueue.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-idempotent-redelivery.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/review-worker-outcomes.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-normalize-pr-key.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/incident-review-worker-supersession.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook-idempotency.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-success-settle.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-6-acceptance.test.ts[2m > [22m[2mPhase 6: codecamp PR-review path — integration + acceptance[2m > [22m[2mdispatches the durable worker without running review or persistence inside the webhook
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-retry-then-succeed.test.ts[2m > [22m[2mPhase 5 — retry then succeed[2m > [22m[2mMock throws attempts 1-2 and succeeds on 3; final status reviewed, one advisory comment
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2menqueues then dispatches the durable worker after acknowledging the webhook
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-6-acceptance.test.ts[2m > [22m[2mPhase 6: codecamp PR-review path — integration + acceptance[2m > [22m[2mwebhook enqueues a review job and returns 200 without awaiting the review
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-6-acceptance.test.ts[2m > [22m[2mPhase 6: codecamp PR-review path — integration + acceptance[2m > [22m[2mwebhook does not run reviewExercise inline on AIClient rejection
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mdurably supersedes the old worker claim before resetting an existing review to pending
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-idempotent-redelivery.test.ts[2m > [22m[2mPhase 5 — idempotent redelivery[2m > [22m[2mduplicate webhook delivery results in exactly one PR comment
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-retry-then-succeed.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 31[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-idempotent-redelivery.test.ts[2m > [22m[2mPhase 5 — idempotent redelivery[2m > [22m[2mduplicate webhook delivery results in exactly one PR comment
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 401 when timestamp header is stale despite a valid signature
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796498816 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 401 when signed body timestamp is stale and no timestamp header is present
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796498816 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mreplay attack (stale timestamp) → 401, never enqueue[2m > [22m[2mtimestamp older than MAX_TIMESTAMP_SKEW_SECONDS is rejected
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796499056 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mreplay attack (stale timestamp) → 401, never enqueue[2m > [22m[2mtimestamp from the future (far ahead) is rejected
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796499776 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mreplay attack (stale timestamp) → 401, never enqueue[2m > [22m[2mtimestamp within the skew window is accepted (boundary)
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mreturns 500, releases the delivery marker, and leaves the review untouched when durable enqueue fails
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mdoes not call an AI provider directly from the webhook handler
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-6-acceptance.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mleaves the review pending until the durable worker records an outcome
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mnever turns a webhook request into a merge gate
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-idempotent-redelivery.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 39[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 400 when payload fails validation
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Payload validation failed: {
+@reading-advantage/webhooks:test:   formErrors: [],
+@reading-advantage/webhooks:test:   fieldErrors: { pull_request: [ [32m'Required'[39m, [32m'Required'[39m, [32m'Required'[39m, [32m'Required'[39m ] }
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 200 and re-triggers review for synchronize on existing PR
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 200 and creates review for opened event on new PR
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/2
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 200 when no matching exercise repo is found
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] No matching exercise repo for https://github.com/org/repo
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 200 when no codecamp user matches the GitHub login
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] No codecamp user found for GitHub user: unknown-user
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mREWRITTEN FOR TRACK webhook_review_reliability_20260605: AIClient rejection returns 200 but does NOT stamp reviewed status
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-webhook.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-review.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mhuge payload (~1MB) does not crash the worker
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mJSON with prototype pollution key (__proto__) does not crash and is not enqueued
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mJSON missing required fields returns 400, not 500
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Payload validation failed: { formErrors: [], fieldErrors: { pull_request: [ [32m'Required'[39m ] } }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mJSON with empty base.repo.html_url returns 400, not 500
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Payload validation failed: { formErrors: [], fieldErrors: { pull_request: [ [32m'Invalid url'[39m ] } }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mJSON with wrong types (number where string expected) returns 400, not 500
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Payload validation failed: {
+@reading-advantage/webhooks:test:   formErrors: [],
+@reading-advantage/webhooks:test:   fieldErrors: { pull_request: [ [32m'Expected string, received number'[39m ] }
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mduplicate x-github-delivery suppression[2m > [22m[2mtwo deliveries with the same deliveryId result in exactly one enqueue
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mduplicate x-github-delivery suppression[2m > [22m[2mduplicate delivery for a successful review does NOT cause a second comment
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-webhook-flow.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/review-worker-outcomes.test.ts[2m > [22m[2mPhase 2 — empty stripped diff skipped outcome (FR-3)[2m > [22m[2msettles succeeded with outcome='skipped_generated' when the stripped diff is empty
+@reading-advantage/webhooks:test: [22m[39m{
+@reading-advantage/webhooks:test:   event: [32m'reviewJob.settled'[39m,
+@reading-advantage/webhooks:test:   reviewJobId: [32m'job-1'[39m,
+@reading-advantage/webhooks:test:   reviewId: [32m'6dbf6554-9fa7-4a42-974a-b956b63a4c90'[39m,
+@reading-advantage/webhooks:test:   outcome: [32m'skipped_generated'[39m,
+@reading-advantage/webhooks:test:   reason: [32m'[SKIPPED_GENERATED] dist/bundle.js'[39m
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-normalize-pr-key.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-dead-code.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/review-worker-outcomes.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-claim-cas.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-backoff.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-happy-path.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-claim-skip-locked.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/review-worker-deadline.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook-ack-latency.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-exhaust-to-dead.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook-idempotency.test.ts[2m > [22m[2mGitHub webhook idempotency by delivery id[2m > [22m[2mdoes not let an invalid-timestamp request poison the delivery id cache
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-2-enqueue-idempotent.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-2-enqueue-idempotent.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook-idempotency.test.ts[2m > [22m[2mGitHub webhook idempotency by delivery id[2m > [22m[2mdoes not create two reviews for two deliveries with the same delivery id
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-webhook-idempotency.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-exhaust-to-dead.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/incident-review-worker-lifecycle.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-reclaim-stuck.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-happy-path.test.ts[2m > [22m[2mPhase 5 — happy path E2E[2m > [22m[2mwebhook → enqueue → worker → review → comment → DB; one comment, succeeded
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-happy-path.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 41[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook-ack-latency.test.ts[2m > [22m[2mGitHub webhook ACK latency[2m > [22m[2mreturns HTTP 200 before the LLM review promise resolves
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-exhaust-to-dead.test.ts[2m > [22m[2mPhase 5 — exhaust to dead[2m > [22m[2mMock always throws; review row stays pending and no comment is posted
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-exhaust-to-dead.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 46[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook-ack-latency.test.ts[2m > [22m[2mGitHub webhook ACK latency[2m > [22m[2mreturns HTTP 200 before the LLM review promise resolves
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Failed to enqueue review job: DrizzleQueryError: Failed query: insert into "review_jobs" ("id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default, $11, default, default) on conflict ("pr_owner","pr_repo","pr_pull_number") do update set "payload_json" = $12, "delivery_id" = $13, "pr_url" = $14, "status" = $15, "attempts" = $16, "next_attempt_at" = $17, "last_error" = $18, "claimed_at" = $19, "claimed_by" = $20, "review_id" = $21, "updated_at" = $22 returning "id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at"
+@reading-advantage/webhooks:test: params: org,repo,1,{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}},ack-latency-001,https://github.com/org/repo/pull/1,pending,0,5,2026-12-05T19:36:58.561Z,pr1,{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}},ack-latency-001,https://github.com/org/repo/pull/1,pending,0,2026-12-05T19:36:58.561Z,,,,pr1,2026-12-05T19:36:58.561Z
+@reading-advantage/webhooks:test:     at PostgresJsPreparedQuery.queryWithCache (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mdrizzle-orm[24m/pg-core/session.js:41:15)
+@reading-advantage/webhooks:test: [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+@reading-advantage/webhooks:test:     at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mdrizzle-orm[24m/postgres-js/session.js:37:20
+@reading-advantage/webhooks:test:     at enqueueReviewJob [90m(/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/webhooks/[39msrc/review-worker.ts:260:24[90m)[39m
+@reading-advantage/webhooks:test:     at Array.<anonymous> [90m(/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/webhooks/[39msrc/github.ts:305:9[90m)[39m
+@reading-advantage/webhooks:test:     at [90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/webhooks/[39msrc/__tests__/github-webhook-ack-latency.test.ts:190:29
+@reading-advantage/webhooks:test:     at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:20 {
+@reading-advantage/webhooks:test:   query: [32m'insert into "review_jobs" ("id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default, $11, default, default) on conflict ("pr_owner","pr_repo","pr_pull_number") do update set "payload_json" = $12, "delivery_id" = $13, "pr_url" = $14, "status" = $15, "attempts" = $16, "next_attempt_at" = $17, "last_error" = $18, "claimed_at" = $19, "claimed_by" = $20, "review_id" = $21, "updated_at" = $22 returning "id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at"'[39m,
+@reading-advantage/webhooks:test:   params: [
+@reading-advantage/webhooks:test:     [32m'org'[39m,
+@reading-advantage/webhooks:test:     [32m'repo'[39m,
+@reading-advantage/webhooks:test:     [33m1[39m,
+@reading-advantage/webhooks:test:     [32m'{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}}'[39m,
+@reading-advantage/webhooks:test:     [32m'ack-latency-001'[39m,
+@reading-advantage/webhooks:test:     [32m'https://github.com/org/repo/pull/1'[39m,
+@reading-advantage/webhooks:test:     [32m'pending'[39m,
+@reading-advantage/webhooks:test:     [33m0[39m,
+@reading-advantage/webhooks:test:     [33m5[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:36:58.561Z'[39m,
+@reading-advantage/webhooks:test:     [32m'pr1'[39m,
+@reading-advantage/webhooks:test:     [32m'{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}}'[39m,
+@reading-advantage/webhooks:test:     [32m'ack-latency-001'[39m,
+@reading-advantage/webhooks:test:     [32m'https://github.com/org/repo/pull/1'[39m,
+@reading-advantage/webhooks:test:     [32m'pending'[39m,
+@reading-advantage/webhooks:test:     [33m0[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:36:58.561Z'[39m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [32m'pr1'[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:36:58.561Z'[39m
+@reading-advantage/webhooks:test:   ],
+@reading-advantage/webhooks:test:   cause: PostgresError: password authentication failed for user "daniebo"
+@reading-advantage/webhooks:test:       at ErrorResponse (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mpostgres[24m/src/connection.js:817:22)
+@reading-advantage/webhooks:test:       at handle (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mpostgres[24m/src/connection.js:489:6)
+@reading-advantage/webhooks:test:       at Socket.data (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mpostgres[24m/src/connection.js:324:9)
+@reading-advantage/webhooks:test:   [90m    at Socket.emit (node:events:509:28)[39m
+@reading-advantage/webhooks:test:   [90m    at addChunk (node:internal/streams/readable:563:12)[39m
+@reading-advantage/webhooks:test:   [90m    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)[39m
+@reading-advantage/webhooks:test:   [90m    at Socket.Readable.push (node:internal/streams/readable:394:5)[39m
+@reading-advantage/webhooks:test:   [90m    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)[39m {
+@reading-advantage/webhooks:test:     severity_local: [32m'FATAL'[39m,
+@reading-advantage/webhooks:test:     severity: [32m'FATAL'[39m,
+@reading-advantage/webhooks:test:     code: [32m'28P01'[39m,
+@reading-advantage/webhooks:test:     file: [32m'auth.c'[39m,
+@reading-advantage/webhooks:test:     line: [32m'331'[39m,
+@reading-advantage/webhooks:test:     routine: [32m'auth_failed'[39m
+@reading-advantage/webhooks:test:   }
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: [GitHub Webhook] Error processing PR event: DrizzleQueryError: Failed query: insert into "review_jobs" ("id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default, $11, default, default) on conflict ("pr_owner","pr_repo","pr_pull_number") do update set "payload_json" = $12, "delivery_id" = $13, "pr_url" = $14, "status" = $15, "attempts" = $16, "next_attempt_at" = $17, "last_error" = $18, "claimed_at" = $19, "claimed_by" = $20, "review_id" = $21, "updated_at" = $22 returning "id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at"
+@reading-advantage/webhooks:test: params: org,repo,1,{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}},ack-latency-001,https://github.com/org/repo/pull/1,pending,0,5,2026-12-05T19:36:58.561Z,pr1,{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}},ack-latency-001,https://github.com/org/repo/pull/1,pending,0,2026-12-05T19:36:58.561Z,,,,pr1,2026-12-05T19:36:58.561Z
+@reading-advantage/webhooks:test:     at PostgresJsPreparedQuery.queryWithCache (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mdrizzle-orm[24m/pg-core/session.js:41:15)
+@reading-advantage/webhooks:test: [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+@reading-advantage/webhooks:test:     at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mdrizzle-orm[24m/postgres-js/session.js:37:20
+@reading-advantage/webhooks:test:     at enqueueReviewJob [90m(/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/webhooks/[39msrc/review-worker.ts:260:24[90m)[39m
+@reading-advantage/webhooks:test:     at Array.<anonymous> [90m(/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/webhooks/[39msrc/github.ts:305:9[90m)[39m
+@reading-advantage/webhooks:test:     at [90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/webhooks/[39msrc/__tests__/github-webhook-ack-latency.test.ts:190:29
+@reading-advantage/webhooks:test:     at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:20 {
+@reading-advantage/webhooks:test:   query: [32m'insert into "review_jobs" ("id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default, $11, default, default) on conflict ("pr_owner","pr_repo","pr_pull_number") do update set "payload_json" = $12, "delivery_id" = $13, "pr_url" = $14, "status" = $15, "attempts" = $16, "next_attempt_at" = $17, "last_error" = $18, "claimed_at" = $19, "claimed_by" = $20, "review_id" = $21, "updated_at" = $22 returning "id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at"'[39m,
+@reading-advantage/webhooks:test:   params: [
+@reading-advantage/webhooks:test:     [32m'org'[39m,
+@reading-advantage/webhooks:test:     [32m'repo'[39m,
+@reading-advantage/webhooks:test:     [33m1[39m,
+@reading-advantage/webhooks:test:     [32m'{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}}'[39m,
+@reading-advantage/webhooks:test:     [32m'ack-latency-001'[39m,
+@reading-advantage/webhooks:test:     [32m'https://github.com/org/repo/pull/1'[39m,
+@reading-advantage/webhooks:test:     [32m'pending'[39m,
+@reading-advantage/webhooks:test:     [33m0[39m,
+@reading-advantage/webhooks:test:     [33m5[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:36:58.561Z'[39m,
+@reading-advantage/webhooks:test:     [32m'pr1'[39m,
+@reading-advantage/webhooks:test:     [32m'{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}}'[39m,
+@reading-advantage/webhooks:test:     [32m'ack-latency-001'[39m,
+@reading-advantage/webhooks:test:     [32m'https://github.com/org/repo/pull/1'[39m,
+@reading-advantage/webhooks:test:     [32m'pending'[39m,
+@reading-advantage/webhooks:test:     [33m0[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:36:58.561Z'[39m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [32m'pr1'[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:36:58.561Z'[39m
+@reading-advantage/webhooks:test:   ],
+@reading-advantage/webhooks:test:   cause: PostgresError: password authentication failed for user "daniebo"
+@reading-advantage/webhooks:test:       at ErrorResponse (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mpostgres[24m/src/connection.js:817:22)
+@reading-advantage/webhooks:test:       at handle (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mpostgres[24m/src/connection.js:489:6)
+@reading-advantage/webhooks:test:       at Socket.data (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/[4mpostgres[24m/src/connection.js:324:9)
+@reading-advantage/webhooks:test:   [90m    at Socket.emit (node:events:509:28)[39m
+@reading-advantage/webhooks:test:   [90m    at addChunk (node:internal/streams/readable:563:12)[39m
+@reading-advantage/webhooks:test:   [90m    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)[39m
+@reading-advantage/webhooks:test:   [90m    at Socket.Readable.push (node:internal/streams/readable:394:5)[39m
+@reading-advantage/webhooks:test:   [90m    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)[39m {
+@reading-advantage/webhooks:test:     severity_local: [32m'FATAL'[39m,
+@reading-advantage/webhooks:test:     severity: [32m'FATAL'[39m,
+@reading-advantage/webhooks:test:     code: [32m'28P01'[39m,
+@reading-advantage/webhooks:test:     file: [32m'auth.c'[39m,
+@reading-advantage/webhooks:test:     line: [32m'331'[39m,
+@reading-advantage/webhooks:test:     routine: [32m'auth_failed'[39m
+@reading-advantage/webhooks:test:   }
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-backoff.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-webhook-ack-latency.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 83[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-claim-skip-locked.test.ts [2m([22m[2m8 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts[2m > [22m[2mPhase 2 — webhook ACKs after enqueue[2m > [22m[2mreturns HTTP 200 synchronously after enqueue
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts[2m > [22m[2mPhase 2 — webhook ACKs after enqueue[2m > [22m[2mcalls enqueueReviewJob exactly once
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts[2m > [22m[2mPhase 2 — webhook ACKs after enqueue[2m > [22m[2mdoes NOT call reviewExercise inline in the webhook handler
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-exhaust-to-dead.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/review-worker-deadline.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/incident-review-worker-identity.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-2-enqueue-url-normalization.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-2-enqueue-url-normalization.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-retry-backoff.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/durable-task2-settle-limit-characterization.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-concurrency.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-reclaim-stuck.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-retry-backoff.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/durable-task2-settle-limit-characterization.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/webhooks:test:  [2m[90m↓[39m[22m src/__tests__/phase-5-concurrency.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [41m[1m FAIL [22m[49m src/__tests__/phase-7-closeout.test.ts[2m > [22mPhase 7 — Task 1: tech-debt.md 2026-05-15 row marks Duplicate `generateReview` Resolved[2m > [22mtech-debt.md stays within the bounded-memory cap (≤ 51 lines incl. trailing newline)
+@reading-advantage/webhooks:test: [31m[1mAssertionError[22m: tech-debt.md is 55 lines; the file's header caps it at 50. The Phase 7 closeout must not push it further over the cap — prune resolved entries first if other rows need to be added.: expected 55 to be less than or equal to 51[39m
+@reading-advantage/webhooks:test: [36m [2m❯[22m src/__tests__/phase-7-closeout.test.ts:[2m239:7[22m[39m
+@reading-advantage/webhooks:test:     [90m237|[39m         "The Phase 7 closeout must not push it further over the cap — …
+@reading-advantage/webhooks:test:     [90m238|[39m         [32m"prune resolved entries first if other rows need to be added."[39m[33m,[39m
+@reading-advantage/webhooks:test:     [90m239|[39m     )[33m.[39m[34mtoBeLessThanOrEqual[39m([34m51[39m)[33m;[39m
+@reading-advantage/webhooks:test:     [90m   |[39m       [31m^[39m
+@reading-advantage/webhooks:test:     [90m240|[39m   })[33m;[39m
+@reading-advantage/webhooks:test:     [90m241|[39m })[33m;[39m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m30 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (32)[39m
+@reading-advantage/webhooks:test: [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m239 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (243)[39m
+@reading-advantage/webhooks:test: [2m   Start at [22m 02:36:53
+@reading-advantage/webhooks:test: [2m   Duration [22m 6.61s[2m (transform 12.49s, setup 0ms, import 58.66s, tests 894ms, environment 4ms)[22m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [ELIFECYCLE] Test failed. See above for more details.
+@reading-advantage/webhooks#test:  WARNING  command finished with error, but continuing...
+ ERROR  @reading-advantage/auth#test: command (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/auth) /tmp/p9bin/pnpm run test exited (1)
+ ERROR  @reading-advantage/webhooks#test: command (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/webhooks) /tmp/p9bin/pnpm run test exited (1)
+
+ Tasks:    24 successful, 26 total
+Cached:    23 cached, 26 total
+  Time:    18.558s 
+Failed:    @reading-advantage/auth#test, @reading-advantage/webhooks#test
+
+ ERROR  run failed: command  exited (1)

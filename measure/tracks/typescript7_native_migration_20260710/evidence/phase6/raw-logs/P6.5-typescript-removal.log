@@ -1,0 +1,4 @@
+# P6.5 proof: nothing in packages/activity-tutorial imports typescript at runtime (candidate tree /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6)
+SRC_TYPESCRIPT_IMPORT_RG_EXIT=1 (1 means no match)
+DIST_TYPESCRIPT_IMPORT_RG_EXIT=1 (1 means no match)
+MANIFEST_DEPENDENCIES=oxc-parser,zod

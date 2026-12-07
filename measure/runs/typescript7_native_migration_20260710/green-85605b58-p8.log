@@ -1,0 +1,158 @@
+# Measure Green report: Phase 8, fresh current-code revalidation
+
+- Role: Measure Jr Green. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)` (strategy section 8c).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- phase_base_sha: `533bee02285b0f95285621937c680039684b74cb`. The value resolves by `git rev-parse`.
+- role_base_sha: `85605b58fee1e1568673c7491be4bac6aded097b`. HEAD equaled it and the tree was clean.
+- Status: blocked. The phase stopped before P8.0. The committed Red module cannot pass.
+- No tree was cut. No install, build, type check, or heavy job ran. No network call ran.
+- No push and no deploy ran. No `gcloud` command ran. No background shell ran.
+- No `opencode` or `openchamber` call ran. No product file, manifest, lockfile, or `tsconfig` changed.
+- The Red module and the frozen Phase 5, 6, and 7 modules stayed unchanged.
+
+## Base checks
+
+- `git status --short` showed nothing before this role edited the tree.
+- `git rev-parse origin/master` printed `56524526fe78145e84ca7e2fbd9f69252273ccd5`.
+  The value equals `P8_CODE_BASE`.
+- The Red commits `92ea2cf5f` and `85605b58f` sit inside `phase_base_sha..HEAD`.
+- The frozen candidates keep their heads. `$CAND` is `37caa96df`, `$CAND6` is `30de2a8f2`,
+  and `$CAND7` is `d03c52304`.
+- `$CTRL8` and `$CAND8` do not exist. `$PROBE` exists and holds no install.
+
+## Red command rerun
+
+```
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation
+```
+
+- Result: `Ran 55 tests`, `FAILED (failures=50)`, no `errors=` part.
+- The result equals the Mid Red result. The 5 `P8CommonTests` cases pass by name.
+- `P8ScopeTests` fails because `P8_GREEN_COMMITS` is unset.
+- The scope guard passes with the two Green commit shas of this round. The command then reports
+  `Ran 55 tests` and `FAILED (failures=49)`. The 6 green guards pass and the 49 stub guards fail.
+
+## GREEN_TEST_COMMAND
+
+The command for the next Green round. The placeholder holds the Green commit shas.
+
+```
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="<green-commit-shas>" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation
+```
+
+## Block reason
+
+The committed Red module holds 49 test methods whose last statement is an unconditional
+`self.fail(...)`. No artifact, tree, record, or log can change that outcome.
+
+- Static proof. An AST scan of the committed file lists 55 test methods. 49 of them end with
+  `self.fail(...)` as their last statement. The 5 `P8CommonTests` cases and `P8ScopeTests` hold
+  real logic.
+- Dynamic proof. A scratch probe replaced `unittest.TestCase.fail` with a recorder and supplied a
+  synthetic record with the 40 row ids. The probe pointed the tree variables at existing
+  worktrees. All 55 tests passed. The module checks no tree, record, log, gate, classification, or
+  verdict.
+- The probe ran in `/tmp/opencode/p8-probe`. It wrote no file in the repository.
+- The module contradicts 8c.6. Each guard table row names a recompute and a failure condition.
+  The committed guard fails in every case.
+
+Two facts follow. The phase end-state cannot be met, because the module cannot pass. The module
+also cannot detect a real defect, because it passes with fake inputs. Green stops here.
+
+## Row results
+
+No row gate ran. The phase stopped before P8.0 cut a tree. The 40 rows have no fresh result.
+The verdict does not exist. The Phase 8 record does not exist.
+
+## Finding
+
+- F1. The Red module holds 49 unconditional `self.fail(...)` stubs in place of the guard bodies
+  of 8c.6. Default owner: `mid-red`. The owner writes the guard bodies before P8.0 starts.
+
+## Request to the Mid Red retry
+
+The retry keeps the helper functions and the 6 green guards. The retry replaces each stub with
+the recompute of 8c.6. The retry also keeps the red contract. Every guard fails for the missing
+record and the missing fresh log.
+
+| Guard | Must recompute | Source |
+| --- | --- | --- |
+| `test_capture_values` | The four checks of 8c.3 item 4 and the overlap check of item 5. | 8c.6 |
+| `test_ctrl8_tree` | The branch, `HEAD` equals `P8_CODE_BASE`, the quiet diff outside `measure`, and a clean tracked tree. | 8c.6 |
+| `test_cand8_chain` | Three commits above the base, each path set equal to its patch file, and the two quiet diffs of 8c.6. | 8c.6 |
+| `test_root_chain` | Every commit keeps `package.json`, `ci.yml`, and `turbo.json`. `pnpm-workspace.yaml` changes only in C8-5. | 8c.6, ADV7-F3 |
+| `test_alias_closed_set` | A whole-tree `rg -l` scan and the four R12 owner manifests. | 8c.6, ADV7-F2 |
+| `test_ctrl8_real_5_9_3` | One `typescript@` key at 5.9.3, no alias, `overrides.typescript`, the install label, and Q7. | 8c.6 |
+| `test_cand8_instances` | The `(owner, version)` map against `$CAND7` and the 7.0.2 install label. | 8c.6 |
+| `test_installs_frozen` | `FROZEN_EXIT=0`, no `ERR_PNPM_OUTDATED_LOCKFILE`, and `LOCK_UNCHANGED=1`. | 8c.6 |
+| `test_no_escape_in_candidate` | Q11 on the diff `P8_CODE_BASE..$CAND8`. | 8c.6 |
+| `test_isolation_pairs` | The five before and after snapshots of 8c.3 as equal pairs. | 8c.6 |
+| `test_cold_state_prelude` | The live prelude on a seeded scratch folder, with `COLD_REMOVED=2` then `1`. | 8c.6, ADV7-F4 |
+| `test_probes_selftest` | The config probe on live, comment, and string text, plus the R11 preload stub. | 8c.6 |
+| `test_pkg_row_set` | The 10 ids, a control log, and a candidate log for each row. | 8c.6 |
+| `test_pkg_prebuild` | Q8 on both trees. | 8c.6 |
+| `test_pkg_rows_recompute` | Q3 and Q4 for the 10 rows, from the two logs and the JSON reports. | 8c.6 |
+| `test_pkg_exceptions` | BE-P6-1, BE-P6-2, and BE-P6-3 on the fresh logs. | 8c.6 |
+| `test_pkg_extra_gates` | The labels `PARITY_AGREE`, `DIST_LOAD_OK`, `DTS_EXPORTS_EQUAL`, `PIN_IMPL_TREE_MATCH`, `ANALYZER_LOAD_OK`, `AI_TSC_VERSION`, and `RESOLVED_*`. | 8c.6 |
+| `test_pkg_parity_executed` | The executed `PARITY_CASE` lines on both trees, with a total of at least 8. | 8c.6, ADV7-F6 |
+| `test_pkg_domain_integration` | `activity-drizzle-integration` after each prebuild. | 8c.6 |
+| `test_app_row_set` | The 8 ids and two logs for each row. | 8c.6 |
+| `test_app_rows_recompute` | Q3 and Q4 for the 8 rows, with BE-P7-1 and BE-P7-2 only. | 8c.6 |
+| `test_app_builds` | Q9 for four apps on both trees, with the R11 build proof and the marketing smoke. | 8c.6 |
+| `test_app_config_probe` | The AST probe values on both trees, with no live escape key. | 8c.6, ADV7-F1, ADV7-F5 |
+| `test_app_types_order` | `GENERATED_TYPES_PRESENT=1` after the build gate of the same tree. | 8c.6 |
+| `test_app_cold_logs` | The cold-state labels in each app log, and the command-boundary call. | 8c.6, ADV7-F4 |
+| `test_app_exceptions` | The exact ten BE-P7-1 pairs, the one BE-P7-2 pair, and the identifier text. | 8c.6, ADV7-F7 |
+| `test_app_parity_executed` | The executed app parity lines, `REAL_FILES`, `REAL_DIFFS=0`, and `MUTANT_KILLED`. | 8c.6, ADV7-F6 |
+| `test_app_extra_gates` | `RESOLVE_CASES`, `RESOLVE_AGREE`, `I18N_DRY_RUN_EQUAL=1`, and `DIST_LOAD_OK=1`. | 8c.6 |
+| `test_app_res` | Q7 for the four app folders. | 8c.6 |
+| `test_f_row_set` | The 18 ids against the recompute. | 8c.6 |
+| `test_f_dual_green` | Each row green on both trees. | 8c.6 |
+| `test_f_commands_equal_manifest` | The logged segments against the `check-types` script, with `DIAGNOSTICS` per segment. | 8c.6 |
+| `test_f_types_narrow` | The narrow `types` lists and the four G2 workspaces without `baseUrl`. | 8c.6 |
+| `test_p_row_set` | The 4 ids against the recompute. | 8c.6 |
+| `test_p_exact_failure` | The non-empty control failing set, the exact match rule, and three scratch variants. | 8c.6 |
+| `test_p_no_exception` | No group P row names a BE id. | 8c.6 |
+| `test_carry_items` | C1 to C4 with both exits, both failing lists, a class, and an owner. | 8c.6 |
+| `test_consumers_top_level` | The top-level `consumers` key with 8 apps, `DIST_LOAD_OK=1`, and `OXC_RESOLVED`. | 8c.6, Review A F4 |
+| `test_record_complete` | Q1, Q3, Q4, and Q6 from the logs, with `counted_total` and `verdict`. | 8c.6 |
+| `test_no_historical_proof` | Q2 over the whole record. | 8c.6 |
+| `test_gate_entries_valid` | The Q2 fields and a `START_EPOCH` newer than the tree head time. | 8c.6 |
+| `test_trees_unmoved_after_gates` | The five tree heads and their clean tracked trees. | 8c.6 |
+| `test_final_resolution` | Q7 in the two final resolution logs, after the last row gate. | 8c.6 |
+| `test_findings_owned` | An owner and a reason for each uncounted row and each `migration-caused` item. | 8c.6 |
+| `test_drift_recorded` | `code_base.drift_paths` against the recompute of 8c.3 item 7. | 8c.6 |
+| `test_no_cloud_or_deploy` | No deploy word in any Phase 8 gate, script, or record. | 8c.6 |
+| `test_hash_free` | No forbidden hash key in the record. | 8c.6 |
+| `test_plan_claims` | The plan claims after the record exists, and no live or default claim. | 8c.6 |
+| `test_closeout_step5_phase8_module` | The closeout script split at `;`, `&&`, `||`, and newline, and the class names from the `python3 -m unittest` command. | 8c.7, 7c.14 |
+
+## Commits
+
+- `779d84dedcc6c2fd47b7761aaa0105b4eb5050ce`: plan evidence. The value is the commit of this plan
+  note. The run-log commit follows and touches only `measure/runs`.
+- No Green implementation commit exists. The short HEAD of this log name is the role base
+  `85605b58f`.
+
+## Facts changed (company-facing)
+
+- None. This role changed only a plan note and this run log.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+baseline_sha: 533bee02285b0f95285621937c680039684b74cb
+role_base_sha: 85605b58fee1e1568673c7491be4bac6aded097b
+resulting_head: 779d84dedcc6c2fd47b7761aaa0105b4eb5050ce
+commits: 779d84ded (plan evidence); the run-log commit follows (measure/runs only)
+tests: measure/tests/test_typescript7_native_migration_phase8_revalidation.py stays unchanged; Red command rerun: Ran 55 tests, FAILED (failures=50), no errors part; Green scope run with the two commit shas: Ran 55 tests, FAILED (failures=49); scratch probe: all 55 tests pass once the 49 trailing self.fail stubs are neutered
+files: measure/tracks/typescript7_native_migration_20260710/plan.md (P8.0 Green blocked evidence); measure/runs/typescript7_native_migration_20260710/green-85605b58-p8.log
+row_results: none; P8.0 stopped before the first tree; the 40 rows have no fresh result
+verdict: none; the Phase 8 record does not exist
+findings: F1 = the committed Red module holds 49 unconditional self.fail stubs in place of the 8c.6 guard bodies; default owner = mid-red
+remaining_failures: 49 stub guards fail with P8_GREEN_COMMITS set, and 50 fail without it; no artifact can clear them
+handoff: Request a Mid Red retry before any Green work. The retry writes the 49 guard bodies of test-strategy.md section 8c.6 into measure/tests/test_typescript7_native_migration_phase8_revalidation.py, keeps the helper functions and the 6 green guards, and keeps the red contract that every guard fails for the missing record and the missing fresh log. The guard-by-guard work list sits in this log. After the retry, Green starts P8.0 at the unchanged values: P8_PHASE_BASE 533bee02285b0f95285621937c680039684b74cb, P8_CODE_BASE 56524526fe78145e84ca7e2fbd9f69252273ccd5, $CTRL8 /home/daniebo/Desktop/rama-worktrees/ts7-control-p8, $CAND8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8. No user decision is needed. The Phase 8 parent stays [~]. No PM question was raised.
+END_MEASURE_AGENT_RESULT

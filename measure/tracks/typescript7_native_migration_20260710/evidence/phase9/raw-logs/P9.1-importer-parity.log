@@ -1,0 +1,15 @@
+GATE=P9.1-importer-parity
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/parity.mjs /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+START_EPOCH=1796503547
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.37
+MEMAVAIL_MB_START=23307
+DISK_FREE_MB=384096
+PARITY_SPECIFIERS=181
+PARITY_AGREE=1
+MEMAVAIL_MB_END=23326
+EXIT=0
+ELAPSED_S=0

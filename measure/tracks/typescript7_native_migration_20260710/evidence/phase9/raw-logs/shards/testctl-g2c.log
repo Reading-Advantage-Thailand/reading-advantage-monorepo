@@ -1,0 +1,590 @@
+
+   • Packages in scope: @reading-advantage/auth, @reading-advantage/webhooks
+   • Running test in 2 packages
+   • Remote caching disabled, using shared worktree cache
+
+@reading-advantage/types:build: cache bypass, force executing d8dad27f26722134
+@reading-advantage/types:build: $ tsc
+@reading-advantage/game-contracts:build: cache bypass, force executing 8c7e9d61f86bf7c6
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/game-contracts:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/game-contracts:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-contracts:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-contracts:build: [34mESM[39m Build start
+@reading-advantage/game-contracts:build: [32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+@reading-advantage/game-contracts:build: [32mESM[39m ⚡️ Build success in 20ms
+@reading-advantage/game-contracts:build: [34mDTS[39m Build start
+@reading-advantage/game-contracts:build: [32mDTS[39m ⚡️ Build success in 1996ms
+@reading-advantage/game-contracts:build: [32mDTS[39m [1mdist/index.d.ts [22m[32m248.77 KB[39m
+@reading-advantage/ai:build: cache bypass, force executing 166127b1a55932fb
+@reading-advantage/ai:build: $ tsc
+@reading-advantage/practice-core:build: cache bypass, force executing 4d789a63d86e8ac4
+@reading-advantage/practice-core:build: $ tsc
+@reading-advantage/avatar-kit:build: cache bypass, force executing db42935f548b63b6
+@reading-advantage/avatar-kit:build: $ tsup src/index.ts --format esm --dts
+@reading-advantage/avatar-kit:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/avatar-kit:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/avatar-kit:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/avatar-kit:build: [34mCLI[39m Target: es2022
+@reading-advantage/avatar-kit:build: [34mESM[39m Build start
+@reading-advantage/avatar-kit:build: [32mESM[39m [1mdist/index.js [22m[32m84.91 KB[39m
+@reading-advantage/avatar-kit:build: [32mESM[39m ⚡️ Build success in 18ms
+@reading-advantage/avatar-kit:build: [34mDTS[39m Build start
+@reading-advantage/avatar-kit:build: [32mDTS[39m ⚡️ Build success in 1228ms
+@reading-advantage/avatar-kit:build: [32mDTS[39m [1mdist/index.d.ts [22m[32m13.26 KB[39m
+@reading-advantage/integrations-github:build: cache bypass, force executing fee1500b595a184b
+@reading-advantage/integrations-github:build: $ tsc
+@reading-advantage/activity-tutorial:build: cache bypass, force executing 9e215f1ae6b2f69a
+@reading-advantage/activity-tutorial:build: $ tsc
+@reading-advantage/db:build: cache bypass, force executing 6934a47b9c10a0b4
+@reading-advantage/db:build: $ tsc --project tsconfig.build.json
+@reading-advantage/knowledge-space-core:build: cache bypass, force executing a148982a0c21ae39
+@reading-advantage/knowledge-space-core:build: $ tsc
+@reading-advantage/advantage-play-kit:build: cache bypass, force executing 63593b3b82aba0d5
+@reading-advantage/advantage-play-kit:build: $ tsc
+@reading-advantage/activity-runtime:build: cache bypass, force executing 18db70704bacb03c
+@reading-advantage/activity-runtime:build: $ node scripts/clean-dist.mjs && tsc
+@reading-advantage/auth:build: cache bypass, force executing 3d1a3a12ebcd5fcb
+@reading-advantage/auth:build: $ tsc
+@reading-advantage/auth:test: cache bypass, force executing efcea5b318761f13
+@reading-advantage/auth:test: $ vitest run
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/auth[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/company-identity/__tests__/cookies.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/company-identity/__tests__/environment-contracts.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/session.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/public-url.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/session-student-policy.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/auth:test:  [31m❯[39m src/__tests__/phase-7-closeout.test.ts [2m([22m[2m13 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 276[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m tech-debt.md exists at the expected path[32m 1[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the recorded closeout revision contains the resolved registry row[32m 6[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the recorded closeout row records a closed status[32m 5[2mms[22m[39m
+@reading-advantage/auth:test: [31m     [31m×[31m tech-debt.md stays within the 50-line working-memory cap after the new row is added[39m[32m 3[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md exists at the expected path[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md contains a 2026-06-06 entry tagged with this track id[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md entry mentions at least one of the two flagged non-obvious topics[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m lessons-learned.md stays within the 50-line working-memory cap after the new entry is added[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the track dir is moved to measure/archive/[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the track dir is no longer at measure/tracks/[32m 0[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m measure/tracks.md no longer has a pending [ ] entry for this track[32m 1[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the most recent commit that touched the track dir has a git notes note[32m 144[2mms[22m[39m
+@reading-advantage/auth:test:      [32m✓[39m the git notes note mentions this track id by name[32m 111[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/phase-2-intern-role-widening.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/session-auth-strength.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit-retention-config.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-store.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/permissions.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/company-identity/__tests__/client.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 528[2mms[22m[39m
+@reading-advantage/auth:test:      [33m[2m✓[22m[39m keeps encoded slash variants on the registered product origin [33m 301[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/server.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/tenant.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/phase-6-quality-gates.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/phase-1-docs.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/assert.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/auth-security-phase4-readme.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/rate-limit-cleanup.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/rate-limit-cleanup-adversarial.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-fastpath-adversarial.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-adversarial.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/credential-account.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-cleanup.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention-job.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/rate-limit-cleanup-adversarial.test.ts[2m > [22m[2mrate-limit cleanup — adversarial boundary probes[2m > [22m[2mrunCleanupWithLock returns a { deleted: number } shape on lock-miss
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/product-scope.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-cleanup-adversarial.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/password-schema.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/credential-account.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit-retention-job.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-readme.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/roles.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/wave0-phase2-rate-limit-architecture.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit-captcha.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/rate-limit.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention-boundary.integration.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/audit-retention.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/auth:test:  [2m[90m↓[39m[22m src/__tests__/audit-retention-boundary.integration.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention-job.integration.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/auth-security-phase1-session-contracts.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [90mstderr[2m | src/__tests__/audit-retention.integration.test.ts
+@reading-advantage/auth:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test:  [2m[90m↓[39m[22m src/__tests__/audit-retention-job.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/auth:test:  [2m[90m↓[39m[22m src/__tests__/audit-retention.integration.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/auth-security-phase1-session-contracts.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/auth:test:  [32m✓[39m src/__tests__/password.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 1704[2mms[22m[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [41m[1m FAIL [22m[49m src/__tests__/phase-7-closeout.test.ts[2m > [22mPhase 7 — Task 1: measure/tech-debt.md records retention/DSAR delivery[2m > [22mtech-debt.md stays within the 50-line working-memory cap after the new row is added
+@reading-advantage/auth:test: [31m[1mAssertionError[22m: tech-debt.md is the working-memory registry and must stay ≤ 50 lines per AGENTS.md. Current line count is 57; the closeout work adds a new row for "audit_log_retention_dsar_20260605", so the file must be pruned to fit.: expected 57 to be less than or equal to 50[39m
+@reading-advantage/auth:test: [36m [2m❯[22m src/__tests__/phase-7-closeout.test.ts:[2m188:7[22m[39m
+@reading-advantage/auth:test:     [90m186|[39m         [32m`[39m[36m${[39mlineCount[36m}[39m[32m; the closeout work adds a new row for `[39m [33m+[39m
+@reading-advantage/auth:test:     [90m187|[39m         [32m`"[39m[36m${[39m[33mTRACK_ID[39m[36m}[39m[32m", so the file must be pruned to fit.`[39m[33m,[39m
+@reading-advantage/auth:test:     [90m188|[39m     )[33m.[39m[34mtoBeLessThanOrEqual[39m([34m50[39m)[33m;[39m
+@reading-advantage/auth:test:     [90m   |[39m       [31m^[39m
+@reading-advantage/auth:test:     [90m189|[39m   })[33m;[39m
+@reading-advantage/auth:test:     [90m190|[39m })[33m;[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m34 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (38)[39m
+@reading-advantage/auth:test: [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m353 passed[39m[22m[2m | [22m[33m9 skipped[39m[90m (363)[39m
+@reading-advantage/auth:test: [2m   Start at [22m 02:46:52
+@reading-advantage/auth:test: [2m   Duration [22m 2.89s[2m (transform 2.87s, setup 0ms, import 11.60s, tests 3.00s, environment 4ms)[22m
+@reading-advantage/auth:test: 
+@reading-advantage/auth:test: [ELIFECYCLE] Test failed. See above for more details.
+@reading-advantage/auth#test:  WARNING  command finished with error, but continuing...
+@reading-advantage/srs-engine:build: cache bypass, force executing 39267272488feea3
+@reading-advantage/srs-engine:build: $ tsc
+@reading-advantage/sales-knowledge:build: cache bypass, force executing f1be54c19b389a2f
+@reading-advantage/sales-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/codecamp-knowledge:build: cache bypass, force executing 204c9d3f16d0891b
+@reading-advantage/codecamp-knowledge:build: $ tsc && node scripts/copy-data.mjs
+@reading-advantage/domain:build: cache bypass, force executing 5f8940568fa248b8
+@reading-advantage/domain:build: $ tsc
+@reading-advantage/webhooks:test: cache bypass, force executing 9a6c558cd255c487
+@reading-advantage/webhooks:test: $ vitest run
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/webhooks[39m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [31m❯[39m src/__tests__/phase-7-closeout.test.ts [2m([22m[2m16 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 72[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m tech-debt.md exists at the expected Measure path[32m 2[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m tech-debt.md row tagged 2026-05-15 codecamp_review is flipped to Resolved[32m 6[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m tech-debt.md 2026-05-15 row references the resolving commit (3dc3167a) and the Phase 1 preflight commit (92eeca19)[32m 5[2mms[22m[39m
+@reading-advantage/webhooks:test: [31m     [31m×[31m tech-debt.md stays within the bounded-memory cap (≤ 51 lines incl. trailing newline)[39m[32m 4[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m lessons-learned.md exists at the expected Measure path[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m contains an entry tagged (2026-06-12, codecamp_review_ai_consolidation_20260605)[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m entry captures the adapter-factory DI-seam lesson (AIClient ↔ reviewExercise bridge)[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m entry captures at least one of: OpenRouter-as-OpenAI-variant, blast-radius, credential-gated preflight[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m lessons-learned.md stays within the bounded-memory cap (≤ 51 lines incl. trailing newline)[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the track dir is moved to measure/archive/[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the track dir is no longer at measure/tracks/[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the archive dir preserves the full artefact set (plan/spec/metadata/test-strategy)[32m 0[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m tracks.md flips the codecamp_review_ai_consolidation_20260605 entry to [x] with the archive link[32m 2[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the archive move commit has a git notes note[32m 35[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the git notes note mentions this track id by name[32m 7[2mms[22m[39m
+@reading-advantage/webhooks:test:      [32m✓[39m the git notes note references the resolving commit (3dc3167a)[32m 7[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when secret is not set
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] GITHUB_WEBHOOK_SECRET is not set
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when signature is valid but timestamp is stale (>300s)
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796499429 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when timestamp exceeds boundary by 1 second
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796499728 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when timestamp is NaN even with a valid signature
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp NaN is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mverifyWebhookSignature[2m > [22m[2mreturns false when timestamp is infinite even with a valid signature
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp Infinity is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mfetchPrDiff[2m > [22m[2mreturns mock diff when no token is provided
+@reading-advantage/webhooks:test: [22m[39m[GitHub Client] No token provided; returning mock diff for development
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mpostPrComment[2m > [22m[2mreturns early when no token is provided
+@reading-advantage/webhooks:test: [22m[39m[GitHub Client] No token provided; skipping PR comment
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-client.test.ts[2m > [22m[2mpostReviewComment[2m > [22m[2mreturns early when no token is provided
+@reading-advantage/webhooks:test: [22m[39m[GitHub Client] No token provided; skipping review comment
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-client.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-success-settle.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-claim-cas.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-retry-then-succeed.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-idempotent-redelivery.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-enqueue.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-6-acceptance.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/incident-review-worker-supersession.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-review.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-enqueue.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/review-worker-outcomes.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-normalize-pr-key.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/incident-review-worker-supersession.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook-idempotency.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-success-settle.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-6-acceptance.test.ts[2m > [22m[2mPhase 6: codecamp PR-review path — integration + acceptance[2m > [22m[2mdispatches the durable worker without running review or persistence inside the webhook
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2menqueues then dispatches the durable worker after acknowledging the webhook
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 401 when timestamp header is stale despite a valid signature
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796499432 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-6-acceptance.test.ts[2m > [22m[2mPhase 6: codecamp PR-review path — integration + acceptance[2m > [22m[2mwebhook enqueues a review job and returns 200 without awaiting the review
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-6-acceptance.test.ts[2m > [22m[2mPhase 6: codecamp PR-review path — integration + acceptance[2m > [22m[2mwebhook does not run reviewExercise inline on AIClient rejection
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 401 when signed body timestamp is stale and no timestamp header is present
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796499432 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-retry-then-succeed.test.ts[2m > [22m[2mPhase 5 — retry then succeed[2m > [22m[2mMock throws attempts 1-2 and succeeds on 3; final status reviewed, one advisory comment
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mdurably supersedes the old worker claim before resetting an existing review to pending
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mreplay attack (stale timestamp) → 401, never enqueue[2m > [22m[2mtimestamp older than MAX_TIMESTAMP_SKEW_SECONDS is rejected
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796499672 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mreplay attack (stale timestamp) → 401, never enqueue[2m > [22m[2mtimestamp from the future (far ahead) is rejected
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Replay attack detected: timestamp 1796500392 is outside max skew 300s
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-6-acceptance.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 400 when payload fails validation
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Payload validation failed: {
+@reading-advantage/webhooks:test:   formErrors: [],
+@reading-advantage/webhooks:test:   fieldErrors: { pull_request: [ [32m'Required'[39m, [32m'Required'[39m, [32m'Required'[39m, [32m'Required'[39m ] }
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-idempotent-redelivery.test.ts[2m > [22m[2mPhase 5 — idempotent redelivery[2m > [22m[2mduplicate webhook delivery results in exactly one PR comment
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-idempotent-redelivery.test.ts[2m > [22m[2mPhase 5 — idempotent redelivery[2m > [22m[2mduplicate webhook delivery results in exactly one PR comment
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mreplay attack (stale timestamp) → 401, never enqueue[2m > [22m[2mtimestamp within the skew window is accepted (boundary)
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 200 and re-triggers review for synchronize on existing PR
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 200 and creates review for opened event on new PR
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/2
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 200 when no matching exercise repo is found
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] No matching exercise repo for https://github.com/org/repo
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook.test.ts[2m > [22m[2mGitHub webhook handler[2m > [22m[2mreturns 200 when no codecamp user matches the GitHub login
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] No codecamp user found for GitHub user: unknown-user
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mreturns 500, releases the delivery marker, and leaves the review untouched when durable enqueue fails
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mdoes not call an AI provider directly from the webhook handler
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mleaves the review pending until the durable worker records an outcome
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mnever turns a webhook request into a merge gate
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-review.test.ts[2m > [22m[2mGitHub webhook — review path uses the AIClient abstraction[2m > [22m[2mREWRITTEN FOR TRACK webhook_review_reliability_20260605: AIClient rejection returns 200 but does NOT stamp reviewed status
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Re-triggered review for PR: https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-idempotent-redelivery.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 41[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mhuge payload (~1MB) does not crash the worker
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-review.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mJSON with prototype pollution key (__proto__) does not crash and is not enqueued
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mJSON missing required fields returns 400, not 500
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Payload validation failed: { formErrors: [], fieldErrors: { pull_request: [ [32m'Required'[39m ] } }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mJSON with empty base.repo.html_url returns 400, not 500
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Payload validation failed: { formErrors: [], fieldErrors: { pull_request: [ [32m'Invalid url'[39m ] } }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mmalicious / malformed payloads[2m > [22m[2mJSON with wrong types (number where string expected) returns 400, not 500
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Payload validation failed: {
+@reading-advantage/webhooks:test:   formErrors: [],
+@reading-advantage/webhooks:test:   fieldErrors: { pull_request: [ [32m'Expected string, received number'[39m ] }
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mduplicate x-github-delivery suppression[2m > [22m[2mtwo deliveries with the same deliveryId result in exactly one enqueue
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/adversarial-webhook-flow.test.ts[2m > [22m[2mAdversarial — webhook signature / payload / replay / dedup[2m > [22m[2mduplicate x-github-delivery suppression[2m > [22m[2mduplicate delivery for a successful review does NOT cause a second comment
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-retry-then-succeed.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 40[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-webhook.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-webhook-flow.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/review-worker-outcomes.test.ts[2m > [22m[2mPhase 2 — empty stripped diff skipped outcome (FR-3)[2m > [22m[2msettles succeeded with outcome='skipped_generated' when the stripped diff is empty
+@reading-advantage/webhooks:test: [22m[39m{
+@reading-advantage/webhooks:test:   event: [32m'reviewJob.settled'[39m,
+@reading-advantage/webhooks:test:   reviewJobId: [32m'job-1'[39m,
+@reading-advantage/webhooks:test:   reviewId: [32m'6dbf6554-9fa7-4a42-974a-b956b63a4c90'[39m,
+@reading-advantage/webhooks:test:   outcome: [32m'skipped_generated'[39m,
+@reading-advantage/webhooks:test:   reason: [32m'[SKIPPED_GENERATED] dist/bundle.js'[39m
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-normalize-pr-key.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-claim-cas.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/review-worker-outcomes.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-dead-code.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/adversarial-backoff.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook-idempotency.test.ts[2m > [22m[2mGitHub webhook idempotency by delivery id[2m > [22m[2mdoes not let an invalid-timestamp request poison the delivery id cache
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-exhaust-to-dead.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/review-worker-deadline.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook-idempotency.test.ts[2m > [22m[2mGitHub webhook idempotency by delivery id[2m > [22m[2mdoes not create two reviews for two deliveries with the same delivery id
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-webhook-idempotency.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-claim-skip-locked.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-happy-path.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook-ack-latency.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-exhaust-to-dead.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-2-enqueue-idempotent.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-2-enqueue-idempotent.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/incident-review-worker-lifecycle.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-reclaim-stuck.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/adversarial-backoff.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-exhaust-to-dead.test.ts[2m > [22m[2mPhase 5 — exhaust to dead[2m > [22m[2mMock always throws; review row stays pending and no comment is posted
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/incident-review-worker-identity.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-exhaust-to-dead.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 41[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/github-webhook-ack-latency.test.ts[2m > [22m[2mGitHub webhook ACK latency[2m > [22m[2mreturns HTTP 200 before the LLM review promise resolves
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/github-webhook-ack-latency.test.ts[2m > [22m[2mGitHub webhook ACK latency[2m > [22m[2mreturns HTTP 200 before the LLM review promise resolves
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Failed to enqueue review job: DrizzleQueryError: Failed query: insert into "review_jobs" ("id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default, $11, default, default) on conflict ("pr_owner","pr_repo","pr_pull_number") do update set "payload_json" = $12, "delivery_id" = $13, "pr_url" = $14, "status" = $15, "attempts" = $16, "next_attempt_at" = $17, "last_error" = $18, "claimed_at" = $19, "claimed_by" = $20, "review_id" = $21, "updated_at" = $22 returning "id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at"
+@reading-advantage/webhooks:test: params: org,repo,1,{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}},ack-latency-001,https://github.com/org/repo/pull/1,pending,0,5,2026-12-05T19:47:14.614Z,pr1,{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}},ack-latency-001,https://github.com/org/repo/pull/1,pending,0,2026-12-05T19:47:14.614Z,,,,pr1,2026-12-05T19:47:14.614Z
+@reading-advantage/webhooks:test:     at PostgresJsPreparedQuery.queryWithCache (file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mdrizzle-orm[24m/pg-core/session.js:41:15)
+@reading-advantage/webhooks:test: [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+@reading-advantage/webhooks:test:     at file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mdrizzle-orm[24m/postgres-js/session.js:37:20
+@reading-advantage/webhooks:test:     at enqueueReviewJob [90m(/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/webhooks/[39msrc/review-worker.ts:260:24[90m)[39m
+@reading-advantage/webhooks:test:     at Array.<anonymous> [90m(/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/webhooks/[39msrc/github.ts:305:9[90m)[39m
+@reading-advantage/webhooks:test:     at [90m/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/webhooks/[39msrc/__tests__/github-webhook-ack-latency.test.ts:190:29
+@reading-advantage/webhooks:test:     at file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:20 {
+@reading-advantage/webhooks:test:   query: [32m'insert into "review_jobs" ("id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default, $11, default, default) on conflict ("pr_owner","pr_repo","pr_pull_number") do update set "payload_json" = $12, "delivery_id" = $13, "pr_url" = $14, "status" = $15, "attempts" = $16, "next_attempt_at" = $17, "last_error" = $18, "claimed_at" = $19, "claimed_by" = $20, "review_id" = $21, "updated_at" = $22 returning "id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at"'[39m,
+@reading-advantage/webhooks:test:   params: [
+@reading-advantage/webhooks:test:     [32m'org'[39m,
+@reading-advantage/webhooks:test:     [32m'repo'[39m,
+@reading-advantage/webhooks:test:     [33m1[39m,
+@reading-advantage/webhooks:test:     [32m'{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}}'[39m,
+@reading-advantage/webhooks:test:     [32m'ack-latency-001'[39m,
+@reading-advantage/webhooks:test:     [32m'https://github.com/org/repo/pull/1'[39m,
+@reading-advantage/webhooks:test:     [32m'pending'[39m,
+@reading-advantage/webhooks:test:     [33m0[39m,
+@reading-advantage/webhooks:test:     [33m5[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:47:14.614Z'[39m,
+@reading-advantage/webhooks:test:     [32m'pr1'[39m,
+@reading-advantage/webhooks:test:     [32m'{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}}'[39m,
+@reading-advantage/webhooks:test:     [32m'ack-latency-001'[39m,
+@reading-advantage/webhooks:test:     [32m'https://github.com/org/repo/pull/1'[39m,
+@reading-advantage/webhooks:test:     [32m'pending'[39m,
+@reading-advantage/webhooks:test:     [33m0[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:47:14.614Z'[39m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [32m'pr1'[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:47:14.614Z'[39m
+@reading-advantage/webhooks:test:   ],
+@reading-advantage/webhooks:test:   cause: PostgresError: password authentication failed for user "daniebo"
+@reading-advantage/webhooks:test:       at ErrorResponse (file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mpostgres[24m/src/connection.js:817:22)
+@reading-advantage/webhooks:test:       at handle (file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mpostgres[24m/src/connection.js:489:6)
+@reading-advantage/webhooks:test:       at Socket.data (file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mpostgres[24m/src/connection.js:324:9)
+@reading-advantage/webhooks:test:   [90m    at Socket.emit (node:events:509:28)[39m
+@reading-advantage/webhooks:test:   [90m    at addChunk (node:internal/streams/readable:563:12)[39m
+@reading-advantage/webhooks:test:   [90m    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)[39m
+@reading-advantage/webhooks:test:   [90m    at Socket.Readable.push (node:internal/streams/readable:394:5)[39m
+@reading-advantage/webhooks:test:   [90m    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)[39m {
+@reading-advantage/webhooks:test:     severity_local: [32m'FATAL'[39m,
+@reading-advantage/webhooks:test:     severity: [32m'FATAL'[39m,
+@reading-advantage/webhooks:test:     code: [32m'28P01'[39m,
+@reading-advantage/webhooks:test:     file: [32m'auth.c'[39m,
+@reading-advantage/webhooks:test:     line: [32m'331'[39m,
+@reading-advantage/webhooks:test:     routine: [32m'auth_failed'[39m
+@reading-advantage/webhooks:test:   }
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: [GitHub Webhook] Error processing PR event: DrizzleQueryError: Failed query: insert into "review_jobs" ("id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default, $11, default, default) on conflict ("pr_owner","pr_repo","pr_pull_number") do update set "payload_json" = $12, "delivery_id" = $13, "pr_url" = $14, "status" = $15, "attempts" = $16, "next_attempt_at" = $17, "last_error" = $18, "claimed_at" = $19, "claimed_by" = $20, "review_id" = $21, "updated_at" = $22 returning "id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at"
+@reading-advantage/webhooks:test: params: org,repo,1,{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}},ack-latency-001,https://github.com/org/repo/pull/1,pending,0,5,2026-12-05T19:47:14.614Z,pr1,{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}},ack-latency-001,https://github.com/org/repo/pull/1,pending,0,2026-12-05T19:47:14.614Z,,,,pr1,2026-12-05T19:47:14.614Z
+@reading-advantage/webhooks:test:     at PostgresJsPreparedQuery.queryWithCache (file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mdrizzle-orm[24m/pg-core/session.js:41:15)
+@reading-advantage/webhooks:test: [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+@reading-advantage/webhooks:test:     at file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mdrizzle-orm[24m/postgres-js/session.js:37:20
+@reading-advantage/webhooks:test:     at enqueueReviewJob [90m(/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/webhooks/[39msrc/review-worker.ts:260:24[90m)[39m
+@reading-advantage/webhooks:test:     at Array.<anonymous> [90m(/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/webhooks/[39msrc/github.ts:305:9[90m)[39m
+@reading-advantage/webhooks:test:     at [90m/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/webhooks/[39msrc/__tests__/github-webhook-ack-latency.test.ts:190:29
+@reading-advantage/webhooks:test:     at file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:20 {
+@reading-advantage/webhooks:test:   query: [32m'insert into "review_jobs" ("id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default, $11, default, default) on conflict ("pr_owner","pr_repo","pr_pull_number") do update set "payload_json" = $12, "delivery_id" = $13, "pr_url" = $14, "status" = $15, "attempts" = $16, "next_attempt_at" = $17, "last_error" = $18, "claimed_at" = $19, "claimed_by" = $20, "review_id" = $21, "updated_at" = $22 returning "id", "pr_owner", "pr_repo", "pr_pull_number", "payload_json", "delivery_id", "pr_url", "status", "attempts", "max_attempts", "next_attempt_at", "last_error", "claimed_at", "claimed_by", "review_id", "created_at", "updated_at"'[39m,
+@reading-advantage/webhooks:test:   params: [
+@reading-advantage/webhooks:test:     [32m'org'[39m,
+@reading-advantage/webhooks:test:     [32m'repo'[39m,
+@reading-advantage/webhooks:test:     [33m1[39m,
+@reading-advantage/webhooks:test:     [32m'{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}}'[39m,
+@reading-advantage/webhooks:test:     [32m'ack-latency-001'[39m,
+@reading-advantage/webhooks:test:     [32m'https://github.com/org/repo/pull/1'[39m,
+@reading-advantage/webhooks:test:     [32m'pending'[39m,
+@reading-advantage/webhooks:test:     [33m0[39m,
+@reading-advantage/webhooks:test:     [33m5[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:47:14.614Z'[39m,
+@reading-advantage/webhooks:test:     [32m'pr1'[39m,
+@reading-advantage/webhooks:test:     [32m'{"action":"opened","pull_request":{"html_url":"https://github.com/org/repo/pull/1","head":{"ref":"feature-branch","sha":"abc123"},"base":{"ref":"main","repo":{"full_name":"org/repo","html_url":"https://github.com/org/repo"}},"user":{"login":"intern1"}}}'[39m,
+@reading-advantage/webhooks:test:     [32m'ack-latency-001'[39m,
+@reading-advantage/webhooks:test:     [32m'https://github.com/org/repo/pull/1'[39m,
+@reading-advantage/webhooks:test:     [32m'pending'[39m,
+@reading-advantage/webhooks:test:     [33m0[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:47:14.614Z'[39m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [1mnull[22m,
+@reading-advantage/webhooks:test:     [32m'pr1'[39m,
+@reading-advantage/webhooks:test:     [32m'2026-12-05T19:47:14.614Z'[39m
+@reading-advantage/webhooks:test:   ],
+@reading-advantage/webhooks:test:   cause: PostgresError: password authentication failed for user "daniebo"
+@reading-advantage/webhooks:test:       at ErrorResponse (file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mpostgres[24m/src/connection.js:817:22)
+@reading-advantage/webhooks:test:       at handle (file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mpostgres[24m/src/connection.js:489:6)
+@reading-advantage/webhooks:test:       at Socket.data (file:///home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/[4mpostgres[24m/src/connection.js:324:9)
+@reading-advantage/webhooks:test:   [90m    at Socket.emit (node:events:509:28)[39m
+@reading-advantage/webhooks:test:   [90m    at addChunk (node:internal/streams/readable:563:12)[39m
+@reading-advantage/webhooks:test:   [90m    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)[39m
+@reading-advantage/webhooks:test:   [90m    at Socket.Readable.push (node:internal/streams/readable:394:5)[39m
+@reading-advantage/webhooks:test:   [90m    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)[39m {
+@reading-advantage/webhooks:test:     severity_local: [32m'FATAL'[39m,
+@reading-advantage/webhooks:test:     severity: [32m'FATAL'[39m,
+@reading-advantage/webhooks:test:     code: [32m'28P01'[39m,
+@reading-advantage/webhooks:test:     file: [32m'auth.c'[39m,
+@reading-advantage/webhooks:test:     line: [32m'331'[39m,
+@reading-advantage/webhooks:test:     routine: [32m'auth_failed'[39m
+@reading-advantage/webhooks:test:   }
+@reading-advantage/webhooks:test: }
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/github-webhook-ack-latency.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 60[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-claim-skip-locked.test.ts [2m([22m[2m8 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts[2m > [22m[2mPhase 2 — webhook ACKs after enqueue[2m > [22m[2mreturns HTTP 200 synchronously after enqueue
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts[2m > [22m[2mPhase 2 — webhook ACKs after enqueue[2m > [22m[2mcalls enqueueReviewJob exactly once
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-2-enqueue-url-normalization.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts[2m > [22m[2mPhase 2 — webhook ACKs after enqueue[2m > [22m[2mdoes NOT call reviewExercise inline in the webhook handler
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-2-webhook-acks-after-enqueue.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstdout[2m | src/__tests__/phase-5-happy-path.test.ts[2m > [22m[2mPhase 5 — happy path E2E[2m > [22m[2mwebhook → enqueue → worker → review → comment → DB; one comment, succeeded
+@reading-advantage/webhooks:test: [22m[39m[GitHub Webhook] Created PR review for https://github.com/org/repo/pull/1
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-exhaust-to-dead.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-5-happy-path.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 34[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-2-enqueue-url-normalization.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/review-worker-deadline.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-3-retry-backoff.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/phase-5-concurrency.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [90mstderr[2m | src/__tests__/durable-task2-settle-limit-characterization.test.ts
+@reading-advantage/webhooks:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-reclaim-stuck.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/phase-3-retry-backoff.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/webhooks:test:  [32m✓[39m src/__tests__/durable-task2-settle-limit-characterization.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/webhooks:test:  [2m[90m↓[39m[22m src/__tests__/phase-5-concurrency.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [41m[1m FAIL [22m[49m src/__tests__/phase-7-closeout.test.ts[2m > [22mPhase 7 — Task 1: tech-debt.md 2026-05-15 row marks Duplicate `generateReview` Resolved[2m > [22mtech-debt.md stays within the bounded-memory cap (≤ 51 lines incl. trailing newline)
+@reading-advantage/webhooks:test: [31m[1mAssertionError[22m: tech-debt.md is 57 lines; the file's header caps it at 50. The Phase 7 closeout must not push it further over the cap — prune resolved entries first if other rows need to be added.: expected 57 to be less than or equal to 51[39m
+@reading-advantage/webhooks:test: [36m [2m❯[22m src/__tests__/phase-7-closeout.test.ts:[2m239:7[22m[39m
+@reading-advantage/webhooks:test:     [90m237|[39m         "The Phase 7 closeout must not push it further over the cap — …
+@reading-advantage/webhooks:test:     [90m238|[39m         [32m"prune resolved entries first if other rows need to be added."[39m[33m,[39m
+@reading-advantage/webhooks:test:     [90m239|[39m     )[33m.[39m[34mtoBeLessThanOrEqual[39m([34m51[39m)[33m;[39m
+@reading-advantage/webhooks:test:     [90m   |[39m       [31m^[39m
+@reading-advantage/webhooks:test:     [90m240|[39m   })[33m;[39m
+@reading-advantage/webhooks:test:     [90m241|[39m })[33m;[39m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m30 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (32)[39m
+@reading-advantage/webhooks:test: [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m239 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (243)[39m
+@reading-advantage/webhooks:test: [2m   Start at [22m 02:47:08
+@reading-advantage/webhooks:test: [2m   Duration [22m 7.24s[2m (transform 13.35s, setup 0ms, import 64.64s, tests 853ms, environment 4ms)[22m
+@reading-advantage/webhooks:test: 
+@reading-advantage/webhooks:test: [ELIFECYCLE] Test failed. See above for more details.
+@reading-advantage/webhooks#test:  WARNING  command finished with error, but continuing...
+ ERROR  @reading-advantage/auth#test: command (/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/auth) /tmp/p9bin/pnpm run test exited (1)
+ ERROR  @reading-advantage/webhooks#test: command (/home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/webhooks) /tmp/p9bin/pnpm run test exited (1)
+
+ Tasks:    16 successful, 18 total
+Cached:    0 cached, 18 total
+  Time:    52.734s 
+Failed:    @reading-advantage/auth#test, @reading-advantage/webhooks#test
+
+ ERROR  run failed: command  exited (1)

@@ -1,0 +1,36 @@
+GATE=N1
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N1
+START_EPOCH=1796191064
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=7.26
+MEMAVAIL_MB_START=16454
+SWAPFREE_KIB_START=2285548
+DISK_FREE_MB=484208
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/science-advantage
+
+ ✓ lib/observability/__tests__/eslint-no-console.adversarial.test.ts (4 tests) 3825ms
+     ✓ flags a known production-code `console.info` site (proves the main rule is active, not just the fixture override)  1481ms
+     ✓ reports severity=error (not warning) on the production-code site  768ms
+     ✓ does NOT flag the legitimate logger sink (`lib/observability/logger.ts`)  810ms
+     ✓ flags `console.log`, `console.info`, AND `console.debug` on a per-fixture variant (boundary coverage for spec FR-7)  764ms
+ ✓ lib/observability/__tests__/eslint-no-console.test.ts (2 tests) 1475ms
+     ✓ exits non-zero on bad.ts (raw `console.log` must be flagged by the rule)  752ms
+     ✓ exits zero on good.ts (`logger.info` must NOT be flagged by the rule)  721ms
+ ✓ lib/observability/__tests__/eslint-no-console.exclusions.test.ts (2 tests) 1501ms
+     ✓ scripts/** files are excluded from no-console (CLI tools use console.log)  716ms
+     ✓ vitest.integration.global-setup.ts is excluded from no-console (test infrastructure)  784ms
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  12:57:45
+   Duration  9.67s (transform 97ms, setup 209ms, import 103ms, tests 6.80s, environment 2.18s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json/N1-control-1.json
+STEP_EXIT_1=0
+COMBINED_EXIT=0
+SWAPFREE_KIB_END=2285656
+DISK_FREE_MB_END=483955
+EXIT=0
+ELAPSED_S=11

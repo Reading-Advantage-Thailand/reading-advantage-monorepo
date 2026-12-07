@@ -1,0 +1,62 @@
+Measure Jr Green log, Stage A of P7.5, track typescript7_native_migration_20260710.
+Model: openai/gpt-6-luna. No coder was spawned.
+
+Checks at start: `phase_base_sha` resolved to `6b1e1d158f5b9d328cef00b9ac2140f72bb70104`.
+The supplied `role_base_sha` resolved to HEAD: `aade5f5107bf8d3bcd242f25f1d9ca12b25112b9`.
+The tree held the app record and two patch exports from the prior interrupted Green turn.
+The committed Red changes are inside `phase_base_sha..HEAD`. The candidate tree stayed at C2 and remained clean.
+
+The targeted Red command was rerun from `red-6d4e3c6-p75e.log`. It exited 0: 74 tests ran, 74 passed, `OK`.
+The Stage A `GREEN_TEST_COMMAND` below exited 0: 74 tests ran, 74 passed, `OK`.
+The record includes all 16 P7.5 gate entries. The Stage A gate logs, upload listing, frozen-install log, and patch exports are committed.
+The cloud config gate ran 10 tests and passed. The frozen install reports `FROZEN_EXIT=0`.
+The upload has 8,240 files and 204,763,928 bytes.
+
+C1 is `a0451623b17fadd11a979d372a241e0a7cb0d5f7`.
+C2 is `be4d52e8910a5e7a7bc88cba2fef4e1f0e6bd4b8`, the clean candidate HEAD.
+The evidence commit is `5866be69d5fa90355457c61e72499b3a2859399c`.
+The plan-evidence commit is `455a223a2376cfac70f7d9a9cebaa6111ea87f9b`.
+P7.5 stays `[~]` because Stage B still needs the PM Cloud Build.
+
+`bash measure/doctor.sh` stopped at the architecture check. The analyzer input snapshot hash does not match current bytes.
+The documented Stage A test gate passed. No `gcloud` command, Primary build, push, or deploy ran.
+
+P75_CLOUD_BUILD_REQUEST
+C1: a0451623b17fadd11a979d372a241e0a7cb0d5f7
+C2: be4d52e8910a5e7a7bc88cba2fef4e1f0e6bd4b8
+submit_directory: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+config: measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml
+log: measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-build-candidate-cloudbuild.log
+upload_files: 8240
+upload_bytes: 204763928
+frozen_exit: 0
+command: gcloud builds submit --config measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml --ignore-file measure/runs/typescript7_native_migration_20260710/p75/.gcloudignore --substitutions=_SOURCE_COMMIT=be4d52e8910a5e7a7bc88cba2fef4e1f0e6bd4b8 .
+The PM adds the project and region flags. This role ran no `gcloud` command.
+END_P75_CLOUD_BUILD_REQUEST
+
+GREEN_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb 9d1825a67e8342559cd8e14d010ce1e0738944ce bcb3a65661cde19aabd82866efb08cadfc55d079 7fbdd46588e32af46a6ec178e67bb6f9fd68cb23 03a2ed75f872d6d372dfa153f5dc50a67bba20e9 189a170ca312101d36318d1b9f0e6f900be15ef0 481210f176e443a56cf627e7adae8cc2080139d8 9fb65b84e8eb19a749e4ce99482c049d21a0e7e1 cbbf5c927927eebe5b9197a37c83ed86b74b44a1 e2699c3561e070bd50849f8b1a6d443f47a8ab2e 483a8e7c3e9b12baf46f74664a1d6fb68a0c5702 56c2061de481e61a333064d3e0b67a338db79428 5866be69d5fa90355457c61e72499b3a2859399c 455a223a2376cfac70f7d9a9cebaa6111ea87f9b" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Stage A, P7.5
+phase_base_sha: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+role_base_sha: aade5f5107bf8d3bcd242f25f1d9ca12b25112b9
+implementation_evidence_commit: 5866be69d5fa90355457c61e72499b3a2859399c
+plan_evidence_commit: 455a223a2376cfac70f7d9a9cebaa6111ea87f9b
+resulting_head: the Green-log commit that follows plan commit 455a223a2376cfac70f7d9a9cebaa6111ea87f9b; see final handoff for its SHA
+candidate_c1: a0451623b17fadd11a979d372a241e0a7cb0d5f7
+candidate_c2: be4d52e8910a5e7a7bc88cba2fef4e1f0e6bd4b8
+tasks_marked_x: none; P7.5 remains [~]
+tasks_marked_b: none
+red_command_result: exit 0; 74 tests ran; 74 passed; OK
+green_command_result: exit 0; 74 tests ran; 74 passed; OK
+cloud_config_gate: 10 tests passed
+cloud_upload: 8240 files; 204763928 bytes
+frozen_install: FROZEN_EXIT=0
+new_files: measure/runs/typescript7_native_migration_20260710/green-aade5f5-p75a.log; evidence/phase7/patches/P7-all.patch; evidence/phase7/patches/P7-5-cloudbuild-tooling.patch; evidence/phase7/raw-logs/P7.5-build-control.log; evidence/phase7/raw-logs/P7.5-cloud-config.log; evidence/phase7/raw-logs/P7.5-cloud-frozen.log; evidence/phase7/raw-logs/P7.5-cloud-upload-list.log; evidence/phase7/raw-logs/P7.5-consumers.log; evidence/phase7/raw-logs/P7.5-install.log; evidence/phase7/raw-logs/P7.5-lint.log; evidence/phase7/raw-logs/P7.5-oxc-candidate.log; evidence/phase7/raw-logs/P7.5-prebuild-candidate.log; evidence/phase7/raw-logs/P7.5-prebuild-control.log; evidence/phase7/raw-logs/P7.5-res-candidate.log; evidence/phase7/raw-logs/P7.5-res-control.log; evidence/phase7/raw-logs/P7.5-standalone-control.log; evidence/phase7/raw-logs/P7.5-tests-candidate.log; evidence/phase7/raw-logs/P7.5-tests-control.log; evidence/phase7/raw-logs/P7.5-types-candidate.log; evidence/phase7/raw-logs/P7.5-types-control.log; app-record.json updated
+plan_updated: Stage A evidence recorded; no task marker changed
+known_issue: measure/doctor.sh architecture check stops on analyzer input snapshot hash mismatch
+handoff: Stage A passed. P7.5 remains [~] until the PM returns the Cloud Build id, status, and complete log for Stage B.
+END_MEASURE_AGENT_RESULT

@@ -1176,7 +1176,7 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
 
 ## Phase 4: Cloudflare preparation, not the move (PM step 2)
 
-- [ ] Task: Inventory the Node-only dependencies.
+- [b] Task: Inventory the Node-only dependencies. — deferred:daniel (Daniel decision 2026-11-29, no Cloudflare migration for now; revisit only on a new decision)
   - What: for each Node-only dependency, give the `package.json` path and line and the import
     sites (file and line). Start with `sharp` (`apps/science-advantage`,
     `apps/www-reading-advantage`, `apps/primary-advantage`, `apps/reading-advantage`), `pg`
@@ -1189,24 +1189,24 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
   - Done when: each row has a path, a line, and at least one import site, or the text "no
     import site found"; a second `grep` of `package.json` files finds no Node-only dependency
     that the inventory misses.
-- [ ] Task: Write the adapter plan.
+- [b] Task: Write the adapter plan. — deferred:daniel (Daniel decision 2026-11-29, no Cloudflare migration for now; revisit only on a new decision)
   - What: for `packages/db`, storage, auth, and integrations, state the current state, the
     adapter interface, the owner module, and the rule that apps do not import these packages
     directly. Mark each app import that already goes through an adapter and each that does not.
   - Files: `cloudflare-node-inventory.md` (adapter section).
   - Done when: each of the four areas has a current-state count of direct app imports, a
     target interface name, and an ordered list of the apps to change; no code moved.
-- [ ] Task: Answer Daniel's question 3 with evidence.
+- [b] Task: Answer Daniel's question 3 with evidence. — deferred:daniel (Daniel decision 2026-11-29, no Cloudflare migration for now; revisit only on a new decision)
   - What: answer "Has it not done that?" from the inventory: which parts are transportable
     now, which are not, and the number of direct imports that block a Workers build.
   - Files: `cloudflare-node-inventory.md` (answer section).
   - Done when: the answer cites at least one counted fact per area and names the separate
     Cloudflare track as the owner of the move; `git diff --stat` shows no file outside this
     track changed in the phase.
-- [ ] Task: Cloudflare trials use the free tier. Any paid plan or a new account cost goes to Daniel as a spend Task with the price before the spend.
-- [ ] Task: Cloudflare trial on Reading Advantage: build, adapter, a preview URL, smoke test; no production traffic, the team deploys — not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay); revisit only on a new decision
-- [ ] Task: Cloudflare trial on Storytime (same steps, after Reading Advantage runs clean) — not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay); revisit only on a new decision
-- [ ] Task: Measure - User Manual Verification 'Phase 4: Cloudflare preparation, not the move (PM step 2)' (Protocol in workflow.md).
+- [b] Task: Cloudflare trials use the free tier. Any paid plan or a new account cost goes to Daniel as a spend Task with the price before the spend. — deferred:daniel (Daniel decision 2026-11-29, no Cloudflare migration for now; revisit only on a new decision)
+- [b] Task: Cloudflare trial on Reading Advantage: build, adapter, a preview URL, smoke test; no production traffic, the team deploys — not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay); revisit only on a new decision — deferred:daniel (Daniel decision 2026-11-29, no Cloudflare migration for now; revisit only on a new decision)
+- [b] Task: Cloudflare trial on Storytime (same steps, after Reading Advantage runs clean) — not started: Daniel decision 2026-11-29, no Cloudflare migration for now (PM relay); revisit only on a new decision — deferred:daniel (Daniel decision 2026-11-29, no Cloudflare migration for now; revisit only on a new decision)
+- [b] Task: Measure - User Manual Verification 'Phase 4: Cloudflare preparation, not the move (PM step 2)' (Protocol in workflow.md). — deferred:daniel (Daniel decision 2026-11-29, no Cloudflare migration for now; revisit only on a new decision)
 
 ### Superseded rollout plan (historical prose, not an active phase)
 

@@ -1,0 +1,9 @@
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/domain
+
+
+ Test Files  184 passed | 4 skipped (188)
+      Tests  2346 passed | 19 skipped (2365)
+   Start at  03:03:33
+   Duration  144.33s (transform 4.63s, setup 1.15s, import 59.12s, tests 67.36s, environment 15ms)
+

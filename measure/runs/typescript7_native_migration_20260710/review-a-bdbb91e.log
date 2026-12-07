@@ -1,0 +1,20 @@
+Measure Review A re-review; Route openai/gpt-6.2-sol#high; run 7197 family.
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: bdbb91e9499a1b7597bcb625b09c950c36efc957
+audited_head_sha: bdbb91e9499a1b7597bcb625b09c950c36efc957 (verified)
+Candidate 30de2a8f26cac89312c3948f14fd9b03d6369755 unchanged.
+Exact Red gap-closing command: Ran 113 tests in 26.804s, OK.
+F1 closed: the C1 raw EXIT mismatch fails; the old 100-test C7 log and record fail. A claimed 113 count on the former log still fails on the missing test name. Missing record and missing EXIT also fail.
+The C7 check reads prior evidence, not the live result. The dedicated Phase 6 module count stays 113 when a separate future-phase module adds tests. Keep the completed Phase 6 module frozen.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: none
+tests_run: exact 113-test command OK; both prior false-pass reproductions and three additional missing/inconsistent evidence fixtures fail as expected
+files_changed: review-a-bdbb91e.json and .log
+plan_updates: none
+known_failures: none in the re-review scope
+handoff: F1 closed; F2 remains closed. Accept Phase 6 Review A. Use a separate test module for later phases.
+END_MEASURE_AGENT_RESULT

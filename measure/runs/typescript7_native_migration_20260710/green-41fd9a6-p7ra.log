@@ -1,0 +1,48 @@
+Measure Jr Green log: Phase 7 Review A and B evidence remediation, track typescript7_native_migration_20260710.
+Model: openai/gpt-6-luna. Red model: claude-agent/sonnet#high. No coder was spawned.
+
+The immutable phase_base_sha is `6b1e1d158f5b9d328cef00b9ac2140f72bb70104`.
+The separate role_base_sha is `41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27`.
+Both values resolve. The committed Red changes are inside phase_base_sha..HEAD.
+The role tree was clean at the start. The candidate tree was not changed.
+
+Review A findings F1-F3 were fixed as record and evidence changes. Review B notes were recorded without candidate changes.
+The app record now lists `routed_unassigned`, `ts_node_primary`, and `g71_decision` under `owner_items`.
+It records the mastery-engine contract test state on both trees. The root manifest edit remains Phase 9 work.
+The three gate bodies were copied byte for byte into `evidence/phase7/scripts/`.
+The original `CMD=` fields remain execution history. Repository script paths are recorded beside them.
+The Storytime parity count was 1,587 in its log. Review A observed 1,589 with zero diffs.
+The parity walker does not exclude `dist`, so generated file state can change the count.
+No parity rerun was required.
+Review B's Primary decision keeps `oxc-parser` undeclared until Phase 9 manifest work.
+The upload listing held 7,733 files and 203,401,041 bytes. The archive held 7,571 files and 193.0 MiB.
+The difference was 162 files and about 1 MiB. Available ignore rules did not explain it.
+
+GREEN_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb 9d1825a67e8342559cd8e14d010ce1e0738944ce bcb3a65661cde19aabd82866efb08cadfc55d079 7fbdd46588e32af46a6ec178e67bb6f9fd68cb23 03a2ed75f872d6d372dfa153f5dc50a67bba20e9 189a170ca312101d36318d1b9f0e6f900be15ef0 481210f176e443a56cf627e7adae8cc2080139d8 9fb65b84e8eb19a749e4ce99482c049d21a0e7e1 cbbf5c927927eebe5b9197a37c83ed86b74b44a1 e2699c3561e070bd50849f8b1a6d443f47a8ab2e 483a8e7c3e9b12baf46f74664a1d6fb68a0c5702 56c2061de481e61a333064d3e0b67a338db79428 5866be69d5fa90355457c61e72499b3a2859399c 455a223a2376cfac70f7d9a9cebaa6111ea87f9b f187a143b869a0c9dd72c6866f008fe34e340525 945cc20f668746a7ee96dc4a9d48b1b8a96d3479 0ef0b22885e58d44372b42a0e5d4ff8f55882fd1 029962543089f5853fdcb365c875655d45f151e3 8e59aba18969e166d9afd3b2750a393ecb44b4b7 b8a39fdca21a12a157f9bf40c8e0051979d4d026 848e450475d6a7a268090915e51a0ea856a9edc3 bd0fee7d5679e2cfd461ec9da551ec7641d4a22b 0d7498907c05f9366c6092ce602698f38d96e2f2 c8d5cd35ab0d6f607635f6f3a90f0cb4ccada161 b66cce6964d0ede29a0e92d5554470cf3b56b9bb" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests
+GREEN_TEST_EXECUTION: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/closeout-p7-command.sh'
+GREEN_TEST_RESULT: exit 0; Ran 99 tests; OK.
+The run waited more than 600 seconds for the shared heavy-run lock. It then completed without a rerun.
+
+Implementation and evidence commit: `2271c5825`.
+Plan-evidence commit: `2fc4c6d0c2b57c4712fc40a9229d6acdd50e6e95`.
+No task marker changed. The Phase 7 parent remains `[~]`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 7 Review A/B evidence remediation
+phase_base_sha: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+role_base_sha: 41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27
+implementation_commit: 2271c5825aa5bcc4a5c5ddbce5ee91094f26d765
+plan_evidence_commit: 2fc4c6d0c2b57c4712fc40a9229d6acdd50e6e95
+final_green_head_before_log_commit: 2fc4c6d0c2b57c4712fc40a9229d6acdd50e6e95
+candidate_head: d03c52304d0a907ce3abcc7fe9402d8a6fef3905
+tasks_flipped_x: none; Phase 7 parent remains [~]
+tasks_flipped_b: none
+targeted_red: full Phase 7 module rerun after evidence edits, exit 0; 99 tests; OK
+required_live_gate: full Phase 7 module via heavy-run, exit 0; 99 tests; OK
+new_files: evidence/phase7/scripts/p7-closeout-lock-scan.py; evidence/phase7/scripts/p75-consumers.sh; evidence/phase7/scripts/p75-control-standalone.sh; measure/runs/typescript7_native_migration_20260710/review-a-41fd9a6.json; measure/runs/typescript7_native_migration_20260710/review-b-41fd9a6.json
+handoff: Review A dispositions F1=FIX; F2=FIX; F3=FIX. Review B decisions and upload discrepancy are documented in plan.md and followups.md. No candidate change or gcloud command occurred.
+dispositions: F1=FIX; F2=FIX; F3=FIX
+END_MEASURE_AGENT_RESULT

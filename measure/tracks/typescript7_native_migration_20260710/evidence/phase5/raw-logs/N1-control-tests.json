@@ -1,0 +1,42 @@
+[
+ {
+  "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.adversarial.test.ts",
+  "name": "Adversarial: FR-7 ESLint `no-console` rule enforcement flags a known production-code `console.info` site (proves the main rule is active, not just the fixture override)",
+  "status": "passed"
+ },
+ {
+  "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.adversarial.test.ts",
+  "name": "Adversarial: FR-7 ESLint `no-console` rule enforcement reports severity=error (not warning) on the production-code site",
+  "status": "passed"
+ },
+ {
+  "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.adversarial.test.ts",
+  "name": "Adversarial: FR-7 ESLint `no-console` rule enforcement does NOT flag the legitimate logger sink (`lib/observability/logger.ts`)",
+  "status": "passed"
+ },
+ {
+  "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.adversarial.test.ts",
+  "name": "Adversarial: FR-7 ESLint `no-console` rule enforcement flags `console.log`, `console.info`, AND `console.debug` on a per-fixture variant (boundary coverage for spec FR-7)",
+  "status": "passed"
+ },
+ {
+  "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.exclusions.test.ts",
+  "name": "FR-7 `no-console` exclusions for scripts/ and test infrastructure scripts/** files are excluded from no-console (CLI tools use console.log)",
+  "status": "passed"
+ },
+ {
+  "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.exclusions.test.ts",
+  "name": "FR-7 `no-console` exclusions for scripts/ and test infrastructure vitest.integration.global-setup.ts is excluded from no-console (test infrastructure)",
+  "status": "passed"
+ },
+ {
+  "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.test.ts",
+  "name": "FR-7 ESLint `no-console` rule on micro-fixtures exits non-zero on bad.ts (raw `console.log` must be flagged by the rule)",
+  "status": "passed"
+ },
+ {
+  "file": "apps/science-advantage/lib/observability/__tests__/eslint-no-console.test.ts",
+  "name": "FR-7 ESLint `no-console` rule on micro-fixtures exits zero on good.ts (`logger.info` must NOT be flagged by the rule)",
+  "status": "passed"
+ }
+]

@@ -1,0 +1,5 @@
+[
+ "scripts/production-readiness.test.ts :: Sales production readiness > seeds only deterministic approved curriculum and gates exact completeness",
+ "scripts/sales-curriculum-production.test.ts :: Sales production curriculum contract > has exact stable cardinalities and unique deterministic IDs",
+ "scripts/sales-curriculum-reconciliation.test.ts :: Sales curriculum predecessor reconciliation > pins and independently verifies the exact approved post-write graph"
+]

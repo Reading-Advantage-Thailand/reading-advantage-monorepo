@@ -1,0 +1,40 @@
+From 14db86dc7d2ef796369dbf3ff58652e4212e32f4 Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Wed, 2 Dec 2026 19:08:14 +0700
+Subject: [PATCH] chore(ts7): p6.3 domain declares esbuild 0.28.1 (track_id:
+ typescript7_native_migration_20260710)
+
+---
+ packages/domain/package.json | 1 +
+ pnpm-lock.yaml               | 3 +++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/packages/domain/package.json b/packages/domain/package.json
+index 6c9b02826..70f1282ba 100644
+--- a/packages/domain/package.json
++++ b/packages/domain/package.json
+@@ -227,6 +227,7 @@
+     "@reading-advantage/config": "workspace:*",
+     "@types/node": "catalog:",
+     "@types/qrcode": "^1.5.6",
++    "esbuild": "0.28.1",
+     "typescript": "5.9.3",
+     "vitest": "4.1.8"
+   }
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 40fa6ae59..4cdbcb018 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -2982,6 +2982,9 @@ importers:
+       '@types/qrcode':
+         specifier: ^1.5.6
+         version: 1.5.6
++      esbuild:
++        specifier: 0.28.1
++        version: 0.28.1
+       typescript:
+         specifier: 7.0.2
+         version: 7.0.2
+-- 
+2.53.0
+

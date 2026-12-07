@@ -1,0 +1,26 @@
+GATE=P7.2-ctl-types
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-storytime.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5
+START_EPOCH=1796247895
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.83
+MEMAVAIL_MB_START=12849
+SWAPFREE_KIB_START=3048632
+DISK_FREE_MB=483766
+COLD_STATE=1
+SEEDED=0
+GENERATED_TYPES_PRESENT=1
+CHECK_TYPES_SCRIPT=tsc --noEmit
+
+SEG_1_CMD=tsc --noEmit
+SEG_1_EXIT=0
+SEG_1_DIAGNOSTICS=0
+TS2307_COUNT=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 5.9.3
+SWAPFREE_KIB_END=3049884
+DISK_FREE_MB_END=483746
+EXIT=0
+ELAPSED_S=7

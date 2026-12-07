@@ -1,0 +1,20 @@
+GATE=P6.5-prebuild-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/prebuild-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 @reading-advantage/activity-tutorial...
+START_EPOCH=1796217213
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.19
+MEMAVAIL_MB_START=17150
+SWAPFREE_KIB_START=2311040
+DISK_FREE_MB=463212
+BUILD_PACKAGE_COUNT=2
+Scope: 2 of 49 workspace projects
+$ tsc
+PREBUILD_EXIT=0
+DIST_CHECKER_IMPORT=oxc-parser
+SWAPFREE_KIB_END=2311040
+DISK_FREE_MB_END=463212
+EXIT=0
+ELAPSED_S=1

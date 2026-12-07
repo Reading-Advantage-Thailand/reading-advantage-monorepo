@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "b357cc906cefc0fd5ba89973445f437e597afe76",
+  "role_base_sha": "b357cc906cefc0fd5ba89973445f437e597afe76",
+  "audited_head_sha": "b357cc906cefc0fd5ba89973445f437e597afe76",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "status": "fail",
+  "summary": "F1 through F5 and D5 are closed. All 77 Green tests pass. Current raw reports are accurate. The D3 remediation still permits concealment of a nonzero N3 exit.",
+  "blocking_findings": [
+    "F6 [Blocker] review-a: D3 remediation is incomplete at measure/tests/test_typescript7_native_migration_phase5_tooling.py:4474-4481. The new guard skips an absent raw report when failing_tests is empty. The comparison at :3122-3140 permits the nonzero N3 candidate exit because control_red is true. An in-memory missing N3 report plus empty candidate summary makes the raw-report, comparison, and gate-entry guards all pass. The unchanged gate log records exit 1 and the actual raw report has 14 failures. Require a valid nonempty report for each N1-N5 gate, and require a nonzero N3 candidate exit to have a failure set. This is the same routed D3 failure-concealment contract, not a new product scope."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "E1: HEAD equals b357cc906cefc0fd5ba89973445f437e597afe76. The exact phase diff has 88 paths, all Measure. Remediation has 29 paths. Candidate HEAD equals 37caa96df37c53f2b60c5bc05d701f3931c86c65. The 27-file patch is byte-identical to its candidate commit diff; the parent differs from the phase base only in Measure files. Role root and CI diff is empty. Control and candidate resolve TypeScript 5.9.3 and 7.0.2 respectively. R3 does not change the candidate lockfile.",
+    "F1 closed: Candidate checker.ts:130-135 unwraps default and rest parameters; :160 maps parameter names through this helper. Green corpus passes. Independent runTutorialStep probes exercise function declarations and arrow functions with plain, default, optional, rest, destructured and invalid parameters. All 12 results are equal on both trees, with eight true and four false.",
+    "F2 closed: Candidate apps/reading-advantage/package.json:21-22 uses tsx for both scripts, with the existing dev dependency at :174. n-job.sh:63-69 reads the manifest command and starts the loader on a temp input. K4-N6-candidate.log has LOADER_SOURCE=manifest, LOADER_COMMAND=tsx, LOADER_OK=1 and STEP_EXIT_3=0. Both live route and loader startup tests pass. No database script ran.",
+    "F3 closed: No build:legacy-dts remains in the five candidate manifests. _tsup_dts_dirs at test module:2589 and _r3_allowed_patch_paths at :3790 derive the set from the immutable base. Candidate utils/package.json:37 and ui/package.json:25 define dev:dts. K4-watch-dts.log shows first emit and zero TypeScript errors in both watches. The expected timeout stops each probe. tool-decisions.json:3451 records both watches deferred to Phase 6, with a two-command interim flow. Plan:1805-1811 matches. The five builds and ten declaration entrypoint name comparisons pass in the DTS probe.",
+    "F4 closed: tool-decisions.json:1987 and :3201 state the current module argument and all-five-package declaration proof. :3435 records both earlier statements in task1_history with notes. The record generator changes match the record.",
+    "F5 closed: n6-compare.js:15-24 compares missing, extra and unequal keys; n-job.sh:72-73 invokes it for both apps. K4-N6-candidate.log reports 38/38 per app with empty difference lists. Live test at module:4490 compares both maps exactly. The mutation test rejects changed options.",
+    "D5 closed: Patch scope uses phase-base files, not candidate additions (:2589-2635, :3790-3842). test_patch_scope_rejects_a_scratch_file_of_the_candidate passes. The independent patch byte comparison and base preimage check confirm current patch scope.",
+    "D3 actual evidence matches: Independent reads of all ten N1-N5 raw reports give exactly their summary failure sets. N3 control has 96 tests and 10 failures, candidate 96 and 14. The four extra names are the D4 exceptions. The new guard catches the original omission mutation when the report exists. The missing-report fixture exposes F6. No current evidence is concealed.",
+    "E2: Final Green command including b357cc9 runs 77 tests, OK, exit 0. Red log records 77 tests with seven failures. All 18 new tests pass. Only Red de6f8f54b changes the test module in R3. Plan:1444-1451 and the round 3 block agree with the result.",
+    "E3: A4 missing decision record, candidate record and patch fixtures each fail with one assertion and no error. The missing N3 report with empty summary passes all three relevant guards (F6). A3 labeled parsing and A5 plan exit/count are otherwise correct. No exported signature changes. Previous graph review and the same callers apply.",
+    "E4: Deferred dependency declarations, separate watch commands, fresh H2, aggregate lint/check-types and app Jest runs remain disclosed in plan:1822-1827. H2 is a later closeout gate. No new product regression or root/CI drift identified."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 390cdc418..HEAD; git diff --name-only b2ae75e27..HEAD; git log for Phase 5 test module",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <green-2b11245.log GREEN_TEST_COMMAND plus b357cc9>; 77 OK, exit 0",
+    "Python independent patch byte comparison, candidate parent preimages and role root freeze; node TypeScript version in both trees",
+    "Python subprocess node --import tsx --input-type=module -e <public runTutorialStep function and arrow corpus>; 12 identical results",
+    "In-memory unittest.mock.patch _read_text for absent N3-candidate-tests.json and empty N3 summary; three guards pass with 0 failures and 0 errors",
+    "In-memory missing decision, candidate record and patch fixtures; each fails. Independently compared all ten actual raw reports to summaries.",
+    "Read R3 candidate product diff, gate scripts, record changes, raw logs and plan."
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-b357cc9.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-b357cc9.log"
+  ],
+  "test_strategy_violations": [
+    "7a.7 and 7a.11 A4: N3 candidate can fail without a verifiable raw failure set and still pass the gate (F6)."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"Independent checker parity and loader wiring confirm the product fixes; the N3 missing-report fixture still passes."},
+    {"axis":"test_meaning","score":3,"evidence":"All 77 tests pass but the three N3 guards also pass when the report is absent and summary is empty."},
+    {"axis":"scope_discipline","score":5,"evidence":"The patch is byte-identical to the 27-file candidate commit and the R3 product diff touches only seven approved paths."},
+    {"axis":"evidence_quality","score":4,"evidence":"All ten actual raw reports match their summaries, and both Jest option maps compare exactly."}
+  ]
+}

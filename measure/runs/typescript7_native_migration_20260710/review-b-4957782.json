@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)",
+  "phase_base_sha": "99b8e6b73a40e06bd4b0e1ba3946784923d666bc",
+  "role_base_sha": "4957782ea4cc3459cbe5cf3c174cb0321b2adab0",
+  "audited_head_sha": "4957782ea4cc3459cbe5cf3c174cb0321b2adab0",
+  "candidate_head": "3aa160765ab66ec6cfd2e4ce8b1f5156b3258984",
+  "candidate_code_base": "d01ba7227ae69fee6b690dfc4a967c04c52f53b7",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The Phase 9 candidate diff d01ba7227..3aa160765 passes the security review with no blocking finding. The lockfile adds typescript 7.0.2 with its 20 integrity-hashed platform packages plus the declared oxc-parser key, with no git, URL, or tarball dependency, no install script, and no binary download outside the declared platform packages. The CI workflow diff adds only the two TypeScript resolution gate steps, with no new secret, permission, deploy, or push line and no action ref changed. The guard pins 7.0.2 and the two scoped config keys are exact in the test, the workspace file, and the resolution script, and the resolution script reads only local files. The Cloud Build tooling holds no push, deploy, secret, or Artifact Registry write, the upload carries only tracked files with placeholder .env.example values, and the step log and submit record hold no secret value. The role branch diff touches only measure/ paths and nothing is pushed. Three nonblocking findings stay open: the pre-existing BE-1 image-size advisory that keeps the live version guard red on both trees, the switch record naming only oxc-parser while the candidate also promotes esbuild and unrs-resolver to direct devDependencies, and the P7/P9_PROBE_OUT env mismatch that leaves the spawn probe silent while the record discloses the fallback compiler proof honestly.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 (pre-existing, phase-neutral): the live security version guard tests/security-upgrade-version-guard.test.ts is red on BOTH the control tree (ts7-control-p8, P9.2-C2-ctl.log) and the candidate (P9.1-guard.log, P9.2-C2-cand.log) with 'version-guard failures (1)' — one locked version (the documented image-size advisory, baseline exception BE-1 in plan.md) sits below the fixed version of a critical/high advisory. Phase 9 neither introduced nor worsened it; the pin-exactness part of the guard passes with the new 7.0.2 pins, and the plan and record disclose BE-1 instead of claiming it resolved (A6 satisfied). The advisory stays an open security posture item for the PM backlog, outside this phase's diff.",
+    "N2 (record completeness): switch-record.json lock.new_keys names only 'oxc-parser', but the candidate also adds direct devDependencies esbuild 0.28.1 (apps/accounting/package.json, packages/domain/package.json) and unrs-resolver 1.12.2 (apps/storytime/package.json). Both packages were already locked at the code base with integrity hashes (esbuild@0.28.1 at lock line 10079, unrs-resolver@1.12.2 at line 14000 in the base lockfile), so no new lock key, no new integrity surface, and no new binary download (@esbuild/* platform entries: 300 at base, unchanged in the diff). These promotions close the plan's documented residual risk (plan.md lines 1680 and 1824: 'esbuild and oxc-parser are not declared in the manifests of packages/domain'). The record should name them in a future revision; the supply-chain risk is nil.",
+    "N3 (dead probe wiring): measure/runs/.../p9/build-probe.js reads process.env.P7_PROBE_OUT while cloudbuild-p9.yaml line 100 exports P9_PROBE_OUT, so the spawn probe writes nothing and the step log records BUILD_TSC_SPAWNS=0, BUILD_TSC_PKG_VERSION=none (P9.3-primary-cloudbuild.log lines 602-604). No overstatement results: closeout.json discloses 'compiler proof BUILD_BUILDINFO_VERSION=7.0.2 and Finished TypeScript when BUILD_TSC_SPAWNS=0', the guard test_primary_cloud_log (measure/tests/test_typescript7_native_migration_phase9_ci.py lines 2818-2870) accepts exactly that fallback, and the log independently holds TSC_VERSION=Version 7.0.2 (lines 105, 200) and BUILD_BUILDINFO_VERSION=7.0.2 (line 607). Fix the env name in a later phase record if the spawn-level proof is wanted."
+  ],
+  "evidence": [
+    "Provenance: role worktree ts7-phase5 HEAD = 4957782ea4cc3459cbe5cf3c174cb0321b2adab0 (git rev-parse); candidate ts7-candidate-p9 branch ts7/phase9-20261205 HEAD = 3aa160765ab66ec6cfd2e4ce8b1f5156b3258984 (git rev-parse); switch-record.json code_base.commit = d01ba7227ae69fee6b690dfc4a967c04c52f53b7 matches the supplied P9_CODE_BASE.",
+    "Lockfile: git diff d01ba7227..3aa160765 -- pnpm-lock.yaml adds typescript@7.0.2 (integrity sha512-8FYau..., lock line 14165) with 20 '@typescript/typescript-*' optional platform packages, each with its own integrity plus cpu/os fields (lock lines 8491-8620); oxc-parser@0.148.0 (integrity sha512-syxUK..., line 12558) with '@oxc-parser/binding-*' platform packages (e.g. binding-linux-x64-musl, integrity sha512-qQoPDZ..., line 6137).",
+    "Lockfile: zero added lines contain git+, github:, http, tarball, file:, link:, hasInstallScript, requiresBuild, postinstall or preinstall (grep over the added diff lines); 'grep -c hasInstallScript pnpm-lock.yaml' returns 0 at head and 0 at base; the only npm: alias is typescript5 = npm:typescript@5.9.3 in the four alias owners, matching record exceptions EX-2..EX-5.",
+    "Overrides: pnpm-workspace.yaml diff holds exactly typescript: 7.0.2 plus the two scoped keys '@reading-advantage/config>typescript': 5.9.3 and '@reading-advantage/config>typescript-eslint': 8.61.0; no blanket npm:typescript or catalog:typescript form; scripts/ci/typescript-resolution.mjs lines 165-178 fail the gate on any such form.",
+    "CI: git diff d01ba7227..3aa160765 -- .github/workflows/ is one file (.github/workflows/ci.yml), 6 added lines, two 'TypeScript resolution gate' steps (lines 154-155 and 334-335); the diff touches no uses:, permissions:, secrets. or deploy/push line, so the existing action refs and the permissions block are unchanged.",
+    "Guard pins: tests/security-upgrade-version-guard.test.ts diff sets REQUIRED_OVERRIDE_PINS typescript '7.0.2' plus the two scoped keys verbatim; the adversarial files swap ts.transpileModule for esbuild.transformSync (esbuild already locked at base); scripts/ci/typescript-resolution.mjs lines 19-33 hold ROOT_PIN '7.0.2', the config-host control pin 5.9.3, and the same two scoped keys.",
+    "Resolution script: scripts/ci/typescript-resolution.mjs imports only node:module, node:fs, node:path, node:url; it reads manifests, pnpm-workspace.yaml and node_modules trees and writes nothing; no network primitive and no child_process import (file read in full, lines 1-245).",
+    "Cloud Build: measure/runs/.../p9/cloudbuild-p9.yaml holds seven build steps (metadata, install, prebuild, build, build-summary, standalone-probe, listing-and-done), options machineType E2_HIGHCPU_8 and logging CLOUD_LOGGING_ONLY; no images: field, no push, no deploy, no secret manager step, no Artifact Registry write; substitution _NEXT_PUBLIC_STORAGE_BUCKET_NAME defaults to 'placeholder-bucket'.",
+    "Cloud Build upload: primary-cloudbuild-command.md builds the source as 'git archive' of commit 3aa160765 plus the p9 tooling overlay, so only tracked files upload; the only tracked .env-named files are .env.example templates with placeholder values (apps/primary-advantage/.env.example holds postgres:postgres@localhost); p9/.gcloudignore includes the expanded .gitignore rules and excludes '**/.env*' in every app; build-probe.js and build-summary.js do local file I/O only (read in full).",
+    "Cloud Build logs: secret-pattern grep (AIza, AKIA, ghp_, BEGIN PRIVATE KEY, ya29., authorization, token, password) over P9.3-primary-cloudbuild.log and P9.3-primary-cloudbuild-submit.log hits only route names in build output (forgot-password, card-token) and file paths; the submit record holds only a GCS source bucket name, build id, region and SUCCESS status; BUILD_ENV_VALUE_NEXT_PUBLIC_STORAGE_BUCKET_NAME=placeholder-bucket (log line 204); TSC_VERSION=Version 7.0.2 (lines 105, 190, 200); BUILD_BUILDINFO_VERSION=7.0.2 (line 607); CB_DONE=1 (line 2161).",
+    "Scope of role branch: git diff --name-only 99b8e6b73..HEAD in ts7-phase5 contains only measure/ paths (grep -v '^measure/' count 0); the diff adds evidence logs, records and guard tests only.",
+    "Nothing pushed: origin/master = d01ba7227ae69fee6b690dfc4a967c04c52f53b7 in the remote ref list; 'git branch -r --contains 3aa160765' returns nothing in the candidate and 'git branch -r --contains HEAD' returns nothing in the role worktree; no ts7-named remote-tracking ref exists. One read-only 'git ls-remote' ref query was run to confirm the remote master sha; it changed no state and is noted in the .log.",
+    "A2 (consent-blind publish gate): not applicable — no test or code in the d01ba7227..3aa160765 diff flips a draft to published status; the diff touches compiler resolution, CI steps and transpile-call replacements only (git diff --name-only list read in full).",
+    "A6 (registry overstatement): measure/tracks.md line 48 marks the track Active with no claim that the Phase 9 CI or a security state is resolved; switch-record.json ci section records 'observed_runs: 0' with owner pm and the reason 'the three real CI runs need a push and an explicit PM word; no push ran'; the security guard red line is disclosed as BE-1 in plan.md, so the copy does not outrun the implementation.",
+    "N1 evidence: P9.1-guard.log (candidate) and P9.2-C2-ctl.log (control) both hold 'FAIL tests/security-upgrade-version-guard.test.ts :: live version guard fails ... version-guard failures (1)', 'Tests 29 passed', 'TESTS_EXIT=1', 'EXIT=1'; plan.md line 1410 documents the image-size advisory line as the BE-1 exception carried from Phase 5."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD -> 4957782ea4cc3459cbe5cf3c174cb0321b2adab0",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 rev-parse HEAD -> 3aa160765ab66ec6cfd2e4ce8b1f5156b3258984 (branch ts7/phase9-20261205)",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 diff --name-only 99b8e6b73a40e06bd4b0e1ba3946784923d666bc..HEAD | grep -v '^measure/' -> 0 lines",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 diff --name-only d01ba7227..3aa160765 -> 118 paths, all manifests, configs, tests, pnpm-lock.yaml, pnpm-workspace.yaml, scripts/ci/typescript-resolution.mjs, .github/workflows/ci.yml",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 diff d01ba7227..3aa160765 -- pnpm-lock.yaml | grep -E '^+' | grep -iE 'tarball|github\\.com|git\\+|git:|http:|hasInstallScript|requiresBuild: true|postinstall|preinstall' -> only the aws-sdk advisory warning text, no dependency source",
+    "grep -c hasInstallScript pnpm-lock.yaml -> 0 at head; git show d01ba7227:pnpm-lock.yaml | grep -c hasInstallScript -> 0 at base",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 diff d01ba7227..3aa160765 -- .github/workflows/ -> one file ci.yml, 6 added lines, no uses:/permissions:/secrets./deploy/push line changed",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 diff d01ba7227..3aa160765 -- '**/package.json' | grep -E '^[+] .*specifier' -> 47 typescript 7.0.2, 9 oxc-parser 0.148.0, 4 typescript5 npm alias, 1 typescript-eslint 8.61.0, 1 unrs-resolver 1.12.2, 1 esbuild 0.28.1",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 branch -r --contains 3aa160765 -> empty; git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch -r --contains HEAD -> empty; git rev-parse origin/master -> d01ba7227ae69fee6b690dfc4a967c04c52f53b7",
+    "grep -inE 'AIza|ya29\\.|-----BEGIN|AKIA|ghp_|authorization' over evidence/phase9/P9.3-primary-cloudbuild-submit.log and raw-logs/P9.3-primary-cloudbuild.log -> only route names and file paths, no secret value",
+    "grep -nE 'TSC_VERSION|BUILD_BUILDINFO_VERSION|CB_DONE|BUILD_TSC_SPAWNS' raw-logs/P9.3-primary-cloudbuild.log -> TSC_VERSION=Version 7.0.2 (105, 190, 200), BUILD_BUILDINFO_VERSION=7.0.2 (607), CB_DONE=1 (2161), BUILD_TSC_SPAWNS=0 (602)",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 ls-files | grep -iE '\\.env($|\\.)|\\.pem$|\\.key$|secret' -> only .env.example templates and test files with secret in the name",
+    "python3 json.load on measure/runs/typescript7_native_migration_20260710/review-b-4957782.json -> valid JSON, schema_version 1, status pass"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-4957782.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-4957782.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode-go/glm-5.3#high, picker run_id 8386",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The record's claims match the artifacts: TSC_VERSION=Version 7.0.2 at P9.3-primary-cloudbuild.log lines 105/200 and BUILD_BUILDINFO_VERSION=7.0.2 at line 607, while the spawn probe stays silent from the P7/P9_PROBE_OUT env mismatch (nonblocking N3)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 56-test phase module passes (green-893fee25e-p9r3.log: Ran 56 tests, OK, exit 0) and the version-guard pin-exactness part is green with the new 7.0.2 pins; the one live-advisory failure is disclosed as BE-1 on both trees rather than hidden."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The 118-file diff is the mechanical compiler switch; the only additions beyond it (esbuild and unrs-resolver direct devDependencies) close the residual risk that plan.md lines 1680 and 1824 already document (nonblocking N2)."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim in this audit names a command result or a file:line: lock greps, the CI 6-line diff, guard-test diffs, the cloudbuild yaml read in full, and the labeled log lines in the raw-logs directory."
+    }
+  ]
+}

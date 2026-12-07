@@ -1,0 +1,1599 @@
+{
+  "schema_version": "p7-app-record-1",
+  "phase_base_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "strategy_commit": "99ee81a9b6ea11646e11243179c0ef648954f6ae",
+  "candidate": {
+    "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7",
+    "branch": "ts7/candidate-p7",
+    "base_commit": "30de2a8f26cac89312c3948f14fd9b03d6369755",
+    "task_commits": [
+      "c8d9f3d8706f050a1ef01065ab1cbc22aa37bc8b",
+      "5545498ca94e71ab28db43638f8629cdf32f41c5",
+      "97c50b9a45fee158e359dda11544da2417843a77",
+      "63f2d5ec54dbd4522b22f5dbbed4d347741c7cec",
+      "697656907a0221819a73bc12a64705a4e7e649b7",
+      "a0451623b17fadd11a979d372a241e0a7cb0d5f7",
+      "d03c52304d0a907ce3abcc7fe9402d8a6fef3905"
+    ],
+    "evidence_commits": [
+      {
+        "task": "P7.5",
+        "commit": "be4d52e8910a5e7a7bc88cba2fef4e1f0e6bd4b8",
+        "paths": [
+          "measure/runs/typescript7_native_migration_20260710/p75/.gcloudignore",
+          "measure/runs/typescript7_native_migration_20260710/p75/build-probe.js",
+          "measure/runs/typescript7_native_migration_20260710/p75/build-summary.js",
+          "measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml"
+        ]
+      },
+      {
+        "task": "P7.5",
+        "commit": "4daa2707d405975fec3b7fcdcb514bbef137005a",
+        "paths": [
+          ".gcloudignore-p75",
+          "measure/runs/typescript7_native_migration_20260710/p75/.gcloudignore",
+          "measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml"
+        ]
+      }
+    ],
+    "failed_attempts": [
+      {
+        "build_id": "28568cf6-de97-4e3c-81ef-211b327103d8",
+        "status": "FAILURE",
+        "source_commit": "4daa2707d405975fec3b7fcdcb514bbef137005a",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-build-candidate-cloudbuild-28568cf6.log"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "accounts-tests",
+      "app": "accounts",
+      "kind": "tests",
+      "status": "fixed",
+      "fix_class": "parser-swap",
+      "task": "P7.1",
+      "exceptions": [],
+      "control": {
+        "exit": 0,
+        "failing": [],
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-control.log",
+        "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/accounts-control.json"
+      },
+      "candidate": {
+        "exit": 0,
+        "failing": [],
+        "diagnostics": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-candidate.log",
+        "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/accounts-candidate.json"
+      },
+      "parity": {
+        "script": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/parity-accounts.js",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-parity.log"
+      },
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-candidate.log"
+    },
+    {
+      "id": "accounts-types",
+      "app": "accounts",
+      "kind": "types",
+      "status": "fixed",
+      "fix_class": "config",
+      "task": "P7.1",
+      "exceptions": [],
+      "control": {
+        "exit": 0,
+        "failing": [],
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-types-control.log"
+      },
+      "candidate": {
+        "exit": 0,
+        "failing": [],
+        "diagnostics": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-types-candidate.log"
+      },
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-types-candidate.log"
+    },
+    {
+      "id": "storytime-tests",
+      "app": "storytime",
+      "kind": "tests",
+      "status": "fixed",
+      "fix_class": "parser-swap",
+      "task": "P7.2",
+      "exceptions": [
+        "BE-P7-1"
+      ],
+      "control": {
+        "exit": 1,
+        "failing": [
+          "phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract holds no duplicated file row in the media list",
+          "phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract kills a media list that duplicates a file row (mutant document)",
+          "phase5-adversarial.test.ts :: Phase 5 adversarial preconditions (A4) names the hand-off package, the week file, and the media list document",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) counts every media file of the receiver output once",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) counts the audio, the picture, and the video files of the list",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) gives every media row its kind, its rule, its size, and its type",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) holds every media file that sits under 192 kbps",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) holds the media list document",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) names the six label items that hold no file",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) shows the bitrate deviation of the received phoneme bank"
+        ],
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-control.log",
+        "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/storytime-control.json"
+      },
+      "candidate": {
+        "exit": 1,
+        "failing": [
+          "phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract holds no duplicated file row in the media list",
+          "phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract kills a media list that duplicates a file row (mutant document)",
+          "phase5-adversarial.test.ts :: Phase 5 adversarial preconditions (A4) names the hand-off package, the week file, and the media list document",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) counts every media file of the receiver output once",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) counts the audio, the picture, and the video files of the list",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) gives every media row its kind, its rule, its size, and its type",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) holds every media file that sits under 192 kbps",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) holds the media list document",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) names the six label items that hold no file",
+          "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) shows the bitrate deviation of the received phoneme bank"
+        ],
+        "diagnostics": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-candidate.log",
+        "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/storytime-candidate.json"
+      },
+      "parity": {
+        "script": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/parity-storytime.js",
+        "control_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-parity.log",
+        "candidate_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-parity.log"
+      },
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-candidate.log"
+    },
+    {
+      "id": "storytime-types",
+      "app": "storytime",
+      "kind": "types",
+      "status": "fixed",
+      "fix_class": "config",
+      "task": "P7.2",
+      "exceptions": [],
+      "control": {
+        "exit": 0,
+        "failing": [],
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-ctl-types.log"
+      },
+      "candidate": {
+        "exit": 0,
+        "failing": [],
+        "diagnostics": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-types-candidate.log"
+      },
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-types-candidate.log"
+    },
+    {
+      "id": "www-reading-advantage-tests",
+      "app": "www-reading-advantage",
+      "kind": "tests",
+      "status": "fixed",
+      "fix_class": "parser-swap",
+      "task": "P7.3",
+      "exceptions": [
+        "BE-P7-2"
+      ],
+      "control": {
+        "exit": 1,
+        "failing": [
+          "primary-page-images.test.ts :: drift guard finds every fixture string in the brief and the image list"
+        ],
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-control.log",
+        "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/www-control.json"
+      },
+      "candidate": {
+        "exit": 1,
+        "failing": [
+          "primary-page-images.test.ts :: drift guard finds every fixture string in the brief and the image list"
+        ],
+        "diagnostics": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-candidate.log",
+        "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/www-candidate.json"
+      },
+      "parity": {
+        "script": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/parity-www.js",
+        "control_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-parity.log",
+        "candidate_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-parity.log"
+      },
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-candidate.log"
+    },
+    {
+      "id": "www-reading-advantage-types",
+      "app": "www-reading-advantage",
+      "kind": "types",
+      "status": "fixed",
+      "fix_class": "config",
+      "task": "P7.3",
+      "exceptions": [],
+      "control": {
+        "exit": 0,
+        "failing": [],
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-control.log"
+      },
+      "candidate": {
+        "exit": 0,
+        "failing": [],
+        "diagnostics": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-candidate.log"
+      },
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-candidate.log"
+    },
+    {
+      "id": "marketing-tests",
+      "app": "marketing",
+      "kind": "tests",
+      "status": "fixed",
+      "fix_class": "parser-swap",
+      "task": "P7.4",
+      "exceptions": [],
+      "control": {
+        "exit": 0,
+        "failing": [],
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-control.log",
+        "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/marketing-control.json"
+      },
+      "candidate": {
+        "exit": 0,
+        "failing": [],
+        "diagnostics": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-candidate.log",
+        "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/marketing-candidate.json"
+      },
+      "parity": {
+        "script": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/parity-marketing.js",
+        "control_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-parity.log",
+        "candidate_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-parity.log"
+      },
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-candidate.log"
+    },
+    {
+      "id": "marketing-types",
+      "app": "marketing",
+      "kind": "types",
+      "status": "fixed",
+      "fix_class": "config",
+      "task": "P7.4",
+      "exceptions": [],
+      "control": {
+        "exit": 0,
+        "failing": [],
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-types-control.log"
+      },
+      "candidate": {
+        "exit": 0,
+        "failing": [],
+        "diagnostics": 0,
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-types-candidate.log"
+      },
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-types-candidate.log"
+    }
+  ],
+  "apps": [
+    {
+      "app": "accounts",
+      "dir": "apps/accounts",
+      "task": "P7.1",
+      "reaches_tutorial": false,
+      "build": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-build-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-build-candidate.log"
+      },
+      "types": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-types-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-types-candidate.log"
+      },
+      "tests": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-candidate.log",
+        "titles": 161
+      },
+      "declared": [
+        {
+          "dependency": "oxc-parser",
+          "version": "0.148.0",
+          "kind": "devDependencies"
+        }
+      ],
+      "hunks": [
+        {
+          "path": "apps/accounts/tsconfig.json",
+          "removed": [
+            "    \"baseUrl\": \".\","
+          ],
+          "added": []
+        }
+      ],
+      "guard": "apps/accounts/lib/server/company-identity-route-bindings.test.ts",
+      "members": {
+        "canHaveModifiers": "ExportNamedDeclaration",
+        "createSourceFile": "Program",
+        "forEachChild": "Node",
+        "getModifiers": "ExportDefaultDeclaration",
+        "isFunctionDeclaration": "Function",
+        "isIdentifier": "Identifier",
+        "isPropertyAccessExpression": "MemberExpression",
+        "isVariableStatement": "VariableDeclaration",
+        "Modifier": "ExportNamedDeclaration",
+        "Node": "Node",
+        "ScriptKind": "Program",
+        "ScriptTarget": "sourceType",
+        "Statement": "Statement",
+        "SyntaxKind": "ExportNamedDeclaration"
+      },
+      "exceptions": [],
+      "preload_note": "BUILD_TSC_SPAWNS counts the node processes whose script path ends in tsc; the first one is recorded as BUILD_TSC_ARGV1."
+    },
+    {
+      "app": "storytime",
+      "dir": "apps/storytime",
+      "task": "P7.2",
+      "reaches_tutorial": false,
+      "classes": {
+        "look-frame.test.tsx": "parser-swap",
+        "look-2d-sound.test.ts": "parser-swap",
+        "look-reduced-motion.test.ts": "parser-swap",
+        "look-brand-chrome.test.ts": "parser-swap",
+        "phase2-shared-package.test.ts": "parser-swap",
+        "phase2-program.test.ts": "parser-swap",
+        "phase1-boundary.test.ts": "resolver-swap"
+      },
+      "members": {
+        "createSourceFile": "Program",
+        "ScriptKind": "Program",
+        "ScriptTarget": "sourceType",
+        "forEachChild": "Node",
+        "Node": "Node",
+        "isStringLiteralLike": "Literal",
+        "isStringLiteral": "StringLiteral",
+        "isIdentifier": "IdentifierName",
+        "isImportDeclaration": "ImportDeclaration",
+        "isExportDeclaration": "ExportAllDeclaration",
+        "isImportEqualsDeclaration": "TSImportEqualsDeclaration",
+        "isExternalModuleReference": "TSExternalModuleReference",
+        "isCallExpression": "CallExpression",
+        "SyntaxKind": "ImportExpression",
+        "StringLiteralLike": "Literal",
+        "isPropertyAccessExpression": "MemberExpression",
+        "isJsxOpeningElement": "JSXOpeningElement",
+        "isJsxSelfClosingElement": "JSXOpeningElement",
+        "isJsxAttribute": "JSXAttribute",
+        "isJsxExpression": "JSXExpressionContainer",
+        "isJsxText": "JSXText",
+        "isTemplateHead": "TemplateElement",
+        "isTemplateMiddle": "TemplateElement",
+        "isVariableDeclaration": "VariableDeclarator",
+        "isArrayLiteralExpression": "ArrayExpression"
+      },
+      "resolver": {
+        "package": "unrs-resolver",
+        "version": "1.12.2",
+        "decision": "G7.1 default: a resolver that the lock already holds"
+      },
+      "resolver_members": {
+        "resolveModuleName": "unrs-resolver ResolverFactory.sync (devDependencies, version 1.12.2); probe log evidence/phase7/raw-logs/P7.2-resolve-candidate.log",
+        "readConfigFile": "node:fs readFileSync with JSON.parse (a plain JSON tsconfig); probe log evidence/phase7/raw-logs/P7.2-resolve-candidate.log",
+        "parseJsonConfigFileContent": "the tsconfig path handed to unrs-resolver, which follows extends and paths; probe log evidence/phase7/raw-logs/P7.2-resolve-candidate.log",
+        "sys": "node:fs readFileSync and existsSync; probe log evidence/phase7/raw-logs/P7.2-resolve-candidate.log"
+      },
+      "build": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-build-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-build-candidate.log"
+      },
+      "types": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-ctl-types.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-types-candidate.log",
+        "seeded": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-types-seeded-candidate.log"
+      },
+      "tests": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-candidate.log",
+        "titles": 2032,
+        "failing": 10
+      },
+      "declared": [
+        {
+          "dependency": "oxc-parser",
+          "version": "0.148.0",
+          "kind": "devDependencies"
+        },
+        {
+          "dependency": "unrs-resolver",
+          "version": "1.12.2",
+          "kind": "devDependencies"
+        }
+      ],
+      "hunks": [],
+      "next_env_d_ts": "generated_untracked",
+      "helper": "apps/storytime/__tests__/helpers/oxc-ast.ts (new file; the six parser guards import it)",
+      "exceptions": [
+        "BE-P7-1"
+      ]
+    },
+    {
+      "app": "www-reading-advantage",
+      "dir": "apps/www-reading-advantage",
+      "task": "P7.3",
+      "reaches_tutorial": false,
+      "classes": {
+        "phase-3-group-b-types.test.ts": "parser-swap",
+        "i18n-update.ts": "parser-swap"
+      },
+      "members": {
+        "createSourceFile": "Program",
+        "ScriptTarget": "sourceType",
+        "ScriptKind": "Program",
+        "Node": "Node",
+        "getText": "Node",
+        "forEachChild": "Node",
+        "isAsExpression": "TSAsExpression",
+        "isTypeAssertionExpression": "TSTypeAssertion",
+        "isNonNullExpression": "TSNonNullExpression",
+        "isSatisfiesExpression": "TSSatisfiesExpression",
+        "PropertyName": "PropertyKey",
+        "SourceFile": "Program",
+        "ObjectLiteralExpression": "ObjectExpression",
+        "PropertyAssignment": "ObjectProperty",
+        "isIdentifier": "IdentifierName",
+        "isStringLiteral": "StringLiteral",
+        "isNumericLiteral": "NumericLiteral",
+        "isStringLiteralLike": "TemplateLiteral",
+        "isObjectLiteralExpression": "ObjectExpression",
+        "isPropertyAssignment": "ObjectProperty",
+        "isVariableStatement": "VariableDeclaration",
+        "isExported": "ExportNamedDeclaration",
+        "getDeclarations": "VariableDeclarator",
+        "getTextValue": "StringLiteral"
+      },
+      "adapter": "apps/www-reading-advantage/scripts/oxc-ts.ts (new file; a ts-named adapter over oxc-parser; both migrated files import it)",
+      "build": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-build-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-build-candidate.log"
+      },
+      "types": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-candidate.log",
+        "seeded_control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-seeded-control.log",
+        "seeded_candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-seeded-candidate.log",
+        "seeded_note": "www-reading-advantage has no import that needs generated types, so the run without next-env.d.ts shows no TS2307"
+      },
+      "tests": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-candidate.log",
+        "titles": 1501,
+        "failing": 1
+      },
+      "i18n_dry_run": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-dryrun-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-dryrun-candidate.log"
+      },
+      "declared": [
+        {
+          "dependency": "oxc-parser",
+          "version": "0.148.0",
+          "kind": "devDependencies"
+        }
+      ],
+      "hunks": [],
+      "exceptions": [
+        "BE-P7-2"
+      ]
+    },
+    {
+      "app": "marketing",
+      "dir": "apps/marketing",
+      "task": "P7.4",
+      "reaches_tutorial": true,
+      "classes": {
+        "route-handler-inventory.ts": "parser-swap"
+      },
+      "members": {
+        "createSourceFile": "Program",
+        "ScriptTarget": "sourceType",
+        "ScriptKind": "Program",
+        "Node": "Node",
+        "isExportDeclaration": "ExportAllDeclaration",
+        "isTypeOnly": "ExportSpecifier",
+        "isWildcardExport": "ExportAllDeclaration",
+        "getNamedExports": "ExportSpecifier",
+        "getTextValue": "IdentifierName",
+        "getExportedDeclaration": "ExportDefaultDeclaration",
+        "isFunctionDeclaration": "Function",
+        "isVariableStatement": "VariableDeclaration",
+        "getDeclarations": "VariableDeclarator",
+        "isIdentifier": "IdentifierName"
+      },
+      "adapter": "apps/marketing/app/__tests__/helpers/oxc-ts.ts (new file; a ts-named adapter over oxc-parser; the inventory helper imports it)",
+      "carried_alias": "phase-7-i18n-contract.ts keeps typescript5 (carried, R12); the manifest and lock diffs hold no typescript5 line",
+      "build": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-build-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-build-candidate.log",
+        "form": "vinext build and node scripts/verify-vinext-runtime.mjs; the smoke is silent on success and the script exit code carries it; ports 4389 (control) and 4391 (candidate)"
+      },
+      "types": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-types-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-types-candidate.log"
+      },
+      "tests": {
+        "control": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-control.log",
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-candidate.log",
+        "titles": 571,
+        "failing": 0
+      },
+      "oxc": {
+        "candidate": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-oxc-candidate.log"
+      },
+      "declared": [
+        {
+          "dependency": "oxc-parser",
+          "version": "0.148.0",
+          "kind": "devDependencies"
+        }
+      ],
+      "hunks": [
+        {
+          "path": "apps/marketing/tsconfig.json",
+          "source": "G2.patch",
+          "removed": [
+            "    \"baseUrl\": \".\",",
+            "      \"@/*\": [\"app/*\"]"
+          ],
+          "added": [
+            "    \"types\": [\"vitest/globals\"],",
+            "      \"@/*\": [\"./app/*\"]"
+          ]
+        },
+        {
+          "path": "apps/marketing/app/__tests__/phase-1-boot.test.ts",
+          "source": "G3.patch",
+          "removed": [
+            "      expect(paths[\"@/*\"]).toEqual([\"app/*\"]);"
+          ],
+          "added": [
+            "      expect(paths[\"@/*\"]).toEqual([\"./app/*\"]);"
+          ]
+        }
+      ],
+      "res_control_note": "typescript5 does not resolve in the control tree: the base manifest of apps/marketing does not declare it (the alias is carried only in the candidate lineage)",
+      "exceptions": []
+    },
+    {
+      "app": "primary-advantage",
+      "dir": "apps/primary-advantage",
+      "task": "P7.5",
+      "reaches_tutorial": true,
+      "rows": [],
+      "reason": "no regression row; the app has BE-P7-3 test evidence only",
+      "config": "G7.4: serverExternalPackages adds oxc-parser",
+      "exceptions": [
+        "BE-P7-3"
+      ],
+      "consumers": [
+        {
+          "app": "apps/advantage-games",
+          "dist_import": "oxc-parser",
+          "dist_load": 1
+        },
+        {
+          "app": "apps/codecamp-advantage",
+          "dist_import": "oxc-parser",
+          "dist_load": 1
+        },
+        {
+          "app": "apps/marketing",
+          "dist_import": "oxc-parser",
+          "dist_load": 1
+        },
+        {
+          "app": "apps/primary-advantage",
+          "dist_import": "oxc-parser",
+          "dist_load": 1
+        },
+        {
+          "app": "apps/reading-advantage",
+          "dist_import": "oxc-parser",
+          "dist_load": 1
+        },
+        {
+          "app": "apps/sales-advantage",
+          "dist_import": "oxc-parser",
+          "dist_load": 1
+        },
+        {
+          "app": "apps/science-advantage",
+          "dist_import": "oxc-parser",
+          "dist_load": 1
+        },
+        {
+          "app": "apps/workbooks",
+          "dist_import": "oxc-parser",
+          "dist_load": 1
+        }
+      ],
+      "tests": {
+        "control": {
+          "exit": 1,
+          "failing": [
+            "api-no-direct-db.test.ts :: AC-1: no direct @reading-advantage/db imports in app/api routes > fails a NEW direct @reading-advantage/db import in a route.ts",
+            "api-no-direct-db.test.ts :: AC-1: no direct @reading-advantage/db imports in app/api routes fails a NEW direct @reading-advantage/db import in a route.ts",
+            "app-nav.test.tsx :: nav item lists per role > keeps the current admin and SYSTEM menu items",
+            "app-nav.test.tsx :: nav item lists per role keeps the current admin and SYSTEM menu items",
+            "chapter-page.test.tsx :: chapter page > shows the chapter number, the title, the passage, and the player",
+            "chapter-page.test.tsx :: chapter page shows the chapter number, the title, the passage, and the player",
+            "component-deduplication-behavior.test.tsx ::",
+            "loading-state-flow.behavior.test.tsx ::",
+            "preview-guard-coverage.test.ts :: preview guard coverage > guards every non-GET handler under the student API folders",
+            "preview-guard-coverage.test.ts :: preview guard coverage guards every non-GET handler under the student API folders"
+          ],
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-tests-control.log",
+          "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/primary-control.json"
+        },
+        "candidate": {
+          "exit": 1,
+          "failing": [
+            "api-no-direct-db.test.ts :: AC-1: no direct @reading-advantage/db imports in app/api routes > fails a NEW direct @reading-advantage/db import in a route.ts",
+            "api-no-direct-db.test.ts :: AC-1: no direct @reading-advantage/db imports in app/api routes fails a NEW direct @reading-advantage/db import in a route.ts",
+            "app-nav.test.tsx :: nav item lists per role > keeps the current admin and SYSTEM menu items",
+            "app-nav.test.tsx :: nav item lists per role keeps the current admin and SYSTEM menu items",
+            "chapter-page.test.tsx :: chapter page > shows the chapter number, the title, the passage, and the player",
+            "chapter-page.test.tsx :: chapter page shows the chapter number, the title, the passage, and the player",
+            "component-deduplication-behavior.test.tsx ::",
+            "loading-state-flow.behavior.test.tsx ::",
+            "preview-guard-coverage.test.ts :: preview guard coverage > guards every non-GET handler under the student API folders",
+            "preview-guard-coverage.test.ts :: preview guard coverage guards every non-GET handler under the student API folders"
+          ],
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-tests-candidate.log",
+          "json": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/primary-candidate.json"
+        }
+      },
+      "types": {
+        "control": {
+          "exit": 0,
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-types-control.log"
+        },
+        "candidate": {
+          "exit": 0,
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-types-candidate.log"
+        }
+      }
+    }
+  ],
+  "residual": {
+    "hunks": [
+      "apps/sales-advantage/tsconfig.json",
+      "apps/science-advantage/tsconfig.json",
+      "apps/workbooks/tsconfig.json",
+      "apps/activity-vinext-fixture/tsconfig.json",
+      "services/worker/tsconfig.json"
+    ],
+    "hunk_source": "evidence/phase3/trial/patches/G1.patch and G2.patch (the five workspaces without a named task)",
+    "declarations": [
+      {
+        "app": "apps/reading-advantage",
+        "dependency": "typescript5",
+        "version": "npm:typescript@5.9.3",
+        "kind": "devDependencies"
+      },
+      {
+        "app": "apps/advantage-games",
+        "dependency": "typescript5",
+        "version": "npm:typescript@5.9.3",
+        "kind": "devDependencies"
+      }
+    ],
+    "lock": "two importer entries (typescript5) and no package key",
+    "prebuild_note": "The type gates ran after P7.0-prebuild on each tree (the apps import workspace dist folders).",
+    "negative_control": "With the former tsconfig of apps/workbooks and services/worker, the candidate check-types fails with TS5102 (baseUrl removed)."
+  },
+  "consumers": [],
+  "exceptions": [],
+  "owner_items": {
+    "routed_unassigned": [
+      {
+        "file": "apps/www-reading-advantage/scripts/i18n-update.ts",
+        "owner": "phase-7 P7.3",
+        "reason": "The importer is app-local and joined P7.3.",
+        "control_state": "imports bare typescript",
+        "candidate_state": "uses the local oxc-ts adapter; no bare typescript import"
+      },
+      {
+        "file": "packages/__tests__/mastery-engine-import-contract.test.ts",
+        "owner": "phase-9",
+        "reason": "It needs a root manifest edit. Root files remain frozen until Phase 9.",
+        "control_state": "imports bare typescript",
+        "candidate_state": "imports bare typescript; root package ownership remains unresolved until Phase 9"
+      }
+    ],
+    "ts_node_primary": {
+      "decision": "G7.2: remove the unused ts-node declaration from apps/primary-advantage only.",
+      "candidate_state": "ts-node is absent from the Primary manifest and lock importer.",
+      "follow_up": "Phase 9 revisits the remaining ts-node declarations in reading-advantage and advantage-games."
+    },
+    "g71_decision": {
+      "decision": "G7.1: use resolver-swap for Storytime phase1-boundary.test.ts.",
+      "resolver": "unrs-resolver 1.12.2, already present in the lock; no typescript5 alias.",
+      "evidence": "P7.2-resolve logs record equal control and candidate resolution results."
+    }
+  },
+  "gates": [
+    {
+      "id": "P7.0-install",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-install /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-install.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-install.log",
+      "start_epoch": 1796243188,
+      "elapsed_s": 28,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.0-ctl",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-ctl /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-ctl.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/ctl-version.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-ctl.log",
+      "start_epoch": 1796243243,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.0-prebuild-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-prebuild-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-prebuild-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 sales-advantage^... science-advantage^... workbooks^... activity-vinext-fixture^... @reading-advantage/worker^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-prebuild-control.log",
+      "start_epoch": 1796243305,
+      "elapsed_s": 57,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.0-prebuild-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-prebuild-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-prebuild-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 sales-advantage^... science-advantage^... workbooks^... activity-vinext-fixture^... @reading-advantage/worker^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-prebuild-candidate.log",
+      "start_epoch": 1796243363,
+      "elapsed_s": 10,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.0-types-sales-advantage-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-sales-advantage-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-sales-advantage-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/sales-advantage'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-sales-advantage-control.log",
+      "start_epoch": 1796243381,
+      "elapsed_s": 5,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.0-types-sales-advantage-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-sales-advantage-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-sales-advantage-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/sales-advantage'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-sales-advantage-candidate.log",
+      "start_epoch": 1796243386,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.0-types-science-advantage-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-science-advantage-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-science-advantage-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/science-advantage'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-science-advantage-control.log",
+      "start_epoch": 1796243388,
+      "elapsed_s": 9,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.0-types-science-advantage-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-science-advantage-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-science-advantage-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/science-advantage'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-science-advantage-candidate.log",
+      "start_epoch": 1796243397,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.0-types-workbooks-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-workbooks-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-workbooks-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/workbooks'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-workbooks-control.log",
+      "start_epoch": 1796243400,
+      "elapsed_s": 4,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.0-types-workbooks-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-workbooks-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-workbooks-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/workbooks'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-workbooks-candidate.log",
+      "start_epoch": 1796243404,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.0-types-activity-vinext-fixture-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-activity-vinext-fixture-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-activity-vinext-fixture-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/activity-vinext-fixture'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-activity-vinext-fixture-control.log",
+      "start_epoch": 1796243406,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.0-types-activity-vinext-fixture-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-activity-vinext-fixture-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-activity-vinext-fixture-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/activity-vinext-fixture'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-activity-vinext-fixture-candidate.log",
+      "start_epoch": 1796243409,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.0-types-worker-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-worker-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-worker-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 services/worker'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-worker-control.log",
+      "start_epoch": 1796243410,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.0-types-worker-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-types-worker-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-worker-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 services/worker'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-types-worker-candidate.log",
+      "start_epoch": 1796243413,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.0-jest-reading-advantage",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-jest-reading-advantage /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-jest-reading-advantage.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-jest.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/reading-advantage reading_advantage'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-jest-reading-advantage.log",
+      "start_epoch": 1796243430,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.0-jest-advantage-games",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.0-jest-advantage-games /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-jest-advantage-games.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-jest.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/advantage-games advantage_games'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.0-jest-advantage-games.log",
+      "start_epoch": 1796243431,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.1-install",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-install /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-install.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-install.log",
+      "start_epoch": 1796244590,
+      "elapsed_s": 32,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.1-prebuild-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-prebuild-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-prebuild-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 accounts^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-prebuild-control.log",
+      "start_epoch": 1796245007,
+      "elapsed_s": 35,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.1-prebuild-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-prebuild-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-prebuild-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 accounts^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-prebuild-candidate.log",
+      "start_epoch": 1796245512,
+      "elapsed_s": 6,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.1-tests-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-tests-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/accounts /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/accounts-control.json 600'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-control.log",
+      "start_epoch": 1796245252,
+      "elapsed_s": 17,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.1-tests-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-tests-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/accounts /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/accounts-candidate.json 600'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-candidate.log",
+      "start_epoch": 1796245518,
+      "elapsed_s": 15,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.1-build-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-build-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-build-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/accounts 900'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-build-control.log",
+      "start_epoch": 1796245471,
+      "elapsed_s": 10,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.1-build-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-build-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-build-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/accounts 900'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-build-candidate.log",
+      "start_epoch": 1796245563,
+      "elapsed_s": 7,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.1-types-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-types-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-types-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-accounts.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-types-control.log",
+      "start_epoch": 1796245494,
+      "elapsed_s": 7,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.1-types-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-types-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-types-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-accounts.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-types-candidate.log",
+      "start_epoch": 1796245571,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.1-parity",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-parity /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-parity.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/parity-accounts.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-parity.log",
+      "start_epoch": 1796245582,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.1-res-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-res-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-res-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-accounts.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-res-control.log",
+      "start_epoch": 1796245583,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.1-res-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-res-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-res-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-accounts.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-res-candidate.log",
+      "start_epoch": 1796245584,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.1-lint",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-lint /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-lint.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/lint-accounts.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 lib/server/company-identity-route-bindings.test.ts'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-lint.log",
+      "start_epoch": 1796245584,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.1-preload-selftest",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.1-preload-selftest /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-preload-selftest.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/preload-selftest.sh'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-preload-selftest.log",
+      "start_epoch": 1796245586,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.2-install",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-install /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-install.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install-pinned.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-install.log",
+      "start_epoch": 1796246796,
+      "elapsed_s": 124,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.2-prebuild-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-prebuild-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-prebuild-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 storytime^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-prebuild-control.log",
+      "start_epoch": 1796247260,
+      "elapsed_s": 32,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.2-prebuild-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-prebuild-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-prebuild-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 storytime^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-prebuild-candidate.log",
+      "start_epoch": 1796247613,
+      "elapsed_s": 8,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.2-tests-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-tests-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/storytime /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/storytime-control.json 900'\"",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-control.log",
+      "start_epoch": 1796247292,
+      "elapsed_s": 233,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.2-tests-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-tests-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/storytime /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/storytime-candidate.json 900'\"",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-candidate.log",
+      "start_epoch": 1796247621,
+      "elapsed_s": 184,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.2-build-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-build-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-build-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/storytime 1200'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-build-control.log",
+      "start_epoch": 1796247529,
+      "elapsed_s": 61,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.2-build-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-build-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-build-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/storytime 1200'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-build-candidate.log",
+      "start_epoch": 1796247805,
+      "elapsed_s": 8,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.2-ctl-types",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-ctl-types /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-ctl-types.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-storytime.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-ctl-types.log",
+      "start_epoch": 1796247895,
+      "elapsed_s": 7,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.2-types-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-types-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-types-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-storytime.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-types-candidate.log",
+      "start_epoch": 1796247814,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.2-types-seeded-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-types-seeded-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-types-seeded-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-storytime.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 seeded'\"",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-types-seeded-candidate.log",
+      "start_epoch": 1796247816,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.2-parity",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-parity /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-parity.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/parity-storytime.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-parity.log",
+      "start_epoch": 1796247829,
+      "elapsed_s": 3,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.2-resolve-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-resolve-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-resolve-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/resolve-storytime.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 /home/daniebo/Desktop/rama-worktrees/ts7-phase5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-resolve-control.log",
+      "start_epoch": 1796247902,
+      "elapsed_s": 3,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.2-resolve-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-resolve-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-resolve-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/resolve-storytime.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-resolve-candidate.log",
+      "start_epoch": 1796247906,
+      "elapsed_s": 3,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.2-res-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-res-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-res-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-storytime.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-res-control.log",
+      "start_epoch": 1796247837,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.2-res-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-res-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-res-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-storytime.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-res-candidate.log",
+      "start_epoch": 1796247837,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.2-lint",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.2-lint /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-lint.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/lint-storytime.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 __tests__/look-frame.test.tsx __tests__/look-2d-sound.test.ts __tests__/look-reduced-motion.test.ts __tests__/look-brand-chrome.test.ts __tests__/phase2-shared-package.test.ts __tests__/phase2-program.test.ts __tests__/phase1-boundary.test.ts __tests__/helpers/oxc-ast.ts'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-lint.log",
+      "start_epoch": 1796247838,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-install",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-install /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-install.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install-importer-only.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/www-reading-advantage oxc-parser=0.148.0'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-install.log",
+      "start_epoch": 1796249457,
+      "elapsed_s": 39,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-prebuild-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-prebuild-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-prebuild-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 www-reading-advantage^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-prebuild-control.log",
+      "start_epoch": 1796249810,
+      "elapsed_s": 8,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.3-prebuild-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-prebuild-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-prebuild-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 www-reading-advantage^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-prebuild-candidate.log",
+      "start_epoch": 1796250104,
+      "elapsed_s": 4,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-tests-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-tests-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/www-reading-advantage /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/www-control.json 900'\"",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-control.log",
+      "start_epoch": 1796249885,
+      "elapsed_s": 108,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.3-tests-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-tests-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/www-reading-advantage /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/www-candidate.json 900'\"",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-candidate.log",
+      "start_epoch": 1796250108,
+      "elapsed_s": 150,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-build-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-build-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-build-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/www-reading-advantage 1200 NEXT_PUBLIC_APP_URL=https://www.example.com'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-build-control.log",
+      "start_epoch": 1796250064,
+      "elapsed_s": 13,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.3-build-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-build-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-build-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/www-reading-advantage 1200 NEXT_PUBLIC_APP_URL=https://www.example.com'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-build-candidate.log",
+      "start_epoch": 1796250323,
+      "elapsed_s": 11,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-types-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-types-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 www-reading-advantage'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-control.log",
+      "start_epoch": 1796250077,
+      "elapsed_s": 7,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.3-types-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-types-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 www-reading-advantage'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-candidate.log",
+      "start_epoch": 1796250334,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-types-seeded-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-types-seeded-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-seeded-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 www-reading-advantage seeded'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-seeded-control.log",
+      "start_epoch": 1796250085,
+      "elapsed_s": 7,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.3-types-seeded-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-types-seeded-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-seeded-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 www-reading-advantage seeded'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-types-seeded-candidate.log",
+      "start_epoch": 1796250336,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-parity",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-parity /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-parity.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/parity-www.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-parity.log",
+      "start_epoch": 1796250339,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.3-dryrun-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-dryrun-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-dryrun-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/dryrun-www.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 control'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-dryrun-control.log",
+      "start_epoch": 1796250340,
+      "elapsed_s": 4,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.3-dryrun-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-dryrun-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-dryrun-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/dryrun-www.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 candidate'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-dryrun-candidate.log",
+      "start_epoch": 1796250349,
+      "elapsed_s": 4,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-res-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-res-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-res-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-app.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 www-reading-advantage'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-res-control.log",
+      "start_epoch": 1796250353,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.3-res-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-res-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-res-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-app.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 www-reading-advantage'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-res-candidate.log",
+      "start_epoch": 1796250354,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-lint",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-lint /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-lint.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/lint-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 www-reading-advantage src/__tests__/phase-3-group-b-types.test.ts scripts/oxc-ts.ts scripts/i18n-update.ts'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-lint.log",
+      "start_epoch": 1796250386,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.3-lint-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.3-lint-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-lint-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/lint-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 www-reading-advantage src/__tests__/phase-3-group-b-types.test.ts scripts/i18n-update.ts'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-lint-control.log",
+      "start_epoch": 1796250388,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.4-install",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-install /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-install.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install-importer-only.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/marketing oxc-parser=0.148.0'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-install.log",
+      "start_epoch": 1796253264,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.4-prebuild-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-prebuild-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-prebuild-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 marketing^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-prebuild-control.log",
+      "start_epoch": 1796252398,
+      "elapsed_s": 82,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.4-prebuild-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-prebuild-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-prebuild-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 marketing^...'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-prebuild-candidate.log",
+      "start_epoch": 1796253507,
+      "elapsed_s": 17,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.4-tests-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-tests-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/marketing /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/marketing-control.json 1200'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-control.log",
+      "start_epoch": 1796252540,
+      "elapsed_s": 73,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.4-tests-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-tests-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/marketing /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/marketing-candidate.json 1200'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-candidate.log",
+      "start_epoch": 1796253529,
+      "elapsed_s": 91,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.4-build-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-build-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-build-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-vinext.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/marketing 900 4389'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-build-control.log",
+      "start_epoch": 1796252653,
+      "elapsed_s": 5,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.4-build-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-build-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-build-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-vinext.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/marketing 900 4391'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-build-candidate.log",
+      "start_epoch": 1796254025,
+      "elapsed_s": 6,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.4-types-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-types-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-types-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 marketing'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-types-control.log",
+      "start_epoch": 1796252675,
+      "elapsed_s": 6,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.4-types-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-types-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-types-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 marketing'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-types-candidate.log",
+      "start_epoch": 1796254036,
+      "elapsed_s": 3,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.4-parity",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-parity /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-parity.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/parity-marketing.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-parity.log",
+      "start_epoch": 1796254040,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.4-oxc-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-oxc-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-oxc-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'cd /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/marketing && node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/../phase6/scripts/dist-probe.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-oxc-candidate.log",
+      "start_epoch": 1796254039,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.4-res-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-res-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-res-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-app.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 marketing typescript5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-res-control.log",
+      "start_epoch": 1796254041,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.4-res-candidate",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-res-candidate /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-res-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-app.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 marketing typescript5'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-res-candidate.log",
+      "start_epoch": 1796254042,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.4-lint",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-lint /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-lint.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/lint-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 marketing app/__tests__/helpers/route-handler-inventory.ts'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-lint.log",
+      "start_epoch": 1796254043,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.4-lint-control",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/gate.sh P7.4-lint-control /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-lint-control.log /home/daniebo/Desktop/rama-worktrees/ts7-phase5 'bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/lint-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 marketing app/__tests__/helpers/route-handler-inventory.ts'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-lint-control.log",
+      "start_epoch": 1796254045,
+      "elapsed_s": 2,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.5-install",
+      "command": "bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install-importer-only.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/primary-advantage ts-node=-",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-install.log",
+      "start_epoch": 1796255432,
+      "elapsed_s": 27,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.5-prebuild-control",
+      "command": "bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-primary.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-prebuild-control.log",
+      "start_epoch": 1796258969,
+      "elapsed_s": 76,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.5-prebuild-candidate",
+      "command": "bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-primary.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-prebuild-candidate.log",
+      "start_epoch": 1796260851,
+      "elapsed_s": 14,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.5-tests-control",
+      "command": "bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/primary-advantage /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/primary-control.json 1500",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-tests-control.log",
+      "start_epoch": 1796259139,
+      "elapsed_s": 570,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.5-tests-candidate",
+      "command": "bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/primary-advantage /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/primary-candidate.json 1500",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-tests-candidate.log",
+      "start_epoch": 1796260919,
+      "elapsed_s": 483,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.5-build-control",
+      "command": "bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-next-inline.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/primary-advantage 1700 4401 NEXT_PUBLIC_STORAGE_BUCKET_NAME=placeholder-bucket",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-build-control.log",
+      "start_epoch": 1796256411,
+      "elapsed_s": 109,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.5-standalone-control",
+      "command": "bash /tmp/opencode/p75-control-standalone.sh",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-standalone-control.log",
+      "start_epoch": 1796270853,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+      "reproducible_script": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/p75-control-standalone.sh",
+      "reproducible_command": "bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/p75-control-standalone.sh"
+    },
+    {
+      "id": "P7.5-types-control",
+      "command": "NODE_OPTIONS=--max-old-space-size=6144 bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 primary-advantage seeded",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-types-control.log",
+      "start_epoch": 1796270881,
+      "elapsed_s": 22,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.5-types-candidate",
+      "command": "NODE_OPTIONS=--max-old-space-size=6144 bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 primary-advantage",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-types-candidate.log",
+      "start_epoch": 1796270934,
+      "elapsed_s": 5,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.5-oxc-candidate",
+      "command": "cd /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage && node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/dist-probe.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 && printf \"OXC_RESOLVED=%s\\n\" \"$(node -p 'require.resolve(\"oxc-parser/package.json\")')\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-oxc-candidate.log",
+      "start_epoch": 1796271104,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.5-res-control",
+      "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-app.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 primary-advantage",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-res-control.log",
+      "start_epoch": 1796271133,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.5-res-candidate",
+      "command": "node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/res-app.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 primary-advantage",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-res-candidate.log",
+      "start_epoch": 1796271133,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.5-consumers",
+      "command": "bash /tmp/opencode/p75-consumers.sh",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-consumers.log",
+      "start_epoch": 1796271162,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7",
+      "reproducible_script": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/p75-consumers.sh",
+      "reproducible_command": "bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/p75-consumers.sh"
+    },
+    {
+      "id": "P7.5-lint",
+      "command": "bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/lint-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 primary-advantage next.config.ts",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-lint.log",
+      "start_epoch": 1796271243,
+      "elapsed_s": 3,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    {
+      "id": "P7.5-cloud-frozen",
+      "command": "echo P7.5-cloud-upload-list.log; pnpm install --frozen-lockfile --ignore-scripts --offline --store-dir=/home/daniebo/.local/share/pnpm/store/v11 --config.supportedArchitectures.os=linux --config.supportedArchitectures.cpu=x64 --config.supportedArchitectures.libc=glibc; rc=$?; echo FROZEN_EXIT=$rc; exit $rc",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-cloud-frozen.log",
+      "start_epoch": 1796278582,
+      "elapsed_s": 4,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/p75-cloud-frozen-c3",
+      "source_commit": "4daa2707d405975fec3b7fcdcb514bbef137005a"
+    },
+    {
+      "id": "P7.5-cloud-config",
+      "command": "python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-cloud-config.log",
+      "start_epoch": 1796272911,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    {
+      "id": "P7.5-build-candidate",
+      "kind": "cloud-build",
+      "build_id": "6b1874be-5e43-450e-9534-6a17bf676f1c",
+      "status": "SUCCESS",
+      "source_commit": "d03c52304d0a907ce3abcc7fe9402d8a6fef3905",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-build-candidate-cloudbuild.log"
+    },
+    {
+      "id": "P7.5-standalone-candidate",
+      "kind": "cloud-build",
+      "build_id": "6b1874be-5e43-450e-9534-6a17bf676f1c",
+      "status": "SUCCESS",
+      "source_commit": "d03c52304d0a907ce3abcc7fe9402d8a6fef3905",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-build-candidate-cloudbuild.log"
+    }
+  ]
+}

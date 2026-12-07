@@ -1,0 +1,26 @@
+GATE=N7
+CMD=P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N7 /home/daniebo/Desktop/rama-worktrees/ts7-candidate
+START_EPOCH=1796201032
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.45
+MEMAVAIL_MB_START=17310
+SWAPFREE_KIB_START=2402556
+DISK_FREE_MB=473808
+$ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+[34mCLI[39m Building entry: src/index.ts
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+[32mESM[39m ⚡️ Build success in 51ms
+STEP_EXIT_1=0
+DTS_OK=1
+STEP_EXIT_2=0
+COMBINED_EXIT=0
+SWAPFREE_KIB_END=2402560
+DISK_FREE_MB_END=473808
+EXIT=0
+ELAPSED_S=1

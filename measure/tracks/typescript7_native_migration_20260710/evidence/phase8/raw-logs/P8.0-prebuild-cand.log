@@ -1,0 +1,96 @@
+GATE=P8.0-prebuild-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/prebuild.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 @reading-advantage/config^... @reading-advantage/ai^... @reading-advantage/domain^... @reading-advantage/activity-react^... @reading-advantage/activity-tutorial^... @reading-advantage/architecture-enforcement^... accounts^... storytime^... www-reading-advantage^... marketing^... @reading-advantage/advantage-play-kit^... @reading-advantage/advantage-play-kit-3d^... @reading-advantage/auth^... @reading-advantage/auth-client^... @reading-advantage/codecamp-knowledge^... @reading-advantage/db^... @reading-advantage/game-cartridges^... @reading-advantage/game-contracts^... @reading-advantage/integrations-github^... @reading-advantage/mastery-runtime-compat^... @reading-advantage/sales-knowledge^... @reading-advantage/types^... @reading-advantage/webhooks^... @reading-advantage/worker^... activity-vinext-fixture^... sales-advantage^... science-advantage^... workbooks^... @reading-advantage/backend^...
+START_EPOCH=1796398956
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.16
+MEMAVAIL_MB_START=24950
+SWAPFREE_KIB_START=12582204
+DISK_FREE_MB=440600
+BUILD_PACKAGE_COUNT=26
+Scope: 26 of 49 workspace projects
+$ tsc
+$ tsc
+$ tsc
+$ tsc --project tsconfig.build.json
+$ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+[34mCLI[39m Building entry: src/index.ts
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/index.js [22m[32m84.91 KB[39m
+[32mESM[39m ⚡️ Build success in 20ms
+$ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+[34mCLI[39m Building entry: src/index.ts
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+[32mESM[39m ⚡️ Build success in 23ms
+$ tsc
+$ tsc
+$ tsc
+$ tsc
+$ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+[34mCLI[39m Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/cn.js               [22m[32m61.00 B[39m
+[32mESM[39m [1mdist/hooks/index.js      [22m[32m2.75 KB[39m
+[32mESM[39m [1mdist/chunk-XLMR5Y6E.js   [22m[32m161.00 B[39m
+[32mESM[39m [1mdist/chunk-EXLYIKGK.js   [22m[32m433.00 B[39m
+[32mESM[39m [1mdist/structured-error.js [22m[32m93.00 B[39m
+[32mESM[39m [1mdist/index.js            [22m[32m143.00 B[39m
+[32mESM[39m [1mdist/ffmpeg-process.js   [22m[32m1.92 KB[39m
+[32mESM[39m ⚡️ Build success in 14ms
+$ node scripts/clean-dist.mjs && tsc
+$ tsc
+$ tsc
+$ tsc && node scripts/copy-data.mjs
+$ tsc
+$ tsup && tsc -p tsconfig.build.json --emitDeclarationOnly
+[34mCLI[39m Building entry: {"index":"src/index.ts"}
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m Building entry: {"client":"src/client.ts"}
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Using tsup config: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/packages/ui/tsup.config.ts
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Using tsup config: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/packages/ui/tsup.config.ts
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/client.js [22m[32m1.52 KB[39m
+[32mESM[39m ⚡️ Build success in 8ms
+[32mESM[39m [1mdist/index.js [22m[32m25.73 KB[39m
+[32mESM[39m ⚡️ Build success in 24ms
+$ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+[34mCLI[39m Building entry: src/index.ts
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Using tsup config: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8/packages/auth-client/tsup.config.ts
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/index.js [22m[32m4.73 KB[39m
+[32mESM[39m ⚡️ Build success in 11ms
+$ tsc
+$ tsc && node scripts/copy-data.mjs
+$ tsc
+$ node scripts/clean-dist.mjs && tsc
+$ tsc
+$ tsc
+PREBUILD_EXIT=0
+PREBUILD_TSC_VERSION=Version 7.0.2
+DIST_CHECKER_IMPORT=oxc-parser
+DIST_STALE=0
+SWAPFREE_KIB_END=12582204
+DISK_FREE_MB_END=440577
+EXIT=0
+ELAPSED_S=10

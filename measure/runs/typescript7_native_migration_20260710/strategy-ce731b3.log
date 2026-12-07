@@ -1,0 +1,84 @@
+# Measure Strategy report: Phase 5 amendment, H2 baseline exception and Phase 2 baseline observation (record-only)
+
+- Role: Measure Strategy. Model: claude-code/claude-sonnet-5-5. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 5: Tooling exceptions (future, 1 to 2 working days)` (id P5).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`. Role base: `ce731b34d`
+  (verified: `git rev-parse HEAD` printed `ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19`).
+- Authority: orchestrator decision of 2026-12-02, Option B, record-only. The PM can reverse it.
+- Status: complete. No push. No deploy. No network. No install. No heavy command ran.
+- This role changed no product code, no test, no manifest, no lockfile, no plan marker, and no evidence file.
+
+## Commits
+
+- `68b35e0b16b723fad5fef4d6cce57ebd624b9473`: `test-strategy.md` only. New section 7a.13, a header amendment note, an item 6 in
+  7a.3, the H2 row of 7a.7, two rows in the 7a.8 table, a pointer in 7a.11, a handoff line in 7a.12, and section 8 rows
+  38 and 39. This is the last commit that touches `test-strategy.md`.
+- The commit of this log and its JSON is the next commit on the branch. It touches only the two `measure/runs` files
+  (`git add -f`, because `measure/runs/` is ignored).
+
+## phase_base_sha
+
+- Unchanged: `b2ae75e27ba970f5619481c704c857cfa846a8c4`. The amendment is record-only. The orchestrator keeps the value
+  that it captured and never recomputes it. The capture command of 7a.3 now returns the amendment commit, so it must not
+  run again for the phase base (new 7a.3 item 6).
+- Verified: `git merge-base --is-ancestor b2ae75e27 HEAD` exits 0. `git show b2ae75e27:<strategy file>` holds
+  `## 7a. Phase 5`. The Phase 5 tests read the strategy file at `P5_PHASE_BASE` only, so the amendment cannot change them.
+
+## BE-1: the H2 baseline exception (7a.13)
+
+- Failing test: `tests/security-upgrade-version-guard.test.ts` > `live version guard > fails while any locked version sits below
+  the fixed version of a critical or high advisory`.
+- Identifier, two exact lines: `version-guard failures (1):` and
+  `advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2.`
+- Observation at the phase base: `evidence/phase5/raw-logs/H2-version-guard.log` and `control-gates.json` (`h2_version_guard`,
+  `control_red: true`). Exit 1, one failed test, 29 passed out of 30. Recorded as an observation, not a required count.
+- Same inputs as the phase base: `git diff --quiet <phase base> HEAD -- tests/security-upgrade-version-guard.test.ts
+  pnpm-lock.yaml pnpm-workspace.yaml ':(glob)**/package.json'` exits 0 (run now). The same paths have no working-tree diff
+  (exit 0). `master` is `db16b5820` today, so it holds the same inputs. The Next.js track recorded the same row at
+  `measure/archive/nextjs_security_upgrade_20261127/plan.md:62`.
+- Pass rule: H2 passes plain (exit 0, `Test Files  1 passed`) or under BE-1 (exit 1, one failed test, exact name, exact
+  identifier lines, no other `advisory=` line, the `keeps the ten override pins exact` test in the passed set, guard inputs
+  equal to the phase base, and a closeout run equal to the control record). Any other failure, or a different identifier,
+  fails H2. Six falsification rows are in 7a.13.
+- Owner of the underlying fix: security guard maintenance, outside TS7. Phase 5 edits no override pin and no guard test.
+
+## P2B: the post-H0 Phase 2 baseline observation (7a.13)
+
+- It is a record, not a gate. It is a light Python step. Green produces it. The orchestrator may produce it instead.
+- Exact command (from the repository root of `$ROLE_WT`, after H0):
+
+      cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && \
+        { PYTHONDONTWRITEBYTECODE=1 timeout 300 python3 -m unittest -v \
+            measure.tests.test_typescript7_native_migration_phase2 2>&1; echo "EXIT=$?"; } \
+        > measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/P2-baseline-post-H0.log
+
+- Record: `evidence/phase5/raw-logs/P2-baseline-post-H0.log` and a new `evidence/phase5/phase2-baseline.json` (keys
+  `schema_version`, `command`, `head_sha`, `log`, `exit`, `ran`, `failures`, `failing_tests`, `known_red_set`,
+  `extra_failures`, `missing_known`). A separate file keeps it safe, because `scripts/build_record.py` rewrites
+  `control-gates.json` with fixed keys.
+- I ran the same command with the output sent to `/tmp` (deleted after) to prove that the command works as written. It gave
+  exit 1, 36 tests ran, `FAILED (failures=5)`, and the failing set equals the five Phase 3 known-red names. `extra_failures`
+  and `missing_known` are empty. No evidence file was written. Green recomputes these values. No test pins them.
+
+## Checks run
+
+- Structural checks of the amended file: table columns (0 issues), prose and cell sentences over 25 words in the new
+  text (0), fence parity (true). One table cell held a `|` inside a code span. It was reworded before the commit.
+- `python3 -m unittest measure.tests.test_typescript7_native_migration_phase2`, to a `/tmp` file: as stated above.
+
+## Facts changed (company-facing)
+
+- None. This role changed only an internal test strategy.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+commits: 68b35e0b1 (strategy amendment); the run-log commit follows and touches only measure/runs files
+tests_run: git diff --quiet phase-base HEAD and HEAD vs tree on the guard inputs (both exit 0); python3 -m unittest measure.tests.test_typescript7_native_migration_phase2 to /tmp (exit 1, FAILED failures=5, the five known-red names, no file written); structural checks of the amended file pass; no install and no heavy command ran
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md (new 7a.13, header note, 7a.3 item 6, H2 row, 7a.8 rows, 7a.11 pointer, 7a.12 line, section 8 rows 38 and 39); measure/runs/typescript7_native_migration_20260710/strategy-ce731b3.log and strategy-ce731b3.json
+plan_updates: none (no plan.md change; no marker change)
+known_failures: none from this role; H2 fails plain at the phase base (BE-1 covers exactly that row); Phase 2 module fails five known-red tests after H0
+handoff: P5_PHASE_BASE is unchanged (b2ae75e27ba970f5619481c704c857cfa846a8c4; do not recompute; the capture command now returns the amendment commit). BE-1 (7a.13): H2 passes plain or when its only failing test is live version guard > fails while any locked version sits below the fixed version of a critical or high advisory with exactly the lines version-guard failures (1): and advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2. plus the keeps the ten override pins exact test in the passed set and guard inputs equal to the phase base; owner of the fix is security guard maintenance outside TS7. Phase 2 baseline observation (P2B), exact command from the root of the ts7-phase5 worktree: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && { PYTHONDONTWRITEBYTECODE=1 timeout 300 python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase2 2>&1; echo "EXIT=$?"; } > measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/P2-baseline-post-H0.log ; Green then writes evidence/phase5/phase2-baseline.json (keys in 7a.13) and commits both paths. Needed next: that Green evidence commit, a fresh H2 run at the final HEAD judged by the BE-1 rule, a fresh adversarial run on the final HEAD, then phase acceptance again. Facts changed: none company-facing.
+END_MEASURE_AGENT_RESULT

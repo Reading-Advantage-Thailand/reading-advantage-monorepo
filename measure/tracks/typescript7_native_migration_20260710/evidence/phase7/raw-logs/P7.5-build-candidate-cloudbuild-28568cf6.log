@@ -1,0 +1,453 @@
+/home/daniebo/.local/share/google-cloud-sdk/lib/third_party/google/cloud/__init__.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+----------------------------- REMOTE BUILD OUTPUT ------------------------------
+starting build "28568cf6-de97-4e3c-81ef-211b327103d8" using release legacy
+FETCHSOURCE
+Fetching storage object: gs://reading-advantage_cloudbuild/source/1796279436.861163-fcbe1013fc8a430aaac90bbc87664457.tgz#1796280008780159
+BUILD
+Starting Step #0 - "metadata"
+Step #0 - "metadata": Pulling image: node:22-alpine
+Step #0 - "metadata": 22-alpine: Pulling from library/node
+Step #0 - "metadata": 881fc932939e: Already exists
+Step #0 - "metadata": 87aaee1f6667: Pulling fs layer
+Step #0 - "metadata": e868d1035e50: Pulling fs layer
+Step #0 - "metadata": 177fffbd7f51: Pulling fs layer
+Step #0 - "metadata": 177fffbd7f51: Verifying Checksum
+Step #0 - "metadata": 177fffbd7f51: Download complete
+Step #0 - "metadata": e868d1035e50: Verifying Checksum
+Step #0 - "metadata": e868d1035e50: Download complete
+Step #0 - "metadata": 87aaee1f6667: Verifying Checksum
+Step #0 - "metadata": 87aaee1f6667: Download complete
+Step #0 - "metadata": 87aaee1f6667: Pull complete
+Step #0 - "metadata": e868d1035e50: Pull complete
+Step #0 - "metadata": 177fffbd7f51: Pull complete
+Step #0 - "metadata": Digest: sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+Step #0 - "metadata": Status: Downloaded newer image for node:22-alpine
+Step #0 - "metadata": docker.io/library/node:22-alpine
+Step #0 - "metadata": CB_BUILD_ID=28568cf6-de97-4e3c-81ef-211b327103d8
+Step #0 - "metadata": CB_SOURCE_COMMIT=4daa2707d405975fec3b7fcdcb514bbef137005a
+Step #0 - "metadata": CB_IMAGE=node:22-alpine
+Step #0 - "metadata": CB_NODE_VERSION=v22.23.5
+Step #0 - "metadata": Preparing pnpm@11.8.0 for immediate activation...
+Step #0 - "metadata": CB_PNPM_VERSION=11.8.0
+Step #0 - "metadata": CB_NPROC=8
+Step #0 - "metadata": CB_MEMTOTAL_KB=8146176
+Finished Step #0 - "metadata"
+Starting Step #1 - "install"
+Step #1 - "install": Already have image (with digest): node:22-alpine
+Step #1 - "install": Preparing pnpm@11.8.0 for immediate activation...
+Step #1 - "install": Scope: all 44 workspace projects
+Step #1 - "install": ? Verifying lockfile against supply-chain policies (2350 entries)...
+Step #1 - "install": Lockfile is up to date, resolution step is skipped
+Step #1 - "install": Packages: +2132
+Step #1 - "install": ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 1, added 0
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 84, added 4
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 171, added 11
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 247, added 16
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 380, added 28
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 489, added 36
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 652, added 51
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 835, added 65
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 951, added 76
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 1163, added 92
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 1411, added 112
+Step #1 - "install": [WARN] Request took 11833ms: https://registry.npmjs.org/@firebase%2Fdatabase
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 1661, added 136
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 1940, added 163
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 327
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 670
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 1042
+Step #1 - "install": [WARN] Request took 10643ms: https://registry.npmjs.org/@typescript-eslint%2Fparser
+Step #1 - "install": [WARN] Request took 10823ms: https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree
+Step #1 - "install": [WARN] Request took 11255ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 1673
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 2132
+Step #1 - "install": ✓ Lockfile passes supply-chain policies (2350 entries in 21.6s)
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 2132, done
+Step #1 - "install": node_modules/@swc/core postinstall$ node postinstall.js
+Step #1 - "install": node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+Step #1 - "install": node_modules/protobufjs postinstall$ node scripts/postinstall
+Step #1 - "install": node_modules/esbuild postinstall$ node install.js
+Step #1 - "install": node_modules/unrs-resolver postinstall$ node postinstall.js
+Step #1 - "install": node_modules/protobufjs postinstall: Done
+Step #1 - "install": node_modules/@swc/core postinstall: Done
+Step #1 - "install": node_modules/@parcel/watcher install: Done
+Step #1 - "install": node_modules/@sentry/cli postinstall$ node ./scripts/install.js
+Step #1 - "install": node_modules/@ffmpeg-installer/linux-x64 postinstall$ chmod u+x ffmpeg
+Step #1 - "install": node_modules/@ffmpeg-installer/linux-x64 postinstall: Done
+Step #1 - "install": node_modules/esbuild postinstall: Done
+Step #1 - "install": .../@ffprobe-installer/linux-x64 postinstall$ chmod u+x ffprobe
+Step #1 - "install": .../@ffprobe-installer/linux-x64 postinstall: Done
+Step #1 - "install": node_modules/unrs-resolver postinstall: Done
+Step #1 - "install": node_modules/@revideo/telemetry postinstall$ node src/postinstall.js
+Step #1 - "install": node_modules/@sentry/cli postinstall: Done
+Step #1 - "install": node_modules/puppeteer postinstall$ node install.mjs
+Step #1 - "install": node_modules/@revideo/telemetry postinstall: Done
+Step #1 - "install": node_modules/@firebase/util postinstall$ node ./postinstall.js
+Step #1 - "install": .../core-utils/node_modules/esbuild postinstall$ node install.js
+Step #1 - "install": node_modules/@firebase/util postinstall: Done
+Step #1 - "install": node_modules/tsup/node_modules/esbuild postinstall$ node install.js
+Step #1 - "install": .../core-utils/node_modules/esbuild postinstall: Done
+Step #1 - "install": .../drizzle-kit/node_modules/esbuild postinstall$ node install.js
+Step #1 - "install": node_modules/tsup/node_modules/esbuild postinstall: Done
+Step #1 - "install": .../drizzle-kit/node_modules/esbuild postinstall: Done
+Step #1 - "install": node_modules/puppeteer postinstall: **INFO** Skipping downloading browsers as instructed.
+Step #1 - "install": node_modules/puppeteer postinstall: Done
+Step #1 - "install": [WARN] Failed to create bin at /workspace/packages/api/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/workspace/packages/api/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+Step #1 - "install": [WARN] Failed to create bin at /workspace/packages/codecamp-knowledge/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/workspace/packages/codecamp-knowledge/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+Step #1 - "install": [WARN] Failed to create bin at /workspace/packages/domain/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/workspace/packages/domain/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+Step #1 - "install":
+Step #1 - "install": . prepare$ husky
+Step #1 - "install": . prepare: .git can't be found
+Step #1 - "install": . prepare: Done
+Step #1 - "install": Done in 25.4s using pnpm v11.8.0
+Step #1 - "install": FROZEN_EXIT=0
+Step #1 - "install": TSC_VERSION=Version 7.0.2
+Step #1 - "install": RESOLVED_typescript_primary-advantage=7.0.2
+Step #1 - "install": RESOLVED_oxc-parser_primary-advantage=0.148.0
+Finished Step #1 - "install"
+Starting Step #2 - "prebuild"
+Step #2 - "prebuild": Already have image (with digest): node:22-alpine
+Step #2 - "prebuild": Preparing pnpm@11.8.0 for immediate activation...
+Step #2 - "prebuild": BUILD_PACKAGE_COUNT=25
+Step #2 - "prebuild": Scope: 25 of 44 workspace projects
+Step #2 - "prebuild": $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: src/index.ts
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/index.js 59.97 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 52ms
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc --project tsconfig.build.json
+Step #2 - "prebuild": $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: src/index.ts
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/index.js 84.91 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 38ms
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/cn.js               61.00 B
+Step #2 - "prebuild": ESM dist/hooks/index.js      2.75 KB
+Step #2 - "prebuild": ESM dist/index.js            143.00 B
+Step #2 - "prebuild": ESM dist/structured-error.js 93.00 B
+Step #2 - "prebuild": ESM dist/ffmpeg-process.js   1.92 KB
+Step #2 - "prebuild": ESM dist/chunk-XLMR5Y6E.js   161.00 B
+Step #2 - "prebuild": ESM dist/chunk-EXLYIKGK.js   433.00 B
+Step #2 - "prebuild": ESM ⚡️ Build success in 32ms
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ node scripts/clean-dist.mjs && tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc && node scripts/copy-data.mjs
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: src/index.ts
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Using tsup config: /workspace/packages/auth-client/tsup.config.ts
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/index.js 4.73 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 25ms
+Step #2 - "prebuild": $ tsup && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: {"index":"src/index.ts"}
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI Building entry: {"client":"src/client.ts"}
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Using tsup config: /workspace/packages/ui/tsup.config.ts
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Using tsup config: /workspace/packages/ui/tsup.config.ts
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/client.js 1.52 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 18ms
+Step #2 - "prebuild": ESM dist/index.js 25.73 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 51ms
+Step #2 - "prebuild": $ tsc -p tsconfig.build.json
+Step #2 - "prebuild": $ tsc && node scripts/copy-data.mjs
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc -p tsconfig.build.json
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": PREBUILD_EXIT=0
+Step #2 - "prebuild": PREBUILD_TSC_VERSION=Version 7.0.2
+Step #2 - "prebuild": DIST_CHECKER_IMPORT=oxc-parser
+Step #2 - "prebuild": PREBUILD_SCRIPT_RAN=1
+Step #2 - "prebuild": $ node ../../packages/game-cartridges-3d/scripts/sync-assets.mjs public
+Step #2 - "prebuild": synced 3D game assets into /workspace/apps/primary-advantage/public
+Step #2 - "prebuild": SYNC_ASSETS_EXIT=0
+Finished Step #2 - "prebuild"
+Starting Step #3 - "build"
+Step #3 - "build": Already have image (with digest): node:22-alpine
+Step #3 - "build": Preparing pnpm@11.8.0 for immediate activation...
+Step #3 - "build": TSC_VERSION=Version 7.0.2
+Step #3 - "build": RESOLVED_typescript_primary-advantage=7.0.2
+Step #3 - "build": COLD_STATE=1
+Step #3 - "build": BUILD_ENV_NAMES=NODE_ENV,NEXT_TELEMETRY_DISABLED,NEXT_PUBLIC_STORAGE_BUCKET_NAME
+Step #3 - "build": BUILD_ENV_VALUE_NEXT_PUBLIC_STORAGE_BUCKET_NAME=placeholder-bucket
+Step #3 - "build": BUILD_SCRIPT=NODE_OPTIONS=--max-old-space-size=4096 next build
+Step #3 - "build": BUILD_NODE_OPTIONS=--max-old-space-size=4096 --require /workspace/measure/runs/typescript7_native_migration_20260710/p75/build-probe.js
+Step #3 - "build": ▲ Next.js 16.4.6 (Turbopack)
+Step #3 - "build": ✓ Running next.config.ts took 66ms
+Step #3 - "build":
+Step #3 - "build":   Creating an optimized production build ...
+Step #3 - "build": Turbopack build encountered 4 warnings:
+Step #3 - "build": ./packages/codecamp-knowledge/dist/cli.js:48:35
+Step #3 - "build": Warning: Dynamic filesystem access causes tracing of the whole project
+Step #3 - "build":   [90m46 |[0m ...
+Step #3 - "build":   [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+Step #3 - "build": [33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+Step #3 - "build":   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #3 - "build":   [90m49 |[0m ...ileSync([32m"git"[0m, [
+Step #3 - "build":   [90m50 |[0m ...
+Step #3 - "build":   [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+Step #3 - "build":
+Step #3 - "build": Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #3 - "build": This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #3 - "build": This can slow down deployments or lead to failures when size limits are exceeded.
+Step #3 - "build": To resolve this, you can
+Step #3 - "build": - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #3 - "build": - only use them in development, or
+Step #3 - "build": - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #3 - "build": - remove them.
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   App Route:
+Step #3 - "build":     ./packages/codecamp-knowledge/dist/cli.js
+Step #3 - "build":     ./packages/codecamp-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/activity/codecamp-activity-service.js
+Step #3 - "build":     ./packages/domain/dist/activity/index.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/users/me/school/admins/route.ts
+Step #3 - "build":
+Step #3 - "build":   Server Component:
+Step #3 - "build":     ./packages/codecamp-knowledge/dist/cli.js
+Step #3 - "build":     ./packages/codecamp-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/activity/codecamp-activity-service.js
+Step #3 - "build":     ./packages/domain/dist/activity/index.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/read/[articleId]/page.tsx
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": ./packages/sales-knowledge/dist/evidence.js:80:32
+Step #3 - "build": Warning: Dynamic filesystem access causes tracing of the whole project
+Step #3 - "build":   [90m78 |[0m ...ytes() {
+Step #3 - "build":   [90m79 |[0m ...
+Step #3 - "build": [33m[1m>[0m [90m80 |[0m ...c(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m, [36mimport[0m....
+Step #3 - "build":   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #3 - "build":   [90m81 |[0m ...ePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.meta.url))),
+Step #3 - "build":   [90m82 |[0m ...kagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.url))),
+Step #3 - "build":   [90m83 |[0m ...
+Step #3 - "build":
+Step #3 - "build": Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #3 - "build": This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #3 - "build": This can slow down deployments or lead to failures when size limits are exceeded.
+Step #3 - "build": To resolve this, you can
+Step #3 - "build": - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #3 - "build": - only use them in development, or
+Step #3 - "build": - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #3 - "build": - remove them.
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   #1 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+Step #3 - "build":
+Step #3 - "build":   #2 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/users/[id]/route.ts
+Step #3 - "build":
+Step #3 - "build":   #3 [Server Component]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/actions/flashcard.ts
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": ./packages/sales-knowledge/dist/evidence.js:81:24
+Step #3 - "build": Warning: Dynamic filesystem access causes tracing of the whole project
+Step #3 - "build":   [90m79 |[0m ...
+Step #3 - "build":   [90m80 |[0m ...adFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m..[36m.[0m
+Step #3 - "build": [33m[1m>[0m [90m81 |[0m ...nc(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.me...
+Step #3 - "build":   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #3 - "build":   [90m82 |[0m ...esolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.ur...
+Step #3 - "build":   [90m83 |[0m ...
+Step #3 - "build":   [90m84 |[0m ...
+Step #3 - "build":
+Step #3 - "build": Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #3 - "build": This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #3 - "build": This can slow down deployments or lead to failures when size limits are exceeded.
+Step #3 - "build": To resolve this, you can
+Step #3 - "build": - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #3 - "build": - only use them in development, or
+Step #3 - "build": - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #3 - "build": - remove them.
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   #1 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+Step #3 - "build":
+Step #3 - "build":   #2 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/users/[id]/route.ts
+Step #3 - "build":
+Step #3 - "build":   #3 [Server Component]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/actions/flashcard.ts
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": ./packages/sales-knowledge/dist/evidence.js:82:20
+Step #3 - "build": Warning: Dynamic filesystem access causes tracing of the whole project
+Step #3 - "build":   [90m80 |[0m ...s: readFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate....[0m
+Step #3 - "build":   [90m81 |[0m ...ileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimpo..[0m.
+Step #3 - "build": [33m[1m>[0m [90m82 |[0m ...ync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.me...
+Step #3 - "build":   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #3 - "build":   [90m83 |[0m ...
+Step #3 - "build":   [90m84 |[0m ...
+Step #3 - "build":   [90m85 |[0m ...
+Step #3 - "build":
+Step #3 - "build": Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #3 - "build": This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #3 - "build": This can slow down deployments or lead to failures when size limits are exceeded.
+Step #3 - "build": To resolve this, you can
+Step #3 - "build": - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #3 - "build": - only use them in development, or
+Step #3 - "build": - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #3 - "build": - remove them.
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   #1 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+Step #3 - "build":
+Step #3 - "build":   #2 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/users/[id]/route.ts
+Step #3 - "build":
+Step #3 - "build":   #3 [Server Component]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/actions/flashcard.ts
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": > Build error occurred
+Step #3 - "build": Error: Turbopack build failed with 2 errors:
+Step #3 - "build": ./node_modules/oxc-parser/src-js/webcontainer-fallback.cjs:21:18
+Step #3 - "build": Error: Module not found: Can't resolve '/tmp/oxc-parser-' <dynamic> '/node_modules/@oxc-parser/binding-wasm32-wasi/parser.wasi.cjs'
+Step #3 - "build":   [90m19 |[0m }
+Step #3 - "build":   [90m20 |[0m
+Step #3 - "build": [31m[1m>[0m [90m21 |[0m module.exports = require(bindingEntry);
+Step #3 - "build":   [90m   |[0m                  [31m[1m^^^^^^^^^^^^^^^^^^^^^[0m
+Step #3 - "build":   [90m22 |[0m
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   App Route:
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/webcontainer-fallback.cjs
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/bindings.js
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/index.js
+Step #3 - "build":     ./packages/activity-tutorial/dist/checker.js
+Step #3 - "build":     ./packages/domain/dist/activity/tutorial-reporting.js
+Step #3 - "build":     ./packages/domain/dist/activity/index.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+Step #3 - "build":
+Step #3 - "build":   Server Component:
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/webcontainer-fallback.cjs
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/bindings.js
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/index.js
+Step #3 - "build":     ./packages/activity-tutorial/dist/checker.js
+Step #3 - "build":     ./packages/domain/dist/activity/tutorial-reporting.js
+Step #3 - "build":     ./packages/domain/dist/activity/index.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/actions/flashcard.ts
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+Step #3 - "build":
+Step #3 - "build": https://nextjs.org/docs/messages/module-not-found
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": ./node_modules/oxc-parser/src-js/bindings.js
+Step #3 - "build": Error: non-ecmascript placeable asset
+Step #3 - "build": [project]/node_modules/@oxc-parser/binding-linux-x64-musl/parser.linux-x64-musl.node (node addon) is not placeable in ESM chunks, so it doesn't have a module id and can't be imported here. Only modules that are compiled to JavaScript can be imported.
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   App Route:
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/bindings.js
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/index.js
+Step #3 - "build":     ./packages/activity-tutorial/dist/checker.js
+Step #3 - "build":     ./packages/domain/dist/activity/tutorial-reporting.js
+Step #3 - "build":     ./packages/domain/dist/activity/index.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+Step #3 - "build":
+Step #3 - "build":   Server Component:
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/bindings.js
+Step #3 - "build":     ./node_modules/oxc-parser/src-js/index.js
+Step #3 - "build":     ./packages/activity-tutorial/dist/checker.js
+Step #3 - "build":     ./packages/domain/dist/activity/tutorial-reporting.js
+Step #3 - "build":     ./packages/domain/dist/activity/index.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/actions/flashcard.ts
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build":     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+Step #3 - "build": BUILD_SECONDS=44
+Step #3 - "build": TSCONFIG_UNCHANGED=1
+Step #3 - "build": NEXT_ENV_PRESENT=0
+Step #3 - "build": BUILD_EXIT=1
+Finished Step #3 - "build"
+ERROR
+ERROR: build step 3 "node:22-alpine" failed: step exited with non-zero status: 1
+--------------------------------------------------------------------------------

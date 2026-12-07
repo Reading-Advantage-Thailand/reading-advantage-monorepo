@@ -1,0 +1,35 @@
+GATE=P7.1-install
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+START_EPOCH=1796244590
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=15.36
+MEMAVAIL_MB_START=16725
+SWAPFREE_KIB_START=3433720
+DISK_FREE_MB=484366
+Scope: all 49 workspace projects
+✓ Lockfile passes supply-chain policies (verified 23m ago)
+apps/advantage-games                     | [WARN] deprecated eslint@9.39.4
+apps/reading-advantage                   | [WARN] deprecated react-tailwindcss-datepicker@1.7.4
+apps/reading-advantage                   | [WARN] deprecated uuid@10.0.0
+apps/science-advantage                   | [WARN] deprecated @opentelemetry/sdk-trace-base@2.8.0
+[WARN] 18 deprecated subdependencies found: @esbuild-kit/core-utils@3.3.2, @esbuild-kit/esm-loader@2.6.5, @opentelemetry/propagator-jaeger@1.30.1, @opentelemetry/sdk-trace-base@1.30.1, @opentelemetry/sdk-trace-base@2.12.0, @opentelemetry/sdk-trace-node@1.30.1, @smithy/core@3.25.1, debug@4.1.0, fluent-ffmpeg@2.1.3, git-raw-commits@4.0.0, glob@10.5.0, glob@7.2.3, inflight@1.0.6, mathjax-full@3.2.2, node-domexception@1.0.0, puppeteer@23.11.1, uuid@9.0.1, whatwg-encoding@3.1.1
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+
+Packages: -358
+--------------------------------------------------------------------------------
+. prepare$ husky
+. prepare: Done
+Done in 30.9s using pnpm v11.8.0
+FIRST_EXIT=0
+Scope: all 49 workspace projects
+Already up to date
+Done in 584ms using pnpm v11.8.0
+FROZEN_EXIT=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=3439640
+DISK_FREE_MB_END=484371
+EXIT=0
+ELAPSED_S=32

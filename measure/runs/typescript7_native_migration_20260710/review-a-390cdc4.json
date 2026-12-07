@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "390cdc418663c6c321fdb61df93ea304b229f01b",
+  "role_base_sha": "390cdc418663c6c321fdb61df93ea304b229f01b",
+  "audited_head_sha": "390cdc418663c6c321fdb61df93ea304b229f01b",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "status": "fail",
+  "summary": "The targeted gate passes, but two no-pin replacements change current consumer behavior. Declaration watch builds also lose behavior.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: Candidate packages/activity-tutorial/src/checker.ts:148 rejects default and rest parameters accepted by the control. Oxc represents these as AssignmentPattern and RestElement, not Identifier. A direct runTutorialStep comparison gives true on the control and false on the candidate for attempts: number = 1 and ...attempts: number[]. Preserve the parameter-name contract and add parity tests.",
+    "F2 [Blocker] review-a: Candidate apps/reading-advantage/package.json:21-22 still runs ts-node for both named backfill scripts. A benign ts-node eval in that app exits 1 at configuration.js:91 because ts.sys is undefined. N6 runs tsx instead of the configured command. Change both scripts to the chosen loader and prove the script wiring without database writes."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] review-a: Five build:legacy-dts scripts serve the _tsup_dts_dirs helper at test module:2554. They fail on the candidate compiler and cannot work without a compiler rollback. Also utils/package.json:37 and ui/tsup.config.ts:3 remove declaration emission from watch builds. UI watch loss is not disclosed. Derive the allowed package list from the phase base. Remove broken scripts and preserve or explicitly defer the watch contract.",
+    "F4 [Nit] review-a: tool-decisions.json:1987 still says Phase 6 adds the module argument, and :3201 limits declaration proof to game-contracts. Both proofs now exist. Label these as Task 1 history or update the rows.",
+    "F5 [Nit] review-a: D5 test module:3118 checks only reading-advantage and requires a subset of compiler options. N6 runs both apps but logs only line counts. Make the comparison exact for both apps."
+  ],
+  "evidence": [
+    "E1: HEAD equals 390cdc418663c6c321fdb61df93ea304b229f01b. Exact phase diff has 83 paths, all Measure. The patch is byte-identical to git diff --binary 8c904c528^ 8c904c528. The parent differs from phase base only in Measure artifacts, so all 26 product path preimages match. Candidate HEAD is 8c904c5287571d96f3cbd77bd770133e57bcaca9. Role root and CI diff is empty. Root TypeScript resolves 5.9.3 on role and 7.0.2 on candidate.",
+    "E2: All seven rows cite real consumer lines. The probe recompute and factory-only guard pass. createSourceFile is only a factory export. Analyzer needs config parsing and sys; marketing needs host/program/checker; shared ESLint needs text parsing and sys. Scoped overrides and aliases satisfy resolution and bin guards. CI stays unchanged and candidate check-types workspaces resolve 7.0.2.",
+    "E3: Candidate sync evaluator passes module and reads module.exports. K4-probe-domain-print-sync.log reports equality for three CSS cases and four guard functions. N3 domain tests pass. Independent record comparison finds ten identical control failures and four permitted D4 names, with no other candidate failures.",
+    "E4: N5 protocol tests pass, including invalid syntax. The replacement probe proves Oxc parsing and node shapes, not full checker parity. Direct runTutorialStep checks give true on both trees for plain and optional parameters, but false only on candidate for default and rest parameters (F1).",
+    "E5: N6 records two successful Jest show-config runs and a benign tsx loader probe. Live D5 guard verifies every reading-advantage control option. Both configs run the alias tsc showConfig and retain pathsBasePath. The alias use is test-only. Candidate manifest still uses ts-node for both named commands; benign startup fails before user code runs (F2). No database script ran.",
+    "E6: K4-probe-tsup-dts.log gives zero build exits and equal export-name sets at ten types targets of five packages. This is name parity, not type-signature equality. The earlier TSC7_EMIT_EXIT=2 is a separate test-inclusive probe. Actual build exits are zero. Legacy scripts and watch contract remain F3.",
+    "E7: The four Red logs match the historical plan counts and failures. Git log for the Phase 5 test module contains only d03879d, f2f43a2, d63f3e61 and 65e2b069 (Red commits). Green edited no Red test. Candidate root test edits are in D3 scope. Current Green command ran 59 tests, OK, exit 0. A4 missing decision and candidate record fixtures each fail with a missing-file assertion, no error. A3 counts use labeled parsing. A5 targeted count and exit agree with plan.",
+    "E8: The plan and Green log disclose undeclared dependencies, aggregate lint/check-types and app Jest runs not run, and fresh H2 not run. Strategy reserves aggregate gates for later phases and fresh H2/K3/K5 for phase closeout. Phase 6 must declare dependencies before rollout. H2 control red remains disclosed. No second compiler enters the CI type gate.",
+    "E9: The worktree has no graph. Existing main graph identifies exported runTutorialStep but gives no usable caller edges. Source confirms cli.ts:20 and protocol.test.ts call it, and sync.ts:80 calls renderKitCss. Signatures are unchanged. Graph checkpoint: no-report-warranted.",
+    "E10: The independent Jest show-config comparison, now complete, gives 38 keys on both trees for both apps. Missing keys, extra keys, and unequal normalized values are all empty. This confirms D5 current output, but F5 remains a test coverage gap. The missing-patch fixture lacked P5_CAND_DIR and is not proof of patch absence detection."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat b2ae75e27..HEAD; git log for Phase 5 test module",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <green-89ec00a.log GREEN_TEST_COMMAND with P5_GREEN_COMMITS plus 390cdc4>; exit 0, 59 tests OK",
+    "Python read-only patch byte comparison, parent scope and root freeze; node require typescript version on both trees",
+    "Python subprocess node --import tsx --input-type=module -e <runTutorialStep public API parity fixture> in both trees",
+    "Candidate reading-advantage benign node subprocess ts-node eval; exit 1, TypeError ts.sys.fileExists",
+    "Python unittest.mock.patch _read_text for missing tool-decisions.json and candidate-record.json; each guard fails",
+    "Python gate failure-name comparison and recorded consumer line reads",
+    "build-graph callers and inspect against existing main graph via heavy-run; source call sites confirmed",
+    "Independent two-app _jest_transform_options comparison via heavy-run; both 38/38, no missing, extra, or unequal keys"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-390cdc4.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-390cdc4.log"
+  ],
+  "test_strategy_violations": [
+    "7a.5 ts-node: the replacement loader is not used by the two named consumers (F2).",
+    "7a.9 live behavior: Oxc replacement changes a current checker contract the narrow fixture misses (F1)."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "Independent tutorial parity and ts-node startup checks reproduce two candidate regressions."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The 59-test gate has real missing-record and resolution checks but N5 and N6 miss F1 and F2."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 3,
+      "evidence": "The patch matches the commit, but legacy scripts serve the test inventory and watch contracts regress."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The targeted gate reproduces and raw failure names and resolution proofs match the records, with disclosed gaps."
+    }
+  ]
+}

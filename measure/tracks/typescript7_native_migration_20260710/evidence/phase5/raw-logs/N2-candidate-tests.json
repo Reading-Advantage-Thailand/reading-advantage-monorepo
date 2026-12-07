@@ -1,0 +1,147 @@
+[
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/analyzer-hardening.test.ts",
+  "name": "architecture analyzer evidence hardening preserves distinct module and resource origins selected by one rule",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/analyzer-hardening.test.ts",
+  "name": "architecture analyzer evidence hardening enforces durable access forms outside the adapter and allows adapter SQL",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/analyzer-resolution.test.ts",
+  "name": "architecture source loading and module resolution resolves exact workspace package exports to repository source files",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/analyzer-resolution.test.ts",
+  "name": "architecture source loading and module resolution resolves tsconfig aliases and the aliased source re-export",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/analyzer-resolution.test.ts",
+  "name": "architecture source loading and module resolution resolves local barrels and static-string dynamic imports",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/analyzer-resolution.test.ts",
+  "name": "architecture source loading and module resolution records namespace imports and CommonJS requires without source bodies",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/analyzer-resolution.test.ts",
+  "name": "architecture source loading and module resolution fails closed for malformed source, resolver config, and internal modules",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/analyzer-resolution.test.ts",
+  "name": "architecture source loading and module resolution emits byte-identical results for reversed input order",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/database-counterexamples.test.ts",
+  "name": "database architecture counterexample fixtures loads the complete named database fixture matrix",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/database-counterexamples.test.ts",
+  "name": "database architecture counterexample fixtures keeps every exact fixture readable and TypeScript-parseable",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "deterministic architecture inventory extracts structured import, re-export, dynamic, require, environment, and query facts",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "deterministic architecture inventory serializes byte-identically regardless of tracked-file order",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "deterministic architecture inventory ignores exact generated roots but scans tracked production nested below build-like names",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "deterministic architecture inventory reports malformed sources without source bodies or absolute paths",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "deterministic architecture inventory fails closed when an exact tracked source cannot be read",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "deterministic architecture inventory projects direct policy matches into reviewed, owner-specific candidates",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "deterministic architecture inventory derives accountable owners across package, integration, service, and fallback roots",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "deterministic architecture inventory limits production exact exceptions to static-import inventory evidence",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac18_public_js_is_not_selected",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac18_public_variants_are_not_selected: apps/example/public/a/b/y.mjs",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac18_public_variants_are_not_selected: apps/example/public/z.jsx",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac18_public_variants_are_not_selected: apps/example/public/serwist/sw.js",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac18_inventory_scans_only_the_control",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac19_src_file_is_still_selected",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac20_app_level_match_only: apps/example/src/public/x.ts",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac20_app_level_match_only: apps/example/src/public.ts",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac20_app_level_match_only: apps/example/public.ts",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac20_app_level_match_only: packages/example/public/x.ts",
+  "status": "passed"
+ },
+ {
+  "file": "packages/architecture-enforcement/src/__tests__/inventory.test.ts",
+  "name": "static public assets (AC-18 to AC-21) ac21_manifest_key_set_is_unchanged",
+  "status": "passed"
+ }
+]

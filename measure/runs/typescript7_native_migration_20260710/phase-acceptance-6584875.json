@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "role_base_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "audited_head_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "status": "fail",
+  "summary": "All 113 tests pass. The risk disposition and current Review A/B results address the substantive concerns. Acceptance remains blocked by the older adversarial result and the non-test paths in its intervening commits.",
+  "blocking_findings": [
+    "F2 [Blocker] phase-acceptance: Reviews A and B target bdbb91e9499a1b7597bcb625b09c950c36efc957 and adversarial targets 488521cf9a34635e0fc775b9307aba6d50de34b6. The intervening commits change plan.md, metadata.json and followups.md as well as tests and runs. These paths fall outside the acceptance rule for commits that touch only test files or measure/runs/. Obtain current-HEAD prerequisite results. The candidate implementation is unchanged, so the earlier reviews remain useful substantive evidence. | CONTEST kept: A and B now pass on 6584875dc, so that part is resolved. The latest adversarial artifact still targets 488521cf9. Commits 75a3a87a3 and 6584875dc include non-test track documents. The acceptance role requires every prerequisite to target the audited HEAD, with an exception only for test files or measure/runs/. No adversarial artifact targets 6584875dc. The disposition resolves the risk decision, not the artifact identity."
+  ],
+  "nonblocking_findings": [
+    "ADV3-F4 and ADV3-F5 remain known test-tooling weaknesses with explicit accepted risk. They do not alter the real candidate or its observed verdict. Keep the fixes in followups.md.",
+    "Later phases still own the remaining app rows, aggregate gates, CI switch, and deferred analyzer pins."
+  ],
+  "evidence": [
+    "F1 withdrawn: plan.md:2648 and metadata.json escalation.disposition match exactly. The orchestrator explicitly accepts the two residual test risks. The brief confirms delegated authority under the PM board rule, and the project instructions include test exceptions within that authority. No Daniel gate applies. The prior adversarial fail remains historical evidence, not a claim that the two weaknesses were fixed.",
+    "HEAD at start and after the test is 6584875dc984f16d0473e658c65a1fa8b6cac7a9. The phase base is an ancestor (exit 0). The exact phase diff now has 252 paths. The delta from 75a3a87a3 consists of two prior acceptance artifacts, metadata.json and plan.md.",
+    "Review A and B JSON have status pass, empty blocker and violation arrays, the same phase base, and audited_head_sha equal to 6584875dc984f16d0473e658c65a1fa8b6cac7a9. Review A independently reports 113 tests passing. Review B confirms unchanged security inputs.",
+    "The most recent adversarial artifact has audited_head_sha 488521cf9a34635e0fc775b9307aba6d50de34b6 and status fail. No adversarial-testing-6584875 artifact exists. git log --name-only 488521cf9..HEAD names 75a3a87a3 and 6584875dc. Both touch plan.md, and the latter also touches metadata.json. No implementation change occurred, but these commits do not satisfy the explicit test-only exception.",
+    "Git diff of 75a3a87a3..HEAD over the Phase 6 tests, evidence, spec and strategy exits 0. The previous acceptance task audit therefore has the same technical inputs. The candidate remains clean at 30de2a8f26cac89312c3948f14fd9b03d6369755 and the Phase 5 candidate remains clean at 37caa96df37c53f2b60c5bc05d701f3931c86c65. The cumulative patch comparison exits 0. The control product, manifest, lock, CI and registry diff exits 0.",
+    "Plan.md:1875,1885,1977,2056,2138,2194,2283,2424 marks P6.0 through P6.7 complete with commit IDs. The module confirms the candidate base and package hunks, config parser and pin, AI compiler lookup and seeded failure, domain dependency and prebuild, activity-react live parity, tutorial runtime parser and declaration parity, analyzer alias and narrow pins, and both watch script folds.",
+    "The package record contains ten fixed rows and no held rows. Both owner items are folded. The closeout record names the live candidate, five zero-diagnostic type checks, no config type script, the named baseline exceptions, frozen replay success, no new lock key, pin resolution success, H2 exception, Phase 5 recorded 81 tests and Phase 6 recorded 113 tests. N4/N6 skips cite unchanged app importer evidence. The candidate differs from the former closeout head in one activity-react test file only.",
+    "A5: the exact RED_TEST_COMMAND from red-bdbb91e-p6ra3.log ran through heavy-run and returned Ran 113 tests in 42.443s, OK. All eight P6PhaseTests pass. The new disposition and existing closeout plan claims match the live result. The baseline suite exceptions remain explicit.",
+    "A3: the unchanged module parses labeled integers and checks raw EXIT values. A4: the phase has eight completed tasks; no framework marker check changed. A6: tracks.md has no diff. A7: the unchanged live parity and negative guard tests pass; the earlier adversarial result records that the filter-word case retained its hit. No framework-wide filter changed.",
+    "Strategy 7b.2 at lines 2689-2712 explicitly skips Review C and browser review. The revised spec AC13/14 apply to the Phase 6 package slice; AC17 and AC21 remain unchanged. The patch adds no hash field or wider pin coverage and does not change the root compiler or CI.",
+    "The escalation reason is nonempty, and the plan has the required Late finding lines and the explicit separate risk disposition. The six residual missed variants remain recorded in the adversarial artifact and followups.md. The unchanged real corpus and command pass the live module."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git merge-base --is-ancestor 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD",
+    "git log --format='%h %s' --name-only 488521cf9..HEAD; git diff --name-status 488521cf9..HEAD; git diff --name-status 75a3a87a3..HEAD",
+    "git diff --quiet 75a3a87a3..HEAD -- measure/tests measure/tracks/typescript7_native_migration_20260710/evidence/phase6 measure/tracks/typescript7_native_migration_20260710/spec.md measure/tracks/typescript7_native_migration_20260710/test-strategy.md (exit 0)",
+    "git diff --quiet 39af6fb5df..HEAD -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json measure/tracks.md (exit 0)",
+    "git -C ../ts7-candidate-p6 rev-parse HEAD; git -C ../ts7-candidate-p6 status --short; git -C ../ts7-candidate rev-parse HEAD; git -C ../ts7-candidate status --short",
+    "git -C ../ts7-candidate-p6 diff 37caa96df..HEAD | cmp - measure/tracks/typescript7_native_migration_20260710/evidence/phase6/patches/P6-all.patch (exit 0)",
+    "cmd=$(sed -n 's/^RED_TEST_COMMAND: //p' measure/runs/typescript7_native_migration_20260710/red-bdbb91e-p6ra3.log); HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"$cmd\" (OK: 113 tests, 42.443s)",
+    "Read-only Python checks of disposition equality, package and closeout records, prerequisite identities and adversarial artifact existence."
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-6584875.json",
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-6584875.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The cumulative patch matches and all 113 tests pass; the explicit residual guard risks remain."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 488521c adversarial artifact records six missed variants, and the actual module passes."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The candidate and all phase implementation inputs remain unchanged after the prior acceptance audit."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both review artifacts bind to the current HEAD, but the adversarial artifact still binds to 488521cf9."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The independent 113-test rerun and unchanged candidate comparison match the current review."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The control input and candidate patch comparisons confirm the unchanged security scope."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The prior kept findings remain accurate, and the explicit risk disposition does not claim that their defects were fixed."}
+  ]
+}

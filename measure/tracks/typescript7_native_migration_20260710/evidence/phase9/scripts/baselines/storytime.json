@@ -1,0 +1,12 @@
+[
+ "__tests__/phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list",
+ "__tests__/phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)",
+ "__tests__/phase5-adversarial.test.ts :: Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document",
+ "__tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once",
+ "__tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list",
+ "__tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type",
+ "__tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps",
+ "__tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > holds the media list document",
+ "__tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file",
+ "__tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank"
+]

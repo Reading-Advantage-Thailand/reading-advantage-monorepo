@@ -1,0 +1,86 @@
+# Measure Strategy report: Phase 5, tooling exceptions (P5)
+
+- Role: Measure Strategy. Model: claude-code/claude-sonnet-5-5. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 5: Tooling exceptions (future, 1 to 2 working days)` (id P5). Task 1 is `[~]`. Task 2 is `[ ]`.
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`. Role base: `db16b5820`.
+- Status: complete. No push. No deploy. No network. No install. No heavy command ran.
+- This role changed no product code, no test, no manifest, no lockfile, and no plan marker.
+
+## Commits
+
+- `b2ae75e27ba970f5619481c704c857cfa846a8c4`: `test-strategy.md` only. New section 7a (the P5 strategy), a header revision
+  note, a contents entry, a supersession note on section 7, and section 8 rows 30 to 37. This is the last commit that
+  touches `test-strategy.md`.
+- The commit of this log and its JSON is the next commit on the branch. It touches only the two `measure/runs` files
+  (`git add -f`, because `measure/runs/` is ignored).
+
+## phase_base_sha capture point
+
+- Run, after `b2ae75e27` exists on `ts7/phase5-20261202`:
+  `git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md`
+- The output today is `b2ae75e27ba970f5619481c704c857cfa846a8c4`. The orchestrator stores it as `P5_PHASE_BASE` and never
+  recomputes it. Do not use `git rev-parse HEAD`. Do not use `db16b5820` (it came before the strategy).
+- Checks (verified now): the value is not `db16b58208c2ff63ebb7983fe9cb077e1bc76f76`. `git merge-base --is-ancestor
+  db16b5820 <value>` exits 0. `git show <value>:<strategy file>` holds the heading `## 7a. Phase 5`.
+
+## Read-only facts that shaped the strategy (Green re-verifies each)
+
+- The root pin is `pnpm-workspace.yaml:123` (`typescript: 5.9.3`). The lockfile holds one `typescript@5.9.3` key. The
+  existing root test `tests/security-upgrade-version-guard.test.ts:168` already guards that pin. It is red on the
+  candidate by design.
+- The spec row for `typescript-eslint` says "type-aware / Program API". Current code is syntax-only: `packages/config/eslint/index.js`
+  uses `tseslint.configs.recommended`, and no config sets `project` or `projectService`. The strategy records the
+  mismatch as a Task 1 output and guards it with `test_eslint_not_type_aware`.
+- 23 files import `typescript` directly. JA-1 lists 19. Four are missing: `apps/www-reading-advantage/scripts/i18n-update.ts`,
+  `packages/__tests__/mastery-engine-import-contract.test.ts`, and two root tests that call `ts.transpileModule`
+  (`tests/security-upgrade-adversarial.test.ts:820`, `tests/security-upgrade-p2-adversarial.test.ts:684`). The guard
+  `test_unlisted_importers_closed` forces each importer into a row or into `routed`.
+- Tools resolve their compiler from different places: typescript-estree and tsup from their own install, ts-node from the
+  project directory (inference), first-party files from their own import specifier. Every resolution guard resolves from
+  that origin and never from the repository root.
+- `ts-node` has two jest config consumers (`apps/reading-advantage`, `apps/advantage-games`), two scripts, and one
+  declaration with no consumer (`apps/primary-advantage`). tsup `--dts` builds in five packages call `createProgram`.
+- The Phase 2 Python module fails 9 tests in a worktree with no install. Five are the Phase 3 `known_red_set`.
+
+## What the section contains
+
+- Seven named tools, each with its consumer proof, exact TypeScript feature, resolver origin, and replacement probe (7a.5).
+- A decision record (`tool-decisions.json`) with rules D1 to D5. D5 rejects an AST-only parser for any host, program,
+  checker, symbol, signature, config, resolution, or emit consumer.
+- Seven narrow gates N1 to N7 with exact working directories, run once under the control and once on the candidate. Compare
+  by test file and test name. No `turbo`, no aggregate build, no repository-wide `architecture:check`.
+- Common guards: root freeze (five root files equal the base), no blanket alias, candidate `typescript` instances equal the
+  decided pins, every `check-types` workspace resolves TypeScript 7 (no second compiler in the type gate), candidate CLI
+  proof, patch scope, lock replay, and heavy-run discipline.
+- Eight adversarial attacks, an anti-pattern table (A3 to A9, A14, A16), baseline exceptions, and handoffs.
+
+## Gate commands and role applicability
+
+- Task 1 Red: `T $L $M.P5DecisionTests` (module `measure.tests.test_typescript7_native_migration_phase5_tooling`).
+  Task 2 Red: `T $L $M.P5DecisionTests $M.P5CandidateTests`. Definitions of `T`, `L`, `M`, `HR` are in 7a.7.
+- Heavy gates: H0 to H4 (Task 1), K0 to K5 (Task 2), N1 to N7 (control and candidate). Each runs through `heavy-run.sh` at p2.
+- Risk: Task 1 medium, Task 2 high, Phase 5 high.
+- Review A: yes. Security (B): yes, narrow (candidate lock diff and pin scope). UX/API (C): no (no route, exported type, or UI
+  file changes). Adversarial: yes, once after Task 2. Browser: no (no page changes, no app server). One review pass per phase.
+
+## Defaults taken (the PM can reverse them)
+
+- A16 exception for `$ROLE_WT` and `$CAND` (row 30). The current code binds the typescript-eslint row (row 31). Four orphan
+  importers go to `routed` (row 32). Pins stay on the candidate tree only (row 33). No reuse of the Phase 3 fix patches (row 34).
+
+## Facts changed (company-facing)
+
+- None. This role changed only an internal test strategy.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+commits: b2ae75e27 (strategy); the run-log commit follows and touches only measure/runs files
+tests_run: python3 -m unittest measure.tests.test_typescript7_native_migration_phase2 (FAILED failures=9 at base in a worktree with no install, observed baseline, not caused by this role); python3 -m unittest measure.tests.test_typescript7_native_migration_phase3_vinext (OK skipped=21); structural checks of section 7a (table columns, sentence length, fence parity, capture-point checks) pass; no install and no heavy command ran
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md (new section 7a, header note, contents entry, section 7 supersession note, section 8 rows 30 to 37); measure/runs/typescript7_native_migration_20260710/strategy-db16b58.log and strategy-db16b58.json
+plan_updates: none (no task marker changed; Task 1 stays [~], Task 2 stays [ ]; the orchestrator sets Task 2 to [~] before its Mid Red)
+known_failures: none from this role; Phase 2 module is red at base (9 tests uninstalled, 5 are the Phase 3 known_red_set)
+handoff: Capture P5_PHASE_BASE after b2ae75e27 with git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md (value today b2ae75e27ba970f5619481c704c857cfa846a8c4; never recompute; not db16b5820). RED_TEST_COMMAND for Task 1 is T $L $M.P5DecisionTests and for Task 2 is T $L $M.P5DecisionTests $M.P5CandidateTests (definitions in section 7a.7). Roles needed: Review A yes; Security B yes narrow; UX/API C no; Adversarial yes once after Task 2; Browser no. Risk Task 1 medium Task 2 high. Heavy gates run through heavy-run.sh at p2 one at a time; worktrees ts7-phase5 (control, state A), ts7-candidate (state B, never merged, removed in Phase 9) and a probe side dir; record the A16 exception. QUESTIONS WITH DEFAULTS IN FORCE: the spec row for typescript-eslint says type-aware but current code is syntax-only (current code binds); four importers are not in JA-1 (i18n-update.ts and mastery-engine-import-contract.test.ts go to routed with owner unassigned for the PM; the two root transpileModule tests join the print sync row); pins stay on the candidate only. Phase 9 must update tests/security-upgrade-version-guard.test.ts and run the repository-wide architecture:check. Facts changed: none company-facing.
+END_MEASURE_AGENT_RESULT

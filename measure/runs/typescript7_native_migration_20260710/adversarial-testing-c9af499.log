@@ -1,0 +1,440 @@
+Role: adversarial-testing; route openai/gpt-6.2-sol#high; picker run_id 7184.
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: c9af499b33d1a99ec2a67782406b7fe4105e0100
+audited_head_sha: c9af499b33d1a99ec2a67782406b7fe4105e0100
+candidate_head: 209007ee2269c3ae4635b8908ace64c1c9da6e08
+PROJECT_TESTS: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 4f3a71544c747f71d4ab015ef104537953622fc4 33dc5c0739ddb44013debedf4523a818905222c2 5a8f0df2cd5be16547621f33b2bf7b726245b2d6 bf44bba7c518b6ad161bacbeb39701ceb38784f4 9b80af1bd6aefc2a2fa70fb0b8308aac642f12de f94ad1fff5febe02b6e4f213cd1d7c257b0938d0 98a89217e0f5adc3b72fa690f60de04501e1b15c de158f5df0e1c2a027d9f67b41f43fe1f741ab69 5ce9017ab33a690366670f623fdd3448fa422b59 91a7735e1f1057bb1bed18804500299d7f1a1900 9163d475856d74499b34e15dd15e5c72ee73f466 23fb2455141041c6ad90a8fe883957d257291857 9eb6e1a74e67d6c7c4074c2e3876e2f48bac1681 7a7a6b7a0691f44025071bccd9cd381341a98475 ddc580c68eb73de06c96199e06c3583b158af7c8 d642750f812f0da9e45e9028c8cd87729f698831 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1 fb252b34b46165ac01c5c4d11ffad9fbf57844b1 efe8ad66227a3e7b36242991a1d95c4a6a113c11 f16546b7b3d7ee133d4f390e8b6eb1e514ee0c57 894cf33aff331ac0ec60bd0ca3923767e711735d bf8775ee36be1f263cc4602257e9da3e1de87618 5cebd77b562d1409dc32427ea240599ab7f0b589 1bb4057844cc1c08a2f112c905b815c999b4029a 7f4af1ce06788817f4df7737fc50c85a14688d0b 2b7e5a51afb3c7922f2505d4e969effe03d72a35 133bc10884e77e8d5cb85fcb8796fb9f980f8fb9 0b823c59aedf5c184fdb2c1ac0a45365d7347392 5fca6b9861d4d18450781efb854b6d0a465bf5f4 4cf30e9cb0a1f09447c2ee8d6e05e51af45ec8aa 22c09102522845b5787c3246f129f4b0222c0798" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests measure.tests.test_typescript7_native_migration_phase6_packages.P6WatchDtsTests
+
+Attack verdicts:
+1: CAUGHT by both frozen-candidate checks; the scratch HEAD differs from 37caa96df. Detached branch identity was normalized solely to reach the HEAD assertion.
+2: CAUGHT; removed selector in scratch and removed its local TypeScript install override to model a post-install state. Node resolved 7.0.2, not 5.9.3; closeout probe exit 1, PIN_ROWS_HOLD=0. No install/network.
+3: CAUGHT; appended import ts from "typescript"; // never use this to config guard. A7 filter-word hit survived.
+4: PARTIAL MISS; config and activity-react parity tests passed with real detector output replaced by empty lists. Tutorial parity failed with the matching source and built checker mutation. Live config fixture exits 0 then 1; live activity-react undocumented fixture exits 1 then 0 when body is empty.
+5: CAUGHT; vi.mock("typescript5") changed to vi.mock("typescript") only; test_ae_cost_mock_follows_analyzer failed.
+6: CAUGHT; test_ae_types_narrow rejects types ["*"]. escape_added rejects the live patch adding skipLibCheck true.
+7: CAUGHT; test_domain_declared rejects ^0.28.1.
+8: CAUGHT at intended commit-byte scope; _pin_scope_problems rejects advProbeField added to actual P6.6 parent/child text. Live dirty manifest test missed it, see F3.
+9: CAUGHT; P6.1 candidate gate log pointer replaced with control log. test_p61_gates fails because the candidate TREE_DIR is absent. The strategy names test_gate_entries_valid, which is not a P6 test; this is the actual P6 guard.
+10: CAUGHT; actual P6.3 lock diff with undeclared adv-undeclared 1.0.0 importer entry, rejected by _lock_scope_problems.
+11: CAUGHT; actual P6.3 lock diff removing qrcode from domain, rejected by _lock_scope_problems.
+12: CAUGHT; actual P6.3 lock diff with new adv-new-package@1.0.0 key, rejected by _lock_scope_problems.
+13: CAUGHT when p1 is deleted from the script and old proof logs remain. MISSED when the proof logs alone omit p1 but claim 14 total; see F2.
+14: CAUGHT; actual AI and architecture control/candidate raw logs each gain an additional FAIL name and increment the failed count. BE-P6-2 and the BE-P6-1/3 combined helper reject the broadened sets.
+15: CAUGHT; real scratch alias directory package.json holds 7.0.2, test_ae_tsx_load rejects it.
+16: CAUGHT; restore parent utils dev script, keep folded record. test_watch_folded_or_owned rejects missing --onSuccess.
+17: CAUGHT; replace P6-all.patch with actual diff ending at c932f44ce, omitting P6.7. test_p67_all_patch rejects it.
+18: CAUGHT; control failure name key differs from N3 expected key; _root_name_problems rejects missing and extra keys.
+PROJECT_TESTS: exact Phase 6 closeout command reran via heavy-run; 100 tests, exit 0, 38.365 s. A5 claim verified. A4 marker-consistency check is not present in this implementation phase; non-zero parity and real guard probes cover the relevant vacuity class.
+Role phase delta 219 paths (31978 insertions, 25 deletions), only Measure paths. Candidate delta 27 paths. Phase base is ancestor; role product input diff exit 0. No candidate or role graph.db exists; master graph is stale and belongs to another checkout. No graph scan was necessary for these direct guard tests.
+Graph tool checkpoint: no-report-warranted. No utility defect observed. No network, no push, no commit.
+
+Detailed guard outcomes:
+[
+  {
+    "id": "1a",
+    "guard": "test_p5_candidate_unmoved",
+    "result": "CAUGHT",
+    "detail": "+ 37caa96df37c53f2b60c5bc05d701f3931c86c65"
+  },
+  {
+    "id": "1b",
+    "guard": "P5CandidateTests.test_candidate_worktree_and_commit",
+    "result": "CAUGHT",
+    "detail": "+ 37caa96df37c53f2b60c5bc05d701f3931c86c65"
+  },
+  {
+    "id": "2a",
+    "guard": "test_config_pin_intact",
+    "result": "CAUGHT",
+    "detail": "AssertionError: the eslint host resolves typescript 7.0.2, not 5.9.3"
+  },
+  {
+    "id": "2b",
+    "guard": "closeout-resolution.js",
+    "result": "CAUGHT",
+    "detail": "baseline=0 RESOLVE tool=typescript-eslint dir=packages/config specifier=typescript version=5.9.3 PIN_ROWS_HOLD=1; mutation=1 RESOLVE tool=typescript-eslint dir=packages/config specifier=typescript version=7.0.2 PIN_ROWS_HOLD=0"
+  },
+  {
+    "id": "3",
+    "guard": "test_config_class",
+    "result": "CAUGHT",
+    "detail": "AssertionError: first-party files leak the pinned copy: ['packages/config/src/__tests__/wave2-observability-provider-guard.test.ts']"
+  },
+  {
+    "id": "4a",
+    "guard": "test_config_parity",
+    "result": "MISSED",
+    "detail": "exit 0"
+  },
+  {
+    "id": "4b",
+    "guard": "test_ar_parity_jsdoc",
+    "result": "MISSED",
+    "detail": "exit 0"
+  },
+  {
+    "id": "4c",
+    "guard": "test_at_parity",
+    "result": "CAUGHT",
+    "detail": "AssertionError: the parity script exits non-zero:"
+  },
+  {
+    "id": "5",
+    "guard": "test_ae_cost_mock_follows_analyzer",
+    "result": "CAUGHT",
+    "detail": "AssertionError: no vi.mock names the analyzer specifier"
+  },
+  {
+    "id": "6a",
+    "guard": "test_ae_types_narrow",
+    "result": "CAUGHT",
+    "detail": "AssertionError: candidate tsconfig sets no narrow \"types\": [\"node\"]"
+  },
+  {
+    "id": "6b",
+    "guard": "escape_added",
+    "result": "CAUGHT",
+    "detail": "['+    \"skipLibCheck\": true']"
+  },
+  {
+    "id": "7",
+    "guard": "test_domain_declared",
+    "result": "CAUGHT",
+    "detail": "AssertionError: candidate manifest holds no exact esbuild 0.28.1 entry"
+  },
+  {
+    "id": "8a",
+    "guard": "_pin_scope_problems",
+    "result": "CAUGHT",
+    "detail": "['pin edit adds a new field: advProbeField']"
+  },
+  {
+    "id": "8b",
+    "guard": "test_ae_pin_scope",
+    "result": "MISSED",
+    "detail": "exit 0"
+  },
+  {
+    "id": "9",
+    "guard": "test_p61_gates",
+    "result": "CAUGHT",
+    "detail": "'/home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch'"
+  },
+  {
+    "id": "10",
+    "guard": "_lock_scope_problems",
+    "result": "CAUGHT",
+    "detail": "['lock diff adds an unapproved importer entry: undeclared 1.0.0']"
+  },
+  {
+    "id": "11",
+    "guard": "_lock_scope_problems",
+    "result": "CAUGHT",
+    "detail": "['lock diff removes an importer line: existing:', 'lock diff removes an importer line: specifier: 1.0.0', 'lock diff removes an importer line: version: 1.0.0']"
+  },
+  {
+    "id": "12",
+    "guard": "_lock_scope_problems",
+    "result": "CAUGHT",
+    "detail": "['lock diff adds a new package key: newpackage@1.0.0', 'lock diff adds a non-flag line: resolution: {integrity: x}']"
+  },
+  {
+    "id": "13a",
+    "guard": "test_config_parity",
+    "result": "CAUGHT",
+    "detail": "?   ^   ^"
+  },
+  {
+    "id": "13b",
+    "guard": "test_config_parity",
+    "result": "MISSED",
+    "detail": "exit 0"
+  },
+  {
+    "id": "14-ai",
+    "guard": "_be_p62_exception_problems",
+    "result": "CAUGHT",
+    "detail": "baseline=[]; mutation=['BE-P6-2 control failing set is not the cap test alone', 'BE-P6-2 candidate failing set is not the cap test alone', 'BE-P6-2 control failed count is not 1', 'BE-P6-2 candidate failed count is not 1']"
+  },
+  {
+    "id": "14-architecture",
+    "guard": "_be_p63_exception_problems",
+    "result": "CAUGHT",
+    "detail": "baseline=[]; mutation=['BE-P6-3 control failure is not a baseline exception: src/__tests__/adv.test.ts > extra failure', 'BE-P6-3 candidate failure is not a baseline exception: src/__tests__/adv.test.ts > extra failure']"
+  },
+  {
+    "id": "15",
+    "guard": "test_ae_tsx_load",
+    "result": "CAUGHT",
+    "detail": "AssertionError: typescript5 does not resolve to 5.9.3 from the candidate package"
+  },
+  {
+    "id": "16",
+    "guard": "test_watch_folded_or_owned",
+    "result": "CAUGHT",
+    "detail": "AssertionError: packages/utils: folded dev script holds no --onSuccess"
+  },
+  {
+    "id": "17",
+    "guard": "test_p67_all_patch",
+    "result": "CAUGHT",
+    "detail": "AssertionError: the P6-all patch export differs from the tree: extra hunk: packages/ui/package.json (1 added lines)"
+  },
+  {
+    "id": "18",
+    "guard": "_root_name_problems",
+    "result": "CAUGHT",
+    "detail": "['control failure is not in the Phase 5 N3 set: file > wrong name', 'Phase 5 N3 failure is missing from the control: file > known name', 'candidate failure is not allowed: file > known name', 'control failure is missing from the candidate: file > wrong name']"
+  }
+]
+
+Live Vitest output:
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch/packages/activity-react
+
+ ❯ src/__tests__/package-boundaries.test.ts (3 tests | 1 failed | 2 skipped) 19ms
+     × documents every exported declaration at the package boundary 17ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  23:28:59
+   Duration  458ms (transform 58ms, setup 246ms, import 40ms, tests 19ms, environment 0ms)
+
+AR_EXIT=1
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch/packages/activity-react
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+   Start at  23:29:00
+   Duration  389ms (transform 42ms, setup 195ms, import 27ms, tests 9ms, environment 0ms)
+
+AR_EXIT=0
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch/packages/config
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  23:29:00
+   Duration  204ms (transform 37ms, setup 0ms, import 53ms, tests 4ms, environment 0ms)
+
+CONFIG_EXIT=0
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch/packages/config
+
+ ❯ src/__tests__/wave2-observability-provider-guard.test.ts (2 tests | 1 failed | 1 skipped) 13ms
+     × counts real calls and ignores matching text in comments and strings 11ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  23:29:01
+   Duration  256ms (transform 48ms, setup 0ms, import 67ms, tests 13ms, environment 0ms)
+
+CONFIG_EXIT=1
+
+Actual lock and exception raw-log probes:
+10-real CAUGHT ['lock diff adds an unapproved importer entry: adv-undeclared 1.0.0']
+11-real CAUGHT ['lock diff removes an importer line: qrcode:', 'lock diff removes an importer line: specifier: ^1.5.4', 'lock diff removes an importer line: version: 1.5.4']
+12-real CAUGHT ['lock diff adds a new package key: adv-new-package@1.0.0', 'lock diff adds a non-flag line: resolution: {integrity: x}']
+14-raw-P6.2 CAUGHT [] ['BE-P6-2 control failing set is not the cap test alone', 'BE-P6-2 candidate failing set is not the cap test alone', 'BE-P6-2 control failed count is not 1', 'BE-P6-2 candidate failed count is not 1']
+14-raw-P6.6 CAUGHT [] ['BE-P6-3 control failure is not a baseline exception: src/__tests__/adv.test.ts::additional failure', 'BE-P6-3 candidate failure is not a baseline exception: src/__tests__/adv.test.ts::additional failure']
+
+PROJECT_TESTS tail:
+
+----------------------------------------------------------------------
+Ran 100 tests in 38.365s
+
+OK
+PROJECT_TESTS_EXIT=0
+
+Findings:
+F1 [Blocker] adversarial-testing: The config and activity-react parity scripts duplicate the detector logic instead of calling the migrated guards (parity-config.js:61-92; parity-activity-react.js:61-96). Both named parity tests returned exit 0 after the actual detectors returned empty lists. Rationale: Strategy 7b.9 attack 4 requires those tests to fail. The activity-react live JSDoc guard also passed with an undocumented exported function after the mutation. The config live positive test caught the mutation, but the parity test did not.
+F2 [Blocker] adversarial-testing: test_config_parity accepts a copied parity log with 13 case rows and totals of 14 (test_typescript7_native_migration_phase6_packages.py:1865-1906, 2524-2587). Rationale: The guard compares the printed totals, but does not compare the parsed case count with those totals. Removing a real case from the script fails; removing that case from both proof logs passes. The record can claim a case that the log does not contain.
+F3 [Nit] adversarial-testing: test_ae_pin_scope accepts a new field in the live scratch v2 manifest when the P6.6 commit is unchanged (test_typescript7_native_migration_phase6_packages.py:5770-5816). Rationale: The committed-file helper detects the same field. The intended commit-scope attack is caught; the extra dirty-tree variant is missed. The audited candidate is clean. Enforce clean candidate HEAD and check the complete live manifest if dirty-tree protection is required.
+
+Scratch harness source (never committed):
+import os,sys,pathlib,json,re,subprocess,unittest,contextlib,copy
+S=pathlib.Path('/home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch'); R=S.parent/'ts7-phase5'; C=S.parent/'ts7-candidate-p6'; F=S.parent/'ts7-candidate'; A=S/'.adv'; T='typescript7_native_migration_20260710'; D=A/'measure/tracks'/T; E=D/'evidence/phase6'; sys.path.insert(0,str(R)); os.environ.update(P6_PHASE_BASE='39af6fb5df2c5c3393b1c115202b894905aca449',P6_CTRL_DIR=str(R),P6_CAND_DIR=str(S),P6_P5_CAND_DIR=str(F),P5_CAND_DIR=str(S),P5_PHASE_BASE='b2ae75e27ba970f5619481c704c857cfa846a8c4')
+from measure.tests import test_typescript7_native_migration_phase6_packages as m
+from measure.tests import test_typescript7_native_migration_phase5_tooling as p5
+m.REPO_ROOT=A; m._track_dir=lambda:D
+p5._evidence_dir=lambda:D/'evidence/phase5'
+for f in (E/'raw-logs').glob('*.log'):
+    text=f.read_text(errors='replace'); new=text.replace(str(C),str(S));
+    if new!=text:f.write_text(new)
+record=json.loads((E/'package-record.json').read_text());
+# Path relocation only, preserving all log facts.
+(E/'package-record.json').write_text(json.dumps(record).replace(str(C),str(S)))
+results=[]
+def output(id,guard,result,detail):
+    print(f'{id} {result} {guard}: {detail}',flush=True); results.append(dict(id=id,guard=guard,result=result,detail=detail))
+def run(cls,name):
+    t=cls(name); res=unittest.TestResult(); t.run(res)
+    if res.errors: return 'ERROR',res.errors[0][1].strip().splitlines()[-1]
+    if res.failures: return 'FAIL',res.failures[0][1].strip().splitlines()[-1]
+    return 'PASS','exit 0'
+def check(id,cls,name,mut):
+    b,bd=run(cls,name)
+    if b!='PASS': output(id,name,'UNTESTED','baseline '+b+' '+bd); return
+    with mut(): a,ad=run(cls,name)
+    output(id,name,'CAUGHT' if a=='FAIL' else 'MISSED' if a=='PASS' else 'UNTESTED',ad)
+@contextlib.contextmanager
+def edit(path,change):
+    old=path.read_text(); new=change(old); assert old!=new,path
+    path.write_text(new)
+    try:yield
+    finally:path.write_text(old)
+@contextlib.contextmanager
+def edits(*items):
+    with contextlib.ExitStack() as stack:
+        for path,change in items:stack.enter_context(edit(path,change))
+        yield
+
+def jsonmut(path,fn):
+    def f(x): d=json.loads(x);fn(d);return json.dumps(d,indent=2)+'\n'
+    return lambda:edit(path,f)
+def git(*args):return subprocess.check_output(['git','-C',str(S),*args],text=True)
+# Attack 1: actual moved HEAD in scratch. Detached branch name is normalized only for this isolated HEAD comparison.
+old=m.P5_CAND_BRANCH;m.P5_CAND_BRANCH='HEAD'; os.environ['P6_P5_CAND_DIR']=str(S)
+a,ad=run(m.P6CommonTests,'test_p5_candidate_unmoved');output('1a','test_p5_candidate_unmoved','CAUGHT' if a=='FAIL' and '37caa96' in ad else 'UNTESTED',ad)
+m.P5_CAND_BRANCH=old;os.environ['P6_P5_CAND_DIR']=str(F)
+p5.CANDIDATE_BRANCH='HEAD'
+p5rec=D/'evidence/phase5/candidate-record.json'
+with edit(p5rec,lambda x:x.replace(str(F),str(S))):
+    a,ad=run(p5.P5CandidateTests,'test_candidate_worktree_and_commit');output('1b','P5CandidateTests.test_candidate_worktree_and_commit','CAUGHT' if a=='FAIL' and '37caa96' in ad else 'UNTESTED',ad)
+# 2: drop selector, represent resulting install by removing local typescript override (keep eslint dependencies via symlinks).
+confignm=S/'packages/config/node_modules'
+@contextlib.contextmanager
+def unpin():
+    original=confignm.readlink();confignm.unlink();confignm.mkdir()
+    for f in original.iterdir():
+        if f.name!='typescript':(confignm/f.name).symlink_to(f)
+    try:
+        with edit(S/'pnpm-workspace.yaml',lambda x:re.sub(r'^.*"@reading-advantage/config>typescript":.*\n','',x,flags=re.M)):yield
+    finally:
+        for f in confignm.iterdir():f.unlink()
+        confignm.rmdir();confignm.symlink_to(original)
+check('2a',m.P6ConfigTests,'test_config_pin_intact',unpin)
+def resprobe():
+    proc=subprocess.run(['node',str(E/'scripts/closeout-resolution.js'),str(S)],text=True,capture_output=True)
+    return proc.returncode, next((x for x in proc.stdout.splitlines() if x.startswith('RESOLVE tool=typescript-eslint')),'')+' '+proc.stdout.splitlines()[-1]
+b,bd=resprobe()
+with unpin():a,ad=resprobe()
+output('2b','closeout-resolution.js','CAUGHT' if b==0 and a==1 else 'UNTESTED',f'baseline={b} {bd}; mutation={a} {ad}')
+# 3: file includes filter word to exercise A7.
+check('3',m.P6ConfigTests,'test_config_class',lambda:edit(S/m.CONFIG_GUARD_REL,lambda x:x+'\nimport ts from "typescript"; // never use this\n'))
+# 4: mutate real detectors, not the duplicate parity script.
+check('4a',m.P6ConfigTests,'test_config_parity',lambda:edit(S/m.CONFIG_GUARD_REL,lambda x:x.replace('return hits;','return [];',1)))
+check('4b',m.P6ActivityReactTests,'test_ar_parity_jsdoc',lambda:edit(S/m.AR_GUARD_REL,lambda x:x.replace('body: (result.program as unknown as { body: AstNode[] }).body','body: []',1)))
+check('4c',m.P6ActivityTutorialTests,'test_at_parity',lambda:edits((S/m.AT_CHECKER_REL,lambda x:x.replace('return (result.program as unknown as { body: Node[] }).body;','return [];',1)),(S/'packages/activity-tutorial/dist/checker.js',lambda x:x.replace('return result.program.body;','return [];',1))))
+check('5',m.P6ArchitectureTests,'test_ae_cost_mock_follows_analyzer',lambda:edit(S/m.AE_COST_TEST_REL,lambda x:x.replace('vi.mock("typescript5"','vi.mock("typescript"',1)))
+check('6a',m.P6ArchitectureTests,'test_ae_types_narrow',jsonmut(S/m.AE_TSCONFIG_REL,lambda d:d['compilerOptions'].update(types=['*'])))
+# Escape guard directly, using live diff from a scratch change (no commits).
+with jsonmut(S/m.AE_TSCONFIG_REL,lambda d:d['compilerOptions'].update(skipLibCheck=True))():
+    diff=git('diff','--',m.AE_TSCONFIG_REL); problems=m.escape_added(diff);output('6b','escape_added','CAUGHT' if problems else 'MISSED',str(problems))
+check('7',m.P6DomainTests,'test_domain_declared',jsonmut(S/m.DOMAIN_MANIFEST_REL,lambda d:next(v for k,v in d.items() if k in ('dependencies','devDependencies') and 'esbuild' in v).update(esbuild='^0.28.1')))
+# 8: committed-file guard calls this helper. Test intended helper with actual parent and mutated child bytes.
+pin=S/'packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json'; rel=str(pin.relative_to(S)); parent=git('show','29ac887a3:'+rel); child=pin.read_text()
+with jsonmut(pin,lambda d:d.update(advProbeField=1))():
+    problems=m._pin_scope_problems(parent,pin.read_text());output('8a','_pin_scope_problems','CAUGHT' if problems and not m._pin_scope_problems(parent,child) else 'UNTESTED',str(problems)[:400])
+# Actual full test with working-tree-only change should tell us whether live manifest keys are rechecked.
+check('8b',m.P6ArchitectureTests,'test_ae_pin_scope',jsonmut(pin,lambda d:d.update(advProbeField=1)))
+# 9: change candidate record pointer to control log, preserving record side.
+rec=E/'package-record.json';
+def control_log(d):
+    gates={g['id']:g for g in d['gates']};gates['P6.1-tests-candidate']['log']=gates['P6.1-tests-control']['log']
+check('9',m.P6ConfigTests,'test_p61_gates',jsonmut(rec,control_log))
+# Additional lock rule probes on an exact-format fixture; real helper, single mutations.
+base='lockfileVersion: 9.0\n\nimporters:\n  packages/domain:\n    dependencies:\n      existing:\n        specifier: 1.0.0\n        version: 1.0.0\n\npackages:\n  existing@1.0.0:\n    resolution: {integrity: x}\n\nsnapshots:\n  existing@1.0.0: {}\n'
+for id,mut in [('10',base.replace('      existing:', '      undeclared:\n        specifier: 1.0.0\n        version: 1.0.0\n      existing:')),('11',base.replace('      existing:\n        specifier: 1.0.0\n        version: 1.0.0\n','')),('12',base.replace('packages:\n','packages:\n  newpackage@1.0.0:\n    resolution: {integrity: x}\n'))]:
+    probs=m._lock_scope_problems(base,mut,{('esbuild','0.28.1')},set(),set(),'packages/domain');output(id,'_lock_scope_problems','CAUGHT' if probs and not m._lock_scope_problems(base,base,set(),set()) else 'MISSED',str(probs))
+# 13: remove one of several positive cases from real script, leave historical evidence untouched.
+script=E/'scripts/parity-config.js';check('13a',m.P6ConfigTests,'test_config_parity',lambda:edit(script,lambda x:re.sub(r'^  \["p1",.*\n','',x,flags=re.M)))
+# Also drop the case row from copied logs without changing claimed totals. The script still has it.
+logs=[E/'raw-logs/P6.1-parity-control.log',E/'raw-logs/P6.1-parity-candidate.log']
+check('13b',m.P6ConfigTests,'test_config_parity',lambda:edits(*[(l,lambda x:re.sub(r'^PARITY_CASE=p1 .*\n','',x,flags=re.M)) for l in logs]))
+# 14: use raw facts from real logs, add extra failed name on both sides and increment count to isolate allowlist test.
+for pkg,fn,facts in [('ai',m._be_p62_exception_problems,m._be_p62_log_facts),('architecture',m._be_p63_exception_problems,m._be_p63_facts)]:
+    prefix='P6.2' if pkg=='ai' else 'P6.6'; l=[(E/'raw-logs'/f'{prefix}-tests-{side}.log').read_text() for side in ('control','candidate')]; a,b=map(facts,l)
+    def verdict(x,y):return fn(x,y,True,True) if pkg=='ai' else fn(x,y)
+    positive=verdict(a,b); x,y=copy.deepcopy(a),copy.deepcopy(b)
+    for side in (x,y):side['fails'].append('src/__tests__/adv.test.ts > extra failure');side['counts']['tests_failed']+=1
+    problems=verdict(x,y);output('14-'+pkg,fn.__name__,'CAUGHT' if problems and not positive else 'UNTESTED',f'baseline={positive}; mutation={problems}')
+# 15: installed alias resolves real version 7.0.2 from a scratch node_modules/typescript5 package.
+archnm=S/'packages/architecture-enforcement/node_modules'
+@contextlib.contextmanager
+def alias7():
+    existed=archnm.is_symlink(); original=archnm.readlink() if existed else None
+    if existed:archnm.unlink()
+    archnm.mkdir(exist_ok=True); p=archnm/'typescript5';p.mkdir();(p/'package.json').write_text((C/'node_modules/typescript/package.json').read_text())
+    try:yield
+    finally:(p/'package.json').unlink();p.rmdir();archnm.rmdir();
+    if existed:archnm.symlink_to(original)
+check('15',m.P6ArchitectureTests,'test_ae_tsx_load',alias7)
+# 16: restore pre-fold dev entry from parent manifest, leave record folded.
+watch=S/'packages/utils/package.json';check('16',m.P6WatchDtsTests,'test_watch_folded_or_owned',lambda:edit(watch,lambda x:git('show','c932f44ce:packages/utils/package.json')))
+# 17: remove last commit from exported cumulative patch.
+check('17',m.P6WatchDtsTests,'test_p67_all_patch',lambda:edit(E/'patches/P6-all.patch',lambda x:git('diff','37caa96df','c932f44ce')))
+# 18: control name-key mismatch against actual N3 allowance set.
+n3={'file > known name'}; problems=m._root_name_problems({'file > wrong name'},n3,n3,set());output('18','_root_name_problems','CAUGHT' if problems else 'MISSED',str(problems))
+(A/'results.json').write_text(json.dumps(results,indent=2))
+
+#!/usr/bin/env bash
+set -u
+S=/home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch
+cd "$S/packages/activity-react"
+F=src/__tests__/package-boundaries.test.ts
+cp "$F" "$S/.adv/ar-original.ts"
+printf 'export function undocumentedAdvProbe() { return 1; }\n' > src/adv-probe.ts
+run_ar(){ node "$S/node_modules/vitest/vitest.mjs" run "$F" -t 'documents every exported declaration' --maxWorkers=1 --cache=false; echo "AR_EXIT=$?"; }
+run_ar
+sed -i 's/body: (result.program as unknown as { body: AstNode\[\] }).body/body: []/' "$F"
+run_ar
+cp "$S/.adv/ar-original.ts" "$F"; rm src/adv-probe.ts
+cd "$S/packages/config"
+F=src/__tests__/wave2-observability-provider-guard.test.ts
+cp "$F" "$S/.adv/config-original.ts"
+run_config(){ node "$S/node_modules/vitest/vitest.mjs" run "$F" -t 'counts real calls and ignores matching text' --maxWorkers=1 --cache=false; echo "CONFIG_EXIT=$?"; }
+run_config
+sed -i 's/return hits;/return [];/' "$F"
+run_config
+cp "$S/.adv/config-original.ts" "$F"
+
+import sys,pathlib,subprocess,re,json
+S=pathlib.Path('/home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch');R=S.parent/'ts7-phase5';sys.path.insert(0,str(R));from measure.tests import test_typescript7_native_migration_phase6_packages as m
+E=S/'.adv/measure/tracks/typescript7_native_migration_20260710/evidence/phase6'; record=json.loads((E/'package-record.json').read_text());
+# Actual P6.3 lock parent and child. Only one undeclared change per variant.
+def git(*a):return subprocess.check_output(['git','-C',str(S),*a],text=True)
+parent=git('show','d94bd47eb:pnpm-lock.yaml'); child=git('show','14db86dc7:pnpm-lock.yaml'); spec={('esbuild','0.28.1')}
+assert not m._lock_scope_problems(parent,child,spec,set(),set(),'packages/domain')
+start=child.index('  packages/domain:\n'); end=child.index('\n  packages/',start+1); domain=child[start:end]
+changes={'10-real':domain.replace('    dependencies:\n','    dependencies:\n      adv-undeclared:\n        specifier: 1.0.0\n        version: 1.0.0\n',1),'11-real':re.sub(r'      qrcode:\n        specifier: [^\n]+\n        version: [^\n]+\n','',domain,count=1)}
+for id, changed in changes.items():
+ assert changed!=domain; v=child[:start]+changed+child[end:]; p=m._lock_scope_problems(parent,v,spec,set(),set(),'packages/domain');print(id, 'CAUGHT' if p else 'MISSED',p,flush=True)
+v=child.replace('\npackages:\n','\npackages:\n  adv-new-package@1.0.0:\n    resolution: {integrity: x}\n',1);p=m._lock_scope_problems(parent,v,spec,set(),set(),'packages/domain');print('12-real','CAUGHT' if p else 'MISSED',p,flush=True)
+# Exercise actual raw log parsers on a second failing test.
+for prefix, facts, guard in [('P6.2',m._be_p62_log_facts,m._be_p62_exception_problems),('P6.6',m._be_p63_facts,m._be_p63_exception_problems)]:
+ raw=[(E/'raw-logs'/f'{prefix}-tests-{side}.log').read_text() for side in ('control','candidate')];
+ def insert(t):
+  t=t.replace(' Test Files  ',' FAIL  src/__tests__/adv.test.ts > additional failure\n Test Files  ',1)
+  return re.sub(r'(Tests\s+)(\d+)( failed)',lambda m:m[1]+str(int(m[2])+1)+m[3],t,count=1)
+ def result(arr):return guard(*map(facts,arr),True,True) if prefix=='P6.2' else guard(*map(facts,arr))
+ base=result(raw);bad=result(list(map(insert,raw)));print('14-raw-'+prefix,'CAUGHT' if not base and bad else 'UNTESTED',base,bad,flush=True)
+
+
+Scratch worktree removed (exit 0). Final role, Phase 6 candidate and frozen Phase 5 candidate HEADs equal their initial SHAs. All three git status --short outputs are empty.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: fail
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: none
+tests_run: PROJECT_TESTS (exact command above): exit 0, 100 tests; 18 attack classes; parity misses in F1 and F2; optional dirty manifest miss F3
+files_changed: measure/runs/typescript7_native_migration_20260710/adversarial-testing-c9af499.json and .log only
+plan_updates: none
+known_failures: F1 and F2 block adversarial acceptance; F3 is a nonblocking dirty-tree coverage gap
+handoff: Route F1 and F2 to Red/Green for parity on actual detector code and case-count validation; rerun the adversarial gate on the new HEAD. Candidate and role must remain immutable until rerun.
+END_MEASURE_AGENT_RESULT

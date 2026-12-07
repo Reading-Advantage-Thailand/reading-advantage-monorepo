@@ -1,0 +1,577 @@
+{
+  "schema_version": "p6-closeout-1",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "head_at_start": "4817ac0a9792dbbed0796d7003a155e4362d5209",
+  "head_now": "51ab32d07d8b407ab42908d837b694506f207b26",
+  "candidate": {
+    "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6",
+    "head": "30de2a8f26cac89312c3948f14fd9b03d6369755",
+    "clean": true
+  },
+  "phase5_candidate": {
+    "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate",
+    "head": "37caa96df37c53f2b60c5bc05d701f3931c86c65",
+    "clean": true
+  },
+  "not_run": [],
+  "baseline_exception_applications": [
+    {
+      "step": 1,
+      "package": "ai",
+      "rule": "BE-P6-2",
+      "failing": [
+        "packages/ai/src/__tests__/phase-10-closeout.test.ts :: Phase 10 \u2014 Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track tech-debt.md stays at or below the 50-line bounded-memory cap"
+      ]
+    },
+    {
+      "step": 1,
+      "package": "architecture-enforcement",
+      "rule": "BE-P6-1, BE-P6-3",
+      "failing": [
+        "packages/architecture-enforcement/src/__tests__/architecture-reconciliation-cli.test.ts :: architecture reconciliation CLI exercises repository discovery and the production default boundaries",
+        "packages/architecture-enforcement/src/__tests__/architecture-v2-route-14d.test.ts :: v2 four-file reconcile route (41e320d9d) preview_stages_current_delta_and_rebinds_four_files"
+      ]
+    },
+    {
+      "step": 2,
+      "gate": "N3",
+      "rule": "N3 control set",
+      "control_failing": 10,
+      "candidate_failing": 14,
+      "extra_in_allowance": [
+        "tests/security-upgrade-adversarial.test.ts :: the real guard implementation runs on a synthetic bad fixture passes the real override block of the repository",
+        "tests/security-upgrade-adversarial.test.ts :: every override holds an exact pin at or above its floor passes the real override block of the repository",
+        "tests/security-upgrade-adversarial.test.ts :: every override holds an exact pin at or above its floor holds one override for each required pin",
+        "tests/security-upgrade-p2-adversarial.test.ts :: the real guard code fails the false passes of the guard passes the real workspace file of the repository"
+      ]
+    },
+    {
+      "step": 5,
+      "gate": "H2",
+      "rule": "BE-1",
+      "failing": [
+        "tests/security-upgrade-version-guard.test.ts::live version guard fails while any locked version sits below the fixed version of a critical or high advisory"
+      ]
+    }
+  ],
+  "remediation": {
+    "round": "P6-RA",
+    "note": "The remediation round amended the P6.4 candidate commit (activity-react JSDoc guard) and replayed P6.5 to P6.7 on it. Reran on the new head: step 1 for activity-react (types and tests), step 3 (frozen replay and lock scan), step 4, step 5, step 6, and step 7 (113-test command with P6PhaseTests). Not rerun: step 1 for config, ai, domain, activity-tutorial, and architecture-enforcement, and step 2 (N1 N2 N3 N5 N7). Their logs come from the former head 209007ee2269c3ae4635b8908ace64c1c9da6e08, whose tree differs from the new head in one file only (the activity-react guard); pnpm-lock.yaml is identical.",
+    "former_head": "209007ee2269c3ae4635b8908ace64c1c9da6e08"
+  },
+  "step1_control_input_diff_exit": 0,
+  "step1_control_logs_valid": true,
+  "step1_packages": {
+    "config": {
+      "tests_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-tests-config-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796227725,
+        "elapsed_s": 2,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "tests_counts": {
+        "files_passed": 4,
+        "files_failed": 0,
+        "tests_passed": 11,
+        "tests_failed": 0
+      },
+      "tests_failing": [],
+      "control_failing_recorded": [],
+      "control_log_recorded": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.1-tests-control.log",
+      "exception_rule": "BE: none",
+      "failing_subset_of_control": true,
+      "failing_equals_control": true,
+      "types": "absent: the config package has no check-types script"
+    },
+    "ai": {
+      "tests_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-tests-ai-candidate.log",
+        "exit": 1,
+        "start_epoch": 1796227729,
+        "elapsed_s": 73,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "tests_counts": {
+        "files_passed": 32,
+        "files_failed": 1,
+        "tests_passed": 263,
+        "tests_failed": 1
+      },
+      "tests_failing": [
+        "packages/ai/src/__tests__/phase-10-closeout.test.ts :: Phase 10 \u2014 Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track tech-debt.md stays at or below the 50-line bounded-memory cap"
+      ],
+      "control_failing_recorded": [
+        "packages/ai/src/__tests__/phase-10-closeout.test.ts :: Phase 10 \u2014 Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track tech-debt.md stays at or below the 50-line bounded-memory cap"
+      ],
+      "control_log_recorded": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.2-tests-control.log",
+      "exception_rule": "BE-P6-2",
+      "failing_subset_of_control": true,
+      "failing_equals_control": true,
+      "types_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-types-ai-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796227727,
+        "elapsed_s": 1,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "types_exit": 0,
+      "diagnostics": 0
+    },
+    "domain": {
+      "tests_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-tests-domain-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796227809,
+        "elapsed_s": 212,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "tests_counts": {
+        "files_passed": 184,
+        "files_failed": 0,
+        "tests_passed": 2346,
+        "tests_failed": 0
+      },
+      "tests_failing": [],
+      "control_failing_recorded": [],
+      "control_log_recorded": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.3-tests-control.log",
+      "exception_rule": "none",
+      "failing_subset_of_control": true,
+      "failing_equals_control": true,
+      "types_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-types-domain-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796227803,
+        "elapsed_s": 6,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "types_exit": 0,
+      "diagnostics": 0
+    },
+    "activity-react": {
+      "tests_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-tests-activity-react-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796230318,
+        "elapsed_s": 6,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "tests_counts": {
+        "files_passed": 5,
+        "files_failed": 0,
+        "tests_passed": 21,
+        "tests_failed": 0
+      },
+      "tests_failing": [],
+      "control_failing_recorded": [],
+      "control_log_recorded": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.4-tests-control.log",
+      "exception_rule": "none",
+      "failing_subset_of_control": true,
+      "failing_equals_control": true,
+      "types_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-types-activity-react-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796230316,
+        "elapsed_s": 1,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "types_exit": 0,
+      "diagnostics": 0
+    },
+    "activity-tutorial": {
+      "tests_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-tests-activity-tutorial-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796228033,
+        "elapsed_s": 2,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "tests_counts": {
+        "files_passed": 1,
+        "files_failed": 0,
+        "tests_passed": 16,
+        "tests_failed": 0
+      },
+      "tests_failing": [],
+      "control_failing_recorded": [],
+      "control_log_recorded": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.5-tests-control.log",
+      "exception_rule": "none",
+      "failing_subset_of_control": true,
+      "failing_equals_control": true,
+      "types_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-types-activity-tutorial-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796228031,
+        "elapsed_s": 2,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "types_exit": 0,
+      "diagnostics": 0
+    },
+    "architecture-enforcement": {
+      "tests_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-tests-architecture-enforcement-candidate.log",
+        "exit": 1,
+        "start_epoch": 1796228037,
+        "elapsed_s": 211,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "tests_counts": {
+        "files_passed": 36,
+        "files_failed": 2,
+        "tests_passed": 413,
+        "tests_failed": 2
+      },
+      "tests_failing": [
+        "packages/architecture-enforcement/src/__tests__/architecture-reconciliation-cli.test.ts :: architecture reconciliation CLI exercises repository discovery and the production default boundaries",
+        "packages/architecture-enforcement/src/__tests__/architecture-v2-route-14d.test.ts :: v2 four-file reconcile route (41e320d9d) preview_stages_current_delta_and_rebinds_four_files"
+      ],
+      "control_failing_recorded": [
+        "packages/architecture-enforcement/src/__tests__/architecture-reconciliation-cli.test.ts :: architecture reconciliation CLI exercises repository discovery and the production default boundaries",
+        "packages/architecture-enforcement/src/__tests__/architecture-v2-route-14d.test.ts :: v2 four-file reconcile route (41e320d9d) preview_stages_current_delta_and_rebinds_four_files"
+      ],
+      "control_log_recorded": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/P6.6-tests-control.log",
+      "exception_rule": "BE-P6-1, BE-P6-3",
+      "failing_subset_of_control": true,
+      "failing_equals_control": true,
+      "types_gate": {
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C1-types-architecture-enforcement-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796228035,
+        "elapsed_s": 1,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+      },
+      "types_exit": 0,
+      "diagnostics": 0
+    }
+  },
+  "step2_gates": {
+    "N1": {
+      "control": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N1-control.log",
+          "exit": 0,
+          "start_epoch": 1796228262,
+          "elapsed_s": 12,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+        },
+        "combined_exit": 0,
+        "step_exits": {
+          "1": 0
+        },
+        "failing": []
+      },
+      "candidate": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N1-candidate.log",
+          "exit": 0,
+          "start_epoch": 1796228274,
+          "elapsed_s": 13,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+        },
+        "combined_exit": 0,
+        "step_exits": {
+          "1": 0
+        },
+        "failing": []
+      },
+      "candidate_extra_failing": [],
+      "candidate_extra_all_in_n3_allowance": true,
+      "rule": "candidate failures must be a subset of the control failures",
+      "candidate_subset_of_control": true
+    },
+    "N2": {
+      "control": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N2-control.log",
+          "exit": 0,
+          "start_epoch": 1796228288,
+          "elapsed_s": 5,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+        },
+        "combined_exit": 0,
+        "step_exits": {
+          "1": 0
+        },
+        "failing": []
+      },
+      "candidate": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N2-candidate.log",
+          "exit": 0,
+          "start_epoch": 1796228293,
+          "elapsed_s": 5,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+        },
+        "combined_exit": 0,
+        "step_exits": {
+          "1": 0
+        },
+        "failing": []
+      },
+      "candidate_extra_failing": [],
+      "candidate_extra_all_in_n3_allowance": true,
+      "rule": "candidate failures must be a subset of the control failures",
+      "candidate_subset_of_control": true
+    },
+    "N3": {
+      "control": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N3-control.log",
+          "exit": 1,
+          "start_epoch": 1796228299,
+          "elapsed_s": 8,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+        },
+        "combined_exit": 1,
+        "step_exits": {
+          "1": 0,
+          "2": 1
+        },
+        "failing": [
+          "tests/security-upgrade-adversarial.test.ts :: the real guard implementation runs on a synthetic bad fixture fails a next copy of 16.2.9 with every required label",
+          "tests/security-upgrade-adversarial.test.ts :: the real guard implementation runs on a synthetic bad fixture passes the real lockfile of the repository",
+          "tests/security-upgrade-adversarial.test.ts :: the guard floors agree with the audit file passes the real audit file of the repository",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the predates-track verdict of the amendment passes every predates row of the real ledger",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the predates-track verdict of the amendment holds the master commit of every real predates row at the pre-upgrade versions",
+          "tests/security-upgrade-p2-adversarial.test.ts :: a pass row cannot hide a failure behind an exit code of zero passes every pass row of the real ledger",
+          "tests/security-upgrade-p2-adversarial.test.ts :: a pass row cannot hide a failure behind an exit code of zero holds one exit code label in every pass log of the real ledger",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the real guard code fails the false passes of the guard fails a lockfile that holds two copies of next and one sits below the floor",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the real guard code fails the false passes of the guard records that an npm alias copy hides below the floor when a good copy is present",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the real guard code fails the false passes of the guard passes the real lockfile of the repository"
+        ]
+      },
+      "candidate": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N3-candidate.log",
+          "exit": 1,
+          "start_epoch": 1796228307,
+          "elapsed_s": 8,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+        },
+        "combined_exit": 1,
+        "step_exits": {
+          "1": 0,
+          "2": 1
+        },
+        "failing": [
+          "tests/security-upgrade-adversarial.test.ts :: the real guard implementation runs on a synthetic bad fixture fails a next copy of 16.2.9 with every required label",
+          "tests/security-upgrade-adversarial.test.ts :: the real guard implementation runs on a synthetic bad fixture passes the real lockfile of the repository",
+          "tests/security-upgrade-adversarial.test.ts :: the real guard implementation runs on a synthetic bad fixture passes the real override block of the repository",
+          "tests/security-upgrade-adversarial.test.ts :: every override holds an exact pin at or above its floor passes the real override block of the repository",
+          "tests/security-upgrade-adversarial.test.ts :: every override holds an exact pin at or above its floor holds one override for each required pin",
+          "tests/security-upgrade-adversarial.test.ts :: the guard floors agree with the audit file passes the real audit file of the repository",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the predates-track verdict of the amendment passes every predates row of the real ledger",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the predates-track verdict of the amendment holds the master commit of every real predates row at the pre-upgrade versions",
+          "tests/security-upgrade-p2-adversarial.test.ts :: a pass row cannot hide a failure behind an exit code of zero passes every pass row of the real ledger",
+          "tests/security-upgrade-p2-adversarial.test.ts :: a pass row cannot hide a failure behind an exit code of zero holds one exit code label in every pass log of the real ledger",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the real guard code fails the false passes of the guard fails a lockfile that holds two copies of next and one sits below the floor",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the real guard code fails the false passes of the guard records that an npm alias copy hides below the floor when a good copy is present",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the real guard code fails the false passes of the guard passes the real workspace file of the repository",
+          "tests/security-upgrade-p2-adversarial.test.ts :: the real guard code fails the false passes of the guard passes the real lockfile of the repository"
+        ]
+      },
+      "candidate_extra_failing": [
+        "tests/security-upgrade-adversarial.test.ts :: the real guard implementation runs on a synthetic bad fixture passes the real override block of the repository",
+        "tests/security-upgrade-adversarial.test.ts :: every override holds an exact pin at or above its floor passes the real override block of the repository",
+        "tests/security-upgrade-adversarial.test.ts :: every override holds an exact pin at or above its floor holds one override for each required pin",
+        "tests/security-upgrade-p2-adversarial.test.ts :: the real guard code fails the false passes of the guard passes the real workspace file of the repository"
+      ],
+      "candidate_extra_all_in_n3_allowance": true,
+      "rule": "N3 control set and the N3 allowance of the Phase 5 module"
+    },
+    "N5": {
+      "control": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N5-control.log",
+          "exit": 0,
+          "start_epoch": 1796228315,
+          "elapsed_s": 2,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+        },
+        "combined_exit": 0,
+        "step_exits": {
+          "1": 0
+        },
+        "failing": []
+      },
+      "candidate": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N5-candidate.log",
+          "exit": 0,
+          "start_epoch": 1796228318,
+          "elapsed_s": 1,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+        },
+        "combined_exit": 0,
+        "step_exits": {
+          "1": 0
+        },
+        "failing": []
+      },
+      "candidate_extra_failing": [],
+      "candidate_extra_all_in_n3_allowance": true,
+      "rule": "candidate failures must be a subset of the control failures",
+      "candidate_subset_of_control": true
+    },
+    "N7": {
+      "control": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N7-control.log",
+          "exit": 0,
+          "start_epoch": 1796228319,
+          "elapsed_s": 6,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+        },
+        "combined_exit": 0,
+        "step_exits": {
+          "1": 0,
+          "2": 0
+        },
+        "failing": [],
+        "dts_ok": 1
+      },
+      "candidate": {
+        "gate": {
+          "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C2-N7-candidate.log",
+          "exit": 0,
+          "start_epoch": 1796228326,
+          "elapsed_s": 1,
+          "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+        },
+        "combined_exit": 0,
+        "step_exits": {
+          "1": 0,
+          "2": 0
+        },
+        "failing": [],
+        "dts_ok": 1
+      },
+      "candidate_extra_failing": [],
+      "candidate_extra_all_in_n3_allowance": true,
+      "rule": "candidate failures must be a subset of the control failures",
+      "candidate_subset_of_control": true
+    }
+  },
+  "step2_skips": {
+    "N4": "skipped: the lock importer of apps/marketing is equal in the Phase 5 candidate and the Phase 6 candidate (IMPORTER_DIFF_marketing=0, measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C3-lock-scan.log)",
+    "N6": "skipped: the lock importers of apps/reading-advantage and apps/advantage-games are equal (IMPORTER_DIFF_reading-advantage=0, IMPORTER_DIFF_advantage-games=0, measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C3-lock-scan.log)"
+  },
+  "step3_install": {
+    "gate": {
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C3-install.log",
+      "exit": 0,
+      "start_epoch": 1796230325,
+      "elapsed_s": 12,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+    },
+    "frozen_exit": 0,
+    "tsc_version": "Version 7.0.2"
+  },
+  "step3_lock_scan": {
+    "gate": {
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C3-lock-scan.log",
+      "exit": 0,
+      "start_epoch": 1796230362,
+      "elapsed_s": 1,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+    },
+    "ADDED_PACKAGE_KEYS": 0,
+    "REMOVED_PACKAGE_KEYS": 0,
+    "ADDED_SNAPSHOT_KEYS": 0,
+    "REMOVED_SNAPSHOT_KEYS": 0,
+    "ADDED_WITH_INSTALL_SCRIPT": 0,
+    "ADDED_WITH_BINARY": 0,
+    "result": "no new key"
+  },
+  "step4_owner_map": {
+    "owners_p5": 48,
+    "owners_p6": 47,
+    "only_in_p5": "[('packages/activity-tutorial', '7.0.2')]",
+    "only_in_p6": "[]",
+    "declared_removal_in_record": [
+      "typescript"
+    ],
+    "equals_p5_minus_declared_removal": true
+  },
+  "step4_resolution": {
+    "gate": {
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C4-resolution.log",
+      "exit": 0,
+      "start_epoch": 1796230370,
+      "elapsed_s": 0,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+    },
+    "pin_rows_hold": 1,
+    "rows": [
+      "RESOLVE tool=typescript-eslint dir=packages/config specifier=typescript version=5.9.3",
+      "RESOLVE tool=architecture-enforcement-analyzer dir=packages/architecture-enforcement specifier=typescript5 version=5.9.3",
+      "RESOLVE tool=marketing-phase-7-i18n-checker dir=apps/marketing specifier=typescript5 version=5.9.3"
+    ],
+    "note": "A compiler copy of the typescript-eslint host stays at packages/config (5.9.3); every other workspace resolves 7.0.2 (CHECK_TYPES_WORKSPACE lines in the log)."
+  },
+  "step5_h2": {
+    "gate": {
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-H2.log",
+      "exit": 1,
+      "start_epoch": 1796230371,
+      "elapsed_s": 3,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    "verdict": "H2 passed under baseline exception BE-1",
+    "exit": 1,
+    "tests_line": {
+      "failed": 1,
+      "passed": 29,
+      "total": 30
+    },
+    "failing_tests": [
+      "tests/security-upgrade-version-guard.test.ts::live version guard fails while any locked version sits below the fixed version of a critical or high advisory"
+    ],
+    "be1_conditions": {
+      "tests_line_shape": true,
+      "one_failing_test_equals_be1": true,
+      "identifier_lines_and_no_other_advisory": true,
+      "pin_test_in_passed_set": true,
+      "same_inputs_diff_quiet": true,
+      "control_record_matches": true
+    },
+    "pin_test_status": "passed",
+    "record": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/closeout-h2.json"
+  },
+  "step6_phase5_command": {
+    "gate": {
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C6-phase5-command.log",
+      "exit": 0,
+      "start_epoch": 1796230374,
+      "elapsed_s": 20,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    "ran": 81,
+    "ok_lines": 81,
+    "result_line": "OK"
+  },
+  "step7_phase6_module": {
+    "gate": {
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/raw-logs/CLOSEOUT-C7-phase6-module.log",
+      "exit": 0,
+      "start_epoch": 1796230415,
+      "elapsed_s": 31,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    "ran": 113,
+    "ok_lines": 113,
+    "result_line": "OK"
+  },
+  "summary": {
+    "all_candidate_types_zero_diagnostics": true,
+    "failures_inside_recorded_exceptions": true,
+    "frozen_install_exit": 0,
+    "new_lock_keys": 0,
+    "pin_rows_hold": true,
+    "h2": "H2 passed under baseline exception BE-1",
+    "phase5_module_ran": 81,
+    "phase6_module_ran": 113,
+    "not_run": []
+  }
+}

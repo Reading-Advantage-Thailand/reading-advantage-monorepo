@@ -1,0 +1,69 @@
+GATE=P7.1-build-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/accounts 900
+START_EPOCH=1796245563
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.97
+MEMAVAIL_MB_START=17823
+SWAPFREE_KIB_START=3385544
+DISK_FREE_MB=484326
+COLD_STATE=1
+TREE_CLEAN_BEFORE=1
+BUILD_ENV_NAMES=NODE_ENV,NEXT_TELEMETRY_DISABLED
+BUILD_SCRIPT=next build
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 23ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.8s
+  Running TypeScript ...
+  Finished TypeScript in 683ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/14) ...
+  Generating static pages using 11 workers (3/14) 
+  Generating static pages using 11 workers (6/14) 
+  Generating static pages using 11 workers (10/14) 
+✓ Generating static pages using 11 workers (14/14) in 236ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /.well-known/openid-configuration
+├ ƒ /api/admin/employees
+├ ƒ /api/admin/employees/[accountId]/company-roles
+├ ƒ /api/admin/employees/[accountId]/credential
+├ ƒ /api/admin/employees/[accountId]/roles
+├ ƒ /api/admin/employees/[accountId]/sessions
+├ ƒ /api/admin/employees/[accountId]/status
+├ ƒ /api/health
+├ ƒ /api/oidc/authorize
+├ ƒ /api/oidc/introspect
+├ ƒ /api/oidc/jwks
+├ ƒ /api/oidc/logout
+├ ƒ /api/oidc/token
+├ ƒ /api/ready
+├ ƒ /api/session/login
+└ ƒ /api/session/logout
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+BUILD_EXIT=0
+BUILD_TSC_SPAWNS=2
+BUILD_TSC_ARGV1=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/typescript/lib/tsc.js
+BUILD_TSC_PKG_VERSION=7.0.2
+BUILD_TS_API_REQUESTS=0
+BUILD_TS_REQUESTS_TOTAL=3
+BUILD_BUILDINFO_VERSION=7.0.2
+NEXT_ENV_RESTORED=1
+TRACKED_DRIFT=0
+SWAPFREE_KIB_END=3386268
+DISK_FREE_MB_END=484219
+EXIT=0
+ELAPSED_S=7

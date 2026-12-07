@@ -1,0 +1,35 @@
+GATE=P7.1-prebuild-control
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/prebuild-multi.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 accounts^...
+START_EPOCH=1796245007
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=18.00
+MEMAVAIL_MB_START=18389
+SWAPFREE_KIB_START=3367056
+DISK_FREE_MB=484327
+BUILD_PACKAGE_COUNT=6
+Scope: 6 of 49 workspace projects
+$ tsc --project tsconfig.build.json
+$ tsup src/index.ts --format esm --dts
+[34mCLI[39m Building entry: src/index.ts
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+[32mESM[39m ⚡️ Build success in 127ms
+[34mDTS[39m Build start
+[32mDTS[39m ⚡️ Build success in 4258ms
+[32mDTS[39m [1mdist/index.d.ts [22m[32m248.77 KB[39m
+$ tsc
+$ tsc
+$ tsc
+PREBUILD_EXIT=0
+PREBUILD_TSC_VERSION=Version 5.9.3
+DIST_CHECKER_IMPORT=typescript
+SWAPFREE_KIB_END=3110124
+DISK_FREE_MB_END=484300
+EXIT=0
+ELAPSED_S=35

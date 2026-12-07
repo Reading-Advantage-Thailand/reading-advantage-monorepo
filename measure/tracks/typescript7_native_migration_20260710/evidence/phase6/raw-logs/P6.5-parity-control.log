@@ -1,0 +1,49 @@
+GATE=P6.5-parity-control
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/parity-activity-tutorial.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+START_EPOCH=1796217262
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.80
+MEMAVAIL_MB_START=17487
+SWAPFREE_KIB_START=2311308
+DISK_FREE_MB=463182
+PARITY_CASE=p1 CLASS=positive OLD=passed=1 NEW=passed=1
+PARITY_PARSE_ERRORS_p1=0
+PARITY_CASE=p2 CLASS=positive OLD=passed=1 NEW=passed=1
+PARITY_PARSE_ERRORS_p2=0
+PARITY_CASE=p3 CLASS=positive OLD=passed=1 NEW=passed=1
+PARITY_PARSE_ERRORS_p3=0
+PARITY_CASE=c1 CLASS=comment OLD=passed=0 NEW=passed=0
+PARITY_PARSE_ERRORS_c1=0
+PARITY_CASE=s1 CLASS=string OLD=passed=0 NEW=passed=0
+PARITY_PARSE_ERRORS_s1=0
+PARITY_CASE=t1 CLASS=template OLD=passed=0 NEW=passed=0
+PARITY_PARSE_ERRORS_t1=0
+PARITY_CASE=x1 CLASS=tsx OLD=passed=0 NEW=passed=0
+PARITY_PARSE_ERRORS_x1=1
+PARITY_CASE=e1 CLASS=syntax-error OLD=passed=0 NEW=passed=0
+PARITY_PARSE_ERRORS_e1=1
+PARITY_CASE=q1 CLASS=param-plain OLD=passed=1 NEW=passed=1
+PARITY_PARSE_ERRORS_q1=0
+PARITY_CASE=q2 CLASS=param-default OLD=passed=1 NEW=passed=1
+PARITY_PARSE_ERRORS_q2=0
+PARITY_CASE=q3 CLASS=param-rest OLD=passed=1 NEW=passed=1
+PARITY_PARSE_ERRORS_q3=0
+PARITY_CASE=q4 CLASS=param-optional OLD=passed=1 NEW=passed=1
+PARITY_PARSE_ERRORS_q4=0
+PARITY_CASE=q5 CLASS=param-destructured OLD=passed=0 NEW=passed=0
+PARITY_PARSE_ERRORS_q5=0
+PARITY_CASE=q6 CLASS=param-invalid OLD=passed=0 NEW=passed=0
+PARITY_PARSE_ERRORS_q6=0
+PARITY_CASE=q7 CLASS=param-invalid OLD=passed=0 NEW=passed=0
+PARITY_PARSE_ERRORS_q7=0
+PARITY_CASE=p4 CLASS=positive OLD=passed=1 NEW=passed=1
+PARITY_PARSE_ERRORS_p4=0
+PARITY_CASES=16
+PARITY_AGREE=16
+SWAPFREE_KIB_END=2311308
+DISK_FREE_MB_END=463182
+EXIT=0
+ELAPSED_S=1

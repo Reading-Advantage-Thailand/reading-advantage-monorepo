@@ -1,0 +1,115 @@
+GATE=P8.2-P7.2-parity-cand
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/parity-storytime.js /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+START_EPOCH=1796403118
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.45
+MEMAVAIL_MB_START=23912
+SWAPFREE_KIB_START=11644880
+DISK_FREE_MB=431828
+PARITY_FILE=look-frame.test.tsx
+PARITY_FILE=look-2d-sound.test.ts
+PARITY_FILE=look-reduced-motion.test.ts
+PARITY_FILE=look-brand-chrome.test.ts
+PARITY_FILE=phase2-shared-package.test.ts
+PARITY_FILE=phase2-program.test.ts
+PARITY_FILE=phase1-boundary.test.ts
+PARITY_CASE=look-2d-sound.test.ts:pos-webgl CLASS=positive OLD=hits=1@getContext_webgl NEW=hits=1@getContext_webgl
+PARITY_CASE=look-2d-sound.test.ts:pos-audio CLASS=positive OLD=hits=1@identifier_AudioContext NEW=hits=1@identifier_AudioContext
+PARITY_CASE=look-2d-sound.test.ts:pos-three CLASS=positive OLD=hits=1@import_three NEW=hits=1@import_three
+PARITY_CASE=look-2d-sound.test.ts:pos-reexport CLASS=positive OLD=hits=1@import_phaser NEW=hits=1@import_phaser
+PARITY_CASE=look-2d-sound.test.ts:pos-canvas-tsx CLASS=tsx OLD=hits=1@jsx_canvas NEW=hits=1@jsx_canvas
+PARITY_CASE=look-2d-sound.test.ts:pos-jsx-name CLASS=positive OLD=hits=1@identifier_AudioContext NEW=hits=1@identifier_AudioContext
+PARITY_CASE=look-2d-sound.test.ts:dynamic-import CLASS=dynamic OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-2d-sound.test.ts:comment CLASS=comment OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-2d-sound.test.ts:string CLASS=string OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-2d-sound.test.ts:template CLASS=template OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-2d-sound.test.ts:clean CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-2d-sound.test.ts:syntax-error CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASE=look-reduced-motion.test.ts:pos-animate CLASS=positive OLD=hits=1@unguarded_class_animate-bounce NEW=hits=1@unguarded_class_animate-bounce
+PARITY_CASE=look-reduced-motion.test.ts:pos-transition CLASS=positive OLD=hits=1@unguarded_class_transition-colors NEW=hits=1@unguarded_class_transition-colors
+PARITY_CASE=look-reduced-motion.test.ts:pos-library CLASS=positive OLD=hits=1@motion_import NEW=hits=1@motion_import
+PARITY_CASE=look-reduced-motion.test.ts:pos-jsx-text CLASS=positive OLD=hits=1@unguarded_class_animate-spin NEW=hits=1@unguarded_class_animate-spin
+PARITY_CASE=look-reduced-motion.test.ts:pos-template-middle CLASS=positive OLD=hits=1@unguarded_class_animate-spin NEW=hits=1@unguarded_class_animate-spin
+PARITY_CASE=look-reduced-motion.test.ts:guarded CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-reduced-motion.test.ts:comment CLASS=comment OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-reduced-motion.test.ts:string CLASS=string OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-reduced-motion.test.ts:template CLASS=template OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-reduced-motion.test.ts:syntax-error CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASE=look-brand-chrome.test.ts:pos-literal CLASS=positive OLD=hits=1@div:sq-card.p-2:other NEW=hits=1@div:sq-card.p-2:other
+PARITY_CASE=look-brand-chrome.test.ts:pos-braces CLASS=positive OLD=hits=1@button:sq-btn:other NEW=hits=1@button:sq-btn:other
+PARITY_CASE=look-brand-chrome.test.ts:pos-constant CLASS=positive OLD=hits=1@a:sq-x:other NEW=hits=1@a:sq-x:other
+PARITY_CASE=look-brand-chrome.test.ts:pos-constant-twice CLASS=positive OLD=hits=1@a:sq-x:other NEW=hits=1@a:sq-x:other
+PARITY_CASE=look-brand-chrome.test.ts:pos-input CLASS=positive OLD=hits=1@input:sq-in:input NEW=hits=1@input:sq-in:input
+PARITY_CASE=look-brand-chrome.test.ts:no-class CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-brand-chrome.test.ts:computed-class CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-brand-chrome.test.ts:comment CLASS=comment OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-brand-chrome.test.ts:string CLASS=string OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-brand-chrome.test.ts:template CLASS=template OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=look-brand-chrome.test.ts:syntax-error CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASE=phase2-shared-package.test.ts:pos-static CLASS=positive OLD=hits=1@static NEW=hits=1@static
+PARITY_CASE=phase2-shared-package.test.ts:pos-reexport CLASS=positive OLD=hits=1@reexport NEW=hits=1@reexport
+PARITY_CASE=phase2-shared-package.test.ts:pos-dynamic CLASS=positive OLD=hits=1@dynamic NEW=hits=1@dynamic
+PARITY_CASE=phase2-shared-package.test.ts:pos-require CLASS=positive OLD=hits=1@commonjs NEW=hits=1@commonjs
+PARITY_CASE=phase2-shared-package.test.ts:pos-equals CLASS=positive OLD=hits=1@equals NEW=hits=1@equals
+PARITY_CASE=phase2-shared-package.test.ts:pos-export-all CLASS=positive OLD=hits=1@all NEW=hits=1@all
+PARITY_CASE=phase2-shared-package.test.ts:pos-side-effect CLASS=positive OLD=hits=1@side-effect NEW=hits=1@side-effect
+PARITY_CASE=phase2-shared-package.test.ts:clean-local CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-shared-package.test.ts:default-export CLASS=default OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-shared-package.test.ts:comment CLASS=comment OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-shared-package.test.ts:string CLASS=string OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-shared-package.test.ts:template CLASS=template OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-shared-package.test.ts:syntax-error CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASE=phase1-boundary.test.ts:pos-static CLASS=positive OLD=hits=1@static NEW=hits=1@static
+PARITY_CASE=phase1-boundary.test.ts:pos-reexport CLASS=positive OLD=hits=1@reexport NEW=hits=1@reexport
+PARITY_CASE=phase1-boundary.test.ts:pos-dynamic CLASS=positive OLD=hits=1@dynamic NEW=hits=1@dynamic
+PARITY_CASE=phase1-boundary.test.ts:pos-require CLASS=positive OLD=hits=1@commonjs NEW=hits=1@commonjs
+PARITY_CASE=phase1-boundary.test.ts:pos-equals CLASS=positive OLD=hits=1@equals NEW=hits=1@equals
+PARITY_CASE=phase1-boundary.test.ts:pos-export-all CLASS=positive OLD=hits=1@all NEW=hits=1@all
+PARITY_CASE=phase1-boundary.test.ts:pos-side-effect CLASS=positive OLD=hits=1@side-effect NEW=hits=1@side-effect
+PARITY_CASE=phase1-boundary.test.ts:clean-local CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase1-boundary.test.ts:default-export CLASS=default OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase1-boundary.test.ts:comment CLASS=comment OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase1-boundary.test.ts:string CLASS=string OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase1-boundary.test.ts:template CLASS=template OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase1-boundary.test.ts:syntax-error CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASE=phase1-boundary.test.ts:crosses-package-name CLASS=positive OLD=true NEW=true
+PARITY_CASE=phase1-boundary.test.ts:crosses-package-subpath CLASS=positive OLD=true NEW=true
+PARITY_CASE=phase1-boundary.test.ts:crosses-relative-into-other CLASS=positive OLD=true NEW=true
+PARITY_CASE=phase1-boundary.test.ts:crosses-root-relative-into-other CLASS=positive OLD=true NEW=true
+PARITY_CASE=phase1-boundary.test.ts:crosses-other-package CLASS=clean OLD=false NEW=false
+PARITY_CASE=phase1-boundary.test.ts:crosses-react CLASS=clean OLD=false NEW=false
+PARITY_CASE=phase1-boundary.test.ts:crosses-relative-local CLASS=clean OLD=false NEW=false
+PARITY_CASE=phase1-boundary.test.ts:crosses-workspace-package CLASS=clean OLD=false NEW=false
+PARITY_CASE=phase2-program.test.ts:pos-two CLASS=positive OLD=hits=2@reading+storytime NEW=hits=2@reading+storytime
+PARITY_CASE=phase2-program.test.ts:pos-one CLASS=positive OLD=hits=1@storytime NEW=hits=1@storytime
+PARITY_CASE=phase2-program.test.ts:pos-single-quote CLASS=positive OLD=hits=3@a+b+c NEW=hits=3@a+b+c
+PARITY_CASE=phase2-program.test.ts:other-name CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-program.test.ts:not-a-call CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-program.test.ts:template-element CLASS=clean OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-program.test.ts:comment CLASS=comment OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-program.test.ts:string CLASS=string OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-program.test.ts:template CLASS=template OLD=hits=0@- NEW=hits=0@-
+PARITY_CASE=phase2-program.test.ts:syntax-error CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASE=look-frame.test.tsx:pos-frame-variant CLASS=positive OLD=hits=2@frame_uses=1/1/true/true/main_with_place=1 NEW=hits=2@frame_uses=1/1/true/true/main_with_place=1
+PARITY_CASE=look-frame.test.tsx:pos-two-frames CLASS=positive OLD=hits=2@frame_uses=2/1/false/false/main_with_place=0 NEW=hits=2@frame_uses=2/1/false/false/main_with_place=0
+PARITY_CASE=look-frame.test.tsx:pos-main-place CLASS=positive OLD=hits=1@frame_uses=0/0/false/false/main_with_place=1 NEW=hits=1@frame_uses=0/0/false/false/main_with_place=1
+PARITY_CASE=look-frame.test.tsx:tsx-self-closing CLASS=tsx OLD=hits=1@frame_uses=1/1/false/false/main_with_place=0 NEW=hits=1@frame_uses=1/1/false/false/main_with_place=0
+PARITY_CASE=look-frame.test.tsx:clean CLASS=clean OLD=hits=0@frame_uses=0/0/false/false/main_with_place=0 NEW=hits=0@frame_uses=0/0/false/false/main_with_place=0
+PARITY_CASE=look-frame.test.tsx:comment CLASS=comment OLD=hits=0@frame_uses=0/0/false/false/main_with_place=0 NEW=hits=0@frame_uses=0/0/false/false/main_with_place=0
+PARITY_CASE=look-frame.test.tsx:string CLASS=string OLD=hits=0@frame_uses=0/0/false/false/main_with_place=0 NEW=hits=0@frame_uses=0/0/false/false/main_with_place=0
+PARITY_CASE=look-frame.test.tsx:template CLASS=template OLD=hits=0@frame_uses=0/0/false/false/main_with_place=0 NEW=hits=0@frame_uses=0/0/false/false/main_with_place=0
+PARITY_CASE=look-frame.test.tsx:syntax-error CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASES=86
+PARITY_AGREE=86
+REAL_FILES=1587
+REAL_DIFFS=0
+MUTANT_BOUNDARY_OLD=1
+MUTANT_UNMODIFIED_REPORTS=0
+MUTANT_KILLED=3
+SWAPFREE_KIB_END=11644896
+DISK_FREE_MB_END=431818
+EXIT=0
+ELAPSED_S=4

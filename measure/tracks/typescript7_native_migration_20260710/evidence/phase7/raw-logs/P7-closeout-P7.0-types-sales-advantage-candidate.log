@@ -1,0 +1,20 @@
+GATE=P7-closeout-P7.0-types-sales-advantage-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/sales-advantage
+START_EPOCH=1796310162
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.78
+MEMAVAIL_MB_START=15191
+SWAPFREE_KIB_START=7631956
+DISK_FREE_MB=464259
+COLD_STATE=1
+$ tsc --noEmit
+TYPES_EXIT=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=7631968
+DISK_FREE_MB_END=464252
+EXIT=0
+ELAPSED_S=2

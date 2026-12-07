@@ -1,0 +1,26 @@
+GATE=C3-install
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/p60-install.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+START_EPOCH=1796230325
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=17.66
+MEMAVAIL_MB_START=15626
+SWAPFREE_KIB_START=2246996
+DISK_FREE_MB=470683
+Scope: all 49 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3h ago)
+Lockfile is up to date, resolution step is skipped
+Packages: -355
+--------------------------------------------------------------------------------
+
+. prepare$ husky
+. prepare: Done
+Done in 10.7s using pnpm v11.8.0
+FROZEN_EXIT=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=2247060
+DISK_FREE_MB_END=470672
+EXIT=0
+ELAPSED_S=12

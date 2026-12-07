@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "role_base_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "audited_head_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "status": "fail",
+  "summary": "The 81-test Green gate passes. H2 fails its required closeout condition. The adversarial receipt does not target the permitted acceptance HEAD.",
+  "blocking_findings": [
+    "F1 [Blocker] H2: test-strategy.md:2415,2423 requires a fresh passing version guard. The fresh run exits 1 with the same image-size failure as the initial H2. No approved H2 baseline exception changes the pass condition.",
+    "F2 [Blocker] prerequisite identity: adversarial-testing-b357cc9.json targets b357cc906, not ce731b34d. Commits 9c74ef43f and ce731b34d also touch plan.md. The strict acceptance exception permits only test files or measure/runs/. Obtain a current adversarial result.",
+    "F3 [Blocker] baseline record: test-strategy.md:2465 requires the orchestrator to observe and save the Phase 2 failure names after H0. Green-c1adbc3.log states that the module was not run. No required post-H0 observation is in the supplied Phase 5 results."
+  ],
+  "nonblocking_findings": [
+    "The extra K3 replay did not complete. The tool timeout moved it to background; it stopped with SIGTERM. The committed K3 log follows the final candidate commit and the independent Green CLI guard passes.",
+    "Review A F7 remains a redundant guard gap. All ten N1-N5 raw reports exist and the strengthened failure comparison passes.",
+    "The candidate has deferred dependency declarations and a two-command declaration watch. Phase 6 owns these items. N3 has four authorized root-version failures until Phase 9."
+  ],
+  "evidence": [
+    "Role HEAD before and after tests: ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19. Strategy commit and immutable phase base: b2ae75e27ba970f5619481c704c857cfa846a8c4; ancestor check passes.",
+    "The exact phase diff lists 90 paths, all in Measure. The root and CI files have no phase-base or working-tree diff.",
+    "plan.md:1265,1439 records two completed tasks. Git resolves e16446a as the Task 1 decision commit and 6691b29 as the Task 2 candidate records commit.",
+    "Candidate HEAD is 37caa96df37c53f2b60c5bc05d701f3931c86c65. P5-candidate.patch equals the Git diff against its parent (27 paths). Only refs/heads/ts7/candidate-p5 contains it locally. Both trees are clean.",
+    "Review A and B pass on ce731b34d. Strategy 7a.2 exempts Review C and browser review: no route, exported type, UI, or app server changes. No manual verification task exists.",
+    "Adversarial passes at b357cc906. Commit 9c74ef43f changes the test and plan, 5019a574a changes the Red log, and ce731b34d changes the Green log and plan. The plan additions are R4 evidence only. The candidate and evidence/phase5 remain unchanged. Two commits touch plan.md, so the exact exception does not apply.",
+    "Independent Green replay at ce731b34d: 81 tests, OK, exit 0. All seven decision rows, probe, importer closure, root freeze, lock and resolution, loader, declarations, patch scope and exact Jest configuration guards pass. A5 claims match this replay. No registry or marker-consistency framework change.",
+    "H0 and H1 show exit 0 with 5.9.3 and 7.0.2. H4 exits 0 and the peer probe excludes TS7. The original H2 and fresh H2 both exit 1. The root-pin test passes. No H2 waiver appears in the strategy or recorded decisions.",
+    "N1, N2, N4, N5, N6 and N7 exit 0 in both trees. N3 exits 1 in both trees. The control has ten failures and the candidate has fourteen; the four extra names are in the D4 allowlist. Both raw reports exist and the failure comparison passes. N1 uses the same unit config in both trees.",
+    "K1 records both install exits 0 after candidate commit epoch 1796200991. K2 independent resolution and bin guards pass. K3 logs start at 1796201006 and 1796201007, show 7.0.2 and 5.9.3, and have SHOW_CONFIG_EXIT=0. K4 gate epochs follow the final candidate commit. K5 passes at audited HEAD.",
+    "Four replacement logs show exit 0. K4-watch-dts.log records FIRST_EMIT=1 for utils and ui, and WATCH_DTS_OK=1. The record assigns the one-command watch to Phase 6. Plan.md:1822-1827 discloses undeclared dependencies and unrun aggregate checks. Strategy 7a.7 excludes aggregate gates.",
+    "Plan.md:1580-1596 records D1-D5 decisions. The strategy decision-rule test passes. No blanket alias or second check-types compiler is present. Both Jest option maps match. Two routed importers have owner unassigned.",
+    "Acceptance made no implementation, test, plan, registry, commit, push, deploy or network change."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor b2ae75e27 HEAD; git log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md; git diff --name-only b2ae75e27 HEAD; git log --format=%h --name-only b357cc906..HEAD",
+    "git diff --exit-code b2ae75e27 HEAD -- package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json; git diff --exit-code HEAD -- same paths; git status --short; git -C ../ts7-candidate rev-parse HEAD; git -C ../ts7-candidate status --short; git -C ../ts7-candidate for-each-ref --contains 37caa96df",
+    "Python read-only comparison of candidate patch against git diff HEAD^ HEAD, gate records and log epochs: patch equal, N3 10 to 14 with four allowed extras.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <exact GREEN_TEST_COMMAND in green-5019a57.log>; 81 tests OK, exit 0.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 COREPACK_ENABLE_NETWORK=0 pnpm_config_offline=true bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1'; 29 passed, 1 failed, exit 1.",
+    "Extra K3 replay via heavy-run: timeout, stopped, exit 143. Existing final candidate K3 logs and independent Green CLI guard remain valid."
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-ce731b3.json",
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-ce731b3.log"
+  ],
+  "test_strategy_violations": [
+    "7a.7 phase closeout and H2 require a passing fresh H2; the fresh run exits 1.",
+    "7a.8 requires post-H0 Phase 2 failure-name observation; no such result is supplied."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"The seven decision rows and candidate resolution guards pass, but H2 remains red."},
+    {"axis":"test_meaning","score":4,"evidence":"The 81-test gate and R4 guards pass, but H2 is still required."},
+    {"axis":"scope_discipline","score":5,"evidence":"The 90-path role diff stays in Measure and the candidate patch equals the Git diff."},
+    {"axis":"evidence_quality","score":3,"evidence":"K1-K4 logs bind to the final candidate, but H2 and the Phase 2 baseline do not satisfy the strategy."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"unknown","agreed":true,"score":4,"evidence":"The 81-test gate passes and evidence files are unchanged; acceptance separately owns H2."},
+    {"reviewer_role":"review-b","reviewer_route":"unknown","agreed":true,"score":5,"evidence":"The candidate patch matches Git and the role root and CI diff is empty."},
+    {"reviewer_role":"adversarial","reviewer_route":"unknown","agreed":true,"score":4,"evidence":"The adversarial verdict correctly limits itself to b357cc906 and the strengthened guards pass at the later HEAD."}
+  ]
+}

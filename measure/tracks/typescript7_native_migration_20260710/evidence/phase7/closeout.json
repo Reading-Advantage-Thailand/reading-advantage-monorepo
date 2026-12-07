@@ -1,0 +1,513 @@
+{
+  "schema_version": "p7-closeout-1",
+  "phase_base_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "candidate": {
+    "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7",
+    "head": "d03c52304d0a907ce3abcc7fe9402d8a6fef3905",
+    "clean": true
+  },
+  "phase5_candidate": {
+    "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate",
+    "head": "37caa96df37c53f2b60c5bc05d701f3931c86c65",
+    "clean": true
+  },
+  "phase6_candidate": {
+    "dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6",
+    "head": "30de2a8f26cac89312c3948f14fd9b03d6369755",
+    "clean": true
+  },
+  "not_run": [
+    "N2 skipped: importer diff is empty",
+    "N3 skipped: importer diff is empty",
+    "N5 skipped: importer diff is empty",
+    "N7 skipped: importer diff is empty"
+  ],
+  "step1_control_input_diff_exit": 0,
+  "step1_control_logs_valid": true,
+  "step1_apps": {
+    "accounts": {
+      "tests_gate": {
+        "id": "P7-closeout-P7.1-tests-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.1-tests-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308336,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "tests_counts": {
+        "files_passed": 25,
+        "tests_passed": 161,
+        "files_failed": 0,
+        "tests_failed": 0
+      },
+      "tests_failing": [],
+      "exception_rule": "none",
+      "control_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.1-tests-control.log",
+      "control_failing": [],
+      "types_gate": {
+        "id": "P7-closeout-P7.1-types-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.1-types-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308479,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "types_exit": 0,
+      "diagnostics": 0,
+      "build_gate": {
+        "id": "P7-closeout-P7.1-build-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.1-build-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308392,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      }
+    },
+    "storytime": {
+      "tests_gate": {
+        "id": "P7-closeout-P7.2-tests-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.2-tests-candidate.log",
+        "exit": 1,
+        "start_epoch": 1796308481,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "tests_counts": {
+        "files_passed": 170,
+        "files_failed": 2,
+        "tests_passed": 2018,
+        "tests_failed": 10
+      },
+      "tests_failing": [
+        "phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract holds no duplicated file row in the media list",
+        "phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract kills a media list that duplicates a file row (mutant document)",
+        "phase5-adversarial.test.ts :: Phase 5 adversarial preconditions (A4) names the hand-off package, the week file, and the media list document",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) counts every media file of the receiver output once",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) counts the audio, the picture, and the video files of the list",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) gives every media row its kind, its rule, its size, and its type",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) holds every media file that sits under 192 kbps",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) holds the media list document",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) names the six label items that hold no file",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) shows the bitrate deviation of the received phoneme bank"
+      ],
+      "exception_rule": "BE-P7-1",
+      "control_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.2-tests-control.log",
+      "control_failing": [
+        "phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract holds no duplicated file row in the media list",
+        "phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract kills a media list that duplicates a file row (mutant document)",
+        "phase5-adversarial.test.ts :: Phase 5 adversarial preconditions (A4) names the hand-off package, the week file, and the media list document",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) counts every media file of the receiver output once",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) counts the audio, the picture, and the video files of the list",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) gives every media row its kind, its rule, its size, and its type",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) holds every media file that sits under 192 kbps",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) holds the media list document",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) names the six label items that hold no file",
+        "phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) shows the bitrate deviation of the received phoneme bank"
+      ],
+      "types_gate": {
+        "id": "P7-closeout-P7.2-types-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.2-types-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308676,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "types_exit": 0,
+      "diagnostics": 0,
+      "build_gate": {
+        "id": "P7-closeout-P7.2-build-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.2-build-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308659,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      }
+    },
+    "www-reading-advantage": {
+      "tests_gate": {
+        "id": "P7-closeout-P7.3-tests-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.3-tests-candidate.log",
+        "exit": 1,
+        "start_epoch": 1796308679,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "tests_counts": {
+        "files_passed": 99,
+        "files_failed": 1,
+        "tests_passed": 1516,
+        "tests_failed": 1
+      },
+      "tests_failing": [
+        "primary-page-images.test.ts :: drift guard finds every fixture string in the brief and the image list"
+      ],
+      "exception_rule": "BE-P7-2",
+      "control_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.3-tests-control.log",
+      "control_failing": [
+        "primary-page-images.test.ts :: drift guard finds every fixture string in the brief and the image list"
+      ],
+      "types_gate": {
+        "id": "P7-closeout-P7.3-types-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.3-types-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308788,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "types_exit": 0,
+      "diagnostics": 0,
+      "build_gate": {
+        "id": "P7-closeout-P7.3-build-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.3-build-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308779,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      }
+    },
+    "marketing": {
+      "tests_gate": {
+        "id": "P7-closeout-P7.4-tests-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.4-tests-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308791,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "tests_counts": {
+        "files_passed": 65,
+        "tests_passed": 573,
+        "files_failed": 0,
+        "tests_failed": 0
+      },
+      "tests_failing": [],
+      "exception_rule": "none",
+      "control_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.4-tests-control.log",
+      "control_failing": [],
+      "types_gate": {
+        "id": "P7-closeout-P7.4-types-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.4-types-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308868,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "types_exit": 0,
+      "diagnostics": 0,
+      "build_gate": {
+        "id": "P7-closeout-P7.4-build-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.4-build-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796308862,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      }
+    },
+    "primary-advantage": {
+      "tests_gate": {
+        "id": "P7-closeout-P7.5-tests-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.5-tests-candidate.log",
+        "exit": 1,
+        "start_epoch": 1796312366,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "tests_counts": {
+        "files_passed": 396,
+        "files_failed": 6,
+        "tests_passed": 2860,
+        "tests_failed": 4
+      },
+      "tests_failing": [
+        "api-no-direct-db.test.ts :: AC-1: no direct @reading-advantage/db imports in app/api routes fails a NEW direct @reading-advantage/db import in a route.ts",
+        "app-nav.test.tsx :: nav item lists per role keeps the current admin and SYSTEM menu items",
+        "chapter-page.test.tsx :: chapter page shows the chapter number, the title, the passage, and the player",
+        "component-deduplication-behavior.test.tsx ::",
+        "loading-state-flow.behavior.test.tsx ::",
+        "preview-guard-coverage.test.ts :: preview guard coverage guards every non-GET handler under the student API folders"
+      ],
+      "exception_rule": "BE-P7-3",
+      "control_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-tests-control.log",
+      "control_failing": [
+        "api-no-direct-db.test.ts :: AC-1: no direct @reading-advantage/db imports in app/api routes fails a NEW direct @reading-advantage/db import in a route.ts",
+        "app-nav.test.tsx :: nav item lists per role keeps the current admin and SYSTEM menu items",
+        "chapter-page.test.tsx :: chapter page shows the chapter number, the title, the passage, and the player",
+        "component-deduplication-behavior.test.tsx ::",
+        "loading-state-flow.behavior.test.tsx ::",
+        "preview-guard-coverage.test.ts :: preview guard coverage guards every non-GET handler under the student API folders"
+      ],
+      "types_gate": {
+        "id": "P7-closeout-P7.5-types-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.5-types-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796309455,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "types_exit": 0,
+      "diagnostics": 0
+    }
+  },
+  "step1_primary_cloud": {
+    "kind": "cloud-build",
+    "build_id": "6b1874be-5e43-450e-9534-6a17bf676f1c",
+    "status": "SUCCESS",
+    "source_commit": "d03c52304d0a907ce3abcc7fe9402d8a6fef3905",
+    "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7.5-build-candidate-cloudbuild.log",
+    "fresh": true
+  },
+  "step2_residual": {
+    "types": {
+      "sales-advantage": {
+        "id": "P7-closeout-P7.0-types-sales-advantage-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.0-types-sales-advantage-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796310162,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "science-advantage": {
+        "id": "P7-closeout-P7.0-types-science-advantage-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.0-types-science-advantage-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796310164,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "workbooks": {
+        "id": "P7-closeout-P7.0-types-workbooks-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.0-types-workbooks-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796310167,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "activity-vinext-fixture": {
+        "id": "P7-closeout-P7.0-types-activity-vinext-fixture-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.0-types-activity-vinext-fixture-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796310168,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "worker": {
+        "id": "P7-closeout-P7.0-types-worker-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.0-types-worker-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796310170,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      }
+    },
+    "jest": {
+      "reading-advantage": {
+        "id": "P7-closeout-P7.0-jest-reading-advantage-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.0-jest-reading-advantage-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796310171,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      },
+      "advantage-games": {
+        "id": "P7-closeout-P7.0-jest-advantage-games-candidate",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-P7.0-jest-advantage-games-candidate.log",
+        "exit": 0,
+        "start_epoch": 1796310173,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      }
+    }
+  },
+  "step3_consumers": {
+    "gate": {
+      "id": "P7-closeout-C3-consumers",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-C3-consumers.log",
+      "exit": 0,
+      "start_epoch": 1796310174,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7",
+      "reproducible_script": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/p75-consumers.sh",
+      "reproducible_command": "bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/p75-consumers.sh"
+    },
+    "apps": [
+      {
+        "app": "advantage-games",
+        "dist_import": "oxc-parser",
+        "dist_load": 1
+      },
+      {
+        "app": "codecamp-advantage",
+        "dist_import": "oxc-parser",
+        "dist_load": 1
+      },
+      {
+        "app": "marketing",
+        "dist_import": "oxc-parser",
+        "dist_load": 1
+      },
+      {
+        "app": "primary-advantage",
+        "dist_import": "oxc-parser",
+        "dist_load": 1
+      },
+      {
+        "app": "reading-advantage",
+        "dist_import": "oxc-parser",
+        "dist_load": 1
+      },
+      {
+        "app": "sales-advantage",
+        "dist_import": "oxc-parser",
+        "dist_load": 1
+      },
+      {
+        "app": "science-advantage",
+        "dist_import": "oxc-parser",
+        "dist_load": 1
+      },
+      {
+        "app": "workbooks",
+        "dist_import": "oxc-parser",
+        "dist_load": 1
+      }
+    ],
+    "named_builds": "phase-9"
+  },
+  "step4_install": {
+    "gate": {
+      "id": "P7-closeout-frozen-install",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-frozen-install.log",
+      "exit": 0,
+      "start_epoch": 1796312239,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    "frozen_exit": 0,
+    "tsc_version": "Version 7.0.2"
+  },
+  "step4_lock_scan": {
+    "ADDED_PACKAGES_KEYS": 0,
+    "REMOVED_PACKAGES_KEYS": 0,
+    "ADDED_SNAPSHOTS_KEYS": 0,
+    "REMOVED_SNAPSHOTS_KEYS": 0,
+    "ADDED_WITH_INSTALL_SCRIPT": 0,
+    "ADDED_WITH_BINARY": 0,
+    "gate": {
+      "id": "P7-closeout-lock-scan",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-lock-scan.log",
+      "exit": 0,
+      "start_epoch": 1796312257,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7",
+      "reproducible_script": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/p7-closeout-lock-scan.py",
+      "reproducible_command": "python3 measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/p7-closeout-lock-scan.py /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6"
+    },
+    "result": "no new key"
+  },
+  "step5_owner_map": {
+    "typescript_owners_p6": 47,
+    "typescript_owners_p7": 47,
+    "typescript5_owners_p6": 2,
+    "typescript5_owners_p7": 4,
+    "typescript5_added": [
+      "apps/advantage-games",
+      "apps/reading-advantage"
+    ],
+    "equals_p6_plus_p70": true
+  },
+  "step5_resolution": {
+    "gate": {
+      "id": "P7-closeout-resolution-map",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-resolution-map.log",
+      "exit": 0,
+      "start_epoch": 1796310179,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+    },
+    "pin_rows_hold": 1,
+    "rows": [
+      "RESOLVE tool=typescript-eslint dir=packages/config specifier=typescript version=5.9.3",
+      "RESOLVE tool=architecture-enforcement-analyzer dir=packages/architecture-enforcement specifier=typescript5 version=5.9.3",
+      "RESOLVE tool=marketing-phase-7-i18n-checker dir=apps/marketing specifier=typescript5 version=5.9.3"
+    ]
+  },
+  "step6_gates": {
+    "N1": {
+      "gate": {
+        "id": "P7-closeout-N1",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-N1.log",
+        "exit": 0,
+        "start_epoch": 1796310179,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      }
+    },
+    "N4": {
+      "gate": {
+        "id": "P7-closeout-N4",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-N4.log",
+        "exit": 0,
+        "start_epoch": 1796310189,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      }
+    },
+    "N6": {
+      "gate": {
+        "id": "P7-closeout-N6",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-N6.log",
+        "exit": 0,
+        "start_epoch": 1796310191,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7"
+      }
+    }
+  },
+  "step6_skips": {
+    "N2": "IMPORTER_DIFF_N2=0",
+    "N3": "IMPORTER_DIFF_N3=0",
+    "N5": "IMPORTER_DIFF_N5=0",
+    "N7": "IMPORTER_DIFF_N7=0"
+  },
+  "step7_h2": {
+    "gate": {
+      "id": "P7-closeout-H2-verdict",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-H2-verdict.log",
+      "exit": 1,
+      "start_epoch": 1796310378,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    "failing_tests": [
+      "security-upgrade-version-guard.test.ts :: live version guard fails while any locked version sits below the fixed version of a critical or high advisory"
+    ],
+    "tests_line": {
+      "failed": 1,
+      "passed": 29
+    }
+  },
+  "step8_phase5_command": {
+    "gate": {
+      "id": "P7-closeout-phase5-module",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-phase5-module.log",
+      "exit": 0,
+      "start_epoch": 1796310240,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    "ran": 81,
+    "ok_lines": 81,
+    "result_line": "OK"
+  },
+  "step8_phase6_command": {
+    "gate": {
+      "id": "P7-closeout-phase6-module",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-phase6-module.log",
+      "exit": 0,
+      "start_epoch": 1796310255,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    "ran": 113,
+    "ok_lines": 113,
+    "result_line": "OK"
+  },
+  "step9_phase7_module": {
+    "note": "self-referential step 9: first run",
+    "gate": {
+      "id": "P7-closeout-phase7-module",
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-phase7-module.log",
+      "exit": 1,
+      "start_epoch": 1796313143,
+      "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+    },
+    "ran": 99,
+    "ok_lines": 98,
+    "failing": [
+      "P7PhaseTests.test_closeout_step9_phase7_module"
+    ],
+    "result_line": "FAILED (failures=1)",
+    "final_evidence": "P7-closeout-phase7-module-rerun",
+    "final": {
+      "gate": {
+        "id": "P7-closeout-phase7-module-rerun",
+        "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/raw-logs/P7-closeout-phase7-module-rerun.log",
+        "exit": 0,
+        "start_epoch": 1796313183,
+        "tree_dir": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5"
+      },
+      "ran": 99,
+      "ok_lines": 99,
+      "result_line": "OK"
+    }
+  }
+}

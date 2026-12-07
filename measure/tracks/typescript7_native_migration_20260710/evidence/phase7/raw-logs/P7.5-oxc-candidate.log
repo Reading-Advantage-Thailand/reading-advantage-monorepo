@@ -1,0 +1,18 @@
+GATE=P7.5-oxc-candidate
+CMD=cd /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/primary-advantage && node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/dist-probe.js /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 && printf "OXC_RESOLVED=%s\n" "$(node -p 'require.resolve("oxc-parser/package.json")')"
+START_EPOCH=1796271104
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=12.14
+MEMAVAIL_MB_START=12384
+SWAPFREE_KIB_START=4788052
+DISK_FREE_MB=476815
+DIST_CHECKER_IMPORT=oxc-parser
+DIST_LOAD_OK=1
+OXC_RESOLVED=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/oxc-parser/package.json
+SWAPFREE_KIB_END=4788052
+DISK_FREE_MB_END=476815
+EXIT=0
+ELAPSED_S=0

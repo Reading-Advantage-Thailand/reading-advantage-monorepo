@@ -1,0 +1,22 @@
+GATE=P8.1-domain-tests-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/tests-job8.sh /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 packages/domain /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-domain-tests-ctl.json 1500
+START_EPOCH=1796399533
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=1.91
+MEMAVAIL_MB_START=24635
+SWAPFREE_KIB_START=12582204
+DISK_FREE_MB=439419
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-domain-tests-ctl.json
+VITEST_OUTPUT_LINES=1
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json8/P8.1-domain-tests-ctl.json
+TESTS_PASSED=2346
+TESTS_FAILED=0
+Tests  2346 passed (2346)
+TESTS_EXIT=0
+SWAPFREE_KIB_END=12582204
+DISK_FREE_MB_END=439418
+EXIT=0
+ELAPSED_S=159

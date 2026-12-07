@@ -1,0 +1,30 @@
+GATE=C1-tests-activity-react-candidate
+CMD=cd packages/activity-react && timeout 600 corepack pnpm@11.8.0 exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c/C1-tests-activity-react-candidate.json
+START_EPOCH=1796230318
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=17.70
+MEMAVAIL_MB_START=15942
+SWAPFREE_KIB_START=2246892
+DISK_FREE_MB=470699
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/packages/activity-react
+
+ ✓ src/__tests__/interactive-player.test.tsx (10 tests) 588ms
+ ✓ src/__tests__/tutorial-activity-panel.test.tsx (3 tests) 314ms
+ ✓ src/__tests__/package-boundaries.test.ts (3 tests) 79ms
+ ✓ src/__tests__/controller-adapters.test.ts (2 tests) 15ms
+ ✓ src/__tests__/player-policy.test.ts (3 tests) 6ms
+
+ Test Files  5 passed (5)
+      Tests  21 passed (21)
+   Start at  23:51:59
+   Duration  5.77s (transform 277ms, setup 905ms, import 312ms, tests 1.00s, environment 2.81s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c/C1-tests-activity-react-candidate.json
+SWAPFREE_KIB_END=2246968
+DISK_FREE_MB_END=470686
+EXIT=0
+ELAPSED_S=6

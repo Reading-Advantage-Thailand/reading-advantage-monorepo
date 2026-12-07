@@ -1,0 +1,16 @@
+GATE=P8.4-C4-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/carry-c4.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+START_EPOCH=1796404559
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.62
+MEMAVAIL_MB_START=24927
+SWAPFREE_KIB_START=11664440
+DISK_FREE_MB=431277
+TESTS_EXIT=0
+SWAPFREE_KIB_END=11664440
+DISK_FREE_MB_END=431268
+EXIT=0
+ELAPSED_S=2

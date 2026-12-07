@@ -1,0 +1,20 @@
+GATE=P7.0-types-activity-vinext-fixture-control
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/residual-types.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 apps/activity-vinext-fixture
+START_EPOCH=1796243406
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.44
+MEMAVAIL_MB_START=17314
+SWAPFREE_KIB_START=3570520
+DISK_FREE_MB=484237
+COLD_STATE=1
+$ tsc --noEmit
+TYPES_EXIT=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 5.9.3
+SWAPFREE_KIB_END=3571116
+DISK_FREE_MB_END=484237
+EXIT=0
+ELAPSED_S=2

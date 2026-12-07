@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "role_base_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "audited_head_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The acceptance HEAD preserves the prior narrow security result. The candidate and all Phase 6 security inputs remain unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Initial and final role HEAD equal 6584875dc984f16d0473e658c65a1fa8b6cac7a9. The phase base remains an ancestor. The candidate HEAD equals 30de2a8f26cac89312c3948f14fd9b03d6369755.",
+    "The previous review-b-bdbb91e.json records pass at bdbb91e9499a1b7597bcb625b09c950c36efc957 with the same phase base. Test-strategy.md:2690-2709 still requires narrow security review.",
+    "The bdbb91e94..6584875dc diff contains 27 paths. All paths belong to measure/tests, measure/tracks/typescript7_native_migration_20260710, or measure/runs. No other path changed.",
+    "Both the previous-review-to-HEAD and phase-base-to-HEAD comparisons of product paths, manifests, lockfile, root configuration, CI, and registry exit 0. The full evidence/phase6 comparison also exits 0.",
+    "The candidate committed and working tree comparison against 30de2a8f exits 0, and the worktree is clean. The frozen Phase 5 candidate remains 37caa96df37c53f2b60c5bc05d701f3931c86c65.",
+    "The previous independent lock scan, exact-version checks, analyzer pin checks, and local guard loader review remain valid on the same candidate. No new key.",
+    "The changed test module adds text parsing and assertions for existing test evidence. It adds no new package, network operation, external evaluation, or product data flow.",
+    "The new followups.md and metadata.json record the accepted late test-tooling risks ADV3-F4 and ADV3-F5. They remain open follow-ups; the narrow security review does not claim these test-tooling weaknesses are resolved.",
+    "A credential pattern scan of all 12 changed log files and 12 changed JSON files finds no recognized private keys, provider tokens, credential-bearing URLs, credential assignments or bearer values. All changed JSON files parse.",
+    "No remote-tracking ref contains either audited commit. The origin query lists no candidate branch and no advertised head at either audited commit. This review made no push; remote history is not independently established.",
+    "The registry and security evidence remain unchanged. A2 and A6 have no new applicable publication or security claim. The H2 BE-1 exception and held analyzer pins remain unchanged.",
+    "This confirmation does not rerun tests. It carries forward the previous security result on unchanged inputs and candidate."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log -5 --oneline; git diff --name-status bdbb91e94 HEAD; git merge-base --is-ancestor 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD",
+    "git diff --exit-code bdbb91e94 HEAD -- packages apps services tests pnpm-lock.yaml pnpm-workspace.yaml package.json .github turbo.json .npmrc .husky measure/tracks.md; git diff --exit-code 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD -- same paths",
+    "git diff --exit-code bdbb91e94 HEAD -- measure/tracks/typescript7_native_migration_20260710/evidence/phase6",
+    "git -C ../ts7-candidate-p6 rev-parse HEAD; git -C ../ts7-candidate-p6 diff --exit-code 30de2a8f; git -C ../ts7-candidate-p6 status --porcelain; git -C ../ts7-candidate rev-parse HEAD; git -C ../ts7-candidate status --porcelain",
+    "git diff bdbb91e94 HEAD -- measure/tests/test_typescript7_native_migration_phase6_packages.py measure/tracks/typescript7_native_migration_20260710/metadata.json measure/tracks/typescript7_native_migration_20260710/followups.md",
+    "Python read-only validation of the prior audit, allowed paths, changed JSON syntax, and credential patterns in changed logs and JSON",
+    "git branch -r --contains 30de2a8f; git branch -r --contains 6584875dc; git -C ../ts7-candidate-p6 ls-remote --heads origin refs/heads/ts7/candidate-p6; git ls-remote --heads origin"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-6584875.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-6584875.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The candidate commit and all reviewed security inputs remain identical to the prior passing review."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The previous targeted tests passed, and followups.md records the remaining test-tooling risks."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The bdbb91e94..HEAD diff names only the three permitted path groups."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The frozen-input and candidate comparisons exit 0, and the new artifact scan finds no recognized credentials."}
+  ]
+}

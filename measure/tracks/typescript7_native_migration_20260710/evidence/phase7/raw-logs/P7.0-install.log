@@ -1,0 +1,38 @@
+GATE=P7.0-install
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+START_EPOCH=1796243188
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=14.21
+MEMAVAIL_MB_START=17140
+SWAPFREE_KIB_START=3555492
+DISK_FREE_MB=484359
+Scope: all 49 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+apps/advantage-games                     | [WARN] deprecated eslint@9.39.4
+apps/reading-advantage                   | [WARN] deprecated react-tailwindcss-datepicker@1.7.4
+apps/reading-advantage                   | [WARN] deprecated uuid@10.0.0
+apps/science-advantage                   | [WARN] deprecated @opentelemetry/sdk-trace-base@2.8.0
+[WARN] 18 deprecated subdependencies found: @esbuild-kit/core-utils@3.3.2, @esbuild-kit/esm-loader@2.6.5, @opentelemetry/propagator-jaeger@1.30.1, @opentelemetry/sdk-trace-base@1.30.1, @opentelemetry/sdk-trace-base@2.12.0, @opentelemetry/sdk-trace-node@1.30.1, @smithy/core@3.25.1, debug@4.1.0, fluent-ffmpeg@2.1.3, git-raw-commits@4.0.0, glob@10.5.0, glob@7.2.3, inflight@1.0.6, mathjax-full@3.2.2, node-domexception@1.0.0, puppeteer@23.11.1, uuid@9.0.1, whatwg-encoding@3.1.1
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+
+Packages: +2132
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+[WARN] Failed to create bin at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/packages/api/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/packages/api/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+[WARN] Failed to create bin at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/packages/codecamp-knowledge/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/packages/codecamp-knowledge/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+[WARN] Failed to create bin at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/packages/domain/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/packages/domain/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+. prepare$ husky
+. prepare: Done
+Done in 26.1s using pnpm v11.8.0
+FIRST_EXIT=0
+Scope: all 49 workspace projects
+Already up to date
+Done in 620ms using pnpm v11.8.0
+FROZEN_EXIT=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=3555716
+DISK_FREE_MB_END=484292
+EXIT=0
+ELAPSED_S=28

@@ -1,0 +1,40 @@
+GATE=P7.5-cloud-config
+CMD=python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests
+START_EPOCH=1796272911
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.45
+MEMAVAIL_MB_START=13618
+SWAPFREE_KIB_START=4669940
+DISK_FREE_MB=476406
+test_cloud_config_contract (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_config_contract)
+The build config holds the image, the step order, the options, and no deploy. ... ok
+test_cloud_frozen_install (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_frozen_install)
+The frozen install passes on a copy of the upload listing. ... ok
+test_cloud_ignore_file (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_ignore_file)
+The ignore file keeps the p75 folder, and the root file stays unchanged. ... ok
+test_cloud_ignore_includes (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_ignore_includes)
+The ignore file includes the root and every nested .gitignore. ... ok
+test_cloud_patch_exports (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_patch_exports)
+The two patch exports equal the git output of the candidate tree. ... ok
+test_cloud_probe_copies (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_probe_copies)
+The two C2 scripts equal the role branch scripts byte for byte. ... ok
+test_cloud_sync_no_secret (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_sync_no_secret)
+No step of the config downloads assets with a credential or a secret. ... ok
+test_cloud_tooling_commit_scope (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_tooling_commit_scope)
+C2 holds exactly the four p75 files, and the candidate tree is clean. ... ok
+test_cloud_upload_listing (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_upload_listing)
+The upload listing holds tracked files that the ignore rules keep. ... ok
+test_cloud_upload_size (measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests.test_cloud_upload_size)
+The upload stays under the size bound and under the tracked file count. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.876s
+
+OK
+SWAPFREE_KIB_END=4669940
+DISK_FREE_MB_END=476405
+EXIT=0
+ELAPSED_S=1

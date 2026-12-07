@@ -1,0 +1,3 @@
+[
+ "src/lib/__tests__/primary-page-images.test.ts :: drift guard > finds every fixture string in the brief and the image list"
+]

@@ -1,0 +1,42 @@
+{
+  "schema_version": "p5-h2-closeout-1",
+  "id": "H2",
+  "run": "closeout",
+  "head_sha": "b09ee9168b80861ec6719b0c66c0b663fe46490a",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/H2-closeout.log",
+  "report": "the JSON report is outside the repository: /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json/H2-closeout.json",
+  "start_epoch": 1796204362,
+  "elapsed_s": 3,
+  "node_version": "24.19.0",
+  "heavy_run_active": "1",
+  "heavy_priority": "p2",
+  "exit": 1,
+  "tests_line": {
+    "failed": 1,
+    "passed": 29,
+    "total": 30
+  },
+  "failing_tests": [
+    "tests/security-upgrade-version-guard.test.ts::live version guard fails while any locked version sits below the fixed version of a critical or high advisory"
+  ],
+  "pin_test_status": "passed",
+  "advisory_lines": [
+    "advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2."
+  ],
+  "failure_count_lines": [
+    "version-guard failures (1):"
+  ],
+  "git_diff_quiet_phase_base_to_head": 0,
+  "git_diff_quiet_head_to_worktree": 0,
+  "be1_conditions": {
+    "tests_line_shape": true,
+    "one_failing_test_equals_be1": true,
+    "identifier_lines_and_no_other_advisory": true,
+    "pin_test_in_passed_set": true,
+    "same_inputs_diff_quiet": true,
+    "control_record_matches": true
+  },
+  "be1_applies": true,
+  "verdict": "H2 passed under baseline exception BE-1"
+}

@@ -1,0 +1,40 @@
+GATE=K1-lock-scan
+REPLAY_EXIT=0
+BASE_KEYS=2318
+CANDIDATE_KEYS=2350
+ADDED_KEYS=32
+REMOVED_KEYS=0
+ADDED_WITH_INSTALL_SCRIPT=0
+ADDED_WITH_BINARY=1
+ADDED '@typescript-eslint/eslint-plugin@8.61.0' install_script=False binary=False
+ADDED '@typescript-eslint/parser@8.61.0' install_script=False binary=False
+ADDED '@typescript-eslint/project-service@8.61.0' install_script=False binary=False
+ADDED '@typescript-eslint/scope-manager@8.61.0' install_script=False binary=False
+ADDED '@typescript-eslint/tsconfig-utils@8.61.0' install_script=False binary=False
+ADDED '@typescript-eslint/type-utils@8.61.0' install_script=False binary=False
+ADDED '@typescript-eslint/types@8.61.0' install_script=False binary=False
+ADDED '@typescript-eslint/typescript-estree@8.61.0' install_script=False binary=False
+ADDED '@typescript-eslint/utils@8.61.0' install_script=False binary=False
+ADDED '@typescript-eslint/visitor-keys@8.61.0' install_script=False binary=False
+ADDED '@typescript/typescript-aix-ppc64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-darwin-arm64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-darwin-x64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-freebsd-arm64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-freebsd-x64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-linux-arm64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-linux-arm@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-linux-loong64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-linux-mips64el@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-linux-ppc64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-linux-riscv64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-linux-s390x@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-linux-x64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-netbsd-arm64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-netbsd-x64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-openbsd-arm64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-openbsd-x64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-sunos-x64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-win32-arm64@7.0.2' install_script=False binary=False
+ADDED '@typescript/typescript-win32-x64@7.0.2' install_script=False binary=False
+ADDED typescript-eslint@8.61.0 install_script=False binary=False
+ADDED typescript@7.0.2 install_script=False binary=True

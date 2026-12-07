@@ -1,0 +1,76 @@
+diff --git a/packages/activity-react/src/__tests__/package-boundaries.test.ts b/packages/activity-react/src/__tests__/package-boundaries.test.ts
+index 09f0e67eb..2110c7851 100644
+--- a/packages/activity-react/src/__tests__/package-boundaries.test.ts
++++ b/packages/activity-react/src/__tests__/package-boundaries.test.ts
+@@ -20,13 +20,12 @@ async function sourceFiles(directory: string): Promise<string[]> {
+ 
+ /** The ESTree node shape that `oxc-parser` returns. Only the fields that the checks read are named. */
+ type AstNode = { type: string; start: number; end: number; [key: string]: unknown };
+-type Comment = { type: string; value: string; start: number; end: number };
+ 
+ /** Parses one source file. A syntax error fails loudly: the parser returns an empty program for it. */
+-function parseSource(path: string, text: string): { body: AstNode[]; comments: Comment[] } {
++function parseSource(path: string, text: string): { body: AstNode[] } {
+   const result = parseSync(path, text, { lang: extname(path) === ".tsx" ? "tsx" : "ts", sourceType: "module" });
+   if (result.errors.length > 0) throw new Error(`syntax error in ${path}: ${result.errors[0]?.message ?? "unknown"}`);
+-  return { body: (result.program as unknown as { body: AstNode[] }).body, comments: result.comments as Comment[] };
++  return { body: (result.program as unknown as { body: AstNode[] }).body };
+ }
+ 
+ const DOCUMENTABLE = new Set(["FunctionDeclaration", "TSDeclareFunction", "ClassDeclaration", "TSInterfaceDeclaration", "TSTypeAliasDeclaration"]);
+@@ -39,16 +38,33 @@ function exportedDeclaration(statement: AstNode): AstNode | undefined {
+ }
+ 
+ /**
+- * Tells whether a JSDoc block sits in the leading comments of a statement: after the previous statement and its
+- * line end, and before the statement. A comment on the line of the previous statement belongs to that statement.
++ * Tells whether a JSDoc block attaches to a statement, as the TypeScript 5.9 parser decides it. The trivia between
++ * the previous statement and the statement holds the comments. A comment counts only after a line break that stands
++ * in plain whitespace: a line break inside a block comment does not count, so a block comment that starts on the line
++ * of the previous statement hides every comment that follows it up to the next plain line break. The first statement
++ * has no previous line, so every comment before it counts. A JSDoc block starts with two asterisks and is not `/**\/`.
+  */
+-function hasLeadingJsDoc(text: string, comments: Comment[], previousEnd: number, statementStart: number): boolean {
+-  return comments.some((comment) =>
+-    comment.type === "Block"
+-    && comment.value.startsWith("*")
+-    && comment.start >= previousEnd
+-    && comment.end <= statementStart
+-    && (previousEnd === 0 || text.slice(previousEnd, comment.start).includes("\n")));
++function hasLeadingJsDoc(text: string, previousEnd: number, statementStart: number): boolean {
++  let collecting = previousEnd === 0;
++  let position = previousEnd;
++  while (position < statementStart) {
++    const char = text[position];
++    if (char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") {
++      if (char === "\r" && text[position + 1] === "\n") position += 1;
++      collecting = true;
++      position += 1;
++    } else if (char === "/" && text[position + 1] === "/") {
++      while (position < statementStart && !"\n\r\u2028\u2029".includes(text[position]!)) position += 1;
++    } else if (char === "/" && text[position + 1] === "*") {
++      const end = text.indexOf("*/", position + 2);
++      const stop = end === -1 ? statementStart : end + 2;
++      if (collecting && text[position + 2] === "*" && text[position + 3] !== "/") return true;
++      position = stop;
++    } else {
++      position += 1;
++    }
++  }
++  return false;
+ }
+ 
+ describe("activity React package boundaries", () => {
+@@ -68,10 +84,10 @@ describe("activity React package boundaries", () => {
+     const undocumented: string[] = [];
+     for (const path of await sourceFiles(sourceRoot)) {
+       const text = await readFile(path, "utf8");
+-      const { body, comments } = parseSource(path, text);
++      const { body } = parseSource(path, text);
+       let previousEnd = 0;
+       for (const statement of body) {
+-        if (exportedDeclaration(statement) && !hasLeadingJsDoc(text, comments, previousEnd, statement.start)) {
++        if (exportedDeclaration(statement) && !hasLeadingJsDoc(text, previousEnd, statement.start)) {
+           undocumented.push(`${path}:${text.slice(0, statement.start).split("\n").length}`);
+         }
+         previousEnd = statement.end;

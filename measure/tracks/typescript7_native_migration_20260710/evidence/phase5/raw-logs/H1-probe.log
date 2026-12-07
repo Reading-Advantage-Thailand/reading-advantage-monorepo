@@ -1,0 +1,65 @@
+GATE=H1
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/h1-job.sh 7.0.2 createSourceFile SyntaxKind ScriptKind ScriptTarget sys NodeFlags getLineAndCharacterOfPosition getStart Diagnostic DiagnosticCategory parseConfigFileTextToJson parseJsonConfigFileContent transpileModule ModuleKind createCompilerHost createProgram getTypeChecker getTypeAtLocation getSymbolAtLocation getAliasedSymbol getPropertyOfType getResolvedSignature SymbolFlags ModuleResolutionKind JsxEmit createLanguageService createDocumentRegistry readConfigFile findConfigFile resolveModuleName getPreEmitDiagnostics
+START_EPOCH=1796190744
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=15.67
+MEMAVAIL_MB_START=15960
+SWAPFREE_KIB_START=2276776
+DISK_FREE_MB=484219
+
+added 2 packages in 9s
+NPM_INSTALL_EXIT=0
+TS_CHOSEN=7.0.2
+RESOLVED_ROOT=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/node_modules/typescript/lib/version.cjs
+TS_ROOT_EXPORTS=version,versionMajorMinor
+UNSTABLE_FILES=11
+UNSTABLE_LOADED=11
+UNSTABLE_FAILED=0
+UNSTABLE_KEY ./unstable/ast kind=module exports=409
+UNSTABLE_KEY ./unstable/ast/clone kind=module exports=2
+UNSTABLE_KEY ./unstable/ast/factory kind=factory exports=370
+UNSTABLE_KEY ./unstable/ast/is kind=module exports=347
+UNSTABLE_KEY ./unstable/ast/scanner kind=module exports=25
+UNSTABLE_KEY ./unstable/ast/utils kind=module exports=6
+UNSTABLE_KEY ./unstable/ast/visitor kind=module exports=8
+UNSTABLE_KEY ./unstable/async kind=module exports=44
+UNSTABLE_KEY ./unstable/fs kind=module exports=2
+UNSTABLE_KEY ./unstable/proto kind=module exports=3
+UNSTABLE_KEY ./unstable/sync kind=module exports=44
+MEMBER createSourceFile=factory-only providers=./unstable/ast/factory
+MEMBER SyntaxKind=present providers=./unstable/ast
+MEMBER ScriptKind=present providers=./unstable/ast
+MEMBER ScriptTarget=present providers=./unstable/ast
+MEMBER sys=absent providers=none
+MEMBER NodeFlags=present providers=./unstable/ast
+MEMBER getLineAndCharacterOfPosition=absent providers=none
+MEMBER getStart=absent providers=none
+MEMBER Diagnostic=absent providers=none
+MEMBER DiagnosticCategory=present providers=./unstable/async|./unstable/sync
+MEMBER parseConfigFileTextToJson=absent providers=none
+MEMBER parseJsonConfigFileContent=absent providers=none
+MEMBER transpileModule=absent providers=none
+MEMBER ModuleKind=present providers=./unstable/async|./unstable/sync
+MEMBER createCompilerHost=absent providers=none
+MEMBER createProgram=absent providers=none
+MEMBER getTypeChecker=absent providers=none
+MEMBER getTypeAtLocation=absent providers=none
+MEMBER getSymbolAtLocation=absent providers=none
+MEMBER getAliasedSymbol=absent providers=none
+MEMBER getPropertyOfType=absent providers=none
+MEMBER getResolvedSignature=absent providers=none
+MEMBER SymbolFlags=present providers=./unstable/async|./unstable/sync
+MEMBER ModuleResolutionKind=absent providers=none
+MEMBER JsxEmit=absent providers=none
+MEMBER createLanguageService=absent providers=none
+MEMBER createDocumentRegistry=absent providers=none
+MEMBER readConfigFile=absent providers=none
+MEMBER findConfigFile=absent providers=none
+MEMBER resolveModuleName=absent providers=none
+MEMBER getPreEmitDiagnostics=absent providers=none
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=2276888
+DISK_FREE_MB_END=484206
+EXIT=0
+ELAPSED_S=10

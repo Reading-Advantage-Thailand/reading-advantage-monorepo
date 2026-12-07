@@ -1,0 +1,75 @@
+{
+  "schema_version": "p9-closeout-1",
+  "step1_isolation_after": {
+    "log": "evidence/phase9/raw-logs/P9.6-isolation-after.log",
+    "exit": 0,
+    "label": "seven isolation pairs equal"
+  },
+  "step2_drift_record": {
+    "log": "evidence/phase9/raw-logs/P9.6-drift.log",
+    "exit": 0,
+    "label": "drift_paths recorded"
+  },
+  "step3_resolution_gates": {
+    "log": "evidence/phase9/raw-logs/P9.1-res.log",
+    "exit": 0,
+    "label": "resolution gate passes on both trees"
+  },
+  "step4_earlier_closeout_commands": {
+    "log": "evidence/phase9/raw-logs/P9.5-closeout-earlier.log",
+    "exit": 0,
+    "label": "Phase 5 and Phase 7 exit 0; Phase 6 exits 1 on the two BE-P6-2 tech-debt checks"
+  },
+  "step5_phase9_module": {
+    "script": "closeout-phase9-module.sh",
+    "first_log": "P9-closeout-phase9-module.log",
+    "rerun_log": "P9-closeout-phase9-module-rerun.log",
+    "note": "self-referential step 5: first run",
+    "log": "evidence/phase9/raw-logs/P9-closeout-phase9-module.log",
+    "exit": 1,
+    "label": "first run fails only P9PhaseTests.test_closeout_module"
+  },
+  "step6_final_record": {
+    "log": "evidence/phase9/raw-logs/P9.6-final-record.log",
+    "exit": 0,
+    "label": "record and verdict written"
+  },
+  "green_commits": [
+    "3ca79be3f",
+    "104a452e3",
+    "a2f626837",
+    "73967acb6",
+    "08e89fbce",
+    "f63083bf6",
+    "b6c82844f",
+    "25748c26b",
+    "46f03c5d7",
+    "4b4b19c42",
+    "8f3a28373",
+    "711e6f39f",
+    "f4387d5ef",
+    "65d36dc50",
+    "0909098ea",
+    "829c95dc1",
+    "186d4f2e8",
+    "626932235",
+    "c2df8967f",
+    "59c6183c0",
+    "3fe54abde",
+    "4487b6b9a",
+    "c7f414a5d",
+    "ba78e9006"
+  ],
+  "primary_cloud_build": {
+    "id": "752e6995-dfc5-44fe-824e-7eec1fb55b17",
+    "status": "SUCCESS",
+    "duration": "3M54S",
+    "project": "reading-advantage",
+    "region": "asia-southeast1",
+    "images": "none (build only)",
+    "source_commit": "3aa160765",
+    "log": "evidence/phase9/raw-logs/P9.3-primary-cloudbuild.log",
+    "submit_log": "evidence/phase9/P9.3-primary-cloudbuild-submit.log",
+    "compiler_proof": "BUILD_BUILDINFO_VERSION=7.0.2 and Finished TypeScript when BUILD_TSC_SPAWNS=0"
+  }
+}

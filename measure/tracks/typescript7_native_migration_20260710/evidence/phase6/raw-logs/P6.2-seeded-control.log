@@ -1,0 +1,19 @@
+GATE=P6.2-seeded-control
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/seeded-ai.js /home/daniebo/Desktop/rama-worktrees/ts7-phase5
+START_EPOCH=1796211525
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.92
+MEMAVAIL_MB_START=16413
+SWAPFREE_KIB_START=2180768
+DISK_FREE_MB=453784
+AI_TSC_COMPILER=/home/daniebo/Desktop/rama-worktrees/ts7-phase5/node_modules/typescript/bin/tsc
+AI_TSC_VERSION=Version 5.9.3
+bad.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.
+SEEDED_TSC_EXIT=2
+SWAPFREE_KIB_END=2180776
+DISK_FREE_MB_END=453748
+EXIT=0
+ELAPSED_S=1

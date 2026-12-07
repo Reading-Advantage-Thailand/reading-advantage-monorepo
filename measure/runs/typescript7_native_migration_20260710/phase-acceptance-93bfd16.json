@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "role_base_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "audited_head_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "status": "pass",
+  "summary": "All mandatory Phase 5 gates pass under the amended strategy. Reviews A and B and adversarial testing target the accepted immutable HEAD. H2 passes under BE-1, not as a plain pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The candidate and its narrow gate records are unchanged. The previously disclosed Phase 6 dependency and watch work, Phase 9 N3 root-version exceptions, and aggregate gates remain outside this phase.",
+    "The BE-1 builder records the verdict but exits 0 even for a failed verdict. Acceptance recomputes the six conditions from the raw evidence; the process exit alone is not a gate."
+  ],
+  "evidence": [
+    "F1 withdrawn: test-strategy.md 7a.13 records the authorized BE-1 exception. H2-closeout.log shows EXIT=1 and the labeled Tests line gives 1 failed, 29 passed, total 30. Exactly one FAIL line names the documented live version guard test. The failure message has version-guard failures (1): and exactly the prescribed image-size advisory line. The override pin test has a pass mark. Both guard-input git diff --quiet commands exit 0. The control-gates.json record has control_red true, the same file and test name, and the same cause line. All six BE-1 conditions hold.",
+    "F2 withdrawn: adversarial-testing-93bfd16.json has status pass, phase base b2ae75e27, audited_head_sha 93bfd165a370ddbfc7b8152b572ff057b86aa71f, and no blocking findings or violations.",
+    "F3 withdrawn: P2-baseline-post-H0.log lines 75,93,111,129,153 name the five known-red Phase 2 tests. Lines 169-172 give Ran 36 tests, FAILED (failures=5), EXIT=1. The observed names equal phase2-baseline.json and strategy 7a.8. No errors or extra failures appear.",
+    "Current role HEAD: 93bfd165a370ddbfc7b8152b572ff057b86aa71f before and after the Green replay. Original immutable phase base b2ae75e27ba970f5619481c704c857cfa846a8c4 is an ancestor. Candidate remains 37caa96df37c53f2b60c5bc05d701f3931c86c65. Both trees are clean.",
+    "The ce731b34d..93bfd165a commit list contains 68b35e0b1 (test-strategy.md), b09ee9168 (strategy receipts), b320fb13e (two records, two raw logs, two evidence builders) and 93bfd165a (Green log). No plan, test, candidate patch, candidate gate or candidate record path changes.",
+    "F4 withdrawn: review-a-93bfd16.json and review-b-93bfd16.json both pass and carry phase base b2ae75e27 and audited_head_sha 93bfd165a370ddbfc7b8152b572ff057b86aa71f. Both blocking and violation lists are empty. The current adversarial receipt targets the same HEAD. No test-only exception is needed.",
+    "The exact Green command in green-b09ee91.log independently exits 0 at 93bfd165a in both acceptance runs. The final run gives Ran 81 tests in 10.176s, OK. This verifies the current Phase 5 test claims (A5), including root freeze, decision rows, scoped resolution, loader, declaration and raw report guards.",
+    "Root manifest, lockfile, workspace configuration, CI and turbo.json equal the phase base on the role branch. The candidate and original H0-H4 and K1-K5 evidence are unchanged. Raw N1,N2,N4,N5,N6,N7 exit 0 on both trees. N3 retains ten control failures and four permitted root-version cases; the raw report comparison passes.",
+    "H0 and H1 exit 0 and show 5.9.3 and 7.0.2. H4 exits 0. K1 reports FIRST_EXIT=0 and FROZEN_EXIT=0. K2 live resolution guards pass. Four replacement probes exit 0, with TRANSFORM_OK=1, PARSE_OK=1, LOADER_OK=1 and DTS_ALL_OK=1. The declaration watch probe reports WATCH_DTS_OK=1.",
+    "Fresh K3 at the accepted HEAD and final candidate commit 37caa96df exits 0. The candidate prints Version 7.0.2 and the control prints Version 5.9.3. Both tsc --showConfig -p packages/types/tsconfig.json commands complete successfully. The final Green replay satisfies K5.",
+    "A supplemental verbose H2 replay at 93bfd165a exits 1 with 29 passes and the same single failing test. The failure message has the same single advisory identifier; the reporter prints that message twice. The named override-pin test passes. Guard-input diff checks again exit 0. The committed default-report H2 evidence has one advisory line and remains the BE-1 record.",
+    "The accepted scope is Phase 5 only. AC19 and the Phase 5 portions of AC13 and AC14 are supported. AC13 to AC16, AC20 and the default switch require later phases. AC21 holds: no deploy occurred.",
+    "Both task markers retain their valid e16446a and 6691b29 commit references. Review C and browser review remain inapplicable per strategy 7a.2. No route, exported type, UI or app server change.",
+    "No implementation, test, plan, registry, commit, push, deployment or network change by acceptance."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --format='%h %s' --name-only ce731b34d..HEAD; git diff --name-only ce731b34d HEAD",
+    "Read strategy 7a.13, H2-closeout.json, H2-closeout.log, original control-gates.json, phase2-baseline.json, P2-baseline-post-H0.log, Green log and current adversarial receipt.",
+    "git diff --quiet b2ae75e27 HEAD -- tests/security-upgrade-version-guard.test.ts pnpm-lock.yaml pnpm-workspace.yaml ':(glob)**/package.json'; git diff --quiet HEAD -- same paths; both exit 0.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <exact GREEN_TEST_COMMAND in green-b09ee91.log>; final run 81 tests OK, exit 0.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 COREPACK_ENABLE_NETWORK=0 pnpm_config_offline=true bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <on each tree, git rev-parse HEAD; corepack pnpm@11.8.0 exec tsc --version; corepack pnpm@11.8.0 exec tsc --showConfig -p packages/types/tsconfig.json>; K3 exit 0.",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 COREPACK_ENABLE_NETWORK=0 pnpm_config_offline=true bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1 --reporter=verbose'; raw exit 1; 29 passed, one BE-1 failure and the pin test passes.",
+    "git merge-base --is-ancestor b2ae75e27 HEAD; git diff --exit-code b2ae75e27 HEAD -- package.json pnpm-lock.yaml pnpm-workspace.yaml .github turbo.json; git diff --exit-code HEAD -- same paths; git -C ../ts7-candidate rev-parse HEAD; git status --short on both trees.",
+    "Read review-a-93bfd16.json, review-b-93bfd16.json; check all labeled raw H/K/N exits and P2B failing names; grep current plan A5 claims."
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-93bfd16.json",
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-93bfd16.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"H2-closeout.log and the control record satisfy all six BE-1 conditions, and the 81-test gate passes."},
+    {"axis":"test_meaning","score":5,"evidence":"The current adversarial receipt records rejection of invalid BE-1 evidence and the independent Green gate passes."},
+    {"axis":"scope_discipline","score":5,"evidence":"The ten changed paths contain only the strategy amendment, evidence and role logs."},
+    {"axis":"evidence_quality","score":5,"evidence":"H2 and P2B raw logs support their records, K3 and K5 replay passes, and all prerequisite receipts bind to the accepted HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"unknown","agreed":true,"score":5,"evidence":"The current Review A receipt's BE-1 and P2B findings match the raw logs and independent Green replay."},
+    {"reviewer_role":"review-b","reviewer_route":"unknown","agreed":true,"score":5,"evidence":"The current Review B receipt's exact guard inputs and H2 failure match the independent Git and live H2 checks."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":5,"evidence":"The receipt targets 93bfd165a and the raw H2 and Green evidence independently support the verdict."}
+  ]
+}

@@ -1,0 +1,155 @@
+# Measure Jr Green report: Phase 8, blocked on a Red guard defect
+
+- Role: Measure Jr Green. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)` (strategy section 8c).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- phase_base_sha: `533bee02285b0f95285621937c680039684b74cb`. role_base_sha: `b7f3731e004a95ef64b399b5ec02c129cc696272`.
+  `git rev-parse HEAD` was `b7f3731e0` at the start; `git status --short` showed nothing.
+- The Red change sits inside `phase_base_sha..HEAD`: `08e9cea8b`, `2961a2b0c`, `1784289a0` (module),
+  `a9de49ed8` (plan), `b7f3731e0` (run log).
+- No edit of the Red module or a frozen Phase 5, 6, or 7 module. No product, root, manifest, lock,
+  `tsconfig`, or CI edit. No network call beyond the frozen installs, no Cloud Build, no `gcloud`,
+  no push, no deploy, no Primary build, no background shell, no `opencode`, no `openchamber`.
+
+## Work completed
+
+- P8.0 `[x]`: fresh `$CTRL8` and `$CAND8` at `56524526f`; three candidate patch commits
+  `ca5be01bf`, `08ed77fa2`, `935f7089c`; frozen installs (5.9.3 and 7.0.2, both
+  `LOCK_UNCHANGED=1`); two prebuilds (`DIST_STALE=0`, checker import `typescript` on the
+  control and `oxc-parser` on the candidate); resolution gates hold Q7. Evidence commit
+  `011ac5beb`, plan commit `5eb74a291`.
+- P8.1 `[x]`: the 10 package rows on both trees; 8 `fixed`; `packages/ai#tests` `baseline-equal`
+  under BE-P6-2; `packages/architecture-enforcement#tests` `baseline-equal` under BE-P6-1; 12 carried
+  Phase 6 gates. Evidence commit `a93975ec2`, plan commit `78a04e475`.
+- P8.2 `[~]`: the four control app test rows measured (commit `1a0dd3b27`, plan commit `63e23d4b3`).
+  The sub-task cannot close; see the block.
+
+## Block: the Phase 8 module cannot pass on current master
+
+Two facts combine into a hard contradiction between the fresh evidence and the Red guard.
+
+1. Master delta. `origin/master` `56524526f` holds `a573d28ce`
+   (`chore(cd): gcloudignore reading app on master`), which adds two lines to the repo root
+   `.gcloudignore` after commit `3b757ea85`.
+2. A storytime characterization test pins that file. `apps/storytime/__tests__/p6-r8-review-build-files.test.ts`
+   holds `const BASE_COMMIT = "3b757ea85"` and row 4b compares the root `.gcloudignore` text with
+   `git show 3b757ea85:.gcloudignore`. On both fresh trees it fails:
+   `FAIL __tests__/p6-r8-review-build-files.test.ts :: row 4: the CD build files stay as they are > 4b the repo root .gcloudignore equals its text at the base commit`.
+   The failure is master-caused and identical on both trees. It is not a migration regression.
+3. The guard. `P8RecordTests.test_no_cloud_or_deploy` (8c.4, 8c.6) asserts that no file under
+   `evidence/phase8/raw-logs/`, no script, and no field of `revalidation-record.json` holds the
+   substring `gcloud` (also `docker push`, `git push`, `vinext deploy`, `wrangler`).
+4. The contradiction. The required fresh control log `P8.2-storytime-tests-ctl.log` and its JSON
+   report necessarily hold the test name and the assertion line, both with `.gcloudignore`. The
+   record row for `apps/storytime#tests` must store the same name and line, because
+   `_assert_record_matches_logs` compares the stored failing set with the parsed log. The guard
+   then reads the same substring in the log, the JSON report, and the record. No truthful artifact
+   avoids it, and no exception of 8c.8 covers this test (its passing rule is the exact ten BE-P7-1
+   pairs).
+5. Result. Row `apps/storytime#tests` class is `control-red-uncovered` (11 failing tests: the ten
+   BE-P7-1 pairs and this one). That class is a valid recorded finding with an owner. But
+   `test_no_cloud_or_deploy` fails on the evidence itself, so the full Phase 8 module cannot exit 0.
+
+Evidence of the contradiction:
+
+```
+$ git -C $CTRL8 diff --stat 3b757ea85 HEAD -- .gcloudignore
+ .gcloudignore | 2 ++
+$ git -C $CTRL8 log --oneline -1 3b757ea85 -- .gcloudignore      # last change at or before the pin
+8f70aa5dc fix(cd): upload the primary and storytime apps (track_id: per_app_cicd_20261107)
+$ grep -rl "gcloud" evidence/phase8/raw-logs/
+P8.2-storytime-tests-ctl.log
+P8.2-storytime-tests-ctl.json
+$ python3 -m unittest ...P8RecordTests.test_no_cloud_or_deploy   # fails on the record and those files
+```
+
+The detector reads a file name and a test title as a deploy command. A whole-haystack substring
+match cannot separate `.gcloudignore` from `gcloud builds submit`. This is a Red guard defect, not a
+product defect, and the Green role may not edit the committed Red test.
+
+## Per-row results measured so far
+
+Control tree, package rows (task 1):
+
+| Row | Class | Counted | Note |
+| --- | --- | --- | --- |
+| packages/config#tests | fixed | yes | 44 passed |
+| packages/ai#tests | baseline-equal | yes | BE-P6-2: `tech-debt.md is 56 lines` on both trees |
+| packages/domain#tests | fixed | yes | includes `activity-drizzle-integration` |
+| packages/domain#types | fixed | yes | 0 diagnostics |
+| packages/activity-react#tests | fixed | yes | |
+| packages/activity-react#types | fixed | yes | |
+| packages/activity-tutorial#tests | fixed | yes | |
+| packages/activity-tutorial#types | fixed | yes | |
+| packages/architecture-enforcement#tests | baseline-equal | yes | BE-P6-1 path test on both trees |
+| packages/architecture-enforcement#types | fixed | yes | |
+
+Candidate tree, package rows: the same ten classes and the same counted flags (BE-P6-1 and BE-P6-2
+fail with the same names and lines on both trees).
+
+Control tree, app tests measured before the block:
+
+| Row | Exit | Passed | Failing |
+| --- | --- | --- | --- |
+| apps/accounts#tests | 0 | 161 | none |
+| apps/marketing#tests | 0 | 573 | none |
+| apps/www-reading-advantage#tests | 1 | 1516 | BE-P7-2 pair only |
+| apps/storytime#tests | 1 | 2021 | ten BE-P7-1 pairs plus the `.gcloudignore` row 4b test |
+
+Not run: the candidate app tests and builds, the eight app type rows, the four seeded rows, the app
+carried gates, P8.3, P8.4, P8.5.
+
+## Gates
+
+`P8CommonTests`, `P8ScopeTests`, `P8TreeTests`, and `P8PackageRowTests` pass: `Ran 25 tests`, `OK`,
+with the five Green commits named in `P8_GREEN_COMMITS`. The full Phase 8 module is the item that
+cannot pass, for the reason above.
+
+GREEN_TEST_COMMAND (completed classes, exit 0):
+
+```
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8ScopeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests
+```
+
+## Trees and isolation
+
+The trees did not move after their first gate. `$CTRL8` HEAD `56524526f`, clean. `$CAND8` HEAD
+`935f7089c`, clean; the three candidate commits and their path sets equal the three cumulative
+patches, and the root blobs equal `$CAND7`. `$CAND`, `$CAND6`, and `$CAND7` are clean at
+`37caa96df`, `30de2a8f2`, `d03c52304`. `$MAIN` root diff is empty. The five isolation pairs are
+equal and empty. Removal point: Phase 9 closeout.
+
+## Findings
+
+- Finding F1 (owner `pm`; alternative `phase-9`): master `a573d28ce` changes the root
+  `.gcloudignore`, and `apps/storytime/__tests__/p6-r8-review-build-files.test.ts` row 4b pins the
+  text at `3b757ea85`. The test fails on both fresh trees, so `apps/storytime#tests` is
+  `control-red-uncovered` and does not count. The PM decides: update the pinned commit in a product
+  change (Phase 9 or a small track) or accept the red row. Until then Phase 9 must not start with
+  this row `control-red-uncovered` (Q6).
+- Red guard defect (no severity to change; owner `orchestrator`): `test_no_cloud_or_deploy` matches
+  the substring `gcloud` in a file name. Requested fix: match deploy commands (for example
+  `gcloud builds submit`, `gcloud run deploy`, `gcloud app deploy`), not the bare substring, and
+  exempt `.gcloudignore`.
+
+## Facts changed (company-facing)
+
+- None. This role changed Measure evidence, scripts, and plan lines only.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+baseline_sha: 533bee02285b0f95285621937c680039684b74cb
+resulting_head: 63e23d4b3 (plan evidence); the run-log commit follows (measure/runs only)
+commits: 011ac5beb (P8.0 evidence), 5eb74a291 (P8.0 plan), a93975ec2 (P8.1 evidence), 78a04e475 (P8.1 plan), 1a0dd3b27 (P8.2 partial evidence), 63e23d4b3 (P8.2 blocked plan)
+tasks_done: P8.0, P8.1
+tasks_blocked: P8.2, P8.3, P8.4, P8.5
+tests: P8CommonTests, P8ScopeTests, P8TreeTests, P8PackageRowTests pass (Ran 25 tests, OK); the full Phase 8 module cannot exit 0
+files: measure/tracks/typescript7_native_migration_20260710/evidence/phase8/** (record, scripts, raw-logs); measure/tracks/typescript7_native_migration_20260710/plan.md; this run log
+remaining_failures: P8RecordTests.test_no_cloud_or_deploy fails because the required storytime control log, its JSON report, and the record row hold the test name and assertion line with `.gcloudignore`; apps/storytime#tests is `control-red-uncovered` (ten BE-P7-1 pairs plus the master-caused row 4b failure)
+handoff: Mid Red retry requested. Change only `P8RecordTests.test_no_cloud_or_deploy` so it matches deploy commands (e.g. `gcloud builds submit`, `gcloud run deploy`, `gcloud app deploy`, `docker push`, `git push`, `vinext deploy`, `wrangler`) and does not match the file name `.gcloudignore` inside a test name or an assertion line. Keep the closed evidence set (`raw-logs/*`, `scripts/*`, the record) and the word coverage. Evidence: `evidence/phase8/raw-logs/P8.2-storytime-tests-ctl.log`, `/home/daniebo/Desktop/rama-worktrees/ts7-control-p8` diff `3b757ea85..HEAD -- .gcloudignore`, and master `a573d28ce`. The two trees, `$CAND`, `$CAND6`, and `$CAND7` stay in place and unchanged; the P8.0 and P8.1 evidence stays valid. After the retry, Green resumes at P8.2 with the control app tests re-run only if the retry changed their required labels.
+END_MEASURE_AGENT_RESULT
+
+RESULT: FAIL

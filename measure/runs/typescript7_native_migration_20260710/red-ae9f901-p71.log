@@ -1,0 +1,43 @@
+# P7.1 contract-fix Red log (Mid Red, gap_closing, 2026-12-03)
+phase_base_sha: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+strategy_commit: 99ee81a9b6ea11646e11243179c0ef648954f6ae
+role_base_sha: 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a
+role: mid-red
+track: typescript7_native_migration_20260710
+task: P7.1
+model: muse-spark-1.3-contributor
+picker: opencode-go/muse-spark-1.3-contributor#high
+
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests
+
+Red result: exit 0, Ran 27 tests, OK (gap_closing: Green's P7.1 work already in).
+P7_GREEN_COMMITS: f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 (from green-837f4f2-p71.log, each resolved by git rev-parse).
+
+gaps: R3 import scan runs in the candidate tree while guard members stay read from the control file; no other P7 guard mixes control and candidate
+breakage_proof: scratch candidate file importing typescript fails the scan while the control import stands; ADV3 parity lessons hold (all-zero corpus and count mismatch rejected; corpus bound by exact snippet text plus class coverage, agreement, REAL_DIFFS, MUTANT_KILLED); scratch removed
+
+## run output (tail)
+Types are clean and the candidate test set equals the control set. ... ok
+test_acc_tsconfig (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_tsconfig)
+The tsconfig diff equals the G2 hunk; the test config is unchanged. ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.678s
+
+OK
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+red_kind: gap_closing
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 1 to 2 working days)
+commits: 86b95b1f0
+tests_run: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests -> exit 0, Ran 27 tests, OK
+gaps: R3 import scan runs in the candidate tree while guard members stay read from the control file; no other P7 guard mixes control and candidate
+breakage_proof: scratch candidate file importing typescript fails the scan while the control import stands; ADV3 parity lessons hold (all-zero corpus and count mismatch rejected; corpus bound by exact snippet text plus class coverage, agreement, REAL_DIFFS, MUTANT_KILLED); scratch removed
+files_changed: measure/tests/test_typescript7_native_migration_phase7_apps.py, measure/tracks/typescript7_native_migration_20260710/plan.md, measure/runs/typescript7_native_migration_20260710/red-ae9f901-p71.log
+plan_updates: P7.1 contract-fix Red evidence added under Phase 7; P7.1 stays [~]; no other marker changed
+known_failures: none; gap-closing round passes at HEAD
+handoff: Green reruns the same command with the new Red commit added; no candidate change expected
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,106 @@
+GATE=P9.3-codecamp-advantage-test-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 codecamp-advantage none
+START_EPOCH=1796494485
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.36
+MEMAVAIL_MB_START=24147
+DISK_FREE_MB=405349
+TEST_SCRIPT=vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/codecamp-advantage
+
+ ❯ lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts (21 tests | 3 failed | 10 skipped) 13ms
+       × auth session schema pins the DB session lifetime to 7 days — source-contract detector for server-side expiry parity 4ms
+       × cloudbuild.yaml deploy step sets --min-instances=1 — preserves zero-downtime on rollout (regression detector for the cold-start fix at commit afbd038) 2ms
+     × all Phase 10 P2 acceptance criteria are met (launch gate) 2ms
+ ❯ lib/__tests__/cold-start-optimization.test.ts (4 tests | 1 failed) 6ms
+     × (c) cloudbuild.yaml deploy step includes --min-instances=1 (chosen lever) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/__tests__/cold-start-optimization.test.ts > Cold-start optimization artifact contract (Phase 2) > (c) cloudbuild.yaml deploy step includes --min-instances=1 (chosen lever)
+AssertionError: deploy-cloudrun step args do not include --min-instances=1. Got: ["run","deploy","codecamp-advantage","--image=asia-southeast1-docker.pkg.dev/$PROJECT_ID/codecamp/codecamp-advantage:$BUILD_ID","--region=asia-southeast1","--platform=managed","--allow-unauthenticated","--service-account=codecamp-cloud-run@$PROJECT_ID.iam.gserviceaccount.com","--add-cloudsql-instances=reading-advantage:asia-southeast1:cloud-sql","--set-env-vars=NODE_ENV=production,CODECAMP_AUTH_MODE=company,NEXT_PUBLIC_API_URL=https://codecamp.reading-advantage.com,CODECAMP_PREVIEW_ORIGINS=https://sso-candidate---codecamp-advantage-$PROJECT_NUMBER.asia-southeast1.run.app;https://legacy-rollback---codecamp-advantage-$PROJECT_NUMBER.asia-southeast1.run.app,TUTORIAL_REPOSITORY_WORKER_URL=https://codecamp.reading-advantage.com/api/internal/tutorial-repository-capture,TUTORIAL_REPOSITORY_BASE_URL=https://github.com,AI_PROVIDER=openrouter,CODECAMP_PR_REVIEW_ROLLOUT_MODE=active,CODECAMP_PR_REVIEW_RELEASE_APPROVED_BY=codecamp-ops-release,CODECAMP_PR_REVIEW_MODEL=x-ai/grok-4.6,REVIEW_WORKER_BACKOFF_BASE_MS=30000,COMPANY_AUTH_ISSUER_URL=https://accounts.reading-advantage.com,COMPANY_AUTH_OIDC_CLIENT_ID=codecamp-web,COMPANY_AUTH_OIDC_REDIRECT_URI=https://codecamp.reading-advantage.com/api/auth/callback,COMPANY_AUTH_EXPECTED_AUDIENCE=codecamp,COMPANY_AUTH_CLOCK_SKEW_SECONDS=30","--min-instances=0","--max-instances=100","--concurrency=80","--set-secrets=DATABASE_URL=CODECAMP_DATABASE_URL:latest,AUTH_SECRET=CODECAMP_AUTH_SECRET:latest,GITHUB_APP_ID=CODECAMP_GITHUB_APP_ID:latest,GITHUB_PRIVATE_KEY=CODECAMP_GITHUB_PRIVATE_KEY:latest,GITHUB_WEBHOOK_SECRET=CODECAMP_GITHUB_WEBHOOK_SECRET:latest,GITHUB_INSTALLATION_ID=CODECAMP_GITHUB_INSTALLATION_ID:latest,OPENROUTER_API_KEY=CODECAMP_OPENROUTER_API_KEY:latest,OPENAI_API_KEY=OPENAI_API_KEY:latest,GOOGLE_AI_API_KEY=GOOGLE_AI_API_KEY:latest,TUTORIAL_REPORT_SECRET=CODECAMP_TUTORIAL_REPORT_SECRET:latest,TUTORIAL_REPOSITORY_WORKER_TOKEN=CODECAMP_TUTORIAL_REPOSITORY_WORKER_TOKEN:latest,REVIEW_WORKER_TICK_TOKEN=CODECAMP_REVIEW_WORKER_TICK_TOKEN:latest,COMPANY_AUTH_OIDC_CLIENT_SECRET=projects/1090865515742/secrets/CODECAMP_COMPANY_AUTH_OIDC_CLIENT_SECRET:latest","--tag=sso-candidate","--no-traffic"]: expected [ 'run', 'deploy', …(14) ] to include '--min-instances=1'
+ ❯ lib/__tests__/cold-start-optimization.test.ts:130:7
+    128|       step!.rawArgs,
+    129|       `deploy-cloudrun step args do not include --min-instances=1. Got…
+    130|     ).toContain("--min-instances=1");
+       |       ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts > Phase 10 — Long-running sessions (production) > Session-cookie attributes & expiry source contract > auth session schema pins the DB session lifetime to 7 days — source-contract detector for server-side expiry parity
+AssertionError: createSession must pin expiresAt to now + 7 days (7 * 24 * 60 * 60 * 1000 ms); mismatch with the login cookie maxAge would cause the 'session expired mid-use' symptom: expected null not to be null
+ ❯ lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts:506:13
+    504|         sevenDaysMatch,
+    505|         "createSession must pin expiresAt to now + 7 days (7 * 24 * 60…
+    506|       ).not.toBeNull();
+       |             ^
+    507|     });
+    508|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts > Phase 10 — Deployment during use (production) > Cloud Run deploy artifact source contract (zero-downtime, in-flight) > cloudbuild.yaml deploy step sets --min-instances=1 — preserves zero-downtime on rollout (regression detector for the cold-start fix at commit afbd038)
+AssertionError: cloudbuild.yaml deploy-cloudrun step must keep --min-instances=1; removing it would re-introduce the scale-to-zero cold-start gap during rollouts (Phase 1 finding): expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts:741:9
+    739|         hasMinInstances(yaml, 1),
+    740|         "cloudbuild.yaml deploy-cloudrun step must keep --min-instance…
+    741|       ).toBe(true);
+       |         ^
+    742|     });
+    743|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts > Phase 10 — P2 launch gate (single hard assertion) > all Phase 10 P2 acceptance criteria are met (launch gate)
+AssertionError: Phase 10 P2 launch gate — 2 critical source/artifact item(s) missing: cloudbuild.yaml deploy-cloudrun step is missing --min-instances=1 (zero-downtime rollout regression risk) | createSession() expiresAt is not pinned to now + 7d — DB session lifetime diverges from cookie lifetime, causing 'session expired' errors mid-use: expected [ …(2) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "cloudbuild.yaml deploy-cloudrun step is missing --min-instances=1 (zero-downtime rollout regression risk)",[39m
+[31m+   "createSession() expiresAt is not pinned to now + 7d — DB session lifetime diverges from cookie lifetime, causing 'session expired' errors mid-use",[39m
+[31m+ ][39m
+
+ ❯ lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts:927:7
+    925|       missing,
+    926|       `Phase 10 P2 launch gate — ${missing.length} critical source/art…
+    927|     ).toEqual([]);
+       |       ^
+    928|   });
+    929| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 67 passed | 1 skipped (70)
+      Tests  4 failed | 1113 passed | 200 skipped (1317)
+   Start at  01:14:45
+   Duration  43.71s (transform 1.23s, setup 2.62s, import 5.85s, tests 2.56s, environment 26.36s)
+
+Tests  1113 passed
+FAIL lib/__tests__/cold-start-optimization.test.ts :: Cold-start optimization artifact contract (Phase 2) > (c) cloudbuild.yaml deploy step includes --min-instances=1 (chosen lever)
+FAIL lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: Phase 10 — Long-running sessions (production) > Session-cookie attributes & expiry source contract > auth session schema pins the DB session lifetime to 7 days — source-contract detector for server-side expiry parity
+FAIL lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: Phase 10 — Deployment during use (production) > Cloud Run deploy artifact source contract (zero-downtime, in-flight) > cloudbuild.yaml deploy step sets --min-instances=1 — preserves zero-downtime on rollout (regression detector for the cold-start fix at commit afbd038)
+FAIL lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: Phase 10 — P2 launch gate (single hard assertion) > all Phase 10 P2 acceptance criteria are met (launch gate)
+TESTS_BASELINE=none
+TESTS_FAILURE_COUNT=4
+TESTS_RAW_EXIT=1
+TESTS_EXIT=1
+MEMAVAIL_MB_END=23591
+EXIT=1
+ELAPSED_S=44

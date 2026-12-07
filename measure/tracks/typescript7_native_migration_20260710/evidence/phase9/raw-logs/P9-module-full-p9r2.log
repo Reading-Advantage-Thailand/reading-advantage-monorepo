@@ -1,0 +1,172 @@
+GATE=P9-module-full-p9r2
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/closeout-phase9-module.sh
+START_EPOCH=1796504067
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=1.26
+MEMAVAIL_MB_START=22760
+DISK_FREE_MB=384093
+test_app_set_recompute (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_app_set_recompute)
+The app workspaces of the role tree equal the 13 app ids of 9c.5. ... ok
+test_common_helpers (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_common_helpers)
+Labeled parsers, the override reader, and the CI step reader. ... ok
+test_earlier_modules_frozen (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_earlier_modules_frozen)
+The Phase 1, 2, 3, 5, 6, 7, and 8 modules equal the phase base. ... ok
+test_frozen_trees_unmoved (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_frozen_trees_unmoved)
+The five frozen trees keep their commit and hold no tracked change. ... ok
+test_role_tree_product_frozen (measure.tests.test_typescript7_native_migration_phase9_ci.P9CommonTests.test_role_tree_product_frozen)
+Only Measure paths differ between the phase base and HEAD. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase9_ci.P9ScopeTests.test_green_commits_scope)
+Every Green commit touches only Phase 9 paths. ... ok
+test_c1_closed (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_c1_closed)
+The four importer TypeError failures left the candidate. ... ok
+test_c2_closed (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_c2_closed)
+The override contract failure left the candidate. ... ok
+test_cand9_chain (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_cand9_chain)
+The candidate holds three patch commits that apply to the code base. ... ok
+test_cand9_clean (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_cand9_clean)
+The candidate tree holds no tracked change and no edit outside a patch. ... ok
+test_candidate_typescript_instances (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_candidate_typescript_instances)
+Exactly five TypeScript 5.9.3 copies sit in the candidate. ... ok
+test_capture_values (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_capture_values)
+The five checks of 9c.3 item 4 hold for the captured pair. ... ok
+test_ci_contract (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_ci_contract)
+Q4: the CI file holds the resolution step in both jobs. ... ok
+test_escape_free_install (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_escape_free_install)
+The post-switch install log holds a frozen install at 7.0.2. ... ok
+test_guard_updated (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_guard_updated)
+The security guard pins 7.0.2 and holds the two scoped keys. ... ok
+test_importer_parity (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_importer_parity)
+The old helper and the new helper agree on the specifier set. ... ok
+test_importer_parser (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_importer_parser)
+The root importer uses the supported parser, not a TypeScript copy. ... ok
+test_install_frozen (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_install_frozen)
+The candidate install log holds a frozen install at TypeScript 7.0.2. ... ok
+test_isolation_pairs (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_isolation_pairs)
+The seven root file snapshots are equal pairs. ... ok
+test_manifest_scope (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_manifest_scope)
+The switch commit touches only the declared path set. ... ok
+test_no_blanket_forms (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_no_blanket_forms)
+No blanket TypeScript selector, catalog key, or alias named typescript. ... ok
+test_no_escape (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_no_escape)
+Q9: the candidate diff holds no type escape. ... ok
+test_no_new_history (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_no_new_history)
+The C1 and C2 logs are fresh and sit under the Phase 9 raw logs. ... ok
+test_primary_declaration_proof (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_primary_declaration_proof)
+The Cloud Build log proves the parser in the standalone output. ... FAIL
+test_primary_declared (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_primary_declared)
+The Primary manifest declares the parser at 0.148.0 in dependencies. ... ok
+test_res_cand (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_res_cand)
+The candidate resolution gate holds no second default compiler. ... ok
+test_resolution_gate (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_resolution_gate)
+Q3: the resolution gate holds one default compiler per scope. ... ok
+test_root_pin (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_root_pin)
+Q1: the root pin is 7.0.2 and the two scoped keys are exact. ... ok
+test_workspace_pins (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_workspace_pins)
+Q2: every check-types manifest declares 7.0.2 except the config host. ... ok
+test_app_build_proof (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_app_build_proof)
+Q7: every build gate holds the compiler labels and a cold state. ... ok
+test_app_order (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_app_order)
+Q5: the app ids and the order equal the recompute, Primary last. ... ok
+test_app_test_pass (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_app_test_pass)
+Q6: every test gate holds a labeled pass line and a zero exit. ... ok
+test_app_type_pass (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_app_type_pass)
+Q6: every type gate holds zero diagnostics. ... ok
+test_no_cloud_before_pm (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_no_cloud_before_pm)
+No gate log, script, or record holds a cloud or push command. ... ok
+test_primary_cloud_log (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_primary_cloud_log)
+The Cloud Build log holds the candidate commit and the compiler labels. ... FAIL
+test_primary_types_aside (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_primary_types_aside)
+The Primary type gate holds the aside form labels. ... ok
+test_architecture_pin (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_architecture_pin)
+The architecture check holds a verdict and no analysis error. ... ok
+test_docs_claims (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_docs_claims)
+No document claims three CI runs or a deployed switch. ... ok
+test_doctor_green (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_doctor_green)
+The doctor gate exits zero and holds no known drift line. ... ok
+test_generate_clean (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_generate_clean)
+The generate gate exits zero and leaves no stale generated file. ... ok
+test_operator_notes (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_operator_notes)
+The operator notes name the facts, the gate, and the rollback path. ... ok
+test_tech_stack (measure.tests.test_typescript7_native_migration_phase9_ci.P9DocsTests.test_tech_stack)
+The tech-stack document names the compiler, the exceptions, and the rollback. ... ok
+test_aggregate_compare (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_aggregate_compare)
+Q8: the candidate failing set is a subset of the control set. ... ok
+test_aggregate_labels (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_aggregate_labels)
+Each aggregate log holds its version, its task count, and its exit. ... ok
+test_aggregate_sets (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_aggregate_sets)
+The recomputed task set of each aggregate equals the recorded set. ... ok
+test_closeout_earlier_commands (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_closeout_earlier_commands)
+The earlier closeout commands hold their recorded exits. ... ok
+test_no_primary_build (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_no_primary_build)
+No local build log builds Primary Advantage. ... ok
+test_rollback (measure.tests.test_typescript7_native_migration_phase9_ci.P9AggregateTests.test_rollback)
+Q12: the rollback restores the phase base pin, regenerates the lock, and gates one app. ... ok
+test_cleanup_plan (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_cleanup_plan)
+The record names every frozen tree and the removal point. ... ok
+test_closeout_module (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_closeout_module)
+The first run fails only this test, and the rerun passes all tests. ... FAIL
+test_closeout_steps (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_closeout_steps)
+Each step of 9c.8 holds a log, an exit, and a label. ... ok
+test_final_record (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_final_record)
+The record holds every closed set and every finding owner. ... ok
+test_findings_closed (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_findings_closed)
+Q13: every closed finding names its closure, its gate, and its residual. ... ok
+test_hash_free (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_hash_free)
+No Phase 9 evidence file names a hash field. ... ok
+test_merge_not_done (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_merge_not_done)
+The candidate branch is not merged and not pushed. ... ok
+test_no_open_high (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_no_open_high)
+No review holds an open Critical or High finding. ... ok
+
+======================================================================
+FAIL: test_primary_declaration_proof (measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_primary_declaration_proof)
+The Cloud Build log proves the parser in the standalone output.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase9_ci.py", line 2494, in test_primary_declaration_proof
+    _path, text = _require_log(self, "P9.3-primary-cloudbuild")
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase9_ci.py", line 523, in _require_log
+    test.fail(f"the Phase 9 gate log is missing: evidence/phase9/raw-logs/{name}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the Phase 9 gate log is missing: evidence/phase9/raw-logs/P9.3-primary-cloudbuild.log
+
+======================================================================
+FAIL: test_primary_cloud_log (measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_primary_cloud_log)
+The Cloud Build log holds the candidate commit and the compiler labels.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase9_ci.py", line 2740, in test_primary_cloud_log
+    _path, text = _require_log(self, "P9.3-primary-cloudbuild")
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase9_ci.py", line 523, in _require_log
+    test.fail(f"the Phase 9 gate log is missing: evidence/phase9/raw-logs/{name}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the Phase 9 gate log is missing: evidence/phase9/raw-logs/P9.3-primary-cloudbuild.log
+
+======================================================================
+FAIL: test_closeout_module (measure.tests.test_typescript7_native_migration_phase9_ci.P9PhaseTests.test_closeout_module)
+The first run fails only this test, and the rerun passes all tests.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase9_ci.py", line 3342, in test_closeout_module
+    self.assertEqual(missing, [], f"the first log ran no {missing[0]}" if missing else "")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['P9AggregateTests.test_aggregate_compare'[1992 chars]ope'] != []
+
+First list contains 56 additional elements.
+First extra element 0:
+'P9AggregateTests.test_aggregate_compare'
+
+Diff is 2212 characters long. Set self.maxDiff to None to see it. : the first log ran no P9AggregateTests.test_aggregate_compare
+
+----------------------------------------------------------------------
+Ran 56 tests in 1.763s
+
+FAILED (failures=3)
+MEMAVAIL_MB_END=22503
+EXIT=1
+ELAPSED_S=2

@@ -1,0 +1,44 @@
+From daade2d67616b5e1432fcdc4e291af7efa380d22 Mon Sep 17 00:00:00 2001
+From: Daniel Bo <bodangren@gmail.com>
+Date: Wed, 2 Dec 2026 20:13:23 +0700
+Subject: [PATCH] chore(ts7): p6.5 tutorial declares oxc-parser (track_id:
+ typescript7_native_migration_20260710)
+
+---
+ packages/activity-tutorial/package.json | 2 +-
+ pnpm-lock.yaml                          | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/packages/activity-tutorial/package.json b/packages/activity-tutorial/package.json
+index 6ab474a6e..ef0612cdd 100644
+--- a/packages/activity-tutorial/package.json
++++ b/packages/activity-tutorial/package.json
+@@ -24,7 +24,7 @@
+     "lint": "eslint src/",
+     "test": "vitest run --maxWorkers=1"
+   },
+-  "dependencies": { "typescript": "5.9.3", "zod": "catalog:" },
++  "dependencies": { "oxc-parser": "0.148.0", "zod": "catalog:" },
+   "devDependencies": {
+     "@reading-advantage/config": "workspace:*",
+     "@types/node": "catalog:",
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 101826cd2..ae79bd1cd 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -2448,9 +2448,9 @@ importers:
+ 
+   packages/activity-tutorial:
+     dependencies:
+-      typescript:
+-        specifier: 7.0.2
+-        version: 7.0.2
++      oxc-parser:
++        specifier: 0.148.0
++        version: 0.148.0
+       zod:
+         specifier: 'catalog:'
+         version: 3.25.76
+-- 
+2.53.0
+

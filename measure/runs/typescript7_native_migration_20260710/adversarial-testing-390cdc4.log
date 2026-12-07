@@ -1,0 +1,121 @@
+Phase base: b2ae75e27ba970f5619481c704c857cfa846a8c4
+Role base and audited HEAD: 390cdc418663c6c321fdb61df93ea304b229f01b
+Candidate HEAD: 8c904c5287571d96f3cbd77bd770133e57bcaca9
+Route: openai/gpt-6.2-sol#high; picker run_id 7019
+PROJECT_TESTS=HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' P5_PROBE_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe' P5_CAND_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/candidate' P5_GREEN_COMMITS='489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee 007afe4 390cdc4' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling"
+
+BASELINE
+Ran 59 tests in 29.451s
+OK
+EXIT=0
+
+This log records the completed scratch run. No new attack ran during the artifact transfer. All mutations affected scratch files only. The original worktrees stayed clean. The scratch directory was removed.
+
+Attack 1 — CAUGHT
+Mutation: change role pnpm-workspace.yaml overrides.typescript from 5.9.3 to 7.0.2.
+Expected: P5RootFreezeTests.test_root_files_equal_phase_base, P5RootFreezeTests.test_root_pin_values, H2.
+Results:
+  test_root_files_equal_phase_base EXIT=1; AssertionError: 1 != 0.
+  test_root_pin_values EXIT=1; AssertionError: '7.0.2' != '5.9.3'.
+  H2 NOT RUN. The heavy slot wait reached the 50-second limit, EXIT=124, empty output.
+
+Attack 2 — CAUGHT overall; Minor individual guard miss
+Mutation: set candidate pnpm-workspace.yaml overrides.typescript to npm:typescript@5.9.3 in place of 7.0.2. Repeat the instances check with the root package resolution on the existing installed 5.9.3 copy.
+Expected: P5CandidateTests.test_candidate_typescript_instances and the candidate counterpart of test_no_blanket_forms.
+Results:
+  test_candidate_typescript_instances EXIT=0 for the manifest-only mutation; EXIT=1 for the installed alias.
+  test_no_blanket_alias_on_candidate EXIT=1; AssertionError: 'npm:typescript@5.9.3' != '7.0.2'.
+  test_root_files_frozen_on_candidate EXIT=1; same override mismatch.
+
+Attack 3 — CAUGHT
+Mutation: change the candidate root override to 5.9.3 and resolve the candidate root TypeScript package to the existing 5.9.3 copy. Keep the tool pins.
+Expected: P5CandidateTests.test_candidate_cli and test_check_types_workspaces_use_ts7.
+Results: Both EXIT=1, AssertionError: '5.9.3' != '7.0.2'. test_root_files_frozen_on_candidate also EXIT=1.
+
+Attack 4 — CAUGHT
+Mutation: make packages/architecture-enforcement/node_modules/typescript resolve to the real installed 5.9.3 copy. Its manifest already has the 5.9.3 spec that the root override supersedes.
+Expected: P5CandidateTests.test_check_types_workspaces_use_ts7.
+Result: EXIT=1; AssertionError: '5.9.3' != '7.0.2'.
+
+Attack 5 — CAUGHT
+Mutation: set the marketing-phase-7-i18n-checker row replacement.name to oxc-parser and replacement.class to ast-parser in tool-decisions.json.
+Expected: P5DecisionTests.test_decision_rules.
+Result: EXIT=1; the marketing checker rejects AST-only for getTypeAtLocation.
+
+Attack 6 — CAUGHT
+Mutation: move ModuleKind from present_members to absent_members in the domain-print-sync row.
+Expected: P5DecisionTests.test_absent_present_recomputed.
+Result: EXIT=1; AssertionError: Lists differ: ['ScriptTarget'] != ['ModuleKind', 'ScriptTarget'].
+
+Attack 7 — CAUGHT
+Mutation A: set candidate-record.json cli.candidate_log to cli.control_log.
+Expected: P5CandidateTests.test_candidate_cli.
+Result: EXIT=1; AssertionError: 'Version 5.9.3' != 'Version 7.0.2'.
+Mutation B: point candidate-gates.json N2 to the N2 control log. Copy the control timing fields start_epoch and elapsed_s.
+Expected: P5CandidateTests.test_candidate_gate_entries_valid.
+Result: EXIT=1; AssertionError: None != '24.19.0' : the N2 log records no Node version.
+
+Attack 8 — CAUGHT
+Mutation: add packages/activity-tutorial/src/phase5-adv-import.ts with a TypeScript import and a never comment. Add a constant with projectService: true to packages/config/eslint/index.js.
+Expected: P5DecisionTests.test_unlisted_importers_closed and test_eslint_not_type_aware.
+Results:
+  test_unlisted_importers_closed EXIT=1; no decision row owns the added TypeScript importer.
+  test_eslint_not_type_aware EXIT=1; AssertionError: 0 != 1.
+
+D1 — CAUGHT overall; Minor individual guard miss
+Mutation: add the candidate override selector "*>typescript": 5.9.3.
+Expected: P5CandidateTests.test_no_blanket_alias_on_candidate and test_typescript_eslint_pin_scope_narrow.
+Results:
+  test_no_blanket_alias_on_candidate EXIT=0.
+  test_typescript_eslint_pin_scope_narrow EXIT=1; rejects the blanket TypeScript override.
+
+D2 — CAUGHT
+Mutation: add scripts.check = "tsc --noEmit" to candidate packages/config/package.json.
+Expected: P5CandidateTests.test_no_tsc_bin_shadowing.
+Result: EXIT=1; AssertionError: '5.9.3' != '7.0.2'.
+
+D3 — CAUGHT for summary; MISSED for raw report (Major F2)
+Mutation A: append "fixture.test.ts::new unrelated failing test" to the N3 failing_tests list in candidate-gates.json.
+Expected: P5CandidateTests.test_candidate_gates_compare_control.
+Result: EXIT=1; AssertionError: Lists differ: ['fixture.test.ts::new unrelated failing test'] != [].
+Mutation B: in measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N3-candidate-tests.json change the first record's status from passed to failed. The file is packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts. The test name is "sync-print-kit copies the allowlisted files and records the commit". Leave candidate-gates.json unchanged.
+Expected: P5CandidateTests.test_candidate_gates_compare_control and test_candidate_gate_entries_valid.
+Results: Both EXIT=0, OK.
+Major detail: measure/tests/test_typescript7_native_migration_phase5_tooling.py:3074 compares only the recorded failing_tests sets. At line 3137, test_candidate_gate_entries_valid checks labels in the gate log but does not load the compact test report.
+Minimal guard change: read both compact test reports from test_list. Recompute the failure sets by file and name. Require each recomputed set to match its summary. Then apply the existing N3 exception list and subset comparison.
+
+D4 — CAUGHT
+Mutation: set strict: false in the candidate apps/reading-advantage/jest.config.ts transform compiler options.
+Expected: P5CandidateTests.test_candidate_jest_transform_keeps_control_options.
+Result: EXIT=1; AssertionError: 'true' != 'false'. The guard runs real jest --showConfig on both copies.
+
+D5 — MISSED (Major F1)
+Mutation: add the harmless fixture packages/activity-tutorial/src/phase5-adv-scratch.ts to the candidate and add a local import from packages/activity-tutorial/src/checker.ts. Regenerate the complete candidate patch from HEAD~1 to the scratch working tree. No commit.
+Expected: P5CandidateTests.test_candidate_patch_scope.
+Results:
+  Control: the full diff with the new fixture but no consumer import EXIT=1; the fixture path is not approved.
+  Mutant: the full diff with the new fixture and consumer import EXIT=0, OK.
+Major detail: measure/tests/test_typescript7_native_migration_phase5_tooling.py:3307 calls _no_pin_patch_paths at line 2578. That helper derives the allowed imports from the mutable candidate, so it includes the new fixture.
+Minimal guard change: derive approved local imports from the immutable phase base or a fixed approved path list. Compare the candidate patch paths against that list.
+
+H2 command:
+timeout 50s env HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 COREPACK_ENABLE_NETWORK=0 pnpm_config_offline=true bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1"
+EXIT=124, no output. The slot wait timed out before the command ran.
+
+All targeted Python checks ran with the copied role test module and the environment of PROJECT_TESTS. The helper scripts were probes.py and extra.py in the scratch directory. The first wrapped batch waited for a slot; the shell tool moved it to background at its timeout. The role terminated that wrapper before running the light probes.
+
+A7: attack 8 preserves the importer hit despite the never comment. A4 marker consistency is outside this module. A5: PROJECT_TESTS exits 0.
+No commit, network request, push or deployment occurred.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+commits: none
+tests_run: PROJECT_TESTS=HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' P5_PROBE_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe' P5_CAND_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/candidate' P5_GREEN_COMMITS='489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee 007afe4 390cdc4' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling" (exit 0, 59 tests); targeted mutations recorded above; H2 exit 124 before execution
+files_changed: measure/runs/typescript7_native_migration_20260710/adversarial-testing-390cdc4.json, measure/runs/typescript7_native_migration_20260710/adversarial-testing-390cdc4.log
+plan_updates: none
+known_failures: D5 scope guard and D3 raw-report comparison miss; H2 slot wait timed out
+handoff: Route F1 and F2 for the appropriate fix or late-finding disposition. F3 and F4 are redundant guard gaps. Run fresh H2 at acceptance. No new attacks ran during the artifact transfer.
+END_MEASURE_AGENT_RESULT

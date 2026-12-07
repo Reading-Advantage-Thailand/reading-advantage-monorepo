@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)",
+  "phase_base_sha": "99b8e6b73a40e06bd4b0e1ba3946784923d666bc",
+  "role_base_sha": "649975d08bde9501376ef8fc4acc996697dc1916",
+  "audited_head_sha": "649975d08bde9501376ef8fc4acc996697dc1916",
+  "candidate_head": "cd8f6cb39fa3c11629f4a9352d69c0a48e2b8d76",
+  "status": "pass",
+  "summary": "All five routed findings close on the specified HEAD. Both Phase 9 modules pass all 69 tests. The live candidate gate reports 43/43 at 7.0.2, with no second default or extra physical copy. The independent probes reject the routed invalid inputs. The current closeout caller holds the complete 36-commit union. No Blocker or Major remains in the bounded re-review.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Round 1 N1 remains: the two control rows and the generate row in switch-record.json name the wrong tree. The underlying logs retain the correct TREE_DIR labels.",
+    "Round 1 N2 remains: plan.md:4383 says three shards per tree. The assembled test logs name seven and nine shards. The failing-set comparison is unchanged.",
+    "Round 1 N3 remains: the doctor gate ran on the candidate, not the role tree. The earlier justification remains valid.",
+    "Round 1 N4 remains: strategy row 110 says one pin refresh. The history records three value-only refreshes. This remediation changes no pin.",
+    "Round 1 N5 remains accepted: the Jest bridge and parser externalization differ from the initial description. The candidate remediation changes neither file.",
+    "Round 1 N6 closes: the required union equals the current caller list, and the scope guard rejects an omitted commit.",
+    "Late observation (tech-debt): the untouched closeout.json:37-62 retains an older 24-commit list. The current caller and run-log union are correct. This record is outside the remediation and does not affect the gate."
+  ],
+  "evidence": [
+    "Provenance: role HEAD and role base both equal 649975d08bde9501376ef8fc4acc996697dc1916. Candidate HEAD equals cd8f6cb39fa3c11629f4a9352d69c0a48e2b8d76. Both tracked trees were clean and remain clean. The candidate remote branch containment query returns no refs.",
+    "The exact phase-base..audited-head range changes 171 files, all under measure/. The explicit root, CI, app, package, service and script diff is empty. The candidate delta from e201c3bd2 changes only scripts/ci/typescript-resolution.mjs. No exported TypeScript symbol changes in the remediation; the CLI has no exported caller contract to graph.",
+    "F1 withdrawn: candidate scripts/ci/typescript-resolution.mjs:27-33 and 299-306 enforce the five exact command forms. The independent scratch fixture uses the real Node gate. The clean tsc --noEmit command exits 0. Both echo tsc and the explicit config compiler path exit 1 with RESOLUTION_FAILURE=apps/a check-types holds another command form. All 43 real scripts pass test_check_types_forms_contract.",
+    "F2 withdrawn: measure/tests/test_typescript7_native_migration_phase9_ci.py:1503-1617 and 2692-2701 check the step block and exact CI diff. I inserted if: false in the actual CI text and corresponding diff in memory. The actual test_ci_contract fails on the extra field. The exact diff reader rejects the added line. The real ci-contract.py helper exits 1, with CI_CONTRACT_FAILURE naming the condition. The actual clean CI contract passes.",
+    "F4 withdrawn: measure/tests/test_typescript7_native_migration_phase9_ci.py:1405-1423 requires the control log. I kept the real science candidate log and its baseline file, and removed only the control lookup in memory. Both actual test_app_test_pass and test_final_record fail with the missing-control message. This is the A4 missing-deliverable fixture.",
+    "F5 withdrawn: measure/tests/test_typescript7_native_migration_phase9_ci.py:1450-1490 and 4202-4211 require labeled, distinct CI results. With observed_runs=1 and a fabricated filename-only CI_RUN-fabricated.log, the actual test_final_record rejects the file. The claim detector at 306-315 rejects CI completed successfully on three occasions, three runs passed, and green on CI. The real record says observed_runs=0 at switch-record.json:143. The label format remains provisional until the PM supplies the approved format; the audit makes no real CI run claim.",
+    "F6 withdrawn: evidence/phase9/scripts/closeout-phase9-module.sh:16 supplies 36 unique role commits. Independent parsing and full-SHA resolution of all Green phase log lists give the same set. The actual test_green_commits_scope passes with the script list and fails when 3ca79be3f is removed. The candidate commit remains in switch-record.json:28 and is not in the role union. The 31-commit count in the plan describes the earlier run; the final log and caller hold 36.",
+    "Live candidate gate: node scripts/ci/typescript-resolution.mjs --mode gate exits 0. TS_ALIAS_OWNERS=4, TS_CHECK_TYPES_WORKSPACES=43, TS_DEFAULT_MATCH=43, TS_SECOND_DEFAULT=0, TS_COPY_BELOW_WS=0. Committed P9.1-res.log:64-70 matches the live result.",
+    "Both modules ran once with the exact GREEN_TEST_COMMAND from green-db8f9277e-p9r5.log, through heavy-run. Ran 69 tests in 2.671s, OK, exit 0. The Red log at 219-221 records 69 tests and three failures: both F1 negative fixtures and the F6 caller fixture. The current run resolves all three.",
+    "Closeout self-reference follows 7c.14 and 9c.7. P9-closeout-phase9-module.log:69-88 records the only failure, test_closeout_module, on the absent first log, with 56 tests, FAILED (failures=1), EXIT=1. The rerun log:2-3,69-73 records P9_CLOSEOUT_RERUN=1, a later start, 56 tests, OK, EXIT=0. The unmarked 69-test run also passes test_closeout_module. The historical exit remains truthful.",
+    "No guard weakens in the remediation diff. The selector, CI exact diff, required control evidence and CI claim checks become stricter. The scope and self-reference guard logic stay intact. The C1 and C2 log refreshes change timing and temporary report paths only; their failure sets and exit labels stay equal. The full phase-base doctor diff removes the special acceptance of known pin drift.",
+    "A3: changed count checks use integer labels or set cardinality, not bare digits. A4: independent missing-control and fabricated CI evidence fixtures fail. A5: the 69-test claim matches the actual exit, and the first closeout failure remains explicit. The earlier N2 shard wording stays a nonblocker. No app build, Next build, network, push or gcloud ran.",
+    "The escalation history in metadata.json allows one remediation round and this re-review plus the adversarial rerun. No new blocker was raised. The unchanged closeout record list is a late tech-debt observation, not a new gate finding. The pending real CI observations and local merge remain PM-word items.",
+    "Read measure/index.md, workflow.md, anti-patterns.md, the active registry row, track metadata, revised FR-6 and AC 12-21, Phase 9 plan and strategy, prior Review A findings, Red and Green logs. The re-review covers the exact phase range and the changed remediation lines. Worktree and branch listings were read; no cleanup was attempted in the audit-only role."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat 99b8e6b73..649975d08; git diff --name-only 99b8e6b73..649975d08; git diff 99b8e6b73..HEAD -- . :(exclude)measure (empty)",
+    "git -C ../ts7-candidate-p9 rev-parse HEAD; git status --short; git diff e201c3bd2..HEAD; git branch -r --contains HEAD (empty)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <exact GREEN_TEST_COMMAND from green-db8f9277e-p9r5.log> (69 tests, OK)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c candidate node scripts/ci/typescript-resolution.mjs --mode gate (exit 0, 43/43)",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -c: real Node gate scratch fixtures for clean, echo tsc and config path (0,1,1); actual CI guard with mutated text and unified diff; actual ci-contract.py with disabled step (1)",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -c: actual app and final record tests with missing science control; actual final record with fabricated filename-only file; original and alternate wording detector (all rejected)",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -c: independent Green union and caller list full-SHA comparison (36=36); actual test_green_commits_scope with caller list (pass) and omitted commit (rejected)",
+    "git diff 2bab91e..HEAD -- phase 9 guards, logs, scripts, record, plan and strategy; git diff --check on remediation ranges (clean)",
+    "grep -n closeout log labels and Red failure names; cat closeout.json; git worktree list; git branch -a; final HEAD/status checks"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-649975d.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-649975d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, picker run_id 8659",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The live resolution gate reports 43/43, and all five routed probes reject the invalid inputs."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The 69-test run passes, and independent fixtures exercise the actual CI, app, final-record and scope guards."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The role diff contains only measure/ paths, and the candidate remediation changes one CLI gate file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The 69-test run and 7c.14 closeout labels match, but the earlier record still holds its historical commit list."
+    }
+  ]
+}

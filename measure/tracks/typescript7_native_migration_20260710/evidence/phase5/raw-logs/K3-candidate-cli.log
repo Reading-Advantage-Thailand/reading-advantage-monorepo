@@ -1,0 +1,50 @@
+GATE=K3
+START_EPOCH=1796201006
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate
+TSC_VERSION=Version 7.0.2
+SHOW_CONFIG_EXIT=0
+SHOW_CONFIG_LINES=50
+{
+    "compilerOptions": {
+        "allowJs": true,
+        "composite": false,
+        "declaration": true,
+        "declarationMap": true,
+        "forceConsistentCasingInFileNames": true,
+        "isolatedModules": true,
+        "inlineSources": false,
+        "incremental": false,
+        "jsx": "react-jsx",
+        "lib": [
+            "dom",
+            "dom.iterable",
+            "es2022"
+        ],
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "outDir": "./dist",
+        "resolveJsonModule": true,
+        "rootDir": "./src",
+        "skipLibCheck": true,
+        "strict": true,
+        "target": "es2022",
+        "esModuleInterop": true,
+        "preserveConstEnums": true
+    },
+    "files": [
+        "./src/assignment-status.ts",
+        "./src/codecamp.ts",
+        "./src/index.ts",
+        "./src/__tests__/auth-response-validation.test.ts",
+        "./src/__tests__/program.test.ts",
+        "./src/__tests__/response-envelopes.test.ts",
+        "./src/__tests__/role-parity.test.ts",
+        "./src/__tests__/shared-contracts.test.ts",
+        "./src/__tests__/wave2-types-regression-guard.test.ts",
+        "./src/contracts/class.ts",
+END_EPOCH=1796201006

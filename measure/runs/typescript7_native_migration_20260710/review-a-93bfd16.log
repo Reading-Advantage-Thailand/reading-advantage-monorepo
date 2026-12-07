@@ -1,0 +1,16 @@
+Receipt refresh passes. BE-1 remains narrow; all six conditions independently match the raw H2 control and closeout output. P2B matches the five known failures. Both builders reproduce the committed records, except the intentionally different observation HEAD.
+Final Green command: 81 tests pass, exit 0. No candidate, test, root or CI change.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 5: Tooling exceptions (future, 1 to 2 working days)
+commits: none
+tests_run: Green command exit 0 (81 OK); independent read-only builder recomputation and H2/P2B evidence checks passed
+files_changed: review-a-93bfd16.json and review-a-93bfd16.log only
+plan_updates: none
+known_failures: documented H2 BE-1 and five P2B baseline failures; none blocking
+handoff: Proceed to phase acceptance under amended 7a.13; prior review closures remain valid.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

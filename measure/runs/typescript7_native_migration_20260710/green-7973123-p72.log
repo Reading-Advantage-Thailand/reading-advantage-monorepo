@@ -1,0 +1,158 @@
+Measure Jr Green log, Phase 7 task P7.2 (Storytime), track typescript7_native_migration_20260710.
+date: 2026-12-03
+role: jr-green (claude-agent/sonnet#high); Red model opencode-go/muse-spark-1.3-contributor#high (run 7268); no coder delegate; no question tool
+worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch ts7/phase5-20261202
+P7_PHASE_BASE: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+P7_STRATEGY_COMMIT: 99ee81a9b6ea11646e11243179c0ef648954f6ae
+role_base_sha: 7973123911b8c850b5d001904e4c3a9a88f45916 (verified; git status --short and git stash list were empty)
+Immutable Red commits (inside P7_PHASE_BASE..HEAD): 8739f414e, 797312391
+Role-branch Green commits: evidence 3e524838146c5a4ae3e0ccdf519f2acf185b1e64; plan evidence 2583f7d1baa855f33840450bad2c1e9b2655f7cc; this log commit follows
+Candidate: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7, branch ts7/candidate-p7, commit 97c50b9a45fee158e359dda11544da2417843a77 on 5545498ca94e71ab28db43638f8629cdf32f41c5; never pushed.
+The frozen candidates ts7-candidate and ts7-candidate-p6 are unchanged.
+
+## What was done (7c.5, P7.2)
+- One candidate commit. Helper apps/storytime/__tests__/helpers/oxc-ast.ts (new, wraps oxc-parser). The guards look-frame, look-2d-sound, look-reduced-motion, look-brand-chrome, phase2-shared-package, and phase2-program use it (class parser-swap).
+  phase1-boundary.test.ts keeps ts.resolveModuleName, ts.readConfigFile, ts.parseJsonConfigFileContent, and ts.sys as call sites. They come from a local object that unrs-resolver 1.12.2 and node:fs back (class resolver-swap, decision G7.1; no typescript5 alias).
+- Manifest: oxc-parser 0.148.0 and unrs-resolver 1.12.2 in devDependencies of apps/storytime. Lock: two importer entries, no package key (the install job narrows pnpm's own rewrite; see the plan block).
+- Parity: scripts/parity-storytime.js and scripts/storytime-loader.js run the real guard code of each tree (control: typescript 5.9.3; candidate: oxc-parser, unrs-resolver). 86 cases, all agree. REAL_FILES=1587, REAL_DIFFS=0. MUTANT_KILLED=3 (boundary import, WebGL call, unguarded animate class).
+- Resolve probe (G7.1): scripts/resolve-storytime.js resolves every specifier of apps/storytime and apps/primary-advantage with both resolvers. Agreement means the same boundary verdict and a compatible resolved file. No real specifier crosses the boundary (RESOLVE_VERDICT_CROSSING=0); the crossing cases come from the parity corpus.
+- Build proof: the preload of P7.1 (build-gate.sh, build-probe.js). next-env.d.ts is generated and untracked (generated_untracked).
+- Record: evidence/phase7/app-record.json (rows storytime-tests and storytime-types, apps entry, 46 gates). Patch: evidence/phase7/patches/P7-2-storytime.patch.
+
+## Gates (under heavy-run.sh at p2; control first)
+- P7.2-install exit 0. P7.2-prebuild control and candidate: 8 packages, Version 5.9.3 and Version 7.0.2.
+- P7.2-tests: exit 1 on both trees. Test Files 2 failed | 170 passed (172). Tests 10 failed | 2018 passed | 4 expected fail (2032). The 10 failures are the 10 names of BE-P7-1, each with the media-list-w01.md message. The candidate set equals the control set.
+- P7.2-build: both exit 0; control bin/tsc 5.9.3; candidate lib/tsc.js 7.0.2; BUILD_TS_API_REQUESTS=0; COLD_STATE=1; TREE_CLEAN_BEFORE=1; TRACKED_DRIFT=0.
+- Types: P7.2-ctl-types and P7.2-types-candidate exit 0, DIAGNOSTICS=0, GENERATED_TYPES_PRESENT=1. P7.2-types-seeded-candidate: exit 1, 4 TS2307 (next-env.d.ts moved aside, then restored).
+- P7.2-parity, P7.2-resolve-control, P7.2-resolve-candidate, P7.2-res-control, P7.2-res-candidate, P7.2-lint: exit 0. Isolation before and after: DIFF_BYTES=0 for four trees.
+
+## GREEN_TEST_COMMAND (exact)
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests
+
+## Green result
+Result: exit 1, Ran 38 tests, FAILED (failures=2); 36 pass. Class counts from the run output (headers of all 38 tests): P7CommonTests 11, P7ScopeTests 1, P7SetupTests 10, P7AccountsTests 7, P7StorytimeTests 9 (7 pass, 2 fail).
+1. P7StorytimeTests.test_st_rows (test module line 2591): AssertionError: storytime-types control runs another compiler. Cause: _labeled_int returns int or None, and the test compares it with the strings "Version 7.0.2" and "Version 5.9.3".
+   Further in the same test: _vitest_json_sets returns sets of strings ("file :: title"); the test compares them with sets of tuples and unpacks them as pairs (verified by hand: ValueError too many values to unpack).
+2. P7StorytimeTests.test_st_generated_order (lines 2748 and 2756): AssertionError: gate P7.2-types-seeded-candidate has an unaccepted exit. Cause: _gate_entries matches by prefix, so the loop over "P7.2-types" also takes the seeded gate, which the second loop needs at exit 1 or 2. One gate cannot hold both.
+
+=== run output ===
+test_argv1_rule_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_argv1_rule_guards)
+The expected spawn path follows the bin rule of R11. ... ok
+test_earlier_modules_frozen (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_earlier_modules_frozen)
+The Phase 1, 2, 3, 5, and 6 modules are unchanged since the base. ... ok
+test_helpers_imported_not_copied (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_helpers_imported_not_copied)
+The module reuses the named pure helpers instead of copying them. ... ok
+test_hunk_parse_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_hunk_parse_guards)
+The hunk parser reads added and removed lines inside hunks only. ... ok
+test_lock_scope_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_lock_scope_guards)
+The lock helpers read importer specifiers and package keys. ... ok
+test_member_extract_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_member_extract_guards)
+The member extractor keeps API names and drops plain reads. ... ok
+test_parity7_contract_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_parity7_contract_guards)
+The R15 rule admits full agreement and rejects four violations. ... ok
+test_phase_base_capture (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_phase_base_capture)
+P7_PHASE_BASE and P7_STRATEGY_COMMIT name the 7c.3 pair. ... ok
+test_rg_findings_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_rg_findings_guards)
+The rg probe finds a hit, misses clean text, and fails closed. ... ok
+test_st_held_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_st_held_guards)
+Only an orchestrator-owned boundary hold passes. ... ok
+test_vitest_json_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_vitest_json_guards)
+The JSON sets split titles from failing names. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests.test_green_commits_scope)
+Every Green commit touches only Phase 7 evidence and docs. ... ok
+test_cand7_compilers (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_cand7_compilers)
+The TypeScript owner map is unchanged and the install is 7.0.2. ... ok
+test_cand7_root_files (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_cand7_root_files)
+The root files equal the Phase 6 candidate. ... ok
+test_cand7_worktree (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_cand7_worktree)
+$CAND7 is a worktree on ts7/candidate-p7 above the Phase 6 head. ... ok
+test_control_valid (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_control_valid)
+The control tree has no source change and the ctl gate is 5.9.3. ... ok
+test_p5_p6_candidates_unmoved (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_p5_p6_candidates_unmoved)
+$CAND and $CAND6 keep their commits and stay clean. ... ok
+test_p70_record_parses (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_p70_record_parses)
+The app record exists and names the P7.0 candidate. ... ok
+test_residual_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_declared)
+The two jest apps declare typescript5 with no new package key. ... ok
+test_residual_hunks_exact (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_hunks_exact)
+The first $CAND7 commit holds the five residual hunks and only declared extras. ... ok
+test_residual_jest_gate (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_jest_gate)
+jest --showConfig exits 0 and typescript5 resolves inside the tree. ... ok
+test_residual_types_dual_green (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_types_dual_green)
+check-types exits 0 with no diagnostics on both trees. ... ok
+test_acc_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_build)
+The Next build uses the tree compiler with a cold, clean tree. ... ok
+test_acc_class (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_class)
+The route guard has class parser-swap with a mapped member set. ... ok
+test_acc_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_declared)
+oxc-parser 0.148.0 is an exact devDependency with a clean lock diff. ... ok
+test_acc_parity (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_parity)
+The R15 parity corpus agrees and kills the mutant. ... ok
+test_acc_res (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_res)
+typescript and oxc-parser resolve inside the tree at exact versions. ... ok
+test_acc_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_rows)
+Types are clean and the candidate test set equals the control set. ... ok
+test_acc_tsconfig (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_tsconfig)
+The tsconfig diff equals the G2 hunk; the test config is unchanged. ... ok
+test_st_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_build)
+The Next build uses the tree compiler with a cold, clean tree. ... ok
+test_st_classes (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_classes)
+Six guards have class parser-swap; the boundary file does not. ... ok
+test_st_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_declared)
+oxc-parser and the G7.1 resolver are exact with a clean lock diff. ... ok
+test_st_generated_order (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_generated_order)
+The type gate runs after the build; a fresh tree without it fails. ... FAIL
+test_st_members_mapped (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_members_mapped)
+Six guards map every member; the four absent ones name a provider. ... ok
+test_st_parity (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_parity)
+R15 parity holds for the seven guards with mutant and real-tree proof. ... ok
+test_st_res (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_res)
+typescript and oxc-parser resolve inside the tree at exact versions. ... ok
+test_st_resolver_probe (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_resolver_probe)
+The G7.1 probe resolves every specifier on both trees. ... ok
+test_st_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_rows)
+Tests stay inside BE-P7-1 with proof; types are clean after the build. ... FAIL
+
+======================================================================
+FAIL: test_st_generated_order (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_generated_order)
+The type gate runs after the build; a fresh tree without it fails.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase7_apps.py", line 2749, in test_st_generated_order
+    text = _gate_log(self, gate, str(cand))
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase7_apps.py", line 566, in _gate_log
+    test.fail(f"gate {gate.get('id')} has an unaccepted exit")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: gate P7.2-types-seeded-candidate has an unaccepted exit
+
+======================================================================
+FAIL: test_st_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_rows)
+Tests stay inside BE-P7-1 with proof; types are clean after the build.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tests/test_typescript7_native_migration_phase7_apps.py", line 2592, in test_st_rows
+    self.fail(f"storytime-types {side} runs another compiler")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: storytime-types control runs another compiler
+
+----------------------------------------------------------------------
+Ran 38 tests in 6.393s
+
+FAILED (failures=2)
+
+No push, no deploy, no gcloud, and no opencode or openchamber command ran. No committed Red test changed. No escape was added.
+P7.2 stays [~] in plan.md; P7.3 stays [ ].
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 1 to 2 working days)
+commits: role branch: evidence 3e524838146c5a4ae3e0ccdf519f2acf185b1e64, plan evidence 2583f7d1baa855f33840450bad2c1e9b2655f7cc, this log commit; candidate commit 97c50b9a45fee158e359dda11544da2417843a77 on ts7/candidate-p7 (parent 5545498ca)
+tests_run: Green command exit 1 (Ran 38, failures=2, 36 ok; P7CommonTests 11, P7ScopeTests 1, P7SetupTests 10, P7AccountsTests 7, P7StorytimeTests 9 with 2 failing); gates: install, prebuild, build, types, parity, resolve, res, lint exit 0 as listed; tests exit 1 on both trees under BE-P7-1; seeded types exit 1 by design; isolation DIFF_BYTES=0 for four trees
+files_changed: candidate: apps/storytime/{__tests__/helpers/oxc-ast.ts (new), __tests__/{look-frame.test.tsx, look-2d-sound.test.ts, look-reduced-motion.test.ts, look-brand-chrome.test.ts, phase2-shared-package.test.ts, phase2-program.test.ts, phase1-boundary.test.ts}, package.json}, pnpm-lock.yaml; role branch: evidence/phase7 {app-record.json, patches/P7-2-storytime.patch, raw-logs/P7.2-*, scripts/{storytime-loader.js, parity-storytime.js, resolve-storytime.js, res-storytime.js, lint-storytime.sh, types-storytime.sh, manifest-install-pinned.sh, build_record_p72.py}}; plan.md (P7.2 Green evidence block); measure/runs/typescript7_native_migration_20260710/green-7973123-p72.log
+plan_updates: a P7.2 Green evidence block records the result and the request; P7.2 stays [~]; no [x] and no [b]
+known_failures: P7StorytimeTests.test_st_rows (TSC_VERSION read with _labeled_int; set of strings against set of tuples) and P7StorytimeTests.test_st_generated_order (prefix match puts the seeded gate in both loops); BE-P7-1 failures in the Storytime suite (10, same on both trees, record-only)
+blocked_by_7c: nothing in 7c marks a gate blocked; decision G7.1 resolved with unrs-resolver (in the lock, probe agrees); no control build failure, cap, or compiler fallback arose
+handoff: Request a Mid Red retry for P7.2. In test_st_rows read TSC_VERSION= with _labeled_line_value and use one form for the failing and passed sets (the strings of _vitest_json_sets, or tuples built from them). In test_st_generated_order let the first loop skip gate ids that start with P7.2-types-seeded (or match ids exactly). Green then reruns the same command with the new Red commit added to P7_GREEN_COMMITS; no candidate change is expected. P7_PHASE_BASE 6b1e1d158f5b9d328cef00b9ac2140f72bb70104. New files are listed under files_changed. Final Green HEAD is the log commit on ts7/phase5-20261202.
+END_MEASURE_AGENT_RESULT

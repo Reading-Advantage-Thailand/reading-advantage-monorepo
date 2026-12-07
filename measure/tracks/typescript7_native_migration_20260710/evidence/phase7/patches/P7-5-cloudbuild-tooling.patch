@@ -1,0 +1,651 @@
+diff --git a/.gcloudignore-p75 b/.gcloudignore-p75
+new file mode 100644
+index 000000000..8d61f0db8
+--- /dev/null
++++ b/.gcloudignore-p75
+@@ -0,0 +1,302 @@
++#!include:.gitignore
++# Expanded tracked nested .gitignore rules.
++# apps/advantage-games/.gitignore
++apps/advantage-games/node_modules
++apps/advantage-games/.pnp
++apps/advantage-games/**/.pnp.*
++apps/advantage-games/.yarn/*
++!apps/advantage-games/.yarn/patches
++!apps/advantage-games/.yarn/plugins
++!apps/advantage-games/.yarn/releases
++!apps/advantage-games/.yarn/versions
++apps/advantage-games/coverage
++apps/advantage-games/.next/
++apps/advantage-games/out/
++apps/advantage-games/.generated/
++apps/advantage-games/build
++apps/advantage-games/**/.DS_Store
++apps/advantage-games/**/*.pem
++apps/advantage-games/nanobanana-output/
++apps/advantage-games/**/npm-debug.log*
++apps/advantage-games/**/yarn-debug.log*
++apps/advantage-games/**/yarn-error.log*
++apps/advantage-games/**/.pnpm-debug.log*
++apps/advantage-games/**/.env*
++apps/advantage-games/**/.vercel
++apps/advantage-games/**/*.tsbuildinfo
++apps/advantage-games/**/next-env.d.ts
++# apps/codecamp-advantage/.gitignore
++apps/codecamp-advantage/node_modules
++apps/codecamp-advantage/.pnp
++apps/codecamp-advantage/**/.pnp.*
++apps/codecamp-advantage/.yarn/*
++!apps/codecamp-advantage/.yarn/patches
++!apps/codecamp-advantage/.yarn/plugins
++!apps/codecamp-advantage/.yarn/releases
++!apps/codecamp-advantage/.yarn/versions
++apps/codecamp-advantage/.cursor/
++apps/codecamp-advantage/.vscode/
++apps/codecamp-advantage/coverage
++apps/codecamp-advantage/.next/
++apps/codecamp-advantage/out/
++apps/codecamp-advantage/build
++apps/codecamp-advantage/**/.DS_Store
++apps/codecamp-advantage/**/*.pem
++apps/codecamp-advantage/**/npm-debug.log*
++apps/codecamp-advantage/**/yarn-debug.log*
++apps/codecamp-advantage/**/yarn-error.log*
++apps/codecamp-advantage/**/.pnpm-debug.log*
++apps/codecamp-advantage/**/.env*
++apps/codecamp-advantage/**/.vercel
++apps/codecamp-advantage/**/*.tsbuildinfo
++apps/codecamp-advantage/**/next-env.d.ts
++apps/codecamp-advantage/**/docker-compose.yml*
++# apps/marketing/.gitignore
++apps/marketing/**/node_modules
++apps/marketing/**/.vinext
++apps/marketing/**/dist
++apps/marketing/**/.env
++apps/marketing/**/.env.local
++apps/marketing/**/.env.*.local
++apps/marketing/**/*.tsbuildinfo
++apps/marketing/**/.next
++# apps/primary-advantage/.gitignore
++apps/primary-advantage/node_modules
++apps/primary-advantage/.pnp
++apps/primary-advantage/**/.pnp.*
++apps/primary-advantage/.yarn/*
++!apps/primary-advantage/.yarn/patches
++!apps/primary-advantage/.yarn/plugins
++!apps/primary-advantage/.yarn/releases
++!apps/primary-advantage/.yarn/versions
++apps/primary-advantage/.cursor/
++apps/primary-advantage/.vscode/
++apps/primary-advantage/coverage
++apps/primary-advantage/.next/
++apps/primary-advantage/out/
++apps/primary-advantage/build
++apps/primary-advantage/**/.DS_Store
++apps/primary-advantage/**/*.pem
++apps/primary-advantage/**/npm-debug.log*
++apps/primary-advantage/**/yarn-debug.log*
++apps/primary-advantage/**/yarn-error.log*
++apps/primary-advantage/**/.pnpm-debug.log*
++apps/primary-advantage/**/.env*
++apps/primary-advantage/**/.vercel
++apps/primary-advantage/**/*.tsbuildinfo
++apps/primary-advantage/**/next-env.d.ts
++apps/primary-advantage/**/docker-compose.yml*
++apps/primary-advantage/**/cloud-sql-proxy
++apps/primary-advantage/**/service-account.json
++apps/primary-advantage/docs
++apps/primary-advantage/logs
++apps/primary-advantage/test-results/
++apps/primary-advantage/public/packs/*
++!apps/primary-advantage/public/packs/avatar/
++apps/primary-advantage/public/stories
++apps/primary-advantage/public/assets/apk/primary-chibi-2d
++apps/primary-advantage/public/assets/apk3d
++# apps/reading-advantage/.gitignore
++apps/reading-advantage/node_modules
++apps/reading-advantage/.pnp
++apps/reading-advantage/**/.pnp.js
++apps/reading-advantage/.yarn/install-state.gz
++apps/reading-advantage/coverage
++apps/reading-advantage/.next/
++apps/reading-advantage/out/
++apps/reading-advantage/build
++apps/reading-advantage/**/.DS_Store
++apps/reading-advantage/**/*.pem
++apps/reading-advantage/**/npm-debug.log*
++apps/reading-advantage/**/yarn-debug.log*
++apps/reading-advantage/**/yarn-error.log*
++apps/reading-advantage/**/.env*.local
++apps/reading-advantage/**/.vercel
++apps/reading-advantage/**/*.tsbuildinfo
++apps/reading-advantage/**/next-env.d.ts
++apps/reading-advantage/**/node_modules
++apps/reading-advantage/**/.env
++apps/reading-advantage/**/.swc
++apps/reading-advantage/**/yarn.lock
++apps/reading-advantage/**/npm-shrinkwrap.json
++apps/reading-advantage/**/pnpm-lock.yaml
++apps/reading-advantage/**/service-account.json
++apps/reading-advantage/lib/generated/prisma
++apps/reading-advantage/**/.agent
++# apps/science-advantage/.gitignore
++apps/science-advantage/node_modules/
++apps/science-advantage/**/npm-debug.log*
++apps/science-advantage/**/yarn-debug.log*
++apps/science-advantage/**/yarn-error.log*
++apps/science-advantage/**/pnpm-debug.log*
++apps/science-advantage/**/*.log
++apps/science-advantage/**/.DS_Store
++apps/science-advantage/**/Thumbs.db
++apps/science-advantage/.idea/
++apps/science-advantage/.vscode/
++apps/science-advantage/**/*.iml
++apps/science-advantage/**/.env*
++!apps/science-advantage/**/.env.example
++!apps/science-advantage/**/.env.test
++apps/science-advantage/**/.env.local
++apps/science-advantage/**/.env.development.local
++apps/science-advantage/**/.env.test.local
++apps/science-advantage/**/.env.production.local
++apps/science-advantage/.next/
++apps/science-advantage/out/
++apps/science-advantage/.vercel/
++apps/science-advantage/**/*.tsbuildinfo
++apps/science-advantage/**/tsconfig.tsbuildinfo
++apps/science-advantage/dist/
++apps/science-advantage/build/
++apps/science-advantage/**/.eslintcache
++apps/science-advantage/**/.stylelintcache
++apps/science-advantage/.cache/
++apps/science-advantage/.turbo/
++apps/science-advantage/turbo/
++apps/science-advantage/coverage/
++apps/science-advantage/.nyc_output/
++apps/science-advantage/playwright-report/
++apps/science-advantage/test-results/
++apps/science-advantage/cypress/videos/
++apps/science-advantage/cypress/screenshots/
++apps/science-advantage/cypress/reports/
++apps/science-advantage/.vitest/
++apps/science-advantage/prisma/*.db
++apps/science-advantage/prisma/*.sqlite
++apps/science-advantage/prisma/*.sqlite-journal
++apps/science-advantage/prisma/dev.db
++apps/science-advantage/tmp/
++apps/science-advantage/temp/
++apps/science-advantage/**/*.local
++apps/science-advantage/.claude/
++apps/science-advantage/.bmad-core/
++apps/science-advantage/.bmad-*/
++apps/science-advantage/\n.tmp/
++apps/science-advantage/public/images/lessons/originals/
++# apps/storytime/.gitignore
++apps/storytime/node_modules
++apps/storytime/.next/
++apps/storytime/out/
++apps/storytime/coverage
++apps/storytime/**/*.tsbuildinfo
++apps/storytime/**/next-env.d.ts
++apps/storytime/**/.env*
++# apps/www-reading-advantage/.gitignore
++apps/www-reading-advantage/node_modules
++apps/www-reading-advantage/.pnp
++apps/www-reading-advantage/**/.pnp.*
++apps/www-reading-advantage/.yarn/*
++!apps/www-reading-advantage/.yarn/patches
++!apps/www-reading-advantage/.yarn/plugins
++!apps/www-reading-advantage/.yarn/releases
++!apps/www-reading-advantage/.yarn/versions
++apps/www-reading-advantage/coverage
++apps/www-reading-advantage/.next/
++apps/www-reading-advantage/out/
++apps/www-reading-advantage/build
++apps/www-reading-advantage/**/.DS_Store
++apps/www-reading-advantage/**/*.pem
++apps/www-reading-advantage/**/npm-debug.log*
++apps/www-reading-advantage/**/yarn-debug.log*
++apps/www-reading-advantage/**/yarn-error.log*
++apps/www-reading-advantage/**/.env*
++apps/www-reading-advantage/**/.vercel
++apps/www-reading-advantage/**/*.tsbuildinfo
++apps/www-reading-advantage/**/next-env.d.ts
++apps/www-reading-advantage/**/.aider*
++apps/www-reading-advantage/**/.env
++apps/www-reading-advantage/.revideo-output/
++apps/www-reading-advantage/tmp/
++apps/www-reading-advantage/**/music_*.mp3
++apps/www-reading-advantage/revideo/temp-*.ts
++# measure/tracks/primary_rpg_skin_20261006/.gitignore
++measure/tracks/primary_rpg_skin_20261006/phase0/captures/
++measure/tracks/primary_rpg_skin_20261006/phase1/captures/
++measure/tracks/primary_rpg_skin_20261006/phase2/captures/
++measure/tracks/primary_rpg_skin_20261006/phase3/captures/
++measure/tracks/primary_rpg_skin_20261006/phase4/captures/
++# packages/game-cartridges-3d/qc/.gitignore
++packages/game-cartridges-3d/qc/public/
++packages/game-cartridges-3d/qc/shots/
++packages/game-cartridges-3d/qc/dist/
++.git
++apps/*
++!apps/accounting
++!apps/accounting/**
++!apps/accounting/scripts
++!apps/accounting/scripts/**
++!apps/codecamp-advantage
++!apps/codecamp-advantage/**
++!apps/marketing
++!apps/marketing/**
++!apps/sales-advantage
++!apps/sales-advantage/**
++!apps/accounts
++!apps/accounts/**
++!apps/www-reading-advantage
++!apps/www-reading-advantage/**
++!apps/primary-advantage
++!apps/primary-advantage/**
++!apps/storytime
++!apps/storytime/**
++!measure/
++!measure/runs/
++!measure/runs/typescript7_native_migration_20260710/
++measure/*
++!measure/runs/
++measure/runs/*
++!measure/runs/typescript7_native_migration_20260710/
++measure/runs/typescript7_native_migration_20260710/*
++!measure/runs/typescript7_native_migration_20260710/p75/
++!measure/runs/typescript7_native_migration_20260710/p75/**
++**/next-env.d.ts
++**/node_modules
++**/.next
++**/dist
++**/tsconfig.tsbuildinfo
++**/.env
++**/.env.*
++**/.pnp
++**/.pnp.*
++**/.yarn
++**/.yarn/**
++**/.cursor
++**/.vscode
++**/.DS_Store
++**/*.pem
++**/.vercel
++**/test-results
++measure/runs/**/*.log
++**/cloud-sql-proxy
++**/service-account.json
++**/docker-compose.yml*
++apps/primary-advantage/cloud-sql-proxy
++apps/primary-advantage/service-account.json
++apps/primary-advantage/docs/
++apps/primary-advantage/logs/
++apps/primary-advantage/docker-compose.yml*
++apps/marketing/.vinext
++apps/www-reading-advantage/.aider*
++apps/www-reading-advantage/.revideo-output/
++apps/www-reading-advantage/tmp/
++apps/www-reading-advantage/music_*.mp3
++apps/www-reading-advantage/revideo/temp-*.ts
++apps/primary-advantage/public/packs/*
++!apps/primary-advantage/public/packs/avatar/
++!apps/primary-advantage/public/packs/avatar/**
++apps/primary-advantage/public/stories
++apps/primary-advantage/public/assets/apk/primary-chibi-2d
++apps/primary-advantage/public/assets/apk3d
++apps/www-reading-advantage/public/
++packages/advantage-play-kit/assets/
++packages/game-cartridges-3d/qc/public/
++packages/game-cartridges-3d/qc/shots/
++measure/runs/**/*.log
++.pnpm-store
++.generated
++test-results
++playwright-report
++**/coverage
++**/.turbo
++!pnpm-lock.yaml
+diff --git a/measure/runs/typescript7_native_migration_20260710/p75/build-probe.js b/measure/runs/typescript7_native_migration_20260710/p75/build-probe.js
+new file mode 100755
+index 000000000..bc85b28c7
+--- /dev/null
++++ b/measure/runs/typescript7_native_migration_20260710/p75/build-probe.js
+@@ -0,0 +1,57 @@
++/**
++ * P7 build preload (test-strategy.md 7c.4, rule R11). A gate adds it to NODE_OPTIONS with `--require`.
++ * It runs in the build process and in every node child that inherits NODE_OPTIONS. Each record is one JSON line in the file
++ * named by P7_PROBE_OUT:
++ *   {"kind":"spawn","argv1":<script path>,"version":<typescript package version>}   a process whose script path ends in tsc.js or tsc
++ *   {"kind":"request","request":<specifier>,"resolved":<path>,"version":<version>,"differs":<bool>}   a request for `typescript`
++ * `differs` is true when the version differs from the root compiler of the tree (P7_PROBE_ROOT_VERSION).
++ */
++"use strict";
++const fs = require("node:fs");
++const path = require("node:path");
++const Module = require("node:module");
++
++const out = process.env.P7_PROBE_OUT;
++const rootVersion = process.env.P7_PROBE_ROOT_VERSION || "";
++
++function packageVersion(file) {
++  let dir;
++  try {
++    dir = path.dirname(fs.realpathSync(file));
++  } catch {
++    return null;
++  }
++  for (;;) {
++    const manifest = path.join(dir, "package.json");
++    if (fs.existsSync(manifest)) {
++      try {
++        const data = JSON.parse(fs.readFileSync(manifest, "utf8"));
++        if (data.name === "typescript") return data.version;
++      } catch {
++        return null;
++      }
++    }
++    const up = path.dirname(dir);
++    if (up === dir) return null;
++    dir = up;
++  }
++}
++
++function record(entry) {
++  if (out) fs.appendFileSync(out, JSON.stringify({ pid: process.pid, ...entry }) + "\n");
++}
++
++const argv1 = process.argv[1];
++if (argv1 && /(^|[\\/])tsc(\.js)?$/.test(argv1)) {
++  record({ kind: "spawn", argv1, version: packageVersion(argv1) });
++}
++
++const original = Module._resolveFilename;
++Module._resolveFilename = function (request, ...rest) {
++  const resolved = original.call(this, request, ...rest);
++  if (request === "typescript" || (typeof request === "string" && request.startsWith("typescript/"))) {
++    const version = packageVersion(resolved);
++    record({ kind: "request", request, resolved, version, differs: version !== null && rootVersion !== "" && version !== rootVersion });
++  }
++  return resolved;
++};
+diff --git a/measure/runs/typescript7_native_migration_20260710/p75/build-summary.js b/measure/runs/typescript7_native_migration_20260710/p75/build-summary.js
+new file mode 100755
+index 000000000..3d70dfa8e
+--- /dev/null
++++ b/measure/runs/typescript7_native_migration_20260710/p75/build-summary.js
+@@ -0,0 +1,27 @@
++#!/usr/bin/env node
++/**
++ * Prints the R11 labels from a build-probe.js record file. Usage: node build-summary.js <record file> <tree> <app dir>.
++ * Labels: BUILD_TSC_SPAWNS=, BUILD_TSC_ARGV1=, BUILD_TSC_PKG_VERSION=, BUILD_TS_API_REQUESTS=, BUILD_BUILDINFO_VERSION=.
++ */
++"use strict";
++const fs = require("node:fs");
++const path = require("node:path");
++const [file, tree, app] = process.argv.slice(2);
++const lines = fs.existsSync(file) ? fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : [];
++const spawns = lines.filter((entry) => entry.kind === "spawn");
++const differing = lines.filter((entry) => entry.kind === "request" && entry.differs);
++console.log(`BUILD_TSC_SPAWNS=${spawns.length}`);
++console.log(`BUILD_TSC_ARGV1=${spawns.length ? spawns[0].argv1 : "none"}`);
++console.log(`BUILD_TSC_PKG_VERSION=${spawns.length ? spawns[0].version : "none"}`);
++console.log(`BUILD_TS_API_REQUESTS=${differing.length}`);
++console.log(`BUILD_TS_REQUESTS_TOTAL=${lines.filter((entry) => entry.kind === "request").length}`);
++const info = path.join(tree, app, ".next/cache/.tsbuildinfo");
++let version = "none";
++if (fs.existsSync(info)) {
++  try {
++    version = JSON.parse(fs.readFileSync(info, "utf8")).version || "none";
++  } catch {
++    version = "unreadable";
++  }
++}
++console.log(`BUILD_BUILDINFO_VERSION=${version}`);
+diff --git a/measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml b/measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml
+new file mode 100644
+index 000000000..b816e7510
+--- /dev/null
++++ b/measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml
+@@ -0,0 +1,241 @@
++steps:
++  - name: node:22-alpine
++    id: metadata
++    entrypoint: sh
++    args:
++      - -ceu
++      - |
++        echo "CB_BUILD_ID=$BUILD_ID"
++        echo "CB_SOURCE_COMMIT=${_SOURCE_COMMIT}"
++        echo "CB_IMAGE=node:22-alpine"
++        echo "CB_NODE_VERSION=$(node --version)"
++        corepack enable
++        corepack prepare pnpm@11.8.0 --activate
++        echo "CB_PNPM_VERSION=$(pnpm --version)"
++        echo "CB_NPROC=$(node -p 'require("node:os").availableParallelism()')"
++        echo "CB_MEMTOTAL_KB=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
++
++  - name: node:22-alpine
++    id: install
++    entrypoint: sh
++    args:
++      - -ceu
++      - |
++        corepack enable
++        corepack prepare pnpm@11.8.0 --activate
++        set +e
++        pnpm install --frozen-lockfile > /workspace/.p7-install.log 2>&1
++        FROZEN_RC=$?
++        set -e
++        cat /workspace/.p7-install.log
++        echo "FROZEN_EXIT=$$FROZEN_RC"
++        test "$$FROZEN_RC" -eq 0
++        cd /workspace/apps/primary-advantage
++        echo "TSC_VERSION=$(corepack pnpm@11.8.0 exec tsc --version 2>&1 | tail -1)"
++        echo "RESOLVED_typescript_primary-advantage=$(node -p 'require(require.resolve("typescript/package.json")).version')"
++        echo "RESOLVED_oxc-parser_primary-advantage=$(node -p 'require(require.resolve("oxc-parser/package.json")).version')"
++
++  - name: node:22-alpine
++    id: prebuild
++    entrypoint: sh
++    args:
++      - -ceu
++      - |
++        cd /workspace
++        corepack enable
++        corepack prepare pnpm@11.8.0 --activate
++        FILTER='primary-advantage^...'
++        DIRS="$(corepack pnpm@11.8.0 --filter "$$FILTER" exec pwd 2>/dev/null | grep '^/workspace/' | sort -u)"
++        echo "BUILD_PACKAGE_COUNT=$(printf '%s\n' "$$DIRS" | grep -c .)"
++        for dir in $$DIRS; do rm -rf "$$dir/dist"; done
++        set +e
++        timeout 1700 corepack pnpm@11.8.0 --workspace-concurrency=1 \
++          --filter "$$FILTER" run --if-present build \
++          > /workspace/.p7-prebuild.log 2>&1
++        PREBUILD_RC=$?
++        set -e
++        cat /workspace/.p7-prebuild.log
++        echo "PREBUILD_EXIT=$$PREBUILD_RC"
++        echo "PREBUILD_TSC_VERSION=$(corepack pnpm@11.8.0 exec tsc --version 2>&1 | tail -1)"
++        CHECKER=/workspace/packages/activity-tutorial/dist/checker.js
++        if [ -f "$$CHECKER" ]; then
++          CHECKER_IMPORT="$(grep -oE "from ['\"](typescript|oxc-parser)['\"]" "$$CHECKER" | head -1 | sed -E "s/from ['\"]//; s/['\"]$//")"
++          echo "DIST_CHECKER_IMPORT=$${CHECKER_IMPORT:-none}"
++        else
++          echo 'DIST_CHECKER_IMPORT=missing'
++        fi
++        cd /workspace/apps/primary-advantage
++        echo 'PREBUILD_SCRIPT_RAN=1'
++        set +e
++        timeout 300 corepack pnpm@11.8.0 run sync:3d-assets \
++          > /workspace/.p7-sync-assets.log 2>&1
++        SYNC_RC=$?
++        set -e
++        cat /workspace/.p7-sync-assets.log
++        echo "SYNC_ASSETS_EXIT=$$SYNC_RC"
++        test "$$PREBUILD_RC" -eq 0
++        test "$$SYNC_RC" -eq 0
++
++  - name: node:22-alpine
++    id: build
++    entrypoint: sh
++    args:
++      - -ceu
++      - |
++        cd /workspace/apps/primary-advantage
++        corepack enable
++        corepack prepare pnpm@11.8.0 --activate
++        echo "TSC_VERSION=$(corepack pnpm@11.8.0 exec tsc --version 2>&1 | tail -1)"
++        echo "RESOLVED_typescript_primary-advantage=$(node -p 'require(require.resolve("typescript/package.json")).version')"
++        cp tsconfig.json /workspace/.p7-tsconfig-before
++        rm -rf .next tsconfig.tsbuildinfo
++        if [ ! -e .next ] && [ ! -e tsconfig.tsbuildinfo ]; then
++          echo 'COLD_STATE=1'
++        else
++          echo 'COLD_STATE=0'
++        fi
++        export NODE_ENV=production
++        export NEXT_TELEMETRY_DISABLED=1
++        export NEXT_PUBLIC_STORAGE_BUCKET_NAME=${_NEXT_PUBLIC_STORAGE_BUCKET_NAME}
++        export P7_PROBE_OUT=/workspace/.p7-probe.jsonl
++        export P7_PROBE_ROOT_VERSION="$(node -p 'require("/workspace/node_modules/typescript/package.json").version')"
++        rm -f "$$P7_PROBE_OUT"
++        echo 'BUILD_ENV_NAMES=NODE_ENV,NEXT_TELEMETRY_DISABLED,NEXT_PUBLIC_STORAGE_BUCKET_NAME'
++        echo "BUILD_ENV_VALUE_NEXT_PUBLIC_STORAGE_BUCKET_NAME=$$NEXT_PUBLIC_STORAGE_BUCKET_NAME"
++        BUILD_SCRIPT="$(node -p 'require("./package.json").scripts.build')"
++        INLINE_OPTIONS="$(printf '%s' "$$BUILD_SCRIPT" | sed -nE 's/^NODE_OPTIONS=([^ ]+) next build.*/\1/p')"
++        echo "BUILD_SCRIPT=$$BUILD_SCRIPT"
++        echo "BUILD_NODE_OPTIONS=$$INLINE_OPTIONS --require /workspace/measure/runs/typescript7_native_migration_20260710/p75/build-probe.js"
++        START_SECONDS="$(date +%s)"
++        set +e
++        NODE_OPTIONS="$$INLINE_OPTIONS --require /workspace/measure/runs/typescript7_native_migration_20260710/p75/build-probe.js" \
++          timeout 1700 corepack pnpm@11.8.0 exec next build \
++          > /workspace/.p7-build.log 2>&1
++        BUILD_RC=$?
++        set -e
++        cat /workspace/.p7-build.log
++        echo "BUILD_SECONDS=$(( $(date +%s) - START_SECONDS ))"
++        echo 'BUILD_MAX_RSS_KB=not available'
++        if cmp -s /workspace/.p7-tsconfig-before tsconfig.json; then
++          echo 'TSCONFIG_UNCHANGED=1'
++        else
++          echo 'TSCONFIG_UNCHANGED=0'
++        fi
++        if [ -f next-env.d.ts ]; then
++          echo 'NEXT_ENV_PRESENT=1'
++        else
++          echo 'NEXT_ENV_PRESENT=0'
++        fi
++        echo "BUILD_EXIT=$$BUILD_RC"
++        printf '%s\n' "$$BUILD_RC" > /workspace/.p7-build-exit
++        test "$$BUILD_RC" -eq 0
++
++  - name: node:22-alpine
++    id: build-summary
++    entrypoint: sh
++    args:
++      - -ceu
++      - |
++        # BUILD_TSC_SPAWNS, BUILD_TSC_ARGV1, BUILD_TSC_PKG_VERSION, BUILD_TS_API_REQUESTS, BUILD_BUILDINFO_VERSION
++        node measure/runs/typescript7_native_migration_20260710/p75/build-summary.js \
++          /workspace/.p7-probe.jsonl /workspace apps/primary-advantage
++
++  - name: node:22-alpine
++    id: standalone-probe
++    entrypoint: sh
++    args:
++      - -ceu
++      - |
++        STANDALONE=/workspace/apps/primary-advantage/.next/standalone
++        SERVER="$$STANDALONE/apps/primary-advantage/.next/server"
++        if [ -f "$$STANDALONE/apps/primary-advantage/server.js" ]; then
++          echo 'STANDALONE_SERVER_JS=1'
++        else
++          echo 'STANDALONE_SERVER_JS=0'
++        fi
++        set +e
++        grep -RIl 'oxc-parser' "$$SERVER" > /workspace/.p7-oxc-refs 2>/dev/null
++        GREP_RC=$?
++        set -e
++        if [ "$$GREP_RC" -gt 1 ]; then exit "$$GREP_RC"; fi
++        echo "STANDALONE_SERVER_REFS_OXC=$(wc -l < /workspace/.p7-oxc-refs | tr -d ' ')"
++        STANDALONE_APP="$$STANDALONE/apps/primary-advantage" STANDALONE_ROOT="$$STANDALONE" node - <<'NODE'
++        const fs = require("node:fs");
++        const path = require("node:path");
++        const { createRequire } = require("node:module");
++        const root = process.env.STANDALONE_ROOT;
++        const app = process.env.STANDALONE_APP;
++        const req = createRequire(path.join(app, "server.js"));
++        const inside = (file) => Boolean(file && path.resolve(file).startsWith(path.resolve(root) + path.sep));
++        const expectedBindingName = process.env.P7_EXPECT_BINDING_NAME || "binding-linux-x64-musl";
++        let parserPath = "";
++        let bindingPath = "";
++        let bindingName = "none";
++        let loaded = false;
++        try { parserPath = req.resolve("oxc-parser"); loaded = Boolean(req("oxc-parser")); } catch {}
++        try {
++          const base = path.join(root, "node_modules", "@oxc-parser");
++          bindingName = fs.readdirSync(base).find((name) => name.startsWith("binding-")) || "none";
++          if (bindingName !== "none") bindingPath = path.join(base, bindingName);
++        } catch {}
++        console.log("STANDALONE_OXC_PKG=" + (inside(parserPath) ? 1 : 0));
++        console.log("STANDALONE_OXC_BINDING=" + (inside(bindingPath) ? 1 : 0));
++        console.log("STANDALONE_OXC_LOAD_OK=" + (loaded && bindingName === expectedBindingName && inside(parserPath) && inside(bindingPath) ? 1 : 0));
++        console.log("STANDALONE_OXC_BINDING_NAME=" + bindingName);
++        console.log("STANDALONE_OXC_PATH=" + (parserPath || "none"));
++        NODE
++        SCRATCH="$(mktemp -d /tmp/p75-scratch.XXXXXX)"
++        OUTSIDE="$(mktemp -d /tmp/p75-outside.XXXXXX)"
++        mkdir -p "$$SCRATCH/node_modules/@oxc-parser" "$$SCRATCH/apps/primary-advantage" "$$OUTSIDE/apps/primary-advantage"
++        cp -a "$$STANDALONE/node_modules/oxc-parser" "$$SCRATCH/node_modules/"
++        cp -a "$$STANDALONE/node_modules/@oxc-parser/." "$$SCRATCH/node_modules/@oxc-parser/"
++        touch "$$SCRATCH/apps/primary-advantage/server.js" "$$OUTSIDE/apps/primary-advantage/server.js"
++        rm -rf "$$SCRATCH"/node_modules/@oxc-parser/binding-*
++        set +e
++        STANDALONE_APP="$$SCRATCH/apps/primary-advantage" STANDALONE_ROOT="$$SCRATCH" OUTSIDE_APP="$$OUTSIDE/apps/primary-advantage" node - <<'NODE'
++        const path = require("node:path");
++        const { createRequire } = require("node:module");
++        const root = process.env.STANDALONE_ROOT;
++        const req = createRequire(path.join(process.env.STANDALONE_APP, "server.js"));
++        let resolved = "not-found";
++        try { resolved = req.resolve("oxc-parser"); } catch {}
++        const isolated = resolved !== "not-found" && path.resolve(resolved).startsWith(path.resolve(root) + path.sep);
++        let loaded = false;
++        try { loaded = Boolean(req("oxc-parser")); } catch {}
++        const outside = createRequire(path.join(process.env.OUTSIDE_APP, "server.js"));
++        let outsideResolution = "not-found";
++        try { outsideResolution = outside.resolve("oxc-parser"); } catch {}
++        let outsideLoaded = false;
++        try { outsideLoaded = Boolean(outside("oxc-parser")); } catch {}
++        console.log("STANDALONE_SCRATCH_OXC_RESOLUTION=" + resolved);
++        console.log("STANDALONE_SCRATCH_EXTERNAL_RESOLUTION=" + outsideResolution);
++        console.log("STANDALONE_SCRATCH_OXC_LOAD_OK=" + (!loaded && isolated && outsideResolution === "not-found" && !outsideLoaded ? 0 : 1));
++        if (loaded || !isolated || outsideResolution !== "not-found" || outsideLoaded) process.exitCode = 1;
++        NODE
++        SCRATCH_RC=$?
++        set -e
++        rm -rf "$$SCRATCH" "$$OUTSIDE"
++        test "$$SCRATCH_RC" -eq 0
++
++  - name: node:22-alpine
++    id: listing-and-done
++    entrypoint: sh
++    args:
++      - -ceu
++      - |
++        STANDALONE=/workspace/apps/primary-advantage/.next/standalone
++        echo 'STANDALONE_LISTING_BEGIN'
++        find "$$STANDALONE" -maxdepth 4 -print | sort > /workspace/.p7-standalone-listing
++        sed "s#^$$STANDALONE/##" /workspace/.p7-standalone-listing
++        echo 'STANDALONE_LISTING_END'
++        echo "STANDALONE_LISTING_ENTRIES=$(wc -l < /workspace/.p7-standalone-listing | tr -d ' ')"
++        echo 'CB_DONE=1'
++        test "$(cat /workspace/.p7-build-exit)" -eq 0
++
++options:
++  machineType: E2_HIGHCPU_8
++  logging: CLOUD_LOGGING_ONLY
++substitutions:
++  _SOURCE_COMMIT: unset
++  _NEXT_PUBLIC_STORAGE_BUCKET_NAME: placeholder-bucket
++timeout: 2400s

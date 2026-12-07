@@ -1,0 +1,3 @@
+GATE=P9.6-isolation-after
+ISOLATION_PAIRS=main,role,cand,cand6,cand7,ctrl8,cand8
+ISOLATION_EQUAL=7

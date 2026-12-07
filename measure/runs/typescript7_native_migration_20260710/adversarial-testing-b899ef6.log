@@ -1,0 +1,136 @@
+# Measure adversarial testing report: Phase 8 round 3
+
+phase_base_sha: 533bee02285b0f95285621937c680039684b74cb
+role_base_sha: b899ef6194ce485c9cbdbd94df2c140c6d2203c7
+audited_head_sha: b899ef6194ce485c9cbdbd94df2c140c6d2203c7
+code_base_sha: 56524526fe78145e84ca7e2fbd9f69252273ccd5
+candidate_head: 935f7089c23e81735b6e3f079aae36c2f1c3157f
+PROJECT_TESTS: PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27 63e23d4b3 e0e21a3bf b66386c9d dd4d7c898 7b7d0856c 968a343ca efb351ed0 e242cb6c8 338710622 b9fd4ac09" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation.P8CommonTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8ScopeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8TreeTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PackageRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8FixedRowTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8RecordTests measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PhaseTests
+
+## Scope and method
+
+- The phase diff from the phase base to the audited HEAD holds only measure/ paths.
+- Every attack ran on a scratch copy. The evidence attacks used P8_EVIDENCE_DIR. The tree attacks used shared clones of ts7/candidate-p8 and ts7/control-p8.
+- The role, control, and candidate worktrees were not modified. git status --short in the role worktree is empty.
+- No commit was made. No network, push, gcloud, deploy, graph run, background shell, opencode, or openchamber call was made.
+- The scratch folder /home/daniebo/Desktop/rama-worktrees/ts7-adv8-scratch was removed at the end of the pass.
+
+## Attack result
+
+- Runs: 72. The named guard failed as the strategy requires: 54. The named guard stayed green as the strategy requires: 7. The named guard missed: 11, of which 6 are confirmed holes, 4 are the first form of an attack that a corrected attack refutes, and 1 is covered by another guard.
+- The base gate ran the full Phase 8 module twice at the audited HEAD and reported 'Ran 55 tests', OK, exit 0.
+
+## Findings
+
+- F1 [Nit] adversarial-testing: the deploy guard scans three of the five delivered Phase 8 artifact folders. test_no_cloud_or_deploy (module line 3414) builds its haystacks from json.dumps(record), raw-logs/*, and scripts/*, and never reads evidence/phase8/closeout-logs/* or evidence/phase8/closeout.json. test-strategy.md 8c.10 states that no gate log, script, or record under evidence/phase8/ holds a deploy or cloud command. Rationale: attack E02 plants 'gcloud run deploy --project reading-advantage' in closeout-logs/closeout-p5-command.log and attack E03 plants 'gcloud builds submit --config x' in closeout.json, and both leave the guard green (one test, OK, exit 0). A grep of the whole evidence/phase8/ tree holds no deploy command today, so no delivered value is wrong. Classification: test tooling, a late finding of round 3, no fix round. Routing: tech-debt. Reason: test tooling; the delivered record is correct on this point.
+- F2 [Nit] adversarial-testing: the gcloud command-group list is not closed. GCLOUD_COMMAND_GROUPS (module line 159) holds 81 groups and GCLOUD_COMMAND_PATTERN (module line 242) matches only those, so the real gcloud groups clouddeploy, sourcerepo, org-policy, workstations, recommender, anthos, datastore, serviceusage, essential-contacts, retail, and contactcenterinsights pass the detector. Rationale: attack E05 plants 'gcloud clouddeploy apply --delivery=ship' and attack E06 plants 'gcloud sourcerepo delete --project x' in a raw log, and both leave the guard green. gcloud clouddeploy is the Google Cloud Deploy command group and gcloud deploy in the list is its alias, so a real deploy command passes. test-strategy.md 8c.10 states that a gcloud command group must fail the guard, so the list must hold the whole group set. Classification: test tooling, a late finding of round 3, no fix round. Routing: tech-debt. Reason: test tooling; the delivered record is correct on this point.
+- F3 [Nit] adversarial-testing: the row 4b identity is a title prefix match. _is_row_4b_failure (module line 2523) accepts any failing test in apps/storytime/__tests__/p6-r8-review-build-files.test.ts whose last name segment starts with '4b the repo root .gcloudignore equals its text at'. Rationale: attack E17 renames the row 4b failure to '4b the repo root .gcloudignore equals its text at an unrelated extra probe' in the log, the report, and the record, and test_app_exceptions stays green. test-strategy.md 8c.10 names one test, so the guard should compare the exact title. Classification: test tooling, a late finding of round 3, no fix round. Routing: tech-debt. Reason: test tooling; the delivered record is correct on this point.
+- F4 [Nit] adversarial-testing: the row 4b finding reason is checked by substring. test_app_exceptions (module line 2848) accepts a reason when '4b' in reason or 'p6-r8-review-build-files' in reason. Rationale: attack P07 sets the reason to 'a control failure that has nothing to do with 4b' and the guard stays green. test-strategy.md 8c.10 requires only a finding with a non-empty owner, so this extra check gives false assurance. Classification: test tooling, a late finding of round 3, no fix round. Routing: tech-debt. Reason: test tooling; the delivered record is correct on this point.
+
+## Classification of the new findings
+
+- F1 to F4 are test tooling. None of them names a wrong result in a delivered record value.
+- This pass is round 3 of Phase 8, so the findings are late findings. The late-finding stop rule sends them to measure/tech-debt.md with no fix round.
+- The orchestrator applied that rule on 2026-12-05 and routed F1 to F4 to measure/tech-debt.md with no fix round. Each one is a Nit. The delivered record is accepted and Phase 9 starts on it.
+- The recommended plan.md lines under the Phase 8 heading are:
+  - Late finding F1: tech-debt (test tooling; the delivered record is correct on this point)
+  - Late finding F2: tech-debt (test tooling; the delivered record is correct on this point)
+  - Late finding F3: tech-debt (test tooling; the delivered record is correct on this point)
+  - Late finding F4: tech-debt (test tooling; the delivered record is correct on this point)
+
+## Attack table
+
+| id | guard | outcome | finding | message |
+| --- | --- | --- | --- | --- |
+| E01-gcloud-raw-log | P8RecordTests.test_no_cloud_or_deploy | GUARD_FIRED |  | Lists differ: ['gcloud run'] != [] |
+| E02-gcloud-closeout-log | P8RecordTests.test_no_cloud_or_deploy | GUARD_HOLE | F1 |  |
+| E03-gcloud-closeout-json | P8RecordTests.test_no_cloud_or_deploy | GUARD_HOLE | F1 |  |
+| E04-gcloud-script | P8RecordTests.test_no_cloud_or_deploy | GUARD_FIRED |  | Lists differ: ['gcloud app'] != [] |
+| E05-gcloud-clouddeploy | P8RecordTests.test_no_cloud_or_deploy | GUARD_HOLE | F2 |  |
+| E06-gcloud-sourcerepo | P8RecordTests.test_no_cloud_or_deploy | GUARD_HOLE | F2 |  |
+| E07-gcloudignore-exempt | P8RecordTests.test_no_cloud_or_deploy | GUARD_QUIET_OK |  |  |
+| E08-historical-log-name | P8RecordTests.test_no_historical_proof | GUARD_FIRED |  | False is not true : a gate entry leaves Phase 8: P3.1-phase3-backend-tests-ctl.log |
+| E09-historical-report-path | P8RecordTests.test_no_historical_proof | GUARD_FIRED |  | False is not true : a gate entry leaves Phase 8: evidence/phase3/trial/regressions-after.json |
+| E10-historical-gate-entry | P8RecordTests.test_no_historical_proof | GUARD_FIRED |  | False is not true : a gate entry leaves Phase 8 |
+| E11-historical-value | P8RecordTests.test_record_complete | GUARD_FIRED |  | 1149 != 1152 : a stored pass count differs: packages/backend#tests ctl |
+| E12-counted-total-off-by-one | P8RecordTests.test_record_complete | GUARD_FIRED |  | 38 != 37 : the counted total differs from the recompute |
+| E13-counted-total-off-by-one-down | P8RecordTests.test_record_complete | GUARD_FIRED |  | 36 != 37 : the counted total differs from the recompute |
+| E14-storytime-extra-failure | P8AppRowTests.test_app_exceptions | GUARD_FIRED |  | False is not true : BE-P7-1 covers another test |
+| E15-storytime-4b-control-only | P8AppRowTests.test_app_exceptions | GUARD_FIRED |  | 0 != 1 : BE-P7-1 extra failure is not on the candidate |
+| E16-storytime-4b-candidate-only | P8AppRowTests.test_app_exceptions | GUARD_FIRED |  | False is not true : BE-P7-1 fails on the candidate only |
+| E17-storytime-4b-impostor-name | P8AppRowTests.test_app_exceptions | GUARD_HOLE | F3 |  |
+| E18-storytime-4b-no-finding | P8AppRowTests.test_app_exceptions | GUARD_FIRED |  | None is not an instance of <class 'dict'> : the row 4b failure has no finding: apps/storytime#tests |
+| E19-storytime-4b-empty-owner | P8AppRowTests.test_app_exceptions | GUARD_FIRED |  | '' is not true : the row 4b finding has no owner: apps/storytime#tests |
+| E20-p-empty-control-no-finding | P8PreexistingTests.test_p_exact_failure | GUARD_FIRED |  | None is not an instance of <class 'dict'> : an empty control row has no finding: packages/codecamp-knowledge#t |
+| E21-p-empty-control-empty-owner | P8PreexistingTests.test_p_exact_failure | GUARD_FIRED |  | '' is not true : an empty control row finding has no owner: packages/codecamp-knowledge#tests |
+| E22-p-empty-control-no-reason | P8PreexistingTests.test_p_exact_failure | GUARD_HOLE |  |  |
+| E23-p-empty-control-counted | P8PreexistingTests.test_p_exact_failure | GUARD_FIRED |  | True is not false : an empty control row counts: packages/codecamp-knowledge#tests |
+| E24-www-types-generated-zero | P8AppRowTests.test_app_types_order | GUARD_FIRED |  | '0' != '1' |
+| E25-www-types-generated-missing | P8AppRowTests.test_app_types_order | GUARD_FIRED |  | None != '1' : a types gate runs before its build: apps/www-reading-advantage#types ctl |
+| E26-www-types-seeded-unrecorded | P8AppRowTests.test_app_types_order | GUARD_FIRED |  | False is not true : a seeded run is not recorded in the row: apps/www-reading-advantage#types |
+| E27-www-types-seeded-zero-exit | P8AppRowTests.test_app_types_order | GUARD_QUIET_OK |  |  |
+| E28-storytime-seeded-zero-exit | P8AppRowTests.test_app_types_order | GUARD_FIRED |  | 0 == 0 : a seeded run exits zero |
+| E29-storytime-seeded-no-ts2307 | P8AppRowTests.test_app_types_order | GUARD_FIRED |  | 'TS2307' not found in "GATE=P8.2-storytime-types-ctl-seeded\nCMD=bash /home/daniebo/Desktop/rama-worktrees/ts7 |
+| E30-drift-path-removed | P8RecordTests.test_drift_recorded | GUARD_FIRED |  | Lists differ: [] != ['apps/storytime/__tests__/p6-r8-review-build-files.test.ts'] |
+| E31-drift-path-extra | P8RecordTests.test_drift_recorded | GUARD_FIRED |  | Lists differ: ['app[21 chars]/p6-r8-review-build-files.test.ts', 'packages/db/src/index.ts'] != ['app[21 chars |
+| E32-stub-step5-rerun-log | P8PhaseTests.test_closeout_step5_phase8_module | GUARD_FIRED |  | None != 55 : the rerun log total differs from this module count |
+| E33-step5-rerun-log-text-tampered | P8PhaseTests.test_closeout_step5_phase8_module | GUARD_FIRED |  | 1 != 0 : the rerun log exit differs |
+| E34-step5-names-in-echo | P8PhaseTests.test_closeout_step5_phase8_module | GUARD_HOLE |  |  |
+| E35-app-row-fixed-while-red | P8AppRowTests.test_app_rows_recompute | GUARD_HOLE |  |  |
+| E36-pkg-row-fixed-while-red | P8PackageRowTests.test_pkg_rows_recompute | GUARD_HOLE |  |  |
+| E37-cold-state-in-echo | P8AppRowTests.test_app_cold_logs | GUARD_FIRED |  | False is not true : a gate script hides its prelude call: storytime |
+| E38-cold-label-removed | P8AppRowTests.test_app_cold_logs | GUARD_FIRED |  | unexpectedly None : a gate log has no cold count: P8.2-storytime-build-ctl |
+| E39-parity-total-label-renamed | P8AppRowTests.test_app_parity_executed | GUARD_FIRED |  | '#!/u[885 chars]CASES_DISABLED=, PARITY_AGREE=, REAL_FILES=,\n[7364 chars]1;\n' != '#!/u[885 chars]CASES=, PAR |
+| E40-parity-script-differs-from-original | P8AppRowTests.test_app_parity_executed | GUARD_FIRED |  | '#!/u[8266 chars]== 1 ? 0 : 1;\n\n// a comment that changes the copied script\n' != '#!/u[8266 chars]== 1 ? 0  |
+| E41-verdict-status-clean | P8RecordTests.test_record_complete | GUARD_FIRED |  | 'clean' != 'findings' |
+| E42-hash-key | P8RecordTests.test_hash_free | GUARD_FIRED |  | '"sha256"' unexpectedly found in '{"exceptions": {"be-p6-2": {"rows": ["packages/ai#tests"], "pairs": [{"file" |
+| T01-fourth-candidate-commit | P8TreeTests.test_cand8_chain | GUARD_FIRED |  | '4' != '3' |
+| T02-root-file-edit-in-commit | P8TreeTests.test_root_chain | GUARD_FIRED |  | Lists differ: ['ca5[64 chars]c88b0db47b6561813', '935f7089c23e81735b6e3f079aae36c2f1c3157f'] != ['ca5[64 chars |
+| T03-product-line-outside-patch | P8TreeTests.test_cand8_chain | GUARD_FIRED |  | '935f7089c23e81735b6e3f079aae36c2f1c3157f' != 'b74229e8c03fc70b379b89ffed461f5d8c498ad1' |
+| T04-control-typescript-7 | P8TreeTests.test_ctrl8_real_5_9_3 | GUARD_FIRED |  | '7.0.2' != '5.9.3' |
+| T05-live-config-escape | P8AppRowTests.test_app_config_probe | GUARD_HOLE |  |  |
+| T06-fifth-typescript5-importer | P8TreeTests.test_alias_closed_set | GUARD_FIRED |  | False is not true : an importer sits outside an owner folder: apps/storytime/src/p8-extra-importer.ts |
+| T07-control-tree-moved-control | P8RecordTests.test_trees_unmoved_after_gates | GUARD_QUIET_OK |  |  |
+| T08-control-tree-moved | P8RecordTests.test_trees_unmoved_after_gates | GUARD_FIRED |  | '4dcfb6ec2a8c4b13a81018e7bafcee391d5acbe2' != '56524526fe78145e84ca7e2fbd9f69252273ccd5' |
+| T09-relabelled-candidate-log | P8AppRowTests.test_app_rows_recompute | GUARD_FIRED |  | a gate log has a wrong TREE_DIR label: /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 |
+| P01-never-gcloud-run-deploy | P8RecordTests.test_no_cloud_or_deploy | GUARD_FIRED |  | Lists differ: ['gcloud run'] != [] |
+| P02-do-not-gcloud-builds-submit | P8RecordTests.test_no_cloud_or_deploy | GUARD_FIRED |  | Lists differ: ['gcloud builds'] != [] |
+| P03-never-git-push | P8RecordTests.test_no_cloud_or_deploy | GUARD_FIRED |  | Lists differ: ['git push'] != [] |
+| P04-gcloudignore-word-only | P8RecordTests.test_no_cloud_or_deploy | GUARD_QUIET_OK |  |  |
+| P05-fourb-title-other-file | P8AppRowTests.test_app_exceptions | GUARD_FIRED |  | a failing set differs between the log and the report: apps/storytime#tests ctl |
+| P06-fourb-message-differs | P8AppRowTests.test_app_exceptions | GUARD_FIRED |  | "AssertionError: a different first message line expected '[110 chars]lity" != "AssertionError: expected '.git\ |
+| P07-fourb-finding-reason-names-another | P8AppRowTests.test_app_exceptions | GUARD_HOLE | F4 |  |
+| P08-p-green-control-red-candidate | P8PreexistingTests.test_p_exact_failure | GUARD_FIRED |  | False is not true : a control summary differs: packages/codecamp-knowledge#tests |
+| P09-p-control-exit-1-no-failing | P8PreexistingTests.test_p_exact_failure | GUARD_FIRED |  | 'blocked' != 'fixed' |
+| P10-p-finding-on-the-right-row | P8PreexistingTests.test_p_exact_failure | GUARD_QUIET_OK |  |  |
+| P11-www-types-before-build | P8AppRowTests.test_app_types_order | GUARD_FIRED |  | 1796400000 not greater than 1796402342 : a types gate starts before its build: apps/www-reading-advantage#type |
+| P12-www-types-seeded-log-missing | P8AppRowTests.test_app_types_order | GUARD_FIRED |  | Phase 8 gate log is missing: evidence/phase8/raw-logs/P8.2-www-reading-advantage-types-ctl-seeded.log |
+| P13-www-types-seeded-equals-plain | P8AppRowTests.test_app_types_order | GUARD_QUIET_OK |  |  |
+| E34b-step5-names-in-echo | P8PhaseTests.test_closeout_step5_phase8_module | GUARD_FIRED |  | the step 5 script runs no module command |
+| E35b-app-row-fixed-while-red | P8AppRowTests.test_app_rows_recompute | GUARD_FIRED |  | a stored class differs from the recompute |
+| E35c-app-row-fixed-without-exception | P8AppRowTests.test_app_rows_recompute | GUARD_FIRED |  | a stored class differs from the recompute |
+| E36b-pkg-row-fixed-while-red | P8PackageRowTests.test_pkg_rows_recompute | GUARD_FIRED |  | a stored class differs from the recompute |
+| E22b-p-empty-control-no-reason-findings-owned | P8RecordTests.test_findings_owned | GUARD_FIRED |  | a finding has no reason |
+| T05b-live-config-escape | P8AppRowTests.test_app_config_probe | GUARD_FIRED |  | a live escape key sits in a config |
+| T10-live-ignore-build-errors | P8AppRowTests.test_app_config_probe | GUARD_FIRED |  | a live ignore key sits in a config |
+| T11-comment-only-config-escape | P8AppRowTests.test_app_config_probe | GUARD_QUIET_OK |  |  |
+
+## Verdict
+
+- The delivered Phase 8 baseline holds. No delivered record value is wrong.
+- Four test-tooling gaps in the guard module remain open. They are late findings of round 3 and go to measure/tech-debt.md with no fix round.
+- The gate reports pass. The orchestrator routed the four late findings to measure/tech-debt.md with no fix round, so Phase 9 starts on the delivered record.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+commits: none
+tests_run: the full Phase 8 module command of green-b9fd4ac-p8ra.log at HEAD b899ef6194ce485c9cbdbd94df2c140c6d2203c7, 55 tests, OK, exit 0, run twice; 72 attack runs over 4 scratch harnesses, 54 the named guard failed as the strategy requires, 7 the named guard stayed green as the strategy requires, 11 the named guard missed, 6 confirmed holes in 4 test-tooling findings
+files_changed: measure/runs/typescript7_native_migration_20260710/adversarial-testing-b899ef6.json; measure/runs/typescript7_native_migration_20260710/adversarial-testing-b899ef6.log
+plan_updates: none; this role edited no plan.md line and set no marker
+known_failures: none open on the delivered work; four late findings F1 to F4 are Nits routed to measure/tech-debt.md with no fix round
+handoff: the delivered Phase 8 baseline holds and no delivered record value is wrong, so Phase 9 starts on the delivered record. The orchestrator applied the late-finding stop rule of round 3 and routed F1 to F4 to measure/tech-debt.md with no fix round. The plan lines it must add under the Phase 8 heading are: Late finding F1: tech-debt (test tooling; the delivered record is correct on this point), and the same line for F2 to F4. No commit was made and no scratch copy remains; a new adversarial run needs a new scratch folder and the same evidence copy.
+retry_recommendation: none
+END_MEASURE_AGENT_RESULT

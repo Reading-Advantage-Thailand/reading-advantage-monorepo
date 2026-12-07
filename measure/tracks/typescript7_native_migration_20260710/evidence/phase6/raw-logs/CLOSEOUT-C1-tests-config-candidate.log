@@ -1,0 +1,30 @@
+GATE=C1-tests-config-candidate
+CMD=cd packages/config && timeout 300 corepack pnpm@11.8.0 exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c/C1-tests-config-candidate.json
+START_EPOCH=1796227725
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=13.90
+MEMAVAIL_MB_START=18253
+SWAPFREE_KIB_START=1876340
+DISK_FREE_MB=471253
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/packages/config
+
+ ✓ src/__tests__/wave2-observability-provider-guard.test.ts (2 tests) 1075ms
+     ✓ regression-protects against new console.error in production paths and forbids direct Sentry capture outside the observability adapter  1066ms
+ ✓ __tests__/config.test.ts (3 tests) 14ms
+ ✓ src/__tests__/wave2-test-signal-inventory.test.ts (3 tests) 17ms
+ ✓ __tests__/config-drift.test.ts (3 tests) 3ms
+
+ Test Files  4 passed (4)
+      Tests  11 passed (11)
+   Start at  23:08:45
+   Duration  1.57s (transform 48ms, setup 0ms, import 91ms, tests 1.11s, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c/C1-tests-config-candidate.json
+SWAPFREE_KIB_END=1876460
+DISK_FREE_MB_END=471232
+EXIT=0
+ELAPSED_S=2

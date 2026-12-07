@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "bdbb91e9499a1b7597bcb625b09c950c36efc957",
+  "role_base_sha": "bdbb91e9499a1b7597bcb625b09c950c36efc957",
+  "audited_head_sha": "bdbb91e9499a1b7597bcb625b09c950c36efc957",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "status": "pass",
+  "summary": "F1 is closed. Both prior false-pass fixtures now fail, and all 113 Phase 6 tests pass. The closeout count is specific to the Phase 6 module, and the test reads the recorded run, not itself.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "E1: Role HEAD equals bdbb91e9499a1b7597bcb625b09c950c36efc957. The exact phase diff has 227 Measure paths. The round 2 remediation has three paths: the Phase 6 test module, plan, and Red log. No product, CI, root or closeout evidence file changed in this round. Candidate remains clean at 30de2a8f26cac89312c3948f14fd9b03d6369755. The cumulative patch byte comparison and role input freeze pass.",
+    "E2: F1 closed at measure/tests/test_typescript7_native_migration_phase6_packages.py:3579-3586: _closeout_gate_log reads the raw labeled EXIT value and compares it with the record. The parser at :451-465 requires a complete labeled integer. The same C1 config fixture from the previous review now fails with one assertion, no errors: record exit differs from its log. The missing EXIT fixture also fails.",
+    "E3: F1 closed at the module's :3594-3610 and :7024-7038: the closeout C7 guard derives the Phase 6 test count and checks the names of all P6PhaseTests methods. Substituting the former 100-test C7 raw log and record entry now fails with one assertion, no errors. Changing that old log and record to claim 113 also fails because it has no test_closeout_record_parses line. The missing-closeout fixture continues to fail.",
+    "E4: The actual C7 log contains 113 tests, all eight required closeout names, OK and EXIT=0. The test at :7001-7020 reads the recorded evidence through _load_closeout and _closeout_gate_log. It does not read the live test output. The existing evidence is valid before this test runs, so the check is not circular.",
+    "E5: Introspection is appropriate for this phase-specific module. Strategy 7b.6 at test-strategy.md:2996,3008,3016,3067 assigns a dedicated Phase 6 module and requires its full command. Earlier phases use separate modules too. The independent unittest loader count and _module_test_names both return 113. Adding a test in a separate in-memory future-phase module leaves the Phase 6 count at 113 and the actual C7 check green. Keep this completed module frozen as later phases add their own modules. A later change to the Phase 6 test set itself correctly requires fresh Phase 6 evidence instead of treating old results as coverage.",
+    "E6: Ran the exact command from red-c862362-p6ra2.log once under heavy-run. Ran 113 tests in 26.804s, OK. All eight P6PhaseTests passed. The gap-closing Red log and plan claims match the observed test result. No new production or exported signature change needs graph analysis.",
+    "E7: F2 remains closed and the scoped closeout rerun remains accepted from review-a-c862362.json. The candidate, parity scripts, evidence logs and closeout record have not changed. No new finding in the bounded re-review."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 39af6fb5df..HEAD; git diff --stat c862362..HEAD; git -C candidate rev-parse HEAD",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <exact RED_TEST_COMMAND from red-c862362-p6ra2.log>; 113 tests, OK",
+    "In-memory Python unittest.mock _read_text fixtures: missing closeout, missing C1 EXIT, mismatched C1 EXIT, former 100-test C7 log and record, former C7 log with claimed 113 count; each fails with one assertion and no errors",
+    "Independent unittest loader count, _module_test_names, and separate in-memory Phase7Tests module; 113 remains stable and actual C7 test passes",
+    "git diff 37caa96df..30de2a8f2 | cmp - evidence/phase6/patches/P6-all.patch; exit 0",
+    "git diff --quiet 39af6fb5df..HEAD -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json; exit 0"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-bdbb91e.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-bdbb91e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The raw exit comparison and the C7 count/name checks reject both prior F1 false-pass fixtures."},
+    {"axis": "test_meaning", "score": 5, "evidence": "All 113 tests pass and five independent missing or inconsistent evidence fixtures fail."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The round 2 diff changes only the Phase 6 module, plan and Red log."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent loader count is 113 and the recorded C7 log contains all eight closeout tests with EXIT=0."}
+  ]
+}

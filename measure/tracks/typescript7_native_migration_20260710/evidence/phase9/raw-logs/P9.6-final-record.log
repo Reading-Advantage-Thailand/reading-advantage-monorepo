@@ -1,0 +1,3 @@
+GATE=P9.6-final-record
+RECORD=evidence/phase9/switch-record.json
+VERDICT=clean

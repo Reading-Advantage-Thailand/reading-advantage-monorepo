@@ -1,0 +1,22 @@
+GATE=P6.4-prebuild-control
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/prebuild-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 @reading-advantage/activity-react...
+START_EPOCH=1796215926
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.23
+MEMAVAIL_MB_START=16911
+SWAPFREE_KIB_START=2279952
+DISK_FREE_MB=462841
+BUILD_PACKAGE_COUNT=4
+Scope: 4 of 49 workspace projects
+$ tsc
+$ node scripts/clean-dist.mjs && tsc
+$ node scripts/clean-dist.mjs && tsc
+PREBUILD_EXIT=0
+DIST_CHECKER_IMPORT=typescript
+SWAPFREE_KIB_END=2280044
+DISK_FREE_MB_END=462841
+EXIT=0
+ELAPSED_S=5

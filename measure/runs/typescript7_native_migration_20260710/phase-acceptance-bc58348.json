@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 8: Fresh current-code revalidation (future, 1 working day)",
+  "phase_base_sha": "533bee02285b0f95285621937c680039684b74cb",
+  "role_base_sha": "bc58348f5ed6b7a8eb703d3413d121171a2114e1",
+  "audited_head_sha": "bc58348f5ed6b7a8eb703d3413d121171a2114e1",
+  "verdict": "pass",
+  "status": "pass",
+  "summary": "Phase 8 passes at bc58348f5. HEAD binding and tree cleanliness verified (HEAD = role_base_sha = audited_head_sha, clean tree on ts7/phase5-20261202). The exact phase diff 533bee022..bc58348f5 has 252 paths, 0 outside measure/, and the 2 commits after b899ef619 (1cf478315, bc58348f5) are measure/ records only, so Review B at 338710622, Review A r2 and adversarial at b899ef619 still apply. P8.0 to P8.5 are [x] with fresh control and candidate logs for all 40 rows. The live gate ran once under heavy-run.sh with the exact GREEN_TEST_COMMAND of green-b899ef6-p8late.log: Ran 55 tests in 10.518s, OK, exit 0, including test_no_historical_proof, test_record_complete (Q1/Q3/Q4/Q6 recompute), test_findings_owned, and test_drift_recorded. The record holds 40 rows (34 fixed, 5 baseline-equal, 1 control-red-uncovered), verdict findings, counted_total 37, and every uncounted row and migration-caused carry-over has an owner. The four ADV8 late findings are round-3 test-tooling gaps routed to tech-debt in the exact contract form. No open Blocker or Major. The Phase 8 parent task may be marked [x]; this role did not flip it.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD binding: git rev-parse HEAD = bc58348f5ed6b7a8eb703d3413d121171a2114e1 on branch ts7/phase5-20261202; git status --porcelain is empty; audited_head_sha = role_base_sha as briefed.",
+    "Record-only range: git diff --name-only b899ef619..bc58348f5 lists 13 paths, all under measure/ (runs records, tech-debt.md, followups.md, plan.md); the two commits are 1cf478315 and bc58348f5, both docs(measure). The phase diff 533bee022..bc58348f5 has 252 paths and 0 outside measure/, so the implementation content is unchanged since every prerequisite result.",
+    "Prerequisite chain: review-b-3387106.json PASS at 338710622 (blocking_findings empty); review-a-3387106.json FAIL at 338710622 with F1 Blocker (module exit 1 on a stale drift record) and F2/F3 Major (guard gaps); remediation b9fd4ac09 (drift recorded, accepted by the orchestrator, no re-pin; closeout step 5 rerun) plus guard corrections 9c35e1b29 and 159e28392; review-a-b899ef6.json PASS at b899ef619 with empty blocking_findings and Nits F5 to F7; adversarial-testing-b899ef6.json PASS at b899ef619 with ADV8-F1 to F4 routed to tech-debt.",
+    "Live gate: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<GREEN_TEST_COMMAND of green-b899ef6-p8late.log>' ran once. Ran 55 tests in 10.518s; OK; exit 0. All 9 classes green: P8CommonTests 5, P8ScopeTests 1, P8TreeTests 12, P8PackageRowTests 7, P8AppRowTests 10, P8FixedRowTests 4, P8PreexistingTests 5, P8RecordTests 10, P8PhaseTests 1.",
+    "Phase Done-when criterion 1 (every row has a fresh result under current code): evidence/phase8/revalidation-record.json holds 40 rows, each with ctl and cand log names; 173 fresh raw logs live under evidence/phase8/raw-logs/; the live guards test_row_set_recompute, test_pkg_rows_recompute, test_app_rows_recompute, and test_f_row_set recompute the row sets from the logs.",
+    "Phase Done-when criterion 2 (no historical report cited as proof): P8RecordTests.test_no_historical_proof ('No row cites a log of Phases 1 to 7') is green in my live run; Q5 of 8c.4 makes the fresh $CTRL8 run the only baseline.",
+    "Phase Done-when criterion 3 (failures classified against the real baseline): classifications recomputed by test_record_complete (Q1, Q3, Q4, Q6): 34 fixed, 5 baseline-equal (packages/ai#tests and architecture-enforcement#tests under BE-P6-1/2, www#tests under BE-P7-2, backend#tests and science-advantage#tests in group P), 1 control-red-uncovered (apps/storytime#tests, the master-caused row 4b failure); counted_total = 37 recomputed by the guard and equal to the record.",
+    "Findings verdict and owners: verdict.status=findings is a valid result per Q6 (a classified failure is a measurement, not a record defect). apps/storytime#tests finding owner pm with reason 'resolved on master 7e31c9b2e'; the two green-at-master group P rows (codecamp-knowledge#tests, mastery-runtime-compat#tests) are class fixed, uncounted per Q4 (group P counts only baseline-equal), findings owner phase-9 (drop from the row list); carry-over C1 migration-caused owner phase-9, C2 by-design-red owner phase-9, C3 and C4 same; test_findings_owned and test_carry_items green in my live run.",
+    "F1 drift record: record code_base.drift_paths = [apps/storytime/__tests__/p6-r8-review-build-files.test.ts], drift_status drifted, drift_decision 'accepted by the orchestrator, no re-pin'; closeout.json step 2 records origin_master 7e31c9b2e and the five unmoved trees; test_drift_recorded recomputes and passes live.",
+    "F3 closeout step 4 record drift: closeout.json step4_phase6_command holds exit 1 on exactly two named checks (BE-P6-2 tech-debt.md differs, 56 vs 55 lines), cause c106f2476 adding one pointer line after the frozen $CAND6, disposition 'accepted by the orchestrator as one named record-drift check'; closeout-p6-command.log on disk matches. Phase 5 and Phase 7 closeout commands exit 0.",
+    "Closeout step 5 self-reference (7c.14 form): raw-logs/P8-closeout-phase8-module-first.log EXIT=1 with only P8PhaseTests.test_closeout_step5_phase8_module failing (FAILED (failures=1)); raw-logs/P8-closeout-phase8-module-rerun.log holds CMD=P8_CLOSEOUT_RERUN=1 bash .../closeout-phase8-module.sh, START_EPOCH=1796422227, EXIT=0, all 55 ok; closeout-logs/final-module-unmarked.log reads 'Ran 55 tests', OK. The live step-5 guard passed against these logs.",
+    "Late-finding calls (contracts.md lines 162-172): the adversarial pass is round 3 under worked example (a) (Reviews A and B at 338710622 are round 1, the Review A re-review at b899ef619 is round 2, the adversarial pass is round 3), so the stop rule routes each new finding to tech-debt. The wrong-result exception does not apply: all four name guard gaps in the test module (test tooling, not a product file), and each names the delivered record as correct, which I re-checked against revalidation-record.json. plan.md holds the four lines in the exact form '- Late finding ADV8-F<n>: tech-debt (test tooling; the delivered record is correct on this point)'; green-b899ef6-p8late.log records ADV8-F1 to F4 = DECLINE, one per routed id; measure/tech-debt.md holds the pointer line and followups.md section 'Adversarial late findings (Phase 8)' holds the four details plus F5 to F7.",
+    "Review applicability: 8c.2 records Review B skip (no dependency, manifest, lock, install-script, or alias edit; Review B ran anyway and passed), UX/API C skip (no route, exported type, or UI file change), and browser skip (no page change), each with the A4 reason. Their absence is per strategy, not a gap.",
+    "A-checks: A3 holds (the module parses counts from JSON and labeled lines; the single [0-9]+ regex at line 2415 sits inside the labeled BE-P6-2 sentence 'tech-debt.md is <n> lines;'). A4 holds (six real [x] sub-tasks plus the parent). A5 holds (plan claims '40 rows, verdict.status=findings, counted_total=37' and the per-class test counts match the record and my live 55-test OK run). A6 holds (the phase diff does not touch measure/tracks.md; the track row stays [~] with no resolved-state claim). A7 holds (no filter file in the phase diff; the 81-group gcloud guard passes the real storytime prose logs and Review A probes showed 20 planted commands fail it).",
+    "Trees: $CTRL8 at 56524526f (clean, equals P8_CODE_BASE), $CAND8 at 935f7089c with exactly the three patch commits ca5be01bf, 08ed77fa2, 935f7089c; both frozen install logs hold (5.9.3 control, 7.0.2 candidate); test_ctrl8_tree, test_cand8_chain, and test_trees_unmoved_after_gates green in my live run."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD; git status --porcelain (bc58348f5, clean)",
+    "git log --format='%h %s' b899ef619..bc58348f5 (2 docs(measure) commits); git diff --name-only b899ef619..bc58348f5 (13 paths, all measure/)",
+    "git diff --name-only 533bee02285b0f95285621937c680039684b74cb bc58348f5ed6b7a8eb703d3413d121171a2114e1 | grep -v '^measure/' (0 paths)",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 rev-parse HEAD; git log --oneline -4 (935f7089c; three patch commits)",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 rev-parse HEAD (56524526f)",
+    "python3 recompute of revalidation-record.json: 40 rows, classifications 34 fixed / 5 baseline-equal / 1 control-red-uncovered, counted 37, findings owners pm / phase-9 / phase-9, verdict findings, code_base drift",
+    "reads of review-a-3387106.json, review-a-b899ef6.json, review-b-3387106.json, adversarial-testing-b899ef6.json, green-b899ef6-p8late.log, closeout.json, P8-closeout-phase8-module-first.log, P8-closeout-phase8-module-rerun.log, final-module-unmarked.log, followups.md, tech-debt.md, plan.md Phase 8 section, test-strategy.md 8c.2 to 8c.13, contracts.md lines 155-172",
+    "grep of the Phase 8 module for digit-only count assertions (one labeled-context [0-9]+ at line 2415)",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<exact GREEN_TEST_COMMAND of green-b899ef6-p8late.log>' (Ran 55 tests in 10.518s, OK, exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-bc58348.json",
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-bc58348.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash, picker run_id 8027",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Every Phase 8 Done-when criterion holds at the audited HEAD: 40 rows with fresh ctl/cand logs, no historical proof (test_no_historical_proof green), classifications recomputed against the fresh 5.9.3 control (test_record_complete green), verdict findings with owned findings, and my live heavy-run reproduced 55/55 OK."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 55-test module recomputes rows, classes, counts, drift, and ownership from the logs and passed live, but the round-3 adversarial pass proved 11 of 72 attack runs find 4 test-tooling holes (ADV8-F1 to F4, routed to tech-debt); the delivered record is correct on each."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The exact phase diff 533bee022..bc58348f5 has 252 paths and 0 outside measure/, and the 2 commits after the review HEAD are docs(measure) records only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim resolves to a named log or JSON field with labeled values (closeout.json steps 1-5, the step-5 first/rerun/unmarked triple, the drift record), and I reproduced the full module run live at 55/55 OK via heavy-run.sh."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its round-1 fail at 338710622 caught the real blocker (module exit 1 on the stale drift record) with the exact failing assertion, plus the two guard gaps F2/F3 with a committed probe; the remediation chain and Review A r2 confirm its findings were real."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "opencode/mimo-v2.6-flash-free",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Its round-2 pass at b899ef619 has empty blocking_findings and three honest Nits (F5 closed gcloud group list, F6 unbound rerun CMD, F7 group-count text); I verified the verdict, the emptiness, and that F7 is fixed in plan.md (23 to 81)."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3#high, picker run_id 7982",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Its pass at 338710622 holds status pass with empty blocking_findings at the same phase base; I verified the verdict and head binding, though I read this 102-line result in part rather than in full."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Its pass at b899ef619 delivered 72 attack runs and four late findings whose test-tooling class and delivered-record-correct claims I re-checked against revalidation-record.json and the contracts.md round counting; the tech-debt routing, plan lines, and DECLINE dispositions are all present."
+    }
+  ],
+  "parent_task_note": "The Phase 8 parent task may be marked [x] after this acceptance. This role does not flip it. Per Q6, Phase 9 starts on the delivered record; the storytime row 4b finding is resolved on master 7e31c9b2e and Phase 9 starts from current master, per the recorded drift decision.",
+  "measure_agent_result": "MEASURE_AGENT_RESULT\nrole: phase-acceptance\nstatus: complete\ntrack: typescript7_native_migration_20260710\nphase: Phase 8: Fresh current-code revalidation (future, 1 working day)\nphase_base_sha: 533bee02285b0f95285621937c680039684b74cb\nrole_base_sha: bc58348f5ed6b7a8eb703d3413d121171a2114e1\naudited_head_sha: bc58348f5ed6b7a8eb703d3413d121171a2114e1\ncommits: none\ntests_run: the exact GREEN_TEST_COMMAND of green-b899ef6-p8late.log via heavy-run.sh; Ran 55 tests in 10.518s, OK, exit 0\nfiles_changed: measure/runs/typescript7_native_migration_20260710/phase-acceptance-bc58348.json, measure/runs/typescript7_native_migration_20260710/phase-acceptance-bc58348.log\nplan_updates: none\nknown_failures: no open Blocker or Major; ADV8-F1 to F4 and Review A r2 F5 to F7 are test-tooling follow-ups in measure/tech-debt.md and followups.md; the closeout step 4 Phase 6 check is accepted record drift (c106f2476), owned by the orchestrator decision\nhandoff: Phase 8 passes at bc58348f5ed6b7a8eb703d3413d121171a2114e1. The parent task may be marked [x]; this role did not flip it. Every prerequisite applies at the audited HEAD because all commits after 338710622 and b899ef619 touch only measure/ paths. Phase 9 starts on the delivered record from current master 7e31c9b2e per the recorded drift decision; the two green-at-master group P rows drop from the row list under owner phase-9.\nEND_MEASURE_AGENT_RESULT"
+}

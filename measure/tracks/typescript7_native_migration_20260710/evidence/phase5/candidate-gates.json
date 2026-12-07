@@ -1,0 +1,158 @@
+{
+  "schema_version": "p5-candidate-gates-1",
+  "gates": [
+    {
+      "id": "N1",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N1 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N1-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate 'P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N1 /home/daniebo/Desktop/rama-worktrees/ts7-candidate'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N1-candidate.log",
+      "start_epoch": 1796201008,
+      "elapsed_s": 8,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 4.95,
+      "node_version": "24.19.0",
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N1-candidate-tests.json"
+    },
+    {
+      "id": "N2",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N2 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N2-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate 'P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N2 /home/daniebo/Desktop/rama-worktrees/ts7-candidate'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N2-candidate.log",
+      "start_epoch": 1796201017,
+      "elapsed_s": 3,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 5.24,
+      "node_version": "24.19.0",
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N2-candidate-tests.json"
+    },
+    {
+      "id": "N3",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N3 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N3-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate 'P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N3 /home/daniebo/Desktop/rama-worktrees/ts7-candidate'\"",
+      "exit": 1,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N3-candidate.log",
+      "start_epoch": 1796201020,
+      "elapsed_s": 4,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 4.98,
+      "node_version": "24.19.0",
+      "failing_tests": [
+        "tests/security-upgrade-adversarial.test.ts::the real guard implementation runs on a synthetic bad fixture fails a next copy of 16.2.9 with every required label",
+        "tests/security-upgrade-adversarial.test.ts::the real guard implementation runs on a synthetic bad fixture passes the real lockfile of the repository",
+        "tests/security-upgrade-adversarial.test.ts::the real guard implementation runs on a synthetic bad fixture passes the real override block of the repository",
+        "tests/security-upgrade-adversarial.test.ts::every override holds an exact pin at or above its floor passes the real override block of the repository",
+        "tests/security-upgrade-adversarial.test.ts::every override holds an exact pin at or above its floor holds one override for each required pin",
+        "tests/security-upgrade-adversarial.test.ts::the guard floors agree with the audit file passes the real audit file of the repository",
+        "tests/security-upgrade-p2-adversarial.test.ts::the predates-track verdict of the amendment passes every predates row of the real ledger",
+        "tests/security-upgrade-p2-adversarial.test.ts::the predates-track verdict of the amendment holds the master commit of every real predates row at the pre-upgrade versions",
+        "tests/security-upgrade-p2-adversarial.test.ts::a pass row cannot hide a failure behind an exit code of zero passes every pass row of the real ledger",
+        "tests/security-upgrade-p2-adversarial.test.ts::a pass row cannot hide a failure behind an exit code of zero holds one exit code label in every pass log of the real ledger",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard fails a lockfile that holds two copies of next and one sits below the floor",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard records that an npm alias copy hides below the floor when a good copy is present",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard passes the real workspace file of the repository",
+        "tests/security-upgrade-p2-adversarial.test.ts::the real guard code fails the false passes of the guard passes the real lockfile of the repository"
+      ],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N3-candidate-tests.json"
+    },
+    {
+      "id": "N4",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N4 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N4-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate 'P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N4 /home/daniebo/Desktop/rama-worktrees/ts7-candidate'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N4-candidate.log",
+      "start_epoch": 1796201025,
+      "elapsed_s": 2,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 4.66,
+      "node_version": "24.19.0",
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N4-candidate-tests.json"
+    },
+    {
+      "id": "N5",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N5 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N5-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate 'P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N5 /home/daniebo/Desktop/rama-worktrees/ts7-candidate'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N5-candidate.log",
+      "start_epoch": 1796201028,
+      "elapsed_s": 1,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 4.66,
+      "node_version": "24.19.0",
+      "failing_tests": [],
+      "test_list": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/N5-candidate-tests.json"
+    },
+    {
+      "id": "N6",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N6 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N6-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate 'P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N6 /home/daniebo/Desktop/rama-worktrees/ts7-candidate'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N6-candidate.log",
+      "start_epoch": 1796201029,
+      "elapsed_s": 3,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 4.45,
+      "node_version": "24.19.0",
+      "failing_tests": [],
+      "test_list": null
+    },
+    {
+      "id": "N7",
+      "command": "HEAVY_PRIORITY=p2 HEAVY_MIN_AVAIL_MB=1500 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/gate.sh N7 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N7-candidate.log /home/daniebo/Desktop/rama-worktrees/ts7-candidate 'P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N7 /home/daniebo/Desktop/rama-worktrees/ts7-candidate'\"",
+      "exit": 0,
+      "log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-N7-candidate.log",
+      "start_epoch": 1796201032,
+      "elapsed_s": 1,
+      "load_policy": {
+        "max_load1": 6,
+        "wait_cap_s": 60
+      },
+      "load1_start": 4.45,
+      "node_version": "24.19.0",
+      "failing_tests": [],
+      "test_list": null
+    }
+  ],
+  "replacements": [
+    {
+      "tool": "domain-print-sync",
+      "replacement": "esbuild",
+      "exit": 0,
+      "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-probe-domain-print-sync.log"
+    },
+    {
+      "tool": "activity-tutorial-checker",
+      "replacement": "oxc-parser",
+      "exit": 0,
+      "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-probe-activity-tutorial-checker.log"
+    },
+    {
+      "tool": "ts-node",
+      "replacement": "tsx (scripts) and native Node TypeScript loading (jest configs)",
+      "exit": 0,
+      "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-probe-ts-node.log"
+    },
+    {
+      "tool": "tsup-dts",
+      "replacement": "tsc --emitDeclarationOnly of the TypeScript 7 CLI",
+      "exit": 0,
+      "probe_log": "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/raw-logs/K4-probe-tsup-dts.log"
+    }
+  ]
+}

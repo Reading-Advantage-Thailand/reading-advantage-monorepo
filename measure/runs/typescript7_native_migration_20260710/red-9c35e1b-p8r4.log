@@ -1,0 +1,103 @@
+# Measure Mid Red report: Phase 8, correction round 4
+
+- Role: Measure Mid Red. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)` (strategy section 8c).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- phase_base_sha: `533bee02285b0f95285621937c680039684b74cb`. role_base_sha: `7b7d0856c64b4f1aab7fe4bc06bd9ecf5cb827e2`. Both resolve by `git rev-parse`.
+- P8_CODE_BASE: `56524526fe78145e84ca7e2fbd9f69252273ccd5` (equals `origin/master`).
+- HEAD at the start: `7b7d0856c`. `git status --short` showed nothing. The worktree holds no unrelated user work.
+- Round kind: a gap-closing correction of three committed tests. The tests `P8AppRowTests.test_app_exceptions`, `P8AppRowTests.test_app_types_order`, and `P8PreexistingTests.test_p_exact_failure` already exist.
+- No product edit, no tree change, no push, no `gcloud`, no network call, no background shell, no `opencode` or `openchamber` call. No heavy job ran: every proof ran in Python on the committed module and on scratch copies under `/tmp/opencode`.
+
+## The defect
+
+Green measured all 40 rows and blocked on three guards. Each guard assumed a state that current master no longer has. The report is `measure/runs/typescript7_native_migration_20260710/green-dd4d7c8-p8.log` and the plan evidence is `dd4d7c898`.
+
+1. `test_app_exceptions` required the storytime control failing set to be a subset of the ten BE-P7-1 pairs. Master `a573d28ce` changed the root `.gcloudignore` after the pin `3b757ea85`, so the row 4b test of `apps/storytime/__tests__/p6-r8-review-build-files.test.ts` fails on both trees as an 11th failure.
+2. `test_app_types_order` required a seeded run that reports TS2307 and exits non-zero for both type rows. The www app imports no static asset module, so its seeded run exits 0 with 0 diagnostics.
+3. `test_p_exact_failure` required a non-empty control failing set for each group P row. `packages/codecamp-knowledge#tests` and `packages/mastery-runtime-compat#tests` are green on both trees at current master.
+
+## The fix
+
+Three guards changed. Every other rule stays strict.
+
+1. `test_app_exceptions` and `_exception_rule`: the storytime row may hold one named control failure outside the ten BE-P7-1 pairs. The name is the row 4b test of `apps/storytime/__tests__/p6-r8-review-build-files.test.ts`, and the test title must start with `4b the repo root .gcloudignore equals its text at`. The rule allows it only when it holds on both trees with the same first message line. The record must carry a finding for it with a non-empty owner, and the reason must name the row 4b test. Any other extra failure still fails. The ten-pair definition and the `BE-P7-1 pairs differ` check stay.
+2. `test_app_types_order`: the seeded run of `apps/storytime#types` must show TS2307 and exit non-zero. The seeded run of `apps/www-reading-advantage#types` may exit with any code, and the row must record it. The `GENERATED_TYPES_PRESENT=1` check and the build-before-types order check stay for both rows. The other apps stay unchanged.
+3. `test_p_exact_failure`: a group P row with an empty control failing set is classified `fixed` at current master, stays uncounted, and needs a record finding with a non-empty owner. The three scratch variants stay for a row with a non-empty control set.
+
+The strategy rows of the three guards now state the same rules.
+
+## Item (4): the closeout step 4
+
+The module holds no step-4 guard. The only closeout guard is `P8PhaseTests.test_closeout_step5_phase8_module`, which reads `closeout.json` and the module rerun log. The module names no closeout command script, so the Phase 6 closeout command is not read by any test. The strategy row 8c.14 step 4 asks for three closeout commands to exit 0, and the Phase 6 command is red at the base because `c106f2476` added one line to `measure/tech-debt.md` after the Phase 6 closeout ran.
+
+The orchestrator decided that step 4 accepts the Phase 6 command as red for that one named check, with the record naming `c106f2476` and the observed counts, and that any other Phase 6 failure still fails. No guard holds that rule, so no change was made for item (4). The orchestrator must decide whether a later round adds a step-4 guard.
+
+## Commands and results
+
+### The Red command (the three corrected guards, exit 0)
+
+```
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27 63e23d4b3 e0e21a3bf 078b3a398 b66386c9d dd4d7c898 7b7d0856c" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_exceptions measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_types_order measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests.test_p_exact_failure
+```
+
+- Result at `9c35e1b29`: `Ran 3 tests`, `OK`, exit 0.
+- The command names the three corrected guards because the gap-closing rule expects the Red command to pass. The full module command still fails on the one closeout guard, because `closeout.json` does not exist yet.
+
+### The full module command (the phase evidence)
+
+```
+PHASE_MODULE_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P8_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P8_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P8_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P8_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P8_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P8_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P8_GREEN_COMMITS="011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27 63e23d4b3 e0e21a3bf 078b3a398 b66386c9d dd4d7c898 7b7d0856c" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation
+```
+
+- Before the fix, at `7b7d0856c`: `Ran 55 tests`, `FAILED (failures=4)`, no `errors=` part, exit 1. The four failures are `test_app_exceptions`, `test_app_types_order`, `test_p_exact_failure`, and `test_closeout_step5_phase8_module`.
+- After the fix, at `9c35e1b29`: `Ran 55 tests`, `FAILED (failures=1)`, no `errors=` part, exit 1. The one failure is `test_closeout_step5_phase8_module`, because `evidence/phase8/closeout.json` does not exist yet.
+- The set of failing test names is equal before and after, less the three corrected guards. The command `diff` of the two sorted name lists shows three removed lines and no added line.
+
+### Scratch mutations (the breakage proofs)
+
+A scratch copy of the Phase 8 evidence folder sat at `/tmp/opencode/p8r4/phase8`, with a pristine copy beside it. Each run set `P8_EVIDENCE_DIR` to the scratch copy and ran one guard.
+
+| Item | Mutation | Guard | Result |
+| --- | --- | --- | --- |
+| (1) | Rename the storytime control failure `holds the media list document` in the log and in the JSON report | `P8AppRowTests.test_app_exceptions` | exit 1, `False is not true : BE-P7-1 covers another test` |
+| (1) | Remove the row 4b failure from the storytime candidate log and from the candidate JSON report | `P8AppRowTests.test_app_exceptions` | exit 1, `0 != 1 : BE-P7-1 extra failure is not on the candidate` |
+| (2) | Set `GENERATED_TYPES_PRESENT=0` in the www types control log | `P8AppRowTests.test_app_types_order` | exit 1, `'0' != '1'` |
+| (2) | Set `EXIT=0` in the storytime seeded control log | `P8AppRowTests.test_app_types_order` | exit 1, `0 == 0 : a seeded run exits zero` |
+| (2) | Remove the seeded gate from the www types row gate list in the record | `P8AppRowTests.test_app_types_order` | exit 1, `False is not true : a seeded run is not recorded in the row: apps/www-reading-advantage#types` |
+| (3) | Set the finding of `packages/codecamp-knowledge#tests` to null in the record | `P8PreexistingTests.test_p_exact_failure` | exit 1, `None is not an instance of <class 'dict'> : an empty control row has no finding: packages/codecamp-knowledge#tests` |
+
+- The control run without a mutation passes: `test_app_exceptions` exits 0.
+- The scratch folder `/tmp/opencode/p8r4` was removed after the proofs. No file of the repository changed during the proofs.
+
+## Commits
+
+- `9c35e1b29` `test(measure): ts7 p8 master drift guards (track_id: typescript7_native_migration_20260710)`: the test module and the three strategy rows.
+- The plan line and this run log sit in the next commit. It touches only `measure/`.
+
+## Deviations
+
+- The Red command names the three corrected guards inside the module command. The full module command cannot pass yet, because the closeout step 5 guard reads `closeout.json`, which Green cannot write while the three guards fail. The gap-closing rule expects the Red command to pass.
+- Item (4) has no change. The module holds no closeout step 4 guard, so the orchestrator decision has no module rule to narrow.
+
+## Facts changed (company-facing)
+
+- None. This role changed a Measure test module, three Measure strategy rows, a Measure plan line, and this run log.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+baseline_sha: 533bee02285b0f95285621937c680039684b74cb
+resulting_head: 9c35e1b29 (test module and strategy rows); the plan line and this run log follow in the next commit
+commits: 9c35e1b29 (test module and strategy rows); plan line and run-log commit follow
+tests_run: RED_TEST_COMMAND `python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_exceptions measure.tests.test_typescript7_native_migration_phase8_revalidation.P8AppRowTests.test_app_types_order measure.tests.test_typescript7_native_migration_phase8_revalidation.P8PreexistingTests.test_p_exact_failure` with the Phase 8 environment at 9c35e1b29: Ran 3 tests, OK, exit 0; full module command `python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase8_revalidation`: Ran 55 tests, FAILED (failures=1), no errors part, exit 1, and the failing set equals the set at 7b7d0856c (Ran 55 tests, FAILED (failures=4)) less test_app_exceptions, test_app_types_order, and test_p_exact_failure; six scratch mutations each fail the named guard; the unmutated control run exits 0
+files_changed: measure/tests/test_typescript7_native_migration_phase8_revalidation.py; measure/tracks/typescript7_native_migration_20260710/test-strategy.md; measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/red-9c35e1b-p8r4.log
+plan_updates: one line under Phase 8 names the correction commit 9c35e1b29, the three narrowed guards, the six scratch mutations, the counts 4 to 1, and the item (4) finding
+known_failures: the full module keeps one failure, P8PhaseTests.test_closeout_step5_phase8_module, because evidence/phase8/closeout.json does not exist yet; Green writes it when the module is green except for its own first-run failure
+red_kind: gap_closing
+gaps: P8-GREEN-BLOCK-r2 (1) (2) (3) (4)
+breakage_proof: (1) an extra unnamed storytime failure, the control failure `holds the media list document` renamed in the log and in the JSON report, fails P8AppRowTests.test_app_exceptions with exit 1 and `False is not true : BE-P7-1 covers another test`; (1) a 4b failure on one tree only, the row 4b failure removed from the storytime candidate log and candidate JSON report, fails the same guard with exit 1 and `0 != 1 : BE-P7-1 extra failure is not on the candidate`; (2) a missing GENERATED_TYPES_PRESENT for www, `GENERATED_TYPES_PRESENT=0` in the www types control log, fails P8AppRowTests.test_app_types_order with exit 1 and `'0' != '1'`; (2) a storytime seeded run with exit 0, `EXIT=0` in the storytime seeded control log, fails the same guard with exit 1 and `0 == 0 : a seeded run exits zero`; (2) a www seeded run that is not recorded, the seeded gate removed from the www types row gate list, fails the same guard with exit 1 and `False is not true : a seeded run is not recorded in the row: apps/www-reading-advantage#types`; (3) an empty-control P row with no finding, the finding of packages/codecamp-knowledge#tests set to null in the record, fails P8PreexistingTests.test_p_exact_failure with exit 1 and `None is not an instance of <class 'dict'> : an empty control row has no finding: packages/codecamp-knowledge#tests`; every run used P8_EVIDENCE_DIR=<scratch copy> with the Phase 8 environment and one named guard; (4) has no run because the module holds no closeout step 4 guard, so no test can break
+handoff: Green resumes at P8.2 and P8.4 with the same trees and the same evidence; the three guards now pass on the real inputs. The storytime row 4b failure may sit in the record as the named control-only failure, and it needs a finding with a non-empty owner. The www seeded run may exit 0 as long as the row records it. A group P row with an empty control set is fixed at master, uncounted, and needs a finding with an owner. The full module now fails only on `test_closeout_step5_phase8_module`, because `evidence/phase8/closeout.json` does not exist; Green writes it with the step 5 rule of 8c.14 and reruns the module with P8_CLOSEOUT_RERUN=1. The orchestrator must still decide item (4): the module holds no closeout step 4 guard, so the Phase 6 closeout command is unchecked by the module, and the strategy row 8c.14 step 4 still asks for three closeout commands to exit 0. Defaults taken that the orchestrator can reverse: the row 4b title must start with `4b the repo root .gcloudignore equals its text at` in the file `apps/storytime/__tests__/p6-r8-review-build-files.test.ts`, the row 4b finding reason must name `4b` or `p6-r8-review-build-files`, the www seeded run is recorded when the row gate list names its log or its gate id, and an empty-control group P row is fixed when the candidate set is empty and both exits are 0. No user question needed.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,111 @@
+GATE=P8.2-storytime-tests-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/tests-job8.sh /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 apps/storytime /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/raw-logs/P8.2-storytime-tests-ctl.json 900
+START_EPOCH=1796400475
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.91
+MEMAVAIL_MB_START=23302
+SWAPFREE_KIB_START=12582204
+DISK_FREE_MB=439333
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+VITEST_OUTPUT_LINES=271
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/raw-logs/P8.2-storytime-tests-ctl.json
+TESTS_PASSED=2021
+TESTS_FAILED=11
+FAIL __tests__/p6-r8-review-build-files.test.ts :: row 4: the CD build files stay as they are > 4b the repo root .gcloudignore equals its text at the base commit :: AssertionError: expected '.git\n.gitignore\napps/*\n!apps/accou…' to be '.git\n.gitignore\napps/*\n!apps/accou…' // Object.is equality
+FAIL __tests__/phase5-adversarial.test.ts :: Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document :: AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+FAIL __tests__/phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list :: Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'
+FAIL __tests__/phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document) :: Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md'
+FAIL __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > holds the media list document :: AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+FAIL __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once :: AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+FAIL __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list :: AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+FAIL __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type :: AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+FAIL __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file :: AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+FAIL __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank :: AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+FAIL __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps :: AssertionError: Missing /home/daniebo/Desktop/rama-worktrees/ts7-control-p8/measure/runs/storytime_app_rebuild_20261025/media-list-w01.md: expected false to be true // Object.is equality
+Tests  11 failed | 2021 passed (2032)
+TESTS_EXIT=1
+SWAPFREE_KIB_END=11552552
+DISK_FREE_MB_END=438090
+EXIT=1
+ELAPSED_S=184

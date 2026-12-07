@@ -1,0 +1,42 @@
+GATE=K4-probe-tsup-dts
+START_EPOCH=1796201038
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+TOOL=tsup-dts
+TREE=candidate
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate
+TSC_VERSION_ROOT=Version 7.0.2
+REPLACEMENT=tsc --emitDeclarationOnly of the TypeScript 7 CLI
+TSC7_VERSION=Version 7.0.2
+TSC7_EMIT_EXIT=2
+TSC7_DIAGNOSTICS=1
+TSC7_EMITTED_DTS_FILES=27
+src/__tests__/phaser-version.test.ts(1,30): error TS2591: Cannot find name 'node:fs'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+DTS_PACKAGE=utils CONTROL_BUILD_EXIT=0 CANDIDATE_BUILD_EXIT=0
+DTS_TARGET=utils/./dist/index.d.ts names=5 equal=true
+DTS_TARGET=utils/./dist/cn.d.ts names=1 equal=true
+DTS_TARGET=utils/./dist/ffmpeg-process.d.ts names=2 equal=true
+DTS_TARGET=utils/./dist/structured-error.d.ts names=4 equal=true
+DTS_TARGET=utils/./dist/hooks/index.d.ts names=2 equal=true
+DTS_PACKAGE=ui CONTROL_BUILD_EXIT=0 CANDIDATE_BUILD_EXIT=0
+DTS_TARGET=ui/./dist/index.d.ts names=63 equal=true
+DTS_TARGET=ui/./dist/client.d.ts names=2 equal=true
+DTS_PACKAGE=avatar-kit CONTROL_BUILD_EXIT=0 CANDIDATE_BUILD_EXIT=0
+DTS_TARGET=avatar-kit/./dist/index.d.ts names=42 equal=true
+DTS_PACKAGE=game-contracts CONTROL_BUILD_EXIT=0 CANDIDATE_BUILD_EXIT=0
+DTS_TARGET=game-contracts/./dist/index.d.ts names=257 equal=true
+DTS_PACKAGE=auth-client CONTROL_BUILD_EXIT=0 CANDIDATE_BUILD_EXIT=0
+DTS_TARGET=auth-client/./dist/index.d.ts names=8 equal=true
+DTS_ALL_OK=1
+DTS_OK=1
+PROBE_EXIT=0
+--- probe output
+CONTROL_COMPILER=5.9.3
+DTS_EXPORTS_TSUP=257
+DTS_EXPORTS_TSC7=257
+DTS_ONLY_TSUP= (0)
+DTS_ONLY_TSC7= (0)
+DTS_EXPORT_SETS_EQUAL=true
+EXIT=0
+ELAPSED_S=45

@@ -1,0 +1,6 @@
+CMD=npm view typescript versions --json
+NPM_VIEW_EXIT=0
+REGISTRY_VERSIONS_TOTAL=3901
+TS7_DEV_BUILDS_OMITTED=138
+TS7_VERSIONS=7.0.1-rc,7.0.2,7.1.0-beta
+LATEST_TAG=latest 7.0.2 (npm view typescript dist-tags --json)

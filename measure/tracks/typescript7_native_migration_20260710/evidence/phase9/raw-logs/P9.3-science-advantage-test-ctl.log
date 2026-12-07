@@ -1,0 +1,225 @@
+GATE=P9.3-science-advantage-test-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 science-advantage none
+START_EPOCH=1796493415
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=1.37
+MEMAVAIL_MB_START=23156
+DISK_FREE_MB=406895
+TEST_SCRIPT=vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/science-advantage
+
+[vitest.integration] Migrating test DB → postgresql://postgres:postgres@localhost:5432/science_advantage_test
+[migrate] DIRECT_DATABASE_URL is not set; falling back to DATABASE_URL.
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P06',
+  message: 'schema "drizzle" already exists, skipping',
+  file: 'schemacmds.c',
+  line: '132',
+  routine: 'CreateSchemaCommand'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "__drizzle_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts (71 tests | 3 failed) 979ms
+       × §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions 378ms
+       × §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2) 1ms
+       × §13.2 — measure/tech-debt.md has ≤ 50 lines (PASS per audit: 39 lines) 1ms
+no such table: nodes
+no such table: nodes
+no such table: nodes
+no such table: nodes
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts (38 tests | 4 failed) 896ms
+       × build-graph indexes at least one science-advantage file 197ms
+       × build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed) 197ms
+       × build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract) 199ms
+       × build-graph indexes current auth, AI, and instrumentation files 193ms
+ ❯ lib/__tests__/audit-phase4-classify-findings.test.ts (5 tests | 1 failed) 14ms
+       × measure/tech-debt.md has ≤ 50 lines (per protocol §13.2) 3ms
+ ❯ lib/__tests__/housekeeping-phase12-closeout.test.ts (9 tests | 1 failed) 8ms
+     × §1.3 — file length stays at or below the 50-line curated-memory cap 3ms
+no such table: nodes
+ ❯ lib/__tests__/audit-phase0-setup.test.ts (9 tests | 1 failed) 214ms
+       × build-graph stats reports Total files > 0 203ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/__tests__/audit-phase0-setup.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 0: Setup) > Protocol §14.1 — graph.db is populated > build-graph stats reports Total files > 0
+Error: Command failed: build-graph stats /home/daniebo/Desktop/rama-worktrees/ts7-phase5/graph.db
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase0-setup.test.ts:50:10
+     48|
+     49| function runCaptured(command: string, args: string[]): string {
+     50|   return execFileSync(command, args, { cwd: MONOREPO_ROOT, encoding: '…
+       |          ^
+     51| }
+     52|
+ ❯ lib/__tests__/audit-phase0-setup.test.ts:61:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph indexes at least one science-advantage file
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-phase5/graph.db SELECT COUNT(*) FROM nodes WHERE file_path LIKE '%science-advantage%' AND type = 'file'
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:284:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-phase5/graph.db SELECT COUNT(DISTINCT file_path) FROM nodes WHERE type = 'route' AND file_path LIKE '%apps/science-advantage/app/api/%/route.ts'
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:302:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-phase5/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path LIKE '%/route.ts' ORDER BY file_path
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:580:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  lib/__tests__/audit-phase1-discovery.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes current auth, AI, and instrumentation files
+Error: Command failed: build-graph query /home/daniebo/Desktop/rama-worktrees/ts7-phase5/graph.db SELECT DISTINCT file_path FROM nodes WHERE type = 'file' AND file_path LIKE '%science-advantage%' AND file_path NOT LIKE '%/route.ts' ORDER BY file_path
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase1-discovery.test.ts:67:10
+     65|
+     66| function runCaptured(command: string, args: string[]): string {
+     67|   return execFileSync(command, args, {
+       |          ^
+     68|     cwd: MONOREPO_ROOT,
+     69|     encoding: 'utf-8',
+ ❯ lib/__tests__/audit-phase1-discovery.test.ts:606:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  lib/__tests__/audit-phase2-static-analysis.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 4: Auth (cross-validated with build-graph) > §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions
+Error: Command failed (4): build-graph search /home/daniebo/Desktop/rama-worktrees/ts7-phase5/graph.db bcrypt
+no such table: nodes
+
+ ❯ runCaptured lib/__tests__/audit-phase2-static-analysis.test.ts:103:11
+    101|   if (result.error) throw result.error;
+    102|   if (result.status !== 0 && result.status !== 1) {
+    103|     throw new Error(
+       |           ^
+    104|       `Command failed (${result.status}): ${command} ${args.join(' ')}…
+    105|     );
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts:549:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  lib/__tests__/audit-phase2-static-analysis.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 11: Documentation > §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2)
+AssertionError: graph.db should be > 100 KB: expected 0 to be greater than 100000
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts:955:56
+    953|       const stat = await fs.stat(GRAPH_DB);
+    954|       expect(stat.isFile()).toBe(true);
+    955|       expect(stat.size, 'graph.db should be > 100 KB').toBeGreaterThan…
+       |                                                        ^
+    956|       const ageMs = Date.now() - stat.mtime.getTime();
+    957|       expect(ageMs, 'graph.db should be < 24h old').toBeLessThan(24 * …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  lib/__tests__/audit-phase2-static-analysis.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 13: Workflow & Tooling > §13.2 — measure/tech-debt.md has ≤ 50 lines (PASS per audit: 39 lines)
+AssertionError: tech-debt.md should be ≤ 50 lines: expected 57 to be less than or equal to 50
+ ❯ lib/__tests__/audit-phase2-static-analysis.test.ts:1060:58
+    1058|       );
+    1059|       const lines = contents.trimEnd().split('\n').length;
+    1060|       expect(lines, 'tech-debt.md should be ≤ 50 lines').toBeLessThanO…
+       |                                                          ^
+    1061|     });
+    1062|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  lib/__tests__/audit-phase4-classify-findings.test.ts > AGENTS.md Compliance Audit — science-advantage (Phase 4: Classify Findings) > Phase 4.4 — tech-debt.md line count > measure/tech-debt.md has ≤ 50 lines (per protocol §13.2)
+AssertionError: tech-debt.md should be ≤ 50 lines per protocol §13.2 / AGENTS.md §Tech Debt Registry: expected 57 to be less than or equal to 50
+ ❯ lib/__tests__/audit-phase4-classify-findings.test.ts:368:9
+    366|         lines,
+    367|         'tech-debt.md should be ≤ 50 lines per protocol §13.2 / AGENTS…
+    368|       ).toBeLessThanOrEqual(50);
+       |         ^
+    369|     });
+    370|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  lib/__tests__/housekeeping-phase12-closeout.test.ts > §1 measure/tech-debt.md closeout (F-205/F-503/F-705/F-1102/F-1201/F-1202/F-1207/F-1301/F-1305) > §1.3 — file length stays at or below the 50-line curated-memory cap
+AssertionError: expected 57 to be less than or equal to 50
+ ❯ lib/__tests__/housekeeping-phase12-closeout.test.ts:152:23
+    150|       ? content.slice(0, -1).split('\n').length
+    151|       : content.split('\n').length;
+    152|     expect(lineCount).toBeLessThanOrEqual(50);
+       |                       ^
+    153|   });
+    154| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  5 failed | 140 passed | 1 skipped (146)
+      Tests  10 failed | 1578 passed | 1 skipped (1589)
+   Start at  00:56:56
+   Duration  137.92s (transform 4.28s, setup 6.16s, import 23.02s, tests 32.38s, environment 62.47s)
+
+Tests  1578 passed
+FAIL lib/__tests__/audit-phase0-setup.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 0: Setup) > Protocol §14.1 — graph.db is populated > build-graph stats reports Total files > 0
+FAIL lib/__tests__/audit-phase1-discovery.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph indexes at least one science-advantage file
+FAIL lib/__tests__/audit-phase1-discovery.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)
+FAIL lib/__tests__/audit-phase1-discovery.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)
+FAIL lib/__tests__/audit-phase1-discovery.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes current auth, AI, and instrumentation files
+FAIL lib/__tests__/audit-phase2-static-analysis.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 4: Auth (cross-validated with build-graph) > §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions
+FAIL lib/__tests__/audit-phase2-static-analysis.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 11: Documentation > §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2)
+FAIL lib/__tests__/audit-phase2-static-analysis.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 13: Workflow & Tooling > §13.2 — measure/tech-debt.md has ≤ 50 lines (PASS per audit: 39 lines)
+FAIL lib/__tests__/audit-phase4-classify-findings.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 4: Classify Findings) > Phase 4.4 — tech-debt.md line count > measure/tech-debt.md has ≤ 50 lines (per protocol §13.2)
+FAIL lib/__tests__/housekeeping-phase12-closeout.test.ts :: §1 measure/tech-debt.md closeout (F-205/F-503/F-705/F-1102/F-1201/F-1202/F-1207/F-1301/F-1305) > §1.3 — file length stays at or below the 50-line curated-memory cap
+TESTS_BASELINE=none
+TESTS_FAILURE_COUNT=10
+TESTS_RAW_EXIT=1
+TESTS_EXIT=1
+MEMAVAIL_MB_END=16826
+EXIT=1
+ELAPSED_S=139

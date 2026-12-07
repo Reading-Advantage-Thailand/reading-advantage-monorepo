@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "b357cc906cefc0fd5ba89973445f437e597afe76",
+  "role_base_sha": "b357cc906cefc0fd5ba89973445f437e597afe76",
+  "audited_head_sha": "b357cc906cefc0fd5ba89973445f437e597afe76",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "status": "pass",
+  "summary": "All requested mutations are caught by the complete guard suite at b357cc906. Both prior Major findings are withdrawn. The role HEAD advanced independently during the audit.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Minor] Attack 2: the manifest-only alias still passes the instances guard, but the candidate alias and root-freeze guards reject it. The installed-root mutation also fails the instances guard. This is a previously reported redundant guard gap."
+  ],
+  "evidence": [
+    "Baseline: the scratch role held b357cc906cefc0fd5ba89973445f437e597afe76 and the candidate held 37caa96df37c53f2b60c5bc05d701f3931c86c65. PROJECT_TESTS ran 77 tests in 36.722 seconds, exit 0, OK. Only copied evidence paths changed for relocation.",
+    "Attack 1 CAUGHT: change scratch role pnpm-workspace.yaml overrides.typescript from 5.9.3 to 7.0.2. P5RootFreezeTests.test_root_files_equal_phase_base and test_root_pin_values exit 1. H2 exits 1 and adds the exact override test failure; the clean run has only the previously recorded baseline failure.",
+    "Attack 2 CAUGHT overall: replace scratch candidate overrides.typescript 7.0.2 with npm:typescript@5.9.3. P5CandidateTests.test_no_blanket_alias_on_candidate and test_root_files_frozen_on_candidate exit 1. test_candidate_typescript_instances exits 0 for the manifest-only edit, then exits 1 for the resulting installed 5.9.3 root.",
+    "Attack 3 CAUGHT: change the candidate root override and installed root TypeScript resolution to 5.9.3. Keep the tool pins. P5CandidateTests.test_candidate_cli, test_check_types_workspaces_use_ts7 and test_root_files_frozen_on_candidate exit 1.",
+    "Attack 4 CAUGHT: make the analyzer workspace resolve its own installed TypeScript 5.9.3 copy. P5CandidateTests.test_check_types_workspaces_use_ts7 exits 1.",
+    "Attack 5 CAUGHT: set marketing replacement name to oxc-parser and class to ast-parser. P5DecisionTests.test_decision_rules exits 1 and rejects getAliasedSymbol.",
+    "Attack 6 CAUGHT: move ModuleKind from present_members to absent_members in the domain-print-sync row. P5DecisionTests.test_absent_present_recomputed exits 1.",
+    "Attack 7 CAUGHT: point cli.candidate_log to cli.control_log; P5CandidateTests.test_candidate_cli exits 1. Point candidate N2 log to N2.log and copy the control timing fields; test_candidate_gate_entries_valid exits 1 on the missing Node version label.",
+    "Attack 8 CAUGHT: add a TypeScript importer with a never comment in packages/activity-tutorial/src/phase5-adv-import.ts. Add projectService: true to packages/config/eslint/index.js. P5DecisionTests.test_unlisted_importers_closed and test_eslint_not_type_aware exit 1.",
+    "D5 CAUGHT: regenerate the full candidate patch with the harmless unapproved fixture packages/activity-tutorial/src/phase5-adv-scratch.ts and its local import in the no-pin checker. P5CandidateTests.test_candidate_patch_scope exits 1 for the unapproved path. The control diff without the import also exits 1.",
+    "F1 withdrawn: the exact D5 mutation that passed on 390cdc418 now fails test_candidate_patch_scope at line 3332 on b357cc906.",
+    "D3 CAUGHT: change only the first N3 compact candidate report status from passed to failed. The test is packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts::sync-print-kit copies the allowlisted files and records the commit. Leave candidate-gates.json unchanged. The old summary and gate-log checks exit 0; P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports exits 1 and names the omitted test.",
+    "F2 withdrawn: the exact D3 mutation that passed on 390cdc418 now fails P5R3GapTests.test_candidate_gate_failures_match_the_raw_reports at line 4460 on b357cc906.",
+    "R3 tutorial parameter shape CAUGHT: revert the parameter name mapping to the old identifier-only behavior. P5R3GapTests.test_activity_tutorial_checker_parity exits 1 on default and rest cases.",
+    "R3 ts-node route CAUGHT: revert only apps/reading-advantage/package.json backfill:schools from tsx to ts-node. P5R3GapTests.test_candidate_ts_node_scripts_use_the_configured_loader and test_candidate_loader_dry_start_exits_zero exit 1. The database script never runs.",
+    "R3 legacy declaration script CAUGHT: add build:legacy-dts = tsup --dts to packages/utils/package.json. P5R3GapTests.test_candidate_has_no_legacy_dts_script exits 1.",
+    "R3 watch row CAUGHT: remove the packages/utils watch_dts row from tool-decisions.json. P5R3GapTests.test_candidate_watch_declaration_contract exits 1 and names the missing row.",
+    "H2 control: exit 1, 29 passed, 1 failed. The same failing test and diagnostic appear in the committed H2-version-guard.log and plan.md:1409. The override test passes on the restored control and fails only with the override mutation. No new H2 failure exists on the unmodified copy.",
+    "A7: attack 8 catches the importer despite the never comment. A4 marker consistency is outside this module. A5: PROJECT_TESTS exits 0.",
+    "At the end of the run, the shared role HEAD advanced independently to ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19. The candidate remains 37caa96df37c53f2b60c5bc05d701f3931c86c65. The audit applies only to the verified scratch HEAD b357cc906. It cannot authorize acceptance of a later HEAD. No role or candidate source file changed by this audit; no commit, network request, push, or deployment occurred."
+  ],
+  "commands": [
+    "PROJECT_TESTS=HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CTRL_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' P5_PROBE_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probe' P5_CAND_DIR='/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/candidate' P5_GREEN_COMMITS='489f608 50fc880 e16446a 0be12f5 6113f58 ebe557b 98d96ee 007afe4 390cdc4 6691b29 b357cc9' python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling\"",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"python3 '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/probes.py'\"",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 COREPACK_ENABLE_NETWORK=0 pnpm_config_offline=true bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd '/home/daniebo/Desktop/rama-worktrees/ts7-adv-scratch/role' && CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1\""
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/adversarial-testing-b357cc9.json",
+    "measure/runs/typescript7_native_migration_20260710/adversarial-testing-b357cc9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The prior D5 and D3 mutations now fail their guards; all four additional behavior mutations fail."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The full 77-test baseline passes and each requested mutation has a guard failure."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Only scratch copies received mutations; the original candidate HEAD did not change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The baseline, mutation commands and H2 control outputs are in the log."
+    }
+  ]
+}

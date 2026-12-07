@@ -1,0 +1,118 @@
+# Measure Review A round 2: Phase 8 re-review
+
+- Role: Measure Review A (correctness and architecture). Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 8: Fresh current-code revalidation (future, 1 working day)`.
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`.
+- Route: `opencode/mimo-v2.6-flash-free`.
+- Round 1 result re-reviewed: `review-a-3387106.json` (provisional FAIL, F1 to F4).
+
+## Provenance
+
+`git rev-parse HEAD` returned `b899ef6194ce485c9cbdbd94df2c140c6d2203c7`. It equals
+`audited_head_sha` and `role_base_sha`. `git status --porcelain` returned 0 lines, so the tree is
+clean. `phase_base_sha` `533bee02285b0f95285621937c680039684b74cb` resolves. The audited range
+`533bee02..b899ef619` holds 36 commits. Every path in that range starts with `measure/`, so the
+phase touches no product file, manifest, lock, `tsconfig`, CI file or `turbo.json`.
+The remediation range `338710622..b899ef619` holds 6 commits and 12 files, all under `measure/`.
+
+## Re-review of F1 to F4
+
+- F1 (Blocker, stale drift record) is fixed. The recompute
+  `git diff --name-only 56524526fe78145e84ca7e2fbd9f69252273ccd5 origin/master -- apps packages
+  services tests scripts package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json .github
+  .gcloudignore` returns exactly `apps/storytime/__tests__/p6-r8-review-build-files.test.ts`.
+  `origin/master` is `7e31c9b2e0e1f6fc4853355516d8f0ab6fd0557b`. The record at
+  `revalidation-record.json:87-95` holds that path, `drift_status=drifted`, the drift note, and the
+  decision `accepted by the orchestrator, no re-pin`. `P8RecordTests.test_drift_recorded` passes in
+  the run below. I removed `drift_paths`, set it to `[]`, and set it to a wrong path in three
+  scratch copies: each run exits 1. `origin/master:apps/storytime/__tests__/p6-r8-review-build-files.test.ts:49`
+  holds `const ROOT_IGNORE_COMMIT = "a573d28ce"`, and the code base holds none, so the drift is the
+  master fix itself. Withdrawn.
+- F2 (Major, deploy-word guard) is fixed on every instance it named. The probe
+  `review-a-probe-deploy-guard.py` returns a hit for all 20 commands, and no hit for `.gcloudignore`
+  and `review.gcloudignore`. A planted `gcloud builds submit` in a raw log, and a planted
+  `gcloud workflows deploy` in a script, each make `P8RecordTests.test_no_cloud_or_deploy` exit 1.
+  The strategy row `test-strategy.md:4143` now names the added groups. `GCLOUD_COMMAND_GROUPS`
+  grows from 23 to 81. The literal generic rule stays unused, and I confirmed the reason: the real
+  storytime evidence holds `gcloud works`, `gcloud still`, `gcloud makes`, `gcloud call` and
+  `gcloud builder`, 4 hits each. The residual gap is re-raised as F5 below. Withdrawn.
+- F3 (Major, step-5 guard) is fixed. The guard now reads `_p8_module_test_names`,
+  `_p8_result_lines`, `_p8_unittest_total`, `_p8_failed_once`, `_p8_final_ok` and `_p8_first_start`
+  (`test_typescript7_native_migration_phase8_revalidation.py:3458-3575`). The stub rerun fixtures
+  (`OK` only, `Ran 54`, no `EXIT`) each exit 1. The weak first-log fixtures (`Ran 54`, no `EXIT`,
+  one skipped test) each exit 1. A first log with two `FAIL:` lines exits 1. A missing rerun log
+  exits 1 unmarked and exits 0 only in the marked live run, which 7c.14 allows. Withdrawn.
+- F4 (Nit, plan wording) is fixed. `plan.md:4220` names rows 12, 14, 16 and 18, the four app types
+  rows of the strategy table `test-strategy.md:4006-4013`. `plan.md:4228` names 17 types rows in
+  rows 20 to 36 and row 19 as the tests row, equal to group F's 18 rows. Withdrawn.
+
+## Guards not weakened
+
+The module diff touches only the group list, the pattern constants, the `_p8_*` helpers and the
+step-5 test body. `FORBIDDEN_DEPLOY_COMMANDS` still holds 4 entries. `test_drift_recorded`,
+`test_row_set_recompute`, `test_record_complete`, `test_plan_claims` and the seven frozen earlier
+modules are unchanged. `P8CommonTests.test_earlier_modules_frozen` passes. The widened group list
+makes the deploy guard stricter, and the run below shows no false hit on the real evidence.
+
+## Recomputes
+
+- Drift list: one path, equal to the record.
+- Rows: 40. Groups 18 R, 18 F, 4 P. `P8CommonTests.test_row_set_recompute` passes with
+  `The 40 row ids split into 18 R, 18 F, and 4 P rows.`
+- Counted rows: 37. Uncounted: `apps/storytime#tests`, `packages/codecamp-knowledge#tests`,
+  `packages/mastery-runtime-compat#tests`. `verdict.counted_total` is 37 and
+  `verdict.status` is `findings`.
+- Classifications: 34 `fixed`, 5 `baseline-equal`, 1 `control-red-uncovered`.
+- Test classes: 55 tests over 9 classes (5, 1, 12, 7, 10, 4, 5, 10, 1). The plan's per-task counts
+  are the sums of the classes each names: 17, 25, 10, 4, 5, 10.
+
+## Strict step-5 logs
+
+- `P8-closeout-phase8-module-first.log`: `START_EPOCH=1796422208`, `Ran 55 tests`, 54 `ok`, one
+  `FAIL:` on `P8PhaseTests.test_closeout_step5_phase8_module`, `FAILED (failures=1)`, `EXIT=1`,
+  no skip.
+- `P8-closeout-phase8-module-rerun.log`: `START_EPOCH=1796422227` (later), `Ran 55 tests`, 55 `ok`,
+  no `FAIL`, one `OK`, `EXIT=0`, `CMD=P8_CLOSEOUT_RERUN=1 bash .../closeout-phase8-module.sh`.
+- `closeout-logs/final-module-unmarked.log` and `final-module-complete.log`: `Ran 55 tests`, `OK`,
+  55 `ok` lines each.
+- `closeout.json` step 5 records `first_run_ran=55`, `rerun_ran=55`, `final_unmarked_ran=55`.
+
+## GREEN_TEST_COMMAND run
+
+Run once at this HEAD under `heavy-run.sh`, the exact command of `green-b9fd4ac-p8ra.log:71`:
+`Ran 55 tests in 10.241s`, `OK`, exit 0. `P8RecordTests.test_drift_recorded`,
+`P8RecordTests.test_no_cloud_or_deploy` and `P8PhaseTests.test_closeout_step5_phase8_module` all
+report `ok`.
+
+## Anti-pattern checks
+
+- A4 vacuous pass: the drift guard fails on a missing, empty and wrong `drift_paths`. The step-5
+  guard fails on a missing rerun log when unmarked. The deploy guard fails on an empty raw-logs
+  folder and on a missing evidence file. No check passes on a missing deliverable.
+- A3 digit-only count: the module parses counts with `_labeled_int`, `_labeled_line_value` and the
+  labeled `Ran (\d+) tests? in ` pattern. No bare-digit assertion exists.
+- A5 false claim: `plan.md` holds no `PASS=`, `FAIL=0` or `all checks pass` claim. Its Phase 8
+  counts match the record and the logs, except the two wrong counts in F7.
+
+## New findings
+
+- F5: residual deploy-guard coverage (Nit).
+- F6: the step-5 guard does not bind the rerun `CMD=` line to the closeout script, so the plan claim
+  `matches 7c.14 exactly` overstates (Nit).
+- F7: `plan.md:4323` and `red-159e283-p8r5.log:23` say `23 to 77 groups`; the tuple holds 81 (Nit).
+
+No Blocker and no Major remain.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: pass
+track: typescript7_native_migration_20260710
+phase: Phase 8: Fresh current-code revalidation (future, 1 working day)
+commits: none
+tests_run: the GREEN_TEST_COMMAND of green-b9fd4ac-p8ra.log run once under heavy-run: Ran 55 tests, OK, exit 0; the deploy probe returned 20 hits and 2 clean file names; the step-5 fixtures (3 stub rerun logs, 3 weak first logs, 1 two-failure first log, 1 missing rerun log) each exited 1 except the marked missing case; the drift fixtures (missing, empty, wrong) each exited 1; planted gcloud builds submit and gcloud workflows deploy each exited 1, planted gcloud firebase deploy exited 0
+files_changed: review-a-b899ef6.json and review-a-b899ef6.log only
+plan_updates: none
+known_failures: F5 closed deploy-group set leaves gcloud firebase uncovered; F6 rerun CMD not bound to the closeout script; F7 plan and red log say 23 to 77 groups and the tuple holds 81
+handoff: Phase 8 passes Review A round 2. F1 to F4 are fixed and withdrawn. The drift is recorded as accepted with no re-pin. The full module returns 55 OK at this HEAD. Route F5, F6 and F7 as Nits. Phase 9 starts from current master 7e31c9b2e and owns the two green pre-existing rows and the closeout step 4 record drift.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

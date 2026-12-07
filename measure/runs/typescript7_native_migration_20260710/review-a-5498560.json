@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 7: App regressions (future, 1 to 2 working days)",
+  "baseline_sha": "54985607e96401fcd4f1b31392484a652a875f3c",
+  "role_base_sha": "54985607e96401fcd4f1b31392484a652a875f3c",
+  "audited_head_sha": "54985607e96401fcd4f1b31392484a652a875f3c",
+  "phase_base_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "status": "pass",
+  "summary": "Re-review of Review A F1, F2 and F3 at 54985607e. All three are closed. The diff 41fd9a63a..54985607e touches only measure/ paths. The candidate, the lock, the root files, and the CI files are unchanged. The Phase 7 module is unchanged since my first pass and passes 99 of 99. The strategy violation list is empty. Two new Minor observations are recorded. The phase holds no Blocker and no Major.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 [Minor] evidence/phase7/app-record.json:691 still holds an empty top-level consumers list. Section 7c.4 names that key as the holder of the 8 consumer apps with their R18 results. The list itself sits at app-record.json:574 under the primary-advantage apps entry, where the module reads it, and the module validates all 8 entries against a recompute of the manifests. The data requirement holds; only the placement differs from the wording.",
+    "F5 [Minor] The committed command in P7.5-standalone-control.log:4 does not reproduce the recorded labels. The control .next/standalone folder was removed by the R13 cold-state gates after the probe ran, so the script now prints CONTROL_STANDALONE_SERVER_JS=0 and CONTROL_STANDALONE_SERVER_REFS_TYPESCRIPT=0 where the log holds 1 and 96. The script cannot tell an absent folder from a missing server file. Section 7c.12 designs the probe as a one-shot read of that folder, so this is not a strategy violation. The other two committed commands reproduce their recorded labels exactly."
+  ],
+  "evidence": [
+    "F1 withdrawn: evidence/phase7/app-record.json:693 now holds owner_items with the three keys that 7c.4 names. routed_unassigned starts at :694 and holds 2 files. packages/__tests__/mastery-engine-import-contract.test.ts is at :703 with control_state at :706 and candidate_state at :707. ts_node_primary is at :710 and g71_decision at :715. I read both trees: the control tree and the candidate tree hold import * as ts from \"typescript\" at line 5 of that file, so the recorded states are true. apps/www-reading-advantage/scripts/i18n-update.ts holds 1 bare typescript import on the control tree and 0 on the candidate tree, so the second entry is true. plan.md:4164 records the closure and the Phase 9 owner.",
+    "F2 withdrawn: the three gate bodies now live in the repository. measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/p75-consumers.sh, p75-control-standalone.sh, and p7-closeout-lock-scan.py. Each is byte-equal to its /tmp original, so no body was weakened. The record names the repository copies at closeout.json:307 and :378 and at app-record.json:1495 and :1551. The three logs name them at P7-closeout-C3-consumers.log:3-4, P7-closeout-lock-scan.log:3-4, and P7.5-standalone-control.log:3-4, and each keeps its original CMD= line as execution history. I ran the committed lock scan and it printed the ten recorded labels with the same values. I ran the committed consumers probe and it printed the 8 apps with DIST_CHECKER_IMPORT=oxc-parser, DIST_LOAD_OK=1, and the parser path inside the candidate tree, equal to the recorded log. plan.md:4165 records the closure.",
+    "F3 withdrawn: plan.md:4166 records the drift. The Storytime parity log holds REAL_FILES=1587 and my live run holds 1589, with REAL_DIFFS=0 in both. The line names the cause, that the parity walker does not exclude dist. The module pins no exact count, so the guard keeps its strength.",
+    "Provenance: `git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD` returned 54985607e96401fcd4f1b31392484a652a875f3c, equal to audited_head_sha and role_base_sha. The tracked status of the role tree is empty.",
+    "Scope: `git diff --name-only 41fd9a63a..54985607e` listed 14 paths and every one starts with measure/. `git diff --quiet 41fd9a63a..54985607e -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json` exited 0. The candidate HEAD is still d03c52304d0a907ce3abcc7fe9402d8a6fef3905 and its status is empty. Each of the three new commits 2271c5825, 2fc4c6d0c, and 54985607e touches only measure/ paths.",
+    "Guards unchanged: `git diff --stat 41fd9a63a..54985607e -- measure/tests/test_typescript7_native_migration_phase7_apps.py` is empty, so the Phase 7 module is unchanged since my first pass. The Phase 1, 2, 3, 5, and 6 modules are unchanged since the phase base.",
+    "Module run (mine): the full Phase 7 module command ran through `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash .../closeout-p7-command.sh'`. It printed 'Ran 99 tests in 15.778s' and 'OK'. Every test of every class reported ok, including test_closeout_step9_phase7_module and test_green_commits_scope.",
+    "Review B notes: measure/tracks/typescript7_native_migration_20260710/followups.md:29 records the Review B notes. The runtime parser declaration for Primary is at :31 and the upload listing fidelity note is at :39. plan.md:4167 and plan.md:4168 record the same two notes. Both are Review B items and outside my re-review scope. The upload listing gap runs in the safe direction, because the listing is a superset of the archive.",
+    "Strategy violation list: 7c.4 and G7.3 are satisfied for owner_items, and no other strategy rule of 7c is broken by the three new commits. The list is empty."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD; git status --porcelain --untracked-files=no",
+    "git diff --name-only 41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27..54985607e96401fcd4f1b31392484a652a875f3c",
+    "git diff --quiet 41fd9a63a..54985607e -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json (exit 0)",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 rev-parse HEAD; git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 status --porcelain",
+    "git show 2271c5825 -- measure/tracks/typescript7_native_migration_20260710/evidence/phase7/app-record.json measure/tracks/typescript7_native_migration_20260710/evidence/phase7/closeout.json measure/tracks/typescript7_native_migration_20260710/followups.md",
+    "git show 2fc4c6d0c -- measure/tracks/typescript7_native_migration_20260710/plan.md",
+    "cmp of each of the three committed gate bodies against its /tmp original (byte-equal)",
+    "python3 measure/.../scripts/p7-closeout-lock-scan.py <cand7> <cand6> (ten labels, equal to the recorded log)",
+    "bash measure/.../scripts/p75-consumers.sh (8 apps, DIST_LOAD_OK=1, equal to the recorded log)",
+    "bash measure/.../scripts/p75-control-standalone.sh (prints 0 and 0 where the log holds 1 and 96)",
+    "rg -n 'from [\"'\"']typescript[\"'\"']' on packages/__tests__/mastery-engine-import-contract.test.ts and apps/www-reading-advantage/scripts/i18n-update.ts in both trees",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash .../closeout-p7-command.sh' (99 tests, OK)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-5498560.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-5498560.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "F1, F2 and F3 are closed at app-record.json:693-719, at the three committed gate scripts, and at plan.md:4166; the recorded states are true on both trees."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The Phase 7 module is unchanged since the first pass and passes 99 of 99 under heavy-run, so no guard was touched to close the findings."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The diff 41fd9a63a..54985607e lists 14 paths and every one starts with measure/; the candidate, lock, root, and CI files are unchanged."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Two of the three committed gate commands reproduce their recorded labels exactly; the standalone control probe reads an input that the cold-state rule removed (F5)."
+    }
+  ]
+}

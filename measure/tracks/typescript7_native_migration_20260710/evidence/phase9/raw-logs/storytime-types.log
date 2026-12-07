@@ -1,0 +1,21 @@
+GATE=storytime-types
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/types-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 storytime
+START_EPOCH=1796493929
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.12
+MEMAVAIL_MB_START=23090
+DISK_FREE_MB=406662
+GENERATED_TYPES_PRESENT=1
+CHECK_TYPES_SCRIPT=tsc --noEmit
+$ tsc --noEmit
+SEG_1_CMD=tsc --noEmit
+SEG_1_EXIT=0
+DIAGNOSTICS=0
+TS2307_COUNT=0
+TSC_VERSION=Version 7.0.2
+MEMAVAIL_MB_END=23259
+EXIT=0
+ELAPSED_S=2

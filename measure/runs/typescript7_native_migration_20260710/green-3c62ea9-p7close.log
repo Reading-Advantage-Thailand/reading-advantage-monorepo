@@ -1,0 +1,52 @@
+Measure Jr Green log: Phase 7 closeout, track typescript7_native_migration_20260710.
+Model: openai/gpt-6-luna. Red model: claude-agent/sonnet#high. No coder was spawned.
+
+The immutable phase_base_sha is `6b1e1d158f5b9d328cef00b9ac2140f72bb70104`.
+The separate role_base_sha is `80ea4ebfd28451c50415eac05fdc5a9e17113ef5`.
+Both values resolve. The committed Red changes are inside phase_base_sha..HEAD.
+The control-input diff on the role tree exited 0. The candidate remains clean at `d03c52304d0a907ce3abcc7fe9402d8a6fef3905`.
+
+The orchestrator supplied the Red result: 99 tests, with 11 P7PhaseTests failures while closeout.json was absent. I did not rerun that pre-evidence Red command.
+
+GREEN_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 243cf1682f1862571b57644b5fe1ad7ded117b25 3da27284e6e3dbd862af0116d71622ac91b305bb 9d1825a67e8342559cd8e14d010ce1e0738944ce bcb3a65661cde19aabd82866efb08cadfc55d079 7fbdd46588e32af46a6ec178e67bb6f9fd68cb23 03a2ed75f872d6d372dfa153f5dc50a67bba20e9 189a170ca312101d36318d1b9f0e6f900be15ef0 481210f176e443a56cf627e7adae8cc2080139d8 9fb65b84e8eb19a749e4ce99482c049d21a0e7e1 cbbf5c927927eebe5b9197a37c83ed86b74b44a1 e2699c3561e070bd50849f8b1a6d443f47a8ab2e 483a8e7c3e9b12baf46f74664a1d6fb68a0c5702 56c2061de481e61a333064d3e0b67a338db79428 5866be69d5fa90355457c61e72499b3a2859399c 455a223a2376cfac70f7d9a9cebaa6111ea87f9b f187a143b869a0c9dd72c6866f008fe34e340525 945cc20f668746a7ee96dc4a9d48b1b8a96d3479 0ef0b22885e58d44372b42a0e5d4ff8f55882fd1 029962543089f5853fdcb365c875655d45f151e3 8e59aba18969e166d9afd3b2750a393ecb44b4b7 b8a39fdca21a12a157f9bf40c8e0051979d4d026 848e450475d6a7a268090915e51a0ea856a9edc3 bd0fee7d5679e2cfd461ec9da551ec7641d4a22b 0d7498907c05f9366c6092ce602698f38d96e2f2 c8d5cd35ab0d6f607635f6f3a90f0cb4ccada161 b66cce6964d0ede29a0e92d5554470cf3b56b9bb" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7WwwTests measure.tests.test_typescript7_native_migration_phase7_apps.P7MarketingTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudConfigTests measure.tests.test_typescript7_native_migration_phase7_apps.P7NativeExternalsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PrimaryCloudLogTests measure.tests.test_typescript7_native_migration_phase7_apps.P7PhaseTests
+
+Closeout outcomes, from the recorded logs:
+- Step 1: accounts tests/build/types exited 0/0/0. Storytime exited 1/0/0 under BE-P7-1. www exited 1/0/0 under BE-P7-2. Marketing exited 0/0/0. Primary tests/types exited 1/0 under BE-P7-3; the Cloud Build exited 0.
+- Step 2: five residual type gates and two Jest gates exited 0.
+- Step 3: eight consumer dist probes exited 0. The other consumer builds remain Phase 9 work.
+- Step 4: frozen install and lock scan exited 0. The lock scan found no added or removed key. N2, N3, N5, and N7 importer diffs were 0.
+- Step 5: owner-map check and pin resolution exited 0. TypeScript pin rows held.
+- Step 6: N1, N4, and N6 exited 0. N2, N3, N5, and N7 were skipped with the recorded importer-diff proofs.
+- Step 7: H2 exited 1 on the single BE-1 `image-size 2.` failure.
+- Step 8: Phase 5 and Phase 6 module commands exited 0 (81 and 113 tests).
+- Step 9 first run: exit 1, 99 tests, only `P7PhaseTests.test_closeout_step9_phase7_module` failed, as required by 7c.14.
+- Step 9 marked rerun: exit 0, 99 tests, `OK`. Final unmarked verification: exit 0, 99 tests, `OK`.
+
+No failure fell outside the recorded BE-P7-1, BE-P7-2, BE-P7-3, BE-1, or 7c.14 first-run rules.
+The closeout evidence commit is `220ac0dad5e0269f0a11f66fa03e642b858a37b4`.
+The plan-evidence commit is `3c62ea9fb5ffd8889220bbd6c40233305c570cc5`.
+The plan keeps the Phase 7 parent task `[~]`. No task marker changed.
+The new closeout files are `evidence/phase7/closeout.json`, `evidence/phase7/scripts/closeout-p7-command.sh`, and the 35 recorded raw logs in `evidence/phase7/raw-logs/`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 7 closeout
+phase_base_sha: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+role_base_sha: 80ea4ebfd28451c50415eac05fdc5a9e17113ef5
+implementation_commit: 220ac0dad5e0269f0a11f66fa03e642b858a37b4
+plan_evidence_commit: 3c62ea9fb5ffd8889220bbd6c40233305c570cc5
+final_green_head_before_log_commit: 3c62ea9fb5ffd8889220bbd6c40233305c570cc5
+candidate_head: d03c52304d0a907ce3abcc7fe9402d8a6fef3905
+candidate_clean: true
+tasks_flipped_x: none; the Phase 7 parent remains [~]
+tasks_flipped_b: none
+targeted_red: orchestrator-supplied Red gate passed after Mid Red; this turn did not rerun it
+required_live_gate: the full 99-test module rerun exited 0; final unmarked verification exited 0
+step9_first_run: exit 1; exactly the self-referential test failed, per 7c.14
+step9_marked_rerun: exit 0; 99 tests; OK
+step9_final_verification: exit 0; 99 tests; OK
+new_files: evidence/phase7/closeout.json; evidence/phase7/scripts/closeout-p7-command.sh; 35 raw logs in evidence/phase7/raw-logs/ (gate IDs listed in closeout.json)
+handoff: Phase 7 closeout evidence is ready for review. The parent task remains [~] for phase acceptance.
+END_MEASURE_AGENT_RESULT

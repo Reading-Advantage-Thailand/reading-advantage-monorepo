@@ -1,0 +1,104 @@
+Phase 9 acceptance log (role: phase-acceptance)
+Track: typescript7_native_migration_20260710
+Phase: Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
+Route: claude-agent/sonnet#xhigh, picker run_id 8673
+phase_base_sha: 99b8e6b73a40e06bd4b0e1ba3946784923d666bc
+role_base_sha: 1455a3cacce47b05c55b5581a992ec322cf0ba16
+audited_head_sha: 1455a3cacce47b05c55b5581a992ec322cf0ba16
+candidate_head: cd8f6cb39fa3c11629f4a9352d69c0a48e2b8d76 (ts7/phase9-20261205, never pushed)
+
+1. HEAD and tree
+- git rev-parse HEAD = 1455a3cacce47b05c55b5581a992ec322cf0ba16 on ts7/phase5-20261202. It equals role_base_sha and audited_head_sha.
+- git status --porcelain is empty before and after my runs, in the role tree and in the candidate tree.
+- The phase diff 99b8e6b73..1455a3cac has 188 paths and 0 outside measure/. Two paths are the Phase 9 test modules.
+- The commits after 649975d08 are 36f20c5fe, 00c324ba5, and 1455a3cac. They touch 19 paths, 0 outside measure/, and 0 under measure/tests/.
+  They are review and adversarial results, the late Green log, tech-debt.md, followups.md, plan.md, and the closeout script list (36 to 37 commits).
+- The Phase 9 review results at 649975d08 and 2bab91e20 therefore still apply.
+- The candidate cd8f6cb39 differs from the Primary Cloud Build source 3aa160765 only in scripts/ci/typescript-resolution.mjs.
+  That script has no child_process, network, or write call.
+
+2. Phase 9 modules (one run, under heavy-run.sh)
+- Command: the GREEN_TEST_COMMAND of green-649975d08-p9late.log.
+- Result: Ran 69 tests in 2.487s, OK. I piped the output through tail, so I read the OK line and not the numeric exit.
+- The 69 tests are 56 in the CI module and 13 in the resolution module.
+
+3. Live checks of my own
+- Candidate gate: node scripts/ci/typescript-resolution.mjs --mode gate, exit 0.
+  TS_ALIAS_OWNERS=4, TS_CHECK_TYPES_WORKSPACES=43, TS_DEFAULT_MATCH=43, TS_SECOND_DEFAULT=0, TS_COPY_BELOW_WS=0.
+  47 RESOLVED_typescript_ lines read 7.0.2, except packages/config at 5.9.3. The four typescript5 lines read 5.9.3.
+- The same gate with --workspace for each of the 10 ids of scripts/ci/apps.json: exit 0 each time (the option is ignored; see ACC9-N4).
+- scripts/ci selector tests: CI=true vitest run scripts/ci --maxWorkers=1 on the candidate under heavy-run.sh.
+  14 test files and 238 tests passed, VITEST_SCRIPTS_CI_EXIT=0. No Phase 9 log held this run.
+- No app build, no repo-graph, no build-graph, no gcloud, no push, no network ran.
+
+4. Done-when, criterion by criterion
+- One default compiler at 7.0.2: Q1 to Q3 hold. The live gate above is the proof. pnpm why is not the gate.
+- No second compiler in the CI type gate: git diff d01ba7227..HEAD -- .github/workflows/ci.yml adds two steps and nothing else.
+  P9.1-ci-contract.log holds CI_STEPS=2 and CI_TYPE_GATES=1. The packages job type gate stays pnpm turbo run check-types.
+- Each app typecheck, test, build in sequence, Primary last: switch-record.json apps[] has 13 entries, order 1 to 13, primary-advantage last.
+  The 12 local build logs hold COLD_STATE=1, BUILD_TSC_PKG_VERSION=7.0.2, TRACKED_DRIFT=0, NEXT_ENV_RESTORED=1, EXIT=0.
+  No primary-advantage-build.log exists. P9.3-primary-types.log holds GENERATED_TYPES_PRESENT=0, TS2307_COUNT=0, DIAGNOSTICS=0, TSC_VERSION=Version 7.0.2.
+  Seven apps hold a named baseline. My recompute from FAIL lines gives control and candidate sets of
+  accounting 1/1, codecamp-advantage 4/4, sales-advantage 3/3, science-advantage 10/10, storytime 10/10, www-reading-advantage 1/1, primary-advantage 6/6. Each candidate set equals its control set.
+- Primary build proof is the Cloud Build step log, not a local build:
+  CB_BUILD_ID=752e6995-dfc5-44fe-824e-7eec1fb55b17, CB_SOURCE_COMMIT=3aa160765, TSC_VERSION=Version 7.0.2, RESOLVED_oxc-parser_primary-advantage=0.148.0,
+  Finished TypeScript, BUILD_TSC_SPAWNS=0 with BUILD_BUILDINFO_VERSION=7.0.2, STANDALONE_OXC_LOAD_OK=1, STANDALONE_SCRATCH_OXC_LOAD_OK=0, CB_DONE=1, and no line with 5.9.
+  The submit log shows STATUS SUCCESS, DURATION 3M54S, IMAGES empty. cloudbuild-p9.yaml holds no push, deploy, or image text.
+- No escape added: git diff -U0 d01ba7227..HEAD matches 0 added lines for @ts-ignore, @ts-nocheck, ignoreBuildErrors, useTypeScriptCli, or skipLibCheck.
+- Rollback evidence: P9.5-rollback.log holds ROLLBACK_COMMIT=425869223, PIN_RESTORE_TS=5.9.3, PIN_RESTORE_ROOT=^5.8.3, LOCK_REGENERATE_EXIT=0,
+  FROZEN_EXIT=0, TSC_VERSION=Version 5.9.3, RESOLVED_typescript=5.9.3, APP_GATE_EXIT=0. The first failed attempt stays on disk.
+  The scratch branch is gone. The candidate is on ts7/phase9-20261205 at cd8f6cb39 and resolves 7.0.2 again.
+- No deploy without a PM word: no role ran gcloud, push, or deploy. The candidate is in no remote ref and not in master. git log origin/master..candidate holds 17 commits.
+- Task 2 done-when: lint, types, and build gates hold the same TASKS counts on both trees (44, 50, 44) with exit 0.
+  The test gate candidate failing set is a subset of the control set (see ACC9-N2 for the db coverage gap).
+  Documents: measure/tech-stack.md:48 and lines 245-257, and evidence/phase9/operator-notes.md, name 7.0.2, the five exceptions, the CI gate, and one rollback sequence.
+  Doctor: DOCTOR_EXIT=0, ANALYSIS_ERRORS=0, BE_P6_3=PASS, no known drift text. Generate: GENERATE_EXIT=0.
+
+5. Phase 8 owned items
+- F2, C1, C2, F4, F5 are in findings_closed with closure, gate, and residual.
+- The step-4 drift closes in P9.5-closeout-earlier.log (PHASE5_EXIT=0, PHASE6_EXIT=1 on two BE-P6-2 failures, PHASE7_EXIT=0).
+- Review B F1 closes in apps/primary-advantage/package.json (oxc-parser 0.148.0 in dependencies) and the lock importer line 1158.
+
+6. Late-finding and escalation calls (contracts.md lines 162-176)
+- Review A r1 and Review B at 4957782 form round 1. The adversarial pass at 4957782 is round 2, so its F1 to F6 correctly went to Green.
+- Review A r3 findings F1, F2, F4, F5, F6 are defects in changed lines. They stay blocking and are not late.
+- metadata.json escalation_history holds the 2026-12-07 entry: one round, then Review A r4 and the adversarial rerun only. Further findings go to tech-debt.
+- The adversarial rerun at 649975d08 is a later round. ADV9-F5 and ADV9-N4 to N7 are late and all name test tooling.
+  None is a product file. Each states the delivered record is correct, and I re-checked that point.
+  plan.md:4406-4410 holds the five lines in the exact form. followups.md and measure/tech-debt.md hold the details and one pointer line.
+- ADV9-F5 is a Nit in lines the remediation changed. The tech-debt call rests on the escalation limit. The PM may reverse it.
+
+7. A-checks
+- A3 holds. A4 holds. A5 holds for the pass claims and fails on two text details (ACC9-N1, ACC9-N3), both Minor.
+- A6 does not apply: the phase diff does not touch measure/tracks.md. A7 does not apply: the phase diff holds no filter file.
+- Review C, UX, and browser are skip for the whole phase by strategy 9c.2.
+
+8. Findings (all nonblocking)
+- ACC9-N1 [Minor]: plan.md:4383 says three shards per tree. The logs list seven (candidate) and nine (control).
+- ACC9-N2 [Minor, test tooling]: P9.5-test-cand.log holds no @reading-advantage/db#test run. The raw shard testcand-pkga.log.bak holds it, a subset of the control. test_aggregate_sets does not read shard coverage.
+- ACC9-N3 [Minor]: the P9.3 Result line (plan.md:4373) and the P9.6 Result line (plan.md:4399) sit under other headings.
+- ACC9-N4 [Nit]: the --workspace option is documented and never parsed.
+- ACC9-N5 [Merge precondition, owner pm]: master is 442 commits ahead of the code base. Rerun the drift record and the gate at merge. Merge the candidate with or before the role-branch documents.
+- ACC9-N6 [Nit]: findings_closed omits the step-4 drift and Review B F1; both close elsewhere.
+- ACC9-N7 [Nit, known]: closeout.json green_commits holds 24 commits; switch-record gates[] names the wrong tree_dir for three rows.
+
+9. Open items and parent tasks
+- Both Phase 9 parent tasks may be marked [x]. This role did not flip them.
+- Open for the PM, owner pm, not claimed done: the three real CI runs (ci_observed_runs 0) and the local merge of ts7/phase9-20261205.
+- The track stays open until both close.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)
+phase_base_sha: 99b8e6b73a40e06bd4b0e1ba3946784923d666bc
+role_base_sha: 1455a3cacce47b05c55b5581a992ec322cf0ba16
+audited_head_sha: 1455a3cacce47b05c55b5581a992ec322cf0ba16
+commits: none
+tests_run: the GREEN_TEST_COMMAND of green-649975d08-p9late.log via heavy-run.sh (Ran 69 tests in 2.487s, OK); the live candidate resolution gate (exit 0, 43 of 43); CI=true vitest run scripts/ci on the candidate (14 files, 238 tests, exit 0)
+files_changed: measure/runs/typescript7_native_migration_20260710/phase-acceptance-1455a3c.json, measure/runs/typescript7_native_migration_20260710/phase-acceptance-1455a3c.log
+plan_updates: none
+known_failures: no open Blocker or Major; seven nonblocking findings ACC9-N1 to N7 (plan shard count, db#test missing from the assembled candidate log, misplaced Result lines, unparsed --workspace option, merge-time drift and doc order, findings_closed list, known record nits); the three real CI runs and the local merge are open PM-word items and are not claimed
+handoff: Phase 9 passes at 1455a3cacce47b05c55b5581a992ec322cf0ba16. Both parent tasks may be marked [x]; this role did not flip them. The review results at 649975d08 (Review A r4, adversarial rerun) and 2bab91e20 (Review B) apply because the three later commits touch only measure/ paths and no test file; the candidate cd8f6cb39 differs from the Primary build source 3aa160765 only in scripts/ci/typescript-resolution.mjs. Open for the PM with owner pm: the three real CI runs (ci_observed_runs 0) and the local merge. Before the merge: one record-only plan.md commit for ACC9-N1 and ACC9-N3, route ACC9-N2 to tech-debt, and rerun the drift record and the resolution gate on the merge base because master is 442 commits ahead of d01ba7227.
+END_MEASURE_AGENT_RESULT

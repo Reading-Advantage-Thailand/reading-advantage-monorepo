@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "role_base_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "audited_head_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "status": "pass",
+  "summary": "The receipt refresh passes. BE-1 covers only the named baseline failure, and P2B records the exact known failure set. Both builders reproduce the committed evidence from the raw output. All 81 Green tests pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "E1: HEAD equals 93bfd165a370ddbfc7b8152b572ff057b86aa71f. The exact phase-base diff contains 100 paths, all Measure. The 10-path receipt-refresh delta contains only the strategy amendment, role logs, two records, two raw logs and two builders. No plan marker, test, product, root or CI change. Candidate HEAD remains 37caa96df37c53f2b60c5bc05d701f3931c86c65 and is clean.",
+    "E2: test-strategy.md:2559-2603 defines precisely the H2 baseline exception. A nonzero exit other than 1, additional test failure, different identifier, missing passed pin test, changed inputs or unequal control failure invalidates BE-1. Section 7a.3 preserves the immutable phase base. The exception is restricted to the control H2, not the candidate or other gates.",
+    "E3: The control and fresh H2 console result lines are identical for exit, labeled counts, full failing test name, failure count identifier and advisory line. The fresh JSON report exists and contains one file, 30 tests, 29 passed and one failed. Its sole failed fullName and failure message match the console. The required override-pin test has status passed. The control record gives the same failure and cause. Thus all six BE-1 conditions hold. Raw H2 exit remains 1; record verdict explicitly says pass under BE-1.",
+    "E4: Independent git diff --quiet checks from phase base to HEAD and HEAD to working tree for the guard test, lockfile, workspace and all package manifests both exit 0. The guard reads these inputs at test lines 463, 477 and 622. The observation HEAD b09ee9168b80861ec6719b0c66c0b663fe46490a and audited HEAD differ only by the evidence and log commits. Their guard inputs are identical.",
+    "E5: build_h2_closeout.py:42-75 computes the labeled counts, exact console and report names, identifiers, passed pin test, git comparisons, control match and verdict. Independently ran the builder with Path.write_text intercepted in memory. All record fields match the committed JSON except head_sha, because the builder ran at the audited HEAD rather than the observation HEAD. No verdict is hand-set.",
+    "E6: P2B raw log has EXIT=1, Ran 36 tests, FAILED (failures=5) and five exact FAIL names matching 7a.8. Both extra_failures and missing_known are empty. H0 log has exit 0 and TypeScript 5.9.3, and installed vitest exists. Section 7a.13:2605 defines this as an observation rather than a gate.",
+    "E7: build_phase2_baseline.py:29-55 parses labeled exit, run and failure counts, checks the count against the exact FAIL names and calculates the two set differences. Independently ran the builder with file writes intercepted. All fields match the committed JSON except the observation HEAD. No verdict or observed failure is hand-set.",
+    "E8: The Green command with final log commit added to P5_GREEN_COMMITS ran 81 tests, OK, exit 0. The earlier F1-F6 and D5 closures remain intact. Previous late F7 remains a tech-debt item, not a new finding. No new exported code or caller change. A3 labeled parsing, A4 required named passed test and nonempty failing set for BE-1, and A5 actual raw exits are consistent with the new records.",
+    "E9: Phase acceptance still owns the fresh final H2, K3 and K5 gates under the amended strategy. This audit verifies the receipt and the existing fresh closeout evidence, not whole-phase acceptance."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline ce731b34d..HEAD; git diff --stat ce731b34d..HEAD; git diff --name-only b2ae75e27..HEAD",
+    "Read amended test-strategy.md, both builders, both records and both raw logs; compare control and closeout console result lines and report assertion names/status",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <green-b09ee91.log GREEN_TEST_COMMAND plus 93bfd16>; 81 OK, exit 0",
+    "Python runpy.run_path for both builders with pathlib.Path.write_text intercepted; every record field except observation HEAD matches",
+    "git diff --quiet phase base to HEAD and HEAD to working tree on all BE-1 guard inputs; both exit 0; candidate HEAD and status checks"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-93bfd16.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-93bfd16.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"Both builders reproduce their committed records and the independent H2 console/report checks match all six BE-1 conditions."},
+    {"axis":"test_meaning","score":4,"evidence":"The 81-test gate passes, and the builders calculate their records from labeled output and actual git comparisons."},
+    {"axis":"scope_discipline","score":5,"evidence":"The ten-path delta contains only the amendment, receipt records, raw logs and builder scripts."},
+    {"axis":"evidence_quality","score":5,"evidence":"Independent reads of console, JSON and git inputs confirm the exact observed H2 and P2B results."}
+  ]
+}

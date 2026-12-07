@@ -1,0 +1,46 @@
+GATE=P9.3-accounting-test-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 accounting none
+START_EPOCH=1796495801
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.38
+MEMAVAIL_MB_START=22906
+DISK_FREE_MB=401402
+TEST_SCRIPT=vitest run
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/accounting
+
+ ❯ app/_components/intake-documents-list.test.tsx (1 test | 1 failed) 6ms
+     × renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/_components/intake-documents-list.test.tsx > the year-file duplicate display in the intake list > renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action
+AssertionError: The component apps/accounting/app/_components/intake-documents-list.tsx is missing. Plan task 7.2 creates it; the 10.3 list row fails here until then (fact Y6).: expected null not to be null
+ ❯ app/_components/intake-documents-list.test.tsx:119:11
+    117|       "The component apps/accounting/app/_components/intake-documents-…
+    118|         "Plan task 7.2 creates it; the 10.3 list row fails here until …
+    119|     ).not.toBeNull();
+       |           ^
+    120|     const component = module?.IntakeDocumentsList;
+    121|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 58 passed (59)
+      Tests  1 failed | 577 passed (578)
+   Start at  01:36:42
+   Duration  26.01s (transform 1.99s, setup 2.04s, import 8.53s, tests 4.19s, environment 5.96s)
+
+Tests  577 passed
+FAIL app/_components/intake-documents-list.test.tsx :: the year-file duplicate display in the intake list > renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action
+TESTS_BASELINE=none
+TESTS_FAILURE_COUNT=1
+TESTS_RAW_EXIT=1
+TESTS_EXIT=1
+MEMAVAIL_MB_END=23511
+EXIT=1
+ELAPSED_S=27

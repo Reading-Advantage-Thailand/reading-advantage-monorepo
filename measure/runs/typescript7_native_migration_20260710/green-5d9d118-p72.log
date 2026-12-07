@@ -1,0 +1,123 @@
+Measure Jr Green log (rerun), Phase 7 task P7.2 (Storytime), track typescript7_native_migration_20260710.
+date: 2026-12-03
+role: jr-green (claude-agent/sonnet#high); Red model opencode-go/muse-spark-1.3-contributor#high; no coder delegate; no question tool
+worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch ts7/phase5-20261202
+P7_PHASE_BASE: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+P7_STRATEGY_COMMIT: 99ee81a9b6ea11646e11243179c0ef648954f6ae
+role_base_sha: 5d9d1183e0ddfffe865cb049b0f637862e781196 (verified; git status --short and git stash list were empty)
+Immutable Red commits: 0dfb51218, 5d9d1183e (gap closing); earlier P7.2 Red commits 8739f414e and 797312391
+P7.2 Green commits: 3e524838146c5a4ae3e0ccdf519f2acf185b1e64 (evidence), 2583f7d1baa855f33840450bad2c1e9b2655f7cc (plan evidence), 88de29a8711fd18431bad9a1abc98582baced8f9 (first Green log)
+Candidate commit (unchanged since the first run): 97c50b9a45fee158e359dda11544da2417843a77 on ts7/candidate-p7; nothing pushed. ts7-candidate and ts7-candidate-p6 unchanged.
+
+## Round summary
+The first run failed two tests: test_st_rows (TSC_VERSION read as an integer; two set forms) and test_st_generated_order (a prefix match put the seeded gate in both loops).
+Mid Red fixed both guards and made the gate ids exact (P7.2-ctl-types, P7.2-types-candidate, P7.2-types-seeded-candidate, P7.2-res-control, P7.2-res-candidate). The ids already exist in the record.
+This round reran the Green command once with no code change and no gate rerun. The candidate commit and every P7.2 gate log are unchanged.
+P7_GREEN_COMMITS holds nine SHAs, each resolved with git rev-parse (f36a8c335, b3e23a7b4, 22dcd5a80, 8f0c25b2d, b96105ff7, 44062ae99, 0dca6a490, 4dd78aa03, 3e5248381).
+Lock note: pnpm proposed dropping @napi-rs/wasm-runtime 1.1.6 as a dedupe; R10 kept only the two importer entries (oxc-parser and unrs-resolver); the frozen replay passes.
+
+## GREEN_TEST_COMMAND (exact)
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P7_PHASE_BASE=6b1e1d158f5b9d328cef00b9ac2140f72bb70104 P7_STRATEGY_COMMIT=99ee81a9b6ea11646e11243179c0ef648954f6ae P7_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P7_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P7_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P7_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P7_GREEN_COMMITS="f36a8c335a8c7b7ff9f104ffe6bdaabb7adf75d3 b3e23a7b4da319d9a51bb78702cf41b452dc923a 22dcd5a8032eb055bbca7197f0cf0cd4f6de422a 8f0c25b2d353b7581de0b0da55ff0df2056392c4 b96105ff7582578d1f15cae3faae79724674677a 44062ae99627e7cdc41e629b2cebaa4f4fa20ad7 0dca6a4900953afbf1de7ae623f0c1755130a07a 4dd78aa0341cf58046caad5dfa1d73ead46b02d2 3e524838146c5a4ae3e0ccdf519f2acf185b1e64" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests
+
+## Green result
+Result: exit 0, Ran 38 tests, OK. 38 tests pass. No failure, no error, no skip.
+Class counts from the run output: P7CommonTests 11, P7ScopeTests 1, P7SetupTests 10, P7AccountsTests 7, P7StorytimeTests 9.
+
+=== run output ===
+test_argv1_rule_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_argv1_rule_guards)
+The expected spawn path follows the bin rule of R11. ... ok
+test_earlier_modules_frozen (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_earlier_modules_frozen)
+The Phase 1, 2, 3, 5, and 6 modules are unchanged since the base. ... ok
+test_helpers_imported_not_copied (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_helpers_imported_not_copied)
+The module reuses the named pure helpers instead of copying them. ... ok
+test_hunk_parse_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_hunk_parse_guards)
+The hunk parser reads added and removed lines inside hunks only. ... ok
+test_lock_scope_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_lock_scope_guards)
+The lock helpers read importer specifiers and package keys. ... ok
+test_member_extract_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_member_extract_guards)
+The member extractor keeps API names and drops plain reads. ... ok
+test_parity7_contract_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_parity7_contract_guards)
+The R15 rule admits full agreement and rejects four violations. ... ok
+test_phase_base_capture (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_phase_base_capture)
+P7_PHASE_BASE and P7_STRATEGY_COMMIT name the 7c.3 pair. ... ok
+test_rg_findings_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_rg_findings_guards)
+The rg probe finds a hit, misses clean text, and fails closed. ... ok
+test_st_held_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_st_held_guards)
+Only an orchestrator-owned boundary hold passes. ... ok
+test_vitest_json_guards (measure.tests.test_typescript7_native_migration_phase7_apps.P7CommonTests.test_vitest_json_guards)
+The JSON sets split titles from failing names. ... ok
+test_green_commits_scope (measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests.test_green_commits_scope)
+Every Green commit touches only Phase 7 evidence and docs. ... ok
+test_cand7_compilers (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_cand7_compilers)
+The TypeScript owner map is unchanged and the install is 7.0.2. ... ok
+test_cand7_root_files (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_cand7_root_files)
+The root files equal the Phase 6 candidate. ... ok
+test_cand7_worktree (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_cand7_worktree)
+$CAND7 is a worktree on ts7/candidate-p7 above the Phase 6 head. ... ok
+test_control_valid (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_control_valid)
+The control tree has no source change and the ctl gate is 5.9.3. ... ok
+test_p5_p6_candidates_unmoved (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_p5_p6_candidates_unmoved)
+$CAND and $CAND6 keep their commits and stay clean. ... ok
+test_p70_record_parses (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_p70_record_parses)
+The app record exists and names the P7.0 candidate. ... ok
+test_residual_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_declared)
+The two jest apps declare typescript5 with no new package key. ... ok
+test_residual_hunks_exact (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_hunks_exact)
+The first $CAND7 commit holds the five residual hunks and only declared extras. ... ok
+test_residual_jest_gate (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_jest_gate)
+jest --showConfig exits 0 and typescript5 resolves inside the tree. ... ok
+test_residual_types_dual_green (measure.tests.test_typescript7_native_migration_phase7_apps.P7SetupTests.test_residual_types_dual_green)
+check-types exits 0 with no diagnostics on both trees. ... ok
+test_acc_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_build)
+The Next build uses the tree compiler with a cold, clean tree. ... ok
+test_acc_class (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_class)
+The route guard has class parser-swap with a mapped member set. ... ok
+test_acc_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_declared)
+oxc-parser 0.148.0 is an exact devDependency with a clean lock diff. ... ok
+test_acc_parity (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_parity)
+The R15 parity corpus agrees and kills the mutant. ... ok
+test_acc_res (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_res)
+typescript and oxc-parser resolve inside the tree at exact versions. ... ok
+test_acc_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_rows)
+Types are clean and the candidate test set equals the control set. ... ok
+test_acc_tsconfig (measure.tests.test_typescript7_native_migration_phase7_apps.P7AccountsTests.test_acc_tsconfig)
+The tsconfig diff equals the G2 hunk; the test config is unchanged. ... ok
+test_st_build (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_build)
+The Next build uses the tree compiler with a cold, clean tree. ... ok
+test_st_classes (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_classes)
+Six guards have class parser-swap; the boundary file does not. ... ok
+test_st_declared (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_declared)
+oxc-parser and the G7.1 resolver are exact with a clean lock diff. ... ok
+test_st_generated_order (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_generated_order)
+The type gate runs after the build; a fresh tree without it fails. ... ok
+test_st_members_mapped (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_members_mapped)
+Six guards map every member; the four absent ones name a provider. ... ok
+test_st_parity (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_parity)
+R15 parity holds for the seven guards with mutant and real-tree proof. ... ok
+test_st_res (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_res)
+typescript and oxc-parser resolve inside the tree at exact versions. ... ok
+test_st_resolver_probe (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_resolver_probe)
+The G7.1 probe resolves every specifier on both trees. ... ok
+test_st_rows (measure.tests.test_typescript7_native_migration_phase7_apps.P7StorytimeTests.test_st_rows)
+Tests stay inside BE-P7-1 with proof; types are clean after the build. ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 5.286s
+
+OK
+
+P7.2 flipped to [x] with [commit: 3e5248381] in plan commit 243cf1682f1862571b57644b5fe1ad7ded117b25; P7.3 set to [~].
+No push, no deploy, no gcloud, and no opencode or openchamber command ran. No committed Red test changed. No escape was added.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 1 to 2 working days)
+commits: role branch: plan commit 243cf1682f1862571b57644b5fe1ad7ded117b25 and this log commit; earlier Green commits 3e5248381, 2583f7d1b, 88de29a87; candidate commit 97c50b9a45fee158e359dda11544da2417843a77 on ts7/candidate-p7
+tests_run: Green command exit 0 (Ran 38, OK; P7CommonTests 11, P7ScopeTests 1, P7SetupTests 10, P7AccountsTests 7, P7StorytimeTests 9); the P7.2 gates from the first round stay valid and unchanged: install, prebuild, build, types, parity, resolve, res, lint exit 0; tests exit 1 on both trees under BE-P7-1 (record-only); seeded types exit 1 by design
+files_changed: measure/tracks/typescript7_native_migration_20260710/plan.md; measure/runs/typescript7_native_migration_20260710/green-5d9d118-p72.log
+plan_updates: P7.2 flipped to [x] with [commit: 3e5248381] and an Evidence line (with the lock note); P7.3 set to [~]; no [b]
+known_failures: BE-P7-1: 10 Storytime tests (phase5-adversarial 3, phase5-media-list 7) fail the same way on both trees because media-list-w01.md is not tracked; owner Storytime team, outside TS7; record-only
+handoff: P7_PHASE_BASE 6b1e1d158f5b9d328cef00b9ac2140f72bb70104. P7.3 (www-reading-advantage) starts from candidate commit 97c50b9a4. Reusable scripts in evidence/phase7/scripts: build-gate.sh and build-probe.js (R11 build proof), tests-job.sh, prebuild-multi.sh, types-storytime.sh (one segment, seeded mode), manifest-install-pinned.sh (use it when pnpm proposes a package-key change: it keeps only importer entries), storytime-loader.js (loads the real guard code of both trees by declaration name), parity-storytime.js, res-storytime.js, lint-storytime.sh, and the record builders build_record_p71.py and build_record_p72.py. Use exact gate ids: the Red module matches ids by prefix in some tests, so avoid a new id that begins with another gate id. BE-P7-2 covers the www suite (1 test). Final Green HEAD is the log commit on ts7/phase5-20261202.
+END_MEASURE_AGENT_RESULT

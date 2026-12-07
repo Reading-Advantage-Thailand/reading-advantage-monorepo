@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 7: App regressions (future, 1 to 2 working days)",
+  "baseline_sha": "41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27",
+  "role_base_sha": "41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27",
+  "audited_head_sha": "41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27",
+  "phase_base_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "status": "pass",
+  "summary": "The audited diff is measure-only and touches no product, manifest, lock, tsconfig, CI, or turbo.json file. The candidate product diff equals P7-all.patch byte for byte. All 8 owned rows are fixed under TypeScript 7.0.2 against an honest 5.9.3 control. The parity corpora, the build compiler proof, the Cloud Build evidence, the native externals rule, and the lock scope all hold. The full Phase 7 module passes 99 of 99. Three Minor findings concern record completeness and evidence portability.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Minor] evidence/phase7/app-record.json holds an empty owner_items object and empty top-level consumers and exceptions lists. Strategy 7c.4 requires owner_items to hold routed_unassigned (2 files), ts_node_primary (G7.2), and g71_decision (G7.1). G7.3 and 7c.11 require the state of packages/__tests__/mastery-engine-import-contract.test.ts on both trees. That state appears in no phase file, closeout record, or plan line. The module holds no guard for these keys, so the gap cannot fail the phase. Phase 8 must recompute the state.",
+    "F2 [Minor] Three closeout gate bodies live outside the repository: /tmp/opencode/p75-consumers.sh, /tmp/opencode/p75-control-standalone.sh, and /tmp/opencode/p7-closeout-lock-scan.py. Section 7c.4 places gate scripts in evidence/phase7/scripts/. The P7-closeout-C3-consumers, P7.5-standalone-control, and P7-closeout-lock-scan logs cannot be regenerated from the repo. I confirmed the facts independently: the lock diff adds no package or snapshot key, and the consumer set recomputes to the 8 apps.",
+    "F3 [Minor] evidence/phase7/scripts/parity-storytime.js counts control-tree source files without excluding dist, so the recorded REAL_FILES=1587 now reads 1589. The real-tree diff stays 0 and the module pins no exact count, so the guard keeps its strength. The recorded number is not reproducible."
+  ],
+  "evidence": [
+    "Provenance: `git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD` returned 41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27, equal to audited_head_sha and role_base_sha. The candidate HEAD is d03c52304d0a907ce3abcc7fe9402d8a6fef3905 and `git status --porcelain` is empty there.",
+    "Scope: `git diff --quiet 6b1e1d15..41fd9a63 -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json` exited 0. The role branch holds no product change against the phase base.",
+    "Patch export: `git diff 30de2a8f2 d03c52304 -- . ':(exclude)measure/runs/typescript7_native_migration_20260710/p75' ':(exclude).gcloudignore-p75' | diff - evidence/phase7/patches/P7-all.patch` reported no difference. The tooling patch equals `git diff a0451623b d03c52304 -- <p75 folder> .gcloudignore-p75` and holds 4 tooling paths and no product path.",
+    "Lock scope: `git diff 30de2a8f2 d03c52304 -- pnpm-lock.yaml` shows importer entries only. The diff of the packages and snapshots sections is empty. oxc-parser@0.148.0, unrs-resolver@1.12.2, and typescript@5.9.3 already existed as package keys at the base. The ts-node importer entry of apps/primary-advantage is removed and `rg -l ts-node` over that app exits 1.",
+    "Manifest pins: oxc-parser is 0.148.0 in accounts, storytime, www-reading-advantage, and marketing. unrs-resolver is 1.12.2 in storytime. typescript5 is npm:typescript@5.9.3 in marketing, reading-advantage, and advantage-games. No task changed a typescript spec.",
+    "R3: `rg -l \"from ['\\\"]typescript['\\\"]\" apps/<app>` exits 1 for accounts, storytime, www-reading-advantage, marketing, and primary-advantage.",
+    "Parity (independent re-run of the four role scripts): accounts 13 cases, 13 agree, REAL_FILES=16, REAL_DIFFS=0, MUTANT_KILLED=1. Storytime 86 cases, 86 agree, REAL_DIFFS=0, MUTANT_KILLED=3. www 14 cases, 14 agree, REAL_DIFFS=0, MUTANT_KILLED=1. marketing 18 cases, 18 agree, REAL_DIFFS=0, MUTANT_KILLED=1. Every corpus holds positive cases with nonzero verdicts, the comment, string, and template negatives, and a syntax-error case. parity-accounts.js loads the guard source of each tree and runs it; it holds no detector copy.",
+    "Build proof: P7.1, P7.2, and P7.3 candidate build logs hold COLD_STATE=1, TREE_CLEAN_BEFORE=1, BUILD_EXIT=0, BUILD_TSC_SPAWNS=2, BUILD_TS_API_REQUESTS=0, TRACKED_DRIFT=0. The control holds bin/tsc 5.9.3 and the candidate holds lib/tsc.js 7.0.2. The P7.1 preload self-test holds SELFTEST_TSC_SPAWNS=1, SELFTEST_TSC_ARGV1=/tmp/tmp.D4Ztp7pI76/typescript/lib/tsc.js, SELFTEST_TSC_PKG_VERSION=9.9.9, so the probe records a scratch stub.",
+    "Marketing: P7.4-build-candidate.log holds BUILD_SCRIPT=vinext build && node scripts/verify-vinext-runtime.mjs, BUILD_TSC_SPAWNS=0, BUILD_TS_API_REQUESTS=0, PORT_FREE=1, PORT_LEFTOVER=0. P7.4-oxc-candidate.log holds DIST_CHECKER_IMPORT=oxc-parser and DIST_LOAD_OK=1.",
+    "Cloud Build: the saved log holds CB_BUILD_ID=6b1874be-5e43-450e-9534-6a17bf676f1c, CB_SOURCE_COMMIT=d03c52304d0a907ce3abcc7fe9402d8a6fef3905 (the candidate HEAD), CB_IMAGE=node:22-alpine, CB_NODE_VERSION=v22.23.5, CB_PNPM_VERSION=11.8.0, CB_DONE=1, FROZEN_EXIT=0, TSC_VERSION=Version 7.0.2, RESOLVED_typescript_primary-advantage=7.0.2, RESOLVED_oxc-parser_primary-advantage=0.148.0, PREBUILD_EXIT=0, PREBUILD_SCRIPT_RAN=1, SYNC_ASSETS_EXIT=0, COLD_STATE=1, BUILD_EXIT=0, BUILD_SECONDS=53, BUILD_TSC_SPAWNS=2, BUILD_TS_API_REQUESTS=0, BUILD_TSC_PKG_VERSION=7.0.2, BUILD_BUILDINFO_VERSION=7.0.2, BUILD_TSC_ARGV1=/workspace/node_modules/typescript/lib/tsc.js, TSCONFIG_UNCHANGED=1, NEXT_ENV_PRESENT=1. It holds STANDALONE_SERVER_JS=1, STANDALONE_SERVER_REFS_OXC=85, STANDALONE_OXC_PKG=1, STANDALONE_OXC_BINDING=1, STANDALONE_OXC_LOAD_OK=1, STANDALONE_OXC_BINDING_NAME=binding-linux-x64-musl, STANDALONE_SCRATCH_OXC_LOAD_OK=0, STANDALONE_LISTING_ENTRIES=895. The log holds 'Finished TypeScript' once and no 'Skipping validation of types' line.",
+    "Control comparison: the route lines of the cloud log and of P7.5-build-control.log match as sets after the step prefix is removed. Both hold the static total (62/62). Both hold BUILD_ENV_NAMES=NODE_ENV,NEXT_TELEMETRY_DISABLED,NEXT_PUBLIC_STORAGE_BUCKET_NAME and BUILD_SCRIPT=NODE_OPTIONS=--max-old-space-size=4096 next build. The control input diff of the role branch exits 0.",
+    "Cloud config: measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml holds 7 steps on node:22-alpine in the order metadata, install, prebuild, build, build-summary, standalone-probe, listing-and-done. Its substitutions are exactly _SOURCE_COMMIT=unset and _NEXT_PUBLIC_STORAGE_BUCKET_NAME=placeholder-bucket. Its options are machineType E2_HIGHCPU_8, logging CLOUD_LOGGING_ONLY, timeout 2400s. It holds no images, artifacts, secret, serviceAccount, or logsBucket key. The standalone step deletes the binding in a scratch copy and fails when the load still succeeds.",
+    "Native externals: the module class P7NativeExternalsTests holds 6 guards. The candidate next.config.ts of apps/primary-advantage holds serverExternalPackages [\"postgres\", \"@node-rs/argon2\", \"oxc-parser\"]. The other four apps hold no such entry and the graph proof finds no oxc-parser edge for them.",
+    "BE-P7-1/2/3: closeout.json holds equal control and candidate failing sets for storytime (10 names, BE-P7-1), www (1 name, BE-P7-2), and primary-advantage (6 entries, BE-P7-3). The H2 verdict log holds 1 failed and 29 passed with the identifier line missing_line=image-size 2.",
+    "Step 9 self-reference: P7-closeout-phase7-module.log holds Ran 99 tests, FAILED (failures=1), EXIT=1, and its only failure is P7PhaseTests.test_closeout_step9_phase7_module. P7-closeout-phase7-module-rerun.log holds Ran 99 tests, OK, EXIT=0, and CMD=P7_CLOSEOUT_RERUN=1 bash .../closeout-p7-command.sh. The rerun start epoch 1796313183 follows the first start epoch 1796313143.",
+    "Plan claims: green-efdaba6-p70.log holds Ran 16 tests and OK, green-f06de22-p71.log 27 and OK, green-5d9d118-p72.log 38 and OK, green-8bb13ed-p73.log 47 and OK, green-05a7013-p74.log 55 and OK. The P7.5 Stage B log green-c8d5cd3-p75b.log states 87 tests and exit 0. Each matches the plan line.",
+    "Module run (mine): the full Phase 7 module command from green-3c62ea9-p7close.log ran on the role tree and printed 'Ran 99 tests in 17.081s' and 'OK'. The heavy slot was held by an unrelated bench job, so I ran the read-only unit-test command without the heavy wrapper.",
+    "Contract-fix rounds: the deleted lines of the module across the fourteen contract-fix commits track the sanctioned amendments 7c.12, 7c.13, and 7c.14. The rounds add guards rather than remove them. The Red evidence records 70, 41, and 129 falsification checks on scratch copies.",
+    "Anti-pattern scan: every count in the module reads a labeled value (SEG_<i>_EXIT=, PARITY_CASES=, PARITY_AGREE=, REAL_DIFFS=, MUTANT_KILLED=, BUILD_TSC_SPAWNS=, Ran <n> tests). No check matches a bare digit. The missing-deliverable path fails: _close7_gate_log fails when a gate log is absent, and the recorded step 9 log proves that path (the first run failed with 'closeout gate P7-closeout-phase7-module log is missing')."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD; git log --oneline 6b1e1d15..41fd9a63",
+    "git diff --quiet 6b1e1d15..41fd9a63 -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json (exit 0)",
+    "git -C ts7-candidate-p7 diff 30de2a8f2 d03c52304 -- . ':(exclude)measure/runs/typescript7_native_migration_20260710/p75' ':(exclude).gcloudignore-p75' | diff - evidence/phase7/patches/P7-all.patch",
+    "git -C ts7-candidate-p7 diff 30de2a8f2 d03c52304 -- pnpm-lock.yaml",
+    "rg -l ts-node over apps/primary-advantage in the candidate (exit 1)",
+    "node evidence/phase7/scripts/parity-accounts.js <ctrl> <cand>; parity-storytime.js; parity-www.js; parity-marketing.js",
+    "cd ts7-candidate-p7/apps/accounts && CI=1 corepack pnpm@11.8.0 exec vitest run --maxWorkers=1 lib/server/company-identity-route-bindings.test.ts (8 passed)",
+    "the Phase 7 module command from green-3c62ea9-p7close.log (99 tests, OK)",
+    "read of evidence/phase7/closeout.json, app-record.json, the 35 P7-closeout raw logs, the P7.x raw logs, the Cloud Build logs, and plan.md lines 2672-4193"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-41fd9a6.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-41fd9a6.log"
+  ],
+  "test_strategy_violations": [
+    "7c.4 and G7.3: the app record holds no owner_items entry and no state of packages/__tests__/mastery-engine-import-contract.test.ts (F1)."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The 8 rows, the parity guards, the build proofs, the Cloud Build labels, and the native externals rule all hold; the record omits the owner_items handoff state that 7c.4 and G7.3 require (F1)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Each claim has a failing-first test, and the Red rounds record 70, 41, and 129 scratch falsification checks; the parity corpora carry positive, negative, and syntax-error cases with 1, 3, 1, and 1 mutants killed."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The audited diff changes no product, manifest, lock, tsconfig, CI, or turbo.json file, and the candidate product diff equals P7-all.patch byte for byte over 30 paths."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim carries a log label or a command result, but three closeout gate bodies live in /tmp and cannot be re-run from the repo (F2)."
+    }
+  ]
+}

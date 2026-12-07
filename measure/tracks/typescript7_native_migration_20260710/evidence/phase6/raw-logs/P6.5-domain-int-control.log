@@ -1,0 +1,29 @@
+GATE=P6.5-domain-int-control
+CMD=cd packages/domain && timeout 600 corepack pnpm@11.8.0 exec vitest run src/activity/__tests__/activity-drizzle-integration.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.5-domain-int-control.json
+START_EPOCH=1796217265
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.74
+MEMAVAIL_MB_START=17170
+SWAPFREE_KIB_START=2311316
+DISK_FREE_MB=463171
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/domain
+
+stderr | src/activity/__tests__/activity-drizzle-integration.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ src/activity/__tests__/activity-drizzle-integration.test.ts (4 tests) 2373ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  20:14:26
+   Duration  4.51s (transform 1.01s, setup 25ms, import 2.02s, tests 2.37s, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.5-domain-int-control.json
+SWAPFREE_KIB_END=2311340
+DISK_FREE_MB_END=463137
+EXIT=0
+ELAPSED_S=5

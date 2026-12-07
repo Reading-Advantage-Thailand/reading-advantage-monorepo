@@ -1,0 +1,80 @@
+# Measure Strategy report: Phase 6 amendment, BE-P6-2 and lock-scope rule R10 (record-only)
+
+- Role: Measure Strategy. Model: claude-code/claude-sonnet-5-5. Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 6: Package regressions (future, 2 to 3 working days)` (strategy section 7b).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`. Role base: `de158f5df`
+  (verified: `git rev-parse HEAD` printed `de158f5df0e1c2a027d9f67b41f43fe1f741ab69`).
+- Authority: orchestrator decision of 2026-12-02, record-only. The PM can reverse it.
+- Status: complete. No push. No deploy. No network. No install. No heavy command ran.
+- This role changed no product code, no test, no manifest, no lockfile, no plan marker, and no evidence file.
+
+## Commits
+
+- `9d5b5444ba1d03eecfb36e88f0aaa8b2c365cb8e`: `test-strategy.md` only (66 lines added, 4 changed). It adds BE-P6-2 and its detail block in 7b.7, rule R10
+  in 7b.4, a sentence in rule R1, pointer sentences in the P6.2 and P6.7 task rows, item 6 in 7b.3, a header amendment note,
+  and section 8 rows 53 and 54.
+- The commit of this log and its JSON is the next commit on the branch. It touches only the two `measure/runs` files (`git add -f`).
+
+## P6_PHASE_BASE is unchanged (confirmed)
+
+- The fixed value is `39af6fb5df2c5c3393b1c115202b894905aca449`. This file still holds no value for `P6_PHASE_BASE` (7b.3 item 3).
+  The amendment states in 7b.3 item 6 that the value stays in force.
+- How the tests capture it: `_phase_base()` reads the environment variable `P6_PHASE_BASE` (`phase6_packages.py:145`). `test_phase_base_capture`
+  checks that the value is a commit that descends from the prior strategy, and that `git show <value>:<strategy file>` holds `## 7b. Phase 6`.
+  No test runs `git log` on the strategy file. So the amendment cannot change how the tests capture the base.
+- Run now: `P6_PHASE_BASE=39af6fb5d... python3 -m unittest ...P6CommonTests.test_phase_base_capture` gives `OK`. The same test also gives `OK`
+  with the amendment commit as the value, because it checks the heading and not the identity. Therefore the guard is the fixed value that the
+  orchestrator passes. The capture command of 7b.3 item 2 now returns `9d5b5444b`. Do not run it again for the phase base.
+
+## BE-P6-2 (7b.7)
+
+- Test: `packages/ai/src/__tests__/phase-10-closeout.test.ts` > `Phase 10 — Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track` >
+  `tech-debt.md stays at or below the 50-line bounded-memory cap`.
+- Identifier: the line `AssertionError: tech-debt.md is <n> lines; the file's own header caps it at 50 ...`, with the same `<n>` on both trees.
+- Observed (read from the committed logs, not rerun): `P6.2-tests-control.log` and `P6.2-tests-candidate.log` each show `Tests  1 failed | 263 passed | 3 skipped (267)`
+  and exit 1. The two assertion lines are byte-identical (286 characters), and the two `FAIL` lines are identical. `<n>` is 56 because the test counts
+  with `split`, and `wc -l` gives 55. `measure/tech-debt.md` is identical in `$ROLE_WT`, `$CAND`, and `$CAND6`.
+- Pass rule: one failing test per tree, equal by file and name; the same identifier and `<n>`; labeled `Tests  <f> failed` with `f` equal to 1; the
+  Task 4 build smoke test of `phase-0-setup.test.ts` in the passed set of the candidate (it is the real `ai-tests` regression, and BE-P6-2 never
+  covers it); the compare rule for every other test. Six falsification rows are in 7b.7.
+- R1 gets one sentence: a tests row may be `fixed` with exit 1 under a 7b.7 exception that covers each failing test.
+- Owner: tech-debt registry maintenance, outside TS7.
+- Watch (recorded in the text): an edit of `measure/tech-debt.md` in one tree changes `<n>` there, and the exception then fails.
+
+## R10: the lock-scope rule (7b.4)
+
+- A task commit changes the lockfile only by adding importer entries for its declared dependencies at exact versions, and flag lines on existing keys.
+- A task commit that declares no dependency has an empty lock diff (`git diff <parent> <commit> -- pnpm-lock.yaml` prints nothing and exits 0).
+  P6.2 and P6.7 are valid with it, and a non-empty diff fails them. Any other task still needs a declared dependency. P6.0 keeps its own rule.
+- Mismatch that the amendment records and does not fix: at this HEAD the guard `test_cand6_lock_scope` fails any task with an empty `declared` map
+  (`phase6_packages.py:981-982`, "names no declared dependency"). The package record already holds `declared: {}` for P6.2. A Red or Green round
+  must change the guard to admit P6.2 and P6.7 only. This role edits no test.
+
+## Heads-up for the orchestrator (not a rule change)
+
+- P6.6 may hit the same empty-`declared` case. `architecture-enforcement/package.json` already declares `"typescript5": "npm:typescript@5.9.3"` in the
+  Phase 5 candidate (`37caa96df`) and in `$CAND6` (line 32). It does not declare it in `$ROLE_WT`. If P6.6 adds no other dependency, its record has
+  `declared: {}`. R10 admits only P6.2 and P6.7, so P6.6 needs a decision before its Green round: either P6.6 declares something, or R10 names P6.6.
+
+## Checks run
+
+- Structural checks of the amended file: table columns (0 issues), sentences over 25 words in the new text (0), fence parity (true). Paragraphs and list
+  items stay at six sentences or less (a list marker such as "6." is not a sentence).
+- `git merge-base --is-ancestor 39af6fb5d HEAD` exits 0. `git show 39af6fb5d:<strategy file>` holds `## 7b. Phase 6`.
+
+## Facts changed (company-facing)
+
+- None. This role changed only an internal test strategy.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: 9d5b5444b (strategy amendment); the run-log commit follows and touches only measure/runs files
+tests_run: python3 -m unittest P6CommonTests.test_phase_base_capture with P6_PHASE_BASE=39af6fb5d (OK, light); git merge-base and git show checks of the fixed base (pass); structural checks of the amended file pass; BE-P6-2 observation read from the two committed P6.2-tests logs (assertion lines byte-identical); no install and no heavy command ran
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md (BE-P6-2 row and detail, rule R10, R1 sentence, P6.2 and P6.7 pointers, 7b.3 item 6, header note, section 8 rows 53 and 54); measure/runs/typescript7_native_migration_20260710/strategy-de158f5.log and strategy-de158f5.json
+plan_updates: none (no plan.md change; no marker change)
+known_failures: none from this role; the ai suite fails the tech-debt cap test on both trees (BE-P6-2); test_cand6_lock_scope fails a task with an empty declared map until a Red or Green round changes it
+handoff: P6_PHASE_BASE stays 39af6fb5df2c5c3393b1c115202b894905aca449 (fixed env value; the tests read the env value and check the 7b heading at that value; do not recompute; the capture command now returns the amendment commit). BE-P6-2: P6.2-tests may exit 1 on both trees when its only failing test is packages/ai phase-10-closeout.test.ts > Phase 10 Task 1 tech-debt.md marks F-101 + F-202 Resolved by this track > tech-debt.md stays at or below the 50-line bounded-memory cap, with the same AssertionError line and the same line count on both trees, the Task 4 build smoke test passing on the candidate, and no other failure; owner tech-debt registry maintenance outside TS7. R10: a task commit with no declared dependency has an empty lock diff; valid for P6.2 and P6.7 only. NEEDED NEXT: a Red or Green round must change test_cand6_lock_scope (it fails any task with declared empty, phase6_packages.py lines 981 to 982) to admit P6.2 and P6.7 only; this amendment edits no test. DECISION FOR YOU BEFORE P6.6: architecture-enforcement already declares typescript5 in the Phase 5 candidate and in the P6 candidate base, so P6.6 may have declared empty; R10 does not cover it. Facts changed: none company-facing.
+END_MEASURE_AGENT_RESULT

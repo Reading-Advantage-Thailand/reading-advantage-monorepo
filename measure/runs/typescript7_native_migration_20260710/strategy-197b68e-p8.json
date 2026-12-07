@@ -1,0 +1,164 @@
+{
+  "role": "strategy",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 8: Fresh current-code revalidation (future, 1 working day)",
+  "status": "complete",
+  "baseline_sha": "197b68ecec9ea59d55c3caf3edefb580d9adee49",
+  "strategy_commit": "533bee02285b0f95285621937c680039684b74cb",
+  "branch": "ts7/phase5-20261202",
+  "worktree": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+  "strategy_file": "measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "strategy_section": "8c",
+  "phase_base_sha": null,
+  "phase_base_sha_capture": "P8_PHASE_BASE is captured by the orchestrator after the strategy commit: git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md. It prints 533bee02285b0f95285621937c680039684b74cb now. The run-log commit of this role touches only measure/runs files, so the command keeps printing the strategy commit. The orchestrator never recomputes it. The strategy file holds no value for it.",
+  "phase_base_sha_value_now": "533bee02285b0f95285621937c680039684b74cb",
+  "phase_base_sha_rule": "four checks: the value is not the role base 197b68ece and the role base is an ancestor of it; the role base holds no '## 8c.' heading and the value holds '## 8c. Phase 8'; the diff role base..value touches only files under measure/; P8_CODE_BASE has db16b5820 as an ancestor",
+  "code_base_capture": "P8_CODE_BASE is captured by the orchestrator right after P8_PHASE_BASE: git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse origin/master. It prints 56524526fe78145e84ca7e2fbd9f69252273ccd5 now. The brief named a573d28ce; the two differ only in measure/tracks.md and plan.md, so the product state is equal.",
+  "earlier_phase_bases_changed": false,
+  "candidate_trees": {
+    "control_new": "/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 (branch ts7/control-p8, cut from P8_CODE_BASE, no commit above it, TypeScript 5.9.3, state A8)",
+    "candidate_new": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 (branch ts7/candidate-p8, cut from P8_CODE_BASE, three commits: the Phase 5, 6, and 7 cumulative patches, TypeScript 7.0.2, state B8, never pushed)",
+    "role_tree": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5 (evidence, tests, run logs; product tree unchanged)",
+    "p5_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate (37caa96df37c53f2b60c5bc05d701f3931c86c65)",
+    "p6_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 (30de2a8f26cac89312c3948f14fd9b03d6369755)",
+    "p7_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 (d03c52304d0a907ce3abcc7fe9402d8a6fef3905)"
+  },
+  "test_module": "measure/tests/test_typescript7_native_migration_phase8_revalidation.py",
+  "frozen_modules": [
+    "measure/tests/test_typescript7_native_migration_phase1.py",
+    "measure/tests/test_typescript7_native_migration_phase2.py",
+    "measure/tests/test_typescript7_native_migration_phase3_trial.py",
+    "measure/tests/test_typescript7_native_migration_phase3_vinext.py",
+    "measure/tests/test_typescript7_native_migration_phase5_tooling.py",
+    "measure/tests/test_typescript7_native_migration_phase6_packages.py",
+    "measure/tests/test_typescript7_native_migration_phase7_apps.py"
+  ],
+  "row_reconciliation": {
+    "source": "evidence/phase3/trial/regressions-after.json (input text only)",
+    "rows_total": 40,
+    "group_R_regression_pm_decision": 18,
+    "group_F_previously_fixed": 18,
+    "group_P_pre_existing": 4,
+    "distinct_workspaces": 29,
+    "plan_wording_equals_split": true,
+    "group_R_ids": [
+      "packages/config#tests", "packages/ai#tests", "packages/domain#tests", "packages/domain#types",
+      "packages/activity-react#tests", "packages/activity-react#types", "packages/activity-tutorial#tests",
+      "packages/activity-tutorial#types", "packages/architecture-enforcement#tests",
+      "packages/architecture-enforcement#types", "apps/accounts#tests", "apps/accounts#types",
+      "apps/storytime#tests", "apps/storytime#types", "apps/www-reading-advantage#tests",
+      "apps/www-reading-advantage#types", "apps/marketing#tests", "apps/marketing#types"
+    ],
+    "group_F_ids": [
+      "packages/advantage-play-kit#tests", "packages/advantage-play-kit-3d#types", "packages/auth#types",
+      "packages/auth-client#types", "packages/codecamp-knowledge#types", "packages/db#types",
+      "packages/game-cartridges#types", "packages/game-contracts#types", "packages/integrations/github#types",
+      "packages/mastery-runtime-compat#types", "packages/sales-knowledge#types", "packages/types#types",
+      "packages/webhooks#types", "services/worker#types", "apps/activity-vinext-fixture#types",
+      "apps/sales-advantage#types", "apps/science-advantage#types", "apps/workbooks#types"
+    ],
+    "group_P_ids": [
+      "packages/backend#tests", "packages/codecamp-knowledge#tests",
+      "packages/mastery-runtime-compat#tests", "apps/science-advantage#tests"
+    ]
+  },
+  "decisions": {
+    "D8.1_current_code": "A fresh control and a fresh candidate, both cut from origin/master at capture. Reasons: Phase 9 lands on master; master holds 19 commits that the Phase 7 candidate lacks (product delta: .gcloudignore and 6 apps/reading-advantage files); a fresh tree proves that the three cumulative patches and their lock apply to master (temporary-index probe: three git apply --cached runs exit 0); Phase 7 ran no package suite, so Phase 8 is the first run of all 40 rows on one tree; the role tree must stay product-identical for the Phase 5 to 7 module commands. Reversal: reuse the Phase 7 candidate with the role tree as control; the record says reused-p7.",
+    "pass_rule": "Group R counts when fixed, or baseline-equal or baseline-subset under a named exception whose pass rule holds. Group F counts only when fixed on both trees. Group P counts only when the candidate failing set equals the fresh control failing set by file, name, and first message line (tree folder replaced); a strict subset is recorded and not counted.",
+    "verdict": "clean or findings. A findings verdict is a valid Phase 8 result. Phase 9 waits for an owner for each regression, control-red-uncovered, blocked, or migration-caused item.",
+    "baseline": "The control is the fresh run of the same command on the control tree at the same code. No failing set of an earlier phase is read.",
+    "report_hash_refresh": "No refresh in Phase 8. Record-only full architecture:check (carry-over C3). Phase 9 refreshes once. This differs from the sentence in 7b.7; the orchestrator can reverse it.",
+    "app_builds": "Yes for accounts, storytime, www-reading-advantage, and marketing on both trees (storytime and www need the generated next-env.d.ts for their type gates). No Primary build."
+  },
+  "cloud_build": {
+    "needed": false,
+    "reason": "No Phase 8 row is a Primary row. The Phase 7 Cloud Build (6b1874be-5e43-450e-9534-6a17bf676f1c on d03c52304) is history and is not Phase 8 proof. A Primary build proof on the fresh candidate is Phase 9 work and waits for the PM's word. No Phase 8 role runs gcloud.",
+    "pm_word_needed_for_phase_8": false
+  },
+  "tasks": [
+    {
+      "task": "P8.0 Fresh trees and tree guards",
+      "risk": "medium",
+      "class": "P8TreeTests",
+      "red_command": "T8 $L8 $M8.P8TreeTests",
+      "green_gate": "Red command again, then P8.0-isolation-before, P8.0-install-ctl, P8.0-install-cand, P8.0-prebuild-ctl, P8.0-prebuild-cand, P8.0-res-ctl, P8.0-res-cand, and the light selftests"
+    },
+    {
+      "task": "P8.1 Group R packages (10 rows: rows 1 to 10)",
+      "risk": "high",
+      "class": "P8PackageRowTests",
+      "red_command": "T8 $L8 $M8.P8TreeTests $M8.P8PackageRowTests",
+      "green_gate": "Red command again, then the tests or types gate of each row on both trees and the carried Phase 6 extra gates"
+    },
+    {
+      "task": "P8.2 Group R apps (8 rows: rows 11 to 18)",
+      "risk": "high",
+      "class": "P8AppRowTests",
+      "red_command": "T8 $L8 <classes of tasks 0 to 2>",
+      "green_gate": "Red command again, then tests, build, and types of accounts, storytime, www-reading-advantage, marketing on both trees and the carried Phase 7 extra gates"
+    },
+    {
+      "task": "P8.3 Group F (18 rows: rows 19 to 36)",
+      "risk": "medium",
+      "class": "P8FixedRowTests",
+      "red_command": "T8 $L8 <classes of tasks 0 to 3>",
+      "green_gate": "Red command again, then the gate of each row on both trees"
+    },
+    {
+      "task": "P8.4 Group P (4 rows: rows 37 to 40), carry-over C1 to C4, consumer probe",
+      "risk": "medium",
+      "class": "P8PreexistingTests",
+      "red_command": "T8 $L8 <classes of tasks 0 to 4>",
+      "green_gate": "Red command again, then the test gate of each row on both trees, C1 to C4, and P8.4-consumers"
+    },
+    {
+      "task": "P8.5 Record, classification, and verdict",
+      "risk": "medium",
+      "class": "P8RecordTests",
+      "red_command": "T8 $L8 <classes of tasks 0 to 5>",
+      "green_gate": "Red command again, then P8.5-isolation-after, P8.5-res-ctl, P8.5-res-cand"
+    }
+  ],
+  "closeout": "8c.7, five steps: after-snapshot of the five trees; drift record and unmoved check; final resolution gates; the last Phase 5, 6, and 7 commands (three closeout scripts); the Phase 8 module (T8 $L8 all classes plus P8PhaseTests, with the self-reference rule of 7c.14). No row gate reruns because the trees do not move after P8.0.",
+  "evidence_schema": "evidence/phase8/revalidation-record.json, keys: schema_version p8-revalidation-1, phase_base_sha, code_base, trees, rows (40), exceptions, meaning, carry_over, consumers, verdict, isolation, gates; evidence/phase8/closeout.json; raw-logs and scripts under evidence/phase8/",
+  "adv7_closure": {
+    "ADV7-F1_F5": "test_app_config_probe: an oxc-parser AST probe of each next.config.ts (comments and strings ignored; values absent, true, false, or dynamic), equal on both trees",
+    "ADV7-F2": "test_alias_closed_set: whole-tree rg -l scan and manifests; every typescript5 importer sits inside an owner folder; four owners",
+    "ADV7-F3": "test_root_chain: root files checked in every commit of the fresh candidate, and equal to the Phase 7 candidate at HEAD",
+    "ADV7-F4": "test_cold_state_prelude and test_app_cold_logs: the prelude runs on a seeded scratch folder; gate scripts are parsed by command boundary",
+    "ADV7-F6": "test_pkg_parity_executed and test_app_parity_executed plus a byte-equal check of each copied script",
+    "ADV7-F7": "test_app_exceptions: the exact ten BE-P7-1 (file, name) pairs as constants",
+    "review_a_F4": "test_consumers_top_level: top-level consumers key, 8 apps",
+    "review_a_F5": "not applicable: Phase 8 has no Primary gate and no standalone probe"
+  },
+  "review": {
+    "review_a": "yes, one pass on the P8.5 HEAD, all six tasks",
+    "security_b": "not applicable: no dependency, manifest, lock, install script, or alias change; evidence is the lock equality check and the frozen install logs; narrow if either differs",
+    "ux_api_c": "not applicable: no route, exported type, or UI file changes",
+    "adversarial": "once after P8.5, 16 attacks (8c.11)",
+    "browser": "not applicable"
+  },
+  "baseline_exceptions": {
+    "carried_fresh_recompute": ["BE-P6-1", "BE-P6-2", "BE-P6-3", "BE-P7-1", "BE-P7-2"],
+    "not_carried": ["BE-P7-3 (Primary has no row)", "BE-1 (H2 does not run; C2 is record-only)"],
+    "new": "none; only the orchestrator names BE-P8-n for an uncovered control failure"
+  },
+  "open_questions": [
+    {"row": 85, "question": "Fresh pair or the frozen Phase 7 candidate?", "default": "fresh pair at P8_CODE_BASE"},
+    {"row": 86, "question": "A16 and two new worktrees", "default": "yes, exception recorded; removed at Phase 9 closeout"},
+    {"row": 87, "question": "Do 18 + 18 + 4 equal the 40 rows?", "default": "yes, all ids named in 8c.5"},
+    {"row": 88, "question": "Does baseline-subset count for a pre-existing row?", "default": "no"},
+    {"row": 89, "question": "Does a findings verdict stop the Phase 8 closeout?", "default": "no; it stops Phase 9 until each item has an owner"},
+    {"row": 90, "question": "Does Phase 8 refresh the analyzer report hashes?", "default": "no; record-only C3; Phase 9 refreshes once"},
+    {"row": 91, "question": "Does Phase 8 run app builds?", "default": "yes for four apps; none for Primary"},
+    {"row": 92, "question": "Does Phase 8 need a Cloud Build?", "default": "no"},
+    {"row": 93, "question": "Does Phase 8 edit the Phase 7 module?", "default": "no; it avoids the seven gaps in its own guards"},
+    {"row": 94, "question": "Other workspaces and aggregate gates?", "default": "not in Phase 8; Phase 9 owns them"},
+    {"row": 95, "question": "Host now 12 CPUs and 31 GB, spec says 4 and 7.5", "default": "the rules stay"},
+    {"row": 96, "question": "Do closeout steps rerun row gates?", "default": "no; the trees do not move"},
+    {"row": 97, "question": "Master moves after capture", "default": "record drift_paths; orchestrator decides on a re-pin"},
+    {"row": 98, "question": "Registry unreachable for a frozen install", "default": "blocked; no guessed version"}
+  ],
+  "plan_md": "not edited by this role; the orchestrator adds sub-task lines P8.0 to P8.5 under the one Phase 8 task and sets P8.0 to [~] before Red",
+  "facts_changed_company_facing": []
+}

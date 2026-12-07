@@ -1,0 +1,128 @@
+{
+  "role": "strategy",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "status": "complete",
+  "baseline_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+  "strategy_commit": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "branch": "ts7/phase5-20261202",
+  "worktree": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5",
+  "strategy_file": "measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "strategy_section": "7b",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "phase_base_sha_capture": "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+  "phase_base_sha_rule": "capture once after the strategy commit; never recompute; not git rev-parse HEAD; not 93bfd165a (the pre-strategy HEAD); the run-log commit of this role does not touch the strategy file",
+  "p5_phase_base_changed": false,
+  "candidate_trees": {
+    "control": "/home/daniebo/Desktop/rama-worktrees/ts7-phase5 (TypeScript 5.9.3, state A)",
+    "p5_candidate_frozen": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate (branch ts7/candidate-p5, commit 37caa96df37c53f2b60c5bc05d701f3931c86c65, never moved)",
+    "p6_candidate": "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 (branch ts7/candidate-p6, created by P6.0, never pushed)"
+  },
+  "tasks": [
+    {
+      "task": "P6.0 Create the Phase 6 candidate tree and apply the package-scope Phase 3 fixes",
+      "marker": "[~]",
+      "risk": "medium",
+      "owned_rows": [],
+      "red_command": "T6 $L6 $M6.P6SetupTests",
+      "green_gate": "Red command again, then gates P6.0-install (candidate) and P6.0-ctl (control)"
+    },
+    {
+      "task": "P6.1 Fix package regressions: config",
+      "marker": "[ ]",
+      "risk": "medium",
+      "owned_rows": ["config-tests"],
+      "red_command": "T6 $L6 $M6.P6SetupTests $M6.P6ConfigTests",
+      "green_gate": "Red command again, then P6.1-tests, P6.1-res, P6.1-parity, P6.1-n1"
+    },
+    {
+      "task": "P6.2 Fix package regressions: ai",
+      "marker": "[ ]",
+      "risk": "low",
+      "owned_rows": ["ai-tests"],
+      "red_command": "T6 $L6 <classes of tasks 0 to 2>",
+      "green_gate": "Red command again, then P6.2-types, P6.2-tests, P6.2-seeded"
+    },
+    {
+      "task": "P6.3 Fix package regressions: domain",
+      "marker": "[ ]",
+      "risk": "medium",
+      "owned_rows": ["domain-tests", "domain-types"],
+      "red_command": "T6 $L6 <classes of tasks 0 to 3>",
+      "green_gate": "Red command again, then P6.3-prebuild, P6.3-types, P6.3-tests, P6.3-root-tests, P6.3-res"
+    },
+    {
+      "task": "P6.4 Fix package regressions: activity-react",
+      "marker": "[ ]",
+      "risk": "medium",
+      "owned_rows": ["activity-react-tests", "activity-react-types"],
+      "red_command": "T6 $L6 <classes of tasks 0 to 4>",
+      "green_gate": "Red command again, then P6.4-prebuild, P6.4-types, P6.4-tests, P6.4-parity, P6.4-res, P6.4-lint"
+    },
+    {
+      "task": "P6.5 Fix package regressions: activity-tutorial",
+      "marker": "[ ]",
+      "risk": "high",
+      "owned_rows": ["activity-tutorial-tests", "activity-tutorial-types"],
+      "red_command": "T6 $L6 <classes of tasks 0 to 5>",
+      "green_gate": "Red command again, then P6.5-types, P6.5-build, P6.5-dist-probe, P6.5-tests, P6.5-parity, P6.5-domain-int, P6.5-res, P6.5-lint"
+    },
+    {
+      "task": "P6.6 Fix package regressions: architecture-enforcement",
+      "marker": "[ ]",
+      "risk": "high",
+      "owned_rows": ["architecture-enforcement-tests", "architecture-enforcement-types"],
+      "red_command": "T6 $L6 <classes of tasks 0 to 6>",
+      "green_gate": "Red command again, then P6.6-types, P6.6-tests, P6.6-pin, P6.6-tsx-load, P6.6-res, P6.6-lint, P6.6-backend-consumer; decision gate G6.0 first"
+    },
+    {
+      "task": "P6.7 Close the Phase 5 owner item watch_dts for utils and ui",
+      "marker": "[ ]",
+      "risk": "low",
+      "owned_rows": [],
+      "red_command": "T6 $L6 <classes of tasks 0 to 7>",
+      "green_gate": "Red command again, then P6.7-probe"
+    }
+  ],
+  "test_module": "measure/tests/test_typescript7_native_migration_phase6_packages.py (written by Red)",
+  "closeout": "Seven steps in 7b.6: fresh types and tests of the six packages on the candidate; N1, N2, N3, N5, N7 (N4 and N6 only when the lock importer diff touches their apps); frozen replay and lock scan; the typescript instance map equals Phase 5; H2 under BE-1; the last Phase 5 Green command; the whole Phase 6 module",
+  "phase_risk": "high",
+  "applicability": {
+    "review_a": "yes, one pass for the phase, covers all eight tasks",
+    "security_b": "yes, narrow: candidate lock and manifest diff (new key, install script or binary, alias name), dependency kind and exact version, scope of the existing-field pin refresh",
+    "ux_api_c": "no: no route, exported type, or UI file changes; the activity-tutorial export-name parity guard covers the one package contract that moves",
+    "adversarial": "yes, once after P6.7 (nine attacks in 7b.9)",
+    "browser": "no: no page changes and no app server in any gate"
+  },
+  "baseline_exceptions": [
+    {
+      "id": "BE-1",
+      "gate": "H2",
+      "rule": "carries over from 7a.13 unchanged; H2 runs on the control tree only, with P6_PHASE_BASE as the base"
+    },
+    {
+      "id": "BE-P6-1",
+      "test": "architecture reconciliation CLI > exercises repository discovery and the production default boundaries",
+      "file": "packages/architecture-enforcement/src/__tests__/architecture-reconciliation-cli.test.ts",
+      "identifier": "assertion text 'to match /reading-advantage-monorepo$/' with the worktree path in the received value",
+      "cause": "worktree directory name; the file is in the pinned reconciliation tree, so Phase 6 does not edit it",
+      "owner": "architecture-enforcement maintenance, outside TS7"
+    }
+  ],
+  "owner_items_closed_here": [
+    "declare oxc-parser (config, activity-tutorial, activity-react if parser-swap), esbuild (domain), typescript5 (architecture-enforcement already; activity-react only on alias fallback)",
+    "watch_dts for packages/utils and packages/ui: fold with tsup --onSuccess, or keep deferred with owner phase-9"
+  ],
+  "findings_that_shaped_the_strategy": [
+    "P5CandidateTests pins the HEAD of ts7-candidate, so Phase 6 needs its own tree ts7-candidate-p6",
+    "scope leak: on the candidate a bare typescript from packages/config/src/__tests__ resolves to the 5.9.3 host copy of the typescript-eslint pin, so the wave2 guard can pass on the wrong compiler",
+    "domain reads the built activity-tutorial dist; no dist exists for the dependency closure, and the Phase 3 trial mixed compilers in its dists",
+    "the analyzer implementation-tree pin covers analyzer.ts and inventory.ts, which Phase 5 edited; the input snapshot pin covers every manifest and tsconfig",
+    "architecture-analyzer-cost.test.ts spies on typescript while the analyzer imports typescript5",
+    "the architecture-enforcement type row holds a types-default bucket (node, 256 diagnostics) that the Phase 3 G1 patch did not fix"
+  ],
+  "heavy_commands_run": 0,
+  "installs_run": 0,
+  "plan_markers_changed": "plan.md Phase 6: the single task replaced by eight tasks; P6.0 is [~], the other seven are [ ] (orchestrator request)",
+  "evidence_files_changed": false
+}

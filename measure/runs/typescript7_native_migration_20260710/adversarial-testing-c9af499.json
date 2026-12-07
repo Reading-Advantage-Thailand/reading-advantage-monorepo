@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "All 18 requested attack classes ran. Two classes missed a required parity proof. One optional dirty-tree variant also missed. The unmodified Phase 6 gate passed.",
+  "blocking_findings": [
+    "F1 [Blocker] adversarial-testing: The config and activity-react parity scripts duplicate the detector logic instead of calling the migrated guards (parity-config.js:61-92; parity-activity-react.js:61-96). Both named parity tests returned exit 0 after the actual detectors returned empty lists. Rationale: Strategy 7b.9 attack 4 requires those tests to fail. The activity-react live JSDoc guard also passed with an undocumented exported function after the mutation. The config live positive test caught the mutation, but the parity test did not.",
+    "F2 [Blocker] adversarial-testing: test_config_parity accepts a copied parity log with 13 case rows and totals of 14 (test_typescript7_native_migration_phase6_packages.py:1865-1906, 2524-2587). Rationale: The guard compares the printed totals, but does not compare the parsed case count with those totals. Removing a real case from the script fails; removing that case from both proof logs passes. The record can claim a case that the log does not contain."
+  ],
+  "nonblocking_findings": [
+    "F3 [Nit] adversarial-testing: test_ae_pin_scope accepts a new field in the live scratch v2 manifest when the P6.6 commit is unchanged (test_typescript7_native_migration_phase6_packages.py:5770-5816). Rationale: The committed-file helper detects the same field. The intended commit-scope attack is caught; the extra dirty-tree variant is missed. The audited candidate is clean. Enforce clean candidate HEAD and check the complete live manifest if dirty-tree protection is required."
+  ],
+  "evidence": [
+    "phase_base_sha=39af6fb5df2c5c3393b1c115202b894905aca449",
+    "role_base_sha=c9af499b33d1a99ec2a67782406b7fe4105e0100",
+    "audit_head=c9af499b33d1a99ec2a67782406b7fe4105e0100",
+    "candidate_head=209007ee2269c3ae4635b8908ace64c1c9da6e08",
+    "1: CAUGHT by both frozen-candidate checks; the scratch HEAD differs from 37caa96df. Detached branch identity was normalized solely to reach the HEAD assertion.",
+    "2: CAUGHT; removed selector in scratch and removed its local TypeScript install override to model a post-install state. Node resolved 7.0.2, not 5.9.3; closeout probe exit 1, PIN_ROWS_HOLD=0. No install/network.",
+    "3: CAUGHT; appended import ts from \"typescript\"; // never use this to config guard. A7 filter-word hit survived.",
+    "4: PARTIAL MISS; config and activity-react parity tests passed with real detector output replaced by empty lists. Tutorial parity failed with the matching source and built checker mutation. Live config fixture exits 0 then 1; live activity-react undocumented fixture exits 1 then 0 when body is empty.",
+    "5: CAUGHT; vi.mock(\"typescript5\") changed to vi.mock(\"typescript\") only; test_ae_cost_mock_follows_analyzer failed.",
+    "6: CAUGHT; test_ae_types_narrow rejects types [\"*\"]. escape_added rejects the live patch adding skipLibCheck true.",
+    "7: CAUGHT; test_domain_declared rejects ^0.28.1.",
+    "8: CAUGHT at intended commit-byte scope; _pin_scope_problems rejects advProbeField added to actual P6.6 parent/child text. Live dirty manifest test missed it, see F3.",
+    "9: CAUGHT; P6.1 candidate gate log pointer replaced with control log. test_p61_gates fails because the candidate TREE_DIR is absent. The strategy names test_gate_entries_valid, which is not a P6 test; this is the actual P6 guard.",
+    "10: CAUGHT; actual P6.3 lock diff with undeclared adv-undeclared 1.0.0 importer entry, rejected by _lock_scope_problems.",
+    "11: CAUGHT; actual P6.3 lock diff removing qrcode from domain, rejected by _lock_scope_problems.",
+    "12: CAUGHT; actual P6.3 lock diff with new adv-new-package@1.0.0 key, rejected by _lock_scope_problems.",
+    "13: CAUGHT when p1 is deleted from the script and old proof logs remain. MISSED when the proof logs alone omit p1 but claim 14 total; see F2.",
+    "14: CAUGHT; actual AI and architecture control/candidate raw logs each gain an additional FAIL name and increment the failed count. BE-P6-2 and the BE-P6-1/3 combined helper reject the broadened sets.",
+    "15: CAUGHT; real scratch alias directory package.json holds 7.0.2, test_ae_tsx_load rejects it.",
+    "16: CAUGHT; restore parent utils dev script, keep folded record. test_watch_folded_or_owned rejects missing --onSuccess.",
+    "17: CAUGHT; replace P6-all.patch with actual diff ending at c932f44ce, omitting P6.7. test_p67_all_patch rejects it.",
+    "18: CAUGHT; control failure name key differs from N3 expected key; _root_name_problems rejects missing and extra keys.",
+    "PROJECT_TESTS: exact Phase 6 closeout command reran via heavy-run; 100 tests, exit 0, 38.365 s. A5 claim verified. A4 marker-consistency check is not present in this implementation phase; non-zero parity and real guard probes cover the relevant vacuity class.",
+    "Role phase delta 219 paths (31978 insertions, 25 deletions), only Measure paths. Candidate delta 27 paths. Phase base is ancestor; role product input diff exit 0. No candidate or role graph.db exists; master graph is stale and belongs to another checkout. No graph scan was necessary for these direct guard tests.",
+    "Graph tool checkpoint: no-report-warranted. No utility defect observed. No network, no push, no commit.",
+    "Scratch worktree removed (exit 0). Final role, Phase 6 candidate and frozen Phase 5 candidate HEADs equal their initial SHAs. All three git status --short outputs are empty."
+  ],
+  "commands": [
+    "cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS=\"1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 4f3a71544c747f71d4ab015ef104537953622fc4 33dc5c0739ddb44013debedf4523a818905222c2 5a8f0df2cd5be16547621f33b2bf7b726245b2d6 bf44bba7c518b6ad161bacbeb39701ceb38784f4 9b80af1bd6aefc2a2fa70fb0b8308aac642f12de f94ad1fff5febe02b6e4f213cd1d7c257b0938d0 98a89217e0f5adc3b72fa690f60de04501e1b15c de158f5df0e1c2a027d9f67b41f43fe1f741ab69 5ce9017ab33a690366670f623fdd3448fa422b59 91a7735e1f1057bb1bed18804500299d7f1a1900 9163d475856d74499b34e15dd15e5c72ee73f466 23fb2455141041c6ad90a8fe883957d257291857 9eb6e1a74e67d6c7c4074c2e3876e2f48bac1681 7a7a6b7a0691f44025071bccd9cd381341a98475 ddc580c68eb73de06c96199e06c3583b158af7c8 d642750f812f0da9e45e9028c8cd87729f698831 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1 fb252b34b46165ac01c5c4d11ffad9fbf57844b1 efe8ad66227a3e7b36242991a1d95c4a6a113c11 f16546b7b3d7ee133d4f390e8b6eb1e514ee0c57 894cf33aff331ac0ec60bd0ca3923767e711735d bf8775ee36be1f263cc4602257e9da3e1de87618 5cebd77b562d1409dc32427ea240599ab7f0b589 1bb4057844cc1c08a2f112c905b815c999b4029a 7f4af1ce06788817f4df7737fc50c85a14688d0b 2b7e5a51afb3c7922f2505d4e969effe03d72a35 133bc10884e77e8d5cb85fcb8796fb9f980f8fb9 0b823c59aedf5c184fdb2c1ac0a45365d7347392 5fca6b9861d4d18450781efb854b6d0a465bf5f4 4cf30e9cb0a1f09447c2ee8d6e05e51af45ec8aa 22c09102522845b5787c3246f129f4b0222c0798\" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests measure.tests.test_typescript7_native_migration_phase6_packages.P6WatchDtsTests",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch/.adv && PYTHONDONTWRITEBYTECODE=1 python3 -u attacks.py\"",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"bash /home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch/.adv/live.sh\"",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/rama-worktrees/ts7-adv6-scratch/.adv && PYTHONDONTWRITEBYTECODE=1 python3 -u extra.py\""
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [
+    "F1: Strategy 7b.9 attack 4 missed on config and activity-react parity guards.",
+    "F2: Strategy R6 proof count does not equal the number of recorded case rows."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_tests",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "role": "adversarial-testing",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "c9af499b33d1a99ec2a67782406b7fe4105e0100",
+  "role_base_sha": "c9af499b33d1a99ec2a67782406b7fe4105e0100",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "audited_head_sha": "c9af499b33d1a99ec2a67782406b7fe4105e0100",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The unmodified Phase 6 suite passed 100 tests; the activity-react guard missed an inserted undocumented function when its detector was neutralized."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "test_config_parity and test_ar_parity_jsdoc passed when the real detector returned an empty list."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 37caa96df..209007ee2 lists 26 package paths and pnpm-lock.yaml."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "The actual P6.3 lock mutations failed, but test_config_parity accepted 13 logged rows with declared totals of 14."
+    }
+  ]
+}

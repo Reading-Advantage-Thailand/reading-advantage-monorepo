@@ -1,0 +1,26 @@
+GATE=P6.5-tests-candidate
+CMD=cd packages/activity-tutorial && timeout 600 corepack pnpm@11.8.0 exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.5-tests-candidate.json
+START_EPOCH=1796217261
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.80
+MEMAVAIL_MB_START=17261
+SWAPFREE_KIB_START=2311308
+DISK_FREE_MB=463185
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/packages/activity-tutorial
+
+ ✓ src/__tests__/protocol.test.ts (16 tests) 47ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  20:14:22
+   Duration  257ms (transform 75ms, setup 0ms, import 111ms, tests 47ms, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.5-tests-candidate.json
+SWAPFREE_KIB_END=2311308
+DISK_FREE_MB_END=463182
+EXIT=0
+ELAPSED_S=1

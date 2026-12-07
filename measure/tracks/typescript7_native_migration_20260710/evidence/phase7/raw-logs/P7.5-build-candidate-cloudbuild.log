@@ -1,0 +1,1521 @@
+/home/daniebo/.local/share/google-cloud-sdk/lib/third_party/google/cloud/__init__.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+----------------------------- REMOTE BUILD OUTPUT ------------------------------
+starting build "6b1874be-5e43-450e-9534-6a17bf676f1c" using release legacy
+FETCHSOURCE
+Fetching storage object: gs://reading-advantage_cloudbuild/source/1796306019.029322-8ff637c5e2f1435f859ef87d6f0962b6.tgz#1796306533207208
+BUILD
+Starting Step #0 - "metadata"
+Step #0 - "metadata": Pulling image: node:22-alpine
+Step #0 - "metadata": 22-alpine: Pulling from library/node
+Step #0 - "metadata": 881fc932939e: Already exists
+Step #0 - "metadata": 87aaee1f6667: Pulling fs layer
+Step #0 - "metadata": e868d1035e50: Pulling fs layer
+Step #0 - "metadata": 177fffbd7f51: Pulling fs layer
+Step #0 - "metadata": 177fffbd7f51: Download complete
+Step #0 - "metadata": e868d1035e50: Download complete
+Step #0 - "metadata": 87aaee1f6667: Verifying Checksum
+Step #0 - "metadata": 87aaee1f6667: Download complete
+Step #0 - "metadata": 87aaee1f6667: Pull complete
+Step #0 - "metadata": e868d1035e50: Pull complete
+Step #0 - "metadata": 177fffbd7f51: Pull complete
+Step #0 - "metadata": Digest: sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+Step #0 - "metadata": Status: Downloaded newer image for node:22-alpine
+Step #0 - "metadata": docker.io/library/node:22-alpine
+Step #0 - "metadata": CB_BUILD_ID=6b1874be-5e43-450e-9534-6a17bf676f1c
+Step #0 - "metadata": CB_SOURCE_COMMIT=d03c52304d0a907ce3abcc7fe9402d8a6fef3905
+Step #0 - "metadata": CB_IMAGE=node:22-alpine
+Step #0 - "metadata": CB_NODE_VERSION=v22.23.5
+Step #0 - "metadata": Preparing pnpm@11.8.0 for immediate activation...
+Step #0 - "metadata": CB_PNPM_VERSION=11.8.0
+Step #0 - "metadata": CB_NPROC=8
+Step #0 - "metadata": CB_MEMTOTAL_KB=8146176
+Finished Step #0 - "metadata"
+Starting Step #1 - "install"
+Step #1 - "install": Already have image (with digest): node:22-alpine
+Step #1 - "install": Preparing pnpm@11.8.0 for immediate activation...
+Step #1 - "install": Scope: all 44 workspace projects
+Step #1 - "install": ? Verifying lockfile against supply-chain policies (2350 entries)...
+Step #1 - "install": Lockfile is up to date, resolution step is skipped
+Step #1 - "install": Packages: +2132
+Step #1 - "install": ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 1, added 0
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 96, added 4
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 196, added 12
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 312, added 24
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 406, added 32
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 536, added 42
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 745, added 58
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 923, added 74
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 1159, added 94
+Step #1 - "install": [WARN] Request took 10113ms: https://registry.npmjs.org/@firebase%2Fdatabase
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 1456, added 127
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 1753, added 175
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2018, added 212
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 537
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 921
+Step #1 - "install": [WARN] Request took 10040ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 1634
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 2132
+Step #1 - "install": ✓ Lockfile passes supply-chain policies (2350 entries in 19.1s)
+Step #1 - "install": Progress: resolved 0, reused 0, downloaded 2020, added 2132, done
+Step #1 - "install": node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+Step #1 - "install": node_modules/protobufjs postinstall$ node scripts/postinstall
+Step #1 - "install": node_modules/@swc/core postinstall$ node postinstall.js
+Step #1 - "install": node_modules/unrs-resolver postinstall$ node postinstall.js
+Step #1 - "install": node_modules/esbuild postinstall$ node install.js
+Step #1 - "install": node_modules/@parcel/watcher install: Done
+Step #1 - "install": node_modules/@swc/core postinstall: Done
+Step #1 - "install": node_modules/protobufjs postinstall: Done
+Step #1 - "install": node_modules/@sentry/cli postinstall$ node ./scripts/install.js
+Step #1 - "install": node_modules/@ffmpeg-installer/linux-x64 postinstall$ chmod u+x ffmpeg
+Step #1 - "install": node_modules/unrs-resolver postinstall: Done
+Step #1 - "install": node_modules/@ffmpeg-installer/linux-x64 postinstall: Done
+Step #1 - "install": .../@ffprobe-installer/linux-x64 postinstall$ chmod u+x ffprobe
+Step #1 - "install": node_modules/esbuild postinstall: Done
+Step #1 - "install": .../@ffprobe-installer/linux-x64 postinstall: Done
+Step #1 - "install": node_modules/@revideo/telemetry postinstall$ node src/postinstall.js
+Step #1 - "install": node_modules/@sentry/cli postinstall: Done
+Step #1 - "install": node_modules/puppeteer postinstall$ node install.mjs
+Step #1 - "install": node_modules/@revideo/telemetry postinstall: Done
+Step #1 - "install": node_modules/@firebase/util postinstall$ node ./postinstall.js
+Step #1 - "install": .../core-utils/node_modules/esbuild postinstall$ node install.js
+Step #1 - "install": node_modules/@firebase/util postinstall: Done
+Step #1 - "install": node_modules/tsup/node_modules/esbuild postinstall$ node install.js
+Step #1 - "install": .../core-utils/node_modules/esbuild postinstall: Done
+Step #1 - "install": .../drizzle-kit/node_modules/esbuild postinstall$ node install.js
+Step #1 - "install": node_modules/tsup/node_modules/esbuild postinstall: Done
+Step #1 - "install": .../drizzle-kit/node_modules/esbuild postinstall: Done
+Step #1 - "install": node_modules/puppeteer postinstall: **INFO** Skipping downloading browsers as instructed.
+Step #1 - "install": node_modules/puppeteer postinstall: Done
+Step #1 - "install": [WARN] Failed to create bin at /workspace/packages/api/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/workspace/packages/api/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+Step #1 - "install": [WARN] Failed to create bin at /workspace/packages/codecamp-knowledge/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/workspace/packages/codecamp-knowledge/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+Step #1 - "install": [WARN] Failed to create bin at /workspace/packages/domain/node_modules/.bin/tutorial-check. ENOENT: no such file or directory, chmod '/workspace/packages/domain/node_modules/@reading-advantage/activity-tutorial/dist/cli.js'
+Step #1 - "install":
+Step #1 - "install": . prepare$ husky
+Step #1 - "install": . prepare: .git can't be found
+Step #1 - "install": . prepare: Done
+Step #1 - "install": Done in 22.5s using pnpm v11.8.0
+Step #1 - "install": FROZEN_EXIT=0
+Step #1 - "install": TSC_VERSION=Version 7.0.2
+Step #1 - "install": RESOLVED_typescript_primary-advantage=7.0.2
+Step #1 - "install": RESOLVED_oxc-parser_primary-advantage=0.148.0
+Finished Step #1 - "install"
+Starting Step #2 - "prebuild"
+Step #2 - "prebuild": Already have image (with digest): node:22-alpine
+Step #2 - "prebuild": Preparing pnpm@11.8.0 for immediate activation...
+Step #2 - "prebuild": BUILD_PACKAGE_COUNT=25
+Step #2 - "prebuild": Scope: 25 of 44 workspace projects
+Step #2 - "prebuild": $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: src/index.ts
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/index.js 59.97 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 45ms
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc --project tsconfig.build.json
+Step #2 - "prebuild": $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: src/index.ts
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/index.js 84.91 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 34ms
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: src/cn.ts, src/ffmpeg-process.ts, src/index.ts, src/structured-error.ts, src/hooks/index.ts
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/cn.js               61.00 B
+Step #2 - "prebuild": ESM dist/hooks/index.js      2.75 KB
+Step #2 - "prebuild": ESM dist/ffmpeg-process.js   1.92 KB
+Step #2 - "prebuild": ESM dist/index.js            143.00 B
+Step #2 - "prebuild": ESM dist/structured-error.js 93.00 B
+Step #2 - "prebuild": ESM dist/chunk-EXLYIKGK.js   433.00 B
+Step #2 - "prebuild": ESM dist/chunk-XLMR5Y6E.js   161.00 B
+Step #2 - "prebuild": ESM ⚡️ Build success in 24ms
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ node scripts/clean-dist.mjs && tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc && node scripts/copy-data.mjs
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: src/index.ts
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Using tsup config: /workspace/packages/auth-client/tsup.config.ts
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/index.js 4.73 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 19ms
+Step #2 - "prebuild": $ tsup && tsc -p tsconfig.build.json --emitDeclarationOnly
+Step #2 - "prebuild": CLI Building entry: {"index":"src/index.ts"}
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI Building entry: {"client":"src/client.ts"}
+Step #2 - "prebuild": CLI Using tsconfig: tsconfig.json
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Using tsup config: /workspace/packages/ui/tsup.config.ts
+Step #2 - "prebuild": CLI tsup v8.5.1
+Step #2 - "prebuild": CLI Using tsup config: /workspace/packages/ui/tsup.config.ts
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": CLI Target: es2022
+Step #2 - "prebuild": ESM Build start
+Step #2 - "prebuild": ESM dist/client.js 1.52 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 14ms
+Step #2 - "prebuild": ESM dist/index.js 25.73 KB
+Step #2 - "prebuild": ESM ⚡️ Build success in 42ms
+Step #2 - "prebuild": $ tsc -p tsconfig.build.json
+Step #2 - "prebuild": $ tsc && node scripts/copy-data.mjs
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": $ tsc -p tsconfig.build.json
+Step #2 - "prebuild": $ tsc
+Step #2 - "prebuild": PREBUILD_EXIT=0
+Step #2 - "prebuild": PREBUILD_TSC_VERSION=Version 7.0.2
+Step #2 - "prebuild": DIST_CHECKER_IMPORT=oxc-parser
+Step #2 - "prebuild": PREBUILD_SCRIPT_RAN=1
+Step #2 - "prebuild": $ node ../../packages/game-cartridges-3d/scripts/sync-assets.mjs public
+Step #2 - "prebuild": synced 3D game assets into /workspace/apps/primary-advantage/public
+Step #2 - "prebuild": SYNC_ASSETS_EXIT=0
+Finished Step #2 - "prebuild"
+Starting Step #3 - "build"
+Step #3 - "build": Already have image (with digest): node:22-alpine
+Step #3 - "build": Preparing pnpm@11.8.0 for immediate activation...
+Step #3 - "build": TSC_VERSION=Version 7.0.2
+Step #3 - "build": RESOLVED_typescript_primary-advantage=7.0.2
+Step #3 - "build": COLD_STATE=1
+Step #3 - "build": BUILD_ENV_NAMES=NODE_ENV,NEXT_TELEMETRY_DISABLED,NEXT_PUBLIC_STORAGE_BUCKET_NAME
+Step #3 - "build": BUILD_ENV_VALUE_NEXT_PUBLIC_STORAGE_BUCKET_NAME=placeholder-bucket
+Step #3 - "build": BUILD_SCRIPT=NODE_OPTIONS=--max-old-space-size=4096 next build
+Step #3 - "build": BUILD_NODE_OPTIONS=--max-old-space-size=4096 --require /workspace/measure/runs/typescript7_native_migration_20260710/p75/build-probe.js
+Step #3 - "build": ▲ Next.js 16.4.6 (Turbopack)
+Step #3 - "build": ✓ Running next.config.ts took 66ms
+Step #3 - "build":
+Step #3 - "build":   Creating an optimized production build ...
+Step #3 - "build": ✓ Compiled successfully in 30.8s
+Step #3 - "build":   Running TypeScript ...
+Step #3 - "build":   Finished TypeScript in 10.1s ...
+Step #3 - "build":   Collecting page data using 7 workers ...
+Step #3 - "build": [FSRS-6]auto fill w from 19 to 21 length
+Step #3 - "build": [FSRS-6]auto fill w from 19 to 21 length
+Step #3 - "build": [FSRS-6]auto fill w from 19 to 21 length
+Step #3 - "build": [FSRS-6]auto fill w from 19 to 21 length
+Step #3 - "build":   Generating static pages using 7 workers (0/62) ...
+Step #3 - "build":   Generating static pages using 7 workers (15/62)
+Step #3 - "build":   Generating static pages using 7 workers (30/62)
+Step #3 - "build":   Generating static pages using 7 workers (46/62)
+Step #3 - "build": ✓ Generating static pages using 7 workers (62/62) in 363ms
+Step #3 - "build": Turbopack build encountered 4 warnings:
+Step #3 - "build": ./packages/codecamp-knowledge/dist/cli.js:48:35
+Step #3 - "build": Warning: Dynamic filesystem access causes tracing of the whole project
+Step #3 - "build":   [90m46 |[0m ...
+Step #3 - "build":   [90m47 |[0m ...dFileSync(resolve(repoRoot, curriculumSourceProvenance.sourcePath));
+Step #3 - "build": [33m[1m>[0m [90m48 |[0m ...eadFileSync(resolve(currentDirectory, [32m"../"[0m, curriculumSourceProvenance.sourceArtifact));
+Step #3 - "build":   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #3 - "build":   [90m49 |[0m ...ileSync([32m"git"[0m, [
+Step #3 - "build":   [90m50 |[0m ...
+Step #3 - "build":   [90m51 |[0m ...Provenance.originBaseRevision[32m}:[0m${curriculumSourceProvenance.sourcePath[32m}`[0m,
+Step #3 - "build":
+Step #3 - "build": Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #3 - "build": This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #3 - "build": This can slow down deployments or lead to failures when size limits are exceeded.
+Step #3 - "build": To resolve this, you can
+Step #3 - "build": - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #3 - "build": - only use them in development, or
+Step #3 - "build": - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #3 - "build": - remove them.
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   App Route:
+Step #3 - "build":     ./packages/codecamp-knowledge/dist/cli.js
+Step #3 - "build":     ./packages/codecamp-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/activity/codecamp-activity-service.js
+Step #3 - "build":     ./packages/domain/dist/activity/index.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/users/me/school/admins/route.ts
+Step #3 - "build":
+Step #3 - "build":   Server Component:
+Step #3 - "build":     ./packages/codecamp-knowledge/dist/cli.js
+Step #3 - "build":     ./packages/codecamp-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/activity/codecamp-activity-service.js
+Step #3 - "build":     ./packages/domain/dist/activity/index.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/read/[articleId]/page.tsx
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": ./packages/sales-knowledge/dist/evidence.js:80:32
+Step #3 - "build": Warning: Dynamic filesystem access causes tracing of the whole project
+Step #3 - "build":   [90m78 |[0m ...ytes() {
+Step #3 - "build":   [90m79 |[0m ...
+Step #3 - "build": [33m[1m>[0m [90m80 |[0m ...c(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m, [36mimport[0m....
+Step #3 - "build":   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #3 - "build":   [90m81 |[0m ...ePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.meta.url))),
+Step #3 - "build":   [90m82 |[0m ...kagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.url))),
+Step #3 - "build":   [90m83 |[0m ...
+Step #3 - "build":
+Step #3 - "build": Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #3 - "build": This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #3 - "build": This can slow down deployments or lead to failures when size limits are exceeded.
+Step #3 - "build": To resolve this, you can
+Step #3 - "build": - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #3 - "build": - only use them in development, or
+Step #3 - "build": - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #3 - "build": - remove them.
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   #1 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+Step #3 - "build":
+Step #3 - "build":   #2 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/users/[id]/route.ts
+Step #3 - "build":
+Step #3 - "build":   #3 [Server Component]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/actions/flashcard.ts
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": ./packages/sales-knowledge/dist/evidence.js:81:24
+Step #3 - "build": Warning: Dynamic filesystem access causes tracing of the whole project
+Step #3 - "build":   [90m79 |[0m ...
+Step #3 - "build":   [90m80 |[0m ...adFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate.json"[0m..[36m.[0m
+Step #3 - "build": [33m[1m>[0m [90m81 |[0m ...nc(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimport[0m.me...
+Step #3 - "build":   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #3 - "build":   [90m82 |[0m ...esolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.meta.ur...
+Step #3 - "build":   [90m83 |[0m ...
+Step #3 - "build":   [90m84 |[0m ...
+Step #3 - "build":
+Step #3 - "build": Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #3 - "build": This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #3 - "build": This can slow down deployments or lead to failures when size limits are exceeded.
+Step #3 - "build": To resolve this, you can
+Step #3 - "build": - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #3 - "build": - only use them in development, or
+Step #3 - "build": - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #3 - "build": - remove them.
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   #1 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+Step #3 - "build":
+Step #3 - "build":   #2 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/users/[id]/route.ts
+Step #3 - "build":
+Step #3 - "build":   #3 [Server Component]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/actions/flashcard.ts
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": ./packages/sales-knowledge/dist/evidence.js:82:20
+Step #3 - "build": Warning: Dynamic filesystem access causes tracing of the whole project
+Step #3 - "build":   [90m80 |[0m ...s: readFileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/release-candidate....[0m
+Step #3 - "build":   [90m81 |[0m ...ileSync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/owner-approval.json"[0m, [36mimpo..[0m.
+Step #3 - "build": [33m[1m>[0m [90m82 |[0m ...ync(resolvePackagedEvidencePath([36mnew[0m [33mURL[0m([32m"./data/evidence/static-seed.ts.txt"[0m, [36mimport[0m.me...
+Step #3 - "build":   [90m   |[0m    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+Step #3 - "build":   [90m83 |[0m ...
+Step #3 - "build":   [90m84 |[0m ...
+Step #3 - "build":   [90m85 |[0m ...
+Step #3 - "build":
+Step #3 - "build": Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+Step #3 - "build": This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+Step #3 - "build": This can slow down deployments or lead to failures when size limits are exceeded.
+Step #3 - "build": To resolve this, you can
+Step #3 - "build": - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+Step #3 - "build": - only use them in development, or
+Step #3 - "build": - opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+Step #3 - "build": - remove them.
+Step #3 - "build":
+Step #3 - "build": Import traces:
+Step #3 - "build":   #1 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/v1/apk/rpg/route.ts
+Step #3 - "build":
+Step #3 - "build":   #2 [App Route]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/index.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/app/api/users/[id]/route.ts
+Step #3 - "build":
+Step #3 - "build":   #3 [Server Component]:
+Step #3 - "build":     ./packages/sales-knowledge/dist/evidence.js
+Step #3 - "build":     ./packages/sales-knowledge/dist/binding-data.js
+Step #3 - "build":     ./packages/domain/dist/sales-mastery.js
+Step #3 - "build":     ./packages/domain/dist/index.js
+Step #3 - "build":     ./apps/primary-advantage/actions/flashcard.ts
+Step #3 - "build":     ./apps/primary-advantage/app/[locale]/(student)/student/sentences/page.tsx
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build":   Finalizing page optimization ...
+Step #3 - "build":
+Step #3 - "build": Route (app)
+Step #3 - "build": ┌ ○ /_not-found
+Step #3 - "build": ├ ƒ /[locale]
+Step #3 - "build": ├ ƒ /[locale]/[...not-found]
+Step #3 - "build": ├ ƒ /[locale]/about
+Step #3 - "build": ├ ƒ /[locale]/admin
+Step #3 - "build": ├ ƒ /[locale]/admin/dashboard
+Step #3 - "build": ├ ƒ /[locale]/admin/import-data
+Step #3 - "build": ├ ƒ /[locale]/admin/reedy
+Step #3 - "build": ├ ƒ /[locale]/admin/students
+Step #3 - "build": ├ ƒ /[locale]/admin/students/add
+Step #3 - "build": ├ ƒ /[locale]/admin/students/classrooms
+Step #3 - "build": ├ ƒ /[locale]/admin/teachers
+Step #3 - "build": ├ ƒ /[locale]/admin/teachers/add
+Step #3 - "build": ├ ƒ /[locale]/auth/card
+Step #3 - "build": ├ ƒ /[locale]/auth/error
+Step #3 - "build": ├ ƒ /[locale]/auth/forgot-password
+Step #3 - "build": ├ ƒ /[locale]/auth/signin
+Step #3 - "build": ├ ƒ /[locale]/auth/signup
+Step #3 - "build": ├ ƒ /[locale]/authors
+Step #3 - "build": ├ ƒ /[locale]/b/[book]/[n]
+Step #3 - "build": ├ ƒ /[locale]/b/[book]/[n]/[...rest]
+Step #3 - "build": ├ ƒ /[locale]/b/[book]/[n]/writing
+Step #3 - "build": ├ ƒ /[locale]/books
+Step #3 - "build": ├ ƒ /[locale]/contact
+Step #3 - "build": ├ ƒ /[locale]/privacy-policy
+Step #3 - "build": ├ ƒ /[locale]/settings/school-profile
+Step #3 - "build": ├ ƒ /[locale]/settings/user-profile
+Step #3 - "build": ├ ƒ /[locale]/student/assignments
+Step #3 - "build": ├ ƒ /[locale]/student/avatar
+Step #3 - "build": ├ ƒ /[locale]/student/avatar/poses
+Step #3 - "build": ├ ƒ /[locale]/student/avatar/shop
+Step #3 - "build": ├ ƒ /[locale]/student/books/[classBookId]
+Step #3 - "build": ├ ƒ /[locale]/student/games
+Step #3 - "build": ├ ƒ /[locale]/student/games/apk/[cartridgeId]
+Step #3 - "build": ├ ƒ /[locale]/student/games/sentences/[gameId]
+Step #3 - "build": ├ ƒ /[locale]/student/games/story
+Step #3 - "build": ├ ƒ /[locale]/student/games/vocabulary/[gameId]
+Step #3 - "build": ├ ƒ /[locale]/student/history
+Step #3 - "build": ├ ƒ /[locale]/student/home
+Step #3 - "build": ├ ƒ /[locale]/student/lesson/[id]
+Step #3 - "build": ├ ƒ /[locale]/student/quest/battle
+Step #3 - "build": ├ ƒ /[locale]/student/read
+Step #3 - "build": ├ ƒ /[locale]/student/read/[articleId]
+Step #3 - "build": ├ ƒ /[locale]/student/read/[articleId]/writing
+Step #3 - "build": ├ ƒ /[locale]/student/read/stories
+Step #3 - "build": ├ ƒ /[locale]/student/read/stories/[storyId]
+Step #3 - "build": ├ ƒ /[locale]/student/read/stories/[storyId]/[chapterNumber]
+Step #3 - "build": ├ ƒ /[locale]/student/reedy
+Step #3 - "build": ├ ƒ /[locale]/student/reports
+Step #3 - "build": ├ ƒ /[locale]/student/sentences
+Step #3 - "build": ├ ƒ /[locale]/student/stories/[[...path]]
+Step #3 - "build": ├ ƒ /[locale]/student/vocabulary
+Step #3 - "build": ├ ƒ /[locale]/system/dashboard
+Step #3 - "build": ├ ƒ /[locale]/system/help
+Step #3 - "build": ├ ƒ /[locale]/system/licenses
+Step #3 - "build": ├ ƒ /[locale]/system/licenses/create-licenses
+Step #3 - "build": ├ ƒ /[locale]/system/schools
+Step #3 - "build": ├ ƒ /[locale]/teacher/assignments
+Step #3 - "build": ├ ƒ /[locale]/teacher/assignments/[id]
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/avatars
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/projector
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/rehearsal
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/progress
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/progress/[studentId]
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/class-sheet
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/enrollment
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/qr-cards
+Step #3 - "build": ├ ƒ /[locale]/teacher/class-roster/[classroomId]/reedy
+Step #3 - "build": ├ ƒ /[locale]/teacher/dashboard
+Step #3 - "build": ├ ƒ /[locale]/teacher/game-challenges
+Step #3 - "build": ├ ƒ /[locale]/teacher/help
+Step #3 - "build": ├ ƒ /[locale]/teacher/manual
+Step #3 - "build": ├ ƒ /[locale]/teacher/my-classes
+Step #3 - "build": ├ ƒ /[locale]/teacher/my-students
+Step #3 - "build": ├ ƒ /[locale]/teacher/quest
+Step #3 - "build": ├ ƒ /[locale]/teacher/quest/[questId]/live
+Step #3 - "build": ├ ƒ /[locale]/teacher/reports
+Step #3 - "build": ├ ƒ /[locale]/teacher/student-progress/[id]
+Step #3 - "build": ├ ƒ /[locale]/terms
+Step #3 - "build": ├ ƒ /[locale]/unauthorized
+Step #3 - "build": ├ ƒ /api/articles
+Step #3 - "build": ├ ƒ /api/articles/[articleId]
+Step #3 - "build": ├ ƒ /api/articles/questions/[articleId]
+Step #3 - "build": ├ ƒ /api/articles/questions/feedback
+Step #3 - "build": ├ ƒ /api/assignments
+Step #3 - "build": ├ ƒ /api/assignments/[id]
+Step #3 - "build": ├ ƒ /api/assignments/[id]/progress
+Step #3 - "build": ├ ƒ /api/assignments/activity/[id]
+Step #3 - "build": ├ ƒ /api/assistant/lesson-chatbot
+Step #3 - "build": ├ ƒ /api/auth/impersonate
+Step #3 - "build": ├ ƒ /api/auth/login
+Step #3 - "build": ├ ƒ /api/auth/logout
+Step #3 - "build": ├ ƒ /api/auth/register
+Step #3 - "build": ├ ƒ /api/auth/reset-password
+Step #3 - "build": ├ ƒ /api/auth/session
+Step #3 - "build": ├ ƒ /api/auth/student/card-token/issue
+Step #3 - "build": ├ ƒ /api/auth/student/card-token/rotate
+Step #3 - "build": ├ ƒ /api/auth/student/class-passwords/reset
+Step #3 - "build": ├ ƒ /api/auth/student/class-session/end
+Step #3 - "build": ├ ƒ /api/auth/student/class-session/start
+Step #3 - "build": ├ ƒ /api/auth/student/code
+Step #3 - "build": ├ ƒ /api/auth/student/code-only
+Step #3 - "build": ├ ƒ /api/auth/student/lockouts
+Step #3 - "build": ├ ƒ /api/auth/student/picture
+Step #3 - "build": ├ ƒ /api/auth/student/picture-password/assign
+Step #3 - "build": ├ ƒ /api/auth/student/picture-password/reset
+Step #3 - "build": ├ ƒ /api/auth/student/picture-password/setting
+Step #3 - "build": ├ ƒ /api/auth/student/qr
+Step #3 - "build": ├ ƒ /api/auth/student/roster
+Step #3 - "build": ├ ƒ /api/auth/student/student-password/reset
+Step #3 - "build": ├ ƒ /api/auth/temporary-password
+Step #3 - "build": ├ ƒ /api/class-books/[classBookId]/progress
+Step #3 - "build": ├ ƒ /api/classroom
+Step #3 - "build": ├ ƒ /api/classroom/[id]
+Step #3 - "build": ├ ƒ /api/classroom/[id]/available-students
+Step #3 - "build": ├ ƒ /api/classroom/[id]/enroll
+Step #3 - "build": ├ ƒ /api/classroom/[id]/generate-code
+Step #3 - "build": ├ ƒ /api/classroom/[id]/unenroll
+Step #3 - "build": ├ ƒ /api/classroom/students
+Step #3 - "build": ├ ƒ /api/classrooms
+Step #3 - "build": ├ ƒ /api/flashcard/cards/[cardId]/review
+Step #3 - "build": ├ ƒ /api/flashcard/deck-id
+Step #3 - "build": ├ ƒ /api/flashcard/decks/[deckId]/due
+Step #3 - "build": ├ ƒ /api/flashcard/decks/[deckId]/sentences-for-cloze
+Step #3 - "build": ├ ƒ /api/flashcard/decks/[deckId]/sentences-for-matching
+Step #3 - "build": ├ ƒ /api/flashcard/decks/[deckId]/sentences-for-ordering
+Step #3 - "build": ├ ƒ /api/flashcard/decks/[deckId]/words-for-ordering
+Step #3 - "build": ├ ƒ /api/flashcard/save/[id]
+Step #3 - "build": ├ ƒ /api/lessons/[articleId]
+Step #3 - "build": ├ ƒ /api/lessons/[articleId]/activity
+Step #3 - "build": ├ ƒ /api/lessons/[articleId]/progress
+Step #3 - "build": ├ ƒ /api/licenses
+Step #3 - "build": ├ ƒ /api/licenses/[id]
+Step #3 - "build": ├ ƒ /api/schools
+Step #3 - "build": ├ ƒ /api/schools/ranking
+Step #3 - "build": ├ ƒ /api/send
+Step #3 - "build": ├ ƒ /api/students
+Step #3 - "build": ├ ƒ /api/students/[id]
+Step #3 - "build": ├ ƒ /api/students/[id]/assignments
+Step #3 - "build": ├ ƒ /api/students/leaderboard
+Step #3 - "build": ├ ƒ /api/teachers
+Step #3 - "build": ├ ƒ /api/teachers/[id]
+Step #3 - "build": ├ ƒ /api/teachers/[id]/move
+Step #3 - "build": ├ ƒ /api/teachers/assignments
+Step #3 - "build": ├ ƒ /api/upload/classes
+Step #3 - "build": ├ ƒ /api/upload/csv
+Step #3 - "build": ├ ƒ /api/upload/csv/cleanup
+Step #3 - "build": ├ ƒ /api/users/[id]
+Step #3 - "build": ├ ƒ /api/users/[id]/activity
+Step #3 - "build": ├ ƒ /api/users/[id]/article-records
+Step #3 - "build": ├ ƒ /api/users/[id]/reminder-reread
+Step #3 - "build": ├ ƒ /api/users/activitylog/[id]
+Step #3 - "build": ├ ƒ /api/users/me
+Step #3 - "build": ├ ƒ /api/users/me/school
+Step #3 - "build": ├ ƒ /api/users/me/school/admins
+Step #3 - "build": ├ ƒ /api/users/me/school/admins/[adminId]
+Step #3 - "build": ├ ƒ /api/users/me/school/seat-holders
+Step #3 - "build": ├ ƒ /api/users/search
+Step #3 - "build": ├ ƒ /api/v1/apk/challenges
+Step #3 - "build": ├ ƒ /api/v1/apk/challenges/classes
+Step #3 - "build": ├ ƒ /api/v1/apk/challenges/runs
+Step #3 - "build": ├ ƒ /api/v1/apk/challenges/teacher-classes
+Step #3 - "build": ├ ƒ /api/v1/apk/complete
+Step #3 - "build": ├ ƒ /api/v1/apk/content
+Step #3 - "build": ├ ƒ /api/v1/apk/practice
+Step #3 - "build": ├ ƒ /api/v1/apk/rpg
+Step #3 - "build": ├ ƒ /api/v1/avatar
+Step #3 - "build": ├ ƒ /api/v1/avatar/catalog
+Step #3 - "build": ├ ƒ /api/v1/avatar/loadout
+Step #3 - "build": ├ ƒ /api/v1/avatar/purchase
+Step #3 - "build": ├ ƒ /api/v1/avatar/shop
+Step #3 - "build": ├ ƒ /api/v1/classroom/[classroomId]/avatars
+Step #3 - "build": ├ ƒ /api/v1/classroom/[classroomId]/avatars/[userId]/reset
+Step #3 - "build": ├ ƒ /api/v1/help/events
+Step #3 - "build": ├ ƒ /api/v1/quest
+Step #3 - "build": ├ ƒ /api/v1/quest/[questId]
+Step #3 - "build": ├ ƒ /api/v1/quest/[questId]/state
+Step #3 - "build": ├ ƒ /api/v1/quest/[questId]/status
+Step #3 - "build": ├ ƒ /api/v1/quest/battle
+Step #3 - "build": ├ ƒ /api/v1/quest/heartbeat
+Step #3 - "build": ├ ƒ /api/voice/entitlement
+Step #3 - "build": ├ ƒ /api/voice/sessions
+Step #3 - "build": ├ ƒ /api/voice/sessions/[sessionId]/connected
+Step #3 - "build": ├ ƒ /api/voice/sessions/[sessionId]/end
+Step #3 - "build": └ ○ /manifest.webmanifest
+Step #3 - "build":
+Step #3 - "build":
+Step #3 - "build": ƒ Proxy (Middleware)
+Step #3 - "build":
+Step #3 - "build": ○  (Static)   prerendered as static content
+Step #3 - "build": ƒ  (Dynamic)  server-rendered on demand
+Step #3 - "build":
+Step #3 - "build": BUILD_SECONDS=53
+Step #3 - "build": BUILD_MAX_RSS_KB=not available
+Step #3 - "build": TSCONFIG_UNCHANGED=1
+Step #3 - "build": NEXT_ENV_PRESENT=1
+Step #3 - "build": BUILD_EXIT=0
+Finished Step #3 - "build"
+Starting Step #4 - "build-summary"
+Step #4 - "build-summary": Already have image (with digest): node:22-alpine
+Step #4 - "build-summary": BUILD_TSC_SPAWNS=2
+Step #4 - "build-summary": BUILD_TSC_ARGV1=/workspace/node_modules/typescript/lib/tsc.js
+Step #4 - "build-summary": BUILD_TSC_PKG_VERSION=7.0.2
+Step #4 - "build-summary": BUILD_TS_API_REQUESTS=0
+Step #4 - "build-summary": BUILD_TS_REQUESTS_TOTAL=3
+Step #4 - "build-summary": BUILD_BUILDINFO_VERSION=7.0.2
+Finished Step #4 - "build-summary"
+Starting Step #5 - "standalone-probe"
+Step #5 - "standalone-probe": Already have image (with digest): node:22-alpine
+Step #5 - "standalone-probe": STANDALONE_SERVER_JS=1
+Step #5 - "standalone-probe": STANDALONE_SERVER_REFS_OXC=85
+Step #5 - "standalone-probe": STANDALONE_OXC_PKG=1
+Step #5 - "standalone-probe": STANDALONE_OXC_BINDING=1
+Step #5 - "standalone-probe": STANDALONE_OXC_LOAD_OK=1
+Step #5 - "standalone-probe": STANDALONE_OXC_BINDING_NAME=binding-linux-x64-musl
+Step #5 - "standalone-probe": STANDALONE_OXC_PATH=/workspace/apps/primary-advantage/.next/standalone/node_modules/oxc-parser/src-js/index.js
+Step #5 - "standalone-probe": STANDALONE_SCRATCH_OXC_RESOLUTION=/tmp/p75-scratch.bkHDhm/node_modules/oxc-parser/src-js/index.js
+Step #5 - "standalone-probe": STANDALONE_SCRATCH_EXTERNAL_RESOLUTION=not-found
+Step #5 - "standalone-probe": STANDALONE_SCRATCH_OXC_LOAD_OK=0
+Finished Step #5 - "standalone-probe"
+Starting Step #6 - "listing-and-done"
+Step #6 - "listing-and-done": Already have image (with digest): node:22-alpine
+Step #6 - "listing-and-done": STANDALONE_LISTING_BEGIN
+Step #6 - "listing-and-done": /workspace/apps/primary-advantage/.next/standalone
+Step #6 - "listing-and-done": apps
+Step #6 - "listing-and-done": apps/accounting
+Step #6 - "listing-and-done": apps/accounting/Dockerfile
+Step #6 - "listing-and-done": apps/accounting/app
+Step #6 - "listing-and-done": apps/accounting/app/_components
+Step #6 - "listing-and-done": apps/accounting/app/api
+Step #6 - "listing-and-done": apps/accounting/app/error.test.tsx
+Step #6 - "listing-and-done": apps/accounting/app/error.tsx
+Step #6 - "listing-and-done": apps/accounting/app/filings
+Step #6 - "listing-and-done": apps/accounting/app/globals.css
+Step #6 - "listing-and-done": apps/accounting/app/layout.tsx
+Step #6 - "listing-and-done": apps/accounting/app/lib
+Step #6 - "listing-and-done": apps/accounting/app/login
+Step #6 - "listing-and-done": apps/accounting/app/next-config.test.ts
+Step #6 - "listing-and-done": apps/accounting/app/page.test.tsx
+Step #6 - "listing-and-done": apps/accounting/app/page.tsx
+Step #6 - "listing-and-done": apps/accounting/cloudbuild-intake-job.yaml
+Step #6 - "listing-and-done": apps/accounting/cloudbuild-traffic.yaml
+Step #6 - "listing-and-done": apps/accounting/cloudbuild.yaml
+Step #6 - "listing-and-done": apps/accounting/docs
+Step #6 - "listing-and-done": apps/accounting/docs/accounting-dedicated-db-deploy-runbook-20260830.md
+Step #6 - "listing-and-done": apps/accounting/eslint.config.mjs
+Step #6 - "listing-and-done": apps/accounting/next.config.ts
+Step #6 - "listing-and-done": apps/accounting/package.json
+Step #6 - "listing-and-done": apps/accounting/postcss.config.mjs
+Step #6 - "listing-and-done": apps/accounting/proxy.test.ts
+Step #6 - "listing-and-done": apps/accounting/proxy.ts
+Step #6 - "listing-and-done": apps/accounting/scripts
+Step #6 - "listing-and-done": apps/accounting/scripts/accounting-runtime-grants.sql
+Step #6 - "listing-and-done": apps/accounting/scripts/accounting-runtime-probe-cleanup.sql
+Step #6 - "listing-and-done": apps/accounting/scripts/accounting-runtime-probe.sql
+Step #6 - "listing-and-done": apps/accounting/scripts/accounting-runtime-role-provision.sql
+Step #6 - "listing-and-done": apps/accounting/scripts/capture-accounting-cloud-run-tag.sh
+Step #6 - "listing-and-done": apps/accounting/scripts/promote-accounting-candidate.sh
+Step #6 - "listing-and-done": apps/accounting/scripts/verify-accounting-release.ts
+Step #6 - "listing-and-done": apps/accounting/scripts/year-file-dry-run.ts
+Step #6 - "listing-and-done": apps/accounting/tsconfig.json
+Step #6 - "listing-and-done": apps/accounting/vitest.config.ts
+Step #6 - "listing-and-done": apps/accounts
+Step #6 - "listing-and-done": apps/accounts/Dockerfile
+Step #6 - "listing-and-done": apps/accounts/app
+Step #6 - "listing-and-done": apps/accounts/app/accounts-console.test.tsx
+Step #6 - "listing-and-done": apps/accounts/app/accounts-console.tsx
+Step #6 - "listing-and-done": apps/accounts/app/api
+Step #6 - "listing-and-done": apps/accounts/app/boundaries.test.tsx
+Step #6 - "listing-and-done": apps/accounts/app/error.tsx
+Step #6 - "listing-and-done": apps/accounts/app/globals.css
+Step #6 - "listing-and-done": apps/accounts/app/layout.tsx
+Step #6 - "listing-and-done": apps/accounts/app/not-found.tsx
+Step #6 - "listing-and-done": apps/accounts/app/page.tsx
+Step #6 - "listing-and-done": apps/accounts/app/sign-in-panel.tsx
+Step #6 - "listing-and-done": apps/accounts/cloudbuild-traffic.yaml
+Step #6 - "listing-and-done": apps/accounts/cloudbuild.yaml
+Step #6 - "listing-and-done": apps/accounts/docs
+Step #6 - "listing-and-done": apps/accounts/docs/production-runbook.md
+Step #6 - "listing-and-done": apps/accounts/eslint.config.mjs
+Step #6 - "listing-and-done": apps/accounts/lib
+Step #6 - "listing-and-done": apps/accounts/lib/server
+Step #6 - "listing-and-done": apps/accounts/next.config.ts
+Step #6 - "listing-and-done": apps/accounts/package.json
+Step #6 - "listing-and-done": apps/accounts/scripts
+Step #6 - "listing-and-done": apps/accounts/scripts/accounts-runtime-probe.sql
+Step #6 - "listing-and-done": apps/accounts/scripts/accounts-smoke.sh
+Step #6 - "listing-and-done": apps/accounts/scripts/bootstrap-contract.test.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/bootstrap-contract.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/bootstrap-production.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/demo-accounts.test.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/demo-accounts.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/dev-local-product-access.test.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/dev-local-product-access.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/idempotency-postgres.integration.test.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/migrate-codecamp-identities.test.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/migrate-codecamp-identities.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/product-role-rejection.test.ts
+Step #6 - "listing-and-done": apps/accounts/scripts/production-readiness.test.ts
+Step #6 - "listing-and-done": apps/accounts/tsconfig.json
+Step #6 - "listing-and-done": apps/accounts/tsconfig.test.json
+Step #6 - "listing-and-done": apps/accounts/vitest.config.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage
+Step #6 - "listing-and-done": apps/codecamp-advantage/Dockerfile
+Step #6 - "listing-and-done": apps/codecamp-advantage/app
+Step #6 - "listing-and-done": apps/codecamp-advantage/app/[locale]
+Step #6 - "listing-and-done": apps/codecamp-advantage/app/api
+Step #6 - "listing-and-done": apps/codecamp-advantage/app/error.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/app/globals.css
+Step #6 - "listing-and-done": apps/codecamp-advantage/app/layout.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/app/not-found.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/app/webhooks
+Step #6 - "listing-and-done": apps/codecamp-advantage/cloudbuild-traffic.yaml
+Step #6 - "listing-and-done": apps/codecamp-advantage/cloudbuild.yaml
+Step #6 - "listing-and-done": apps/codecamp-advantage/components
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/auth-entry.test.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/auth-entry.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/fork-instruction.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/header.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/language-switcher.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/lesson-content.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/providers.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/review-history.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/tutor-coach.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/components/workflow-tracker.tsx
+Step #6 - "listing-and-done": apps/codecamp-advantage/docs
+Step #6 - "listing-and-done": apps/codecamp-advantage/docs/assessment-rubric.md
+Step #6 - "listing-and-done": apps/codecamp-advantage/docs/codecamp-sso-cutover-runbook-20260719.md
+Step #6 - "listing-and-done": apps/codecamp-advantage/docs/company-auth-rollback.md
+Step #6 - "listing-and-done": apps/codecamp-advantage/docs/github-app-setup.md
+Step #6 - "listing-and-done": apps/codecamp-advantage/docs/pacing-guide.md
+Step #6 - "listing-and-done": apps/codecamp-advantage/docs/pr-review-e2e-runbook.md
+Step #6 - "listing-and-done": apps/codecamp-advantage/docs/tutorial-repository-worker.md
+Step #6 - "listing-and-done": apps/codecamp-advantage/e2e
+Step #6 - "listing-and-done": apps/codecamp-advantage/e2e/activity-runtime-demo.spec.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/e2e/apk-unit-production.spec.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/e2e/interactive-media-acceptance.spec.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/e2e/interactive-media-auth-gating.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/e2e/phase-10-concurrent-session.spec.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/e2e/phase-11-cross-browser-device.spec.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/eslint.config.mjs
+Step #6 - "listing-and-done": apps/codecamp-advantage/i18n
+Step #6 - "listing-and-done": apps/codecamp-advantage/i18n/navigation.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/i18n/request.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/i18n/routing.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/auth-mode.test.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/auth-mode.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/company-oidc.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/i18n-font.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/i18n-format.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/i18n-messages.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/locale-resolution.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/module-utils.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/node-tutorial-repository-capture.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/pr-url.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/public-url.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/rate-limit.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/sign-in-href.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/trpc.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/tutor-intervention.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/tutorial-capture-lease.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/tutorial-capture-limiter.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/tutorial-repository-capture.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/lib/use-chat-stream.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/messages
+Step #6 - "listing-and-done": apps/codecamp-advantage/messages/en.json
+Step #6 - "listing-and-done": apps/codecamp-advantage/messages/th.json
+Step #6 - "listing-and-done": apps/codecamp-advantage/next.config.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/package.json
+Step #6 - "listing-and-done": apps/codecamp-advantage/playwright.config.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/postcss.config.mjs
+Step #6 - "listing-and-done": apps/codecamp-advantage/proxy.ts
+Step #6 - "listing-and-done": apps/codecamp-advantage/public
+Step #6 - "listing-and-done": apps/codecamp-advantage/public/images
+Step #6 - "listing-and-done": apps/codecamp-advantage/scripts
+Step #6 - "listing-and-done": apps/codecamp-advantage/scripts/configure-review-worker-scheduler.sh
+Step #6 - "listing-and-done": apps/codecamp-advantage/scripts/smoke-local-image.sh
+Step #6 - "listing-and-done": apps/codecamp-advantage/scripts/strip-nomodule-polyfill.mjs
+Step #6 - "listing-and-done": apps/codecamp-advantage/tsconfig.json
+Step #6 - "listing-and-done": apps/codecamp-advantage/vitest.config.ts
+Step #6 - "listing-and-done": apps/marketing
+Step #6 - "listing-and-done": apps/marketing/Dockerfile
+Step #6 - "listing-and-done": apps/marketing/app
+Step #6 - "listing-and-done": apps/marketing/app/api
+Step #6 - "listing-and-done": apps/marketing/app/campaigns
+Step #6 - "listing-and-done": apps/marketing/app/error.tsx
+Step #6 - "listing-and-done": apps/marketing/app/global-error.tsx
+Step #6 - "listing-and-done": apps/marketing/app/layout.tsx
+Step #6 - "listing-and-done": apps/marketing/app/lib
+Step #6 - "listing-and-done": apps/marketing/app/login
+Step #6 - "listing-and-done": apps/marketing/app/marketing-app-shell.tsx
+Step #6 - "listing-and-done": apps/marketing/app/page.tsx
+Step #6 - "listing-and-done": apps/marketing/app/settings
+Step #6 - "listing-and-done": apps/marketing/cloudbuild-traffic.yaml
+Step #6 - "listing-and-done": apps/marketing/cloudbuild.yaml
+Step #6 - "listing-and-done": apps/marketing/eslint.config.mjs
+Step #6 - "listing-and-done": apps/marketing/next.config.ts
+Step #6 - "listing-and-done": apps/marketing/package.json
+Step #6 - "listing-and-done": apps/marketing/proxy.ts
+Step #6 - "listing-and-done": apps/marketing/scripts
+Step #6 - "listing-and-done": apps/marketing/scripts/capture-marketing-cloud-run-release.sh
+Step #6 - "listing-and-done": apps/marketing/scripts/capture-marketing-cloud-run-release.test.ts
+Step #6 - "listing-and-done": apps/marketing/scripts/marketing-runtime-grants.sql
+Step #6 - "listing-and-done": apps/marketing/scripts/marketing-runtime-probe.sql
+Step #6 - "listing-and-done": apps/marketing/scripts/marketing-smoke.sh
+Step #6 - "listing-and-done": apps/marketing/scripts/marketing-staged-release-contract.test.ts
+Step #6 - "listing-and-done": apps/marketing/scripts/promote-marketing-candidate.sh
+Step #6 - "listing-and-done": apps/marketing/scripts/verify-marketing-release.test.ts
+Step #6 - "listing-and-done": apps/marketing/scripts/verify-marketing-release.ts
+Step #6 - "listing-and-done": apps/marketing/scripts/verify-vinext-runtime.mjs
+Step #6 - "listing-and-done": apps/marketing/tsconfig.json
+Step #6 - "listing-and-done": apps/marketing/vite.config.ts
+Step #6 - "listing-and-done": apps/marketing/vitest.config.ts
+Step #6 - "listing-and-done": apps/primary-advantage
+Step #6 - "listing-and-done": apps/primary-advantage/.next
+Step #6 - "listing-and-done": apps/primary-advantage/.next/BUILD_ID
+Step #6 - "listing-and-done": apps/primary-advantage/.next/app-path-routes-manifest.json
+Step #6 - "listing-and-done": apps/primary-advantage/.next/build-manifest.json
+Step #6 - "listing-and-done": apps/primary-advantage/.next/node_modules
+Step #6 - "listing-and-done": apps/primary-advantage/.next/package.json
+Step #6 - "listing-and-done": apps/primary-advantage/.next/prerender-manifest.json
+Step #6 - "listing-and-done": apps/primary-advantage/.next/required-server-files.json
+Step #6 - "listing-and-done": apps/primary-advantage/.next/routes-manifest.json
+Step #6 - "listing-and-done": apps/primary-advantage/.next/server
+Step #6 - "listing-and-done": apps/primary-advantage/AGENTS.md
+Step #6 - "listing-and-done": apps/primary-advantage/Dockerfile
+Step #6 - "listing-and-done": apps/primary-advantage/README.md
+Step #6 - "listing-and-done": apps/primary-advantage/actions
+Step #6 - "listing-and-done": apps/primary-advantage/actions/article.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/avatar.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/class-books.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/classroom.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/flashcard.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/lesson-attempts.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/lesson-games.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/practice.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/question.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/signinAction.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/signupAction.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/story-question.ts
+Step #6 - "listing-and-done": apps/primary-advantage/actions/user.ts
+Step #6 - "listing-and-done": apps/primary-advantage/app
+Step #6 - "listing-and-done": apps/primary-advantage/app/[locale]
+Step #6 - "listing-and-done": apps/primary-advantage/app/api
+Step #6 - "listing-and-done": apps/primary-advantage/app/global-error.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/app/manifest.ts
+Step #6 - "listing-and-done": apps/primary-advantage/cloudbuild-catalogue.yaml
+Step #6 - "listing-and-done": apps/primary-advantage/cloudbuild-etl.yaml
+Step #6 - "listing-and-done": apps/primary-advantage/cloudbuild-traffic.yaml
+Step #6 - "listing-and-done": apps/primary-advantage/cloudbuild.yaml
+Step #6 - "listing-and-done": apps/primary-advantage/components
+Step #6 - "listing-and-done": apps/primary-advantage/components.json
+Step #6 - "listing-and-done": apps/primary-advantage/components/admin
+Step #6 - "listing-and-done": apps/primary-advantage/components/articles
+Step #6 - "listing-and-done": apps/primary-advantage/components/audio-button.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/components/auth
+Step #6 - "listing-and-done": apps/primary-advantage/components/avatar
+Step #6 - "listing-and-done": apps/primary-advantage/components/book-link
+Step #6 - "listing-and-done": apps/primary-advantage/components/change-username-form.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/components/dashboard
+Step #6 - "listing-and-done": apps/primary-advantage/components/flashcards
+Step #6 - "listing-and-done": apps/primary-advantage/components/form-error.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/components/form-success.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/components/games
+Step #6 - "listing-and-done": apps/primary-advantage/components/go-to-top.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/components/header.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/components/help
+Step #6 - "listing-and-done": apps/primary-advantage/components/icons.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/components/index
+Step #6 - "listing-and-done": apps/primary-advantage/components/leaderboard.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/components/lesson
+Step #6 - "listing-and-done": apps/primary-advantage/components/manage-tab.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/components/nav
+Step #6 - "listing-and-done": apps/primary-advantage/components/practice
+Step #6 - "listing-and-done": apps/primary-advantage/components/providers
+Step #6 - "listing-and-done": apps/primary-advantage/components/pwa
+Step #6 - "listing-and-done": apps/primary-advantage/components/quest
+Step #6 - "listing-and-done": apps/primary-advantage/components/reedy
+Step #6 - "listing-and-done": apps/primary-advantage/components/rpg
+Step #6 - "listing-and-done": apps/primary-advantage/components/school
+Step #6 - "listing-and-done": apps/primary-advantage/components/shared
+Step #6 - "listing-and-done": apps/primary-advantage/components/stories
+Step #6 - "listing-and-done": apps/primary-advantage/components/story-games
+Step #6 - "listing-and-done": apps/primary-advantage/components/student
+Step #6 - "listing-and-done": apps/primary-advantage/components/student-login
+Step #6 - "listing-and-done": apps/primary-advantage/components/switchers
+Step #6 - "listing-and-done": apps/primary-advantage/components/system
+Step #6 - "listing-and-done": apps/primary-advantage/components/teacher
+Step #6 - "listing-and-done": apps/primary-advantage/components/ui
+Step #6 - "listing-and-done": apps/primary-advantage/components/user-avatar.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/configs
+Step #6 - "listing-and-done": apps/primary-advantage/configs/admin-page-config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/app-nav.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/contact-channels.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/index-page-config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/landing.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/main-nav.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/settings-page-config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/site-config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/student-page-config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/system-page-config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/configs/teacher-page-config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/contexts
+Step #6 - "listing-and-done": apps/primary-advantage/contexts/question-context.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/data
+Step #6 - "listing-and-done": apps/primary-advantage/data/A0-story-example.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/A1-story-example.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/A2-story-example.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/cefr-level-evaluation-prompts.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/db.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/genres.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/level-test.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/prompts-ai.ts
+Step #6 - "listing-and-done": apps/primary-advantage/data/prompts-feedback-user-LA.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/prompts-feedback-user-SA.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/story-prompts.json
+Step #6 - "listing-and-done": apps/primary-advantage/data/whats-my-level-mean.json
+Step #6 - "listing-and-done": apps/primary-advantage/eslint.config.mjs
+Step #6 - "listing-and-done": apps/primary-advantage/hooks
+Step #6 - "listing-and-done": apps/primary-advantage/hooks/use-current-role.ts
+Step #6 - "listing-and-done": apps/primary-advantage/hooks/use-current-user.ts
+Step #6 - "listing-and-done": apps/primary-advantage/hooks/use-debounce.ts
+Step #6 - "listing-and-done": apps/primary-advantage/hooks/use-follow-scroll.ts
+Step #6 - "listing-and-done": apps/primary-advantage/hooks/use-install-prompt.ts
+Step #6 - "listing-and-done": apps/primary-advantage/hooks/use-layout.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/hooks/use-player-skin.ts
+Step #6 - "listing-and-done": apps/primary-advantage/hooks/use-sound.tsx
+Step #6 - "listing-and-done": apps/primary-advantage/hooks/useAudioSegment.ts
+Step #6 - "listing-and-done": apps/primary-advantage/host-proof-test-config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/i18n
+Step #6 - "listing-and-done": apps/primary-advantage/i18n/navigation.ts
+Step #6 - "listing-and-done": apps/primary-advantage/i18n/public-fallback.ts
+Step #6 - "listing-and-done": apps/primary-advantage/i18n/request.ts
+Step #6 - "listing-and-done": apps/primary-advantage/i18n/routing.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib
+Step #6 - "listing-and-done": apps/primary-advantage/lib/ai
+Step #6 - "listing-and-done": apps/primary-advantage/lib/apk
+Step #6 - "listing-and-done": apps/primary-advantage/lib/audio-highlight.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/auth-strength.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/authorization.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/avatar-route.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/book-link
+Step #6 - "listing-and-done": apps/primary-advantage/lib/cefr.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/cutover
+Step #6 - "listing-and-done": apps/primary-advantage/lib/events.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/fetch-json.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/flashcard-snapshot.test.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/flashcard-snapshot.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/format-time.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/fsrs-service.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/games
+Step #6 - "listing-and-done": apps/primary-advantage/lib/get-query-client.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/help
+Step #6 - "listing-and-done": apps/primary-advantage/lib/intl-locale.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/layout-guard.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/lesson-progress.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/license-db.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/nav-area.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/observability
+Step #6 - "listing-and-done": apps/primary-advantage/lib/paragraph-utils.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/permissions.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/primary-evidence-backfill.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/primary-evidence-queue.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/primary-evidence-sql.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/pwa
+Step #6 - "listing-and-done": apps/primary-advantage/lib/route-policies.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/rpg
+Step #6 - "listing-and-done": apps/primary-advantage/lib/safe-callback-path.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/session.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/shuffle.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/sounds.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/storage-config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/story-games
+Step #6 - "listing-and-done": apps/primary-advantage/lib/student-home.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/student-login
+Step #6 - "listing-and-done": apps/primary-advantage/lib/student-view.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/teacher-home.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/teacher-manual-figures.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/teacher-manual-guide.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/test
+Step #6 - "listing-and-done": apps/primary-advantage/lib/translation-language.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/utils.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/voice-route.ts
+Step #6 - "listing-and-done": apps/primary-advantage/lib/zod.ts
+Step #6 - "listing-and-done": apps/primary-advantage/messages
+Step #6 - "listing-and-done": apps/primary-advantage/messages/cn.json
+Step #6 - "listing-and-done": apps/primary-advantage/messages/en.json
+Step #6 - "listing-and-done": apps/primary-advantage/messages/th.json
+Step #6 - "listing-and-done": apps/primary-advantage/messages/tw.json
+Step #6 - "listing-and-done": apps/primary-advantage/messages/vi.json
+Step #6 - "listing-and-done": apps/primary-advantage/next.config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/package.json
+Step #6 - "listing-and-done": apps/primary-advantage/playwright.config.ts
+Step #6 - "listing-and-done": apps/primary-advantage/postcss.config.mjs
+Step #6 - "listing-and-done": apps/primary-advantage/proxy.ts
+Step #6 - "listing-and-done": apps/primary-advantage/public
+Step #6 - "listing-and-done": apps/primary-advantage/public/assets
+Step #6 - "listing-and-done": apps/primary-advantage/public/favicon.ico
+Step #6 - "listing-and-done": apps/primary-advantage/public/file.svg
+Step #6 - "listing-and-done": apps/primary-advantage/public/globe.svg
+Step #6 - "listing-and-done": apps/primary-advantage/public/icons
+Step #6 - "listing-and-done": apps/primary-advantage/public/landing
+Step #6 - "listing-and-done": apps/primary-advantage/public/login-image.png
+Step #6 - "listing-and-done": apps/primary-advantage/public/manual
+Step #6 - "listing-and-done": apps/primary-advantage/public/next.svg
+Step #6 - "listing-and-done": apps/primary-advantage/public/nopic.png
+Step #6 - "listing-and-done": apps/primary-advantage/public/offline.html
+Step #6 - "listing-and-done": apps/primary-advantage/public/packs
+Step #6 - "listing-and-done": apps/primary-advantage/public/primary-advantage.png
+Step #6 - "listing-and-done": apps/primary-advantage/public/print-fonts
+Step #6 - "listing-and-done": apps/primary-advantage/public/rank-1.png
+Step #6 - "listing-and-done": apps/primary-advantage/public/rank-2.png
+Step #6 - "listing-and-done": apps/primary-advantage/public/rank-3.png
+Step #6 - "listing-and-done": apps/primary-advantage/public/rpg
+Step #6 - "listing-and-done": apps/primary-advantage/public/serwist
+Step #6 - "listing-and-done": apps/primary-advantage/public/vercel.svg
+Step #6 - "listing-and-done": apps/primary-advantage/public/window.svg
+Step #6 - "listing-and-done": apps/primary-advantage/scripts
+Step #6 - "listing-and-done": apps/primary-advantage/scripts/backfill-primary-evidence.ts
+Step #6 - "listing-and-done": apps/primary-advantage/scripts/help
+Step #6 - "listing-and-done": apps/primary-advantage/scripts/issue-temporary-passwords.ts
+Step #6 - "listing-and-done": apps/primary-advantage/scripts/profile-read-along.ts
+Step #6 - "listing-and-done": apps/primary-advantage/scripts/run-primary-evidence-jobs.ts
+Step #6 - "listing-and-done": apps/primary-advantage/scripts/seed-demo.ts
+Step #6 - "listing-and-done": apps/primary-advantage/scripts/seed-host-proof-session.ts
+Step #6 - "listing-and-done": apps/primary-advantage/server
+Step #6 - "listing-and-done": apps/primary-advantage/server.js
+Step #6 - "listing-and-done": apps/primary-advantage/server/controllers
+Step #6 - "listing-and-done": apps/primary-advantage/server/models
+Step #6 - "listing-and-done": apps/primary-advantage/server/utils
+Step #6 - "listing-and-done": apps/primary-advantage/server/xp
+Step #6 - "listing-and-done": apps/primary-advantage/skaffold.yaml
+Step #6 - "listing-and-done": apps/primary-advantage/styles
+Step #6 - "listing-and-done": apps/primary-advantage/styles/globals.css
+Step #6 - "listing-and-done": apps/primary-advantage/styles/rpg.css
+Step #6 - "listing-and-done": apps/primary-advantage/tests
+Step #6 - "listing-and-done": apps/primary-advantage/tests/e2e
+Step #6 - "listing-and-done": apps/primary-advantage/tests/pwa
+Step #6 - "listing-and-done": apps/primary-advantage/tsconfig.json
+Step #6 - "listing-and-done": apps/primary-advantage/types
+Step #6 - "listing-and-done": apps/primary-advantage/types/enum.ts
+Step #6 - "listing-and-done": apps/primary-advantage/utils
+Step #6 - "listing-and-done": apps/primary-advantage/utils/resend.ts
+Step #6 - "listing-and-done": apps/primary-advantage/utils/storage.ts
+Step #6 - "listing-and-done": apps/primary-advantage/vitest.config.ts
+Step #6 - "listing-and-done": apps/sales-advantage
+Step #6 - "listing-and-done": apps/sales-advantage/Dockerfile
+Step #6 - "listing-and-done": apps/sales-advantage/app
+Step #6 - "listing-and-done": apps/sales-advantage/app/[locale]
+Step #6 - "listing-and-done": apps/sales-advantage/app/api
+Step #6 - "listing-and-done": apps/sales-advantage/app/globals.css
+Step #6 - "listing-and-done": apps/sales-advantage/app/layout.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/app/not-found.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/cloudbuild-traffic.yaml
+Step #6 - "listing-and-done": apps/sales-advantage/cloudbuild.continue-f5063222.yaml
+Step #6 - "listing-and-done": apps/sales-advantage/cloudbuild.yaml
+Step #6 - "listing-and-done": apps/sales-advantage/components
+Step #6 - "listing-and-done": apps/sales-advantage/components/chat-tutor.test.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/chat-tutor.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/header.test.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/header.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/language-switcher.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/lesson-content.test.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/lesson-content.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/login-form.red.test.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/login-form.test.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/login-form.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/providers.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/quiz-component.test.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/quiz-component.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/roleplay-recorder.test.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/roleplay-recorder.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/roleplay-result.test.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/components/roleplay-result.tsx
+Step #6 - "listing-and-done": apps/sales-advantage/curriculum
+Step #6 - "listing-and-done": apps/sales-advantage/curriculum/README.md
+Step #6 - "listing-and-done": apps/sales-advantage/curriculum/predecessor-production.json
+Step #6 - "listing-and-done": apps/sales-advantage/curriculum/release-candidate.json
+Step #6 - "listing-and-done": apps/sales-advantage/docs
+Step #6 - "listing-and-done": apps/sales-advantage/docs/sales-sso-deploy-runbook-20260829.md
+Step #6 - "listing-and-done": apps/sales-advantage/eslint.config.mjs
+Step #6 - "listing-and-done": apps/sales-advantage/i18n
+Step #6 - "listing-and-done": apps/sales-advantage/i18n/navigation.ts
+Step #6 - "listing-and-done": apps/sales-advantage/i18n/request.ts
+Step #6 - "listing-and-done": apps/sales-advantage/i18n/routing.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib
+Step #6 - "listing-and-done": apps/sales-advantage/lib/auth-mode.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/auth-mode.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/company-oidc-cookie.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/company-oidc.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/company-oidc.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/i18n-font.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/i18n-messages.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/locale-resolution.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/public-url.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/rate-limit.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/sign-in-href.ts
+Step #6 - "listing-and-done": apps/sales-advantage/lib/trpc.ts
+Step #6 - "listing-and-done": apps/sales-advantage/messages
+Step #6 - "listing-and-done": apps/sales-advantage/messages/en.json
+Step #6 - "listing-and-done": apps/sales-advantage/messages/th.json
+Step #6 - "listing-and-done": apps/sales-advantage/next.config.ts
+Step #6 - "listing-and-done": apps/sales-advantage/package.json
+Step #6 - "listing-and-done": apps/sales-advantage/postcss.config.mjs
+Step #6 - "listing-and-done": apps/sales-advantage/proxy.ts
+Step #6 - "listing-and-done": apps/sales-advantage/release-continuation-f5063222.json
+Step #6 - "listing-and-done": apps/sales-advantage/scripts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/capture-sales-cloud-run-tag.sh
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/capture-sales-cloud-run-tag.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/create-sales-release-archive.sh
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/curriculum-content-2027.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/curriculum-release.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/curriculum-release.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/curriculum-repin-adversarial.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/generate-curriculum-review-artifact.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/production-readiness.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/promote-sales-candidate.sh
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/promote-sales-continuation.sh
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/release-source-manifest.mjs
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-admin-ui.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-continuation-preflight.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-continuation-receipt-probe.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-continuation.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-curriculum-production.real-db.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-curriculum-production.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-curriculum-reconciliation.real-db.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-curriculum-reconciliation.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-curriculum-seed.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-legacy-rollback-session-cleanup.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-legacy-rollback-session-setup.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-legacy-runtime-grants.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-legacy-runtime-probe.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-legacy-source-role-repair.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-migration-0042-probe.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-onboarding-handoff.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-release-contract.real-db.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-release-inputs.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-release-source.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-runtime-contract.real-db.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-runtime-grants.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-runtime-probe-cleanup.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-runtime-probe-setup.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-runtime-probe.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-runtime-role-provision.sql
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/sales-smoke.sh
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/seed-reviewed-curriculum.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/static-seed.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/verify-legacy-rollback-release.sh
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/verify-legacy-rollback.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/verify-legacy-rollback.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/verify-sales-continuation-public.py
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/verify-sales-continuation.mjs
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/verify-sales-curriculum.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/verify-sales-release-inputs.mjs
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/verify-sales-release.test.ts
+Step #6 - "listing-and-done": apps/sales-advantage/scripts/verify-sales-release.ts
+Step #6 - "listing-and-done": apps/sales-advantage/tsconfig.json
+Step #6 - "listing-and-done": apps/sales-advantage/vitest.config.ts
+Step #6 - "listing-and-done": apps/storytime
+Step #6 - "listing-and-done": apps/storytime/AGENTS.md
+Step #6 - "listing-and-done": apps/storytime/Dockerfile
+Step #6 - "listing-and-done": apps/storytime/app
+Step #6 - "listing-and-done": apps/storytime/app/[locale]
+Step #6 - "listing-and-done": apps/storytime/app/api
+Step #6 - "listing-and-done": apps/storytime/app/entry.css
+Step #6 - "listing-and-done": apps/storytime/app/globals.css
+Step #6 - "listing-and-done": apps/storytime/app/icon.png
+Step #6 - "listing-and-done": apps/storytime/app/look
+Step #6 - "listing-and-done": apps/storytime/app/look.css
+Step #6 - "listing-and-done": apps/storytime/cloudbuild-review.yaml
+Step #6 - "listing-and-done": apps/storytime/cloudbuild.yaml
+Step #6 - "listing-and-done": apps/storytime/content
+Step #6 - "listing-and-done": apps/storytime/content/l2
+Step #6 - "listing-and-done": apps/storytime/content/source.json
+Step #6 - "listing-and-done": apps/storytime/eslint.config.mjs
+Step #6 - "listing-and-done": apps/storytime/i18n
+Step #6 - "listing-and-done": apps/storytime/i18n/request.ts
+Step #6 - "listing-and-done": apps/storytime/i18n/routing.ts
+Step #6 - "listing-and-done": apps/storytime/lib
+Step #6 - "listing-and-done": apps/storytime/lib/audio-seek.ts
+Step #6 - "listing-and-done": apps/storytime/lib/auth
+Step #6 - "listing-and-done": apps/storytime/lib/blend.ts
+Step #6 - "listing-and-done": apps/storytime/lib/content.ts
+Step #6 - "listing-and-done": apps/storytime/lib/contracts
+Step #6 - "listing-and-done": apps/storytime/lib/done.ts
+Step #6 - "listing-and-done": apps/storytime/lib/highlight-windows.ts
+Step #6 - "listing-and-done": apps/storytime/lib/is-abort-error.ts
+Step #6 - "listing-and-done": apps/storytime/lib/join-copy.ts
+Step #6 - "listing-and-done": apps/storytime/lib/look
+Step #6 - "listing-and-done": apps/storytime/lib/loops.ts
+Step #6 - "listing-and-done": apps/storytime/lib/media
+Step #6 - "listing-and-done": apps/storytime/lib/phoneme-bank.ts
+Step #6 - "listing-and-done": apps/storytime/lib/questions.ts
+Step #6 - "listing-and-done": apps/storytime/lib/readiness.ts
+Step #6 - "listing-and-done": apps/storytime/lib/route-parse.ts
+Step #6 - "listing-and-done": apps/storytime/lib/share-moment.ts
+Step #6 - "listing-and-done": apps/storytime/lib/teacher-lang.tsx
+Step #6 - "listing-and-done": apps/storytime/lib/teacher-loops.ts
+Step #6 - "listing-and-done": apps/storytime/lib/teacher-media.ts
+Step #6 - "listing-and-done": apps/storytime/lib/teacher.ts
+Step #6 - "listing-and-done": apps/storytime/lib/word-clip-button.tsx
+Step #6 - "listing-and-done": apps/storytime/lib/word-clip.ts
+Step #6 - "listing-and-done": apps/storytime/lib/word-pieces.ts
+Step #6 - "listing-and-done": apps/storytime/messages
+Step #6 - "listing-and-done": apps/storytime/messages/en.json
+Step #6 - "listing-and-done": apps/storytime/messages/th.json
+Step #6 - "listing-and-done": apps/storytime/next.config.ts
+Step #6 - "listing-and-done": apps/storytime/package.json
+Step #6 - "listing-and-done": apps/storytime/postcss.config.mjs
+Step #6 - "listing-and-done": apps/storytime/proxy.ts
+Step #6 - "listing-and-done": apps/storytime/review.gcloudignore
+Step #6 - "listing-and-done": apps/storytime/scripts
+Step #6 - "listing-and-done": apps/storytime/scripts/checks
+Step #6 - "listing-and-done": apps/storytime/scripts/make-accounts.ts
+Step #6 - "listing-and-done": apps/storytime/scripts/receive-weeks.ts
+Step #6 - "listing-and-done": apps/storytime/scripts/review
+Step #6 - "listing-and-done": apps/storytime/tsconfig.json
+Step #6 - "listing-and-done": apps/storytime/vitest.config.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage
+Step #6 - "listing-and-done": apps/www-reading-advantage/AGENTS.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/CLAUDE.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/DESIGN.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/Dockerfile
+Step #6 - "listing-and-done": apps/www-reading-advantage/LICENSE
+Step #6 - "listing-and-done": apps/www-reading-advantage/README.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/RETROSPECTIVE.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/cline_docs
+Step #6 - "listing-and-done": apps/www-reading-advantage/cline_docs/codebaseSummary.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/cline_docs/currentTask.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/cline_docs/projectRoadmap.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/cline_docs/techStack.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/cloudbuild.yaml
+Step #6 - "listing-and-done": apps/www-reading-advantage/components.json
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/appendix
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/blog-post-format.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/design-rules.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/how-to
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/migration
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/pages
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/pr
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/prd.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/project-brief.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/releases
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/specs
+Step #6 - "listing-and-done": apps/www-reading-advantage/docs/sprint
+Step #6 - "listing-and-done": apps/www-reading-advantage/e2e
+Step #6 - "listing-and-done": apps/www-reading-advantage/e2e/contact.spec.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/e2e/homepage.spec.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/e2e/link-locale-preservation.spec.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/e2e/locale-middleware.spec.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/e2e/photos.spec.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/e2e/real-logos-captures.spec.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/eslint.config.mjs
+Step #6 - "listing-and-done": apps/www-reading-advantage/next.config.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/nginx.conf
+Step #6 - "listing-and-done": apps/www-reading-advantage/package.json
+Step #6 - "listing-and-done": apps/www-reading-advantage/playwright.config.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/postcss.config.mjs
+Step #6 - "listing-and-done": apps/www-reading-advantage/revideo
+Step #6 - "listing-and-done": apps/www-reading-advantage/revideo/project.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/revideo/scenes
+Step #6 - "listing-and-done": apps/www-reading-advantage/revideo/test-project.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/revideo/test-scene.tsx
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/blur-tutor-screens.py
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/build-site-assets.py
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/capture-storytime-page.mjs
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/capture-storytime-song.mjs
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/crop-primary-page-images.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/crop-storytime-page-images.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/generate-blog-video.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/i18n-audit.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/i18n-tree.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/i18n-update.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/i18n-verify.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/next-blog-day.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/oxc-ts.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/regression-test-video-pipeline.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/test-revideo.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/scripts/test-vite.mjs
+Step #6 - "listing-and-done": apps/www-reading-advantage/src
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/app
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/components
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/config
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/fonts
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/i18n
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/i18n.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/lib
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/locales
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/providers
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/proxy.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/switcher
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/test
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/testing
+Step #6 - "listing-and-done": apps/www-reading-advantage/src/types
+Step #6 - "listing-and-done": apps/www-reading-advantage/todo.md
+Step #6 - "listing-and-done": apps/www-reading-advantage/tsconfig.json
+Step #6 - "listing-and-done": apps/www-reading-advantage/vitest.config.ts
+Step #6 - "listing-and-done": apps/www-reading-advantage/wizard-vs-zombie.mp3
+Step #6 - "listing-and-done": node_modules
+Step #6 - "listing-and-done": node_modules/@ai-sdk
+Step #6 - "listing-and-done": node_modules/@ai-sdk/google-vertex
+Step #6 - "listing-and-done": node_modules/@ai-sdk/google-vertex/node_modules
+Step #6 - "listing-and-done": node_modules/@img
+Step #6 - "listing-and-done": node_modules/@img/colour
+Step #6 - "listing-and-done": node_modules/@img/colour/color.cjs
+Step #6 - "listing-and-done": node_modules/@img/colour/index.cjs
+Step #6 - "listing-and-done": node_modules/@img/colour/package.json
+Step #6 - "listing-and-done": node_modules/@img/sharp-libvips-linuxmusl-x64
+Step #6 - "listing-and-done": node_modules/@img/sharp-libvips-linuxmusl-x64/README.md
+Step #6 - "listing-and-done": node_modules/@img/sharp-libvips-linuxmusl-x64/lib
+Step #6 - "listing-and-done": node_modules/@img/sharp-libvips-linuxmusl-x64/package.json
+Step #6 - "listing-and-done": node_modules/@img/sharp-libvips-linuxmusl-x64/versions.json
+Step #6 - "listing-and-done": node_modules/@img/sharp-linuxmusl-x64
+Step #6 - "listing-and-done": node_modules/@img/sharp-linuxmusl-x64/index.cjs
+Step #6 - "listing-and-done": node_modules/@img/sharp-linuxmusl-x64/lib
+Step #6 - "listing-and-done": node_modules/@img/sharp-linuxmusl-x64/package.json
+Step #6 - "listing-and-done": node_modules/@next
+Step #6 - "listing-and-done": node_modules/@next/env
+Step #6 - "listing-and-done": node_modules/@next/env/dist
+Step #6 - "listing-and-done": node_modules/@next/env/package.json
+Step #6 - "listing-and-done": node_modules/@node-rs
+Step #6 - "listing-and-done": node_modules/@node-rs/argon2
+Step #6 - "listing-and-done": node_modules/@node-rs/argon2-linux-x64-musl
+Step #6 - "listing-and-done": node_modules/@node-rs/argon2-linux-x64-musl/argon2.linux-x64-musl.node
+Step #6 - "listing-and-done": node_modules/@node-rs/argon2-linux-x64-musl/package.json
+Step #6 - "listing-and-done": node_modules/@node-rs/argon2/index.js
+Step #6 - "listing-and-done": node_modules/@node-rs/argon2/package.json
+Step #6 - "listing-and-done": node_modules/@opentelemetry
+Step #6 - "listing-and-done": node_modules/@opentelemetry/api
+Step #6 - "listing-and-done": node_modules/@opentelemetry/api/build
+Step #6 - "listing-and-done": node_modules/@opentelemetry/api/package.json
+Step #6 - "listing-and-done": node_modules/@oxc-parser
+Step #6 - "listing-and-done": node_modules/@oxc-parser/binding-linux-x64-musl
+Step #6 - "listing-and-done": node_modules/@oxc-parser/binding-linux-x64-musl/package.json
+Step #6 - "listing-and-done": node_modules/@oxc-parser/binding-linux-x64-musl/parser.linux-x64-musl.node
+Step #6 - "listing-and-done": node_modules/@swc
+Step #6 - "listing-and-done": node_modules/@swc/helpers
+Step #6 - "listing-and-done": node_modules/@swc/helpers/cjs
+Step #6 - "listing-and-done": node_modules/@swc/helpers/esm
+Step #6 - "listing-and-done": node_modules/@swc/helpers/package.json
+Step #6 - "listing-and-done": node_modules/client-only
+Step #6 - "listing-and-done": node_modules/client-only/index.js
+Step #6 - "listing-and-done": node_modules/client-only/package.json
+Step #6 - "listing-and-done": node_modules/detect-libc
+Step #6 - "listing-and-done": node_modules/detect-libc/lib
+Step #6 - "listing-and-done": node_modules/detect-libc/lib/detect-libc.js
+Step #6 - "listing-and-done": node_modules/detect-libc/lib/elf.js
+Step #6 - "listing-and-done": node_modules/detect-libc/lib/filesystem.js
+Step #6 - "listing-and-done": node_modules/detect-libc/lib/process.js
+Step #6 - "listing-and-done": node_modules/detect-libc/package.json
+Step #6 - "listing-and-done": node_modules/next
+Step #6 - "listing-and-done": node_modules/next/dist
+Step #6 - "listing-and-done": node_modules/next/dist/build
+Step #6 - "listing-and-done": node_modules/next/dist/cli
+Step #6 - "listing-and-done": node_modules/next/dist/client
+Step #6 - "listing-and-done": node_modules/next/dist/compiled
+Step #6 - "listing-and-done": node_modules/next/dist/experimental
+Step #6 - "listing-and-done": node_modules/next/dist/export
+Step #6 - "listing-and-done": node_modules/next/dist/lib
+Step #6 - "listing-and-done": node_modules/next/dist/server
+Step #6 - "listing-and-done": node_modules/next/dist/shared
+Step #6 - "listing-and-done": node_modules/next/dist/telemetry
+Step #6 - "listing-and-done": node_modules/next/dist/trace
+Step #6 - "listing-and-done": node_modules/next/package.json
+Step #6 - "listing-and-done": node_modules/oxc-parser
+Step #6 - "listing-and-done": node_modules/oxc-parser/package.json
+Step #6 - "listing-and-done": node_modules/oxc-parser/src-js
+Step #6 - "listing-and-done": node_modules/oxc-parser/src-js/bindings.js
+Step #6 - "listing-and-done": node_modules/oxc-parser/src-js/generated
+Step #6 - "listing-and-done": node_modules/oxc-parser/src-js/index.js
+Step #6 - "listing-and-done": node_modules/oxc-parser/src-js/raw-transfer
+Step #6 - "listing-and-done": node_modules/oxc-parser/src-js/visit
+Step #6 - "listing-and-done": node_modules/oxc-parser/src-js/webcontainer-fallback.cjs
+Step #6 - "listing-and-done": node_modules/oxc-parser/src-js/wrap.js
+Step #6 - "listing-and-done": node_modules/postgres
+Step #6 - "listing-and-done": node_modules/postgres/package.json
+Step #6 - "listing-and-done": node_modules/postgres/src
+Step #6 - "listing-and-done": node_modules/postgres/src/bytes.js
+Step #6 - "listing-and-done": node_modules/postgres/src/connection.js
+Step #6 - "listing-and-done": node_modules/postgres/src/errors.js
+Step #6 - "listing-and-done": node_modules/postgres/src/index.js
+Step #6 - "listing-and-done": node_modules/postgres/src/large.js
+Step #6 - "listing-and-done": node_modules/postgres/src/query.js
+Step #6 - "listing-and-done": node_modules/postgres/src/queue.js
+Step #6 - "listing-and-done": node_modules/postgres/src/result.js
+Step #6 - "listing-and-done": node_modules/postgres/src/subscribe.js
+Step #6 - "listing-and-done": node_modules/postgres/src/types.js
+Step #6 - "listing-and-done": node_modules/react
+Step #6 - "listing-and-done": node_modules/react-dom
+Step #6 - "listing-and-done": node_modules/react-dom/cjs
+Step #6 - "listing-and-done": node_modules/react-dom/cjs/react-dom-server-legacy.browser.production.js
+Step #6 - "listing-and-done": node_modules/react-dom/cjs/react-dom-server-legacy.node.production.js
+Step #6 - "listing-and-done": node_modules/react-dom/cjs/react-dom-server.browser.production.js
+Step #6 - "listing-and-done": node_modules/react-dom/cjs/react-dom-server.edge.production.js
+Step #6 - "listing-and-done": node_modules/react-dom/cjs/react-dom-server.node.production.js
+Step #6 - "listing-and-done": node_modules/react-dom/cjs/react-dom.production.js
+Step #6 - "listing-and-done": node_modules/react-dom/index.js
+Step #6 - "listing-and-done": node_modules/react-dom/package.json
+Step #6 - "listing-and-done": node_modules/react-dom/server.browser.js
+Step #6 - "listing-and-done": node_modules/react-dom/server.edge.js
+Step #6 - "listing-and-done": node_modules/react-dom/server.node.js
+Step #6 - "listing-and-done": node_modules/react-dom/static.node.js
+Step #6 - "listing-and-done": node_modules/react/cjs
+Step #6 - "listing-and-done": node_modules/react/cjs/react-compiler-runtime.production.js
+Step #6 - "listing-and-done": node_modules/react/cjs/react-jsx-dev-runtime.production.js
+Step #6 - "listing-and-done": node_modules/react/cjs/react-jsx-runtime.production.js
+Step #6 - "listing-and-done": node_modules/react/cjs/react.production.js
+Step #6 - "listing-and-done": node_modules/react/compiler-runtime.js
+Step #6 - "listing-and-done": node_modules/react/index.js
+Step #6 - "listing-and-done": node_modules/react/jsx-dev-runtime.js
+Step #6 - "listing-and-done": node_modules/react/jsx-runtime.js
+Step #6 - "listing-and-done": node_modules/react/package.json
+Step #6 - "listing-and-done": node_modules/semver
+Step #6 - "listing-and-done": node_modules/semver/classes
+Step #6 - "listing-and-done": node_modules/semver/classes/comparator.js
+Step #6 - "listing-and-done": node_modules/semver/classes/range.js
+Step #6 - "listing-and-done": node_modules/semver/classes/semver.js
+Step #6 - "listing-and-done": node_modules/semver/functions
+Step #6 - "listing-and-done": node_modules/semver/functions/clean.js
+Step #6 - "listing-and-done": node_modules/semver/functions/cmp.js
+Step #6 - "listing-and-done": node_modules/semver/functions/coerce.js
+Step #6 - "listing-and-done": node_modules/semver/functions/compare-build.js
+Step #6 - "listing-and-done": node_modules/semver/functions/compare-loose.js
+Step #6 - "listing-and-done": node_modules/semver/functions/compare.js
+Step #6 - "listing-and-done": node_modules/semver/functions/diff.js
+Step #6 - "listing-and-done": node_modules/semver/functions/eq.js
+Step #6 - "listing-and-done": node_modules/semver/functions/gt.js
+Step #6 - "listing-and-done": node_modules/semver/functions/gte.js
+Step #6 - "listing-and-done": node_modules/semver/functions/inc.js
+Step #6 - "listing-and-done": node_modules/semver/functions/lt.js
+Step #6 - "listing-and-done": node_modules/semver/functions/lte.js
+Step #6 - "listing-and-done": node_modules/semver/functions/major.js
+Step #6 - "listing-and-done": node_modules/semver/functions/minor.js
+Step #6 - "listing-and-done": node_modules/semver/functions/neq.js
+Step #6 - "listing-and-done": node_modules/semver/functions/parse.js
+Step #6 - "listing-and-done": node_modules/semver/functions/patch.js
+Step #6 - "listing-and-done": node_modules/semver/functions/prerelease.js
+Step #6 - "listing-and-done": node_modules/semver/functions/rcompare.js
+Step #6 - "listing-and-done": node_modules/semver/functions/rsort.js
+Step #6 - "listing-and-done": node_modules/semver/functions/satisfies.js
+Step #6 - "listing-and-done": node_modules/semver/functions/sort.js
+Step #6 - "listing-and-done": node_modules/semver/functions/truncate.js
+Step #6 - "listing-and-done": node_modules/semver/functions/valid.js
+Step #6 - "listing-and-done": node_modules/semver/index.js
+Step #6 - "listing-and-done": node_modules/semver/internal
+Step #6 - "listing-and-done": node_modules/semver/internal/constants.js
+Step #6 - "listing-and-done": node_modules/semver/internal/debug.js
+Step #6 - "listing-and-done": node_modules/semver/internal/identifiers.js
+Step #6 - "listing-and-done": node_modules/semver/internal/lrucache.js
+Step #6 - "listing-and-done": node_modules/semver/internal/parse-options.js
+Step #6 - "listing-and-done": node_modules/semver/internal/re.js
+Step #6 - "listing-and-done": node_modules/semver/package.json
+Step #6 - "listing-and-done": node_modules/semver/ranges
+Step #6 - "listing-and-done": node_modules/semver/ranges/gtr.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/intersects.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/ltr.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/max-satisfying.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/min-satisfying.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/min-version.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/outside.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/simplify.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/subset.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/to-comparators.js
+Step #6 - "listing-and-done": node_modules/semver/ranges/valid.js
+Step #6 - "listing-and-done": node_modules/sharp
+Step #6 - "listing-and-done": node_modules/sharp/dist
+Step #6 - "listing-and-done": node_modules/sharp/dist/channel.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/channel.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/colour.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/colour.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/composite.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/composite.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/constructor.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/constructor.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/index.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/index.d.cts
+Step #6 - "listing-and-done": node_modules/sharp/dist/index.d.mts
+Step #6 - "listing-and-done": node_modules/sharp/dist/index.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/input.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/input.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/is.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/is.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/libvips.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/libvips.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/operation.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/operation.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/output.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/output.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/resize.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/resize.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/sharp.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/sharp.mjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/utility.cjs
+Step #6 - "listing-and-done": node_modules/sharp/dist/utility.mjs
+Step #6 - "listing-and-done": node_modules/sharp/package.json
+Step #6 - "listing-and-done": node_modules/styled-jsx
+Step #6 - "listing-and-done": node_modules/styled-jsx/dist
+Step #6 - "listing-and-done": node_modules/styled-jsx/dist/index
+Step #6 - "listing-and-done": node_modules/styled-jsx/index.js
+Step #6 - "listing-and-done": node_modules/styled-jsx/package.json
+Step #6 - "listing-and-done": node_modules/styled-jsx/style.js
+Step #6 - "listing-and-done": packages
+Step #6 - "listing-and-done": packages/sales-knowledge
+Step #6 - "listing-and-done": packages/sales-knowledge/dist
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/binding-data.js
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/bindings.js
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/contracts.js
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/data
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/data.js
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/evidence.js
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/generator.js
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/graph.js
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/index.js
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/inventory.js
+Step #6 - "listing-and-done": packages/sales-knowledge/dist/validation.js
+Step #6 - "listing-and-done": STANDALONE_LISTING_END
+Step #6 - "listing-and-done": STANDALONE_LISTING_ENTRIES=895
+Step #6 - "listing-and-done": CB_DONE=1
+Finished Step #6 - "listing-and-done"
+PUSH
+DONE
+--------------------------------------------------------------------------------

@@ -1,0 +1,26 @@
+GATE=reading-advantage-test
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/test-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 reading-advantage none
+START_EPOCH=1796495212
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.54
+MEMAVAIL_MB_START=23273
+DISK_FREE_MB=404825
+TEST_SCRIPT=jest
+$ jest
+
+Test Suites: 158 passed, 158 total
+Tests:       1078 passed, 1078 total
+Snapshots:   0 total
+Time:        6.533 s
+Ran all test suites.
+Tests  1078 passed
+TESTS_BASELINE=none
+TESTS_FAILURE_COUNT=0
+TESTS_RAW_EXIT=0
+TESTS_EXIT=0
+MEMAVAIL_MB_END=20776
+EXIT=0
+ELAPSED_S=8

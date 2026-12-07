@@ -1,0 +1,21 @@
+Measure Review A carry-forward; Route openai/gpt-6.2-sol#high; run 7197 family.
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+role_base_sha: 6584875dc984f16d0473e658c65a1fa8b6cac7a9
+audited_head_sha: 6584875dc984f16d0473e658c65a1fa8b6cac7a9 (verified)
+Candidate 30de2a8f26cac89312c3948f14fd9b03d6369755 unchanged and clean.
+Exact RED_TEST_COMMAND from red-bdbb91e-p6ra3.log: Ran 113 tests in 28.637s, OK.
+All 27 intervening paths are permitted. The 113 method names are unchanged; only the two F4/F5 tests change, and they retain the earlier checks. Evidence and candidate patch are unchanged.
+Plan, escalation JSON and previous escalation history match. All 38 command SHAs and eight task SHAs resolve.
+Known accepted residuals ADV3-F4 and ADV3-F5: followups.md records the six missed variants and the orchestrator risk disposition. The real corpus and command remain correct. No new Review A finding.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: none
+tests_run: exact 113-test command OK; path scope, AST comparison, SHA resolution, metadata and disposition checks pass
+files_changed: review-a-6584875.json and .log
+plan_updates: none
+known_failures: accepted ADV3-F4 and ADV3-F5 test-tooling residuals in followups.md; no new Review A finding
+handoff: Carry forward the Review A pass to 6584875dc. F1 and F2 remain closed. The accepted residuals remain open tech debt.
+END_MEASURE_AGENT_RESULT

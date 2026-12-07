@@ -1,0 +1,582 @@
+
+   • Packages in scope: @reading-advantage/ai, @reading-advantage/architecture-enforcement, @reading-advantage/backend
+   • Running test in 3 packages
+   • Remote caching disabled, using shared worktree cache
+
+@reading-advantage/db:build: cache bypass, force executing 04d52287058169ce
+@reading-advantage/db:build: $ tsc --project tsconfig.build.json
+@reading-advantage/ai:test: cache bypass, force executing a162ada1b13de460
+@reading-advantage/ai:test: $ vitest run
+@reading-advantage/ai:test: 
+@reading-advantage/ai:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/ai[39m
+@reading-advantage/ai:test: 
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-12-closeout-artifacts.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/ai:test:  [31m❯[39m src/__tests__/phase-10-closeout.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m tech-debt.md exists at the expected Measure path[32m 3[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m the audit_20260603_housekeeping_batch row names both F-101 and F-202 as Resolved by ai_adapter_package_20260603[32m 1[2mms[22m[39m
+@reading-advantage/ai:test: [31m     [31m×[31m tech-debt.md stays at or below the 50-line bounded-memory cap[39m[32m 3[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m lessons-learned.md exists at the expected Measure path[32m 0[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m contains an entry tagged with the ai_adapter_package track and a date[32m 0[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m the ai_adapter_package entry captures both halves of the lesson: mock=unit-test, real=integration-with-keys[32m 1[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m lessons-learned.md stays at or below the 50-line bounded-memory cap[32m 0[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m measure/tracks/ai_adapter_package_20260603/ source-of-truth dir is removed (track moved out)[32m 0[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m measure/archive/ai_adapter_package_20260603/ contains the full track artefact set[32m 3[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m the archived plan.md is the current in-flight version (contains Phase 9 Green-phase commit SHA 8075dad)[32m 1[2mms[22m[39m
+@reading-advantage/ai:test:      [32m✓[39m tracks.md flips the ai_adapter_package_20260603 entry to [x] with the archive link[32m 2[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/providers/openrouter.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-4-google-provider.test.ts [2m([22m[2m18 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 26[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-multimodal-openrouter.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-3-openai-provider.test.ts [2m([22m[2m17 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-stream-text-contract.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-13-adversarial-streamText-await.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+@reading-advantage/ai:test: [90mstderr[2m | src/voice/__tests__/openai.test.ts[2m > [22m[2mOpenAI voice provider[2m > [22m[2mopens the sideband with the key in the auth header and queues events until open
+@reading-advantage/ai:test: [22m[39m[voice] sideband call_1 open
+@reading-advantage/ai:test: [voice] sideband call_1 closed undefined
+@reading-advantage/ai:test: 
+@reading-advantage/ai:test:  [32m✓[39m src/voice/__tests__/openai.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-arch-no-direct-sdk.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 319[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m G-1: zero `from "ai"` or `from "@ai-sdk/..."` imports in apps/** source [33m 318[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/providers/mock.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/wave2-provider-guard-utility.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/providers/openai.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/providers/vertex.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-5-provider-selector.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-11-sdk-v2-call-shape.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/providers/openrouter-provenance.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-multimodal-google.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/vertex-adc.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-multimodal-contract.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/providers/google.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-2-mock-provider.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/voice/__tests__/safety.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-13-adversarial-arch-guard-regex.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-9-docs.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/wave2-provider-architecture-guard.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 884[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m flags unapproved provider SDK imports and Sentry capture calls in production code [33m 882[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/voice/__tests__/usage.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/wave2-ai-barrel-no-raw-sdk.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-multimodal-unsupported.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-13-adversarial-gate-result-scope.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-0-setup.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 926[2mms[22m[39m
+@reading-advantage/ai:test:        [33m[2m✓[22m[39m `pnpm -F @reading-advantage/ai build` succeeds with no tsc errors [33m 630[2mms[22m[39m
+@reading-advantage/ai:test:  [2m[90m↓[39m[22m src/providers/openrouter-preflight.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/ai:test:  [32m✓[39m src/client.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/ai:test:  [32m✓[39m src/__tests__/phase-11-sdk-version-contract.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 5868[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile resolves exactly one major of `ai` and it is the target major (5) [33m 1046[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile carries no v1 holdout for `ai` [33m 435[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile resolves exactly one major of `@ai-sdk/google` and it is the target major (2) [33m 413[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile carries no v1 holdout for `@ai-sdk/google` [33m 386[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile resolves exactly one major of `@ai-sdk/google-vertex` and it is the target major (3) [33m 397[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile carries no v1 holdout for `@ai-sdk/google-vertex` [33m 384[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile resolves exactly one major of `@ai-sdk/openai` and it is the target major (2) [33m 383[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile carries no v1 holdout for `@ai-sdk/openai` [33m 404[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile resolves exactly one major of `@ai-sdk/provider-utils` and it is the target major (3) [33m 453[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile carries no v1 holdout for `@ai-sdk/provider-utils` [33m 398[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile resolves exactly one major of `@ai-sdk/react` and it is the target major (2) [33m 397[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m lockfile carries no v1 holdout for `@ai-sdk/react` [33m 385[2mms[22m[39m
+@reading-advantage/ai:test:      [33m[2m✓[22m[39m packages/ai resolves zod on a major accepted by its SDK peers [33m 376[2mms[22m[39m
+@reading-advantage/ai:test: 
+@reading-advantage/ai:test: [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+@reading-advantage/ai:test: 
+@reading-advantage/ai:test: [41m[1m FAIL [22m[49m src/__tests__/phase-10-closeout.test.ts[2m > [22mPhase 10 — Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track[2m > [22mtech-debt.md stays at or below the 50-line bounded-memory cap
+@reading-advantage/ai:test: [31m[1mAssertionError[22m: tech-debt.md is 56 lines; the file's own header caps it at 50 (bounded working memory, not append-only). Phase 10 must not push it over the cap — if F-101 / F-202 closure surfaces additional rows, prune resolved items first.: expected 56 to be less than or equal to 51[39m
+@reading-advantage/ai:test: [36m [2m❯[22m src/__tests__/phase-10-closeout.test.ts:[2m126:7[22m[39m
+@reading-advantage/ai:test:     [90m124|[39m         "the cap — if F-101 / F-202 closure surfaces additional rows, …
+@reading-advantage/ai:test:     [90m125|[39m         [32m"items first."[39m[33m,[39m
+@reading-advantage/ai:test:     [90m126|[39m     )[33m.[39m[34mtoBeLessThanOrEqual[39m([34m51[39m)[33m;[39m
+@reading-advantage/ai:test:     [90m   |[39m       [31m^[39m
+@reading-advantage/ai:test:     [90m127|[39m   })[33m;[39m
+@reading-advantage/ai:test:     [90m128|[39m })[33m;[39m
+@reading-advantage/ai:test: 
+@reading-advantage/ai:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+@reading-advantage/ai:test: 
+@reading-advantage/ai:test: 
+@reading-advantage/ai:test: [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m32 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (34)[39m
+@reading-advantage/ai:test: [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m263 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (267)[39m
+@reading-advantage/ai:test: [2m   Start at [22m 03:06:10
+@reading-advantage/ai:test: [2m   Duration [22m 6.19s[2m (transform 1.24s, setup 0ms, import 3.56s, tests 8.48s, environment 13ms)[22m
+@reading-advantage/ai:test: 
+@reading-advantage/ai:test: [ELIFECYCLE] Test failed. See above for more details.
+@reading-advantage/ai#test:  WARNING  command finished with error, but continuing...
+@reading-advantage/architecture-enforcement:test: cache bypass, force executing c97c891e88b99da1
+@reading-advantage/architecture-enforcement:test: $ vitest run
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/architecture-enforcement[39m
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test:  [31m❯[39m src/__tests__/architecture-reconciliation-cli.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1517[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [32m✓[39m requires paired acknowledgement and a strict reviewed hash[32m 4[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [32m✓[39m previews without writing and exits non-zero in human and JSON modes[32m 6[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [32m✓[39m applies only the expected hash and surfaces cleanup-incomplete distinctly[32m 4[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [32m✓[39m rejects an impossible acknowledged non-writing outcome[32m 1[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m fails closed through the real executable boundary [33m 1474[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test: [31m     [31m×[31m exercises repository discovery and the production default boundaries[39m[32m 26[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/reconciliation-manifest-v2.red.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 3291[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m rejects malformed ordering, paths, secrets, bindings, and hashes [33m 1583[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m accepts candidate prefixes and accepted owner activation only [33m 1694[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/node-file-transaction.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 3547[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m recovers all-old or all-new state after every process-kill boundary [33m 3471[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/analyzer-counterexamples.red.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 3553[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/ownership-map.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 3816[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m loads the committed default policy when no version is supplied [33m 353[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m allows general database access only from named backend ownership roots [33m 336[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m keeps durable job-table queries inside schema, migrations, and the exact PostgreSQL adapter [33m 1074[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m isolates Company Identity persistence from product apps and education tenancy [33m 725[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m allows internal AI and storage ports while restricting provider SDKs to exact adapter roots [33m 528[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m rejects provider credential reads outside their exact adapters [33m 324[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-reconciliation.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2152[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m fails closed on source-set, implementation-tree, and validator races [33m 358[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m rejects non-v2 applies before revalidation or mutation [33m 367[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-v2-route-adversarial.test.ts [2m([22m[2m73 tests[22m[2m)[22m[33m 4752[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m v2_check_fails_a_new_production_finding [33m 451[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m v2_check_stays_clean_for_reviewed_baselined_debt [33m 661[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m v2_check_fails_a_second_new_finding_besides_baselined_debt [33m 492[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m v2_check_ignores_a_manifest_that_stages_the_new_finding [33m 424[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/policy-selection-v2.red.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1393[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m preserves the Gate 1 v1 findings, diagnostics, ordering, counts, and bytes [33m 548[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m detects hardened analyzer cases under explicit v2 selection [33m 336[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m accepts explicit v1/v2 and restricts no-policy default states [33m 508[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/baseline-update.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 1257[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-check-coverage.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 832[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m uses default policy, tracked-source selection, and workspace discovery [33m 447[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/analyzer-scale-resolution.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 1111[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/v1-immutability-v2.red.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 526[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m validates the Gate 1 artifact family and rejects changed bytes [33m 470[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-check.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 687[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m checks a live repository read-only and fails closed for parser and config errors [33m 668[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/analyzer-hardening.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 443[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/ratchet.red.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 182[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/reconciliation-manifest.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 213[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/inventory.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 462[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/reconciliation-manifest-builder.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/archive-evidence-path-compatibility.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 156[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/workspace-resolution.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 99[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/policy-update-transaction.test.ts [2m([22m[2m39 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/analyzer-resolution.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 145[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/repository-transaction-recovery-cli.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-cli.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/ratchet.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/provider-counterexamples.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/database-counterexamples.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/contracts.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/integration-wiring.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/stable-order.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/baseline.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-pin-refresh-budget.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-review-gate.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/baseline-validation.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 7783[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m wires tracked inventory through both expected domain baseline files [33m 628[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m makes the executable CLI return non-zero when baseline files are missing [33m 1643[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m validates analyzer-complete provenance and fails closed on live checker drift [33m 369[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m binds analyzer reports and input snapshots to fixed v2 sources before tracking [33m 524[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m keeps production evidence stable for unrelated dirt and sensitive to Coding bytes [33m 920[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m rejects stale synchronous v2 implementation and input hashes [33m 3177[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=store elapsed_s=0
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=projection elapsed_s=0
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=prelude pass=1 elapsed_s=1
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-pin-refresh-resume.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 14958[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac11_store_from_another_head_is_discarded [33m 895[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac11_unusable_stores_are_discarded: 'unreadable' [33m 885[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac11_unusable_stores_are_discarded: 'version' [33m 905[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac11_unusable_stores_are_discarded: 'source_paths' [33m 902[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac11_unusable_stores_are_discarded: 'candidate_overlay' [33m 881[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=modules pass=1 modules_done=72 modules_total=72 elapsed_s=4
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=prelude pass=2 elapsed_s=5
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=modules pass=2 modules_done=72 modules_total=72 elapsed_s=7
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=combine elapsed_s=7
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=input_snapshot elapsed_s=7
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=trees elapsed_s=7
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: analyzerInputSnapshotSha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -> eedfa71382d45d4b224ea4978b6dc08e348b1cd1cc8db47249bcf3c724fb4468
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: analyzerImplementationTreeSha256: 1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f -> 1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: implementationAndTestTreeSha256: efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f -> efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=validate elapsed_s=7
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: written
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=store elapsed_s=0
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=projection elapsed_s=0
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=prelude pass=1 elapsed_s=1
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=modules pass=1 modules_done=72 modules_total=72 elapsed_s=3
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-ci-input-pin.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 24629[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m fixture_positive_control [33m 2425[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac1_pin_error_absent_with_option [33m 1688[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac2_new_analyzed_file_fails_with_report_hash [33m 1720[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac2_ci_mode_cli_exits_non_zero [33m 1772[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac5_preview_prints_old_and_new_and_writes_nothing [33m 1658[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac5_acknowledged_run_writes_the_five_fields [33m 4829[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac5_acknowledged_run_writes_canonical_bytes [33m 1511[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac5_analysis_error_exits_two_and_writes_nothing [33m 1004[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac5_validation_failure_restores_the_old_bytes [33m 1513[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=prelude pass=2 elapsed_s=5
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=modules pass=2 modules_done=72 modules_total=72 elapsed_s=7
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=combine elapsed_s=7
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=input_snapshot elapsed_s=7
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: step=trees elapsed_s=7
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: analyzerInputSnapshotSha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -> eedfa71382d45d4b224ea4978b6dc08e348b1cd1cc8db47249bcf3c724fb4468
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: analyzerImplementationTreeSha256: 1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f -> 1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: implementationAndTestTreeSha256: efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f -> efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: reportSha256s: ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"] -> ["d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31","d59d759a52e2747986bdeaf42ad45e12ada25d047f24941d708f4b590498fa31"]
+@reading-advantage/architecture-enforcement:test: architecture pin refresh: preview only; rerun with --acknowledge to write
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-analyzer-cost.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 35835[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m ac8b_new_analyzed_file_still_fails [33m 7601[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:  [32m✓[39m src/__tests__/architecture-v2-route-14d.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 40888[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m preview_stages_current_delta_and_rebinds_four_files [33m 38491[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test:      [33m[2m✓[22m[39m overlay_pins_snapshot_over_proposed_bytes [33m 1645[2mms[22m[39m
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: [41m[1m FAIL [22m[49m src/__tests__/architecture-reconciliation-cli.test.ts[2m > [22marchitecture reconciliation CLI[2m > [22mexercises repository discovery and the production default boundaries
+@reading-advantage/architecture-enforcement:test: [31m[1mAssertionError[22m: expected '/home/daniebo/Desktop/rama-worktrees/…' to match /reading-advantage-monorepo$/[39m
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: [32m- Expected:[39m
+@reading-advantage/architecture-enforcement:test: /reading-advantage-monorepo$/
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: [31m+ Received:[39m
+@reading-advantage/architecture-enforcement:test: "/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9"
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: [36m [2m❯[22m src/__tests__/architecture-reconciliation-cli.test.ts:[2m225:7[22m[39m
+@reading-advantage/architecture-enforcement:test:     [90m223|[39m     [34mexpect[39m(
+@reading-advantage/architecture-enforcement:test:     [90m224|[39m       parseArchitectureReconciliationArguments([], packageRoot).repoRo…
+@reading-advantage/architecture-enforcement:test:     [90m225|[39m     )[33m.[39m[34mtoMatch[39m([36m/reading-advantage-monorepo$/[39m)[33m;[39m
+@reading-advantage/architecture-enforcement:test:     [90m   |[39m       [31m^[39m
+@reading-advantage/architecture-enforcement:test:     [90m226|[39m
+@reading-advantage/architecture-enforcement:test:     [90m227|[39m     [35mconst[39m stdout [33m=[39m vi
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m37 passed[39m[22m[90m (38)[39m
+@reading-advantage/architecture-enforcement:test: [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m414 passed[39m[22m[90m (415)[39m
+@reading-advantage/architecture-enforcement:test: [2m   Start at [22m 03:06:17
+@reading-advantage/architecture-enforcement:test: [2m   Duration [22m 41.72s[2m (transform 2.43s, setup 0ms, import 14.01s, tests 154.75s, environment 4ms)[22m
+@reading-advantage/architecture-enforcement:test: 
+@reading-advantage/architecture-enforcement:test: [ELIFECYCLE] Test failed. See above for more details.
+@reading-advantage/architecture-enforcement#test:  WARNING  command finished with error, but continuing...
+@reading-advantage/game-contracts:build: cache bypass, force executing 66569241d6378daf
+@reading-advantage/game-contracts:build: $ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+@reading-advantage/game-contracts:build: [34mCLI[39m Building entry: src/index.ts
+@reading-advantage/game-contracts:build: [34mCLI[39m Using tsconfig: tsconfig.json
+@reading-advantage/game-contracts:build: [34mCLI[39m tsup v8.5.1
+@reading-advantage/game-contracts:build: [34mCLI[39m Target: es2022
+@reading-advantage/game-contracts:build: [34mESM[39m Build start
+@reading-advantage/game-contracts:build: [32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+@reading-advantage/game-contracts:build: [32mESM[39m ⚡️ Build success in 18ms
+@reading-advantage/auth:build: cache bypass, force executing dfbe486c9b572a3e
+@reading-advantage/auth:build: $ tsc
+@reading-advantage/advantage-play-kit:build: cache bypass, force executing acb3edbec1261f3c
+@reading-advantage/advantage-play-kit:build: $ tsc
+@reading-advantage/backend:build: cache bypass, force executing 9da8dd7f9b6108c9
+@reading-advantage/backend:build: $ tsc
+@reading-advantage/backend:test: cache bypass, force executing 70a952da109731e2
+@reading-advantage/backend:test: $ vitest run
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.8 [39m[90m/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/backend[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [31m❯[39m src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 26[2mms[22m[39m
+@reading-advantage/backend:test: [31m     [31m×[31m denies list and mutation operations across organization boundaries[39m[32m 20[2mms[22m[39m
+@reading-advantage/backend:test: [31m     [31m×[31m rejects a second active internal-company organization[39m[32m 4[2mms[22m[39m
+@reading-advantage/backend:test:  [31m❯[39m src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 36[2mms[22m[39m
+@reading-advantage/backend:test: [31m     [31m×[31m allows exactly one of two concurrent last-admin role removals[39m[32m 21[2mms[22m[39m
+@reading-advantage/backend:test: [31m     [31m×[31m allows exactly one of two concurrent last-admin suspensions[39m[32m 3[2mms[22m[39m
+@reading-advantage/backend:test: [31m     [31m×[31m increments auth versions and revokes central and child sessions for reset and suspension[39m[32m 10[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/document-parsing.test.ts [2m([22m[2m219 tests[22m[2m)[22m[33m 370[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/monthly-close.adversarial.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 454[2mms[22m[39m
+@reading-advantage/backend:test: [90mstderr[2m | src/jobs/__tests__/durable-job-architecture.red.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/finance-task3-security-review-v2.red.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1127[2mms[22m[39m
+@reading-advantage/backend:test:      [33m[2m✓[22m[39m requires trusted server audit sources at attestor construction [33m 1124[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/finance-task3-adversarial.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1124[2mms[22m[39m
+@reading-advantage/backend:test:      [33m[2m✓[22m[39m records a secret-safe FAILED audit when the authenticator throws, never leaking the credential value [33m 1119[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/finance-task3-review-b.red.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 1157[2mms[22m[39m
+@reading-advantage/backend:test:      [33m[2m✓[22m[39m uses trusted server-generated IDs and time, and rejects credential injection into audit fields [33m 1130[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/finance-authorization-adapter.red.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1116[2mms[22m[39m
+@reading-advantage/backend:test:      [33m[2m✓[22m[39m derives a school-scoped Finance attestation from an authenticated owner token and injected accepted-role policy [33m 1108[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/adversarial-p6.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 237[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/executor-pipeline.red.test.ts [2m([22m[2m45 tests[22m[2m)[22m[32m 107[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/finance-thb-policy-approval-attestation.red.test.ts [2m([22m[2m91 tests[22m[2m)[22m[33m 1367[2mms[22m[39m
+@reading-advantage/backend:test:      [33m[2m✓[22m[39m requires the reviewed Company Identity authority-extension export [33m 1064[2mms[22m[39m
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/standard-pack-ingestion/__tests__/ledger-successor-admission-facade.playkit-lifecycle.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/protocol.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/capabilities.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/year-file-parsers.test.ts [2m([22m[2m50 tests[22m[2m)[22m[32m 95[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/postgres16-enqueue-retry-replay.red.test.ts [2m([22m[2m26 tests[22m[2m | [22m[33m25 skipped[39m[2m)[22m[32m 249[2mms[22m[39m
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-adversarial.test.ts[2m > [22m[2mthe year-file dry run, hostile files[2m > [22m[2mlists a file above the declared size limit and downloads nothing
+@reading-advantage/backend:test: [22m[39m{"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2567 (Fwd: Document from 2024)","files":1}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568 (Fwd: Document from 2025)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-1 (Fwd: Document Year 2025-1)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-2 (Fwd: Document Year 2025-2)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-3 (Fwd: Document Year 2025-3)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"type","name":"unmatched","count":1}
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-adversarial.test.ts[2m > [22m[2mthe year-file dry run, hostile files[2m > [22m[2mrechecks the limit on a downloaded body that lies about its size
+@reading-advantage/backend:test: [22m[39m{"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2567 (Fwd: Document from 2024)","files":1}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568 (Fwd: Document from 2025)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-1 (Fwd: Document Year 2025-1)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-2 (Fwd: Document Year 2025-2)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-3 (Fwd: Document Year 2025-3)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"type","name":"unmatched","count":1}
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-read.test.ts[2m > [22m[2mthe read surface of the year-end view (FR-31)[2m > [22m[2mkeeps five roles in the read gate with two admitted and three refused (A4 guard)
+@reading-advantage/backend:test: [22m[39mread_role_rows=5
+@reading-advantage/backend:test: read_roles_allowed=2
+@reading-advantage/backend:test: read_roles_refused=3
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-read.test.ts[2m > [22m[2mthe read surface of the year-end view (FR-31)[2m > [22m[2mcanReadYearFiles admits the OWNER actor
+@reading-advantage/backend:test: [22m[39mread_role_rows=5
+@reading-advantage/backend:test: read_roles_allowed=2
+@reading-advantage/backend:test: read_roles_refused=3
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-read.test.ts[2m > [22m[2mthe grouped year-file list (FR-31)[2m > [22m[2mreturns the rows grouped by tax year and form type with the history marker and the evidence link
+@reading-advantage/backend:test: [22m[39mtax_years=2
+@reading-advantage/backend:test: form_type_groups=2
+@reading-advantage/backend:test: year_file_rows=3
+@reading-advantage/backend:test: history_marker_rows=3
+@reading-advantage/backend:test: evidence_link_rows=3
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-read.test.ts[2m > [22m[2mthe grouped year-file list (FR-31)[2m > [22m[2mreturns the rows grouped by tax year and form type with the history marker and the evidence link
+@reading-advantage/backend:test: [22m[39mtax_years=2
+@reading-advantage/backend:test: form_type_groups=2
+@reading-advantage/backend:test: year_file_groups=3
+@reading-advantage/backend:test: year_file_rows=3
+@reading-advantage/backend:test: history_marker_rows=3
+@reading-advantage/backend:test: evidence_link_rows=3
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-read.test.ts[2m > [22m[2mthe grouped year-file list (FR-31)[2m > [22m[2mcalls no write member of the repository
+@reading-advantage/backend:test: [22m[39mwrite_calls=0
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-read.test.ts[2m > [22m[2mthe grouped year-file list (FR-31)[2m > [22m[2mcalls no write member of the repository
+@reading-advantage/backend:test: [22m[39mwrite_calls=0
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-adversarial.test.ts[2m > [22m[2mthe year-file dry run, hostile files[2m > [22m[2mputs two byte-equal files with different names in one duplicate group
+@reading-advantage/backend:test: [22m[39m{"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2567 (Fwd: Document from 2024)","files":3}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568 (Fwd: Document from 2025)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-1 (Fwd: Document Year 2025-1)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-2 (Fwd: Document Year 2025-2)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-3 (Fwd: Document Year 2025-3)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"type","name":"wht-filing-pnd3","count":2}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"type","name":"unmatched","count":1}
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-adversarial.test.ts[2m > [22m[2mthe year-file dry run, hostile files[2m > [22m[2mkeeps three byte-equal files in one duplicate group
+@reading-advantage/backend:test: [22m[39m{"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2567 (Fwd: Document from 2024)","files":3}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568 (Fwd: Document from 2025)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-1 (Fwd: Document Year 2025-1)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-2 (Fwd: Document Year 2025-2)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-3 (Fwd: Document Year 2025-3)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"type","name":"wht-filing-pnd3","count":3}
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/year-files-read.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-files-adversarial.test.ts[2m > [22m[2mthe year-file dry run, hostile files[2m > [22m[2mwrites the anonymized marker and no amount, name, or Drive id in the report
+@reading-advantage/backend:test: [22m[39m{"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2567 (Fwd: Document from 2024)","files":1}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568 (Fwd: Document from 2025)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-1 (Fwd: Document Year 2025-1)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-2 (Fwd: Document Year 2025-2)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"subfolder","name":"Fwd: เอกสารปี 2568-3 (Fwd: Document Year 2025-3)","files":0}
+@reading-advantage/backend:test: {"event":"dry_run_count","scope":"type","name":"wht-filing-pnd1","count":1}
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/year-files-adversarial.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/intake-contracts.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/runtime-hardening.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/registry-registration.red.test.ts [2m([22m[2m62 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/service.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/company-identity/__tests__/route-bindings.security.test.ts[2m > [22m[2mcompany-identity route and capability security contracts[2m > [22m[2mdoes not let a public backend subpath forge accounts route provenance
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/planned-game-intake/__tests__/contracts.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/submissions.test.ts
+@reading-advantage/backend:test: [22m[39mcontractor_rows=2
+@reading-advantage/backend:test: approve_gate_roles=5
+@reading-advantage/backend:test: reject_gate_roles=5
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/monthly-close.test.ts
+@reading-advantage/backend:test: [22m[39mclose_functions=4
+@reading-advantage/backend:test: close_audit_actions=3
+@reading-advantage/backend:test: sign_denied_roles=4
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/submissions.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/monthly-close.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/approvals.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/codecamp-migration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/route-bindings.security.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2153[2mms[22m[39m
+@reading-advantage/backend:test:      [33m[2m✓[22m[39m does not let a public backend subpath forge accounts route provenance [33m 2115[2mms[22m[39m
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-file-period-wording.test.ts[2m > [22m[2mone month-name table (task 10.14, rule 6)[2m > [22m[2mholds the month-name table once in the module sources (month_name_tables=1)
+@reading-advantage/backend:test: [22m[39mmonth_name_tables=1
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/year-file-period-wording.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/durable-job-architecture.red.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1300[2mms[22m[39m
+@reading-advantage/backend:test:      [33m[2m✓[22m[39m keeps durable table ownership in approved roots with reviewed exceptions [33m 1244[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/durable-value.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/postgres-adapter-repair-contract.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/postgres-monthly-close-repository.adversarial.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/standard-pack-ingestion/__tests__/successor-admission-persistence-adapter.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/postgres-monthly-close-repository.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/context-and-safety-contracts.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/catalog-and-bindings.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/postgres16-harness.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/standard-pack-ingestion/__tests__/successor-admission-command.red.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/postgres-repository.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/standard-pack-ingestion/__tests__/successor-admission-command.red.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/company-identity/__tests__/protocol-safety.red.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/protocol-safety.red.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/postgres-submission-repository.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/contracts.red.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/task9-postreview-security.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/postgres-idempotency.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/standard-pack-ingestion/__tests__/postgres-successor-registry.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/permissions.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+@reading-advantage/backend:test: [90mstdout[2m | src/modules/accounting/__tests__/year-file-pnd3-month-block.test.ts[2m > [22m[2mPND.3 tick search limited to the month block (task 10.16)[2m > [22m[2mhas the fixture shape of the contract (characterization)
+@reading-advantage/backend:test: [22m[39mpnd3_block_fixtures=4
+@reading-advantage/backend:test: ticks_after_block=3 bracket_ticks=2
+@reading-advantage/backend:test: ticks_after_block=3 bracket_ticks=2
+@reading-advantage/backend:test: ticks_after_block=3 bracket_ticks=2
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/standard-pack-ingestion/__tests__/ledger-successor-admission-facade.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/accounting/__tests__/year-file-pnd3-month-block.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/standard-pack-ingestion/__tests__/postgres-successor-registry.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/postgres16-concurrency.red.test.ts [2m([22m[2m14 tests[22m[2m | [22m[33m8 skipped[39m[2m)[22m[32m 13[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/standard-pack-ingestion/__tests__/ledger-successor-admission-facade.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/descriptor-contracts.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/lifecycle-requests.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/contracts.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/coverage-regressions.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/storytime-access/__tests__/store.contract.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3454[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/dead-letter-contracts.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/__tests__/package-scaffold.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/runtime-builders.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/company-identity/__tests__/postgres-codecamp-migration.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/finance-operations/__tests__/contracts.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/ports.red.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/attempt-invariants.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/safe-error-contract.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/handler-validation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/jobs/__tests__/least-privilege-ports.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/kernel/__tests__/postgres-idempotency.integration.test.ts [2m([22m[2m8 tests[22m[2m | [22m[33m7 skipped[39m[2m)[22m[32m 5[2mms[22m[39m
+@reading-advantage/backend:test:  [2m[90m↓[39m[22m src/jobs/__tests__/postgres16-harness.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/backend:test:  [2m[90m↓[39m[22m src/modules/company-identity/__tests__/postgres-exchange.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/backend:test:  [2m[90m↓[39m[22m src/modules/company-identity/__tests__/postgres-finance-task3-security-review-v2.red.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/backend:test:  [2m[90m↓[39m[22m src/modules/company-identity/__tests__/postgres-login-atomic.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/backend:test:  [2m[90m↓[39m[22m src/modules/company-identity/__tests__/postgres-finance-task3.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/standard-pack-ingestion/__tests__/postgres-successor-registry.integration.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/standard-pack-ingestion/__tests__/postgres-successor-registry.integration.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m[32m 4[2mms[22m[39m
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/standard-pack-ingestion/__tests__/contracts.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [32m✓[39m src/modules/standard-pack-ingestion/__tests__/contracts.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+@reading-advantage/backend:test:  [32m✓[39m src/modules/standard-pack-ingestion/__tests__/ledger-successor-admission-facade.playkit-lifecycle.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2415[2mms[22m[39m
+@reading-advantage/backend:test:      [33m[2m✓[22m[39m captures the facade during real index creation and reuses it when the real validator reserves a synthetic batch [33m 2410[2mms[22m[39m
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/standard-pack-ingestion/__tests__/ledger-successor-admission-facade.integration.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [2m[90m↓[39m[22m src/modules/standard-pack-ingestion/__tests__/ledger-successor-admission-facade.integration.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+@reading-advantage/backend:test: real_db_skipped=1
+@reading-advantage/backend:test:  [2m[90m↓[39m[22m src/modules/storytime-access/__tests__/store.real-db.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/backend:test: [90mstderr[2m | src/modules/standard-pack-ingestion/__tests__/successor-admission-composition.integration.test.ts
+@reading-advantage/backend:test: [22m[39mDATABASE_URL is not set — database operations will fail at query time.
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test:  [2m[90m↓[39m[22m src/modules/standard-pack-ingestion/__tests__/successor-admission-composition.integration.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [41m[1m FAIL [22m[49m src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts[2m > [22mcompany-identity last-administrator and revocation safety[2m > [22mallows exactly one of two concurrent last-admin role removals
+@reading-advantage/backend:test: [31m[1mError[22m: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.[39m
+@reading-advantage/backend:test: [36m [2m❯[22m parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:[2m39:11[22m[39m
+@reading-advantage/backend:test:     [90m 37|[39m [35mfunction[39m [34mparseAdminDatabaseUrl[39m(rawValue[33m:[39m string [33m|[39m undefined)[33m:[39m [33mURL[39m {
+@reading-advantage/backend:test:     [90m 38|[39m   [35mif[39m ([33m![39mrawValue) {
+@reading-advantage/backend:test:     [90m 39|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+@reading-advantage/backend:test:     [90m   |[39m           [31m^[39m
+@reading-advantage/backend:test:     [90m 40|[39m       [32m`[39m[36m${[39m[33mADMIN_ENVIRONMENT_KEY[39m[36m}[39m[32m is required for PostgreSQL tests.`[39m[33m,[39m
+@reading-advantage/backend:test:     [90m 41|[39m     )[33m;[39m
+@reading-advantage/backend:test: [90m [2m❯[22m Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:[2m118:20[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m withScratchDatabase src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:[2m36:17[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:[2m208:7[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [41m[1m FAIL [22m[49m src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts[2m > [22mcompany-identity last-administrator and revocation safety[2m > [22mallows exactly one of two concurrent last-admin suspensions
+@reading-advantage/backend:test: [31m[1mError[22m: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.[39m
+@reading-advantage/backend:test: [36m [2m❯[22m parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:[2m39:11[22m[39m
+@reading-advantage/backend:test:     [90m 37|[39m [35mfunction[39m [34mparseAdminDatabaseUrl[39m(rawValue[33m:[39m string [33m|[39m undefined)[33m:[39m [33mURL[39m {
+@reading-advantage/backend:test:     [90m 38|[39m   [35mif[39m ([33m![39mrawValue) {
+@reading-advantage/backend:test:     [90m 39|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+@reading-advantage/backend:test:     [90m   |[39m           [31m^[39m
+@reading-advantage/backend:test:     [90m 40|[39m       [32m`[39m[36m${[39m[33mADMIN_ENVIRONMENT_KEY[39m[36m}[39m[32m is required for PostgreSQL tests.`[39m[33m,[39m
+@reading-advantage/backend:test:     [90m 41|[39m     )[33m;[39m
+@reading-advantage/backend:test: [90m [2m❯[22m Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:[2m118:20[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m withScratchDatabase src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:[2m36:17[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:[2m290:7[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [41m[1m FAIL [22m[49m src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts[2m > [22mcompany-identity last-administrator and revocation safety[2m > [22mincrements auth versions and revokes central and child sessions for reset and suspension
+@reading-advantage/backend:test: [31m[1mError[22m: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.[39m
+@reading-advantage/backend:test: [36m [2m❯[22m parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:[2m39:11[22m[39m
+@reading-advantage/backend:test:     [90m 37|[39m [35mfunction[39m [34mparseAdminDatabaseUrl[39m(rawValue[33m:[39m string [33m|[39m undefined)[33m:[39m [33mURL[39m {
+@reading-advantage/backend:test:     [90m 38|[39m   [35mif[39m ([33m![39mrawValue) {
+@reading-advantage/backend:test:     [90m 39|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+@reading-advantage/backend:test:     [90m   |[39m           [31m^[39m
+@reading-advantage/backend:test:     [90m 40|[39m       [32m`[39m[36m${[39m[33mADMIN_ENVIRONMENT_KEY[39m[36m}[39m[32m is required for PostgreSQL tests.`[39m[33m,[39m
+@reading-advantage/backend:test:     [90m 41|[39m     )[33m;[39m
+@reading-advantage/backend:test: [90m [2m❯[22m Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:[2m118:20[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m withScratchDatabase src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:[2m36:17[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts:[2m372:7[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [41m[1m FAIL [22m[49m src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts[2m > [22mcompany-identity organization safety[2m > [22mdenies list and mutation operations across organization boundaries
+@reading-advantage/backend:test: [31m[1mError[22m: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.[39m
+@reading-advantage/backend:test: [36m [2m❯[22m parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:[2m39:11[22m[39m
+@reading-advantage/backend:test:     [90m 37|[39m [35mfunction[39m [34mparseAdminDatabaseUrl[39m(rawValue[33m:[39m string [33m|[39m undefined)[33m:[39m [33mURL[39m {
+@reading-advantage/backend:test:     [90m 38|[39m   [35mif[39m ([33m![39mrawValue) {
+@reading-advantage/backend:test:     [90m 39|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+@reading-advantage/backend:test:     [90m   |[39m           [31m^[39m
+@reading-advantage/backend:test:     [90m 40|[39m       [32m`[39m[36m${[39m[33mADMIN_ENVIRONMENT_KEY[39m[36m}[39m[32m is required for PostgreSQL tests.`[39m[33m,[39m
+@reading-advantage/backend:test:     [90m 41|[39m     )[33m;[39m
+@reading-advantage/backend:test: [90m [2m❯[22m Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:[2m118:20[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m withScratchDatabase src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:[2m36:17[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:[2m121:7[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [41m[1m FAIL [22m[49m src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts[2m > [22mcompany-identity organization safety[2m > [22mrejects a second active internal-company organization
+@reading-advantage/backend:test: [31m[1mError[22m: COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL is required for PostgreSQL tests.[39m
+@reading-advantage/backend:test: [36m [2m❯[22m parseAdminDatabaseUrl ../db/src/company-identity/__tests__/test-postgres.ts:[2m39:11[22m[39m
+@reading-advantage/backend:test:     [90m 37|[39m [35mfunction[39m [34mparseAdminDatabaseUrl[39m(rawValue[33m:[39m string [33m|[39m undefined)[33m:[39m [33mURL[39m {
+@reading-advantage/backend:test:     [90m 38|[39m   [35mif[39m ([33m![39mrawValue) {
+@reading-advantage/backend:test:     [90m 39|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+@reading-advantage/backend:test:     [90m   |[39m           [31m^[39m
+@reading-advantage/backend:test:     [90m 40|[39m       [32m`[39m[36m${[39m[33mADMIN_ENVIRONMENT_KEY[39m[36m}[39m[32m is required for PostgreSQL tests.`[39m[33m,[39m
+@reading-advantage/backend:test:     [90m 41|[39m     )[33m;[39m
+@reading-advantage/backend:test: [90m [2m❯[22m Module.withCompanyIdentityScratchDatabase ../db/src/company-identity/__tests__/test-postgres.ts:[2m118:20[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m withScratchDatabase src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:[2m36:17[22m[39m
+@reading-advantage/backend:test: [90m [2m❯[22m src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts:[2m186:7[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m66 passed[39m[22m[2m | [22m[33m8 skipped[39m[90m (76)[39m
+@reading-advantage/backend:test: [2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m1152 passed[39m[22m[2m | [22m[33m52 skipped[39m[90m (1209)[39m
+@reading-advantage/backend:test: [2m   Start at [22m 03:07:03
+@reading-advantage/backend:test: [2m   Duration [22m 4.65s[2m (transform 8.25s, setup 0ms, import 16.76s, tests 18.16s, environment 9ms)[22m
+@reading-advantage/backend:test: 
+@reading-advantage/backend:test: [ELIFECYCLE] Test failed. See above for more details.
+@reading-advantage/backend#test:  WARNING  command finished with error, but continuing...
+ ERROR  @reading-advantage/ai#test: command (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/ai) /tmp/p9bin/pnpm run test exited (1)
+ ERROR  @reading-advantage/architecture-enforcement#test: command (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/architecture-enforcement) /tmp/p9bin/pnpm run test exited (1)
+ ERROR  @reading-advantage/backend#test: command (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/packages/backend) /tmp/p9bin/pnpm run test exited (1)
+
+ Tasks:    5 successful, 8 total
+Cached:    0 cached, 8 total
+  Time:    1m1.549s 
+Failed:    @reading-advantage/ai#test, @reading-advantage/architecture-enforcement#test, @reading-advantage/backend#test
+
+ ERROR  run failed: command  exited (1)

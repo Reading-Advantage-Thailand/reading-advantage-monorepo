@@ -1,0 +1,26 @@
+GATE=P7.5-types-control
+CMD=NODE_OPTIONS=--max-old-space-size=6144 bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 primary-advantage seeded
+START_EPOCH=1796270881
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.19
+MEMAVAIL_MB_START=13487
+SWAPFREE_KIB_START=5939968
+DISK_FREE_MB=474565
+COLD_STATE=1
+SEEDED=1
+GENERATED_TYPES_PRESENT=0
+CHECK_TYPES_SCRIPT=NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit
+
+SEG_1_CMD=tsc --noEmit
+SEG_1_EXIT=0
+SEG_1_DIAGNOSTICS=0
+TS2307_COUNT=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 5.9.3
+SWAPFREE_KIB_END=5938024
+DISK_FREE_MB_END=476819
+EXIT=0
+ELAPSED_S=22

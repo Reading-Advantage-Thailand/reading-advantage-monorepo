@@ -1,0 +1,110 @@
+GATE=science-advantage-build
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase9/scripts/build-gate.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 science-advantage 1200
+START_EPOCH=1796495609
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.60
+MEMAVAIL_MB_START=23421
+DISK_FREE_MB=403203
+COLD_STATE=1
+TREE_CLEAN_BEFORE=1
+BUILD_SCRIPT=next build
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+[@sentry/nextjs] Importing `withSentryConfig` from `@sentry/nextjs` is deprecated and will stop working in v11. Import it from `@sentry/nextjs/config` instead:
+  import { withSentryConfig } from '@sentry/nextjs/config';
+✓ Running next.config.ts took 314ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+- Experiments (use with caution):
+  · clientTraceMetadata
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.3s
+  Running next.config.js provided runAfterProductionCompile ...
+✓ Completed runAfterProductionCompile in 1588ms
+  Running TypeScript ...
+  Finished TypeScript in 1492ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/28) ...
+  Generating static pages using 11 workers (7/28) 
+  Generating static pages using 11 workers (14/28) 
+  Generating static pages using 11 workers (21/28) 
+✓ Generating static pages using 11 workers (28/28) in 238ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /admin
+├ ƒ /api/admin/dsar/export
+├ ƒ /api/ai/recommendations
+├ ƒ /api/ai/update-mastery
+├ ƒ /api/auth/impersonate
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/reset-password
+├ ƒ /api/auth/session
+├ ƒ /api/classes
+├ ƒ /api/classes/[classId]
+├ ƒ /api/classes/[classId]/analytics/overview
+├ ƒ /api/classes/[classId]/assignments
+├ ƒ /api/classes/[classId]/curriculum
+├ ƒ /api/classes/[classId]/lessons/[lessonId]/analytics
+├ ƒ /api/classes/[classId]/roster
+├ ƒ /api/classes/join
+├ ƒ /api/lessons/[lessonSlug]
+├ ƒ /api/lessons/[lessonSlug]/quiz
+├ ƒ /api/student/classes
+├ ƒ /api/students/[studentId]/achievements
+├ ƒ /api/students/[studentId]/assignments
+├ ƒ /api/students/[studentId]/classes/[classId]/analytics
+├ ƒ /api/students/[studentId]/gamification-profile
+├ ƒ /api/students/[studentId]/lessons/[lessonId]/analytics
+├ ƒ /api/students/[studentId]/lessons/[lessonId]/progress
+├ ƒ /api/students/[studentId]/mastery-profile
+├ ƒ /api/students/me/gamification
+├ ƒ /api/teachers/classes/[classId]/intervention-alerts
+├ ƒ /api/teachers/dashboard
+├ ƒ /assignments
+├ ƒ /schools
+├ ƒ /settings
+├ ƒ /signin
+├ ƒ /student
+├ ƒ /student/classes/[classId]
+├ ƒ /student/classes/[classId]/lessons/[lessonSlug]
+├ ƒ /student/profile
+├ ƒ /students
+├ ƒ /system
+├ ƒ /teacher
+├ ƒ /teacher/classes
+├ ƒ /teacher/classes/[classId]
+├ ƒ /teacher/classes/[classId]/analytics
+├ ƒ /teacher/classes/[classId]/analytics/lessons/[lessonId]
+├ ƒ /teacher/classes/[classId]/lessons/[slug]
+├ ƒ /teacher/classes/[classId]/roster
+├ ƒ /teacher/classes/[classId]/students/[studentId]
+├ ƒ /teacher/classes/[classId]/students/[studentId]/lessons/[lessonId]
+└ ƒ /teachers
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+BUILD_TSC_SPAWNS=2
+BUILD_TSC_ARGV1=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9/node_modules/typescript/lib/tsc.js
+BUILD_TS_API_REQUESTS=0
+BUILD_TS_REQUESTS_TOTAL=3
+BUILD_BUILDINFO_VERSION=7.0.2
+BUILD_TSC_SPAWN_VERSION=7.0.2
+BUILD_TSC_PKG_VERSION=7.0.2
+RESOLVED_typescript_apps/science-advantage=7.0.2
+NEXT_ENV_RESTORED=1
+TRACKED_DRIFT=0
+BUILD_EXIT=0
+MEMAVAIL_MB_END=21746
+EXIT=0
+ELAPSED_S=15

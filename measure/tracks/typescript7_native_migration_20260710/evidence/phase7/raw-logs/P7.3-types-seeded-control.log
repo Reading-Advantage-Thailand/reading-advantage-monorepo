@@ -1,0 +1,26 @@
+GATE=P7.3-types-seeded-control
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/types-app.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5 www-reading-advantage seeded
+START_EPOCH=1796250085
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.69
+MEMAVAIL_MB_START=18031
+SWAPFREE_KIB_START=3552080
+DISK_FREE_MB=483689
+COLD_STATE=1
+SEEDED=1
+GENERATED_TYPES_PRESENT=0
+CHECK_TYPES_SCRIPT=tsc --noEmit
+
+SEG_1_CMD=tsc --noEmit
+SEG_1_EXIT=0
+SEG_1_DIAGNOSTICS=0
+TS2307_COUNT=0
+DIAGNOSTICS=0
+TSC_VERSION=Version 5.9.3
+SWAPFREE_KIB_END=3552212
+DISK_FREE_MB_END=483693
+EXIT=0
+ELAPSED_S=7

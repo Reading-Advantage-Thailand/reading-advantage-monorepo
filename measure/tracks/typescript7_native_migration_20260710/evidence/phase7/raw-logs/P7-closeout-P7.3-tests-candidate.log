@@ -1,0 +1,297 @@
+GATE=P7-closeout-P7.3-tests-candidate
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/tests-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/www-reading-advantage /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/www-closeout.json 900
+START_EPOCH=1796308679
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=2.75
+MEMAVAIL_MB_START=15003
+SWAPFREE_KIB_START=7708688
+DISK_FREE_MB=465050
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/www-reading-advantage
+
+ ❯ src/lib/__tests__/primary-page-images.test.ts (9 tests | 1 failed) 331ms
+     ✓ has 16 rows from 15 distinct sources (images: 16, sources: 15) 2ms
+     ✓ lists the same names and alt text as the page fixture 1ms
+     ✓ has a source file whose SHA-256 matches the list, for each of the 15 sources 35ms
+     ✓ fill the output folder with exactly the 16 files of the list 0ms
+     ✓ are lossless WebP files at the output size of the list 15ms
+     ✓ equal the source crop byte for byte, except the one scaled image 204ms
+     ✓ keep the scaled Reedy image within 2.0 mean difference of a lanczos3 resize 55ms
+     ✓ adds no 64-character hash to any file under apps/ (hash lines: 0) 11ms
+     × finds every fixture string in the brief and the image list 7ms
+ ✓ src/components/marketing/tutor-commission-calculator.legs.adversarial.test.tsx (30 tests) 6417ms
+     ✓ shows the own volume under graph.ownBar, and the bars as shares of the network volume  1089ms
+     ✓ holds over 36 walks of 30 actions in English  3556ms
+     ✓ holds over 8 walks of 30 actions in Thai  738ms
+ ✓ src/lib/__tests__/real-logos-captures-adversarial.test.ts (103 tests) 1675ms
+ ✓ src/lib/blog-blocks.test.ts (18 tests) 1394ms
+     ✓ renders every existing post the same as the old pipeline  1368ms
+ ✓ src/app/[locale]/(marketing)/products/primary-advantage/page.content.test.tsx (158 tests) 1189ms
+ ✓ src/components/marketing/tutor-commission-calculator.test.tsx (22 tests) 855ms
+ ✓ src/app/[locale]/(marketing)/products/tutor-advantage/page.phase3.adversarial.test.tsx (25 tests) 832ms
+ ✓ src/app/[locale]/(marketing)/products/tutor-advantage/page.images.test.tsx (33 tests) 816ms
+ ✓ src/components/marketing/tutor-commission-calculator.adversarial.test.tsx (17 tests) 811ms
+ ✓ src/app/[locale]/(marketing)/products/tutor-advantage/page.test.tsx (14 tests) 600ms
+ ✓ src/__tests__/www-features-look-pins.red.test.ts (14 tests) 587ms
+ ✓ src/lib/__tests__/storytime-page-images.test.ts (3 tests) 1007ms
+     ✓ contains exactly the selected crop resized with Lanczos3  827ms
+ ✓ src/lib/tutor-commission.settlement.adversarial.test.ts (37 tests) 381ms
+ ✓ src/__tests__/www-features-page.content.test.tsx (38 tests) 455ms
+ ✓ src/lib/blog-draft.test.ts (6 tests) 684ms
+     ✓ leaves the draft out of the list in every locale  663ms
+ ✓ src/lib/tutor-commission.adversarial.test.ts (24 tests) 349ms
+     ✓ a million legs stay conserved in satang  332ms
+stdout | src/__tests__/no-gse-in-customer-copy.test.ts > www customer copy holds no GSE, Pearson, or YLE > prints the pending hits for the PM
+PENDING for the PM:
+src/app/[locale]/(marketing)/blog/posts/en/the-advantage-engine-kst-srs.md:24: GSE -> **Knowledge Space Theory (KST)**, a mathematical framework pioneered by Jean-Claude Falmagne, models learning as a directed graph of skills. In our system, we don’t just track a "grade." We map a student’s precise **Knowledge State** across thousands of granular objectives aligned with the Global Scale of English (GSE) and international math standards.
+src/app/[locale]/(marketing)/blog/posts/en/the-advantage-engine-kst-srs.md:24: Global Scale of English -> **Knowledge Space Theory (KST)**, a mathematical framework pioneered by Jean-Claude Falmagne, models learning as a directed graph of skills. In our system, we don’t just track a "grade." We map a student’s precise **Knowledge State** across thousands of granular objectives aligned with the Global Scale of English (GSE) and international math standards.
+src/app/[locale]/(marketing)/blog/posts/th/the-advantage-engine-kst-srs.md:24: GSE -> **Knowledge Space Theory (KST)** เป็นกรอบงานทางคณิตศาสตร์ที่ริเริ่มโดย Jean-Claude Falmagne ซึ่งจำลองการเรียนรู้เป็นกราฟทักษะที่เชื่อมโยงกัน ในระบบของเรา เราไม่ได้แค่ติดตาม "เกรด" แต่เราสร้างแผนที่ **Knowledge State** (สถานะความรู้) ที่แม่นยำของนักเรียนผ่านจุดประสงค์การเรียนรู้นับพันที่สอดคล้องกับมาตรฐาน Global Scale of English (GSE) และมาตรฐานคณิตศาสตร์สากล
+src/app/[locale]/(marketing)/blog/posts/th/the-advantage-engine-kst-srs.md:24: Global Scale of English -> **Knowledge Space Theory (KST)** เป็นกรอบงานทางคณิตศาสตร์ที่ริเริ่มโดย Jean-Claude Falmagne ซึ่งจำลองการเรียนรู้เป็นกราฟทักษะที่เชื่อมโยงกัน ในระบบของเรา เราไม่ได้แค่ติดตาม "เกรด" แต่เราสร้างแผนที่ **Knowledge State** (สถานะความรู้) ที่แม่นยำของนักเรียนผ่านจุดประสงค์การเรียนรู้นับพันที่สอดคล้องกับมาตรฐาน Global Scale of English (GSE) และมาตรฐานคณิตศาสตร์สากล
+
+ ✓ src/__tests__/no-gse-in-customer-copy.test.ts (5 tests) 359ms
+     ✓ renders every customer route and sweeps its visible copy  355ms
+ ✓ src/app/[locale]/(marketing)/products/primary-advantage/page.adversarial.test.tsx (40 tests) 375ms
+ ✓ src/__tests__/www-tutor-reedy-claim.test.tsx (17 tests) 282ms
+ ✓ src/__tests__/www-pricing-page.content.test.tsx (29 tests) 264ms
+ ✓ src/components/products/storytime-song-player.test.tsx (15 tests) 268ms
+stderr | src/app/[locale]/(marketing)/services/page.test.tsx > Services localized status tones > keeps localized badge tones for en
+Received `true` for a non-boolean attribute `fill`.
+
+If you want to write it to the DOM, pass a string instead: fill="true" or fill={value.toString()}.
+
+ ✓ src/app/[locale]/(marketing)/services/page.test.tsx (3 tests) 380ms
+stderr | src/__tests__/phase-4-accessibility-navigation-contact.red.test.tsx > Wave 5 Phase 4 accessibility, navigation, and contact contracts > keeps reviewed interactive components discoverable and stateful
+Received `false` for a non-boolean attribute `scroll`.
+
+If you want to write it to the DOM, pass a string instead: scroll="false" or scroll={value.toString()}.
+
+If you used to conditionally omit it with scroll={condition && value}, pass scroll={condition ? value : undefined} instead.
+
+stderr | src/__tests__/phase-4-accessibility-navigation-contact.red.test.tsx > Wave 5 Phase 4 accessibility, navigation, and contact contracts > publishes Services through the shared primary navigation contract
+Received `true` for a non-boolean attribute `priority`.
+
+If you want to write it to the DOM, pass a string instead: priority="true" or priority={value.toString()}.
+
+ ✓ src/__tests__/phase-4-accessibility-navigation-contact.red.test.tsx (4 tests) 233ms
+ ✓ src/__tests__/www-reading-cover.red.test.ts (10 tests) 190ms
+ ✓ src/__tests__/www-reading-card.red.test.ts (15 tests) 200ms
+ ✓ src/lib/__tests__/real-logos-adversarial.test.ts (114 tests) 149ms
+ ✓ src/__tests__/phase-2-seo-blog-routes.red.test.ts (10 tests) 166ms
+ ✓ src/app/[locale]/(marketing)/(home)/page.test.tsx (6 tests) 283ms
+ ✓ src/__tests__/products-page-pictures.red.test.tsx (22 tests) 178ms
+stderr | src/__tests__/phase-4-browser-regressions-final.red.test.tsx > Final Phase 4 browser regression contracts > detects overflow in the real article tag and related card structures
+Received `true` for a non-boolean attribute `fill`.
+
+If you want to write it to the DOM, pass a string instead: fill="true" or fill={value.toString()}.
+
+ ✓ src/__tests__/phase-4-browser-regressions-final.red.test.tsx (2 tests) 250ms
+ ✓ src/__tests__/www-batch-20261119.locale.test.ts (37 tests) 156ms
+ ✓ src/components/marketing/mastery-advantage-graph.test.tsx (13 tests) 234ms
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+ ✓ src/__tests__/contrast-fixture.test.ts (16 tests) 129ms
+ ✓ src/app/[locale]/(marketing)/products/tutor-advantage/page.placeholders.test.tsx (3 tests) 205ms
+ ✓ src/app/[locale]/(marketing)/products/reading-advantage/page.test.tsx (6 tests) 241ms
+ ✓ src/__tests__/phase-3-i18n.red.test.ts (2 tests) 140ms
+ ✓ src/app/[locale]/(marketing)/blog/page.test.tsx (9 tests) 123ms
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+ ✓ src/__tests__/phase-4-browser-regressions.red.test.tsx (3 tests) 189ms
+ ✓ src/app/[locale]/(marketing)/products/storytime-advantage/page.content.test.tsx (49 tests) 124ms
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+stderr | src/__tests__/phase-4-browser-regressions-remaining.red.test.tsx > Remaining Phase 4 browser regression contracts > contains related article content at a 390px viewport
+Received `true` for a non-boolean attribute `fill`.
+
+If you want to write it to the DOM, pass a string instead: fill="true" or fill={value.toString()}.
+
+ ✓ src/__tests__/phase-4-browser-regressions-remaining.red.test.tsx (2 tests) 188ms
+ ✓ src/app/[locale]/(marketing)/products/tutor-advantage/page.adversarial.test.tsx (5 tests) 183ms
+ ✓ src/app/[locale]/(marketing)/products/tutor-advantage/page.followups.adversarial.test.tsx (4 tests) 193ms
+ ✓ src/__tests__/blog-hero-height.red.test.ts (3 tests) 107ms
+ ✓ src/__tests__/phase-2-seo-remaining-static.red.test.ts (10 tests) 98ms
+ ✓ src/components/marketing/hero-section.test.tsx (7 tests) 147ms
+ ✓ src/__tests__/phase-4-contact-copy.red.test.tsx (4 tests) 163ms
+stderr | src/components/blog/blog-pagination.test.tsx > BlogPagination > renders pagination nav
+Received `false` for a non-boolean attribute `scroll`.
+
+If you want to write it to the DOM, pass a string instead: scroll="false" or scroll={value.toString()}.
+
+If you used to conditionally omit it with scroll={condition && value}, pass scroll={condition ? value : undefined} instead.
+
+ ✓ src/components/blog/blog-pagination.test.tsx (6 tests) 124ms
+ ✓ src/lib/__tests__/phase-w3-claims.test.ts (19 tests) 77ms
+ ✓ src/__tests__/products-entrance-visibility.red.test.ts (3 tests) 131ms
+ ✓ src/components/marketing/experience-demo.test.tsx (3 tests) 116ms
+ ✓ src/app/[locale]/(marketing)/products/zhongwen-advantage/page.test.tsx (4 tests) 115ms
+ ✓ src/app/[locale]/(marketing)/services/blended-learning/page.test.tsx (1 test) 121ms
+ ✓ src/__tests__/phase-2-seo-assets.red.test.ts (4 tests) 97ms
+ ✓ src/app/[locale]/(marketing)/services/managed-service/page.test.tsx (1 test) 110ms
+ ✓ src/__tests__/hero-text-contrast.red.test.ts (3 tests) 124ms
+ ✓ src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx (4 tests) 99ms
+ ✓ src/app/[locale]/(marketing)/products/stem-advantage/page.test.tsx (4 tests) 114ms
+ ✓ src/components/common/localized-link.test.tsx (8 tests) 111ms
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+ ✓ src/__tests__/contrast-parent-override.adversarial.test.tsx (4 tests) 84ms
+ ✓ src/__tests__/phase-4-contact-authority.red.test.tsx (5 tests) 62ms
+stderr | src/__tests__/www-pricing-required-rows.red.test.ts > RA4: omitted rows do not render a silent empty table > rejects omitted rows instead of resolving to zero rows
+IntlError: MISSING_MESSAGE: Could not resolve `pages.pricing.subjects.rows` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateFn.raw (file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:204:14)
+    at Module.PricingPage (/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/www-reading-advantage/src/app/[locale]/(marketing)/pricing/page.tsx:42:19)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/apps/www-reading-advantage/src/__tests__/www-pricing-required-rows.red.test.ts:108:5
+    at file:///home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `pages.pricing.subjects.rows` in messages for locale `en`.'
+}
+
+ ✓ src/__tests__/www-pricing-required-rows.red.test.ts (7 tests) 54ms
+ ✓ src/app/[locale]/(marketing)/products/codecamp-advantage/page.test.tsx (4 tests) 70ms
+ ✓ src/app/[locale]/(marketing)/products/math-advantage/page.test.tsx (4 tests) 89ms
+ ✓ src/__tests__/real-css.adversarial.test.ts (4 tests) 94ms
+ ✓ src/__tests__/blog-figure-natural-size.test.ts (4 tests) 69ms
+ ✓ src/app/[locale]/(marketing)/products/storytime-advantage/page.test.tsx (2 tests) 65ms
+ ✓ src/lib/blog.test.ts (28 tests) 45ms
+ ✓ src/__tests__/www-pricing-rows-fluid.red.test.ts (3 tests) 40ms
+ ✓ src/__tests__/www-tutor-calculator.locale.test.ts (21 tests) 11ms
+ ✓ src/__tests__/phase-3-group-b-types.test.ts (4 tests) 12ms
+ ✓ src/__tests__/www-features-pricing.assets.test.ts (21 tests) 6ms
+ ✓ src/__tests__/www-stem-date-line.locale.test.ts (11 tests) 10ms
+ ✓ src/lib/tutor-commission.test.ts (34 tests) 10ms
+ ✓ src/lib/blog-posts-validation.test.ts (17 tests) 10ms
+ ✓ src/__tests__/www-batch-20261116.locale.test.ts (54 tests) 8ms
+ ✓ src/__tests__/www-features-pricing.locale.test.ts (22 tests) 9ms
+ ✓ src/__tests__/blog-posts-loader.adversarial.test.ts (3 tests) 8ms
+ ✓ src/locales/navigation.test.tsx (3 tests) 11ms
+ ✓ src/__tests__/www-pricing-stacking.red.test.ts (22 tests) 6ms
+ ✓ src/__tests__/proxy-redirect.test.ts (5 tests) 8ms
+ ✓ src/__tests__/contact-authority-import-actual.adversarial.test.tsx (3 tests) 8ms
+ ✓ src/lib/wave2-product-claim-helper.test.ts (12 tests) 4ms
+ ✓ src/__tests__/www-batch-20261130.locale.test.ts (21 tests) 5ms
+ ✓ src/lib/__tests__/real-logos-mapping.red.test.ts (34 tests) 5ms
+ ✓ src/__tests__/www-tutor-screens-copy.adversarial.test.ts (5 tests) 6ms
+ ✓ src/lib/__tests__/tutor-screens.test.ts (12 tests) 5ms
+ ✓ src/__tests__/blog-posts-loader-symlink.test.ts (3 tests) 6ms
+ ✓ src/lib/__tests__/real-logos-captures.red.test.ts (16 tests) 6ms
+ ✓ src/__tests__/locale-key-check.adversarial.test.ts (6 tests) 5ms
+ ✓ src/__tests__/blog-posts-loader-dotfile.test.ts (1 test) 5ms
+ ✓ src/lib/__tests__/tutor-screens.adversarial.test.ts (4 tests) 5ms
+ ✓ src/__tests__/www-tutor-followups.adversarial.test.ts (5 tests) 3ms
+ ✓ src/__tests__/reedy-inactive-reversal.adversarial.test.tsx (9 tests) 4ms
+ ✓ src/lib/tutor-commission.followups.adversarial.test.ts (4 tests) 3ms
+ ✓ src/lib/__tests__/site-assets.test.ts (2 tests) 3ms
+ ✓ src/__tests__/phase-5-pricing-legal.red.test.tsx (2 tests) 4ms
+ ✓ src/lib/__tests__/real-logos-references.red.test.ts (12 tests) 3ms
+ ✓ src/lib/blog-locale.test.ts (5 tests) 3ms
+ ✓ src/lib/__tests__/real-logos-favicon.red.test.ts (1 test) 2ms
+ ✓ src/__tests__/next-cache-behavior.test.ts (2 tests) 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/primary-page-images.test.ts > drift guard > finds every fixture string in the brief and the image list
+AssertionError: fixture strings that are not a cell of the brief: expected [ …(2) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "Three series lead students from Pre-A1 to A2: Origins, Quest, and Adventure. Primary Advantage is CEFR-aligned. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027.",[39m
+[31m+   "หนังสือสามชุด ได้แก่ Origins, Quest และ Adventure พานักเรียนจากระดับ Pre-A1 ถึง A2 Primary Advantage สอดคล้องกับ CEFR Primary Advantage Origins 3.2 และ Primary Advantage Quest 4 จะถึงโรงเรียนในเดือนพฤษภาคม 2027",[39m
+[31m+ ][39m
+
+ ❯ src/lib/__tests__/primary-page-images.test.ts:321:80
+    319|     expect(strings.length, "brief strings: more than 60").toBeGreaterT…
+    320|     const missingInBrief = strings.filter((text) => !briefCells.has(te…
+    321|     expect(missingInBrief, "fixture strings that are not a cell of the…
+       |                                                                                ^
+    322|     const alts = IMAGES.flatMap(({ altEn, altTh }) => [altEn, altTh]);
+    323|     expect(alts.length, "alt texts: 32").toBe(32);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 99 passed (100)
+      Tests  1 failed | 1516 passed (1517)
+   Start at  21:37:59
+   Duration  98.95s (transform 1.78s, setup 4.61s, import 16.62s, tests 26.79s, environment 41.95s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json7/www-closeout.json
+TESTS_EXIT=1
+SWAPFREE_KIB_END=7709016
+DISK_FREE_MB_END=465049
+EXIT=1
+ELAPSED_S=99

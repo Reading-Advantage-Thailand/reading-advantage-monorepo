@@ -1,0 +1,64 @@
+Measure Jr Green log, Phase 6 closeout evidence round (test-strategy.md 7b.6), track typescript7_native_migration_20260710.
+date: 2026-12-02
+role: jr-green (claude-agent/sonnet#high, picker run 7085); no coder delegate; no question tool
+worktree: /home/daniebo/Desktop/rama-worktrees/ts7-phase5 branch ts7/phase5-20261202
+phase_base_sha: 39af6fb5df2c5c3393b1c115202b894905aca449
+HEAD at start (verified): 22c09102522845b5787c3246f129f4b0222c0798; git status --short and git stash list were empty
+Candidate under test: /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 at 209007ee2269c3ae4635b8908ace64c1c9da6e08 (clean, never pushed). Frozen Phase 5 candidate: ts7-candidate at 37caa96df37c53f2b60c5bc05d701f3931c86c65 (unchanged, clean).
+Closeout commit: f5a4097feb8ac4c3da33b201220b76737eefc5e3. Record: evidence/phase6/closeout.json (built by scripts/build_closeout.py from the logs and reports); raw logs: evidence/phase6/raw-logs/CLOSEOUT-*.log.
+Every step ran through heavy-run.sh at p2, one at a time, through gate.sh. No gate was skipped except N4 and N6 (see step 2). No gate failed outside the recorded exceptions.
+
+## Step 1: fresh check-types and tests of the six packages on the candidate
+Control logs stay valid: git diff --quiet 39af6fb5 HEAD -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json exits 0 on the role worktree (CONTROL_INPUT_DIFF_EXIT=0). The per-task control logs and rows in package-record.json are the control side.
+- config: tests exit 0, 4 files, 11 tests passed (no check-types script).
+- ai: check-types exit 0, DIAGNOSTICS=0; tests exit 1: 263 passed, 3 skipped, 1 failed. The failing test equals the recorded control failing test: BE-P6-2 (phase-10-closeout tech-debt.md cap test).
+- domain: check-types exit 0, DIAGNOSTICS=0; tests exit 0: 184 files passed, 2346 tests passed, 19 skipped.
+- activity-react: check-types exit 0, DIAGNOSTICS=0; tests exit 0: 5 files, 21 tests passed.
+- activity-tutorial: check-types exit 0, DIAGNOSTICS=0; tests exit 0: 1 file, 16 tests passed.
+- architecture-enforcement: check-types exit 0, DIAGNOSTICS=0; tests exit 1: 413 passed, 2 failed. The two failing tests equal the recorded control failing tests: BE-P6-1 (reconciliation CLI worktree path) and BE-P6-3 (architecture-v2-route-14d preview).
+
+## Step 2: N1, N2, N3, N5, N7 on the candidate against the control (job bodies of evidence/phase5/scripts/n-job.sh)
+- N1: exit 0 on both trees (3 files, 8 tests). N2: exit 0 on both trees (4 files, 29 tests). N5: exit 0 on both trees (1 file, 16 tests). N7: exit 0 on both trees (DTS_OK=1).
+- N3: exit 1 on both trees. Step 1 (sync-print-kit) passes on both. Step 2 (root security-upgrade adversarial files): control 10 failed, candidate 14 failed. The 4 candidate-only names are all in N3_ALLOWED_CANDIDATE_FAILURES of the Phase 5 module (candidate_extra_all_in_n3_allowance=true). The control set equals the Phase 5 N3 control set.
+- N4 skipped: the lock importer of apps/marketing is equal in the Phase 5 and the Phase 6 candidate lock (IMPORTER_DIFF_marketing=0). N6 skipped: the lock importers of apps/reading-advantage and apps/advantage-games are equal (IMPORTER_DIFF_reading-advantage=0, IMPORTER_DIFF_advantage-games=0). Proof: CLOSEOUT-C3-lock-scan.log.
+
+## Step 3: frozen install replay and lock scan
+- pnpm install --frozen-lockfile (x64 and glibc flags): FROZEN_EXIT=0 ("Already up to date"), TSC_VERSION=Version 7.0.2.
+- Lock scan (Phase 5 candidate lock to Phase 6 candidate lock): ADDED_PACKAGE_KEYS=0, REMOVED_PACKAGE_KEYS=0, ADDED_SNAPSHOT_KEYS=0, REMOVED_SNAPSHOT_KEYS=0, ADDED_WITH_INSTALL_SCRIPT=0, ADDED_WITH_BINARY=0. Result: no new key.
+
+## Step 4: the typescript owner map and the Phase 5 pin rows
+- Owner map: 48 pairs at Phase 5, 47 at Phase 6. The only difference is ('packages/activity-tutorial', '7.0.2'), the declared removal of P6.5 (record: removed ["typescript"]). Nothing was added.
+- Resolution: the three Phase 5 pin rows resolve 5.9.3 (typescript from packages/config; typescript5 from packages/architecture-enforcement; typescript5 from apps/marketing). Every other workspace resolves typescript 7.0.2. PIN_ROWS_HOLD=1.
+
+## Step 5: H2 on the role worktree under BE-1, base 39af6fb5
+Exit 1, 1 failed | 29 passed (30). The one failing test is the BE-1 test (live version guard ... image-size 2. row). All six BE-1 conditions hold. Result: H2 passed under baseline exception BE-1 (not "H2 passed").
+
+## Step 6: the last Phase 5 Green command (green-b09ee91.log, unchanged, P5_CAND_DIR=ts7-candidate)
+Exit 0, Ran 81 tests, OK, 81 ok lines.
+
+## Step 7: the whole Phase 6 module (all classes)
+Exit 0, Ran 100 tests, OK, 100 ok lines. The P6_GREEN_COMMITS value holds 34 SHAs, each resolved with git rev-parse.
+
+## Process notes
+- Step 5 ran once earlier (before step 1) as a check, then again in list order; the list-order run is the recorded one.
+- One extra resolution probe aimed at the control tree with the candidate path was a mistake; its log was deleted and no record uses it.
+- The control N runs and the H2 run changed no tracked file; the isolation snapshots before and after show DIFF_BYTES=0 for MAIN, ROLE, and the frozen CAND.
+
+## GREEN_TEST_COMMAND (exact: the Phase 6 module command)
+cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P6_PHASE_BASE=39af6fb5df2c5c3393b1c115202b894905aca449 P6_CTRL_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P6_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P6_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe P6_GREEN_COMMITS="1b56ab5d95fefcb3d83d924dfcb8a6093bd6d476 2c9efd114d34fbca82d1eb814c54ef0ae430425f 9a2a8a4badcf549e42bcce8d39648b3cfa749b51 4f3a71544c747f71d4ab015ef104537953622fc4 33dc5c0739ddb44013debedf4523a818905222c2 5a8f0df2cd5be16547621f33b2bf7b726245b2d6 bf44bba7c518b6ad161bacbeb39701ceb38784f4 9b80af1bd6aefc2a2fa70fb0b8308aac642f12de f94ad1fff5febe02b6e4f213cd1d7c257b0938d0 98a89217e0f5adc3b72fa690f60de04501e1b15c de158f5df0e1c2a027d9f67b41f43fe1f741ab69 5ce9017ab33a690366670f623fdd3448fa422b59 91a7735e1f1057bb1bed18804500299d7f1a1900 9163d475856d74499b34e15dd15e5c72ee73f466 23fb2455141041c6ad90a8fe883957d257291857 9eb6e1a74e67d6c7c4074c2e3876e2f48bac1681 7a7a6b7a0691f44025071bccd9cd381341a98475 ddc580c68eb73de06c96199e06c3583b158af7c8 d642750f812f0da9e45e9028c8cd87729f698831 7a96ae8d97038baba8c72dde5b5f384e7a0e88c1 fb252b34b46165ac01c5c4d11ffad9fbf57844b1 efe8ad66227a3e7b36242991a1d95c4a6a113c11 f16546b7b3d7ee133d4f390e8b6eb1e514ee0c57 894cf33aff331ac0ec60bd0ca3923767e711735d bf8775ee36be1f263cc4602257e9da3e1de87618 5cebd77b562d1409dc32427ea240599ab7f0b589 1bb4057844cc1c08a2f112c905b815c999b4029a 7f4af1ce06788817f4df7737fc50c85a14688d0b 2b7e5a51afb3c7922f2505d4e969effe03d72a35 133bc10884e77e8d5cb85fcb8796fb9f980f8fb9 0b823c59aedf5c184fdb2c1ac0a45365d7347392 5fca6b9861d4d18450781efb854b6d0a465bf5f4 4cf30e9cb0a1f09447c2ee8d6e05e51af45ec8aa 22c09102522845b5787c3246f129f4b0222c0798" python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase6_packages.P6CommonTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ScopeTests measure.tests.test_typescript7_native_migration_phase6_packages.P6SetupTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ConfigTests measure.tests.test_typescript7_native_migration_phase6_packages.P6AiTests measure.tests.test_typescript7_native_migration_phase6_packages.P6DomainTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityReactTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ActivityTutorialTests measure.tests.test_typescript7_native_migration_phase6_packages.P6ArchitectureTests measure.tests.test_typescript7_native_migration_phase6_packages.P6WatchDtsTests
+
+## Result
+Result: exit 0, Ran 100 tests, OK. See CLOSEOUT-C7-phase6-module.log.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 6: Package regressions (future, 2 to 3 working days)
+commits: closeout commit f5a4097feb8ac4c3da33b201220b76737eefc5e3 and this log commit; candidate commit 209007ee2269c3ae4635b8908ace64c1c9da6e08 on ts7/candidate-p6 (unchanged by this round)
+tests_run: step 1 six packages on the candidate (types exit 0 for five packages; tests exit 0 for config, domain, activity-react, activity-tutorial; exit 1 for ai and architecture-enforcement with exactly the control failing tests under BE-P6-2, BE-P6-1, BE-P6-3); step 2 N1 N2 N5 N7 exit 0 on both trees, N3 exit 1 on both trees (control 10, candidate 14, 4 extras in the N3 allowance), N4 and N6 skipped with proof; step 3 frozen install exit 0 and no new lock key; step 4 owner map equals Phase 5 minus the declared removal, pin rows hold; step 5 H2 passed under baseline exception BE-1; step 6 Phase 5 command exit 0 (81 tests); step 7 Phase 6 module exit 0 (100 tests)
+files_changed: measure/tracks/typescript7_native_migration_20260710/evidence/phase6/{closeout.json, closeout-h2.json, raw-logs/CLOSEOUT-*.log, scripts/{build_closeout.py, closeout-h2-verdict.py, closeout-lock-scan.py, closeout-resolution.js, closeout-p5-command.sh, closeout-p6-command.sh}}; measure/tracks/typescript7_native_migration_20260710/plan.md (one Closeout gates line under Phase 6); measure/runs/typescript7_native_migration_20260710/green-22c0910-p6close.log
+plan_updates: one line "Closeout gates: ..." under Phase 6 (evidence/phase6/closeout.json); no task marker changed; no archive move, no metadata change
+known_failures: none outside the recorded exceptions (BE-P6-1, BE-P6-2, BE-P6-3, the N3 control set, BE-1); not_run list is empty
+handoff: phase_base_sha 39af6fb5df2c5c3393b1c115202b894905aca449; final Green HEAD is the log commit on ts7/phase5-20261202. Anything outside the recorded exceptions: nothing. Residual risk for the review roles: the per-package gates run no turbo command, no aggregate lint, test, check-types, or build, and no repository-wide architecture:check (Phase 8 and Phase 9 own them); the input snapshot pin and the report hashes of the architecture manifest stay stale by design (Phase 9 and Phase 8); the G6.0 pin refresh used the repository tree functions, not the pin:refresh command, with the orchestrator's amendment. Phase 7 receives the 12-manifest consumers list, the app hunks of G1 to G3, and patches/P6-all.patch.
+END_MEASURE_AGENT_RESULT

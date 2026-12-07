@@ -1,0 +1,35 @@
+K1 exploration runs on the candidate tree before the final K1 job. Each run is a real pnpm install under heavy-run.sh at p2.
+The exit codes come from the INSTALL_EXIT or EXIT line that the shell printed for each run. The pin mechanism changed between runs. K1-install.log holds the final first install and frozen replay.
+EXPLORE2_NOTE=install finished ('Done in 41.1s') and then pnpm hung about 10 minutes on retries of other-platform optional binaries (@next/swc-linux-arm64-gnu, -arm64-musl, -x64-musl 16.4.6: error 23, then ECONNRESET); the PM killed the job, exit 143. node_modules was complete. Later runs add the supportedArchitectures flags.
+RUN=explore1 EXIT=0 NOTE=first install, alias typescript5 and selector overrides only
+  Packages: +2114
+  Done in 1m 48.4s using pnpm v11.8.0
+RUN=explore2 EXIT=143 NOTE=packageExtensions added (no effect on the peer); PM kill after the post-install retry hang
+  Packages: +6 -357
+  Done in 41.1s using pnpm v11.8.0
+RUN=explore3 EXIT=0 NOTE=selector on the config importer typescript; supportedArchitectures flags added
+  Packages: +5 -359
+  Done in 23s using pnpm v11.8.0
+RUN=explore4 EXIT=0 NOTE=frozen replay of explore3
+  Already up to date
+  Done in 434ms using pnpm v11.8.0
+RUN=trialA EXIT=0 NOTE=lockfile-only run with packageExtensions on five typescript-eslint packages (no effect)
+  Done in 18.2s using pnpm v11.8.0
+RUN=trialB EXIT=0 NOTE=alias typescript-eslint5 of the same version (sub-packages collapse to the root variant)
+  Packages: +2 -357
+  Done in 22.7s using pnpm v11.8.0
+RUN=trialC EXIT=0 NOTE=config selector typescript-eslint 8.46.0 (config copy nests with TypeScript 5.9.3)
+  Packages: +18 -359
+  Done in 32.5s using pnpm v11.8.0
+RUN=trialD EXIT=0 NOTE=selector for config and games, wrong package name (no effect on games)
+  Packages: -358
+  Done in 22.5s using pnpm v11.8.0
+RUN=trialE EXIT=0 NOTE=selector for config and vocabulary-games at 8.46.0 (both variants collapse into one location)
+  Packages: +31 -377
+  Done in 20.1s using pnpm v11.8.0
+RUN=trialF EXIT=0 NOTE=config selector 8.61.0 on a lockfile that kept earlier resolutions (lock not clean)
+  Packages: +27 -359
+  Done in 27.8s using pnpm v11.8.0
+RUN=trialG EXIT=0 NOTE=config selector 8.61.0 from the base lockfile (the final mechanism)
+  Packages: +35 -434
+  Done in 21.4s using pnpm v11.8.0

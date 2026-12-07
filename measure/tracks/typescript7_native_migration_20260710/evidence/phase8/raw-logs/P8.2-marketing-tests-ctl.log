@@ -1,0 +1,22 @@
+GATE=P8.2-marketing-tests-ctl
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/tests-job8.sh /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 apps/marketing /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/raw-logs/P8.2-marketing-tests-ctl.json 1200
+START_EPOCH=1796400836
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=4.02
+MEMAVAIL_MB_START=24143
+SWAPFREE_KIB_START=11556632
+DISK_FREE_MB=437259
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/raw-logs/P8.2-marketing-tests-ctl.json
+VITEST_OUTPUT_LINES=1
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/raw-logs/P8.2-marketing-tests-ctl.json
+TESTS_PASSED=573
+TESTS_FAILED=0
+Tests  573 passed (573)
+TESTS_EXIT=0
+SWAPFREE_KIB_END=11565288
+DISK_FREE_MB_END=438230
+EXIT=0
+ELAPSED_S=51

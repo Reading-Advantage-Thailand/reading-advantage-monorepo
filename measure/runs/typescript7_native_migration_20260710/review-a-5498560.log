@@ -1,0 +1,70 @@
+Review A re-review of F1, F2 and F3 for Phase 7, track typescript7_native_migration_20260710. Audited HEAD
+54985607e96401fcd4f1b31392484a652a875f3c, equal to audited_head_sha and role_base_sha. Phase base
+6b1e1d15.
+
+Result: PASS. F1, F2 and F3 are closed. The strategy violation list is empty. Two new Minor
+observations are recorded.
+
+F1 closed. app-record.json:693 holds owner_items with the three keys of 7c.4. routed_unassigned starts
+at :694 and holds 2 files. The mastery-engine contract test sits at :703 with its control state at :706
+and its candidate state at :707. ts_node_primary is at :710 and g71_decision at :715. I read both trees.
+The contract test holds import * as ts from "typescript" at line 5 in the control tree and in the
+candidate tree, so the recorded states hold. The i18n-update.ts file holds 1 bare typescript import
+on the control tree and 0 on the candidate tree, so the second entry holds. plan.md:4164 records the
+closure and the Phase 9 owner.
+
+F2 closed. The three gate bodies now sit in evidence/phase7/scripts/ as p75-consumers.sh,
+p75-control-standalone.sh, and p7-closeout-lock-scan.py. Each is byte-equal to its /tmp original, so
+no body was weakened. The record names the repository copies at closeout.json:307 and :378 and at
+app-record.json:1495 and :1551. The three logs name them at lines 3 and 4 and keep their original CMD=
+line as history. I ran the committed lock scan and it printed the ten recorded labels with the same
+values. I ran the committed consumers probe and it printed the 8 apps with DIST_LOAD_OK=1 and the
+parser path inside the candidate tree, equal to the recorded log. plan.md:4165 records the closure.
+
+F3 closed. plan.md:4166 records the drift. The parity log holds REAL_FILES=1587 and the live run holds
+1589, with REAL_DIFFS=0 in both. The line names the cause, that the walker does not exclude dist. The
+module pins no exact count.
+
+Scope. The diff 41fd9a63a..54985607e lists 14 paths and every one starts with measure/. The product,
+manifest, lock, root, and CI diff exits 0. The candidate HEAD is still d03c52304 and its status is
+empty. Each new commit touches only measure/ paths. The Phase 7 module and the earlier phase modules
+are unchanged, so no guard was touched to close a finding.
+
+Module run. The full Phase 7 module ran through heavy-run.sh and printed Ran 99 tests in 15.778s and
+OK. Every class reported ok, including the step 9 self-reference test and the Green commit scope test.
+
+New Minor observations.
+F4 Minor. The top-level consumers key of app-record.json:691 is still empty. Section 7c.4 names that
+key as the holder of the 8 consumer apps with their R18 results. The list sits at app-record.json:574
+under the primary apps entry, where the module reads it and validates all 8 entries against a
+recompute. The data holds. Only the placement differs from the wording.
+F5 Minor. The committed command in P7.5-standalone-control.log:4 does not reproduce the recorded
+labels. The control .next/standalone folder was removed by the R13 cold-state gates after the probe
+ran, so the script now prints CONTROL_STANDALONE_SERVER_JS=0 and
+CONTROL_STANDALONE_SERVER_REFS_TYPESCRIPT=0 where the log holds 1 and 96. Section 7c.12 designs the
+probe as a one-shot read of that folder, so this is not a strategy violation. The other two committed
+commands reproduce their recorded labels exactly.
+
+Review B notes sit in followups.md:29, :31, and :39 and in plan.md:4167 and plan.md:4168. They are
+Review B items and outside my re-review scope. The upload listing gap runs in the safe direction,
+because the listing is a superset of the archive.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: pass
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 1 to 2 working days)
+phase_base_sha: 6b1e1d158f5b9d328cef00b9ac2140f72bb70104
+role_base_sha: 54985607e96401fcd4f1b31392484a652a875f3c
+audited_head_sha: 54985607e96401fcd4f1b31392484a652a875f3c
+candidate_head: d03c52304d0a907ce3abcc7fe9402d8a6fef3905
+commits: none
+tests_run: the full Phase 7 module ran through heavy-run.sh and passed 99 of 99 with OK; the committed lock scan and consumers probe reproduce their recorded labels
+files_changed: measure/runs/typescript7_native_migration_20260710/review-a-5498560.json and measure/runs/typescript7_native_migration_20260710/review-a-5498560.log only
+plan_updates: none
+known_failures: F4 the top-level consumers key of app-record.json:691 stays empty while the list sits at :574; F5 the committed standalone control command cannot reproduce its recorded labels because the cold-state rule removed its input
+test_strategy_violations: empty
+retry_recommendation: none
+handoff: Review A F1, F2 and F3 are closed. The strategy violation list is empty. The parent task stays [~] for phase acceptance. F4 and F5 are new Minor observations for the orchestrator.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

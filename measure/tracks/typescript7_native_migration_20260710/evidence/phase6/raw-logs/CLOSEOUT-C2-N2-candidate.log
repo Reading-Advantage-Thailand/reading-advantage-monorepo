@@ -1,0 +1,31 @@
+GATE=C2-N2-candidate
+CMD=P5_JSON_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c P5_TREE_TAG=candidate bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N2 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+START_EPOCH=1796228293
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=15.28
+MEMAVAIL_MB_START=16650
+SWAPFREE_KIB_START=1976856
+DISK_FREE_MB=470754
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6/packages/architecture-enforcement
+
+ ✓ src/__tests__/analyzer-hardening.test.ts (2 tests) 382ms
+ ✓ src/__tests__/inventory.test.ts (19 tests) 453ms
+ ✓ src/__tests__/analyzer-resolution.test.ts (6 tests) 119ms
+ ✓ src/__tests__/database-counterexamples.test.ts (2 tests) 42ms
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  23:18:14
+   Duration  3.45s (transform 525ms, setup 0ms, import 1.88s, tests 995ms, environment 1ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6c/N2-candidate-1.json
+STEP_EXIT_1=0
+COMBINED_EXIT=0
+SWAPFREE_KIB_END=1976892
+DISK_FREE_MB_END=470754
+EXIT=0
+ELAPSED_S=5

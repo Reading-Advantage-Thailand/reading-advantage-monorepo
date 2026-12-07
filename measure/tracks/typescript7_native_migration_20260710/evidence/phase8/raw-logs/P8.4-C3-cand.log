@@ -1,0 +1,39 @@
+GATE=P8.4-C3-cand
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/carry-c3.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+START_EPOCH=1796404536
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.38
+MEMAVAIL_MB_START=25281
+SWAPFREE_KIB_START=11664348
+DISK_FREE_MB=431291
+Scope: 7 of 49 workspace projects
+$ tsup src/index.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly
+[34mCLI[39m Building entry: src/index.ts
+[34mCLI[39m Using tsconfig: tsconfig.json
+[34mCLI[39m tsup v8.5.1
+[34mCLI[39m Target: es2022
+[34mESM[39m Build start
+[32mESM[39m [1mdist/index.js [22m[32m59.97 KB[39m
+[32mESM[39m ⚡️ Build success in 21ms
+$ tsc --project tsconfig.build.json
+$ tsc
+$ tsc
+$ tsc
+$ tsc
+BUILD_STEPS_EXIT=0
+$ pnpm --filter @reading-advantage/architecture-enforcement exec tsx src/architecture-check-cli.ts --skip-input-snapshot-pin --policy v2
+[ERROR] This project is configured to use 11.8.0 of pnpm. Your current pnpm is v11.28.12
+Corepack invoked pnpm with this version, and pnpm does not switch versions when running under corepack.
+Align the "packageManager" field in package.json with "devEngines.packageManager", or invoke pnpm directly (without corepack) so it can switch versions automatically.
+If you want to bypass this version check, you can set the "pmOnFail" configuration to "warn" or "ignore" (e.g. via --pm-on-fail=ignore). If using "devEngines.packageManager", you can set its "onFail" to "warn" or "ignore"
+[ELIFECYCLE] Command failed with exit code 1.
+ARCH_CHECK_EXIT=1
+FAIL C3 :: [ERROR] This project is configured to use 11.8.0 of pnpm. Your current pnpm is v11.28.12
+TESTS_EXIT=1
+SWAPFREE_KIB_END=11664376
+DISK_FREE_MB_END=431291
+EXIT=1
+ELAPSED_S=6

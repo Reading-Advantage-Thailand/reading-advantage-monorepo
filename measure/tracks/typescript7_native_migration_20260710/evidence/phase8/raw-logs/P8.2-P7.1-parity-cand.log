@@ -1,0 +1,37 @@
+GATE=P8.2-P7.1-parity-cand
+CMD=node /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase8/scripts/parity-accounts.js /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+START_EPOCH=1796403118
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.45
+MEMAVAIL_MB_START=23876
+SWAPFREE_KIB_START=11644876
+DISK_FREE_MB=431828
+PARITY_FILE=apps/accounts/lib/server/company-identity-route-bindings.test.ts
+PARITY_CASE=pos-function-get CLASS=positive OLD=methods=1@GET NEW=methods=1@GET
+PARITY_CASE=pos-const-post CLASS=positive OLD=methods=1@POST NEW=methods=1@POST
+PARITY_CASE=pos-async-delete CLASS=positive OLD=methods=1@DELETE NEW=methods=1@DELETE
+PARITY_CASE=pos-wired-provenance CLASS=positive OLD=prov=1@GET:employeesList:listEmployees NEW=prov=1@GET:employeesList:listEmployees
+PARITY_CASE=pos-wired-identifier CLASS=positive OLD=true NEW=true
+PARITY_CASE=alias-put CLASS=alias OLD=methods=0@- NEW=methods=0@-
+PARITY_CASE=default-export CLASS=default OLD=methods=1@GET NEW=methods=1@GET
+PARITY_CASE=comment-get CLASS=comment OLD=methods=0@- NEW=methods=0@-
+PARITY_CASE=string-get CLASS=string OLD=methods=0@- NEW=methods=0@-
+PARITY_CASE=template-get CLASS=template OLD=methods=0@- NEW=methods=0@-
+PARITY_CASE=comment-identifier CLASS=comment OLD=false NEW=false
+PARITY_CASE=string-identifier CLASS=string OLD=false NEW=false
+PARITY_CASE=syntax-error-get CLASS=syntax-error OLD=syntax-error NEW=syntax-error
+PARITY_CASES=13
+PARITY_AGREE=13
+REAL_FILES=16
+REAL_DIFFS=0
+MUTANT_TARGET=app/.well-known/openid-configuration/route.ts
+MUTANT_UNMODIFIED_REPORTS=0
+MUTANT_OLD_KILLED=1
+MUTANT_KILLED=1
+SWAPFREE_KIB_END=11644880
+DISK_FREE_MB_END=431828
+EXIT=0
+ELAPSED_S=0

@@ -1,0 +1,26 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+red_kind: gap_closing
+track: typescript7_native_migration_20260710
+phase: 9
+baseline_sha: 99b8e6b73a40e06bd4b0e1ba3946784923d666bc
+role_base_sha: 61ab610bafdfbc0974286594b660dbac46dcf4d6
+commits: c1e28a9a6 (test(measure): ts7 p9 cloud build ancestor rule (track_id: typescript7_native_migration_20260710)); this log commit follows
+tests_run: targeted gap-closing run of the two Cloud Build guards with the module env
+tests_result: Ran 2 tests, OK (P9RootTests.test_primary_declaration_proof, P9AppTests.test_primary_cloud_log)
+gaps: P9-CB-ANCESTOR
+breakage_proof: real Primary log CB_SOURCE_COMMIT=3aa160765 passes test_primary_cloud_log with candidate HEAD e201c3bd2ce935c8c0adc0c64b45e135c02ae745 (ancestor, diff since logged commit lists only scripts/ci/typescript-resolution.mjs)
+breakage_proof: scratch candidate whose diff since 3aa160765 touches package.json fails test_primary_cloud_log with 'the Cloud Build log names another source commit'
+breakage_proof: scratch log with non-ancestor CB_SOURCE_COMMIT=99b8e6b73a fails test_primary_cloud_log with 'the Cloud Build log names another source commit'
+breakage_proof: scratch log with 8-char CB_SOURCE_COMMIT=3aa16076 fails test_primary_cloud_log with 'the Cloud Build log names another source commit'
+breakage_proof: scratch log with same-commit CB_SOURCE_COMMIT=e201c3bd2ce935c8c0adc0c64b45e135c02ae745 passes test_primary_cloud_log
+files_changed: measure/tests/test_typescript7_native_migration_phase9_ci.py (_p9_source_commit_ok accepts the candidate HEAD or an ancestor with a gate-script-only diff; test_primary_cloud_log passes the candidate tree); measure/tracks/typescript7_native_migration_20260710/test-strategy.md (Q7 rule and the P9.3 guard row name the ancestor rule; the 9c.14 round note states P9_GREEN_COMMITS holds role-branch commits only while candidate commits live in candidate.evidence_commits); measure/tracks/typescript7_native_migration_20260710/plan.md (one P9 Red correction 6 line)
+plan_updates: one Phase 9 Red correction 6 line (P9 Red correction 6, gap-closing)
+known_failures: none for the two corrected guards on the real Primary log (Ran 2 tests, OK); full Phase 9 module with the Green union list: Ran 61 tests, OK; scratch trees and evidence removed after the breakage proofs
+handoff: Green is unblocked on the real Primary log P9.3-primary-cloudbuild.log (build 752e6995, SUCCESS). No product edit. No push. No new build. The PM may reverse options A.
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/rama-worktrees/ts7-phase5 && PYTHONDONTWRITEBYTECODE=1 P9_PHASE_BASE=99b8e6b73a40e06bd4b0e1ba3946784923d666bc P9_CODE_BASE=d01ba7227ae69fee6b690dfc4a967c04c52f53b7 P9_ROLE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5 P9_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p9 P9_P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate P9_P6_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p6 P9_P7_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 P9_CTRL8_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-control-p8 P9_CAND8_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 P9_PROBE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase9_ci.P9RootTests.test_primary_declaration_proof measure.tests.test_typescript7_native_migration_phase9_ci.P9AppTests.test_primary_cloud_log
+RED_RESULT: Ran 2 tests in 0.024s, OK
+DIRTY_SCOPE: only Measure paths (one test module, plan.md, test-strategy.md, this log); no production source, manifest, lockfile, tsconfig, CI file, or turbo.json changed
+NO_BUILD: no app build, no Next build, no install, no push, no gcloud, no network

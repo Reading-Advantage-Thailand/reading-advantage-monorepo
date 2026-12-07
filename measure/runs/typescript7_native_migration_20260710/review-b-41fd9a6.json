@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 7: App regressions (future, 1 to 2 working days)",
+  "baseline_sha": "41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27",
+  "phase_base_sha": "6b1e1d158f5b9d328cef00b9ac2140f72bb70104",
+  "role_base_sha": "b66cce6964d0ede29a0e92d5554470cf3b56b9bb",
+  "audited_head_sha": "41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "Phase 7 adds no new package key, no new install script, no new binary, and no secret path. The lock diff holds importer entries only, and each one names an exact version that the base lock already carries with the same integrity. The Cloud Build config holds no deploy, no image push, no secret, and no Artifact Registry write. The upload set holds no .env path and no secret material. Two nonblocking notes remain: one undeclared runtime dependency and one upload-listing fidelity gap. The brief for this run requires retry_recommendation escalate_human, so the two notes go to the user.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-b: dependency-hygiene: apps/primary-advantage/next.config.ts adds \"oxc-parser\" to serverExternalPackages, but apps/primary-advantage/package.json declares no oxc-parser. The app reaches the package only through @reading-advantage/api and @reading-advantage/activity-tutorial, and the repo-wide nodeLinker: hoisted puts it in the root node_modules. Rationale: the Cloud Build standalone probe loads the parser inside the built artifact (STANDALONE_OXC_LOAD_OK=1, STANDALONE_OXC_BINDING_NAME=binding-linux-x64-musl), so no runtime output is wrong today. A future isolated linker or a dependency prune would break the resolution with no manifest change to flag it, so the manifest should name the package.",
+    "F2 [Nit] review-b: evidence-fidelity: the recorded upload listing holds UPLOAD_FILES=7733 and UPLOAD_BYTES=203401041, while the archive that gcloud builds submit created holds 7571 files and 193.0 MiB. Rationale: the gap runs in the safe direction, because a superset that holds no .env path and no secret material cannot hide one in its subset, and every listed path is tracked at the candidate HEAD. The byte and file gates therefore check a model of the upload rather than the upload itself, and the 162 file gap is not explained by the recorded ignore rules."
+  ],
+  "evidence": [
+    "The role worktree /home/daniebo/Desktop/rama-worktrees/ts7-phase5 sits at 41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27 on branch ts7/phase5-20261202, and git status --porcelain is empty. The audited HEAD is the current branch tip.",
+    "phase_base_sha 6b1e1d158f5b9d328cef00b9ac2140f72bb70104 comes from evidence/phase7/closeout.json. git merge-base --is-ancestor confirms it is an ancestor of the audited HEAD. role_base_sha b66cce6964d0ede29a0e92d5554470cf3b56b9bb resolves to a commit.",
+    "The candidate worktree /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 is clean at d03c52304d0a907ce3abcc7fe9402d8a6fef3905. The Phase 7 product range 30de2a8f2..d03c52304 changes 30 paths.",
+    "The audited range phase_base_sha..audited_head_sha changes 231 paths, and every path sits under measure/. The role branch holds no production code change.",
+    "A YAML parse of pnpm-lock.yaml at 30de2a8f2 and at d03c52304 shows an importer diff only. oxc-parser 0.148.0 is added to apps/accounts, apps/marketing, apps/storytime, and apps/www-reading-advantage. typescript5 npm:typescript@5.9.3 is added to apps/advantage-games and apps/reading-advantage. unrs-resolver 1.12.2 is added to apps/storytime. ts-node is removed from apps/primary-advantage. The packages key set and the snapshots key set gain no entry.",
+    "The package keys oxc-parser@0.148.0, unrs-resolver@1.12.2, and typescript@5.9.3 already exist at the phase base. Each carries the same sha512 integrity in the base and the candidate, and none carries a tarball, git, or URL resolution.",
+    "unrs-resolver@1.12.2 already sat in the base install set through jest-resolve@30.4.1 and eslint-import-resolver-typescript@3.10.1, so napi-postinstall@0.3.4 was already present. The Phase 7 importer entry adds no new install script and no new binary.",
+    "git diff 30de2a8f2 d03c52304 -- pnpm-workspace.yaml is empty. The overrides block is unchanged, and the allowBuilds list already named unrs-resolver at the phase base. The root package.json holds no pnpm key, so no blanket override was added.",
+    "The Cloud Build config measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml holds no images key, no artifacts key, no availableSecrets key, no secretEnv key, no serviceAccount key, no logsBucket key, and no deploy, gcloud, docker, push, token, password, or kubectl word. The grep count for each of those words is 0. The config pins pnpm 11.8.0, which matches the root packageManager field.",
+    "The successful Cloud Build log holds CB_BUILD_ID=6b1874be-5e43-450e-9534-6a17bf676f1c, CB_SOURCE_COMMIT=d03c52304, FROZEN_EXIT=0, PREBUILD_EXIT=0, SYNC_ASSETS_EXIT=0, BUILD_EXIT=0, TSC_VERSION=Version 7.0.2, BUILD_TSC_SPAWNS=2, STANDALONE_OXC_LOAD_OK=1, STANDALONE_OXC_BINDING_NAME=binding-linux-x64-musl, and CB_DONE=1. The build ran no deploy step and pushed no image.",
+    "The upload listing P7.5-cloud-upload-list.log holds UPLOAD_FILES=7733 and UPLOAD_BYTES=203401041. It holds no .env path, no node_modules part, no .next part, no dist part, no .git directory part, no .vercel part, and no .cache part. The 66 secret-shaped lines name route handlers and test files only.",
+    "Every listed path is tracked at the candidate HEAD, and the tracked byte sizes sum to 203402172, which is within 1131 bytes of the recorded label. git check-ignore over the listed paths returns only the three p75 files that the ignore file re-includes.",
+    "The candidate working tree holds no untracked file that the ignore rules miss, because git status --porcelain is empty. The upload set therefore stays inside the tracked tree that the listing models.",
+    "A secret scan over evidence/phase7/raw-logs and over the three external Cloud Build logs, plus both submit logs, holds no api key, secret key, access token, private key, or password value.",
+    "The root .gcloudignore, package.json, pnpm-workspace.yaml, pnpm-lock.yaml, and .github/workflows are identical between the phase base and the audited HEAD.",
+    "git ls-remote --heads origin holds no ts7 ref, and ts7/candidate-p7 has no upstream branch. No commit was pushed.",
+    "The next.config.ts diff in apps/primary-advantage adds only oxc-parser to serverExternalPackages. The postgres and @node-rs/argon2 entries are unchanged.",
+    "A2 does not apply to this phase. The Phase 7 product diff holds no draft, published, consent, or anonymization change, so no publish gate exists here.",
+    "A6 does not apply to this phase. measure/tracks.md line 48 names the track and its status, and claims no resolved security state. The closeout record names the one failing H2 test and the BE-1 image-size advisory instead of hiding them.",
+    "The accounts route and capability guard keeps its strict equality, so expect(candidates).toEqual([...]) fails when the oxc-parser rewrite of that guard misses a route. The marketing route inventory keeps the same export detection and now throws on a syntax error.",
+    "The command P7_CLOSEOUT_RERUN=1 bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/closeout-p7-command.sh ran 99 tests at the audited HEAD and ended OK. The H2 gate still exits 1 on the pre-existing BE-1 image-size advisory, and the phase base lock holds the same advisory, so Phase 7 did not cause it."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD -> 41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 status --porcelain -> empty",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 merge-base --is-ancestor 6b1e1d158f5b9d328cef00b9ac2140f72bb70104 HEAD -> yes",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse --verify b66cce6964d0ede29a0e92d5554470cf3b56b9bb^{commit} -> resolves",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 rev-parse HEAD -> d03c52304d0a907ce3abcc7fe9402d8a6fef3905",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 diff --name-only 6b1e1d158f5b9d328cef00b9ac2140f72bb70104..41fd9a63a2e75bb9b21a197ee25dd34e9a98eb27 -> 231 paths, all under measure/",
+    "python3 YAML diff of pnpm-lock.yaml at 30de2a8f2 and d03c52304 -> importer diff only, packages added 0, snapshots added 0",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 diff 30de2a8f2 d03c52304 -- pnpm-workspace.yaml -> empty",
+    "grep -ci over measure/runs/typescript7_native_migration_20260710/p75/cloudbuild-p75.yaml for deploy, secret, credential, images:, artifacts, availableSecrets, secretEnv, serviceAccount, logsBucket, gcloud, docker, push, token, password, kubectl -> 0 for each",
+    "grep over P7.5-cloud-upload-list.log for .env, node_modules, .next, dist, .git/, .vercel, .cache -> 0 for each",
+    "git check-ignore --stdin -v over the 7733 listed paths -> 3 matches, all in measure/runs/typescript7_native_migration_20260710/p75/",
+    "git ls-remote --heads origin | grep -c ts7 -> 0",
+    "P7_CLOSEOUT_RERUN=1 bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/closeout-p7-command.sh -> Ran 99 tests, OK"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-41fd9a6.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-41fd9a6.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3#high, picker run_id 7613",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The importer diff of pnpm-lock.yaml between 30de2a8f2 and d03c52304 names only oxc-parser 0.148.0, typescript5 npm:typescript@5.9.3, unrs-resolver 1.12.2, and the ts-node removal, and apps/primary-advantage/package.json is the only manifest that omits the package it names in next.config.ts."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "closeout-p7-command.sh ran 99 tests and ended OK, the accounts route guard keeps expect(candidates).toEqual([...]) so a missed route fails, and the Cloud Build standalone probe loads oxc-parser, while the upload byte and file gates read a model of the upload rather than the archive."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The Phase 7 product range changes 30 paths, and the root package.json, pnpm-workspace.yaml, pnpm-lock.yaml, and .github/workflows are identical between the phase base and the audited HEAD."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim in this audit rests on a command result or a file:line, and the closeout record names the one failing H2 test with its BE-1 image-size advisory, while the 162 file gap between the upload listing and the gcloud archive stays unexplained by the recorded evidence."
+    }
+  ]
+}

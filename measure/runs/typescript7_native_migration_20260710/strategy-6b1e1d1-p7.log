@@ -1,0 +1,120 @@
+# Measure Strategy report: Phase 7, app regressions (section 7c)
+
+- Role: Measure Strategy. Model: claude-agent/sonnet#xhigh (picker run 7242). Track: `typescript7_native_migration_20260710`.
+- Phase: `Phase 7: App regressions (future, 1 to 2 working days)` (strategy section 7c).
+- Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-phase5`, branch `ts7/phase5-20261202`. Role base: `6b1e1d158`
+  (verified at the start: `git rev-parse HEAD` printed `6b1e1d158f5b9d328cef00b9ac2140f72bb70104`, and `git status --short` was empty).
+- Status: complete. No push. No deploy. No network. No install. No build, no type check, and no heavy command ran.
+- This role changed no product code, no test, no manifest, no lockfile, and no evidence file. It changed `test-strategy.md` and `plan.md` only.
+
+## Commits
+
+- `99ee81a9b6ea11646e11243179c0ef648954f6ae`: `docs(measure): ts7 phase 7 strategy (track_id: typescript7_native_migration_20260710)`.
+  Parent: `6b1e1d158`. It adds section 7c (431 lines), the header note, the contents entry, and section 8 rows 59 to 79 to
+  `test-strategy.md`. It adds the sub-task lines P7.0 to P7.5 and a strategy evidence block to `plan.md` (the `[~]` marker of the
+  one task is unchanged). 530 lines added, none removed.
+- The commit of this log and its JSON is the next commit on the branch. It touches only the two `measure/runs` files (`git add -f`).
+
+## phase_base_sha (deviation from the capture rule of 7b.3, flagged)
+
+- The orchestrator fixed `P7_PHASE_BASE` before this strategy. It is the role base. The order said: fixed, never recompute, and do not write it
+  into the strategy file. `test-strategy.md` holds no value for it (`git show <strategy commit>:<file> | grep -c 6b1e1d158` prints 0).
+- This differs from Phases 5 and 6, where the strategy commit was the base. The standing strategy instruction asks for a capture point after the
+  strategy commit and a value that does not predate the strategy. The orchestrator's fixed value wins. Section 7c.3 records the difference and the reason:
+  the strategy commit changes no code, so both values name the same code state.
+- To keep a capture point after the strategy commit, section 7c.3 adds a second value, `P7_STRATEGY_COMMIT`. The orchestrator captures it with
+  `git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log -1 --format=%H -- measure/tracks/typescript7_native_migration_20260710/test-strategy.md`
+  right after the strategy commit. It prints `99ee81a9b6ea11646e11243179c0ef648954f6ae` now. The run-log commit does not touch the file.
+- Three checks refute a wrong pair (run now, all pass): `git merge-base --is-ancestor <base> <strategy commit>` exits 0; the diff
+  `<base>..<strategy commit>` touches only `plan.md` and `test-strategy.md`; `git show <base>:<file>` holds no `## 7c.` heading and
+  `git show <strategy commit>:<file>` holds `## 7c. Phase 7`. The tests read both values from the environment (`P7_PHASE_BASE`, `P7_STRATEGY_COMMIT`).
+
+## Sub-task list (plan.md, under the one task; strategy 7c.5)
+
+| Sub-task | Marker | Risk | Owned rows | Class |
+| --- | --- | --- | --- | --- |
+| P7.0 candidate tree `ts7-candidate-p7` and residual app-scope fixes | `[~]` | medium | none | `P7SetupTests` |
+| P7.1 accounts | `[ ]` | high | `accounts-tests`, `accounts-types` | `P7AccountsTests` |
+| P7.2 storytime | `[ ]` | high | `storytime-tests`, `storytime-types` | `P7StorytimeTests` |
+| P7.3 www-reading-advantage | `[ ]` | medium | `www-reading-advantage-tests`, `www-reading-advantage-types` | `P7WwwTests` |
+| P7.4 marketing | `[ ]` | high | `marketing-tests`, `marketing-types` | `P7MarketingTests` |
+| P7.5 primary-advantage (last) | `[ ]` | high | none (no regression row) | `P7PrimaryTests` |
+
+- Test module: `measure/tests/test_typescript7_native_migration_phase7_apps.py` (new). The Phase 6 module and every earlier module stay frozen.
+  Classes: `P7CommonTests`, `P7ScopeTests`, one class for each task, and `P7PhaseTests`. Env: `P7_PHASE_BASE`, `P7_STRATEGY_COMMIT`, `P7_CTRL_DIR`,
+  `P7_CAND_DIR`, `P7_P6_CAND_DIR`, `P7_P5_CAND_DIR`, `P7_PROBE_DIR`, `P7_GREEN_COMMITS`.
+- Trees: control `$ROLE_WT`; new candidate `$CAND7` (`ts7-candidate-p7`, cut from the last Phase 6 task commit `30de2a8f2`); `$CAND` and `$CAND6`
+  stay frozen (the Phase 6 module pins `$CAND6`, and the closeout reruns it).
+- Review: A yes; B narrow (lock and manifest scan, three guard-integrity logs, `next.config.ts` edits); C no (no route, type, or UI file changes);
+  adversarial once after P7.5 (14 attacks, 7c.9); browser no. One review pass for the phase.
+- Closeout (7c.6, nine steps): fresh app gates at the final head; P7.0 gates; dist probes of the 8 consumer apps; frozen replay and lock scan;
+  instance map and pin resolution; N1, N4, N6; H2 under BE-1; the Phase 5 and Phase 6 commands; the Phase 7 module.
+
+## What the strategy found (read-only; each is recomputed by a test)
+
+- **Compiler proof of `next build`.** Next 16.4.6 sets `experimental.useTypeScriptCli: true` by default (`config-shared.js:263`). The build resolves
+  `typescript/package.json` from the app folder, reads `bin.tsc` (`lib/tsc.js` for the TypeScript 7 wrapper), and spawns it. With the CLI mode off,
+  the build throws `does not provide the compiler API`. Rule R11 uses a preload that records the spawned `tsc.js` and its package version. The test
+  computes the expected path with the rule of Next. A second proof is the `version` key of `.next/cache/.tsbuildinfo` (not verified at strategy time; the
+  rule says `blocked` when neither proof can be read). Primary sets `NODE_OPTIONS` inline in its build script, which replaces an inherited value, so the
+  gate merges the preload into that value. Every Dockerfile sets `NEXT_TELEMETRY_DISABLED=1`, so telemetry cannot serve as proof.
+- **Marketing builds with `vinext build`**, not `next build`. Its build proof is the vinext form of R11 (no compiler spawn, no compiler request) plus the
+  runtime smoke inside its build script. Its compiler proof is the `check-types` gate.
+- **Storytime `phase1-boundary.test.ts` needs `resolveModuleName`, `readConfigFile`, `parseJsonConfigFileContent`, and `sys`.** These are in
+  `NON_AST_MEMBERS`, so `oxc-parser` alone is refused (R2). Decision G7.1: try a resolver that the lock already holds (`unrs-resolver` 1.12.2,
+  `get-tsconfig` 4.14.0), proven by a resolve probe on the real scan set. If it fails, the status is `blocked` and the orchestrator may name a `typescript5`
+  alias for `storytime`. The other nine routed phase-7 files are parse-only.
+- **Eight apps reach `activity-tutorial`** through workspace dependencies, and `marketing` is one of them. The Phase 6 list of 12 manifests holds direct
+  dependents only. The native `oxc-parser` may be missing from a standalone Next output. Rule R18 and decision G7.4 cover it, with a scratch copy
+  that deletes the binding (the probe is not vacuous).
+- **Generated and stale files.** `next-env.d.ts` is untracked in Storytime (and absent in www and primary), so a type gate before the build gives four false
+  `TS2307` diagnostics (the Phase 3 control showed them). R16 runs each type gate after the build. All five app `tsconfig` files set `incremental`, so R13
+  removes `.next` and `tsconfig.tsbuildinfo` before each build and type gate. R14 allows one tracked change after a build: `apps/<app>/next-env.d.ts`.
+- **Control failures at the trial** (Phase 3 logs; Red recomputes them): Storytime 10 tests (`media-list-w01.md` is untracked), www 1 drift-guard test,
+  Primary 6 entries. Accounts and marketing pass. These need exceptions BE-P7-1, BE-P7-2, and BE-P7-3 (record-only, narrow, with identifier lines and a
+  pass rule). No exception covers a build, because Phase 3 ran none; a failing control build is `blocked`.
+- **Residual app scope.** The G1 and G2 hunks for `sales-advantage`, `science-advantage`, `workbooks`, `activity-vinext-fixture`, and `services/worker`
+  have no named task, and `typescript5` is undeclared in the two jest apps. P7.0 takes them in one commit.
+- **Test-tooling residuals.** ADV3-F4 and ADV3-F5 stay in the frozen Phase 6 module. The Phase 7 guards avoid both patterns: parity guards read the
+  executed output and never match script text (R15), and the closeout command guard parses the command boundary (7c.6, step 9).
+
+## Open questions with defaults (section 8, rows 59 to 79)
+
+1. Row 59: the phase base predates the strategy. Default: the orchestrator's fixed value binds; `P7_STRATEGY_COMMIT` is the second value; three checks.
+2. Rows 60 and 61: `$CAND7` is a new worktree (A16 exception, removal at Phase 9) so that `$CAND6` stays frozen.
+3. Row 62: the residual hunks and declarations go to P7.0. The six non-named consumer apps get the dist probe only; their builds belong to Phase 9.
+4. Row 63 (G7.1): resolver-swap first; otherwise `blocked` and the orchestrator names the one alias.
+5. Row 64 (G7.3): `i18n-update.ts` joins P7.3 (proof: dry-run equality). The root `mastery-engine-import-contract.test.ts` stays `unassigned` until Phase 9.
+6. Row 65 (G7.2): only the Primary `ts-node` declaration is removed. The two jest apps keep theirs.
+7. Rows 66 and 67: build proof by preload plus build-info version; the vinext form for marketing.
+8. Row 68 (G7.4): a failed standalone proof gets one `next.config.ts` key; a second key or an `output` change is `blocked`.
+9. Rows 69 and 70: Dockerfile build variables with placeholders only; build caps (accounts 900, marketing 900, storytime 1200, www 1200, primary 1700
+   seconds); a failing or capped control build is `blocked`.
+10. Rows 71 to 73: BE-P7-1, BE-P7-2, BE-P7-3. Rows 74 to 79: generated-types order, tracked-file rule, frozen Phase 6 module, full closeout rerun, no package
+    suite rerun, load policy.
+
+## Checks run
+
+- Structural checks of the new text: table column counts in section 7c (0 problems); fence parity (true); sentences over 25 words in the added
+  `test-strategy.md` lines (0) and in the added `plan.md` lines (0); the phase base value is absent from `test-strategy.md`.
+- `bash tests/orchestrator_marker_vocabulary.sh` prints `PASS ... (74 plans checked)` after the plan edit.
+- Git checks listed in the phase_base_sha section above (ancestor exit 0, document-only diff, heading test).
+- Read-only probes: `node` resolution from the five app folders on `$CAND6` (all give 7.0.2); source reads of `node_modules/next/dist` for the CLI mode;
+  `rg` and `git ls-files` scans for the importer, consumer, and generated-file facts.
+
+## Facts changed (company-facing)
+
+- None. This role changed only an internal test strategy and plan.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 1 to 2 working days)
+commits: 99ee81a9b6ea11646e11243179c0ef648954f6ae (strategy: section 7c, rows 59 to 79, plan sub-tasks); the run-log commit follows and touches only measure/runs files
+tests_run: none that change state; structural checks of the new text pass; tests/orchestrator_marker_vocabulary.sh PASS; git ancestor, document-only diff, and heading checks of the fixed base pass; read-only node and rg probes; no install, no build, no heavy command
+files_changed: measure/tracks/typescript7_native_migration_20260710/test-strategy.md (section 7c, header note, contents entry, section 8 rows 59 to 79); measure/tracks/typescript7_native_migration_20260710/plan.md (sub-tasks P7.0 to P7.5 under the one Phase 7 task, strategy evidence block); measure/runs/typescript7_native_migration_20260710/strategy-6b1e1d1-p7.log and strategy-6b1e1d1-p7.json
+plan_updates: Phase 7 task keeps [~]; sub-task P7.0 [~]; P7.1 to P7.5 [ ]
+known_failures: none from this role. Expected at Red: the Phase 7 module does not exist yet, so Mid Red writes it. Control failures that Red will record: Storytime 10 tests, www 1 test, Primary 6 entries (BE-P7-1 to BE-P7-3). The done-when text of the task cannot be literal for those three test suites because the control fails them; the exceptions record that.
+handoff: P7_PHASE_BASE is the orchestrator-fixed role base 6b1e1d158f5b9d328cef00b9ac2140f72bb70104 (never recompute; the file holds no value for it). Capture P7_STRATEGY_COMMIT right after the strategy commit with git log -1 --format=%H on test-strategy.md (it prints 99ee81a9b6ea11646e11243179c0ef648954f6ae now) and run the three checks of 7c.3. Mid Red writes measure/tests/test_typescript7_native_migration_phase7_apps.py (Phase 6 module frozen) and starts with P7.0 (P7SetupTests; Red command T7 $L7 $M7.P7SetupTests; P7.0 is [~]). Sub-tasks in order: P7.0 setup and residual app scope; P7.1 accounts; P7.2 storytime; P7.3 www-reading-advantage; P7.4 marketing; P7.5 primary-advantage last; then the 9-step closeout (7c.6), one review pass (A and B narrow), and the adversarial pass (14 attacks, 7c.9). OPEN QUESTIONS WITH DEFAULTS (section 8 rows 59 to 79; the orchestrator can reverse any): phase base is the fixed value plus P7_STRATEGY_COMMIT; $CAND7 is a new worktree with an A16 exception removed at Phase 9; residual G1 and G2 hunks and typescript5 declarations go to P7.0 and non-named consumer apps get the dist probe only; Storytime boundary resolver G7.1 is resolver-swap with a lock-held resolver, else blocked and the orchestrator names the alias; i18n-update.ts joins P7.3 and mastery-engine-import-contract.test.ts stays unassigned; only the Primary ts-node declaration is removed; build proof is a preload plus build-info version (marketing uses the vinext form); a failed standalone proof gets one next.config.ts key; builds use Dockerfile variables with placeholders only and a failing control build is blocked; BE-P7-1 Storytime, BE-P7-2 www, BE-P7-3 Primary are record-only exceptions. Facts changed: none company-facing.
+END_MEASURE_AGENT_RESULT

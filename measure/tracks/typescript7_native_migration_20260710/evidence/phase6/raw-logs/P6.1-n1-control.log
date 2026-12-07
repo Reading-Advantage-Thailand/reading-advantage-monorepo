@@ -1,0 +1,38 @@
+GATE=P6.1-n1-control
+CMD=P5_JSON_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6 P5_TREE_TAG=control bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N1 /home/daniebo/Desktop/rama-worktrees/ts7-phase5
+START_EPOCH=1796210478
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.78
+MEMAVAIL_MB_START=18087
+SWAPFREE_KIB_START=2168532
+DISK_FREE_MB=455354
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/science-advantage
+
+ ✓ lib/observability/__tests__/eslint-no-console.adversarial.test.ts (4 tests) 12063ms
+     ✓ flags a known production-code `console.info` site (proves the main rule is active, not just the fixture override)  10198ms
+     ✓ reports severity=error (not warning) on the production-code site  582ms
+     ✓ does NOT flag the legitimate logger sink (`lib/observability/logger.ts`)  636ms
+     ✓ flags `console.log`, `console.info`, AND `console.debug` on a per-fixture variant (boundary coverage for spec FR-7)  645ms
+ ✓ lib/observability/__tests__/eslint-no-console.exclusions.test.ts (2 tests) 1291ms
+     ✓ scripts/** files are excluded from no-console (CLI tools use console.log)  602ms
+     ✓ vitest.integration.global-setup.ts is excluded from no-console (test infrastructure)  687ms
+ ✓ lib/observability/__tests__/eslint-no-console.test.ts (2 tests) 1507ms
+     ✓ exits non-zero on bad.ts (raw `console.log` must be flagged by the rule)  739ms
+     ✓ exits zero on good.ts (`logger.info` must NOT be flagged by the rule)  766ms
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  18:21:23
+   Duration  27.98s (transform 366ms, setup 1.80s, import 196ms, tests 14.86s, environment 10.05s)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/N1-control-1.json
+STEP_EXIT_1=0
+COMBINED_EXIT=0
+SWAPFREE_KIB_END=2169676
+DISK_FREE_MB_END=455355
+EXIT=0
+ELAPSED_S=33

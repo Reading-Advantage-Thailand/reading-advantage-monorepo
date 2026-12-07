@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "role_base_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "audited_head_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The delta since 390cdc418 preserves the previous dependency security result. The N6 gate does not execute either database backfill script.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD confirmed ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19 at the start and after inspection. The phase base remains an ancestor.",
+    "test-strategy.md:2236-2247 requires a narrow dependency review. The role delta since 390cdc418 changes only measure files. The candidate delta since 8c904c528 changes seven files.",
+    "Candidate HEAD is 37caa96df37c53f2b60c5bc05d701f3931c86c65. P5-candidate.patch is byte-identical to the Git diff against its parent and contains 27 file paths.",
+    "The candidate lockfile and pnpm-workspace.yaml are byte-identical to 8c904c528. The lock scan and resolution map in candidate-record.json are also unchanged. All new package and integrity checks from the prior audit still apply.",
+    "All six changed candidate manifests have identical non-script fields. The only new scripts are dev:dts in packages/ui and packages/utils. Five build:legacy-dts scripts were removed. No install lifecycle script changed.",
+    "apps/reading-advantage/package.json changes only the loader for backfill:schools and backfill:schools:dry. The existing tsx catalog development dependency remains unchanged. The dry script retains DRY_RUN=true and VERBOSE=true.",
+    "The actual backfill-schools.ts source, candidate root manifest, CI configuration, and turbo.json are unchanged from 8c904c528.",
+    "evidence/phase5/scripts/n-job.sh:55-74 runs Jest showConfig twice, writes a standalone TypeScript probe outside the repository, and extracts only a known loader token from the manifest. It passes the probe path, not the backfill script path, to pnpm exec.",
+    "The N6 candidate log records LOADER_SOURCE=manifest, LOADER_COMMAND=tsx, LOADER_OK=1, and STEP_EXIT_3=0. The K4 probe also uses a standalone TypeScript file. Neither gate executes the backfill.",
+    "The other N1 to N7 gate bodies contain no backfill invocation. The new loader tests also use a standalone file, not a database import. This audit did not run a backfill or a database gate.",
+    "The tutorial checker change only reads parameter names from AST nodes. It does not execute the supplied tutorial source or change an authorization or persistence boundary.",
+    "K1-install.log records successful install and frozen replay with the existing root Husky prepare script. No new install script or dependency appears. The prior unrelated hook wrapper note is outside this delta.",
+    "The phase-base-to-HEAD and HEAD-to-worktree root and CI diffs are empty. Twelve selected root, lock, patch, loader, and declaration contract tests passed.",
+    "A credential pattern scan of all 20 new or modified log files found no credential assignments, private keys, recognized provider tokens, credential-bearing URLs, or bearer values.",
+    "git for-each-ref --contains 37caa96df lists only refs/heads/ts7/candidate-p5. No remote-tracking ref contains this commit. No network check was performed.",
+    "There are no new publish transitions or registry security claims in the delta (A2 and A6)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor b2ae75e27ba970f5619481c704c857cfa846a8c4 HEAD",
+    "git diff --name-status 390cdc418..HEAD; git -C ../ts7-candidate diff 8c904c528..HEAD",
+    "git diff --exit-code b2ae75e27ba970f5619481c704c857cfa846a8c4 HEAD -- package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .github .npmrc .husky; git diff --exit-code HEAD -- same paths",
+    "Python read-only Git blob comparison of both candidate lockfiles, workspace files, manifest fields, candidate patch, and candidate record",
+    "rg -n 'backfill:schools|backfill-schools.ts|n6-loader-check|LOADER_FILE' measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts measure/tests/test_typescript7_native_migration_phase5_tooling.py",
+    "git -C ../ts7-candidate diff --exit-code 8c904c528 HEAD -- pnpm-lock.yaml pnpm-workspace.yaml apps/reading-advantage/scripts/backfill-schools.ts .github turbo.json package.json",
+    "Python credential pattern scan of the 20 changed log files",
+    "git branch -r --contains 37caa96df; git for-each-ref --contains 37caa96df --format='%(refname)'",
+    "PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_root_files_frozen_on_candidate measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_blanket_alias_on_candidate measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_typescript_eslint_pin_scope_narrow measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_patch_scope measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_lock_scan_recomputed measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_ts_node_scripts_use_the_configured_loader measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_n6_gate_uses_the_configured_loader measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_has_no_legacy_dts_script measure.tests.test_typescript7_native_migration_phase5_tooling.P5R3GapTests.test_candidate_watch_declaration_contract (12 passed)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-ce731b3.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-ce731b3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The Git blob comparison and test_candidate_n6_gate_uses_the_configured_loader confirm the narrow security requirements."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Twelve targeted tests passed, and n-job.sh:59-69 uses the configured loader on a standalone probe."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The seven-path candidate delta changes only the specified checker and manifest scripts."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Git and manifest comparisons confirm unchanged dependency resolution; the N6 runtime proof comes from the saved candidate log."}
+  ]
+}

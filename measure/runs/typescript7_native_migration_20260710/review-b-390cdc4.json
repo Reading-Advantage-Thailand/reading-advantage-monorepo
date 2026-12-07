@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "390cdc418663c6c321fdb61df93ea304b229f01b",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "role_base_sha": "390cdc418663c6c321fdb61df93ea304b229f01b",
+  "audited_head_sha": "390cdc418663c6c321fdb61df93ea304b229f01b",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The candidate dependency changes and scoped exceptions pass the narrow security review. The role branch retains its original root files and CI configuration.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-b: Husky uses the standard relative shared hooks path. The unrelated sales-january-course worktree lacks its generated commit-msg wrapper. The orchestrator should notify its owner. No evidence attributes the missing wrapper to this phase."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 390cdc418663c6c321fdb61df93ea304b229f01b at the start and end of the audit. The phase base is an ancestor.",
+    "test-strategy.md:2236-2247 requires a narrow candidate dependency review. The committed phase diff contains only measure paths, including the candidate patch and recorded gates.",
+    "Candidate HEAD is 8c904c5287571d96f3cbd77bd770133e57bcaca9 on ts7/candidate-p5. P5-candidate.patch is byte-identical to the diff of this commit against its parent.",
+    "Independent PyYAML comparison of the base and candidate lockfiles found 32 new package keys and no removals. The keys match candidate-record.json:20-55 exactly.",
+    "The new keys are TypeScript 7.0.2, its 20 platform packages, and 11 typescript-eslint 8.61.0 packages. The 5.9.3 compiler package already exists in the base.",
+    "All 32 new package resolutions contain SHA-512 integrity entries and no other resolution fields. No existing package resolution changes. No added git, tarball, or URL dependency was found.",
+    "No new package has requiresBuild. The only new hasBin declaration is TypeScript 7.0.2. Installed manifests inspected on this host show no new install lifecycle scripts. K1-install.log records successful install and frozen replay, with only the existing root Husky prepare script.",
+    "P5-candidate.patch:1359-1365 updates the deprecation message for @smithy/core@3.25.1. The existing package version and integrity entry remain unchanged. This is not a new dependency or a fix for the existing logger warning.",
+    "P5-candidate.patch:2562-2576 changes the existing root TypeScript override to the intended 7.0.2. The only new overrides have @reading-advantage/config as their parent. There is no blanket fallback to TypeScript 5.",
+    "The candidate lock has exactly two typescript5 alias importers, apps/marketing and packages/architecture-enforcement. Both refer to npm:typescript@5.9.3. The config importer resolves the nested 5.9.3 compiler and typescript-eslint 8.61.0.",
+    "Live test_pinned_tools_resolve_593, test_candidate_typescript_instances, and test_check_types_workspaces_use_ts7 passed. These tests check the real package identity, version, and workspace resolution.",
+    "The phase-base-to-HEAD and HEAD-to-worktree diffs for root manifests, lock, CI, turbo, npm configuration, and Husky are empty. The candidate also preserves CI, turbo, root package.json, and Husky files.",
+    "K1-isolation-before.log and K1-isolation-after.log record zero diff bytes for master and the role tree. Local git for-each-ref --contains 8c904c528 lists only refs/heads/ts7/candidate-p5. Green reports no push. No network check was performed.",
+    "git config --show-origin --get-all core.hooksPath returned the standard relative .husky/_ in the shared Git config. The executable commit-msg wrappers exist in master, the role worktree, and the candidate. H0-install.log also records Husky prepare before the candidate install. The prior config value is not recorded.",
+    "A credential pattern scan covered 57 new log files and raw log outputs. It found no private key, recognized provider token, or bearer credential. The two URL matches in N1-attempt1-db.log:13,38 are the exact local test DB defaults from docker-compose.yml:7-8. The other match is the PasswordCredential lint configuration flag.",
+    "The eight selected root freeze, lock scan, and candidate scope tests passed. No production auth, tenant, persistence, or migration boundary changes on the role branch. No publish transition is present (A2). The registry entry does not claim a resolved security state or a live TypeScript 7 migration (A6)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor b2ae75e27ba970f5619481c704c857cfa846a8c4 HEAD",
+    "git diff --name-status b2ae75e27ba970f5619481c704c857cfa846a8c4..HEAD; git diff --exit-code for root and CI paths",
+    "git -C ../ts7-candidate rev-parse HEAD; git -C ../ts7-candidate status --short",
+    "Python read-only comparison of git show <base>:pnpm-lock.yaml and git show <candidate>:pnpm-lock.yaml with PyYAML, candidate-record.json, and git diff <candidate>^ <candidate>",
+    "git branch -r --contains 8c904c528; git for-each-ref --contains 8c904c528 --format='%(refname)'",
+    "git config --show-origin --get-all core.hooksPath; git worktree list --porcelain; read-only check of commit-msg wrappers",
+    "Python read-only secret pattern scan of the 57 changed logs and comparison of the local test connection defaults",
+    "PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5RootFreezeTests measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_root_files_frozen_on_candidate measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_no_blanket_alias_on_candidate measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_typescript_eslint_pin_scope_narrow measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_patch_scope measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_lock_scan_recomputed (8 passed)",
+    "PYTHONDONTWRITEBYTECODE=1 P5_PHASE_BASE=b2ae75e27ba970f5619481c704c857cfa846a8c4 P5_CAND_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate python3 -m unittest -v measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_pinned_tools_resolve_593 measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_candidate_typescript_instances measure.tests.test_typescript7_native_migration_phase5_tooling.P5CandidateTests.test_check_types_workspaces_use_ts7 (3 passed)"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-390cdc4.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-390cdc4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high, picker run_id 7020 (beam-free unavailable; family differs from Red and Green).",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The independent lock comparison and test_check_types_workspaces_use_ts7 confirm the dependency and pin requirements."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Eleven targeted tests passed, but test_candidate_lock_scan_recomputed does not independently check the recorded lifecycle flags."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The phase diff changes only measure paths; the candidate install also updates the shared Git hooks configuration."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The lock scan matches independent Git and YAML checks, but the Git config value before the install is not recorded."}
+  ]
+}

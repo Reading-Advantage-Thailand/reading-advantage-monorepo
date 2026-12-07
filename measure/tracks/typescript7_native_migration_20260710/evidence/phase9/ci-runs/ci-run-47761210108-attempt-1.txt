@@ -1,0 +1,8 @@
+WORKFLOW=CI
+RUN_ID=47761210108
+ATTEMPT=1
+HEAD_SHA=26c6b07b72ef0675bb5c0c6731e8bfbc0e0d6ebb
+CONCLUSION=failure
+JOB Select affected apps success
+JOB Build, Lint, and Test failure
+JOB Check ${{ matrix.id }} skipped

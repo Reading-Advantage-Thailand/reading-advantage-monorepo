@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+  "baseline_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "role_base_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "audited_head_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+  "phase_base_sha": "b2ae75e27ba970f5619481c704c857cfa846a8c4",
+  "status": "pass",
+  "summary": "F6 is closed. The final Green command passes, and all four independent failure-concealment fixtures fail the strengthened guard. The candidate and its records are unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F7 [Nit] review-a: The exit-zero branch of _r3_exit_raw_violations at test module:4207-4210 accepts an absent raw report for any gate. For N1-N5, require that the expected raw report exists even when the gate exits 0. The current successful gates have valid reports, and this does not conceal a nonzero gate exit. Late test-tooling finding; route to tech debt, not another remediation round."
+  ],
+  "evidence": [
+    "E1: Role HEAD before and after audit equals ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19. The exact phase-base diff contains 90 paths, all under Measure. The remediation diff b357cc906..ce731b34d changes only the Phase 5 test module, plan.md, green-5019a57.log and red-b357cc9.log. No production, registry, or framework orchestration change. No new exported symbols or callers.",
+    "E2: Candidate HEAD remains 37caa96df37c53f2b60c5bc05d701f3931c86c65 and is clean. The entire evidence/phase5 diff since the prior review is empty. The independently verified 27-file patch and results from review-a-b357cc9.json are unchanged. The role root freeze and candidate resolution guards pass.",
+    "F6 closed: _r3_exit_raw_violations at test module:4160-4214 rejects an absent or unparsable report when the gate exit is nonzero. It requires both non-empty failure sets and equality. The real gate test at :4523-4549 calls this helper for every entry of both trees. Four new guard proofs at :4711-4752 cover missing, empty, invalid and contradictory reports.",
+    "E3: Independent replay of the original missing N3 report plus empty candidate summary fixture now gives one assertion failure and zero errors. The same full gate test fails with an unparsable report, an empty raw report, and an empty summary with the actual report present. Each fixture gives one failure and zero errors. No files were modified for the fixtures.",
+    "E4: The exact Green command with the final record-only commit in P5_GREEN_COMMITS ran 81 tests, OK, exit 0. The four R4 guard-proof tests pass. Red and Green log counts and plan:1452 agree. A5 has no false pass claim. The new guards use parsed exit values and structured report data, not digit-only matching.",
+    "E5: F1-F5 and D5 stay closed. Their candidate code and evidence did not change, and the 81-test gate reruns the earlier parity, loader, watch, history, exact Jest and patch-scope tests. The N3 actual report still matches its recorded failure set. Prior known H2 and D4 exceptions remain disclosed in the phase plan.",
+    "E6: Late finding F7 is test-tooling only. N6 and N7 have no test-list report by design. All ten N1-N5 reports exist and match their summaries, per the unchanged independently verified record. No additional remediation round is necessary for this item."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat b357cc906..HEAD; git diff --name-only b2ae75e27..HEAD; git log --oneline b357cc906..HEAD",
+    "git diff b357cc906..HEAD -- measure/tests/test_typescript7_native_migration_phase5_tooling.py; git diff b357cc906..HEAD -- plan.md; read Red and Green logs",
+    "HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c <green-5019a57.log GREEN_TEST_COMMAND plus ce731b3>; 81 OK, exit 0",
+    "Python in-memory unittest.mock.patch _read_text replay of missing, unparsable, empty N3 raw reports with empty summary, and empty-summary-only fixture; each full guard fails with one assertion and zero errors",
+    "git diff --exit-code b357cc906..HEAD -- measure/tracks/typescript7_native_migration_20260710/evidence/phase5; git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate rev-parse HEAD; git status --short on both trees"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-a-ce731b3.json",
+    "measure/runs/typescript7_native_migration_20260710/review-a-ce731b3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "unknown",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"All four independent N3 contradiction fixtures fail the real gate, and the candidate remains unchanged."},
+    {"axis":"test_meaning","score":4,"evidence":"The 81-test gate passes and its four new guard proofs reject the F6 input classes."},
+    {"axis":"scope_discipline","score":5,"evidence":"The remediation diff contains only the test module, plan and two role logs."},
+    {"axis":"evidence_quality","score":5,"evidence":"The Green command, independent fixtures and unchanged candidate identity support the current plan claims."}
+  ]
+}

@@ -1,0 +1,93 @@
+GATE=P9.5-test-cand
+TSC_VERSION=Version 7.0.2
+DIAGNOSTICS=0
+SHARDS=testcand-apps,testcand-domain,testcand-g1,testcand-pkgb,testcand-pkgc,testcand-pkgd,testcand-primary
+FAIL www-reading-advantage :: src/lib/__tests__/primary-page-images.test.ts :: finds every fixture string in the brief and the image list
+FAIL www-reading-advantage :: src/lib/__tests__/primary-page-images.test.ts :: drift guard > finds every fixture string in the brief and the image list
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: holds the media list document
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: counts every media file of the receiver output once
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: counts the audio, the picture, and the video files of the list
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: gives every media row its kind, its rule, its size, and its type
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: names the six label items that hold no file
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: shows the bitrate deviation of the received phoneme bank
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: holds every media file that sits under 192 kbps
+FAIL storytime :: __tests__/phase5-adversarial.test.ts :: names the hand-off package, the week file, and the media list document
+FAIL storytime :: __tests__/phase5-adversarial.test.ts :: holds no duplicated file row in the media list
+FAIL storytime :: __tests__/phase5-adversarial.test.ts :: kills a media list that duplicates a file row (mutant document)
+FAIL storytime :: __tests__/phase5-adversarial.test.ts :: Phase 5 adversarial preconditions (A4) > names the hand-off package, the week file, and the media list document
+FAIL storytime :: __tests__/phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract > holds no duplicated file row in the media list
+FAIL storytime :: __tests__/phase5-adversarial.test.ts :: Phase 5 adversarial media list and week contract > kills a media list that duplicates a file row (mutant document)
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > holds the media list document
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > counts every media file of the receiver output once
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > counts the audio, the picture, and the video files of the list
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > gives every media row its kind, its rule, its size, and its type
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > names the six label items that hold no file
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > shows the bitrate deviation of the received phoneme bank
+FAIL storytime :: __tests__/phase5-media-list.test.ts :: Phase 5 media list of the milestone week (task 5.1) > holds every media file that sits under 192 kbps
+FAIL accounting :: app/_components/intake-documents-list.test.tsx :: renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action
+FAIL accounting :: app/_components/intake-documents-list.test.tsx :: the year-file duplicate display in the intake list > renders a year-file duplicate row with the duplicate label, no submission link, and no approve or reject action
+FAIL codecamp-advantage :: lib/__tests__/cold-start-optimization.test.ts :: (c) cloudbuild.yaml deploy step includes --min-instances=1 (chosen lever)
+FAIL codecamp-advantage :: lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: auth session schema pins the DB session lifetime to 7 days — source-contract detector for server-side expiry parity
+FAIL codecamp-advantage :: lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: cloudbuild.yaml deploy step sets --min-instances=1 — preserves zero-downtime on rollout (regression detector for the cold-start fix at commit afbd038)
+FAIL codecamp-advantage :: lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: all Phase 10 P2 acceptance criteria are met (launch gate)
+FAIL codecamp-advantage :: lib/__tests__/cold-start-optimization.test.ts :: Cold-start optimization artifact contract (Phase 2) > (c) cloudbuild.yaml deploy step includes --min-instances=1 (chosen lever)
+FAIL codecamp-advantage :: lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: Phase 10 — Long-running sessions (production) > Session-cookie attributes & expiry source contract > auth session schema pins the DB session lifetime to 7 days — source-contract detector for server-side expiry parity
+FAIL codecamp-advantage :: lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: Phase 10 — Deployment during use (production) > Cloud Run deploy artifact source contract (zero-downtime, in-flight) > cloudbuild.yaml deploy step sets --min-instances=1 — preserves zero-downtime on rollout (regression detector for the cold-start fix at commit afbd038)
+FAIL codecamp-advantage :: lib/__tests__/prod-smoke/phase-10-edge-cases-and-production-scenarios.test.ts :: Phase 10 — P2 launch gate (single hard assertion) > all Phase 10 P2 acceptance criteria are met (launch gate)
+FAIL sales-advantage :: scripts/production-readiness.test.ts :: seeds only deterministic approved curriculum and gates exact completeness
+FAIL sales-advantage :: scripts/sales-curriculum-production.test.ts :: has exact stable cardinalities and unique deterministic IDs
+FAIL sales-advantage :: scripts/sales-curriculum-reconciliation.test.ts :: pins and independently verifies the exact approved post-write graph
+FAIL sales-advantage :: scripts/production-readiness.test.ts :: Sales production readiness > seeds only deterministic approved curriculum and gates exact completeness
+FAIL sales-advantage :: scripts/sales-curriculum-production.test.ts :: Sales production curriculum contract > has exact stable cardinalities and unique deterministic IDs
+FAIL sales-advantage :: scripts/sales-curriculum-reconciliation.test.ts :: Sales curriculum predecessor reconciliation > pins and independently verifies the exact approved post-write graph
+FAIL science-advantage :: lib/__tests__/audit-phase1-discovery.test.ts :: build-graph indexes at least one science-advantage file
+FAIL science-advantage :: lib/__tests__/audit-phase1-discovery.test.ts :: build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)
+FAIL science-advantage :: lib/__tests__/audit-phase1-discovery.test.ts :: build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)
+FAIL science-advantage :: lib/__tests__/audit-phase1-discovery.test.ts :: build-graph indexes current auth, AI, and instrumentation files
+FAIL science-advantage :: lib/__tests__/audit-phase2-static-analysis.test.ts :: §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions
+FAIL science-advantage :: lib/__tests__/audit-phase2-static-analysis.test.ts :: §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2)
+FAIL science-advantage :: lib/__tests__/audit-phase2-static-analysis.test.ts :: §13.2 — measure/tech-debt.md has ≤ 50 lines (PASS per audit: 39 lines)
+FAIL science-advantage :: lib/__tests__/audit-phase0-setup.test.ts :: build-graph stats reports Total files > 0
+FAIL science-advantage :: lib/__tests__/audit-phase4-classify-findings.test.ts :: measure/tech-debt.md has ≤ 50 lines (per protocol §13.2)
+FAIL science-advantage :: lib/__tests__/housekeeping-phase12-closeout.test.ts :: §1.3 — file length stays at or below the 50-line curated-memory cap
+FAIL science-advantage :: lib/__tests__/audit-phase0-setup.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 0: Setup) > Protocol §14.1 — graph.db is populated > build-graph stats reports Total files > 0
+FAIL science-advantage :: lib/__tests__/audit-phase1-discovery.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph indexes at least one science-advantage file
+FAIL science-advantage :: lib/__tests__/audit-phase1-discovery.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph coverage of apps/science-advantage/ > build-graph route count for science-advantage matches find (RED: known coverage gap, 0 of 27 routes indexed)
+FAIL science-advantage :: lib/__tests__/audit-phase1-discovery.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes every app/**/route.ts file for science-advantage (GREEN today, pins contract)
+FAIL science-advantage :: lib/__tests__/audit-phase1-discovery.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 1: Discovery) > Phase 1 Integration — build-graph file coverage (extended) > build-graph indexes current auth, AI, and instrumentation files
+FAIL science-advantage :: lib/__tests__/audit-phase2-static-analysis.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 4: Auth (cross-validated with build-graph) > §4 cross-validation — rg finds bcrypt in apps/science-advantage/; build-graph indexes 2 password.ts functions
+FAIL science-advantage :: lib/__tests__/audit-phase2-static-analysis.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 11: Documentation > §11.6 — graph.db is non-empty and fresh (PASS per Phase 0 §14.1 + §14.2)
+FAIL science-advantage :: lib/__tests__/audit-phase2-static-analysis.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 2: Static Analysis) > Section 13: Workflow & Tooling > §13.2 — measure/tech-debt.md has ≤ 50 lines (PASS per audit: 39 lines)
+FAIL science-advantage :: lib/__tests__/audit-phase4-classify-findings.test.ts :: AGENTS.md Compliance Audit — science-advantage (Phase 4: Classify Findings) > Phase 4.4 — tech-debt.md line count > measure/tech-debt.md has ≤ 50 lines (per protocol §13.2)
+FAIL science-advantage :: lib/__tests__/housekeeping-phase12-closeout.test.ts :: §1 measure/tech-debt.md closeout (F-205/F-503/F-705/F-1102/F-1201/F-1202/F-1207/F-1301/F-1305) > §1.3 — file length stays at or below the 50-line curated-memory cap
+FAIL @reading-advantage/ai :: src/__tests__/phase-10-closeout.test.ts :: tech-debt.md stays at or below the 50-line bounded-memory cap
+FAIL @reading-advantage/ai :: src/__tests__/phase-10-closeout.test.ts :: Phase 10 — Task 1: tech-debt.md marks F-101 + F-202 Resolved by this track > tech-debt.md stays at or below the 50-line bounded-memory cap
+FAIL @reading-advantage/architecture-enforcement :: src/__tests__/architecture-reconciliation-cli.test.ts :: exercises repository discovery and the production default boundaries
+FAIL @reading-advantage/architecture-enforcement :: src/__tests__/architecture-reconciliation-cli.test.ts :: architecture reconciliation CLI > exercises repository discovery and the production default boundaries
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts :: denies list and mutation operations across organization boundaries
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts :: rejects a second active internal-company organization
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts :: allows exactly one of two concurrent last-admin role removals
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts :: allows exactly one of two concurrent last-admin suspensions
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts :: increments auth versions and revokes central and child sessions for reset and suspension
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts :: company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin role removals
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts :: company-identity last-administrator and revocation safety > allows exactly one of two concurrent last-admin suspensions
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-admin-safety.integration.test.ts :: company-identity last-administrator and revocation safety > increments auth versions and revokes central and child sessions for reset and suspension
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts :: company-identity organization safety > denies list and mutation operations across organization boundaries
+FAIL @reading-advantage/backend :: src/modules/company-identity/__tests__/postgres-company-scope.integration.test.ts :: company-identity organization safety > rejects a second active internal-company organization
+FAIL @reading-advantage/auth :: src/__tests__/phase-7-closeout.test.ts :: tech-debt.md stays within the 50-line working-memory cap after the new row is added
+FAIL @reading-advantage/auth :: src/__tests__/phase-7-closeout.test.ts :: Phase 7 — Task 1: measure/tech-debt.md records retention/DSAR delivery > tech-debt.md stays within the 50-line working-memory cap after the new row is added
+FAIL @reading-advantage/webhooks :: src/__tests__/phase-7-closeout.test.ts :: tech-debt.md stays within the bounded-memory cap (≤ 51 lines incl. trailing newline)
+FAIL @reading-advantage/webhooks :: src/__tests__/phase-7-closeout.test.ts :: Phase 7 — Task 1: tech-debt.md 2026-05-15 row marks Duplicate `generateReview` Resolved > tech-debt.md stays within the bounded-memory cap (≤ 51 lines incl. trailing newline)
+FAIL components/nav/__tests__/app-nav.test.tsx :: keeps the current admin and SYSTEM menu items
+FAIL app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx :: shows the chapter number, the title, the passage, and the player
+FAIL lib/__tests__/api-no-direct-db.test.ts :: fails a NEW direct @reading-advantage/db import in a route.ts
+FAIL lib/__tests__/preview-guard-coverage.test.ts :: guards every non-GET handler under the student API folders
+FAIL components/__tests__/component-deduplication-behavior.test.tsx [ components/__tests__/component-deduplication-behavior.test.tsx ] :: components/__tests__/component-deduplication-behavior.test.tsx [ components/__tests__/component-deduplication-behavior.test.tsx ]
+FAIL components/__tests__/loading-state-flow.behavior.test.tsx [ components/__tests__/loading-state-flow.behavior.test.tsx ] :: components/__tests__/loading-state-flow.behavior.test.tsx [ components/__tests__/loading-state-flow.behavior.test.tsx ]
+FAIL lib/__tests__/api-no-direct-db.test.ts :: AC-1: no direct @reading-advantage/db imports in app/api routes > fails a NEW direct @reading-advantage/db import in a route.ts
+FAIL lib/__tests__/preview-guard-coverage.test.ts :: preview guard coverage > guards every non-GET handler under the student API folders
+FAIL components/nav/__tests__/app-nav.test.tsx :: nav item lists per role > keeps the current admin and SYSTEM menu items
+FAIL app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx :: chapter page > shows the chapter number, the title, the passage, and the player
+TASKS=121
+TEST_EXIT=1
+EXIT=0

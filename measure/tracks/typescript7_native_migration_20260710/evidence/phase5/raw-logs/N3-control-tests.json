@@ -1,0 +1,482 @@
+[
+ {
+  "file": "packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts",
+  "name": "sync-print-kit copies the allowlisted files and records the commit",
+  "status": "passed"
+ },
+ {
+  "file": "packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts",
+  "name": "sync-print-kit --check passes for the same commit and exits 1 for a newer kit commit",
+  "status": "passed"
+ },
+ {
+  "file": "packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts",
+  "name": "sync-print-kit stops when a kit path is dirty",
+  "status": "passed"
+ },
+ {
+  "file": "packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts",
+  "name": "sync-print-kit stops when a kit path of the Workbooks checkout is dirty",
+  "status": "passed"
+ },
+ {
+  "file": "packages/domain/src/primary-books/__tests__/sync-print-kit.test.ts",
+  "name": "sync-print-kit --fixture copies the print data and the golden body from a Workbooks commit",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture loads the guard code from the source file of the guard test",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture fails a sharp copy of 0.34.5 that sits under next",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture fails a next copy of 16.2.9 with every required label",
+  "status": "failed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture fails a scoped package that sits below its floor",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture fails an empty packages section",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture fails an empty guard list",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture passes the real lockfile of the repository",
+  "status": "failed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture fails an override that sits below a floor",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture fails an override that names a package without a patched release",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture passes the real override block of the repository",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the real guard implementation runs on a synthetic bad fixture keeps the required pins of the source equal to the strategy pins",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every resolved copy sits at or above its floor fails a synthetic lockfile that holds a bad sharp copy",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every resolved copy sits at or above its floor fails a synthetic lockfile that holds a bad copy in the snapshots section",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every resolved copy sits at or above its floor fails a synthetic lockfile that holds a prerelease of the floor version",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every resolved copy sits at or above its floor passes the real lockfile of the repository",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every resolved copy sits at or above its floor finds at least one resolved copy of every core package",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every resolved copy sits at or above its floor finds a peer suffixed copy in the snapshots section",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every importer resolves a version at or above its floor fails a synthetic lockfile that resolves next below its floor",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every importer resolves a version at or above its floor passes the real lockfile of the repository",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every importer resolves a version at or above its floor resolves a version for every core package",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every override holds an exact pin at or above its floor fails a synthetic override that sits below a floor",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every override holds an exact pin at or above its floor fails a synthetic override that names a package without a patched release",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every override holds an exact pin at or above its floor fails a synthetic override that names an open major",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every override holds an exact pin at or above its floor fails a synthetic override that holds a range",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every override holds an exact pin at or above its floor passes the real override block of the repository",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every override holds an exact pin at or above its floor fails a synthetic override block that holds no key",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every override holds an exact pin at or above its floor fails a synthetic catalog that admits a sharp version below the floor",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every override holds an exact pin at or above its floor passes the real catalog of the repository",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every override holds an exact pin at or above its floor holds one override for each required pin",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the guard list holds only floors with a patched release fails a synthetic guard list that floors a package without a patched release",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the guard list holds only floors with a patched release fails a synthetic guard list that floors an open major",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the guard list holds only floors with a patched release fails a synthetic pin that differs from the floor of the guard list",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the guard list holds only floors with a patched release passes the real guard list of the repository",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the guard list holds only floors with a patched release names no package of the no fix list and of the open major list",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the phase changes no Dockerfile and no Cloud Build file fails a synthetic list of changed files",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the phase changes no Dockerfile and no Cloud Build file fails a synthetic list that holds a Cloud Build file",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the phase changes no Dockerfile and no Cloud Build file changes no protected file between the phase base and the reviewed head",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the phase changes no Dockerfile and no Cloud Build file changes no protected file between the Green gate base and the reviewed head",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the phase changes no Dockerfile and no Cloud Build file keeps the reviewed head inside the branch of the phase base",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every manifest states the version of the override or of the catalog fails a synthetic manifest entry that differs from the override",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every manifest states the version of the override or of the catalog fails a synthetic manifest entry that states a sharp range outside the catalog",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every manifest states the version of the override or of the catalog passes the real manifests of the repository",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every manifest states the version of the override or of the catalog finds at least one direct entry for next, react, and react-dom",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every manifest states the version of the override or of the catalog holds the peer range that admits a version below a floor in one package only",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "every manifest states the version of the override or of the catalog finds a synthetic peer range that admits a version below a floor",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the lockfile holds the overrides of the workspace file fails a synthetic pair that holds other overrides",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the lockfile holds the overrides of the workspace file passes the real lockfile and the real workspace file",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the guard floors agree with the audit file fails a synthetic audit row that holds another fixed version",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the guard floors agree with the audit file fails a synthetic audit row that holds another advisory id",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the guard floors agree with the audit file passes the real audit file of the repository",
+  "status": "failed"
+ },
+ {
+  "file": "tests/security-upgrade-adversarial.test.ts",
+  "name": "the guard floors agree with the audit file holds at least one audited package in the guard list",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment holds the real ledger and the real tech-debt file",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row whose master log is missing",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row whose master log holds no master_sha label",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row whose master commit holds post-upgrade versions",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row whose master log shows another failure",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row whose master log shows another error count",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row whose error count holds no label",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row that has no owner in the tech-debt file",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row whose source sits outside the run path",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row whose exit code is zero",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment fails a synthetic row whose recheck log is missing",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment passes a synthetic row that holds every condition",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment passes every predates row of the real ledger",
+  "status": "failed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the predates-track verdict of the amendment holds the master commit of every real predates row at the pre-upgrade versions",
+  "status": "failed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the ledger covers every matrix pair exactly once fails a synthetic ledger that holds two rows for one pair",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the ledger covers every matrix pair exactly once fails a synthetic ledger that holds a row outside the matrix",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the ledger covers every matrix pair exactly once fails a synthetic ledger without the row of a matrix pair",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the ledger covers every matrix pair exactly once passes a synthetic ledger that holds one row for every pair",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the ledger covers every matrix pair exactly once passes the real ledger",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the ledger covers every matrix pair exactly once holds one row for each of the 73 matrix pairs of the real ledger",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "a pass row cannot hide a failure behind an exit code of zero fails a synthetic log that holds a vitest test file failure",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "a pass row cannot hide a failure behind an exit code of zero fails a synthetic log that holds a jest test suite failure",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "a pass row cannot hide a failure behind an exit code of zero fails a synthetic log that holds a FAIL marker",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "a pass row cannot hide a failure behind an exit code of zero fails a synthetic log that holds two exit code labels",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "a pass row cannot hide a failure behind an exit code of zero fails a synthetic log that holds no exit code label",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "a pass row cannot hide a failure behind an exit code of zero passes a synthetic log that holds one exit code and no failure",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "a pass row cannot hide a failure behind an exit code of zero passes every pass row of the real ledger",
+  "status": "failed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "a pass row cannot hide a failure behind an exit code of zero holds one exit code label in every pass log of the real ledger",
+  "status": "failed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the plan names the class counts and holds no pass claim fails a synthetic plan that claims that all checks pass",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the plan names the class counts and holds no pass claim fails a synthetic plan that does not name the class counts",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the plan names the class counts and holds no pass claim passes the real plan of the track",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the real guard code fails the false passes of the guard fails a lockfile that holds two copies of next and one sits below the floor",
+  "status": "failed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the real guard code fails the false passes of the guard fails a lockfile that holds two copies of sharp and one sits below the floor",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the real guard code fails the false passes of the guard fails a lockfile that holds a peer suffixed key below the floor",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the real guard code fails the false passes of the guard fails closed on a lockfile that holds an npm alias key below the floor",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the real guard code fails the false passes of the guard records that an npm alias copy hides below the floor when a good copy is present",
+  "status": "failed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the real guard code fails the false passes of the guard fails a workspace file that lost the next pin",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the real guard code fails the false passes of the guard fails a workspace file that lost the react-dom pin",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the real guard code fails the false passes of the guard passes the real workspace file of the repository",
+  "status": "passed"
+ },
+ {
+  "file": "tests/security-upgrade-p2-adversarial.test.ts",
+  "name": "the real guard code fails the false passes of the guard passes the real lockfile of the repository",
+  "status": "failed"
+ }
+]

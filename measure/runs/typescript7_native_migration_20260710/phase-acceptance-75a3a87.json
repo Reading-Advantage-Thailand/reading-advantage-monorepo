@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+  "baseline_sha": "75a3a87a3895c8786561724f5e063e5cd3c85e7e",
+  "role_base_sha": "75a3a87a3895c8786561724f5e063e5cd3c85e7e",
+  "phase_base_sha": "39af6fb5df2c5c3393b1c115202b894905aca449",
+  "audited_head_sha": "75a3a87a3895c8786561724f5e063e5cd3c85e7e",
+  "status": "fail",
+  "summary": "The live Phase 6 module passes all 113 tests. The candidate is clean and the patch matches. Two kept adversarial blockers lack the required human disposition. The prior reviews also have an older audited HEAD.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: ADV3-F4 and ADV3-F5 remain kept-routed blockers in adversarial-testing-488521c.json. Contracts.md:158,168 excludes kept findings from the late-finding stop rule. The wrong-result exception at lines 170-172 excludes test tooling, but applies to new findings only. The plan and followups record an orchestrator default, not a user disposition. The adversarial result is fail and has nonempty test_strategy_violations. Obtain a human disposition or authorize remediation.",
+    "F2 [Blocker] phase-acceptance: Reviews A and B target bdbb91e9499a1b7597bcb625b09c950c36efc957 and adversarial targets 488521cf9a34635e0fc775b9307aba6d50de34b6. The intervening commits change plan.md, metadata.json and followups.md as well as tests and runs. These paths fall outside the acceptance rule for commits that touch only test files or measure/runs/. Obtain current-HEAD prerequisite results. The candidate implementation is unchanged, so the earlier reviews remain useful substantive evidence."
+  ],
+  "nonblocking_findings": [
+    "The followups file records both residual weaknesses with an owner. The main tech-debt registry has 55 lines and no entries for ADV3-F4 or ADV3-F5. This explains the alternate location, but does not make a kept finding new.",
+    "The aggregate root suite and CI are not Phase 6 gates. The named baseline exceptions, stale input and report pins, and app rows remain for the later phases."
+  ],
+  "evidence": [
+    "At role start and after the module run, git rev-parse HEAD returned 75a3a87a3895c8786561724f5e063e5cd3c85e7e. The observed role base is the same. The phase base is 39af6fb5df2c5c3393b1c115202b894905aca449 and is an ancestor (exit 0).",
+    "git diff --name-status bdbb91e94..HEAD and git log --name-only identify 7737ade7f (test, plan, metadata), 488521cf9 (Red run log), and 75a3a87a3 (review records, plan, followups). No candidate file or candidate commit changed. 488521cf9 is the only strictly test/run-only intervening commit. The other two have record-only changes outside the narrow acceptance exception.",
+    "Candidate 30de2a8f26cac89312c3948f14fd9b03d6369755 and frozen Phase 5 candidate 37caa96df37c53f2b60c5bc05d701f3931c86c65 are clean. The cumulative candidate diff has 27 paths, all packages or pnpm-lock.yaml. Its byte comparison with P6-all.patch exits 0. The control input diff exits 0.",
+    "P6.0 to P6.7 are all [x] with role commit IDs at plan.md:1875,1885,1977,2056,2138,2194,2283,2424. Candidate history has eight corresponding commits. P6.4 through P6.7 were replayed after the JSDoc fix, as the plan records. The former-to-current candidate diff changes only the activity-react boundary test.",
+    "P6.0 live module checks the candidate branch, frozen root, package hunks, exact resolution and patch. P6.1 real config parser parity and host pin checks pass. P6.2 uses the exported package manifest bin.tsc and its seeded error guard passes. P6.3 directly declares esbuild 0.28.1; its suite and prebuild records pass. P6.4 directly declares oxc-parser and runs real parser parity. P6.5 declares runtime oxc-parser and removes the unused TypeScript dependency; runtime dist and export parity checks pass. P6.6 narrows types to node and changes the cost test to typescript5; the candidate pin manifest changes three existing scalar values only. P6.7 folds dev:dts into two watch scripts; the recorded live watch probes and unchanged build checks pass.",
+    "package-record.json has ten fixed rows and no held rows; both watch_dts entries are folded. closeout.json names the exact candidate and all seven steps. Five applicable type checks report zero diagnostics; config has no check-types. Raw suite logs record named exceptions BE-P6-2 and BE-P6-1/3. N3 has the allowed four additional names. N4/N6 skip proof names the unchanged lock importers. H2 uses BE-1. C6 recorded exit 0 and 81 tests; C7 recorded exit 0 and 113 tests.",
+    "A5: plan.md:2521 and the final Red evidence claim 113 tests pass. The exact command from red-bdbb91e-p6ra3.log returned OK, Ran 113 tests in 26.149s. All eight closeout tests passed. The plan distinguishes baseline failures from passes. Earlier counts refer to their historical runs, not the current total.",
+    "A3: _labeled_int and raw EXIT validation parse labeled integers. A4: no framework marker-consistency implementation changed; the phase has eight completed tasks. A6: measure/tracks.md did not change. A7: prior adversarial attack 3 retained the real hit with a filter word; current config parser parity and the negative-variant tests pass. No framework-wide filter changed.",
+    "Strategy 7b.2 (test-strategy.md:2690-2711) explicitly skips Review C and browser review, and limits B to dependencies and pins. Revised spec AC13/14 apply to the package slice; AC17 and 21 apply to all phases. The candidate patch has no new hash field or widened pin coverage. No deployment or root/CI switch occurred in this phase.",
+    "Contracts.md:160 permits a third round with a nonempty escalation reason. metadata.json has an escalation object with nonempty reason, scope and limit. Plan.md:2646-2647 uses the exact Late finding form. However adversarial-testing-488521c.json explicitly says no new finding, two kept routed blockers, and escalate_human. Six replay variants remain missed.",
+    "The actual corpus at parity-activity-react.js:91 has the required j10 fixture and its raw log records OLD and NEW undoc=1@2. The live module runs that script. The actual closeout command runs the real unittest invocation and all eleven class arguments. This confirms the real evidence has no wrong delivered package output. The weaknesses are in guard enforcement at test module lines 4821-4827 and 3631-3653, not the candidate files. This does not withdraw the kept findings or override the human disposition requirement."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor 39af6fb5df2c5c3393b1c115202b894905aca449 HEAD; git status --short",
+    "git diff --name-status 39af6fb5df..HEAD; git log --oneline 39af6fb5df..HEAD; git diff --name-status bdbb91e94..HEAD; git log --name-only bdbb91e94..HEAD",
+    "git -C ../ts7-candidate-p6 rev-parse HEAD; git -C ../ts7-candidate-p6 status --short; git -C ../ts7-candidate rev-parse HEAD; git -C ../ts7-candidate status --short",
+    "git -C ../ts7-candidate-p6 diff 37caa96df..HEAD | cmp - measure/tracks/typescript7_native_migration_20260710/evidence/phase6/patches/P6-all.patch (exit 0)",
+    "git diff --quiet 39af6fb5df..HEAD -- packages apps services tests package.json pnpm-workspace.yaml pnpm-lock.yaml .github turbo.json (exit 0)",
+    "cmd=$(sed -n 's/^RED_TEST_COMMAND: //p' measure/runs/typescript7_native_migration_20260710/red-bdbb91e-p6ra3.log); HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"$cmd\" (OK: 113 tests, 26.149s)",
+    "Read spec.md, plan.md, test-strategy.md, prior audit JSON, package-record.json, closeout.json, raw log excerpts, metadata.json, followups.md and contracts.md."
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-75a3a87.json",
+    "measure/runs/typescript7_native_migration_20260710/phase-acceptance-75a3a87.log"
+  ],
+  "test_strategy_violations": [
+    "Unresolved kept-routed ADV3-F4: the exact fixture can occur only in a comment while the executed fixture differs.",
+    "Unresolved kept-routed ADV3-F5: the class token can occur only in another shell command, without being an argument to unittest."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The actual candidate patch matches and all 113 Phase 6 tests pass; the two residual guard defects remain."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Adversarial-testing-488521c.json records six missed variants of the two routed guard defects."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The candidate diff has 27 approved package or lock paths and the control product diff is empty."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The live module passes and C7 includes all eight closeout names; the earlier review identities do not equal the acceptance HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The live C7 validation and 113-test run confirm the bounded F1 fix at the earlier review HEAD."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The unchanged candidate patch and live pin scope test support the narrow security verdict at its audited HEAD."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The current source still has the raw script text match and unbounded later-word search named by F4/F5."}
+  ]
+}

@@ -1,0 +1,18 @@
+GATE=P6.3-types-control
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/types-job.sh /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/domain
+START_EPOCH=1796213416
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=5.21
+MEMAVAIL_MB_START=16946
+SWAPFREE_KIB_START=2314136
+DISK_FREE_MB=460966
+$ tsc --noEmit
+TYPES_EXIT=0
+DIAGNOSTICS=0
+SWAPFREE_KIB_END=2314400
+DISK_FREE_MB_END=460293
+EXIT=0
+ELAPSED_S=9

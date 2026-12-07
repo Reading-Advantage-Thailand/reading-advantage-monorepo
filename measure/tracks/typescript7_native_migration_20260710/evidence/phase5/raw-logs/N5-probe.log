@@ -1,0 +1,28 @@
+CMD=node measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n5-probe.js (cwd = control tree root)
+OXC_PARSER_VERSION=0.148.0
+SAMPLE objectShape errors=0 programType=Program
+SAMPLE functionContract errors=0 programType=Program
+SAMPLES_PARSED_CLEAN=2 of 2
+NODE Program=observed
+NODE ExportNamedDeclaration=observed
+NODE VariableDeclaration=observed
+NODE VariableDeclarator=observed
+NODE ObjectExpression=observed
+NODE Property=observed
+NODE ArrayExpression=observed
+NODE Literal=observed
+NODE TemplateLiteral=observed
+NODE TSSatisfiesExpression=observed
+NODE TSAsExpression=observed
+NODE ParenthesizedExpression=observed
+NODE ArrowFunctionExpression=observed
+NODE FunctionDeclaration=observed
+NODE FunctionExpression=observed
+NODE BlockStatement=observed
+NODE ReturnStatement=observed
+NODE BinaryExpression=observed
+NODE Identifier=observed
+NODE Property(shorthand)=observed
+PARSE_ERROR_DETECTED=true
+PARSE_ERROR_FIELDS=codeframe,helpMessage,labels,message,severity
+PROBE_EXIT=0

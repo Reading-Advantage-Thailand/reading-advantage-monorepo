@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: green
+status: blocked
+track: typescript7_native_migration_20260710
+phase: 9
+phase_base_sha: 99b8e6b73a40e06bd4b0e1ba3946784923d666bc
+role_base_sha: 5cc871c4d2e09e56081b5c1332d57360d862a78d
+final_green_head: 5cc871c4d2e09e56081b5c1332d57360d862a78d
+commits: none yet (no implementation commit; no candidate tree; no gate)
+blocker: the immutable Red scope guard makes the required P9.4 commit impossible
+files_changed: none (read-only inspection)
+handoff: Mid Red must add measure/tech-stack.md to ALLOWED_SCOPE_PREFIXES in measure/tests/test_typescript7_native_migration_phase9_ci.py, or the PM must change the P9.4 docs requirement. A second, non-blocking spec defect is the rollback command: the Phase 5 patch already sets overrides.typescript to 7.0.2 and the switch commit does not change pnpm-workspace.yaml, so `git revert <switch> && install --frozen-lockfile` cannot print TSC_VERSION=Version 5.9.3. A truthful rollback needs a pin-restoration and lockfile step. No product file, candidate tree, install, or gate was touched.
+END_MEASURE_AGENT_RESULT
+
+P9_PHASE_BASE=99b8e6b73a40e06bd4b0e1ba3946784923d666bc
+P9_CODE_BASE=d01ba7227ae69fee6b690dfc4a967c04c52f53b7
+P9_ROLE_WT=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+ROLE_BASE=5cc871c4d2e09e56081b5c1332d57360d862a78d
+TREE_CLEAN_AT_START=1
+RED_COMMIT_IN_RANGE=1 (52d8c3bb3 is an ancestor of HEAD; the diff 99b8e6b73..HEAD touches only measure/)
+
+BLOCKER B1: P9ScopeTests.test_green_commits_scope forbids every required P9.4 doc commit
+- The guard lists the allowed role-branch paths at measure/tests/test_typescript7_native_migration_phase9_ci.py:229-237.
+  The list holds: evidence/phase9/, the phase 9 module, plan.md, followups.md, measure/runs/<track>/, measure/tech-debt.md, measure/generated/.
+- The guard at measure/tests/test_typescript7_native_migration_phase9_ci.py:1466-1479 checks every file of every commit in P9_GREEN_COMMITS.
+- Required change: test-strategy.md:4734 says "measure/tech-stack.md: change the Language row to TypeScript 7.0.2 (native CLI)".
+  plan.md:4362-4372 (P9.4) repeats it. test-strategy.md:4456-4457 (Q14) and 4560 (test_tech_stack) require the same fact in that file.
+- P9DocsTests.test_tech_stack reads the file itself (_role_root()/measure/tech-stack.md) and requires TypeScript 7.0.2,
+  "native CLI", packages/config, the four alias owners, and exactly one "git revert" line with --frozen-lockfile.
+- Current content: measure/tech-stack.md:48 is "| Language | TypeScript 5.x | ... |", so the edit is mandatory.
+- Recomputed predicate: path measure/tech-stack.md matches_allowed = False.
+- Consequence: a commit that performs the required P9.4 edit is out of scope. Listing that commit in P9_GREEN_COMMITS fails the guard;
+  omitting a real Green commit from the list misrepresents the Green history. Neither is acceptable for this role.
+
+BLOCKER B1 QUESTION FOR THE ORCHESTRATOR
+Question: How should the Phase 9 Green round commit the required measure/tech-stack.md change?
+Options:
+  A. Mid Red adds "measure/tech-stack.md" to ALLOWED_SCOPE_PREFIXES (one line) and reruns the Red round. (recommended)
+  B. The PM drops the measure/tech-stack.md requirement from P9.4, Q14, and test_tech_stack, and the operator notes carry the facts only.
+  C. Another explicit PM decision that names the allowed commit shape.
+
+FINDING B2 (non-blocking, spec text): the documented rollback command cannot return TypeScript 5.9.3
+- test-strategy.md:4511 says the Phase 5 patch already holds overrides.typescript 7.0.2 and the switch commit leaves pnpm-workspace.yaml "already-set".
+- evidence/phase5/patches/P5-candidate.patch sets "-  typescript: 5.9.3" / "+  typescript: 7.0.2" plus the two scoped keys.
+- Therefore `git revert <P9_SWITCH_COMMIT>` restores the manifests to 5.9.3 but the override stays 7.0.2, so the frozen install still resolves 7.0.2.
+- Test text at test-strategy.md:4773 (9c.12) and Q12 (4455) expect TSC_VERSION=Version 5.9.3 from that one command.
+- A truthful rollback log is possible only with a pin-restoration step (override back to 5.9.3) and a lockfile regeneration before the frozen install.
+  P9AggregateTests.test_rollback itself reads labels only, so this does not block the module; the spec and the operator document must name the working command.
+
+WHY NO HEAVY WORK STARTED
+- Every P9.0 to P9.3 result is deterministic but wasted if the Green history cannot be committed under the scope guard.
+- No candidate worktree was created. No patch was applied. No install, typecheck, test, build, aggregate gate, rollback, or Cloud Build ran.
+- The Red module and the frozen Phase 1, 2, 3, 5, 6, 7, 8 modules were not edited.
+
+GATE STATUS
+GREEN_TEST_COMMAND: not run (blocked before implementation)
+RED_TEST_COMMAND: the line in measure/runs/typescript7_native_migration_20260710/red-52d8c3bb3-p9.log (not rerun; the blocker is static)

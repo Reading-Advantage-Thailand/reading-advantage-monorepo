@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "Phase 8: Fresh current-code revalidation (future, 1 working day)",
+  "baseline_sha": "533bee02285b0f95285621937c680039684b74cb",
+  "audited_head_sha": "3387106227fd72b8b1956d8961ce450536b15d57",
+  "phase_base_sha": "533bee02285b0f95285621937c680039684b74cb",
+  "role_base_sha": "197b68ecec9ea59d55c3caf3edefb580d9adee49",
+  "code_base_sha": "56524526fe78145e84ca7e2fbd9f69252273ccd5",
+  "status": "pass",
+  "summary": "The Phase 8 range 533bee022..338710622 holds 238 changed paths and 29 commits, and every path and every commit sits under measure/, so the range carries no product file, no manifest, no lockfile, no CI file, no deploy file, no route, and no auth or database code. The strategy gives security_b a not_applicable scope for a phase with no dependency, manifest, lock, install script, or alias change, and I ran the narrow checks the strategy names instead of stopping at the word. The candidate worktree holds exactly the three Phase 5 to 7 patch commits ca5be01bf, 08ed77fa2, and 935f7089c on 56524526f, its tree is clean, and all 66 of its tracked manifest, workspace, lock, and turbo files are byte-identical to the frozen Phase 7 candidate at d03c52304, so Phase 8 adds no package key and no install script. The evidence tree holds no deploy or cloud command and no secret; the only database URL in the logs is a loopback URL with the default local image credentials. Nothing was pushed, and the two new worktrees are local branches only. One freshness note is open: the phase record holds an empty drift list while master has since moved by one test file, so the phase module now reports that single red guard.",
+  "security_applicability": "not_applicable",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-b: record-freshness: the Phase 8 record holds code_base.drift_paths = [] and the closeout record holds step2_drift_and_unmoved.drift_paths = [], while origin/master moved to 7e31c9b2e after the phase ran, so P8RecordTests.test_drift_recorded now fails with \"Lists differ: [] != ['apps/storytime/__tests__/p6-r8-review-build-files.test.ts']\". Rationale: the drifted path is a storytime test file that re-pins the .gcloudignore expectation, and the master delta holds no manifest, lock, CI, deploy, auth, tenant, database, or secret path, while the .gcloudignore blob 09db6f78e0915bedff204f0ae30f8e0fcfc1338b is the same at a573d28ce, at the code base 56524526f, at origin/master, and at the candidate HEAD, and it still excludes **/.env and **/.env.*, so no secret, credential, deploy, or dependency exposure follows from the stale control. The strategy gives the re-pin to the orchestrator (test-strategy.md section 8c, open question 97), so this is a freshness note and not a security defect."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD in /home/daniebo/Desktop/rama-worktrees/ts7-phase5 prints 3387106227fd72b8b1956d8961ce450536b15d57, which matches the audited head in this brief, and git status --porcelain prints no line, so the audited head is current and the tree is clean.",
+    "Scope: git diff --name-only 533bee02285b0f95285621937c680039684b74cb..3387106227fd72b8b1956d8961ce450536b15d57 lists 238 paths, and grep -vc '^measure/' over that list prints 0, so the range holds no path outside measure/.",
+    "Scope per commit: a loop over the 29 commits of the range that runs git show --name-only --format= on each one reports no commit that touches a path outside measure/.",
+    "Candidate shape: git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 log --oneline -4 prints 935f7089c p8 candidate p7 patch, 08ed77fa2 p8 candidate p6 patch, ca5be01bf p8 candidate p5 patch, and 56524526f, and git status --porcelain in that worktree prints no line, so the candidate holds only the three Phase 5 to 7 patch commits on the code base and no stray file.",
+    "Control shape: git -C /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 log --oneline -2 prints 56524526f at the top, and its status --porcelain prints no line, so the control holds zero commit above the code base.",
+    "Recorded state: a comparison of all 66 tracked manifest, workspace, lock, and turbo files of ts7-candidate-p8 against ts7-candidate-p7 at d03c52304 prints 66 identical files and 0 differing files, and no file exists on one side only, so the candidate lockfile equals the recorded Phase 7 state and Phase 8 adds no package key.",
+    "Package keys: a key-set diff of the base lock at 56524526f against the candidate lock gives 75 new and 33 removed keys. The new keys are 20 official @typescript/typescript-<platform>@7.0.2 packages, the bare typescript@7.0.2, 35 base packages re-keyed with the typescript@7.0.2 peer suffix, and 19 @typescript-eslint 8.61.0 keys that the base lock does not hold. Every removed key carries the typescript@5.9.3 peer suffix.",
+    "Override provenance: git show ca5be01bf -- pnpm-workspace.yaml shows the Phase 5 patch add the override \"@reading-advantage/config>typescript\": 5.9.3 and \"@reading-advantage/config>typescript-eslint\": 8.61.0 next to the typescript 7.0.2 override, and the base lock holds only the @typescript-eslint versions 5.62.0 and 8.61.1 while the candidate lock also holds 8.61.0. The Phase 5 security review at measure/runs/typescript7_native_migration_20260710/review-b-390cdc4.json already lists TypeScript 7.0.2, its 20 platform packages, and the 8.61.0 typescript-eslint packages, so Phase 8 adds no new dependency of its own.",
+    "Integrity: the resolution integrity of puppeteer@23.11.1 and of oxc-parser@0.148.0 is the same string in the base lock and in the candidate lock, and the candidate lock adds 32 resolution lines of which 0 lack an integrity hash and 0 name a tarball URL.",
+    "Install script: git diff 56524526f..HEAD -- '*package.json' over the candidate adds no preinstall, postinstall, install, prepare, or prepublish script, the root package.json is unchanged, and its prepare script is the pre-existing husky hook.",
+    "Build script: git diff 56524526f..HEAD -- pnpm-lock.yaml over the candidate adds no requiresBuild entry, so no package with an install-time build step enters the tree.",
+    "Advisory: the @smithy/core@3.25.1 deprecation note about log redaction and credential rotation is present in the base lock with the same integrity and is only reflowed into a YAML block in the candidate lock, so the candidate adds no advisory.",
+    "Frozen install: evidence/phase8/raw-logs/P8.0-install-cand.log holds FROZEN_EXIT=0, TSC_VERSION=Version 7.0.2, and LOCK_UNCHANGED=1, and P8.0-install-ctl.log holds FROZEN_EXIT=0, TSC_VERSION=Version 5.9.3, and LOCK_UNCHANGED=1, with the pnpm line 'Lockfile passes supply-chain policies' in both.",
+    "No deploy or cloud command: a ripgrep over measure/tracks/typescript7_native_migration_20260710/evidence/phase8 for 'gcloud' followed by a gcloud command group or a gcloud flag, and for 'docker push', 'git push', 'vinext deploy', 'wrangler', 'npm publish', 'docker login', and 'gcloud auth', reports no match in the raw logs, the scripts, the record, or the closeout logs. The only gcloud text in the tree is the file name .gcloudignore in a test name and in an assertion line.",
+    "No secret: a scan of evidence/phase8 for a private key block, an AWS access key id, a service_account JSON type, a Google bearer token, a Slack token, a GitHub token, an OpenAI key, an Anthropic key, a JWT, and a password, secret, token, api key, or credential assignment with a value reports no match. The only key-shaped hits are test titles such as 'returns OpenAIProvider when API key is provided'.",
+    "Database URL: the whole scan of evidence/phase8 finds two database URLs, both postgresql://postgres:postgres@localhost:5432/science_advantage_test in P8.4-science-advantage-tests-cand.log and P8.4-science-advantage-tests-ctl.log. The host is loopback, the credentials are the default local image credentials, and no cloud database host and no credential appears in any phase 8 log.",
+    "Local image: docker images postgres lists docker.io/library/postgres:17 and docker.io/library/postgres:16-alpine as local images, and docker inspect reading-advantage-postgres reports the image docker.io/library/postgres:16-alpine, the container created 2026-11-23 14:32:21 +0700, and the start 2026-12-05 00:08:16 +0700, which is the repo docker-compose.yml service. No phase 8 script starts a database, and no image pull command sits in the phase 8 tree.",
+    "No push: git for-each-ref over refs/remotes lists no ts7/candidate-p8, ts7/control-p8, or ts7/phase5-20261202 ref, and the reflog of each of the three local branches holds only 'branch: Created from' and 'commit:' lines with no push line.",
+    "Master movement: git reflog show refs/remotes/origin/master prints 7e31c9b2e at 2026-12-05 01:31:03 +0700 as 'update by push'. The phase record commit 968a343ca is dated 00:39:05, the closeout evidence commit efb351ed0 is dated 00:41:49, and the closeout log commit 338710622 is dated 00:43:45, all before 01:31:03, so the empty drift list was correct when the phase ran.",
+    "Drift recompute: git diff --name-only 56524526fe78145e84ca7e2fbd9f69252273ccd5 origin/master prints 4 paths, of which 3 sit under measure/ and the fourth is apps/storytime/__tests__/p6-r8-review-build-files.test.ts. The same diff over the guard paths apps, packages, services, tests, scripts, package.json, pnpm-workspace.yaml, pnpm-lock.yaml, turbo.json, .github, and .gcloudignore prints that one storytime test file only, so the master delta holds no manifest, lock, CI, deploy, auth, tenant, database, or secret path.",
+    "Drifted file: git diff 56524526f origin/master -- apps/storytime/__tests__/p6-r8-review-build-files.test.ts shows only a new ROOT_IGNORE_COMMIT constant a573d28ce and a helper rename from textAtBase to textAt, so the drift is a test re-pin and no runtime code change.",
+    "Ignore file: git rev-parse prints the blob 09db6f78e0915bedff204f0ae30f8e0fcfc1338b for .gcloudignore at a573d28ce, at 56524526f, at origin/master, and at the candidate HEAD, and git show prints **/.env and **/.env.* in that file, so the ignore rules for secret files are unchanged.",
+    "Phase module: the Phase 8 module run through heavy-run.sh with the env of evidence/phase8/scripts/closeout-phase8-module.sh prints 'Ran 55 tests' and 'FAILED (failures=1)'. The one failure is test_drift_recorded with 'Lists differ: [] != [apps/storytime/__tests__/p6-r8-review-build-files.test.ts]'. The other 54 tests pass.",
+    "A2 check: the phase 8 range holds no draft to published status change and no consent or anonymization gate, so the consent-blind publish rule does not apply to this phase.",
+    "A6 check: measure/tracks.md line 48 holds the track as active and claims no security state as resolved, so the registry does not outrun the implementation here."
+  ],
+  "commands": [
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 rev-parse HEAD -> 3387106227fd72b8b1956d8961ce450536b15d57",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 status --porcelain=v1 -> no line",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 diff --name-only 533bee02285b0f95285621937c680039684b74cb..HEAD -> 238 paths, 0 outside measure/",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 log --format=%H 533bee02285b0f95285621937c680039684b74cb..HEAD with git show --name-only on each -> 29 commits, none outside measure/",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 log --oneline -4 -> 935f7089c, 08ed77fa2, ca5be01bf, 56524526f",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-control-p8 log --oneline -2 -> 56524526f",
+    "git ls-tree -r --name-only of the two candidate commits filtered on package.json, pnpm-lock.yaml, pnpm-workspace.yaml, and turbo.json, then git diff --quiet per file: ts7-candidate-p8 against ts7-candidate-p7 -> 66 files on each side, 66 identical, 0 differing",
+    "lock key-set diff of 56524526f and the candidate lock -> 75 new and 33 removed keys: 20 @typescript/typescript-<platform>@7.0.2 packages, the bare typescript@7.0.2, 35 base packages re-keyed with the typescript@7.0.2 peer suffix, and 19 @typescript-eslint 8.61.0 keys",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 show ca5be01bf -- pnpm-workspace.yaml -> the config override adds @reading-advantage/config>typescript 5.9.3 and @reading-advantage/config>typescript-eslint 8.61.0",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 diff 56524526f..HEAD -- '*package.json' | grep -E '^\\+.*\"(preinstall|postinstall|install|prepare|prepublish)\"' -> no match",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p8 diff 56524526f..HEAD -- pnpm-lock.yaml -> 32 added resolution lines, 0 without integrity, 0 with a tarball URL, 0 added requiresBuild",
+    "rg over evidence/phase8 for 'gcloud <group>', 'gcloud --', 'docker push', 'git push', 'vinext deploy', 'wrangler', 'npm publish', 'docker login', 'gcloud auth' -> no match",
+    "secret-pattern scan over evidence/phase8 -> no match; two database URLs, both postgresql://postgres:postgres@localhost:5432/science_advantage_test",
+    "docker images postgres and docker ps -> postgres:16-alpine local, container reading-advantage-postgres on 5432",
+    "docker inspect reading-advantage-postgres -> created 2026-11-23, started 2026-12-05 00:08:16 +0700, image postgres:16-alpine",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 for-each-ref refs/remotes -> no ts7/candidate-p8, ts7/control-p8, or ts7/phase5-20261202",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 reflog show refs/heads/ts7/candidate-p8 and refs/heads/ts7/control-p8 -> only branch and commit lines",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 reflog show refs/remotes/origin/master -> 7e31c9b2e update by push at 2026-12-05 01:31:03 +0700",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 diff --name-only 56524526f origin/master -> 4 paths, 3 under measure/ and apps/storytime/__tests__/p6-r8-review-build-files.test.ts",
+    "git -C /home/daniebo/Desktop/rama-worktrees/ts7-phase5 diff --name-only 56524526f origin/master -- apps packages services tests scripts package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json .github .gcloudignore -> apps/storytime/__tests__/p6-r8-review-build-files.test.ts",
+    "git rev-parse of .gcloudignore at a573d28ce, 56524526f, origin/master, and the candidate HEAD -> the same blob 09db6f78e0915bedff204f0ae30f8e0fcfc1338b, holding **/.env and **/.env.*",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'PYTHONDONTWRITEBYTECODE=1 P8_PHASE_BASE=533bee02285b0f95285621937c680039684b74cb P8_CODE_BASE=56524526fe78145e84ca7e2fbd9f69252273ccd5 P8_ROLE_DIR=... P8_CTRL_DIR=... P8_CAND_DIR=... P8_P5_CAND_DIR=... P8_P6_CAND_DIR=... P8_P7_CAND_DIR=... P8_PROBE_DIR=... P8_GREEN_COMMITS=\"011ac5beb 5eb74a291 a93975ec2 78a04e475 1a0dd3b27 63e23d4b3 e0e21a3bf b66386c9d dd4d7c898 7b7d0856c 968a343ca\" python3 -m unittest measure.tests.test_typescript7_native_migration_phase8_revalidation' -> Ran 55 tests, FAILED (failures=1), only P8RecordTests.test_drift_recorded"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/review-b-3387106.json",
+    "measure/runs/typescript7_native_migration_20260710/review-b-3387106.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3#high, picker run_id 7982",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "Every security check the strategy names holds with a command result, and the phase module run prints 'Ran 55 tests' with one failure, test_drift_recorded, whose message names the single stale record field."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The deploy guard proves itself (measure/runs/typescript7_native_migration_20260710/red-9ad22b4-p8r3.log lines 53 to 60 show eight synthetic deploy commands each failing the guard) and the drift guard proves itself by failing now, but no phase guard compares the whole candidate lock with the recorded Phase 7 lock, only the TypeScript resolutions at measure/tests/test_typescript7_native_migration_phase8_revalidation.py:2025."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 533bee022..338710622 lists 238 paths and 0 sit outside measure/, and all 29 commits of the range touch only measure/ paths."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each evidence entry names a command result, a file path, or a line, including the 66-file byte comparison of the two candidate manifests, the frozen install logs, and the module run through heavy-run.sh."
+    }
+  ]
+}

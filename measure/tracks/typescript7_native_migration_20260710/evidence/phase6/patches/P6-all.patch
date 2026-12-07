@@ -1,0 +1,618 @@
+diff --git a/packages/activity-react/package.json b/packages/activity-react/package.json
+index 389c0ff23..01765aad9 100644
+--- a/packages/activity-react/package.json
++++ b/packages/activity-react/package.json
+@@ -30,6 +30,7 @@
+     "@types/react-dom": "19.2.2",
+     "@vitest/coverage-v8": "catalog:",
+     "jsdom": "catalog:",
++    "oxc-parser": "0.148.0",
+     "react": "19.2.9",
+     "react-dom": "19.2.9",
+     "typescript": "5.9.3",
+diff --git a/packages/activity-react/src/__tests__/package-boundaries.test.ts b/packages/activity-react/src/__tests__/package-boundaries.test.ts
+index 9597181cb..2110c7851 100644
+--- a/packages/activity-react/src/__tests__/package-boundaries.test.ts
++++ b/packages/activity-react/src/__tests__/package-boundaries.test.ts
+@@ -3,7 +3,7 @@
+ import { readdir, readFile } from "node:fs/promises";
+ import { dirname, extname, join } from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+-import ts from "typescript";
++import { parseSync } from "oxc-parser";
+ import { describe, expect, it } from "vitest";
+ 
+ const sourceRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+@@ -18,16 +18,64 @@ async function sourceFiles(directory: string): Promise<string[]> {
+   return nested.flat().filter((path) => [".ts", ".tsx"].includes(extname(path)));
+ }
+ 
++/** The ESTree node shape that `oxc-parser` returns. Only the fields that the checks read are named. */
++type AstNode = { type: string; start: number; end: number; [key: string]: unknown };
++
++/** Parses one source file. A syntax error fails loudly: the parser returns an empty program for it. */
++function parseSource(path: string, text: string): { body: AstNode[] } {
++  const result = parseSync(path, text, { lang: extname(path) === ".tsx" ? "tsx" : "ts", sourceType: "module" });
++  if (result.errors.length > 0) throw new Error(`syntax error in ${path}: ${result.errors[0]?.message ?? "unknown"}`);
++  return { body: (result.program as unknown as { body: AstNode[] }).body };
++}
++
++const DOCUMENTABLE = new Set(["FunctionDeclaration", "TSDeclareFunction", "ClassDeclaration", "TSInterfaceDeclaration", "TSTypeAliasDeclaration"]);
++
++/** Reads the exported declaration that a top-level statement holds, or undefined. */
++function exportedDeclaration(statement: AstNode): AstNode | undefined {
++  if (statement.type !== "ExportNamedDeclaration" && statement.type !== "ExportDefaultDeclaration") return undefined;
++  const declaration = statement.declaration as AstNode | null;
++  return declaration && DOCUMENTABLE.has(declaration.type) ? declaration : undefined;
++}
++
++/**
++ * Tells whether a JSDoc block attaches to a statement, as the TypeScript 5.9 parser decides it. The trivia between
++ * the previous statement and the statement holds the comments. A comment counts only after a line break that stands
++ * in plain whitespace: a line break inside a block comment does not count, so a block comment that starts on the line
++ * of the previous statement hides every comment that follows it up to the next plain line break. The first statement
++ * has no previous line, so every comment before it counts. A JSDoc block starts with two asterisks and is not `/**\/`.
++ */
++function hasLeadingJsDoc(text: string, previousEnd: number, statementStart: number): boolean {
++  let collecting = previousEnd === 0;
++  let position = previousEnd;
++  while (position < statementStart) {
++    const char = text[position];
++    if (char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") {
++      if (char === "\r" && text[position + 1] === "\n") position += 1;
++      collecting = true;
++      position += 1;
++    } else if (char === "/" && text[position + 1] === "/") {
++      while (position < statementStart && !"\n\r\u2028\u2029".includes(text[position]!)) position += 1;
++    } else if (char === "/" && text[position + 1] === "*") {
++      const end = text.indexOf("*/", position + 2);
++      const stop = end === -1 ? statementStart : end + 2;
++      if (collecting && text[position + 2] === "*" && text[position + 3] !== "/") return true;
++      position = stop;
++    } else {
++      position += 1;
++    }
++  }
++  return false;
++}
++
+ describe("activity React package boundaries", () => {
+   it("keeps recursive production imports framework, server, database, and provider neutral", async () => {
+     const forbidden = /(?:^next(?:\/|$)|vinext|drizzle|prisma|firebase|youtube|@ai-sdk|@vercel\/ai|packages\/(?:db|auth|domain|api))/i;
+     for (const path of await sourceFiles(sourceRoot)) {
+-      const source = ts.createSourceFile(path, await readFile(path, "utf8"), ts.ScriptTarget.Latest, true);
+-      const imports = source.statements
+-        .filter(ts.isImportDeclaration)
+-        .map((declaration) => declaration.moduleSpecifier)
+-        .filter(ts.isStringLiteral)
+-        .map((specifier) => specifier.text);
++      const { body } = parseSource(path, await readFile(path, "utf8"));
++      const imports = body
++        .filter((statement) => statement.type === "ImportDeclaration")
++        .map((declaration) => (declaration.source as { value: unknown }).value)
++        .filter((value): value is string => typeof value === "string");
+       expect(imports.filter((specifier) => forbidden.test(specifier)), path).toEqual([]);
+     }
+   });
+@@ -35,17 +83,14 @@ describe("activity React package boundaries", () => {
+   it("documents every exported declaration at the package boundary", async () => {
+     const undocumented: string[] = [];
+     for (const path of await sourceFiles(sourceRoot)) {
+-      const source = ts.createSourceFile(path, await readFile(path, "utf8"), ts.ScriptTarget.Latest, true);
+-      for (const statement of source.statements) {
+-        const modifiers = ts.canHaveModifiers(statement) ? ts.getModifiers(statement) : undefined;
+-        const exported = modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword);
+-        const declaration = ts.isFunctionDeclaration(statement)
+-          || ts.isClassDeclaration(statement)
+-          || ts.isInterfaceDeclaration(statement)
+-          || ts.isTypeAliasDeclaration(statement);
+-        if (exported && declaration && ts.getJSDocCommentsAndTags(statement).length === 0) {
+-          undocumented.push(`${path}:${source.getLineAndCharacterOfPosition(statement.getStart(source)).line + 1}`);
++      const text = await readFile(path, "utf8");
++      const { body } = parseSource(path, text);
++      let previousEnd = 0;
++      for (const statement of body) {
++        if (exportedDeclaration(statement) && !hasLeadingJsDoc(text, previousEnd, statement.start)) {
++          undocumented.push(`${path}:${text.slice(0, statement.start).split("\n").length}`);
+         }
++        previousEnd = statement.end;
+       }
+     }
+     expect(undocumented).toEqual([]);
+diff --git a/packages/activity-tutorial/package.json b/packages/activity-tutorial/package.json
+index 6ab474a6e..ef0612cdd 100644
+--- a/packages/activity-tutorial/package.json
++++ b/packages/activity-tutorial/package.json
+@@ -24,7 +24,7 @@
+     "lint": "eslint src/",
+     "test": "vitest run --maxWorkers=1"
+   },
+-  "dependencies": { "typescript": "5.9.3", "zod": "catalog:" },
++  "dependencies": { "oxc-parser": "0.148.0", "zod": "catalog:" },
+   "devDependencies": {
+     "@reading-advantage/config": "workspace:*",
+     "@types/node": "catalog:",
+diff --git a/packages/advantage-play-kit-3d/tsconfig.json b/packages/advantage-play-kit-3d/tsconfig.json
+index a98518f7c..98ddbb37f 100644
+--- a/packages/advantage-play-kit-3d/tsconfig.json
++++ b/packages/advantage-play-kit-3d/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "target": "ES2023",
+diff --git a/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts b/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
+index ac3a5919c..e1ed57b2c 100644
+--- a/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
++++ b/packages/advantage-play-kit/src/scaffolding/__tests__/scaffold-runtime.integration.test.ts
+@@ -34,13 +34,12 @@ describe("generated cartridge runtime", () => {
+       }
+       writeFileSync(join(outputDirectory, "tsconfig.json"), JSON.stringify({
+         compilerOptions: {
+-          baseUrl: REPO_ROOT,
+           jsx: "react-jsx",
+           module: "ESNext",
+           moduleResolution: "Bundler",
+           paths: {
+-            "@reading-advantage/advantage-play-kit/*": ["packages/advantage-play-kit/src/*/index.ts"],
+-            "@reading-advantage/game-contracts": ["packages/game-contracts/src/index.ts"],
++            "@reading-advantage/advantage-play-kit/*": ["../packages/advantage-play-kit/src/*/index.ts"],
++            "@reading-advantage/game-contracts": ["../packages/game-contracts/src/index.ts"],
+           },
+           skipLibCheck: true,
+           strict: true,
+diff --git a/packages/ai/src/__tests__/phase-0-setup.test.ts b/packages/ai/src/__tests__/phase-0-setup.test.ts
+index 6371a6a1f..c4d04e914 100644
+--- a/packages/ai/src/__tests__/phase-0-setup.test.ts
++++ b/packages/ai/src/__tests__/phase-0-setup.test.ts
+@@ -99,7 +99,11 @@ describe("Phase 0: Setup invariants for @reading-advantage/ai", () => {
+       let exitCode = 0;
+       let stderr = "";
+       try {
+-        const compiler = packageRequire.resolve("typescript/bin/tsc");
++        // `typescript/bin/tsc` is not an exported subpath of TypeScript 7. Read the compiler
++        // entry from the exported package manifest (`bin.tsc`) instead.
++        const manifestPath = packageRequire.resolve("typescript/package.json");
++        const manifest = readJson(manifestPath) as { bin: { tsc: string } };
++        const compiler = resolve(dirname(manifestPath), manifest.bin.tsc);
+         const result = await execFile(process.execPath, [compiler, "--noEmit"], {
+           cwd: PKG_ROOT,
+           encoding: "utf8",
+diff --git a/packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts b/packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts
+index 5ee8505a1..2f31a27d2 100644
+--- a/packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts
++++ b/packages/architecture-enforcement/src/__tests__/architecture-analyzer-cost.test.ts
+@@ -5,7 +5,7 @@ import { dirname, join, resolve } from "node:path";
+ import { tmpdir } from "node:os";
+ import { fileURLToPath } from "node:url";
+ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+-import ts from "typescript";
++import ts from "typescript5";
+ import { analyzeArchitectureSources } from "../analyzer.js";
+ import { mainArchitectureCheckCli } from "../architecture-check-cli.js";
+ import { runArchitecturePinRefreshCli } from "../architecture-pin-refresh-cli.js";
+@@ -58,13 +58,13 @@ const seams = vi.hoisted(() => ({
+ /** Source paths whose whole-file walks the TypeScript wrapper counts. */
+ const walkTargets = vi.hoisted(() => new Set<string>());
+ 
+-vi.mock("typescript", async (importOriginal) => {
++vi.mock("typescript5", async (importOriginal) => {
+   const actual =
+-    await importOriginal<typeof import("typescript")>();
++    await importOriginal<typeof import("typescript5")>();
+   const realTs =
+     (
+-      actual as { default?: typeof import("typescript") }
+-    ).default ?? (actual as typeof import("typescript"));
++      actual as { default?: typeof import("typescript5") }
++    ).default ?? (actual as typeof import("typescript5"));
+   const realForEachChild = realTs.forEachChild;
+   function wrappedForEachChild(...args: unknown[]): unknown {
+     const node = args[0] as
+@@ -99,7 +99,7 @@ vi.mock("typescript", async (importOriginal) => {
+       if (property === "forEachChild") return wrappedForEachChild;
+       return Reflect.get(object, property, receiver);
+     },
+-  }) as typeof import("typescript");
++  }) as typeof import("typescript5");
+ });
+ 
+ vi.mock("node:child_process", async (importOriginal) => {
+diff --git a/packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json b/packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json
+index 0a93e35a8..84edd721a 100644
+--- a/packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json
++++ b/packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json
+@@ -34,14 +34,14 @@
+       "sha256": "f192aaa6949641d69fb0c174ba57111c6a3a1b4f825a0bc9d2a0062dc8c491fe"
+     }
+   ],
+-  "analyzerImplementationTreeSha256": "cb9c1431848cd13467d3e56aac09c958a31599eb186f8c0de6904113520fc91f",
+-  "implementationAndTestTreeSha256": "cfec934043ca48886c5f7faa085baa1ffee5f0ac7d19951f80ec930484d499cb",
++  "analyzerImplementationTreeSha256": "1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f",
++  "implementationAndTestTreeSha256": "efe7d821827abd37f8078d982a60faa7fafdee26fedef84faf7f9ff86f3cd26f",
+   "analyzerInputSnapshotSha256": "3508deaa34907d9e3d9b4835c1508571f8f22aadd1b7ba0dcf4b40f8d68ae6f7",
+   "reportSha256s": [
+     "ef67f547b56dbcd5e4c9b03f657b0535a951645fe73fd2ecfafb621015fcf68c",
+     "ef67f547b56dbcd5e4c9b03f657b0535a951645fe73fd2ecfafb621015fcf68c"
+   ],
+-  "reviewSubjectSha256": "c313017c0de714841d510e3dcc6529d78ff49bce93f9c80b6b3ef4af0fc1786e",
++  "reviewSubjectSha256": "608ca56b2837b4ae0d355a3b0d259032c0ef3a4a6a9dcca11e9375bd215d5d72",
+   "reviews": [],
+   "baselineAdditions": [
+     {
+diff --git a/packages/architecture-enforcement/tsconfig.json b/packages/architecture-enforcement/tsconfig.json
+index c17da14a9..3e7dc6d43 100644
+--- a/packages/architecture-enforcement/tsconfig.json
++++ b/packages/architecture-enforcement/tsconfig.json
+@@ -2,7 +2,8 @@
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
+     "outDir": "./dist",
+-    "rootDir": "./src"
++    "rootDir": "./src",
++    "types": ["node"]
+   },
+   "include": ["src/**/*"],
+   "exclude": ["node_modules", "dist"]
+diff --git a/packages/auth-client/tsconfig.json b/packages/auth-client/tsconfig.json
+index 5c9a4860d..d13f106a5 100644
+--- a/packages/auth-client/tsconfig.json
++++ b/packages/auth-client/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "jsx": "react-jsx"
+diff --git a/packages/auth/tsconfig.json b/packages/auth/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/auth/tsconfig.json
++++ b/packages/auth/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/codecamp-knowledge/tsconfig.json b/packages/codecamp-knowledge/tsconfig.json
+index 200580bf8..0a567769e 100644
+--- a/packages/codecamp-knowledge/tsconfig.json
++++ b/packages/codecamp-knowledge/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "../config/tsconfig/base.json",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/config/package.json b/packages/config/package.json
+index 458ad963a..bd5875ae9 100644
+--- a/packages/config/package.json
++++ b/packages/config/package.json
+@@ -20,6 +20,7 @@
+     "eslint-plugin-react": "catalog:",
+     "eslint-plugin-react-hooks": "catalog:",
+     "globals": "catalog:",
++    "oxc-parser": "0.148.0",
+     "tailwindcss": "catalog:",
+     "tailwindcss-animate": "catalog:",
+     "typescript": "5.9.3",
+diff --git a/packages/config/src/__tests__/wave2-observability-provider-guard.test.ts b/packages/config/src/__tests__/wave2-observability-provider-guard.test.ts
+index 8215984cb..fb3da6fc9 100644
+--- a/packages/config/src/__tests__/wave2-observability-provider-guard.test.ts
++++ b/packages/config/src/__tests__/wave2-observability-provider-guard.test.ts
+@@ -40,7 +40,7 @@ import { describe, expect, it } from "vitest";
+ import { readdirSync, readFileSync } from "node:fs";
+ import { dirname, join, relative } from "node:path";
+ import { fileURLToPath } from "node:url";
+-import ts from "typescript";
++import { parseSync } from "oxc-parser";
+ 
+ const __filename = fileURLToPath(import.meta.url);
+ const __dirname = dirname(__filename);
+@@ -79,7 +79,7 @@ const TEST_FILE_RE = /\.(test|integration\.test|spec)\.(tsx?|jsx?|mjs|cjs)$/;
+ const SOURCE_FILE_RE = /\.(tsx?|jsx?|mjs|cjs)$/;
+ 
+ /**
+- * Cheap text prefilter that runs before the TypeScript parse of one file.
++ * Cheap text prefilter that runs before the parse of one file.
+  *
+  * A hit from `findHits` needs the identifier text `console` or `Sentry` in the file.
+  * `\\u` keeps a file that holds an identifier escape (for example `conso\u006ce`),
+@@ -215,18 +215,24 @@ interface Hit {
+   readonly kind: "console" | "sentry";
+ }
+ 
+-function getCallTarget(node: ts.CallExpression): CallTarget | undefined {
+-  if (!ts.isPropertyAccessExpression(node.expression)) return undefined;
+-  const owner = node.expression.expression;
+-  const method = node.expression.name.text;
+-  if (ts.isIdentifier(owner) && owner.text === "console" && method === "error") {
++/** The ESTree node shape that `oxc-parser` returns. Only the fields that the scan reads are named. */
++type AstNode = { type: string; start: number; [key: string]: unknown };
++
++function isAstNode(value: unknown): value is AstNode {
++  return typeof value === "object" && value !== null && typeof (value as AstNode).type === "string";
++}
++
++function getCallTarget(node: AstNode): CallTarget | undefined {
++  const callee = node.callee as AstNode;
++  if (callee.type !== "MemberExpression" || callee.computed === true) return undefined;
++  const owner = callee.object as AstNode;
++  const property = callee.property as AstNode;
++  if (owner.type !== "Identifier" || property.type !== "Identifier") return undefined;
++  const method = property.name;
++  if (owner.name === "console" && method === "error") {
+     return "console";
+   }
+-  if (
+-    ts.isIdentifier(owner) &&
+-    owner.text === "Sentry" &&
+-    (method === "captureException" || method === "captureMessage")
+-  ) {
++  if (owner.name === "Sentry" && (method === "captureException" || method === "captureMessage")) {
+     return "sentry";
+   }
+   return undefined;
+@@ -235,21 +241,28 @@ function getCallTarget(node: ts.CallExpression): CallTarget | undefined {
+ function findHits(source: string, fileName: string, target: CallTarget): Array<{ line: number; text: string }> {
+   const hits: Array<{ line: number; text: string }> = [];
+   const lines = source.split("\n");
+-  const sourceFile = ts.createSourceFile(
+-    fileName,
+-    source,
+-    ts.ScriptTarget.Latest,
+-    true,
+-    fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+-  );
+-  const visit = (node: ts.Node): void => {
+-    if (ts.isCallExpression(node) && getCallTarget(node) === target) {
+-      const line = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1;
++  const result = parseSync(fileName, source, {
++    lang: fileName.endsWith("x") ? "tsx" : "ts",
++    sourceType: "unambiguous",
++  });
++  // The parser returns an empty program for a file with a syntax error. Fail loudly: a
++  // silent skip would hide hits in that file.
++  if (result.errors.length > 0) {
++    throw new Error(`syntax error in ${fileName}: ${result.errors[0]?.message ?? "unknown"}`);
++  }
++  const visit = (value: unknown): void => {
++    if (Array.isArray(value)) {
++      for (const item of value) visit(item);
++      return;
++    }
++    if (!isAstNode(value)) return;
++    if (value.type === "CallExpression" && getCallTarget(value) === target) {
++      const line = source.slice(0, value.start).split("\n").length;
+       hits.push({ line, text: lines[line - 1]?.trim() ?? "" });
+     }
+-    ts.forEachChild(node, visit);
++    for (const child of Object.values(value)) visit(child);
+   };
+-  visit(sourceFile);
++  visit(result.program);
+   return hits;
+ }
+ 
+diff --git a/packages/db/tsconfig.build.json b/packages/db/tsconfig.build.json
+index d073119dd..07586853d 100644
+--- a/packages/db/tsconfig.build.json
++++ b/packages/db/tsconfig.build.json
+@@ -1,5 +1,6 @@
+ {
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "target": "ES2022",
+diff --git a/packages/db/tsconfig.json b/packages/db/tsconfig.json
+index d4e78a4c6..18ad5fa82 100644
+--- a/packages/db/tsconfig.json
++++ b/packages/db/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/domain/package.json b/packages/domain/package.json
+index 6c9b02826..70f1282ba 100644
+--- a/packages/domain/package.json
++++ b/packages/domain/package.json
+@@ -227,6 +227,7 @@
+     "@reading-advantage/config": "workspace:*",
+     "@types/node": "catalog:",
+     "@types/qrcode": "^1.5.6",
++    "esbuild": "0.28.1",
+     "typescript": "5.9.3",
+     "vitest": "4.1.8"
+   }
+diff --git a/packages/game-cartridges/tsconfig.json b/packages/game-cartridges/tsconfig.json
+index d2e0d930b..27424490b 100644
+--- a/packages/game-cartridges/tsconfig.json
++++ b/packages/game-cartridges/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/game-contracts/tsconfig.json b/packages/game-contracts/tsconfig.json
+index a12a27a90..fe33012fd 100644
+--- a/packages/game-contracts/tsconfig.json
++++ b/packages/game-contracts/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "../config/tsconfig/base.json",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/integrations/github/tsconfig.json b/packages/integrations/github/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/integrations/github/tsconfig.json
++++ b/packages/integrations/github/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/mastery-runtime-compat/tsconfig.json b/packages/mastery-runtime-compat/tsconfig.json
+index a34530faf..f5d5a8f0f 100644
+--- a/packages/mastery-runtime-compat/tsconfig.json
++++ b/packages/mastery-runtime-compat/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "../config/tsconfig/base.json",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/sales-knowledge/tsconfig.json b/packages/sales-knowledge/tsconfig.json
+index baa49e30e..3c4bb59a2 100644
+--- a/packages/sales-knowledge/tsconfig.json
++++ b/packages/sales-knowledge/tsconfig.json
+@@ -4,7 +4,7 @@
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "resolveJsonModule": true,
+-    "baseUrl": ".",
++    "types": ["node"],
+     "paths": {
+       "@reading-advantage/knowledge-space-core": [
+         "../knowledge-space-core/dist/index.d.ts"
+diff --git a/packages/types/tsconfig.json b/packages/types/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/types/tsconfig.json
++++ b/packages/types/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/packages/ui/package.json b/packages/ui/package.json
+index c276e8f35..8b213f8ab 100644
+--- a/packages/ui/package.json
++++ b/packages/ui/package.json
+@@ -21,8 +21,7 @@
+   ],
+   "scripts": {
+     "build": "tsup && tsc -p tsconfig.build.json --emitDeclarationOnly",
+-    "dev": "tsup --watch",
+-    "dev:dts": "tsc -p tsconfig.build.json --emitDeclarationOnly --watch",
++    "dev": "tsup --watch --onSuccess \"tsc -p tsconfig.build.json --emitDeclarationOnly\"",
+     "test": "vitest run",
+     "lint": "eslint src/"
+   },
+diff --git a/packages/utils/package.json b/packages/utils/package.json
+index 80ce5cdd7..8bbfabd15 100644
+--- a/packages/utils/package.json
++++ b/packages/utils/package.json
+@@ -33,8 +33,7 @@
+   ],
+   "scripts": {
+     "build": "tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm && tsc -p tsconfig.build.json --emitDeclarationOnly",
+-    "dev": "tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm --watch",
+-    "dev:dts": "tsc -p tsconfig.build.json --emitDeclarationOnly --watch",
++    "dev": "tsup src/index.ts src/cn.ts src/ffmpeg-process.ts src/hooks/index.ts src/structured-error.ts --format esm --watch --onSuccess \"tsc -p tsconfig.build.json --emitDeclarationOnly\"",
+     "test": "vitest run",
+     "lint": "eslint src/"
+   },
+diff --git a/packages/webhooks/tsconfig.json b/packages/webhooks/tsconfig.json
+index c17da14a9..abf5b3840 100644
+--- a/packages/webhooks/tsconfig.json
++++ b/packages/webhooks/tsconfig.json
+@@ -1,6 +1,7 @@
+ {
+   "extends": "@reading-advantage/config/tsconfig",
+   "compilerOptions": {
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src"
+   },
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 0b235ac15..ae79bd1cd 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -2405,6 +2405,9 @@ importers:
+       jsdom:
+         specifier: 'catalog:'
+         version: 29.1.1(@noble/hashes@1.8.0)
++      oxc-parser:
++        specifier: 0.148.0
++        version: 0.148.0
+       react:
+         specifier: 19.2.9
+         version: 19.2.9
+@@ -2445,9 +2448,9 @@ importers:
+ 
+   packages/activity-tutorial:
+     dependencies:
+-      typescript:
+-        specifier: 7.0.2
+-        version: 7.0.2
++      oxc-parser:
++        specifier: 0.148.0
++        version: 0.148.0
+       zod:
+         specifier: 'catalog:'
+         version: 3.25.76
+@@ -2863,6 +2866,9 @@ importers:
+       globals:
+         specifier: 'catalog:'
+         version: 16.5.0
++      oxc-parser:
++        specifier: 0.148.0
++        version: 0.148.0
+       tailwindcss:
+         specifier: 'catalog:'
+         version: 4.1.18
+@@ -2979,6 +2985,9 @@ importers:
+       '@types/qrcode':
+         specifier: ^1.5.6
+         version: 1.5.6
++      esbuild:
++        specifier: 0.28.1
++        version: 0.28.1
+       typescript:
+         specifier: 7.0.2
+         version: 7.0.2
+@@ -17346,8 +17355,7 @@ snapshots:
+ 
+   '@oxc-project/types@0.139.0': {}
+ 
+-  '@oxc-project/types@0.148.0':
+-    optional: true
++  '@oxc-project/types@0.148.0': {}
+ 
+   '@paralleldrive/cuid2@2.3.1':
+     dependencies:
+@@ -24609,7 +24617,6 @@ snapshots:
+       '@oxc-parser/binding-win32-arm64-msvc': 0.148.0
+       '@oxc-parser/binding-win32-ia32-msvc': 0.148.0
+       '@oxc-parser/binding-win32-x64-msvc': 0.148.0
+-    optional: true
+ 
+   p-limit@2.3.0:
+     dependencies:

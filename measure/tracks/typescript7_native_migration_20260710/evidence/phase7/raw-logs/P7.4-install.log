@@ -1,0 +1,29 @@
+GATE=P7.4-install
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/manifest-install-importer-only.sh /home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7 apps/marketing oxc-parser=0.148.0
+START_EPOCH=1796253264
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-candidate-p7
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=8.52
+MEMAVAIL_MB_START=17991
+SWAPFREE_KIB_START=5117468
+DISK_FREE_MB=482870
+Scope: all 49 workspace projects
+Already up to date
+Done in 358ms using pnpm v11.8.0
+FIRST_EXIT=0
+FIRST_LOCK_DIFF_LINES=
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+AssertionError: oxc-parser
+LOCK_DIFF_LINES=
+Scope: all 49 workspace projects
+Already up to date
+Done in 356ms using pnpm v11.8.0
+FROZEN_EXIT=0
+TSC_VERSION=Version 7.0.2
+SWAPFREE_KIB_END=5117472
+DISK_FREE_MB_END=482875
+EXIT=0
+ELAPSED_S=2

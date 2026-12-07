@@ -1,0 +1,30 @@
+GATE=P6.6-backend-consumer-control
+CMD=cd packages/backend && timeout 600 corepack pnpm@11.8.0 exec vitest run src/jobs/__tests__/durable-job-architecture.red.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.6-backend-consumer-control.json
+START_EPOCH=1796221089
+TREE_DIR=/home/daniebo/Desktop/rama-worktrees/ts7-phase5
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=3.27
+MEMAVAIL_MB_START=17266
+SWAPFREE_KIB_START=2151360
+DISK_FREE_MB=461394
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/packages/backend
+
+stderr | src/jobs/__tests__/durable-job-architecture.red.test.ts
+DATABASE_URL is not set — database operations will fail at query time.
+
+ ✓ src/jobs/__tests__/durable-job-architecture.red.test.ts (2 tests) 648ms
+     ✓ keeps durable table ownership in approved roots with reviewed exceptions  625ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:18:10
+   Duration  1.62s (transform 700ms, setup 0ms, import 875ms, tests 648ms, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json6/P6.6-backend-consumer-control.json
+SWAPFREE_KIB_END=2151376
+DISK_FREE_MB_END=461393
+EXIT=0
+ELAPSED_S=2

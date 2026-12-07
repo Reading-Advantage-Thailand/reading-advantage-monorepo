@@ -1,0 +1,71 @@
+GATE=H2
+CMD=CI=true timeout 600 corepack pnpm@11.8.0 exec vitest run tests/security-upgrade-version-guard.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=/home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json/H2-closeout.json
+START_EPOCH=1796204362
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+NODE_VERSION=24.19.0
+LOAD1_START=15.15
+MEMAVAIL_MB_START=17169
+SWAPFREE_KIB_START=2192700
+DISK_FREE_MB=473126
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5
+
+ ❯ tests/security-upgrade-version-guard.test.ts (30 tests | 1 failed) 1125ms
+     ✓ key next@16.2.9 fails the next floor with the required labels 2ms
+     ✓ a comment containing 16.2.9 does not fail a next@16.4.6 key (A1) 1ms
+     ✓ sharp@0.35.6 passes the 0.35.5 floor 0ms
+     ✓ only zod@3.25.76 with prefix 4. fails missing_line (no 3.x treated as the fix) 0ms
+     ✓ brace-expansion@5.0.11 does not hide the older 1. floor 0ms
+     ✓ an empty packages: section fails (A4) 0ms
+     ✓ an empty guard list fails (A4) 0ms
+     ✓ a scoped name @sentry/nextjs@10.59.0 is not skipped (A7) 0ms
+     ✓ an added override key for a package outside the guard list fails and names the key 0ms
+     ✓ an added override value below the fixed version fails and names the key 0ms
+     ✓ an added override value across a major fails and names the key 0ms
+     ✓ an added 0.x override that leaves the floored minor fails and names the key 0ms
+     ✓ an added override range fails and names the key 0ms
+     ✓ a changed required override pin fails and names the key 0ms
+     ✓ a correct added override key on the floored line passes 0ms
+     ✓ an added pin of an invented no-fix version fails and names the key 0ms
+     ✓ an entry with an invented fixed version fails and names the package 0ms
+     ✓ is not empty (A4) 0ms
+     ✓ requires presence on every row 1ms
+     ✓ does not floor a package with no patched release 1ms
+     ✓ does not require the out-of-scope major packages 0ms
+     ✓ the open majors list is non-empty and records an advisory, versions, and a reason 0ms
+     ✓ zod appears only with prefix 4. 0ms
+     ✓ js-yaml appears only with floors 3.15.2 and 4.3.2 0ms
+     × fails while any locked version sits below the fixed version of a critical or high advisory 11ms
+     ✓ keeps the ten override pins exact and allows only a same-line floor pin 1ms
+     ✓ the catalog sharp range is ^0.35.5 and no other catalog range changes 1ms
+     ✓ keeps nodeLinker: hoisted 0ms
+     ✓ minimumReleaseAgeExclude still lists vinext@0.2.0 and phaser@4.2.1, nothing else 0ms
+     ✓ every direct next/react/react-dom entry in a workspace manifest equals the override  1101ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/security-upgrade-version-guard.test.ts > live version guard > fails while any locked version sits below the fixed version of a critical or high advisory
+Error: version-guard failures (1):
+advisory=GHSA-5p2g-fcmc-qvqq GHSA-w3rx-r6r6-pgpr missing_line=image-size 2.
+ ❯ tests/security-upgrade-version-guard.test.ts:471:13
+    469|     const failures = evaluateGuard(locked, GUARD_ENTRIES);
+    470|     if (failures.length > 0) {
+    471|       throw new Error(`version-guard failures (${failures.length}):\n$…
+       |             ^
+    472|     }
+    473|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  16:39:23
+   Duration  1.34s (transform 68ms, setup 0ms, import 83ms, tests 1.13s, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json/H2-closeout.json
+SWAPFREE_KIB_END=2192728
+DISK_FREE_MB_END=473117
+EXIT=1
+ELAPSED_S=3

@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 7: App regressions (future, 1 to 2 working days) - carry-forward at the new HEAD
+commits: none
+tests_run: P7_CLOSEOUT_RERUN=1 bash measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts/closeout-p7-command.sh ran 99 tests at audited HEAD 54985607e and ended OK; python3 -m unittest measure.tests.test_typescript7_native_migration_phase7_apps.P7ScopeTests with P7_GREEN_COMMITS holding the three new commit ids ran 1 test and ended OK; git diff --name-only 41fd9a63a..54985607e listed 13 paths with 0 outside measure/; git diff 41fd9a63a..54985607e over pnpm-lock.yaml, package.json, pnpm-workspace.yaml, .github, and .gcloudignore was empty; sha256 of each of the three new gate copies equaled the sha256 of the file that ran at /tmp/opencode; a secret scan over the three new scripts matched no key, token, or password value
+files_changed: measure/runs/typescript7_native_migration_20260710/review-b-5498560.json, measure/runs/typescript7_native_migration_20260710/review-b-5498560.log
+plan_updates: none
+known_failures: none
+dispositions: none
+handoff: No blocker and no open note. The carry-forward range holds records and three gate copies only, all 13 paths under measure/, and the lock, root, CI, ignore, and candidate paths did not move. The three gate bodies are byte for byte the bodies that produced the recorded logs, and no secret or network call sits in them. My two notes are decided: F1 keeps oxc-parser undeclared in Primary until Phase 9 rewrites the manifests, and F2 records the upload listing over-count of 162 files with the note that the ignore rules do not explain it. The candidate stays local, nothing was pushed, and retry_recommendation is none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

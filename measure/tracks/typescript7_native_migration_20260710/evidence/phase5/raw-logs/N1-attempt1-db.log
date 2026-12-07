@@ -1,0 +1,64 @@
+GATE=N1
+CMD=bash /home/daniebo/Desktop/rama-worktrees/ts7-phase5/measure/tracks/typescript7_native_migration_20260710/evidence/phase5/scripts/n-job.sh N1
+START_EPOCH=1796190891
+HEAVY_RUN_ACTIVE=1
+HEAVY_PRIORITY=p2
+LOAD1_START=5.47
+MEMAVAIL_MB_START=16742
+SWAPFREE_KIB_START=2282572
+DISK_FREE_MB=484225
+
+ RUN  v4.1.8 /home/daniebo/Desktop/rama-worktrees/ts7-phase5/apps/science-advantage
+
+[vitest.integration] Migrating test DB → postgresql://postgres:postgres@localhost:5432/science_advantage_test
+[migrate] DIRECT_DATABASE_URL is not set; falling back to DATABASE_URL.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: connect ECONNREFUSED 127.0.0.1:5432
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 5432
+}
+
+Node.js v24.19.0
+No test files found, exiting with code 1
+
+filter: lib/observability/__tests__/eslint-no-console.test.ts, lib/observability/__tests__/eslint-no-console.exclusions.test.ts, lib/observability/__tests__/eslint-no-console.adversarial.test.ts
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**, e2e/**, **/*.e2e.spec.{ts,tsx}, lib/ci-gates/**
+
+JSON report written to /home/daniebo/Desktop/rama-worktrees/ts7-phase5-probe/json/N1-control-1.json
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: Drizzle migrate exited with status 1 (DATABASE_URL=postgresql://postgres:postgres@localhost:5432/science_advantage_test).
+ ❯ runDrizzleMigrate lib/test/run-drizzle-migrate.ts:46:11
+     44|   }
+     45|   if (result.status !== 0) {
+     46|     throw new Error(
+       |           ^
+     47|       `Drizzle migrate exited with status ${result.status} (DATABASE_U…
+     48|     );
+ ❯ Object.globalSetup [as setup] vitest.integration.global-setup.ts:22:3
+ ❯ TestProject._initializeGlobalSetup ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:10730:50
+ ❯ Vitest.initializeGlobalSetup ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:13729:35
+ ❯ ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:13572:6
+ ❯ ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:13601:11
+ ❯ ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:13463:19
+ ❯ startVitest ../../node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:14538:8
+ ❯ start ../../node_modules/vitest/dist/chunks/cac.C9xsMMkH.js:2340:15
+ ❯ CAC.run ../../node_modules/vitest/dist/chunks/cac.C9xsMMkH.js:2318:2
+
+
+
+
+STEP_EXIT_1=1
+COMBINED_EXIT=1
+SWAPFREE_KIB_END=2282760
+DISK_FREE_MB_END=484226
+EXIT=1
+ELAPSED_S=0
