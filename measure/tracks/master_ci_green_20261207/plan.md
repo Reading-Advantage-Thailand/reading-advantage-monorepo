@@ -67,5 +67,7 @@ Rules:
   - Evidence:
 - [ ] Task 1.14: Pin turbo in `apps/reading-advantage/Dockerfile:22` to `turbo@2.9.18` (as `apps/storytime/Dockerfile` does), then run `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs`. Light gate: the guard covers it.
   - Evidence:
-- [ ] Task 1.15: Verify master CI after 1.2 to 1.12 and 1.14. A full-matrix run has no assertion failure.
+- [ ] Task 1.15: apply the input snapshot pin refresh (cherry-pick e32b4f1fb from branch ts7/closeout-20261208; one file packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, 2 lines) so measure/doctor.sh exits 0; it matches the www CD path filter: the PM sets the www deploy window
+  - Evidence:
+- [ ] Task 1.16: Verify master CI after 1.2 to 1.12 and 1.14. A full-matrix run has no assertion failure.
   - Evidence:
