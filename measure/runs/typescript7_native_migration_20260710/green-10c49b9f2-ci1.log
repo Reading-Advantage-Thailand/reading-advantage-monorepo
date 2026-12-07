@@ -1,0 +1,83 @@
+# Measure Junior Green report: Phase 9 follow-up (real CI)
+
+- Role: Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No deploy ran.
+- `phase_base_sha`: `f81a6f5cc5813eb71394cc20c05b01fcb63ecc68` (resolves; ancestor of HEAD).
+- `role_base_sha`: `42fa54794d8548b16b1ef27f7952298f6cb401d0` (resolves; the pre-role HEAD; the tree was clean).
+- The committed Red change `010ddcb7f` sits inside `phase_base_sha..HEAD` (verified by merge-base).
+- No committed Red test was edited. No archive move. No final closeout metadata.
+
+## Task 1: the shadcn ratchet loader (commit `eb9bdf644`)
+
+- `scripts/ci/shadcn-ratchet.mjs` now exports `loadModule(name, root)`.
+- The loader anchors resolution at `packages/config/package.json` under `root`.
+  That host copy resolves `typescript` 5.9.3 while the root resolves 7.0.2.
+- Every workspace module load the script performs goes through the loader.
+- The `did not load` message and the exit 2 for a real load failure stay.
+- No workspace override was added. No `typescript5` alias owner was added.
+- The exception-set guards pass unmodified, including the measured-count case
+  `241 lint messages in 54 files and 36 local copies` with exit 0.
+
+## Task 2: the www `apps/` hash scan base (commit `e66ac6739`)
+
+- `apps/www-reading-advantage/src/lib/__tests__/primary-page-images.test.ts`
+  no longer shells `git diff master...HEAD` directly.
+- The new `selectDiffRange` helper picks the base: `master`, then
+  `origin/master`, then the `merge-base HEAD origin/master` SHA for detached
+  checkouts. Five unit assertions cover the helper.
+- When no base resolves and no `.git` history is available, the test skips with
+  an explicit logged reason only when `GITHUB_BASE_REF` is unset. A pull request
+  build ranges from `origin/$GITHUB_BASE_REF` and never silently passes: an
+  unresolvable PR base throws.
+- The original intent is unchanged: added 64-character hash lines under `apps/`
+  still fail the test.
+- `pnpm --filter www-reading-advantage exec vitest run
+  src/lib/__tests__/primary-page-images.test.ts`: 14 tests, 13 passed,
+  1 failed. The failure is the pre-existing `drift guard` brief-content case;
+  it fails identically at the base commit (9 tests, 1 failed, same case). The
+  fixed `repository` scan and the 5 new base-resolution cases pass.
+- `pnpm --filter www-reading-advantage run check-types`: exit 0.
+
+## Task 3: the Measure records (commit `10c49b9f2`)
+
+- `measure/lessons-learned.md`: 52 lines to 48 lines. The four oldest
+  non-protected bullets moved verbatim to the new
+  `measure/lessons-learned-archive.md` (header plus the four rows). The
+  `ai_adapter_package` closeout entry stays live. The ai cap test allows 51.
+- `measure/tech-debt.md`: restored exactly the
+  `audit_20260603_housekeeping_batch` row that names F-101 and F-202 as
+  **Resolved** by `ai_adapter_package_20260603` from
+  `measure/tech-debt-archive.md` line 9, verbatim. The file is at the cap
+  (split length 51, allowed), so no archive pass was needed.
+- `pnpm --filter @reading-advantage/ai test`: 33 files passed, 1 skipped;
+  264 tests passed, 3 skipped.
+
+## Other gates
+
+- `pnpm vitest run scripts/ci`: 15 files passed; 244 tests passed, 1 skipped.
+- `node scripts/ci/typescript-resolution.mjs --mode gate`: 43/43 workspaces on
+  the default compiler, second default 0, no copy below the workspace.
+- `bash measure/doctor.sh` was not run: the strategy documents its pre-existing
+  V2 reconciliation failure, and no architecture source changed here.
+
+## Anti-pattern check before committing
+
+- A5: plan task text cites only gate results that exited 0 above.
+- A6: `measure/tracks.md` was not touched; no resolved claim was written.
+- A7: no `rg -v` filter was weakened.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up (real CI)
+baseline_sha: f81a6f5cc5813eb71394cc20c05b01fcb63ecc68
+commits: eb9bdf644 (ratchet loader); e66ac6739 (www diff base); 10c49b9f2 (records)
+tests_run: Red command 7 passed; ai 264 passed 3 skipped; www file 13 passed 1 pre-existing failed; scripts/ci 244 passed 1 skipped; resolution 43/43 second-default 0
+files_changed: scripts/ci/shadcn-ratchet.mjs; apps/www-reading-advantage/src/lib/__tests__/primary-page-images.test.ts; measure/lessons-learned.md; measure/lessons-learned-archive.md (new); measure/tech-debt.md
+plan_updates: Phase 9 follow-up task evidence follows in the plan-evidence commit with these SHAs
+known_failures: www drift-guard brief-content case fails identically at base (external brief drift, not this change)
+handoff: Green done for the three follow-up items with SHA evidence above; review roles scope the five changed or new files; final Green HEAD follows in the plan-evidence commit; facts changed: none
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && SHADCN_LINT_DIR=/tmp/opencode/shadcn-lint-merge pnpm vitest run scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs'
+END_MEASURE_AGENT_RESULT
