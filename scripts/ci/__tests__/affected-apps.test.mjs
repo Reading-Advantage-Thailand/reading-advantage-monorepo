@@ -57,6 +57,7 @@ const UTILS_ROWS = [
 
 /** The rows that depend on `packages/integrations/github` through the workspace graph. */
 const INTEGRATIONS_ROWS = [
+  "accounts",
   "codecamp-advantage",
   "marketing",
   "primary-advantage",
@@ -348,14 +349,14 @@ describe("P1 premise guards", () => {
     );
   });
 
-  it("P-03 integrations_rows=6", () => {
+  it("P-03 integrations_rows=7", () => {
     const packages = workspaceGraph(workspaceFiles());
     const rows = dependentsOf("@reading-advantage/integrations-github", packages).filter((name) =>
       ALL_ROWS.includes(name),
     );
     requirePremise(
-      rows.length === 6,
-      `integrations_rows=${rows.length} instead of 6: ${rows.join(",")}`,
+      rows.length === 7,
+      `integrations_rows=${rows.length} instead of 7: ${rows.join(",")}`,
     );
   });
 });
@@ -812,7 +813,7 @@ describe("P1 group B: the cases from the measured facts", () => {
     const rows = dependentsOf("@reading-advantage/integrations-github", packages).filter((name) =>
       ALL_ROWS.includes(name),
     );
-    requirePremise(rows.length === 6, `integrations_rows=${rows.length} instead of 6`);
+    requirePremise(rows.length === 7, `integrations_rows=${rows.length} instead of 7`);
     const head = commitChanges(dir, {
       write: { "packages/integrations/github/src/index.ts": "export const github = false;\n" },
     });
