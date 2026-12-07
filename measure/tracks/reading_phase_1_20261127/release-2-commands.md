@@ -131,27 +131,34 @@ and keep traffic unchanged.
 ```bash
 read -s -p "Demo password: " DEMO_PASSWORD; echo
 read -s -p "Admin password: " ADMIN_PASSWORD; echo
-curl -s -c cookies-demo.txt -D headers-demo.txt -o /dev/null -w '%{http_code}\n' -X POST "$TAG_URL/api/auth/login" -H 'Content-Type: application/json' -d "{\"username\":\"demo\",\"password\":\"$DEMO_PASSWORD\"}"
+curl -s -c cookies-demo.txt -D headers-demo.txt -o login-demo.json -w '%{http_code}\n' -X POST "$TAG_URL/api/auth/login" -H 'Content-Type: application/json' -d "{\"username\":\"demo\",\"password\":\"$DEMO_PASSWORD\"}"
 grep -ci '^set-cookie:' headers-demo.txt
 curl -s -c cookies-admin.txt -o /dev/null -w '%{http_code}\n' -X POST "$TAG_URL/api/auth/login" -H 'Content-Type: application/json' -d "{\"username\":\"admin\",\"password\":\"$ADMIN_PASSWORD\"}"
 ```
 
 Expected output: `200`, at least 1 cookie, `200`. A wrong password gives 401.
 `<DEMO_PASSWORD>` and `<ADMIN_PASSWORD>` are typed at the prompt only. Stop on
-any other status.
+any other status. The login body is `{success:true,user:{id,...}}`; the demo id
+below comes from it (the game body carries no user id).
+
+```bash
+export DEMO_ID=$(python3 -c "import json;print(json.load(open('login-demo.json'))['user']['id'])")
+```
 
 Pick one article, one MCQ, and one short-answer question from the live bodies
-(no database login needed):
+(no database login needed). Body shapes: the articles list is
+`{results:[...]}`, the MCQ list is `{results:[...]}`, the short-answer body is
+`{result:{id,...}}`:
 
 ```bash
 curl -s -b cookies-demo.txt "$TAG_URL/api/v1/articles" -o articles.json -w '%{http_code}\n'
-export ARTICLE_ID=$(python3 -c "import json;print(json.load(open('articles.json'))['articles'][0]['id'])")
+export ARTICLE_ID=$(python3 -c "import json;print(json.load(open('articles.json'))['results'][0]['id'])")
 curl -s -b cookies-demo.txt "$TAG_URL/api/v1/articles/$ARTICLE_ID" -o article.json -w '%{http_code}\n'
 curl -s -b cookies-demo.txt "$TAG_URL/api/v1/articles/$ARTICLE_ID/questions/mcq" -o mcq.json -w '%{http_code}\n'
-export MCQ_ID=$(python3 -c "import json;print(json.load(open('mcq.json'))['questions'][0]['id'])")
-export SAQ_ARTICLE_ID=$(python3 -c "import json;print(json.load(open('articles.json'))['articles'][1]['id'])")
+export MCQ_ID=$(python3 -c "import json;print(json.load(open('mcq.json'))['results'][0]['id'])")
+export SAQ_ARTICLE_ID=$(python3 -c "import json;print(json.load(open('articles.json'))['results'][1]['id'])")
 curl -s -b cookies-demo.txt "$TAG_URL/api/v1/articles/$SAQ_ARTICLE_ID/questions/sa" -o saq.json -w '%{http_code}\n'
-export SAQ_ID=$(python3 -c "import json;print(json.load(open('saq.json'))['questions'][0]['id'])")
+export SAQ_ID=$(python3 -c "import json;print(json.load(open('saq.json'))['result']['id'])")
 ```
 
 Expected output: `200` on every call with non-empty bodies. Stop on any
@@ -176,7 +183,6 @@ student, so the student-only route accepts it; an admin account gets 403 here.
 Stop on any other status.
 
 ```bash
-DEMO_ID=$(python3 -c "import json;d=json.load(open('game.json'));print(d.get('userId') or d.get('user_id'))")
 curl -s -b cookies-demo.txt -o xplogs.json -w '%{http_code}\n' "$TAG_URL/api/v1/users/$DEMO_ID/xp-logs"
 ```
 
@@ -270,3 +276,16 @@ gcloud scheduler jobs describe Refresh-Demo-Acc --project=reading-advantage --lo
 
 Expected output: `ENABLED`. The PM watches the next scheduled run and
 confirms it answers 200. Stop if the state differs.
+
+## Run record 2026-12-07 (PM 11:12)
+
+Release 2 is live. Build 3ed4089b, digest
+sha256:8d7184b53946d4f6241d9f9a509dd3108350f3c470c4caba04f66c22ede2b6a2, of
+commit 3a13f6c18. Revision reading-advantage-web-00817-zup, tag mono-3a13f6c,
+100 % traffic since 11:06 ICT.
+
+Tag-URL checks all 200: sign-in, demo login, admin login, articles, article,
+mcq, saq, answer, game (xp 9), xp-logs, rating. Demo refresh: 200, reset true,
+demo login 200 after, xp-logs 0 rows. Public sign-in 200 x3, public demo login
+200, 0 errors and 0 5xx in the first 5 minutes. Scheduler job Refresh-Demo-Acc
+ENABLED (02:00 daily). Rollback target reading-advantage-web-00815-hiy stays.
