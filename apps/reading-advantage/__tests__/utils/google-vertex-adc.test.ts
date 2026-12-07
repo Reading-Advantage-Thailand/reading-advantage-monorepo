@@ -89,7 +89,7 @@ function setEnv(next: Record<string, string | undefined>): void {
  */
 function loadGoogleModule(): { options: FactoryOptions | undefined; thrown: unknown } {
   jest.resetModules();
-  const sdk = require("@reading-advantage/ai/internal-sdk") as {
+  const sdk = jest.requireMock("@reading-advantage/ai/internal-sdk") as {
     createVertex: jest.Mock;
   };
   sdk.createVertex.mockClear();

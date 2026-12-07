@@ -60,7 +60,7 @@ const FAKE_SERVICE_ACCOUNT_KEY = JSON.stringify({
  */
 function loadStorageModule(): { calls: unknown[][]; thrown: unknown } {
   jest.resetModules();
-  const storageModule = require("@google-cloud/storage") as {
+  const storageModule = jest.requireMock("@google-cloud/storage") as {
     Storage: jest.Mock;
   };
   storageModule.Storage.mockClear();
