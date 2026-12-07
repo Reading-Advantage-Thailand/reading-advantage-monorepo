@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import { salesMasteryProjectionReceipts } from "@reading-advantage/db";
+import { salesMasteryProjectionReceipts } from "../schema/sales-mastery.js";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
