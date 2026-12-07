@@ -134,3 +134,5 @@ describe("reading storage uses ADC only (Red)", () => {
     expectAdcOnlyConstruction(calls);
   });
 });
+
+export {};
