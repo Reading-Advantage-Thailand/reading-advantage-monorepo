@@ -151,7 +151,7 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
   - Files: the evidence note from Task 1.
   - Done when: the note names the resolved `vinext` and `vite` versions with commands that
     reproduce them (`pnpm why vinext`, `pnpm why vite`).
-- [x] Task: Measure - User Manual Verification 'Phase 2: vinext 1.x upgrade (PM step 0)' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 2: vinext 1.x upgrade (PM step 0)' (Protocol in workflow.md) [commit: 12e057842]
   - PM 2026-11-21: not a human gate; closed on the automated evidence of the phase: the Phase 2 gate logs and the three review results.
 
 ### Red phase evidence (Mid Red, 2026-11-05)
@@ -736,7 +736,7 @@ Next.js and Reading remain the two `[~]` tracks; TS7 stays queued `[ ]`.
 - Whole trial module (not a TR8 gate; gate only at phase closeout per 5b.10): exit 1, `Ran 244 tests`, `FAILED (failures=12)`, no `errors=`. Ten are the known `P3TrialFixFinalTests` TR5-GF residual under the PM cap. Two are `P3TrialFixG4Tests` guards (`test_positive_control_exact_consumers`, `test_negative_variants_exact_consumers`) that read the live trial TypeScript install through `_g4_unstable_members` and now fail with FileNotFoundError because the PM removed the trial path. Both are reported, not fixed; no committed test changed.
 - Phase 2 module: exit 1, `Ran 36 tests`, `FAILED (failures=5)`, exactly the five known stale names, unchanged.
 - Implementation commit: `2c0df4cd00974e04ad3ec02903845792d88c3708` (record, nine after logs, canonical role log). No product source, manifest, lockfile, trial file, or patch changed. TR7 do-not-use warning preserved. Manual Phase 3 user verification stays open.
-- [x] Task: Measure - User Manual Verification 'Phase 3: TypeScript 7 trial (PM step 1)' (Protocol in workflow.md). Evidence: `phase-3-verification.md`; PM decision 2026-11-30 04:50 (42 valid pairs, median TS7/TS5.9 time 1.389 / 38.9% slower, peak RSS 0.471 / 52.9% lower; 40 regressions 18 fixed, 22 held, 0 open; 19 peers + 20 JA-1 pairs verified; TR7 Review A failed test meaning; report DO NOT USE FOR ROLLOUT; stay TS5.9.3, no rollout, no second compiler in CI, Phase 5 not started). PM accepts trial evidence, not the Phase 3 mechanical gate. TR7 and TR8 markers and the do-not-use warning stay unchanged. Phase acceptance still to run. No shelf after this record; the remainder is shelved only after the immutable Phase 3 acceptance (PM instruction).
+- [x] Task: Measure - User Manual Verification 'Phase 3: TypeScript 7 trial (PM step 1)' (Protocol in workflow.md). Evidence: `phase-3-verification.md`; PM decision 2026-11-30 04:50 (42 valid pairs, median TS7/TS5.9 time 1.389 / 38.9% slower, peak RSS 0.471 / 52.9% lower; 40 regressions 18 fixed, 22 held, 0 open; 19 peers + 20 JA-1 pairs verified; TR7 Review A failed test meaning; report DO NOT USE FOR ROLLOUT; stay TS5.9.3, no rollout, no second compiler in CI, Phase 5 not started). PM accepts trial evidence, not the Phase 3 mechanical gate. TR7 and TR8 markers and the do-not-use warning stay unchanged. Phase acceptance still to run. No shelf after this record; the remainder is shelved only after the immutable Phase 3 acceptance (PM instruction). [commit: 79dea1486]
 
 #### Phase 3 acceptance and shelf record (PM 2026-11-30 04:50, picker run 6575)
 
@@ -4342,10 +4342,10 @@ Progress: Phase 8 accepted 2026-12-05 at bc58348f5; Phase 9 next.
 
 ## Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days) [checkpoint: 1455a3c]
 
-Progress: Phase 9 accepted 2026-12-07 at 1455a3cac; the merge and the real CI runs wait for the PM.
+Progress: Phase 9 phase acceptance passed 2026-12-07 at 1455a3cac. PR #11 merged as d54faad08 on 2026-12-07 13:58 UTC; PR #12 (prune fix) merged as 778c1d5eb on 2026-12-07 16:32 UTC; www served revision 00278-q2t, then 00279-hx4. The track is merged and shipped. Final acceptance FAILED on 2026-12-08 (`measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json`) and is open on F1 and F2; closeout is not done.
 
 - [x] Task: Switch the root compiler and CI, one app at a time, Primary Advantage last.
-  - Evidence: phase acceptance PASS at 1455a3cac (phase-acceptance-1455a3c.json); candidate ts7/phase9-20261205 at cd8f6cb39 (local, never pushed); open for the PM (owner pm): the three real CI runs and the merge of the candidate to master (not claimed done).
+  - Evidence: phase acceptance PASS at 1455a3cac (phase-acceptance-1455a3c.json); candidate ts7/phase9-20261205 at cd8f6cb39 (never pushed on its own). PR #11 merged as d54faad08 on 2026-12-07 13:58 UTC; PR #12 (prune fix) merged as 778c1d5eb on 2026-12-07 16:32 UTC; www served revision 00278-q2t, then 00279-hx4. The track is merged and shipped. Final acceptance FAILED on 2026-12-08 (`measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json`) and is open on F1 and F2; closeout is not done.
   - What: make TypeScript 7 the single default native CLI; update the one CI type gate
     (`tsc --noEmit`), the TS7 test runner, and TS7 app builds. No second compiler in the CI type
     gate. Keep the named tool-only TypeScript 5.9.3 exceptions from Phase 5 isolated from the
@@ -4378,7 +4378,7 @@ Progress: Phase 9 accepted 2026-12-07 at 1455a3cac; the merge and the real CI ru
       - Result: `[x]` 13 app sequences run in the 9c.5 order; all type gates 0 diagnostics at 7.0.2; baseline-equal apps science 10, storytime 10, www 1, codecamp 4, accounting 1, sales 3, primary 6; Primary Cloud Build `752e6995-dfc5-44fe-824e-7eec1fb55b17` finished SUCCESS (3M54S, build only; `evidence/phase9/raw-logs/P9.3-primary-cloudbuild.log`, `evidence/phase9/P9.3-primary-cloudbuild-submit.log`)
 - [x] Task: Update operator documents and run Measure doctor. [commit: fb7fa24a9]
   - Progress: operator documents and doctor done in Phase 9 (P9.4); the original authoring commit was 0909098ea on ts7/phase5-20261202, and fb7fa24a9 applies its measure/tech-stack.md change to this branch. The track final acceptance is a separate role run recorded under measure/runs; it ran after the PM decided and merged PR #11 and PR #12 (merge d54faad08, 778c1d5eb).
-  - Evidence: phase acceptance PASS at 1455a3cac (phase-acceptance-1455a3c.json); candidate ts7/phase9-20261205 at cd8f6cb39 (local, never pushed); open for the PM (owner pm): the three real CI runs and the merge of the candidate to master (not claimed done).
+  - Evidence: phase acceptance PASS at 1455a3cac (phase-acceptance-1455a3c.json); candidate ts7/phase9-20261205 at cd8f6cb39 (never pushed on its own). PR #11 merged as d54faad08 on 2026-12-07 13:58 UTC; PR #12 (prune fix) merged as 778c1d5eb on 2026-12-07 16:32 UTC; www served revision 00278-q2t, then 00279-hx4. The track is merged and shipped. Final acceptance FAILED on 2026-12-08 (`measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json`) and is open on F1 and F2; closeout is not done.
   - What: update `measure/tech-stack.md` and operator notes for the one-compiler setup, named
     exceptions, and rollback. Run `measure/generate.sh`, `measure/doctor.sh`, aggregate lint, test,
     check-types and build gates, and one final review pass.
@@ -4640,6 +4640,6 @@ Progress: Phase 9 accepted 2026-12-07 at 1455a3cac; the merge and the real CI ru
   - No committed Red test changed. No push ran. No Next build ran. No
     repo-graph or build-graph ran.
 
-- [x] Task: Import the ts7 track tests, strategy, and follow-ups from ts7/phase5-20261202 as a record.
+- [x] Task: Import the ts7 track tests, strategy, and follow-ups from ts7/phase5-20261202 as a record. [commit: 01e97e70e]
   - Evidence: the commit with subject "chore(measure): import ts7 tests and followups" on this branch. Files: `measure/tests/test_typescript7_native_migration_phase5` to `phase9` modules (6), `followups.md`, `test-strategy.md`, `metadata.json`, `measure/doctor.sh`, this plan. No branch merge ran. `measure/tech-debt.md` and `measure/generated/*` stay at HEAD. The 3 `measure/tech-debt.md` rows from the branch live in `followups.md`. `measure/doctor.sh`: exit 1 at step 4 (architecture input snapshot hash), same at clean HEAD. Phase 9 modules: Ran 69 tests, failures=34, all from unset `P9_CAND_DIR`, `P9_PHASE_BASE`, `P9_GREEN_COMMITS`, `P9_P5_CAND_DIR`.
   - What: copy Phase 5-9 Red tests, followups.md, test-strategy.md; three-way merge plan.md, metadata.json, doctor.sh, tech-debt.md, generated files; no branch merge.
