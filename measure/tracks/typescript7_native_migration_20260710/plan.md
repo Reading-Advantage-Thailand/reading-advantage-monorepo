@@ -1427,6 +1427,32 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
      5 passed. Auth check-types exits 0. The `dist/` folders are restored.
      No Red test changed. No push ran.
 
+## Phase 9 follow-up 7 (real CI): api timeouts, dev scratch paths, turbo build edge, accounts dep, reading jest mapping
+
+- Green evidence (Junior Green, follow-up 7/7b): implementation commits `aac114132`
+  (api barrel tests pass `30000`), `933415cb7` (9 test files use `os.tmpdir()`
+  scratch dirs), `cd079ff1a` (turbo `check-types` also waits on `^build`),
+  `b630e17f2` (accounts devDepends on `@reading-advantage/domain`, lockfile
+  accounts importer only), `5f44dc9be` (reading jest maps
+  `practice-core/srs-rating` and `timing-baseline` to `src/practice/`), plus
+  consequence commits `f630ec1c9` (affected-apps premise `INTEGRATIONS_ROWS`
+  6 to 7 with `accounts`, forced by Guard E) and `399dc4c62` (arch report-pin
+  refresh, findings unchanged), and run log `green-399dc4c62-ci7.log` in
+  commit `a561aba6b`.
+  - Red command rerun: exit 0 (A 2 passed, C 2 passed, D+E 4 passed).
+  - Six reading suites: 5 passed, 1 skipped by design (no `DATABASE_URL`);
+    before the mapping fix 5 failed on the `srs-rating` locate error.
+  - `pnpm vitest run scripts/ci`: 17 files, 250 passed and 1 skipped, exit 0.
+  - Resolution gate: 43/43 with second default 0, exit 0.
+  - Turbo dry `check-types --filter=accounts...`: `accounts#check-types`
+    waits on `@reading-advantage/domain#build`.
+  - Scoped build from clean dist state (`backend...`,
+    `knowledge-space-core...`): 6/6; rebuilt dists byte-identical.
+  - Architecture sequence: first check failed only on the report hash;
+    one pin refresh ran; rerun clean (files=7218, findings=881,
+    parseErrors=0) with debt clean (0/0/0).
+  - No committed Red test changed. No push ran. No Next build ran.
+
 ## Phase 9 follow-up 5 (real CI): www drift guard diff scope
 
 - Green evidence (Junior Green, follow-up 5): implementation commit `6278f9959`
