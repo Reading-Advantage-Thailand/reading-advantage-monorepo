@@ -285,9 +285,99 @@ describe("page images", () => {
   });
 });
 
+/**
+ * The outcome of picking the base of the `apps/` hash scan.
+ */
+interface DiffBase {
+  /** The git range for the scan, or null when the scan must skip. */
+  readonly range: string | null;
+  /** The logged reason when the scan skips, or null when it runs. */
+  readonly skipReason: string | null;
+}
+
+/**
+ * Picks the diff range for the `apps/` hash scan from probe results.
+ * A pull request build always ranges from `origin/$GITHUB_BASE_REF` and
+ * never skips. Outside a pull request the base is `master`, then
+ * `origin/master`, then the merge base. No resolvable base means skip.
+ * @param masterOk True when a local `master` ref resolves.
+ * @param originMasterOk True when `origin/master` resolves.
+ * @param mergeBaseSha The `merge-base HEAD origin/master` SHA, or null.
+ * @param githubBaseRef The `GITHUB_BASE_REF` value, or undefined.
+ * @returns The range to scan, or the skip reason.
+ */
+function selectDiffRange(
+  masterOk: boolean,
+  originMasterOk: boolean,
+  mergeBaseSha: string | null,
+  githubBaseRef: string | undefined,
+): DiffBase {
+  if (githubBaseRef) {
+    return { range: `origin/${githubBaseRef}...HEAD`, skipReason: null };
+  }
+  if (masterOk) {
+    return { range: "master...HEAD", skipReason: null };
+  }
+  if (originMasterOk) {
+    return { range: "origin/master...HEAD", skipReason: null };
+  }
+  if (mergeBaseSha) {
+    return { range: `${mergeBaseSha}...HEAD`, skipReason: null };
+  }
+  return {
+    range: null,
+    skipReason:
+      "no local master ref, no origin/master ref, and no merge-base with origin/master; " +
+      "no .git history is available for the apps/ hash scan",
+  };
+}
+
+/**
+ * Probes git for a resolvable scan base.
+ * @returns The range to scan, or the skip reason.
+ */
+function resolveDiffRange(): DiffBase {
+  const githubBaseRef = process.env.GITHUB_BASE_REF;
+  if (githubBaseRef) {
+    const ref = `origin/${githubBaseRef}`;
+    try {
+      execFileSync("git", ["rev-parse", "--verify", ref], {
+        cwd: APP_ROOT,
+        stdio: "ignore",
+      });
+    } catch {
+      throw new Error(
+        `pull request base ${ref} does not resolve; cannot scan apps/ for added hashes`,
+      );
+    }
+    return selectDiffRange(false, false, null, githubBaseRef);
+  }
+  const probe = (args: string[]): string | null => {
+    try {
+      return execFileSync("git", args, {
+        cwd: APP_ROOT,
+        encoding: "utf8",
+      }).trim();
+    } catch {
+      return null;
+    }
+  };
+  const masterOk = probe(["rev-parse", "--verify", "master"]) !== null;
+  const originMasterOk = probe(["rev-parse", "--verify", "origin/master"]) !== null;
+  const mergeBase = probe(["merge-base", "HEAD", "origin/master"]);
+  const mergeBaseSha =
+    mergeBase !== null && /^[0-9a-f]{40}$/.test(mergeBase) ? mergeBase : null;
+  return selectDiffRange(masterOk, originMasterOk, mergeBaseSha, undefined);
+}
+
 describe("repository", () => {
   it("adds no 64-character hash to any file under apps/ (hash lines: 0)", () => {
-    const diff = execFileSync("git", ["diff", "master...HEAD", "--", "apps/"], {
+    const base = resolveDiffRange();
+    if (base.range === null) {
+      console.warn(`primary-page-images: ${base.skipReason}; skipping the hash scan.`);
+      return;
+    }
+    const diff = execFileSync("git", ["diff", base.range, "--", "apps/"], {
       cwd: APP_ROOT,
       encoding: "utf8",
       maxBuffer: 256 * 1024 * 1024,
@@ -297,6 +387,43 @@ describe("repository", () => {
       .filter((line) => line.startsWith("+") && !line.startsWith("+++"))
       .filter((line) => /[0-9a-f]{64}/.test(line));
     expect(hits.length, "hash lines: 0").toBe(0);
+  });
+});
+
+describe("diff base resolution", () => {
+  it("prefers the local master ref when it resolves", () => {
+    expect(selectDiffRange(true, true, "a".repeat(40), undefined)).toEqual({
+      range: "master...HEAD",
+      skipReason: null,
+    });
+  });
+
+  it("falls back to origin/master when no local master ref exists", () => {
+    expect(selectDiffRange(false, true, "a".repeat(40), undefined)).toEqual({
+      range: "origin/master...HEAD",
+      skipReason: null,
+    });
+  });
+
+  it("falls back to the merge base for detached checkouts", () => {
+    const sha = "b".repeat(40);
+    expect(selectDiffRange(false, false, sha, undefined)).toEqual({
+      range: `${sha}...HEAD`,
+      skipReason: null,
+    });
+  });
+
+  it("ranges a pull request build from origin/$GITHUB_BASE_REF and never skips", () => {
+    expect(selectDiffRange(false, false, null, "master")).toEqual({
+      range: "origin/master...HEAD",
+      skipReason: null,
+    });
+  });
+
+  it("skips with a logged reason only when no base resolves outside a pull request", () => {
+    const base = selectDiffRange(false, false, null, undefined);
+    expect(base.range).toBeNull();
+    expect(base.skipReason).toContain("no local master ref");
   });
 });
 
