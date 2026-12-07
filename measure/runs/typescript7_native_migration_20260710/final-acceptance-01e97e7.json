@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "typescript7_native_migration_20260710",
+  "phase": "track final acceptance",
+  "track_base_sha": "01e97e70e7eca014789a06538bec4d85b9fe6680",
+  "role_base_sha": "01e97e70e7eca014789a06538bec4d85b9fe6680",
+  "baseline_sha": "01e97e70e7eca014789a06538bec4d85b9fe6680",
+  "audited_head_sha": "01e97e70e7eca014789a06538bec4d85b9fe6680",
+  "status": "fail",
+  "summary": "Final acceptance fails. The TypeScript 7 product gates pass, but the acceptance chain is not bound to current HEAD. Phases 1-3 lack passing acceptance results. The registry and plan contain stale post-merge claims and incomplete task evidence. Measure doctor also exits 1.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: Every passing Phase 5-9 audited HEAD is outside current HEAD ancestry. Rationale: git merge-base --is-ancestor returns 1 for 93bfd165a, 6584875dc, 03ddf5e43, bc58348f5, and 1455a3cac. Only ts7/phase5-20261202 contains them. Imported JSON does not establish acceptance lineage.",
+    "F2 [Blocker] phase-acceptance: Phases 1-3 have no passing phase-acceptance result. Rationale: phase-1-acceptance-result.json is fail, phase-acceptance-79dea148.json is fail, and no Phase 2 acceptance result exists. Historical decisions close the work, but they do not meet the required passing-result chain. Phase 4 is validly deferred:daniel."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] final-acceptance: The registry and plan retain pre-merge status after PR #11 and PR #12 merged. Rationale: measure/tracks.md:49 and plan.md:4345,4348,4381 call the candidate unmerged and list CI and merge as open. Both merge commits are ancestors of HEAD. This fails plan and registry truthfulness.",
+    "F4 [Major] final-acceptance: measure/doctor.sh exits 1 at architecture step 4. Rationale: the input snapshot pin does not match current bytes. The live architecture gate passes with files=7219, findings=881, parseErrors=0, and debt 0/0/0. The pre-existing failure still misses the stated doctor closeout gate.",
+    "F5 [Major] final-acceptance: Three completed tasks lack commit SHA evidence in their task blocks. Rationale: plan.md:154-155, plan.md:739, and plan.md:4643-4645 name decisions or a commit subject without a SHA. The closeout standard requires SHA evidence for every completed task.",
+    "N1 [Nit] final-acceptance: Post-Phase-9 follow-ups lack their cited independent review and acceptance artifacts. Rationale: no Review A artifacts exist for ac9d33dcc or b34168b74. Surviving Red/Green logs, current gates, and supplied CI/CD facts support behavior, but independent review provenance is incomplete.",
+    "N2 [Nit] final-acceptance: The configured Shadcn gate reports six passes and one skip, not seven passes. Rationale: SHADCN_LINT_DIR is unset, so the measured-count case skips by documented design. The earlier seven-pass claim needs its original environment for reproduction.",
+    "N3 [Nit] final-acceptance: The Phase 9 candidate-environment rerun reports 68 passes and one expected post-merge failure. Rationale: test_merge_not_done requires an unmerged candidate, while PR #11 merged it. The other 68 guards pass."
+  ],
+  "evidence": [
+    "HEAD binding: git rev-parse HEAD returned 01e97e70e7eca014789a06538bec4d85b9fe6680. The tracked tree stayed clean.",
+    "Path diff: git diff --name-only 01e97e70e7eca014789a06538bec4d85b9fe6680 HEAD produced no paths and exited 0.",
+    "Baseline ancestry: each Phase 5-9 phase_base_sha is an ancestor of its audited HEAD; all five commands exited 0.",
+    "Current ancestry: all five audited-HEAD ancestry commands exited 1. git branch -a --contains lists only ts7/phase5-20261202 for each result.",
+    "AC1-AC3: plan.md:133-153 records the vinext peer check, the 1.2.0 upgrade, and its gates. Phase 2 has no phase-acceptance artifact (F2).",
+    "AC4-AC8: plan.md:285-377 records the TS7 trial, controls, regression classes, and consumer plan. plan.md:741-748 preserves the failed Phase 3 acceptance as non-authoritative history.",
+    "AC9-AC11: plan.md:1179-1209 marks every Cloudflare task [b] with deferred:daniel. No task claims completion.",
+    "AC12-AC14: PROJECT_CHECKS passed with TS_CHECK_TYPES_WORKSPACES=43, TS_DEFAULT_MATCH=43, TS_SECOND_DEFAULT=0, and TS_COPY_BELOW_WS=0. Four aliases and one config host remain isolated at 5.9.3.",
+    "AC15: .github/workflows/ci.yml adds the resolution gate in both jobs. Fifteen CI result files exist under evidence/phase9/ci-runs. Supplied facts classify final master failures as known rows and flakes.",
+    "AC16: measure/tech-stack.md:48 and 245-257 name TypeScript 7.0.2, five exceptions, and rollback. evidence/phase9/operator-notes.md:21-25 names the rollback proof.",
+    "AC17-AC18: current CI guards pass without a new type escape. plan.md:240-257 records the vinext 1.4.6 decision and Oxc dispositions.",
+    "AC19-AC20: evidence/phase5/tool-decisions.json records named tool decisions. phase-acceptance-1455a3c.json:32-36 records app builds and compiler proof.",
+    "AC21: PR #11 merge d54faad087 and PR #12 merge 778c1d5eb are ancestors of HEAD. Candidate cd8f6cb39 is an ancestor of PR #11.",
+    "PROJECT_LINT passed: 1 file, 6 tests passed, 1 skipped. PROJECT_TESTS passed: 21 files, 263 tests passed, 1 skipped.",
+    "Architecture rerun passed after a clean scoped build: 6 tasks succeeded. The six generated dist directories were removed afterwards, restoring their absent state.",
+    "Doctor output: ARCHITECTURE reports a tool failure because the analyzer input snapshot hash differs. DOCTOR exits 1.",
+    "Phase 9 environment values came from green-1455a3cac-p9flip.log:18. The rerun used candidate cd8f6cb39 and passed 68 of 69 guards.",
+    "PR #12 evidence: 50f23f2bf changes one line in packages/config/package.json. The docker prune guard survives in scripts/ci/__tests__/docker-prune-frozen-install.test.mjs.",
+    "A5 scan: rg 'PASS=[0-9]+.*FAIL=0|all checks pass' plan.md returned no match. A9 scan found zero tests/*.sh references to archived active-track paths.",
+    "Plan markers: no [~] or [ ] task exists. Every [b] task has an owner. Three [x] task blocks lack SHA evidence (F5).",
+    "Post-merge evidence gap: no Review A or acceptance artifact exists for ac9d33dcc or b34168b74. Green logs ci1-ci10 and plan evidence survive.",
+    "Supplied production facts name revisions 00278-q2t and 00279-hx4, Storytime build af42c914, and master run 47867760892. No network verification was permitted."
+  ],
+  "commands": [
+    "git rev-parse HEAD => 01e97e70e7eca014789a06538bec4d85b9fe6680; tracked status empty",
+    "git diff --name-only 01e97e70e7eca014789a06538bec4d85b9fe6680 HEAD => empty, exit 0",
+    "git merge-base --is-ancestor <phase_base_sha> <audited_head_sha> for Phases 5-9 => all exit 0",
+    "git merge-base --is-ancestor <audited_head_sha> HEAD for 93bfd165a, 6584875dc, 03ddf5e43, bc58348f5, 1455a3cac => all exit 1",
+    "PROJECT_LINT via heavy-run => exit 0; 6 passed, 1 skipped",
+    "PROJECT_CHECKS via heavy-run => exit 0; 43/43 defaults at 7.0.2, second default 0",
+    "PROJECT_TESTS via heavy-run => exit 0; 21 files, 263 passed, 1 skipped",
+    "Scoped turbo build via heavy-run => 6 successful, 6 total; generated dist state restored",
+    "pnpm architecture:check --skip-input-snapshot-pin --policy v2 via heavy-run => exit 0; files=7219, findings=881, parseErrors=0, debt 0/0/0",
+    "bash measure/doctor.sh via heavy-run => exit 1; analyzer input snapshot hash mismatch",
+    "Both Phase 9 modules with candidate environment via heavy-run => 68 passed, 1 failed; only test_merge_not_done fails after the approved merge",
+    "python3 archived-path scan over tests/*.sh => 0 archived track references",
+    "rg 'PASS=[0-9]+.*FAIL=0|all checks pass' measure/tracks/typescript7_native_migration_20260710/plan.md => no match, exit 1"
+  ],
+  "changed_files": [
+    "measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json",
+    "measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.log"
+  ],
+  "test_strategy_violations": [
+    "9c.15 Q15 and 9c.16 item 6: measure/doctor.sh exits 1 instead of 0."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/k3.1-pro#high, picker run_id 9007",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The live resolution gate proves 43/43 TypeScript 7 defaults, and current CI tests pass; acceptance lineage and doctor fail."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "Current gates are meaningful, but follow-up review artifacts are missing and the Shadcn measured-count case skips."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The migration diff stays on compiler and CI paths; follow-ups include disclosed CI repairs in other track areas."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 2,
+      "evidence": "Live command evidence is strong, but acceptance ancestry is absent and registry and task records are stale."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high, picker run_id 8659",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-649975d passes after five real defects; my current resolution gate also reports 43/43 with no second default."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "openai/gpt-6.2-sol#high, picker run_id 8645",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-b-2bab91e correctly bounds the security delta; I rechecked current manifests and the resolution gate."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high, picker run_id 8660",
+      "agreed": true,
+      "score": 4,
+      "evidence": "adversarial-testing-649975d records real residual guard gaps with companion coverage; current scripts/ci tests pass."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high, picker run_id 8644",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-2bab91e found five concrete remediation defects; review-a-649975d and the current gate confirm their closure."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high, picker run_id 8573",
+      "agreed": true,
+      "score": 5,
+      "evidence": "adversarial-testing-4957782 reproduced six guard failures; the rerun and current gates confirm the repaired behavior."
+    }
+  ]
+}

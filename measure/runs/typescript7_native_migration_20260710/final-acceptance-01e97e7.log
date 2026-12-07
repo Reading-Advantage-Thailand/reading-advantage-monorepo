@@ -1,0 +1,37 @@
+Final acceptance verdict: FAIL.
+
+Verified product gates:
+- PROJECT_LINT: exit 0; 6 passed, 1 skipped.
+- PROJECT_CHECKS: exit 0; 43/43 defaults at 7.0.2, second default 0.
+- PROJECT_TESTS: exit 0; 21 files, 263 passed, 1 skipped.
+- Scoped build: 6/6 succeeded. Live architecture check: files=7219, findings=881, parseErrors=0, debt 0/0/0.
+- Phase 9 modules with candidate environment: 68 passed, 1 failed. Only the obsolete post-merge guard fails.
+
+Blocking findings:
+- F1: every passing Phase 5-9 audited HEAD is outside current HEAD ancestry.
+- F2: Phases 1-3 have no passing phase-acceptance result.
+
+Major findings:
+- F3: the registry and plan retain pre-merge status after PR #11 and PR #12.
+- F4: measure/doctor.sh exits 1 on the analyzer input snapshot pin.
+- F5: three completed task blocks lack commit SHA evidence.
+
+Deviations:
+- Follow-up Review A and acceptance artifacts are missing. Red/Green logs and current behavior evidence survive.
+- The Shadcn measured-count case skips without SHADCN_LINT_DIR.
+- The final Phase 9 merge guard is obsolete after the approved merge.
+- Production and final CI facts come from the orchestrator brief because network access was forbidden.
+
+No code, test, plan, registry, metadata, or archive file changed. Generated build dist state was restored. No commit ran.
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: typescript7_native_migration_20260710
+phase: track final acceptance
+commits: none
+tests_run: PROJECT_LINT pass 6/1 skipped; PROJECT_CHECKS pass 43/43; PROJECT_TESTS pass 263/1 skipped; architecture pass files=7219 findings=881 parseErrors=0 debt 0/0/0; doctor fail exit 1; Phase 9 candidate run 68 pass 1 post-merge failure
+files_changed: measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json and final-acceptance-01e97e7.log
+plan_updates: none
+known_failures: F1 acceptance HEADs outside current ancestry; F2 missing passing Phases 1-3; F3 stale registry and plan; F4 doctor exit 1; F5 missing task SHA evidence
+handoff: do not close out; establish valid acceptance lineage and phase coverage, correct records, make doctor exit 0, then rerun final acceptance
+END_MEASURE_AGENT_RESULT

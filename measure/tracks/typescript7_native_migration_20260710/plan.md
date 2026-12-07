@@ -4643,3 +4643,23 @@ Progress: Phase 9 phase acceptance passed 2026-12-07 at 1455a3cac. PR #11 merged
 - [x] Task: Import the ts7 track tests, strategy, and follow-ups from ts7/phase5-20261202 as a record. [commit: 01e97e70e]
   - Evidence: the commit with subject "chore(measure): import ts7 tests and followups" on this branch. Files: `measure/tests/test_typescript7_native_migration_phase5` to `phase9` modules (6), `followups.md`, `test-strategy.md`, `metadata.json`, `measure/doctor.sh`, this plan. No branch merge ran. `measure/tech-debt.md` and `measure/generated/*` stay at HEAD. The 3 `measure/tech-debt.md` rows from the branch live in `followups.md`. `measure/doctor.sh`: exit 1 at step 4 (architecture input snapshot hash), same at clean HEAD. Phase 9 modules: Ran 69 tests, failures=34, all from unset `P9_CAND_DIR`, `P9_PHASE_BASE`, `P9_GREEN_COMMITS`, `P9_P5_CAND_DIR`.
   - What: copy Phase 5-9 Red tests, followups.md, test-strategy.md; three-way merge plan.md, metadata.json, doctor.sh, tech-debt.md, generated files; no branch merge.
+
+## Phase 10: Closeout exception (PM 2026-12-08)
+
+- [~] Task: Record the final-acceptance exception F1 and F2 and archive the track.
+  - Exception (F1, F2): owner PM, dated 2026-12-08 01:40 ICT. The PM archives this track as "shipped, acceptance lineage exception" (Option 2). No consolidated acceptance cycle runs. No Measure subagent role wrote this record.
+    - Final acceptance `01e97e7` (`measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json`) has status `fail`. Two findings block it.
+    - F1: the Phase 5-9 acceptance heads are recorded on branch `ts7/phase5-20261202`. They are not ancestors of master. The code reached master through the merge branch of PR #11.
+    - F2: Phases 1-3 have no passing phase-acceptance result.
+    - The PM accepted F1 and F2 as one exception. The evidence is:
+      - Merge commits `d54faad08` (PR #11, 2026-12-07 13:58 UTC) and `778c1d5eb` (PR #12, 2026-12-07 16:32 UTC).
+      - Merge CI run 47867760892. It failed only on known rows and flakes. The track `master_ci_green_20261207` owns them.
+      - CD runs 47836370767 and 47867760856 (www, success).
+      - www revisions `00278-q2t`, then `00279-hx4`. Revision `00279-hx4` serves 100 percent of traffic. Public pages return 200. The PM check on 2026-12-08 found 0 errors and 0 5xx since the deploy.
+      - Reading release 2: revision `reading-advantage-web-00817-zup` (tag `mono-3a13f6c18`).
+      - The resolution gate: 43/43 workspaces, second default 0 (log: `measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.log`).
+    - What this exception does not claim:
+      - No consolidated re-acceptance ran.
+      - The review artifacts for follow-ups 1 to 10 are missing. They lived in removed worktrees.
+      - `measure/doctor.sh` exits 1 at the architecture input snapshot pin on this tree. The pin refresh `e32b4f1fb` moved to the track `master_ci_green_20261207`.
+      - Phase 4 (Cloudflare) stays `[b]` with `deferred:daniel`.
