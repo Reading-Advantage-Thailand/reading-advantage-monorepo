@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: credential_rotation_20261206
+phase: Phase 1
+baseline_sha: e78375bd60a725812b38b0743dcbdf2be76c8dc2
+phase_base_sha: e78375bd60a725812b38b0743dcbdf2be76c8dc2
+role_base_sha: 1419316e212d8728caf04ddaf4982658a1733042
+commits: 5b8454b46488c67af2ae9099c3537b9aec8c69fc (test fix); this log commit
+tests_run: pnpm architecture:check --skip-input-snapshot-pin --policy v2 through heavy-run before the edit exits 1 with architecture debt: new-debt (additions=5, removals=3, renames=1); after the edit it exits 1 with architecture debt: baseline-reduction-required (additions=0, removals=3, renames=1), findings 883 to 878; CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="storage-adc-only" exits 0 with 4 passed; --testPathPatterns="google-vertex-adc" exits 0 with 7 passed; --testPathPatterns="build-chain-keyless" exits 0 with 5 passed; pnpm --filter reading-advantage check-types with the built dists deleted and apps/reading-advantage/tsconfig.tsbuildinfo cleared exits 1 with 1457 error TS lines and 0 lines in storage-adc-only.test.ts, google-vertex-adc.test.ts and build-chain-keyless.test.ts (127 lines with the package dists present, because those dists resolve the workspace types)
+files_changed: apps/reading-advantage/__tests__/utils/storage-adc-only.test.ts, apps/reading-advantage/__tests__/utils/google-vertex-adc.test.ts, measure/tracks/credential_rotation_20261206/plan.md, measure/runs/credential_rotation_20261206/red-5b8454b46-r3.log
+plan_updates: one line under 1.2b
+known_failures: architecture check after the edit still exits 1 with baseline-reduction-required (additions=0, removals=3, renames=1); the reconciled baseline and the refreshed pin are the next role's commit, not this Red commit
+red_kind: gap_closing
+gaps: five commonjs-require debt additions of the two tests under the V2 architecture check
+breakage_proof: before the edit the full V2 check with the refreshed pin reports architecture debt: new-debt (additions=5, removals=3, renames=1) with the five literal require lines in storage-adc-only.test.ts:63 and google-vertex-adc.test.ts:92; after changing only those two calls to jest.requireMock the same check reports baseline-reduction-required (additions=0, removals=3, renames=1); the before run is the mutation proof, and no separate scratch analyzer run was made because a scratch copy needs a full 7222-module scan
+handoff: The next role commits the pin refresh (saved diff /tmp/opencode/cred-r3-pin-refresh-before.diff; a preview after the edit reports no write required) and reconciles the baseline for removals=3 and renames=1. Only the two authorized test files change in the fix commit; every assertion keeps its meaning, the storage test keeps export {} and the TS2451-free state holds. Tasks 1.2 and 1.2b stay [~]. No push, no gcloud, no network. The built package dists and tsconfig.tsbuildinfo were deleted again.
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: CI=true pnpm --filter reading-advantage test --runInBand --testPathPatterns="storage-adc-only"
