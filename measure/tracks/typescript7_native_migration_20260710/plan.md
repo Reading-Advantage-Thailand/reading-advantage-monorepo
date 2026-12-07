@@ -1343,3 +1343,28 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
     check-types and build gates, and one final review pass.
   - Done when: no migration-caused regression remains against the fresh Phase 8 baseline; no
     Critical or High finding is open; documents name TypeScript 7 and one rollback command.
+
+## Phase 9 follow-up (real CI): shadcn ratchet under the TypeScript 7 root
+
+- [~] Task: Make the shadcn ratchet load eslint and `@typescript-eslint/parser` through the
+  `packages/config` host copy, with no new workspace exception.
+  - What: real CI on draft PR #11 exits 2 at the Shadcn lint ratchet step. The parser reads
+    `ts.Extension.Cjs` from the root TypeScript 7.0.2. The host copy resolves TypeScript 5.9.3.
+  - Done when: the ratchet measures 241 lint messages in 54 files and 36 local copies; a fixture
+    with no loadable parser exits 2; the workspace overrides and the four `typescript5` alias
+    owners keep the text at `f81a6f5cc5813eb71394cc20c05b01fcb63ecc68`.
+  - Red evidence (Mid Red, Phase 9 follow-up): the new file
+    `scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs` holds 7 tests.
+    The command is `HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash
+    /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd
+    /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && SHADCN_LINT_DIR=/tmp/opencode/shadcn-lint-merge
+    pnpm vitest run scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs'`.
+    The result is 3 failed and 4 passed tests, with no setup error.
+    The two loader cases fail because `loadModule` is not exported yet.
+    The measured-count case fails with exit 2 and the `Cjs` load message.
+    The four guard cases pass: the root TypeScript 7.0.2 check, the negative
+    control, the workspace overrides text, and the four `typescript5` owners.
+  - Green seam: export `loadModule(name, root)` from
+    `scripts/ci/shadcn-ratchet.mjs`. Resolve each name from
+    `packages/config/package.json` under `root`. That anchor gives
+    TypeScript 5.9.3. Add no workspace override and no alias owner.
