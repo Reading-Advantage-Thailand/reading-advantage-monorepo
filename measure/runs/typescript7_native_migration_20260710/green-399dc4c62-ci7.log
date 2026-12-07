@@ -1,0 +1,49 @@
+# Measure Junior Green report: Phase 9 follow-up 7/7b (real CI), guards A/C/D/E plus reading jest mapping
+
+- Role: Junior Green. Track: `typescript7_native_migration_20260710`.
+- Phase: Phase 9 follow-up 7/7b (real CI). Worktree: `/home/daniebo/Desktop/rama-worktrees/ts7-merge-p9`.
+- Branch: `ts7/merge-20261207`. No push ran. No Next build ran. No full suite ran.
+- `phase_base_sha`: `a6d2cf339b944ffdb8288500267795730700ee41` (resolves; in HEAD history).
+- `role_base_sha`: `85d14df17f9a76828782b84a2e6d6cbe5f22fd` (resolves; pre-role HEAD).
+- Committed Red change is inside `phase_base_sha..HEAD` (80f94f4bd, c5a8f664a). No committed Red test changed.
+- Pre-edit rerun of the Red command failed on every guard: A `route_import_without_timeout_count=2 (lines 38, 46)`; C 11 hits in 9 files; D missing `^build` edge; E missing accounts domain devDependency. All negative controls passed.
+
+## Implementation (one commit each)
+
+- Commit `aac114132`: `packages/api/src/__tests__/no-google-routes.test.ts` lines 38 and 46 pass `, 30000` as the explicit vitest timeout. No other text changed.
+- Commit `933415cb7`: 9 files replace hardcoded `/tmp/opencode` scratch paths with `os.tmpdir()` bases (`mkdtempSync(join(tmpdir(), '<same prefix>-'))`; arch roots become `join(tmpdir(), "architecture-v2-red")` with `mkdir recursive` bases; the reading comment rewords to `qa-reports/student-flows.md test C1b`). Behavior unchanged.
+- Commit `cd079ff1a`: `turbo.json` `check-types` `dependsOn` is now `["^build", "^check-types"]`. No other task edge changed.
+- Commit `b630e17f2`: `apps/accounts/package.json` gains `"@reading-advantage/domain": "workspace:*"` in devDependencies. The offline `pnpm install --lockfile-only` re-resolution pruned 200 unrelated `typescript@7.0.2` platform lines, so the lockfile was reverted and only the accounts importer entry was added in the same form as the neighbouring importers (byte-identical to the tool output). `--frozen-lockfile --offline --filter accounts` then passes.
+- Commit `5f44dc9be`: `apps/reading-advantage/jest.config.ts` gains precise mapper entries for `practice-core/srs-rating` and `practice-core/timing-baseline` to `src/practice/$1.ts`. Every other mapper entry kept. Node check proves all three `practice/` targets exist and the generic entry is untouched.
+- Commit `f630ec1c9` (consequence, disclosed): `scripts/ci/__tests__/affected-apps.test.mjs` premise `INTEGRATIONS_ROWS` gains `accounts` and 6 becomes 7. Guard E makes accounts a transitive dependent of `integrations-github` (accounts devDepends on domain, domain devDepends on integrations-github), so the real graph now has 7 rows and the script correctly returns accounts. This file holds no committed Red test of this phase. The premise guard exists to force exactly this acknowledgement.
+- Commit `399dc4c62` (analyzer pins): `analyzer-reconciliation.v2.json` pin refresh. The first `architecture:check` after the edits failed only on the report hash (`Implementation and test tree hash does not match current bytes`); findings were unchanged. One refresh with `pnpm architecture:pin:refresh --acknowledge --budget-s 1500` moved `analyzerInputSnapshotSha256`, `implementationAndTestTreeSha256`, and `reportSha256s` (implementation tree bytes unchanged). Rerun is clean. No source file changed for this.
+
+## Before/after: reading six suites
+
+- Before (tree with dist absent): 5 failed suites, 1 passed (`Test Suites: 5 failed, 1 passed, 6 total`; `Tests: 2 failed, 9 passed, 11 total`). All 5 failures are the mapper defect (`Could not locate module @reading-advantage/practice-core/srs-rating mapped under packages/` via `srs-engine review-processor.ts:22`).
+- After: `Test Suites: 1 skipped, 5 passed, 5 of 6 total`; `Tests: 1 skipped, 21 passed, 22 total`. The skip is `xp-live-cross-route-replay` by design (`liveDescribe` skips without `DATABASE_URL`; `XP_LIVE_STRICT` unset). No suite fails.
+
+## Green result
+
+- Red command (guards A, C, D, E): exit 0. A 2 passed; C 2 passed; D+E 4 passed (8 tests total).
+- `pnpm vitest run scripts/ci`: 17 files passed, 250 passed and 1 skipped (251), exit 0.
+- Resolution gate `node scripts/ci/typescript-resolution.mjs --mode gate`: `TS_CHECK_TYPES_WORKSPACES=43`, `TS_DEFAULT_MATCH=43`, `TS_SECOND_DEFAULT=0`, exit 0.
+- `pnpm turbo run check-types --filter=accounts... --dry=json`: `accounts#check-types` lists `@reading-advantage/domain#build` and `@reading-advantage/domain#check-types` among its dependencies; every `check-types` task lists its `^build` dep. The build edge now appears.
+- Scoped build from clean dist state of `packages/backend` and `packages/knowledge-space-core`: `turbo run build --filter=@reading-advantage/backend... --filter=@reading-advantage/knowledge-space-core...` gives 6 successful, 6 total. Backup diff proves the rebuilt dists are byte-identical to the pre-existing ones; the backup is removed.
+- Architecture sequence: first `architecture:check --skip-input-snapshot-pin --policy v2` failed only on the report hash after the test/manifest edits; one pin refresh ran (see above); rerun is `architecture check: clean (files=7218, findings=881, parseErrors=0)`, `debt: clean (additions=0, removals=0, renames=0)`, exit 0.
+- No Red test changed. No push ran. No `report.implementationAndTestTreeSha256` widening beyond the refresh the check itself requires.
+
+MEASURE_AGENT_RESULT
+role: green
+status: complete
+track: typescript7_native_migration_20260710
+phase: Phase 9 follow-up 7/7b (real CI)
+baseline_sha: a6d2cf339b944ffdb8288500267795730700ee41
+commits: aac114132 (api timeout); 933415cb7 (dev paths); cd079ff1a (turbo edge); b630e17f2 (accounts dep); 5f44dc9be (jest mapping); f630ec1c9 (affected-apps premise 6 to 7); 399dc4c62 (arch pin refresh); plus the log commit that adds this file
+tests_run: Red command -> exit 0 (A 2 passed, C 2 passed, D+E 4 passed); six reading suites -> 5 passed 1 skipped by design (before: 5 failed 1 passed on the mapper defect); pnpm vitest run scripts/ci -> 17 files 250 passed 1 skipped exit 0; resolution gate -> 43/43 second default 0 exit 0; turbo dry -> accounts#check-types waits on domain#build; clean-dist scoped build -> 6/6; architecture:check -> clean/debt-clean exit 0 after one pin refresh
+files_changed: packages/api/src/__tests__/no-google-routes.test.ts, 9 dev-path test files (www primary-page-images, storytime phase2-a42, accounting drive-intake + intake-runner, reading flashcard-word-payload, 4 architecture-enforcement), turbo.json, apps/accounts/package.json, pnpm-lock.yaml (accounts importer only), apps/reading-advantage/jest.config.ts, scripts/ci/__tests__/affected-apps.test.mjs (premise only), packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pins only), measure/runs/typescript7_native_migration_20260710/green-399dc4c62-ci7.log
+plan_updates: pending (plan evidence entry follows in a separate commit)
+known_failures: none; every gate exits 0
+handoff: Green is complete. Five ordered fixes plus two disclosed consequence commits (affected-apps premise 6 to 7 forced by Guard E; arch pin refresh forced by the report hash). Request review of the f630ec1c9 premise update and the 399dc4c62 pin refresh alongside the five fixes. Facts changed: api barrel tests carry 30000 ms timeouts; scratch dirs come from os.tmpdir(); turbo check-types waits on ^build; accounts devDepends on domain; reading jest maps practice subpaths to src/practice; INTEGRATIONS_ROWS is 7 with accounts; arch pins 399dc4c62.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: HEAVY_MIN_AVAIL_MB=1500 HEAVY_PRIORITY=p2 bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/ts7-merge-p9 && pnpm --filter @reading-advantage/api exec vitest run src/__tests__/test-timeout-hygiene.test.ts; RA=$?; pnpm exec vitest run scripts/ci/__tests__/no-hardcoded-dev-paths.test.mjs; RC=$?; pnpm exec vitest run scripts/ci/__tests__/turbo-check-types-build-edge.test.mjs; RD=$?; test "$RA$RC$RD" = 000'
