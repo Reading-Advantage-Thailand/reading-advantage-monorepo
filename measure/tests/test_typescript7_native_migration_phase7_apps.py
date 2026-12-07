@@ -127,11 +127,11 @@ from measure.tests.test_typescript7_native_migration_phase5_tooling import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TRACK_ID = "typescript7_native_migration_20260710"
 TEST_MODULE_REL = "measure/tests/test_typescript7_native_migration_phase7_apps.py"
-PLAN_REL = "measure/tracks/typescript7_native_migration_20260710/plan.md"
-STRATEGY_REL = "measure/tracks/typescript7_native_migration_20260710/test-strategy.md"
-EVIDENCE7_REL = "measure/tracks/typescript7_native_migration_20260710/evidence/phase7"
-P5_RECORD_REL = "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/candidate-record.json"
-P3_PATCHES_REL = "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/patches"
+PLAN_REL = "measure/archive/typescript7_native_migration_20260710/plan.md"
+STRATEGY_REL = "measure/archive/typescript7_native_migration_20260710/test-strategy.md"
+EVIDENCE7_REL = "measure/archive/typescript7_native_migration_20260710/evidence/phase7"
+P5_RECORD_REL = "measure/archive/typescript7_native_migration_20260710/evidence/phase5/candidate-record.json"
+P3_PATCHES_REL = "measure/archive/typescript7_native_migration_20260710/evidence/phase3/trial/patches"
 RUNS_REL = "measure/runs/typescript7_native_migration_20260710"
 FROZEN_MODULES = (
     "measure/tests/test_typescript7_native_migration_phase1.py",
@@ -1566,10 +1566,10 @@ class P7ScopeTests(unittest.TestCase):
         if not raw:
             self.fail("P7_GREEN_COMMITS is unset")
         allowed_prefixes = (
-            "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/",
+            "measure/archive/typescript7_native_migration_20260710/evidence/phase7/",
             TEST_MODULE_REL,
             PLAN_REL,
-            "measure/tracks/typescript7_native_migration_20260710/followups.md",
+            "measure/archive/typescript7_native_migration_20260710/followups.md",
             RUNS_REL + "/",
             "measure/tech-debt.md",
         )
@@ -3398,7 +3398,7 @@ CLOUD_OLD_IGNORE_REL = f"{CLOUD_DIR_REL}/.gcloudignore"
 CLOUD_PROBE_NAME = "build-probe.js"
 CLOUD_SUMMARY_NAME = "build-summary.js"
 CLOUD_ROLE_SCRIPTS_REL = (
-    "measure/tracks/typescript7_native_migration_20260710/evidence/phase7/scripts"
+    "measure/archive/typescript7_native_migration_20260710/evidence/phase7/scripts"
 )
 CLOUD_LOG_NAME = "P7.5-build-candidate-cloudbuild.log"
 CLOUD_LOG_REL = EVIDENCE7_REL + "/raw-logs/" + CLOUD_LOG_NAME
@@ -7282,10 +7282,10 @@ CLOSE7_SCHEMA = "p7-closeout-1"
 CLOSE7_LOGS_REL = EVIDENCE7_REL + "/raw-logs"
 CLOSE7_CMD_REL = EVIDENCE7_REL + "/scripts/closeout-p7-command.sh"
 CLOSE7_P5_CMD_REL = (
-    "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/closeout-p5-command.sh"
+    "measure/archive/typescript7_native_migration_20260710/evidence/phase6/scripts/closeout-p5-command.sh"
 )
 CLOSE7_P6_CMD_REL = (
-    "measure/tracks/typescript7_native_migration_20260710/evidence/phase6/scripts/closeout-p6-command.sh"
+    "measure/archive/typescript7_native_migration_20260710/evidence/phase6/scripts/closeout-p6-command.sh"
 )
 CLOSE7_P5_HEAD = "37caa96df37c53f2b60c5bc05d701f3931c86c65"
 CLOSE7_P5_RAN = 81

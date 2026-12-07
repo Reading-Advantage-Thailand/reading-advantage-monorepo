@@ -1,10 +1,10 @@
 {
  "track_id": "typescript7_native_migration_20260710",
  "type": "chore",
- "status": "new",
+ "status": "done",
  "created_at": "2026-07-10T07:46:30Z",
- "updated_at": "2026-11-05T12:00:00Z",
- "description": "Move the monorepo to ONE compiler, TypeScript 7 (tsgo). Upgrade vinext to 1.x first, run a TypeScript 7 trial in a worktree, prepare for the Cloudflare move with a Node-only dependency inventory and adapter plan, then roll out after Daniel decides.",
+ "updated_at": "2026-12-08T00:00:00Z",
+ "description": "Shipped to master by PR #11 and PR #12; closed with a recorded acceptance lineage exception (owner PM, 2026-12-08), not a passing final acceptance",
  "estimated_tasks": 27,
  "actual_tasks": null,
  "escalation": {
@@ -31,5 +31,16 @@
    "reason": "defects in the changed lines of the Phase 9 remediation; cause class: an input class found one form at a time",
    "limit": "1 round (Red, Green), then Review A r4 and the adversarial rerun only; further findings go to tech-debt"
   }
- ]
+ ],
+ "completed": "2026-12-08",
+ "exception": {
+  "owner": "PM",
+  "date": "2026-12-08",
+  "findings": [
+   "F1",
+   "F2"
+  ],
+  "record": "measure/archive/typescript7_native_migration_20260710/plan.md, section \"Phase 10: Closeout exception (PM 2026-12-08)\"",
+  "final_acceptance": "measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json"
+ }
 }

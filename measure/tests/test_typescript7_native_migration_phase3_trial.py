@@ -804,9 +804,9 @@ def _trial_path_is_allowed(path: str) -> bool:
     Returns:
         True when a Green commit may touch the path.
     """
-    if path == "measure/tracks/typescript7_native_migration_20260710/plan.md":
+    if path == "measure/archive/typescript7_native_migration_20260710/plan.md":
         return True
-    if path.startswith("measure/tracks/typescript7_native_migration_20260710/evidence/phase3/"):
+    if path.startswith("measure/archive/typescript7_native_migration_20260710/evidence/phase3/"):
         return True
     if re.fullmatch(
         r"measure/runs/typescript7_native_migration_20260710/green-p3t-[^/]*\.log", path
@@ -2161,11 +2161,11 @@ class P3TrialScopeTests(unittest.TestCase):
         """Evidence, plan, the flat Green log, and tech debt pass."""
         self.assertTrue(
             _trial_path_is_allowed(
-                "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/trial-worktree.json"
+                "measure/archive/typescript7_native_migration_20260710/evidence/phase3/trial/trial-worktree.json"
             )
         )
         self.assertTrue(
-            _trial_path_is_allowed("measure/tracks/typescript7_native_migration_20260710/plan.md")
+            _trial_path_is_allowed("measure/archive/typescript7_native_migration_20260710/plan.md")
         )
         self.assertTrue(
             _trial_path_is_allowed(
@@ -2182,10 +2182,10 @@ class P3TrialScopeTests(unittest.TestCase):
             "apps/marketing/package.json",
             "packages/types/tsconfig.json",
             "apps/reading-advantage/src/x.ts",
-            "measure/tracks/typescript7_native_migration_20260710/compiler-baseline.json",
-            "measure/tracks/typescript7_native_migration_20260710/phase1-workspace-baseline.json",
-            "measure/tracks/typescript7_native_migration_20260710/surface-inventory.json",
-            "measure/tracks/typescript7_native_migration_20260710/capture-phase1-baseline.py",
+            "measure/archive/typescript7_native_migration_20260710/compiler-baseline.json",
+            "measure/archive/typescript7_native_migration_20260710/phase1-workspace-baseline.json",
+            "measure/archive/typescript7_native_migration_20260710/surface-inventory.json",
+            "measure/archive/typescript7_native_migration_20260710/capture-phase1-baseline.py",
             "measure/tests/test_typescript7_native_migration_phase2.py",
         ):
             self.assertFalse(_trial_path_is_allowed(path), path)
@@ -3171,7 +3171,7 @@ class P3TrialTypecheckTests(unittest.TestCase):
             return
         base_sha = _trial_base_sha(self)
         for rel in PHASE1_FILES:
-            code, output = _run_git(["diff", "--name-only", base_sha, "--", f"measure/tracks/{TRACK_ID}/{rel}"])
+            code, output = _run_git(["diff", "--name-only", base_sha, "--", f"measure/archive/{TRACK_ID}/{rel}"])
             if code != 0:
                 self.fail(f"TR2 baseline diff check stops for {rel}")
                 return
@@ -4835,7 +4835,7 @@ def _tr5_base_sha(test: unittest.TestCase) -> str:
     code, out = _run_git(
         [
             "show",
-            f"{value}:measure/tracks/typescript7_native_migration_20260710/test-strategy.md",
+            f"{value}:measure/archive/typescript7_native_migration_20260710/test-strategy.md",
         ]
     )
     if code != 0 or "## 5c. TR5 addendum" not in out:
@@ -8091,7 +8091,7 @@ class P3TrialFixG2Tests(unittest.TestCase):
         code, out = _run_git(
             [
                 "ls-files",
-                f"measure/tracks/{TRACK_ID}/evidence/phase3/trial",
+                f"measure/archive/{TRACK_ID}/evidence/phase3/trial",
             ]
         )
         if code != 0:
@@ -8143,7 +8143,7 @@ class P3TrialFixG2Tests(unittest.TestCase):
             self.fail("TR5 fixes.json holds no TR5-G2-B- or TR5-G2-A- gate")
             return
         code, out = _run_git(
-            ["ls-files", f"measure/tracks/{TRACK_ID}/evidence/phase3/trial"]
+            ["ls-files", f"measure/archive/{TRACK_ID}/evidence/phase3/trial"]
         )
         if code != 0:
             self.fail("TR5 driver scan of the committed trial folder failed")
@@ -9468,7 +9468,7 @@ class P3TrialFixG3Tests(unittest.TestCase):
         code, out = _run_git(
             [
                 "ls-files",
-                f"measure/tracks/{TRACK_ID}/evidence/phase3/trial",
+                f"measure/archive/{TRACK_ID}/evidence/phase3/trial",
             ]
         )
         if code != 0:
@@ -9521,7 +9521,7 @@ class P3TrialFixG3Tests(unittest.TestCase):
             self.fail("TR5 fixes.json holds no TR5-G3-B-, TR5-G3-A-, or TR5-G3-T- gate")
             return
         code, out = _run_git(
-            ["ls-files", f"measure/tracks/{TRACK_ID}/evidence/phase3/trial"]
+            ["ls-files", f"measure/archive/{TRACK_ID}/evidence/phase3/trial"]
         )
         if code != 0:
             self.fail("TR5 driver scan of the committed trial folder failed")
@@ -12140,7 +12140,7 @@ class P3TrialFixG4Tests(unittest.TestCase):
             [
                 "cat-file",
                 "-e",
-                f"HEAD:measure/tracks/{TRACK_ID}/evidence/phase3/trial/patches/G4.patch",
+                f"HEAD:measure/archive/{TRACK_ID}/evidence/phase3/trial/patches/G4.patch",
             ]
         )
         if code == 0:
@@ -13645,13 +13645,13 @@ class P3TrialFixFinalTests(unittest.TestCase):
     def test_tr4_frozen(self) -> None:
         """The TR4 regression record is unchanged since P3_TR5_BASE."""
         base = _tr5_base_sha(self)
-        rel = f"measure/tracks/{TRACK_ID}/{REGRESSIONS_REL}"
+        rel = f"measure/archive/{TRACK_ID}/{REGRESSIONS_REL}"
         code, _out = _run_git(["diff", "--quiet", base, "--", rel])
         if code != 0:
             self.fail("TR4 regressions.json changed after P3_TR5_BASE")
             return
         code, _out = _run_git(
-            ["diff", "--quiet", base, "--", f"measure/tracks/{TRACK_ID}/evidence/phase3/trial/tests-ts7.json"]
+            ["diff", "--quiet", base, "--", f"measure/archive/{TRACK_ID}/evidence/phase3/trial/tests-ts7.json"]
         )
         if code != 0:
             self.fail("TR4 tests-ts7.json changed after P3_TR5_BASE")

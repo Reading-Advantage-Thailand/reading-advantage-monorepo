@@ -239,11 +239,11 @@ from measure.tests.test_typescript7_native_migration_phase5_tooling import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TRACK_ID = "typescript7_native_migration_20260710"
 TEST_MODULE_REL = "measure/tests/test_typescript7_native_migration_phase6_packages.py"
-PLAN_REL = "measure/tracks/typescript7_native_migration_20260710/plan.md"
-STRATEGY_REL = "measure/tracks/typescript7_native_migration_20260710/test-strategy.md"
-EVIDENCE6_REL = "measure/tracks/typescript7_native_migration_20260710/evidence/phase6"
-P5_RECORD_REL = "measure/tracks/typescript7_native_migration_20260710/evidence/phase5/candidate-record.json"
-P5_PATCHES_REL = "measure/tracks/typescript7_native_migration_20260710/evidence/phase3/trial/patches"
+PLAN_REL = "measure/archive/typescript7_native_migration_20260710/plan.md"
+STRATEGY_REL = "measure/archive/typescript7_native_migration_20260710/test-strategy.md"
+EVIDENCE6_REL = "measure/archive/typescript7_native_migration_20260710/evidence/phase6"
+P5_RECORD_REL = "measure/archive/typescript7_native_migration_20260710/evidence/phase5/candidate-record.json"
+P5_PATCHES_REL = "measure/archive/typescript7_native_migration_20260710/evidence/phase3/trial/patches"
 RUNS_REL = "measure/runs/typescript7_native_migration_20260710"
 TECH_DEBT_REL = "measure/tech-debt.md"
 ROOT_FREEZE_PATHS = (
@@ -3227,7 +3227,7 @@ def _n3_control_failing(test: unittest.TestCase) -> list[str]:
     Returns:
         The recorded failing names in canonical form.
     """
-    path = REPO_ROOT / "measure" / "tracks" / TRACK_ID / "evidence" / "phase5" / "control-gates.json"
+    path = REPO_ROOT / "measure" / "archive" / TRACK_ID / "evidence" / "phase5" / "control-gates.json"
     text = _read_text(path)
     if text is None:
         test.fail(f"Phase 5 control gate record is missing: {path}")

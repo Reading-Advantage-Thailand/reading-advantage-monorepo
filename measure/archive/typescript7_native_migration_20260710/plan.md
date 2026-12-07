@@ -4646,7 +4646,7 @@ Progress: Phase 9 phase acceptance passed 2026-12-07 at 1455a3cac. PR #11 merged
 
 ## Phase 10: Closeout exception (PM 2026-12-08)
 
-- [~] Task: Record the final-acceptance exception F1 and F2 and archive the track.
+- [x] Task: Record the final-acceptance exception F1 and F2 and archive the track. [commit: 1d414428c]
   - Exception (F1, F2): owner PM, dated 2026-12-08 01:40 ICT. The PM archives this track as "shipped, acceptance lineage exception" (Option 2). No consolidated acceptance cycle runs. No Measure subagent role wrote this record.
     - Final acceptance `01e97e7` (`measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json`) has status `fail`. Two findings block it.
     - F1: the Phase 5-9 acceptance heads are recorded on branch `ts7/phase5-20261202`. They are not ancestors of master. The code reached master through the merge branch of PR #11.

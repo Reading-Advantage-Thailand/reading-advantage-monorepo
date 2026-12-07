@@ -375,9 +375,9 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TRACK_ID = "typescript7_native_migration_20260710"
 TEST_MODULE_REL = "measure/tests/test_typescript7_native_migration_phase5_tooling.py"
-PLAN_REL = "measure/tracks/typescript7_native_migration_20260710/plan.md"
-STRATEGY_REL = "measure/tracks/typescript7_native_migration_20260710/test-strategy.md"
-EVIDENCE_REL = "measure/tracks/typescript7_native_migration_20260710/evidence/phase5"
+PLAN_REL = "measure/archive/typescript7_native_migration_20260710/plan.md"
+STRATEGY_REL = "measure/archive/typescript7_native_migration_20260710/test-strategy.md"
+EVIDENCE_REL = "measure/archive/typescript7_native_migration_20260710/evidence/phase5"
 RUNS_REL = "measure/runs/typescript7_native_migration_20260710"
 TECH_DEBT_REL = "measure/tech-debt.md"
 ROOT_FREEZE_PATHS = (

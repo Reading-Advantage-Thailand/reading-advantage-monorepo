@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "track_id": "typescript7_native_migration_20260710",
+  "role": "measure-closeout",
+  "status": "closed",
+  "completion_date": "2026-12-08",
+  "pre_closeout_head": "1d414428c75be3e31405404481494bb593f89e07",
+  "final_acceptance_audited_head_sha": "01e97e70e7eca014789a06538bec4d85b9fe6680",
+  "final_acceptance_head_equals_pre_closeout_head": false,
+  "final_acceptance_status": "fail",
+  "final_acceptance_note": "Final acceptance 01e97e7 has status fail on F1 and F2. The PM accepted both as one acceptance lineage exception on 2026-12-08 (Option 2). No consolidated re-acceptance ran. This closeout does not claim a final-acceptance pass.",
+  "track_base_sha": "01e97e70e7eca014789a06538bec4d85b9fe6680",
+  "lane": "managed lane. The PM closed the track by exception, with no Measure subagent role for the closeout records.",
+  "archive_path": "measure/archive/typescript7_native_migration_20260710",
+  "commits": [
+    "d54faad08 merges PR #11 (the TypeScript 7 root and CI) to master on 2026-12-07 13:58 UTC",
+    "778c1d5eb merges PR #12 (the docker prune fix) to master on 2026-12-07 16:32 UTC",
+    "1d414428c records the final-acceptance exception F1 and F2 in the plan",
+    "the final closeout commit of this role holds the archive move, the registry entry, the metadata, this manifest, and the test path updates; its SHA is in the final reply"
+  ],
+  "audits": [
+    {
+      "role": "phase-acceptance",
+      "phase": "Phase 7: App regressions (future, 1 to 2 working days)",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-03ddf5e.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-03ddf5e.log",
+      "audited_head_sha": "03ddf5e438a58573e1fd276d7fcdff1d4d517a97",
+      "status": "pass",
+      "blocking_findings": 0
+    },
+    {
+      "role": "phase-acceptance",
+      "phase": "Phase 9: Switch to TypeScript 7 native CLI and CI (future, 2 working days)",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-1455a3c.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-1455a3c.log",
+      "audited_head_sha": "1455a3cacce47b05c55b5581a992ec322cf0ba16",
+      "status": "pass",
+      "blocking_findings": 0
+    },
+    {
+      "role": "phase-acceptance",
+      "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-6584875-r3.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-6584875-r3.log",
+      "audited_head_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+      "status": "pass",
+      "blocking_findings": 0
+    },
+    {
+      "role": "phase-acceptance",
+      "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-6584875.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-6584875.log",
+      "audited_head_sha": "6584875dc984f16d0473e658c65a1fa8b6cac7a9",
+      "status": "fail",
+      "blocking_findings": 1
+    },
+    {
+      "role": "phase-acceptance",
+      "phase": "Phase 6: Package regressions (future, 2 to 3 working days)",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-75a3a87.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-75a3a87.log",
+      "audited_head_sha": "75a3a87a3895c8786561724f5e063e5cd3c85e7e",
+      "status": "fail",
+      "blocking_findings": 2
+    },
+    {
+      "role": "phase-acceptance",
+      "phase": "Phase 3: TypeScript 7 trial (PM step 1)",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-79dea148.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-79dea148.log",
+      "audited_head_sha": "79dea14869c3e9aa1c1d44ab8676e783b568c8d1",
+      "status": "fail",
+      "blocking_findings": 3
+    },
+    {
+      "role": "phase-acceptance",
+      "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-93bfd16.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-93bfd16.log",
+      "audited_head_sha": "93bfd165a370ddbfc7b8152b572ff057b86aa71f",
+      "status": "pass",
+      "blocking_findings": 0
+    },
+    {
+      "role": "phase-acceptance",
+      "phase": "Phase 8: Fresh current-code revalidation (future, 1 working day)",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-bc58348.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-bc58348.log",
+      "audited_head_sha": "bc58348f5ed6b7a8eb703d3413d121171a2114e1",
+      "status": "pass",
+      "blocking_findings": 0
+    },
+    {
+      "role": "phase-acceptance",
+      "phase": "Phase 5: Tooling exceptions (future, 1 to 2 working days)",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-ce731b3.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/phase-acceptance-ce731b3.log",
+      "audited_head_sha": "ce731b34dfbdbaf0d827ef2ac2ac72bf7f167f19",
+      "status": "fail",
+      "blocking_findings": 3
+    },
+    {
+      "role": "final-acceptance",
+      "phase": "track final acceptance",
+      "result_file": "measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json",
+      "log_file": "measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.log",
+      "audited_head_sha": "01e97e70e7eca014789a06538bec4d85b9fe6680",
+      "status": "fail",
+      "blocking_findings": 2
+    }
+  ],
+  "final_acceptance_rounds": [
+    "measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json"
+  ],
+  "pm_rulings": [
+    {
+      "finding": "F1, F2 (final acceptance 01e97e7)",
+      "date": "2026-12-08",
+      "text": "PM decision 2026-12-08 01:40 ICT: TS7 is archived as 'shipped, acceptance lineage exception' (Option 2); no consolidated acceptance cycle; use no model role for these record edits; exception owner: PM, 2026-12-08.",
+      "effect": "this closeout archives the track with a fail final acceptance on file and the exception recorded in plan.md, metadata.json, and measure/tracks.md"
+    }
+  ],
+  "exception": {
+    "owner": "PM",
+    "date": "2026-12-08",
+    "findings": [
+      "F1",
+      "F2"
+    ],
+    "record": "measure/archive/typescript7_native_migration_20260710/plan.md, section 'Phase 10: Closeout exception (PM 2026-12-08)'",
+    "evidence": [
+      "d54faad08 (PR #11) and 778c1d5eb (PR #12)",
+      "merge CI run 47867760892, failed only on known rows and flakes owned by master_ci_green_20261207",
+      "CD runs 47836370767 and 47867760856 (www, success)",
+      "www revisions 00278-q2t then 00279-hx4; 00279-hx4 serves 100 percent; PM check 2026-12-08: public pages 200, 0 errors, 0 5xx since the deploy",
+      "Reading release 2 revision reading-advantage-web-00817-zup (tag mono-3a13f6c18)",
+      "resolution gate 43/43 workspaces with second default 0 (final-acceptance-01e97e7.log)"
+    ]
+  },
+  "gate_commands": [
+    "git rev-parse origin/master -> 778c1d5eb76b265bc8dc735e518f61a96692961e",
+    "git cherry-pick 4695bd6f9 fb7fa24a9 f00468de1 01e97e70e a7b8f016e -> exit 0",
+    "git mv measure/tracks/typescript7_native_migration_20260710 measure/archive/typescript7_native_migration_20260710 -> exit 0",
+    "python3 -I -m unittest discover -s measure/tests -t . -p test_typescript7_native_migration_*.py before and after the move, under heavy-run.sh; see open_nits",
+    "python3 -I measure_interphase_checks.py closeout --repo . --track typescript7_native_migration_20260710 -> see the final reply; it fails on final acceptance by design"
+  ],
+  "deferred_tasks": [
+    "Phase 4 (Cloudflare preparation, the move): [b] deferred:daniel (Daniel decision 2026-11-29)"
+  ],
+  "retained_evidence": [
+    "measure/runs/typescript7_native_migration_20260710/ (stays in place; the final-acceptance-01e97e7 files are force-added)",
+    "measure/runs/typescript7_native_migration_20260710/final-acceptance-01e97e7.json (status fail, kept as the record of F1 and F2)"
+  ],
+  "artifact_cleanup": "None. The orchestrator named no artifact for deletion.",
+  "open_nits": [
+    "No consolidated re-acceptance ran. The review artifacts for follow-ups 1 to 10 are missing; they lived in removed worktrees.",
+    "measure/doctor.sh exits 1 at the architecture input snapshot pin on this tree. The pin refresh e32b4f1fb moved to master_ci_green_20261207.",
+    "Many ts7 Python tests under measure/tests already failed before the move (unset environment and branch-only evidence). After the move, further tests fail because evidence data files inside the archive cite measure/tracks/typescript7_native_migration_20260710/. The code paths in the tests were updated; the evidence data was not rewritten.",
+    "The archived plan keeps historical text that names the old path; these are records of commands that ran, not links."
+  ],
+  "registry": {
+    "file": "measure/tracks.md",
+    "section": "Archived Tracks",
+    "link": "./archive/typescript7_native_migration_20260710/",
+    "description_matches_metadata": true
+  },
+  "metadata_updates": {
+    "file": "measure/archive/typescript7_native_migration_20260710/metadata.json",
+    "status": "done",
+    "completed": "2026-12-08",
+    "updated_at": "2026-12-08T00:00:00Z",
+    "description_changed": true,
+    "exception_field_added": true
+  },
+  "owner_gate": "Phase 4 stays [b] with deferred:daniel.",
+  "retry_recommendation": "none"
+}

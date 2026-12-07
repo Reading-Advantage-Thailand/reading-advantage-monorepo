@@ -134,7 +134,7 @@ from measure.tests.test_typescript7_native_migration_phase5_tooling import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TRACK_ID = "typescript7_native_migration_20260710"
 REGRESSIONS_REL = (
-    "measure/tracks/typescript7_native_migration_20260710"
+    "measure/archive/typescript7_native_migration_20260710"
     "/evidence/phase3/trial/regressions-after.json"
 )
 FROZEN_MODULES = (
@@ -388,10 +388,10 @@ CARRIED_PKG_GATES = {
                                                 "P6.6-backend-consumer"),
 }
 ALLOWED_SCOPE_PREFIXES = (
-    "measure/tracks/typescript7_native_migration_20260710/evidence/phase8/",
+    "measure/archive/typescript7_native_migration_20260710/evidence/phase8/",
     "measure/tests/test_typescript7_native_migration_phase8_revalidation.py",
-    "measure/tracks/typescript7_native_migration_20260710/plan.md",
-    "measure/tracks/typescript7_native_migration_20260710/followups.md",
+    "measure/archive/typescript7_native_migration_20260710/plan.md",
+    "measure/archive/typescript7_native_migration_20260710/followups.md",
     "measure/runs/typescript7_native_migration_20260710/",
     "measure/tech-debt.md",
 )
@@ -3445,7 +3445,7 @@ class P8RecordTests(unittest.TestCase):
         record = _load_record(self)
         self.assertEqual(record.get("schema_version"), SCHEMA_VERSION,
                          "the record schema differs")
-        plan_text = _read_text(REPO_ROOT / "measure" / "tracks" / TRACK_ID / "plan.md")
+        plan_text = _read_text(REPO_ROOT / "measure" / "archive" / TRACK_ID / "plan.md")
         self.assertIsNotNone(plan_text, "the plan is missing")
         assert plan_text is not None
         section = plan_text.split("## Phase 8:")[1] if "## Phase 8:" in plan_text else ""
