@@ -1395,3 +1395,20 @@ Accepted 2026-12-02 at 93bfd165a (branch ts7/phase5-20261202); the full evidence
   and 1 rename, all under `apps/reading-advantage`, unchanged since
   `phase_base_sha`); remediation needs a reading-track reconcile with review
   evidence. No Red test changed. No push ran.
+
+- Green evidence (Junior Green, follow-up 2 continued): baseline reconciliation
+  commit `700ace715` (two policy files only) plus run log
+  `green-700ace715-ci3.log` in commit `9ba3dccf4`. The 81 additions and the 1
+  rename entered `baselines/database.v2.json` (707 to 788 entries) and the
+  manifest staged delta (336 additions, 163 renames), each with owner
+  `reading_standard_base_20261126` and the reviewed XP-ledger rationale citing
+  `review-a-b71e8b4-p510`, `final-acceptance-47634d1`, and
+  `phase-acceptance-47634d1-p5-r4` (all pass). The policy schema holds no
+  expiry or approver field; follow-up `2027-03-31` and the orchestrator
+  authorization of 2026-12-07 (PM may reverse) stay in the human record.
+  CI's exact architecture step exits 0: `clean (files=7215, findings=881,
+  parseErrors=0)`, debt `clean (additions=0, removals=0, renames=0)`. Guards
+  all exit 0: archive-evidence 1 passed; tenant and provider guards 18 passed;
+  `scripts/ci` 244 passed and 1 skipped; resolution gate 43/43 with second
+  default 0. No report-pin refresh ran: findings bytes are unchanged. No
+  source file changed. No Red test changed. No push ran.
