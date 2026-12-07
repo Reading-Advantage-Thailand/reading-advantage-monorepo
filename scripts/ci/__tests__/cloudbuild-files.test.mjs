@@ -112,7 +112,7 @@ describe("F: Cloud Build files", () => {
     must(doctor, "doctor-check step missing");
     const text = stepText(doctor);
     must(
-      text.includes("--required-migration") && text.includes("0074_primary_help_events"),
+      text.includes("--required-migration") && text.includes("0076_xp_ledger_activity_type_key"),
       "doctor-check lost its --required-migration argument",
     );
     must(ids[ids.length - 1] === "update-traffic", "update-traffic is not last");

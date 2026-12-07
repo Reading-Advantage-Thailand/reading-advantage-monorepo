@@ -93,7 +93,7 @@ Steps, in order: `bind-release-source`, `refuse-legacy-db`, `migrate-db`, `docto
   build, because the step compares every uploaded file with the commit.
 - `refuse-legacy-db` is a read-only guard. It refuses to migrate the legacy Primary database
   that Tutor reads.
-- `doctor-check` keeps its argument `--required-migration 0074_primary_help_events`.
+- `doctor-check` keeps its argument `--required-migration 0076_xp_ledger_activity_type_key`.
 - `update-traffic` runs last. It sends 100 percent of the traffic to the tag `_TAG`.
 
 Find the tag after a push:
