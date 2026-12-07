@@ -369,19 +369,35 @@ function isDirectory(path) {
 }
 
 /**
- * Import a module by name, with any failure turned into a RatchetError.
+ * Load a workspace module through the `packages/config` host copy.
+ *
+ * The host manifest pins TypeScript 5.9.3, so `typescript`,
+ * `@typescript-eslint/parser`, and `eslint` resolve there even when the
+ * repository root resolves TypeScript 7.
  *
  * @param {string} name The module name.
  * @param {string} root The repository root.
  * @returns {Promise<Record<string, unknown>>} The module namespace.
  * @throws {RatchetError} When the module does not load.
  */
-async function loadModule(name, root) {
+export async function loadModule(name, root) {
+  const base = root ?? ROOT;
+  const anchor = join(base, "packages/config/package.json");
+  let resolved;
   try {
-    return await import(name);
+    const require = createRequire(anchor);
+    resolved = require.resolve(name);
   } catch (error) {
     throw new RatchetError(
-      `the module ${name} did not load from ${relative(process.cwd(), root) || "."}: ` +
+      `the module ${name} did not load from ${relative(process.cwd(), base) || "."}: ` +
+        `${oneLine(error?.message ?? error)}. Run pnpm install.`,
+    );
+  }
+  try {
+    return await import(pathToFileURL(resolved).href);
+  } catch (error) {
+    throw new RatchetError(
+      `the module ${name} did not load from ${relative(process.cwd(), base) || "."}: ` +
         `${oneLine(error?.message ?? error)}. Run pnpm install.`,
     );
   }
