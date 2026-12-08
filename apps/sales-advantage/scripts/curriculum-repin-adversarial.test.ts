@@ -335,10 +335,10 @@ describe("S2 adversarial - the release candidate binds the seed and the pin", ()
     expect(candidate.graphSha256).toBe(curriculumGraphDigest(rows));
   });
 
-  it("holds the same 21 hash fields and stays unapproved", () => {
+  it("holds the same 21 hash fields and carries the owner approval", () => {
     const hashKeys = (JSON.stringify(candidate).match(/"(?:sha256|graphSha256)"/g) ?? []).length;
     expect(hashKeys).toBe(21);
-    expect(candidate.approval.status).toBe("awaiting_human_review");
+    expect(candidate.approval.status).toBe("approved");
   });
 
   it.skipIf(!pinReadable())(
@@ -482,10 +482,10 @@ describe("S2 adversarial round 3 - a seed line restored to the 7eff8c10 wording"
 });
 
 describe("S2 adversarial round 3 - the release candidate resists tampering", () => {
-  it("the real candidate cannot pass the release gate while approval waits", async () => {
+  it("the real candidate cannot pass the release gate without the reviewer trust anchor", async () => {
     await expect(
       assertCurriculumReleaseReady(candidate, rows, { workspaceRoot: WORKSPACE_ROOT }),
-    ).rejects.toThrow("SALES_CURRICULUM_HUMAN_APPROVAL_REQUIRED");
+    ).rejects.toThrow("SALES_CURRICULUM_APPROVAL_TRUST_ANCHOR_REQUIRED");
   });
 
   // A source commit in any form but the exact 40-character lowercase pin
@@ -558,7 +558,7 @@ describe("S2 adversarial round 3 - the release candidate resists tampering", () 
     ).rejects.toThrow("SALES_CURRICULUM_APPROVAL_TRUST_ANCHOR_REQUIRED");
   });
 
-  it("the old golive approval cannot bless the re-pinned candidate", async () => {
+  it("the owner approval cannot bless a candidate with another reviewer", async () => {
     const evidenceRef =
       "measure/archive/sales_advantage_golive_20260701/curriculum-approval.json";
     const evidenceSha256 = createHash("sha256")
@@ -573,8 +573,9 @@ describe("S2 adversarial round 3 - the release candidate resists tampering", () 
       evidenceSha256,
       checks: { pedagogy: true, sourceTraceability: true, honestClaims: true, roleplayRubrics: true },
     };
-    // The evidence is real and its hash matches, but it binds the old graph
-    // and the old source commit, so the re-pinned candidate is rejected.
+    // The evidence is real and its hash matches, but it binds the reviewer
+    // and the review time, so a candidate that claims another reviewer is
+    // rejected.
     await expect(
       assertCurriculumReleaseReady(tampered, rows, {
         workspaceRoot: WORKSPACE_ROOT,

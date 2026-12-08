@@ -121,16 +121,16 @@
     "roleplayCanonicalExcerptsVerified": true
   },
   "approval": {
-    "status": "awaiting_human_review",
-    "reviewer": null,
-    "reviewedAt": null,
-    "evidenceRef": null,
-    "evidenceSha256": null,
+    "status": "approved",
+    "reviewer": "owner (PM)",
+    "reviewedAt": "2026-12-08T13:35:00Z",
+    "evidenceRef": "measure/archive/sales_advantage_golive_20260701/curriculum-approval.json",
+    "evidenceSha256": "b1939c27f7682ba971b0417554b6b69ce77b720e7faaaae209b5a1004a7eb6e6",
     "checks": {
-      "pedagogy": false,
-      "sourceTraceability": false,
-      "honestClaims": false,
-      "roleplayRubrics": false
+      "pedagogy": true,
+      "sourceTraceability": true,
+      "honestClaims": true,
+      "roleplayRubrics": true
     }
   }
 }
