@@ -35,11 +35,11 @@ export const SALES_CURRICULUM_PREDECESSOR_GRAPH_SHA256 =
 
 /** Exact owner-controlled approval evidence digest required for reconciliation. */
 export const SALES_CURRICULUM_OWNER_APPROVAL_SHA256 =
-  "8b058a5b66631bbffe662a131eed5330bb0c12fa10134a096378e9a4c8bff404";
+  "b1939c27f7682ba971b0417554b6b69ce77b720e7faaaae209b5a1004a7eb6e6";
 
 /** Exact canonical digest of the approved replacement curriculum graph. */
 export const SALES_CURRICULUM_APPROVED_GRAPH_SHA256 =
-  "ccba5498f453f1e2982307ca29d9d56c8bf17aeb26e1d586de232b44416b8717";
+  "547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2";
 
 type RubricCriterion = {
   criterion: string;
