@@ -26,13 +26,26 @@ Rules:
 - [x] Task 1.3: sales-advantage `curriculum-repin-adversarial.test.ts:280` reads a clone at `~/Desktop/advantage-pr`. `git show` fails on a runner. Make it local-only (rule a). The sibling tests already use `skipIf(!pinReadable())`. [commit: b0edf76]
   - Owner: sales_training_2027_20261015 (archived).
   - Evidence: `pnpm --filter sales-advantage exec vitest run scripts/curriculum-repin-adversarial.test.ts` exit 0 (117 passed, 20 expected fail). CI skips it when the clone is absent (`skipIf(!pinReadable())`).
-- [b] Task 1.4: sales-advantage real drift. Rule c applies: no assertion edit. The owner approves the new graph, then the pin update follows.
-  - deferred:sales_training (the owner of the sales curriculum approves the new graph: approval is awaiting_human_review; then the pin update follows; rule c: no assertion edit).
+- [x] Task 1.4: sales-advantage real drift. Rule c applies: no assertion edit. The owner approves the new graph, then the pin update follows. [commit: 4535e78]
+  - The owner approved the 7-module graph on 2026-12-08. The pin update follows the approval.
   - `production-readiness.test.ts:441`: the approval is `awaiting_human_review`.
   - `sales-curriculum-production.test.ts:16`: 7 modules and 44 lessons, not 6 and 27.
   - `sales-curriculum-reconciliation.test.ts:106`: digest 547e70e1, pinned ccba5498.
   - Owners: sales_training_2027_20261015, sales_advantage_golive_20260701 (closed).
-  - Evidence: No code change in batch 3. Approval awaits the owner of the sales curriculum.
+  - Evidence:
+    - The owner (PM) approved the graph on 2026-12-08. The approval file `measure/archive/sales_advantage_golive_20260701/curriculum-approval.json` records the status approved. It records the reviewer role `owner (PM)` and the review time 2026-12-08T13:35:00Z. It records the digest 547e70e1 and the source advantage-pr at 609f962e. It records 20 source documents and four true checks. It records this line: "Approved on one check: the 7 modules and 44 lessons come from the advantage-pr sales training source set at or after the T8.13 commit (a6baff65e53c), with no other source."
+    - The file bytes hash to b1939c27f7682ba971b0417554b6b69ce77b720e7faaaae209b5a1004a7eb6e6. The candidate approval block holds the same hash and the same reviewer. It holds the same review time, graph, source, and checks.
+    - `git -C ~/Desktop/advantage-pr merge-base --is-ancestor a6baff65e53c 609f962e` exits 0. The T8.13 commit is an ancestor of the approved source commit.
+    - Pinned values that moved. Rule c lets a pinned value move to the approved value. `verify-sales-curriculum.ts` holds the digest 547e70e1 and the counts 7, 44, 19, 19, 29. `static-seed.ts` holds the same digest and the approval hash b1939c27. `sales-curriculum-production.test.ts:16` holds the counts 7, 44, 19, 19, 29. `production-readiness.test.ts:443` holds the reviewer `owner (PM)` and the hash b1939c27. `curriculum-repin-adversarial.test.ts:341` holds the status approved. `curriculum-repin-adversarial.test.ts:488` holds the gate error SALES_CURRICULUM_APPROVAL_TRUST_ANCHOR_REQUIRED. `curriculum-repin-adversarial.test.ts:561` names the owner approval. No assertion logic changed.
+    - The 7 modules and the 44 lessons keep their content. The generator was not re-run. It writes the source commit from the local clone HEAD, which is e56b4229 and not the approved pin.
+    - `pnpm --filter sales-advantage exec vitest run scripts/sales-curriculum-production.test.ts scripts/sales-curriculum-reconciliation.test.ts scripts/production-readiness.test.ts` exits 0 (19 passed). Before the change, the same command exits 1 (2 failed).
+    - `pnpm --filter sales-advantage exec vitest run scripts/curriculum-repin-adversarial.test.ts` exits 0 (117 passed, 20 expected fail).
+    - `pnpm --filter sales-advantage exec vitest run` exits 0 (549 passed, 20 expected fail, 9 skipped).
+    - `pnpm --filter @reading-advantage/sales-knowledge exec vitest run` exits 0 (15 passed, 8 expected fail). That package keeps the old 6-module release.
+    - `pnpm --filter sales-advantage exec tsc --noEmit` exits 0. Eslint on the five changed files exits 0. It reports two warnings that the file held before.
+    - `bash measure/doctor.sh` exits 1 at the architecture step. The step reports the analyzer input snapshot pin mismatch. Task 1.15 tracks that pin refresh. The same failure holds before this change.
+    - `pnpm --filter @reading-advantage/mastery-runtime-compat exec vitest run` exits 1 (5 failed). Every failure stops at `npm install --offline` with the npm code EALLOWSCRIPTS. The same case fails with this change stashed. The package reads no file under apps/sales-advantage.
+    - Log: `measure/runs/master_ci_green_20261207/jr-green-t14.log`.
 - [x] Task 1.5: sales-advantage `app/api/auth/logout/route.red.test.ts:95`. `toHaveBeenCalledWith` fails on Node 22 (CI) and passes on Node 24. The sales-advantage row is mode `excluded` in `scripts/ci/apps.json`, yet its tests ran in "Check sales-advantage". [commit: ab43f28]
   - Owner: sales_marketing_sso_parity_20260829.
   - Evidence: Node 22 is not available on this machine. Nvm holds v24 and v26 only. The route forwards the received request object unchanged. The test compared that object by deep equality with a second request. Two distinct Request objects hold version-specific internals. The test now asserts identity: one call with the same object. Identity uses no Request internals. The logic holds on each Node version. `pnpm --filter sales-advantage exec vitest run app/api/auth/logout/route.red.test.ts` exit 0 on Node 24 and on Node 26 (4 passed each). Eslint and check-types exit 0.

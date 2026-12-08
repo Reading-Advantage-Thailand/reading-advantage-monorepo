@@ -1,0 +1,100 @@
+jr-green-t14 base a16ad24abca648ae8bdb973969123cdb817a2bc2 role_base_sha 547e41c185fb493e7bcd4e934333b95681946fff
+Light card: no Red stage. The gate for each task is the test named on its row.
+The Red commit for this track, c3543976b (task 1.3), is an ancestor of the Green base.
+The plan base 8e4678e37 and role_base_sha 547e41c1 are pre-rebase twins of 809260046 in the current master history.
+
+Task 1.4 owner approval (PM), 2026-12-08:
+- Status: approved.
+- Reviewer role: owner (PM). The record carries no person name.
+- Approved graph digest: 547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2
+- Source: advantage-pr at 609f962e6577e6a4c468dafb758d0cce81526b53, 20 documents.
+- Approval line, recorded verbatim in the evidence file:
+  "Approved on one check: the 7 modules and 44 lessons come from the advantage-pr sales training source set at or after the T8.13 commit (a6baff65e53c), with no other source."
+
+Source ancestry check:
+$ git -C ~/Desktop/advantage-pr merge-base --is-ancestor a6baff65e53c 609f962e
+exit 0
+$ git -C ~/Desktop/advantage-pr log --oneline -1 609f962e
+609f962e pr-guidance: Review A 0c2ad2d remediation (sales dates, versions, links)
+$ git -C ~/Desktop/advantage-pr log --oneline -1 a6baff65e53c
+a6baff65 docs(sales-training): T8.13 file list for the PM
+
+Pinned values that moved (rule c: pinned values only, no assertion logic):
+- apps/sales-advantage/scripts/verify-sales-curriculum.ts: PINNED_SALES_CURRICULUM_GRAPH_SHA256 ccba5498 -> 547e70e1; PINNED_SALES_CURRICULUM_COUNTS 6/27/8/8/14 -> 7/44/19/19/29.
+- apps/sales-advantage/scripts/static-seed.ts: SALES_CURRICULUM_APPROVED_GRAPH_SHA256 ccba5498 -> 547e70e1; SALES_CURRICULUM_OWNER_APPROVAL_SHA256 8b058a5b -> b1939c27 (the new approval file bytes).
+- apps/sales-advantage/scripts/sales-curriculum-production.test.ts:16: the expected counts 6/27/8/8/14 -> 7/44/19/19/29.
+- apps/sales-advantage/scripts/production-readiness.test.ts:443: reviewer "Project owner" -> "owner (PM)"; evidenceSha256 8b058a5b -> b1939c27.
+- apps/sales-advantage/scripts/curriculum-repin-adversarial.test.ts:341: approval status "awaiting_human_review" -> "approved".
+- apps/sales-advantage/scripts/curriculum-repin-adversarial.test.ts:488: the expected gate error SALES_CURRICULUM_HUMAN_APPROVAL_REQUIRED -> SALES_CURRICULUM_APPROVAL_TRUST_ANCHOR_REQUIRED. The candidate now holds an approval, so the gate stops at the external reviewer trust anchor.
+- apps/sales-advantage/scripts/curriculum-repin-adversarial.test.ts:561: the case name and its comment now describe the owner approval that the archived evidence file holds.
+- apps/sales-advantage/curriculum/release-candidate.json: the approval block moves from awaiting_human_review to approved. The rest of the candidate stays as generated.
+- measure/archive/sales_advantage_golive_20260701/curriculum-approval.json: the approval evidence file. Its byte sha256 is b1939c27f7682ba971b0417554b6b69ce77b720e7faaaae209b5a1004a7eb6e6.
+- measure/archive/sales_advantage_golive_20260701/curriculum-approval.md: the human review mirror.
+The 7 modules and the 44 lessons keep their content. The generator was not re-run because it writes the source commit from the local clone HEAD, which is e56b4229 and not the approved pin.
+
+Targeted Red command, after the change:
+$ pnpm --filter sales-advantage exec vitest run scripts/sales-curriculum-production.test.ts scripts/sales-curriculum-reconciliation.test.ts scripts/production-readiness.test.ts
+exit 0
+Test Files  3 passed (3)
+Tests  19 passed (19)
+
+Adversarial and release gates:
+$ pnpm --filter sales-advantage exec vitest run scripts/curriculum-repin-adversarial.test.ts
+exit 0
+Test Files  1 passed (1)
+Tests  117 passed | 20 expected fail (137)
+
+$ pnpm --filter sales-advantage exec vitest run scripts/curriculum-repin-adversarial.test.ts scripts/curriculum-release.test.ts scripts/curriculum-content-2027.test.ts
+exit 0
+Test Files  3 passed (3)
+Tests  297 passed | 20 expected fail (317)
+
+Full app suite:
+$ pnpm --filter sales-advantage exec vitest run
+exit 0
+Test Files  54 passed | 4 skipped (58)
+Tests  549 passed | 20 expected fail | 9 skipped (578)
+
+Knowledge space package, unchanged on the old 6-module release:
+$ pnpm --filter @reading-advantage/sales-knowledge exec vitest run
+exit 0
+Test Files  4 passed (4)
+Tests  15 passed | 8 expected fail (23)
+
+Types and lint:
+$ pnpm --filter sales-advantage exec tsc --noEmit
+exit 0
+$ pnpm --filter sales-advantage exec eslint scripts/static-seed.ts scripts/verify-sales-curriculum.ts scripts/sales-curriculum-production.test.ts scripts/production-readiness.test.ts scripts/curriculum-repin-adversarial.test.ts
+exit 0
+2 warnings, both at production-readiness.test.ts:390, both present before this change.
+
+Measure doctor:
+$ bash measure/doctor.sh
+exit 1
+PASS: A12/A13 guard declarations and archive directories verified (6 guards)
+PASS: measure anti-pattern catalog exists with A1-A15
+PASS: all active track plans use only [ ], [~], [x], or [b] task markers (78 plans checked)
+PASS: executed review tracks are not fully blocked by deferred:review-execution
+Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes
+ARCHITECTURE: step 4 exits 1; this is a tool failure, not a boundary verdict
+DOCTOR: the architecture step did not produce a boundary verdict; the gate exits 1
+Task 1.15 tracks this pin refresh. The failure is the same before and after this change.
+
+Mastery runtime compat package, a pre-existing environment failure:
+$ pnpm --filter @reading-advantage/mastery-runtime-compat exec vitest run
+exit 1
+Test Files  2 failed | 4 passed (6)
+Tests  5 failed | 58 passed (63)
+Every failure stops at npm install --offline with npm error code EALLOWSCRIPTS. The user npmrc sets allow-scripts and npm 11.17 refuses it in a project install.
+Baseline proof: the same case fails with this change stashed.
+$ git stash push -- apps/sales-advantage measure/archive/sales_advantage_golive_20260701
+$ pnpm --filter @reading-advantage/mastery-runtime-compat exec vitest run src/__tests__/release-artifact.test.ts -t "reclaims a stale truncated lease owner"
+exit 1, npm error code EALLOWSCRIPTS
+The package reads no file under apps/sales-advantage. Its sales digest test passes in both runs.
+
+Graph artifacts: graph.db is gitignored and the CI gate checks only that it holds files. No signature, import, export, schema, or JSX changed, so no graph update applies.
+
+Commits:
+- 4535e78 fix(sales): update curriculum pin to approved 7-module graph (track_id: master_ci_green_20261207)
+  The handoff named a 101-character header. The commit-msg hook rejects a header above 100 characters, so the subject drops the word "the".
+- docs(measure): task 1.4 evidence (track_id: master_ci_green_20261207), which carries this log and the plan row.
