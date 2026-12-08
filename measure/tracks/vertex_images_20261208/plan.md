@@ -24,6 +24,8 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   Red asserts `googleImages === gemini-3.1-flash-image`. `generateImage` calls `generateText` through `google(googleImages)` with the image response modality. It reads the image from the result files. It keeps retries, the write path and the upload. One Red stage. One Green stage.
   Red evidence: apps/reading-advantage/__tests__/generators/image-generator.test.ts at 6a4532a1156635bf3fc9b7d6320ef6344b3c6a7c. The role log records the jest result: measure/runs/vertex_images_20261208/mid-red-082a60d.log.
   Green evidence: apps/reading-advantage/utils/google.ts and apps/reading-advantage/server/utils/generators/image-generator.ts at 8009111172ffa8b1b28a6ff4f3c23134904232ab. The role log records the jest and type check results: measure/runs/vertex_images_20261208/jr-green-ba8a1d2.log.
-- [~] 1.4 One Review A pass. PR with the change and tests. Merge.
+- [x] 1.4 One Review A pass. PR with the change and tests. Merge. [commit: a9467e8] PR: https://github.com/Reading-Advantage-Thailand/reading-advantage-monorepo/pull/16
   Review A PASS at 9adf22be4 (route openai/gpt-6.2-sol#high). Evidence: measure/runs/vertex_images_20261208/review-a-9adf22b.json.
-- [ ] 1.5 Include it in the next release sheet.
+  PR 16 checks: architecture hash step red (old, owner master_ci_green task 1.15); app check lost its runner (infrastructure); local tests 5 suites exit 0.
+- [x] 1.5 Include it in the next release sheet (measure/tracks/reading_phase_1_20261127/release-5-commands.md). [commit: 6c0eb88]
+- [~] 1.6 PM runs release 5 from measure/tracks/reading_phase_1_20261127/release-5-commands.md; the tag-URL image proof must pass before the traffic move.
