@@ -45,13 +45,15 @@ export interface ImportLessonPackageOptions {
  * catalogue rows (series, book, lesson with the approval flag). A package that names a legacy
  * article links to it through `primary_legacy_id_map` and never changes that article (Tutor
  * reads it); a package with a legacy article the map does not know is stored without an article
- * and reported. An approved package with no legacy article gets a new article, its questions,
- * and its flashcard row, all written in one transaction; a draft one waits (catalogue only). A
- * level-bank article is skipped. The objective and vocabulary link rows (FR-4 of
- * primary_objective_tags_20261006) are written with the questions; a linked legacy article gets
- * its article-level links only, since its question rows belong to Tutor and the backfill. A print
- * file is validated before any write and stored as `package.printLesson`; a lesson without one
- * stores none.
+ * and reported. A `db.new` article id takes precedence over legacy ids and printed or replaced
+ * article ids; when that article exists, the lesson links to it as `linked-new` without writing
+ * its article or question rows. Tagged `db.new` lessons get article-level links only. An approved
+ * package with no legacy or `db.new` article gets a new article, its questions, and its flashcard
+ * row, all written in one transaction; a draft one waits (catalogue only). A level-bank article
+ * is skipped. The objective and vocabulary link rows (FR-4 of primary_objective_tags_20261006)
+ * are written with the questions; linked articles get their article-level links only, since their
+ * question rows belong to Tutor and the backfill. A print file is validated before any write and
+ * stored as `package.printLesson`; a lesson without one stores none.
  * @param options The database, the package, the source path, and the dry-run switch.
  * @returns What the importer did with the lesson.
  */
@@ -73,8 +75,19 @@ export async function importLessonPackage(options: ImportLessonPackageOptions): 
   // Decide the article before any write.
   let action: ImportLessonResult["action"];
   let articleId: string | null = null;
+  let reason: string | undefined;
   const existing = await db.select({ articleId: primaryBookLessons.articleId }).from(primaryBookLessons).where(eq(primaryBookLessons.key, pkg.meta.key)).limit(1);
-  if (existing[0]?.articleId) {
+  if (pkg.db.new) {
+    const injected = await db.select({ id: articles.id }).from(articles).where(eq(articles.id, pkg.db.new.articleId)).limit(1);
+    if (injected[0]) {
+      action = "linked-new";
+      articleId = pkg.db.new.articleId;
+      if (!dryRun && tagged) await replaceArticleLinks(db, pkg, articleId);
+    } else {
+      action = "unmapped";
+      reason = "db.new.articleId not found";
+    }
+  } else if (existing[0]?.articleId) {
     action = base.legacyArticleId ? "linked" : "new-article";
     articleId = existing[0].articleId;
     if (!dryRun && action === "new-article") await replaceArticleContent(db, pkg, articleId, newId);
@@ -97,7 +110,7 @@ export async function importLessonPackage(options: ImportLessonPackageOptions): 
   }
 
   if (!dryRun) await upsertCatalogue(db, pkg, { bookKey, number, articleId, sourceFile, book, approved, printLesson });
-  return { ...base, action, articleId, printed: printLesson !== null, tagged: tagged && (action === "new-article" || action === "linked") };
+  return { ...base, action, articleId, printed: printLesson !== null, tagged: tagged && (action === "new-article" || action === "linked" || action === "linked-new"), ...(reason ? { reason } : {}) };
 }
 
 /**

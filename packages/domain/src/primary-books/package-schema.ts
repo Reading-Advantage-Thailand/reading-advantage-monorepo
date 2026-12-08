@@ -8,6 +8,7 @@ import { z } from "zod";
 
 const timed = z.object({ text: z.string(), startTime: z.number(), endTime: z.number() });
 
+/** The validated parts of a Workbooks lesson package used by the importer. */
 export const lessonPackageSchema = z
   .object({
     version: z.number().optional(),
@@ -67,6 +68,18 @@ export const lessonPackageSchema = z
     db: z
       .object({
         legacy: z.object({ articleId: z.string().min(1) }).passthrough().optional(),
+        new: z
+          .object({
+            articleId: z.string().uuid(),
+            mcq: z.record(z.string(), z.string().min(1)),
+            saq: z.record(z.string(), z.string().min(1)),
+            laq: z.record(z.string(), z.string().min(1)),
+            flashcardId: z.string().optional(),
+            contentHash: z.string().optional(),
+            injectedAt: z.string().optional(),
+          })
+          .strict()
+          .optional(),
       })
       .passthrough()
       .default({}),

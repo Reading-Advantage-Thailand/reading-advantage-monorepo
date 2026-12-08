@@ -101,8 +101,9 @@ describe("Primary catalogue Cloud Build", () => {
     expect(importStep).toContain("STOP: expected $$EXPECTED lessons with print data");
   });
 
-  it("names a folder for each key of BOOKS and no other folder", () => {
-    expect(Object.keys(FOLDERS).sort()).toEqual(Object.keys(BOOKS).sort());
+  it("names a folder for each archive book and no other folder", () => {
+    // Level 5-9 books use the CLI after Workbooks approval, not this Cloud Build archive.
+    expect(Object.keys(FOLDERS).every((key) => Object.hasOwn(BOOKS, key))).toBe(true);
     const used = [...importStep.matchAll(/content\/primary\/([\w.-]+)"/g)].map((m) => m[1]);
     expect(used.sort()).toEqual(Object.values(FOLDERS).sort());
   });

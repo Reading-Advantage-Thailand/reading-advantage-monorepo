@@ -13,6 +13,17 @@ export const BOOKS: Record<string, { seriesKey: string; seriesName: string; name
   "o3-1": { seriesKey: "origins", seriesName: "Primary Advantage Origins", name: "Primary Advantage Origins 3.1" },
   "o3-2": { seriesKey: "origins", seriesName: "Primary Advantage Origins", name: "Primary Advantage Origins 3.2" },
   q4: { seriesKey: "quest", seriesName: "Primary Advantage Quest", name: "Primary Advantage Quest 4" },
+  q5: { seriesKey: "quest", seriesName: "Primary Advantage Quest", name: "Primary Advantage Quest 5" },
+  "q6-1": { seriesKey: "quest", seriesName: "Primary Advantage Quest", name: "Primary Advantage Quest 6.1" },
+  "q6-2": { seriesKey: "quest", seriesName: "Primary Advantage Quest", name: "Primary Advantage Quest 6.2" },
+  "a7-1": { seriesKey: "adventure", seriesName: "Primary Advantage Adventure", name: "Primary Advantage Adventure 7.1" },
+  "a7-2": { seriesKey: "adventure", seriesName: "Primary Advantage Adventure", name: "Primary Advantage Adventure 7.2" },
+  "a8-1": { seriesKey: "adventure", seriesName: "Primary Advantage Adventure", name: "Primary Advantage Adventure 8.1" },
+  "a8-2": { seriesKey: "adventure", seriesName: "Primary Advantage Adventure", name: "Primary Advantage Adventure 8.2" },
+  "a8-3": { seriesKey: "adventure", seriesName: "Primary Advantage Adventure", name: "Primary Advantage Adventure 8.3" },
+  "a9-1": { seriesKey: "adventure", seriesName: "Primary Advantage Adventure", name: "Primary Advantage Adventure 9.1" },
+  "a9-2": { seriesKey: "adventure", seriesName: "Primary Advantage Adventure", name: "Primary Advantage Adventure 9.2" },
+  "a9-3": { seriesKey: "adventure", seriesName: "Primary Advantage Adventure", name: "Primary Advantage Adventure 9.3" },
 };
 
 /** The locales of the app's translation objects. */

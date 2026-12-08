@@ -14,7 +14,7 @@
  * `--workbooks-commit <sha>` to store the commit id of the export with the data.
  *
  * Needs DIRECT_DATABASE_URL (or DATABASE_URL). With --dry-run nothing is written and the report
- * says what a real run would do: new-article, linked, unmapped (legacy article not in
+ * says what a real run would do: new-article, linked, linked-new, unmapped (legacy article not in
  * primary_legacy_id_map yet), or skipped.
  * Exit: 0 done, 1 a package failed to parse or import, 2 config error.
  */
@@ -105,7 +105,7 @@ async function main(): Promise<number> {
   }
   const count = (action: ImportLessonResult["action"]) => results.filter((result) => result.action === action).length;
   console.log(
-    `${dryRun ? "Dry run: " : ""}${results.length} lessons: ${count("new-article")} new articles, ${count("linked")} linked, ${count("unmapped")} unmapped, ${count("skipped")} skipped, ${failed} failed. Print data: ${results.filter((result) => result.printed).length} stored, ${results.filter((result) => !result.printed && result.action !== "skipped").length} with no print data.`,
+    `${dryRun ? "Dry run: " : ""}${results.length} lessons: ${count("new-article")} new articles, ${count("linked")} linked, ${count("linked-new")} linked-new, ${count("unmapped")} unmapped, ${count("skipped")} skipped, ${failed} failed. Print data: ${results.filter((result) => result.printed).length} stored, ${results.filter((result) => !result.printed && result.action !== "skipped").length} with no print data.`,
   );
   return failed ? 1 : 0;
 }
