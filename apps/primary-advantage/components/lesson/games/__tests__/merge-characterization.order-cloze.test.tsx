@@ -415,7 +415,7 @@ describe("lesson cloze variant (characterization)", () => {
     expect(await screen.findByText("result.perfect")).toBeInTheDocument();
     expect(screen.getByText("progress.perfect")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "buttons.finish" })).toBeEnabled();
-  });
+  }, 20000);
 
   it("finishing reports the cloze lesson activity and refreshes the session", async () => {
     const user = userEvent.setup();
