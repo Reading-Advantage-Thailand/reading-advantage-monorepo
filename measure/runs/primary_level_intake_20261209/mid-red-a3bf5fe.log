@@ -1,0 +1,72 @@
+# Mid-Red log — Primary level 5-9 intake, phase 1 task 1.3 (2026-12-09)
+
+Role `measure-mid-red`. Track `primary_level_intake_20261209`, phase 1, task 1.3 (Red part).
+Branch `master`. No push.
+
+`phase_base_sha=a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2`.
+`role_base_sha=a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2`.
+Both SHAs resolve. The orchestrator supplied `role_base_sha` only; HEAD at spawn equalled it, so the phase base is the same commit.
+
+## Scope
+
+Test file `packages/domain/src/primary-books/__tests__/level-intake.test.ts` only. No production code.
+Plan evidence in `measure/tracks/primary_level_intake_20261209/plan.md`; task 1.3 stays `[~]`.
+
+## Dirty paths at start
+
+Unrelated user work, not touched: three `next-env.d.ts` modifications and several untracked folders.
+No index lock was found.
+
+## Commands
+
+`cd packages/domain && pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts`
+- exit 1. 14 failed, 7 passed (21). Every failure is a missing behaviour, not a syntax or import error.
+- Schema rejects at Red: unknown key in `db.new`; non-uuid `articleId`; empty value in a map. The schema still accepts these shapes because `db` is passthrough today.
+- Importer at Red: the importer ignores `db.new`, so the action is `new-article`, `catalogue-only`, or `unmapped`; it also updates and deletes question rows for an existing lesson.
+- BOOKS at Red: the eleven level 5-9 keys are absent; `a9-3` fails as `unknown book key "a9-3"`.
+
+`cd packages/domain && pnpm exec vitest run src/primary-books`
+- exit 1. 16 test files pass; only the new file fails. 14 failed, 182 passed (196). No other primary-books test fails.
+
+## Failures and reasons
+
+- `db.new package schema > rejects an unknown key inside db.new`: expected a throw; the passthrough schema accepts it.
+- `db.new package schema > rejects a db.new articleId that is not a uuid`: expected a throw; no uuid check today.
+- `db.new package schema > rejects an empty row id in a db.new question map`: expected a throw; no map value check today.
+- `importLessonPackage with db.new > links a db.new package ...`: action `new-article` with a random article id, not `linked-new`.
+- `importLessonPackage with db.new > links a draft db.new package ...`: action `catalogue-only`, not `linked-new`.
+- `importLessonPackage with db.new > stores the lesson without an article ...`: action `new-article`, no `db.new.articleId not found` reason.
+- `importLessonPackage with db.new > prefers db.new over a legacy article id ...`: legacy map path wins, not `linked-new`.
+- `importLessonPackage with db.new > does not replace the content of an existing lesson ...`: the existing-lesson branch calls `replaceArticleContent` and updates the article.
+- `importLessonPackage with db.new > writes the article-level tag links ...`: no `linked-new` action and no article-level link writes for the injected article.
+- `importLessonPackage with db.new > makes the same db.new decision in a dry run ...`: action `new-article`, not `linked-new`.
+- `BOOKS level 5-9 > has the eleven level 5-9 keys ...`: `BOOKS[<key>]` is undefined.
+- `BOOKS level 5-9 > splits every level 5-9 key ...`: `BOOKS` has no `q5` property.
+- `BOOKS level 5-9 > names every level 5-9 series ...`: the series name is undefined.
+- `BOOKS level 5-9 > imports an a9-3/1 package ...`: `a9-3/1: unknown book key "a9-3"`.
+
+Passing at Red, as required: no `db` block parses to `{}`; a typed `db.new` block parses; `db.legacy` plus `db.new` parses; `db.legacy` keeps extra fields; the legacy-linked path stays `linked`; the approved path with no legacy and no `db.new` inserts a new article.
+
+## Handoff notes
+
+- Red did not edit `packages/domain/src/primary-books/__tests__/mapping.test.ts`. Its line 12 asserts that `BOOKS` holds exactly `["o1","o2","o3-1","o3-2","q4"]`; the Green change makes that assertion fail. Green must update that exact-key list to the sixteen keys, or move the assertion to the new file contract.
+- Green adds `"linked-new"` to the `action` enum in `contracts.ts`; the first importer test parses the result through `importLessonResultSchema`.
+- Green must keep the result `tagged` true for a tagged `linked-new` lesson.
+- Green must check the article first through a select on `articles`; the test asserts that select in the missing-article and both-id cases, and asserts no `primary_legacy_id_map` select when `db.new` exists.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: primary_level_intake_20261209
+phase: phase 1
+task: 1.3 (Red part)
+red_kind: failing_first
+baseline_sha: a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2
+phase_base_sha: a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2
+role_base_sha: a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2
+commits: 462b71f9337f3a2688855bdf52eb6f5618652a4e (Red tests); df1101efbff330f206ed2b81012e65c016555c3a (plan evidence); this log commit is HEAD at handoff
+tests_run: RED_TEST_COMMAND `pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts` exits 1 with 14 failed and 7 passed (21), all missing-behaviour failures; `pnpm exec vitest run src/primary-books` exits 1 with 16 test files passed and only the new file failed (14 failed, 182 passed of 196)
+files_changed: packages/domain/src/primary-books/__tests__/level-intake.test.ts; measure/tracks/primary_level_intake_20261209/plan.md; measure/runs/primary_level_intake_20261209/mid-red-a3bf5fe.log
+plan_updates: task 1.3 stays [~]; one indented Red evidence line added with the test path, the Red test commit `462b71f93`, and the exit-1 result
+known_failures: the 14 Red failures above; mapping.test.ts line 12 asserts exactly five BOOKS keys and will fail after Green adds the eleven keys, and Green must update it because Red write scope forbids it
+handoff: Green implements the typed strict `db.new` block in package-schema.ts, the `linked-new` action in contracts.ts and import.ts, and the eleven BOOKS keys in mapping.ts. Green must update mapping.test.ts line 12, keep the result `tagged` true for a tagged `linked-new` lesson, and keep the legacy and approved paths unchanged. No production edit was made by Red. No push.
+END_MEASURE_AGENT_RESULT
