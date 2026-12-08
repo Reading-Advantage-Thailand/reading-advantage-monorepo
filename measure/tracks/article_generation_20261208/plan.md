@@ -1,0 +1,23 @@
+# Plan — Article generation
+
+PM outcome: reading-live-ai, rank 1.
+
+Why: Two faults live in production before release 5 stop article generation.
+
+1. The level gate in `apps/reading-advantage/server/controllers/generator-controller.ts` (`cefrLevelGap`, about line 54, used at about lines 820-823) looks up sublevels such as `B1-` and `A2-` in a ladder of six plain levels. The gap is `Infinity`. The article is rejected with 400 `OFF_LEVEL_CONTENT`. Three of four tries failed: `A2` -> `A2-`, `B1` -> `B1-`.
+2. The audio step fails with `failed to generate audio: Error: ffprobe not found (ENOENT)`. The runtime image has no `ffprobe`.
+
+Rules: The PM runs every cloud step. Tests use fakes. Light gates: one Red, one Green, one Review A. Each role uses its own ra-quota pick route with independent families.
+
+Gates: Light gates. One Red stage. One Green stage. One Review A pass.
+
+## Phase 1
+
+- [ ] 1.1 Inspect `cefrLevelGap` and its callers. List the ladder, every place that builds a CEFR sublevel string, and what the gate compares (file:line).
+- [ ] 1.2 Inspect the audio step. Find the `ffprobe` call (grep `ffprobe` in `apps/reading-advantage` and `packages`). List what it computes. List whether the duration can come from another source (the TTS response, the audio buffer, the mp3 header parsed in code, or `ffmpeg-static` / `ffprobe-static` packages). List how the Dockerfile builds the runtime image (`apps/reading-advantage/Dockerfile`): does it install `ffmpeg`.
+- [ ] 1.3 Check the daily generation queue (`generateQueue`). Does it use the same level gate and the same audio step? Since when does each fail (git log -S on `ffprobe`, on the sublevel strings, and the Dockerfile history; the Cloud Run logs are the PM's step: the PM reads the first ERROR with `ffprobe` and the first 400 `OFF_LEVEL_CONTENT` per day for the queue route).
+- [ ] 1.4 Decision: PM-approved options for audio are (a) add `ffmpeg` (which includes `ffprobe`) to the runtime image in the Dockerfile, or (b) remove the `ffprobe` call if the duration comes from another source. Record the choice with the reason (prefer b if a code-only source is exact; else a).
+- [ ] 1.5 Red then Green (light gates): the level gate strips the sublevel sign before the lookup (`B1-` and `B1+` and `A2-` and `A2+` behave like `B1` and `A2` in the gap), tests with fakes; audio fix per 1.4 with a test (a Dockerfile guard test like `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs` for option a).
+- [ ] 1.6 One Review A pass, PR, merge.
+- [ ] 1.7 Make `measure/tracks/reading_phase_1_20261127/release-6-commands.md` from `release-5-commands.md`: the tag-URL proof is one article generated end to end (HTTP 200, the article id, the image object, the audio object), then the traffic move.
+- [ ] 1.8 PM runs release 6.
