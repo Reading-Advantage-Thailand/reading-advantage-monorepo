@@ -125,8 +125,10 @@ gcloud builds triggers list --project=reading-advantage --region=global
 
 Expected output: no armed trigger that rebuilds the live revision. Triggers
 `deploy-test` and `Main` stay disabled. The PM disabled them in release 3.
-List them here and note the state. Stop and note any armed trigger or any
-trigger not in that disabled state.
+Both triggers sit in region `global`, not `asia-southeast1`. The sheet
+lists both regions; keep both list commands. List them here and note the
+state. Stop and note any armed trigger or any trigger not in that disabled
+state.
 
 Deploy the release 4 image by digest with no traffic (PM decides: the one
 live plain value `CLASSROOM_CLIENT_ID`; default is the live plain value
@@ -414,7 +416,21 @@ reads. Stop and roll back on a failed smoke, an elevated 5xx rate, an
 unexpected traffic split, or a severed database attachment. The legacy
 database remains the archive and is never deleted.
 
-## Run record (empty)
+## Run record
 
-The PM fills it after the run. The release 3 result is in `release-3-commands.md`.
+PM message 2026-12-08 17:15 ICT.
+
+- Result: release 4 passed. Traffic is on `reading-advantage-web-00820-fen` at 100 %.
+- A: Cloud Build `8b4121d5-910d-4e4d-925f-e4b5e063b6a1` SUCCESS from `84532adfa` (09:53:00Z to 09:58:57Z). Digest: `sha256:eda392a07a367a46b399963027de9935dd71a54084df6e58711252f762a9fe49`.
+- B: Traffic was pinned 100 % on `00817-zup`. Triggers `deploy-test` and `Main` are in region `global`, not `asia-southeast1`. Both triggers are disabled.
+- B: New revision is `reading-advantage-web-00820-fen`, tag `mono-84532ad`, at 0 %. The image equals the digest. The five removed env names count 0. The secret list equals the 7 names exactly.
+- C: Signin returned 200 (text count 1). Demo login returned 200 (1 cookie). Admin login returned 200. Articles, article, MCQ and SAQ returned 200. MCQ answer returned 200. Game returned 200. Xp-logs returned 200. Rating returned 200.
+- Vertex translate on the tag URL returned 200. Message is `Translation successful`. Sentence count is 49. Article is `c06f8287-d7c2-5aa9-a14d-d9aaa4019734`. Log lines with `locations/us-central1` on `00820-fen` count 0.
+- Storage: `gcloud storage ls` before the POST listed no object. Wordlist (admin) returned 200. `ls` after listed `gs://artifacts.reading-advantage.appspot.com/audios-words/48fa97fa-44a6-519f-bdf9-22a3282d97a6.mp3`. Anonymous HEAD returned 200 (public). Record this object for cleanup.
+- E: Traffic moved to `00820-fen`, 100 % at 10:03:17Z. Public signin returned 200. `/en` returned 200. Public demo login returned 200.
+- G: Smoke returned 200 on each call. The watch window to 10:09:24Z shows 0 ERROR lines and 0 5xx.
+- D: Keys were disabled one at a time from 10:09:46Z to 10:11:42Z. Each check showed `disabled=True`. Keys: `f6bf8ae0` (tts-api), `0086052b` (admin-google-classroom), `2a0eff2e` (cloudsql-proxy), `b5697727`, `20849c5f`, `4ecab2b1`, `2c2815af`, `8faf734b` (firebase-adminsdk-anp0u), `c5eb3091` (database), `612cb512` (vertex-ai). No key was deleted.
+- NOT disabled: `cloudsql-proxy` key `845259644e934944719d5a417de84ef7c5a55d59`. The audit log shows `cloudsql.instances.connect` with that key on 2026-11-02 (2 calls) and 2026-11-11 (3 calls). Caller IPs are `223.24.x.x`, a Thai mobile network. A person's own Cloud SQL proxy uses it. The disable list was wrong to call it proven unused.
+- After the disables: live demo login returned 200. Live translate returned 200, `Translation successful` (article `8e47a15f`). Live articles returned 200. ERROR lines since the move count 0.
+- Rollback target stays `00817-zup` for the core paths. Its AI and storage paths now fail too (retired models, disabled keys). That is no loss against today. Revision `00819-tih` keeps its tag at 0 %. The PM leaves it.
 
