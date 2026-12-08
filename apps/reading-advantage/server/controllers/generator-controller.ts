@@ -49,13 +49,14 @@ interface GenerateArticleRequest {
 
 /**
  * Numerical distance between two CEFR levels. Higher number = farther apart.
- * A1 < A2 < B1 < B2 < C1 < C2. Returns `Infinity` when either side is unknown.
+ * A1 < A2 < B1 < B2 < C1 < C2. A trailing sublevel sign (`+` or `-`) counts
+ * as the plain level. Returns `Infinity` when either side is unknown.
  */
 function cefrLevelGap(requested: string | null | undefined, actual: string | null | undefined): number {
   const ladder = ["A1", "A2", "B1", "B2", "C1", "C2"];
   if (!requested || !actual) return Number.POSITIVE_INFINITY;
-  const a = ladder.indexOf(actual.toUpperCase());
-  const b = ladder.indexOf(requested.toUpperCase());
+  const a = ladder.indexOf(actual.trim().toUpperCase().replace(/[+-]$/, ""));
+  const b = ladder.indexOf(requested.trim().toUpperCase().replace(/[+-]$/, ""));
   if (a === -1 || b === -1) return Number.POSITIVE_INFINITY;
   return Math.abs(a - b);
 }
