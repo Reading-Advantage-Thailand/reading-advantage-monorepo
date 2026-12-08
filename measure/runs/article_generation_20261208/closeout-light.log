@@ -7,7 +7,8 @@ baseline_sha: 8b10657b6f188a1d0b57d29434f640cad21fefce
 phase_base_sha: 8b10657b6f188a1d0b57d29434f640cad21fefce
 role_base_sha: 8b10657b6f188a1d0b57d29434f640cad21fefce
 commits:
-  - this commit (the archive move plus this log); sha: see git log for measure/archive/article_generation_20261208
+  - baf8ab30e docs(measure): archive article_generation_20261208 (track_id: article_generation_20261208) -- archive move, registry update, review files and this log
+  - a later small commit records the sha in this log; the archive commit is baf8ab30e
 files_changed:
   - measure/tracks/article_generation_20261208/plan.md -> measure/archive/article_generation_20261208/plan.md (git mv)
   - measure/tracks.md (card moved from Active Tracks to Archived Tracks)
