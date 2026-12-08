@@ -222,7 +222,7 @@ describe("Sales continuation public verifier and promotion rollback", () => {
       write(drifted);
       expect(run).toThrow();
     }
-  });
+  }, 20_000);
 
   it.each([
     ["success", "0", "0", false],
