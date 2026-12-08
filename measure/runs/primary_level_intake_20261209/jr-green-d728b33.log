@@ -1,0 +1,17 @@
+# Jr Green log — Primary level 5-9 intake, phase 1 task 1.4
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: primary_level_intake_20261209
+phase: phase 1
+task: 1.4 Green
+baseline_sha: d728b332adacc0b30433e7886b7a9b13194a5083
+phase_base_sha: 221797ab503100a5fa96ea11581a93bf06fee4da
+role_base_sha: d728b332adacc0b30433e7886b7a9b13194a5083
+commits: d24fad5cf5f0f5fdc194753ad4512291fff7c89e (implementation); plan-evidence commit contains this log
+tests_run: `cd packages/domain && pnpm exec vitest run src/primary-mastery/__tests__/backfill-db-new.test.ts` exit 0; `pnpm exec vitest run src/primary-mastery` exit 0; `pnpm exec vitest run src/primary-books` exit 0; `pnpm exec tsc --noEmit` exit 0; `pnpm exec eslint src/primary-mastery/contracts.ts src/primary-mastery/backfill.ts src/primary-mastery/__tests__/backfill.test.ts src/primary-mastery/__tests__/backfill-db-new.test.ts` exit 0. `bash measure/doctor.sh` exits 1 because the architecture analyzer snapshot hash does not match current bytes. `repo-graph update` completed for the four changed TypeScript files; `repo-graph verify` exited 2 because `backfillPrimaryTags` is ambiguous across worktrees.
+files_changed: `packages/domain/src/primary-mastery/contracts.ts`; `packages/domain/src/primary-mastery/backfill.ts`; `packages/domain/src/primary-mastery/__tests__/backfill.test.ts`; `packages/domain/src/primary-mastery/__tests__/backfill-db-new.test.ts` (removed only the unused `LEGACY_S` constant after ESLint warned)
+plan_updates: Task 1.4 marked [x] with implementation commit `d24fad5cf5f0f5fdc194753ad4512291fff7c89e`; Green evidence added with gate commands and exit codes.
+known_failures: The general doctor gate exits 1 because the architecture analyzer snapshot hash does not match current bytes. The Green gates listed above exit 0. The graph update succeeded; graph verification could not determine a verdict because duplicate worktree symbols caused ambiguity and the diff included unrelated dirty paths. Build-graph checkpoint: no-report-warranted; no utility defect was observed.
+handoff: Task 1.4 Green is complete. `db.new` article and question ids take precedence; invalid new article ids stop package processing, and invalid question ids do not fall back. The inline legacy fake implements `articleExists`; the CLI uses the updated Drizzle port. Port users found: `packages/domain/scripts/backfill-primary-tags.ts`, `packages/domain/src/primary-mastery/__tests__/backfill.test.ts`, `packages/domain/src/primary-mastery/__tests__/backfill-db-new.test.ts`, and `packages/domain/src/primary-mastery/index.ts`. No new files were added outside this role log. No deferred tasks. The targeted Red command exits 0. Immutable `phase_base_sha`: `221797ab503100a5fa96ea11581a93bf06fee4da`. Green implementation HEAD: `d24fad5cf5f0f5fdc194753ad4512291fff7c89e`; the plan-evidence commit is documentation-only.
+END_MEASURE_AGENT_RESULT
