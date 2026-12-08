@@ -1,4 +1,4 @@
-import { experimental_generateImage as generateImages } from "@reading-advantage/ai/internal-sdk";
+import { generateText } from "@reading-advantage/ai/internal-sdk";
 import uploadToBucket from "@/utils/uploadToBucket";
 import fs from "fs";
 import { IMAGE_URL } from "../../constants";
@@ -18,19 +18,28 @@ export async function generateImage(
     try {
       //console.log(`Generating image (Attempt ${attempts + 1}/${maxRetries})`);
 
-      const { image } = await generateImages({
-        model: google.image(googleImages as any),
+      const result = await generateText({
+        model: google(googleImages),
         prompt: params.imageDesc,
         providerOptions: {
-          vertex: {
-            aspectRatio: "1:1",
-            personGeneration: "allow_all",
+          google: {
+            responseModalities: ["TEXT", "IMAGE"],
+            imageConfig: {
+              aspectRatio: "1:1",
+            },
           },
         },
       });
 
-      const base64 = image.base64;
-      const base64Image: Buffer = Buffer.from(base64, "base64");
+      const imageFile = result.files.find((file) =>
+        file.mediaType.startsWith("image/")
+      );
+
+      if (!imageFile) {
+        throw new Error("The response holds no image file.");
+      }
+
+      const base64Image: Buffer = Buffer.from(imageFile.base64, "base64");
 
       const localPath = `${process.cwd()}/data/images/${params.articleId}.png`;
       fs.writeFileSync(localPath, base64Image as Uint8Array);
