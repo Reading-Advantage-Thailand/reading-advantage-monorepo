@@ -116,10 +116,11 @@ describe("chapter page", () => {
     const audio = document.querySelector("audio") as HTMLAudioElement;
     expect(audio.getAttribute("src")).toContain("audios/story/chapter/c1.mp3");
     expect(screen.getByRole("button", { name: "Listen and read along" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Chapter picture" })).toHaveAttribute(
-      "src",
-      expect.stringContaining("images/story/cl123.png"),
-    );
+    const img = screen.getByRole("img", { name: "Chapter picture" });
+    const src = img.getAttribute("src") ?? "";
+    // Next image optimisation wraps the source in the url parameter.
+    const wrapped = new URL(src, "http://localhost").searchParams.get("url");
+    expect(wrapped ?? src).toContain("images/story/cl123.png");
   });
 
   it("shows the word list button and the question section", async () => {

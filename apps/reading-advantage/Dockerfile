@@ -19,7 +19,7 @@ FROM base AS pruner
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ./
 COPY apps ./apps
 COPY packages ./packages
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store --mount=type=cache,id=pnpm-cache,target=/pnpm/cache pnpm dlx turbo prune reading-advantage --docker
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store --mount=type=cache,id=pnpm-cache,target=/pnpm/cache pnpm dlx turbo@2.9.18 prune reading-advantage --docker
 
 FROM base AS deps
 COPY --from=pruner /app/out/json/ ./

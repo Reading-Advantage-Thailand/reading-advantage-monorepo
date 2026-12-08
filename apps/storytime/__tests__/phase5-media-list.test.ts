@@ -25,6 +25,7 @@ import { homedir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { devPathsReadable } from "./local-only";
 
 import { mediaOf } from "../scripts/receive-weeks";
 
@@ -39,6 +40,9 @@ const LIST_PATH = resolve(repoRoot, "measure/runs/storytime_app_rebuild_20261025
 
 /** The week file of the hand-off package. */
 const WEEK_PATH = resolve(MEDIA_ROOT, "l2/w01.json");
+
+/** Local-only: true when the hand-off package, its week file, and the media list document exist here. */
+const mediaListReadable = devPathsReadable(MEDIA_ROOT, WEEK_PATH, LIST_PATH);
 
 /** The tile labels of the week page that hold no recording. */
 const TILE_LABELS = ["readalong", "decodable", "song"];
@@ -189,7 +193,7 @@ function columnOf(header: string[], names: string[]): number {
   return index;
 }
 
-describe("Phase 5 media list of the milestone week (task 5.1)", () => {
+describe.skipIf(!mediaListReadable)("Phase 5 media list of the milestone week (task 5.1)", () => {
   it("names the hand-off package that holds the milestone media", () => {
     expect(existsSync(MEDIA_ROOT), `Missing the hand-off package ${MEDIA_ROOT}`).toBe(true);
     expect(existsSync(WEEK_PATH), `Missing ${WEEK_PATH}`).toBe(true);

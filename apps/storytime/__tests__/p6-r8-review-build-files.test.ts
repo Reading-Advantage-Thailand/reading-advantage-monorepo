@@ -45,8 +45,11 @@ const repoRoot = resolve(app, "..", "..");
 /** The commit that holds the CD build files as they must stay. */
 const BASE_COMMIT = "3b757ea85";
 
-/** The root ignore file gained the reading-advantage re-include in a573d28ce, PM 2026-12-03. */
-const ROOT_IGNORE_COMMIT = "a573d28ce";
+/**
+ * The root ignore file at the pinned commit. Merge 8ba799214 added a second reading-advantage
+ * re-include pair to it. The pin follows that merge, so row 4b holds the file as it stands.
+ */
+const ROOT_IGNORE_COMMIT = "8ba799214";
 
 /** The three files of the round, relative to the repo root. */
 const NEW_FILES = {

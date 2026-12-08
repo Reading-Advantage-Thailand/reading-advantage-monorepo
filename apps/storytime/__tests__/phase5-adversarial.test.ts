@@ -6,8 +6,8 @@
 // Every case names the defect it would catch. Each attack runs twice: once against the production
 // module, which must pass, and once against a mutant of the production module in a scratch copy,
 // which the same check must kill. A check that passes on its mutant is vacuous. The mutants live
-// in a scratch folder inside `apps/storytime` (removed when this file ends), so a bare import
-// such as `zod` still resolves. No tracked production file is edited.
+// in a scratch folder under `os.tmpdir()` (removed when this file ends). No tracked
+// production file is edited.
 //
 // The case groups:
 //   1. A broken copy of each measured kind: a loud copy (rule 5.2), a hissy copy (rule 5.3), a
@@ -33,10 +33,11 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer as createNetServer } from "node:net";
 import { request as httpRequest } from "node:http";
-import { homedir } from "node:os";
-import { dirname, resolve } from "node:path";
+import { homedir, tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, describe, expect, it, vi } from "vitest";
+import { devPathsReadable } from "./local-only";
 
 import { imageSchema } from "../lib/contracts/week";
 import { mediaOf } from "../scripts/receive-weeks";
@@ -54,7 +55,16 @@ const LIST_PATH = resolve(repoRoot, "measure/runs/storytime_app_rebuild_20261025
 const WEEK_PATH = resolve(MEDIA_ROOT, "l2/w01.json");
 
 /** The folder that holds the broken copies and the mutants. This file removes it when it ends. */
-const scratch = mkdtempSync(resolve(app, ".phase5-adversarial-"));
+
+/** Local-only: true when the hand-off package and its week file exist here. */
+const handOffReadable = devPathsReadable(MEDIA_ROOT, WEEK_PATH);
+
+/** Local-only: true when the gitignored media list document exists here. */
+const mediaListReadable = devPathsReadable(LIST_PATH);
+
+/** Local-only: true when the hand-off package, week file, and media list exist here. */
+const devMediaReadable = devPathsReadable(MEDIA_ROOT, WEEK_PATH, LIST_PATH);
+const scratch = mkdtempSync(join(tmpdir(), "storytime-adv-"));
 
 /** The folder that holds the mutant copies of the production modules. */
 const mutantRoot = resolve(scratch, "mutants");
@@ -676,7 +686,7 @@ const LAUNCH_OPTIONS: LaunchOptions = {
   commit: "0123456789abcdef0123456789abcdef01234567",
 };
 
-describe("Phase 5 adversarial preconditions (A4)", () => {
+describe.skipIf(!devMediaReadable)("Phase 5 adversarial preconditions (A4)", () => {
   it("names the hand-off package, the week file, and the media list document", () => {
     expect(existsSync(MEDIA_ROOT), `Missing the hand-off package ${MEDIA_ROOT}`).toBe(true);
     expect(existsSync(WEEK_PATH), `Missing ${WEEK_PATH}`).toBe(true);
@@ -685,7 +695,7 @@ describe("Phase 5 adversarial preconditions (A4)", () => {
 });
 
 describe("Phase 5 adversarial stage 1: broken copies and the renamed media type", () => {
-  it("fails a loud copy of the real book audio (rule 5.2)", () => {
+  it.skipIf(!handOffReadable)("fails a loud copy of the real book audio (rule 5.2)", () => {
     const copy = copyAtLoudness(media("l2/media/w01/books/1-hello.mp3"), "adv-at-13.mp3", -13);
     expect(Math.abs(copy.lufs + 13), "the copy does not sit at -13 LUFS").toBeLessThanOrEqual(0.6);
     expect(
@@ -698,7 +708,7 @@ describe("Phase 5 adversarial stage 1: broken copies and the renamed media type"
     });
   });
 
-  it("kills a loudness check whose bounds are widened (mutant)", () => {
+  it.skipIf(!handOffReadable)("kills a loudness check whose bounds are widened (mutant)", () => {
     const copy = copyAtLoudness(media("l2/media/w01/books/1-hello.mp3"), "adv-mut-loud.mp3", -13);
     const mutantPath = writeMutant(resolve(app, "scripts", "checks", "loudness.ts"), "loudness-wide", [
       { from: "export const TARGET_TOLERANCE_LU = 1;", to: "export const TARGET_TOLERANCE_LU = 100;" },
@@ -716,7 +726,7 @@ describe("Phase 5 adversarial stage 1: broken copies and the renamed media type"
     });
   });
 
-  it("fails a hissy copy of the real word clip (rule 5.3)", () => {
+  it.skipIf(!handOffReadable)("fails a hissy copy of the real word clip (rule 5.3)", () => {
     const copy = brokenCopy(
       media("l2/media/w01/words/wa-pip.mp3"),
       "adv-noisy.mp3",
@@ -729,7 +739,7 @@ describe("Phase 5 adversarial stage 1: broken copies and the renamed media type"
     });
   });
 
-  it("kills a noise check whose ceiling is raised (mutant)", () => {
+  it.skipIf(!handOffReadable)("kills a noise check whose ceiling is raised (mutant)", () => {
     const copy = brokenCopy(
       media("l2/media/w01/words/wa-pip.mp3"),
       "adv-mut-noisy.mp3",
@@ -747,7 +757,7 @@ describe("Phase 5 adversarial stage 1: broken copies and the renamed media type"
     });
   });
 
-  it("fails a cut that starts inside a word (rule 10.2)", () => {
+  it.skipIf(!handOffReadable)("fails a cut that starts inside a word (rule 10.2)", () => {
     const copy = resolve(scratch, "adv-cut-inside.mp3");
     const made = spawnSync(
       "ffmpeg",
@@ -761,7 +771,7 @@ describe("Phase 5 adversarial stage 1: broken copies and the renamed media type"
     });
   });
 
-  it("kills a word-edge check whose quiet level is raised (mutant)", () => {
+  it.skipIf(!handOffReadable)("kills a word-edge check whose quiet level is raised (mutant)", () => {
     const copy = resolve(scratch, "adv-mut-cut.mp3");
     const made = spawnSync(
       "ffmpeg",
@@ -781,7 +791,7 @@ describe("Phase 5 adversarial stage 1: broken copies and the renamed media type"
     });
   });
 
-  it("fails a picture that carries the name of a sound file (the renamed media type)", () => {
+  it.skipIf(!handOffReadable)("fails a picture that carries the name of a sound file (the renamed media type)", () => {
     const copy = resolve(scratch, "adv-picture-named-mp3.mp3");
     copyFileSync(media("l2/media/w01/books/1-hello/p01.jpg"), copy);
     const size = sizeOf(copy);
@@ -794,7 +804,7 @@ describe("Phase 5 adversarial stage 1: broken copies and the renamed media type"
     });
   });
 
-  it("kills a file-kind check that trusts the name (mutant)", () => {
+  it.skipIf(!handOffReadable)("kills a file-kind check that trusts the name (mutant)", () => {
     const copy = resolve(scratch, "adv-mut-picture.mp3");
     copyFileSync(media("l2/media/w01/books/1-hello/p01.jpg"), copy);
     const size = sizeOf(copy);
@@ -870,12 +880,12 @@ const LOOPS_URL = pathToFileURL(resolve(app, "lib", "loops.ts")).href;
 const LIMITS_URL = pathToFileURL(resolve(app, "lib", "contracts", "limits.ts")).href;
 
 describe("Phase 5 adversarial media list and week contract", () => {
-  it("holds no duplicated file row in the media list", () => {
+  it.skipIf(!mediaListReadable)("holds no duplicated file row in the media list", () => {
     const violations = listViolations(readFileSync(LIST_PATH, "utf8"));
     expect(violations, `the media list fails its check: ${violations.join("; ")}`).toEqual([]);
   });
 
-  it("kills a media list that duplicates a file row (mutant document)", () => {
+  it.skipIf(!mediaListReadable)("kills a media list that duplicates a file row (mutant document)", () => {
     const text = readFileSync(LIST_PATH, "utf8");
     const lines = text.split("\n");
     const tableLines = lines.filter((line) => line.trim().startsWith("|"));
@@ -903,7 +913,7 @@ describe("Phase 5 adversarial media list and week contract", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("lists one more missing picture when a page file leaves a week clone", () => {
+  it.skipIf(!handOffReadable)("lists one more missing picture when a page file leaves a week clone", () => {
     const weekText = readFileSync(WEEK_PATH, "utf8");
     const week = JSON.parse(weekText) as Parameters<typeof mediaOf>[0];
     const before = mediaOf(week).filter((entry) => entry.missing !== undefined);
@@ -917,7 +927,7 @@ describe("Phase 5 adversarial media list and week contract", () => {
     expect(added?.missing, "the new missing entry names no place").toContain("page 1 of the");
   });
 
-  it("kills a receiver that drops missing pictures (mutant)", async () => {
+  it.skipIf(!handOffReadable)("kills a receiver that drops missing pictures (mutant)", async () => {
     const weekUrl = pathToFileURL(WEEK_CONTRACT_PATH).href;
     const readinessUrl = pathToFileURL(resolve(app, "lib", "readiness.ts")).href;
     const mutantPath = writeMutant(resolve(app, "scripts", "receive-weeks.ts"), "receiver-drops-missing", [

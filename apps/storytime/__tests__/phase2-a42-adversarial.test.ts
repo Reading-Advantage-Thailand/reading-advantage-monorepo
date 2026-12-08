@@ -25,6 +25,7 @@ import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { devPathsReadable } from "./local-only";
 
 import { loadVisibleWeek } from "../lib/content";
 import { weekSchema } from "../lib/contracts/week";
@@ -93,6 +94,14 @@ function readFolderWeek(week: number): Json {
   return JSON.parse(readFileSync(file, "utf8")) as Json;
 }
 
+/** Local-only: true when the hand-off w02 week file exists on this machine. */
+const w02Readable = devPathsReadable(join(handoffRoot, folderOf(2), "l2", "w02.json"));
+
+/** Local-only: true when the seven hand-off week files exist on this machine. */
+const pinWeeksReadable = devPathsReadable(
+  ...[1, 2, 3, 4, 5, 6, 7].map((week) => join(handoffRoot, folderOf(week), "l2", `w0${week}.json`)),
+);
+
 /**
  * Lists the field paths of the issues of a refused week.
  * @param week The candidate week.
@@ -145,7 +154,7 @@ function approveMedia(week: Json): void {
   }
 }
 
-describe("A1 an approved loops part without words or a valid date", () => {
+describe.skipIf(!w02Readable)("A1 an approved loops part without words or a valid date", () => {
   it("refuses a missing date, an empty date, missing words, and blank words", () => {
     const base = readFolderWeek(2);
     expect(issuePaths(base), "the unbroken pin week parses (positive control)").toEqual([]);
@@ -188,7 +197,7 @@ describe("A1 an approved loops part without words or a valid date", () => {
   });
 });
 
-describe("A2 a draft clone of a week at the approved pin", () => {
+describe.skipIf(!w02Readable)("A2 a draft clone of a week at the approved pin", () => {
   it("stays draft and is not served, with and without the draft-media switch", async () => {
     const clone = structuredClone(readFolderWeek(2)) as Json;
     clone.meta.status = "draft";
@@ -231,7 +240,7 @@ describe("A2 a draft clone of a week at the approved pin", () => {
   });
 });
 
-describe("A3 a read-along clip count or order mismatch", () => {
+describe.skipIf(!w02Readable)("A3 a read-along clip count or order mismatch", () => {
   it("refuses a missing clip, a swapped pair, and a reversed list on the w02 read-along", () => {
     const base = readFolderWeek(2);
     const book = base.books[0] as Json;
@@ -269,7 +278,7 @@ describe("A3 a read-along clip count or order mismatch", () => {
   });
 });
 
-describe("A4 a clip file that the week lists but the folder lacks", () => {
+describe.skipIf(!pinWeeksReadable)("A4 a clip file that the week lists but the folder lacks", () => {
   /**
    * Reads the sha256 lines of the sentence clips of a hand-off folder.
    * @param folder The absolute folder of the hand-off package.
@@ -347,7 +356,7 @@ describe("A4 a clip file that the week lists but the folder lacks", () => {
   });
 });
 
-describe("A5 Review A F1: a decodable clip array in reversed order", () => {
+describe.skipIf(!w02Readable)("A5 Review A F1: a decodable clip array in reversed order", () => {
   it("either refuses the reversed array or keeps every page clip on the page text", () => {
     const base = readFolderWeek(2);
     const ordered = (base.books[1] as Json).audio.sentenceClips as Json[];
@@ -388,7 +397,7 @@ describe("A5 Review A F1: a decodable clip array in reversed order", () => {
   });
 });
 
-describe("A6 Review B F21: a week JSON with no meta", () => {
+describe.skipIf(!w02Readable)("A6 Review B F21: a week JSON with no meta", () => {
   it("reads as a draft and is refused by the loader", async () => {
     console.log(
       `no_meta_blocker=${readinessBlocker({})} no_status_blocker=${readinessBlocker({

@@ -24,6 +24,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { devPathsReadable } from "./local-only";
 
 import { weekSchema } from "../lib/contracts/week";
 import { receiveWeeks } from "../scripts/receive-weeks";
@@ -72,6 +73,9 @@ function pinSourceFile(week: number): string {
   if (week === 8) return resolve(app, "content", "l2", "w08.json");
   return join(handoffRoot, folderOf(week), "l2", `w0${week}.json`);
 }
+
+/** Local-only: true when the seven hand-off week files exist on this machine. */
+const pinSourcesReadable = devPathsReadable(...FOLDER_WEEKS.map(pinSourceFile));
 
 /**
  * Reads one pin week source.
@@ -159,7 +163,7 @@ function expectedClipFile(week: number, bookIndex: number, sentenceIndex: number
   return `l2/media/w0${week}/sentences/b${bookIndex}-s${String(sentenceIndex + 1).padStart(2, "0")}.mp3`;
 }
 
-describe("S1 every pin week parses", () => {
+describe.skipIf(!pinSourcesReadable)("S1 every pin week parses", () => {
   it("parses the eight pin week sources", () => {
     const { sources, parsed, absent, failures } = readPinWeeks();
     console.log(`pin_sources=${sources.length} weeks_parsed=${parsed.length}`);
@@ -170,7 +174,7 @@ describe("S1 every pin week parses", () => {
   });
 });
 
-describe("S2 to S5 the sentence clips of every pin book", () => {
+describe.skipIf(!pinSourcesReadable)("S2 to S5 the sentence clips of every pin book", () => {
   it("holds sentence clips in every book of the seven folder weeks", () => {
     const { sources, failures } = readPinWeeks();
     expect(failures, "every pin week parses before its books are counted").toEqual([]);
@@ -269,7 +273,7 @@ describe("S2 to S5 the sentence clips of every pin book", () => {
   });
 });
 
-describe("S6 a broken copy fails with an issue that names sentenceClips", () => {
+describe.skipIf(!pinSourcesReadable)("S6 a broken copy fails with an issue that names sentenceClips", () => {
   /** One broken copy of the w01 read-along book. */
   const cases: Array<[string, (book: Json) => void]> = [
     ["a count of one less", (book) => (book.audio.sentenceClips as Json[]).pop()],
@@ -344,7 +348,7 @@ describe("S6 a broken copy fails with an issue that names sentenceClips", () => 
   });
 });
 
-describe("S7 the receiver keeps the source text unchanged", () => {
+describe.skipIf(!pinSourcesReadable)("S7 the receiver keeps the source text unchanged", () => {
   it("writes the seven folder weeks with the source text", () => {
     let unchanged = 0;
     const errors: string[] = [];
@@ -367,7 +371,7 @@ describe("S7 the receiver keeps the source text unchanged", () => {
   });
 });
 
-describe("S8 the map form stays accepted", () => {
+describe.skipIf(!pinSourcesReadable)("S8 the map form stays accepted", () => {
   it("accepts the page number to file form of the finding 2b rows", () => {
     const source = readPinSource(1);
     expect(source, "the w01 r6 pin source is present").not.toBeNull();

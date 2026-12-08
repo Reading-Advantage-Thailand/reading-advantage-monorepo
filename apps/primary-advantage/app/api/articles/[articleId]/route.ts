@@ -3,6 +3,7 @@ import { fetchArticleById } from "@/server/controllers/articleController";
 import { ArticleNotFoundError } from "@/server/models/articleModel";
 import { logger } from "@/lib/observability/logger";
 import { currentUser } from "@/lib/session";
+import { guardStudentRoute } from "@/lib/student-view";
 import { NextRequest, NextResponse } from "next/server";
 
 const ArticleId = z.string().uuid();
@@ -42,7 +43,18 @@ function notFound() {
   return NextResponse.json({ error: "Article not found" }, { status: 404 });
 }
 
-export const POST = notFound;
-export const PUT = notFound;
-export const PATCH = notFound;
-export const DELETE = notFound;
+/**
+ * Guards a write to the removed article path, then answers 404.
+ * @returns The preview refusal for a non-student; else the 404 JSON.
+ */
+async function guardedNotFound() {
+  const user = await currentUser();
+  const preview = guardStudentRoute(user, "article_removed_write");
+  if (preview) return preview;
+  return notFound();
+}
+
+export const POST = guardedNotFound;
+export const PUT = guardedNotFound;
+export const PATCH = guardedNotFound;
+export const DELETE = guardedNotFound;

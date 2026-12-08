@@ -107,7 +107,15 @@ export interface SalesRuntimeVerificationRequest {
   seedBytes?: Uint8Array;
 }
 
-function resolvePackagedEvidencePath(evidenceUrl: URL): string {
+/**
+ * Resolves a packaged evidence URL to an absolute file path.
+ * @param evidenceUrl The evidence URL from a file, static asset, Next.js asset, or Vite `/@fs/` pathname.
+ * @returns The absolute file path for the evidence file.
+ */
+export function resolvePackagedEvidencePath(evidenceUrl: URL): string {
+  if (evidenceUrl.pathname.startsWith("/@fs/")) {
+    return resolve(`/${evidenceUrl.pathname.slice("/@fs/".length)}`);
+  }
   if (evidenceUrl.pathname.includes("/static/media/")) {
     return resolve(
       process.cwd(),

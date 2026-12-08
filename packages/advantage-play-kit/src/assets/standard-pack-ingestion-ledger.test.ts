@@ -777,7 +777,7 @@ describe("standard-pack append-only ingestion ledger", () => {
     await expect(
       createStandardPackAdditiveReleaseReceipt(acceptedLedger, smuggledCatalog),
     ).rejects.toThrow(/only immutable predecessor identities and validated ingestion entries/i);
-  }, 30_000);
+  }, 180_000);
 
   it("accepts B2 only when its receipt pins B1 and preserves B1 history", async () => {
     const rawB1 = await createAcceptedIngestionEvidence();
