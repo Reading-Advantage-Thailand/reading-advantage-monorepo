@@ -50,9 +50,9 @@ export interface ImportLessonPackageOptions {
  * its article or question rows. Tagged `db.new` lessons get article-level links only. An approved
  * package with no legacy or `db.new` article gets a new article, its questions, and its flashcard
  * row, all written in one transaction; a draft one waits (catalogue only). A level-bank article
- * is skipped. Re-imports never unlink a lesson. A `db.new` link keeps an `articleSource` marker
- * that blocks later content replacement when the package has no `db.new`. The objective and
- * vocabulary link rows (FR-4 of primary_objective_tags_20261006)
+ * is skipped. Re-imports never unlink a lesson. The `articleSource` marker follows a stored
+ * `db.new` link through an unmapped import and blocks later content replacement without `db.new`.
+ * The objective and vocabulary link rows (FR-4 of primary_objective_tags_20261006)
  * are written with the questions; linked articles get their article-level links only, since their
  * question rows belong to Tutor and the backfill. A print file is validated before any write and
  * stored as `package.printLesson`; a lesson without one stores none.
@@ -118,6 +118,7 @@ export async function importLessonPackage(options: ImportLessonPackageOptions): 
     action = "catalogue-only";
   }
 
+  if (articleId === null && existing[0]?.articleId && isDbNewArticleSource(existing[0].package)) articleSource = "db.new";
   if (!dryRun) await upsertCatalogue(db, pkg, { bookKey, number, articleId, articleSource, sourceFile, book, approved, printLesson });
   return { ...base, action, articleId, printed: printLesson !== null, tagged: tagged && (action === "new-article" || action === "linked" || action === "linked-new"), ...(reason ? { reason } : {}) };
 }
