@@ -1,0 +1,63 @@
+# Mid-Red log — Primary level 5-9 intake, phase 1 task 1.3, round 3 (2026-12-09)
+
+Role `measure-mid-red`. Track `primary_level_intake_20261209`, phase 1, task 1.3 Red round 3.
+Branch `master`. No push. Review A of PR #25 blocked on F1 and F2.
+
+`phase_base_sha=42cf99f97a41eda97cf6f3d252896c92f636eee1`.
+`role_base_sha=42cf99f97a41eda97cf6f3d252896c92f636eee1`.
+Both SHAs resolve. HEAD at spawn equalled the role base.
+
+## Scope
+
+Test file `packages/domain/src/primary-books/__tests__/level-intake.test.ts` only; every earlier test stays unchanged. No production code.
+Plan evidence in `measure/tracks/primary_level_intake_20261209/plan.md`; task 1.3 stays `[x]` and task 1.5 stays `[~]`.
+
+## Findings covered
+
+- F1 (blocker): a `db.new` package whose article is missing returns `unmapped`, and `upsertCatalogue` then writes `article_id = null` over a stored link.
+- F2 (major): a lesson linked by `db.new` has no marker, so a later package without `db.new` takes the existing-lesson branch and calls `replaceArticleContent` on the injected article.
+
+## Commands
+
+`cd packages/domain && pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts`
+- exit 1. 3 failed, 22 passed (25). Only the three new cases fail. The fourth new case (old replace path) passes.
+- F1: the lesson upsert conflict set holds `article_id = null`; the stored link is not kept.
+- F2a: the stored package has no `articleSource`; the value is undefined.
+- F2b: the action is `new-article` and the replace path runs; the marker guard is absent.
+
+`cd packages/domain && pnpm exec vitest run src/primary-books`
+- exit 1. 16 test files pass; only the new cases fail. 3 failed, 197 passed (200). No other primary-books failure.
+
+`cd packages/domain && pnpm exec tsc --noEmit`
+- exit 0; the new test file is type-clean.
+
+## Failing tests and reasons
+
+- `re-import of a linked-new lesson > keeps the stored article link when the db.new article is not found (F1)` — the conflict set `articleId` is null; the test expects it not null and equal to the stored id.
+- `re-import of a linked-new lesson > stores the articleSource marker and no db.new row ids for a linked-new lesson (F2)` — the stored package `articleSource` is undefined; the test expects `'db.new'`.
+- `re-import of a linked-new lesson > skips the content replace when the stored lesson is marked as linked by db.new (F2)` — the action is `new-article` and `replaceArticleContent` runs; the test expects `skipped` with the exact reason and no question write.
+- `re-import of a linked-new lesson > still replaces the content of an importer-created article without the marker (F2)` — passes at Red, as required.
+
+## Handoff notes
+
+- Green keeps the stored `article_id` when the `db.new` article is missing: use the existing lesson article id in the upsert and its conflict set, never null.
+- Green adds top-level `articleSource: "db.new"` to the stored package JSON of a linked-new lesson, with no `db.new` ids in that JSON.
+- Green reads the stored package of the existing lesson. With `articleSource: "db.new"` and a package without `db.new`: action `skipped`, reason `lesson is linked by db.new; the package has no db.new; content not replaced`, `articleId` = stored id, no `replaceArticleContent`, no question write, link kept.
+- Green keeps the old replace path for a stored lesson without the marker.
+- `skipped` is already in the `ImportLessonResult` action list.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: primary_level_intake_20261209
+phase: phase 1
+task: 1.3 (Red round 3, Review A findings F1 and F2)
+baseline_sha: 42cf99f97a41eda97cf6f3d252896c92f636eee1
+phase_base_sha: 42cf99f97a41eda97cf6f3d252896c92f636eee1
+role_base_sha: 42cf99f97a41eda97cf6f3d252896c92f636eee1
+commits: fa05f0a624f7b00855f3a91dbc3d6bfe143ed03b (Red round 3 tests); 90135dd33f2dbe17697865c40e458f5bf10a31bb (plan evidence); this log commit is HEAD at handoff
+tests_run: `pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts` exits 1 with 3 failed and 22 passed (25); `pnpm exec vitest run src/primary-books` exits 1 with 16 test files passed and only the new file failed (3 failed, 197 passed of 200); `pnpm exec tsc --noEmit` exits 0
+files_changed: packages/domain/src/primary-books/__tests__/level-intake.test.ts; measure/tracks/primary_level_intake_20261209/plan.md; measure/runs/primary_level_intake_20261209/mid-red-42cf99f.log
+plan_updates: task 1.3 stays [x] with a new indented Red round 3 line; task 1.5 stays [~]
+known_failures: the three Red cases above; no other primary-books test fails; the test file is type-clean
+handoff: Green covers F1 (keep the stored article id in the lesson upsert and conflict set) and F2 (articleSource marker on linked-new; a stored marker blocks replaceArticleContent and returns skipped with the exact reason and the stored article id; rows without the marker keep the old replace path). No production edit was made by Red. No push.
+END_MEASURE_AGENT_RESULT
