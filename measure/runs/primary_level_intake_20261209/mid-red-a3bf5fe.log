@@ -59,7 +59,6 @@ role: measure-mid-red
 track: primary_level_intake_20261209
 phase: phase 1
 task: 1.3 (Red part)
-red_kind: failing_first
 baseline_sha: a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2
 phase_base_sha: a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2
 role_base_sha: a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2
