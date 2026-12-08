@@ -2,56 +2,92 @@
   "schemaVersion": 1,
   "curriculumId": "reading-advantage-sales-curriculum-v1",
   "decision": "approved",
-  "reviewer": "Project owner",
-  "reviewedAt": "2026-07-18T23:11:09Z",
-  "graphSha256": "ccba5498f453f1e2982307ca29d9d56c8bf17aeb26e1d586de232b44416b8717",
+  "reviewer": "owner (PM)",
+  "reviewedAt": "2026-12-08T13:35:00Z",
+  "graphSha256": "547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2",
   "source": {
     "repository": "advantage-pr",
-    "commit": "8dd78171f1d57dd775fad2295d60e86fb267dad8",
+    "commit": "609f962e6577e6a4c468dafb758d0cce81526b53",
     "documents": [
       {
-        "path": "02-brand/messaging-house.md",
-        "sha256": "73938bd4a65eb561a1daee651e60b3fd6b80a06e50f799a0b70835f328025200"
+        "path": "09-sales-enablement/sales-training-scope-2027.md",
+        "sha256": "33278ca7ec3ac159225116bc8dcf27e711d363c8adf2e8496fe355862c0435e9"
       },
       {
-        "path": "06-research-and-evidence/outcome-claims-policy.md",
-        "sha256": "9be845b53f34d601892ec3f45cb3dca4fb5ecb4e3d88df44cc7193d1012f25a2"
+        "path": "09-sales-enablement/tutor-family-sales-playbook.md",
+        "sha256": "ee8cf868011fb429ed82ce0b852c2e2f2f98615ec32e93aaad424adef41af1cc"
       },
       {
-        "path": "09-sales-enablement/README.md",
-        "sha256": "ea6dc7b55fa4e754566b07cd19d526aa9de7c80033d33844c1a2a29c0852d5c0"
+        "path": "09-sales-enablement/line-trial-facilitator-script.md",
+        "sha256": "0b65669e9818d92933d0f98f6f35d7a0e919e7c079eb01ea1c1097e785ab947a"
       },
       {
-        "path": "09-sales-enablement/advantage-suite-at-a-glance.md",
-        "sha256": "1db1eba0c88cea063a2129e67a90dd2c8c71f91a794006840cdd0da907425548"
+        "path": "09-sales-enablement/facilitator-recruitment-kit.md",
+        "sha256": "c07a21156345b7b5183aaf37788320dd5fbe6fd4cabc03c3234971f3bdbc8de1"
       },
       {
         "path": "09-sales-enablement/demo-scripts.md",
-        "sha256": "abaade8020082bd8227ccb49fbc73e415481600f48b514b73d9d8cdbc64b5676"
+        "sha256": "3c917b6374cbea5d213bd64d6a417cc6cb79baffc6074cd56bf1412ed04a1959"
       },
       {
-        "path": "09-sales-enablement/roi-calculator.md",
-        "sha256": "5f4c0b844f77edfcebdc7b5e43d460bb18cfd9a4848f2d4ee5da023360d96105"
+        "path": "09-sales-enablement/demo-scripts-checklist.md",
+        "sha256": "4e8313c9c21320fb89250ff486ff4794c01ffa155dd94558733cd4e77b0ab1da"
       },
       {
         "path": "09-sales-enablement/distributor-rep-onboarding/README.md",
-        "sha256": "58b3dfbb918d5860d1bd48b68100f7b34280c9646a1bee11f21332bf0f810e42"
+        "sha256": "05bee7f7f015107eecee64612b35f1f1bc57f72e9457f24e580b5ee7c2b5db0b"
       },
       {
         "path": "09-sales-enablement/distributor-rep-onboarding/faq.md",
-        "sha256": "4feb27da6eacb9d6b0683168f741d35b3c1b9a0188b927ac4103de1a83dab9b2"
+        "sha256": "c8cf275500772d4b6d55556bfcafaa13492fe116ce887a2ca538268234f62449"
       },
       {
         "path": "09-sales-enablement/distributor-rep-onboarding/objection-handling-guide.md",
-        "sha256": "7088a6afcae699b59ca8ccda9bc55d362e99620c4ab78ee2bd25b1f9c82a78d5"
+        "sha256": "7d87aa7b7c7a613690205151334c2be9d547cf0ec86d7ca43e49c12e582567b2"
       },
       {
         "path": "09-sales-enablement/distributor-rep-onboarding/rep-certification-checklist.md",
-        "sha256": "45ac153986c87afa9d9f0a5ebabd0971b404d9fce5950be94f76e799d5c5cda6"
+        "sha256": "c5fce613c1e32d46547aa5a33339216734fce1fb798596a78ef64f0b1f70710c"
       },
       {
         "path": "09-sales-enablement/distributor-rep-onboarding/role-play-scenarios.md",
-        "sha256": "c0979f847d3a9f58e3e3f92ee7b96145ea34d7b4d71623ddfb5eed5eb5625f6a"
+        "sha256": "2e4bdd21369aa81085074c285bdc9c2d5316f8a1dbc06a3d362b2a617e52668e"
+      },
+      {
+        "path": "09-sales-enablement/distributor-rep-onboarding/weekly-touchpoint-tracker.md",
+        "sha256": "c50d889bc8d679e013730886364959021a41096d27ce0aabfcb0c89d2244eb40"
+      },
+      {
+        "path": "09-sales-enablement/distributor-launch-kit.md",
+        "sha256": "d8cef8edf4de59c114a0a7a9de42d83e0eaa8ce8775dc48f43d0a2581b58dd2b"
+      },
+      {
+        "path": "09-sales-enablement/roi-calculator.md",
+        "sha256": "9a8cac7b0d7e93ac054dc2c1654e948e33737146afb5d1efcc5a6ad5926684ae"
+      },
+      {
+        "path": "09-sales-enablement/battle-cards/vs-tutor.md",
+        "sha256": "cf5c617821b9dce545921b54851b417555374522c18cd9bb7a8310427f6442a2"
+      },
+      {
+        "path": "09-sales-enablement/advantage-suite-at-a-glance.md",
+        "sha256": "02df9dfd52340dd2d60a053a82989e9cb566cea81d808905d608336697fca547"
+      },
+      {
+        "path": "04-services/pricing.md",
+        "sha256": "d163eb8cef8614e9be91be39673e45346e7965a67fc5eaa2ed2421cc0ec45ad4"
+      },
+      {
+        "path": "02-brand/messaging-house.md",
+        "sha256": "1a45f2cbb534bf7f820f26b42eeb19b577e47550950d14f931232b44377052e9"
+      },
+      {
+        "path": "06-research-and-evidence/outcome-claims-policy.md",
+        "sha256": "51d650a75fe4e455a8dc99358a2463cd25d0c4de66a228f1b55136e6f8167b2c"
+      },
+      {
+        "path": "15-business-applications/sales-advantage.md",
+        "sha256": "78178cb06f84f37d1a81f70b44d3bf3c48cd813d6a8539017c65e6cf3c768975"
       }
     ]
   },
@@ -61,5 +97,5 @@
     "honestClaims": true,
     "roleplayRubrics": true
   },
-  "notes": "The project owner explicitly approved publishing this exact six-module, 27-lesson Sales curriculum package with its quizzes, eight roleplay scenarios, scoring rubrics, and linked learning progression. Approval is bound to this graph and source snapshot."
+  "notes": "Approved on one check: the 7 modules and 44 lessons come from the advantage-pr sales training source set at or after the T8.13 commit (a6baff65e53c), with no other source."
 }
