@@ -22,6 +22,6 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   Decision: `googleImages` becomes `gemini-3.1-flash-image` in the global location with the same client as the text models. The Imagen predict call becomes a generateContent call with the image response modality. Keep the size and aspect behaviour of each caller as close as the model allows. Tests use fakes.
 - [~] 1.3 Red then Green (light gates). Tests use fakes and assert the new name and request shape.
   Red asserts `googleImages === gemini-3.1-flash-image`. `generateImage` calls `generateText` through `google(googleImages)` with the image response modality. It reads the image from the result files. It keeps retries, the write path and the upload. One Red stage. One Green stage.
-  Red evidence: apps/reading-advantage/__tests__/generators/image-generator.test.ts; jest exits 1 with 5 failed and 15 passed.
+  Red evidence: apps/reading-advantage/__tests__/generators/image-generator.test.ts at 6a4532a1156635bf3fc9b7d6320ef6344b3c6a7c; jest exits 1 with 5 failed and 15 passed.
 - [ ] 1.4 One Review A pass. PR with the change and tests. Merge.
 - [ ] 1.5 Include it in the next release sheet.
