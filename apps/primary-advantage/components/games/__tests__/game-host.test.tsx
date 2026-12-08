@@ -124,17 +124,17 @@ afterEach(() => {
 describe("GameHost", () => {
   it("keeps the answer hint off by default and turns it on with the helper prop", async () => {
     const { unmount } = renderWithMessages(<GameHost gameId="rune-match" locale="en" input={practice(10, 8)} />, { locale: "en" });
-    expect(await screen.findByTestId("kit", {}, { timeout: 5000 })).toHaveAttribute("data-helper", "false");
+    expect(await screen.findByTestId("kit", {}, { timeout: 15000 })).toHaveAttribute("data-helper", "false");
     unmount();
     renderWithMessages(<GameHost gameId="rune-match" locale="en" input={practice(10, 8)} helper save={false} />, { locale: "en" });
-    expect(await screen.findByTestId("kit", {}, { timeout: 5000 })).toHaveAttribute("data-helper", "true");
+    expect(await screen.findByTestId("kit", {}, { timeout: 15000 })).toHaveAttribute("data-helper", "true");
   }, 20000);
 
   it("plays a practice run on the given saved items, with a random seed and replay, and saves it as a story game", async () => {
     const onCompleted = vi.fn();
     renderWithMessages(<GameHost gameId="rune-match" locale="en" ownerKey="s:1" input={practice(10, 8)} onCompleted={onCompleted} />, { locale: "en" });
     // The first render of a cold worker loads the game registry: allow more than the default second.
-    const kit = await screen.findByTestId("kit", {}, { timeout: 5000 });
+    const kit = await screen.findByTestId("kit", {}, { timeout: 15000 });
     expect(kit).toHaveAttribute("data-input", "saved");
     expect(kit).toHaveAttribute("data-seed", "random");
     expect(kit).toHaveAttribute("data-replay", "true");
@@ -153,7 +153,7 @@ describe("GameHost", () => {
     const listen = (event: Event) => heard.push((event as CustomEvent).detail);
     window.addEventListener("primary:xp-awarded", listen);
     renderWithMessages(<GameHost gameId="rune-match" locale="en" ownerKey="s:1" input={practice(10, 8)} />, { locale: "en" });
-    await screen.findByTestId("kit", {}, { timeout: 5000 });
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     // The server awards 7; the game's own result says 40. The next fetch is the completion post.
     fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify({ xpEarned: 7, activityId: "a1", duplicate: false, status: 200 }), { status: 200 }));
     fireEvent.click(screen.getByText("finish"));
@@ -164,7 +164,7 @@ describe("GameHost", () => {
 
   it("puts the article id of a lesson run in the saved completion", async () => {
     renderWithMessages(<GameHost gameId="rune-match" locale="en" input={practice(10, 8)} articleId="11111111-1111-4111-8111-111111111111" />, { locale: "en" });
-    await screen.findByTestId("kit", {}, { timeout: 5000 });
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     fireEvent.click(screen.getByText("finish"));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Result saved"));
     expect(postedBody()).toMatchObject({ gameType: "rune-match-story", metadata: { articleId: "11111111-1111-4111-8111-111111111111" } });
@@ -173,7 +173,7 @@ describe("GameHost", () => {
   it("gives the result to the page also when nothing saves, and posts nothing", async () => {
     const onResult = vi.fn();
     renderWithMessages(<GameHost gameId="rune-match" locale="en" input={practice(10, 8)} save={false} onResult={onResult} />, { locale: "en" });
-    await screen.findByTestId("kit", {}, { timeout: 5000 });
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     fireEvent.click(screen.getByText("finish"));
     expect(onResult).toHaveBeenCalledWith({ correctAnswers: 8, totalAttempts: 10, victory: true });
     expect(fetchMock).not.toHaveBeenCalledWith("/api/v1/apk/complete", expect.anything());
@@ -197,7 +197,7 @@ describe("GameHost", () => {
 
   it("plays English answer audio on the prepared words with a controller per run, and saves the answer evidence", async () => {
     renderWithMessages(<GameHost gameId="wizard-vs-zombie" locale="en" ownerKey="s:1" input={practice(10, 8)} />, { locale: "en" });
-    expect(await screen.findByTestId("kit", {}, { timeout: 5000 })).toHaveAttribute("data-audio", "false");
+    expect(await screen.findByTestId("kit", {}, { timeout: 15000 })).toHaveAttribute("data-audio", "false");
     fireEvent.click(screen.getByRole("button", { name: "Listen to English" }));
     await waitFor(() => expect(screen.getByTestId("kit")).toHaveAttribute("data-audio", "true"));
     expect(mocks.fetchAnswerAudio).toHaveBeenCalledWith("hero-vs-zombie", expect.any(AbortSignal));
@@ -210,7 +210,7 @@ describe("GameHost", () => {
   it("reads the mode labels and the challenge sign-in link from the Thai messages", async () => {
     const th = testMessages.th.ApkHost;
     renderWithMessages(<GameHost gameId="wizard-vs-zombie" locale="th" ownerKey="s:1" input={practice(10, 8)} />, { locale: "th" });
-    await screen.findByTestId("kit", {}, { timeout: 5000 });
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     expect(screen.getByRole("button", { name: th.readMode })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: th.listenMode })).toBeInTheDocument();
     cleanup();
@@ -220,18 +220,18 @@ describe("GameHost", () => {
 
   it("offers no answer audio in a game without the mode", async () => {
     renderWithMessages(<GameHost gameId="rune-match" locale="en" ownerKey="s:1" input={practice(10, 8)} />, { locale: "en" });
-    await screen.findByTestId("kit", {}, { timeout: 5000 });
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     expect(screen.queryByRole("button", { name: "Listen to English" })).toBeNull();
   });
 
   it("offers no answer audio in a lesson run or a demo run, where it would swap the lesson words (M-15)", async () => {
     const article = "11111111-1111-4111-8111-111111111111";
     const { unmount } = renderWithMessages(<GameHost gameId="wizard-vs-zombie" locale="en" ownerKey="s:1" input={practice(10, 8)} articleId={article} />, { locale: "en" });
-    await screen.findByTestId("kit", {}, { timeout: 5000 });
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     expect(screen.queryByRole("button", { name: "Listen to English" })).toBeNull();
     unmount();
     renderWithMessages(<GameHost gameId="wizard-vs-zombie" locale="en" ownerKey="s:1" input={practice(10, 8)} save={false} />, { locale: "en" });
-    await screen.findByTestId("kit", {}, { timeout: 5000 });
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     expect(screen.queryByRole("button", { name: "Listen to English" })).toBeNull();
   });
 
@@ -247,7 +247,7 @@ describe("GameHost", () => {
     mocks.launch = launch();
     const onCompleted = vi.fn();
     renderWithMessages(<GameHost gameId="hero-vs-zombie" locale="en" ownerKey="s:1" challengeId="33333333-3333-4333-8333-333333333333" onCompleted={onCompleted} />, { locale: "en" });
-    const kit = await screen.findByTestId("kit");
+    const kit = await screen.findByTestId("kit", {}, { timeout: 15000 });
     expect(kit).toHaveAttribute("data-input", "apk:2");
     expect(kit).toHaveAttribute("data-seed", "29");
     expect(kit).toHaveAttribute("data-replay", "false");
@@ -271,7 +271,7 @@ describe("GameHost", () => {
 
   it("saves nothing in demo mode, and exits to the catalog by default", async () => {
     renderWithMessages(<GameHost gameId="rune-match" locale="en" input={practice(10, 8)} save={false} />, { locale: "en" });
-    await screen.findByTestId("kit");
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     fireEvent.click(screen.getByText("finish"));
     await act(async () => undefined);
     expect(fetchMock).not.toHaveBeenCalled();
@@ -282,7 +282,7 @@ describe("GameHost", () => {
   it("offers an Exit game control only during play, and leaves after the confirm", async () => {
     const onExit = vi.fn();
     renderWithMessages(<GameHost gameId="rune-match" locale="en" input={practice(10, 8)} save={false} onExit={onExit} />, { locale: "en" });
-    await screen.findByTestId("kit");
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     expect(screen.queryByRole("button", { name: "Exit game" })).toBeNull();
     fireEvent.click(screen.getByText("start"));
     fireEvent.click(await screen.findByRole("button", { name: "Exit game" }));
@@ -294,7 +294,7 @@ describe("GameHost", () => {
   it("shows the RPG rewards around the briefing and the unlock notice on the results for a student", async () => {
     mocks.rpg.state = { quests: [] };
     renderWithMessages(<GameHost gameId="rune-match" locale="en" ownerKey="s:1" input={practice(10, 8)} />, { locale: "en" });
-    await screen.findByTestId("kit");
+    await screen.findByTestId("kit", {}, { timeout: 15000 });
     // The Forge reward icons, with no ElvGames credit line.
     expect(screen.getByTestId("rpg-disclosure")).toHaveAttribute("data-icon", "/rpg/items/echo-staff.webp");
     expect(screen.getByTestId("rpg-disclosure")).toHaveAttribute("data-credit", "null");

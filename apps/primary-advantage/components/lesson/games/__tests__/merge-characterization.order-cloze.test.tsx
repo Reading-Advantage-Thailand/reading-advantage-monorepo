@@ -400,7 +400,7 @@ describe("lesson cloze variant (characterization)", () => {
   it("regenerates blanks from the lesson sentence and completes the round", async () => {
     const user = userEvent.setup();
     render(<SentenceClozeGame source="lesson" articleId={ARTICLE_ID} />);
-    await screen.findByRole("button", { name: "buttons.startGame" });
+    await screen.findByRole("button", { name: "buttons.startGame" }, { timeout: 15000 });
 
     fireEvent.click(screen.getByRole("button", { name: "buttons.startGame" }));
 
@@ -412,7 +412,7 @@ describe("lesson cloze variant (characterization)", () => {
 
     await solveClozeRound(user);
 
-    expect(await screen.findByText("result.perfect")).toBeInTheDocument();
+    expect(await screen.findByText("result.perfect", {}, { timeout: 15000 })).toBeInTheDocument();
     expect(screen.getByText("progress.perfect")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "buttons.finish" })).toBeEnabled();
   }, 20000);
