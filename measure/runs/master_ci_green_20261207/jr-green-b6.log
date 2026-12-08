@@ -1,0 +1,91 @@
+jr-green-b6 base 8af11700d978821996b7cfc0306321f900fe75dc role_base_sha 8af11700d978821996b7cfc0306321f900fe75dc
+Light card: no Red stage. The gate for each task is the test named on its row.
+Branch: master. No push.
+
+Cause (master CI and PR runs after PR #18 and PR #21):
+- Each run is red on a different load timeout in the CI job "Build, Lint, and Test", step Test.
+- game-cartridges worker start timeouts name a different file on each run.
+- Examples: legacy-traversal-dragon-rider and sorcerer-ziggurat.
+- Test timeouts name ledger-successor-admission-facade.playkit-lifecycle.test.ts:445, vocabulary-games benchmark, and primary game-host.
+- The Test step runs many package test tasks in parallel. Many vitest forks starve the worker start.
+
+Decision: limit the parallelism of the Test step. Do not raise more timeouts.
+
+Flag check:
+- Root package.json maps "test" to "turbo run test".
+- `pnpm exec turbo run --help` shows `--concurrency <CONCURRENCY>`.
+- `pnpm turbo run test --concurrency=3 --filter=@reading-advantage/session-service --dry=json` exits 0.
+- The dry run lists `@reading-advantage/session-service#test`.
+
+Final Test step line (.github/workflows/ci.yml:259):
+run: pnpm test --continue --concurrency=3 --filter=science-advantage... --filter=vocabulary-games... --filter=activity-vinext-fixture... --filter=@reading-advantage/architecture-enforcement... --filter=@reading-advantage/knowledge-space-practice... --filter=@reading-advantage/mastery-runtime-compat... --filter=@reading-advantage/scripts... --filter=@reading-advantage/session-service... --filter=@reading-advantage/worker...
+
+The step name stays `- name: Test`. The run line stays on one line.
+The comment above the step gains one sentence on runner load.
+The per-app matrix job at line 364 stays unchanged.
+
+Gate tests found:
+- `git grep -n 'pnpm test --continue' -- apps scripts packages` finds no exact command pin.
+- apps/science-advantage/lib/ci-gates/phase-10-monorepo-root-ci-paths-filter.test.ts pins `- name: Test` only.
+- apps/science-advantage/lib/ci-gates/phase-13-final-acceptance.test.ts pins `- name: Test` and the substring `pnpm test` after `run:`.
+- scripts/ci/__tests__/ci-remediation.test.mjs reads the Test step and its `--filter=` tokens.
+- No gate text changes. The new flag sits after `--continue` and before the filters.
+
+Gates after the edits:
+$ pnpm turbo run test --concurrency=3 --filter=@reading-advantage/session-service --dry=json
+exit 0
+tasks with task=test: @reading-advantage/session-service#test
+
+$ pnpm --filter science-advantage exec vitest run --config vitest.verification.config.ts lib/ci-gates/phase-10-monorepo-root-ci-paths-filter.test.ts
+exit 0
+Test Files 1 passed (1); Tests 9 passed (9)
+
+$ pnpm --filter science-advantage exec vitest run --config vitest.verification.config.ts lib/ci-gates/phase-13-final-acceptance.test.ts -t "declares all 4 named gates|runs each gate via the workspace-wide"
+exit 0
+Test Files 1 passed (1); Tests 2 passed | 19 skipped (21)
+
+$ pnpm --filter science-advantage exec vitest run --config vitest.verification.config.ts lib/ci-gates/phase-10-monorepo-root-ci-paths-filter.test.ts lib/ci-gates/phase-13-final-acceptance.test.ts
+exit 1
+Test Files 1 failed | 1 passed (2); Tests 1 failed | 29 passed (30)
+The one failure needs `.turbo/verify-check-types.log` from `pnpm verify:science`. It names no CI step text.
+
+$ CI=true pnpm exec vitest run scripts/ci/__tests__/ci-remediation.test.mjs
+exit 0
+Test Files 1 passed (1); Tests 4 passed (4)
+
+$ CI=true pnpm exec vitest run scripts/ci
+exit 1
+Test Files 1 failed | 21 passed (22); Tests 1 failed | 268 passed | 1 skipped (270)
+The one failure reads local node_modules/typescript 5.9.3 against the pinned 7.0.2. A fresh CI install holds 7.0.2.
+
+Commits:
+b46adfe fix(ci): limit Test step turbo concurrency to 3 (track_id: master_ci_green_20261207) [84 chars]
+ab59397 docs(measure): add batch 6 flake rows for master CI (track_id: master_ci_green_20261207) [88 chars]
+
+MEASURE_AGENT_RESULT
+status: pass
+track: master_ci_green_20261207
+phase: Green batch 6 (light card, no Red stage)
+role_base_sha: 8af11700d978821996b7cfc0306321f900fe75dc
+phase_base_sha: 8af11700d978821996b7cfc0306321f900fe75dc
+code_head: ab5939788cf032d8b3d327c9aadcc730001b746b (rows commit; code commit b46adfeb8d190100254c35f19226fc3948603398)
+plan_evidence_commit: the commit that contains this log (a commit cannot hold its own SHA)
+tasks_flipped_x: 1.19 [commit: b46adfe]; 1.12c [commit: ab59397]
+tasks_flipped_b: none
+task_1_16_status_update: master CI stays red on a changing set of load timeouts; task 1.19 limits parallelism; the next full green is judged after PR 21 and the 1.19 PR merge (two consecutive green runs are the proof)
+exact_tests_changed: none. No test file changes. No gate text pins the full command, so no gate test changes.
+gate_commands:
+  pnpm turbo run test --concurrency=3 --filter=@reading-advantage/session-service --dry=json -> exit 0 (lists @reading-advantage/session-service#test)
+  pnpm --filter science-advantage exec vitest run --config vitest.verification.config.ts lib/ci-gates/phase-10-monorepo-root-ci-paths-filter.test.ts -> exit 0 (9 passed)
+  pnpm --filter science-advantage exec vitest run --config vitest.verification.config.ts lib/ci-gates/phase-13-final-acceptance.test.ts -t "declares all 4 named gates|runs each gate via the workspace-wide" -> exit 0 (2 passed)
+  pnpm --filter science-advantage exec vitest run --config vitest.verification.config.ts lib/ci-gates/phase-10-monorepo-root-ci-paths-filter.test.ts lib/ci-gates/phase-13-final-acceptance.test.ts -> exit 1 (1 failed: missing .turbo/verify-check-types.log precondition; predates this change, names no step text)
+  CI=true pnpm exec vitest run scripts/ci/__tests__/ci-remediation.test.mjs -> exit 0 (4 passed)
+  CI=true pnpm exec vitest run scripts/ci -> exit 1 (268 passed, 1 failed, 1 skipped; failure is local node_modules/typescript 5.9.3 vs pinned 7.0.2; predates this change)
+final_test_step_line: run: pnpm test --continue --concurrency=3 --filter=science-advantage... --filter=vocabulary-games... --filter=activity-vinext-fixture... --filter=@reading-advantage/architecture-enforcement... --filter=@reading-advantage/knowledge-space-practice... --filter=@reading-advantage/mastery-runtime-compat... --filter=@reading-advantage/scripts... --filter=@reading-advantage/session-service... --filter=@reading-advantage/worker...
+new_files: measure/runs/master_ci_green_20261207/jr-green-b6.log (this log)
+changed_files_committed:
+  b46adfe .github/workflows/ci.yml
+  ab59397 measure/tech-debt.md
+  plan commit: measure/tracks/master_ci_green_20261207/plan.md, measure/runs/master_ci_green_20261207/jr-green-b6.log
+handoff: Tasks 1.19 and 1.12c are [x] with evidence. Task 1.16 stays open on the new batch 6 status line. The next full green verdict comes after the PR #21 merge and the task 1.19 PR merge. Two consecutive green runs are the proof. Unrelated unstaged next-env.d.ts files, the article_generation plan change, and untracked entries stay untouched. No push.
+END_MEASURE_AGENT_RESULT
