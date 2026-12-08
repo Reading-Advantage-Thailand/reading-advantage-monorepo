@@ -293,15 +293,12 @@ the sign-in OAuth client.
 ## 4. OAuth client `1090865515742-6cpc...` — PM runs
 
 `gcloud` cannot list OAuth client secret age. In the console go to APIs &
-Services -> Credentials -> OAuth 2.0 Client IDs -> the `6cpc` client and
-read the client secret creation date on Sunday before the rotation. Plan a new client secret only if it
-predates 2025-07. If yes: create it in the console, add it as a new version
-of the matching secret (`ra-web-auth-google-secret` for sign-in,
-`ra-web-classroom-client-secret` for Classroom), deploy a new no-traffic
-revision, smoke the matching flow (sign-in callback or Classroom course
-list), then delete the old client secret in the console. Note: Google
-sign-in is removed from the app (P5.9), so a sign-in-client secret may need
-no replacement at all — record the decision locally.
+Services -> Credentials -> OAuth 2.0 Client IDs -> the `6cpc` client. Read
+the client secret creation date during the release-3 window. If the date
+predates 2025-07 and no app reads the client, delete the old client secret
+without a replacement. Note: Google sign-in is removed from the app (P5.9),
+so a sign-in-client secret may need no replacement at all — record the
+decision locally.
 
 ## 5. Added secrets, grouped by consumer — PM runs
 
