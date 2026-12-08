@@ -1,0 +1,64 @@
+# Mid-Red log — Primary level 5-9 intake, phase 1 task 1.3, round 4 (2026-12-09)
+
+Role `measure-mid-red`. Track `primary_level_intake_20261209`, phase 1, task 1.3, Red round 4.
+Branch `master`. No push. Review A round 2 (`review-a-6bcab19.json`) blocked on F2 marker loss.
+
+`phase_base_sha=4601e531fd3a24808113dfbaa677acee8974ea6a`.
+`role_base_sha=4601e531fd3a24808113dfbaa677acee8974ea6a`.
+HEAD at spawn equalled the role base. The review session ran at `bfcb8e1f`; the main checkout is this role base.
+
+## Scope
+
+Test file `packages/domain/src/primary-books/__tests__/level-intake.test.ts` only; every earlier test stays unchanged. No production code.
+Plan evidence in `measure/tracks/primary_level_intake_20261209/plan.md`; task 1.3 stays `[x]` and task 1.5 stays `[~]`.
+
+## Defect
+
+The `db.new` package with a missing article returns `unmapped` and does not set `articleSource`. `upsertCatalogue` keeps the stored article id but rewrites the package JSON without the marker. The next import without `db.new` takes the existing-lesson branch, calls `replaceArticleContent`, and replaces the injected article and its question rows.
+
+## Stateful fake
+
+The new tests use a small stateful fake DB in the same file. It keeps the article ids, the lesson rows (`article_id` and the stored package JSON), and a write log between calls. It records table-level insert, update, and delete writes, and it keeps the conflict-set semantics of the lesson upsert. No real database is used.
+
+## Commands
+
+`cd packages/domain && pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts`
+- exit 1. 3 failed, 25 passed (28). Only the three new stateful cases fail.
+- S1: after the unmapped import the stored package has no `articleSource`; the marker is lost.
+- S2: after the failed re-injection the dry-run import returns `new-article`, not `skipped`.
+- S3: the stored marker is not kept when the article id is retained.
+
+`cd packages/domain && pnpm exec vitest run src/primary-books`
+- exit 1. 16 test files pass; only the new cases fail. 3 failed, 200 passed (203). No other primary-books failure.
+
+`cd packages/domain && pnpm exec tsc --noEmit`
+- exit 0; the new test file is type-clean.
+
+## Failing tests and reasons
+
+- `stateful re-import of a db.new lesson > keeps the db.new link and marker through an unmapped import and then skips the replace (S1)` — the stored article id stays, but the stored package `articleSource` is undefined after the unmapped import. Expected `'db.new'`.
+- `stateful re-import of a db.new lesson > keeps the marked lesson decision in a dry run after the failed re-injection (S2)` — the dry-run import returns `new-article` with the stored id, not `skipped` with the guard reason.
+- `stateful re-import of a db.new lesson > keeps or drops the marker by the stored link, and rewrites both on a new link (S3)` — the retained-marker sub-case returns an undefined `articleSource`; the no-marker and new-link sub-cases pass.
+
+## Handoff notes
+
+- Green keeps `articleSource: "db.new"` in the stored package JSON whenever the importer retains the stored article id in the unmapped `db.new` branch. The stored marker is the source.
+- Green keeps the marker on the skipped path and rewrites both the link and the marker on a successful link to a different article.
+- Green keeps no marker for a stored lesson row without the marker; that row keeps the old replace path.
+- No production edit was made by Red. No push.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: primary_level_intake_20261209
+phase: phase 1
+task: 1.3 (Red round 4, Review A round 2 finding F2)
+baseline_sha: 4601e531fd3a24808113dfbaa677acee8974ea6a
+phase_base_sha: 4601e531fd3a24808113dfbaa677acee8974ea6a
+role_base_sha: 4601e531fd3a24808113dfbaa677acee8974ea6a
+commits: c042f482603e9ddb98227894d9b758e456bb7fed (Red round 4 tests); f73cc8051d44d24411a90a6d36e6b7f6c55eb2d3 (plan evidence); this log commit is HEAD at handoff
+tests_run: `pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts` exits 1 with 3 failed and 25 passed (28); `pnpm exec vitest run src/primary-books` exits 1 with 16 test files passed and only the new file failed (3 failed, 200 passed of 203); `pnpm exec tsc --noEmit` exits 0
+files_changed: packages/domain/src/primary-books/__tests__/level-intake.test.ts; measure/tracks/primary_level_intake_20261209/plan.md; measure/runs/primary_level_intake_20261209/mid-red-4601e53.log
+plan_updates: task 1.3 stays [x] with a new indented Red round 4 line; task 1.5 stays [~]
+known_failures: the three Red cases above; no other primary-books test fails; the test file is type-clean
+handoff: Green keeps the db.new marker in the rewritten package JSON while the stored article link stays, including the unmapped db.new branch; a later import without db.new then returns skipped with the guard reason and no article or question write. No production edit was made by Red. No push.
+END_MEASURE_AGENT_RESULT
