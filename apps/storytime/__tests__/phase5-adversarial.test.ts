@@ -6,8 +6,8 @@
 // Every case names the defect it would catch. Each attack runs twice: once against the production
 // module, which must pass, and once against a mutant of the production module in a scratch copy,
 // which the same check must kill. A check that passes on its mutant is vacuous. The mutants live
-// in a scratch folder inside `apps/storytime` (removed when this file ends), so a bare import
-// such as `zod` still resolves. No tracked production file is edited.
+// in a scratch folder under `os.tmpdir()` (removed when this file ends). No tracked
+// production file is edited.
 //
 // The case groups:
 //   1. A broken copy of each measured kind: a loud copy (rule 5.2), a hissy copy (rule 5.3), a
@@ -33,8 +33,8 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer as createNetServer } from "node:net";
 import { request as httpRequest } from "node:http";
-import { homedir } from "node:os";
-import { dirname, resolve } from "node:path";
+import { homedir, tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
@@ -54,7 +54,7 @@ const LIST_PATH = resolve(repoRoot, "measure/runs/storytime_app_rebuild_20261025
 const WEEK_PATH = resolve(MEDIA_ROOT, "l2/w01.json");
 
 /** The folder that holds the broken copies and the mutants. This file removes it when it ends. */
-const scratch = mkdtempSync(resolve(app, ".phase5-adversarial-"));
+const scratch = mkdtempSync(join(tmpdir(), "storytime-adv-"));
 
 /** The folder that holds the mutant copies of the production modules. */
 const mutantRoot = resolve(scratch, "mutants");

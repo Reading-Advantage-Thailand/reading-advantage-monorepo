@@ -5,7 +5,7 @@
  *
  * Every row names the defect it would catch. Each check is proven with a mutant of the production
  * code in a scratch copy: the mutant run must show the defect (the kill assertion). No production
- * file is edited; the scratch copies live under `apps/storytime/.adv-scratch/` and are removed in
+ * file is edited; the scratch copies live in a temporary directory under `os.tmpdir()` and are removed in
  * afterAll. A row that pins the current behavior on purpose is marked "characterization".
  *
  * The surfaces:
@@ -69,7 +69,7 @@ const repoRoot = resolve(app, "..", "..");
 const TSX = resolve(repoRoot, "node_modules/.bin/tsx");
 
 /** The scratch folder that holds the mutant copies; removed in afterAll. */
-const scratchDir = join(app, ".adv-scratch");
+const scratchDir = mkdtempSync(join(tmpdir(), "storytime-adv-"));
 
 /** The labeled counts of the rows (A4). */
 const counts = {
@@ -1067,9 +1067,15 @@ describe("D. the teacher day buttons hold at the edges", () => {
 describe("D mutants: the day rows kill a weakened copy", () => {
   it("M-D1 a mutant contract that allows a day of 6 is killed by D2", async () => {
     const mutant = writeMutant(resolve(app, "lib/contracts/week.ts"), "week.m1.ts", [
-      ['from "../loops"', 'from "../lib/loops"'],
-      ['import { LEVEL_MAX, WEEK_MAX } from "./limits";', 'import { LEVEL_MAX, WEEK_MAX } from "../lib/contracts/limits";'],
-      ['export { LEVEL_MAX, WEEK_MAX } from "./limits";', 'export { LEVEL_MAX, WEEK_MAX } from "../lib/contracts/limits";'],
+      ['from "../loops"', `from "${pathToFileURL(resolve(app, "lib/loops.ts")).href}"`],
+      [
+        'import { LEVEL_MAX, WEEK_MAX } from "./limits";',
+        `import { LEVEL_MAX, WEEK_MAX } from "${pathToFileURL(resolve(app, "lib/contracts/limits.ts")).href}";`,
+      ],
+      [
+        'export { LEVEL_MAX, WEEK_MAX } from "./limits";',
+        `export { LEVEL_MAX, WEEK_MAX } from "${pathToFileURL(resolve(app, "lib/contracts/limits.ts")).href}";`,
+      ],
     ]);
     // The day anchor sits twice in the source (the lesson day and the review deck day); widen both.
     const widened = readFileSync(mutant, "utf8")
@@ -1097,11 +1103,26 @@ describe("D mutants: the day rows kill a weakened copy", () => {
       ],
     ]);
     const fixed = writeMutant(mutant, "week-view.m1.fixed.tsx", [
-      ['from "../../../../../lib/media/url"', 'from "../lib/media/url"'],
-      ['from "../../../../../lib/contracts/week"', 'from "../lib/contracts/week"'],
-      ['from "../../../../../lib/teacher-lang"', 'from "../lib/teacher-lang"'],
-      ['from "../../../../../lib/word-clip"', 'from "../lib/word-clip"'],
-      ['from "../../../../../lib/word-clip-button"', 'from "../lib/word-clip-button"'],
+      [
+        'from "../../../../../lib/media/url"',
+        `from "${pathToFileURL(resolve(app, "lib/media/url.ts")).href}"`,
+      ],
+      [
+        'from "../../../../../lib/contracts/week"',
+        `from "${pathToFileURL(resolve(app, "lib/contracts/week.ts")).href}"`,
+      ],
+      [
+        'from "../../../../../lib/teacher-lang"',
+        `from "${pathToFileURL(resolve(app, "lib/teacher-lang.tsx")).href}"`,
+      ],
+      [
+        'from "../../../../../lib/word-clip"',
+        `from "${pathToFileURL(resolve(app, "lib/word-clip.ts")).href}"`,
+      ],
+      [
+        'from "../../../../../lib/word-clip-button"',
+        `from "${pathToFileURL(resolve(app, "lib/word-clip-button.tsx")).href}"`,
+      ],
     ]);
     const { TeacherWeekView } = (await import(/* @vite-ignore */ pathToFileURL(fixed).href)) as {
       TeacherWeekView: (props: {
