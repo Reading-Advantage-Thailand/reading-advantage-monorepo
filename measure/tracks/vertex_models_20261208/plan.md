@@ -29,8 +29,15 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   - utils/generators/article-generator.ts:7 (also imports googleModel, unused), :100, :104 (googleProPrewiew)
   - utils/generators/stories-chapters-generator.ts:12 (also imports googleModel, unused), :395 (googleProPrewiew)
   Test mock: __tests__/qa-lesson-page/translate-stored.test.ts:30 mocks googleModel as "mock-model".
+  Finding: article-generator and stories-chapters-generator also fail in production, because gemini-2.5-pro is retired.
 - [ ] 1.2 PM step. The PM lists the models served in us-central1 for gemini-2.0-flash-001, gemini-2.0-flash-lite, gemini-2.5-pro and imagen-4.0-generate-001, and names a served replacement for each retired name.
-- [ ] 1.3 Red then Green (light gates): replace the names in apps/reading-advantage/utils/google.ts and other files. Keep each caller's behaviour. Tests use fakes and assert the new names.
+  Source: Google Vertex model-versions page, read 2026-12-08, https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
+  Decision (orchestrator, 2026-12-08): the work does not wait for the PM. Red and Green use the replacement names that the Google page lists. The PM still checks the names in us-central1 with a real call before release 4 (task 1.6). If the PM serves a different name, one line in utils/google.ts changes.
+  - gemini-2.0-flash-001 and gemini-2.0-flash-lite: retired 2026-06-01. Page replacement: gemini-3.5-flash-lite. New googleModel and googleModelAudio value: gemini-3.5-flash-lite.
+  - gemini-2.5-pro: retired 2026-10-20. Page replacement: gemini-3.8-flash or gemini-3.5-flash. New googleProPrewiew value: gemini-3.5-flash.
+  - gemini-2.0-flash-thinking-exp-01-21: not on the page, no caller. New googleFlashThinking value: gemini-3.5-flash.
+  - imagen-4.0-generate-001: retired 2026-06-30, no caller in apps/reading-advantage. Leave the googleImages line unchanged and note it here as a finding for the owner.
+- [~] 1.3 Red then Green (light gates): replace the names in apps/reading-advantage/utils/google.ts and other files. Keep each caller's behaviour. Tests use fakes and assert the new names.
 - [ ] 1.4 One Review A pass (a different family from Red and Green). PR with the change and tests. Merge.
 - [ ] 1.5 Make measure/tracks/reading_phase_1_20261127/release-4-commands.md from release-3-commands.md: build from the new merge commit. Fix the storage pre-check to "gcloud storage ls" run by the PM.
 - [ ] 1.6 PM runs release 4. The tag-URL proof of translate plus wordlist upload must pass before the traffic move and the key disables. Then close credential_rotation_20261206 task 1.5a and 1.6.
