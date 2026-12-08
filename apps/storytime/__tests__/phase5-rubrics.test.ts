@@ -38,6 +38,7 @@ import { homedir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { devAnyPathReadable } from "./local-only";
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -50,6 +51,9 @@ const MEDIA_ROOTS = [
   resolve(homedir(), "Desktop/handoff/w02-storytime-app-package-r3"),
   resolve(homedir(), "Desktop/Workbooks/content/storytime"),
 ];
+
+/** Local-only: true when at least one media root exists on this machine. */
+const mediaRootReadable = devAnyPathReadable(...MEDIA_ROOTS);
 
 /** The six kinds of the media list. The stage 2 rubric column names them. */
 const KINDS = ["word cut", "phoneme", "song", "video", "picture", "book audio"];
@@ -241,7 +245,7 @@ describe("Phase 5 stage 2 rubrics (rule 6.7b and rule 6.7d)", () => {
     }
   });
 
-  it("points at real files for the known bad files that have a path", async () => {
+  it.skipIf(!mediaRootReadable)("points at real files for the known bad files that have a path", async () => {
     const rubrics = await readRubrics();
     expect(rubrics.length, "the rubric set holds no rubric").toBeGreaterThan(0);
     for (const rubric of rubrics) {
@@ -255,7 +259,7 @@ describe("Phase 5 stage 2 rubrics (rule 6.7b and rule 6.7d)", () => {
     }
   });
 
-  it("names a file that Daniel passed for every kind", async () => {
+  it.skipIf(!mediaRootReadable)("names a file that Daniel passed for every kind", async () => {
     const rubrics = await readRubrics();
     expect(rubrics.length, "the rubric set holds no rubric").toBeGreaterThan(0);
     for (const rubric of rubrics) {

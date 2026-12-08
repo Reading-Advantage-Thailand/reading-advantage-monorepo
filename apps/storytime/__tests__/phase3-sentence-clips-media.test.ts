@@ -19,6 +19,7 @@ import { homedir } from "node:os";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { devPathsReadable } from "./local-only";
 
 import { loadWeek } from "../lib/content";
 import { weekSchema } from "../lib/contracts/week";
@@ -75,6 +76,15 @@ afterEach(() => {
 function folderOf(week: number): string {
   return `w0${week}-storytime-app-package-${week === 1 ? "r6" : "r5"}`;
 }
+
+/** Local-only: true when the seven hand-off week files exist on this machine. */
+const pinWeeksReadable = devPathsReadable(
+  ...FOLDER_WEEKS.map((week) => join(handoffRoot, folderOf(week), "l2", `w0${week}.json`)),
+);
+
+/** Local-only: true when the w01 hand-off MANIFEST exists on this machine. */
+const pinMediaReadable =
+  pinWeeksReadable && existsSync(join(handoffRoot, folderOf(1), "MANIFEST.txt"));
 
 /**
  * Reads one pin week source.
@@ -167,7 +177,7 @@ function walkFiles(folder: string): string[] {
   return found;
 }
 
-describe("M1 and M2 the media list of the pin weeks", () => {
+describe.skipIf(!pinWeeksReadable)("M1 and M2 the media list of the pin weeks", () => {
   it("lists every read-along sentence clip and every decodable sentence clip", () => {
     const { sources, absent, failures } = readFolderWeeks();
     console.log(`folder_weeks=${sources.length}`);
@@ -201,7 +211,7 @@ describe("M1 and M2 the media list of the pin weeks", () => {
   });
 });
 
-describe("M3 the media list covers every media path of a pin week", () => {
+describe.skipIf(!pinWeeksReadable)("M3 the media list covers every media path of a pin week", () => {
   it("covers the independent walk of the seven pin weeks", () => {
     const { sources, failures } = readFolderWeeks();
     expect(failures, "every pin week parses before the coverage is checked").toEqual([]);
@@ -237,7 +247,7 @@ describe("M3 the media list covers every media path of a pin week", () => {
   });
 });
 
-describe("M4 and M5 the files of the hand-off folder", () => {
+describe.skipIf(!pinMediaReadable)("M4 and M5 the files of the hand-off folder", () => {
   it("holds each read-along clip file and a MANIFEST.txt line with a sha256", () => {
     const { sources, failures } = readFolderWeeks();
     expect(failures, "every pin week parses before its clip files are checked").toEqual([]);
