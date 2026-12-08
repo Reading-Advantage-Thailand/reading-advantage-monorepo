@@ -78,6 +78,17 @@ export const tagsPackageSchema = z
     level: z.number().int().min(1),
     /** The legacy Prisma ids once the package is injected; null before. */
     legacy: z.object({ articleId: z.string().min(1), questions: z.record(z.string(), z.string().min(1)) }).strict().nullable(),
+    /** The new Primary database ids; Workbooks writes these after injection. */
+    new: z
+      .object({
+        articleId: z.string().uuid(),
+        mcq: z.record(z.string(), z.string().min(1)),
+        saq: z.record(z.string(), z.string().min(1)),
+        laq: z.record(z.string(), z.string().min(1)),
+      })
+      .strict()
+      .nullable()
+      .optional(),
     articleObjectives: z.array(tagsArticleObjectiveSchema),
     vocabulary: z.array(tagsVocabularySchema),
     questions: z.array(tagsQuestionSchema),

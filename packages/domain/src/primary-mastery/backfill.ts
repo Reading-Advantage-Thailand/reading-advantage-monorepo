@@ -6,6 +6,7 @@
 import { and, eq, inArray } from "drizzle-orm";
 import type { DB } from "@reading-advantage/db";
 import {
+  articles,
   longAnswerQuestions,
   multipleChoiceQuestions,
   primaryArticleObjectives,
@@ -59,6 +60,8 @@ export interface LessonBankText {
 
 /** What the backfill needs from the database. */
 export interface TagBackfillPort {
+  /** Whether the new Primary database contains the article uuid. */
+  articleExists(articleId: string): Promise<boolean>;
   /** The article uuid of a legacy Prisma cuid, from `primary_legacy_id_map`. */
   articleIdByLegacy(legacyId: string): Promise<string | null>;
   /** The lesson row of a package key: its article and its bank text. */
@@ -132,8 +135,8 @@ function resolveNode(key: string, shortId: string): string {
 
 /**
  * Writes the objective and vocabulary links of every export package whose article is in the
- * database. Articles join by legacy id or by package key; questions join by legacy id or, for an
- * imported package, by article, type, and exact question text. Idempotent: every write replaces.
+ * database. Articles join by new id, then legacy id, then package key; questions join by new id,
+ * then legacy id, then exact text. Idempotent: every write replaces.
  * @param options The port, the parsed export, and the dry-run switch.
  * @returns What was matched, what was not, and the rows written.
  */
@@ -144,8 +147,17 @@ export async function backfillPrimaryTags(options: BackfillPrimaryTagsOptions): 
   for (const pkg of options.export.packages) {
     let lesson: LessonBankText | null | undefined;
     const lessonOf = async (): Promise<LessonBankText | null> => (lesson === undefined ? (lesson = await port.lessonByKey(pkg.key)) : lesson);
-    let articleId = pkg.legacy ? await port.articleIdByLegacy(pkg.legacy.articleId) : null;
-    if (!articleId) articleId = (await lessonOf())?.articleId ?? null;
+    let articleId: string | null = null;
+    if (pkg.new) {
+      if (!(await port.articleExists(pkg.new.articleId))) {
+        report.articlesNotFound.push({ key: pkg.key, legacyArticleId: pkg.legacy?.articleId ?? null });
+        continue;
+      }
+      articleId = pkg.new.articleId;
+    } else {
+      articleId = pkg.legacy ? await port.articleIdByLegacy(pkg.legacy.articleId) : null;
+      if (!articleId) articleId = (await lessonOf())?.articleId ?? null;
+    }
     if (!articleId) {
       report.articlesNotFound.push({ key: pkg.key, legacyArticleId: pkg.legacy?.articleId ?? null });
       continue;
@@ -159,21 +171,30 @@ export async function backfillPrimaryTags(options: BackfillPrimaryTagsOptions): 
       const wanted = pkg.questions.filter((question) => question.type === type && question.objectives.length > 0);
       if (!wanted.length) continue;
       const resolved = new Map<string, string>();
-      const legacyIds = wanted.map((question) => pkg.legacy?.questions[question.id]).filter((id): id is string => Boolean(id));
+      let articleQuestions: { id: string; question: string }[] | undefined;
+      const questionsOfArticle = async () => (articleQuestions ??= await port.questionsOfArticle(articleId, type));
+      for (const question of wanted) {
+        const newId = pkg.new?.[type][question.id];
+        if (!newId) continue;
+        if ((await questionsOfArticle()).some((row) => row.id === newId)) resolved.set(question.id, newId);
+        else report.questionsNotMatched.push({ key: pkg.key, id: question.id, type });
+      }
+      const legacyWanted = wanted.filter((question) => !pkg.new?.[type][question.id]);
+      const legacyIds = legacyWanted.map((question) => pkg.legacy?.questions[question.id]).filter((id): id is string => Boolean(id));
       if (legacyIds.length) {
         const byLegacy = await port.questionIdsByLegacy(type, legacyIds);
-        for (const question of wanted) {
+        for (const question of legacyWanted) {
           const cuid = pkg.legacy?.questions[question.id];
           const uuid = cuid ? byLegacy.get(cuid) : undefined;
           if (uuid) resolved.set(question.id, uuid);
         }
       }
-      if (resolved.size < wanted.length) {
+      if (legacyWanted.some((question) => !resolved.has(question.id))) {
         const bank = (await lessonOf())?.bank[type] ?? [];
         const textOf = new Map(bank.map((item) => [item.id, normalize(item.question)]));
-        const rows = textOf.size ? await port.questionsOfArticle(articleId, type) : [];
+        const rows = textOf.size ? await questionsOfArticle() : [];
         const idByText = new Map(rows.map((row) => [normalize(row.question), row.id]));
-        for (const question of wanted) {
+        for (const question of legacyWanted) {
           if (resolved.has(question.id)) continue;
           const text = textOf.get(question.id);
           const uuid = text ? idByText.get(text) : undefined;
@@ -181,6 +202,7 @@ export async function backfillPrimaryTags(options: BackfillPrimaryTagsOptions): 
         }
       }
       for (const question of wanted) {
+        if (pkg.new?.[type][question.id] && !resolved.has(question.id)) continue;
         const questionId = resolved.get(question.id);
         if (!questionId) {
           report.questionsNotMatched.push({ key: pkg.key, id: question.id, type });
@@ -222,6 +244,10 @@ export const LEGACY_QUESTION_TABLE: Record<QuestionType, string> = { mcq: "multi
 export function createDrizzleTagBackfillPort(rawDb: DB): TagBackfillPort {
   const db = createTenantDB(rawDb, { schoolId: null }).unscoped("tag backfill: the content link tables and the catalogue are global (EXEMPT); privileged CLI, no tenant");
   return {
+    async articleExists(articleId) {
+      const rows = await db.select({ id: articles.id }).from(articles).where(eq(articles.id, articleId)).limit(1);
+      return rows.length > 0;
+    },
     async articleIdByLegacy(legacyId) {
       const rows = await db.select({ newId: primaryLegacyIdMap.newId }).from(primaryLegacyIdMap).where(and(eq(primaryLegacyIdMap.tableName, LEGACY_ARTICLE_TABLE), eq(primaryLegacyIdMap.legacyId, legacyId))).limit(1);
       return rows[0]?.newId ?? null;
