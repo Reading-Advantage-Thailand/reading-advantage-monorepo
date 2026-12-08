@@ -1,0 +1,70 @@
+# Green batch 7 — task 1.20 (light card, no Red stage)
+
+Date: 2026-12-09
+Track: master_ci_green_20261207
+Role base SHA: 0548236698eb39f8b5502729ef2209681462cb6e
+Finding: master CI run 48123075750 (merge 5421226ca) is red only on
+apps/primary-advantage/components/games/__tests__/game-host.test.tsx:127.
+The test held a 20000 ms test timeout (task 1.17) and a 5000 ms findBy wait.
+It failed at about 5.4 s with data-phase="briefing" and "Loading the game...".
+Master CI run 48114775120 (PR) failed on the same test.
+
+## Change
+
+Only test wait options changed. No assertion changed. No retry added.
+- game-host.test.tsx: 11 `findByTestId("kit", {}, { timeout: 5000 })` calls
+  become 15000 ms. 4 `findByTestId("kit")` calls get `{ timeout: 15000 }`.
+- merge-characterization.order-cloze.test.tsx: the two findBy waits in the
+  20000 ms test get `{ timeout: 15000 }`:
+  `findByRole("button", { name: "buttons.startGame" })` and
+  `findByText("result.perfect")`.
+
+## Gates
+
+$ pnpm --filter primary-advantage exec vitest run \
+    components/games/__tests__/game-host.test.tsx \
+    components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx
+Before the change: exit 0, 2 files, 31 passed, duration 3.31 s.
+This machine is fast, so the CI load flake does not show here.
+
+Run 1 after the change: exit 0, 2 files, 31 passed, duration 2.92 s.
+Run 2 after the change: exit 0, 2 files, 31 passed, duration 2.91 s.
+
+$ pnpm exec eslint components/games/__tests__/game-host.test.tsx \
+    components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx
+exit 0, no output.
+
+## Commits
+
+cf45bb9 test(ci): raise kit findBy waits to 15000 ms (track_id: master_ci_green_20261207)
+this commit: docs(measure): close 1.20 and note 1.16b status (track_id: master_ci_green_20261207)
+
+MEASURE_AGENT_RESULT
+status: pass
+track: master_ci_green_20261207
+phase: Green batch 7 (light card, no Red stage)
+role_base_sha: 0548236698eb39f8b5502729ef2209681462cb6e
+phase_base_sha: 0548236698eb39f8b5502729ef2209681462cb6e
+code_commit: cf45bb95e37105fb956a038a4b2421be671c85bf
+plan_evidence_commit: the commit that contains this log (a commit cannot hold its own SHA)
+tasks_flipped_x: 1.20 [commit: cf45bb9]
+tasks_flipped_b: none
+task_1_16b_status: stays [ ] with a status line. master run 48123075750 (merge 5421226ca) is red only on game-host.test.tsx:127. Task 1.20 sets the findBy wait. The proof is the next master push run with primary-advantage affected and green, and the PR of task 1.20 is that run because it touches apps/primary-advantage.
+exact_tests_changed:
+  apps/primary-advantage/components/games/__tests__/game-host.test.tsx
+  apps/primary-advantage/components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx
+gate_commands:
+  pnpm --filter primary-advantage exec vitest run components/games/__tests__/game-host.test.tsx components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx -> exit 0 (31 passed) before the change
+  the same command -> exit 0 (31 passed), run 1
+  the same command -> exit 0 (31 passed), run 2
+  pnpm exec eslint components/games/__tests__/game-host.test.tsx components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx -> exit 0
+new_files:
+  measure/runs/master_ci_green_20261207/jr-green-b7.log (this log)
+changed_files_committed:
+  cf45bb9 apps/primary-advantage/components/games/__tests__/game-host.test.tsx
+  cf45bb9 apps/primary-advantage/components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx
+  plan commit measure/tracks/master_ci_green_20261207/plan.md
+  plan commit measure/tech-debt.md
+  plan commit measure/runs/master_ci_green_20261207/jr-green-b7.log
+handoff: Task 1.20 is [x] with the code commit. Task 1.16b stays [ ] and waits for the next master push run with primary-advantage affected. The three next-env.d.ts changes and every untracked entry stay untouched. No push.
+END_MEASURE_AGENT_RESULT
