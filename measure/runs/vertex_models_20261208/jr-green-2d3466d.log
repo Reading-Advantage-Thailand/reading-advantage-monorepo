@@ -1,0 +1,23 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: vertex_models_20261208
+phase: Phase 1
+task: 1.3 Green part
+model: deepseek/deepseek-flash#high (ra-quota green run_id 9235, family deepseek)
+baseline_sha: 2d3466d672c1e3a70a33ed16bf21eb1339dd6149
+phase_base_sha: 2d3466d672c1e3a70a33ed16bf21eb1339dd6149
+role_base_sha: 2d3466d672c1e3a70a33ed16bf21eb1339dd6149
+red_commit_confirmed: 0d97a6430621b0e3f8ea85200d920cc8638c8504 is an ancestor of HEAD at start (git log shows it below 2d3466d67). The Red test file is unchanged.
+commits: cc71847b633bdec80ce9026d0da113fafab3da6e (production code and one allowed test value); plan and this log in the plan-evidence commit
+tests_run: cd /home/daniebo/Desktop/reading-advantage-monorepo/apps/reading-advantage && pnpm exec jest __tests__/utils/google-models.test.ts __tests__/utils/google-vertex-adc.test.ts __tests__/qa-lesson-page/translate-stored.test.ts exits 0; Test Suites: 3 passed, 3 total; Tests: 26 passed, 26 total
+red_first_run: cd /home/daniebo/Desktop/reading-advantage-monorepo/apps/reading-advantage && pnpm exec jest __tests__/utils/google-models.test.ts exits 1; Tests: 6 failed, 11 passed, 17 total (matches Red evidence)
+check_types: cd /home/daniebo/Desktop/reading-advantage-monorepo/apps/reading-advantage && pnpm exec tsc --noEmit exits 0. No new error. No old error.
+files_changed: apps/reading-advantage/utils/google.ts (location global; googleModel gemini-3.5-flash; googleModelAudio gemini-3.5-flash-lite; googleFlashThinking gemini-3.5-flash; googleProPrewiew gemini-3.5-flash; googleImages unchanged; JSDoc states global and why); apps/reading-advantage/__tests__/utils/google-vertex-adc.test.ts (the location value in the assertion only, us-central1 to global); measure/tracks/vertex_models_20261208/plan.md; measure/runs/vertex_models_20261208/jr-green-2d3466d.log
+plan_updates: task 1.3 is [x] with the Green commit sha and the gate result on its line. Task 1.2 has one new line: the PM's real calls on 2026-12-08 16:05 set the location to global. Task 1.4 is next and stays [ ].
+new_files: measure/runs/vertex_models_20261208/jr-green-2d3466d.log
+known_failures: none in the jest or tsc gate. The jest config load needs the gitignored symlink node_modules/typescript5 to typescript 5.9.3. The symlink is in place locally. A fresh tree needs pnpm install.
+doctor: bash measure/doctor.sh fails at the architecture step: "Analyzer input snapshot hash does not match current bytes". The same step fails with the same error at baseline 2d3466d, with the two Green files reverted. The failure is old and is not caused by Green. All doctor checks before the architecture step pass.
+handoff: Review A reads commit cc71847b633bdec80ce9026d0da113fafab3da6e. The production change is one file. The only test edit sets the location assertion to global. No caller file changed. No test outside the ADC location value changed. No push ran.
+final_head: see the plan-evidence commit above this log commit
+END_MEASURE_AGENT_RESULT
