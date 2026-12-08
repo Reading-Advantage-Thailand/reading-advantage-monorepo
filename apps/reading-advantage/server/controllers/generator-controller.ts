@@ -25,7 +25,7 @@ import { generateSAQuestion } from "../utils/generators/sa-question-generator";
 import { generateLAQuestion } from "../utils/generators/la-question-generator";
 import { generateAudio } from "../utils/generators/audio-generator";
 import { generateImage } from "../utils/generators/image-generator";
-import { calculateLevel } from "@/lib/calculateLevel";
+import { calculateLevel, rawCefrBaseLevel } from "@/lib/calculateLevel";
 import { generateWordList } from "../utils/generators/word-list-generator";
 import {
   generateAudioForWord,
@@ -818,8 +818,10 @@ export async function generateUserArticle(req: NextRequest) {
     // AI content quality gate: a C2-requested article whose evaluated level is
     // A1 (raLevel 1) is way off-target. Persisting it would surface misleading
     // content to learners and inflate average-rating dashboards. Reject it.
+    // The displayed level is clamped near the request, so compare the raw base
+    // level. A null raw level (not finite) fails the gap lookup as unknown.
     const requestedLevel = (cefrLevelEnum ?? "").toUpperCase();
-    const actualLevel = (calculatedCefrLevel ?? "").toUpperCase();
+    const actualLevel = rawCefrBaseLevel(generatedArticle.passage) ?? "";
     const cefrGap = cefrLevelGap(requestedLevel, actualLevel);
     const offLevel = cefrGap > 1;
     if (offLevel) {
