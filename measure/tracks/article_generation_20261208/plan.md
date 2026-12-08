@@ -30,6 +30,7 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   - Green log: `measure/runs/article_generation_20261208/jr-green-2491bbc.log`.
   - Red round 2 (029b5bd): `apps/reading-advantage/__tests__/ai/content-quality-gate.test.ts` exits 1 on far-off raw levels through the real calculator. `scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs` exits 0. Log: `measure/runs/article_generation_20261208/mid-red-a16ad24.log`.
   - Green round 2 (66d0a00): the targeted Red command exits 0. The jest pair and the vitest ffmpeg test exit 0. `pnpm exec tsc --noEmit` exits 0. Log: `measure/runs/article_generation_20261208/jr-green-144a894.log`.
-- [ ] 1.6 One Review A pass, PR, merge.
-- [ ] 1.7 Make `measure/tracks/reading_phase_1_20261127/release-6-commands.md` from `release-5-commands.md`: the tag-URL proof is one article generated end to end (HTTP 200, the article id, the image object, the audio object), then the traffic move.
-- [ ] 1.8 PM runs release 6.
+- [x] 1.6 One Review A pass, PR, merge. [commit: 600be49]
+  Review A round 1 FAIL at a16ad24ab (F1 gate could never reject, F2 guard false positives); fixed by Red round 2 and Green round 2; Review A round 2 PASS at 8280867ee (evidence: measure/runs/article_generation_20261208/review-a-8280867.json); PR #20 https://github.com/Reading-Advantage-Thailand/reading-advantage-monorepo/pull/20 merged as 600be49d2 (PR checks: a first run failed on one mastery-runtime-compat timing test of an untouched package, the second run passed); calibration note from Review A round 2: 9 of 12 labelled examples fall inside the tolerance; advanced fiction (C1, C2) and one B1 nonfiction fall outside; the PM decides the threshold after the release 6 calibration check.
+- [x] 1.7 Make `measure/tracks/reading_phase_1_20261127/release-6-commands.md` from `release-5-commands.md`: the tag-URL proof is one article generated end to end (HTTP 200, the article id, the image object, the audio object), then the traffic move. [commit: fbae543]
+- [~] 1.8 PM runs release 6 from the sheet.

@@ -26,7 +26,7 @@ Rules:
 - [x] Task 1.3: sales-advantage `curriculum-repin-adversarial.test.ts:280` reads a clone at `~/Desktop/advantage-pr`. `git show` fails on a runner. Make it local-only (rule a). The sibling tests already use `skipIf(!pinReadable())`. [commit: b0edf76]
   - Owner: sales_training_2027_20261015 (archived).
   - Evidence: `pnpm --filter sales-advantage exec vitest run scripts/curriculum-repin-adversarial.test.ts` exit 0 (117 passed, 20 expected fail). CI skips it when the clone is absent (`skipIf(!pinReadable())`).
-- [x] Task 1.4: sales-advantage real drift. Rule c applies: no assertion edit. The owner approves the new graph, then the pin update follows. [commit: 4535e78]
+- [x] Task 1.4: sales-advantage real drift. Rule c applies: no assertion edit. The owner approves the new graph, then the pin update follows. [commit: 4535e78]; merged: PR 19, merge 8478adc96
   - The owner approved the 7-module graph on 2026-12-08. The pin update follows the approval.
   - `production-readiness.test.ts:441`: the approval is `awaiting_human_review`.
   - `sales-curriculum-production.test.ts:16`: 7 modules and 44 lessons, not 6 and 27.
@@ -103,6 +103,7 @@ Rules:
   - The next CI run after the merge of task 1.17 gives the result for this task.
   - Status 2026-12-08 (batch 5): master CI run 48075354578 (merge of PR #18) is red only on the two files in task 1.18. Nothing else shows in that run. The per-app Check jobs were skipped after the Build failure. The sales drift and api-no-direct-db did not show in that run.
   - Status 2026-12-08 (batch 6): master CI stays red on a changing set of load timeouts. Task 1.19 limits the Test step parallelism to `--concurrency=3`. The next full green verdict comes after the PR #21 merge and the task 1.19 PR merge. Two consecutive green runs are the proof.
+  - PR 18 (06d8660be), 19 (8478adc96), 20 (600be49d2), 21 (4d427a5b2) are merged; master CI runs after them still showed changing load timeouts.
   - Evidence:
 - [x] Task 1.17: Explicit per-test timeouts for the tests that timed out on master CI run 48061985753. The owner decision delegates the choice (rule d). Each named test gets an explicit 20000 ms timeout. No retry and no assertion change applies. [commit: 3927c9c]
   - Evidence: `pnpm --filter vocabulary-games exec jest src/components/apk/AdvantageGamesAuthoringQc.test.tsx` exit 0 (6 passed). `pnpm --filter primary-advantage exec vitest run components/games/__tests__/game-host.test.tsx components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx` exit 0 (31 passed). The named tests are the three timeout failures on run 48061985753. The dragon-rider mechanics worker start timeout gets no code change.
