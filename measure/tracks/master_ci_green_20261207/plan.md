@@ -23,7 +23,7 @@ Rules:
   - Owners: storytime_app_rebuild_20261025, storytime_at_home_release_20261106 (both archived).
   - Real drift: p6-r8-review-build-files test 4b. `.gcloudignore` gained `!apps/reading-advantage` and `!apps/reading-advantage/**` in merge 8ba799214 (reading_standard_base_20261126). Rule c applies.
   - Evidence:
-- [ ] Task 1.3: sales-advantage `curriculum-repin-adversarial.test.ts:280` reads a clone at `~/Desktop/advantage-pr`. `git show` fails on a runner. Make it local-only (rule a). The sibling tests already use `skipIf(!pinReadable())`.
+- [~] Task 1.3: sales-advantage `curriculum-repin-adversarial.test.ts:280` reads a clone at `~/Desktop/advantage-pr`. `git show` fails on a runner. Make it local-only (rule a). The sibling tests already use `skipIf(!pinReadable())`.
   - Owner: sales_training_2027_20261015 (archived).
   - Evidence:
 - [ ] Task 1.4: sales-advantage real drift. Rule c applies: no assertion edit. The owner approves the new graph, then the pin update follows.
@@ -37,7 +37,7 @@ Rules:
   - Evidence:
 - [ ] Task 1.6: sales-advantage `scripts/sales-continuation.test.ts:195` times out at the 5000 ms default on CI. It passed in 3.4 to 4.6 s on master on 2026-11-27 and 2026-11-29, and timed out on 2026-11-27. It took 7.5 s on PR #11. Decide the timeout route with the owner (rule d). Same class as 1.12.
   - Evidence:
-- [ ] Task 1.7: primary-advantage `components/__tests__/component-deduplication-behavior.test.tsx` and `loading-state-flow.behavior.test.tsx` fail with ENOENT `/@fs/<abs>/packages/sales-knowledge/dist/data/evidence/release-candidate.json`. Fix `resolvePackagedEvidencePath` to accept the `/@fs/` pathname.
+- [~] Task 1.7: primary-advantage `components/__tests__/component-deduplication-behavior.test.tsx` and `loading-state-flow.behavior.test.tsx` fail with ENOENT `/@fs/<abs>/packages/sales-knowledge/dist/data/evidence/release-candidate.json`. Fix `resolvePackagedEvidencePath` to accept the `/@fs/` pathname.
   - Owner: sales_advantage_golive_20260701 (closed). `evidence.ts` last changed in 03934b457.
   - Evidence:
 - [ ] Task 1.8: primary-advantage real drift (rule c).
@@ -50,7 +50,7 @@ Rules:
   - Evidence:
 - [ ] Task 1.10: Build job. `vocabulary-games` `src/lib/adaptive-difficulty/performance-benchmark.test.ts:49` has a hard 5 ms bound. CI measured 11.27 ms once.
   - Evidence:
-- [ ] Task 1.11: `storytime#lint`. ESLint fails with ENOENT on `apps/storytime/.adv-scratch`. `apps/storytime/__tests__/phase7-adversarial.test.ts:72` and `phase5-adversarial.test.ts:57` write it in the app directory and remove it in `afterAll` while lint scans. Move both scratch roots to `os.tmpdir()`.
+- [~] Task 1.11: `storytime#lint`. ESLint fails with ENOENT on `apps/storytime/.adv-scratch`. `apps/storytime/__tests__/phase7-adversarial.test.ts:72` and `phase5-adversarial.test.ts:57` write it in the app directory and remove it in `afterAll` while lint scans. Move both scratch roots to `os.tmpdir()`.
   - Evidence:
 - [ ] Task 1.12: Flake rows. Add one `tech-debt.md` row for each test when 3 runs prove it. Rule d applies.
   - `packages/api` `auth-security-phase3-signup-removal.test.ts` (5000 ms scan of `apps/**`).
@@ -65,7 +65,7 @@ Rules:
 - [ ] Task 1.13: turbo. `check-types` now depends on `[^check-types, ^build]` (TS7 follow-ups 7 and 8). Confirm CI wall-time and cache behaviour on master after two runs.
   - Owner: typescript7_native_migration_20260710.
   - Evidence:
-- [ ] Task 1.14: Pin turbo in `apps/reading-advantage/Dockerfile:22` to `turbo@2.9.18` (as `apps/storytime/Dockerfile` does), then run `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs`. Light gate: the guard covers it.
+- [~] Task 1.14: Pin turbo in `apps/reading-advantage/Dockerfile:22` to `turbo@2.9.18` (as `apps/storytime/Dockerfile` does), then run `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs`. Light gate: the guard covers it.
   - Evidence:
 - [ ] Task 1.15: apply the input snapshot pin refresh (cherry-pick e32b4f1fb from branch ts7/closeout-20261208; one file packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, 2 lines) so measure/doctor.sh exits 0; it matches the www CD path filter: the PM sets the www deploy window
   - Note 2026-12-08: PR #14 (credential keyless) carries a pin refresh of the same file; apply 1.15 after PR #14 merges only if measure/doctor.sh still exits 1
