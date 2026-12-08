@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: vertex_models_20261208
+phase: Phase 1
+commits: none
+tests_run: Jest 17/17 passed; combined Jest 26/26 passed; pnpm exec tsc --noEmit --incremental false passed; two-model fake SDK structured output probe passed
+files_changed: review-a-cf84b08.json, review-a-cf84b08.log
+plan_updates: none
+known_failures: F1 plan incorrectly excludes the active retired image model caller; no targeted automated test failed.
+handoff: Correct the image caller record before merge. Record the existing image failure separately; the Gemini repair has no established request-shape blocker for the nine text caller files. Preserve PM tag-URL proof before traffic or credential changes. See review-a-cf84b08.json for all findings.
+END_MEASURE_AGENT_RESULT

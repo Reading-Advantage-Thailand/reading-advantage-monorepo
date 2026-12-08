@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "vertex_models_20261208",
+  "phase": "Phase 1",
+  "baseline_sha": "4148ada8bceaf5f1fad3ceb3ef1e3a3917985bc4",
+  "phase_base_sha": "4148ada8bceaf5f1fad3ceb3ef1e3a3917985bc4",
+  "role_base_sha": "cf84b08b8abf8630f17e1c15e8cfe07ac69bd496",
+  "audited_head_sha": "cf84b08b8abf8630f17e1c15e8cfe07ac69bd496",
+  "route": "openai/gpt-6.2-sol#high",
+  "status": "fail",
+  "summary": "The nine Gemini caller files and the global endpoint pass static review. All 26 targeted tests and the type check pass. The plan excludes an active image generator on an incorrect premise. Correct the record before merge. The image model was already retired and its migration is separate from the Gemini repair.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The caller inventory and the image exclusion are incorrect at measure/tracks/vertex_models_20261208/plan.md:19,39. apps/reading-advantage/server/utils/generators/image-generator.ts:5,22 uses the shared Vertex client and googleImages. The change moves that caller to global too. Article generation awaits the image at generator-controller.ts:429,868. Story generation calls it at stories-generator.ts:144,307 and deletes the story on failure at :150,320. Google lists imagen-4.0-generate-001 as retired on 2026-06-30. This is an existing failure, not a new model retirement. Correct the plan and record the image repair as a separate open item before merge. Do not claim the article and story workflows are restored by this change."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] review-a: measure/tracks/vertex_models_20261208/plan.md:33-40 still describes a regional check and maps googleModel to Flash-Lite. The implementation and Red test use global and Flash. Make the final model map explicit and retain the earlier map only as historical evidence.",
+    "F3 [Nit] review-a: apps/reading-advantage/server/utils/generators/audio-generator.ts:77 sends temperature 0.2. Google states that Flash-Lite ignores custom temperature values. Sentence splitting can therefore differ from the old model. Remove the ineffective option in a follow-up and check sentence preservation. The option does not cause a request error. Flash temperature 1 at evaluate-rating-generator.ts:87, article-generator.ts:110 and stories-chapters-generator.ts:399 is the default and is also discouraged by the migration guide.",
+    "F4 [Nit] review-a: apps/reading-advantage/__tests__/utils/google-models.test.ts:100-113 only checks source strings. A comment can satisfy the model call assertion. Lines 164-184 instantiate a second provider, swallow all errors and check only a URL prefix. The test would accept an incorrect model suffix or method and a failed parse. Use fake fetch through the production provider, assert the full URL and verify the parsed structured response for each new model.",
+    "F5 [Nit] review-a: apps/reading-advantage/server/utils/generators/question-generator.ts:79 uses maxTokens rather than maxOutputTokens. The installed AI SDK silently omits it, as the fake request probe confirms. This is an existing SDK migration issue. Correct it separately and check the interaction between the new default thinking level and output limit.",
+    "F6 [Nit] review-a: measure/tracks/credential_rotation_20261206/inventory.md:385 describes the old app location as current. Update it when the release changes the deployed location. The project-wide aiplatform.user role remains applicable. Release 3 lines 27,369-370 are historical evidence and should stay unchanged. Release 4 must describe the global endpoint."
+  ],
+  "evidence": [
+    "HEAD equals cf84b08b8abf8630f17e1c15e8cfe07ac69bd496 at both checks. The exact phase diff has six files and four commits. The production change is limited to google.ts. The Red test file is unchanged after commit 0d97a6430.",
+    "This is a light card. The track has only plan.md. No track spec or test-strategy.md exists. The plan requires fakes, one Red, one Green and one review. No orchestration script, framework contract test or registry changed. Framework-wide A3, A4 and A5 checks do not apply.",
+    "The committed plan and the role logs agree on the Red result: 6 failures and 11 passes at 0d97a6430. The base source confirms the four old names and the old location. I did not modify the tree to repeat the failing run. Both current Jest runs pass and the current type check exits 0.",
+    "Caller inventory: translation-controller.ts:335-345 uses Flash with a schema, system instruction and prompt. It validates the translation count at :348. evaluate-rating-generator.ts:67-88 uses Flash with a number schema, seed and temperature 1. topic-generator.ts:31-39 uses Flash with a fixed-length topics array and prompt.",
+    "Caller inventory: question-generator.ts:74-80 uses Flash with a caller schema, system instruction and prompt; its maxTokens option is already ignored. translation-generator.ts:51-56,100-105,147-152 uses Flash with translation schemas, system instructions and prompts.",
+    "Caller inventory: audio-generator.ts:46-78 uses Flash-Lite to produce a structured text sentence array. It creates SSML and calls the separate Text-to-Speech endpoint at :145-167. It does not request Gemini audio output. word-list-generator.ts:100-105 uses Flash-Lite with a vocabulary schema and text prompt. Neither caller needs responseModalities.",
+    "Caller inventory: article-generator.ts:103-111 and stories-chapters-generator.ts:394-401 use Flash with a schema, system instruction, prompt, seed and temperature 1. No caller supplies a thinking budget, thinking level, custom penalties, tools, audio modality or model turn. No caller imports googleFlashThinking. No other app or package imports this module. The tenth production import is image-generator.ts:5,22, which predates the phase base.",
+    "packages/ai/src/internal-sdk.ts:30 re-exports createVertex. Installed @ai-sdk/google-vertex 3.0.143 dist/index.js:334-351 loads the explicit location and omits the regional prefix when it is global. It selects v1beta1. Lines 369-385 construct the text and image models with the same base URL.",
+    "ADC: apps/reading-advantage/utils/google.ts:24-36 preserves the two-value credential condition. SDK dist/index.js:36-50 calls GoogleAuth with cloud-platform scope and getClient/getAccessToken. Lines 403-412 attach the bearer header; google-auth-library/build/src/auth/googleauth.js:691-702,834 use ADC when no explicit client or key is present. The ADC tests pass; no real credentials or network calls were used for the audit.",
+    "Installed @ai-sdk/google 2.0.76 dist/index.js:969-1048 forwards temperature, seed, maxOutputTokens and JSON schema, and optionally thinkingConfig. Lines 1077-1086 post to :generateContent. The v1beta1 REST reference documents that method and generationConfig: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1beta1/projects.locations.publishers.models/generateContent. There is no evidence that the SDK path itself is a problem. No live v1beta1 request was made during the audit.",
+    "A read-only Node probe with actual installed createVertex, generateObject, Zod, fake auth and fake fetch sent each model to https://aiplatform.googleapis.com/v1beta1/projects/fake-project/locations/global/publishers/google/models/<model>:generateContent. Both requests sent responseMimeType application/json, a responseSchema and a user turn. Both contained the fake bearer header and decoded {\"answer\":\"ok\"}. The Flash request included seed and temperature, but no maxOutputTokens when given maxTokens.",
+    "Google documents structured output, thinking, system instructions, text output and 65,536 maximum output tokens for both models: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/3-5-flash and https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/3-5-flash-lite. Flash defaults to MEDIUM thinking; Flash-Lite defaults to MINIMAL. Flash-Lite ignores custom sampling values and rejects custom frequency/presence penalties and a final model turn. None of the callers send the rejected options. The Flash migration guide discourages temperature and thinking_budget: https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash.md.txt. No rejection is established for the nine caller request shapes. Live quality and service acceptance remain for the PM's task 1.6.",
+    "Retirement and image location: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions lists Imagen retirement and gemini-2.5-flash-image as its replacement. The global location page does not list Imagen: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations. Installed Vertex dist/index.js:263 sends image requests to :predict, not :generateContent. A Gemini image replacement requires its own SDK request-shape and service check.",
+    "Old-name/location search: apps/reading-advantage/__tests__/utils/google-models.test.ts:62-63 asserts the known retired image value, :66,77 rejects old Gemini names, :184 excludes the old location. Those checks match the narrow Gemini patch. utils/google.ts:14 is explanatory history; :42 is the active retired image value. Binary cloud-sql-proxy hits are unrelated. No other old Gemini model literal remains in the app.",
+    "Old-name/location search: packages/ai/src/__tests__/phase-11-sdk-v2-call-shape.test.ts:349,401; phase-4-google-provider.test.ts:33,193,201,256,261,284,302; and providers/google.test.ts:93 use old names for the separate Gemini API adapter in fake tests. No change belongs in this Vertex patch. packages/ai/src/providers/google.ts:57-58 and README.md:36 retain separate Gemini API defaults. Check those models in that adapter's own migration. Additional broader old-name hits are phase-4-google-provider.test.ts:32,148,251,266,279,419; phase-multimodal-google.test.ts:67,82; providers/google.test.ts:34; phase-multimodal-openrouter.test.ts:153,154,269; and providers/openrouter.ts:40. None imports the app provider.",
+    "Old-name/location search: packages/reading-advantage-scripts/googleai.js:13,22,24 uses a separate regional client and retired model IDs. packages/ai/src/__tests__/wave2-provider-architecture-guard.test.ts:177 identifies it as a legacy script outside production requests. Remediate before reusing that script, not in this patch. No other credential rotation or release sheet hit beyond F6.",
+    "repo-graph callers for all four changed model symbols and downstream deps for utils/google.ts returned no matches. The existing graph.db dates from 2026-11-19. A fresh repository-wide scan would violate the artifact-only constraint. I used git grep across tracked apps and packages instead. Graph checkpoint: no-report-warranted; the stale local graph is not a tool defect.",
+    "The plan requires a future tag-URL proof of translate and wordlist upload before traffic move or credential disables. Those operations remain pending. The old image failure is not evidence that the new Gemini models fail."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff 4148ada8bceaf5f1fad3ceb3ef1e3a3917985bc4..cf84b08b8abf8630f17e1c15e8cfe07ac69bd496",
+    "git log --oneline 4148ada8b..cf84b08b8",
+    "repo-graph deps ./graph.db apps/reading-advantage/utils/google.ts --downstream; repo-graph callers ./graph.db <each changed model symbol>",
+    "git grep -n -E 'googleModelAudio|googleProPrewiew|googleFlashThinking|googleImages|googleModel|reading-advantage/utils/google' -- apps packages",
+    "git grep -n -E 'us-central1|gemini-2\\.0|gemini-2\\.5-pro|imagen-4\\.0-generate-001' -- apps/reading-advantage packages measure/tracks/credential_rotation_20261206 measure/tracks/reading_phase_1_20261127",
+    "git grep -n -I -E 'us-central1|gemini-2\\.0|gemini-2\\.5-pro|imagen-4\\.0-generate-001' -- 'measure/**/release*' 'measure/**/rotation*' 'measure/**/inventory*'",
+    "git show 4148ada8b:apps/reading-advantage/server/utils/generators/image-generator.ts",
+    "cd apps/reading-advantage && pnpm exec jest __tests__/utils/google-models.test.ts (exit 0; 1 suite, 17 tests passed)",
+    "cd apps/reading-advantage && pnpm exec jest __tests__/utils/google-models.test.ts __tests__/utils/google-vertex-adc.test.ts __tests__/qa-lesson-page/translate-stored.test.ts (exit 0; 3 suites, 26 tests passed)",
+    "cd apps/reading-advantage && pnpm exec tsc --noEmit --incremental false (exit 0)",
+    "node -e <fake-auth and fake-fetch generateObject probe, one request for each new model> (exit 0; both structured responses parsed and global URL verified)",
+    "Read installed @ai-sdk/google-vertex and @ai-sdk/google dist/index.js, google-auth-library source, and linked public Google documentation."
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/utils/google-models.test.ts",
+    "apps/reading-advantage/__tests__/utils/google-vertex-adc.test.ts",
+    "apps/reading-advantage/utils/google.ts",
+    "measure/runs/vertex_models_20261208/jr-green-2d3466d.log",
+    "measure/runs/vertex_models_20261208/mid-red-4148ada.log",
+    "measure/tracks/vertex_models_20261208/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The fake SDK probe confirms both new Gemini request shapes, but image-generator.ts:22 still uses the retired image model."},
+    {"axis": "test_meaning", "score": 3, "evidence": "google-models.test.ts:46-79 tests exact constants, while :100-113 and :173-184 do not establish functional caller results."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff changes only the intended production module, its tests and the role records."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "All 26 tests and the type check pass, but plan.md:19,39 incorrectly excludes an active caller."}
+  ]
+}
