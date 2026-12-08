@@ -1,0 +1,26 @@
+Red role log: article_generation_20261208 Phase 1 task 1.5
+role_base_sha / baseline: f31195fb907d14fe1005f2d3859769e1db434354
+Production code changes: none.
+
+Command 1: cd apps/reading-advantage && pnpm exec jest __tests__/ai/content-quality-gate.test.ts
+Exit: 1
+Result: 4 failed, 7 passed, 11 total.
+Failing tests (expect 200, receive 400 OFF_LEVEL_CONTENT):
+- accepts a B1 request when the calculated level is B1-
+- accepts an A2 request when the calculated level is A2-
+- accepts an A2 request when the calculated level is A2+
+- accepts a B2 request when the calculated level is B1+ (gap 1)
+Passing new tests (rejection contract holds now):
+- rejects a B1 request when the calculated level is C2- (gap 3)
+- still rejects a C2 request when the calculated level is A1
+- still rejects a B1 request when the calculated level is unknown
+
+Command 2: pnpm exec vitest run scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs
+Exit: 1
+Result: 2 failed, 2 total.
+Failing tests:
+- installs ffmpeg with apk in the runner stage
+- installs ffmpeg before the USER nextjs line
+Reason: the runner stage has no apk ffmpeg install line.
+
+Both commands fail with assertion failures. No import error occurs. No syntax error occurs.
