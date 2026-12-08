@@ -2,9 +2,12 @@
  * AI Content Quality Gate Red Tests
  *
  * Proves that AI-generated content whose evaluated level deviates from the
- * requested level is rejected before persistence. Today
- * `generateUserArticle` persists whatever `calculateLevel` returns without a
- * quality gate.
+ * requested level is rejected before persistence. The real
+ * `calculateLevel` runs here. Only `textStandard` from
+ * `text-readability-ts` is mocked, to choose the raw ordinal 1..18.
+ * The calculator clamps its display level near the request. The gate must
+ * therefore compare the raw ordinal's base level with the requested base
+ * level, and reject a gap greater than 1.
  *
  * Evidence refs: Reading C-RA-CRIT-05; Reading migration PB-3 / M-RA-SEC-5.
  *
@@ -85,8 +88,11 @@ jest.mock("@/lib/session", () => ({
   getCurrentUser: jest.fn(),
 }));
 
-jest.mock("@/lib/calculateLevel", () => ({
-  calculateLevel: jest.fn(),
+// The real calculateLevel runs. Only the raw readability score is mocked.
+// textStandard returns the raw ordinal 1..18 (or NaN for empty text).
+jest.mock("text-readability-ts", () => ({
+  __esModule: true,
+  default: { textStandard: jest.fn() },
 }));
 
 jest.mock("@/server/utils/generators/article-generator", () => ({
@@ -133,16 +139,14 @@ jest.mock("@/server/utils/generators/translation-generator", () => ({
 
 import { getCurrentUser } from "@/lib/session";
 import { generateUserArticle } from "@/server/controllers/generator-controller";
-import { calculateLevel } from "@/lib/calculateLevel";
+import readability from "text-readability-ts";
 import { generateArticle } from "@/server/utils/generators/article-generator";
 import { evaluateRating } from "@/server/utils/generators/evaluate-rating-generator";
 
 const mockedGetCurrentUser = getCurrentUser as jest.MockedFunction<
   typeof getCurrentUser
 >;
-const mockedCalculateLevel = calculateLevel as jest.MockedFunction<
-  typeof calculateLevel
->;
+const mockedTextStandard = readability.textStandard as unknown as jest.Mock;
 const mockedGenerateArticle = generateArticle as jest.MockedFunction<
   typeof generateArticle
 >;
@@ -209,10 +213,8 @@ describe("AI content quality gate (Red)", () => {
 
   it("rejects article when generated level is far below requested CEFR level", async () => {
     // User requests C2 content; AI pipeline claims it is A1/raLevel 1.
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 1,
-      cefrLevel: "A1",
-    });
+    // Raw ordinal 1 = A1. The real calculator returns this passage for a C2 request only if the gate is bypassed; today it clamps to C2-.
+    mockedTextStandard.mockReturnValue(1);
 
     const res = await generateUserArticle(
       makeRequest({
@@ -228,10 +230,8 @@ describe("AI content quality gate (Red)", () => {
   });
 
   it("does not persist an off-level article", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 1,
-      cefrLevel: "A1",
-    });
+    // Raw ordinal 1 = A1. The real calculator returns this passage for a C2 request only if the gate is bypassed; today it clamps to C2-.
+    mockedTextStandard.mockReturnValue(1);
 
     await generateUserArticle(
       makeRequest({
@@ -250,10 +250,8 @@ describe("AI content quality gate (Red)", () => {
   });
 
   it("accepts article when generated level matches requested CEFR level", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 12,
-      cefrLevel: "C2",
-    });
+    // Raw ordinal 17 = C2.
+    mockedTextStandard.mockReturnValue(17);
 
     const res = await generateUserArticle(
       makeRequest({
@@ -271,10 +269,8 @@ describe("AI content quality gate (Red)", () => {
   });
 
   it("labeled off-level rejection count is 1 for a C2-request/A1-returned article", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 1,
-      cefrLevel: "A1",
-    });
+    // Raw ordinal 1 = A1. The real calculator returns this passage for a C2 request only if the gate is bypassed; today it clamps to C2-.
+    mockedTextStandard.mockReturnValue(1);
 
     const res = await generateUserArticle(
       makeRequest({
@@ -296,152 +292,86 @@ describe("AI content quality gate (Red)", () => {
     });
   });
 
-  // Sublevel strings get an Infinity gap today: "B1-" is absent from the
-  // plain ladder ["A1","A2","B1","B2","C1","C2"]. The gate must strip the
-  // sublevel sign before lookup. Unknown levels must stay rejected.
-  it("accepts a B1 request when the calculated level is B1-", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 10,
-      cefrLevel: "B1-",
-    });
+  // Raw ordinal cases through the real calculator. The ordinal list is
+  // 1 A1-, 2 A1, 3 A1+, 4 A2-, 5 A2, 6 A2+, 7 B1-, 8 B1, 9 B1+, 10 B2-,
+  // 11 B2, 12 B2+, 13 C1-, 14 C1, 15 C1+, 16 C2-, 17 C2, 18 C2+.
+  // Base index = floor((ordinal - 1) / 3). Reject when the base gap > 1.
+  function articleInsertCount(): number {
+    return insertedTables.filter((t) => t === "articles").length;
+  }
 
-    const res = await generateUserArticle(
+  async function requestAtRawLevel(cefrLevel: string, raw: number) {
+    mockedTextStandard.mockReturnValue(raw);
+    return generateUserArticle(
       makeRequest({
         type: "fiction",
         genre: "Fantasy",
         topic: "dragons",
-        cefrLevel: "B1",
+        cefrLevel,
         wordCount: 300,
       })
     );
+  }
 
+  async function expectAccepted(cefrLevel: string, raw: number) {
+    const res = await requestAtRawLevel(cefrLevel, raw);
     expect(res.status).toBe(200);
-    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(1);
-  });
+    expect(articleInsertCount()).toBe(1);
+  }
 
-  it("accepts an A2 request when the calculated level is A2-", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 7,
-      cefrLevel: "A2-",
-    });
-
-    const res = await generateUserArticle(
-      makeRequest({
-        type: "fiction",
-        genre: "Fantasy",
-        topic: "dragons",
-        cefrLevel: "A2",
-        wordCount: 300,
-      })
-    );
-
-    expect(res.status).toBe(200);
-    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(1);
-  });
-
-  it("accepts an A2 request when the calculated level is A2+", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 9,
-      cefrLevel: "A2+",
-    });
-
-    const res = await generateUserArticle(
-      makeRequest({
-        type: "fiction",
-        genre: "Fantasy",
-        topic: "dragons",
-        cefrLevel: "A2",
-        wordCount: 300,
-      })
-    );
-
-    expect(res.status).toBe(200);
-    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(1);
-  });
-
-  it("accepts a B2 request when the calculated level is B1+ (gap 1)", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 11,
-      cefrLevel: "B1+",
-    });
-
-    const res = await generateUserArticle(
-      makeRequest({
-        type: "fiction",
-        genre: "Fantasy",
-        topic: "dragons",
-        cefrLevel: "B2",
-        wordCount: 300,
-      })
-    );
-
-    expect(res.status).toBe(200);
-    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(1);
-  });
-
-  it("rejects a B1 request when the calculated level is C2- (gap 3)", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 18,
-      cefrLevel: "C2-",
-    });
-
-    const res = await generateUserArticle(
-      makeRequest({
-        type: "fiction",
-        genre: "Fantasy",
-        topic: "dragons",
-        cefrLevel: "B1",
-        wordCount: 300,
-      })
-    );
-
+  async function expectRejected(cefrLevel: string, raw: number) {
+    const res = await requestAtRawLevel(cefrLevel, raw);
     expect(res.status).toBe(400);
     const body = await res.json();
     expect(body.code).toBe("OFF_LEVEL_CONTENT");
-    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(0);
+    expect(articleInsertCount()).toBe(0);
+  }
+
+  it("accepts a B1 request with raw 8 (B1)", async () => {
+    await expectAccepted("B1", 8);
   });
 
-  it("still rejects a C2 request when the calculated level is A1", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 1,
-      cefrLevel: "A1",
-    });
-
-    const res = await generateUserArticle(
-      makeRequest({
-        type: "fiction",
-        genre: "Fantasy",
-        topic: "dragons",
-        cefrLevel: "C2",
-        wordCount: 300,
-      })
-    );
-
-    expect(res.status).toBe(400);
-    const body = await res.json();
-    expect(body.code).toBe("OFF_LEVEL_CONTENT");
-    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(0);
+  it("accepts a B1 request with raw 7 (B1-)", async () => {
+    await expectAccepted("B1", 7);
   });
 
-  it("still rejects a B1 request when the calculated level is unknown", async () => {
-    mockedCalculateLevel.mockReturnValue({
-      raLevel: 0,
-      cefrLevel: "",
-    });
+  it("accepts a B1 request with raw 9 (B1+)", async () => {
+    await expectAccepted("B1", 9);
+  });
 
-    const res = await generateUserArticle(
-      makeRequest({
-        type: "fiction",
-        genre: "Fantasy",
-        topic: "dragons",
-        cefrLevel: "B1",
-        wordCount: 300,
-      })
-    );
+  it("accepts an A2 request with raw 5 (A2)", async () => {
+    await expectAccepted("A2", 5);
+  });
 
-    expect(res.status).toBe(400);
-    const body = await res.json();
-    expect(body.code).toBe("OFF_LEVEL_CONTENT");
-    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(0);
+  it("accepts a B2 request with raw 8 (B1, gap 1)", async () => {
+    await expectAccepted("B2", 8);
+  });
+
+  it("rejects a B2 request with raw 6 (A2, gap 2)", async () => {
+    await expectRejected("B2", 6);
+  });
+
+  it("rejects a C2 request with raw 1 (A1)", async () => {
+    await expectRejected("C2", 1);
+  });
+
+  it("rejects an A1 request with raw 18 (C2+)", async () => {
+    await expectRejected("A1", 18);
+  });
+
+  it("rejects a B1 request with raw 1 (A1, gap 2)", async () => {
+    await expectRejected("B1", 1);
+  });
+
+  it("rejects a B1 request when the raw level is NaN", async () => {
+    await expectRejected("B1", Number.NaN);
+  });
+
+  it("accepts a C2 request with raw 17 (C2)", async () => {
+    await expectAccepted("C2", 17);
+  });
+
+  it("accepts a C2 request with raw 14 (C1, gap 1)", async () => {
+    await expectAccepted("C2", 14);
   });
 });
