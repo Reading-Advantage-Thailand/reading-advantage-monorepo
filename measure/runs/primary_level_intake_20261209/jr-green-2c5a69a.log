@@ -1,0 +1,18 @@
+# Jr Green log — Primary level 5-9 intake, phase 1 task 1.3, round 3
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: primary_level_intake_20261209
+phase: phase 1
+task: 1.3 Green round 3; Review A findings F1, F2, and F5
+baseline_sha: 2c5a69a903cadc2d62798a917ca5ed18f3343614
+phase_base_sha: 42cf99f97a41eda97cf6f3d252896c92f636eee1
+role_base_sha: 2c5a69a903cadc2d62798a917ca5ed18f3343614
+commits: cb8e490c60cf232c56db4a67dcd9c3a33aa3f877 (implementation); separate plan-evidence commit contains this log
+tests_run: Initial `cd packages/domain && pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts` exited 1 on the three new F1/F2 checks. After implementation, the same targeted command exited 0. `pnpm exec vitest run src/primary-books src/primary-mastery` exited 0. `pnpm exec tsc --noEmit` exited 0. `pnpm exec eslint src/primary-books/import.ts src/primary-books/mapping.ts src/primary-books/contracts.ts` exited 0. `git grep -l -E 'importLessonPackage|primary-books' -- apps/primary-advantage` selected the matching test files; `pnpm --filter primary-advantage exec vitest run` on those files exited 0. `repo-graph update` for the three changed TypeScript files completed.
+files_changed: `packages/domain/src/primary-books/import.ts`; `packages/domain/src/primary-books/mapping.ts`; `packages/domain/src/primary-books/contracts.ts`; `measure/tracks/primary_level_intake_20261209/plan.md`; `measure/runs/primary_level_intake_20261209/jr-green-2c5a69a.log`
+plan_updates: Added Green round 3 evidence under task 1.3 with implementation commit `cb8e490c60cf232c56db4a67dcd9c3a33aa3f877` and gate outcomes. Did not rewrite task 1.3's first line. Task 1.5 remains in progress for re-review.
+known_failures: None for the requested Green gates. ESLint initially warned about an unused local; the local is now underscore-prefixed and the final ESLint run exits 0.
+handoff: F1 keeps `article_id` out of the conflict update set whenever the decided id is null, while retaining null in insert values for new lessons. F2 stores only the top-level `articleSource: "db.new"` marker, skips content replacement when that marker exists and the new package lacks `db.new`, and preserves the marker during the skipped upsert. F5 documents both new unmapped and skipped reasons. No tests were edited. No new production files were added. The targeted Red test now exits 0. Immutable `phase_base_sha`: `42cf99f97a41eda97cf6f3d252896c92f636eee1`. Green implementation HEAD: `cb8e490c60cf232c56db4a67dcd9c3a33aa3f877`; the evidence commit is documentation-only.
+dispositions: F1=FIX; F2=FIX; F5=FIX
+END_MEASURE_AGENT_RESULT
