@@ -59,11 +59,11 @@ describe("reading Vertex model names (Red)", () => {
     expect(googleFlashThinking).toBe("gemini-3.5-flash");
   });
 
-  it("googleImages stays imagen-4.0-generate-001", () => {
-    expect(googleImages).toBe("imagen-4.0-generate-001");
+  it("googleImages is gemini-3.1-flash-image", () => {
+    expect(googleImages).toBe("gemini-3.1-flash-image");
   });
 
-  it("no exported model name starts with gemini-2.0 or gemini-2.5 or ends with -preview", () => {
+  it("no exported model name starts with gemini-2.0 or gemini-2.5 or ends with -preview or contains imagen", () => {
     const named: Array<[string, string]> = [
       ["googleModel", googleModel],
       ["googleModelAudio", googleModelAudio],
@@ -76,7 +76,8 @@ describe("reading Vertex model names (Red)", () => {
         ([, value]) =>
           value.startsWith("gemini-2.0") ||
           value.startsWith("gemini-2.5") ||
-          value.endsWith("-preview")
+          value.endsWith("-preview") ||
+          value.includes("imagen")
       )
       .map(([name, value]) => `${name}=${value}`);
     expect(offenders).toEqual([]);
