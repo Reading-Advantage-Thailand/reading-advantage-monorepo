@@ -10,7 +10,7 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
 
 ## Phase 1
 
-- [x] 1.1 Find every retired Gemini name in apps/reading-advantage (gemini-2.0-flash-001, gemini-2.0-flash-lite, gemini-2.0-flash-thinking-exp-01-21, any other) and the 9 googleModel callers. List file and line. Commit: f34ca302dec225be165ed52b309fd69365af4455.
+- [x] 1.1 Find every retired Gemini name in apps/reading-advantage (gemini-2.0-flash-001, gemini-2.0-flash-lite, gemini-2.0-flash-thinking-exp-01-21, any other) and the 9 googleModel callers. List file and line. [commit: f34ca30].
   Evidence: grep of apps/reading-advantage at HEAD 2e9662dc4:
   Retired or doubtful names, all in apps/reading-advantage/utils/google.ts:
   - line 35 googleModelAudio = "gemini-2.0-flash-lite" (retired, Vertex 404)
@@ -33,7 +33,7 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   Correction (Review A F1): image-generator.ts uses googleImages. Article generation awaits it (generator-controller.ts:429,868). Story generation calls it (stories-generator.ts:144,307). Story generation deletes the story on failure (stories-generator.ts:150,320).
   Article and story generation still fail on the image step after this change. This change does not restore article and story generation.
   This change restores translate, wordlist, rating, topic, question and audio text calls. This change restores the text part of article and story generation.
-- [x] 1.2 PM step. The PM lists the models served in us-central1 for gemini-2.0-flash-001, gemini-2.0-flash-lite, gemini-2.5-pro and imagen-4.0-generate-001, and names a served replacement for each retired name. [commit: 3ccff56]
+- [x] 1.2 PM step. The PM lists the models served in us-central1 for gemini-2.0-flash-001, gemini-2.0-flash-lite, gemini-2.5-pro and imagen-4.0-generate-001, and names a served replacement for each retired name. [commit: d066f29]
   Source: Google Vertex model-versions page, read 2026-12-08, https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
   Decision (orchestrator, 2026-12-08): the work does not wait for the PM. Red and Green use the replacement names that the Google page lists. The PM still checks the names in us-central1 with a real call before release 4 (task 1.6). If the PM serves a different name, one line in utils/google.ts changes.
   Historical, replaced by the final map:
@@ -50,8 +50,8 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
 - [x] 1.4 One Review A pass (a different family from Red and Green). PR with the change and tests. Merge. Merge commit: 84532adfa6554eeb247d406ef1bd8f51f9d15480.
   Review A: FAIL at cf84b08 with one record blocker (F1), fixed by the record commit of Part A; nits F3-F5 go to tech-debt; the code is unchanged. Light card: no second Review A pass (deviation, Review A found no code blocker). Evidence: measure/runs/vertex_models_20261208/review-a-cf84b08.json
   Merged: PR https://github.com/Reading-Advantage-Thailand/reading-advantage-monorepo/pull/15, merge commit 84532adfa6554eeb247d406ef1bd8f51f9d15480. Select affected apps passed. The architecture-hash failure fails on master at the base commit without this PR. Master CI card task 1.15 owns that fix. The game-cartridges worker start timeout and the storytime PGlite 30000 ms failure are known flake classes. The deploy table excludes reading-advantage. The merge deploys nothing.
-- [x] 1.5 Make measure/tracks/reading_phase_1_20261127/release-4-commands.md from release-3-commands.md: build from the new merge commit. Fix the storage pre-check to "gcloud storage ls" run by the PM. Done (commit: e62486823e3e6bf848d6248215f85fce89504261).
-- [x] 1.6 PM runs release 4 from measure/tracks/reading_phase_1_20261127/release-4-commands.md. The tag-URL proof of translate plus wordlist upload must pass before the traffic move and the key disables. Then close credential_rotation_20261206 task 1.5a and 1.6. [commit: 8d9be66]
+- [x] 1.5 Make measure/tracks/reading_phase_1_20261127/release-4-commands.md from release-3-commands.md: build from the new merge commit. Fix the storage pre-check to "gcloud storage ls" run by the PM. Done (commit: 871e00a).
+- [x] 1.6 PM runs release 4 from measure/tracks/reading_phase_1_20261127/release-4-commands.md. The tag-URL proof of translate plus wordlist upload must pass before the traffic move and the key disables. Then close credential_rotation_20261206 task 1.5a and 1.6. [commit: 86f0f9e]
   Release 4 passed on the tag URL (translate 200 with 49 sentences, wordlist upload 200 and public object, no us-central1 log line), traffic on reading-advantage-web-00820-fen at 10:03:17Z, 0 ERROR lines in the watch window; evidence: reading_phase_1_20261127/release-4-commands.md Run record.
-- [x] 1.7 Image repair is a separate card vertex_images_20261208 (imagen retired; replacement needs a predict to generateContent request change; PM checks gemini-2.5-flash-image in global). [commit: 09cdaf6]
+- [x] 1.7 Image repair is a separate card vertex_images_20261208 (imagen retired; replacement needs a predict to generateContent request change; PM checks gemini-2.5-flash-image in global). [commit: 9810fe2]
   Evidence: the image repair moved to card measure/tracks/vertex_images_20261208/plan.md (Red, Green and Review A are done there).
