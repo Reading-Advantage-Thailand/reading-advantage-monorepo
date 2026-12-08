@@ -4748,21 +4748,6 @@
     },
     {
       "schemaVersion": 1,
-      "ruleId": "DATABASE_BOUNDARY",
-      "domain": "database",
-      "sourcePath": "apps/primary-advantage/app/api/v1/help/events/route.ts",
-      "line": 3,
-      "column": 1,
-      "evidenceKind": "static-import",
-      "importSpecifier": "@reading-advantage/db",
-      "resolvedTarget": "packages/db/src/index.ts",
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "instanceKey": "6c6ccb6542f6796e02a38aa1053ca67b90683a8da9914592febeac1df101c95f",
-      "owner": "primary-advantage-platform",
-      "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-    },
-    {
-      "schemaVersion": 1,
       "ruleId": "COMPANY_IDENTITY_PRODUCT_ISOLATION",
       "domain": "database",
       "sourcePath": "packages/domain/src/company-identity-principal.ts",
