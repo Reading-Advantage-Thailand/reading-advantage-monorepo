@@ -12,16 +12,16 @@ import {
 
 /** Immutable reviewed production curriculum counts, independent of seed code. */
 export const PINNED_SALES_CURRICULUM_COUNTS = Object.freeze({
-  modules: 6,
-  lessons: 27,
-  rubrics: 8,
-  scenarios: 8,
-  quizQuestions: 14,
+  modules: 7,
+  lessons: 44,
+  rubrics: 19,
+  scenarios: 19,
+  quizQuestions: 29,
 });
 
 /** SHA-256 of the reviewed canonical production curriculum graph. */
 export const PINNED_SALES_CURRICULUM_GRAPH_SHA256 =
-  "ccba5498f453f1e2982307ca29d9d56c8bf17aeb26e1d586de232b44416b8717";
+  "547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2";
 
 type SalesTransaction = Parameters<Parameters<DB["transaction"]>[0]>[0];
 

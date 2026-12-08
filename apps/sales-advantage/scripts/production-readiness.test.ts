@@ -440,9 +440,9 @@ describe("Sales production readiness", () => {
     expect(reviewedSeed).toContain("release-candidate.json");
     expect(releaseCandidate.approval).toMatchObject({
       status: "approved",
-      reviewer: "Project owner",
+      reviewer: "owner (PM)",
       evidenceSha256:
-        "8b058a5b66631bbffe662a131eed5330bb0c12fa10134a096378e9a4c8bff404",
+        "b1939c27f7682ba971b0417554b6b69ce77b720e7faaaae209b5a1004a7eb6e6",
     });
     expect(Object.values(releaseCandidate.approval.checks)).toEqual([
       true,

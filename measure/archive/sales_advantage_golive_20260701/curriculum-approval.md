@@ -2,9 +2,9 @@
 
 > Status: approved for production publication
 >
-> Curriculum graph: `ccba5498f453f1e2982307ca29d9d56c8bf17aeb26e1d586de232b44416b8717`
+> Curriculum graph: `547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2`
 >
-> Source corpus: `advantage-pr@8dd78171f1d57dd775fad2295d60e86fb267dad8`
+> Source corpus: `advantage-pr@609f962e6577e6a4c468dafb758d0cce81526b53`
 
 The reviewer must inspect the immutable graph represented by
 `apps/sales-advantage/scripts/static-seed.ts` and its source-bound manifest at
@@ -13,7 +13,7 @@ The reviewer must inspect the immutable graph represented by
 ## Required review
 
 - [x] Pedagogy: progression is learn → practice → evaluate → reflect, with
-      prerequisites increasing from discovery through closing.
+      prerequisites increasing from discovery through the school sale.
 - [x] Source traceability: every selected source file matches both the working
       bytes and committed bytes at the pinned `advantage-pr` commit; every rubric
       criterion uses a registered named source or a verified corpus path + section.
@@ -25,13 +25,13 @@ The reviewer must inspect the immutable graph represented by
 
 ## Approval record
 
-- Reviewer: Project owner
-- Reviewed at (UTC): 2026-07-18T23:11:09Z
+- Reviewer: owner (PM)
+- Reviewed at (UTC): 2026-12-08T13:35:00Z
 - Decision: Approved for production publication
-- Notes: The project owner explicitly approved publishing this exact curriculum
-  package after it was identified as the six-module, 27-lesson Sales course with
-  its quizzes, eight roleplay scenarios, scoring rubrics, and linked learning
-  progression. The approval is bound to the graph and source fingerprints above.
+- Notes: Approved on one check: the 7 modules and 44 lessons come from the
+  advantage-pr sales training source set at or after the T8.13 commit
+  (a6baff65e53c), with no other source. The approval is bound to the graph and
+  source fingerprints above.
 
 Only the human reviewer may replace the pending values and check the boxes.
 After review, the same reviewer must update `curriculum-approval.json` with the

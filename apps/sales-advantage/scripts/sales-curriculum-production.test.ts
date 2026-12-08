@@ -14,11 +14,11 @@ import {
 describe("Sales production curriculum contract", () => {
   it("has exact stable cardinalities and unique deterministic IDs", () => {
     expect(SALES_CURRICULUM_EXPECTED_COUNTS).toEqual({
-      modules: 6,
-      lessons: 27,
-      rubrics: 8,
-      scenarios: 8,
-      quizQuestions: 14,
+      modules: 7,
+      lessons: 44,
+      rubrics: 19,
+      scenarios: 19,
+      quizQuestions: 29,
     });
     const first = buildStaticSalesCurriculumRows();
     const second = buildStaticSalesCurriculumRows();
