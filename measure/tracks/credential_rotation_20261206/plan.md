@@ -27,7 +27,7 @@ Gates: Light code gates: one Red, one Green, one review pass for any code change
   Release 4 passed. Traffic is on reading-advantage-web-00820-fen. Evidence: measure/tracks/reading_phase_1_20261127/release-4-commands.md Run record.
 - [x] 1.6 10 keys disabled: f6bf8ae0 (tts-api), 0086052b (admin-google-classroom), 2a0eff2e (cloudsql-proxy), b5697727, 20849c5f, 4ecab2b1, 2c2815af, 8faf734b (firebase-adminsdk-anp0u), c5eb3091 (database), 612cb512 (vertex-ai); key 845259644e93 stays enabled until its user is found; owner to be found. [commit: 8d9be66]
   Evidence: measure/tracks/reading_phase_1_20261127/release-4-commands.md Run record.
-- [ ] 1.7 Find who uses cloudsql-proxy key 845259644e93 (audit log: cloudsql.instances.connect on 2026-11-02 and 2026-11-11 from 223.24.x.x, a Thai mobile network). Move that person to their own gcloud identity. Then the PM disables the key. Owner to be found.
+- [ ] 1.7 Moved to card cloudsql_proxy_key_20261208. The key stays enabled until its user is found. That card owns the find, the move and the disable.
 - [x] Rotate the API-key and app secrets created before 2025-07 (PM 2026-12-05 11:40); steps in rotation-steps.md. Evidence: inventory.md and rotation-steps.md (documents written; the PM runs the steps) [commit: f1c098e33]
 - [x] Scope widened 2026-12-05 (orchestrator default, PM may reverse): every secret and user-managed key that existed on 2026-12-05 05:55. Evidence: inventory.md and rotation-steps.md (documents written; the PM runs the steps) [commit: 92014c7b1]
 - [x] Postgres block and primary-advantage secrets (PM 2026-12-05 13:40): consumers bound, block 2.1, section 7 in both docs. Evidence: inventory.md and rotation-steps.md (documents written; the PM runs the steps) [commit: bd504efc3]
