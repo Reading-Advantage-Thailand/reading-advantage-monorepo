@@ -25,7 +25,7 @@ import { generateSAQuestion } from "../utils/generators/sa-question-generator";
 import { generateLAQuestion } from "../utils/generators/la-question-generator";
 import { generateAudio } from "../utils/generators/audio-generator";
 import { generateImage } from "../utils/generators/image-generator";
-import { calculateLevel } from "@/lib/calculateLevel";
+import { calculateLevel, rawCefrBaseLevel } from "@/lib/calculateLevel";
 import { generateWordList } from "../utils/generators/word-list-generator";
 import {
   generateAudioForWord,
@@ -49,13 +49,14 @@ interface GenerateArticleRequest {
 
 /**
  * Numerical distance between two CEFR levels. Higher number = farther apart.
- * A1 < A2 < B1 < B2 < C1 < C2. Returns `Infinity` when either side is unknown.
+ * A1 < A2 < B1 < B2 < C1 < C2. A trailing sublevel sign (`+` or `-`) counts
+ * as the plain level. Returns `Infinity` when either side is unknown.
  */
 function cefrLevelGap(requested: string | null | undefined, actual: string | null | undefined): number {
   const ladder = ["A1", "A2", "B1", "B2", "C1", "C2"];
   if (!requested || !actual) return Number.POSITIVE_INFINITY;
-  const a = ladder.indexOf(actual.toUpperCase());
-  const b = ladder.indexOf(requested.toUpperCase());
+  const a = ladder.indexOf(actual.trim().toUpperCase().replace(/[+-]$/, ""));
+  const b = ladder.indexOf(requested.trim().toUpperCase().replace(/[+-]$/, ""));
   if (a === -1 || b === -1) return Number.POSITIVE_INFINITY;
   return Math.abs(a - b);
 }
@@ -817,8 +818,10 @@ export async function generateUserArticle(req: NextRequest) {
     // AI content quality gate: a C2-requested article whose evaluated level is
     // A1 (raLevel 1) is way off-target. Persisting it would surface misleading
     // content to learners and inflate average-rating dashboards. Reject it.
+    // The displayed level is clamped near the request, so compare the raw base
+    // level. A null raw level (not finite) fails the gap lookup as unknown.
     const requestedLevel = (cefrLevelEnum ?? "").toUpperCase();
-    const actualLevel = (calculatedCefrLevel ?? "").toUpperCase();
+    const actualLevel = rawCefrBaseLevel(generatedArticle.passage) ?? "";
     const cefrGap = cefrLevelGap(requestedLevel, actualLevel);
     const offLevel = cefrGap > 1;
     if (offLevel) {
