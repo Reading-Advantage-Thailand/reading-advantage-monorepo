@@ -38,7 +38,7 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   - gemini-2.0-flash-thinking-exp-01-21: not on the page, no caller. New googleFlashThinking value: gemini-3.5-flash.
   - imagen-4.0-generate-001: retired 2026-06-30, no caller in apps/reading-advantage. Leave the googleImages line unchanged and note it here as a finding for the owner.
 - [~] 1.3 Red then Green (light gates): replace the names in apps/reading-advantage/utils/google.ts and other files. Keep each caller's behaviour. Tests use fakes and assert the new names.
-  Red evidence: apps/reading-advantage/__tests__/utils/google-models.test.ts; jest exits 1 with 6 failed and 11 passed (items 1, 2 and 4(a) fail; items 3 and 4(b) pass).
+  Red evidence: apps/reading-advantage/__tests__/utils/google-models.test.ts at 0d97a6430621b0e3f8ea85200d920cc8638c8504; jest exits 1 with 6 failed and 11 passed (items 1, 2 and 4(a) fail; items 3 and 4(b) pass).
 - [ ] 1.4 One Review A pass (a different family from Red and Green). PR with the change and tests. Merge.
 - [ ] 1.5 Make measure/tracks/reading_phase_1_20261127/release-4-commands.md from release-3-commands.md: build from the new merge commit. Fix the storage pre-check to "gcloud storage ls" run by the PM.
 - [ ] 1.6 PM runs release 4. The tag-URL proof of translate plus wordlist upload must pass before the traffic move and the key disables. Then close credential_rotation_20261206 task 1.5a and 1.6.

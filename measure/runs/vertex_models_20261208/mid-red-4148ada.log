@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: vertex_models_20261208
+phase: Phase 1
+task: 1.3 Red part
+baseline_sha: 4148ada8bceaf5f1fad3ceb3ef1e3a3917985bc4
+phase_base_sha: 4148ada8bceaf5f1fad3ceb3ef1e3a3917985bc4
+role_base_sha: 4148ada8bceaf5f1fad3ceb3ef1e3a3917985bc4
+commits: 0d97a6430621b0e3f8ea85200d920cc8638c8504 (tests and plan); this log commit
+tests_run: cd /home/daniebo/Desktop/reading-advantage-monorepo/apps/reading-advantage && pnpm exec jest __tests__/utils/google-models.test.ts exits 1; Tests: 6 failed, 11 passed, 17 total
+files_changed: apps/reading-advantage/__tests__/utils/google-models.test.ts, measure/tracks/vertex_models_20261208/plan.md, measure/runs/vertex_models_20261208/mid-red-4148ada.log
+plan_updates: task 1.1 line now carries commit 0091ad4f0e8d3b4fc54c804e79264c3343bf2ad2; task 1.3 stays [~] with one indented Red evidence line (test path and commit 0d97a6430621b0e3f8ea85200d920cc8638c8504)
+known_failures: googleModel is gemini-3.5-flash (received gemini-2.0-flash-001); googleModelAudio is gemini-3.5-flash-lite (received gemini-2.0-flash-lite); googleProPrewiew is gemini-3.5-flash (received gemini-2.5-pro); googleFlashThinking is gemini-3.5-flash (received gemini-2.0-flash-thinking-exp-01-21); no exported model name starts with gemini-2.0 or gemini-2.5 or ends with -preview (offenders are the four old names); utils/google.ts passes location global to createVertex (received us-central1)
+handoff: Green edits only apps/reading-advantage/utils/google.ts. Set googleModel to gemini-3.5-flash. Set googleModelAudio to gemini-3.5-flash-lite. Set googleFlashThinking to gemini-3.5-flash. Set googleProPrewiew to gemini-3.5-flash. Keep googleImages at imagen-4.0-generate-001. Set the createVertex location to global. The PM changed googleModel on 2026-12-08 16:05. Green follows the test values, not the old task 1.2 line. Item 4(b) passes at the base commit. The installed SDK builds a v1beta1 path. The test regex accepts v1 or v1beta1. The host, global location and no-us-central1 conditions hold in full. The first jest run failed at config load with Cannot find module typescript5/bin/tsc. A gitignored symlink node_modules/typescript5 to the installed typescript 5.9.3 fixes the local run. A fresh tree needs pnpm install. No production file changed in this role. No push ran.
+END_MEASURE_AGENT_RESULT
+RED_TEST_COMMAND: cd /home/daniebo/Desktop/reading-advantage-monorepo/apps/reading-advantage && pnpm exec jest __tests__/utils/google-models.test.ts
