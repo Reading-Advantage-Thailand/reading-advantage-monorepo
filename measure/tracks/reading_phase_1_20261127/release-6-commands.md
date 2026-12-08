@@ -503,7 +503,28 @@ The PM records each generated article id from step C in this list. The PM
 records the image object `images/<articleId>.png` for each id. The PM
 records the audio object `tts/<articleId>.mp3` for each id.
 
-## Run record (empty)
+PM decision 2026-12-09: the three new articles `9f2e9c78-7333-4ba5-b5be-3e32d3d1dae5`,
+`02f26c1d-8d32-4f4c-8ab4-b88109d5952d` and `5a512025-8100-4d2e-b490-629c84c56a43`
+are real, on-level content. Keep them. No deletion. The orphan image of
+release 5, `images/72b718f8-8b37-4294-90cb-3f9b2846023b.png`, stays on the
+list for a later cleanup task. Deletion needs Daniel's approval.
 
-The PM fills this record after the run. The release 5 result is in
-`release-5-commands.md` (Run record section).
+## Run record
+
+PM message 2026-12-09 02:10 ICT.
+
+- Result: release 6 passed. Traffic is on `reading-advantage-web-00824-jux` at 100 %. The level gate tolerance stays at one level (PM decision). The B1 result is the gate doing its job.
+- A: Cloud Build `f96b5f59-75c7-4e2e-8615-7c4279070d84` SUCCESS from `600be49d2`. Digest: `sha256:02feca12b7a8c9d37c47d1e81fb4a7c7844b9e099a7ea7ab35be9f94f027ec5e`.
+- B: Traffic was pinned 100 % on `00822-zec`. Triggers (region `global`) are disabled.
+- B: New revision is `reading-advantage-web-00824-jux`, tag `mono-600be49`, at 0 %. The image equals the digest. The five removed env names count 0. The secret list equals the 7 names exactly.
+- C: Signin, demo login and admin login returned 200. Articles, article, MCQ, game and xp-logs returned 200.
+- Vertex translate on the tag URL returned 200. Message is `Translation successful` (article `043e5005`). Wordlist is not repeated. Release 5 proved it on the same storage code.
+- End to end article proof: admin, B2, How-to, DIY Projects, bird feeder, 500 words returned 200 in 125 s. Article id `9f2e9c78-7333-4ba5-b5be-3e32d3d1dae5`.
+- Image object: `images/9f2e9c78-7333-4ba5-b5be-3e32d3d1dae5.png` listed. Anonymous GET returned 200 with `image/png`, 1772363 bytes. `file` shows PNG 1024 x 1024.
+- Audio object: `tts/9f2e9c78-7333-4ba5-b5be-3e32d3d1dae5.mp3` listed. Anonymous GET returned 200 with `audio/mpeg`, 774285 bytes. `file` shows MPEG layer III.
+- Log counts on `00824-jux`: `ffprobe` 0, `ENOENT` 0, `OFF_LEVEL_CONTENT` 0, `Failed to generate image` 0.
+- Calibration: A2 fiction returned 200 (calculated `A2-`, article `02f26c1d-8d32-4f4c-8ab4-b88109d5952d`). B1 nonfiction science returned 400 `OFF_LEVEL_CONTENT` (actual `A1`, a real gap of two levels). C1 fiction returned 200 (`C1+`, article `5a512025-8100-4d2e-b490-629c84c56a43`).
+- PM decision: the tolerance stays at one level. The B1 result is the gate doing its job.
+- E: Traffic is `00824-jux` at 100 % at 19:07:40Z. Public signin, `/en`, demo login and articles returned 200. The watch shows 0 ERROR lines and 0 5xx.
+- Rollback target is `00822-zec`.
+- Cleanup list: the three new articles (`9f2e9c78`, `02f26c1d`, `5a512025`) are real, on-level content. Keep them. No deletion. The orphan image of release 5, `images/72b718f8-8b37-4294-90cb-3f9b2846023b.png`, stays on the list for a later cleanup task. Deletion needs Daniel's approval.
