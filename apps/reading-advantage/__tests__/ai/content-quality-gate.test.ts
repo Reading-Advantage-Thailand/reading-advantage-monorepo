@@ -295,4 +295,153 @@ describe("AI content quality gate (Red)", () => {
       responseStatus: 400,
     });
   });
+
+  // Sublevel strings get an Infinity gap today: "B1-" is absent from the
+  // plain ladder ["A1","A2","B1","B2","C1","C2"]. The gate must strip the
+  // sublevel sign before lookup. Unknown levels must stay rejected.
+  it("accepts a B1 request when the calculated level is B1-", async () => {
+    mockedCalculateLevel.mockReturnValue({
+      raLevel: 10,
+      cefrLevel: "B1-",
+    });
+
+    const res = await generateUserArticle(
+      makeRequest({
+        type: "fiction",
+        genre: "Fantasy",
+        topic: "dragons",
+        cefrLevel: "B1",
+        wordCount: 300,
+      })
+    );
+
+    expect(res.status).toBe(200);
+    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(1);
+  });
+
+  it("accepts an A2 request when the calculated level is A2-", async () => {
+    mockedCalculateLevel.mockReturnValue({
+      raLevel: 7,
+      cefrLevel: "A2-",
+    });
+
+    const res = await generateUserArticle(
+      makeRequest({
+        type: "fiction",
+        genre: "Fantasy",
+        topic: "dragons",
+        cefrLevel: "A2",
+        wordCount: 300,
+      })
+    );
+
+    expect(res.status).toBe(200);
+    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(1);
+  });
+
+  it("accepts an A2 request when the calculated level is A2+", async () => {
+    mockedCalculateLevel.mockReturnValue({
+      raLevel: 9,
+      cefrLevel: "A2+",
+    });
+
+    const res = await generateUserArticle(
+      makeRequest({
+        type: "fiction",
+        genre: "Fantasy",
+        topic: "dragons",
+        cefrLevel: "A2",
+        wordCount: 300,
+      })
+    );
+
+    expect(res.status).toBe(200);
+    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(1);
+  });
+
+  it("accepts a B2 request when the calculated level is B1+ (gap 1)", async () => {
+    mockedCalculateLevel.mockReturnValue({
+      raLevel: 11,
+      cefrLevel: "B1+",
+    });
+
+    const res = await generateUserArticle(
+      makeRequest({
+        type: "fiction",
+        genre: "Fantasy",
+        topic: "dragons",
+        cefrLevel: "B2",
+        wordCount: 300,
+      })
+    );
+
+    expect(res.status).toBe(200);
+    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(1);
+  });
+
+  it("rejects a B1 request when the calculated level is C2- (gap 3)", async () => {
+    mockedCalculateLevel.mockReturnValue({
+      raLevel: 18,
+      cefrLevel: "C2-",
+    });
+
+    const res = await generateUserArticle(
+      makeRequest({
+        type: "fiction",
+        genre: "Fantasy",
+        topic: "dragons",
+        cefrLevel: "B1",
+        wordCount: 300,
+      })
+    );
+
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.code).toBe("OFF_LEVEL_CONTENT");
+    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(0);
+  });
+
+  it("still rejects a C2 request when the calculated level is A1", async () => {
+    mockedCalculateLevel.mockReturnValue({
+      raLevel: 1,
+      cefrLevel: "A1",
+    });
+
+    const res = await generateUserArticle(
+      makeRequest({
+        type: "fiction",
+        genre: "Fantasy",
+        topic: "dragons",
+        cefrLevel: "C2",
+        wordCount: 300,
+      })
+    );
+
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.code).toBe("OFF_LEVEL_CONTENT");
+    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(0);
+  });
+
+  it("still rejects a B1 request when the calculated level is unknown", async () => {
+    mockedCalculateLevel.mockReturnValue({
+      raLevel: 0,
+      cefrLevel: "",
+    });
+
+    const res = await generateUserArticle(
+      makeRequest({
+        type: "fiction",
+        genre: "Fantasy",
+        topic: "dragons",
+        cefrLevel: "B1",
+        wordCount: 300,
+      })
+    );
+
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.code).toBe("OFF_LEVEL_CONTENT");
+    expect(insertedTables.filter((t) => t === "articles")).toHaveLength(0);
+  });
 });
