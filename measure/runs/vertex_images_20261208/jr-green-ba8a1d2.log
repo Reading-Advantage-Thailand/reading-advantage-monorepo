@@ -1,0 +1,24 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: vertex_images_20261208
+phase: Phase 1
+task: 1.3 Green part
+phase_base_sha: ba8a1d2541bf36a4e46ab5a68a654b32c38e68aa
+role_base_sha: ba8a1d2541bf36a4e46ab5a68a654b32c38e68aa
+green_head: implementation commit 8009111172ffa8b1b28a6ff4f3c23134904232ab; this plan-evidence commit follows it
+commits: 8009111172ffa8b1b28a6ff4f3c23134904232ab (implementation); this log commit (plan evidence)
+red_change_in_range: yes. The committed Red tests are at 6a4532a1156635bf3fc9b7d6320ef6344b3c6a7c, an ancestor of phase_base_sha. The test files are unchanged at Green HEAD.
+tests_run: cd /home/daniebo/Desktop/reading-advantage-monorepo/apps/reading-advantage && pnpm exec jest __tests__/generators/image-generator.test.ts __tests__/utils/google-models.test.ts. Before the fix: exit 1, 2 suites failed, 5 failed, 15 passed. After the fix: exit 0, 2 suites passed, 20 passed.
+green_gate: cd /home/daniebo/Desktop/reading-advantage-monorepo/apps/reading-advantage && pnpm exec jest __tests__/generators/image-generator.test.ts __tests__/utils/google-models.test.ts __tests__/utils/google-vertex-adc.test.ts __tests__/actions/sensitive-auth-boundaries.test.ts __tests__/ai/content-quality-gate.test.ts. Exit 0. 5 suites passed, 37 passed, 37 total.
+type_check: cd /home/daniebo/Desktop/reading-advantage-monorepo/apps/reading-advantage && pnpm exec tsc --noEmit. Exit 0. No errors.
+files_changed: apps/reading-advantage/utils/google.ts (googleImages is gemini-3.1-flash-image); apps/reading-advantage/server/utils/generators/image-generator.ts (generateText with google(googleImages), providerOptions.google responseModalities TEXT plus IMAGE, imageConfig aspectRatio 1:1, no personGeneration, first image file from result.files, no-image throw in the retry loop); measure/tracks/vertex_images_20261208/plan.md; measure/runs/vertex_images_20261208/jr-green-ba8a1d2.log
+immutable_tests: No committed Red test was edited. The Red test files are unchanged.
+callers: No caller changed. The exported signature of generateImage and its params are unchanged.
+media_type: The code takes the first file whose mediaType starts with image/. It writes the decoded bytes to data/images/<articleId>.png as before. If the API returns image/jpeg, the file keeps the .png name, as the plan Q6 note allows. The Red fake returns image/png, so the test bytes are PNG.
+plan_updates: task 1.3 is [x] with [commit: 8009111] on the task line. The Red evidence line stays. One indented Green evidence line gives the two file paths, commit 8009111172ffa8b1b28a6ff4f3c23134904232ab, jest exit 0 with 37 passed, and tsc exit 0.
+known_issue: bash measure/doctor.sh exits 1 at the architecture-enforcement step with "V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes". This failure is pre-existing. It fails the same way on pristine phase_base_sha with the two Green files stashed. It is a tool failure, not a boundary verdict, and it is outside task 1.3.
+deferred: none.
+handoff: Review A reads the implementation commit 8009111 and this plan-evidence commit. The change replaces the retired Imagen predict call with a Gemini generateContent call in the global location. Reviewers should scope to the two production files and the plan line for 1.3. Do not push. Do not move the track to archive. Do not update closeout metadata.
+END_MEASURE_AGENT_RESULT
+GREEN_TEST_COMMAND: cd /home/daniebo/Desktop/reading-advantage-monorepo/apps/reading-advantage && pnpm exec jest __tests__/generators/image-generator.test.ts __tests__/utils/google-models.test.ts __tests__/utils/google-vertex-adc.test.ts __tests__/actions/sensitive-auth-boundaries.test.ts __tests__/ai/content-quality-gate.test.ts

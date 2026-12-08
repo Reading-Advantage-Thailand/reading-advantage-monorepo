@@ -20,8 +20,9 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
 - [x] 1.2 PM step. The PM calls the candidate image models in global. The PM names one served name. [commit: 8acbfe7]
   PM result 2026-12-08 17:05 on project reading-advantage: imagen-4.0-generate-001, imagen-4.0-fast-generate-001, imagen-4.0-generate-002, imagen-5.0-generate-001 and gemini-3.5-flash-image give 404 in the model catalog. In global, gemini-2.5-flash-image, gemini-3.1-flash-image and gemini-3.1-flash-lite-image exist. A text-only call to each answers 400, not 404. gemini-3-pro-image-preview is a preview. Do not use it.
   Decision: `googleImages` becomes `gemini-3.1-flash-image` in the global location with the same client as the text models. The Imagen predict call becomes a generateContent call with the image response modality. Keep the size and aspect behaviour of each caller as close as the model allows. Tests use fakes.
-- [~] 1.3 Red then Green (light gates). Tests use fakes and assert the new name and request shape.
+- [x] 1.3 Red then Green (light gates). Tests use fakes and assert the new name and request shape. [commit: 8009111]
   Red asserts `googleImages === gemini-3.1-flash-image`. `generateImage` calls `generateText` through `google(googleImages)` with the image response modality. It reads the image from the result files. It keeps retries, the write path and the upload. One Red stage. One Green stage.
   Red evidence: apps/reading-advantage/__tests__/generators/image-generator.test.ts at 6a4532a1156635bf3fc9b7d6320ef6344b3c6a7c; jest exits 1 with 5 failed and 15 passed.
+  Green evidence: apps/reading-advantage/utils/google.ts and apps/reading-advantage/server/utils/generators/image-generator.ts at 8009111172ffa8b1b28a6ff4f3c23134904232ab; the Green gate jest exits 0 with 37 passed, 37 total; tsc --noEmit exits 0.
 - [ ] 1.4 One Review A pass. PR with the change and tests. Merge.
 - [ ] 1.5 Include it in the next release sheet.
