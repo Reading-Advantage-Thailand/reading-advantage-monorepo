@@ -215,6 +215,7 @@ describe("backfillPrimaryTags with db.new", () => {
     expect((question.rows as { questionId: string }[]).map((row) => row.questionId)).toEqual([S1, S1, L1]);
   });
 
+  // B5 shows three paths in one package: db.new for p1, the legacy map for s1, and the exact text for l1.
   it("B5: prefers db.new for the article and the questions it names, then falls back", async () => {
     const pkg = dbNewPackage({
       legacy: { articleId: "cmlegacyart", questions: { p1: "cmlegacyq1", s1: "cmlegacys1" } },
@@ -230,7 +231,7 @@ describe("backfillPrimaryTags with db.new", () => {
     const { port, writes } = portWith({
       articles: [NEW_ARTICLE],
       legacyArticles: { cmlegacyart: LEGACY_ARTICLE },
-      legacyQuestions: { cmlegacyq1: LEGACY_Q, cmlegacys1: LEGACY_S },
+      legacyQuestions: { cmlegacyq1: LEGACY_Q, cmlegacys1: S1 },
       lessons: {
         "q5/1": {
           articleId: NEW_ARTICLE,
