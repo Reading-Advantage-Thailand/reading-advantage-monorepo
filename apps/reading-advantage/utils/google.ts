@@ -11,6 +11,10 @@ const vertexPrivateKey = process.env.VERTEX_PRIVATE_KEY;
 /**
  * The Vertex AI client of the reading app.
  *
+ * It uses the `global` location, because `us-central1` serves only one old
+ * model. The PM confirmed with real calls on 2026-12-08 that `global` serves
+ * `gemini-3.5-flash` and `gemini-3.5-flash-lite`.
+ *
  * It passes explicit service-account credentials only when both
  * `VERTEX_CLIENT_EMAIL` and `VERTEX_PRIVATE_KEY` hold a value. Otherwise it
  * omits the credentials object, so the Google client falls back to
@@ -19,7 +23,7 @@ const vertexPrivateKey = process.env.VERTEX_PRIVATE_KEY;
  */
 const google = createVertex({
   project: process.env.FIREBASE_PROJECT_ID,
-  location: "us-central1",
+  location: "global",
   ...(vertexClientEmail && vertexPrivateKey
     ? {
         googleAuthOptions: {
@@ -32,11 +36,11 @@ const google = createVertex({
     : {}),
 });
 
-const googleModelAudio = "gemini-2.0-flash-lite";
-const googleModel = "gemini-2.0-flash-001";
-const googleFlashThinking = "gemini-2.0-flash-thinking-exp-01-21";
+const googleModelAudio = "gemini-3.5-flash-lite";
+const googleModel = "gemini-3.5-flash";
+const googleFlashThinking = "gemini-3.5-flash";
 const googleImages = "imagen-4.0-generate-001";
-const googleProPrewiew = "gemini-2.5-pro";
+const googleProPrewiew = "gemini-3.5-flash";
 
 export {
   google,
