@@ -1,0 +1,82 @@
+Green role log: article_generation_20261208 Phase 1 task 1.5
+role_base_sha / baseline: 2491bbcbd3ceb44003507ddadf013c81a2cbfd71 (Red HEAD; Red gate passed)
+phase_base_sha from the handoff: 2491bbcbd3ceb44003507ddadf013c81a2cbfd71 (same as Red HEAD)
+
+Red contract check: commit e27cd4532 is an ancestor of HEAD 2491bbcbd.
+The handoff phase_base_sha equals HEAD, so the range phase_base_sha..HEAD is empty.
+The Red test files at HEAD match commit e27cd4532 (no diff, clean status).
+The Red role log names phase_base_sha f31195fb9, one commit before the Red commit.
+Result: the committed Red change is present at the baseline. Green implemented against it.
+
+Red rerun before the change:
+- cd apps/reading-advantage && pnpm exec jest __tests__/ai/content-quality-gate.test.ts
+  Exit: 1. Four sublevel-accept tests fail with 400. Seven tests pass.
+- pnpm exec vitest run scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs
+  Exit: 1. Two tests fail. The runner stage has no apk ffmpeg install line.
+
+Production changes:
+1. apps/reading-advantage/server/controllers/generator-controller.ts
+   cefrLevelGap strips a trailing sublevel sign from both values before the ladder lookup:
+   value.trim().toUpperCase().replace(/[+-]$/, "").
+   The ladder, the Infinity result for empty or unknown values, the Math.abs gap,
+   line 823 offLevel (cefrGap > 1), the response shape, and OFF_LEVEL_CONTENT stay the same.
+   The JSDoc now says a trailing sublevel sign counts as the plain level.
+2. apps/reading-advantage/Dockerfile
+   The runner stage adds one comment line and RUN apk add --no-cache ffmpeg
+   after the addgroup/adduser line and before USER nextjs. Alpine ffmpeg ships ffprobe.
+   No other Dockerfile line changed.
+
+Green gates:
+- cd apps/reading-advantage && pnpm exec jest __tests__/ai/content-quality-gate.test.ts __tests__/actions/sensitive-auth-boundaries.test.ts
+  Exit: 0. Two suites pass.
+- pnpm exec vitest run scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs scripts/ci/__tests__/docker-prune-frozen-install.test.mjs
+  Exit: 0. Two files pass.
+- cd apps/reading-advantage && pnpm exec tsc --noEmit
+  Exit: 0.
+
+No build-graph update is needed: the change is inside one private function body. No signature, import, or export changed.
+
+Header note: the requested commit header is 105 characters. commitlint header-max-length is 100.
+Green used a 97-character header: fix(reading): strip sublevel signs, add ffmpeg to runtime
+(track_id: article_generation_20261208). The meaning is the same.
+
+Commits:
+- e2011658bc61c8e503474a8257a67bb75e58d10a fix(reading): strip sublevel signs, add ffmpeg to runtime (track_id: article_generation_20261208)
+- the plan-evidence commit below holds this log and the plan.md update.
+
+Unrelated dirty paths (three next-env.d.ts files and untracked entries) were not staged.
+No push was made.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+track: article_generation_20261208
+phase: 1
+task: 1.5 (Green part)
+baseline_sha: 2491bbcbd3ceb44003507ddadf013c81a2cbfd71
+phase_base_sha: 2491bbcbd3ceb44003507ddadf013c81a2cbfd71
+role_base_sha: 2491bbcbd3ceb44003507ddadf013c81a2cbfd71
+final_head: e2011658bc61c8e503474a8257a67bb75e58d10a
+commits:
+  - e2011658bc61c8e503474a8257a67bb75e58d10a fix(reading): strip sublevel signs, add ffmpeg to runtime (track_id: article_generation_20261208)
+  - plan-evidence commit (this log and the plan.md update)
+tests_run:
+  - path: apps/reading-advantage/__tests__/ai/content-quality-gate.test.ts
+    command: cd apps/reading-advantage && pnpm exec jest __tests__/ai/content-quality-gate.test.ts __tests__/actions/sensitive-auth-boundaries.test.ts
+    exit_code: 0
+    result: 2 suites passed, 17 tests passed
+  - path: scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs
+    command: pnpm exec vitest run scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs scripts/ci/__tests__/docker-prune-frozen-install.test.mjs
+    exit_code: 0
+    result: 2 files passed, 7 tests passed
+  - path: type check
+    command: cd apps/reading-advantage && pnpm exec tsc --noEmit
+    exit_code: 0
+files_changed:
+  - apps/reading-advantage/server/controllers/generator-controller.ts
+  - apps/reading-advantage/Dockerfile
+  - measure/tracks/article_generation_20261208/plan.md
+  - measure/runs/article_generation_20261208/jr-green-2491bbc.log (git add -f)
+plan_updates: Task 1.5 is [x] with [commit: e2011658b]. Two indented Green evidence lines cite the gates and this log. Red evidence lines are preserved.
+known_failures: None. The B1/C2-, C2/A1, and B1/unknown rejection cases pass.
+handoff: Task 1.5 is done. Task 1.6 (Review A pass, PR, merge) is next and stays [ ]. The reviewer should check the two production files. The reviewer should expect the 97-character header and the phase_base_sha/empty-range note above.
+END_MEASURE_AGENT_RESULT

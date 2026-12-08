@@ -24,10 +24,12 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   - Fail starts with the first alpine production image, from 2026-11-26. The PM reads the exact first ffprobe log line per route.
 - [x] 1.4 Decision: PM-approved options for audio are (a) add `ffmpeg` (which includes `ffprobe`) to the runtime image in the Dockerfile, or (b) remove the `ffprobe` call if the duration comes from another source. Record the choice with the reason (prefer b if a code-only source is exact; else a). [commit: e27cd45]
   - Decision: option (a). Add `RUN apk add --no-cache ffmpeg` to the runner stage. Alpine ffmpeg ships ffprobe. Option (b) fails. `concatMp3Files` needs ffmpeg too.
-- [~] 1.5 Red then Green (light gates): the level gate strips the sublevel sign before the lookup (`B1-` and `B1+` and `A2-` and `A2+` behave like `B1` and `A2` in the gap), tests with fakes; audio fix per 1.4 with a test (a Dockerfile guard test like `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs` for option a).
+- [x] 1.5 Red then Green (light gates): the level gate strips the sublevel sign before the lookup (`B1-` and `B1+` and `A2-` and `A2+` behave like `B1` and `A2` in the gap), tests with fakes; audio fix per 1.4 with a test (a Dockerfile guard test like `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs` for option a). [commit: e2011658b]
   - Red e27cd45: `apps/reading-advantage/__tests__/ai/content-quality-gate.test.ts` exit 1. Four sublevel-accept tests fail with 400. Seven tests pass.
   - Red e27cd45: `scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs` exit 1. Two tests fail. The runner stage has no apk ffmpeg line.
-  - Log: `measure/runs/article_generation_20261208/mid-red-f31195f.log`.
+  - Red log: `measure/runs/article_generation_20261208/mid-red-f31195f.log`.
+  - Green e2011658b: the targeted Red command now exits 0. The jest pair (`content-quality-gate` and `sensitive-auth-boundaries`) exits 0. The vitest pair (`reading-runtime-ffmpeg` and `docker-prune-frozen-install`) exits 0. `pnpm exec tsc --noEmit` exits 0.
+  - Green log: `measure/runs/article_generation_20261208/jr-green-2491bbc.log`.
 - [ ] 1.6 One Review A pass, PR, merge.
 - [ ] 1.7 Make `measure/tracks/reading_phase_1_20261127/release-6-commands.md` from `release-5-commands.md`: the tag-URL proof is one article generated end to end (HTTP 200, the article id, the image object, the audio object), then the traffic move.
 - [ ] 1.8 PM runs release 6.
