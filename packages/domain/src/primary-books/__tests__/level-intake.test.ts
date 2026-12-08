@@ -290,3 +290,72 @@ describe("BOOKS level 5-9", () => {
     expect(result).toMatchObject({ action: "linked-new", articleId: DB_NEW, bookKey: "a9-3", number: 1 });
   });
 });
+
+/** The values and the conflict set of the last lesson-row upsert of a mock. */
+function lessonUpsert(mock: ReturnType<typeof dbWith>): { values: Record<string, unknown>; set: Record<string, unknown> } | undefined {
+  const outer = mock.insert.mock.results.at(-1)?.value as
+    | { values: { mock: { calls: unknown[][]; results: { value: unknown }[] } } }
+    | undefined;
+  const values = outer?.values.mock.calls.at(-1)?.[0] as Record<string, unknown> | undefined;
+  const inner = outer?.values.mock.results.at(-1)?.value as { onConflictDoUpdate?: { mock: { calls: unknown[][] } } } | undefined;
+  const conflict = inner?.onConflictDoUpdate?.mock.calls.at(-1)?.[0] as { set?: Record<string, unknown> } | undefined;
+  return values ? { values, set: conflict?.set ?? {} } : undefined;
+}
+
+describe("re-import of a linked-new lesson", () => {
+  it("keeps the stored article link when the db.new article is not found (F1)", async () => {
+    const mock = dbWith([[{ articleId: EXISTING }], []]);
+    const result = await importLessonPackage({ db: mock as unknown as DB, pkg: packageWithoutTags({ new: newBlock() }), sourceFile: "q5/01.json" });
+    expect(result).toMatchObject({ action: "unmapped", reason: "db.new.articleId not found" });
+    const upsert = lessonUpsert(mock);
+    expect(upsert).toBeDefined();
+    // The conflict set is the write that would replace the stored link; it must never set null.
+    expect(upsert!.set.articleId).not.toBeNull();
+    expect(upsert!.set.articleId ?? EXISTING).toBe(EXISTING);
+
+    // With no stored lesson row the stored article id stays null as today.
+    const fresh = dbWith([[], []]);
+    const freshResult = await importLessonPackage({ db: fresh as unknown as DB, pkg: packageWithoutTags({ new: newBlock() }), sourceFile: "q5/02.json" });
+    expect(freshResult).toMatchObject({ action: "unmapped", reason: "db.new.articleId not found", articleId: null });
+    expect(lessonValues(fresh).articleId).toBeNull();
+  });
+
+  it("stores the articleSource marker and no db.new row ids for a linked-new lesson (F2)", async () => {
+    const mock = dbWith([[], [{ id: DB_NEW }]]);
+    const result = await importLessonPackage({ db: mock as unknown as DB, pkg: packageWithoutTags({ new: newBlock() }), sourceFile: "q5/01.json" });
+    expect(result).toMatchObject({ action: "linked-new", articleId: DB_NEW });
+    const stored = lessonValues(mock).package as Record<string, unknown>;
+    expect(stored.articleSource).toBe("db.new");
+    const serialized = JSON.stringify(stored);
+    for (const id of [MCQ_ROW, SAQ_ROW, LAQ_ROW]) expect(serialized).not.toContain(id);
+  });
+
+  it("skips the content replace when the stored lesson is marked as linked by db.new (F2)", async () => {
+    const mock = dbWith([[{ articleId: EXISTING, package: { articleSource: "db.new", glossary: [] } }]]);
+    const result = await importLessonPackage({ db: mock as unknown as DB, pkg: packageWithoutTags({}), sourceFile: "q5/01.json" });
+    expect(result).toMatchObject({ action: "skipped", reason: "lesson is linked by db.new; the package has no db.new; content not replaced", articleId: EXISTING });
+    expect(mock.update).not.toHaveBeenCalled();
+    const deleted = tablesOf(mock.delete);
+    for (const table of QUESTION_TABLES) expect(deleted).not.toContain(table);
+    expect(deleted).not.toContain(primaryQuestionObjectives);
+    const inserted = tablesOf(mock.insert);
+    expect(inserted).not.toContain(articles);
+    for (const table of QUESTION_TABLES) expect(inserted).not.toContain(table);
+    expect(inserted).not.toContain(primaryQuestionObjectives);
+    // The catalogue row keeps its stored article link.
+    const upsert = lessonUpsert(mock);
+    if (upsert) {
+      expect(upsert.set.articleId).not.toBeNull();
+      expect(upsert.set.articleId ?? EXISTING).toBe(EXISTING);
+    }
+  });
+
+  it("still replaces the content of an importer-created article without the marker (F2)", async () => {
+    const mock = dbWith([[{ articleId: EXISTING, package: { glossary: [] } }]]);
+    const result = await importLessonPackage({ db: mock as unknown as DB, pkg: samplePackage(), sourceFile: "origins-3.2/p01.json", newId: () => DB_NEW });
+    expect(result).toMatchObject({ action: "new-article", articleId: EXISTING });
+    expect(mock.update).toHaveBeenCalledTimes(1);
+    expect(tablesOf(mock.delete)).toContain(multipleChoiceQuestions);
+    expect(tablesOf(mock.insert)).toContain(multipleChoiceQuestions);
+  });
+});
