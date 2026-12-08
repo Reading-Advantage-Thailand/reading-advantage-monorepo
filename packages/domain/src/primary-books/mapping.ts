@@ -316,9 +316,10 @@ export function toFlashcardRow(pkg: LessonPackage, articleId: string): Flashcard
  * Media, approvals, and database ids stay out.
  * @param pkg The package.
  * @param printLesson The validated print data of the lesson, or null when Workbooks has none.
- * @returns The JSON stored on the lesson row. It has `printLesson` only when print data exists.
+ * @param articleSource The source marker for an article linked from the new database.
+ * @returns The stored lesson JSON, with an optional print payload and source marker.
  */
-export function toLessonPackageJson(pkg: LessonPackage, printLesson: PrintLesson | null = null): Record<string, unknown> {
+export function toLessonPackageJson(pkg: LessonPackage, printLesson: PrintLesson | null = null, articleSource?: "db.new"): Record<string, unknown> {
   return {
     glossary: pkg.glossary,
     bank: pkg.bank,
@@ -329,5 +330,6 @@ export function toLessonPackageJson(pkg: LessonPackage, printLesson: PrintLesson
     tags: pkg.tags ?? null,
     images: pkg.images.map((image) => ({ position: image.position ?? null, caption: image.caption ?? null })),
     ...(printLesson ? { printLesson } : {}),
+    ...(articleSource ? { articleSource } : {}),
   };
 }
