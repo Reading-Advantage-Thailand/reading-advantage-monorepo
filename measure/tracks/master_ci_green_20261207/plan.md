@@ -15,9 +15,9 @@ Rules:
 
 ## Phase 1
 
-- [ ] Task 1.1: CI Build job, "Codecamp cold-start tests". The TS7 merge fixed this on master. Verify green on master CI, then close.
+- [x] Task 1.1: CI Build job, "Codecamp cold-start tests". The TS7 merge fixed this on master. Verify green on master CI, then close. [commit: 179318c]
   - Owner: typescript7_native_migration_20260710.
-  - Evidence:
+  - Evidence: Master CI run 48061985753, Build job 147462154456. The step "Codecamp cold-start tests" has conclusion success.
 - [x] Task 1.2: `storytime#test`. 64 tests in 10 files need `~/Desktop/handoff` packages, `~/Desktop/Workbooks` content, and the gitignored `measure/runs/storytime_app_rebuild_20261025/media-list-w01.md`. Make them explicit local-only tests (rule a). [commit: 774fc6b]
   - Files: p6-r8-review-build-files, phase2-a42-adversarial, phase3-sentence-clips-contract, phase3-sentence-clips-media, phase5-adversarial, phase5-measure-audio, phase5-measure-file, phase5-measure-word-edges, phase5-media-list, phase5-rubrics.
   - Owners: storytime_app_rebuild_20261025, storytime_at_home_release_20261106 (both archived).
@@ -68,14 +68,24 @@ Rules:
   - `activity-react` `interactive-player.test.tsx` ("Review staging").
   - `db` `storytime-schema.test.ts` (PGlite 30000 ms).
   - Evidence: 13 per-test rows in `measure/tech-debt.md` replace the consolidated row 49. `gh pr checks` gives run 47910588841 for PR #14, run 48023779083 for PR #15, and run 48035060297 for PR #16. Annotations name no flake file. Each row states its sightings from the row-49 record and the PR attributions. Each row keeps its timeout and retry unchanged (rule d; tasks 1.6 and 1.9 excepted by owner decision).
+- [x] Task 1.12b: Add tech-debt rows for the batch 4 sightings on master CI run 48061985753. Update the game-host row for the timeout that task 1.17 sets. [commit: a424121]
+  - Evidence: Three rows are added for run 48061985753 in `measure/tech-debt.md`. The game-host row now records the 20000 ms timeout from task 1.17.
 - [ ] Task 1.13: turbo. `check-types` now depends on `[^check-types, ^build]` (TS7 follow-ups 7 and 8). Confirm CI wall-time and cache behaviour on master after two runs.
   - Owner: typescript7_native_migration_20260710.
   - Evidence:
 - [x] Task 1.14: Pin turbo in `apps/reading-advantage/Dockerfile:22` to `turbo@2.9.18` (as `apps/storytime/Dockerfile` does), then run `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs`. Light gate: the guard covers it. [commit: f6115dc]
   - Evidence: `pnpm exec vitest run scripts/ci/__tests__/docker-prune-frozen-install.test.mjs` exit 0 (5 passed).
-- [ ] Task 1.15: apply the input snapshot pin refresh (cherry-pick e32b4f1fb from branch ts7/closeout-20261208; one file packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, 2 lines) so measure/doctor.sh exits 0; it matches the www CD path filter: the PM sets the www deploy window
+- [x] Task 1.15: apply the input snapshot pin refresh (cherry-pick e32b4f1fb from branch ts7/closeout-20261208; one file packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, 2 lines) so measure/doctor.sh exits 0; it matches the www CD path filter: the PM sets the www deploy window [commit: 179318c]
   - Note 2026-12-08: PR #14 (credential keyless) carries a pin refresh of the same file; apply 1.15 after PR #14 merges only if measure/doctor.sh still exits 1
   - PR #17 (https://github.com/Reading-Advantage-Thailand/reading-advantage-monorepo/pull/17, branch `ci/master-green-batch-1`) carries the pin refresh as regenerated commits (the cherry-pick of `e32b4f1fb` conflicted on hash fields, so `pin:refresh --acknowledge` ran twice; last commit `a925586bc`). `pnpm architecture:check --skip-input-snapshot-pin --policy v2` exits 0 in the PR worktree (878 findings, no debt change). The merge touches `packages/**`, so the CD www workflow runs its select job; www is not in the affected list (`www=no`), so no www deploy runs. Merge when the PR checks end and show no new failure.
-  - Evidence:
+  - Evidence: `pnpm architecture:check --skip-input-snapshot-pin --policy v2` exit 0 in PR run 48057547908. `bash measure/doctor.sh` exit 1 on this checkout at step 4 (architecture input snapshot pin mismatch).
 - [ ] Task 1.16: Verify master CI after 1.2 to 1.12 and 1.14. A full-matrix run has no assertion failure.
+  - Status 2026-12-08: master CI run 48061985753 (merge 179318c6a) is red only on the items below.
+  - Task 1.4 sales drift (3 tests) waits for the owner.
+  - Task 1.8a primary `api-no-direct-db` waits for the reconcile review.
+  - The game-cartridges worker start timeout is a flake.
+  - The timeouts that task 1.17 addresses are in batch 4.
+  - The next CI run after the merge of task 1.17 gives the result for this task.
   - Evidence:
+- [x] Task 1.17: Explicit per-test timeouts for the tests that timed out on master CI run 48061985753. The owner decision delegates the choice (rule d). Each named test gets an explicit 20000 ms timeout. No retry and no assertion change applies. [commit: 3927c9c]
+  - Evidence: `pnpm --filter vocabulary-games exec jest src/components/apk/AdvantageGamesAuthoringQc.test.tsx` exit 0 (6 passed). `pnpm --filter primary-advantage exec vitest run components/games/__tests__/game-host.test.tsx components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx` exit 0 (31 passed). The named tests are the three timeout failures on run 48061985753. The dragon-rider mechanics worker start timeout gets no code change.

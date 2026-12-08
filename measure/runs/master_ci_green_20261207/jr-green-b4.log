@@ -1,0 +1,39 @@
+jr-green-b4 base 8635a7c76a40eefe11c407914539a9bb840d35e2 role_base_sha 8635a7c76a40eefe11c407914539a9bb840d35e2
+Light card: no Red stage. The gate for each task is the test named on its row.
+
+CI failures used (master CI run 48061985753, merge 179318c6a):
+- FAIL src/components/apk/AdvantageGamesAuthoringQc.test.tsx
+  AdvantageGamesAuthoringQc > exposes authoring fixtures, profile/input controls, diagnostics, exemplar results, and attribution
+  Exceeded timeout of 5000 ms for a test. (line 27)
+- FAIL components/games/__tests__/game-host.test.tsx > GameHost > keeps the answer hint off by default and turns it on with the helper prop
+  Error: Test timed out in 5000ms. (line 125)
+- FAIL components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx > lesson cloze variant (characterization) > regenerates blanks from the lesson sentence and completes the round
+  Error: Test timed out in 5000ms. (line 400)
+- Error: [vitest-pool]: Failed to start forks worker for test files packages/game-cartridges/src/legacy-traversal-dragon-rider.mechanics.test.ts
+  Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+
+Task 1.1 check:
+Build job 147462154456, step "Codecamp cold-start tests": success (run 48061985753).
+
+Task 1.15 doctor check at base 8635a7c76 (before code edits):
+$ bash measure/doctor.sh
+exit 1
+ARCHITECTURE: step 4 exits 1; this is a tool failure, not a boundary verdict
+DOCTOR: the architecture step did not produce a boundary verdict; the gate exits 1
+Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes
+The checkout held unstaged next-env.d.ts changes from other work at that time. Those files stay unstaged.
+
+Task 1.17 gates after the timeout edits:
+$ pnpm --filter vocabulary-games exec jest src/components/apk/AdvantageGamesAuthoringQc.test.tsx
+exit 0
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total
+
+$ pnpm --filter primary-advantage exec vitest run components/games/__tests__/game-host.test.tsx components/lesson/games/__tests__/merge-characterization.order-cloze.test.tsx
+exit 0
+Test Files  2 passed (2)
+Tests  31 passed (31)
+
+Commits:
+3927c9c test(ci): give three timed-out tests 20000 ms timeouts (track_id: master_ci_green_20261207)
+a424121 docs(measure): add batch 4 flake rows for master CI (track_id: master_ci_green_20261207)
