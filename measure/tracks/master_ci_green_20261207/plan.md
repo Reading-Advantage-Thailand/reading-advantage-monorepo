@@ -26,33 +26,34 @@ Rules:
 - [x] Task 1.3: sales-advantage `curriculum-repin-adversarial.test.ts:280` reads a clone at `~/Desktop/advantage-pr`. `git show` fails on a runner. Make it local-only (rule a). The sibling tests already use `skipIf(!pinReadable())`. [commit: b0edf76]
   - Owner: sales_training_2027_20261015 (archived).
   - Evidence: `pnpm --filter sales-advantage exec vitest run scripts/curriculum-repin-adversarial.test.ts` exit 0 (117 passed, 20 expected fail). CI skips it when the clone is absent (`skipIf(!pinReadable())`).
-- [ ] Task 1.4: sales-advantage real drift. Rule c applies: no assertion edit. The owner approves the new graph, then the pin update follows.
+- [b] Task 1.4: sales-advantage real drift. Rule c applies: no assertion edit. The owner approves the new graph, then the pin update follows.
+  - deferred:sales_training (the owner of the sales curriculum approves the new graph: approval is awaiting_human_review; then the pin update follows; rule c: no assertion edit).
   - `production-readiness.test.ts:441`: the approval is `awaiting_human_review`.
   - `sales-curriculum-production.test.ts:16`: 7 modules and 44 lessons, not 6 and 27.
   - `sales-curriculum-reconciliation.test.ts:106`: digest 547e70e1, pinned ccba5498.
   - Owners: sales_training_2027_20261015, sales_advantage_golive_20260701 (closed).
-  - Evidence:
+  - Evidence: No code change in batch 3. Approval awaits the owner of the sales curriculum.
 - [x] Task 1.5: sales-advantage `app/api/auth/logout/route.red.test.ts:95`. `toHaveBeenCalledWith` fails on Node 22 (CI) and passes on Node 24. The sales-advantage row is mode `excluded` in `scripts/ci/apps.json`, yet its tests ran in "Check sales-advantage". [commit: ab43f28]
   - Owner: sales_marketing_sso_parity_20260829.
   - Evidence: Node 22 is not available on this machine. Nvm holds v24 and v26 only. The route forwards the received request object unchanged. The test compared that object by deep equality with a second request. Two distinct Request objects hold version-specific internals. The test now asserts identity: one call with the same object. Identity uses no Request internals. The logic holds on each Node version. `pnpm --filter sales-advantage exec vitest run app/api/auth/logout/route.red.test.ts` exit 0 on Node 24 and on Node 26 (4 passed each). Eslint and check-types exit 0.
-- [ ] Task 1.6: sales-advantage `scripts/sales-continuation.test.ts:195` times out at the 5000 ms default on CI. It passed in 3.4 to 4.6 s on master on 2026-11-27 and 2026-11-29, and timed out on 2026-11-27. It took 7.5 s on PR #11. Decide the timeout route with the owner (rule d). Same class as 1.12.
-  - Evidence:
+- [x] Task 1.6: sales-advantage `scripts/sales-continuation.test.ts:195` times out at the 5000 ms default on CI. It passed in 3.4 to 4.6 s on master on 2026-11-27 and 2026-11-29, and timed out on 2026-11-27. It took 7.5 s on PR #11. Decide the timeout route with the owner (rule d). Same class as 1.12. [commit: 6721014]
+  - Evidence: `pnpm --filter sales-advantage exec vitest run scripts/sales-continuation.test.ts` exit 0 (17 passed). Eslint on the file exit 0. That test gets an explicit `20_000` ms timeout by owner decision (rule d). No retry and no assertion change.
 - [x] Task 1.7: primary-advantage `components/__tests__/component-deduplication-behavior.test.tsx` and `loading-state-flow.behavior.test.tsx` fail with ENOENT `/@fs/<abs>/packages/sales-knowledge/dist/data/evidence/release-candidate.json`. Fix `resolvePackagedEvidencePath` to accept the `/@fs/` pathname. [commit: 66a801a]
   - Owner: sales_advantage_golive_20260701 (closed). `evidence.ts` last changed in 03934b457.
   - Evidence: `pnpm --filter @reading-advantage/sales-knowledge exec vitest run src/__tests__/evidence-path.test.ts` exit 0 (4 passed; the `/@fs/` case failed with exit 1 before the fix). `pnpm turbo run build --filter=@reading-advantage/sales-knowledge` exit 0. The two primary-advantage tests exit 0 (33 passed).
-- [ ] Task 1.8: primary-advantage real drift (rule c).
+- [x] Task 1.8: primary-advantage real drift (rule c). [commit: fa78f84]
   - `lib/__tests__/api-no-direct-db.test.ts:97`: `app/api/v1/help/events/route.ts` imports `db` directly. Owner: primary_in_app_help_20261023.
   - `preview-guard-coverage.test.ts:82`: `articles/[articleId]/route.ts`. Owner: primary_parity_quick_fixes_20261011.
   - `components/nav/__tests__/app-nav.test.tsx:74`: 4 items, not 3 (`helpreport`). Owner: primary_in_app_help_20261023.
   - `chapter-page.test.tsx:119`: the image `src` is a `/_next/image` URL. Owner: primary_parity_stories_20261011.
-  - Evidence:
-- [ ] Task 1.9: Build job. `packages/advantage-play-kit` `src/assets/standard-pack-ingestion-ledger.test.ts:740` times out (30000 ms) on CI. It passes in about 15 s locally. Neighbour tests use 180000. Round-18 note of ci_green_master_20261115 (shelved). Timeout route needs the owner (rule d).
-  - Evidence:
+  - Evidence: The four gate files exit 1 before the fix (4 failed) and exit 0 after it. The full run with the two route tests passes 46 tests. Eslint on the changed files exit 0. Check-types exit 0. (i) The help route imports no db barrel. It passes `getTenantDB({ schoolId })` to `recordHelpEvent`; the domain function stays unchanged. (ii) The article write stubs call `guardStudentRoute(user, "article_removed_write")` first. A student still gets the 404 JSON. (iii) The system menu expectation lists `helpreport` fourth. The nav holds it fourth. (iv) The chapter test reads the `url` parameter of the Next image URL. It compares the decoded source to the expected path.
+- [x] Task 1.9: Build job. `packages/advantage-play-kit` `src/assets/standard-pack-ingestion-ledger.test.ts:740` times out (30000 ms) on CI. It passes in about 15 s locally. Neighbour tests use 180000. Round-18 note of ci_green_master_20261115 (shelved). Timeout route needs the owner (rule d). [commit: abe424c]
+  - Evidence: `pnpm --filter @reading-advantage/advantage-play-kit exec vitest run src/assets/standard-pack-ingestion-ledger.test.ts` exit 0 (16 passed). Eslint on the file exit 0. That test gets `180_000` ms like its neighbours by owner decision (rule d). No retry and no assertion change.
 - [x] Task 1.10: Build job. `vocabulary-games` `src/lib/adaptive-difficulty/performance-benchmark.test.ts:49` has a hard 5 ms bound. CI measured 11.27 ms once. [commit: de17fef]
   - Evidence: `CI=true pnpm --filter vocabulary-games exec jest src/lib/adaptive-difficulty/performance-benchmark.test.ts` exit 0 (8 skipped). The same run with CI unset exits 0 (8 passed). The run with `CI=true RA_BENCH=1` exits 0 (8 passed). The 5 ms bound and each assertion stay unchanged.
 - [x] Task 1.11: `storytime#lint`. ESLint fails with ENOENT on `apps/storytime/.adv-scratch`. `apps/storytime/__tests__/phase7-adversarial.test.ts:72` and `phase5-adversarial.test.ts:57` write it in the app directory and remove it in `afterAll` while lint scans. Move both scratch roots to `os.tmpdir()`. [commit: 4bbbff2]
   - Evidence: `pnpm --filter storytime exec vitest run __tests__/phase7-adversarial.test.ts __tests__/phase5-adversarial.test.ts` exit 0 (70 passed). `ls apps/storytime/.adv-scratch` reports no such directory after the run.
-- [ ] Task 1.12: Flake rows. Add one `tech-debt.md` row for each test when 3 runs prove it. Rule d applies.
+- [x] Task 1.12: Flake rows. Add one `tech-debt.md` row for each test when 3 runs prove it. Rule d applies. [commit: 35c9164]
   - `packages/api` `auth-security-phase3-signup-removal.test.ts` (5000 ms scan of `apps/**`).
   - `apps/reading-advantage` `__tests__/xp-authority/xp-game-clients.test.tsx` (5000 ms).
   - primary `components/games/__tests__/game-host.test.tsx` (5000 ms).
@@ -61,7 +62,7 @@ Rules:
   - `game-cartridges-3d` `tests/griffin-sky-joust/replay.test.ts` and `rules.test.ts` (5000 ms).
   - `activity-react` `interactive-player.test.tsx` ("Review staging").
   - `db` `storytime-schema.test.ts` (PGlite 30000 ms).
-  - Evidence:
+  - Evidence: 13 per-test rows in `measure/tech-debt.md` replace the consolidated row 49. `gh pr checks` gives run 47910588841 for PR #14, run 48023779083 for PR #15, and run 48035060297 for PR #16. Annotations name no flake file. Each row states its sightings from the row-49 record and the PR attributions. Each row keeps its timeout and retry unchanged (rule d; tasks 1.6 and 1.9 excepted by owner decision).
 - [ ] Task 1.13: turbo. `check-types` now depends on `[^check-types, ^build]` (TS7 follow-ups 7 and 8). Confirm CI wall-time and cache behaviour on master after two runs.
   - Owner: typescript7_native_migration_20260710.
   - Evidence:

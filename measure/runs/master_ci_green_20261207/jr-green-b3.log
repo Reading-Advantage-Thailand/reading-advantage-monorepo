@@ -1,0 +1,114 @@
+jr-green-b3 start Tue Dec  8 06:26:51 PM +07 2026 base c68a81a3e
+1.8 baseline:
+
+ ❯ lib/__tests__/preview-guard-coverage.test.ts:82:49
+     80|
+     81|   it("guards every non-GET handler under the student API folders", () …
+     82|     expect(unguardedWriteRoutes(files, EXEMPT)).toEqual([]);
+       |                                                 ^
+     83|   });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  components/nav/__tests__/app-nav.test.tsx > nav item lists per role > keeps the current admin and SYSTEM menu items
+AssertionError: expected [ 'systemdashboard', 'schools', …(2) ] to deeply equal [ 'systemdashboard', 'schools', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "systemdashboard",[22m
+[2m    "schools",[22m
+[2m    "licenses",[22m
+[31m+   "helpreport",[39m
+[2m  ][22m
+
+ ❯ components/nav/__tests__/app-nav.test.tsx:74:70
+     72|       "schoollicense",
+     73|     ]);
+     74|     expect(areaConfigs.system.sidebarNav?.map((item) => item.title)).t…
+       |                                                                      ^
+     75|       "systemdashboard",
+     76|       "schools",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx > chapter page > shows the chapter number, the title, the passage, and the player
+Error: [2mexpect([22m[31melement[39m[2m).toHaveAttribute([22m[32m[32m"src"[32m[39m[2m, [22m[32m[32mStringContaining "images/story/cl123.png"[32m[39m[2m) // element.getAttribute("src") === StringContaining "images/story/cl123.png"[22m
+
+Expected the element to have attribute:
+[32m  src=StringContaining "images/story/cl123.png"[39m
+Received:
+[31m  src="http://localhost:3000/_next/image?url=https%3A%2F%2Fstorage.googleapis.com%2Fprimary-app-storage%2Fimages%2Fstory%2Fcl123.png&w=2048&q=75"[39m
+ ❯ app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx:119:66
+    117|     expect(audio.getAttribute("src")).toContain("audios/story/chapter/…
+    118|     expect(screen.getByRole("button", { name: "Listen and read along" …
+    119|     expect(screen.getByRole("img", { name: "Chapter picture" })).toHav…
+       |                                                                  ^
+    120|       "src",
+    121|       expect.stringContaining("images/story/cl123.png"),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  4 failed | 26 passed (30)
+   Start at  18:26:56
+   Duration  1.99s (transform 848ms, setup 0ms, import 1.57s, tests 787ms, environment 1.30s)
+
+undefined
+/home/daniebo/Desktop/reading-advantage-monorepo/apps/primary-advantage:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run lib/__tests__/api-no-direct-db.test.ts lib/__tests__/preview-guard-coverage.test.ts components/nav/__tests__/app-nav.test.tsx 'app/[locale]/(student)/student/read/stories/[storyId]/[chapterNumber]/__tests__/chapter-page.test.tsx'
+EXIT:1
+1.8 gate:
+
+ RUN  v4.1.8 /home/daniebo/Desktop/reading-advantage-monorepo/apps/primary-advantage
+
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: navigation to another Document
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+Not implemented: HTMLMediaElement's pause() method
+
+ Test Files  6 passed (6)
+      Tests  46 passed (46)
+   Start at  18:28:58
+   Duration  2.47s (transform 2.07s, setup 0ms, import 4.39s, tests 908ms, environment 1.68s)
+
+EXIT:0
+1.8 eslint changed files:
+EXIT:0
+1.8 check-types (package script):
+$ NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit
+EXIT:0
+1.6 gate:
+
+ RUN  v4.1.8 /home/daniebo/Desktop/reading-advantage-monorepo/apps/sales-advantage
+
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  18:30:06
+   Duration  1.09s (transform 28ms, setup 57ms, import 24ms, tests 909ms, environment 0ms)
+
+EXIT:0
+1.6 eslint:
+EXIT:0
+1.9 gate (timeout 600s):
+
+ RUN  v4.1.8 /home/daniebo/Desktop/reading-advantage-monorepo/packages/advantage-play-kit
+
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  18:30:40
+   Duration  16.95s (transform 586ms, setup 0ms, import 632ms, tests 15.47s, environment 740ms)
+
+EXIT:0
+1.9 eslint:
+EXIT:0
+1.12 evidence: gh pr checks 14 -> run 47910588841; 15 -> 48023779083; 16 -> 48035060297. Annotations name no flake file; counts use row-49 sightings plus PR14/PR15 attributions. 13 per-test rows replace consolidated row 49 in measure/tech-debt.md.
+commits: 1.8=fa78f8487 1.6=672101428 1.9=abe424c7f 1.12=35c9164eb
+1.4: no code; [b] deferred:sales_training (approval awaiting_human_review)
+role_base_sha=c68a81a3ec94a1f736692891cc6cf42b6f67a431
