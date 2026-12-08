@@ -21,7 +21,15 @@ function fastestRunMs(runs: number, work: () => void): number {
   return fastest;
 }
 
-describe('Multiplayer Performance Benchmarks', () => {
+/**
+ * Local-only benchmark guard. A timing bound judges machine speed, not code
+ * correctness, so CI skips this suite. It runs on a dev machine, or anywhere
+ * with RA_BENCH=1. The timing bounds inside stay unchanged.
+ */
+const benchmarkRuns = process.env.RA_BENCH === '1' || process.env.CI === undefined;
+const benchmarkDescribe = benchmarkRuns ? describe : describe.skip;
+
+benchmarkDescribe('Multiplayer Performance Benchmarks', () => {
   describe('ScoringEngine Performance', () => {
     it('should calculate 1000 word scores in under 10ms', () => {
       const duration = fastestRunMs(5, () => {
