@@ -30,7 +30,7 @@ The PM confirms each address with the list command in section 4.
 | Keyless possible | Yes for TTS: call the Text-to-Speech API with Application Default Credentials from the Cloud Run runtime service account instead of a `?key=` parameter. Code change (task 1.2). |
 | Default replacement | If the secret holds an API key, leave it (API keys are not service-account keys). If it holds the `tts-api` key, replace with ADC or a fresh key in the same secret, then disable the old key. |
 | Key id (PM listing 2026-12-05 11:40) | `f6bf8ae0ee3d` (created 2024-06-16, enabled). No other `tts-api` key is listed. |
-| Verdict | Unbound: no secret, no env, no CI secret holds it. The TTS paths use an API-key parameter, which cannot carry a service-account key. Proven unused by every bindable consumer; disable after the PM's auth-activity check. |
+| Verdict | Unbound: no secret, no env, no CI secret holds it. The TTS paths use an API-key parameter, which cannot carry a service-account key. Proven unused by every bindable consumer; disable after the PM's auth-activity check. Disabled 2026-12-08 10:09-10:11Z (`f6bf8ae0`). |
 
 ### 1.2 `firebase-adminsdk-anp0u` — keys 2023-12-08, 2024-10-02, 2024-11-07, 2025-02-07, 2025-05-06
 
@@ -41,7 +41,7 @@ The PM confirms each address with the list command in section 4.
 | Keyless possible | Not applicable: unused. |
 | Default replacement | Stop carrying `FIREBASE_PRIVATE_KEY` / `FIREBASE_CLIENT_EMAIL` on new revisions (task 1.2), then disable all five keys. |
 | Key ids (PM listing 2026-12-05 11:40) | Enabled: `b5697727e9b3` (2023-12-08), `20849c5f6f03` (2024-10-02), `4ecab2b12fd2` (2024-11-07), `2c2815af536a` (2025-02-07), `8faf734bb18f` (2025-05-06). Already disabled: `1641d0b4fc12` (2023-09-27) — untouched. Carrier `ra-web-firebase-private-key` holds a bare private key (not JSON), bound by the `FIREBASE_CLIENT_EMAIL` env name. |
-| Verdict | Used by `reading-advantage-web` only as a carried secret: the legacy revision `00794-sdj` and the new revision carry it, but no code reads it. Drop the env from new revisions, then disable the five enabled keys. |
+| Verdict | Used by `reading-advantage-web` only as a carried secret: the legacy revision `00794-sdj` and the new revision carry it, but no code reads it. Drop the env from new revisions, then disable the five enabled keys. Disabled 2026-12-08 10:09-10:11Z (`b5697727`, `20849c5f`, `4ecab2b1`, `2c2815af`, `8faf734b`). |
 
 ### 1.3 `database` — key 2025-05-06
 
@@ -52,7 +52,7 @@ The PM confirms each address with the list command in section 4.
 | Keyless possible | Yes: Cloud Run `--add-cloudsql-instances` with `roles/cloudsql.client` on the runtime service account (already the live setup, PV-2); Cloud Build steps with the build service account. |
 | Default replacement | If the PM's key listing shows it is still referenced (section 4), replace with IAM-based proxy access; else prove unused and disable. |
 | Key ids (PM listing 2026-12-05 11:40) | Already disabled: `027dd975e3d2` (2023-07-24) — untouched. Enabled: `c5eb30918249` (2025-05-06). Carrier `ra-web-service-account-key` holds this key (`client_email` = `database@reading-advantage.iam.gserviceaccount.com`). |
-| Verdict | Used by `reading-advantage-web`: `apps/reading-advantage/utils/storage.ts:3-22` parses the secret JSON for Cloud Storage access. Both the legacy revision `00794-sdj` and the new revision carry it. Replacement: fresh JSON key in the same secret, or ADC on the runtime service account (task 1.2 note). |
+| Verdict | Used by `reading-advantage-web`: `apps/reading-advantage/utils/storage.ts:3-22` parses the secret JSON for Cloud Storage access. Both the legacy revision `00794-sdj` and the new revision carry it. Replacement: fresh JSON key in the same secret, or ADC on the runtime service account (task 1.2 note). Disabled 2026-12-08 10:09-10:11Z (`c5eb3091`). |
 
 ### 1.4 `admin-google-classroom` — key 2025-02-14
 
@@ -63,7 +63,7 @@ The PM confirms each address with the list command in section 4.
 | Keyless possible | For Classroom calls: domain-wide delegation still needs a service account, but the runtime service account can impersonate it instead of holding a key. Code change (task 1.2). |
 | Default replacement | If unused, disable. If an admin flow needs it, mint a fresh key into the same carrier only the PM knows, then disable the old key. |
 | Key id (PM listing 2026-12-05 11:40) | `0086052bf87c` (created 2025-02-14, enabled). No other `admin-google-classroom` key is listed. |
-| Verdict | Unbound: no secret, no env, no CI secret holds it. The Classroom integration uses the OAuth client secret `ra-web-classroom-client-secret`, not this key. Proven unused by every bindable consumer; disable after the PM's auth-activity check. |
+| Verdict | Unbound: no secret, no env, no CI secret holds it. The Classroom integration uses the OAuth client secret `ra-web-classroom-client-secret`, not this key. Proven unused by every bindable consumer; disable after the PM's auth-activity check. Disabled 2026-12-08 10:09-10:11Z (`0086052b`). |
 
 ### 1.5 `vertex-ai` — key 2024-12-24
 
@@ -74,7 +74,7 @@ The PM confirms each address with the list command in section 4.
 | Keyless possible | Yes. `packages/ai` already treats both fields as optional (`packages/ai/src/client.ts:68`, `packages/ai/src/providers/vertex.ts:7-18`); the accounting track runs Vertex on Application Default Credentials. Grant the runtime service account the Vertex role and drop the key (task 1.2). |
 | Default replacement | ADC on the Cloud Run runtime service account; delete the `VERTEX_PRIVATE_KEY` env from new revisions. |
 | Key id (PM listing 2026-12-05 11:40) | `612cb512e57a` (created 2024-12-24, enabled). No other `vertex-ai` key is listed. Carrier `ra-web-vertex-private-key` holds a bare private key (not JSON), bound by the `VERTEX_CLIENT_EMAIL` env name. |
-| Verdict | Used by `reading-advantage-web`: both the legacy revision `00794-sdj` and the new revision carry it. Replacement stands: ADC on the runtime service account (task 1.2). |
+| Verdict | Used by `reading-advantage-web`: both the legacy revision `00794-sdj` and the new revision carry it. Replacement stands: ADC on the runtime service account (task 1.2). Disabled 2026-12-08 10:09-10:11Z (`612cb512`). |
 
 ### 1.6 `cloudsql-proxy` — key 2025-06-24
 
@@ -82,9 +82,9 @@ The PM confirms each address with the list command in section 4.
 | --- | --- |
 | Where referenced | No reference in the monorepo. `apps/reading-advantage/cloud-sql-proxy` and `apps/reading-advantage/cloud-sql-proxy.exe` are git-tracked proxy executables, not credentials. Every Cloud Build migrate/doctor step downloads the proxy and authenticates with the build service account's IAM — no key file. |
 | Keyless possible | Yes: unchanged current pattern (`--add-cloudsql-instances` on Cloud Run, build-SA IAM on Cloud Build). |
-| Default replacement | Prove unused (section 4) and disable. |
-| Key ids (PM listing 2026-12-05 11:40) | `845259644e93` (created 2025-06-24, enabled) and `2a0eff2e014b` (created 2026-05-26, enabled; in scope under the 2026-12-05 widened rule). |
-| Verdict | Both keys unbound: no secret, no env, no CI secret holds either. Every proxy use in the repo authenticates with service-account IAM. Proven unused by every bindable consumer; disable both after the PM's auth-activity check. |
+| Default replacement | Prove unused (section 4) and disable. Correction 2026-12-08: key `845259644e93` is NOT proven unused. Do not disable it yet. |
+| Key ids (PM listing 2026-12-05 11:40) | `845259644e93` (created 2025-06-24, enabled) and `2a0eff2e014b` (created 2026-05-26, enabled; in scope under the 2026-12-05 widened rule). Disabled 2026-12-08 10:09-10:11Z: `2a0eff2e`. NOT disabled: `845259644e93`. |
+| Verdict | Both keys unbound in the repo: no secret, no env, no CI secret holds either. Every proxy use in the repo authenticates with service-account IAM. Correction 2026-12-08: key `845259644e93` is NOT proven unused. Audit logs show `cloudsql.instances.connect` with it on 2026-11-02 (2 calls) and 2026-11-11 (3 calls) from `223.24.x.x`. A person's own Cloud SQL proxy uses it. Key `2a0eff2e` is disabled 2026-12-08 10:09-10:11Z. |
 
 ## 2. Cloud SQL `cloud-sql` users: `postgres`, `admin-reading-advantage`, `reading-advantage-production`, `primary-production`
 

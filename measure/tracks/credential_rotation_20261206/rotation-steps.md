@@ -445,10 +445,13 @@ the ETL supports it). Non-secret roster values stay as is.
 
 ## 8. Done check — PM runs
 
-- `gcloud iam service-accounts keys list` (4.2) shows every pre-2025-07 key
-  id as disabled, including `f6bf8ae0ee3d`, the five firebase keys,
-  `c5eb30918249`, `0086052bf87c`, `612cb512e57a`, `845259644e93`, and
-  `2a0eff2e014b`.
+- `gcloud iam service-accounts keys list` (4.2) shows the ten disabled keys
+  as disabled 2026-12-08 10:09-10:11Z: `f6bf8ae0`, `0086052b`, `2a0eff2e`,
+  `b5697727`, `20849c5f`, `4ecab2b1`, `2c2815af`, `8faf734b`, `c5eb3091`,
+  and `612cb512`.
+- Key `845259644e93` is NOT proven unused and does not show as disabled.
+  Audit logs show `cloudsql.instances.connect` with it on 2026-11-02
+  (2 calls) and 2026-11-11 (3 calls) from `223.24.x.x`.
 - `gcloud sql users list` (4.5) still lists the four logins; each accepts
   only the new password (proved by 2.1 to 2.3).
 - `reading-advantage-web` serves 100 % from a revision with the new
