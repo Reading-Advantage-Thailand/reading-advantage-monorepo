@@ -1,0 +1,73 @@
+# Mid-Red log — Primary level 5-9 intake, phase 1 task 1.4 (2026-12-09)
+
+Role `measure-mid-red`. Track `primary_level_intake_20261209`, phase 1, task 1.4 (Red part).
+Branch `master`. No push.
+
+`phase_base_sha=221797ab503100a5fa96ea11581a93bf06fee4da`.
+`role_base_sha=221797ab503100a5fa96ea11581a93bf06fee4da`.
+Both SHAs resolve. HEAD at spawn equalled both. The log file name uses the phase base short SHA.
+
+## Scope
+
+Test file `packages/domain/src/primary-mastery/__tests__/backfill-db-new.test.ts` only. No production code.
+Plan evidence in `measure/tracks/primary_level_intake_20261209/plan.md`; task 1.4 stays `[~]`.
+
+## Dirty paths at start
+
+Unrelated user work, not touched: three `next-env.d.ts` modifications and several untracked folders and files.
+No index lock was found. Only exact paths were staged and committed.
+
+## Commands
+
+`cd packages/domain && pnpm exec vitest run src/primary-mastery/__tests__/backfill-db-new.test.ts`
+- exit 1. 13 failed, 2 passed (15).
+- Every failure is a missing `db.new` export-contract shape, not a syntax or import error.
+- The Zod error is `Unrecognized key(s) in object: 'new'` at path `packages.0`. The parser rejects the sibling block today.
+
+`cd packages/domain && pnpm exec vitest run src/primary-mastery`
+- exit 1. 10 test files pass; only the new file fails. 13 failed, 70 passed (83).
+- The existing `backfill.test.ts` legacy tests pass before and after.
+
+## Failures and reasons
+
+- `tags export db.new contract > parses a db.new sibling with articleId and the three question maps`: ZodError; `new` is an unknown key in the strict package schema.
+- `tags export db.new contract > accepts an absent db.new block and new: null`: the absent shape parses; `new: null` fails with the same unknown-key error.
+- `tags export db.new contract > rejects an unknown key inside db.new`: the baseline valid `db.new` shape fails before the mutation check.
+- `tags export db.new contract > rejects a db.new articleId that is not a uuid`: the baseline valid `db.new` shape fails before the mutation check.
+- `tags export db.new contract > rejects an empty value in a db.new question map`: the baseline valid `db.new` shape fails before the mutation check.
+- `tags export db.new contract > keeps the legacy block shape and accepts it beside db.new`: the legacy-only shape parses; the package with `new` beside `legacy` fails with the same unknown-key error.
+- `backfillPrimaryTags with db.new > B1`: ZodError on `new` before the backfill runs.
+- `backfillPrimaryTags with db.new > B2`: ZodError on `new` before the backfill runs.
+- `backfillPrimaryTags with db.new > B3`: ZodError on `new` before the backfill runs.
+- `backfillPrimaryTags with db.new > B4`: ZodError on `new` before the backfill runs.
+- `backfillPrimaryTags with db.new > B5`: ZodError on `new` before the backfill runs.
+- `backfillPrimaryTags with db.new > B6`: ZodError on `new` before the backfill runs.
+- `backfillPrimaryTags with db.new > B8`: ZodError on `new` before the backfill runs.
+
+Passing at Red, as required:
+- `B7: keeps the legacy map and exact text fallbacks for a legacy-only package`.
+- `B7: keeps the lesson key and exact text path for a package without legacy ids`.
+
+## Handoff notes
+
+- Green adds the strict nullable optional `new` sibling to `tagsPackageSchema` in `contracts.ts`: `articleId` uuid, `mcq`, `saq`, `laq` records of non-empty strings; `legacy` keeps its shape.
+- Green adds `articleExists(articleId)` to `TagBackfillPort` and to `createDrizzleTagBackfillPort` in `backfill.ts`.
+- Green adds the `db.new` precedence to `backfillPrimaryTags`: article first, then the legacy map, then the lesson key; each question by `new` type map first, then the legacy map, then the exact text.
+- Green updates the inline fake port in `packages/domain/src/primary-mastery/__tests__/backfill.test.ts`; that is the only other `TagBackfillPort` implementation in the repo.
+- The new test fake declares `TagBackfillPort & { articleExists(...) }`, so it compiles before and after Green.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: primary_level_intake_20261209
+phase: phase 1
+task: 1.4 (Red part)
+baseline_sha: 221797ab503100a5fa96ea11581a93bf06fee4da
+phase_base_sha: 221797ab503100a5fa96ea11581a93bf06fee4da
+role_base_sha: 221797ab503100a5fa96ea11581a93bf06fee4da
+commits: d9c30436c30e1b17b1f68e182be7550d1a1503b9 (Red tests); plan evidence and this log are in the separate follow-up commit
+tests_run: RED_TEST_COMMAND `cd packages/domain && pnpm exec vitest run src/primary-mastery/__tests__/backfill-db-new.test.ts` exits 1 with 13 failed and 2 passed (15), every failure a ZodError `Unrecognized key(s) in object: 'new'`; `cd packages/domain && pnpm exec vitest run src/primary-mastery` exits 1 with 10 test files passed and only the new file failed (13 failed, 70 passed of 83)
+files_changed: packages/domain/src/primary-mastery/__tests__/backfill-db-new.test.ts; measure/tracks/primary_level_intake_20261209/plan.md; measure/runs/primary_level_intake_20261209/mid-red-221797a.log
+plan_updates: task 1.4 marked [~] and kept [~]; one indented Red evidence line added with the test path, the Red test commit `d9c30436c`, and the exit-1 result; task 1.1 first line now ends with the research commit `054823669` as a backticked last token
+known_failures: the 13 Red failures above are the expected failing-first state; B7 passes now; the inline fake port in packages/domain/src/primary-mastery/__tests__/backfill.test.ts does not yet implement `articleExists`, and Green must add it there and to `createDrizzleTagBackfillPort`
+handoff: Green implements the strict nullable optional `new` block in `contracts.ts`, adds `articleExists` to `TagBackfillPort` and the drizzle port in `backfill.ts`, and applies the `db.new` precedence in `backfillPrimaryTags`. Green updates the inline fake port in `packages/domain/src/primary-mastery/__tests__/backfill.test.ts` for the new method. No production edit was made by Red. No push.
+END_MEASURE_AGENT_RESULT
