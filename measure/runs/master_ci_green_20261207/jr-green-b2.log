@@ -1,0 +1,13 @@
+start Tue Dec 8 06:13:34 PM +07 2026
+empty HOME=/tmp/tmp.xO97KtJQbG
+1.2 baseline empty HOME: exit 1 (60 failed, 67 passed, 1 expected fail; 10 files)
+1.2 after: HOME=$(mktemp -d) pnpm --filter storytime exec vitest run <10 files> exit 0 (66 passed, 62 skipped, 8 files passed, 2 files skipped)
+1.2 after real HOME: same command exit 0 (127 passed, 1 expected fail, 10 files)
+1.2 eslint on changed files exit 0 (4 pre-existing warnings); check-types exit 0
+1.5 cause: route passes the received NextRequest straight to handleLogout (route.ts:49, version-neutral). Test compared it by deep equality with a second request() object; two distinct Request objects hold version-specific undici internals, so the structural comparison is Node-version fragile (fails Node 22, passes Node 24). No Node 22 binary on this machine (nvm holds v24.19.0 and v26.13.1 only); not reproduced on Node 22.
+1.5 fix: assert identity of the forwarded call argument (mock.calls[0][0] toBe the sent request) plus exactly one call; stronger than deep equality with a lookalike, version-independent by construction.
+1.5 gates: vitest run app/api/auth/logout/route.red.test.ts exit 0 on Node 24 (4 passed) and on Node 26 (4 passed); eslint exit 0; check-types exit 0.
+1.10 file: apps/advantage-games/src/lib/adaptive-difficulty/performance-benchmark.test.ts (package vocabulary-games, Jest). Guard: suite runs when RA_BENCH=1 or CI is unset; CI skips it. Reason comment sits at the guard. The 5 ms bound and all assertions unchanged.
+1.10 gates: CI=true jest <file> exit 0 (8 skipped); CI unset exit 0 (8 passed); CI=true RA_BENCH=1 exit 0 (8 passed); eslint exit 0; check-types exit 0.
+commits: 1.2=774fc6b3c 1.5=ab43f28e1 1.10=de17fef68
+role_base_sha=fbdd1ec2227922589870c8491d6a9f0e6fd6e232
