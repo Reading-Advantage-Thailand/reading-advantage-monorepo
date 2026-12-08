@@ -251,11 +251,12 @@ jobs:
       # of the root. `--continue` stops a failed package from cancelling the other packages, so one
       # run reports every failing task. The science-advantage CI gates pin the step name and the
       # command `pnpm test`, and they read `run:` and the command on one line, so the filters stay
-      # on one line.
+      # on one line. `--concurrency=3` limits turbo to three tasks at once because parallel
+      # vitest forks starved the worker start under runner load.
       - name: Test
         env:
           COMPANY_IDENTITY_TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
-        run: pnpm test --continue --filter=science-advantage... --filter=vocabulary-games... --filter=activity-vinext-fixture... --filter=@reading-advantage/architecture-enforcement... --filter=@reading-advantage/knowledge-space-practice... --filter=@reading-advantage/mastery-runtime-compat... --filter=@reading-advantage/scripts... --filter=@reading-advantage/session-service... --filter=@reading-advantage/worker...
+        run: pnpm test --continue --concurrency=3 --filter=science-advantage... --filter=vocabulary-games... --filter=activity-vinext-fixture... --filter=@reading-advantage/architecture-enforcement... --filter=@reading-advantage/knowledge-space-practice... --filter=@reading-advantage/mastery-runtime-compat... --filter=@reading-advantage/scripts... --filter=@reading-advantage/session-service... --filter=@reading-advantage/worker...
 
   affected:
     name: Check ${{ matrix.id }}
