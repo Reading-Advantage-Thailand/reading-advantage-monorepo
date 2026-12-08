@@ -1,0 +1,99 @@
+Green role log, round 2: article_generation_20261208 Phase 1 task 1.5
+role_base_sha: 144a8942ca67b975295028540374f22f99742f94 (Red round 2 HEAD; Red gate passed)
+phase_base_sha: 144a8942ca67b975295028540374f22f99742f94
+Review A record: measure/runs/article_generation_20261208/review-a-a16ad24.json (F1 blocker).
+Red round 2 log: measure/runs/article_generation_20261208/mid-red-a16ad24.log.
+
+Red contract check: commit 029b5bd6a is an ancestor of HEAD 144a8942c.
+The Red test files at HEAD match that commit. No test was edited in this round.
+
+Red rerun before the change:
+- cd apps/reading-advantage && pnpm exec jest __tests__/ai/content-quality-gate.test.ts
+  Exit: 1. Seven tests fail. Nine tests pass.
+
+Root cause (F1): calculateLevel clamps the display level to the requested
+ordinal plus or minus one sublevel. The clamped value has the same base level
+as the request, so the old gate always saw a small gap. The gate needs the raw
+readability score.
+
+Production changes:
+1. apps/reading-advantage/lib/calculateLevel.ts
+   Add the exported rawCefrBaseLevel(text): string | null with JSDoc.
+   It calls readability.textStandard(text, true), returns null for a non-finite
+   score, clamps the ordinal to 1..18, and maps it with
+   baseIndex = floor((ordinal - 1) / 3) over ["A1","A2","B1","B2","C1","C2"].
+   calculateLevel keeps its return shape and values. Other callers are untouched.
+2. apps/reading-advantage/server/controllers/generator-controller.ts
+   Import rawCefrBaseLevel. The gate actual level is now
+   rawCefrBaseLevel(generatedArticle.passage) ?? "".
+   cefrLevelGap and its sublevel stripping stay. The response shape stays:
+   status 400, code OFF_LEVEL_CONTENT, fields requestedLevel, actualLevel, raLevel.
+   actualLevel is now the raw base level. raLevel stays the adjusted ordinal.
+   The stored article cefr_level stays the adjusted calculatedCefrLevel.
+
+Green gates:
+- cd apps/reading-advantage && pnpm exec jest __tests__/ai/content-quality-gate.test.ts __tests__/actions/sensitive-auth-boundaries.test.ts
+  Exit: 0. Two suites pass.
+- git grep -l 'calculateLevel' -- apps/reading-advantage/__tests__ found only
+  content-quality-gate.test.ts. No other test mocks the calculator for the controller.
+- pnpm exec vitest run scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs
+  Exit: 0. One file passes.
+- cd apps/reading-advantage && pnpm exec tsc --noEmit
+  Exit: 0.
+
+Graph: build-graph update was blocked by the measure-guard heavy-run rule.
+graph.db is gitignored and untracked, so no repository artifact changed.
+
+Commit header note: the requested header is 106 characters. commitlint
+header-max-length is 100. Green used a 92-character header:
+fix(reading): gate articles on raw readability level (track_id: article_generation_20261208).
+
+Behavior for a B1 request, raw ordinal 1..18:
+- Accepts raw 4..12 (A2-, A2, A2+, B1-, B1, B1+, B2-, B2, B2+): base gap 0 or 1.
+- Rejects raw 1..3 (A1 base) and raw 13..18 (C1 or C2 base), and rejects NaN.
+- A B2 request with raw 6 (A2) is rejected (gap 2). A C2 request with raw 14 (C1) is accepted (gap 1).
+
+Commits:
+- 66d0a00808e99e0af87c0bb20e1933f6ccb989cf fix(reading): gate articles on raw readability level (track_id: article_generation_20261208)
+- the plan-evidence commit below holds this log and the plan.md update.
+
+Unrelated dirty paths (next-env.d.ts files, sales pin files, untracked entries)
+were not staged. No push was made.
+
+Measure-guard open problem: at the end of the prior turn the guard read task 1.5
+as [x] with no commit SHA. The task line now carries [commit: 66d0a00] and this
+plan commit records it. No action was taken on the guard text.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+track: article_generation_20261208
+phase: 1
+task: 1.5 (Green round 2)
+baseline_sha: 144a8942ca67b975295028540374f22f99742f94
+phase_base_sha: 144a8942ca67b975295028540374f22f99742f94
+role_base_sha: 144a8942ca67b975295028540374f22f99742f94
+final_head: 66d0a00808e99e0af87c0bb20e1933f6ccb989cf
+commits:
+  - 66d0a00808e99e0af87c0bb20e1933f6ccb989cf fix(reading): gate articles on raw readability level (track_id: article_generation_20261208)
+  - plan-evidence commit (this log and the plan.md update)
+tests_run:
+  - path: apps/reading-advantage/__tests__/ai/content-quality-gate.test.ts
+    command: cd apps/reading-advantage && pnpm exec jest __tests__/ai/content-quality-gate.test.ts __tests__/actions/sensitive-auth-boundaries.test.ts
+    exit_code: 0
+    result: 2 suites passed, 22 tests passed
+  - path: scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs
+    command: pnpm exec vitest run scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs
+    exit_code: 0
+    result: 1 file passed, 6 tests passed
+  - path: type check
+    command: cd apps/reading-advantage && pnpm exec tsc --noEmit
+    exit_code: 0
+files_changed:
+  - apps/reading-advantage/lib/calculateLevel.ts
+  - apps/reading-advantage/server/controllers/generator-controller.ts
+  - measure/tracks/article_generation_20261208/plan.md
+  - measure/runs/article_generation_20261208/jr-green-144a894.log
+plan_updates: Task 1.5 is [x] with [commit: 66d0a00] and a Green round 2 evidence line that cites this log. Earlier Red and Green evidence lines are preserved.
+known_failures: None. All targeted tests and the type check pass.
+handoff: Task 1.6 (Review A pass, PR, merge) is next and stays [ ]. Review scope for round 2: calculateLevel.ts rawCefrBaseLevel, the controller gate actual level, and the unchanged Dockerfile change. Expect the 92-character header.
+END_MEASURE_AGENT_RESULT
