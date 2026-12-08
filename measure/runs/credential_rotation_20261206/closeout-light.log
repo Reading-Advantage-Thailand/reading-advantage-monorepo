@@ -1,0 +1,14 @@
+Closeout light log. The credential rotation card is archived. The vertex models card is not archived. Two open tasks remain in the vertex plan. No test file references the old credential path. No script file references the old credential path.
+
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: partial
+track: credential_rotation_20261206
+phase: Phase 1
+commits: this commit (see final report); pre-closeout HEAD 5973fb0736f7bb74475beb4ed33283a3d6388aa4
+tests_run: git grep marker check on both plans (credential 14/14 [x] with commit or Evidence on the line or under it; vertex 5/7 [x], lines 36 and 55 open); python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . exits 0, lists vertex_models_20261208 Phase 1 (2/7 remaining), and lists no credential_rotation_20261206 line
+files_changed: measure/tracks/credential_rotation_20261206 moved to measure/archive/credential_rotation_20261206; measure/tracks.md; measure/tracks/cloudsql_proxy_key_20261208/plan.md line 15 path; measure/runs/credential_rotation_20261206/closeout-light.log
+plan_updates: none in the credential plan; the vertex plan is unchanged (task 1.2 line 36 and task 1.7 line 55 stay [ ])
+known_failures: vertex_models_20261208 not archived. Line 36: - [ ] 1.2 PM step. The PM lists the models served in us-central1 for gemini-2.0-flash-001, gemini-2.0-flash-lite, gemini-2.5-pro and imagen-4.0-generate-001, and names a served replacement for each retired name. Line 55: - [ ] 1.7 Image repair is a separate card vertex_images_20261208 (imagen retired; replacement needs a predict to generateContent request change; PM checks gemini-2.5-flash-image in global).
+handoff: Orchestrator: confirm vertex task 1.2 completion (plan final map lines 44-45 and task 1.6 release record) and the task 1.7 move to vertex_images_20261208; flip both tasks to [x] with evidence; then rerun the vertex closeout. Historical old-path references stay unchanged: measure/tracks/reading_phase_1_20261127/release-4-commands.md lines 399-400; measure/runs/credential_rotation_20261206 logs and review JSON files; measure/runs/vertex_models_20261208 logs. In-progress ([~]) track lines in measure/tracks.md after this move: 1 (vertex_models_20261208).
+END_MEASURE_AGENT_RESULT

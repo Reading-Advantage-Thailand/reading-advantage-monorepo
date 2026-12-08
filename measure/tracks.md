@@ -51,8 +51,6 @@ This file tracks all major tracks for the project.
 - [ ] **Track: master CI green (light card)** *(master_ci_green_20261207)* — *created 2026-12-07 (PM order 20:35); queued* *Link: [./tracks/master_ci_green_20261207/](./tracks/master_ci_green_20261207/)*
   *Description: Master's CI has been red since before TS7. Real CI runs hid failures behind earlier failures. This card owns every red row so a red master stops hiding the next regression. The credential rotation and the next Reading release ship from master. No spec, no review; one light-gate task for each result.*
 
-- [~] **Track: Credential rotation after an owner left** *(credential_rotation_20261206)* — code scope done (1.2 [x], PR #14 merged b04bb9ad7). All tasks are [x]. Waiting only for the closeout round. *Link: [./tracks/credential_rotation_20261206/](./tracks/credential_rotation_20261206/)*
-  *Status: queued; task 1.2 [~] is in progress. The Vertex ADC code change is merged on local master (b18c737ba; Red f0982eb42) and not pushed. The PM funded task 1.2 on 2026-12-08 01:40 ICT: the remaining key carriers (apps/reading-advantage utils/storage.ts and others) move to keyless auth under light code gates, as a PR with no deploy. The PM runs the cloud steps per rotation-steps.md: IAM grant roles/aiplatform.user, secret replacement, old-key disable, database password rotation, and the OAuth client-secret date (task 1.5). A former project Owner of reading-advantage lost access 2026-12-05; keys and passwords made while he had access are rotated. Update 2026-12-08: release 4 passed. Ten keys are disabled. Task 1.7 moved to card cloudsql_proxy_key_20261208. Waiting only for the closeout round.*
 
 - [ ] **Track: Directory contract and gates** *(directory_contract_20261207)* — *created 2026-12-04; start the week of 2026-12-07, after the Reading cutover and TS7 Phase 7 closeout* *Link: [./tracks/directory_contract_20261207/](./tracks/directory_contract_20261207/)*
   *Status: queued (PM 2026-12-04). Track 1 of the auth and dashboards plan, size S. Plan: /home/daniebo/Desktop/advantage-pr/measure/tracks/pm_ops_20261129/auth-dashboards-plan-20261204.md (sources: the -astra and -fable files in the same folder).*
@@ -810,6 +808,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Credential rotation after an owner left** *(credential_rotation_20261206)* — *created 2026-12-06, archived 2026-12-08; done* *Link: [./archive/credential_rotation_20261206/](./archive/credential_rotation_20261206/)*
+  *Description: Keyless Vertex and ADC-only storage. Release 4 live on reading-advantage-web-00820-fen. Ten old keys disabled on 2026-12-08. Key 845259644e93 kept enabled and moved to card cloudsql_proxy_key_20261208. Evidence: measure/tracks/reading_phase_1_20261127/release-4-commands.md Run record.*
 
 - [x] **Track: TypeScript 7 Native Compiler Migration** *(typescript7_native_migration_20260710)* — *created 2026-07-10, archived 2026-12-08; shipped, acceptance lineage exception* *Link: [./archive/typescript7_native_migration_20260710/](./archive/typescript7_native_migration_20260710/)*
   *Shipped to master by PR #11 and PR #12; closed with a recorded acceptance lineage exception (owner PM, 2026-12-08), not a passing final acceptance*
