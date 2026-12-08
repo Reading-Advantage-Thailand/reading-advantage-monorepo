@@ -361,3 +361,13 @@ database remains the archive and is never deleted.
 
 ## Run record
 
+PM message 2026-12-08 10:15 ICT.
+
+- A: Cloud Build 24ca8b44-27e4-4f58-ad3c-a3e74151d701 SUCCESS (6m10s) from b04bb9ad7. Digest: `sha256:f275d94c355fd606c01c1cb668d9e3f2f49700c88a11b9ece9bd628823be9b51`.
+- B: Traffic is pinned 100 % to 00817-zup. The PM disabled triggers deploy-test and Main. New revision is reading-advantage-web-00819-tih, tag mono-b04bb9a, at 0 %. URL: https://mono-b04bb9a---reading-advantage-web-hxamzdhgwa-as.a.run.app. Image equals the digest. The five removed env names count 0. The secret list equals the 7 release-3 names exactly.
+- C: Signin returned 200. Demo login returned 200 (1 cookie). Admin login returned 200. Articles, article, mcq and saq returned 200. MCQ answer returned 200. Game complete returned 200. Xp-logs returned 200. Rating returned 200.
+- Vertex translate returned 500. The log shows Vertex 404 for `.../us-central1/publishers/google/models/gemini-2.0-flash-001`. The live revision 00817-zup gives the same 500 on its tag URL. Keyless auth reaches Vertex. The model name is the fault. The fault is live in production.
+- Storage wordlist (admin) returned 500. The log shows Vertex 404 for gemini-2.0-flash-lite. The log then shows TypeError "Cannot read properties of undefined (reading 'data')". No upload took place. The storage write is not proven. The bucket read before generation passed.
+- Sheet fault: An anonymous HEAD on a missing object answers 403, not 404. The pre-check must be "gcloud storage ls" by the PM.
+- D/E/F/G were not run. Traffic stays on 00817-zup. No key is disabled. Revision 00819-tih stays at 0 %. Release 4 (track vertex_models_20261208) repeats the run from the new merge commit.
+
