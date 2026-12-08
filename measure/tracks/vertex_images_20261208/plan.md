@@ -28,4 +28,5 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   Review A PASS at 9adf22be4 (route openai/gpt-6.2-sol#high). Evidence: measure/runs/vertex_images_20261208/review-a-9adf22b.json.
   PR 16 checks: architecture hash step red (old, owner master_ci_green task 1.15); app check lost its runner (infrastructure); local tests 5 suites exit 0.
 - [x] 1.5 Include it in the next release sheet (measure/tracks/reading_phase_1_20261127/release-5-commands.md). [commit: 6c0eb88]
-- [~] 1.6 PM runs release 5 from measure/tracks/reading_phase_1_20261127/release-5-commands.md; the tag-URL image proof must pass before the traffic move.
+- [x] 1.6 PM runs release 5 from measure/tracks/reading_phase_1_20261127/release-5-commands.md; the tag-URL image proof must pass before the traffic move. [commit: 547e41c]
+  Release 5 passed on the tag URL (real image generated: PNG 1024 x 1024, 1855335 bytes, public GET 200, 0 'Failed to generate image' lines), traffic on reading-advantage-web-00822-zec at 13:29:49Z, 0 ERROR lines in the watch window; evidence: reading_phase_1_20261127/release-5-commands.md Run record.
