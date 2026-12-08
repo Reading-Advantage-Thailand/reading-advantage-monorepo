@@ -40,6 +40,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=8080
 WORKDIR /app
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
+# The audio step of article generation runs ffmpeg and ffprobe (packages/utils/src/ffmpeg-process.ts).
+RUN apk add --no-cache ffmpeg
 COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/.next/static ./apps/reading-advantage/.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/apps/reading-advantage/public ./apps/reading-advantage/public
