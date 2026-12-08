@@ -277,7 +277,9 @@ describe("S2 adversarial - old claim families, with case, dash, and white space 
     expect(full).toBe(starts.length);
   });
 
-  it("holds no date that the pinned sources do not carry", () => {
+  // Local-only: this case reads the pinned sources from the advantage-pr clone with git show.
+  // A CI runner holds no such clone, so the case skips there and runs on a dev machine.
+  it.skipIf(!pinReadable())("holds no date that the pinned sources do not carry", () => {
     const sources = CURRICULUM_SOURCE_PATHS.map((path) => pinnedText(path)).join("\n");
     const dates = new Set(graphText.match(/\b20\d\d-\d\d-\d\d\b/g) ?? []);
     const missing = [...dates].filter((date) => !sources.includes(date));
