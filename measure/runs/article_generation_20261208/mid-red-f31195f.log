@@ -24,3 +24,41 @@ Failing tests:
 Reason: the runner stage has no apk ffmpeg install line.
 
 Both commands fail with assertion failures. No import error occurs. No syntax error occurs.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+track: article_generation_20261208
+phase: 1
+task: 1.5 (Red part)
+baseline_sha: f31195fb907d14fe1005f2d3859769e1db434354
+phase_base_sha: f31195fb907d14fe1005f2d3859769e1db434354
+role_base_sha: f31195fb907d14fe1005f2d3859769e1db434354
+commits:
+  - e27cd4532a0898d85e0bfa0f53e0ec919c5b573e test(reading): red sublevel gate and runtime ffmpeg tests (track_id: article_generation_20261208)
+  - edb4249683646040bfd0038746c8f9f240406565 docs(measure): record 1.1-1.4 findings and red evidence (track_id: article_generation_20261208)
+tests_run:
+  - path: apps/reading-advantage/__tests__/ai/content-quality-gate.test.ts
+    command: cd apps/reading-advantage && pnpm exec jest __tests__/ai/content-quality-gate.test.ts
+    exit_code: 1
+    result: 4 failed, 7 passed, 11 total
+    failing:
+      - accepts a B1 request when the calculated level is B1- (expect 200, received 400)
+      - accepts an A2 request when the calculated level is A2- (expect 200, received 400)
+      - accepts an A2 request when the calculated level is A2+ (expect 200, received 400)
+      - accepts a B2 request when the calculated level is B1+ (gap 1) (expect 200, received 400)
+  - path: scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs
+    command: pnpm exec vitest run scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs
+    exit_code: 1
+    result: 2 failed, 2 total
+    failing:
+      - installs ffmpeg with apk in the runner stage (runner stage has no apk ffmpeg install line)
+      - installs ffmpeg before the USER nextjs line (no apk ffmpeg install line to locate)
+files_changed:
+  - apps/reading-advantage/__tests__/ai/content-quality-gate.test.ts
+  - scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs
+  - measure/tracks/article_generation_20261208/plan.md
+  - measure/runs/article_generation_20261208/mid-red-f31195f.log
+plan_updates: Tasks 1.1-1.4 marked [x] with [commit: e27cd45] and finding lines with file:line. Task 1.5 marked [~] with Red evidence lines (test paths, e27cd45, exit 1 results).
+known_failures: The 6 failing tests listed in tests_run. All are assertion failures on the intended missing behaviour. No import error occurs. No syntax error occurs. The B1/C2-, C2/A1, and B1/unknown rejection cases pass and must keep passing.
+handoff: Green strips the sublevel sign in cefrLevelGap and adds RUN apk add --no-cache ffmpeg to the runner stage before USER nextjs. The requested first commit subject was 109 characters, so it was shortened to 97 characters. Unrelated dirty paths were preserved and were not staged.
+END_MEASURE_AGENT_RESULT
