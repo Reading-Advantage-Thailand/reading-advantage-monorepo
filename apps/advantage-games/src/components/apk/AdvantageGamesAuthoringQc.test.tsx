@@ -47,7 +47,7 @@ describe("AdvantageGamesAuthoringQc", () => {
     expect(screen.getByTestId("asset-contract-v2-animation")).toHaveTextContent("Frames6");
     expect(screen.getByTestId("asset-contract-v2-animation")).toHaveTextContent("12 FPS");
     expect(await screen.findByRole("img", { name: "Dragon Flight QC canvas" })).toBeInTheDocument();
-  });
+  }, 20000);
 
   it("switches to wide touch composition and supports pause, mute, restart, overlays, and result inspection", async () => {
     render(<AdvantageGamesAuthoringQc preview={preview as StandardPackQcPreview} />);

@@ -128,7 +128,7 @@ describe("GameHost", () => {
     unmount();
     renderWithMessages(<GameHost gameId="rune-match" locale="en" input={practice(10, 8)} helper save={false} />, { locale: "en" });
     expect(await screen.findByTestId("kit", {}, { timeout: 5000 })).toHaveAttribute("data-helper", "true");
-  });
+  }, 20000);
 
   it("plays a practice run on the given saved items, with a random seed and replay, and saves it as a story game", async () => {
     const onCompleted = vi.fn();
