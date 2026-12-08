@@ -89,10 +89,16 @@ describe("POST /api/auth/logout", () => {
   it("uses only the local session adapter in explicit legacy mode", async () => {
     mocks.legacyMode.mockReturnValue(true);
 
-    const response = await POST(request());
+    const sentRequest = request();
+    const response = await POST(sentRequest);
 
     expect(response.status).toBe(200);
-    expect(mocks.handleLogout).toHaveBeenCalledWith(request());
+    // Identity, not deep equality: two distinct NextRequest objects hold
+    // version-specific Request internals, so a structural comparison of a
+    // second request() fails on some Node versions. The route must forward
+    // the very request it received.
+    expect(mocks.handleLogout.mock.calls).toHaveLength(1);
+    expect(mocks.handleLogout.mock.calls[0]?.[0]).toBe(sentRequest);
     expect(mocks.oidcLogout).not.toHaveBeenCalled();
   });
 });
