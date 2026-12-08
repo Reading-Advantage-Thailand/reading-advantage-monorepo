@@ -1,0 +1,54 @@
+# Green log — Primary level 5-9 intake, phase 1 task 1.3 (2026-12-09)
+
+Role `measure-jr-green`. Track `primary_level_intake_20261209`, phase 1, task 1.3.
+Branch `master`. No push.
+
+## Baselines
+
+`phase_base_sha=a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2`.
+`role_base_sha=5ddad9edf1c31d13894caaf4773759a53a3897b9`.
+The committed Red change `462b71f9337f3a2688855bdf52eb6f5618652a4e` is inside `phase_base_sha..HEAD`.
+The checkout had unrelated dirty and untracked paths at start. They remain untouched.
+
+## Changes
+
+- Added the strict typed `db.new` schema and documented `linked-new`.
+- The importer checks the injected article first for `db.new`, respects that mapping over legacy and metadata ids, and writes only article-level tag links.
+- Added the eleven level 5-9 book mappings and included `linked-new` in CLI counts.
+- Updated `mapping.test.ts` to expect all sixteen keys.
+- Updated `catalogue-build-contract.test.ts` to check that its five archive folders remain covered by `BOOKS`. Levels 5-9 use the CLI after Workbooks approval, not that Cloud Build archive.
+- No new files were added by the implementation.
+
+## Verification
+
+- Before implementation, `cd packages/domain && pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts` exited 1 with the expected Red failures.
+- After implementation, the same targeted command exited 0: 21 tests passed.
+- `cd packages/domain && pnpm exec vitest run src/primary-books` exited 0: 17 files and 196 tests passed.
+- `cd packages/domain && pnpm exec tsc --noEmit` exited 0.
+- Changed-file ESLint exited 0.
+- The 22 matching `apps/primary-advantage` tests exited 0: 159 tests passed.
+- `bash measure/doctor.sh` exited 1 because the architecture check reported: `V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes`. The doctor reported no boundary verdict.
+- The first app-test invocation used an incorrect path base and selected no files. Its empty selection started the full app suite, which reported two unrelated unhandled `window is not defined` errors. The corrected focused invocation passed all matching tests.
+- `repo-graph update` refreshed all seven changed TypeScript files. The first update used the documented `incompatible-schema` full-scan fallback; the follow-up update completed incrementally.
+
+## BOOKS test references
+
+`mapping.test.ts` pinned five keys and now pins the sixteen expected keys.
+`catalogue-build-contract.test.ts` pinned equality with the five archive folders and now checks coverage only.
+The committed Red `level-intake.test.ts` checks the eleven new keys and remains unchanged.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: primary_level_intake_20261209
+phase: phase 1
+task: 1.3 (Green part)
+baseline_sha: 5ddad9edf1c31d13894caaf4773759a53a3897b9
+phase_base_sha: a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2
+role_base_sha: 5ddad9edf1c31d13894caaf4773759a53a3897b9
+commits: 189b007b2faef86ee2278acaa88ef76ae9851a86 (implementation); plan evidence and this log are in the separate follow-up commit
+tests_run: `cd packages/domain && pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts` exited 1 before implementation and 0 after; `pnpm exec vitest run src/primary-books` exited 0; `pnpm exec tsc --noEmit` exited 0; changed-file ESLint exited 0; 22 matching Primary app tests exited 0; `bash measure/doctor.sh` exited 1 on the architecture analyzer snapshot mismatch. Full outputs are above.
+files_changed: packages/domain/src/primary-books/package-schema.ts; packages/domain/src/primary-books/contracts.ts; packages/domain/src/primary-books/import.ts; packages/domain/src/primary-books/mapping.ts; packages/domain/scripts/import-lesson-packages.ts; packages/domain/src/primary-books/__tests__/mapping.test.ts; packages/domain/src/primary-books/__tests__/catalogue-build-contract.test.ts; measure/tracks/primary_level_intake_20261209/plan.md; measure/runs/primary_level_intake_20261209/jr-green-5ddad9e.log
+plan_updates: task 1.3 marked [x] with implementation SHA `189b007b2faef86ee2278acaa88ef76ae9851a86`; Green gate evidence added, including both test edits and the archive/CLI reason
+known_failures: `bash measure/doctor.sh` cannot produce a boundary verdict because the architecture analyzer snapshot hash mismatches current bytes; an initial app-test command selected no files due to an incorrect path base and its empty selection ran the full app suite with two unrelated unhandled `window is not defined` errors; the corrected 22-file focused app suite passed
+handoff: task 1.3 is complete. Both permitted test edits are documented above. The targeted Red command now exits 0. No product files were added. `phase_base_sha=a3bf5fe4919c978d87f5a8c6c06030f662dfd8c2`; final Green HEAD is the plan-evidence commit that adds this log. The BOOKS-key tests are the updated mapping assertion, the corrected archive coverage assertion, and the unchanged committed Red checks in level-intake.test.ts.
+END_MEASURE_AGENT_RESULT
