@@ -33,7 +33,7 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   Correction (Review A F1): image-generator.ts uses googleImages. Article generation awaits it (generator-controller.ts:429,868). Story generation calls it (stories-generator.ts:144,307). Story generation deletes the story on failure (stories-generator.ts:150,320).
   Article and story generation still fail on the image step after this change. This change does not restore article and story generation.
   This change restores translate, wordlist, rating, topic, question and audio text calls. This change restores the text part of article and story generation.
-- [ ] 1.2 PM step. The PM lists the models served in us-central1 for gemini-2.0-flash-001, gemini-2.0-flash-lite, gemini-2.5-pro and imagen-4.0-generate-001, and names a served replacement for each retired name.
+- [x] 1.2 PM step. The PM lists the models served in us-central1 for gemini-2.0-flash-001, gemini-2.0-flash-lite, gemini-2.5-pro and imagen-4.0-generate-001, and names a served replacement for each retired name. [commit: 3ccff56]
   Source: Google Vertex model-versions page, read 2026-12-08, https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
   Decision (orchestrator, 2026-12-08): the work does not wait for the PM. Red and Green use the replacement names that the Google page lists. The PM still checks the names in us-central1 with a real call before release 4 (task 1.6). If the PM serves a different name, one line in utils/google.ts changes.
   Historical, replaced by the final map:
@@ -43,6 +43,7 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   - imagen-4.0-generate-001: retired 2026-06-30. Replacement: gemini-2.5-flash-image. image-generator.ts:5,22 uses googleImages. The googleImages line stays unchanged in this change.
   Final names: the PM's real calls on 2026-12-08 16:05 set the location to global. Global serves gemini-3.5-flash and gemini-3.5-flash-lite. us-central1 does not serve them. Green uses these values.
   FINAL MAP (use this): location global; googleModel gemini-3.5-flash; googleModelAudio gemini-3.5-flash-lite; googleFlashThinking gemini-3.5-flash; googleProPrewiew gemini-3.5-flash; googleImages unchanged (separate card)
+  Evidence: the PM's real Vertex calls on 2026-12-08 16:05 ICT named the final map (location global; gemini-3.5-flash; gemini-3.5-flash-lite); release 4 proved the names live on the tag URL (see task 1.6).
 - [x] 1.3 Red then Green (light gates): replace the names in apps/reading-advantage/utils/google.ts and other files. Keep each caller's behaviour. Tests use fakes and assert the new names. Red commit: 7fd8e1ca3c4bb506f49d674f6fa3defe2d6180c0. Green commit: fdfe205be1185fef76712eb100d28d5d94d38f67.
   Red evidence: apps/reading-advantage/__tests__/utils/google-models.test.ts at 7fd8e1ca3c4bb506f49d674f6fa3defe2d6180c0; jest exits 1 with 6 failed and 11 passed (items 1, 2 and 4(a) fail; items 3 and 4(b) pass).
   Green evidence: commit fdfe205be1185fef76712eb100d28d5d94d38f67. Jest gate exits 0 with 3 suites passed, 26 tests passed (google-models, google-vertex-adc, translate-stored). check-types exits 0. The one test edit sets the location assertion in google-vertex-adc.test.ts from us-central1 to global.
@@ -52,4 +53,5 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
 - [x] 1.5 Make measure/tracks/reading_phase_1_20261127/release-4-commands.md from release-3-commands.md: build from the new merge commit. Fix the storage pre-check to "gcloud storage ls" run by the PM. Done (commit: e62486823e3e6bf848d6248215f85fce89504261).
 - [x] 1.6 PM runs release 4 from measure/tracks/reading_phase_1_20261127/release-4-commands.md. The tag-URL proof of translate plus wordlist upload must pass before the traffic move and the key disables. Then close credential_rotation_20261206 task 1.5a and 1.6. [commit: 8d9be66]
   Release 4 passed on the tag URL (translate 200 with 49 sentences, wordlist upload 200 and public object, no us-central1 log line), traffic on reading-advantage-web-00820-fen at 10:03:17Z, 0 ERROR lines in the watch window; evidence: reading_phase_1_20261127/release-4-commands.md Run record.
-- [ ] 1.7 Image repair is a separate card vertex_images_20261208 (imagen retired; replacement needs a predict to generateContent request change; PM checks gemini-2.5-flash-image in global).
+- [x] 1.7 Image repair is a separate card vertex_images_20261208 (imagen retired; replacement needs a predict to generateContent request change; PM checks gemini-2.5-flash-image in global). [commit: 09cdaf6]
+  Evidence: the image repair moved to card measure/tracks/vertex_images_20261208/plan.md (Red, Green and Review A are done there).
