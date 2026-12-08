@@ -39,7 +39,7 @@ const google = createVertex({
 const googleModelAudio = "gemini-3.5-flash-lite";
 const googleModel = "gemini-3.5-flash";
 const googleFlashThinking = "gemini-3.5-flash";
-const googleImages = "imagen-4.0-generate-001";
+const googleImages = "gemini-3.1-flash-image";
 const googleProPrewiew = "gemini-3.5-flash";
 
 export {
