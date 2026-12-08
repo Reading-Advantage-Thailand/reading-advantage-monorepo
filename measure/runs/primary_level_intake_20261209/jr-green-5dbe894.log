@@ -1,0 +1,18 @@
+# Jr Green log — Primary level 5-9 intake, phase 1 task 1.3, round 4
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+track: primary_level_intake_20261209
+phase: phase 1
+task: 1.3 Green round 4; Review A round 2 finding F2
+baseline_sha: 5dbe894e5a4c62b581b6e2aa4e27cc15535c9511
+phase_base_sha: 4601e531fd3a24808113dfbaa677acee8974ea6a
+role_base_sha: 5dbe894e5a4c62b581b6e2aa4e27cc15535c9511
+commits: b4f1a388f0e66a12c4c00fea2a2574eef0321b5b (implementation); separate plan-evidence commit contains this log
+tests_run: Initial `cd packages/domain && pnpm exec vitest run src/primary-books/__tests__/level-intake.test.ts` exited 1 on the three new stateful cases. After implementation, the same targeted command exited 0. `pnpm exec vitest run src/primary-books src/primary-mastery` exited 0. `pnpm exec tsc --noEmit` exited 0. `pnpm exec eslint src/primary-books/import.ts` exited 0. Primary Advantage Vitest on files selected by `git grep -l -E 'importLessonPackage|primary-books' -- apps/primary-advantage` exited 0. `repo-graph update` completed for `import.ts`.
+files_changed: `packages/domain/src/primary-books/import.ts`; `measure/tracks/primary_level_intake_20261209/plan.md`; `measure/runs/primary_level_intake_20261209/jr-green-5dbe894.log`
+plan_updates: Added Green round 4 evidence under task 1.3 with code commit `b4f1a388f0e66a12c4c00fea2a2574eef0321b5b` and gate outcomes. The task's first line was not changed. Task 1.5 remains in progress for re-review.
+known_failures: None for the required Green gates. The graph update completed; no repo-graph defect was observed (no-report-warranted).
+handoff: The importer now carries `articleSource: "db.new"` into the written lesson JSON when a failed re-injection decides null and the existing linked row has that marker. The marker remains only while the stored article link remains. A row without the marker does not gain one. The skipped branch and dry-run decision remain unchanged. Round 4 tests were not edited. The targeted Red command now exits 0. No new production files were added. Immutable `phase_base_sha`: `4601e531fd3a24808113dfbaa677acee8974ea6a`. Green implementation HEAD: `b4f1a388f0e66a12c4c00fea2a2574eef0321b5b`; the evidence commit is documentation-only.
+dispositions: F2=FIX
+END_MEASURE_AGENT_RESULT
