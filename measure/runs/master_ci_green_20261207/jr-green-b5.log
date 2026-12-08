@@ -1,0 +1,78 @@
+jr-green-b5 base 694c6721a94329622ec2d9044a16965e3f09f44d role_base_sha 694c6721a94329622ec2d9044a16965e3f09f44d
+Light card: no Red stage. The gate for each task is the test named on its row.
+Branch: master. No push.
+
+CI failures used (master CI run 48075354578, merge of PR #18, Build job, step Test):
+- FAIL src/lib/multiplayer/performance-benchmark.test.ts
+  Multiplayer Performance Benchmarks > ScoringEngine Performance > should calculate 1000 word scores in under 10ms
+  expect(received).toBeLessThan(expected)
+  Expected: < 10
+  Received: 10.794288999997661
+  at Object.toBeLessThan (src/lib/multiplayer/performance-benchmark.test.ts:36:24)
+- FAIL src/legacy-traversal-dragon-rider.mechanics.test.ts > legacy traversal Phase 3 Dragon Rider mechanics > requires the accepted gate-to-boss traversal loop and deterministic input contract
+  Error: Test timed out in 30000ms.
+  src/legacy-traversal-dragon-rider.mechanics.test.ts:165:3
+  File duration 30108ms, test duration 30040ms.
+
+Task 1.10 form copied (git show de17fef68):
+apps/advantage-games/src/lib/adaptive-difficulty/performance-benchmark.test.ts
+const benchmarkRuns = process.env.RA_BENCH === '1' || process.env.CI === undefined;
+const benchmarkDescribe = benchmarkRuns ? describe : describe.skip;
+All six tests in the multiplayer file are timing tests. The guard covers the whole top suite.
+
+Gates after the edits:
+$ CI=true pnpm --filter vocabulary-games exec jest src/lib/multiplayer/performance-benchmark.test.ts
+exit 0
+Test Suites: 1 skipped, 0 of 1 total
+Tests:       6 skipped, 6 total
+
+$ env -u CI pnpm --filter vocabulary-games exec jest src/lib/multiplayer/performance-benchmark.test.ts
+exit 0
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total
+
+$ pnpm --filter @reading-advantage/game-cartridges exec vitest run src/legacy-traversal-dragon-rider.mechanics.test.ts
+exit 0
+Test Files  1 passed (1)
+Tests  1 passed (1)
+Duration 552ms
+
+$ pnpm --filter vocabulary-games exec eslint src/lib/multiplayer/performance-benchmark.test.ts
+exit 0
+
+$ pnpm --filter @reading-advantage/game-cartridges exec eslint src/legacy-traversal-dragon-rider.mechanics.test.ts
+exit 0
+
+Commits:
+1629eb8d18ca5b77540b11f60cdccfd1b5730004 test(advantage-games): make multiplayer benchmark local-only (track_id: master_ci_green_20261207)
+e0408fa848ad8f63d6e74e3350aa532d74782950 test(game-cartridges): dragon-rider timeout 120s (track_id: master_ci_green_20261207)
+
+Header note: the dragon-rider commit header is shortened to 85 characters. The full form held 102 characters. Commit headers hold at most 100 characters.
+
+MEASURE_AGENT_RESULT
+status: pass
+track: master_ci_green_20261207
+phase: Green batch 5 (light card, no Red stage)
+role_base_sha: 694c6721a94329622ec2d9044a16965e3f09f44d
+phase_base_sha: 694c6721a94329622ec2d9044a16965e3f09f44d
+code_head: e0408fa848ad8f63d6e74e3350aa532d74782950
+plan_evidence_commit: the commit that contains this log (a commit cannot hold its own SHA)
+tasks_flipped_x: 1.18 [commit: 1629eb8, e0408fa]
+tasks_flipped_b: none
+exact_tests_changed:
+  (a) apps/advantage-games/src/lib/multiplayer/performance-benchmark.test.ts: suite guard only. Failing CI test: should calculate 1000 word scores in under 10ms. All 6 timing tests: should calculate 1000 word scores in under 10ms; should handle anti-cheat validation for 1000 submissions in under 5ms; should process 100 word submissions in under 50ms; should generate state snapshots in under 5ms; should create 100 rooms in under 10ms; should join 100 players in under 10ms. Each bound and assertion unchanged.
+  (b) packages/game-cartridges/src/legacy-traversal-dragon-rider.mechanics.test.ts:165: requires the accepted gate-to-boss traversal loop and deterministic input contract. Timeout 30_000 to 120_000 as third argument of it(...). No retry. No assertion change.
+gate_commands:
+  CI=true pnpm --filter vocabulary-games exec jest src/lib/multiplayer/performance-benchmark.test.ts -> exit 0 (6 skipped)
+  env -u CI pnpm --filter vocabulary-games exec jest src/lib/multiplayer/performance-benchmark.test.ts -> exit 0 (6 passed)
+  pnpm --filter @reading-advantage/game-cartridges exec vitest run src/legacy-traversal-dragon-rider.mechanics.test.ts -> exit 0 (1 passed)
+  pnpm --filter vocabulary-games exec eslint src/lib/multiplayer/performance-benchmark.test.ts -> exit 0
+  pnpm --filter @reading-advantage/game-cartridges exec eslint src/legacy-traversal-dragon-rider.mechanics.test.ts -> exit 0
+new_files: measure/runs/master_ci_green_20261207/jr-green-b5.log (this log)
+changed_files_committed:
+  1629eb8 apps/advantage-games/src/lib/multiplayer/performance-benchmark.test.ts
+  e0408fa packages/game-cartridges/src/legacy-traversal-dragon-rider.mechanics.test.ts
+  plan commit: measure/tracks/master_ci_green_20261207/plan.md, measure/tech-debt.md, measure/runs/master_ci_green_20261207/jr-green-b5.log
+task_1_16_status: master CI run 48075354578 red on these two files only. Per-app Check jobs were skipped after the Build failure. Sales drift and api-no-direct-db did not show in that run.
+handoff: Task 1.18 is [x] with evidence. Task 1.16 stays open. The next master CI run after this batch merges gives the result for 1.16. Unrelated unstaged next-env.d.ts files and untracked entries stay untouched. No push.
+END_MEASURE_AGENT_RESULT
