@@ -7,6 +7,8 @@ import {
   primaryArticleObjectives,
   primaryArticleWordNodes,
   primaryBookLessons,
+  primaryBookSeries,
+  primaryBooks,
   primaryLegacyIdMap,
   primaryQuestionObjectives,
   sentencsAndWordsForFlashcards,
@@ -357,5 +359,214 @@ describe("re-import of a linked-new lesson", () => {
     expect(mock.update).toHaveBeenCalledTimes(1);
     expect(tablesOf(mock.delete)).toContain(multipleChoiceQuestions);
     expect(tablesOf(mock.insert)).toContain(multipleChoiceQuestions);
+  });
+});
+
+/** The article id of the failed re-injection in the stateful sequences. */
+const MISSING = "99999999-9999-4999-8999-999999999999";
+
+/** A stored lesson row: the article link and the package JSON. */
+type StoredLesson = { articleId: string | null; package: Record<string, unknown> };
+
+/** One write the stateful fake recorded. */
+type FakeWrite = { op: "insert" | "update" | "delete"; table: unknown; values?: unknown; set?: unknown };
+
+/** A stateful fake DB: it keeps the lesson row and the article ids between calls. */
+interface StatefulFake {
+  select: (projection?: unknown) => {
+    from: (table: unknown) => {
+      where: (condition: unknown) => {
+        limit: (count?: number) => Promise<unknown[]>;
+        then: (onFulfilled?: (v: unknown) => unknown, onRejected?: (e: unknown) => unknown) => Promise<unknown>;
+      };
+    };
+  };
+  insert: (table: unknown) => { values: (values: unknown) => unknown };
+  update: (table: unknown) => { set: (set: unknown) => { where: (condition: unknown) => Promise<unknown[]> } };
+  delete: (table: unknown) => { where: (condition: unknown) => Promise<unknown[]> };
+  transaction: (fn: (tx: unknown) => unknown) => Promise<unknown>;
+  articles: Set<string>;
+  lessons: Map<string, StoredLesson>;
+  writes: FakeWrite[];
+}
+
+/**
+ * Builds a small stateful fake DB for a re-import sequence.
+ * @param seed The articles that exist and the lesson rows already stored.
+ * @returns The fake DB, with its articles, lessons, and recorded writes.
+ */
+function statefulDb(seed: { articles?: string[]; lessons?: Record<string, StoredLesson> } = {}): StatefulFake {
+  const articleIds = new Set(seed.articles ?? []);
+  const lessons = new Map<string, StoredLesson>(Object.entries(seed.lessons ?? {}));
+  const writes: FakeWrite[] = [];
+
+  const paramsOf = (condition: unknown): string[] => {
+    const chunks = (condition as { queryChunks?: unknown[] } | undefined)?.queryChunks ?? [];
+    return chunks.flatMap((chunk) => {
+      const value = (chunk as { value?: unknown } | undefined)?.value;
+      return typeof value === "string" ? [value] : [];
+    });
+  };
+
+  const select = (_projection?: unknown) => ({
+    from(table: unknown) {
+      const rowsFor = (condition: unknown): unknown[] => {
+        if (table === primaryBookLessons) {
+          const [key] = paramsOf(condition);
+          const row = lessons.get(key);
+          return row ? [{ articleId: row.articleId, package: row.package }] : [];
+        }
+        if (table === articles) {
+          const [id] = paramsOf(condition);
+          return articleIds.has(id) ? [{ id }] : [];
+        }
+        return [];
+      };
+      return {
+        where(condition: unknown) {
+          return {
+            limit: (_count?: number) => Promise.resolve(rowsFor(condition)),
+            then: (onFulfilled?: (v: unknown) => unknown, onRejected?: (e: unknown) => unknown) => Promise.resolve(rowsFor(condition)).then(onFulfilled, onRejected),
+          };
+        },
+      };
+    },
+  });
+
+  const insert = (table: unknown) => ({
+    values(values: unknown) {
+      let conflict: { set?: Record<string, unknown> } | undefined;
+      let committed = false;
+      const commit = () => {
+        if (committed) return;
+        committed = true;
+        writes.push({ op: "insert", table, values, set: conflict?.set });
+        const row = (values ?? {}) as Record<string, unknown>;
+        if (table === articles) articleIds.add(String(row.id));
+        if (table === primaryBookLessons) {
+          const key = String(row.key);
+          const prior = lessons.get(key);
+          const set = conflict?.set;
+          const articleId = set && "articleId" in set ? (set.articleId as string | null) : prior ? prior.articleId : ((row.articleId as string | null) ?? null);
+          const storedPackage = (set?.package ?? row.package ?? {}) as Record<string, unknown>;
+          lessons.set(key, { articleId: articleId ?? null, package: storedPackage });
+        }
+      };
+      const builder = {
+        onConflictDoUpdate(args: { set?: Record<string, unknown> }) { conflict = args; return builder; },
+        onConflictDoNothing() { return builder; },
+        returning() {
+          commit();
+          if (table === primaryBookSeries) return Promise.resolve([{ id: "series-id" }]);
+          if (table === primaryBooks) return Promise.resolve([{ id: "book-id" }]);
+          return Promise.resolve([]);
+        },
+        execute() { commit(); return Promise.resolve([]); },
+        then(onFulfilled?: (v: unknown) => unknown, onRejected?: (e: unknown) => unknown) {
+          commit();
+          return Promise.resolve([]).then(onFulfilled, onRejected);
+        },
+      };
+      return builder;
+    },
+  });
+
+  const update = (table: unknown) => ({
+    set(set: unknown) {
+      return {
+        where: (_condition: unknown) => {
+          writes.push({ op: "update", table, set });
+          return Promise.resolve([]);
+        },
+      };
+    },
+  });
+
+  const remove = (table: unknown) => ({
+    where: (_condition: unknown) => {
+      writes.push({ op: "delete", table });
+      return Promise.resolve([]);
+    },
+  });
+
+  let fake: StatefulFake;
+  const transaction = async (fn: (tx: unknown) => unknown) => fn(fake);
+  fake = { select, insert, update, delete: remove, transaction, articles: articleIds, lessons, writes };
+  return fake;
+}
+
+/** The writes of one operation, or of one table, in a fake. */
+function fakeWrites(fake: StatefulFake, op?: FakeWrite["op"], table?: unknown): FakeWrite[] {
+  return fake.writes.filter((write) => (op === undefined || write.op === op) && (table === undefined || write.table === table));
+}
+
+/** The stored package JSON of a fake lesson row. */
+function storedPackage(fake: StatefulFake, key: string): Record<string, unknown> {
+  return fake.lessons.get(key)!.package;
+}
+
+describe("stateful re-import of a db.new lesson", () => {
+  const KEY = "o3-2/1";
+
+  it("keeps the db.new link and marker through an unmapped import and then skips the replace (S1)", async () => {
+    const fake = statefulDb({ articles: [DB_NEW] });
+
+    const linked = await importLessonPackage({ db: fake as unknown as DB, pkg: packageWithoutTags({ new: newBlock() }), sourceFile: "q5/01.json" });
+    expect(linked).toMatchObject({ action: "linked-new", articleId: DB_NEW });
+    expect(fake.lessons.get(KEY)).toMatchObject({ articleId: DB_NEW });
+    expect(storedPackage(fake, KEY).articleSource).toBe("db.new");
+
+    const unmapped = await importLessonPackage({ db: fake as unknown as DB, pkg: packageWithoutTags({ new: newBlock({ articleId: MISSING }) }), sourceFile: "q5/01.json" });
+    expect(unmapped).toMatchObject({ action: "unmapped", reason: "db.new.articleId not found" });
+    // F1: the stored link stays. F2: the marker must stay with it, or the next import replaces the article.
+    expect(fake.lessons.get(KEY)!.articleId).toBe(DB_NEW);
+    expect(storedPackage(fake, KEY).articleSource).toBe("db.new");
+
+    const writesBefore = fake.writes.length;
+    const skipped = await importLessonPackage({ db: fake as unknown as DB, pkg: packageWithoutTags({}), sourceFile: "q5/01.json" });
+    expect(skipped).toMatchObject({ action: "skipped", reason: "lesson is linked by db.new; the package has no db.new; content not replaced", articleId: DB_NEW });
+    const later = fake.writes.slice(writesBefore);
+    expect(later.filter((write) => write.op === "update" && write.table === articles)).toHaveLength(0);
+    for (const table of QUESTION_TABLES) expect(later.filter((write) => write.table === table)).toHaveLength(0);
+    expect(later.filter((write) => write.table === primaryQuestionObjectives)).toHaveLength(0);
+    expect(fake.lessons.get(KEY)!.articleId).toBe(DB_NEW);
+    expect(storedPackage(fake, KEY).articleSource).toBe("db.new");
+  });
+
+  it("keeps the marked lesson decision in a dry run after the failed re-injection (S2)", async () => {
+    const fake = statefulDb({ articles: [DB_NEW] });
+    await importLessonPackage({ db: fake as unknown as DB, pkg: packageWithoutTags({ new: newBlock() }), sourceFile: "q5/01.json" });
+    await importLessonPackage({ db: fake as unknown as DB, pkg: packageWithoutTags({ new: newBlock({ articleId: MISSING }) }), sourceFile: "q5/01.json" });
+
+    const writesBefore = fake.writes.length;
+    const result = await importLessonPackage({ db: fake as unknown as DB, pkg: packageWithoutTags({}), sourceFile: "q5/01.json", dryRun: true });
+    expect(result).toMatchObject({ action: "skipped", reason: "lesson is linked by db.new; the package has no db.new; content not replaced", articleId: DB_NEW });
+    expect(fake.writes.length).toBe(writesBefore);
+    expect(fake.lessons.get(KEY)!.articleId).toBe(DB_NEW);
+    expect(storedPackage(fake, KEY).articleSource).toBe("db.new");
+  });
+
+  it("keeps or drops the marker by the stored link, and rewrites both on a new link (S3)", async () => {
+    // A stored marker plus a retained article id keeps the marker.
+    const kept = statefulDb({ lessons: { [KEY]: { articleId: EXISTING, package: { articleSource: "db.new", glossary: [] } } } });
+    const unmapped = await importLessonPackage({ db: kept as unknown as DB, pkg: packageWithoutTags({ new: newBlock({ articleId: MISSING }) }), sourceFile: "q5/01.json" });
+    expect(unmapped).toMatchObject({ action: "unmapped", reason: "db.new.articleId not found" });
+    expect(kept.lessons.get(KEY)!.articleId).toBe(EXISTING);
+    expect(storedPackage(kept, KEY).articleSource).toBe("db.new");
+
+    // A stored lesson without the marker keeps no marker and takes the old replace path.
+    const plain = statefulDb({ lessons: { [KEY]: { articleId: EXISTING, package: { glossary: [] } } } });
+    const replaced = await importLessonPackage({ db: plain as unknown as DB, pkg: samplePackage(), sourceFile: "origins-3.2/p01.json", newId: () => DB_NEW });
+    expect(replaced).toMatchObject({ action: "new-article", articleId: EXISTING });
+    expect(fakeWrites(plain, "update", articles)).toHaveLength(1);
+    expect(storedPackage(plain, KEY).articleSource).toBeUndefined();
+
+    // A successful db.new link to a different existing article rewrites the link and the marker.
+    const other = "77777777-7777-4777-8777-777777777777";
+    const relinked = statefulDb({ articles: [other], lessons: { [KEY]: { articleId: EXISTING, package: { articleSource: "db.new" } } } });
+    const linked = await importLessonPackage({ db: relinked as unknown as DB, pkg: packageWithoutTags({ new: newBlock({ articleId: other }) }), sourceFile: "q5/01.json" });
+    expect(linked).toMatchObject({ action: "linked-new", articleId: other });
+    expect(relinked.lessons.get(KEY)!.articleId).toBe(other);
+    expect(storedPackage(relinked, KEY).articleSource).toBe("db.new");
   });
 });
