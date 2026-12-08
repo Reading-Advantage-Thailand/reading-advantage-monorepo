@@ -5,8 +5,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   session: { user: { id: "t1", role: "TEACHER", schoolId: "school-1" } } as Record<string, unknown> | null,
   recordHelpEvent: vi.fn(),
+  getTenantDB: vi.fn(() => ({})),
 }));
-vi.mock("@reading-advantage/db", () => ({ db: {} }));
+vi.mock("@reading-advantage/domain", () => ({ getTenantDB: mocks.getTenantDB }));
 vi.mock("@/lib/session", () => ({ getCurrentSession: async () => mocks.session }));
 vi.mock("@reading-advantage/domain/primary-help", () => ({ recordHelpEvent: mocks.recordHelpEvent }));
 
@@ -30,6 +31,7 @@ describe("POST /api/v1/help/events (FR-11)", () => {
   it("records a play of a registry video for the session user", async () => {
     const res = await post(play);
     expect(res.status).toBe(204);
+    expect(mocks.getTenantDB).toHaveBeenCalledWith({ schoolId: "school-1" });
     expect(mocks.recordHelpEvent).toHaveBeenCalledWith({ db: {}, user: mocks.session?.user, input: play });
   });
 
