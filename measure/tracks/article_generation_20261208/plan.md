@@ -28,6 +28,7 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
   - Red round 1 (e27cd45): see the Red log for the test result. Log: `measure/runs/article_generation_20261208/mid-red-f31195f.log`.
   - Green e2011658b: the targeted Red command now exits 0. The jest pair (`content-quality-gate` and `sensitive-auth-boundaries`) exits 0. The vitest pair (`reading-runtime-ffmpeg` and `docker-prune-frozen-install`) exits 0. `pnpm exec tsc --noEmit` exits 0.
   - Green log: `measure/runs/article_generation_20261208/jr-green-2491bbc.log`.
+  - Red round 2 (029b5bd): `apps/reading-advantage/__tests__/ai/content-quality-gate.test.ts` exits 1 on far-off raw levels through the real calculator. `scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs` exits 0. Log: `measure/runs/article_generation_20261208/mid-red-a16ad24.log`.
 - [ ] 1.6 One Review A pass, PR, merge.
 - [ ] 1.7 Make `measure/tracks/reading_phase_1_20261127/release-6-commands.md` from `release-5-commands.md`: the tag-URL proof is one article generated end to end (HTTP 200, the article id, the image object, the audio object), then the traffic move.
 - [ ] 1.8 PM runs release 6.
