@@ -231,7 +231,7 @@ describe("reading vertex client uses ADC when the key is unset (Red)", () => {
     const { options, thrown } = loadGoogleModule();
     expect(thrown).toBeUndefined();
     expect(options?.project).toBe(FAKE_PROJECT);
-    expect(options?.location).toBe("us-central1");
+    expect(options?.location).toBe("global");
   });
 
   it("never exposes the private key in a log or a thrown error", () => {
