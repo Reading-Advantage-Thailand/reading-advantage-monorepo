@@ -13,18 +13,21 @@ Gates: Light gates. One Red stage. One Green stage. One Review A pass.
 
 ## Phase 1
 
-- [~] 1.1 Inspect `cefrLevelGap` and its callers. List the ladder, every place that builds a CEFR sublevel string, and what the gate compares (file:line).
+- [x] 1.1 Inspect `cefrLevelGap` and its callers. List the ladder, every place that builds a CEFR sublevel string, and what the gate compares (file:line). [commit: e27cd45]
   - `generator-controller.ts:54-61`: ladder A1-C2, `indexOf(x.toUpperCase())`. Sublevels `B1-`/`A2+` miss the ladder. Gap is `Infinity`.
   - Only caller: custom-generate route, lines 822-835. Requested from enum. Actual from `calculateLevel` (line 809). `offLevel` if gap > 1. Response 400 `OFF_LEVEL_CONTENT`. `queue()` (line 318) does not call the gate.
-- [ ] 1.2 Inspect the audio step. Find the `ffprobe` call (grep `ffprobe` in `apps/reading-advantage` and `packages`). List what it computes. List whether the duration can come from another source (the TTS response, the audio buffer, the mp3 header parsed in code, or `ffmpeg-static` / `ffprobe-static` packages). List how the Dockerfile builds the runtime image (`apps/reading-advantage/Dockerfile`): does it install `ffmpeg`.
+- [x] 1.2 Inspect the audio step. Find the `ffprobe` call (grep `ffprobe` in `apps/reading-advantage` and `packages`). List what it computes. List whether the duration can come from another source (the TTS response, the audio buffer, the mp3 header parsed in code, or `ffmpeg-static` / `ffprobe-static` packages). List how the Dockerfile builds the runtime image (`apps/reading-advantage/Dockerfile`): does it install `ffmpeg`. [commit: e27cd45]
   - `audio-generator.ts:17` imports both helpers. `ffmpeg-process.ts:73-113` spawns ffprobe and ffmpeg. The audio step needs both tools.
   - `apps/reading-advantage/Dockerfile:36` runner is `node:22-alpine`. It installs neither tool. Old image `60bc7c2dd` installed ffmpeg. Alpine image `f11e6f7ce` (2026-11-26) dropped it.
-- [ ] 1.3 Check the daily generation queue (`generateQueue`). Does it use the same level gate and the same audio step? Since when does each fail (git log -S on `ffprobe`, on the sublevel strings, and the Dockerfile history; the Cloud Run logs are the PM's step: the PM reads the first ERROR with `ffprobe` and the first 400 `OFF_LEVEL_CONTENT` per day for the queue route).
+- [x] 1.3 Check the daily generation queue (`generateQueue`). Does it use the same level gate and the same audio step? Since when does each fail (git log -S on `ffprobe`, on the sublevel strings, and the Dockerfile history; the Cloud Run logs are the PM's step: the PM reads the first ERROR with `ffprobe` and the first 400 `OFF_LEVEL_CONTENT` per day for the queue route). [commit: e27cd45]
   - `generateQueue` (lines 280-314) calls `queue()` (line 318). It uses the same audio step. It does not use the level gate. It fails on audio in the same way.
   - Fail starts with the first alpine production image, from 2026-11-26. The PM reads the exact first ffprobe log line per route.
-- [ ] 1.4 Decision: PM-approved options for audio are (a) add `ffmpeg` (which includes `ffprobe`) to the runtime image in the Dockerfile, or (b) remove the `ffprobe` call if the duration comes from another source. Record the choice with the reason (prefer b if a code-only source is exact; else a).
+- [x] 1.4 Decision: PM-approved options for audio are (a) add `ffmpeg` (which includes `ffprobe`) to the runtime image in the Dockerfile, or (b) remove the `ffprobe` call if the duration comes from another source. Record the choice with the reason (prefer b if a code-only source is exact; else a). [commit: e27cd45]
   - Decision: option (a). Add `RUN apk add --no-cache ffmpeg` to the runner stage. Alpine ffmpeg ships ffprobe. Option (b) fails. `concatMp3Files` needs ffmpeg too.
 - [~] 1.5 Red then Green (light gates): the level gate strips the sublevel sign before the lookup (`B1-` and `B1+` and `A2-` and `A2+` behave like `B1` and `A2` in the gap), tests with fakes; audio fix per 1.4 with a test (a Dockerfile guard test like `scripts/ci/__tests__/docker-prune-frozen-install.test.mjs` for option a).
+  - Red e27cd45: `apps/reading-advantage/__tests__/ai/content-quality-gate.test.ts` exit 1. Four sublevel-accept tests fail with 400. Seven tests pass.
+  - Red e27cd45: `scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs` exit 1. Two tests fail. The runner stage has no apk ffmpeg line.
+  - Log: `measure/runs/article_generation_20261208/mid-red-f31195f.log`.
 - [ ] 1.6 One Review A pass, PR, merge.
 - [ ] 1.7 Make `measure/tracks/reading_phase_1_20261127/release-6-commands.md` from `release-5-commands.md`: the tag-URL proof is one article generated end to end (HTTP 200, the article id, the image object, the audio object), then the traffic move.
 - [ ] 1.8 PM runs release 6.
