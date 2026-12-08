@@ -91,8 +91,8 @@ uses the substitutions `_AR_REPO` and `_APP_SHA`. It carries no
 carries none of those names either.
 
 ```bash
-git archive --format=tar.gz -o /tmp/reading-app-sha.tar.gz $APP_SHA
-gcloud builds submit /tmp/reading-app-sha.tar.gz --config=apps/reading-advantage/cloudbuild-web.yaml --substitutions=_AR_REPO=web,_APP_SHA=$APP_SHA --project=reading-advantage --region=asia-southeast1
+mkdir -p ~/.cache/reading-release && git archive --format=tar.gz -o ~/.cache/reading-release/reading-app-sha.tar.gz $APP_SHA
+gcloud builds submit ~/.cache/reading-release/reading-app-sha.tar.gz --config=apps/reading-advantage/cloudbuild-web.yaml --substitutions=_AR_REPO=web,_APP_SHA=$APP_SHA --project=reading-advantage --region=asia-southeast1
 ```
 
 Expected output: a successful build naming the `APP_SHA` image. Stop on any
@@ -453,6 +453,22 @@ reads. Stop and roll back on a failed smoke, an elevated 5xx rate, an
 unexpected traffic split, or a severed database attachment. The legacy
 database remains the archive and is never deleted.
 
-## Run record (empty)
+## Run record
 
-PR 16 checks: architecture hash step red (old, owner master_ci_green task 1.15); app check lost its runner (infrastructure); local tests 5 suites exit 0. The PM fills the record after the run. The release 4 result is in `release-4-commands.md`.
+PM message 2026-12-08 20:35 ICT.
+
+- Result: release 5 passed. Traffic is on `reading-advantage-web-00822-zec` at 100 %. The generation request ended 500 from two faults of card `article_generation_20261208`.
+- A: Cloud Build `4e6fcc3e-f137-4974-a8ef-6719bace4e50` SUCCESS from `a9467e81a` (13:17:06Z to 13:22:12Z). Digest: `sha256:418a872619a118af5a67110a6d33c17dca4885095799ddadf4a9bea540a9c108`.
+- A sheet fault: `git archive` to `/tmp` failed (tmpfs quota, a 1.7 GB archive). Step A now writes the archive under `~/.cache`.
+- B: Traffic was pinned 100 % on `00820-fen`. Triggers (region `global`) are disabled.
+- B: New revision is `reading-advantage-web-00822-zec`, tag `mono-a9467e8`, at 0 %. The image equals the digest. The five removed env names count 0. The secret list equals the 7 names exactly.
+- C: Signin, demo login and admin login returned 200. Articles, article, MCQ, game and xp-logs returned 200.
+- Vertex translate on the tag URL returned 200. Message is `Translation successful` (article `48fa97fa`).
+- Storage: `gcloud storage ls` before the POST listed no object. Wordlist returned 200. `ls` after listed `audios-words/043e5005-1439-5323-93fc-8521fabc41a4.mp3`. Anonymous HEAD returned 200. Record this object for cleanup.
+- Image proof: `custom-generate` (admin, nonfiction, How-to, DIY Projects, 'Building a simple bird feeder from recycled materials', B2, 500 words). Log shows `SUCCESS UPLOADING TO BUCKET: images/72b718f8-8b37-4294-90cb-3f9b2846023b.png`.
+- Image object: 1855335 bytes. Anonymous GET returned 200 with `image/png`. `file` shows PNG 1024 x 1024. The PM looked at it: square, a bottle bird feeder with blue tits, fits the topic. `Failed to generate image` log lines count 0.
+- Image fault: the request itself ended 500 (two faults, card `article_generation_20261208`). The image object stays as an orphan. Record it for cleanup.
+- E: Traffic is `00822-zec` at 100 % at 13:29:49Z. Public signin, `/en`, demo login and articles returned 200. The watch shows 0 ERROR lines and 0 5xx.
+- Rollback target is `00820-fen`.
+- Cleanup list (test objects, orphan): `images/72b718f8-8b37-4294-90cb-3f9b2846023b.png`, `audios-words/043e5005-1439-5323-93fc-8521fabc41a4.mp3`, and `audios-words/48fa97fa-44a6-519f-bdf9-22a3282d97a6.mp3` of release 4.
+- PR 16 checks: architecture hash step red (old, owner master_ci_green task 1.15); app check lost its runner (infrastructure); local tests 5 suites exit 0.
