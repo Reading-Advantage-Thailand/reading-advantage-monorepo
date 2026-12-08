@@ -4,7 +4,15 @@ import { useAdaptiveDifficulty } from '@/hooks/useAdaptiveDifficulty';
 import { registerDifficultyParams, resetDifficultyRegistry } from './registerDifficultyParams';
 import { resetEngineRegistry } from './parameter-modifier';
 
-describe('Performance Benchmarks', () => {
+/**
+ * Local-only benchmark guard. A timing bound judges machine speed, not code
+ * correctness, so CI skips this suite. It runs on a dev machine, or anywhere
+ * with RA_BENCH=1. The timing bounds inside stay unchanged.
+ */
+const benchmarkRuns = process.env.RA_BENCH === '1' || process.env.CI === undefined;
+const benchmarkDescribe = benchmarkRuns ? describe : describe.skip;
+
+benchmarkDescribe('Performance Benchmarks', () => {
   beforeEach(() => {
     resetDifficultyRegistry();
     resetEngineRegistry();
