@@ -1,0 +1,38 @@
+MEASURE_AGENT_RESULT
+role: closeout
+track: article_generation_20261208
+phase: closeout (light card)
+task: archive and close the light card
+baseline_sha: 8b10657b6f188a1d0b57d29434f640cad21fefce
+phase_base_sha: 8b10657b6f188a1d0b57d29434f640cad21fefce
+role_base_sha: 8b10657b6f188a1d0b57d29434f640cad21fefce
+commits:
+  - this commit (the archive move plus this log); sha: see git log for measure/archive/article_generation_20261208
+files_changed:
+  - measure/tracks/article_generation_20261208/plan.md -> measure/archive/article_generation_20261208/plan.md (git mv)
+  - measure/tracks.md (card moved from Active Tracks to Archived Tracks)
+  - measure/runs/article_generation_20261208/review-a-8280867.json (git add -f)
+  - measure/runs/article_generation_20261208/review-a-8280867.log (git add -f)
+  - measure/runs/article_generation_20261208/review-a-a16ad24.json (git add -f)
+  - measure/runs/article_generation_20261208/review-a-a16ad24.log (git add -f)
+  - measure/runs/article_generation_20261208/closeout-light.log (git add -f, this file)
+checks:
+  - plan has no [ ], [~] or [b] task (grep exit 1)
+  - every [x] first line ends with a sha token in backticks: 1.1 e27cd45, 1.2 e27cd45, 1.3 e27cd45, 1.4 e27cd45, 1.5 66d0a00, 1.6 600be49, 1.7 fbae543, 1.8 5eee6c7
+  - final acceptance: not run; light card, no acceptance artifacts (card rule)
+  - interphase status: head 8b10657b6f188a1d0b57d29434f640cad21fefce; worktree dirty (parallel Green role in packages/domain and measure/tracks/primary_level_intake_20261209; not touched); incomplete_phases 235; next_phase accounting_app_foundation_20260820 Phase S2; closeout_candidates 1, [C1] reading_phase_1_20261127; no article_generation row remains; primary_level_intake_20261209 Phase 1 (6/7 remaining)
+a9_archived_track_path:
+  - "git grep -n 'measure/tracks/article_generation_20261208' -- measure ':!measure/archive'": 4 hits, all in measure/runs/article_generation_20261208 historical role logs (jr-green-144a894.log:94, jr-green-2491bbc.log:77, mid-red-a16ad24.log:41, mid-red-f31195f.log:59). Historical records, left as written.
+  - wider "git grep -n 'article_generation_20261208'": tech-debt.md:70-71 (card id, no path), reading_phase_1_20261127/release-5-commands.md:460,470 (card id, no path), scripts/ci/__tests__/reading-runtime-ffmpeg.test.mjs:16 (comment with card id, no path). No plan.md or tracks.md of another card links the old path, so no link edit was needed. primary_level_intake was not touched.
+known_failures: none in this closeout
+handoff: Parent reports the closeout sha. No push. No delete. No force, reset --hard or checkout . used.
+END_MEASURE_AGENT_RESULT
+
+Closeout summary (light card article_generation_20261208)
+Task: archive and close the light card. Date 2026-12-09.
+
+1. Plan check. The plan has eight done tasks, 1.1 to 1.8. Each first line ends with a commit sha token. No open, in-progress or human-gated task remains. Task 1.8 cites 5eee6c7.
+2. Archive. git mv moved measure/tracks/article_generation_20261208 to measure/archive/article_generation_20261208. Four untracked review files were added with git add -f. Four log files were already tracked.
+3. Registry. measure/tracks.md lost the card from Active Tracks. The card gained one Archived Tracks entry with the required one-line description. No other card line changed.
+4. References. Only historical run logs and card-id mentions keep the old path. No other card plan or tracks line links the old path. No edit was needed. The technical debt rows stay open: the orphan image and the level gate tolerance.
+5. Gates. The parent closed the light gates: Red, Green, Review A, PR 20 merge 600be49d2, release 6 live on reading-advantage-web-00824-jux. The plan records the evidence. No heavy test gate belongs to this light card.

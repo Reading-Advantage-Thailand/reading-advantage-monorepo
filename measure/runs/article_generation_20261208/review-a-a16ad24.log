@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: article_generation_20261208
+phase: Phase 1
+commits: none
+tests_run: Jest 3 suites, 22 tests pass; Vitest 3 files, 30 tests pass; tsc --noEmit --incremental false passes; real calculator and Docker guard fixture probes expose F1 and F2.
+files_changed: review-a-a16ad24.json, review-a-a16ad24.log
+plan_updates: none
+known_failures: F1 the real classifier forces a valid request's calculated level into its own base band; F2 Docker guard false positives.
+handoff: Route F1 to Green. Preserve the base-level comparison and the independent off-level rejection contract. Test with the real calculator and fake external services. The ffmpeg installation is correct. Keep the PM release 6 proof before traffic movement.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
