@@ -48,6 +48,7 @@ This file tracks all major tracks for the project.
 
 - [~] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4.* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
+- [~] **Track: Typing Duel port (light card)** *(typing_duel_port_20261209)* — *created 2026-12-09; port the game typing-duel from ../advantage-forge with scripts/port-game.mjs in packages/game-cartridges-3d, and add typing-duel to the ALL list of qc/run.mjs; one pull request; no deploy.* *Link: [./tracks/typing_duel_port_20261209/](./tracks/typing_duel_port_20261209/)*
 
 - [ ] **Track: Directory contract and gates** *(directory_contract_20261207)* — *created 2026-12-04; start the week of 2026-12-07, after the Reading cutover and TS7 Phase 7 closeout* *Link: [./tracks/directory_contract_20261207/](./tracks/directory_contract_20261207/)*
   *Status: queued (PM 2026-12-04). Track 1 of the auth and dashboards plan, size S. Plan: /home/daniebo/Desktop/advantage-pr/measure/tracks/pm_ops_20261129/auth-dashboards-plan-20261204.md (sources: the -astra and -fable files in the same folder).*
