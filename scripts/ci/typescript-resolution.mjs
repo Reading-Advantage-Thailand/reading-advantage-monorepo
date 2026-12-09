@@ -5,8 +5,8 @@
  *
  * It reads the root manifest, `pnpm-workspace.yaml`, and each workspace
  * manifest. It resolves `typescript/package.json` from the folder of every
- * `check-types` workspace and from the five named exception scopes. The
- * `typescript5` alias owner set must equal the four named owners. Each
+ * `check-types` workspace and from the six named exception scopes. The
+ * `typescript5` alias owner set must equal the five named owners. Each
  * `check-types` script must use one supported command form. The physical scan
  * follows symbolic links and finds no copy outside the allowed set. It has no
  * network call, no install, and no write.
@@ -36,6 +36,8 @@ const ALIAS_OWNERS = [
   "apps/marketing",
   "apps/reading-advantage",
   "apps/advantage-games",
+  // PM 2026-12-10, G7.1: packages/game-cartridges-3d, for the ported typing-duel scene test only.
+  "packages/game-cartridges-3d",
 ];
 const SCOPED_KEYS = {
   [`${CONFIG_HOST_SCRIPT}>typescript`]: CONTROL_PIN,
@@ -306,7 +308,7 @@ for (const workspace of checkTypes) {
   }
 }
 
-// Rule five: the config host and the four alias owners.
+// Rule five: the config host and the five alias owners.
 label(`RESOLVED_typescript_${CONFIG_HOST}`, resolveVersion(CONFIG_HOST, "typescript") ?? "missing");
 const configManifest = readJson(join(ROOT, CONFIG_HOST, "package.json"));
 const configScripts = configManifest.scripts && typeof configManifest.scripts === "object" ? configManifest.scripts : {};
@@ -326,7 +328,7 @@ for (const owner of ALIAS_OWNERS) {
   if (resolveVersion(owner, "typescript") !== ROOT_PIN) fail(`${owner} typescript resolves another version`);
 }
 
-// Rule five: the alias owners are exactly the four named owners.
+// Rule five: the alias owners are exactly the five named owners.
 for (const owner of aliasOwners) {
   if (!ALIAS_OWNERS.includes(owner)) fail(`${owner} is another ${ALIAS_NAME} alias owner`);
 }
@@ -359,7 +361,7 @@ label("TS_SECOND_DEFAULT", checkTypes.length - defaultMatch);
 label("TS_COPY_BELOW_WS", copiesBelow);
 
 if (checkTypes.length === 0) fail(`no check-types workspace found`);
-if (exceptions.size !== 5) fail(`the exception set holds ${exceptions.size} rows`);
+if (exceptions.size !== 6) fail(`the exception set holds ${exceptions.size} rows`);
 
 if (failures.length > 0) {
   for (const failure of failures) console.error(`RESOLUTION_FAILURE=${failure}`);
