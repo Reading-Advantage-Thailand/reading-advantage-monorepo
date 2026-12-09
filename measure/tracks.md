@@ -45,9 +45,6 @@ This file tracks all major tracks for the project.
 - [x] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Board mirror of reading_standard_base_20261126 (branch reading/standard-base, unpushed). P1 to P4 accepted (P4 at 908a5a537). P5 cutover to the new database reading_advantage_v2: sign-in parity and the legacy transform are reviewed; the rehearsal passed on Cloud SQL; the pre-cutover fixes, the deploy plan and the night runbook are done; Phase P5 accepted (APP_SHA e2e3e618d); scope changed 2026-12-04: Google sign-in removed (P5.9), content-only cutover with the legacy DB as archive (P5.10); both reviewed; release image 494c8b636 built (digest ed322c27); cutover done 2026-12-05 23:28 ICT; track closed 2026-12-06 (closeout c2b55e421 on reading/standard-base); merge into master waits for the PM word. Release 2 live 2026-12-07 11:06 ICT on reading-advantage-web-00817-zup (build 3ed4089b, commit 3a13f6c18); Refresh-Demo-Acc enabled; rollback target reading-advantage-web-00815-hiy.*
 
-- [x] **Track: Primary level 5-9 intake (light card)** *(primary_level_intake_20261209)* — *created 2026-12-09; all tasks done; waiting only for the closeout round. Task 1.7 confirm list was sent to the PM; the PM's confirm or correction stays in the PM's reply.* *Link: [./tracks/primary_level_intake_20261209/](./tracks/primary_level_intake_20261209/)*
-- [x] **Track: master CI green (light card)** *(master_ci_green_20261207)* — *created 2026-12-07 (PM order 20:35); all tasks done; waiting only for the closeout round. Task 1.16b passed on master push run 48196941951.* *Link: [./tracks/master_ci_green_20261207/](./tracks/master_ci_green_20261207/)*
-  *Description: Master's CI has been red since before TS7. Real CI runs hid failures behind earlier failures. This card owns every red row so a red master stops hiding the next regression. The credential rotation and the next Reading release ship from master. No spec, no review; one light-gate task for each result.*
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; queued; cloudsql-proxy key 845259644e93 stays enabled. Audit logs show cloudsql.instances.connect on 2026-11-02 and 2026-11-11 from 223.24.x.x. Next: 1.1 find who uses the key.* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
 
@@ -807,6 +804,13 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Primary level 5-9 intake (light card)** *(primary_level_intake_20261209)* — *created 2026-12-09, archived 2026-12-09; done* *Link: [./archive/primary_level_intake_20261209/](./archive/primary_level_intake_20261209/)*
+  *Description: Primary importer links db.new packages to existing articles without article or question writes (action linked-new); a marker protects injected articles, and tag backfill resolves db.new IDs with membership checks. All 11 level 5-9 BOOKS keys exist. PR #25 merged as c9abcf7dd; merge built no-traffic revision primary-advantage-app-00165-jaw. Review A rounds 2 and 3 were not family-independent by PM deviation.*
+
+- [x] **Track: master CI green (light card)** *(master_ci_green_20261207)* — *created 2026-12-07, archived 2026-12-09; done* *Link: [./archive/master_ci_green_20261207/](./archive/master_ci_green_20261207/)*
+  *Description: Master CI is green after test fixes, local-only dev-file tests, explicit timeouts, Test step concurrency 3, the help events route and v2 baseline reduction, and the PM-approved sales curriculum pin. Run 48196941951 (merge c9abcf7dd) succeeded, including Check primary-advantage. PRs 17 to 25.*
+
 
 - [x] **Track: Article generation (light card)** *(article_generation_20261208)* — *created 2026-12-08, archived 2026-12-09; done* *Link: [./archive/article_generation_20261208/](./archive/article_generation_20261208/)*
   *Description: Article generation fixed in production: the level gate compares the raw readability level (sublevel signs no longer reject), the runtime image installs ffmpeg; PR 20 merge 600be49d2; release 6 live on reading-advantage-web-00824-jux with an end-to-end article proven (image PNG 1024x1024, audio MPEG); gate tolerance stays at one level (PM decision).*

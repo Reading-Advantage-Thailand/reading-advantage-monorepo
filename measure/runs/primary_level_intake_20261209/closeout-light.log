@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: closeout
+status: partial
+track: primary_level_intake_20261209 and master_ci_green_20261207
+phase: light-card closeout
+commits: source evidence c9abcf7dd; closeout commit follows this log
+tests_run: plan SHA-marker/open-task checks PASS for both plans; python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo /home/daniebo/Desktop/reading-advantage-monorepo completed; bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm test' FAIL
+files_changed: measure/archive/primary_level_intake_20261209/plan.md; measure/archive/master_ci_green_20261207/plan.md; measure/tracks.md; this log
+plan_updates: archived both cards; removed them from Active Tracks; added archived entries and descriptions; no links in other cards' plan.md or tracks.md required edits
+known_failures: pnpm test: @reading-advantage/ai#test failed because measure/tech-debt.md has 73 lines against the 51-line limit; @reading-advantage/db#test had 11 company-identity integration failures. No task line failed the plan check.
+handoff: Both cards are archived. The heavy-run wrapper was found in the sibling advantage-pr checkout because this repository has no scripts/jobs/heavy-run.sh. Historical old-path references remain only in logs: measure/runs/article_generation_20261208/closeout-light.log; measure/runs/master_ci_green_20261207/jr-green-b5.log, jr-green-b6.log, jr-green-b7.log, jr-green-t18a.log; measure/runs/primary_level_intake_20261209/jr-green-2c5a69a.log, jr-green-5dbe894.log, jr-green-5ddad9e.log, mid-red-221797a.log, mid-red-42cf99f.log, mid-red-4601e53.log, mid-red-a3bf5fe.log. Historical logs remain unchanged. cloudsql_proxy_key_20261208 stays Queued.
+END_MEASURE_AGENT_RESULT
