@@ -34,16 +34,22 @@ export const MODEL_PACKS: Readonly<Record<string, readonly string[]>> = {
   'dungeon-monsters': ['skeleton', 'giant-bat', 'mimic', 'dragon-fire', 'ghost'],
   folk: ['farmer', 'villager', 'innkeeper', 'guard', 'druid', 'orc-warrior', 'goblin-warrior', 'slime', 'bandit', 'zombie'],
   'potion-shop': [
-    'counter', 'shelf', 'bottle', 'cauldron', 'fireplace', 'candle-cluster', 'workbench', 'crate', 'barrel', 'sack',
+    'counter', 'shelf', 'bottle', 'vial', 'cauldron', 'fireplace', 'candle-cluster', 'workbench', 'crate', 'barrel', 'sack',
     'wood-floor', 'plaster-wall', 'plaster-wall-window', 'plaster-wall-door', 'round-table', 'stool', 'lantern', 'chandelier',
     'mushroom', 'apple', 'pumpkin', 'crystal-cluster', 'bread',
   ],
+  'library-furniture': ['bookcase'],
   'outdoor-props': [
     'oak-tree', 'pine-tree', 'ancient-oak', 'bush', 'fern', 'wildflowers', 'boulder', 'rock-cluster', 'tall-grass', 'dead-tree',
     'tree-stump', 'mushroom-cluster', 'campfire-out',
   ],
   mounts: ['griffin'],
   'flight-land': ['grass-ground', 'forest-ground', 'dirt-ground', 'river-straight', 'cottage', 'barn', 'well', 'fence', 'farm-field', 'hay-bale'],
+  // Magic Defense (the c2 look): the castle, the far ridge, the skeleton mage, the missile, and the student's avatar base.
+  'missile-defense': ['rampart', 'hill-slope', 'skeleton-mage', 'fireball', 'avatar-base'],
+  // Paladin's Twin Soul (the c2 look): the shades, the stained-glass window, the bolt, and the free soul.
+  // The rest of the chapel set comes from the vault, potion-shop, dungeon-monsters, and missile-defense packs.
+  chapel: ['specter', 'wraith', 'stained-glass-window', 'bolt', 'soul'],
 };
 
 /** The pack that the generator fills from the vault scene. */
@@ -82,18 +88,20 @@ export interface GameModelLoad {
 export const GAME_LOADS: Readonly<Record<string, GameModelLoad>> = {
   'monster-encounters': { packs: ['sunken-vault'], models: ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'], hero: true },
   'rpg-battle': { packs: ['sunken-vault'], models: ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'], hero: true },
-  'paladins-twin-soul': { packs: ['sunken-vault'], models: ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'], hero: true },
+  // The student's avatar-base is the paladin, so no preset hero loads; the chapel set is named one by one.
+  'paladins-twin-soul': { models: ['altar', 'arch', 'avatar-base', 'bolt', 'candle-cluster', 'floor', 'ghost', 'pillar', 'soul', 'specter', 'stained-glass-window', 'torch-sconce', 'wall', 'wraith'], hero: false },
   'village-guardian': { models: ['ancient-oak', 'bandit', 'barn', 'bush', 'cottage', 'druid', 'farm-field', 'farmer', 'fence', 'goblin-warrior', 'grass-ground', 'guard', 'hay-bale', 'innkeeper', 'oak-tree', 'pine-tree', 'rock-cluster', 'villager', 'well', 'wildflowers'], hero: true },
   'archers-revenge': { packs: ['sunken-vault'], models: ['skeleton', 'giant-bat', 'mimic', 'dragon-fire'], hero: true },
   'astral-mage': { models: ['crystal-cluster', 'candle-cluster', 'lantern', 'dirt-ground', 'boulder', 'rock-cluster', 'dead-tree', 'pine-tree', 'mushroom-cluster'], hero: true },
   'spellweavers-run': { models: ['ancient-oak', 'arch', 'boulder', 'bush', 'fern', 'gate', 'oak-tree', 'pine-tree', 'rock-cluster', 'wildflowers'], hero: true },
-  'haunted-library': { models: ['candle-cluster', 'chandelier', 'door', 'giant-bat', 'lantern', 'plaster-wall', 'plaster-wall-window', 'shelf', 'skeleton', 'torch-sconce', 'wood-floor'], hero: true },
+  'haunted-library': { packs: ['library-furniture'], models: ['candle-cluster', 'chandelier', 'door', 'giant-bat', 'lantern', 'plaster-wall', 'plaster-wall-window', 'skeleton', 'torch-sconce', 'wood-floor'], hero: true },
   'shadow-gate-dungeon': { models: ['arch', 'bone-pile', 'cell-bars', 'chains', 'crystal-cluster', 'floor', 'floor-cracked', 'gate', 'hanging-cage', 'pillar', 'skeleton', 'torch-sconce', 'wall', 'wall-corner'], hero: true },
   'realm-carver': { models: ['bandit', 'boulder', 'bush', 'fence', 'forest-ground', 'goblin-warrior', 'grass-ground', 'mushroom-cluster', 'oak-tree', 'pine-tree', 'rock-cluster', 'slime', 'wildflowers'], hero: true },
-  'alchemists-synthesis': { models: ['wood-floor', 'plaster-wall', 'plaster-wall-window', 'shelf', 'bottle', 'fireplace', 'candle-cluster', 'cauldron', 'barrel', 'crate', 'sack', 'lantern', 'counter', 'mushroom', 'apple', 'pumpkin', 'crystal-cluster', 'bread'], hero: true },
-  'enchanted-library': { models: ['candle-cluster', 'chandelier', 'ghost', 'lantern', 'plaster-wall', 'plaster-wall-window', 'shelf', 'wood-floor'], hero: true },
+  'alchemists-synthesis': { models: ['wood-floor', 'plaster-wall', 'plaster-wall-window', 'shelf', 'bottle', 'vial', 'fireplace', 'candle-cluster', 'cauldron', 'barrel', 'crate', 'sack', 'lantern', 'counter', 'mushroom', 'apple', 'pumpkin', 'crystal-cluster', 'bread'], hero: true },
+  'enchanted-library': { packs: ['library-furniture'], models: ['candle-cluster', 'chandelier', 'ghost', 'lantern', 'plaster-wall', 'plaster-wall-window', 'wood-floor'], hero: true },
   'gryphon-patrol': { models: ['griffin', 'giant-bat', 'oak-tree', 'pine-tree', 'ancient-oak', 'bush', 'fern', 'wildflowers', 'boulder', 'rock-cluster', 'cottage', 'barn', 'well', 'hay-bale'], hero: true },
-  'magic-defense': { models: ['altar', 'arch', 'barrel', 'bone-pile', 'brazier', 'candle-cluster', 'cauldron', 'cell-bars', 'chains', 'crate', 'crystal-cluster', 'door', 'dragon-fire', 'floor', 'floor-cracked', 'gate', 'giant-bat', 'gold-pile', 'hanging-cage', 'mimic', 'moss-tuft', 'mushroom-cluster', 'pillar', 'rubble', 'sarcophagus', 'skeleton', 'stairs', 'torch-sconce', 'treasure-chest', 'walkway', 'wall', 'wall-corner'], hero: true },
+  // The student's avatar-base replaces a preset hero; load every model the c2 scene names.
+  'magic-defense': { models: ['avatar-base', 'fireball', 'grass-ground', 'hill-slope', 'rampart', 'skeleton-mage'], hero: false },
   'griffin-sky-joust': { models: ['griffin', 'giant-bat', 'oak-tree', 'pine-tree', 'rock-cluster', 'bush'], hero: true },
   'abyssal-well': { models: ['boulder', 'candle-cluster', 'crystal-cluster', 'dead-tree', 'dirt-ground', 'goblin-warrior', 'lantern', 'mushroom-cluster', 'rock-cluster', 'skeleton', 'slime', 'well'], hero: true },
   'rune-forge-chamber': { models: ['wood-floor', 'plaster-wall', 'plaster-wall-window', 'shelf', 'fireplace', 'workbench', 'crystal-cluster', 'candle-cluster', 'barrel', 'crate', 'sack', 'lantern'], hero: true },
@@ -102,6 +110,8 @@ export const GAME_LOADS: Readonly<Record<string, GameModelLoad>> = {
   'castle-defense': { models: ['altar', 'arch', 'barrel', 'bone-pile', 'brazier', 'candle-cluster', 'cauldron', 'cell-bars', 'chains', 'crate', 'crystal-cluster', 'door', 'dragon-fire', 'floor', 'floor-cracked', 'gate', 'giant-bat', 'gold-pile', 'hanging-cage', 'mimic', 'moss-tuft', 'mushroom-cluster', 'pillar', 'rubble', 'sarcophagus', 'skeleton', 'stairs', 'torch-sconce', 'treasure-chest', 'walkway', 'wall', 'wall-corner'], hero: true },
   'sorcerer-ziggurat': { models: ['altar', 'brazier', 'candle-cluster', 'crystal-cluster', 'floor', 'floor-cracked', 'pillar'], hero: true },
   'storm-castle-tower': { models: ['arch', 'barrel', 'boulder', 'chains', 'gate', 'pillar', 'torch-sconce', 'wall'], hero: true },
+  // The student's avatar-base is the fighter, so no preset hero loads; the forest scene names every model.
+  'typing-duel': { models: ['avatar-base', 'bush', 'fern', 'forest-ground', 'goblin-warrior', 'mushroom-cluster', 'oak-tree', 'pine-tree', 'skeleton', 'slime', 'tall-grass'], hero: false },
   'potion-rush': { packs: ['potion-shop'], models: ['farmer', 'villager', 'innkeeper', 'guard', 'druid', 'orc-warrior', 'goblin-warrior', 'skeleton'], hero: true },
   'dragon-flight': {
     models: ['ancient-oak', 'barn', 'boulder', 'bush', 'cottage', 'dragon-fire', 'farm-field', 'fence', 'fern', 'hay-bale', 'oak-tree', 'pine-tree', 'rock-cluster', 'well', 'wildflowers', 'grass-ground', 'forest-ground', 'river-straight', 'arch', 'gate'],

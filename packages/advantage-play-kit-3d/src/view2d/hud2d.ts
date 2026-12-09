@@ -66,8 +66,10 @@ function spreadTags(scene: Phaser.Scene): void {
  * A rounded tag with text (a word on an item, a meaning on a gate); centered on its container.
  * Tags of one scene move apart where they overlap (`spread`, on by default).
  */
-export function tag(scene: Phaser.Scene, value: string, size = 20, fill = COLORS.tagFill, border = 0xffffff, spread = true): Phaser.GameObjects.Container {
+export function tag(scene: Phaser.Scene, value: string, size = 20, fill = COLORS.tagFill, border = 0xffffff, spread = true, wrapWidth = 0): Phaser.GameObjects.Container {
   const label = text(scene, 0, 0, value, size).setOrigin(0.5);
+  // A long Thai meaning wraps inside the battle area instead of running off the phone.
+  if (wrapWidth > 0) label.setWordWrapWidth(wrapWidth, true);
   const w = Math.max(44, label.width + 24);
   const h = Math.max(38, label.height + 12);
   const box = scene.add.graphics();
@@ -166,12 +168,16 @@ export class StatusBar2D {
     if (room > 0 && this.value.width > room) this.value.setScale(room / this.value.width);
   }
 
-  /** A small round button at the right end (the story book, the sound); returns its label. */
-  icon(label: string, onTap: () => void): Phaser.GameObjects.Text {
-    const r = 18;
+  /**
+   * A round button at the right end (the story book, the sound); returns its label object.
+   * `label` is the accessible name from the game's catalog; `glyph` is the visible character.
+   * `radius` lets a view meet its composition's minimum touch target.
+   */
+  icon(label: string, onTap: () => void, options: { glyph?: string; radius?: number } = {}): Phaser.GameObjects.Text {
+    const r = options.radius ?? 18;
     const x = this.edge - r;
-    const disc = this.scene.add.circle(x, 34, r, 0xffffff, 0.14).setScrollFactor(0).setDepth(19_001);
-    const t = text(this.scene, x, 34, label, 18).setOrigin(0.5).setScrollFactor(0).setDepth(19_002);
+    const disc = this.scene.add.circle(x, 34, r, 0xffffff, 0.14).setScrollFactor(0).setDepth(19_001).setName(label);
+    const t = text(this.scene, x, 34, options.glyph ?? label, 18).setOrigin(0.5).setScrollFactor(0).setDepth(19_002).setName(label);
     disc.setInteractive({ useHandCursor: true }).on('pointerup', onTap);
     this.edge -= 2 * r + 6;
     this.right.setX(this.edge - 8);

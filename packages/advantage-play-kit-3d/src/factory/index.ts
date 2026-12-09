@@ -32,6 +32,7 @@ export {
 } from './mount.js';
 export { SESSION_OPTIONS_DEFAULT } from './types.js';
 export type {
+  BriefingModeSwitch,
   Cartridge,
   Composition3D,
   Game2DContext,
