@@ -1,0 +1,45 @@
+Red wrote the targeted port checks before Green ported the game.
+
+The targeted command failed as required. All seven checks failed because the
+port and hand registrations are absent. Vitest loaded the file and reported
+assertion failures; there was no import or syntax error.
+
+The separate port check reported 35 missing source and test files. The missing
+files are the expected Red state, not Forge drift caused by a partial port.
+
+Hand registrations not made by `port-game.mjs`:
+- `packages/game-cartridges-3d/qc/run.mjs`: add `typing-duel` to the parsed `ALL` array.
+- `packages/game-cartridges-3d/package.json` exports: game, manifest, and strings subpaths.
+- `packages/game-cartridges-3d/src/registry.ts`: manifest and strings imports, game entry, and lazy loader.
+- `packages/game-cartridges-3d/src/registry.ts`: include `typingDuelStrings` in `GAME_STRINGS`.
+- No separate asset registration is needed. The port copies the manifest and tests, and package `files` already includes shared assets.
+
+Command evidence:
+
+```text
+pnpm --filter @reading-advantage/game-cartridges-3d exec vitest run tests/port/typing-duel-port.test.ts
+Exit code: 1
+Test Files  1 failed (1)
+Tests  7 failed (7)
+Failed checks: QC ALL membership; src/typing-duel; tests/typing-duel; package exports; registry manifest/loader; GAME_STRINGS catalog; Forge port --check.
+
+node scripts/port-game.mjs /home/daniebo/Desktop/advantage-forge typing-duel --check
+Exit code: 1
+port-game: 35 difference(s); make the change in Forge, then copy it
+```
+
+MEASURE_AGENT_RESULT
+role: red
+status: complete
+track: typing_duel_port_20261209
+phase: Phase 1, task 1.1 Red
+baseline_sha: d5253ddf54a9440f7671daa6bc0b86794421a274
+role_base_sha: d5253ddf54a9440f7671daa6bc0b86794421a274
+head: 494bdaee7100b504d37a62a093b394335fc39273 (test commit; plan and log evidence commit follows)
+commits: 494bdaee7100b504d37a62a093b394335fc39273
+tests_run: `pnpm --filter @reading-advantage/game-cartridges-3d exec vitest run tests/port/typing-duel-port.test.ts` — expected fail, 7/7; `node scripts/port-game.mjs /home/daniebo/Desktop/advantage-forge typing-duel --check` — expected fail, 35 missing files
+files_changed: `packages/game-cartridges-3d/tests/port/typing-duel-port.test.ts`; `measure/tracks/typing_duel_port_20261209/plan.md`; `measure/runs/typing_duel_port_20261209/mid-red-d5253dd.log`
+plan_updates: Task 1.1 remains [~]; records command evidence and test commit `494bdae`.
+known_failures: The seven Red checks fail on the missing port and hand registrations. The --check command finds 35 missing game files.
+handoff: Green must add typing-duel to qc/run.mjs ALL, package exports, the registry manifest/strings imports and game entry/lazy loader, and GAME_STRINGS. No separate asset registration is needed. Preserve the unrelated dirty paths.
+END_MEASURE_AGENT_RESULT

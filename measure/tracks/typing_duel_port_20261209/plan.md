@@ -12,7 +12,7 @@ Done when: One pull request, CI green, the games tests and qc/run.mjs pass with 
 
 ## Phase 1
 
-- [~] 1.1 Red: write the failing checks. Cover: qc/run.mjs ALL holds typing-duel; src/typing-duel and tests/typing-duel exist in packages/game-cartridges-3d; port-game.mjs --check against ../advantage-forge reports no drift for typing-duel.
+- [~] 1.1 Red: write the failing checks. Cover: qc/run.mjs ALL holds typing-duel; src/typing-duel and tests/typing-duel exist in packages/game-cartridges-3d; port-game.mjs --check against ../advantage-forge reports no drift for typing-duel. Evidence: targeted Vitest command failed 7/7 on missing port and registrations; port check found 35 missing files. Green hand-adds qc/run.mjs ALL, package exports, registry entry, and GAME_STRINGS catalog; no separate asset registration. Test commit: `494bdae`
 - [ ] 1.2 Green: run node scripts/port-game.mjs ../advantage-forge typing-duel in packages/game-cartridges-3d, add typing-duel to ALL in qc/run.mjs, and add what the other games need (index, catalog, assets) as the other ports did. Make the Red checks pass.
 - [ ] 1.3 Review A (correctness), on a family other than Green.
 - [ ] 1.4 Open one pull request, wait for CI green, run the games tests and qc/run.mjs, and record the sha here.
