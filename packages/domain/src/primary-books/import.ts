@@ -45,13 +45,17 @@ export interface ImportLessonPackageOptions {
  * catalogue rows (series, book, lesson with the approval flag). A package that names a legacy
  * article links to it through `primary_legacy_id_map` and never changes that article (Tutor
  * reads it); a package with a legacy article the map does not know is stored without an article
- * and reported. An approved package with no legacy article gets a new article, its questions,
- * and its flashcard row, all written in one transaction; a draft one waits (catalogue only). A
- * level-bank article is skipped. The objective and vocabulary link rows (FR-4 of
- * primary_objective_tags_20261006) are written with the questions; a linked legacy article gets
- * its article-level links only, since its question rows belong to Tutor and the backfill. A print
- * file is validated before any write and stored as `package.printLesson`; a lesson without one
- * stores none.
+ * and reported. A `db.new` article id takes precedence over legacy ids and printed or replaced
+ * article ids; when that article exists, the lesson links to it as `linked-new` without writing
+ * its article or question rows. Tagged `db.new` lessons get article-level links only. An approved
+ * package with no legacy or `db.new` article gets a new article, its questions, and its flashcard
+ * row, all written in one transaction; a draft one waits (catalogue only). A level-bank article
+ * is skipped. Re-imports never unlink a lesson. The `articleSource` marker follows a stored
+ * `db.new` link through an unmapped import and blocks later content replacement without `db.new`.
+ * The objective and vocabulary link rows (FR-4 of primary_objective_tags_20261006)
+ * are written with the questions; linked articles get their article-level links only, since their
+ * question rows belong to Tutor and the backfill. A print file is validated before any write and
+ * stored as `package.printLesson`; a lesson without one stores none.
  * @param options The database, the package, the source path, and the dry-run switch.
  * @returns What the importer did with the lesson.
  */
@@ -73,8 +77,26 @@ export async function importLessonPackage(options: ImportLessonPackageOptions): 
   // Decide the article before any write.
   let action: ImportLessonResult["action"];
   let articleId: string | null = null;
-  const existing = await db.select({ articleId: primaryBookLessons.articleId }).from(primaryBookLessons).where(eq(primaryBookLessons.key, pkg.meta.key)).limit(1);
-  if (existing[0]?.articleId) {
+  let reason: string | undefined;
+  let articleSource: "db.new" | undefined;
+  const existing = await db.select({ articleId: primaryBookLessons.articleId, package: primaryBookLessons.package }).from(primaryBookLessons).where(eq(primaryBookLessons.key, pkg.meta.key)).limit(1);
+  if (pkg.db.new) {
+    const injected = await db.select({ id: articles.id }).from(articles).where(eq(articles.id, pkg.db.new.articleId)).limit(1);
+    if (injected[0]) {
+      action = "linked-new";
+      articleId = pkg.db.new.articleId;
+      articleSource = "db.new";
+      if (!dryRun && tagged) await replaceArticleLinks(db, pkg, articleId);
+    } else {
+      action = "unmapped";
+      reason = "db.new.articleId not found";
+    }
+  } else if (existing[0] && isDbNewArticleSource(existing[0].package)) {
+    action = "skipped";
+    articleId = existing[0].articleId;
+    articleSource = "db.new";
+    reason = "lesson is linked by db.new; the package has no db.new; content not replaced";
+  } else if (existing[0]?.articleId) {
     action = base.legacyArticleId ? "linked" : "new-article";
     articleId = existing[0].articleId;
     if (!dryRun && action === "new-article") await replaceArticleContent(db, pkg, articleId, newId);
@@ -96,8 +118,18 @@ export async function importLessonPackage(options: ImportLessonPackageOptions): 
     action = "catalogue-only";
   }
 
-  if (!dryRun) await upsertCatalogue(db, pkg, { bookKey, number, articleId, sourceFile, book, approved, printLesson });
-  return { ...base, action, articleId, printed: printLesson !== null, tagged: tagged && (action === "new-article" || action === "linked") };
+  if (articleId === null && existing[0]?.articleId && isDbNewArticleSource(existing[0].package)) articleSource = "db.new";
+  if (!dryRun) await upsertCatalogue(db, pkg, { bookKey, number, articleId, articleSource, sourceFile, book, approved, printLesson });
+  return { ...base, action, articleId, printed: printLesson !== null, tagged: tagged && (action === "new-article" || action === "linked" || action === "linked-new"), ...(reason ? { reason } : {}) };
+}
+
+/**
+ * Checks whether a stored lesson package records a link to the new database.
+ * @param value The stored package JSON.
+ * @returns Whether the package has the `db.new` source marker.
+ */
+function isDbNewArticleSource(value: unknown): boolean {
+  return typeof value === "object" && value !== null && "articleSource" in value && value.articleSource === "db.new";
 }
 
 /**
@@ -218,7 +250,7 @@ async function insertQuestions(tx: Pick<DB, "insert">, pkg: LessonPackage, artic
 async function upsertCatalogue(
   db: DB,
   pkg: LessonPackage,
-  lesson: { bookKey: string; number: number; articleId: string | null; sourceFile: string; book: (typeof BOOKS)[string]; approved: boolean; printLesson: PrintLesson | null },
+  lesson: { bookKey: string; number: number; articleId: string | null; articleSource?: "db.new"; sourceFile: string; book: (typeof BOOKS)[string]; approved: boolean; printLesson: PrintLesson | null },
 ): Promise<void> {
   await db.transaction(async (tx) => {
     const [series] = await tx
@@ -240,9 +272,13 @@ async function upsertCatalogue(
       legacyArticleId: legacyArticleIdOf(pkg),
       sourceFile: lesson.sourceFile,
       approved: lesson.approved,
-      package: toLessonPackageJson(pkg, lesson.printLesson),
+      package: toLessonPackageJson(pkg, lesson.printLesson, lesson.articleSource),
       importedAt: new Date(),
     };
-    await tx.insert(primaryBookLessons).values(values).onConflictDoUpdate({ target: primaryBookLessons.key, set: values });
+    const { articleId: _articleId, ...updateValues } = values;
+    await tx.insert(primaryBookLessons).values(values).onConflictDoUpdate({
+      target: primaryBookLessons.key,
+      set: lesson.articleId === null ? updateValues : values,
+    });
   });
 }

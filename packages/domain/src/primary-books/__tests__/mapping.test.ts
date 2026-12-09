@@ -9,7 +9,7 @@ const ID = "11111111-1111-4111-8111-111111111111";
 
 describe("lesson package mapping", () => {
   it("knows every Workbooks book key, origins-1 included", () => {
-    expect(Object.keys(BOOKS).sort()).toEqual(["o1", "o2", "o3-1", "o3-2", "q4"]);
+    expect(Object.keys(BOOKS).sort()).toEqual(["a7-1", "a7-2", "a8-1", "a8-2", "a8-3", "a9-1", "a9-2", "a9-3", "o1", "o2", "o3-1", "o3-2", "q4", "q5", "q6-1", "q6-2"]);
     expect(BOOKS.o1).toEqual({ seriesKey: "origins", seriesName: "Primary Advantage Origins", name: "Primary Advantage Origins 1" });
   });
 

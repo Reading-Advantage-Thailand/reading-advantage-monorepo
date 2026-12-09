@@ -18,6 +18,7 @@ function portWith(data: {
 }) {
   const writes: { kind: string; payload: unknown }[] = [];
   const port: TagBackfillPort = {
+    articleExists: async () => false,
     articleIdByLegacy: async (legacyId) => data.legacyArticles?.[legacyId] ?? null,
     lessonByKey: async (key) => data.lessons?.[key] ?? null,
     questionIdsByLegacy: async (_type, legacyIds) => new Map(legacyIds.filter((id) => data.legacyQuestions?.[id]).map((id) => [id, data.legacyQuestions![id]])),
