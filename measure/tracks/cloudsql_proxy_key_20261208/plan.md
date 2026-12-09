@@ -10,7 +10,7 @@ Gates: Light card. No code change is in this card.
 
 ## Phase 1
 
-- [ ] 1.1 Find who uses the key. The PM reads the audit log for the principal and the connection details. The owner finds the person.
+- [~] 1.1 Find who uses the key. The PM reads the audit log with the read-only commands in `commands.md` (sheet written 2026-12-09); the PM returns names, counts, and IP prefixes only.
 - [ ] 1.2 Move that person to their own gcloud identity. Use the person's own IAM user with the Cloud SQL Client role. Or use an agreed alternative.
 - [ ] 1.3 The PM disables the key. Use the command in measure/archive/credential_rotation_20261206/disable-list.md. Check `disabled=True`.
 - [ ] 1.4 Record the result. Then close the card.
