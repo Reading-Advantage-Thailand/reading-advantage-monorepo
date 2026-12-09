@@ -18,5 +18,6 @@ Done when: One pull request, CI green, the games tests and qc/run.mjs pass with 
 ## Phase 2
 
 - [~] 1.3 Review A (correctness), on a family other than Green.
-- [ ] 1.4 Open one pull request, wait for CI green, run the games tests and qc/run.mjs, and record the sha here.
+- [b] 1.3a Daniel approves the Thai pitch of typing-duel (messages/th.json, key LessonGames.pitch.typing-duel). Page: https://docs.google.com/document/d/1eQYU5efmg13hQ-Rd_CQGob4yqVHqPn8FxUVYKorVueo/edit . Only the merge of the pull request waits for this word; no other task waits. deferred:thai Task SU1NN1JXQ3M4d1E0ajZtOQ
+- [ ] 1.4 Open one pull request, wait for CI green, run the games tests and qc/run.mjs, and record the sha here. The merge waits for task 1.3a.
 - [ ] 1.5 Close the card and archive it with git mv to measure/archive/.
