@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import ts from 'typescript';
+import ts from 'typescript5';
 import { MODEL_PACKS } from '@reading-advantage/advantage-play-kit-3d/contracts';
 import { gameSourceFiles, loadManifest, loadScene, requireGameFile } from './view-helpers.js';
 

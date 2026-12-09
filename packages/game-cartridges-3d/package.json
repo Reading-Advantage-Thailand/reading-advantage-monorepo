@@ -472,6 +472,7 @@
     "@vitest/coverage-v8": "catalog:",
     "jsdom": "catalog:",
     "typescript": "7.0.2",
+    "typescript5": "npm:typescript@5.9.3",
     "vitest": "4.1.8",
     "vite": "catalog:",
     "@playwright/test": "catalog:"

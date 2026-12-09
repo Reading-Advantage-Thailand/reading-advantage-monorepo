@@ -47,6 +47,8 @@ const rewrite = (src) =>
     .replace(/'(?:\.\.\/)+src\/host\/briefing\.js'/g, `'${kit}/host'`)
     .replace(/'src\/host\/registry\.ts'/g, "'src/registry.ts'")
     .replace(/'\.\.\/games\/([\w-]+)\//g, "'./$1/")
+    // this package pins TypeScript 7 (no classic compiler API); ported tests use the 5.9.3 alias
+    .replace(/\bfrom 'typescript'/g, "from 'typescript5'")
     // Forge writes the demo asset path on one line or across join() arguments
     .replace(/'demo',\s*\n\s*'public',\s*\n\s*'assets',/g, "'assets',")
     // the monorepo registry omits monster-encounters (it waits to become a teacher-led game)
