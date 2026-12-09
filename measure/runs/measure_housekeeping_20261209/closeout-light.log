@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+status: pass
+track: measure_housekeeping_20261209
+head: 92c6a63e0868782340df9b6c06565d567f1b19fd
+plan: No [ ], [~], or [b] tasks remain; every [x] task first line ends with a SHA token.
+archive: measure/tracks/measure_housekeeping_20261209 moved to measure/archive/measure_housekeeping_20261209.
+registry: Removed the active card and added its description to Archived Tracks; cloudsql_proxy_key_20261208 remains queued.
+path_audit: Repository search found no references to measure/tracks/measure_housekeeping_20261209/ in tests, scripts, or support files.
+test_gate: Not run; no scripts/jobs/heavy-run.sh or repository heavy-run wrapper exists.
+status_lines: head 92c6a63e0868782340df9b6c06565d567f1b19fd; worktree dirty; incomplete_phases 233; closeout_candidates 1; [C1] reading_phase_1_20261127.
+result: Closeout artifacts staged for commit.
+END_MEASURE_AGENT_RESULT
