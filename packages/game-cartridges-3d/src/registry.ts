@@ -48,6 +48,8 @@ import { manifest as sorcererZiggurat } from './sorcerer-ziggurat/manifest.js';
 import sorcererZigguratStrings from './sorcerer-ziggurat/strings.en.js';
 import { manifest as stormCastleTower } from './storm-castle-tower/manifest.js';
 import stormCastleTowerStrings from './storm-castle-tower/strings.en.js';
+import { manifest as typingDuel } from './typing-duel/manifest.js';
+import typingDuelStrings from './typing-duel/strings.en.js';
 import { manifest as runeMatch } from './rune-match/manifest.js';
 import runeMatchStrings from './rune-match/strings.en.js';
 import { manifest as labyrinth } from './labyrinth/manifest.js';
@@ -328,10 +330,19 @@ export const GAMES: GameEntry[] = [
     manifest: stormCastleTower,
     load: () => import('./storm-castle-tower/index.js').then((m) => m.cartridge),
   },
+  {
+    id: 'typing-duel',
+    icon: '⌨️',
+    tint: ['#38bdf8', '#1e3a5f'],
+    titleKey: 'typingDuel.title',
+    pitchKey: 'typingDuel.pitch',
+    manifest: typingDuel,
+    load: () => import('./typing-duel/index.js').then((m) => m.cartridge),
+  },
 ];
 
 /** The English catalogs of every game (the host merges them with its own). */
-export const GAME_STRINGS = [runeMatchStrings, labyrinthStrings, potionRushStrings, dragonFlightStrings, dungeonLiberatorStrings, devourerSlimeStrings, heroVsZombieStrings, rpgBattleStrings, paladinsTwinSoulStrings, villageGuardianStrings, archersRevengeStrings, astralMageStrings, spellweaversRunStrings, hauntedLibraryStrings, shadowGateDungeonStrings, realmCarverStrings, alchemistsSynthesisStrings, enchantedLibraryStrings, gryphonPatrolStrings, magicDefenseStrings, griffinSkyJoustStrings, abyssalWellStrings, runeForgeChamberStrings, dragonRiderStrings, griffinRidersEscapeStrings, castleDefenseStrings, sorcererZigguratStrings, stormCastleTowerStrings];
+export const GAME_STRINGS = [runeMatchStrings, labyrinthStrings, potionRushStrings, dragonFlightStrings, dungeonLiberatorStrings, devourerSlimeStrings, heroVsZombieStrings, rpgBattleStrings, paladinsTwinSoulStrings, villageGuardianStrings, archersRevengeStrings, astralMageStrings, spellweaversRunStrings, hauntedLibraryStrings, shadowGateDungeonStrings, realmCarverStrings, alchemistsSynthesisStrings, enchantedLibraryStrings, gryphonPatrolStrings, magicDefenseStrings, griffinSkyJoustStrings, abyssalWellStrings, runeForgeChamberStrings, dragonRiderStrings, griffinRidersEscapeStrings, castleDefenseStrings, sorcererZigguratStrings, stormCastleTowerStrings, typingDuelStrings];
 
 export const playable = (g: GameEntry): boolean => !!g.load && !!g.manifest;
 

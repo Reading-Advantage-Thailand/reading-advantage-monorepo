@@ -1,0 +1,26 @@
+{
+ "id": "library-furniture",
+ "version": "1.0.2",
+ "root": "packs/library-furniture/1.0.2",
+ "files": {
+  "bookcase": {
+   "id": "bookcase",
+   "path": "bookcase.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 179256,
+   "triangles": 8000,
+   "textureSize": 128,
+   "skinned": false,
+   "clips": [],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/bookcase.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "3419926f",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  }
+ },
+ "byteSize": 179256
+}

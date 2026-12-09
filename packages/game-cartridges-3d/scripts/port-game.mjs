@@ -41,6 +41,16 @@ const rewrite = (src) =>
     .replace(/\n  it\('every (?:3D )?(?:model )?files? exists?[^']*'[\s\S]*?\n  \}\);\n/g, '')
     .replace(/'(?:\.\.\/)+src\/games\/shared\//g, "'../../src/shared/")
     .replace(/'(?:\.\.\/)+src\/games\/([\w-]+)\//g, "'../../src/$1/")
+    .replace(/'\.\/src\/games\/(?!shared)/g, "'./src/")
+    // the monorepo keeps the host registry in the package and the host briefing in the kit
+    .replace(/'(?:\.\.\/)+src\/host\/registry\.js'/g, "'../../src/registry.js'")
+    .replace(/'(?:\.\.\/)+src\/host\/briefing\.js'/g, `'${kit}/host'`)
+    .replace(/'src\/host\/registry\.ts'/g, "'src/registry.ts'")
+    .replace(/'\.\.\/games\/([\w-]+)\//g, "'./$1/")
+    // Forge writes the demo asset path on one line or across join() arguments
+    .replace(/'demo',\s*\n\s*'public',\s*\n\s*'assets',/g, "'assets',")
+    // the monorepo registry omits monster-encounters (it waits to become a teacher-led game)
+    .replace(/expect\((GAMES|GAME_STRINGS)\)\.toHaveLength\((\d+)\);/g, (_m, what, n) => `expect(${what}).toHaveLength(${Number(n) - 1});`)
     .replace(/'(?:\.\.\/)+src\/apk3d\/([^']+?)(?:\/index)?\.js'/g, (_m, sub) => `'${kit}/${subpathOf(sub)}'`)
     .replace(/'((?:\.\.\/)+)apk3d\/([^']+?)(?:\/index)?\.js'/g, (_m, _up, sub) => `'${kit}/${subpathOf(sub)}'`);
 
