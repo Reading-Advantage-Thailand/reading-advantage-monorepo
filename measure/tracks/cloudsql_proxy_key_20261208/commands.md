@@ -61,6 +61,25 @@ The PM runs the enable command only if the person loses access. The key is disab
 
 ## G. Run record
 
-| Date | PM result |
-| --- | --- |
-|  |  |
+PM audit-log read: 2026-12-09 10:40, 90 days, read-only, sheets A and B. Key `845259644e93` is enabled and was created 2025-06-24. The only method is `cloudsql.instances.connect`, to `reading-advantage:cloud-sql`. The user-agent field is empty, so the OS cannot narrow the person.
+
+| Date (UTC) | Count | Caller IP prefix |
+| --- | ---: | --- |
+| 2026-09-10 | 2 | `49.237.x.x` |
+| 2026-09-11 | 2 | `223.24.x.x` |
+| 2026-09-14 | 2 | `49.237.x.x` |
+| 2026-09-15 | 1 | `49.237.x.x` |
+| 2026-09-18 | 1 | `223.24.x.x` |
+| 2026-09-19 | 1 | `223.24.x.x` |
+| 2026-09-20 | 2 | `2a09:bac1::x` |
+| 2026-09-20 | 2 | `2a09:bac5::x` |
+| 2026-09-20 | 1 | `49.237.x.x` |
+| 2026-09-28 | 9 | `49.237.x.x` (hourly 04 to 12 UTC) |
+| 2026-09-29 | 5 | `2a09:bac5::x` (hourly 06 to 10 UTC) |
+| 2026-10-01 | 1 | `49.237.x.x` |
+| 2026-10-02 | 2 | `49.237.x.x` |
+| 2026-10-20 | 2 | `49.237.x.x` |
+| 2026-11-02 | 2 | `223.24.x.x` |
+| 2026-11-11 | 3 | `223.24.x.x` |
+
+PM reading: daytime desk use on Thai mobile networks (`49.237` and `223.24`); `2a09:bac*` is a VPN range. This is one person's laptop proxy, not a script.

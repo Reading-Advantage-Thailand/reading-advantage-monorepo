@@ -10,7 +10,9 @@ Gates: Light card. No code change is in this card.
 
 ## Phase 1
 
-- [~] 1.1 Find who uses the key. The PM reads the audit log with the read-only commands in `commands.md` (sheet written 2026-12-09); the PM returns names, counts, and IP prefixes only.
+- [x] 1.1 Find who uses the key. The PM read the audit log on 2026-12-09 10:40 (90 days, read-only, sheets A and B). `9e07cfb`
+  - The log has 16 days of `cloudsql.instances.connect` calls to `reading-advantage:cloud-sql` from two Thai mobile prefixes and a VPN range. The PM reads this as daytime desk use by one person's laptop proxy, not a script.
+- [b] 1.1b Owner step: ask the owner's team who ran a Cloud SQL proxy on those days (mostly 2026-09-10 to 2026-11-11, daytime, from Thai mobile networks, one laptop proxy; the dates with the most calls: 2026-09-28 nine calls 04 to 12 UTC, 2026-09-29 five calls 06 to 10 UTC). The PM asks the owner. deferred:pm
 - [ ] 1.2 Move that person to their own gcloud identity. Use the person's own IAM user with the Cloud SQL Client role. Or use an agreed alternative.
 - [ ] 1.3 The PM disables the key. Use the command in measure/archive/credential_rotation_20261206/disable-list.md. Check `disabled=True`.
 - [ ] 1.4 Record the result. Then close the card.
