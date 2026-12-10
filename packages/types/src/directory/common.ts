@@ -39,6 +39,33 @@ export const directorySubjectSchema = z.enum(DIRECTORY_SUBJECTS);
 /** One subject. */
 export type DirectorySubject = z.infer<typeof directorySubjectSchema>;
 
+/**
+ * The subject of each program (question Q1, question Q9).
+ *
+ * Primary, Reading, Storytime and Games all serve English, so they share one
+ * English seat (SEAT-5). A caller never sends a subject with a program.
+ */
+export const DIRECTORY_PROGRAM_SUBJECTS = {
+  primary: "english",
+  reading: "english",
+  storytime: "english",
+  games: "english",
+  science: "science",
+  math: "math",
+  zhongwen: "zhongwen",
+} as const satisfies Record<DirectoryProgram, DirectorySubject>;
+
+/**
+ * Reads the subject of a program.
+ * @param program The program key.
+ * @returns The subject that the program serves.
+ */
+export function directorySubjectOfProgram(
+  program: DirectoryProgram,
+): DirectorySubject {
+  return DIRECTORY_PROGRAM_SUBJECTS[program];
+}
+
 /** The roles of a membership (MEM-1). */
 export const DIRECTORY_ROLES = ["STUDENT", "TEACHER", "ADMIN"] as const;
 

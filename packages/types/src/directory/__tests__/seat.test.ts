@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 import { directoryLicenceSeatRowSchema } from "../entities.js";
 import {
   directorySeatRefusalSchema,
+  directorySeatReleaseRefusalSchema,
+  directorySeatReleaseResultSchema,
   directorySeatResultSchema,
   directorySeatSummarySchema,
 } from "../summaries.js";
-import { directorySeatRequestSchema } from "../seat.js";
+import {
+  directorySeatReleaseRequestSchema,
+  directorySeatRequestSchema,
+} from "../seat.js";
 
 const SCHOOL_A = "11111111-1111-4111-8111-111111111111";
 const PERSON_A = "dir_person_a_0001";
@@ -157,5 +162,49 @@ describe("directory seat summary (CON-2)", () => {
       licence_starts_on: "2026-07-01",
     });
     expect(result.success).toBe(false);
+  });
+});
+
+describe("directory seat release (SEAT-4)", () => {
+  it("accepts a release request with the seat id only", () => {
+    const parsed = directorySeatReleaseRequestSchema.parse({ seat_id: SEAT });
+    expect(parsed.reason).toBeNull();
+  });
+
+  it("accepts a release request with a reason for the audit row", () => {
+    const result = directorySeatReleaseRequestSchema.safeParse({
+      seat_id: SEAT,
+      reason: "transfer",
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("refuses a seat id that is not a UUID", () => {
+    expect(directorySeatReleaseRequestSchema.safeParse({ seat_id: "seat-1" }).success).toBe(false);
+  });
+
+  it("accepts a result that tells a second release changed nothing", () => {
+    const result = directorySeatReleaseResultSchema.safeParse({
+      seat_id: SEAT,
+      released_at: "2026-12-10T09:00:00+07:00",
+      already_released: true,
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("refuses a result with no release time", () => {
+    expect(
+      directorySeatReleaseResultSchema.safeParse({ seat_id: SEAT, already_released: false }).success,
+    ).toBe(false);
+  });
+
+  it("accepts the refusal seat_not_found and no other reason", () => {
+    expect(
+      directorySeatReleaseRefusalSchema.safeParse({ seat_id: SEAT, reason: "seat_not_found" })
+        .success,
+    ).toBe(true);
+    expect(
+      directorySeatReleaseRefusalSchema.safeParse({ seat_id: SEAT, reason: "licence_full" }).success,
+    ).toBe(false);
   });
 });

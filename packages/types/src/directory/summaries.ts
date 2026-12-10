@@ -265,3 +265,41 @@ export const directorySeatRefusalSchema = z.object({
 
 /** The result of one seat request that failed. */
 export type DirectorySeatRefusal = z.infer<typeof directorySeatRefusalSchema>;
+
+/**
+ * The result of one seat release that ran (SEAT-4).
+ *
+ * `already_released` is true when the seat was released before. The call
+ * then changes nothing and writes no audit row.
+ */
+export const directorySeatReleaseResultSchema = z.object({
+  seat_id: directoryUuidSchema,
+  released_at: isoTimestampSchema,
+  already_released: z.boolean(),
+});
+
+/** The result of one seat release that ran. */
+export type DirectorySeatReleaseResult = z.infer<
+  typeof directorySeatReleaseResultSchema
+>;
+
+/** The reasons a seat release can fail. */
+export const DIRECTORY_SEAT_RELEASE_REFUSAL_REASONS = [
+  "seat_not_found",
+] as const;
+
+/** One reason a seat release can fail. */
+export const directorySeatReleaseRefusalReasonSchema = z.enum(
+  DIRECTORY_SEAT_RELEASE_REFUSAL_REASONS,
+);
+
+/** The result of one seat release that failed. */
+export const directorySeatReleaseRefusalSchema = z.object({
+  seat_id: directoryUuidSchema,
+  reason: directorySeatReleaseRefusalReasonSchema,
+});
+
+/** The result of one seat release that failed. */
+export type DirectorySeatReleaseRefusal = z.infer<
+  typeof directorySeatReleaseRefusalSchema
+>;
