@@ -10,6 +10,7 @@ import {
   directoryClassRowSchema,
   directoryFeedStatusRowSchema,
   directoryLicenceRowSchema,
+  directoryReportFeedDayRowSchema,
   directoryLicenceSeatRowSchema,
   directoryMembershipRowSchema,
   directoryPersonRowSchema,
@@ -85,6 +86,7 @@ const CONTRACTS: { array: string; contract: ZodTypeAny }[] = [
   { array: "class_activities", contract: directoryClassDayFactRowSchema },
   { array: "student_day_facts", contract: directoryStudentDayFactRowSchema },
   { array: "feed_status", contract: directoryFeedStatusRowSchema },
+  { array: "feed_days", contract: directoryReportFeedDayRowSchema },
   { array: "school_term_totals", contract: directorySchoolTermTotalsRowSchema },
   { array: "program_id_map", contract: directoryProgramIdMapRowSchema },
   { array: "username_claims", contract: directoryUsernameClaimRowSchema },
@@ -128,6 +130,7 @@ const FOREIGN_KEYS: Record<string, Record<string, string>> = {
   class_activities: { school_id: "schools", class_id: "classes" },
   student_day_facts: { school_id: "schools", person_id: "people" },
   feed_status: { school_id: "schools" },
+  feed_days: { school_id: "schools" },
   school_term_totals: { school_id: "schools" },
   username_claims: { school_id: "schools", person_id: "people" },
   username_attempts: {
@@ -181,6 +184,19 @@ function allLabels(): Set<string> {
     for (const row of rows) labels.add(String(row.label));
   }
   return labels;
+}
+
+/** The labels of the rows that only the conflict scenarios use. */
+function scenarioOnlyLabels(): Set<string> {
+  return new Set<string>((fixture.scenario_only_rows as string[] | undefined) ?? []);
+}
+
+/** The good-path rows of one array, with the scenario-only rows removed. */
+function goodPathRows(array: string): Row[] {
+  const only = scenarioOnlyLabels();
+  return ((fixture[array] as Row[] | undefined) ?? []).filter(
+    (row) => !only.has(String(row.label)),
+  );
 }
 
 describe("the two-school fixture set against the directory contracts", () => {
@@ -245,7 +261,12 @@ describe("the two-school fixture set against the directory contracts", () => {
           }
         }
         if (array === "program_id_map") {
-          const target = row.kind === "school" ? "schools" : "people";
+          const target =
+            row.kind === "school"
+              ? "schools"
+              : row.kind === "class"
+                ? "classes"
+                : "people";
           const directoryId = String(row.directory_id);
           if (!index.get(target)?.has(directoryId)) {
             broken.push(
@@ -331,6 +352,24 @@ describe("the two-school fixture set against the directory contracts", () => {
       }
     }
     expect(wrong, wrong.join("\n")).toEqual([]);
+  });
+
+  it("loads the good path without any scenario-only row", () => {
+    const only = scenarioOnlyLabels();
+    expect(only.size).toBeGreaterThan(0);
+    const empty: string[] = [];
+    const leaked: string[] = [];
+    for (const [array] of recordArrays(fixture)) {
+      const rows = goodPathRows(array);
+      if (rows.length === 0) empty.push(`${array}: no good-path rows`);
+      for (const row of rows) {
+        if (only.has(String(row.label))) {
+          leaked.push(`${array}/${String(row.label)}`);
+        }
+      }
+    }
+    expect(empty, empty.join("\n")).toEqual([]);
+    expect(leaked, leaked.join("\n")).toEqual([]);
   });
 
   it("keeps the rows of the conflict scenarios apart from the good path", () => {
