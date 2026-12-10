@@ -186,7 +186,7 @@ describe("creation and cookie lifetime (SES-15)", () => {
 
     const result = await adapter.login(passwordLogin());
 
-    expect(new Date(result.cookie.options.expires).getTime()).toBe(
+    expect(new Date(result.cookie.expires).getTime()).toBe(
       new Date(createdRow(port).expires_at).getTime(),
     );
     expect(result.cookie.name).toBe("__Secure-ra_session");
@@ -270,7 +270,7 @@ describe("sign-out (SES-6)", () => {
       tokenHash: createHash("sha256").update("raw-token-value").digest("hex"),
     });
     expect(result.cookie.name).toBe("__Secure-ra_session");
-    expect(result.cookie.options).toMatchObject({
+    expect(result.cookie).toMatchObject({
       domain: ".reading-advantage.com",
       path: "/",
       maxAge: 0,
@@ -292,8 +292,8 @@ describe("sign-out (SES-6)", () => {
     const result = await adapter.logout({ token: "raw-token-value", program: "reading" });
 
     expect(result.cookie.name).toBe("session_token");
-    expect(result.cookie.options.domain).toBeUndefined();
-    expect(result.cookie.options.maxAge).toBe(0);
+    expect(result.cookie.domain).toBeNull();
+    expect(result.cookie.maxAge).toBe(0);
   });
 });
 

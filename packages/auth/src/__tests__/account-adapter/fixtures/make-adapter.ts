@@ -71,7 +71,11 @@ export interface MakeAdapterOptions {
 export function makeAdapter(port = makePort(), options: MakeAdapterOptions = {}) {
   const audit = { record: vi.fn().mockResolvedValue(undefined) };
   const rateLimit = options.rateLimit ?? {
-    consume: vi.fn().mockResolvedValue({ allowed: true, remaining: 4 }),
+    consume: vi.fn().mockResolvedValue({
+      allowed: true,
+      remaining: 4,
+      retry_after_seconds: null,
+    }),
     recordFailure: vi.fn().mockResolvedValue(undefined),
   };
   const adapter = createAccountAdapter({
@@ -85,11 +89,20 @@ export function makeAdapter(port = makePort(), options: MakeAdapterOptions = {})
   return { adapter, port, audit, rateLimit };
 }
 
-/** Builds an access decision in the shape of `DirectoryAccessDecision` (ACC-1, ACC-2). */
+/**
+ * Builds an access decision in the shape of `DirectoryAccessDecision` (ACC-1, ACC-2).
+ * The decision names the rule of the role: ACC-1 for a student, ACC-2 for a
+ * teacher or a school admin. A staff decision holds no seat, so `seat_id` is
+ * null and `checks.seat` is null (SEAT-3).
+ * @param allowed Whether the decision allows the program.
+ * @param overrides The parts that the caller changes.
+ * @returns The decision.
+ */
 export function accessDecision(allowed = true, overrides = {}) {
+  const staff = overrides.rule === "ACC-2" || (overrides.role ?? "STUDENT") !== "STUDENT";
   return {
     allowed,
-    rule: "ACC-1",
+    rule: staff ? "ACC-2" : "ACC-1",
     person_id: PERSON_ID,
     school_id: SCHOOL_ID,
     program: "reading",
@@ -98,7 +111,13 @@ export function accessDecision(allowed = true, overrides = {}) {
     seat_id: null,
     licence_id: null,
     reason: allowed ? "allowed" : "seat_missing",
-    checks: { membership: true, seat: allowed, licence: true, term: true },
+    checks: {
+      active: true,
+      membership: true,
+      seat: staff ? null : allowed,
+      licence: true,
+      term: true,
+    },
     evaluated_at: NOW.toISOString(),
     ...overrides,
   };
@@ -108,7 +127,10 @@ export function accessDecision(allowed = true, overrides = {}) {
  * Builds the result of the one read query of a request (SES-7, SES-15).
  * The query returns the session summary (`school_id` projects the active
  * school, CON-2), the person, the access decision, the school version and
- * the class login, all in one result.
+ * the class login, all in one result. The access decision follows the role:
+ * a student gets ACC-1, a teacher or a school admin gets ACC-2 (SEAT-3).
+ * @param overrides The parts that the caller changes.
+ * @returns The result of the one read.
  */
 export function validation(overrides = {}) {
   const base = {
@@ -138,8 +160,13 @@ export function validation(overrides = {}) {
     schoolVersion: 7,
     classLogin: null,
   };
-  const { session, ...rest } = overrides;
-  return { ...base, ...rest, session: { ...base.session, ...(session ?? {}) } };
+  const { session, access, role, ...rest } = overrides;
+  const merged = { ...base, ...rest, role: role ?? base.role };
+  return {
+    ...merged,
+    session: { ...base.session, ...(session ?? {}) },
+    access: access ?? accessDecision(true, { role: merged.role }),
+  };
 }
 
 /** Builds the sign-in context that the port returns for a person (SES-3, SES-4, ACC-5). */

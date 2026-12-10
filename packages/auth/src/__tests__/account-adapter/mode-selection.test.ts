@@ -62,39 +62,50 @@ describe("session cookie (SES-1)", () => {
   it("SES-1: local mode keeps session_token and the cookie stays host-only", () => {
     const cookie = resolveSessionCookie("local", { production: false });
     expect(cookie.name).toBe("session_token");
-    expect(cookie.options.domain).toBeUndefined();
-    expect(cookie.options.path).toBe("/");
-    expect(cookie.options.httpOnly).toBe(true);
-    expect(cookie.options.secure).not.toBe(true);
+    expect(cookie.domain).toBeNull();
+    expect(cookie.path).toBe("/");
+    expect(cookie.httpOnly).toBe(true);
+    expect(cookie.secure).not.toBe(true);
+    expect(cookie.sameSite).toBe("Lax");
   });
 
   it("SES-1: local mode in production sets Secure and still stays host-only", () => {
     const cookie = resolveSessionCookie("local", { production: true });
     expect(cookie.name).toBe("session_token");
-    expect(cookie.options.domain).toBeUndefined();
-    expect(cookie.options.secure).toBe(true);
+    expect(cookie.domain).toBeNull();
+    expect(cookie.secure).toBe(true);
   });
 
   it("SES-1: directory mode in production sets __Secure-ra_session on the parent domain", () => {
     const cookie = resolveSessionCookie("directory", { production: true });
     expect(cookie.name).toBe("__Secure-ra_session");
-    expect(cookie.options).toMatchObject({
+    expect(cookie).toMatchObject({
       domain: ".reading-advantage.com",
       path: "/",
       httpOnly: true,
       secure: true,
-      sameSite: "lax",
+      sameSite: "Lax",
     });
   });
 
   it("SES-1: directory mode outside production uses ra_session with no Domain and no Secure", () => {
     const cookie = resolveSessionCookie("directory", { production: false });
     expect(cookie.name).toBe("ra_session");
-    expect(cookie.options.domain).toBeUndefined();
-    expect(cookie.options.path).toBe("/");
-    expect(cookie.options.httpOnly).toBe(true);
-    expect(cookie.options.sameSite).toBe("lax");
-    expect(cookie.options.secure).not.toBe(true);
+    expect(cookie.domain).toBeNull();
+    expect(cookie.path).toBe("/");
+    expect(cookie.httpOnly).toBe(true);
+    expect(cookie.sameSite).toBe("Lax");
+    expect(cookie.secure).not.toBe(true);
+  });
+
+  it("SES-1: a __Secure- name never goes out without a domain and the secure flag", () => {
+    for (const production of [true, false]) {
+      const cookie = resolveSessionCookie("directory", { production });
+      if (cookie.name.startsWith("__Secure-")) {
+        expect(cookie.domain, String(production)).not.toBeNull();
+        expect(cookie.secure, String(production)).toBe(true);
+      }
+    }
   });
 });
 
@@ -104,7 +115,7 @@ describe("cookie lifetime (SES-15)", () => {
 
     const result = await adapter.logout({ token: "raw-token-value", program: "reading" });
 
-    expect(result.cookie.options).toMatchObject({
+    expect(result.cookie).toMatchObject({
       maxAge: 0,
       domain: ".reading-advantage.com",
       path: "/",

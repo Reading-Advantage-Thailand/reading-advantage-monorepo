@@ -7,6 +7,7 @@ import {
   NOW,
   PERSON_ID,
   SCHOOL_ID,
+  accessDecision,
   loginSubject,
   makeAdapter,
   makePort,
@@ -75,6 +76,7 @@ describe("sign-in rate limits (SES-16)", () => {
       rateLimit.consume.mockImplementation(async ({ kind }) => ({
         allowed: kind !== full,
         remaining: kind === full ? 0 : 4,
+        retry_after_seconds: kind === full ? 600 : null,
       }));
 
       await expect(adapter.login(passwordLogin())).rejects.toMatchObject({ statusCode: 429 });
@@ -83,6 +85,46 @@ describe("sign-in rate limits (SES-16)", () => {
       expect(port.createSession).not.toHaveBeenCalled();
     },
   );
+
+  it("SES-16: a refusal of a bucket carries the time that remains in the window", async () => {
+    const { adapter, rateLimit } = readyLogin(hash);
+    rateLimit.consume.mockImplementation(async ({ kind }) => ({
+      allowed: kind !== "username",
+      remaining: kind === "username" ? 0 : 4,
+      retry_after_seconds: kind === "username" ? 540 : null,
+    }));
+
+    await expect(adapter.login(passwordLogin())).rejects.toMatchObject({
+      statusCode: 429,
+      retryAfterSeconds: 540,
+    });
+  });
+
+  it("SES-16: a bucket request holds the kind and the key and nothing else", async () => {
+    const { adapter, rateLimit } = readyLogin(hash);
+
+    await adapter.login(passwordLogin());
+
+    for (const call of rateLimit.consume.mock.calls) {
+      expect(Object.keys(call[0]).sort()).toEqual(["key", "kind"]);
+    }
+    for (const call of rateLimit.recordFailure.mock.calls) {
+      expect(Object.keys(call[0]).sort()).toEqual(["key", "kind"]);
+    }
+  });
+
+  it("SES-16: the answer of a bucket check holds the allowed flag, the count and the retry time", async () => {
+    const { adapter, rateLimit } = readyLogin(hash);
+
+    await adapter.login(passwordLogin());
+
+    const check = rateLimit.consume.mock.results[0].value;
+    await expect(check).resolves.toMatchObject({
+      allowed: true,
+      remaining: 4,
+      retry_after_seconds: null,
+    });
+  });
 
   it("SES-16: a wrong password counts one failure in each bucket", async () => {
     const { adapter, rateLimit } = readyLogin(hash);
@@ -137,6 +179,8 @@ describe("login_rate_limits buckets (SES-16)", () => {
     const { limiter } = limiterWith(bucket("username", 4, 5 * MINUTE));
     expect(await limiter.consume({ kind: "username", key: "bluetiger47" })).toMatchObject({
       allowed: true,
+      remaining: expect.any(Number),
+      retry_after_seconds: null,
     });
   });
 
@@ -144,6 +188,8 @@ describe("login_rate_limits buckets (SES-16)", () => {
     const { limiter } = limiterWith(bucket("username", 5, 15 * MINUTE - 1000));
     expect(await limiter.consume({ kind: "username", key: "bluetiger47" })).toMatchObject({
       allowed: false,
+      remaining: 0,
+      retry_after_seconds: expect.any(Number),
     });
   });
 
@@ -151,6 +197,7 @@ describe("login_rate_limits buckets (SES-16)", () => {
     const { limiter } = limiterWith(bucket("username", 5, 15 * MINUTE));
     expect(await limiter.consume({ kind: "username", key: "bluetiger47" })).toMatchObject({
       allowed: true,
+      retry_after_seconds: null,
     });
   });
 
@@ -158,10 +205,12 @@ describe("login_rate_limits buckets (SES-16)", () => {
     const allow = limiterWith(bucket("ip", 29, 5 * MINUTE));
     expect(await allow.limiter.consume({ kind: "ip", key: "203.0.113.9" })).toMatchObject({
       allowed: true,
+      retry_after_seconds: null,
     });
     const refuse = limiterWith(bucket("ip", 30, 5 * MINUTE));
     expect(await refuse.limiter.consume({ kind: "ip", key: "203.0.113.9" })).toMatchObject({
       allowed: false,
+      retry_after_seconds: expect.any(Number),
     });
   });
 
@@ -374,7 +423,7 @@ describe("role checks (SES-13, MEM-1)", () => {
   it("ACC-3: requireUser answers 403 when the access decision of the page refuses", async () => {
     const port = makePort();
     port.validateSession.mockResolvedValue(
-      validation({ access: { allowed: false, reason: "seat_missing" } }),
+      validation({ access: accessDecision(false, { reason: "seat_missing" }) }),
     );
     const { adapter } = makeAdapter(port);
 
@@ -386,7 +435,7 @@ describe("role checks (SES-13, MEM-1)", () => {
   it("ACC-3: getCurrentUser returns null when the access decision of the page refuses", async () => {
     const port = makePort();
     port.validateSession.mockResolvedValue(
-      validation({ access: { allowed: false, reason: "membership_ended" } }),
+      validation({ access: accessDecision(false, { reason: "membership_ended" }) }),
     );
     const { adapter } = makeAdapter(port);
 
