@@ -1,34 +1,41 @@
 import { describe, expect, it } from "vitest";
 import {
   directorySessionCheckSchema,
-  directorySessionSchema,
-  directorySignInRequestSchema,
+  directorySessionSummarySchema,
   directorySignInResponseSchema,
-} from "../session.js";
+} from "../summaries.js";
+import { directorySignInRequestSchema } from "../session.js";
 
-/** One valid session row of the contract. */
+const SCHOOL_A = "11111111-1111-4111-8111-111111111111";
+const PERSON_A = "dir_person_a_0001";
+const CLASS_A = "44444444-4444-4444-8444-444444444444";
+const CLASS_LOGIN = "55555555-5555-4555-8555-555555555555";
+
+/** One valid session summary of the contract. */
 const VALID_SESSION = {
   id: "ses_0001",
-  person_id: "dir_person_a_0001",
-  school_id: "sch_fixture_a",
+  person_id: PERSON_A,
+  school_id: SCHOOL_A,
   expires_at: "2026-12-08T17:00:00+07:00",
   auth_strength: "code_only",
   idle_timeout_seconds: 1800,
   last_seen_at: "2026-12-08T09:05:00+07:00",
   origin_program: "science",
+  class_id: CLASS_A,
+  class_login_session_id: CLASS_LOGIN,
   ip_address: "203.0.113.10",
   user_agent: "Fixture Browser",
   created_at: "2026-12-08T09:05:00+07:00",
 } as const;
 
-describe("directory session (SES-2, SES-5)", () => {
+describe("directory session summary (SES-2, SES-5, SES-14)", () => {
   it("accepts a valid session", () => {
-    const result = directorySessionSchema.safeParse(VALID_SESSION);
+    const result = directorySessionSummarySchema.safeParse(VALID_SESSION);
     expect(result.success).toBe(true);
   });
 
   it("refuses a session without an expiry time", () => {
-    const result = directorySessionSchema.safeParse({
+    const result = directorySessionSummarySchema.safeParse({
       ...VALID_SESSION,
       expires_at: undefined,
     });
@@ -36,7 +43,7 @@ describe("directory session (SES-2, SES-5)", () => {
   });
 
   it("refuses a strength outside the two values", () => {
-    const result = directorySessionSchema.safeParse({
+    const result = directorySessionSummarySchema.safeParse({
       ...VALID_SESSION,
       auth_strength: "partial",
     });
@@ -44,7 +51,7 @@ describe("directory session (SES-2, SES-5)", () => {
   });
 
   it("refuses a session that carries a token hash", () => {
-    const result = directorySessionSchema.safeParse({
+    const result = directorySessionSummarySchema.safeParse({
       ...VALID_SESSION,
       token_hash: "a".repeat(64),
     });
@@ -52,18 +59,35 @@ describe("directory session (SES-2, SES-5)", () => {
   });
 
   it("refuses a session that carries a raw token", () => {
-    const result = directorySessionSchema.safeParse({
+    const result = directorySessionSummarySchema.safeParse({
       ...VALID_SESSION,
       token: "a".repeat(64),
     });
     expect(result.success).toBe(false);
+  });
+
+  it("refuses a class id that is not a UUID", () => {
+    const result = directorySessionSummarySchema.safeParse({
+      ...VALID_SESSION,
+      class_id: "cls_a_science_01",
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("projects the active school as school_id and holds no hash column", () => {
+    const keys = Object.keys(directorySessionSummarySchema.shape);
+    expect(keys).toContain("school_id");
+    expect(keys).toContain("class_id");
+    expect(keys).toContain("class_login_session_id");
+    expect(keys).not.toContain("active_school_id");
+    expect(keys).not.toContain("token_hash");
   });
 });
 
 describe("directory sign-in (SES-10, SES-13)", () => {
   it("accepts a sign-in request with a username and a password", () => {
     const result = directorySignInRequestSchema.safeParse({
-      username: "fixture.alpha.one",
+      username: "bluetiger47",
       password: "a password",
       program: "reading",
     });
@@ -72,7 +96,7 @@ describe("directory sign-in (SES-10, SES-13)", () => {
 
   it("refuses a sign-in request without a password", () => {
     const result = directorySignInRequestSchema.safeParse({
-      username: "fixture.alpha.one",
+      username: "bluetiger47",
     });
     expect(result.success).toBe(false);
   });
@@ -81,11 +105,11 @@ describe("directory sign-in (SES-10, SES-13)", () => {
     const result = directorySignInResponseSchema.safeParse({
       session: VALID_SESSION,
       person: {
-        id: "dir_person_a_0001",
-        username: "fixture.alpha.one",
+        id: PERSON_A,
+        username: "bluetiger47",
         display_username: "Fixture Alpha",
         name: "Fixture Student Alpha",
-        school_id: "sch_fixture_a",
+        school_id: SCHOOL_A,
       },
     });
     expect(result.success).toBe(true);

@@ -4,15 +4,15 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { ZodTypeAny } from "zod";
 import {
-  directoryClassDayFactSchema,
-  directoryClassSchema,
-  directoryLicenceSchema,
-  directoryLicenceSeatSchema,
-  directoryMembershipSchema,
-  directoryPersonSchema,
-  directorySchoolSchema,
-  directorySessionSchema,
-} from "../index.js";
+  directoryClassDayFactRowSchema,
+  directoryClassRowSchema,
+  directoryLicenceRowSchema,
+  directoryLicenceSeatRowSchema,
+  directoryMembershipRowSchema,
+  directoryPersonRowSchema,
+  directorySchoolRowSchema,
+} from "../entities.js";
+import { directorySessionSummarySchema } from "../summaries.js";
 
 /**
  * The two-school fixture set against the contracts of the directory.
@@ -21,6 +21,10 @@ import {
  * contracts follow section 5.2 of the specification. This test parses every
  * row of every array that has a contract. It names the arrays that differ,
  * so a new difference fails the test. The fixture file never changes here.
+ *
+ * The fixture round removes these expected failures (PM decision
+ * 2026-12-10). This round aligns the contracts only, and the fixture keeps
+ * its old shape until then.
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -37,14 +41,14 @@ const fixture = JSON.parse(readFileSync(FIXTURE_PATH, "utf8")) as Record<
 
 /** One fixture array and the contract that reads it. */
 const CONTRACTS: { array: string; contract: ZodTypeAny }[] = [
-  { array: "schools", contract: directorySchoolSchema },
-  { array: "people", contract: directoryPersonSchema },
-  { array: "memberships", contract: directoryMembershipSchema },
-  { array: "classes", contract: directoryClassSchema },
-  { array: "licences", contract: directoryLicenceSchema },
-  { array: "licence_seats", contract: directoryLicenceSeatSchema },
-  { array: "sessions", contract: directorySessionSchema },
-  { array: "class_activities", contract: directoryClassDayFactSchema },
+  { array: "schools", contract: directorySchoolRowSchema },
+  { array: "people", contract: directoryPersonRowSchema },
+  { array: "memberships", contract: directoryMembershipRowSchema },
+  { array: "classes", contract: directoryClassRowSchema },
+  { array: "licences", contract: directoryLicenceRowSchema },
+  { array: "licence_seats", contract: directoryLicenceSeatRowSchema },
+  { array: "sessions", contract: directorySessionSummarySchema },
+  { array: "class_activities", contract: directoryClassDayFactRowSchema },
 ];
 
 /**
@@ -52,40 +56,57 @@ const CONTRACTS: { array: string; contract: ZodTypeAny }[] = [
  *
  * Each line says why the rows do not parse, and it names the fields that
  * differ. The fixture file stays as the task 1.6 session wrote it.
+ * The fixture round removes these expected failures.
  */
 const DOCUMENTED_DIFFERENCES: Record<
   string,
   { reason: string; fields: string[] }
 > = {
+  schools: {
+    reason:
+      "The fixture set uses a label as the school id. CON-3 needs a UUID in a uuid column.",
+    fields: ["id"],
+  },
   people: {
     reason:
-      "The fixture set keeps the usernames in the array username_claims, so a person row holds no username and no display username.",
-    fields: ["username", "display_username"],
+      "The fixture set keeps the usernames in the array username_claims, so a person row holds no username and no display username. Its school id is a label, not a UUID.",
+    fields: ["username", "display_username", "school_id"],
   },
   memberships: {
     reason:
-      "The fixture set writes the role in lower case and adds the roles school_admin and class_account. MEM-1 names STUDENT, TEACHER and ADMIN.",
-    fields: ["role"],
+      "The fixture set writes the role in lower case and adds the roles school_admin and class_account. MEM-1 names STUDENT, TEACHER and ADMIN. Its ids are labels, not UUIDs.",
+    fields: ["id", "school_id", "role"],
+  },
+  classes: {
+    reason:
+      "The fixture set uses a label as the class id and as the school id. CON-3 needs a UUID in a uuid column.",
+    fields: ["id", "school_id"],
   },
   licences: {
     reason:
-      "The fixture set names the term term and the seat count seat_capacity. The specification names them term_key and seat_count.",
-    fields: ["term_key", "seat_count"],
+      "The fixture set names the term term and the seat count seat_capacity. The specification names them term_key and seat_count. Its ids are labels, not UUIDs.",
+    fields: ["id", "school_id", "term_key", "seat_count"],
   },
   licence_seats: {
     reason:
-      "The fixture set names the term term and holds the state in status, starts_on and ends_on. The specification names them term_key, assigned_at and released_at.",
-    fields: ["term_key", "assigned_at", "released_at"],
+      "The fixture set names the term term and holds the state in status, starts_on and ends_on. The specification names them term_key, assigned_at and released_at. Its ids are labels, not UUIDs.",
+    fields: [
+      "id",
+      "school_id",
+      "licence_id",
+      "term_key",
+      "assigned_at",
+    ],
   },
   sessions: {
     reason:
-      "The fixture set holds the class code fields in the session row. The specification keeps the class code in class_login_sessions.",
-    fields: ["program", "class_id", "class_code"],
+      "The fixture set holds the class code fields in the session row and names the active school school_id with a label. The specification keeps the class code in class_login_sessions, uses active_school_id and needs UUID ids.",
+    fields: ["school_id", "class_id", "program", "class_code"],
   },
   class_activities: {
     reason:
-      "The fixture set names the count counted_class_activities and adds a student count. The specification names the count activities.",
-    fields: ["activities"],
+      "The fixture set names the count counted_class_activities and adds a student count. The specification names the count activities. Its school and class ids are labels, not UUIDs.",
+    fields: ["school_id", "class_id", "activities"],
   },
 };
 

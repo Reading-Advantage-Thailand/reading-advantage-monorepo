@@ -3,27 +3,36 @@ import {
   bangkokDaySchema,
   directoryClassMemberRoleSchema,
   directoryFeedStatusValueSchema,
+  directoryIdMapKindSchema,
   directoryIdSchema,
   directoryLicenceStatusSchema,
+  directoryOutboxStateSchema,
   directoryPersonStatusSchema,
   directoryProgramSchema,
   directoryRateLimitKindSchema,
   directoryRoleSchema,
   directorySchoolStatusSchema,
   directorySubjectSchema,
+  directoryUsernameClaimKindSchema,
+  directoryUuidSchema,
   isoTimestampSchema,
 } from "./common.js";
 
 /**
- * The entity contracts of the directory (section 5.2).
+ * The persisted-row contracts of the directory (CON-1, section 5.2).
  *
- * The field names match the database columns. No contract of this file holds
- * a password, a password hash, a token, or a token hash (SES-2).
+ * Each `*Row` contract holds exactly the columns of its table. A field with no
+ * column is a defect of the contract. A table that holds a secret (a token
+ * hash, a password hash, a picture hash, a card hash or a class code hash) has
+ * no row contract; it has a projection in `summaries.ts` (SES-2).
+ *
+ * A stored id is a UUID where the column is `uuid` (CON-3). The text id of
+ * `people` stays a string.
  */
 
-/** One school of the directory. */
-export const directorySchoolSchema = z.object({
-  id: directoryIdSchema,
+/** One school row of the directory. */
+export const directorySchoolRowSchema = z.object({
+  id: directoryUuidSchema,
   name: z.string().min(1),
   district: z.string().nullable().default(null),
   province: z.string().nullable().default(null),
@@ -34,11 +43,11 @@ export const directorySchoolSchema = z.object({
   updated_at: isoTimestampSchema.optional(),
 });
 
-/** One school of the directory. */
-export type DirectorySchool = z.infer<typeof directorySchoolSchema>;
+/** One school row of the directory. */
+export type DirectorySchoolRow = z.infer<typeof directorySchoolRowSchema>;
 
-/** One person of the directory. */
-export const directoryPersonSchema = z.object({
+/** One person row of the directory. */
+export const directoryPersonRowSchema = z.object({
   id: directoryIdSchema,
   username: z.string().min(1),
   display_username: z.string().min(1),
@@ -46,36 +55,40 @@ export const directoryPersonSchema = z.object({
   email: z.string().email().nullable().default(null),
   image: z.string().nullable().default(null),
   email_verified: isoTimestampSchema.nullable().default(null),
-  school_id: directoryIdSchema,
+  school_id: directoryUuidSchema,
   status: directoryPersonStatusSchema.default("active"),
   created_at: isoTimestampSchema.optional(),
   updated_at: isoTimestampSchema.optional(),
 });
 
-/** One person of the directory. */
-export type DirectoryPerson = z.infer<typeof directoryPersonSchema>;
+/** One person row of the directory. */
+export type DirectoryPersonRow = z.infer<typeof directoryPersonRowSchema>;
 
-/** One membership of one person in one school. */
-export const directoryMembershipSchema = z.object({
-  id: directoryIdSchema,
+/** One membership row of one person in one school. */
+export const directoryMembershipRowSchema = z.object({
+  id: directoryUuidSchema,
   person_id: directoryIdSchema,
-  school_id: directoryIdSchema,
+  school_id: directoryUuidSchema,
   program: directoryProgramSchema.nullable().default(null),
   role: directoryRoleSchema,
   starts_on: bangkokDaySchema,
   ends_on: bangkokDaySchema.nullable().default(null),
   revoked_at: isoTimestampSchema.nullable().default(null),
+  created_at: isoTimestampSchema.optional(),
+  updated_at: isoTimestampSchema.optional(),
 });
 
-/** One membership of one person in one school. */
-export type DirectoryMembership = z.infer<typeof directoryMembershipSchema>;
+/** One membership row of one person in one school. */
+export type DirectoryMembershipRow = z.infer<
+  typeof directoryMembershipRowSchema
+>;
 
-/** One class of one school. */
-export const directoryClassSchema = z.object({
-  id: directoryIdSchema,
-  school_id: directoryIdSchema,
+/** One class row of one school. */
+export const directoryClassRowSchema = z.object({
+  id: directoryUuidSchema,
+  school_id: directoryUuidSchema,
   name: z.string().min(1),
-  teacher_id: directoryIdSchema.nullable().default(null),
+  teacher_id: directoryIdSchema,
   grade: z.number().int().nullable().default(null),
   archived: z.boolean().default(false),
   class_code: z.string().min(1).nullable().default(null),
@@ -85,44 +98,30 @@ export const directoryClassSchema = z.object({
   updated_at: isoTimestampSchema.optional(),
 });
 
-/** One class of one school. */
-export type DirectoryClass = z.infer<typeof directoryClassSchema>;
+/** One class row of one school. */
+export type DirectoryClassRow = z.infer<typeof directoryClassRowSchema>;
 
-/** One member of one class. */
-export const directoryClassMemberSchema = z.object({
-  class_id: directoryIdSchema,
+/** One class member row. */
+export const directoryClassMemberRowSchema = z.object({
+  class_id: directoryUuidSchema,
   person_id: directoryIdSchema,
-  school_id: directoryIdSchema,
+  school_id: directoryUuidSchema,
   role: directoryClassMemberRoleSchema,
   joined_on: bangkokDaySchema,
   ends_on: bangkokDaySchema.nullable().default(null),
+  created_at: isoTimestampSchema.optional(),
+  updated_at: isoTimestampSchema.optional(),
 });
 
-/** One member of one class. */
-export type DirectoryClassMember = z.infer<
-  typeof directoryClassMemberSchema
+/** One class member row. */
+export type DirectoryClassMemberRow = z.infer<
+  typeof directoryClassMemberRowSchema
 >;
 
-/** One open class code session of one class. */
-export const directoryClassLoginSessionSchema = z.object({
-  id: directoryIdSchema,
-  school_id: directoryIdSchema,
-  class_id: directoryIdSchema,
-  teacher_id: directoryIdSchema,
-  starts_at: isoTimestampSchema,
-  expires_at: isoTimestampSchema,
-  closed_at: isoTimestampSchema.nullable().default(null),
-});
-
-/** One open class code session of one class. */
-export type DirectoryClassLoginSession = z.infer<
-  typeof directoryClassLoginSessionSchema
->;
-
-/** One licence of one school for one subject and one term. */
-export const directoryLicenceSchema = z.object({
-  id: directoryIdSchema,
-  school_id: directoryIdSchema,
+/** One licence row of one school for one subject and one term. */
+export const directoryLicenceRowSchema = z.object({
+  id: directoryUuidSchema,
+  school_id: directoryUuidSchema,
   subject: directorySubjectSchema,
   term_key: z.string().min(1),
   seat_count: z.number().int().nonnegative(),
@@ -133,92 +132,76 @@ export const directoryLicenceSchema = z.object({
   updated_at: isoTimestampSchema.optional(),
 });
 
-/** One licence of one school for one subject and one term. */
-export type DirectoryLicence = z.infer<typeof directoryLicenceSchema>;
+/** One licence row of one school for one subject and one term. */
+export type DirectoryLicenceRow = z.infer<typeof directoryLicenceRowSchema>;
 
 /**
- * One credential of one person.
+ * One seat row of one student.
  *
- * The contract holds no password hash, and the schema is strict. A hash field
- * fails the parse.
+ * REL-1: the school, subject and term of the row equal those of its licence.
+ * The row has no date column; it lives while `released_at` is null and its
+ * licence is live (ACC-7).
  */
-export const directoryCredentialSchema = z
-  .object({
-    person_id: directoryIdSchema,
-    provider: z.string().min(1),
-    temporary_password_issued_at: isoTimestampSchema.nullable().default(null),
-    created_at: isoTimestampSchema.optional(),
-    updated_at: isoTimestampSchema.optional(),
-  })
-  .strict();
+export const directoryLicenceSeatRowSchema = z.object({
+  id: directoryUuidSchema,
+  school_id: directoryUuidSchema,
+  licence_id: directoryUuidSchema,
+  person_id: directoryIdSchema,
+  subject: directorySubjectSchema,
+  term_key: z.string().min(1),
+  assigned_at: isoTimestampSchema,
+  released_at: isoTimestampSchema.nullable().default(null),
+  created_at: isoTimestampSchema.optional(),
+  updated_at: isoTimestampSchema.optional(),
+});
 
-/** One credential of one person. */
-export type DirectoryCredential = z.infer<
-  typeof directoryCredentialSchema
+/** One seat row of one student. */
+export type DirectoryLicenceSeatRow = z.infer<
+  typeof directoryLicenceSeatRowSchema
 >;
 
-/**
- * One student credential of one person.
- *
- * The contract holds no picture hash and no card token hash. The schema is
- * strict, so a hash field fails the parse.
- */
-export const directoryStudentCredentialSchema = z
-  .object({
-    person_id: directoryIdSchema,
-    school_id: directoryIdSchema,
-    failed_count: z.number().int().nonnegative(),
-    locked_until: isoTimestampSchema.nullable().default(null),
-    rotated_at: isoTimestampSchema.nullable().default(null),
-    created_at: isoTimestampSchema.optional(),
-    updated_at: isoTimestampSchema.optional(),
-  })
-  .strict();
-
-/** One student credential of one person. */
-export type DirectoryStudentCredential = z.infer<
-  typeof directoryStudentCredentialSchema
->;
-
-/** One login rate limit bucket. */
-export const directoryLoginRateLimitSchema = z.object({
+/** One login rate limit row. */
+export const directoryLoginRateLimitRowSchema = z.object({
   identifier: z.string().min(1),
   kind: directoryRateLimitKindSchema,
   failed_count: z.number().int().nonnegative(),
   window_start: isoTimestampSchema,
   last_attempt_at: isoTimestampSchema.nullable().default(null),
+  created_at: isoTimestampSchema.optional(),
+  updated_at: isoTimestampSchema.optional(),
 });
 
-/** One login rate limit bucket. */
-export type DirectoryLoginRateLimit = z.infer<
-  typeof directoryLoginRateLimitSchema
+/** One login rate limit row. */
+export type DirectoryLoginRateLimitRow = z.infer<
+  typeof directoryLoginRateLimitRowSchema
 >;
 
-/** One audit event of the directory. */
-export const directoryAuditEventSchema = z.object({
-  id: directoryIdSchema,
+/** One audit event row of the directory. */
+export const directoryAuditEventRowSchema = z.object({
+  id: directoryUuidSchema,
   at: isoTimestampSchema,
   actor_person_id: directoryIdSchema.nullable().default(null),
   actor_staff_id: z.string().min(1).nullable().default(null),
   action: z.string().min(1).max(128),
   target_type: z.string().min(1),
   target_id: z.string().min(1).nullable().default(null),
-  school_id: directoryIdSchema.nullable().default(null),
+  school_id: directoryUuidSchema.nullable().default(null),
   reason: z.string().nullable().default(null),
   metadata: z.record(z.unknown()).default({}),
 });
 
-/** One audit event of the directory. */
-export type DirectoryAuditEvent = z.infer<
-  typeof directoryAuditEventSchema
+/** One audit event row of the directory. */
+export type DirectoryAuditEventRow = z.infer<
+  typeof directoryAuditEventRowSchema
 >;
 
-/** One day fact of one student in one program (DSH-1). */
-export const directoryStudentDayFactSchema = z.object({
+/** One day fact row of one student in one program (DSH-1). */
+export const directoryStudentDayFactRowSchema = z.object({
   day: bangkokDaySchema,
-  school_id: directoryIdSchema,
+  school_id: directoryUuidSchema,
   person_id: directoryIdSchema,
   program: directoryProgramSchema,
+  term_key: z.string().min(1),
   events: z.number().int().nonnegative(),
   lessons_done: z.number().int().nonnegative(),
   items_read: z.number().int().nonnegative(),
@@ -226,42 +209,42 @@ export const directoryStudentDayFactSchema = z.object({
   last_event_at: isoTimestampSchema.nullable().default(null),
 });
 
-/** One day fact of one student in one program. */
-export type DirectoryStudentDayFact = z.infer<
-  typeof directoryStudentDayFactSchema
+/** One day fact row of one student in one program. */
+export type DirectoryStudentDayFactRow = z.infer<
+  typeof directoryStudentDayFactRowSchema
 >;
 
-/** One day fact of one class in one program (DSH-7). */
-export const directoryClassDayFactSchema = z.object({
+/** One day fact row of one class in one program (DSH-7). */
+export const directoryClassDayFactRowSchema = z.object({
   day: bangkokDaySchema,
-  school_id: directoryIdSchema,
-  class_id: directoryIdSchema,
+  school_id: directoryUuidSchema,
+  class_id: directoryUuidSchema,
   program: directoryProgramSchema,
   activities: z.number().int().nonnegative(),
 });
 
-/** One day fact of one class in one program. */
-export type DirectoryClassDayFact = z.infer<
-  typeof directoryClassDayFactSchema
+/** One day fact row of one class in one program. */
+export type DirectoryClassDayFactRow = z.infer<
+  typeof directoryClassDayFactRowSchema
 >;
 
-/** The feed status of one school and one program (DSH-3). */
-export const directoryFeedStatusSchema = z.object({
-  school_id: directoryIdSchema,
+/** One feed status row of one school and one program (DSH-3). */
+export const directoryFeedStatusRowSchema = z.object({
+  school_id: directoryUuidSchema,
   program: directoryProgramSchema,
   last_run_at: isoTimestampSchema.nullable().default(null),
   last_day: bangkokDaySchema.nullable().default(null),
   status: directoryFeedStatusValueSchema.default("missing"),
 });
 
-/** The feed status of one school and one program. */
-export type DirectoryFeedStatus = z.infer<
-  typeof directoryFeedStatusSchema
+/** One feed status row of one school and one program. */
+export type DirectoryFeedStatusRow = z.infer<
+  typeof directoryFeedStatusRowSchema
 >;
 
-/** The term totals of one school and one program (PRV-4). */
-export const directorySchoolTermTotalsSchema = z.object({
-  school_id: directoryIdSchema,
+/** One term totals row of one school and one program (PRV-4). */
+export const directorySchoolTermTotalsRowSchema = z.object({
+  school_id: directoryUuidSchema,
   program: directoryProgramSchema,
   term_key: z.string().min(1),
   students: z.number().int().nonnegative(),
@@ -271,7 +254,56 @@ export const directorySchoolTermTotalsSchema = z.object({
   xp_earned: z.number().int().nonnegative(),
 });
 
-/** The term totals of one school and one program. */
-export type DirectorySchoolTermTotals = z.infer<
-  typeof directorySchoolTermTotalsSchema
+/** One term totals row of one school and one program. */
+export type DirectorySchoolTermTotalsRow = z.infer<
+  typeof directorySchoolTermTotalsRowSchema
 >;
+
+/** One program id map row (MOD-5). */
+export const directoryProgramIdMapRowSchema = z.object({
+  kind: directoryIdMapKindSchema,
+  program: directoryProgramSchema,
+  local_id: z.string().min(1),
+  directory_id: z.string().min(1),
+  school_id: directoryUuidSchema,
+  state: z.string().min(1),
+  mapped_at: isoTimestampSchema,
+});
+
+/** One program id map row. */
+export type DirectoryProgramIdMapRow = z.infer<
+  typeof directoryProgramIdMapRowSchema
+>;
+
+/** One username claim row (USR-1, USR-8). */
+export const directoryUsernameClaimRowSchema = z.object({
+  canonical: z.string().min(1),
+  program: directoryProgramSchema,
+  school_id: directoryUuidSchema,
+  person_id: directoryIdSchema.nullable().default(null),
+  local_id: z.string().min(1).nullable().default(null),
+  kind: directoryUsernameClaimKindSchema,
+  claimed_at: isoTimestampSchema,
+});
+
+/** One username claim row. */
+export type DirectoryUsernameClaimRow = z.infer<
+  typeof directoryUsernameClaimRowSchema
+>;
+
+/** One outbox row (STG-2). */
+export const directoryOutboxRowSchema = z.object({
+  id: directoryUuidSchema,
+  school_id: directoryUuidSchema,
+  program: directoryProgramSchema,
+  kind: z.string().min(1).max(64),
+  person_id: directoryIdSchema.nullable().default(null),
+  state: directoryOutboxStateSchema.default("pending"),
+  attempts: z.number().int().nonnegative(),
+  created_at: isoTimestampSchema,
+  done_at: isoTimestampSchema.nullable().default(null),
+  last_error_code: z.string().nullable().default(null),
+});
+
+/** One outbox row. */
+export type DirectoryOutboxRow = z.infer<typeof directoryOutboxRowSchema>;

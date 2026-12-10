@@ -10,7 +10,7 @@ import {
 const VALID_STUDENT_INPUT = {
   rule: "ACC-1",
   person_id: "dir_person_a_0001",
-  school_id: "sch_fixture_a",
+  school_id: "11111111-1111-4111-8111-111111111111",
   program: "reading",
   subject: "english",
   role: "STUDENT",
@@ -18,8 +18,8 @@ const VALID_STUDENT_INPUT = {
   seat: "held",
   licence: "active",
   term: "inside",
-  seat_id: "seat_a_eng_alpha",
-  licence_id: "lic_a_english",
+  seat_id: "77777777-7777-4777-8777-777777777777",
+  licence_id: "66666666-6666-4666-8666-666666666666",
   evaluated_at: "2026-12-08T09:05:00+07:00",
 } as const;
 
@@ -27,13 +27,13 @@ const VALID_STUDENT_INPUT = {
 const VALID_STAFF_INPUT = {
   rule: "ACC-2",
   person_id: "dir_person_a_0003",
-  school_id: "sch_fixture_a",
+  school_id: "11111111-1111-4111-8111-111111111111",
   program: "reading",
   subject: "english",
   role: "TEACHER",
   membership: "active",
   licence: "active",
-  licence_id: "lic_a_english",
+  licence_id: "66666666-6666-4666-8666-666666666666",
   evaluated_at: "2026-12-08T09:05:00+07:00",
 } as const;
 

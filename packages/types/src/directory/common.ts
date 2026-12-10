@@ -81,6 +81,16 @@ export const directoryIdSchema = z.string().min(1);
 /** One id of a directory row. */
 export type DirectoryId = z.infer<typeof directoryIdSchema>;
 
+/**
+ * The id of a row whose database column is `uuid` (CON-3).
+ *
+ * A stored id is a valid UUID. A fixture label is a separate field.
+ */
+export const directoryUuidSchema = z.string().uuid("A stored id is a UUID");
+
+/** One UUID id of a directory row. */
+export type DirectoryUuid = z.infer<typeof directoryUuidSchema>;
+
 /** A Bangkok calendar day, written as YYYY-MM-DD (DSH-1). */
 export const bangkokDaySchema = z
   .string()
@@ -170,3 +180,34 @@ export const directoryRateLimitKindSchema = z.enum(DIRECTORY_RATE_LIMIT_KINDS);
 export type DirectoryRateLimitKind = z.infer<
   typeof directoryRateLimitKindSchema
 >;
+
+/** The kinds of a `program_id_map` row (MOD-5). */
+export const DIRECTORY_ID_MAP_KINDS = ["person", "school"] as const;
+
+/** One id map kind. */
+export const directoryIdMapKindSchema = z.enum(DIRECTORY_ID_MAP_KINDS);
+
+/** One id map kind. */
+export type DirectoryIdMapKind = z.infer<typeof directoryIdMapKindSchema>;
+
+/** The owner kinds of a `username_claims` row (USR-1, USR-8). */
+export const DIRECTORY_USERNAME_CLAIM_KINDS = ["person", "local"] as const;
+
+/** One username claim kind. */
+export const directoryUsernameClaimKindSchema = z.enum(
+  DIRECTORY_USERNAME_CLAIM_KINDS,
+);
+
+/** One username claim kind. */
+export type DirectoryUsernameClaimKind = z.infer<
+  typeof directoryUsernameClaimKindSchema
+>;
+
+/** The states of a `directory_outbox` row (STG-2). */
+export const DIRECTORY_OUTBOX_STATES = ["pending", "done", "failed"] as const;
+
+/** One outbox state. */
+export const directoryOutboxStateSchema = z.enum(DIRECTORY_OUTBOX_STATES);
+
+/** One outbox state. */
+export type DirectoryOutboxState = z.infer<typeof directoryOutboxStateSchema>;

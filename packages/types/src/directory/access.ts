@@ -4,6 +4,7 @@ import {
   directoryProgramSchema,
   directoryRoleSchema,
   directorySubjectSchema,
+  directoryUuidSchema,
   isoTimestampSchema,
 } from "./common.js";
 
@@ -90,7 +91,7 @@ export const directoryTermStateSchema = z.enum(DIRECTORY_TERM_STATES);
 export const directoryStudentAccessInputSchema = z.object({
   rule: z.literal("ACC-1"),
   person_id: directoryIdSchema,
-  school_id: directoryIdSchema,
+  school_id: directoryUuidSchema,
   program: directoryProgramSchema,
   subject: directorySubjectSchema,
   role: directoryRoleSchema,
@@ -98,8 +99,8 @@ export const directoryStudentAccessInputSchema = z.object({
   seat: directorySeatStateSchema,
   licence: directoryLicenceStateSchema,
   term: directoryTermStateSchema,
-  seat_id: z.string().min(1).nullable().default(null),
-  licence_id: z.string().min(1).nullable().default(null),
+  seat_id: directoryUuidSchema.nullable().default(null),
+  licence_id: directoryUuidSchema.nullable().default(null),
   evaluated_at: isoTimestampSchema,
 });
 
@@ -112,13 +113,13 @@ export type DirectoryStudentAccessInput = z.infer<
 export const directoryStaffAccessInputSchema = z.object({
   rule: z.literal("ACC-2"),
   person_id: directoryIdSchema,
-  school_id: directoryIdSchema,
+  school_id: directoryUuidSchema,
   program: directoryProgramSchema,
   subject: directorySubjectSchema,
   role: directoryRoleSchema,
   membership: directoryMembershipStateSchema,
   licence: directoryLicenceStateSchema,
-  licence_id: z.string().min(1).nullable().default(null),
+  licence_id: directoryUuidSchema.nullable().default(null),
   evaluated_at: isoTimestampSchema,
 });
 
@@ -157,12 +158,12 @@ export const directoryAccessDecisionSchema = z
     allowed: z.boolean(),
     rule: z.enum(["ACC-1", "ACC-2"]),
     person_id: directoryIdSchema,
-    school_id: directoryIdSchema,
+    school_id: directoryUuidSchema,
     program: directoryProgramSchema,
     subject: directorySubjectSchema,
     role: directoryRoleSchema,
-    seat_id: z.string().min(1).nullable(),
-    licence_id: z.string().min(1).nullable(),
+    seat_id: directoryUuidSchema.nullable(),
+    licence_id: directoryUuidSchema.nullable(),
     reason: directoryAccessReasonSchema,
     checks: directoryAccessChecksSchema,
     evaluated_at: isoTimestampSchema,
