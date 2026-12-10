@@ -42,11 +42,13 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
   Failure reason: toTagRows throws `q6-1/1: vocabulary node id "english.vocabulary.skill.a-m-for-time" is not english.vocabulary.skill.<word>.<pos>[.<n>]`.
   Passes today: the three new reject tests and the 23 existing tests. The reject tests cover three segments, a seventh segment, a wrong prefix, an empty word, an empty pos, and the sense numbers 0, 01, and x.
   No production file changed. splitVocabularyNode stays private. The tests reach it through toTagRows.
-- [~] 0.5 Green: the smallest change in splitVocabularyNode; packages/domain tests, check-types and lint pass; the V2 architecture pin is refreshed (mapping.ts is an analyzer input).
+- [x] 0.5 Green: the smallest change in splitVocabularyNode; packages/domain tests, check-types and lint pass; the V2 architecture pin is refreshed (mapping.ts is an analyzer input). `66b7fe1`
+  Green: mapping.ts regex now takes english.vocabulary.skill.<word> (pos = the same segment). Pin refresh commit 1313261. mapping.test.ts 29 passed; domain test 2467 passed, 19 skipped; check-types and lint exit 0 (0 errors); architecture check v2 exit 0, parseErrors=0.
+  One old test fixed: the sense-number block listed the four-segment id english.vocabulary.skill.noun as a reject; it now lists the three-segment id english.vocabulary.skill.
 
 ## Phase 0d: parser fix, pull request
 
-- [ ] 0.6 Open one pull request for fix/primary-vocab-no-pos, wait for CI green, merge on green (PM order 2026-12-10 for the same class: PR #27), record the merge sha here.
+- [~] 0.6 Open one pull request for fix/primary-vocab-no-pos, wait for CI green, merge on green (PM order 2026-12-10 for the same class: PR #27), record the merge sha here.
 
 ## Phase 1
 
