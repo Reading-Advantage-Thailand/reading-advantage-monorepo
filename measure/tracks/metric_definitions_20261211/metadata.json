@@ -8,5 +8,6 @@
   "description": "Track 4 of the one sign-in and dashboards plan: one written definition and one source query for each metric, plus the read side of the student-day collector. Read-only on production; no write, table, migration or sign-in change.",
   "estimated_tasks": 7,
   "actual_tasks": null,
-  "deviation_notes": "PM order 2026-12-10 23:35 (card 7). Created 2026-12-11 after PR #28 (f4115ca). The level 6 import of primary_levels_prod_import_20261210 preempts it."
+  "deviation_notes": "PM order 2026-12-10 23:35 (card 7). Created 2026-12-11 after PR #28 (f4115ca). The level 6 import of primary_levels_prod_import_20261210 preempts it.",
+  "escalation": "third round: PM board check 2026-12-11 (decide and continue); one bounded Green round for ADV-4, ADV-5 and ADV-6 of the adversarial round 2 (the defects are in the lines that the second remediation changed); reviews A and B re-check the changed lines only; any further finding goes to measure/tech-debt.md"
 }
