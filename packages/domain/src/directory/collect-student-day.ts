@@ -10,6 +10,7 @@ import type { DB } from "@reading-advantage/db";
 import {
   directoryReportFeedDayRowSchema,
   directoryStudentDayFactRowSchema,
+  directoryUuidSchema,
   type BangkokDay,
   type DirectoryReportFeedDayRow,
   type DirectoryStudentDayFactRow,
@@ -70,20 +71,58 @@ export class CollectStudentDayError extends Error {
 /**
  * Reads the rows of a raw query result and fails closed. The postgres-js driver returns an array;
  * the other drivers return an object with a `rows` array. Any other response (`undefined`, `null`,
- * an object with no `rows` array) is not a read of zero rows, so it rejects the run.
+ * an object with no `rows` array) is not a read of zero rows, so it rejects the run. Every row must
+ * be an object.
  * @param result The result of `db.execute`.
  * @returns The rows. A valid empty array gives an empty list.
- * @throws {CollectStudentDayError} `query_response_invalid` when the result holds no row array.
+ * @throws {CollectStudentDayError} `query_response_invalid` when the result holds no row array, or a row is not an object.
  */
-function strictRowsOf<T>(result: unknown): T[] {
-  if (Array.isArray(result)) return result as T[];
-  const rows = (result as { rows?: unknown } | null | undefined)?.rows;
-  if (Array.isArray(rows)) return rows as T[];
-  throw new CollectStudentDayError("query_response_invalid");
+function strictRowsOf(result: unknown): Record<string, unknown>[] {
+  const rows = Array.isArray(result) ? result : (result as { rows?: unknown } | null | undefined)?.rows;
+  if (!Array.isArray(rows)) throw new CollectStudentDayError("query_response_invalid");
+  if (rows.some((row) => typeof row !== "object" || row === null || Array.isArray(row))) {
+    throw new CollectStudentDayError("query_response_invalid");
+  }
+  return rows as Record<string, unknown>[];
+}
+
+/**
+ * Parses one raw row with a schema and fails closed with a fixed error, so no value of the row
+ * reaches the error.
+ * @param schema The schema of the row.
+ * @param row The raw row.
+ * @returns The parsed row.
+ * @throws {CollectStudentDayError} `query_response_invalid` when the row does not match the schema.
+ */
+function parseRow<S extends z.ZodTypeAny>(schema: S, row: unknown): z.output<S> {
+  const parsed = schema.safeParse(row);
+  if (!parsed.success) throw new CollectStudentDayError("query_response_invalid");
+  return parsed.data;
+}
+
+/**
+ * Checks a school id from a query or a view and writes it in lower case, so the two case forms of
+ * one UUID are one school (CON-3, C-4).
+ * @param value The school id.
+ * @returns The school id in lower case.
+ * @throws {CollectStudentDayError} `query_response_invalid` when the value is not a UUID.
+ */
+function normaliseSchoolId(value: unknown): string {
+  return parseRow(directoryUuidSchema, value).toLowerCase();
 }
 
 const RAW_DB_REASON =
   "directory collector: user_activity, xp_logs, and lesson steps are REFERENTIAL; the run groups events by person and takes the school from the view, not from users.school_id";
+
+/** One row of the default membership query. */
+const membershipRowSchema = z.object({
+  id: z.string().min(1),
+  role: z.string(),
+  school_id: z.string().nullable(),
+});
+
+/** One row of the default coverage query. */
+const coverageRowSchema = z.object({ school_id: z.string() });
 
 /** One row of the events query. `xp` and the counts arrive as numbers or digit strings. */
 const eventRowSchema = z.object({
@@ -119,20 +158,20 @@ export function currentSchoolView(db: DB): StudentDayView {
   const raw = createTenantDB(db, { schoolId: null }).unscoped(RAW_DB_REASON);
   return {
     async coveredSchools() {
-      const rows = strictRowsOf<{ school_id: string }>(
+      const rows = strictRowsOf(
         await raw.execute(
           sql`select distinct u.school_id::text as school_id from users u where u.role = 'STUDENT' and u.school_id is not null order by 1`,
         ),
       );
-      return rows.map((row) => row.school_id);
+      return rows.map((row) => parseRow(coverageRowSchema, row).school_id);
     },
     async membershipsOnDay(_day, persons) {
       const map = new Map<string, DayMembership>();
       for (const chunk of chunksOf(persons)) {
         const ids = sql.join(chunk.map((id) => sql`${id}`), sql`, `);
-        const rows = strictRowsOf<{ id: string; role: string; school_id: string | null }>(
+        const rows = strictRowsOf(
           await raw.execute(sql`select u.id, u.role::text as role, u.school_id::text as school_id from users u where u.id in (${ids})`),
-        );
+        ).map((row) => parseRow(membershipRowSchema, row));
         for (const row of rows) {
           const role = row.role === "STUDENT" || row.role === "TEACHER" || row.role === "ADMIN" ? row.role : "OTHER";
           map.set(row.id, { role, schoolId: row.school_id });
@@ -169,10 +208,11 @@ export async function collectStudentDay(input: CollectStudentDayInput): Promise<
   const view = input.view ?? currentSchoolView(input.db);
   const now = input.now ?? new Date();
 
-  const events = strictRowsOf<unknown>(await raw.execute(studentDayEventsSql(day))).map((row) => eventRowSchema.parse(row));
+  const events = strictRowsOf(await raw.execute(studentDayEventsSql(day))).map((row) => parseRow(eventRowSchema, row));
   const memberships = events.length
     ? await view.membershipsOnDay(day, events.map((row) => row.person_id))
     : new Map<string, DayMembership>();
+  if (!(memberships instanceof Map)) throw new CollectStudentDayError("query_response_invalid");
 
   let rejected = 0;
   const students: Array<{ schoolId: string; event: (typeof events)[number] }> = [];
@@ -182,7 +222,7 @@ export async function collectStudentDay(input: CollectStudentDayInput): Promise<
       rejected += event.events;
     } else if (membership.role === "STUDENT") {
       if (membership.schoolId === null) rejected += event.events;
-      else students.push({ schoolId: membership.schoolId, event });
+      else students.push({ schoolId: normaliseSchoolId(membership.schoolId), event });
     }
   }
 
@@ -210,7 +250,9 @@ export async function collectStudentDay(input: CollectStudentDayInput): Promise<
     )
     .sort((a, b) => compareText(a.school_id, b.school_id) || compareText(a.person_id, b.person_id));
 
-  const coveredSchools = [...new Set(await view.coveredSchools(day))].sort(compareText);
+  const covered: unknown = await view.coveredSchools(day);
+  if (!Array.isArray(covered)) throw new CollectStudentDayError("query_response_invalid");
+  const coveredSchools = [...new Set(covered.map(normaliseSchoolId))].sort(compareText);
   const coverage = coveredSchools.map((schoolId) =>
     directoryReportFeedDayRowSchema.parse({
       school_id: schoolId,
