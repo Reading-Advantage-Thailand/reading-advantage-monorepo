@@ -4,174 +4,287 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { ZodTypeAny } from "zod";
 import {
+  directoryAuditEventRowSchema,
   directoryClassDayFactRowSchema,
+  directoryClassMemberRowSchema,
   directoryClassRowSchema,
+  directoryFeedStatusRowSchema,
   directoryLicenceRowSchema,
   directoryLicenceSeatRowSchema,
   directoryMembershipRowSchema,
   directoryPersonRowSchema,
+  directoryProgramIdMapRowSchema,
   directorySchoolRowSchema,
+  directorySchoolTermTotalsRowSchema,
+  directoryStudentDayFactRowSchema,
+  directoryUsernameClaimRowSchema,
 } from "../entities.js";
-import { directorySessionSummarySchema } from "../summaries.js";
+import {
+  directoryClassLoginSessionSummarySchema,
+  directorySessionSummarySchema,
+} from "../summaries.js";
 
 /**
- * The two-school fixture set against the contracts of the directory.
+ * The two-school fixture set against the directory contracts.
  *
- * The fixture set of task 1.6 names some fields in its own way. The
- * contracts follow section 5.2 of the specification. This test parses every
- * row of every array that has a contract. It names the arrays that differ,
- * so a new difference fails the test. The fixture file never changes here.
+ * Every row of every record array parses with its `*Row` contract or its
+ * summary contract. The fixture label is a test-only field, so the test
+ * removes it before the parse. A label is never a stored id (CON-3).
  *
- * The fixture round removes these expected failures (PM decision
- * 2026-12-10). This round aligns the contracts only, and the fixture keeps
- * its old shape until then.
+ * The test also proves four invariants. Labels start with `fx-` and stay
+ * unique. Each foreign key names a row of the same file. Each expected entry
+ * names a real label and a real rule id of the specification. Each scenario
+ * has exactly one expected entry.
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, "../../../../..");
-const FIXTURE_PATH = resolve(
+const FIXTURE_DIR = resolve(
   REPO_ROOT,
-  "measure/tracks/directory_contract_20261207/fixtures/two-school-set.json",
+  "measure/tracks/directory_contract_20261207/fixtures",
+);
+const FIXTURE_PATH = resolve(FIXTURE_DIR, "two-school-set.json");
+const EXPECTED_PATH = resolve(FIXTURE_DIR, "expected.json");
+const SPEC_PATH = resolve(
+  REPO_ROOT,
+  "measure/tracks/directory_contract_20261207/spec.md",
 );
 
-const fixture = JSON.parse(readFileSync(FIXTURE_PATH, "utf8")) as Record<
-  string,
-  Record<string, unknown>[]
->;
+type Row = Record<string, unknown>;
+type Fixture = Record<string, unknown>;
 
-/** One fixture array and the contract that reads it. */
+/** The fixture data and the expected outcomes. */
+function readJson(path: string): Fixture {
+  return JSON.parse(readFileSync(path, "utf8")) as Fixture;
+}
+
+const fixture = readJson(FIXTURE_PATH);
+const expectedFile = readJson(EXPECTED_PATH);
+const specText = readFileSync(SPEC_PATH, "utf8");
+
+/** The arrays that hold rows and not outcomes. */
+const SKIP_ARRAYS = new Set(["scenarios", "notes"]);
+
+/** One fixture array and the contract that reads its rows. */
 const CONTRACTS: { array: string; contract: ZodTypeAny }[] = [
   { array: "schools", contract: directorySchoolRowSchema },
   { array: "people", contract: directoryPersonRowSchema },
   { array: "memberships", contract: directoryMembershipRowSchema },
   { array: "classes", contract: directoryClassRowSchema },
+  { array: "class_members", contract: directoryClassMemberRowSchema },
   { array: "licences", contract: directoryLicenceRowSchema },
   { array: "licence_seats", contract: directoryLicenceSeatRowSchema },
   { array: "sessions", contract: directorySessionSummarySchema },
+  { array: "class_login_sessions", contract: directoryClassLoginSessionSummarySchema },
   { array: "class_activities", contract: directoryClassDayFactRowSchema },
+  { array: "student_day_facts", contract: directoryStudentDayFactRowSchema },
+  { array: "feed_status", contract: directoryFeedStatusRowSchema },
+  { array: "school_term_totals", contract: directorySchoolTermTotalsRowSchema },
+  { array: "program_id_map", contract: directoryProgramIdMapRowSchema },
+  { array: "username_claims", contract: directoryUsernameClaimRowSchema },
+  { array: "audit_events", contract: directoryAuditEventRowSchema },
 ];
 
 /**
- * The arrays that the fixture set names in its own way.
+ * The columns that name a row of another array.
  *
- * Each line says why the rows do not parse, and it names the fields that
- * differ. The fixture file stays as the task 1.6 session wrote it.
- * The fixture round removes these expected failures.
+ * A nullable column is checked only when the fixture gives it a value. The
+ * `directory_id` of `program_id_map` names a person or a school by its `kind`.
  */
-const DOCUMENTED_DIFFERENCES: Record<
-  string,
-  { reason: string; fields: string[] }
-> = {
-  schools: {
-    reason:
-      "The fixture set uses a label as the school id. CON-3 needs a UUID in a uuid column.",
-    fields: ["id"],
+const FOREIGN_KEYS: Record<string, Record<string, string>> = {
+  people: { school_id: "schools" },
+  memberships: { person_id: "people", school_id: "schools" },
+  classes: { school_id: "schools", teacher_id: "people" },
+  class_members: {
+    class_id: "classes",
+    person_id: "people",
+    school_id: "schools",
   },
-  people: {
-    reason:
-      "The fixture set keeps the usernames in the array username_claims, so a person row holds no username and no display username. Its school id is a label, not a UUID.",
-    fields: ["username", "display_username", "school_id"],
-  },
-  memberships: {
-    reason:
-      "The fixture set writes the role in lower case and adds the roles school_admin and class_account. MEM-1 names STUDENT, TEACHER and ADMIN. Its ids are labels, not UUIDs.",
-    fields: ["id", "school_id", "role"],
-  },
-  classes: {
-    reason:
-      "The fixture set uses a label as the class id and as the school id. CON-3 needs a UUID in a uuid column.",
-    fields: ["id", "school_id"],
-  },
-  licences: {
-    reason:
-      "The fixture set names the term term and the seat count seat_capacity. The specification names them term_key and seat_count. Its ids are labels, not UUIDs.",
-    fields: ["id", "school_id", "term_key", "seat_count"],
-  },
+  licences: { school_id: "schools" },
   licence_seats: {
-    reason:
-      "The fixture set names the term term and holds the state in status, starts_on and ends_on. The specification names them term_key, assigned_at and released_at. Its ids are labels, not UUIDs.",
-    fields: [
-      "id",
-      "school_id",
-      "licence_id",
-      "term_key",
-      "assigned_at",
-    ],
+    school_id: "schools",
+    licence_id: "licences",
+    person_id: "people",
   },
   sessions: {
-    reason:
-      "The fixture set holds the class code fields in the session row and names the active school school_id with a label. The specification keeps the class code in class_login_sessions, uses active_school_id and needs UUID ids.",
-    fields: ["school_id", "class_id", "program", "class_code"],
+    school_id: "schools",
+    person_id: "people",
+    class_id: "classes",
+    class_login_session_id: "class_login_sessions",
   },
-  class_activities: {
-    reason:
-      "The fixture set names the count counted_class_activities and adds a student count. The specification names the count activities. Its school and class ids are labels, not UUIDs.",
-    fields: ["school_id", "class_id", "activities"],
+  class_login_sessions: {
+    school_id: "schools",
+    class_id: "classes",
+    teacher_id: "people",
   },
+  class_activities: { school_id: "schools", class_id: "classes" },
+  student_day_facts: { school_id: "schools", person_id: "people" },
+  feed_status: { school_id: "schools" },
+  school_term_totals: { school_id: "schools" },
+  username_claims: { school_id: "schools", person_id: "people" },
+  username_attempts: {
+    school_id: "schools",
+    existing_person_id: "people",
+    existing_school_id: "schools",
+  },
+  audit_events: { actor_person_id: "people", school_id: "schools" },
 };
 
-/**
- * Parses every row of one fixture array.
- * @param array The name of the fixture array.
- * @param contract The contract that reads the rows.
- * @returns The ids of the rows that do not parse, with the message.
- */
-function failingRows(
-  array: string,
-  contract: ZodTypeAny,
-): { id: string; message: string }[] {
-  const rows = fixture[array] ?? [];
-  const failures: { id: string; message: string }[] = [];
+/** The arrays of rows of the fixture. */
+function recordArrays(data: Fixture): [string, Row[]][] {
+  return Object.entries(data).filter(
+    (entry): entry is [string, Row[]] =>
+      Array.isArray(entry[1]) &&
+      !SKIP_ARRAYS.has(entry[0]) &&
+      entry[1].every((row) => row !== null && typeof row === "object"),
+  );
+}
+
+/** The rows of one array, indexed by their stored id. */
+function idsOf(rows: Row[]): Set<string> {
+  const ids = new Set<string>();
   for (const row of rows) {
-    const result = contract.safeParse(row);
-    if (result.success) continue;
-    failures.push({
-      id: String(row.id),
-      message: result.error.issues
-        .map((issue) => `${issue.path.join(".")} ${issue.message}`)
-        .join(" | "),
-    });
+    if (typeof row.id === "string") ids.add(row.id);
   }
-  return failures;
+  return ids;
+}
+
+/** The rule ids that appear in the specification. */
+function specRuleIds(text: string): Set<string> {
+  return new Set(text.match(/\b[A-Z]{1,5}-\d+\b/g) ?? []);
 }
 
 describe("the two-school fixture set against the directory contracts", () => {
-  it("reads the fixture file", () => {
+  it("reads the fixture and the expected outcomes", () => {
     expect(fixture.fixture_name).toBe("two-school-set");
+    expect(Array.isArray(expectedFile.expected)).toBe(true);
   });
 
-  it("parses every row of the arrays that match the contracts", () => {
+  it("parses every row of every array with no expected failure", () => {
     const failures: string[] = [];
     for (const { array, contract } of CONTRACTS) {
-      if (DOCUMENTED_DIFFERENCES[array] !== undefined) continue;
-      for (const failure of failingRows(array, contract)) {
-        failures.push(`${array}/${failure.id}: ${failure.message}`);
+      const rows = (fixture[array] as Row[] | undefined) ?? [];
+      expect(rows.length, `the array ${array} is empty`).toBeGreaterThan(0);
+      for (const row of rows) {
+        const { label: _label, ...contractRow } = row;
+        const result = contract.safeParse(contractRow);
+        if (result.success) continue;
+        const message = result.error.issues
+          .map((issue) => `${issue.path.join(".")} ${issue.message}`)
+          .join(" | ");
+        failures.push(`${array}/${String(row.label)}: ${message}`);
       }
     }
     expect(failures, failures.join("\n")).toEqual([]);
   });
 
-  it("fails only on the documented differences", () => {
-    const failingArrays = CONTRACTS.filter(
-      ({ array, contract }) => failingRows(array, contract).length > 0,
-    ).map(({ array }) => array);
-    expect(failingArrays.sort()).toEqual(
-      Object.keys(DOCUMENTED_DIFFERENCES).sort(),
-    );
+  it("gives every row a unique fx- label", () => {
+    const labels: string[] = [];
+    const wrong: string[] = [];
+    for (const [array, rows] of recordArrays(fixture)) {
+      for (const row of rows) {
+        const label = row.label;
+        if (typeof label !== "string" || !label.startsWith("fx-")) {
+          wrong.push(`${array}: ${String(label)} is not an fx- label`);
+          continue;
+        }
+        labels.push(label);
+      }
+    }
+    expect(wrong, wrong.join("\n")).toEqual([]);
+    const duplicates = labels.filter((label, i) => labels.indexOf(label) !== i);
+    expect(duplicates, duplicates.join("\n")).toEqual([]);
   });
 
-  it("fails each documented row on the documented field", () => {
-    const wrong: string[] = [];
-    for (const { array, contract } of CONTRACTS) {
-      const difference = DOCUMENTED_DIFFERENCES[array];
-      if (difference === undefined) continue;
-      for (const failure of failingRows(array, contract)) {
-        const named = difference.fields.some((field) =>
-          failure.message.includes(field),
-        );
-        if (!named) {
-          wrong.push(`${array}/${failure.id}: ${failure.message}`);
+  it("resolves every foreign key inside the fixture", () => {
+    const index = new Map<string, Set<string>>();
+    for (const [array, rows] of recordArrays(fixture)) {
+      index.set(array, idsOf(rows));
+    }
+    const broken: string[] = [];
+    for (const [array, rows] of recordArrays(fixture)) {
+      const columns = FOREIGN_KEYS[array] ?? {};
+      for (const row of rows) {
+        for (const [column, target] of Object.entries(columns)) {
+          const value = row[column];
+          if (value === null || value === undefined) continue;
+          const targetIds = index.get(target);
+          if (targetIds === undefined || !targetIds.has(String(value))) {
+            broken.push(
+              `${array}/${String(row.label)}.${column}: ${String(value)} is not in ${target}`,
+            );
+          }
         }
+        if (array === "program_id_map") {
+          const target = row.kind === "school" ? "schools" : "people";
+          const directoryId = String(row.directory_id);
+          if (!index.get(target)?.has(directoryId)) {
+            broken.push(
+              `program_id_map/${String(row.label)}.directory_id: ${directoryId} is not in ${target}`,
+            );
+          }
+        }
+      }
+    }
+    expect(broken, broken.join("\n")).toEqual([]);
+  });
+
+  it("keeps every expected entry on a real label and a real rule id", () => {
+    const labels = new Set<string>();
+    for (const [, rows] of recordArrays(fixture)) {
+      for (const row of rows) labels.add(String(row.label));
+    }
+    const rules = specRuleIds(specText);
+    expect(rules.size).toBeGreaterThan(0);
+    const entries = expectedFile.expected as Row[];
+    const wrong: string[] = [];
+    for (const entry of entries) {
+      const id = String(entry.scenario_id ?? "?");
+      if (entry.result !== "allowed" && entry.result !== "denied") {
+        wrong.push(`${id}: result ${String(entry.result)} is not allowed or denied`);
+      }
+      if (typeof entry.reason !== "string" || entry.reason.length === 0) {
+        wrong.push(`${id}: reason is empty`);
+      }
+      for (const label of (entry.record_labels as string[] | undefined) ?? []) {
+        if (!labels.has(label)) wrong.push(`${id}: label ${label} does not exist`);
+      }
+      const ruleIds = (entry.rule_ids as string[] | undefined) ?? [];
+      if (ruleIds.length === 0) wrong.push(`${id}: no rule ids`);
+      for (const rule of ruleIds) {
+        if (!rules.has(rule)) wrong.push(`${id}: rule ${rule} is not in the spec`);
+      }
+    }
+    expect(wrong, wrong.join("\n")).toEqual([]);
+  });
+
+  it("gives every scenario exactly one expected entry", () => {
+    const scenarios = (fixture.scenarios as Row[]) ?? [];
+    const entries = expectedFile.expected as Row[];
+    const scenarioIds = scenarios.map((scenario) => String(scenario.id));
+    const entryIds = entries.map((entry) => String(entry.scenario_id));
+    expect(new Set(scenarioIds).size).toBe(scenarioIds.length);
+    expect(new Set(entryIds).size).toBe(entryIds.length);
+    expect([...entryIds].sort()).toEqual([...scenarioIds].sort());
+
+    const byId = new Map(entries.map((entry) => [String(entry.scenario_id), entry]));
+    const wrong: string[] = [];
+    for (const scenario of scenarios) {
+      const id = String(scenario.id);
+      const entry = byId.get(id);
+      if (entry === undefined) {
+        wrong.push(`${id}: no expected entry`);
+        continue;
+      }
+      const labels = (scenario.records as string[] | undefined) ?? [];
+      const entryLabels = (entry.record_labels as string[] | undefined) ?? [];
+      if (JSON.stringify(labels) !== JSON.stringify(entryLabels)) {
+        wrong.push(`${id}: the scenario and the entry name different labels`);
+      }
+      const rules = (scenario.rule_ids as string[] | undefined) ?? [];
+      const entryRules = (entry.rule_ids as string[] | undefined) ?? [];
+      if (JSON.stringify(rules) !== JSON.stringify(entryRules)) {
+        wrong.push(`${id}: the scenario and the entry name different rule ids`);
       }
     }
     expect(wrong, wrong.join("\n")).toEqual([]);
