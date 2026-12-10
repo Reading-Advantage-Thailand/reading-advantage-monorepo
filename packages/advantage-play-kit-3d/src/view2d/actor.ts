@@ -9,7 +9,7 @@
  * figure whenever the session has an avatar (owner rule: the avatar is the student's identity).
  */
 import type * as Phaser from 'phaser';
-import { forgeDirections, type RuntimeEdition } from '../contracts/index.js';
+import { forgeDirections, spriteSheetId, type RuntimeEdition } from '../contracts/index.js';
 import { Figure2D, type FigureSource } from './figure.js';
 import { depthOf, directionRow, project, type Projection2D } from './projection.js';
 import { animationKeyOf, textureKeyOf } from './sheets.js';
@@ -29,6 +29,11 @@ export interface Actor2DOptions {
   stiffness?: number;
   /** The student's figure in place of the model's sheets (the player's hero when the session has an avatar). */
   figure?: FigureSource | null;
+  /**
+   * The chosen look of a hero (a color preset id; absent or `default` means the default sheets).
+   * Each clip uses the preset sheet when the edition binds it, else the default sheet.
+   */
+  preset?: string;
 }
 
 export class Actor2D {
@@ -51,6 +56,7 @@ export class Actor2D {
   private readonly walk: string;
   private readonly stiffness: number;
   private readonly figure: Figure2D | null;
+  private readonly preset: string | null;
   private moving = false;
 
   constructor(
@@ -67,12 +73,14 @@ export class Actor2D {
     this.idle = options.idle ?? 'idle';
     this.walk = options.walk ?? 'walk';
     this.stiffness = options.stiffness ?? 14;
+    this.preset = options.preset && options.preset !== 'default' ? options.preset : null;
     if (options.figure) {
       this.figure = new Figure2D(scene, options.figure, projection.ppm, parent);
       this.sprite = this.figure.sprite;
     } else {
       this.figure = null;
-      const file = edition.pack.files[`${model}.${this.idle}`] ?? edition.pack.files[`${model}.${[...this.clips][0]}`];
+      const clip = edition.pack.files[`${model}.${this.idle}`] ? this.idle : [...this.clips][0]!;
+      const file = edition.pack.files[this.fileOf(clip)] ?? edition.pack.files[`${model}.${clip}`];
       this.sprite = scene.add.sprite(0, 0, file ? textureKeyOf(edition, file.id) : '__MISSING');
       if (file?.origin) this.sprite.setOrigin(file.origin.x, file.origin.y);
       parent?.add(this.sprite);
@@ -124,7 +132,7 @@ export class Actor2D {
       this.busy = hold ? Infinity : this.figure.seconds(clip, speed);
       return this.figure.play(clip, speed, hold);
     }
-    const key = animationKeyOf(this.edition, `${this.model}.${clip}`, this.animName(clip));
+    const key = animationKeyOf(this.edition, this.fileOf(clip), this.animName(clip));
     const anim = this.scene.anims.get(key);
     if (!anim) return Promise.resolve();
     this.sprite.play({ key, timeScale: speed });
@@ -147,7 +155,7 @@ export class Actor2D {
   /** The length of a clip in seconds at a speed (0 when the model has no such clip). */
   clipSeconds(clip: string, speed = 1): number {
     if (this.figure) return this.has(clip) ? this.figure.seconds(clip, speed) : 0;
-    const anim = this.has(clip) ? this.scene.anims.get(animationKeyOf(this.edition, `${this.model}.${clip}`, this.animName(clip))) : null;
+    const anim = this.has(clip) ? this.scene.anims.get(animationKeyOf(this.edition, this.fileOf(clip), this.animName(clip))) : null;
     return anim ? anim.duration / 1000 / speed : 0;
   }
 
@@ -181,6 +189,12 @@ export class Actor2D {
     this.sprite.destroy();
   }
 
+  /** The sheet file of a clip: the preset sheet when the edition binds it, else `<model>.<clip>`. */
+  private fileOf(clip: string): string {
+    const id = this.preset ? spriteSheetId(this.model, clip, this.preset) : null;
+    return id && this.edition.bindings[id] ? id : spriteSheetId(this.model, clip);
+  }
+
   private animName(clip: string): string {
     const row = directionRow(this.facingX, this.facingZ, this.dirs);
     return `${clip}.${forgeDirections(this.dirs)[row]!.toLowerCase()}`;
@@ -189,7 +203,7 @@ export class Actor2D {
   /** Plays the current loop in the current facing (keeps the frame when only the facing changes). */
   private refresh(restart = false): void {
     if (this.busy > 0 || this.figure) return;
-    const key = animationKeyOf(this.edition, `${this.model}.${this.current}`, this.animName(this.current));
+    const key = animationKeyOf(this.edition, this.fileOf(this.current), this.animName(this.current));
     if (this.sprite.anims.currentAnim?.key === key && !restart) return;
     if (this.scene.anims.exists(key)) this.sprite.play(key, !restart);
   }

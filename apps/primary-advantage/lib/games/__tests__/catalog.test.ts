@@ -44,9 +44,9 @@ describe("practiceLocaleOf", () => {
 });
 
 describe("playableGames, isSentenceGame, challengeGames", () => {
-  it("lists the 28 playable games and sorts the sentence games by their needs", () => {
+  it("lists the 29 playable games and sorts the sentence games by their needs", () => {
     const games = playableGames();
-    expect(games.length).toBe(28);
+    expect(games.length).toBe(29);
     expect(isSentenceGame(gameFor("castle-defense")!)).toBe(true);
     expect(isSentenceGame(gameFor("hero-vs-zombie")!)).toBe(false);
   });

@@ -1,4 +1,12 @@
-export { AudioBus, installAudioUnlock, type Mood, type SfxRecipe, type Synth } from './bus.js';
+export {
+  AudioBus,
+  installAudioUnlock,
+  type Mood,
+  type SfxRecipe,
+  type SoundFiles,
+  type Synth,
+} from './bus.js';
+export { chibiPreload, chibiSoundFiles, wireChibiSounds } from './chibi.js';
 export { canSpeak, speak, stopSpeaking } from './speech.js';
 export { ClipPlayer } from './clip.js';
 export {

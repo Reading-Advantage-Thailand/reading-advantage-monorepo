@@ -68,6 +68,11 @@ export interface SessionOptions {
    * absent or does not load.
    */
   avatar?: LaunchAvatar;
+  /**
+   * The input mode the student chose on the briefing ('keyboard' or 'touch'), for a cartridge with
+   * `modeSwitch`. Absent: the game picks its first mode from the pointer of the device.
+   */
+  mode?: 'keyboard' | 'touch';
 }
 
 /** What a 3D game receives from the factory. */
@@ -122,7 +127,10 @@ export interface Game3DInstance {
  * own `strings.en.ts` for `i18n`, `SESSION_OPTIONS_DEFAULT` for `options`, no host buttons.
  * `complete` takes the evidence as a third argument; the APK port adds that parameter.
  */
-export interface Game2DContext extends Omit<CartridgeGameConfigContext, 'input' | 'complete' | 'answerAudio'> {
+export interface Game2DContext extends Omit<
+  CartridgeGameConfigContext,
+  'input' | 'complete' | 'answerAudio'
+> {
   /** The Read to Select Audio controller of a playing session, as in `Game3DContext`. */
   answerAudio?: AnswerChoiceAudioController;
   /** The APK `GameInput`, or the whole story for `inputMode: 'story'` (the port adds it to `GameInput`). */
@@ -133,6 +141,12 @@ export interface Game2DContext extends Omit<CartridgeGameConfigContext, 'input' 
   host?: HostServices;
   /** The page's audio bus (standalone host); a 2D view makes its own when the APK gives none. */
   audio?: AudioBus;
+  /**
+   * The site base with a trailing slash (`${BASE}` in the standalone host), not the sound folder.
+   * The sound helper appends `audio/chibi/` once, so the page fetches `${BASE}audio/chibi/tap.ogg`.
+   * Absent in the APK, so every event keeps the synthesized recipe.
+   */
+  soundBase?: string;
   /** Where pack files load from; pass it to `preloadAssetBindings`. None in the APK. */
   resolveUrl?: AssetUrlResolver;
   /** The URL folder of the avatar pack versions; none: `/packs/avatar`, as the apps serve it. */
@@ -160,11 +174,32 @@ export interface Cartridge {
    * The start screen, from the game's catalog scope (the APK briefing contract). The host passes
    * `{ answerAudio: true }` when the run has an answer audio controller.
    */
-  briefing(i18n: ScopedI18n, input: GameInput | StoryInput | PracticeInput, mode?: BriefingMode): GameBriefing;
+  briefing(
+    i18n: ScopedI18n,
+    input: GameInput | StoryInput | PracticeInput,
+    mode?: BriefingMode,
+  ): GameBriefing;
   /** The three.js path ('three'). */
   createGame?(context: Game3DContext): Promise<Game3DInstance>;
   /** The Phaser path ('phaser'): the APK `RuntimeCartridge.createGameConfig` shape. */
   createGameConfig?(context: Game2DContext): Readonly<Record<string, unknown>>;
+  /**
+   * The kit turn cover shows in landscape below this viewport height (CSS px), pauses the game,
+   * and hides on rotation, for a cartridge whose manifest does not say portrait. A cartridge
+   * without it follows its manifest: only `portrait` gets the cover (below 500 px).
+   */
+  turnCoverBelow?: number;
+  /**
+   * The mode switches of the briefing (a keyboard switch and a touch switch, one is on). The
+   * standalone host draws them apart from the control hints and passes the chosen mode as
+   * `options.mode` before the game starts. Absent: the briefing has no switch.
+   */
+  modeSwitch?(i18n: ScopedI18n): BriefingModeSwitch;
+}
+
+/** The two mode switches of a briefing: each has its mode and its label from the game catalog. */
+export interface BriefingModeSwitch {
+  modes: readonly { mode: 'keyboard' | 'touch'; label: string }[];
 }
 
 /** A cartridge with the three.js path. */
@@ -222,6 +257,12 @@ export interface ThreeFactoryContext {
   composition: Composition3D;
   i18n: ScopedI18n;
   audio: AudioBus;
+  /**
+   * The site base with a trailing slash (`${BASE}` in the standalone host), not the sound folder.
+   * The sound helper appends `audio/chibi/` once, so the page fetches `${BASE}audio/chibi/tap.ogg`.
+   * The 2D factory passes it to the game; absent in the APK.
+   */
+  soundBase?: string;
   options: SessionOptions;
   host: HostServices;
   /** The Read to Select Audio controller; the factory passes it to the game as is. */
@@ -253,6 +294,12 @@ export interface PhaserFactoryContext {
   host?: HostServices;
   /** The page's audio bus (standalone host); the APK factory sets none. */
   audio?: AudioBus;
+  /**
+   * The site base with a trailing slash (`${BASE}` in the standalone host), not the sound folder.
+   * The sound helper appends `audio/chibi/` once, so the page fetches `${BASE}audio/chibi/tap.ogg`.
+   * The factory passes it to the game; absent in the APK.
+   */
+  soundBase?: string;
   /** Where pack files load from (standalone host); none: `<pack.root>/<file.path>`, as the APK. */
   resolveUrl?: AssetUrlResolver;
   /** The URL folder of the avatar pack versions (standalone host); none: `/packs/avatar`. */

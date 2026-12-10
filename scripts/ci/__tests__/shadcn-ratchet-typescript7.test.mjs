@@ -36,12 +36,14 @@ const SCRIPT = join(REPO_ROOT, "scripts/ci/shadcn-ratchet.mjs");
 /** The merge-branch commit that defines the exception set for this follow-up. */
 const BASE_SHA = "f81a6f5cc5813eb71394cc20c05b01fcb63ecc68";
 
-/** The four manifests that own a `typescript5` alias at the base commit. */
+/** The five manifests that own a `typescript5` alias. The last is the typing-duel scene-test
+ * exception (PM G7.1, 2026-12-10); drop it when Forge fixes the test. */
 const TYPESCRIPT5_OWNERS = [
   "apps/advantage-games/package.json",
   "apps/marketing/package.json",
   "apps/reading-advantage/package.json",
   "packages/architecture-enforcement/package.json",
+  "packages/game-cartridges-3d/package.json",
 ];
 
 const scratch = [];
@@ -255,7 +257,7 @@ describe("the exception set at the base commit", () => {
     expect(current).not.toContain("@typescript-eslint/typescript-estree>typescript");
   });
 
-  it("keeps exactly the four typescript5 alias owners, with unchanged lines", () => {
+  it("keeps exactly the five typescript5 alias owners, with unchanged base lines", () => {
     const tracked = execFileSync("git", ["ls-files"], {
       cwd: REPO_ROOT,
       encoding: "utf8",
@@ -271,7 +273,11 @@ describe("the exception set at the base commit", () => {
     for (const owner of TYPESCRIPT5_OWNERS) {
       const currentLine = typescript5Line(readFileSync(join(REPO_ROOT, owner), "utf8"));
       expect(currentLine.replace(/,$/, "")).toBe('"typescript5": "npm:typescript@5.9.3"');
-      expect(currentLine).toBe(typescript5Line(gitShow(owner)));
+      // The base four stay byte-identical to the base commit. The typing-duel scene-test
+      // exception (PM G7.1, 2026-12-10) has no base line; drop it when Forge fixes the test.
+      if (owner !== "packages/game-cartridges-3d/package.json") {
+        expect(currentLine).toBe(typescript5Line(gitShow(owner)));
+      }
     }
   });
 });

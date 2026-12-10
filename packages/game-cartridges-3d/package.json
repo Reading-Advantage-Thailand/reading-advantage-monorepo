@@ -428,6 +428,21 @@
       "types": "./dist/storm-castle-tower/strings.en.d.ts",
       "import": "./dist/storm-castle-tower/strings.en.js",
       "default": "./dist/storm-castle-tower/strings.en.js"
+    },
+    "./typing-duel": {
+      "types": "./dist/typing-duel/index.d.ts",
+      "import": "./dist/typing-duel/index.js",
+      "default": "./dist/typing-duel/index.js"
+    },
+    "./typing-duel/manifest": {
+      "types": "./dist/typing-duel/manifest.d.ts",
+      "import": "./dist/typing-duel/manifest.js",
+      "default": "./dist/typing-duel/manifest.js"
+    },
+    "./typing-duel/strings": {
+      "types": "./dist/typing-duel/strings.en.d.ts",
+      "import": "./dist/typing-duel/strings.en.js",
+      "default": "./dist/typing-duel/strings.en.js"
     }
   },
   "files": [
@@ -457,6 +472,7 @@
     "@vitest/coverage-v8": "catalog:",
     "jsdom": "catalog:",
     "typescript": "7.0.2",
+    "typescript5": "npm:typescript@5.9.3",
     "vitest": "4.1.8",
     "vite": "catalog:",
     "@playwright/test": "catalog:"

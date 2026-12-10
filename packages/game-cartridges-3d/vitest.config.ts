@@ -6,5 +6,8 @@ export default defineConfig({
     include: ["src/**/*.test.ts", "tests/**/*.test.ts"],
     clearMocks: true,
     restoreMocks: true,
+    // the ported typing-duel tests cold-import the whole game on a loaded CI runner
+    testTimeout: 30000,
+    hookTimeout: 30000,
   },
 });

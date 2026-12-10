@@ -115,6 +115,7 @@ export function createCartridgeMounter(
         options: rest.options,
         host: rest.host,
         audio: rest.audio,
+        ...(rest.soundBase ? { soundBase: rest.soundBase } : {}),
         ...(rest.answerAudio ? { answerAudio: rest.answerAudio } : {}),
         ...(rest.resolveUrl ? { resolveUrl: rest.resolveUrl } : {}),
         ...(rest.avatarRoot ? { avatarRoot: rest.avatarRoot } : {}),
@@ -178,7 +179,12 @@ export function createCartridgeMounter(
   return async (options) => {
     const owned = ownAnswerAudio(options);
     const game = owned.wrap(await mountOne(owned.options));
-    return options.cartridge.manifest.orientation === 'portrait' ? guardOrientation(options.container, game) : game;
+    // A portrait cartridge gets the cover on any short landscape screen. A cartridge that names
+    // its own `turnCoverBelow` gets it below that height only, whatever its manifest says.
+    const { manifest, turnCoverBelow } = options.cartridge;
+    if (turnCoverBelow !== undefined)
+      return guardOrientation(options.container, game, turnCoverBelow - 0.02, true);
+    return manifest.orientation === 'portrait' ? guardOrientation(options.container, game) : game;
   };
 }
 
@@ -196,7 +202,12 @@ function ownAnswerAudio(options: MountOptions): {
   const audio = options.sessionMode === 'demo' ? undefined : given;
   if (!audio) return { options: rest, wrap: (game) => game };
   const warn = (code: string, message: string, error: unknown): void =>
-    options.diagnostic({ level: 'warning', code, message, details: { cause: error instanceof Error ? error.message : String(error) } });
+    options.diagnostic({
+      level: 'warning',
+      code,
+      message,
+      details: { cause: error instanceof Error ? error.message : String(error) },
+    });
   const complete: MountOptions['complete'] = (result, outcome, evidence) => {
     let answerEvidence: ReadToSelectAudioEvidence;
     try {
@@ -261,35 +272,131 @@ function ownAnswerAudio(options: MountOptions): {
   };
 }
 
-/** A phone on its side: too short for a game whose manifest says portrait. */
-const SHORT_LANDSCAPE = '(orientation: landscape) and (max-height: 500px)';
+/** A phone on its side: too short for a game whose manifest says portrait (max height in CSS px). */
+const SHORT_LANDSCAPE_HEIGHT = 500;
+const shortLandscape = (maxHeight: number): string =>
+  `(orientation: landscape) and (max-height: ${maxHeight}px)`;
 
 /**
- * A portrait game on a short landscape screen (a phone on its side) has no room for its layout:
- * a cover shows a phone and a turn arrow (no words, so it needs no strings), and the game pauses
- * until the student turns the device. A tablet or a computer in landscape is not short.
+ * A portrait game on a short landscape screen shows a turn cover and pauses.
+ * The explicit cartridge threshold also requests an accessible, inert cover.
  */
-export function guardOrientation(container: HTMLElement, game: MountedGame): MountedGame {
+export function guardOrientation(
+  container: HTMLElement,
+  game: MountedGame,
+  maxHeight = SHORT_LANDSCAPE_HEIGHT,
+  accessible = false,
+): MountedGame {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return game;
-  const query = window.matchMedia(SHORT_LANDSCAPE);
+  const query = window.matchMedia(shortLandscape(maxHeight));
   const cover = document.createElement('div');
   cover.className = 'apk3d-turn';
-  cover.setAttribute('aria-hidden', 'true');
   cover.style.cssText =
     'position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(18,26,44,0.94);color:#fff;font-size:64px;line-height:1;touch-action:none';
-  cover.innerHTML = '<span style="display:inline-block;transform:rotate(-90deg)">📱</span><span style="font-size:44px">↻</span>';
+  if (accessible) {
+    cover.setAttribute('role', 'dialog');
+    cover.setAttribute('aria-label', 'Rotate your device to continue.');
+    cover.setAttribute('aria-live', 'polite');
+    cover.tabIndex = 0;
+    cover.innerHTML =
+      '<span style="display:inline-block;transform:rotate(-90deg)">📱</span><span style="font-size:44px">↻</span>' +
+      '<p style="max-width:28rem;margin:8px 16px 0;font:600 18px/1.3 system-ui,sans-serif;text-align:center">Rotate your device to continue.</p>';
+  } else {
+    cover.setAttribute('aria-hidden', 'true');
+    cover.innerHTML =
+      '<span style="display:inline-block;transform:rotate(-90deg)">📱</span><span style="font-size:44px">↻</span>';
+  }
   if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
   container.append(cover);
-  // Only a pause the cover made is resumed (the host may pause the game for its own reasons).
+
+  // Host pause and cover pause have separate lifetimes.
   let paused = false;
+  let hostPaused = false;
+  const saved = new Map<
+    HTMLElement,
+    { tabindex: string | null; ariaHidden: string | null; inert: string | null }
+  >();
+  const focusable = 'a[href],button,input,select,textarea,[tabindex],[contenteditable="true"]';
+  const remember = (el: HTMLElement): void => {
+    if (!saved.has(el))
+      saved.set(el, {
+        tabindex: el.getAttribute('tabindex'),
+        ariaHidden: el.getAttribute('aria-hidden'),
+        inert: el.getAttribute('inert'),
+      });
+  };
+  const protect = (): void => {
+    if (!accessible || !query.matches) return;
+    for (const child of [...container.children]) {
+      if (!(child instanceof HTMLElement) || child === cover) continue;
+      remember(child);
+      child.setAttribute('inert', '');
+      child.setAttribute('aria-hidden', 'true');
+      for (const el of child.querySelectorAll<HTMLElement>(focusable)) {
+        remember(el);
+        el.setAttribute('inert', '');
+        el.setAttribute('aria-hidden', 'true');
+        el.setAttribute('tabindex', '-1');
+      }
+    }
+  };
+  const restore = (): void => {
+    for (const [el, attrs] of saved) {
+      if (attrs.tabindex === null) el.removeAttribute('tabindex');
+      else el.setAttribute('tabindex', attrs.tabindex);
+      if (attrs.ariaHidden === null) el.removeAttribute('aria-hidden');
+      else el.setAttribute('aria-hidden', attrs.ariaHidden);
+      if (attrs.inert === null) el.removeAttribute('inert');
+      else el.setAttribute('inert', attrs.inert);
+    }
+    saved.clear();
+  };
+  const onKeyDown = (event: KeyboardEvent): void => {
+    if (!query.matches) return;
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      cover.focus();
+    }
+  };
+  const onFocusIn = (event: FocusEvent): void => {
+    if (!query.matches || event.target === cover) return;
+    if (event.target instanceof Node && container.contains(event.target)) {
+      event.preventDefault();
+      cover.focus();
+    }
+  };
+  const onClick = (event: MouseEvent): void => {
+    if (!query.matches || event.target === cover) return;
+    if (event.target instanceof Node && container.contains(event.target)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  };
+  const observer =
+    accessible && typeof MutationObserver !== 'undefined' ? new MutationObserver(() => protect()) : null;
+  observer?.observe(container, { childList: true, subtree: true });
+  if (accessible) {
+    container.addEventListener('keydown', onKeyDown, true);
+    container.addEventListener('focusin', onFocusIn, true);
+    container.addEventListener('click', onClick, true);
+  }
+
   const apply = (): void => {
     cover.style.display = query.matches ? 'flex' : 'none';
+    if (accessible) {
+      cover.setAttribute('aria-hidden', String(!query.matches));
+      if (query.matches) {
+        if (document.activeElement instanceof HTMLElement && container.contains(document.activeElement))
+          cover.focus();
+        protect();
+      } else restore();
+    }
     if (query.matches && !paused) {
       paused = true;
       game.pause();
     } else if (!query.matches && paused) {
       paused = false;
-      game.resume();
+      if (!hostPaused) game.resume();
     }
   };
   apply();
@@ -297,15 +404,24 @@ export function guardOrientation(container: HTMLElement, game: MountedGame): Mou
   return {
     ...game,
     pause: () => {
+      hostPaused = true;
       paused = false;
       game.pause();
     },
     resume: () => {
+      hostPaused = false;
       if (!query.matches) game.resume();
       else paused = true;
     },
     destroy: async () => {
       query.removeEventListener('change', apply);
+      observer?.disconnect();
+      if (accessible) {
+        container.removeEventListener('keydown', onKeyDown, true);
+        container.removeEventListener('focusin', onFocusIn, true);
+        container.removeEventListener('click', onClick, true);
+      }
+      restore();
       cover.remove();
       await game.destroy();
     },

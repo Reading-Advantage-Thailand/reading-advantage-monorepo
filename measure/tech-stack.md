@@ -250,8 +250,10 @@ The CI type gate is `pnpm turbo run check-types`. The step
 `node scripts/ci/typescript-resolution.mjs --mode gate` runs before it and fails on a
 second default compiler in a `check-types` workspace.
 
-Five exact TypeScript 5.9.3 copies stay in named tool scopes: `packages/config`
+Six exact TypeScript 5.9.3 copies stay in named tool scopes: `packages/config`
 (the host) and the `typescript5` alias owners `packages/architecture-enforcement`,
-`apps/marketing`, `apps/reading-advantage`, and `apps/advantage-games`.
+`apps/marketing`, `apps/reading-advantage`, `apps/advantage-games`, and
+`packages/game-cartridges-3d` (a typing-duel scene-test exception, PM G7.1 on 2026-12-10;
+drop it when Forge fixes the test).
 
 Rollback: `git revert --no-edit <P9_SWITCH_COMMIT> && <restore overrides.typescript to 5.9.3 and root typescript to ^5.8.3> && corepack pnpm@11.8.0 install && corepack pnpm@11.8.0 install --frozen-lockfile`

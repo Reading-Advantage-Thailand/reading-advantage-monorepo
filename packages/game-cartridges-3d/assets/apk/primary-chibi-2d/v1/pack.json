@@ -1,6 +1,6 @@
 {
  "id": "primary-chibi-2d",
- "version": "1.2.0",
+ "version": "1.6.0",
  "root": "/assets/apk/primary-chibi-2d/v1",
  "files": {
   "adventurer.attack": {
@@ -4259,6 +4259,654 @@
     "license": "AGPL-3.0-or-later"
    }
   },
+  "avatar-base.attack": {
+   "id": "avatar-base.attack",
+   "path": "sprites/avatar-base/attack.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 552,
+   "height": 368,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 22268,
+   "sha256": "a1954c2b7f017d7355a4d16f0ae7ac1344a604c8f163070913382612e1d20e7d",
+   "grid": {
+    "frameWidth": 92,
+    "frameHeight": 92,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "attack.s": {
+     "name": "attack.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.w": {
+     "name": "attack.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.n": {
+     "name": "attack.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.e": {
+     "name": "attack.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.717391304347826
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/avatar-base.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "avatar-base.cast": {
+   "id": "avatar-base.cast",
+   "path": "sprites/avatar-base/cast.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 528,
+   "height": 352,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 19321,
+   "sha256": "d753c00822ac66b3875606960bfb46a35f0f0c7d299a0bfb3e82921871defb27",
+   "grid": {
+    "frameWidth": 88,
+    "frameHeight": 88,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "cast.s": {
+     "name": "cast.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "cast.w": {
+     "name": "cast.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "cast.n": {
+     "name": "cast.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "cast.e": {
+     "name": "cast.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7386363636363636
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/avatar-base.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "avatar-base.cheer": {
+   "id": "avatar-base.cheer",
+   "path": "sprites/avatar-base/cheer.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 576,
+   "height": 384,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 24189,
+   "sha256": "0dc27b43575a4988bd828d530ca190e47c74fb375617de93dd97a355d55e2c67",
+   "grid": {
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "cheer.s": {
+     "name": "cheer.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "cheer.w": {
+     "name": "cheer.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "cheer.n": {
+     "name": "cheer.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "cheer.e": {
+     "name": "cheer.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7291666666666666
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/avatar-base.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "avatar-base.hit": {
+   "id": "avatar-base.hit",
+   "path": "sprites/avatar-base/hit.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 600,
+   "height": 400,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 22342,
+   "sha256": "9049f5aafbb024fd71c58ff14fb44de26b066f5f502c0e668c9bcd441d280de8",
+   "grid": {
+    "frameWidth": 100,
+    "frameHeight": 100,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "hit.s": {
+     "name": "hit.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.w": {
+     "name": "hit.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.n": {
+     "name": "hit.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.e": {
+     "name": "hit.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.71
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/avatar-base.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "avatar-base.idle": {
+   "id": "avatar-base.idle",
+   "path": "sprites/avatar-base/idle.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 504,
+   "height": 336,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 20501,
+   "sha256": "0d2a90befbf8ecf9b77bd4c2a4161f8c5f08b8072bea12640f26e53027a90115",
+   "grid": {
+    "frameWidth": 84,
+    "frameHeight": 84,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "idle.s": {
+     "name": "idle.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.w": {
+     "name": "idle.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.n": {
+     "name": "idle.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.e": {
+     "name": "idle.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7380952380952381
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/avatar-base.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "avatar-base.rest": {
+   "id": "avatar-base.rest",
+   "path": "sprites/avatar-base/rest.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 576,
+   "height": 384,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 15964,
+   "sha256": "6e306687bbeee1aea566fb1e1a21c4c05fd53f89ceb6ed847ca7f4fb1cbe551f",
+   "grid": {
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "rest.s": {
+     "name": "rest.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "rest.w": {
+     "name": "rest.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "rest.n": {
+     "name": "rest.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "rest.e": {
+     "name": "rest.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7083333333333334
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/avatar-base.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "avatar-base.run": {
+   "id": "avatar-base.run",
+   "path": "sprites/avatar-base/run.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 552,
+   "height": 368,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 23332,
+   "sha256": "709a9cc05b8af770e4a0fb0779925ab98ee48fb591c754a1a8c00172f81548ab",
+   "grid": {
+    "frameWidth": 92,
+    "frameHeight": 92,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "run.s": {
+     "name": "run.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "run.w": {
+     "name": "run.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "run.n": {
+     "name": "run.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "run.e": {
+     "name": "run.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.717391304347826
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/avatar-base.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "avatar-base.walk": {
+   "id": "avatar-base.walk",
+   "path": "sprites/avatar-base/walk.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 528,
+   "height": 352,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 20592,
+   "sha256": "c87c47b55a52acb3e8588cea089d7ec54721ae09ef73dae0e9afd977a6b323e5",
+   "grid": {
+    "frameWidth": 88,
+    "frameHeight": 88,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "walk.s": {
+     "name": "walk.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.w": {
+     "name": "walk.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.n": {
+     "name": "walk.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.e": {
+     "name": "walk.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7272727272727273
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/avatar-base.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
   "background.devourer-slime": {
    "id": "background.devourer-slime",
    "path": "backgrounds/devourer-slime.png",
@@ -4355,6 +5003,22 @@
     "license": "AGPL-3.0-or-later"
    }
   },
+  "background.magic-defense": {
+   "id": "background.magic-defense",
+   "path": "backgrounds/magic-defense.png",
+   "kind": "image",
+   "view": "world",
+   "width": 896,
+   "height": 522,
+   "format": "png",
+   "alpha": false,
+   "byteSize": 47958,
+   "sha256": "e3ebc788c63a0bf56164b0b40d020bb665a7a6521ec9361e60cd1b839119e9ca",
+   "provenance": {
+    "source": "advantage-forge/src/games/magic-defense/view (the 3D set, baked)",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
   "background.monster-encounters": {
    "id": "background.monster-encounters",
    "path": "backgrounds/monster-encounters.png",
@@ -4371,6 +5035,22 @@
     "license": "AGPL-3.0-or-later"
    }
   },
+  "background.paladins-twin-soul": {
+   "id": "background.paladins-twin-soul",
+   "path": "backgrounds/paladins-twin-soul.png",
+   "kind": "image",
+   "view": "world",
+   "width": 832,
+   "height": 439,
+   "format": "png",
+   "alpha": false,
+   "byteSize": 83792,
+   "sha256": "ced79e9b9573dfb29c3803d50f5df0f9806f138843f632f6e0a5de6cf66dff05",
+   "provenance": {
+    "source": "advantage-forge/src/games/paladins-twin-soul/view (the 3D set, baked)",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
   "background.potion-rush": {
    "id": "background.potion-rush",
    "path": "backgrounds/potion-rush.png",
@@ -4380,10 +5060,26 @@
    "height": 432,
    "format": "png",
    "alpha": false,
-   "byteSize": 95713,
-   "sha256": "6eadc1b4fd733e38638a73267f2e66197fa6f346bf6e4d2a9ff2524be72894fc",
+   "byteSize": 94208,
+   "sha256": "3fdf844bf49a36fea5fa526a0fb87fc1d7e80e681ff781c4eff62ef6af4b5b7c",
    "provenance": {
     "source": "advantage-forge/src/games/potion-rush/view (the 3D set, baked)",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "background.typing-duel": {
+   "id": "background.typing-duel",
+   "path": "backgrounds/typing-duel.png",
+   "kind": "image",
+   "view": "world",
+   "width": 896,
+   "height": 475,
+   "format": "png",
+   "alpha": false,
+   "byteSize": 91995,
+   "sha256": "fbbab9af10c99008c2f0ee1d9570d2654d99ad3161daeff2792f8024edc4f0e6",
+   "provenance": {
+    "source": "advantage-forge/src/games/typing-duel/view (the 3D set, baked)",
     "license": "AGPL-3.0-or-later"
    }
   },
@@ -4951,6 +5647,87 @@
    },
    "provenance": {
     "source": "advantage-forge/assets/bandit.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "bolt.fly": {
+   "id": "bolt.fly",
+   "path": "sprites/bolt/fly.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 192,
+   "height": 128,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 806,
+   "sha256": "a612f0edfcec814935592c2ba3e89d006264c2b6578796b1f9bac24effac8652",
+   "grid": {
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "fly.s": {
+     "name": "fly.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "fly.w": {
+     "name": "fly.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "fly.n": {
+     "name": "fly.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "fly.e": {
+     "name": "fly.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.53125
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/bolt.ts",
     "license": "AGPL-3.0-or-later"
    }
   },
@@ -11405,6 +12182,87 @@
    },
    "provenance": {
     "source": "advantage-forge/assets/farmer.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "fireball.fly": {
+   "id": "fireball.fly",
+   "path": "sprites/fireball/fly.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 552,
+   "height": 368,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 21312,
+   "sha256": "ca744e9186f3f06c2b2b4ff83dfc479c8a28adc746f94a2ad663605ae208851e",
+   "grid": {
+    "frameWidth": 92,
+    "frameHeight": 92,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "fly.s": {
+     "name": "fly.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "fly.w": {
+     "name": "fly.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "fly.n": {
+     "name": "fly.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "fly.e": {
+     "name": "fly.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6739130434782609
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/fireball.ts",
     "license": "AGPL-3.0-or-later"
    }
   },
@@ -26357,6 +27215,33 @@
     "license": "AGPL-3.0-or-later"
    }
   },
+  "prop.bookcase": {
+   "id": "prop.bookcase",
+   "path": "props/bookcase.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 176,
+   "height": 176,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 6391,
+   "sha256": "3bb11dae6d9ae968b4aac66b4a98d3d3a5b43d3eb8697adc5a3ddc10da4d9aa3",
+   "grid": {
+    "frameWidth": 176,
+    "frameHeight": 176,
+    "columns": 1,
+    "rows": 1,
+    "frameCount": 1
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7613636363636364
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/bookcase.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
   "prop.bottle": {
    "id": "prop.bottle",
    "path": "props/bottle.png",
@@ -27167,6 +28052,33 @@
     "license": "AGPL-3.0-or-later"
    }
   },
+  "prop.hill-slope": {
+   "id": "prop.hill-slope",
+   "path": "props/hill-slope.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 208,
+   "height": 208,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 13614,
+   "sha256": "9da0362049bf7ac9123442e78e62dd8344f50d152ba094a4014e4fbe44171507",
+   "grid": {
+    "frameWidth": 208,
+    "frameHeight": 208,
+    "columns": 1,
+    "rows": 1,
+    "frameCount": 1
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6105769230769231
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/hill-slope.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
   "prop.lantern": {
    "id": "prop.lantern",
    "path": "props/lantern.png",
@@ -27464,6 +28376,33 @@
     "license": "AGPL-3.0-or-later"
    }
   },
+  "prop.rampart": {
+   "id": "prop.rampart",
+   "path": "props/rampart.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 508,
+   "height": 508,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 25590,
+   "sha256": "1b6c0ecd2b6a4176cc07d9b234b3b8979bca5681d1ac6ab395046295cd3e41f5",
+   "grid": {
+    "frameWidth": 508,
+    "frameHeight": 508,
+    "columns": 1,
+    "rows": 1,
+    "frameCount": 1
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6633858267716536
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/rampart.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
   "prop.river-straight": {
    "id": "prop.river-straight",
    "path": "props/river-straight.png",
@@ -27653,6 +28592,33 @@
     "license": "AGPL-3.0-or-later"
    }
   },
+  "prop.stained-glass-window": {
+   "id": "prop.stained-glass-window",
+   "path": "props/stained-glass-window.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 156,
+   "height": 156,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 4110,
+   "sha256": "4f1f8fe48762ae9441bae9a27c688d27d74a109b81307cc36182cde07cc51361",
+   "grid": {
+    "frameWidth": 156,
+    "frameHeight": 156,
+    "columns": 1,
+    "rows": 1,
+    "frameCount": 1
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7756410256410257
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/stained-glass-window.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
   "prop.stairs": {
    "id": "prop.stairs",
    "path": "props/stairs.png",
@@ -27785,6 +28751,33 @@
    },
    "provenance": {
     "source": "advantage-forge/assets/tree-stump.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "prop.vial": {
+   "id": "prop.vial",
+   "path": "props/vial.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 12,
+   "height": 12,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 213,
+   "sha256": "c3950c177e73a96e37d2c474f365eec5b99a20720fb650594d52ea7028d99d2e",
+   "grid": {
+    "frameWidth": 12,
+    "frameHeight": 12,
+    "columns": 1,
+    "rows": 1,
+    "frameCount": 1
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.75
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/vial.ts",
     "license": "AGPL-3.0-or-later"
    }
   },
@@ -32260,6 +33253,573 @@
     "license": "AGPL-3.0-or-later"
    }
   },
+  "skeleton-mage.attack": {
+   "id": "skeleton-mage.attack",
+   "path": "sprites/skeleton-mage/attack.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 624,
+   "height": 416,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 31685,
+   "sha256": "422877f7fa7a896b914404dfa063110d17eb288ec218d755f53fd8d612bef2d0",
+   "grid": {
+    "frameWidth": 104,
+    "frameHeight": 104,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "attack.s": {
+     "name": "attack.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.w": {
+     "name": "attack.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.n": {
+     "name": "attack.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.e": {
+     "name": "attack.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7115384615384616
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/skeleton-mage.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "skeleton-mage.death": {
+   "id": "skeleton-mage.death",
+   "path": "sprites/skeleton-mage/death.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 1152,
+   "height": 768,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 41658,
+   "sha256": "9a33dacb750843462fc3eec346b94a17ec6685f8e12c55765a5620e5f84ac612",
+   "grid": {
+    "frameWidth": 192,
+    "frameHeight": 192,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "death.s": {
+     "name": "death.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "death.w": {
+     "name": "death.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "death.n": {
+     "name": "death.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "death.e": {
+     "name": "death.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6197916666666666
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/skeleton-mage.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "skeleton-mage.hit": {
+   "id": "skeleton-mage.hit",
+   "path": "sprites/skeleton-mage/hit.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 696,
+   "height": 464,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 29665,
+   "sha256": "a8d970fe203bfdc9fec7e34b28390db83dc0282a67d92b226fccbbaf4cc5adfc",
+   "grid": {
+    "frameWidth": 116,
+    "frameHeight": 116,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "hit.s": {
+     "name": "hit.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.w": {
+     "name": "hit.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.n": {
+     "name": "hit.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.e": {
+     "name": "hit.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6896551724137931
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/skeleton-mage.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "skeleton-mage.idle": {
+   "id": "skeleton-mage.idle",
+   "path": "sprites/skeleton-mage/idle.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 600,
+   "height": 400,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 29416,
+   "sha256": "058826f0b1c1339180ecf38b7587675a09df6403f79579338282880d48bb236b",
+   "grid": {
+    "frameWidth": 100,
+    "frameHeight": 100,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "idle.s": {
+     "name": "idle.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.w": {
+     "name": "idle.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.n": {
+     "name": "idle.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.e": {
+     "name": "idle.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.72
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/skeleton-mage.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "skeleton-mage.run": {
+   "id": "skeleton-mage.run",
+   "path": "sprites/skeleton-mage/run.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 648,
+   "height": 432,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 29782,
+   "sha256": "fb9a1ec92e378bb08c6384ae23719ad13b20f13d9108f19505ed764406fb294d",
+   "grid": {
+    "frameWidth": 108,
+    "frameHeight": 108,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "run.s": {
+     "name": "run.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "run.w": {
+     "name": "run.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "run.n": {
+     "name": "run.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "run.e": {
+     "name": "run.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7129629629629629
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/skeleton-mage.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "skeleton-mage.taunt": {
+   "id": "skeleton-mage.taunt",
+   "path": "sprites/skeleton-mage/taunt.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 696,
+   "height": 464,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 31643,
+   "sha256": "f304d4dc209f4dd1ef2196f730c0f5a4834adbc79f494ac5c3ea2090acba744a",
+   "grid": {
+    "frameWidth": 116,
+    "frameHeight": 116,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "taunt.s": {
+     "name": "taunt.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "taunt.w": {
+     "name": "taunt.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "taunt.n": {
+     "name": "taunt.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "taunt.e": {
+     "name": "taunt.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6896551724137931
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/skeleton-mage.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "skeleton-mage.walk": {
+   "id": "skeleton-mage.walk",
+   "path": "sprites/skeleton-mage/walk.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 624,
+   "height": 416,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 29208,
+   "sha256": "e29b8775123d8bba3a969d4e4081d1eb9cb011335dfc63e3d26266e66c1b10c3",
+   "grid": {
+    "frameWidth": 104,
+    "frameHeight": 104,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "walk.s": {
+     "name": "walk.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.w": {
+     "name": "walk.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.n": {
+     "name": "walk.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.e": {
+     "name": "walk.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7115384615384616
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/skeleton-mage.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
   "skeleton.attack": {
    "id": "skeleton.attack",
    "path": "sprites/skeleton/attack.png",
@@ -33310,6 +34870,573 @@
    },
    "provenance": {
     "source": "advantage-forge/assets/slime.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "soul.float": {
+   "id": "soul.float",
+   "path": "sprites/soul/float.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 240,
+   "height": 160,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 1541,
+   "sha256": "6bf293a311d5ddd40cc6dc09f92034ff5179084a94eebb8ede5b580c4989892d",
+   "grid": {
+    "frameWidth": 40,
+    "frameHeight": 40,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "float.s": {
+     "name": "float.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "float.w": {
+     "name": "float.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "float.n": {
+     "name": "float.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "float.e": {
+     "name": "float.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/soul.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "specter.attack": {
+   "id": "specter.attack",
+   "path": "sprites/specter/attack.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 840,
+   "height": 560,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 38903,
+   "sha256": "0b60eeb6ca7563e73fff3797d530276eeaf2379d6e1dc469e03b2a1a59762882",
+   "grid": {
+    "frameWidth": 140,
+    "frameHeight": 140,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "attack.s": {
+     "name": "attack.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.w": {
+     "name": "attack.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.n": {
+     "name": "attack.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.e": {
+     "name": "attack.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6857142857142857
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/specter.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "specter.death": {
+   "id": "specter.death",
+   "path": "sprites/specter/death.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 696,
+   "height": 464,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 26441,
+   "sha256": "1b000325b45d1a15b5963ff1ac5414f232362098858b64d7bc73364f1d7402aa",
+   "grid": {
+    "frameWidth": 116,
+    "frameHeight": 116,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "death.s": {
+     "name": "death.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "death.w": {
+     "name": "death.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "death.n": {
+     "name": "death.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "death.e": {
+     "name": "death.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7241379310344828
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/specter.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "specter.hit": {
+   "id": "specter.hit",
+   "path": "sprites/specter/hit.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 840,
+   "height": 560,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 38552,
+   "sha256": "0e148addc24d0129f37ad58d63fbdab39a6dde81268e1932de66e87227fdecf3",
+   "grid": {
+    "frameWidth": 140,
+    "frameHeight": 140,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "hit.s": {
+     "name": "hit.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.w": {
+     "name": "hit.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.n": {
+     "name": "hit.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.e": {
+     "name": "hit.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6857142857142857
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/specter.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "specter.idle": {
+   "id": "specter.idle",
+   "path": "sprites/specter/idle.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 696,
+   "height": 464,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 41388,
+   "sha256": "f97c2980aef2e8abf09f4e66a2acef5667d55649d37a69a2285a8ac3ddb8e2d8",
+   "grid": {
+    "frameWidth": 116,
+    "frameHeight": 116,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "idle.s": {
+     "name": "idle.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.w": {
+     "name": "idle.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.n": {
+     "name": "idle.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.e": {
+     "name": "idle.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7241379310344828
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/specter.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "specter.taunt": {
+   "id": "specter.taunt",
+   "path": "sprites/specter/taunt.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 792,
+   "height": 528,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 46336,
+   "sha256": "18230fae03e1d4341c6e4a944634c5aee5d638e1acb5573b250c65ee7815e8f9",
+   "grid": {
+    "frameWidth": 132,
+    "frameHeight": 132,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "taunt.s": {
+     "name": "taunt.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "taunt.w": {
+     "name": "taunt.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "taunt.n": {
+     "name": "taunt.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "taunt.e": {
+     "name": "taunt.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.696969696969697
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/specter.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "specter.walk": {
+   "id": "specter.walk",
+   "path": "sprites/specter/walk.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 720,
+   "height": 480,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 42110,
+   "sha256": "701f5d7bff930cedd676d2cd21ff85dfd64fc6e00443f612ef2053e16c4fc6f0",
+   "grid": {
+    "frameWidth": 120,
+    "frameHeight": 120,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "walk.s": {
+     "name": "walk.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.w": {
+     "name": "walk.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.n": {
+     "name": "walk.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.e": {
+     "name": "walk.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7166666666666667
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/specter.ts",
     "license": "AGPL-3.0-or-later"
    }
   },
@@ -38214,6 +40341,492 @@
    },
    "provenance": {
     "source": "advantage-forge/assets/wizard.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "wraith.attack": {
+   "id": "wraith.attack",
+   "path": "sprites/wraith/attack.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 816,
+   "height": 544,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 26683,
+   "sha256": "8974ca3f9984f1eee91f310a471ee458e83d43d8d872ba64fd493b46ae8c55be",
+   "grid": {
+    "frameWidth": 136,
+    "frameHeight": 136,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "attack.s": {
+     "name": "attack.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.w": {
+     "name": "attack.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.n": {
+     "name": "attack.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "attack.e": {
+     "name": "attack.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6764705882352942
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/wraith.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "wraith.death": {
+   "id": "wraith.death",
+   "path": "sprites/wraith/death.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 720,
+   "height": 480,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 16960,
+   "sha256": "5462686ebcd06634205d0a26961e1fbd8989a8005d0a43c5357c7466b35548ca",
+   "grid": {
+    "frameWidth": 120,
+    "frameHeight": 120,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "death.s": {
+     "name": "death.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "death.w": {
+     "name": "death.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "death.n": {
+     "name": "death.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "death.e": {
+     "name": "death.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/wraith.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "wraith.hit": {
+   "id": "wraith.hit",
+   "path": "sprites/wraith/hit.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 816,
+   "height": 544,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 26652,
+   "sha256": "b7df3c3ee316ce826650d1b824125a9a8db251255db3078f1f6fe42cfe45f109",
+   "grid": {
+    "frameWidth": 136,
+    "frameHeight": 136,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "hit.s": {
+     "name": "hit.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.w": {
+     "name": "hit.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.n": {
+     "name": "hit.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "hit.e": {
+     "name": "hit.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6764705882352942
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/wraith.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "wraith.idle": {
+   "id": "wraith.idle",
+   "path": "sprites/wraith/idle.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 720,
+   "height": 480,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 27683,
+   "sha256": "d76a5772cb15521a395caeb1f3a55dada36d45598599af7baf015719beeff53f",
+   "grid": {
+    "frameWidth": 120,
+    "frameHeight": 120,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "idle.s": {
+     "name": "idle.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.w": {
+     "name": "idle.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.n": {
+     "name": "idle.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "idle.e": {
+     "name": "idle.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.7
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/wraith.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "wraith.taunt": {
+   "id": "wraith.taunt",
+   "path": "sprites/wraith/taunt.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 744,
+   "height": 496,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 30421,
+   "sha256": "90964561a9530b4a4c2bd7888770cd6506b6a4d27eae634586165d4fb0d4e9f1",
+   "grid": {
+    "frameWidth": 124,
+    "frameHeight": 124,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "taunt.s": {
+     "name": "taunt.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "taunt.w": {
+     "name": "taunt.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "taunt.n": {
+     "name": "taunt.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    },
+    "taunt.e": {
+     "name": "taunt.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 12,
+     "repeat": 0
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6935483870967742
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/wraith.ts",
+    "license": "AGPL-3.0-or-later"
+   }
+  },
+  "wraith.walk": {
+   "id": "wraith.walk",
+   "path": "sprites/wraith/walk.png",
+   "kind": "spritesheet",
+   "view": "isometric",
+   "width": 744,
+   "height": 496,
+   "format": "png",
+   "alpha": true,
+   "byteSize": 27853,
+   "sha256": "99ef5b28aad378a108d549a6fddf8156884d343c2fcb8f6b74f285745c4f5a5f",
+   "grid": {
+    "frameWidth": 124,
+    "frameHeight": 124,
+    "columns": 6,
+    "rows": 4,
+    "frameCount": 24
+   },
+   "animations": {
+    "walk.s": {
+     "name": "walk.s",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.w": {
+     "name": "walk.w",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.n": {
+     "name": "walk.n",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    },
+    "walk.e": {
+     "name": "walk.e",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "frameRate": 10,
+     "repeat": -1
+    }
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.6935483870967742
+   },
+   "provenance": {
+    "source": "advantage-forge/assets/wraith.ts",
     "license": "AGPL-3.0-or-later"
    }
   },

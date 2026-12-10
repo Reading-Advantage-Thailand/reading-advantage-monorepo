@@ -1,0 +1,116 @@
+{
+ "id": "chapel",
+ "version": "1.0.0",
+ "root": "packs/chapel/1.0.0",
+ "files": {
+  "bolt": {
+   "id": "bolt",
+   "path": "bolt.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 128880,
+   "triangles": 2234,
+   "textureSize": 512,
+   "skinned": true,
+   "clips": [
+    "fly"
+   ],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/bolt.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "a4f6973d",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  },
+  "soul": {
+   "id": "soul",
+   "path": "soul.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 64368,
+   "triangles": 2498,
+   "textureSize": 256,
+   "skinned": true,
+   "clips": [
+    "float"
+   ],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/soul.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "ec4371ca",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  },
+  "specter": {
+   "id": "specter",
+   "path": "specter.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 342576,
+   "triangles": 8078,
+   "textureSize": 512,
+   "skinned": true,
+   "clips": [
+    "attack",
+    "death",
+    "hit",
+    "idle",
+    "taunt",
+    "walk"
+   ],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/specter.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "43a66608",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  },
+  "stained-glass-window": {
+   "id": "stained-glass-window",
+   "path": "stained-glass-window.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 102548,
+   "triangles": 1498,
+   "textureSize": 512,
+   "skinned": false,
+   "clips": [],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/stained-glass-window.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "24cfc7ca",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  },
+  "wraith": {
+   "id": "wraith",
+   "path": "wraith.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 349680,
+   "triangles": 8360,
+   "textureSize": 512,
+   "skinned": true,
+   "clips": [
+    "attack",
+    "death",
+    "hit",
+    "idle",
+    "taunt",
+    "walk"
+   ],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/wraith.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "f59aa456",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  }
+ },
+ "byteSize": 988052
+}

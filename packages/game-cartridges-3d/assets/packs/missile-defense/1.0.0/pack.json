@@ -1,0 +1,117 @@
+{
+ "id": "missile-defense",
+ "version": "1.0.0",
+ "root": "packs/missile-defense/1.0.0",
+ "files": {
+  "avatar-base": {
+   "id": "avatar-base",
+   "path": "avatar-base.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 387072,
+   "triangles": 14000,
+   "textureSize": 512,
+   "skinned": true,
+   "clips": [
+    "attack",
+    "cast",
+    "cheer",
+    "hit",
+    "idle",
+    "rest",
+    "run",
+    "walk"
+   ],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/avatar-base.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "e922ce20",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  },
+  "fireball": {
+   "id": "fireball",
+   "path": "fireball.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 146484,
+   "triangles": 3998,
+   "textureSize": 512,
+   "skinned": true,
+   "clips": [
+    "fly"
+   ],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/fireball.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "9c3ab19a",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  },
+  "hill-slope": {
+   "id": "hill-slope",
+   "path": "hill-slope.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 100528,
+   "triangles": 1500,
+   "textureSize": 512,
+   "skinned": false,
+   "clips": [],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/hill-slope.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "3e9393ab",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  },
+  "rampart": {
+   "id": "rampart",
+   "path": "rampart.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 191884,
+   "triangles": 2000,
+   "textureSize": 512,
+   "skinned": false,
+   "clips": [],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/rampart.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "e79a3052",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  },
+  "skeleton-mage": {
+   "id": "skeleton-mage",
+   "path": "skeleton-mage.glb",
+   "kind": "model",
+   "format": "glb",
+   "byteSize": 502512,
+   "triangles": 10588,
+   "textureSize": 512,
+   "skinned": true,
+   "clips": [
+    "attack",
+    "death",
+    "hit",
+    "idle",
+    "run",
+    "taunt",
+    "walk"
+   ],
+   "presets": [],
+   "provenance": {
+    "source": "advantage-forge/assets/skeleton-mage.ts",
+    "license": "AGPL-3.0-or-later",
+    "forgeCommit": "547594a7",
+    "tool": "scripts/apk3d-models.ts"
+   }
+  }
+ },
+ "byteSize": 1328480
+}

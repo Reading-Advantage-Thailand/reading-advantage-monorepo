@@ -46,7 +46,7 @@ import { createI18n } from '../i18n/catalog.js';
 import { Stage3D } from '../stage/index.js';
 import { fetchModelPack } from '../stage/loader.js';
 import { sheetBindings } from '../view2d/sheets.js';
-import { renderBriefing } from './briefing.js';
+import { chosenMode, pickMode, renderBriefing } from './briefing.js';
 import hostCss from './host.css.js';
 import themeCss from '../hud/theme.css.js';
 import { renderGate, renderLoadError } from './gate-screen.js';
@@ -199,6 +199,7 @@ export function startStoryGame(options: StoryGameOptions): StoryGameSession {
       gameEl.innerHTML = '';
       gameEl.classList.add('on');
       const run = { game: cartridge.manifest.id, input: inputIdOf(input, cartridge.manifest) };
+      const mode = cartridge.modeSwitch ? chosenMode(screen) : undefined;
       if (pick.renderer === 'three') {
         const canvas = document.createElement('canvas');
         canvas.className = 'apk3d-canvas';
@@ -219,7 +220,7 @@ export function startStoryGame(options: StoryGameOptions): StoryGameSession {
         i18n: i18n.scope(cartridge.manifest.briefingKey.split('.')[0]!),
         audio,
         ...(options.answerAudio ? { answerAudio: options.answerAudio() } : {}),
-        options: sessionOptionsOf(options),
+        options: { ...sessionOptionsOf(options), ...(mode ? { mode } : {}) },
         host: {
           toggleMute: () => {
             audio.setMuted(!audio.muted);
@@ -266,9 +267,11 @@ export function startStoryGame(options: StoryGameOptions): StoryGameSession {
   }
 
   const showBriefing = (): void => {
-    const b = cartridge.briefing(i18n.scope(cartridge.manifest.briefingKey.split('.')[0]!), input, options.answerAudio ? { answerAudio: true } : undefined);
-    renderBriefing(screen, b, input, cartridge.manifest, options.icon ?? '🎮', t);
+    const scope = i18n.scope(cartridge.manifest.briefingKey.split('.')[0]!);
+    const b = cartridge.briefing(scope, input, options.answerAudio ? { answerAudio: true } : undefined);
+    renderBriefing(screen, b, input, cartridge.manifest, options.icon ?? '🎮', t, cartridge.modeSwitch?.(scope));
     screen.classList.add('on');
+    screen.addEventListener('click', (event) => pickMode(screen, event.target as HTMLElement));
     screen.querySelector('[data-back]')?.addEventListener('click', () => options.onExit());
     screen.querySelector('[data-start]')?.addEventListener('click', () => void start());
     options.onPhase?.('briefing');
