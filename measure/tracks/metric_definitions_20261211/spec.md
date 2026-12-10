@@ -298,7 +298,7 @@ The PM order of 2026-12-10 23:35 allows read-only access to production for this 
 
 **What this run proves.** Parity of the event rule, the bounds and the counts under current attribution (EQ-3). It does not prove DSH-10 or the absence of a transfer. The fixtures prove DSH-10 (T-10.2, T-10.6).
 
-1. **Day.** A probe reads, for each of the last 14 days, the event count and the count of distinct schools that have an event (counts only). Take the newest closed Bangkok weekday with 2 schools or more. If no day fits, stop and report to the orchestrator.
+1. **Day.** Pick the closed Bangkok weekday (before today in Bangkok) with the MOST events in the last 90 days, over the three sources, with at least 1 school and at least 20 events; ties go to the newest day. If no day qualifies, the verdict is ERROR with the stop reason `no_day`. The day probe also counts the distinct schools of the day. The rule does not search for a day that gives a pass: it is fixed before the comparison runs. A production day with 2 schools is not required; multi-school attribution and a transfer day are proved on the fixtures F-TRANSFER and F-FORMER (T-10.1, T-10.2, T-10.6), as EQ-3 already says.
 2. **Script.** `/tmp/metric-defs-3.1/compare.ts`. It stays outside the repository and is deleted after the run. It calls `createPrivilegedDb`, the Primary count functions and `collectStudentDay` with the default view. Run it from `packages/domain` with `tsx`. The import paths are fixed when the script is written.
 3. **Access.** Set `DIRECT_DATABASE_URL` inside the one command. Read it from Secret Manager `PRIMARY_V2_DATABASE_URL` (project `primary-advantage`) through the Cloud SQL proxy, as the Access section of `measure/tracks/primary_levels_prod_import_20261210/plan.md` states. Print no URL. Write no URL to a file.
 4. **Read only.** The script holds `SELECT` and `WITH` statements only. It runs all reads in one `db.transaction(fn, { isolationLevel: "repeatable read", accessMode: "read only" })`. The database refuses a write.
@@ -353,7 +353,7 @@ No question here touches money, a public date, Thai text or a deletion. Each def
 | QM-3 | What happens when the XP of one student on one day is below 0? | The run fails with `negative_xp`. Task 3.1 counts negative rows. If task 3.1 finds negative-XP rows on production, it reports the count to the orchestrator before the collector fails on them (PM 2026-12-11). | decided: PM 2026-12-11 (default accepted) |
 | QM-4 | Do school hours (07:00 to 17:00 Bangkok, Monday to Friday) and the `missing` limit of 10 school hours of Q12 stay? | They stay as M-16 defines them. Track 4 has no data to test them. | decided: PM 2026-12-11 (default accepted) |
 | QM-5 | Where do the two window constants live? | In `metrics.ts`. A test pins them to Primary behaviour. No Primary file changes. | decided: orchestrator 2026-12-11 (default) |
-| QM-6 | How does 3.1 pick the day? | The rule of section 9, step 1. | decided: orchestrator 2026-12-11 (default) |
+| QM-6 | How does 3.1 pick the day? | Default changed 2026-12-11 after the first probe found no day in 14 days (Primary production had no activity since 2026-11-24): the 90-day most-events rule of section 9 step 1. | decided: orchestrator 2026-12-11. |
 | QM-7 | Does the numerator count only seat holders of the last day? | Yes. Percent never exceeds 100. This follows "students with no seat never count" (DSH-13). | decided: PM 2026-12-11 (default accepted) |
 | QM-8 | Does M-12 look at all programs of the school? | Yes. A student active in any program is active. | decided: PM 2026-12-11 (default accepted) |
 | QM-9 | Is the retention day (term end plus 1 year) still inside the window? | Yes. The guard refuses from the next day (P-8). PRV-4 says retention starts when that day "has passed". | decided: PM 2026-12-11 (default accepted) |
@@ -386,6 +386,8 @@ Round 2: findings F1 to F13 closed in the text; decisions: D1 to D10. D1: a seat
 Round 3 (after review round 2): F12, F14 and F15 fixed in the text; not reviewed again.
 
 Round 4 (after the adversarial round): the error code `query_response_invalid` added; commit 26dd069.
+
+Round 5 (task 3.1, 2026-12-11): the day rule of section 9 step 1 changed to the 90-day most-events rule (QM-6); the first probe at f1bb68c87 had returned no_day.
 
 Phase 2 note (2026-12-11): the Red tests are normal *.test.ts files, not parked .draft files, because this branch merges only after Green passes. The .draft wording in section 8, section 13 (tasks 2.1 and 2.2) and decision D6 applies only to a card that merges with Red alone. Phase 2 was accepted at be17456.
 
