@@ -3,7 +3,7 @@
  * own day only, so a day without a run stays `no_data`.
  */
 import type { BangkokDay, DirectoryProgram } from "@reading-advantage/types/directory";
-import type { FactRef, FeedDayIn } from "./metrics.js";
+import { assertBangkokDay, type FactRef, type FeedDayIn } from "./metrics.js";
 
 /**
  * Gives the cell of one student for one school, program and day (P-9). A day fact row gives
@@ -15,6 +15,7 @@ import type { FactRef, FeedDayIn } from "./metrics.js";
  * @param params.rows The day fact rows.
  * @param params.feedDays The covered feed days.
  * @returns Whether a run covered the day, its row count (null when not covered), and the cell state.
+ * @throws {RangeError} When a day argument is not a real calendar date.
  */
 export function feedDayState(params: {
   schoolId: string;
@@ -24,6 +25,7 @@ export function feedDayState(params: {
   rows: readonly FactRef[];
   feedDays: readonly FeedDayIn[];
 }): { covered: boolean; rowsWritten: number | null; cell: "values" | "zero" | "no_data" } {
+  assertBangkokDay(params.day);
   const feedDay = params.feedDays.find(
     (entry) =>
       entry.schoolId === params.schoolId && entry.program === params.program && entry.day === params.day,

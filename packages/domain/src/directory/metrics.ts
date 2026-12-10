@@ -145,7 +145,7 @@ function liveLicences(
 
 /**
  * Tests that a `STUDENT` membership of the school is live on a day for the subject (QM-10). A
- * revoked membership stays live up to and including the Bangkok day of the revoke.
+ * revoked membership stays live only before the Bangkok day of the revoke.
  * @param membership The membership.
  * @param schoolId The school.
  * @param subject The subject.
@@ -193,6 +193,7 @@ export function metricWindow(params: { day: string; days: number }): MetricWindo
  * @param params.seats The seat rows.
  * @param params.memberships The membership rows.
  * @returns The person ids. A person counts once.
+ * @throws {RangeError} When a day argument is not a real calendar date.
  */
 export function seatHolders(params: {
   schoolId: string;
@@ -202,6 +203,7 @@ export function seatHolders(params: {
   seats: readonly SeatIn[];
   memberships: readonly MembershipIn[];
 }): ReadonlySet<string> {
+  assertBangkokDay(params.lastDay);
   const live = new Set(
     liveLicences(params.licences, params.schoolId, params.subject, params.lastDay).map((licence) => licence.id),
   );
@@ -268,6 +270,7 @@ function activePersons(
  * @param params.facts The day facts.
  * @param params.holders The seat holders on the last day of the window.
  * @returns The distinct active students and the active percent cell.
+ * @throws {RangeError} When a day argument is not a real calendar date.
  */
 export function schoolRow(params: {
   schoolId: string;
@@ -276,6 +279,8 @@ export function schoolRow(params: {
   facts: readonly FactRef[];
   holders: ReadonlySet<string>;
 }): { activeStudents: number; cell: ActiveCell } {
+  assertBangkokDay(params.window.startDay);
+  assertBangkokDay(params.window.endDay);
   const active = activePersons(params.schoolId, params.subject, params.window, params.facts);
   const activeHolders = [...active].filter((person) => params.holders.has(person)).length;
   return { activeStudents: active.size, cell: activePercent(activeHolders, params.holders.size) };
@@ -292,6 +297,7 @@ export function schoolRow(params: {
  * @param params.holders The seat holders on the last day of the window.
  * @param params.links The class links.
  * @returns The class id and its active percent cell.
+ * @throws {RangeError} When a day argument is not a real calendar date.
  */
 export function classRow(params: {
   classId: string;
@@ -302,6 +308,8 @@ export function classRow(params: {
   holders: ReadonlySet<string>;
   links: readonly LinkIn[];
 }): { classId: string; cell: ActiveCell } {
+  assertBangkokDay(params.window.startDay);
+  assertBangkokDay(params.window.endDay);
   const last = params.window.endDay;
   const members = new Set(
     params.links
@@ -327,6 +335,7 @@ export function classRow(params: {
  * @param params.day Day X.
  * @param params.facts The day facts.
  * @returns The days from the newest fact up to day X, or null when the student has no such fact.
+ * @throws {RangeError} When a day argument is not a real calendar date.
  */
 export function daysSinceLastActivity(params: {
   schoolId: string;
@@ -350,6 +359,7 @@ export function daysSinceLastActivity(params: {
  * @param params.day Day X.
  * @param params.facts The day facts.
  * @returns The newest day up to and including day X with a fact, or null.
+ * @throws {RangeError} When a day argument is not a real calendar date.
  */
 export function lastActivityDay(params: {
   schoolId: string;
@@ -380,6 +390,7 @@ export function lastActivityDay(params: {
  * @param params.day Day X.
  * @param params.licenceEnd The end day of the live licence, or null.
  * @returns The two flags and their union.
+ * @throws {RangeError} When a day argument is not a real calendar date.
  */
 export function schoolNeedsCall(params: {
   active: number;
@@ -387,6 +398,8 @@ export function schoolNeedsCall(params: {
   day: Day;
   licenceEnd: Day | null;
 }): { lowActivity: boolean; licenceEndsSoon: boolean; needsCall: boolean } {
+  assertBangkokDay(params.day);
+  if (params.licenceEnd !== null) assertBangkokDay(params.licenceEnd);
   const lowActivity = lowActivityAlert(params.active, params.total) !== null;
   const daysToEnd =
     params.licenceEnd === null ? null : dayKeyNumber(params.licenceEnd) - dayKeyNumber(params.day);
@@ -403,6 +416,7 @@ export function schoolNeedsCall(params: {
  * @param params.licences The licences.
  * @param params.seats The seat rows.
  * @returns The sum of `seatCount` of the live licences and the unreleased seat rows of them.
+ * @throws {RangeError} When a day argument is not a real calendar date.
  */
 export function seatsSoldUsed(params: {
   schoolId: string;
@@ -411,6 +425,7 @@ export function seatsSoldUsed(params: {
   licences: readonly LicenceIn[];
   seats: readonly SeatIn[];
 }): { sold: number; used: number } {
+  assertBangkokDay(params.day);
   const live = liveLicences(params.licences, params.schoolId, params.subject, params.day);
   const ids = new Set(live.map((licence) => licence.id));
   return {
@@ -427,6 +442,7 @@ export function seatsSoldUsed(params: {
  * @param params.day Day X.
  * @param params.licences The licences.
  * @returns The `endsOn` of the live licence, or null when none is live.
+ * @throws {RangeError} When a day argument is not a real calendar date.
  */
 export function licenceEndDay(params: {
   schoolId: string;
@@ -434,6 +450,7 @@ export function licenceEndDay(params: {
   day: Day;
   licences: readonly LicenceIn[];
 }): Day | null {
+  assertBangkokDay(params.day);
   const ends = liveLicences(params.licences, params.schoolId, params.subject, params.day)
     .map((licence) => licence.endsOn)
     .sort();
