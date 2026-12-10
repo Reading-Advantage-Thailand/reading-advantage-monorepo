@@ -15,7 +15,6 @@ import {
   type DirectoryStudentDayFactRow,
 } from "@reading-advantage/types/directory";
 import { createTenantDB } from "../db-contract.js";
-import { rowsOf } from "../primary-dashboards/activity.js";
 import { assertBangkokDay } from "./metrics.js";
 import { studentDayEventsSql } from "./student-day-sql.js";
 
@@ -54,7 +53,7 @@ export interface CollectStudentDayResult {
 }
 
 /** Why a run failed. */
-export type CollectStudentDayErrorCode = "negative_xp" | "program_not_supported";
+export type CollectStudentDayErrorCode = "negative_xp" | "program_not_supported" | "query_response_invalid";
 
 /** Thrown when a run cannot give correct rows. */
 export class CollectStudentDayError extends Error {
@@ -66,6 +65,21 @@ export class CollectStudentDayError extends Error {
     super(`The collector run failed: ${code}`);
     this.name = "CollectStudentDayError";
   }
+}
+
+/**
+ * Reads the rows of a raw query result and fails closed. The postgres-js driver returns an array;
+ * the other drivers return an object with a `rows` array. Any other response (`undefined`, `null`,
+ * an object with no `rows` array) is not a read of zero rows, so it rejects the run.
+ * @param result The result of `db.execute`.
+ * @returns The rows. A valid empty array gives an empty list.
+ * @throws {CollectStudentDayError} `query_response_invalid` when the result holds no row array.
+ */
+function strictRowsOf<T>(result: unknown): T[] {
+  if (Array.isArray(result)) return result as T[];
+  const rows = (result as { rows?: unknown } | null | undefined)?.rows;
+  if (Array.isArray(rows)) return rows as T[];
+  throw new CollectStudentDayError("query_response_invalid");
 }
 
 const RAW_DB_REASON =
@@ -105,7 +119,7 @@ export function currentSchoolView(db: DB): StudentDayView {
   const raw = createTenantDB(db, { schoolId: null }).unscoped(RAW_DB_REASON);
   return {
     async coveredSchools() {
-      const rows = rowsOf<{ school_id: string }>(
+      const rows = strictRowsOf<{ school_id: string }>(
         await raw.execute(
           sql`select distinct u.school_id::text as school_id from users u where u.role = 'STUDENT' and u.school_id is not null order by 1`,
         ),
@@ -116,7 +130,7 @@ export function currentSchoolView(db: DB): StudentDayView {
       const map = new Map<string, DayMembership>();
       for (const chunk of chunksOf(persons)) {
         const ids = sql.join(chunk.map((id) => sql`${id}`), sql`, `);
-        const rows = rowsOf<{ id: string; role: string; school_id: string | null }>(
+        const rows = strictRowsOf<{ id: string; role: string; school_id: string | null }>(
           await raw.execute(sql`select u.id, u.role::text as role, u.school_id::text as school_id from users u where u.id in (${ids})`),
         );
         for (const row of rows) {
@@ -143,7 +157,7 @@ export function currentSchoolView(db: DB): StudentDayView {
  * @param input.now The clock of `last_run_at`.
  * @returns The day, the program, the rows sorted by school and person, the count of rejected events, and the coverage.
  * @throws {RangeError} When the day is not a real calendar date.
- * @throws {CollectStudentDayError} `program_not_supported` for another program, or `negative_xp` when the XP sum of a student is below 0.
+ * @throws {CollectStudentDayError} `program_not_supported` for another program, `negative_xp` when the XP sum of a student is below 0, or `query_response_invalid` when a query returns no row array.
  */
 export async function collectStudentDay(input: CollectStudentDayInput): Promise<CollectStudentDayResult> {
   assertBangkokDay(input.day);
@@ -155,7 +169,7 @@ export async function collectStudentDay(input: CollectStudentDayInput): Promise<
   const view = input.view ?? currentSchoolView(input.db);
   const now = input.now ?? new Date();
 
-  const events = rowsOf<unknown>(await raw.execute(studentDayEventsSql(day))).map((row) => eventRowSchema.parse(row));
+  const events = strictRowsOf<unknown>(await raw.execute(studentDayEventsSql(day))).map((row) => eventRowSchema.parse(row));
   const memberships = events.length
     ? await view.membershipsOnDay(day, events.map((row) => row.person_id))
     : new Map<string, DayMembership>();
@@ -196,7 +210,7 @@ export async function collectStudentDay(input: CollectStudentDayInput): Promise<
     )
     .sort((a, b) => compareText(a.school_id, b.school_id) || compareText(a.person_id, b.person_id));
 
-  const coveredSchools = [...(await view.coveredSchools(day))].sort(compareText);
+  const coveredSchools = [...new Set(await view.coveredSchools(day))].sort(compareText);
   const coverage = coveredSchools.map((schoolId) =>
     directoryReportFeedDayRowSchema.parse({
       school_id: schoolId,

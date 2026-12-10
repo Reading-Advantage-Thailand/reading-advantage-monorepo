@@ -7,6 +7,7 @@ import { sql, type SQL } from "drizzle-orm";
 import type { BangkokDay } from "@reading-advantage/types/directory";
 import { ARTICLE_READ, windowBoundsSql } from "../primary-dashboards/activity.js";
 import { dashboardWindow } from "../primary-dashboards/window.js";
+import { assertBangkokDay } from "./metrics.js";
 
 /**
  * Builds the select of the events of one Bangkok day, grouped by person. Columns: `person_id`,
@@ -15,8 +16,10 @@ import { dashboardWindow } from "../primary-dashboards/window.js";
  * `user_activity` row, an `xp_logs` row, or a lesson step with the status `done`.
  * @param day The Bangkok day, a real calendar date.
  * @returns The SQL select. It is read only.
+ * @throws {RangeError} When the day is not a real calendar date.
  */
 export function studentDayEventsSql(day: BangkokDay): SQL {
+  assertBangkokDay(day);
   const bounds = windowBoundsSql(dashboardWindow(1, new Date(`${day}T12:00:00+07:00`)));
   return sql`
     select e.sid as person_id,
