@@ -31,10 +31,12 @@ import {
  * summary contract. The fixture label is a test-only field, so the test
  * removes it before the parse. A label is never a stored id (CON-3).
  *
- * The test also proves four invariants. Labels start with `fx-` and stay
+ * The test also proves six invariants. Labels start with `fx-` and stay
  * unique. Each foreign key names a row of the same file. Each expected entry
  * names a real label and a real rule id of the specification. Each scenario
- * has exactly one expected entry.
+ * has exactly one expected entry. Every student name passes the validator of
+ * the database package. The rows of the conflict scenarios stay apart from
+ * the good path.
  */
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -48,6 +50,10 @@ const EXPECTED_PATH = resolve(FIXTURE_DIR, "expected.json");
 const SPEC_PATH = resolve(
   REPO_ROOT,
   "measure/tracks/directory_contract_20261207/spec.md",
+);
+const STUDENT_USERNAMES_PATH = resolve(
+  REPO_ROOT,
+  "packages/db/src/student-usernames.ts",
 );
 
 type Row = Record<string, unknown>;
@@ -90,6 +96,8 @@ const CONTRACTS: { array: string; contract: ZodTypeAny }[] = [
  *
  * A nullable column is checked only when the fixture gives it a value. The
  * `directory_id` of `program_id_map` names a person or a school by its `kind`.
+ * The `person_id` of a username attempt is not checked. It names a person
+ * that the directory has not created yet.
  */
 const FOREIGN_KEYS: Record<string, Record<string, string>> = {
   people: { school_id: "schools" },
@@ -152,6 +160,27 @@ function idsOf(rows: Row[]): Set<string> {
 /** The rule ids that appear in the specification. */
 function specRuleIds(text: string): Set<string> {
   return new Set(text.match(/\b[A-Z]{1,5}-\d+\b/g) ?? []);
+}
+
+/** The people of the fixture that hold a student membership. */
+function studentPeople(): Row[] {
+  const studentIds = new Set(
+    ((fixture.memberships as Row[]) ?? [])
+      .filter((membership) => membership.role === "STUDENT")
+      .map((membership) => String(membership.person_id)),
+  );
+  return ((fixture.people as Row[]) ?? []).filter((person) =>
+    studentIds.has(String(person.id)),
+  );
+}
+
+/** Every label of the fixture, whatever array holds the row. */
+function allLabels(): Set<string> {
+  const labels = new Set<string>();
+  for (const [, rows] of recordArrays(fixture)) {
+    for (const row of rows) labels.add(String(row.label));
+  }
+  return labels;
 }
 
 describe("the two-school fixture set against the directory contracts", () => {
@@ -285,6 +314,45 @@ describe("the two-school fixture set against the directory contracts", () => {
       const entryRules = (entry.rule_ids as string[] | undefined) ?? [];
       if (JSON.stringify(rules) !== JSON.stringify(entryRules)) {
         wrong.push(`${id}: the scenario and the entry name different rule ids`);
+      }
+    }
+    expect(wrong, wrong.join("\n")).toEqual([]);
+  });
+
+  it("gives every student a name that the validator of the database package accepts", async () => {
+    const { isStudentUsername } = await import(STUDENT_USERNAMES_PATH);
+    const students = studentPeople();
+    expect(students.length).toBeGreaterThan(0);
+    const wrong: string[] = [];
+    for (const person of students) {
+      const username = String(person.username);
+      if (!isStudentUsername(username)) {
+        wrong.push(`${String(person.label)}: ${username}`);
+      }
+    }
+    expect(wrong, wrong.join("\n")).toEqual([]);
+  });
+
+  it("keeps the rows of the conflict scenarios apart from the good path", () => {
+    const labels = allLabels();
+    const only = (fixture.scenario_only_rows as string[]) ?? [];
+    expect(only.length).toBeGreaterThan(0);
+    const wrong: string[] = [];
+    for (const label of only) {
+      if (!labels.has(label)) wrong.push(`scenario_only_rows: ${label} does not exist`);
+    }
+    const scenarios = (fixture.scenarios as Row[]) ?? [];
+    for (const scenario of scenarios) {
+      const id = String(scenario.id);
+      const named = ((scenario.records as string[]) ?? []).filter((label) =>
+        only.includes(label),
+      );
+      const flagged = scenario.scenario_only === true;
+      if (named.length > 0 && !flagged) {
+        wrong.push(`${id}: names a scenario-only row without the flag`);
+      }
+      if (flagged && named.length === 0) {
+        wrong.push(`${id}: has the flag but names no scenario-only row`);
       }
     }
     expect(wrong, wrong.join("\n")).toEqual([]);
