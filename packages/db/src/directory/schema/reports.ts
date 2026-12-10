@@ -19,8 +19,9 @@ import { directorySchools } from "./schools.js";
  * One day fact of one student in one program.
  *
  * The key is the day, the school id, the person id, and the program (DSH-1).
- * The row holds counts only. It holds no name, answer, text, recording,
- * device id, or credential.
+ * The row holds `term_key` as the term of the licence that holds the day, or
+ * `none` (PRV-4). The row holds counts only. It holds no name, answer, text,
+ * recording, device id, or credential.
  */
 export const directoryReportStudentDay = pgTable(
   "report_student_day",
@@ -33,6 +34,7 @@ export const directoryReportStudentDay = pgTable(
       .notNull()
       .references(() => directoryPeople.id),
     program: directoryProgramEnum("program").notNull(),
+    termKey: text("term_key").notNull(),
     events: integer("events").default(0).notNull(),
     lessonsDone: integer("lessons_done").default(0).notNull(),
     itemsRead: integer("items_read").default(0).notNull(),
@@ -44,7 +46,8 @@ export const directoryReportStudentDay = pgTable(
       name: "report_student_day_pkey",
       columns: [table.day, table.schoolId, table.personId, table.program],
     }),
-    check("report_student_day_events_check", sql`${table.events} >= 0`),
+    // DSH-12: a row exists only for a day with one event or more.
+    check("report_student_day_events_check", sql`${table.events} >= 1`),
     check(
       "report_student_day_lessons_done_check",
       sql`${table.lessonsDone} >= 0`,

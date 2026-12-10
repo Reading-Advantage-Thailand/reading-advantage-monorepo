@@ -29,7 +29,10 @@ export const directoryClasses = pgTable(
       .notNull()
       .references(() => directorySchools.id),
     name: text("name").notNull(),
-    teacherId: text("teacher_id").references(() => directoryPeople.id),
+    // CLS-1: every class has one owner. A change archives or reassigns it.
+    teacherId: text("teacher_id")
+      .notNull()
+      .references(() => directoryPeople.id),
     grade: integer("grade"),
     archived: boolean("archived").default(false).notNull(),
     classCode: text("class_code"),

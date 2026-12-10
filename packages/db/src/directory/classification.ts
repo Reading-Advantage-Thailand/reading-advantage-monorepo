@@ -21,7 +21,9 @@ import {
   directoryLicenceSeats,
   directoryLoginRateLimits,
   directoryMemberships,
+  directoryOutbox,
   directoryPeople,
+  directoryProgramIdMap,
   directoryReportClassDay,
   directoryReportFeedStatus,
   directoryReportSchoolTerm,
@@ -29,6 +31,7 @@ import {
   directorySchools,
   directorySessions,
   directoryStudentCredentials,
+  directoryUsernameClaims,
 } from "./schema/index.js";
 
 /** The tenant class of a directory table. */
@@ -63,6 +66,9 @@ register(directoryReportStudentDay, "FLAT");
 register(directoryReportClassDay, "FLAT");
 register(directoryReportFeedStatus, "FLAT");
 register(directoryReportSchoolTerm, "FLAT");
+register(directoryProgramIdMap, "FLAT");
+register(directoryUsernameClaims, "FLAT");
+register(directoryOutbox, "FLAT");
 
 /**
  * Reads the class of one directory table.

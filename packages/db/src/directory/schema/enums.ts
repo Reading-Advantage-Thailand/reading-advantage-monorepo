@@ -71,3 +71,22 @@ export const directoryFeedStatusEnum = pgEnum("feed_status", [
   "late",
   "missing",
 ]);
+
+/** The kind of one row of `program_id_map` (MOD-5). */
+export const directoryIdMapKindEnum = pgEnum("id_map_kind", [
+  "person",
+  "school",
+]);
+
+/** The owner kind of one row of `username_claims` (USR-1, USR-8). */
+export const directoryUsernameClaimKindEnum = pgEnum("username_claim_kind", [
+  "person",
+  "local",
+]);
+
+/** The state of one row of `directory_outbox` (STG-2). */
+export const directoryOutboxStateEnum = pgEnum("outbox_state", [
+  "pending",
+  "done",
+  "failed",
+]);

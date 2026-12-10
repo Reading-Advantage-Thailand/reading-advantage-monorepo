@@ -1,6 +1,8 @@
 import { sql } from "drizzle-orm";
 import {
+  check,
   date,
+  foreignKey,
   index,
   integer,
   pgTable,
@@ -17,6 +19,21 @@ import { directorySchools } from "./schools.js";
  * One licence of one school for one subject and one term.
  *
  * The row holds the seat count of the term. Staff set the term key (Q8).
+ *
+ * REL-3: `(school_id, subject, term_key)` is unique among licences that are
+ * not `cancelled`. The partial unique index below enforces that part. The
+ * date ranges of such licences of one school and subject never overlap, both
+ * ends included. Drizzle cannot express an exclusion constraint, so the
+ * migration of track 3 carries this SQL and the domain writer enforces it:
+ *
+ *   ALTER TABLE licences ADD CONSTRAINT licences_term_no_overlap
+ *     EXCLUDE USING gist (
+ *       school_id WITH =,
+ *       subject WITH =,
+ *       daterange(starts_on, ends_on, '[]') WITH &&
+ *     ) WHERE (status <> 'cancelled');
+ *
+ * The exclusion needs `CREATE EXTENSION IF NOT EXISTS btree_gist`.
  */
 export const directoryLicences = pgTable(
   "licences",
@@ -39,8 +56,26 @@ export const directoryLicences = pgTable(
       .notNull(),
   },
   (table) => [
+    // REL-1: the target of the composite foreign key of one seat.
+    uniqueIndex("directory_licences_id_school_subject_term_unique").on(
+      table.id,
+      table.schoolId,
+      table.subject,
+      table.termKey,
+    ),
+    // REL-3: one live licence per school, subject and term.
+    uniqueIndex("directory_licences_school_subject_term_unique")
+      .on(table.schoolId, table.subject, table.termKey)
+      .where(sql`${table.status} <> 'cancelled'`),
     index("directory_licences_school_id_idx").on(table.schoolId),
     index("directory_licences_subject_idx").on(table.subject, table.termKey),
+    // ACC-7: a licence is live between two days, both included.
+    check(
+      "directory_licences_date_bounds_check",
+      sql`${table.endsOn} >= ${table.startsOn}`,
+    ),
+    // REL-4: a seat count is never negative.
+    check("directory_licences_seat_count_check", sql`${table.seatCount} >= 0`),
   ],
 );
 
@@ -50,6 +85,14 @@ export const directoryLicences = pgTable(
  * The row is free while the release time is null. One student holds one seat
  * per subject and term (SEAT-1). The index keeps one active seat per student,
  * subject, and term.
+ *
+ * REL-1: `(licence_id, school_id, subject, term_key)` is a composite foreign
+ * key to `licences (id, school_id, subject, term_key)`. A seat never names a
+ * school, subject or term other than its licence.
+ *
+ * REL-2 (the holder is an active person of the seat school with a live
+ * STUDENT membership) is an assignment-time rule. It stays in the domain
+ * function because a released seat keeps the school of its history.
  */
 export const directoryLicenceSeats = pgTable(
   "licence_seats",
@@ -58,9 +101,7 @@ export const directoryLicenceSeats = pgTable(
     schoolId: uuid("school_id")
       .notNull()
       .references(() => directorySchools.id),
-    licenceId: uuid("licence_id")
-      .notNull()
-      .references(() => directoryLicences.id, { onDelete: "cascade" }),
+    licenceId: uuid("licence_id").notNull(),
     personId: text("person_id")
       .notNull()
       .references(() => directoryPeople.id, { onDelete: "cascade" }),
@@ -78,10 +119,25 @@ export const directoryLicenceSeats = pgTable(
       .notNull(),
   },
   (table) => [
+    foreignKey({
+      name: "directory_licence_seats_licence_fk",
+      columns: [table.licenceId, table.schoolId, table.subject, table.termKey],
+      foreignColumns: [
+        directoryLicences.id,
+        directoryLicences.schoolId,
+        directoryLicences.subject,
+        directoryLicences.termKey,
+      ],
+    }).onDelete("cascade"),
     uniqueIndex("directory_licence_seats_active_unique")
       .on(table.personId, table.subject, table.termKey)
       .where(sql`${table.releasedAt} is null`),
     index("directory_licence_seats_school_id_idx").on(table.schoolId),
     index("directory_licence_seats_licence_id_idx").on(table.licenceId),
+    // SEAT-4: a seat is released at or after its assignment.
+    check(
+      "directory_licence_seats_release_bounds_check",
+      sql`${table.releasedAt} is null or ${table.releasedAt} >= ${table.assignedAt}`,
+    ),
   ],
 );

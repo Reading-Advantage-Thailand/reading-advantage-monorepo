@@ -97,6 +97,9 @@ const EXPECTED_KEYS: Record<string, string[]> = {
   directoryReportClassDay: ["day", "school_id", "class_id", "program"],
   directoryReportFeedStatus: ["school_id", "program"],
   directoryReportSchoolTerm: ["school_id", "program", "term_key"],
+  directoryProgramIdMap: ["kind", "program", "local_id"],
+  directoryUsernameClaims: ["canonical", "program"],
+  directoryOutbox: ["id"],
 };
 
 describe("directory schema: the tables of section 5.2", () => {

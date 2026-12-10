@@ -14,4 +14,6 @@ export * from "./audit.js";
 export * from "./memberships.js";
 export * from "./classes.js";
 export * from "./licences.js";
+export * from "./mapping.js";
+export * from "./outbox.js";
 export * from "./reports.js";

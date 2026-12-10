@@ -1,4 +1,6 @@
+import { sql } from "drizzle-orm";
 import {
+  check,
   date,
   index,
   pgTable,
@@ -15,6 +17,36 @@ import { directorySchools } from "./schools.js";
  *
  * The row gives one role for one program, or for all programs when the
  * program is null (MEM-2). An ended or revoked row never counts.
+ *
+ * ACC-7 date bounds: `ends_on` is null or on or after `starts_on`.
+ *
+ * Drizzle cannot express an exclusion constraint. Two SQL rules belong to the
+ * migration of track 3 and the domain writer of MEM-5:
+ *
+ * REL-5, equal person, school, program key and role never overlap:
+ *   ALTER TABLE memberships ADD CONSTRAINT memberships_live_no_overlap
+ *     EXCLUDE USING gist (
+ *       person_id WITH =,
+ *       school_id WITH =,
+ *       COALESCE(program::text, '*') WITH =,
+ *       role WITH =,
+ *       daterange(starts_on, ends_on, '[]') WITH &&
+ *     ) WHERE (revoked_at IS NULL);
+ *
+ * REL-6, a person never holds a live STUDENT row in two schools:
+ *   ALTER TABLE memberships ADD CONSTRAINT memberships_student_one_school
+ *     EXCLUDE USING gist (
+ *       person_id WITH =,
+ *       daterange(starts_on, ends_on, '[]') WITH &&
+ *     ) WHERE (role = 'STUDENT' AND revoked_at IS NULL);
+ *
+ * REL-6 also forbids a live STUDENT row beside a TEACHER or ADMIN row. A gist
+ * exclusion cannot compare the role of the other row, so the domain writer
+ * enforces that part under the person lock (LCK-1).
+ *
+ * Both constraints need `CREATE EXTENSION IF NOT EXISTS btree_gist`. A row
+ * with a future `revoked_at` is still live under ACC-7; the domain writer
+ * checks that case because SQL cannot compare against the clock.
  */
 export const directoryMemberships = pgTable(
   "memberships",
@@ -45,6 +77,11 @@ export const directoryMemberships = pgTable(
       table.personId,
       table.schoolId,
       table.program,
+    ),
+    // ACC-7: a membership ends on or after its start day.
+    check(
+      "directory_memberships_date_bounds_check",
+      sql`${table.endsOn} is null or ${table.endsOn} >= ${table.startsOn}`,
     ),
   ],
 );
