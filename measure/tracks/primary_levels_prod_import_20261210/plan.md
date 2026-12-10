@@ -13,6 +13,15 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
 - The Cloud SQL proxy listens on `127.0.0.1:5433`.
 - Never print the URL. Never put it in a file, plan, log or commit.
 
+## Phase 0a: parser fix, Red and Green
+
+- [~] 0.1 Red: tests in packages/domain/src/primary-books/ (find the existing mapping test file; add to it or beside it) that fail today: splitVocabularyNode and toTagRows accept english.vocabulary.skill.<word>.<pos>[.<n>] with n a positive integer; both ids english.vocabulary.skill.stomach-ache.noun and english.vocabulary.skill.stomach-ache.noun.2 give two word-node rows with the FULL node id kept in nodeId; no-one.pronoun.2 parses; rejects: n = 0, n not an integer, a seventh segment, wrong prefix. Branch fix/primary-vocab-sense-id (create it with git switch -c from master).
+- [ ] 0.2 Green: the smallest change in splitVocabularyNode so the Red tests pass; keep the full node id wherever the link rows store the node (two senses stay two nodes; check the unique keys of primary_article_word_nodes and the dedupe in toTagRows, which already keys on the node id); packages/domain tests and lint pass.
+
+## Phase 0b: parser fix, pull request
+
+- [ ] 0.3 Open one pull request for fix/primary-vocab-sense-id, wait for CI green, merge on green, record the merge sha here.
+
 ## Phase 1
 
 - [b] 1.1 Level 5 (book q5): dry run done 2026-12-10 (13 of 14 linked; q5/12 fails to parse on the hyphen of stomach-ache). Waits for Workbooks: fix quest-5/l12.json and write "level 5 written"; then re-run the dry run (must show 14 of 14 linked or linked-new), do the real import, backfill the tags, count, report. deferred:workbooks Task 1.1
