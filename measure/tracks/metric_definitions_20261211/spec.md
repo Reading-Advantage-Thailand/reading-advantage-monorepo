@@ -356,10 +356,10 @@ No question here touches money, a public date, Thai text or a deletion. Each def
 | QM-6 | How does 3.1 pick the day? | The rule of section 9, step 1. | decided: orchestrator 2026-12-11 (default) |
 | QM-7 | Does the numerator count only seat holders of the last day? | Yes. Percent never exceeds 100. This follows "students with no seat never count" (DSH-13). | decided: PM 2026-12-11 (default accepted) |
 | QM-8 | Does M-12 look at all programs of the school? | Yes. A student active in any program is active. | decided: PM 2026-12-11 (default accepted) |
-| QM-9 | Is the retention day (term end plus 1 year) still inside the window? | Yes. The guard refuses from the next day (P-8). PRV-4 says retention starts when that day "has passed". | PM |
-| QM-10 | When does a revoked membership stop to be live on a past day? | On the Bangkok day of `revoked_at`. A day before it stays live. ACC-7 compares `revoked_at` with the clock only. | PM |
-| QM-11 | Does the class row list archived classes? | No. Only classes with `archived = false` (DSH-6 says "one per class"). | PM |
-| QM-12 | Is M-14 per subject or per school? | Per school and subject. A school needs a call when one subject does (DSH-4). | PM |
+| QM-9 | Is the retention day (term end plus 1 year) still inside the window? | Yes. The guard refuses from the next day (P-8). PRV-4 says retention starts when that day "has passed". | decided: PM 2026-12-11 (default accepted) |
+| QM-10 | When does a revoked membership stop to be live on a past day? | On the Bangkok day of `revoked_at`. A day before it stays live. ACC-7 compares `revoked_at` with the clock only. | decided: PM 2026-12-11 (default accepted) |
+| QM-11 | Does the class row list archived classes? | No. Only classes with `archived = false` (DSH-6 says "one per class"). | decided: PM 2026-12-11 (default accepted) |
+| QM-12 | Is M-14 per subject or per school? | Per school and subject. A school needs a call when one subject does (DSH-4). | decided: PM 2026-12-11 (default accepted) |
 
 ## 13. Acceptance criteria
 
@@ -388,3 +388,5 @@ Round 3 (after review round 2): F12, F14 and F15 fixed in the text; not reviewed
 Round 4 (after the adversarial round): the error code `query_response_invalid` added; commit 26dd069.
 
 Phase 2 note (2026-12-11): the Red tests are normal *.test.ts files, not parked .draft files, because this branch merges only after Green passes. The .draft wording in section 8, section 13 (tasks 2.1 and 2.2) and decision D6 applies only to a card that merges with Red alone. Phase 2 was accepted at be17456.
+
+QM-9 to QM-12 decided by the PM 2026-12-11 (defaults accepted); all twelve open questions are now decided.
