@@ -10,7 +10,7 @@ Track: `directory_contract_20261207`. This file records the findings that the PM
 
 Rule: after a third fail the owner accepts the remaining findings as risks or stops.
 
-Default taken by the orchestrator on 2026-12-10; the PM may reverse it.
+Confirmed by the PM 2026-12-10 23:35.
 
 ## The risks
 
