@@ -209,7 +209,7 @@ describe("vocabulary node ids with a sense number", () => {
     for (const nodeId of [
       "english.grammar.skill.stomach-ache.noun",
       "other.vocabulary.skill.stomach-ache.noun",
-      "english.vocabulary.skill.noun",
+      "english.vocabulary.skill",
     ]) {
       expectRejected(nodeId);
     }
