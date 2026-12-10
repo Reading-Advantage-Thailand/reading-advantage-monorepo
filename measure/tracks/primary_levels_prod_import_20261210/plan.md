@@ -23,13 +23,16 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
   The reject tests throw today because the segment count is wrong, not because of the sense rule.
   Lint on the test file: exit 0. Types for packages/domain: exit 0.
   No production file changed. The private function splitVocabularyNode stays private. The tests reach it through toTagRows.
-- [~] 0.2 Green: the smallest change in splitVocabularyNode so the Red tests pass; keep the full node id wherever the link rows store the node (two senses stay two nodes; check the unique keys of primary_article_word_nodes and the dedupe in toTagRows, which already keys on the node id); packages/domain tests and lint pass.
+- [x] 0.2 Green: the smallest change in splitVocabularyNode so the Red tests pass; keep the full node id wherever the link rows store the node (two senses stay two nodes; check the unique keys of primary_article_word_nodes and the dedupe in toTagRows, which already keys on the node id); packages/domain tests and lint pass. `ee3fd46`
   Red target: the three failing tests above. The rule is a positive integer sense number, matched by /^[1-9][0-9]*$/.
   The word and the part of speech stay the third and fourth segments. The full node id stays in nodeId.
+  Change: splitVocabularyNode now matches `english.vocabulary.skill.<word>.<pos>[.<n>]`, with n = /^[1-9][0-9]*$/. No migration: the unique key of primary_article_word_nodes is (article_id, node_id). The backfill dedupes on the full nodeId and takes word and pos from the export.
+  Targeted: `pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/__tests__/mapping.test.ts`. Exit 0. Result: 23 passed.
+  Package test: exit 0. Result: 2395 passed, 19 skipped (186 files passed, 4 skipped). check-types: exit 0. lint: exit 0, 0 errors, 38 pre-existing warnings.
 
 ## Phase 0b: parser fix, pull request
 
-- [ ] 0.3 Open one pull request for fix/primary-vocab-sense-id, wait for CI green, merge on green, record the merge sha here.
+- [~] 0.3 Open one pull request for fix/primary-vocab-sense-id, wait for CI green, merge on green, record the merge sha here.
 
 ## Phase 1
 
