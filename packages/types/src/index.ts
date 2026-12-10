@@ -380,3 +380,7 @@ export {
   type ProgressOutput,
   type ChatMessageOutput,
 } from "./contracts/sales.js";
+
+// ─── Directory Contracts ───────────────────────────────────
+
+export * from "./directory/index.js";

@@ -1,0 +1,655 @@
+{
+  "fixture_version": "2.0.0",
+  "fixture_name": "two-school-set",
+  "created_on": "2026-12-10",
+  "timezone": "Asia/Bangkok",
+  "data_kind": "synthetic",
+  "notes": [
+    "Every name, id, label and date in this file is invented for a test.",
+    "No real person, school, email or phone appears in this file.",
+    "A label starts with fx- and is the stable fixture key. A stored id is a UUID where the column is a uuid (CON-3).",
+    "People keep a text id because the people.id column is text.",
+    "Day fields hold Bangkok calendar days as YYYY-MM-DD.",
+    "Time fields carry the Bangkok offset +07:00.",
+    "A school admin is a membership with the role ADMIN. A class account is not a person and not a membership.",
+    "The expected outcomes and the rule ids live in expected.json.",
+    "A student username is one adjective, one noun and two digits. Every student name in the people rows passes isStudentUsername (USR-3).",
+    "Each username attempt holds the fields of DirectoryUsernameClaimRequest (USR-9). The fields requested_username and requested_email repeat the raw name and the e-mail.",
+    "The attempt of sc_16 asks in upper case on purpose. Its canonical form is lower case (USR-1).",
+    "The person claims of the attempts name the person id dir_person_pending_0001. The directory has not created that person yet.",
+    "The rows of sc_40 to sc_43 break REL-3, REL-5 or REL-6 on purpose. They are scenario-only rows.",
+    "The list scenario_only_rows names every row that only the conflict scenarios use.",
+    "The term 2026-T1b sits inside the term 2026-T1. The pair of licences of sc_40 uses both."
+  ],
+  "programs_used": [
+    { "id": "primary", "label": "fx-program-primary-1", "subject": "english" },
+    { "id": "reading", "label": "fx-program-reading-1", "subject": "english" },
+    { "id": "science", "label": "fx-program-science-1", "subject": "science" },
+    { "id": "math", "label": "fx-program-math-1", "subject": "math" },
+    { "id": "zhongwen", "label": "fx-program-zhongwen-1", "subject": "zhongwen" },
+    { "id": "storytime", "label": "fx-program-storytime-1", "subject": "english" }
+  ],
+  "terms": [
+    { "id": "2026-T1", "label": "fx-term-2026-t1-1", "starts_on": "2026-01-01", "ends_on": "2026-06-30" },
+    { "id": "2026-T2", "label": "fx-term-2026-t2-1", "starts_on": "2026-07-01", "ends_on": "2026-12-31" },
+    { "id": "2026-T1b", "label": "fx-term-2026-t1b-1", "starts_on": "2026-03-01", "ends_on": "2026-05-31" }
+  ],
+  "schools": [
+    {
+      "label": "fx-school-a-1",
+      "id": "00000000-0000-4000-8000-0000000000a1",
+      "name": "Fixture School A",
+      "district": "Fixture District A",
+      "province": "Fixture Province",
+      "country": "Thailand",
+      "version": 7,
+      "status": "active",
+      "created_at": "2026-05-01T00:00:00+07:00"
+    },
+    {
+      "label": "fx-school-b-1",
+      "id": "00000000-0000-4000-8000-0000000000b1",
+      "name": "Fixture School B",
+      "district": "Fixture District B",
+      "province": "Fixture Province",
+      "country": "Thailand",
+      "version": 4,
+      "status": "active",
+      "created_at": "2026-05-01T00:00:00+07:00"
+    }
+  ],
+  "people": [
+    {
+      "label": "fx-person-a-1",
+      "id": "dir_person_a_0001",
+      "username": "bluetiger47",
+      "display_username": "bluetiger47",
+      "name": "Fixture Student Alpha",
+      "email": null,
+      "school_id": "00000000-0000-4000-8000-0000000000a1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-a-2",
+      "id": "dir_person_a_0002",
+      "username": "happyowl53",
+      "display_username": "happyowl53",
+      "name": "Fixture Student Bravo",
+      "email": null,
+      "school_id": "00000000-0000-4000-8000-0000000000b1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-a-3",
+      "id": "dir_person_a_0003",
+      "username": "cedar@example.invalid",
+      "display_username": "cedar@example.invalid",
+      "name": "Fixture Teacher Cedar",
+      "email": "cedar@example.invalid",
+      "school_id": "00000000-0000-4000-8000-0000000000a1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-a-4",
+      "id": "dir_person_a_0004",
+      "username": "delta@example.invalid",
+      "display_username": "delta@example.invalid",
+      "name": "Fixture Admin Delta",
+      "email": "delta@example.invalid",
+      "school_id": "00000000-0000-4000-8000-0000000000a1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-a-5",
+      "id": "dir_person_a_0005",
+      "username": "echo@example.invalid",
+      "display_username": "echo@example.invalid",
+      "name": "Fixture Teacher Echo",
+      "email": "echo@example.invalid",
+      "school_id": "00000000-0000-4000-8000-0000000000a1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-a-6",
+      "id": "dir_person_a_0006",
+      "username": "bravepanda61",
+      "display_username": "bravepanda61",
+      "name": "Fixture Student Kilo",
+      "email": null,
+      "school_id": "00000000-0000-4000-8000-0000000000a1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-b-1",
+      "id": "dir_person_b_0001",
+      "username": "quickfox72",
+      "display_username": "quickfox72",
+      "name": "Fixture Student Foxtrot",
+      "email": null,
+      "school_id": "00000000-0000-4000-8000-0000000000b1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-b-2",
+      "id": "dir_person_b_0002",
+      "username": "coolbear84",
+      "display_username": "coolbear84",
+      "name": "Fixture Student Golf",
+      "email": null,
+      "school_id": "00000000-0000-4000-8000-0000000000b1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-b-3",
+      "id": "dir_person_b_0003",
+      "username": "hotel@example.invalid",
+      "display_username": "hotel@example.invalid",
+      "name": "Fixture Teacher Hotel",
+      "email": "hotel@example.invalid",
+      "school_id": "00000000-0000-4000-8000-0000000000b1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-b-4",
+      "id": "dir_person_b_0004",
+      "username": "india@example.invalid",
+      "display_username": "india@example.invalid",
+      "name": "Fixture Admin India",
+      "email": "india@example.invalid",
+      "school_id": "00000000-0000-4000-8000-0000000000b1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-b-5",
+      "id": "dir_person_b_0005",
+      "username": "royalwhale37",
+      "display_username": "royalwhale37",
+      "name": "Fixture Student Juliet",
+      "email": null,
+      "school_id": "00000000-0000-4000-8000-0000000000b1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-rel5-1",
+      "id": "dir_person_rel5_0001",
+      "username": "amberotter33",
+      "display_username": "amberotter33",
+      "name": "Fixture Student Relation Five",
+      "email": null,
+      "school_id": "00000000-0000-4000-8000-0000000000a1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-rel6-1",
+      "id": "dir_person_rel6_0001",
+      "username": "frostypanda45",
+      "display_username": "frostypanda45",
+      "name": "Fixture Student Relation Six One",
+      "email": null,
+      "school_id": "00000000-0000-4000-8000-0000000000a1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-rel6-2",
+      "id": "dir_person_rel6_0002",
+      "username": "jadekoala56",
+      "display_username": "jadekoala56",
+      "name": "Fixture Student Relation Six Two",
+      "email": null,
+      "school_id": "00000000-0000-4000-8000-0000000000a1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
+    }
+  ],
+  "memberships": [
+    { "label": "fx-mem-a1-all", "id": "00000000-0000-4000-8000-000000001001", "person_id": "dir_person_a_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-a2-old", "id": "00000000-0000-4000-8000-000000001002", "person_id": "dir_person_a_0002", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": "2026-11-20", "revoked_at": null },
+    { "label": "fx-mem-a2-new", "id": "00000000-0000-4000-8000-000000001003", "person_id": "dir_person_a_0002", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "STUDENT", "starts_on": "2026-11-21", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-a3-teacher-a", "id": "00000000-0000-4000-8000-000000001004", "person_id": "dir_person_a_0003", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "TEACHER", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-a3-admin-b", "id": "00000000-0000-4000-8000-000000001005", "person_id": "dir_person_a_0003", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "ADMIN", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-a4-admin-a", "id": "00000000-0000-4000-8000-000000001006", "person_id": "dir_person_a_0004", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "ADMIN", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-a4-teacher-a", "id": "00000000-0000-4000-8000-000000001007", "person_id": "dir_person_a_0004", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "TEACHER", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-a5-teacher-revoked", "id": "00000000-0000-4000-8000-000000001008", "person_id": "dir_person_a_0005", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "TEACHER", "starts_on": "2026-05-04", "ends_on": "2026-11-20", "revoked_at": "2026-11-20T00:00:00+07:00" },
+    { "label": "fx-mem-a6-all", "id": "00000000-0000-4000-8000-000000001009", "person_id": "dir_person_a_0006", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-b1-all", "id": "00000000-0000-4000-8000-00000000100a", "person_id": "dir_person_b_0001", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-b2-all", "id": "00000000-0000-4000-8000-00000000100b", "person_id": "dir_person_b_0002", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": "2026-10-31", "revoked_at": null },
+    { "label": "fx-mem-b2-next", "id": "00000000-0000-4000-8000-00000000100c", "person_id": "dir_person_b_0002", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "STUDENT", "starts_on": "2026-11-02", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-b3-teacher-all", "id": "00000000-0000-4000-8000-00000000100d", "person_id": "dir_person_b_0003", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "TEACHER", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-b3-admin-reading-revoked", "id": "00000000-0000-4000-8000-00000000100e", "person_id": "dir_person_b_0003", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": "reading", "role": "ADMIN", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": "2026-12-15T00:00:00+07:00" },
+    { "label": "fx-mem-b4-admin-all", "id": "00000000-0000-4000-8000-00000000100f", "person_id": "dir_person_b_0004", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "ADMIN", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-b5-all", "id": "00000000-0000-4000-8000-000000001010", "person_id": "dir_person_b_0005", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-rel5-first", "id": "00000000-0000-4000-8000-000000001014", "person_id": "dir_person_rel5_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-rel5-second", "id": "00000000-0000-4000-8000-000000001015", "person_id": "dir_person_rel5_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "STUDENT", "starts_on": "2026-12-01", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-rel6-1-school-a", "id": "00000000-0000-4000-8000-000000001016", "person_id": "dir_person_rel6_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-rel6-1-school-b", "id": "00000000-0000-4000-8000-000000001017", "person_id": "dir_person_rel6_0001", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-rel6-2-student", "id": "00000000-0000-4000-8000-000000001018", "person_id": "dir_person_rel6_0002", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-rel6-2-teacher", "id": "00000000-0000-4000-8000-000000001019", "person_id": "dir_person_rel6_0002", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "TEACHER", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null }
+  ],
+  "classes": [
+    { "label": "fx-class-a-reading-1", "id": "00000000-0000-4000-8000-000000002001", "school_id": "00000000-0000-4000-8000-0000000000a1", "name": "Fixture Class A Reading One", "teacher_id": "dir_person_a_0003", "grade": 4, "archived": false, "class_code": "FIXTURE-CODE-3001", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": true },
+    { "label": "fx-class-a-science-1", "id": "00000000-0000-4000-8000-000000002002", "school_id": "00000000-0000-4000-8000-0000000000a1", "name": "Fixture Class A Science One", "teacher_id": "dir_person_a_0003", "grade": 4, "archived": false, "class_code": "FIXTURE-CODE-3003", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": true },
+    { "label": "fx-class-b-reading-1", "id": "00000000-0000-4000-8000-000000002003", "school_id": "00000000-0000-4000-8000-0000000000b1", "name": "Fixture Class B Reading One", "teacher_id": "dir_person_b_0003", "grade": 5, "archived": false, "class_code": "FIXTURE-CODE-3005", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": true },
+    { "label": "fx-class-b-storytime-1", "id": "00000000-0000-4000-8000-000000002004", "school_id": "00000000-0000-4000-8000-0000000000b1", "name": "Fixture Class B Storytime One", "teacher_id": "dir_person_b_0003", "grade": 1, "archived": false, "class_code": "FIXTURE-CODE-3004", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": false }
+  ],
+  "class_members": [
+    { "label": "fx-cmember-a-sci-a1", "class_id": "00000000-0000-4000-8000-000000002002", "person_id": "dir_person_a_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "role": "student", "joined_on": "2026-05-11", "ends_on": null },
+    { "label": "fx-cmember-a-sci-a6", "class_id": "00000000-0000-4000-8000-000000002002", "person_id": "dir_person_a_0006", "school_id": "00000000-0000-4000-8000-0000000000a1", "role": "student", "joined_on": "2026-05-11", "ends_on": null },
+    { "label": "fx-cmember-a-read-a1", "class_id": "00000000-0000-4000-8000-000000002001", "person_id": "dir_person_a_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "role": "student", "joined_on": "2026-05-11", "ends_on": null },
+    { "label": "fx-cmember-a-read-a2", "class_id": "00000000-0000-4000-8000-000000002001", "person_id": "dir_person_a_0002", "school_id": "00000000-0000-4000-8000-0000000000a1", "role": "student", "joined_on": "2026-05-11", "ends_on": "2026-11-20" },
+    { "label": "fx-cmember-b-read-b1", "class_id": "00000000-0000-4000-8000-000000002003", "person_id": "dir_person_b_0001", "school_id": "00000000-0000-4000-8000-0000000000b1", "role": "student", "joined_on": "2026-05-11", "ends_on": null },
+    { "label": "fx-cmember-a-read-a3", "class_id": "00000000-0000-4000-8000-000000002001", "person_id": "dir_person_a_0003", "school_id": "00000000-0000-4000-8000-0000000000a1", "role": "teacher", "joined_on": "2026-05-11", "ends_on": null },
+    { "label": "fx-cmember-b-story-b3", "class_id": "00000000-0000-4000-8000-000000002004", "person_id": "dir_person_b_0003", "school_id": "00000000-0000-4000-8000-0000000000b1", "role": "teacher", "joined_on": "2026-05-11", "ends_on": null }
+  ],
+  "licences": [
+    { "label": "fx-lic-a-english-1", "id": "00000000-0000-4000-8000-000000003001", "school_id": "00000000-0000-4000-8000-0000000000a1", "subject": "english", "term_key": "2026-T2", "seat_count": 30, "starts_on": "2026-07-01", "ends_on": "2026-12-31", "status": "active" },
+    { "label": "fx-lic-a-science-1", "id": "00000000-0000-4000-8000-000000003002", "school_id": "00000000-0000-4000-8000-0000000000a1", "subject": "science", "term_key": "2026-T2", "seat_count": 2, "starts_on": "2026-07-01", "ends_on": "2026-12-31", "status": "active" },
+    { "label": "fx-lic-a-math-1", "id": "00000000-0000-4000-8000-000000003003", "school_id": "00000000-0000-4000-8000-0000000000a1", "subject": "math", "term_key": "2026-T2", "seat_count": 5, "starts_on": "2026-07-01", "ends_on": "2026-12-10", "status": "active" },
+    { "label": "fx-lic-a-math-t1-first", "id": "00000000-0000-4000-8000-000000003007", "school_id": "00000000-0000-4000-8000-0000000000a1", "subject": "math", "term_key": "2026-T1", "seat_count": 5, "starts_on": "2026-01-01", "ends_on": "2026-06-30", "status": "active" },
+    { "label": "fx-lic-a-math-t1b-second", "id": "00000000-0000-4000-8000-000000003008", "school_id": "00000000-0000-4000-8000-0000000000a1", "subject": "math", "term_key": "2026-T1b", "seat_count": 5, "starts_on": "2026-03-01", "ends_on": "2026-05-31", "status": "active" },
+    { "label": "fx-lic-b-english-1", "id": "00000000-0000-4000-8000-000000003005", "school_id": "00000000-0000-4000-8000-0000000000b1", "subject": "english", "term_key": "2026-T2", "seat_count": 30, "starts_on": "2026-07-01", "ends_on": "2026-12-31", "status": "active" },
+    { "label": "fx-lic-b-math-1", "id": "00000000-0000-4000-8000-000000003006", "school_id": "00000000-0000-4000-8000-0000000000b1", "subject": "math", "term_key": "2026-T1", "seat_count": 30, "starts_on": "2026-01-01", "ends_on": "2026-06-30", "status": "expired" }
+  ],
+  "licence_seats": [
+    { "label": "fx-seat-a-eng-a1", "id": "00000000-0000-4000-8000-000000004001", "school_id": "00000000-0000-4000-8000-0000000000a1", "licence_id": "00000000-0000-4000-8000-000000003001", "person_id": "dir_person_a_0001", "subject": "english", "term_key": "2026-T2", "assigned_at": "2026-07-01T09:00:00+07:00", "released_at": null },
+    { "label": "fx-seat-a-eng-a2", "id": "00000000-0000-4000-8000-000000004002", "school_id": "00000000-0000-4000-8000-0000000000a1", "licence_id": "00000000-0000-4000-8000-000000003001", "person_id": "dir_person_a_0002", "subject": "english", "term_key": "2026-T2", "assigned_at": "2026-07-01T09:00:00+07:00", "released_at": "2026-11-20T17:00:00+07:00" },
+    { "label": "fx-seat-a-sci-a1", "id": "00000000-0000-4000-8000-000000004003", "school_id": "00000000-0000-4000-8000-0000000000a1", "licence_id": "00000000-0000-4000-8000-000000003002", "person_id": "dir_person_a_0001", "subject": "science", "term_key": "2026-T2", "assigned_at": "2026-07-01T09:00:00+07:00", "released_at": null },
+    { "label": "fx-seat-a-sci-a6", "id": "00000000-0000-4000-8000-000000004004", "school_id": "00000000-0000-4000-8000-0000000000a1", "licence_id": "00000000-0000-4000-8000-000000003002", "person_id": "dir_person_a_0006", "subject": "science", "term_key": "2026-T2", "assigned_at": "2026-07-01T09:00:00+07:00", "released_at": null },
+    { "label": "fx-seat-a-sci-a2", "id": "00000000-0000-4000-8000-000000004005", "school_id": "00000000-0000-4000-8000-0000000000a1", "licence_id": "00000000-0000-4000-8000-000000003002", "person_id": "dir_person_a_0002", "subject": "science", "term_key": "2026-T2", "assigned_at": "2026-07-01T09:00:00+07:00", "released_at": "2026-11-20T17:00:00+07:00" },
+    { "label": "fx-seat-b-eng-b1", "id": "00000000-0000-4000-8000-000000004006", "school_id": "00000000-0000-4000-8000-0000000000b1", "licence_id": "00000000-0000-4000-8000-000000003005", "person_id": "dir_person_b_0001", "subject": "english", "term_key": "2026-T2", "assigned_at": "2026-07-01T09:00:00+07:00", "released_at": null },
+    { "label": "fx-seat-b-eng-b2", "id": "00000000-0000-4000-8000-000000004007", "school_id": "00000000-0000-4000-8000-0000000000b1", "licence_id": "00000000-0000-4000-8000-000000003005", "person_id": "dir_person_b_0002", "subject": "english", "term_key": "2026-T2", "assigned_at": "2026-07-01T09:00:00+07:00", "released_at": null },
+    { "label": "fx-seat-b-eng-a2", "id": "00000000-0000-4000-8000-000000004008", "school_id": "00000000-0000-4000-8000-0000000000b1", "licence_id": "00000000-0000-4000-8000-000000003005", "person_id": "dir_person_a_0002", "subject": "english", "term_key": "2026-T2", "assigned_at": "2026-11-21T09:00:00+07:00", "released_at": null },
+    { "label": "fx-seat-b-math-b5", "id": "00000000-0000-4000-8000-000000004009", "school_id": "00000000-0000-4000-8000-0000000000b1", "licence_id": "00000000-0000-4000-8000-000000003006", "person_id": "dir_person_b_0005", "subject": "math", "term_key": "2026-T1", "assigned_at": "2026-01-05T09:00:00+07:00", "released_at": null },
+    { "label": "fx-seat-a-math-a1", "id": "00000000-0000-4000-8000-00000000400a", "school_id": "00000000-0000-4000-8000-0000000000a1", "licence_id": "00000000-0000-4000-8000-000000003003", "person_id": "dir_person_a_0001", "subject": "math", "term_key": "2026-T2", "assigned_at": "2026-07-01T09:00:00+07:00", "released_at": null }
+  ],
+  "sessions": [
+    { "label": "fx-session-a-code-1", "id": "ses_a_code_only_0001", "person_id": "dir_person_a_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "expires_at": "2026-12-08T17:00:00+07:00", "auth_strength": "code_only", "idle_timeout_seconds": 1800, "last_seen_at": "2026-12-08T09:05:00+07:00", "origin_program": "science", "class_id": "00000000-0000-4000-8000-000000002002", "class_login_session_id": "00000000-0000-4000-8000-000000005001", "created_at": "2026-12-08T09:00:00+07:00" },
+    { "label": "fx-session-b-full-1", "id": "ses_b_full_0001", "person_id": "dir_person_b_0001", "school_id": "00000000-0000-4000-8000-0000000000b1", "expires_at": "2026-12-09T08:00:00+07:00", "auth_strength": "full", "idle_timeout_seconds": null, "last_seen_at": "2026-12-08T08:00:00+07:00", "origin_program": "reading", "class_id": null, "class_login_session_id": null, "created_at": "2026-12-08T08:00:00+07:00" }
+  ],
+  "class_login_sessions": [
+    { "label": "fx-class-login-science-1", "id": "00000000-0000-4000-8000-000000005001", "school_id": "00000000-0000-4000-8000-0000000000a1", "class_id": "00000000-0000-4000-8000-000000002002", "teacher_id": "dir_person_a_0003", "starts_at": "2026-12-08T09:00:00+07:00", "expires_at": "2026-12-08T17:00:00+07:00", "closed_at": null },
+    { "label": "fx-class-login-storytime-1", "id": "00000000-0000-4000-8000-000000005002", "school_id": "00000000-0000-4000-8000-0000000000b1", "class_id": "00000000-0000-4000-8000-000000002004", "teacher_id": "dir_person_b_0003", "starts_at": "2026-12-08T08:00:00+07:00", "expires_at": "2026-12-08T14:00:00+07:00", "closed_at": null }
+  ],
+  "class_activities": [
+    { "label": "fx-activity-a-science-1", "day": "2026-12-08", "school_id": "00000000-0000-4000-8000-0000000000a1", "class_id": "00000000-0000-4000-8000-000000002002", "program": "science", "activities": 1 },
+    { "label": "fx-activity-b-storytime-1", "day": "2026-12-08", "school_id": "00000000-0000-4000-8000-0000000000b1", "class_id": "00000000-0000-4000-8000-000000002004", "program": "storytime", "activities": 1 }
+  ],
+  "student_day_facts": [
+    { "label": "fx-dayfact-a1-reading-1", "day": "2026-12-08", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0001", "program": "reading", "term_key": "2026-T2", "events": 1, "lessons_done": 2, "items_read": 3, "xp_earned": 10, "last_event_at": "2026-12-08T10:00:00+07:00" }
+  ],
+  "feed_status": [
+    { "label": "fx-feed-a-reading-1", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": "reading", "last_run_at": "2026-12-10T08:00:00+07:00", "last_day": "2026-12-09", "status": "ok" },
+    { "label": "fx-feed-b-math-1", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": "math", "last_run_at": null, "last_day": null, "status": "missing" }
+  ],
+  "feed_days": [
+    { "label": "fx-feed-day-a-reading-1", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": "reading", "day": "2026-12-09", "last_run_at": "2026-12-10T08:00:00+07:00", "rows_written": 0 }
+  ],
+  "school_term_totals": [
+    { "label": "fx-totals-a-reading-1", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": "reading", "term_key": "2026-T2", "students": 3, "events": 10, "lessons_done": 20, "items_read": 30, "xp_earned": 100 }
+  ],
+  "program_id_map": [
+    { "label": "fx-map-school-a-reading-1", "kind": "school", "program": "reading", "local_id": "9001", "directory_id": "00000000-0000-4000-8000-0000000000a1", "school_id": "00000000-0000-4000-8000-0000000000a1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-school-b-reading-1", "kind": "school", "program": "reading", "local_id": "9002", "directory_id": "00000000-0000-4000-8000-0000000000b1", "school_id": "00000000-0000-4000-8000-0000000000b1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-person-a1-reading-1", "kind": "person", "program": "reading", "local_id": "1001", "directory_id": "dir_person_a_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-person-b1-math-1", "kind": "person", "program": "math", "local_id": "1001", "directory_id": "dir_person_b_0001", "school_id": "00000000-0000-4000-8000-0000000000b1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-person-a3-reading-1", "kind": "person", "program": "reading", "local_id": "1003", "directory_id": "dir_person_a_0003", "school_id": "00000000-0000-4000-8000-0000000000a1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-class-a-reading-1", "kind": "class", "program": "reading", "local_id": "3001", "directory_id": "00000000-0000-4000-8000-000000002001", "school_id": "00000000-0000-4000-8000-0000000000a1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-class-b-math-1", "kind": "class", "program": "math", "local_id": "3001", "directory_id": "00000000-0000-4000-8000-000000002003", "school_id": "00000000-0000-4000-8000-0000000000b1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" }
+  ],
+  "username_claims": [
+    { "label": "fx-claim-a1-reading-1", "canonical": "bluetiger47", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a1-math-1", "canonical": "bluetiger47", "program": "math", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a2-reading-1", "canonical": "happyowl53", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0002", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a3-reading-1", "canonical": "cedar@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0003", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a4-reading-1", "canonical": "delta@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0004", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a5-reading-1", "canonical": "echo@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0005", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a6-reading-1", "canonical": "bravepanda61", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0006", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b1-reading-1", "canonical": "quickfox72", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b2-reading-1", "canonical": "coolbear84", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0002", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b3-reading-1", "canonical": "hotel@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0003", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b4-reading-1", "canonical": "india@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0004", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b5-reading-1", "canonical": "royalwhale37", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0005", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-rel5-1-reading-1", "canonical": "amberotter33", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_rel5_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-rel6-1-reading-1", "canonical": "frostypanda45", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_rel6_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-rel6-2-reading-1", "canonical": "jadekoala56", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_rel6_0002", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" }
+  ],
+  "username_attempts": [
+    { "label": "fx-attempt-001", "username": "bluetiger47", "requested_username": "bluetiger47", "kind": "person", "role": "STUDENT", "program": "math", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:00:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0001", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "username_taken" },
+    { "label": "fx-attempt-002", "username": "BLUETIGER47", "requested_username": "BLUETIGER47", "kind": "person", "role": "STUDENT", "program": "science", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:05:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0001", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "username_taken" },
+    { "label": "fx-attempt-003", "username": "happyowl53", "requested_username": "happyowl53", "kind": "person", "role": "STUDENT", "program": "primary", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:10:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0002", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "username_taken" },
+    { "label": "fx-attempt-004", "username": "fixturenew48", "requested_username": "fixturenew48", "kind": "person", "role": "STUDENT", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:15:00+07:00", "outcome": "allowed", "existing_person_id": null, "existing_program": null, "existing_school_id": null, "reason": null },
+    { "label": "fx-attempt-005", "username": "fixturenew49", "requested_username": "fixturenew49", "kind": "local", "role": "TEACHER", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": null, "local_id": "1010", "email": "cedar@example.invalid", "requested_email": "cedar@example.invalid", "attempted_at": "2026-12-09T10:20:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0003", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "email_in_use" },
+    { "label": "fx-attempt-006", "username": "bluetiger47", "requested_username": "bluetiger47", "kind": "person", "role": "STUDENT", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:25:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0001", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "username_taken" }
+  ],
+  "audit_events": [
+    { "label": "fx-audit-username-refused-1", "id": "00000000-0000-4000-8000-000000006001", "at": "2026-12-09T10:20:00+07:00", "actor_person_id": null, "actor_staff_id": "staff-operator-1", "action": "username_claim_refused", "target_type": "person", "target_id": "dir_person_a_0003", "school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "email_in_use", "metadata": { "program": "reading", "role": "TEACHER", "other_holder_person_id": "dir_person_a_0003" } }
+  ],
+  "scenario_only_rows": [
+    "fx-person-rel5-1",
+    "fx-person-rel6-1",
+    "fx-person-rel6-2",
+    "fx-mem-rel5-first",
+    "fx-mem-rel5-second",
+    "fx-mem-rel6-1-school-a",
+    "fx-mem-rel6-1-school-b",
+    "fx-mem-rel6-2-student",
+    "fx-mem-rel6-2-teacher",
+    "fx-lic-a-math-t1-first",
+    "fx-lic-a-math-t1b-second",
+    "fx-claim-rel5-1-reading-1",
+    "fx-claim-rel6-1-reading-1",
+    "fx-claim-rel6-2-reading-1"
+  ],
+  "scenarios": [
+    {
+      "id": "sc_01_cross_school_row",
+      "sentence": "A row of school B is not visible to a student of school A.",
+      "records": ["fx-person-a-1", "fx-person-b-1", "fx-school-b-1"],
+      "rule_ids": ["PRV-8", "MOD-3"]
+    },
+    {
+      "id": "sc_02_same_local_id_two_schools",
+      "sentence": "Two people with one local id in two programs stay two people.",
+      "records": ["fx-person-a-1", "fx-person-b-1", "fx-map-person-a1-reading-1", "fx-map-person-b1-math-1"],
+      "rule_ids": ["MOD-1", "MOD-5", "F-1"]
+    },
+    {
+      "id": "sc_03_teacher_and_admin",
+      "sentence": "The teacher of school A is an admin of school B.",
+      "records": ["fx-person-a-3", "fx-mem-a3-teacher-a", "fx-mem-a3-admin-b"],
+      "rule_ids": ["ACC-5", "MOD-6", "F-13"]
+    },
+    {
+      "id": "sc_04_not_admin_in_school_a",
+      "sentence": "The same person has no admin role in school A.",
+      "records": ["fx-person-a-3", "fx-mem-a3-teacher-a"],
+      "rule_ids": ["MEM-1", "ACC-2"]
+    },
+    {
+      "id": "sc_05_expired_math_licence",
+      "sentence": "The Math licence of school B ended on 2026-06-30.",
+      "records": ["fx-person-b-5", "fx-mem-b5-all", "fx-lic-b-math-1", "fx-seat-b-math-b5"],
+      "rule_ids": ["ACC-1", "ACC-7", "ACC-9"]
+    },
+    {
+      "id": "sc_06_science_seat_full",
+      "sentence": "The Science licence of school A holds two seats and both are taken.",
+      "records": ["fx-lic-a-science-1", "fx-seat-a-sci-a1", "fx-seat-a-sci-a6"],
+      "rule_ids": ["SEAT-2", "F-5"]
+    },
+    {
+      "id": "sc_07_zhongwen_not_bought",
+      "sentence": "No school of the set buys Zhongwen.",
+      "records": ["fx-lic-a-english-1", "fx-lic-a-science-1", "fx-lic-b-english-1", "fx-lic-b-math-1"],
+      "rule_ids": ["ACC-1", "ACC-9"]
+    },
+    {
+      "id": "sc_08_science_only_in_school_a",
+      "sentence": "The Science licence belongs to school A only.",
+      "records": ["fx-person-b-1", "fx-mem-b1-all", "fx-lic-a-science-1"],
+      "rule_ids": ["ACC-1", "ACC-9"]
+    },
+    {
+      "id": "sc_09_transfer_old_membership_ended",
+      "sentence": "The old school A membership ends on the day before the transfer.",
+      "records": ["fx-person-a-2", "fx-mem-a2-old", "fx-mem-a2-new"],
+      "rule_ids": ["MEM-3", "F-2"]
+    },
+    {
+      "id": "sc_10_transfer_new_membership",
+      "sentence": "The new school B membership and its seat start on the transfer day.",
+      "records": ["fx-person-a-2", "fx-mem-a2-new", "fx-seat-b-eng-a2"],
+      "rule_ids": ["MEM-3", "F-2"]
+    },
+    {
+      "id": "sc_11_transfer_old_seat_released",
+      "sentence": "The old seat is released on the transfer day.",
+      "records": ["fx-seat-a-eng-a2", "fx-seat-b-eng-a2"],
+      "rule_ids": ["MEM-3", "SEAT-4"]
+    },
+    {
+      "id": "sc_12_released_seat_grants_nothing",
+      "sentence": "A released Science seat opens no program.",
+      "records": ["fx-seat-a-sci-a2", "fx-lic-a-science-1"],
+      "rule_ids": ["SEAT-4"]
+    },
+    {
+      "id": "sc_13_revoked_teacher",
+      "sentence": "The teacher whose role was revoked opens no teacher page.",
+      "records": ["fx-person-a-5", "fx-mem-a5-teacher-revoked"],
+      "rule_ids": ["ACC-6", "MEM-2"]
+    },
+    {
+      "id": "sc_14_revoked_role_keeps_students",
+      "sentence": "The students of the revoked teacher keep their access.",
+      "records": ["fx-person-a-1", "fx-mem-a1-all", "fx-seat-a-eng-a1"],
+      "rule_ids": ["ACC-6"]
+    },
+    {
+      "id": "sc_15_username_collision_other_program",
+      "sentence": "A name held in another program is not free in Math.",
+      "records": ["fx-attempt-001", "fx-claim-a1-reading-1"],
+      "rule_ids": ["USR-1", "USR-8"]
+    },
+    {
+      "id": "sc_16_username_case_collision",
+      "sentence": "A name that differs only in case is the same name.",
+      "records": ["fx-attempt-002", "fx-claim-a1-reading-1"],
+      "rule_ids": ["USR-1"]
+    },
+    {
+      "id": "sc_17_username_free",
+      "sentence": "A name held by no program is free.",
+      "records": ["fx-attempt-004"],
+      "rule_ids": ["USR-1", "USR-8"]
+    },
+    {
+      "id": "sc_18_storytime_class_account",
+      "sentence": "A Storytime class account gives one class activity and no student row.",
+      "records": ["fx-class-login-storytime-1", "fx-class-b-storytime-1", "fx-activity-b-storytime-1"],
+      "rule_ids": ["DSH-7"]
+    },
+    {
+      "id": "sc_19_class_activity_counts_students",
+      "sentence": "A class activity counts its class members.",
+      "records": ["fx-activity-a-science-1", "fx-cmember-a-sci-a1", "fx-cmember-a-sci-a6"],
+      "rule_ids": ["DSH-7"]
+    },
+    {
+      "id": "sc_20_code_only_session_class",
+      "sentence": "A code-only session names its class and its class login.",
+      "records": ["fx-session-a-code-1", "fx-class-a-science-1", "fx-class-login-science-1"],
+      "rule_ids": ["SES-5", "SES-14", "SES-10"]
+    },
+    {
+      "id": "sc_21_code_only_session_not_full",
+      "sentence": "A code-only session never opens a page that needs full strength.",
+      "records": ["fx-session-a-code-1"],
+      "rule_ids": ["SES-5", "SES-14"]
+    },
+    {
+      "id": "sc_22_teacher_needs_no_seat",
+      "sentence": "A teacher opens Reading on the school licence alone.",
+      "records": ["fx-person-a-3", "fx-mem-a3-teacher-a", "fx-lic-a-english-1"],
+      "rule_ids": ["SEAT-3", "ACC-2", "F-6"]
+    },
+    {
+      "id": "sc_23_class_local_id_collision",
+      "sentence": "Two classes of two schools keep one local class id in two programs.",
+      "records": ["fx-class-a-reading-1", "fx-class-b-reading-1", "fx-map-class-a-reading-1", "fx-map-class-b-math-1"],
+      "rule_ids": ["MOD-5"]
+    },
+    {
+      "id": "sc_24_teacher_scope",
+      "sentence": "A teacher of school A does not see a class of school B.",
+      "records": ["fx-person-a-3", "fx-mem-a3-teacher-a", "fx-class-b-reading-1"],
+      "rule_ids": ["ACC-5", "PRV-8"]
+    },
+    {
+      "id": "sc_25_class_code_scope",
+      "sentence": "A class code of school A opens no class of school B.",
+      "records": ["fx-session-a-code-1", "fx-class-b-reading-1"],
+      "rule_ids": ["SES-14", "SES-10", "F-8"]
+    },
+    {
+      "id": "sc_26_seat_scope",
+      "sentence": "A seat of school A serves no student of school B.",
+      "records": ["fx-person-b-1", "fx-seat-a-eng-a1"],
+      "rule_ids": ["REL-1"]
+    },
+    {
+      "id": "sc_27_seat_last_one_success",
+      "sentence": "The first of two requests takes the last Science seat.",
+      "records": ["fx-lic-a-science-1", "fx-seat-a-sci-a1", "fx-seat-a-sci-a6"],
+      "rule_ids": ["SEAT-2", "F-5"]
+    },
+    {
+      "id": "sc_28_seat_last_one_full",
+      "sentence": "The second of two requests meets a full Science licence.",
+      "records": ["fx-lic-a-science-1", "fx-seat-a-sci-a1", "fx-seat-a-sci-a6"],
+      "rule_ids": ["SEAT-2", "F-5"]
+    },
+    {
+      "id": "sc_29_seat_free_available",
+      "sentence": "The Math licence has free seats after one assignment.",
+      "records": ["fx-lic-a-math-1", "fx-seat-a-math-a1"],
+      "rule_ids": ["SEAT-2", "F-5"]
+    },
+    {
+      "id": "sc_30_duplicate_name_email",
+      "sentence": "A new account with the name and email of a person is refused and audited.",
+      "records": ["fx-attempt-005", "fx-audit-username-refused-1", "fx-person-a-3"],
+      "rule_ids": ["USR-2", "USR-9", "F-7"]
+    },
+    {
+      "id": "sc_31_small_group_hidden",
+      "sentence": "A group of three students is hidden in the system area.",
+      "records": ["fx-person-a-1", "fx-person-a-6", "fx-person-b-1", "fx-totals-a-reading-1"],
+      "rule_ids": ["DSH-5", "F-11"]
+    },
+    {
+      "id": "sc_32_feed_missing",
+      "sentence": "A feed with no run shows missing, not zero.",
+      "records": ["fx-feed-b-math-1"],
+      "rule_ids": ["DSH-3", "F-12"]
+    },
+    {
+      "id": "sc_33_feed_ok_zero_rows",
+      "sentence": "A feed that ran with no new row shows zero.",
+      "records": ["fx-feed-a-reading-1", "fx-feed-day-a-reading-1", "fx-dayfact-a1-reading-1"],
+      "rule_ids": ["DSH-12", "DSH-3", "F-12"]
+    },
+    {
+      "id": "sc_34_licence_inclusive_end_day",
+      "sentence": "A licence is live on its end day.",
+      "records": ["fx-lic-a-math-1", "fx-seat-a-math-a1"],
+      "rule_ids": ["ACC-7"]
+    },
+    {
+      "id": "sc_35_licence_after_end_day",
+      "sentence": "A licence is not live on the day after its end day.",
+      "records": ["fx-lic-a-math-1"],
+      "rule_ids": ["ACC-7", "ACC-9"]
+    },
+    {
+      "id": "sc_36_membership_inclusive_end_day",
+      "sentence": "A membership is live on its end day.",
+      "records": ["fx-mem-a5-teacher-revoked"],
+      "rule_ids": ["ACC-7"]
+    },
+    {
+      "id": "sc_37_membership_gap",
+      "sentence": "No membership is live on a gap day between two terms.",
+      "records": ["fx-mem-b2-all", "fx-mem-b2-next"],
+      "rule_ids": ["ACC-7", "MEM-2"]
+    },
+    {
+      "id": "sc_38_future_revoke_live",
+      "sentence": "A membership with a future revoke is live before the revoke time.",
+      "records": ["fx-mem-b3-admin-reading-revoked", "fx-mem-b3-teacher-all"],
+      "rule_ids": ["ACC-7", "MEM-2"]
+    },
+    {
+      "id": "sc_39_future_revoke_expired",
+      "sentence": "After the revoke time the all-programs row applies.",
+      "records": ["fx-mem-b3-admin-reading-revoked", "fx-mem-b3-teacher-all"],
+      "rule_ids": ["ACC-7", "MEM-2"]
+    },
+    {
+      "id": "sc_40_licence_dates_overlap",
+      "sentence": "A second active licence with overlapping days is refused.",
+      "records": ["fx-lic-a-math-t1-first", "fx-lic-a-math-t1b-second"],
+      "rule_ids": ["REL-3"],
+      "scenario_only": true
+    },
+    {
+      "id": "sc_41_membership_dates_overlap",
+      "sentence": "Two live rows of one person, school, program and role do not overlap.",
+      "records": ["fx-person-rel5-1", "fx-mem-rel5-first", "fx-mem-rel5-second"],
+      "rule_ids": ["REL-5"],
+      "scenario_only": true
+    },
+    {
+      "id": "sc_42_student_two_schools",
+      "sentence": "A student cannot hold a live student row in two schools.",
+      "records": ["fx-person-rel6-1", "fx-mem-rel6-1-school-a", "fx-mem-rel6-1-school-b"],
+      "rule_ids": ["REL-6", "MEM-5"],
+      "scenario_only": true
+    },
+    {
+      "id": "sc_43_student_and_staff_role",
+      "sentence": "A student cannot hold a live teacher row at the same time.",
+      "records": ["fx-person-rel6-2", "fx-mem-rel6-2-student", "fx-mem-rel6-2-teacher"],
+      "rule_ids": ["REL-6", "MEM-5"],
+      "scenario_only": true
+    },
+    {
+      "id": "sc_44_admin_precedence",
+      "sentence": "Overlapping teacher and admin rows give the admin role.",
+      "records": ["fx-mem-a4-admin-a", "fx-mem-a4-teacher-a"],
+      "rule_ids": ["MEM-5", "F-14"]
+    },
+    {
+      "id": "sc_45_all_programs_fallback",
+      "sentence": "A revoked program row never blocks the all-programs row.",
+      "records": ["fx-mem-b3-admin-reading-revoked", "fx-mem-b3-teacher-all"],
+      "rule_ids": ["MEM-2", "F-14"]
+    },
+    {
+      "id": "sc_46_seat_release_idempotent",
+      "sentence": "A second release of a released seat changes nothing.",
+      "records": ["fx-seat-a-eng-a2"],
+      "rule_ids": ["SEAT-4"]
+    },
+    {
+      "id": "sc_47_free_seat_after_release",
+      "sentence": "A released seat frees at once for another student.",
+      "records": ["fx-seat-a-sci-a2"],
+      "rule_ids": ["SEAT-4"]
+    },
+    {
+      "id": "sc_48_seat_matches_licence",
+      "sentence": "A seat names the school, subject and term of its licence.",
+      "records": ["fx-seat-b-eng-a2", "fx-lic-b-english-1"],
+      "rule_ids": ["REL-1"]
+    },
+    {
+      "id": "sc_49_same_program_username_collision",
+      "sentence": "A name held in the same program is not free.",
+      "records": ["fx-attempt-006", "fx-claim-a1-reading-1"],
+      "rule_ids": ["USR-1", "USR-8"]
+    }
+  ]
+}
