@@ -15,8 +15,17 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
 
 ## Phase 0a: parser fix, Red and Green
 
-- [~] 0.1 Red: tests in packages/domain/src/primary-books/ (find the existing mapping test file; add to it or beside it) that fail today: splitVocabularyNode and toTagRows accept english.vocabulary.skill.<word>.<pos>[.<n>] with n a positive integer; both ids english.vocabulary.skill.stomach-ache.noun and english.vocabulary.skill.stomach-ache.noun.2 give two word-node rows with the FULL node id kept in nodeId; no-one.pronoun.2 parses; rejects: n = 0, n not an integer, a seventh segment, wrong prefix. Branch fix/primary-vocab-sense-id (create it with git switch -c from master).
-- [ ] 0.2 Green: the smallest change in splitVocabularyNode so the Red tests pass; keep the full node id wherever the link rows store the node (two senses stay two nodes; check the unique keys of primary_article_word_nodes and the dedupe in toTagRows, which already keys on the node id); packages/domain tests and lint pass.
+- [x] 0.1 Red: tests in packages/domain/src/primary-books/ that fail today: splitVocabularyNode and toTagRows accept english.vocabulary.skill.<word>.<pos>[.<n>] with n a positive integer; both ids english.vocabulary.skill.stomach-ache.noun and english.vocabulary.skill.stomach-ache.noun.2 give two word-node rows with the FULL node id kept in nodeId; no-one.pronoun.2 parses; rejects: n = 0, n not an integer, a seventh segment, wrong prefix. Branch fix/primary-vocab-sense-id, created from master. New tests in packages/domain/src/primary-books/__tests__/mapping.test.ts. Test commit `310c17a`
+  Red command: pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/__tests__/mapping.test.ts. Exit 1. Result: 3 failed, 20 passed, 23 total.
+  Fails today: "reads the word and the part of speech from an id with a sense number"; "reads a hyphenated word with a sense number"; "keeps two senses of one word as two nodes with their own full ids".
+  Failure reason: toTagRows throws `vocabulary node id "english.vocabulary.skill.stomach-ache.noun.2" is not english.vocabulary.skill.<word>.<pos>`.
+  Passes today: the three reject tests. They cover n = 0, n = -1, n = "x", a seventh segment, a wrong prefix, and too few segments.
+  The reject tests throw today because the segment count is wrong, not because of the sense rule.
+  Lint on the test file: exit 0. Types for packages/domain: exit 0.
+  No production file changed. The private function splitVocabularyNode stays private. The tests reach it through toTagRows.
+- [~] 0.2 Green: the smallest change in splitVocabularyNode so the Red tests pass; keep the full node id wherever the link rows store the node (two senses stay two nodes; check the unique keys of primary_article_word_nodes and the dedupe in toTagRows, which already keys on the node id); packages/domain tests and lint pass.
+  Red target: the three failing tests above. The rule is a positive integer sense number, matched by /^[1-9][0-9]*$/.
+  The word and the part of speech stay the third and fourth segments. The full node id stays in nodeId.
 
 ## Phase 0b: parser fix, pull request
 
