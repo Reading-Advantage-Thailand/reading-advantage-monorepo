@@ -17,9 +17,6 @@ export default defineConfig({
       "**/node_modules/**",
       "**/dist/**",
       "**/.{idea,git,cache,output,temp}/**",
-      // The directory Red drafts fail by design until track 2 supplies the
-      // account-adapter stub. Track 2 removes this line with the stub.
-      "src/__tests__/account-adapter/**",
     ],
   },
 });
