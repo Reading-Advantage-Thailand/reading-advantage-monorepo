@@ -34,6 +34,22 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
 
 - [x] 0.3 Open one pull request for fix/primary-vocab-sense-id, wait for CI green, merge on green, record the merge sha here. PR #27 merged 2026-12-10 (CI run 48475302257 green). `7af0029`
 
+## Phase 0c: parser fix for a vocabulary id without a part of speech, Red and Green
+
+- [x] 0.4 Red: tests in packages/domain/src/primary-books/__tests__/mapping.test.ts (new describe block) that fail today: english.vocabulary.skill.a-m-for-time and english.vocabulary.skill.p-m-for-time parse, word and pos both equal the segment ("a-m-for-time"), the full node id stays in nodeId; they still give two distinct rows from a package that also holds english.vocabulary.skill.a-m.adverb; rejects stay: three segments (english.vocabulary.skill), a seventh segment, a wrong prefix, an empty word, a sense number without a pos. Branch fix/primary-vocab-no-pos in the worktree /home/daniebo/Desktop/rama-worktrees/primary-vocab-no-pos. `8818c9a`
+  Red command: pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/__tests__/mapping.test.ts. Exit 1. Result: 3 failed, 26 passed, 29 total.
+  Fails today: "reads a four-segment id as a word whose part of speech is the same segment"; "reads the p.m. node the same way"; "keeps the no-pos node and a pos node of the same word as two rows".
+  Failure reason: toTagRows throws `q6-1/1: vocabulary node id "english.vocabulary.skill.a-m-for-time" is not english.vocabulary.skill.<word>.<pos>[.<n>]`.
+  Passes today: the three new reject tests and the 23 existing tests. The reject tests cover three segments, a seventh segment, a wrong prefix, an empty word, an empty pos, and the sense numbers 0, 01, and x.
+  No production file changed. splitVocabularyNode stays private. The tests reach it through toTagRows.
+- [x] 0.5 Green: the smallest change in splitVocabularyNode; packages/domain tests, check-types and lint pass; the V2 architecture pin is refreshed (mapping.ts is an analyzer input). `66b7fe1`
+  Green: mapping.ts regex now takes english.vocabulary.skill.<word> (pos = the same segment). Pin refresh commit 1313261. mapping.test.ts 29 passed; domain test 2467 passed, 19 skipped; check-types and lint exit 0 (0 errors); architecture check v2 exit 0, parseErrors=0.
+  One old test fixed: the sense-number block listed the four-segment id english.vocabulary.skill.noun as a reject; it now lists the three-segment id english.vocabulary.skill.
+
+## Phase 0d: parser fix, pull request
+
+- [x] 0.6 Open one pull request for fix/primary-vocab-no-pos, wait for CI green, merge on green (PM order 2026-12-10 for the same class: PR #27), record the merge sha here. PR #29 merged 2026-12-11, merge commit `16c949458`. In master by merge commit `314f2a4a1`.
+
 ## Phase 1
 
 - [x] 1.1 Level 5 (book q5 and bank-5): linked 50/50 on production on 2026-12-10 (backfill from tags.json 48494fbc, quest-5 import, three-link count 50 of 50 in each set; evidence below). `86837aa`
@@ -48,10 +64,21 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
   Level 5 run 2026-12-10 (PM line 16:35, tags.json 48494fbc): all steps on production primary_v2, in the PM order, no stop. Step 1 backfill dry run: 800 packages, 300 matched, 0 questions unmatched, 0 key drift, 500 not found (all levels 6-9: a7, a8, a9, bank-6 to bank-9, q6-1, q6-2); 0 of the 50 level 5 keys not found (14 q5/*, 36 bank-5/*).
   Step 2 real backfill: same counts; wrote 5508 primary_article_objectives, 6743 primary_question_objectives, 4132 primary_article_word_nodes rows across the 300 matched packages (the 250 legacy packages of levels 1-4 were rewritten too; the backfill is idempotent). Step 3 real quest-5 import: 14 lessons, 14 linked-new, 0 new articles, 0 unmapped, 0 failed; the import replaced the article-objective and word-node rows of the 14 quest-5 articles and left their question rows from the backfill (checked in the code: import.ts:193-198, deleteLinks withQuestions false).
   Step 4 read-only count, all 50 articles have rows in all three sets: quest-5 14/14 (148 article objectives, 227 word nodes, 376 question objectives); bank-5 36/36 (237, 479, 901); total 50/50 (385 article objectives, 706 word nodes, 1277 question objectives). primary_book_lessons: 14 rows for q5/1 to q5/14 (was 0). The 36 bank-5 articles were written by the backfill only; no import is needed for them.
-- [~] 1.2 Level 6 (books q6-1, q6-2, bank-6): running since 2026-12-11 on the PM line 'level 6 verified 100/100, tags.json b59f8250'. Order: tags.json check, backfill-primary-tags dry run (must find all 100 level 6 keys), real backfill, quest-6 import dry run and real import, then the read-only three-link count for the 100 articles and the book lesson rows of the quest-6 keys. Any 0 or a miss stops the run.
+- [x] 1.2 Level 6 (books q6-1, q6-2, bank-6): running since 2026-12-11 on the PM line 'level 6 verified 100/100, tags.json b59f8250'. Order: tags.json check, backfill-primary-tags dry run (must find all 100 level 6 keys), real backfill, quest-6 import dry run and real import, then the read-only three-link count for the 100 articles and the book lesson rows of the quest-6 keys. Any 0 or a miss stops the run. `314f2a4`
   (1) In `packages/domain` run: `pnpm import-lesson-packages <the Workbooks folders of the level's books under ~/Desktop/Workbooks/content/primary/> --dry-run` on production; every package must be `linked` or `linked-new`; any `unmapped` stops the step.
   (2) The same without `--dry-run`, then `pnpm backfill-primary-tags` for those articles, so `primary_article_objectives`, `primary_article_word_nodes` and `primary_question_objectives` exist for each.
   (3) Count read-only that each of the level's articles has all three link sets; report counts and the commit sha to the PM.
+  Level 6 run 2026-12-11 (PM order 01:35, after PR #29 `16c949458`): all steps on production primary_v2, no stop.
+  Step 0 (read-only check before the import): the proxy listened on 127.0.0.1:5433; no import or backfill process was alive. The count script /tmp/opencode/step6-count.ts reported the backfill state: 100 of 100 level 6 articles with rows in all three sets (769 article objectives, 1400 word nodes, 2741 question objectives); primary_book_lessons 0 of 28 for the quest-6 keys.
+  Step 1 dry run quest-6.1: 14 packages, 14 linked-new, 0 linked, 0 new articles, 0 unmapped, 0 skipped, 0 failed. Exit 0.
+  Step 2 dry run quest-6.2: 14 packages, 14 linked-new, 0 linked, 0 new articles, 0 unmapped, 0 skipped, 0 failed. Exit 0.
+  Step 3 real import quest-6.1 (background, log /tmp/opencode/step6-import-61.log): 14 lessons, 14 linked-new, 0 new articles, 0 unmapped, 0 skipped, 0 failed. Exit 0.
+  Step 4 real import quest-6.2 (background, log /tmp/opencode/step6-import-62.log): 14 lessons, 14 linked-new, 0 new articles, 0 unmapped, 0 skipped, 0 failed. Exit 0.
+  Step 5 read-only count after the import: quest-6 28/28 articles with rows in all three sets (333 article objectives, 475 word nodes, 879 question objectives); bank-6 72/72 (436, 925, 1862); total 100/100 (769, 1400, 2741). The quest-6 article objectives (333) and word nodes (475) are the counts after the import, and they are the same numbers as the backfill counts before it: the import replaced those rows with the same rows from the package tags. The question objectives stayed 879 for quest-6, because the import does not write question rows.
+  primary_book_lessons: 28 of 28 keys with rows, 28 rows (was 0). The broad scan of q6-% and bank-6/% returned 28 rows.
+  q6-1/1 (article db42e331-4126-41b9-bc72-a1ef3967e2a5): 16 word nodes, with english.vocabulary.skill.a-m-for-time and english.vocabulary.skill.p-m-for-time among them (word and pos both the segment). It also has 12 article objectives, 34 question objectives and 1 book lesson row.
+  Merge: master took origin/master (16c949458, PR #29) in merge commit 314f2a4a1. The fix is in packages/domain/src/primary-books/mapping.ts (line 220) and packages/domain/src/primary-books/__tests__/mapping.test.ts (line 219 onward). Targeted test: 29 passed, exit 0.
+  - Follow-up (report line only, not a key): coverage.ts matches a glossary entry to a node by word and splits the node pos on '-'; a no-pos node has pos equal to its word, so a glossary entry with its own pos can show as wordPosMismatch in the coverage report. Not changed.
 - [ ] 1.3 Level 7 (books a7-1, a7-2)
   (1) In `packages/domain` run: `pnpm import-lesson-packages <the Workbooks folders of the level's books under ~/Desktop/Workbooks/content/primary/> --dry-run` on production; every package must be `linked` or `linked-new`; any `unmapped` stops the step.
   (2) The same without `--dry-run`, then `pnpm backfill-primary-tags` for those articles, so `primary_article_objectives`, `primary_article_word_nodes` and `primary_question_objectives` exist for each.

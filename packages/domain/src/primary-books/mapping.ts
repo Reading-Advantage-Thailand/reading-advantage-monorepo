@@ -214,18 +214,19 @@ export function hasTags(pkg: LessonPackage): boolean {
 }
 
 /**
- * Splits a vocabulary node id `english.vocabulary.skill.<word>.<pos>` or
- * `english.vocabulary.skill.<word>.<pos>.<n>` into its word and part of speech. `<n>` is a
- * sense number, a positive integer with no leading zero (two senses of one word stay two nodes).
+ * Splits a vocabulary node id `english.vocabulary.skill.<word>.<pos>`,
+ * `english.vocabulary.skill.<word>.<pos>.<n>` or `english.vocabulary.skill.<word>` into its word and
+ * part of speech. `<n>` is a sense number, a positive integer with no leading zero (two senses of
+ * one word stay two nodes). A node id without a part of speech has the one segment as both word and pos.
  * @param nodeId The node id.
  * @param key The package key, for the error.
  * @returns The word (the node's normalized form) and the part of speech.
  * @throws When the id does not have that shape or the sense number is not a positive integer.
  */
 function splitVocabularyNode(nodeId: string, key: string): { word: string; pos: string } {
-  const match = /^english\.vocabulary\.skill\.([^.]+)\.([^.]+)(?:\.([1-9][0-9]*))?$/.exec(nodeId);
-  if (!match) throw new Error(`${key}: vocabulary node id "${nodeId}" is not english.vocabulary.skill.<word>.<pos>[.<n>]`);
-  return { word: match[1], pos: match[2] };
+  const match = /^english\.vocabulary\.skill\.([^.]+)(?:\.([^.]+)(?:\.([1-9][0-9]*))?)?$/.exec(nodeId);
+  if (!match) throw new Error(`${key}: vocabulary node id "${nodeId}" is not english.vocabulary.skill.<word>, english.vocabulary.skill.<word>.<pos> or english.vocabulary.skill.<word>.<pos>.<n>`);
+  return { word: match[1], pos: match[2] ?? match[1] };
 }
 
 /**
