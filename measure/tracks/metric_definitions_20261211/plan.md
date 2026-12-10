@@ -33,4 +33,5 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 
 - [~] 3.1 Read-only production comparison for one Bangkok day on Primary: the collector counts equal the Primary dashboard counts; evidence file with counts only.
   - The comparison has not started. This turn delivers the phase 2 branch: merge of PR #30 into master after the analyzer-reconciliation pin conflict, then a V2 pin refresh on the merged tree.
+  - CI on the merged head was red on a master breakage that the merge inherited. `packages/ai` `phase-10-closeout.test.ts` and `apps/science-advantage` `housekeeping-phase12-closeout.test.ts` both require the `audit_20260603_housekeeping_batch` row in `measure/tech-debt.md`. Commit `5b1adfe87` moved that row to `measure/tech-debt-archive.md` to hold the 50-line cap. The row is restored to `measure/tech-debt.md`, and the PM row `forge/filled-shelves-sync` moves to the archive. Master's own head run `48648694547` fails the same two tests, so no rerun was issued.
 - [ ] 3.2 Closeout.
