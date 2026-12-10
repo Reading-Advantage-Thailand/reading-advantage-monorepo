@@ -206,3 +206,66 @@ known_failures: none
 handoff: ADV-1, ADV-2 and ADV-3 fixed in production code only. The new error code query_response_invalid needs a line in spec section 5 (spec.md line 123) and in the section 9 step 8 error_code row (line 316); the spec is not edited here.
 dispositions: ADV-1=FIX; ADV-2=FIX; ADV-3=FIX
 END_MEASURE_AGENT_RESULT
+
+## Round 4 (adversarial round 2 failed `86303ea`: ADV-4, ADV-5, ADV-6; one bounded round allowed by the escalation key of `0527c13`)
+
+Role `measure-jr-green`, round 4. `phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`,
+`role_base_sha=0527c131df435e7f79e00c0b55a5164c7d1a2934` (HEAD at spawn, checked). No coder spawned. No test,
+fixture, `spec.md` or `metrics.md` edited. No adversarial test looks wrong. `packages/domain/src/primary-dashboards/`
+is unchanged. The only production file changed is `packages/domain/src/directory/collect-student-day.ts`. No new
+error code: `query_response_invalid` is used.
+
+### Fix
+
+- ADV-4: `strictRowsOf` now also requires every row of a response to be an object (not a number, string, `null` or
+  array). A row is parsed with `parseRow`, which uses `safeParse` and throws the fixed `query_response_invalid`
+  error, so no value of the row reaches the error. This covers the events response, the default membership response
+  (new `membershipRowSchema`) and the default coverage response (new `coverageRowSchema`). A membership
+  result that is not a `Map` also fails closed.
+- ADV-5: new `normaliseSchoolId` checks a school id with `directoryUuidSchema` and writes it in lower case. The
+  collector applies it to the school of each accepted membership and to each covered school, before the term key
+  call, the dedupe and the coverage map. `10000000-0000-4000-8000-00000000000A` and `...00a` are one school
+  (CON-3, C-4). A non-UUID school id (for example one padded with spaces) fails closed with `query_response_invalid`.
+- ADV-6: the collector checks `Array.isArray` on the coverage view result before the `Set`. `undefined`, `null`
+  and a rows-shaped object fail closed with `query_response_invalid`. A valid empty array stays a valid empty read.
+
+### Gates after the fix
+
+- `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`: exit 0, 13 files, 174 tests (every adversarial test included).
+- `pnpm --filter @reading-advantage/domain test`: exit 0, 199 files passed (4 skipped), 2569 tests passed (19 skipped).
+- `pnpm --filter @reading-advantage/domain check-types`: exit 0.
+- `pnpm --filter @reading-advantage/domain lint`: exit 0, 0 errors, 38 warnings, none in `src/directory/`.
+- `primary-dashboards-activity.pglite.test.ts` and `tenant-coverage.test.ts`: exit 0, 29 tests.
+- `pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core`: exit 0.
+- `pnpm architecture:pin:refresh` preview exit 1 (by design); `--acknowledge` exit 0; only `analyzer-reconciliation.v2.json` changed.
+- `pnpm architecture:check --skip-input-snapshot-pin --policy v2`: exit 0 (files=7338, parseErrors=0).
+- `pnpm architecture:check --policy v2`: exit 0 (files=7338, parseErrors=0).
+
+### Commits
+
+- `5ed665c` fix(domain): validate response rows and normalise school ids
+- `7158ded` chore(architecture): refresh the V2 pin after round three
+- plan evidence and this log: docs(measure) commit after them
+
+### Doubts
+
+- A custom view that returns a non-UUID school id now fails with `query_response_invalid`, where before it failed with a Zod error. Both reject; the fixed code is the better contract.
+- The default view lowers the school id at the collector, not in the view. A custom view may return either case.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+phase_base_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+role_base_sha: 0527c131df435e7f79e00c0b55a5164c7d1a2934
+commits: 5ed665c (fix), 7158ded (pin), plan-evidence commit (docs(measure), after this log)
+tests_run: directory tests exit 0 (13 files, 174 tests); domain test exit 0 (2569 passed); check-types exit 0; lint exit 0 (0 errors); primary-dashboards-activity.pglite + tenant-coverage exit 0 (29); architecture:check v2 both forms exit 0 (parseErrors=0)
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 0 now)
+tasks_flipped_x: 2.2 (`5ed665c`)
+tasks_flipped_b: none
+files_changed: packages/domain/src/directory/collect-student-day.ts, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pin only), measure/tracks/metric_definitions_20261211/plan.md
+known_failures: none
+handoff: ADV-4, ADV-5 and ADV-6 fixed in one production file. No new error code. No test looks wrong.
+dispositions: ADV-4=FIX; ADV-5=FIX; ADV-6=FIX
+END_MEASURE_AGENT_RESULT
