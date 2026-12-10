@@ -586,6 +586,7 @@ A reviewer checks each line by a command or by reading the named file.
 - The writer drafts of section 18.3 include the replacement-licence test and the remove-only-one-English-program test. The draft in `memberships.test.ts` that expects `STUDENT` beside an all-programs `ADMIN` row changes to expect `student_and_staff_overlap`.
 - The draft of USR-9 gets a raw empty name and expects `username_empty`. The draft of USR-2 scans the audit row for a username key and finds none.
 - Today the tests fail because the module `packages/auth/src/account-adapter/index.ts` does not exist. A stub is production code, so track 1 adds none. A stub may live only in a test file, or it does not exist.
+- The draft suites sit in an exclude list of `packages/auth/vitest.config.ts` and `packages/domain/vitest.config.ts` until track 2 supplies the stub, so the repo test gate stays green.
 - Track 2 supplies the stub first. It makes the stub throw `NotImplemented`. Before any implementation, track 2 runs the suite and records each intended Red failure in `red-tests.md`: the test, the rule id, and the error. Track 2 fixes first any test that fails for another reason.
 - Existing suites in `packages/auth` and `packages/api/src/routes/auth/__tests__/` still pass.
 - The tests do not merge to master until track 2 turns them green.

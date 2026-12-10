@@ -202,3 +202,4 @@ Track 2 fills this section. One row for each test: the test name, the rule id an
 6. Keep `fixture-rows.test.ts`. It guards the loaders, the cited scenarios, the scenario-only rows and the student username rule.
 7. Add the tests for the rules with no draft test, once the writers have their contracts.
 8. Do not merge these tests to master before track 2 turns them green.
+9. Remove the two exclude lines in `packages/auth/vitest.config.ts` and `packages/domain/vitest.config.ts`, then run the drafts; they must fail for the missing modules before the stub exists.
