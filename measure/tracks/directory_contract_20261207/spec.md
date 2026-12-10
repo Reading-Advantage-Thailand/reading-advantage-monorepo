@@ -473,7 +473,7 @@ Tests of PRV-8 (track 3): `packages/domain/src/directory/__tests__/directory-sco
 | FAIL-8 | The connection count fails (task 1.4). | Track 3 stays blocked until a revised count passes. Choose a no-spend option first (below). A spend decision goes to Daniel only when a build track needs it and no no-spend option fits. Track 1 opens no Task. |
 | FAIL-9 | Track 1 itself. | Delete the branch. Nothing in production changed. |
 
-The revised count must add four inputs. First, the learning-database pools of the planned subject apps. Second, the pools of the mirror job and the other jobs (MAP-2). Third, the total server cap across all database and role pairs: the pooler figure below holds only when that total fits the budget. Fourth, a verified `max_connections` and `superuser_reserved_connections`. Until then line 1 of `connection-count.md` stays `RESULT: FAIL`. The doc session changes that file.
+The revised count must add four inputs. First, the learning-database pools of the planned subject apps. Second, the pools of the mirror job and the other jobs (MAP-2). Third, the total server cap across all database and role pairs: the pooler figure below holds only when that total fits the budget. Fourth, the `max_connections` and `superuser_reserved_connections` values. Both are verified 2026-12-10 (50 and 3; tier `db-g1-small`). Line 1 of `connection-count.md` stays `RESULT: FAIL` because the worst case exceeds the budget. The doc session changes that file.
 
 No-spend options of FAIL-8. The figures come from `connection-count.md` at commit `23ab6e4cd`. The application budget is 42 (50 minus 3 superuser slots minus an administration reserve of 5). The capped services alone need 1,320 in the steady case and 2,640 with rollout. Jobs and proxies add 16. So the worst case is 1,336 steady and 2,656 with rollout. At the proposed caps alone, the worst case is 326, which includes the 16. The all-service rollout case is 44,656. Headroom is -1,294 steady and -2,614 with rollout. The revised file is the authority.
 
@@ -527,7 +527,7 @@ A reviewer checks each line by a command or by reading the named file.
 - The table adds the directory pools of SES-9 for each learner process, the console, the jobs (day facts and the mirror job of MAP-2), and an administration reserve of 5. It also adds the learning-database pools of the planned subject apps (FAIL-8).
 - The pooler figure states the total server cap across all database and role pairs. Both server settings are verified before any `RESULT: PASS`.
 - The file states `max_connections` and `superuser_reserved_connections` with their source. A reviewer can redo the sum. It lists the proposed service caps.
-- PASS needs: worst case plus reserve is not above `max_connections` minus `superuser_reserved_connections`. If the limit cannot be read, the result is `FAIL` and the file says "limit not verified".
+- PASS needs: worst case plus reserve is not above `max_connections` minus `superuser_reserved_connections`. The limit, the reserve and the tier are verified 2026-12-10 (50, 3, `db-g1-small`). A limit that cannot be read makes the result `FAIL` and the file says "limit not verified".
 - The file lists the no-spend options of FAIL-8 first, with their numbers, and ends with a dated section "Gate decision" (date, result, next step).
 - Operations are read-only. The file holds no connection string and no secret.
 
@@ -656,7 +656,7 @@ Facts below come from the code on this branch (master at `e16d28b1b`). "Differs"
 | Storytime has `family`, `class`, `teacher` accounts, no `school_id`, cookie `__Host-st_session` for 1 year. Progress is a flag in `localStorage`. | `packages/db/src/schema/storytime/index.ts`, `apps/storytime/lib/auth/cookie.ts`, `apps/storytime/lib/done.ts` | Same | Same. DSH-7 follows. |
 | Primary dashboards share one activity rule, Bangkok days, and alert limits. They have no small-group rule. | `packages/domain/src/primary-dashboards/` | "Hide small groups" | New rule: DSH-5. |
 | `AUTH_ACCOUNT_STORE` does not exist in production code. It occurs only in the new tests. | `packages/auth/src/__tests__/account-adapter/mode-selection.test.ts` | `local\|directory` | New: SES-9. |
-| The default pool is 3 per process (`DATABASE_POOL_MAX`). The instance tier and its limit are not in the repository. | `packages/db/src/connection-options.ts` | "About 50", from the brief | Not verified. Task 1.4 reads it. `connection-count.md` at commit `7f0d036a8` sets the application budget at 42 (50 - 3 - 5). |
+| The default pool is 3 per process (`DATABASE_POOL_MAX`). The instance tier and its limit are not in the repository. | `packages/db/src/connection-options.ts` | "About 50", from the brief | Verified 2026-12-10: 50, reserve 3, tier `db-g1-small` (read-only statements through the proxy). The application budget is 42 (50 - 3 - 5). `connection-count.md` records the live read. |
 | `apps/` has no console, Math or Zhongwen app. `science-advantage` and `advantage-games` have no Dockerfile. | `apps/*/Dockerfile` | Plan lists them as programs | Task 1.3 records this. |
 | The live DNS zone is on Google Cloud DNS. The apex answers from Squarespace. | `dns-records.md` | Old spec and deploy doc place the zone at Squarespace | Differs. Section 6.2. |
 | The Astra plan keeps a separate Accounts session for each app. It links an employee who teaches to one person. It keeps pseudonymous events for 90 days. The merged plan chose one cookie, two accounts, and day facts for the term plus 1 year. | `auth-dashboards-plan-astra-20261204.md` | PM choice | The merged plan wins (Q2, USR-5, PRV-4). |
@@ -757,6 +757,8 @@ Round 4 answers the spec review of base `6dabbd9` (findings F2 to F30). Where tw
 Round 4: findings closed F2, F5 to F8, F10 to F15, F18 to F20, F23, F25 to F30, commit `38dce1dc6`. Every finding closes on the spec side. The schema, the contracts, the fixture and the drafts follow the spec, as the open work below states.
 
 Connection figures aligned to `connection-count.md` at commit `23ab6e4cd`.
+
+Live limit verified 2026-12-10 (50, reserve 3, db-g1-small); the result stays FAIL.
 
 Q19 to Q24 decided by the PM 2026-12-10; the accepted risks are confirmed by the PM 2026-12-10 23:35.
 
