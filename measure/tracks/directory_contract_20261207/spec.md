@@ -260,6 +260,8 @@ This is a precondition of the cookie track (track 7). The owner is the PM. No co
 
 Whether the apex change is a public change that needs Daniel is a decision of the PM (Q17). Track 1 changes no DNS record.
 
+The order of the PM (2026-12-10 23:35): the apex keeps its current target until track 7; no DNS change in tracks 1 to 6; the PM owns it as a precondition of track 7 (SES-12, Q17).
+
 ## 7. Access rule
 
 Day D is the Bangkok calendar day of the request time. ACC-7 defines "live".
@@ -619,14 +621,14 @@ Q1 to Q5 are in section 3. The questions below came from the code check and the 
 | Q14 | May an operator link two accounts of one human across programs, for example a teacher in Primary and Reading? | Yes, only by an operator, with proof (the person signs in to both, or the school admin confirms in writing), and an audit row. Never automatic. | PM |
 | Q15 | How long do `report_school_term` totals stay? | 5 years after the term end. | PM |
 | Q16 | Does a retention or person deletion run need the owner gate each time? | Yes, each production run, until Daniel approves a standing rule. | Daniel |
-| Q17 | Is the apex DNS change a public change that needs Daniel? | The PM decides. No zone work starts before that answer. | PM |
+| Q17 | Is the apex DNS change a public change that needs Daniel? | The PM decides. No zone work starts before that answer. The order of the PM: the apex keeps its current target until track 7; no DNS change in tracks 1 to 6; the PM owns it as a precondition of track 7 (PM 2026-12-10 23:35). | Decided by the PM 2026-12-10; the default is accepted. |
 | Q18 | A spend decision on the instance tier or a managed pooler. | None now. It goes to Daniel only when a build track needs it and no no-spend option fits. | Daniel |
-| Q19 | Who may call each writer? | Licence writers: `SYSTEM`. `assignSeat`, `releaseSeat`, `claimUsername`, `addMembership`, `removeMembership`: `SYSTEM` or a live `ADMIN` of the school. `transferPerson`: `SYSTEM` or a live `ADMIN` of both schools. | PM |
-| Q20 | Does an equal e-mail address refuse a new account (sc_30, F-7)? | Yes, with `email_in_use`. A name never refuses. An operator links two accounts (Q14). | PM |
-| Q21 | Does a program-scoped `TEACHER` or `ADMIN` row open the school area (ACC-8)? | Yes. The program key is ignored. DSH-6 still limits a teacher to the classes of the teacher. | PM |
-| Q22 | Who owns the archived classes of a deleted teacher? | The successor named in the request (PRV-6). With no successor, the deletion is refused. This decides no deletion. | PM |
-| Q23 | How does the mirror merge two licences of one subject for one school (MAP-6)? | One licence: the sum of the seats, the earliest start, the latest end. Staff replace it at the move. | PM |
-| Q24 | Is it acceptable that a rollback is not complete for a shared person (ROL-6)? | Yes, as a known limit. The re-entry report lists the cases and an operator decides. | PM |
+| Q19 | Who may call each writer? | Licence writers: `SYSTEM`. `assignSeat`, `releaseSeat`, `claimUsername`, `addMembership`, `removeMembership`: `SYSTEM` or a live `ADMIN` of the school. `transferPerson`: `SYSTEM` or a live `ADMIN` of both schools. | Decided by the PM 2026-12-10; the default is accepted. |
+| Q20 | Does an equal e-mail address refuse a new account (sc_30, F-7)? | Yes, with `email_in_use`. A name never refuses. An operator links two accounts (Q14). | Decided by the PM 2026-12-10; the default is accepted. |
+| Q21 | Does a program-scoped `TEACHER` or `ADMIN` row open the school area (ACC-8)? | Yes. The program key is ignored. DSH-6 still limits a teacher to the classes of the teacher. | Decided by the PM 2026-12-10; the default is accepted. |
+| Q22 | Who owns the archived classes of a deleted teacher? | The successor named in the request (PRV-6). With no successor, the deletion is refused. This decides no deletion. | Decided by the PM 2026-12-10; the default is accepted. |
+| Q23 | How does the mirror merge two licences of one subject for one school (MAP-6)? | One licence: the sum of the seats, the earliest start, the latest end. Staff replace it at the move. | Decided by the PM 2026-12-10; the default is accepted. |
+| Q24 | Is it acceptable that a rollback is not complete for a shared person (ROL-6)? | Yes, as a known limit. The re-entry report lists the cases and an operator decides. | Decided by the PM 2026-12-10; the default is accepted. |
 
 ## 17. Code facts and differences
 
@@ -754,6 +756,8 @@ Round 4 answers the spec review of base `6dabbd9` (findings F2 to F30). Where tw
 Round 4: findings closed F2, F5 to F8, F10 to F15, F18 to F20, F23, F25 to F30, commit `38dce1dc6`. Every finding closes on the spec side. The schema, the contracts, the fixture and the drafts follow the spec, as the open work below states.
 
 Connection figures aligned to `connection-count.md` at commit `23ab6e4cd`.
+
+Q19 to Q24 decided by the PM 2026-12-10; the accepted risks are confirmed by the PM 2026-12-10 23:35.
 
 Work after round 4. Each item is an acceptance line of section 14.
 

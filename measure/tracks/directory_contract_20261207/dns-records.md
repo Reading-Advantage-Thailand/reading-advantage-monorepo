@@ -108,6 +108,8 @@ These names appear in the repository or the plan. None has a Cloud Run domain ma
 
 The apex `reading-advantage.com` is served by Squarespace. A browser sends the learner session cookie to that third-party server. The apex change is a precondition of the cookie track. The PM owns that precondition. The shared cookie rollout waits for that change.
 
+The order of the PM (2026-12-10 23:35): the apex keeps its current target until track 7; no DNS change in tracks 1 to 6; the PM owns it as a precondition of track 7 (SES-12, Q17).
+
 The advice for the apex A record is `move`. The site stays at `www`, or the apex moves onto our own Cloud Run.
 
 ## Risks for a shared cookie
