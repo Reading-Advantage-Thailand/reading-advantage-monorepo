@@ -19,6 +19,10 @@
     "./contracts/sales": {
       "types": "./dist/contracts/sales.d.ts",
       "import": "./dist/contracts/sales.js"
+    },
+    "./directory": {
+      "types": "./dist/directory/index.d.ts",
+      "import": "./dist/directory/index.js"
     }
   },
   "scripts": {
