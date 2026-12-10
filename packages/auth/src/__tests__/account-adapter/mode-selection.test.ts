@@ -1,14 +1,18 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+// @ts-nocheck DRAFT: the module under test does not exist until track 2 (red-tests.md).
 import { describe, expect, it } from "vitest";
 import {
   AccountAdapterError,
+  SESSION_COOKIE_NAMES,
   directoryPoolMax,
   resolveAccountStore,
   resolveSessionCookie,
 } from "../../account-adapter/index.js";
+import { makeAdapter, makePort } from "./fixtures/make-adapter.js";
 
 /**
  * Mode selection and cookie names of the account adapter.
- * Rules: SES-1 and SES-9. The adapter module is missing until track 2.
+ * Rules: SES-1, SES-9 and SES-15 (cookie lifetime).
  */
 describe("account store selection (SES-9)", () => {
   it("SES-9: the default account store is local when the setting is absent", () => {
@@ -32,9 +36,29 @@ describe("account store selection (SES-9)", () => {
     expect(directoryPoolMax("learner")).toBe(2);
     expect(directoryPoolMax("job")).toBe(1);
   });
+
+  it("SES-9: local mode never reads the directory port", async () => {
+    const port = makePort();
+    const { adapter } = makeAdapter(port, { store: "local", production: false });
+
+    await adapter.logout({ token: "raw-token-value", program: "reading" });
+
+    for (const [name, member] of Object.entries(port)) {
+      if (typeof member?.mock === "object") {
+        expect(member, `port member ${name}`).not.toHaveBeenCalled();
+      }
+    }
+  });
 });
 
 describe("session cookie (SES-1)", () => {
+  it("SES-1: one constant holds both cookie names", () => {
+    expect(SESSION_COOKIE_NAMES).toMatchObject({
+      production: "__Secure-ra_session",
+      development: "ra_session",
+    });
+  });
+
   it("SES-1: local mode keeps session_token and the cookie stays host-only", () => {
     const cookie = resolveSessionCookie("local", { production: false });
     expect(cookie.name).toBe("session_token");
@@ -71,5 +95,19 @@ describe("session cookie (SES-1)", () => {
     expect(cookie.options.httpOnly).toBe(true);
     expect(cookie.options.sameSite).toBe("lax");
     expect(cookie.options.secure).not.toBe(true);
+  });
+});
+
+describe("cookie lifetime (SES-15)", () => {
+  it("SES-15: a sign-out sends Max-Age=0 with the same Domain and Path", async () => {
+    const { adapter } = makeAdapter(makePort());
+
+    const result = await adapter.logout({ token: "raw-token-value", program: "reading" });
+
+    expect(result.cookie.options).toMatchObject({
+      maxAge: 0,
+      domain: ".reading-advantage.com",
+      path: "/",
+    });
   });
 });

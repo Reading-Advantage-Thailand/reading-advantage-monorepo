@@ -1,253 +1,272 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+// @ts-nocheck DRAFT: the module under test does not exist until track 2 (red-tests.md).
 import { createHash } from "node:crypto";
-import { describe, expect, it, vi } from "vitest";
-import { AccountAdapterError, createAccountAdapter } from "../../account-adapter/index.js";
+import { beforeAll, describe, expect, it } from "vitest";
+import { hashPassword } from "../../password.js";
+import { LABELS, fx, rows, scenario } from "./fixtures/load-fixture.js";
+import {
+  NOW,
+  PERSON_ID,
+  SCHOOL_ID,
+  makeAdapter,
+  makePort,
+  passwordLogin,
+  readyLogin,
+  validation,
+} from "./fixtures/make-adapter.js";
 
-const PERSON_ID = "dir_person_a_0001";
-const SCHOOL_ID = "sch_fixture_a";
+const MINUTE = 60 * 1000;
+const DAY = 24 * 60 * 60 * 1000;
 
-/** Builds the mocked directory port with vi.fn functions. */
-function makeDb() {
-  return {
-    findPersonByUsername: vi.fn(),
-    verifyPassword: vi.fn(),
-    loadAccessContext: vi.fn(),
-    loadSessionContext: vi.fn(),
-    lockPerson: vi.fn(),
-    transaction: vi.fn(),
-    createSession: vi.fn(),
-    deleteSessionByTokenHash: vi.fn(),
-    deleteOtherSessions: vi.fn(),
-    countLiveSessions: vi.fn(),
-    deleteOldestSessions: vi.fn(),
-    replacePassword: vi.fn(),
-    lockLicence: vi.fn(),
-    findActiveSeat: vi.fn(),
-    countActiveSeats: vi.fn(),
-    insertSeat: vi.fn(),
-    releaseSeat: vi.fn(),
-    listUsernameClaims: vi.fn(),
-    createUsernameClaim: vi.fn(),
-    findClassSession: vi.fn(),
-    updateSession: vi.fn(),
-  };
-}
+let hash: string;
+beforeAll(async () => {
+  hash = await hashPassword("correct-horse-battery");
+});
 
-/** Builds the adapter over the mocked directory port. */
-function makeAdapter(
-  db: ReturnType<typeof makeDb>,
-  now = new Date("2026-12-10T03:00:00+07:00"),
-) {
-  db.transaction.mockImplementation(async (run: (tx: unknown) => Promise<unknown>) => run(db));
-  const audit = { record: vi.fn().mockResolvedValue(undefined) };
-  const rateLimit = { consume: vi.fn().mockResolvedValue({ allowed: true, remaining: 10 }) };
-  const adapter = createAccountAdapter({
-    store: "directory",
-    production: true,
-    db,
-    audit,
-    rateLimit,
-    now: () => now,
-  });
-  return { adapter, audit, rateLimit };
-}
-
-/** Builds the access rows for one student or teacher of the fixture school. */
-function accessContext(role: "student" | "teacher" = "student") {
-  return {
-    person: {
-      id: PERSON_ID,
-      username: "fixture.alpha.one",
-      name: "Fixture Student Alpha",
-      schoolId: SCHOOL_ID,
-    },
-    memberships: [
-      {
-        id: "mem_a_alpha_reading",
-        person_id: PERSON_ID,
-        school_id: SCHOOL_ID,
-        program: "reading",
-        role,
-        status: "active",
-        starts_on: "2026-05-04",
-        ends_on: null,
-        revoked_on: null,
-      },
-    ],
-    licence: {
-      id: "lic_a_english",
-      school_id: SCHOOL_ID,
-      subject: "english",
-      status: "active",
-      term: "2026-a",
-      starts_on: "2026-07-01",
-      ends_on: "2026-12-31",
-      seat_capacity: 30,
-    },
-    seat:
-      role === "student"
-        ? {
-            id: "seat_a_eng_alpha",
-            person_id: PERSON_ID,
-            school_id: SCHOOL_ID,
-            subject: "english",
-            term: "2026-a",
-            status: "held",
-            starts_on: "2026-07-01",
-            ends_on: null,
-          }
-        : null,
-  };
-}
-
-/** Builds one valid full session with its access rows. */
-function sessionContext(role: "student" | "teacher" = "student") {
-  return {
-    session: {
-      id: "ses_live_1",
-      personId: PERSON_ID,
-      authStrength: "full",
-      expiresAt: new Date("2026-12-11T10:00:00+07:00"),
-      idleTimeoutSeconds: null,
-      lastSeenAt: null,
-    },
-    ...accessContext(role),
-  };
-}
-
-/** Sets up a directory login that passes the access rule. */
-function readyLogin(role: "student" | "teacher" = "student") {
-  const db = makeDb();
-  db.findPersonByUsername.mockResolvedValue(accessContext(role).person);
-  db.verifyPassword.mockResolvedValue(true);
-  db.loadAccessContext.mockResolvedValue(accessContext(role));
-  db.countLiveSessions.mockResolvedValue(0);
-  db.createSession.mockResolvedValue({ id: "ses_new", personId: PERSON_ID });
-  const { adapter, audit, rateLimit } = makeAdapter(db);
-  return { db, adapter, audit, rateLimit };
+/** Reads the first session row that the port received. */
+function createdRow(port) {
+  return port.createSession.mock.calls[0][0];
 }
 
 describe("session token storage (SES-2)", () => {
   it("SES-2: a login returns a 32 byte hex token and stores only its SHA-256 hash", async () => {
-    const { db, adapter } = readyLogin();
-    const result = await adapter.login({
-      username: "fixture.alpha.one",
-      password: "secret-password",
-      program: "reading",
-      ipAddress: "203.0.113.9",
-      userAgent: "vitest",
-    });
+    const { adapter, port } = readyLogin(hash);
+
+    const result = await adapter.login(passwordLogin());
 
     expect(result.token).toMatch(/^[0-9a-f]{64}$/);
-    const row = db.createSession.mock.calls[0]![0] as Record<string, unknown>;
-    expect(row.tokenHash).toBe(createHash("sha256").update(result.token).digest("hex"));
+    const row = createdRow(port);
+    expect(row.token_hash).toBe(createHash("sha256").update(result.token).digest("hex"));
     expect(row).not.toHaveProperty("token");
     expect(row).not.toHaveProperty("password");
   });
 
-  it("SES-2: no token and no password enters a session row or an audit row", async () => {
-    const { db, adapter, audit } = readyLogin();
-    const result = await adapter.login({
-      username: "fixture.alpha.one",
-      password: "secret-password",
-      program: "reading",
-      ipAddress: "203.0.113.9",
-    });
+  it("SES-2: two sign-ins make two different tokens", async () => {
+    const first = await readyLogin(hash).adapter.login(passwordLogin());
+    const second = await readyLogin(hash).adapter.login(passwordLogin());
+    expect(first.token).not.toBe(second.token);
+  });
 
-    const stored = JSON.stringify(db.createSession.mock.calls);
+  it("SES-2: no token, hash or password enters a session row or an audit row", async () => {
+    const { adapter, port, audit } = readyLogin(hash);
+
+    const result = await adapter.login(passwordLogin());
+
     const audited = JSON.stringify(audit.record.mock.calls);
-    expect(stored).not.toContain(result.token);
-    expect(stored).not.toContain("secret-password");
+    const tokenHash = createdRow(port).token_hash;
     expect(audited).not.toContain(result.token);
-    expect(audited).not.toContain("secret-password");
+    expect(audited).not.toContain(tokenHash);
+    expect(audited).not.toContain("correct-horse-battery");
+    expect(JSON.stringify(createdRow(port))).not.toContain("correct-horse-battery");
   });
 });
 
 describe("student session policy (SES-3)", () => {
-  it("SES-3: a student login sets 30 minutes idle, the 17:00 Bangkok end, and one device", async () => {
-    const { db, adapter } = readyLogin("student");
-    await adapter.login({
-      username: "fixture.alpha.one",
-      password: "secret-password",
-      program: "reading",
-      ipAddress: "203.0.113.9",
+  it("SES-3: a student sign-in sets 30 minutes idle and the 17:00 Bangkok end", async () => {
+    const { adapter, port } = readyLogin(hash, "STUDENT");
+
+    await adapter.login(passwordLogin());
+
+    const row = createdRow(port);
+    expect(row.idle_timeout_seconds).toBe(1800);
+    expect(new Date(row.expires_at).getTime()).toBe(
+      new Date("2026-12-10T17:00:00+07:00").getTime(),
+    );
+    expect(row.auth_strength).toBe("full");
+  });
+
+  it("SES-3: a sign-in at 16:59:59 Bangkok ends at 17:00 the same day", async () => {
+    const { adapter, port } = readyLogin(hash, "STUDENT", {
+      now: new Date("2026-12-10T16:59:59+07:00"),
     });
 
-    expect(db.transaction).toHaveBeenCalledTimes(1);
-    expect(db.lockPerson).toHaveBeenCalledWith({ personId: PERSON_ID });
-    expect(db.deleteOtherSessions).toHaveBeenCalledWith({ personId: PERSON_ID });
-    expect(db.createSession).toHaveBeenCalledWith(
-      expect.objectContaining({
-        personId: PERSON_ID,
-        authStrength: "full",
-        idleTimeoutSeconds: 1800,
-        expiresAt: new Date("2026-12-10T17:00:00+07:00"),
-      }),
+    await adapter.login(passwordLogin());
+
+    expect(new Date(createdRow(port).expires_at).getTime()).toBe(
+      new Date("2026-12-10T17:00:00+07:00").getTime(),
     );
   });
 
-  it("SES-3: a student login at or after 17:00 Bangkok ends the next day", async () => {
-    const db = makeDb();
-    db.findPersonByUsername.mockResolvedValue(accessContext("student").person);
-    db.verifyPassword.mockResolvedValue(true);
-    db.loadAccessContext.mockResolvedValue(accessContext("student"));
-    db.createSession.mockResolvedValue({ id: "ses_new", personId: PERSON_ID });
-    const { adapter } = makeAdapter(db, new Date("2026-12-10T18:00:00+07:00"));
-
-    await adapter.login({
-      username: "fixture.alpha.one",
-      password: "secret-password",
-      program: "reading",
-      ipAddress: "203.0.113.9",
+  it("SES-3: a sign-in at 17:00:00 Bangkok ends at 17:00 the next day (SES-15)", async () => {
+    const { adapter, port } = readyLogin(hash, "STUDENT", {
+      now: new Date("2026-12-10T17:00:00+07:00"),
     });
 
-    expect(db.createSession).toHaveBeenCalledWith(
-      expect.objectContaining({ expiresAt: new Date("2026-12-11T17:00:00+07:00") }),
+    await adapter.login(passwordLogin());
+
+    expect(new Date(createdRow(port).expires_at).getTime()).toBe(
+      new Date("2026-12-11T17:00:00+07:00").getTime(),
     );
+  });
+
+  it("SES-3: the student policy applies to every program, not to Primary alone", async () => {
+    const { adapter, port } = readyLogin(hash, "STUDENT");
+
+    await adapter.login(passwordLogin({ program: "science" }));
+
+    expect(createdRow(port).idle_timeout_seconds).toBe(1800);
+  });
+
+  it("SES-3: a new student sign-in deletes the other sessions in the same transaction under the person lock", async () => {
+    const { adapter, port } = readyLogin(hash, "STUDENT");
+
+    await adapter.login(passwordLogin());
+
+    expect(port.transaction).toHaveBeenCalledTimes(1);
+    expect(port.lockPerson).toHaveBeenCalledWith({ personId: PERSON_ID });
+    expect(port.deleteOtherSessions).toHaveBeenCalledWith({ personId: PERSON_ID });
+    const [lock, wipe, create] = [
+      port.lockPerson.mock.invocationCallOrder[0],
+      port.deleteOtherSessions.mock.invocationCallOrder[0],
+      port.createSession.mock.invocationCallOrder[0],
+    ];
+    expect(lock).toBeLessThan(wipe);
+    expect(wipe).toBeLessThan(create);
   });
 });
 
 describe("teacher and admin session policy (SES-4)", () => {
-  it("SES-4: a teacher session lasts 7 days", async () => {
-    const { db, adapter } = readyLogin("teacher");
-    await adapter.login({
-      username: "fixture.alpha.one",
-      password: "secret-password",
-      program: "reading",
-      ipAddress: "203.0.113.9",
-    });
+  it.each(["TEACHER", "ADMIN"])("SES-4: a %s session lasts 7 days with no idle limit", async (role) => {
+    const { adapter, port } = readyLogin(hash, role);
 
-    expect(db.deleteOtherSessions).not.toHaveBeenCalled();
-    expect(db.createSession).toHaveBeenCalledWith(
-      expect.objectContaining({
-        expiresAt: new Date(new Date("2026-12-10T03:00:00+07:00").getTime() + 7 * 24 * 60 * 60 * 1000),
-      }),
-    );
+    await adapter.login(passwordLogin());
+
+    const row = createdRow(port);
+    expect(new Date(row.expires_at).getTime()).toBe(NOW.getTime() + 7 * DAY);
+    expect(row.idle_timeout_seconds ?? null).toBeNull();
+    expect(port.deleteOtherSessions).not.toHaveBeenCalled();
   });
 
-  it("SES-4: a login with 10 live sessions ends the oldest first", async () => {
-    const { db, adapter } = readyLogin("teacher");
-    db.countLiveSessions.mockResolvedValue(10);
+  it("SES-4: a sign-in with 10 live sessions ends the oldest first", async () => {
+    const { adapter, port } = readyLogin(hash, "TEACHER");
+    port.countLiveSessions.mockResolvedValue(10);
 
-    await adapter.login({
-      username: "fixture.alpha.one",
-      password: "secret-password",
-      program: "reading",
-      ipAddress: "203.0.113.9",
+    await adapter.login(passwordLogin());
+
+    expect(port.deleteOldestSessions).toHaveBeenCalledWith({ personId: PERSON_ID, keep: 9 });
+    expect(port.createSession).toHaveBeenCalledTimes(1);
+  });
+
+  it("SES-4: the cap counts the sessions with expires_at after now (SES-15)", async () => {
+    const { adapter, port } = readyLogin(hash, "TEACHER");
+
+    await adapter.login(passwordLogin());
+
+    expect(port.countLiveSessions).toHaveBeenCalledWith({ personId: PERSON_ID, now: NOW });
+  });
+
+  it("SES-4: a sign-in with 9 live sessions ends none", async () => {
+    const { adapter, port } = readyLogin(hash, "TEACHER");
+    port.countLiveSessions.mockResolvedValue(9);
+
+    await adapter.login(passwordLogin());
+
+    expect(port.deleteOldestSessions).not.toHaveBeenCalled();
+  });
+});
+
+describe("creation and cookie lifetime (SES-15)", () => {
+  it.each(["STUDENT", "TEACHER", "ADMIN"])(
+    "SES-15: a %s session is created in one transaction under a person lock",
+    async (role) => {
+      const { adapter, port } = readyLogin(hash, role);
+
+      await adapter.login(passwordLogin());
+
+      expect(port.transaction).toHaveBeenCalledTimes(1);
+      expect(port.lockPerson).toHaveBeenCalledWith({ personId: PERSON_ID });
+      expect(port.lockPerson.mock.invocationCallOrder[0]).toBeLessThan(
+        port.createSession.mock.invocationCallOrder[0],
+      );
+    },
+  );
+
+  it("SES-15: the cookie Expires equals the session expires_at", async () => {
+    const { adapter, port } = readyLogin(hash, "TEACHER");
+
+    const result = await adapter.login(passwordLogin());
+
+    expect(new Date(result.cookie.options.expires).getTime()).toBe(
+      new Date(createdRow(port).expires_at).getTime(),
+    );
+    expect(result.cookie.name).toBe("__Secure-ra_session");
+  });
+});
+
+describe("session end and idle boundaries (SES-15)", () => {
+  /** Runs one request over a session row with the given times. */
+  async function request(session, now = NOW) {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation({ session }));
+    const { adapter } = makeAdapter(port, { now });
+    const user = await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} });
+    return { user, port };
+  }
+
+  it("SES-15: a session is valid while expires_at is not before now", async () => {
+    const { user, port } = await request({ expires_at: NOW.toISOString() });
+    expect(user).not.toBeNull();
+    expect(port.deleteExpiredSession).not.toHaveBeenCalled();
+  });
+
+  it("SES-15: the first request after expires_at refuses and deletes the row", async () => {
+    const { user, port } = await request({ expires_at: new Date(NOW.getTime() - 1).toISOString() });
+    expect(user).toBeNull();
+    expect(port.deleteExpiredSession).toHaveBeenCalledWith({ sessionId: "ses-live-1" });
+  });
+
+  it("SES-15: idle for exactly 30 minutes is still valid", async () => {
+    const { user } = await request({
+      idle_timeout_seconds: 1800,
+      last_seen_at: new Date(NOW.getTime() - 30 * MINUTE).toISOString(),
     });
+    expect(user).not.toBeNull();
+  });
 
-    expect(db.deleteOldestSessions).toHaveBeenCalledWith({ personId: PERSON_ID, keep: 9 });
-    expect(db.createSession).toHaveBeenCalledTimes(1);
+  it("SES-15: idle for 30 minutes and 1 second ends the session", async () => {
+    const { user } = await request({
+      idle_timeout_seconds: 1800,
+      last_seen_at: new Date(NOW.getTime() - 30 * MINUTE - 1000).toISOString(),
+    });
+    expect(user).toBeNull();
+  });
+
+  it("SES-15: with no last_seen_at the idle clock starts at created_at", async () => {
+    const { user } = await request({
+      idle_timeout_seconds: 1800,
+      last_seen_at: null,
+      created_at: new Date(NOW.getTime() - 31 * MINUTE).toISOString(),
+    });
+    expect(user).toBeNull();
+  });
+
+  it("SES-15: a session with no idle limit stays valid after days without a request", async () => {
+    const { user } = await request({
+      idle_timeout_seconds: null,
+      last_seen_at: new Date(NOW.getTime() - 3 * DAY).toISOString(),
+      expires_at: new Date(NOW.getTime() + 3 * DAY).toISOString(),
+    });
+    expect(user).not.toBeNull();
+  });
+
+  it("SES-15: last_seen_at is not written when it is 59 seconds old", async () => {
+    const { port } = await request({ last_seen_at: new Date(NOW.getTime() - 59 * 1000).toISOString() });
+    expect(port.touchSession).not.toHaveBeenCalled();
+  });
+
+  it("SES-15: last_seen_at is written when it is 60 seconds old", async () => {
+    const { port } = await request({ last_seen_at: new Date(NOW.getTime() - 60 * 1000).toISOString() });
+    expect(port.touchSession).toHaveBeenCalledWith({ sessionId: "ses-live-1", lastSeenAt: NOW });
   });
 });
 
 describe("sign-out (SES-6)", () => {
   it("SES-6: a sign-out deletes the hashed session and clears the same cookie domain", async () => {
-    const db = makeDb();
-    const { adapter } = makeAdapter(db);
+    const { adapter, port } = makeAdapter(makePort());
 
-    const result = await adapter.logout({ token: "raw-token-value" });
+    const result = await adapter.logout({ token: "raw-token-value", program: "reading" });
 
-    expect(db.deleteSessionByTokenHash).toHaveBeenCalledWith({
+    expect(port.deleteSessionByTokenHash).toHaveBeenCalledWith({
       tokenHash: createHash("sha256").update("raw-token-value").digest("hex"),
     });
     expect(result.cookie.name).toBe("__Secure-ra_session");
@@ -258,20 +277,19 @@ describe("sign-out (SES-6)", () => {
     });
   });
 
-  it("SES-6: a sign-out in local mode clears session_token", async () => {
-    const db = makeDb();
-    const audit = { record: vi.fn() };
-    const rateLimit = { consume: vi.fn() };
-    const adapter = createAccountAdapter({
-      store: "local",
-      production: false,
-      db,
-      audit,
-      rateLimit,
-      now: () => new Date("2026-12-10T03:00:00+07:00"),
-    });
+  it("SES-6: the deleted row ends the session in every program", async () => {
+    const { adapter, port } = makeAdapter(makePort());
 
-    const result = await adapter.logout({ token: "raw-token-value" });
+    await adapter.logout({ token: "raw-token-value", program: "reading" });
+
+    const call = port.deleteSessionByTokenHash.mock.calls[0][0];
+    expect(Object.keys(call)).toEqual(["tokenHash"]);
+  });
+
+  it("SES-6: a sign-out in local mode clears session_token with no domain", async () => {
+    const { adapter } = makeAdapter(makePort(), { store: "local", production: false });
+
+    const result = await adapter.logout({ token: "raw-token-value", program: "reading" });
 
     expect(result.cookie.name).toBe("session_token");
     expect(result.cookie.options.domain).toBeUndefined();
@@ -279,29 +297,186 @@ describe("sign-out (SES-6)", () => {
   });
 });
 
-describe("request validation (SES-7)", () => {
-  it("SES-7: each request makes exactly one directory query and keeps no cache", async () => {
-    const db = makeDb();
-    db.loadSessionContext.mockResolvedValue(sessionContext());
-    const { adapter } = makeAdapter(db);
+describe("request validation and the school of a session (SES-7, ACC-5)", () => {
+  it("SES-7: each request makes one directory read and keeps no cache", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation());
+    const { adapter } = makeAdapter(port);
 
-    const first = await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} });
-    const second = await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} });
+    await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} });
+    await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} });
 
-    expect(first).not.toBeNull();
-    expect(second).not.toBeNull();
-    expect(db.loadSessionContext).toHaveBeenCalledTimes(2);
-    expect(db.loadAccessContext).not.toHaveBeenCalled();
+    expect(port.validateSession).toHaveBeenCalledTimes(2);
+  });
+
+  it("SES-7: the one read passes the token hash, never the raw token", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation());
+    const { adapter } = makeAdapter(port);
+
+    await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} });
+
+    const call = port.validateSession.mock.calls[0][0];
+    expect(call.tokenHash).toBe(createHash("sha256").update("tok").digest("hex"));
+    expect(JSON.stringify(call)).not.toContain('"tok"');
+  });
+
+  it("SES-7: a request writes nothing else than the throttled last_seen_at and the lazy delete", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation());
+    const { adapter } = makeAdapter(port);
+
+    await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} });
+
+    for (const name of [
+      "createSession",
+      "deleteOtherSessions",
+      "deleteOldestSessions",
+      "deleteSessionByTokenHash",
+      "setActiveSchool",
+      "putRateLimit",
+      "replaceCredential",
+    ]) {
+      expect(port[name], name).not.toHaveBeenCalled();
+    }
   });
 
   it("SES-7: a directory error fails closed", async () => {
-    const db = makeDb();
-    db.loadSessionContext.mockRejectedValue(new Error("directory unreachable"));
-    const { adapter } = makeAdapter(db);
+    const port = makePort();
+    port.validateSession.mockRejectedValue(new Error("directory unreachable"));
+    const { adapter } = makeAdapter(port);
 
     expect(await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} })).toBeNull();
-    await expect(adapter.requireUser({ token: "tok", program: "reading" })).rejects.toBeInstanceOf(
-      AccountAdapterError,
+    await expect(
+      adapter.requireUser({ token: "tok", program: "reading" }),
+    ).rejects.toBeInstanceOf(Error);
+  });
+
+  it("SES-7: an unknown token returns no user", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(null);
+    const { adapter } = makeAdapter(port);
+
+    expect(await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} })).toBeNull();
+  });
+
+  it("ACC-5: the school of the request is the active school of the session, never a parameter", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation());
+    const { adapter } = makeAdapter(port);
+
+    const user = await adapter.getCurrentUser({
+      token: "tok",
+      program: "reading",
+      page: {},
+      schoolId: "00000000-0000-4000-8000-0000000000b1",
+    });
+
+    expect(user.schoolId).toBe(SCHOOL_ID);
+    expect(JSON.stringify(port.validateSession.mock.calls)).not.toContain("0000000000b1");
+  });
+
+  it("ACC-5: the role follows the active school of the session (sc_03, MOD-6)", async () => {
+    const person = fx("people", LABELS.teacherAAdminB);
+    const memberships = rows("memberships").filter((row) => row.person_id === person.id);
+    expect(scenario("sc_03_teacher_and_admin").result).toBe("allowed");
+
+    const roles = [];
+    for (const membership of memberships) {
+      const port = makePort();
+      port.validateSession.mockResolvedValue(
+        validation({
+          role: membership.role,
+          session: { person_id: person.id, school_id: membership.school_id },
+        }),
+      );
+      const { adapter } = makeAdapter(port);
+      const user = await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} });
+      roles.push([user.schoolId, user.role]);
+    }
+
+    expect(roles).toEqual(
+      expect.arrayContaining([
+        [fx("schools", LABELS.schoolA).id, "TEACHER"],
+        [fx("schools", LABELS.schoolB).id, "ADMIN"],
+      ]),
     );
+  });
+
+  it("ACC-5: a session whose active school lost its live membership asks for a choice again", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation({ liveMembershipForActiveSchool: false }));
+    const { adapter } = makeAdapter(port);
+
+    const user = await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} });
+
+    expect(user).toMatchObject({ schoolChoiceRequired: true });
+    expect(port.setActiveSchool).not.toHaveBeenCalled();
+  });
+
+  it("ACC-5: choosing a school with a live membership writes one update and one audit row", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation());
+    port.resolveSignIn.mockResolvedValue({
+      role: "TEACHER",
+      schools: [{ school_id: SCHOOL_ID, version: 7 }],
+      activeSchoolId: null,
+      access: null,
+    });
+    const { adapter, audit } = makeAdapter(port);
+
+    await adapter.session.chooseSchool({ token: "tok", program: "reading", schoolId: SCHOOL_ID });
+
+    expect(port.setActiveSchool).toHaveBeenCalledTimes(1);
+    expect(audit.record).toHaveBeenCalledTimes(1);
+  });
+
+  it("ACC-5: choosing a school with no live membership is refused and writes nothing", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation());
+    port.resolveSignIn.mockResolvedValue({
+      role: "TEACHER",
+      schools: [{ school_id: SCHOOL_ID, version: 7 }],
+      activeSchoolId: null,
+      access: null,
+    });
+    const { adapter, audit } = makeAdapter(port);
+
+    await expect(
+      adapter.session.chooseSchool({
+        token: "tok",
+        program: "reading",
+        schoolId: "00000000-0000-4000-8000-0000000000b1",
+      }),
+    ).rejects.toMatchObject({ statusCode: 403 });
+    expect(port.setActiveSchool).not.toHaveBeenCalled();
+    expect(audit.record).not.toHaveBeenCalled();
+  });
+
+  it("ACC-5: a person with several live schools gets a session that opens only the choice page", async () => {
+    const { adapter, port } = readyLogin(hash, "TEACHER");
+    port.resolveSignIn.mockResolvedValue({
+      role: "TEACHER",
+      schools: [
+        { school_id: SCHOOL_ID, version: 7 },
+        { school_id: "00000000-0000-4000-8000-0000000000b1", version: 3 },
+      ],
+      activeSchoolId: null,
+      access: null,
+    });
+
+    const result = await adapter.login(passwordLogin());
+
+    expect(result.schoolChoiceRequired).toBe(true);
+    expect(createdRow(port).active_school_id ?? null).toBeNull();
+  });
+
+  it("ACC-5: a student session takes the home school at sign-in", async () => {
+    const { adapter, port } = readyLogin(hash, "STUDENT");
+
+    await adapter.login(passwordLogin());
+
+    expect(createdRow(port).active_school_id).toBe(SCHOOL_ID);
+    expect(createdRow(port).class_id ?? null).toBeNull();
   });
 });

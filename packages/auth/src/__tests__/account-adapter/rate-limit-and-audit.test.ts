@@ -1,106 +1,30 @@
-import { describe, expect, it, vi } from "vitest";
-import { AccountAdapterError, createAccountAdapter } from "../../account-adapter/index.js";
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+// @ts-nocheck DRAFT: the modules under test do not exist until track 2 (red-tests.md).
+import { beforeAll, describe, expect, it } from "vitest";
+import { createLoginRateLimit } from "../../account-adapter/rate-limit.js";
+import { hashPassword } from "../../password.js";
+import {
+  NOW,
+  PERSON_ID,
+  SCHOOL_ID,
+  loginSubject,
+  makeAdapter,
+  makePort,
+  passwordLogin,
+  readyLogin,
+  validation,
+} from "./fixtures/make-adapter.js";
 
-const PERSON_ID = "dir_person_a_0001";
-const SCHOOL_ID = "sch_fixture_a";
+const MINUTE = 60 * 1000;
 
-/** Builds the mocked directory port with vi.fn functions. */
-function makeDb() {
-  return {
-    findPersonByUsername: vi.fn(),
-    verifyPassword: vi.fn(),
-    loadAccessContext: vi.fn(),
-    loadSessionContext: vi.fn(),
-    lockPerson: vi.fn(),
-    transaction: vi.fn(),
-    createSession: vi.fn(),
-    deleteSessionByTokenHash: vi.fn(),
-    deleteOtherSessions: vi.fn(),
-    countLiveSessions: vi.fn(),
-    deleteOldestSessions: vi.fn(),
-    replacePassword: vi.fn(),
-    updateSession: vi.fn(),
-  };
-}
-
-/** Builds the adapter over the mocked directory port. */
-function makeAdapter(db: ReturnType<typeof makeDb>) {
-  db.transaction.mockImplementation(async (run: (tx: unknown) => Promise<unknown>) => run(db));
-  const audit = { record: vi.fn().mockResolvedValue(undefined) };
-  const rateLimit = { consume: vi.fn().mockResolvedValue({ allowed: true, remaining: 10 }) };
-  const adapter = createAccountAdapter({
-    store: "directory",
-    production: true,
-    db,
-    audit,
-    rateLimit,
-    now: () => new Date("2026-12-10T03:00:00+07:00"),
-  });
-  return { adapter, audit, rateLimit };
-}
-
-/** Builds the access rows of one student of the fixture school. */
-function accessContext() {
-  return {
-    person: {
-      id: PERSON_ID,
-      username: "fixture.alpha.one",
-      name: "Fixture Student Alpha",
-      schoolId: SCHOOL_ID,
-    },
-    memberships: [
-      {
-        id: "mem_a_alpha_reading",
-        person_id: PERSON_ID,
-        school_id: SCHOOL_ID,
-        program: "reading",
-        role: "student",
-        status: "active",
-        starts_on: "2026-05-04",
-        ends_on: null,
-        revoked_on: null,
-      },
-    ],
-    licence: {
-      id: "lic_a_english",
-      school_id: SCHOOL_ID,
-      subject: "english",
-      status: "active",
-      term: "2026-a",
-      starts_on: "2026-07-01",
-      ends_on: "2026-12-31",
-      seat_capacity: 30,
-    },
-    seat: {
-      id: "seat_a_eng_alpha",
-      person_id: PERSON_ID,
-      school_id: SCHOOL_ID,
-      subject: "english",
-      term: "2026-a",
-      status: "held",
-      starts_on: "2026-07-01",
-      ends_on: null,
-    },
-  };
-}
-
-/** Sets up a directory login that passes the access rule. */
-function readyLogin() {
-  const db = makeDb();
-  db.findPersonByUsername.mockResolvedValue(accessContext().person);
-  db.verifyPassword.mockResolvedValue(true);
-  db.loadAccessContext.mockResolvedValue(accessContext());
-  db.countLiveSessions.mockResolvedValue(0);
-  db.createSession.mockResolvedValue({ id: "ses_new", personId: PERSON_ID });
-  const { adapter, audit, rateLimit } = makeAdapter(db);
-  return { db, adapter, audit, rateLimit };
-}
+let hash: string;
+beforeAll(async () => {
+  hash = await hashPassword("correct-horse-battery");
+});
 
 describe("adapter surface (SES-13)", () => {
-  it("SES-13: the adapter exposes the six methods of the repository contract", () => {
-    const db = makeDb();
-    const { adapter } = makeAdapter(db);
-    const surface = adapter as unknown as Record<string, unknown>;
+  it("SES-13: the adapter exposes the six calls of the repository contract", () => {
+    const { adapter } = makeAdapter(makePort());
     for (const name of [
       "login",
       "logout",
@@ -109,79 +33,180 @@ describe("adapter surface (SES-13)", () => {
       "requireRole",
       "changePassword",
     ]) {
-      expect(typeof surface[name]).toBe("function");
+      expect(typeof adapter[name], name).toBe("function");
+    }
+  });
+
+  it("SES-13: the adapter owns session create, validate and delete", () => {
+    const { adapter } = makeAdapter(makePort());
+    for (const name of ["create", "validate", "delete"]) {
+      expect(typeof adapter.session[name], name).toBe("function");
+    }
+  });
+
+  it("SES-13: application code never gets the store, the cookie value or the hash from the adapter", () => {
+    const { adapter } = makeAdapter(makePort());
+    const surface = Object.keys(adapter);
+    for (const forbidden of ["db", "store", "tokenHash", "readCookie"]) {
+      expect(surface).not.toContain(forbidden);
     }
   });
 });
 
-describe("login rate limits (SES-10)", () => {
-  it("SES-10: a failed login counts the username and the IP address as two buckets", async () => {
-    const { db, adapter, rateLimit } = readyLogin();
-    db.verifyPassword.mockResolvedValue(false);
+describe("sign-in rate limits (SES-16)", () => {
+  it("SES-16: a sign-in checks the username bucket and the IP bucket as two buckets before the password", async () => {
+    const { adapter, port, rateLimit } = readyLogin(hash);
 
-    await expect(
-      adapter.login({
-        username: "fixture.alpha.one",
-        password: "wrong-password",
-        program: "reading",
-        ipAddress: "203.0.113.9",
-      }),
-    ).rejects.toBeInstanceOf(AccountAdapterError);
+    await adapter.login(passwordLogin());
 
-    const calls = rateLimit.consume.mock.calls as [{ kind: string; key: string }][];
-    const kinds = calls.map((call) => call[0].kind);
-    expect(new Set(kinds)).toEqual(new Set(["username", "ip"]));
-    expect(calls.map((call) => call[0].key)).toEqual(
-      expect.arrayContaining(["fixture.alpha.one", "203.0.113.9"]),
+    const kinds = rateLimit.consume.mock.calls.map((call) => call[0].kind).sort();
+    expect(kinds).toEqual(["ip", "username"]);
+    const keys = rateLimit.consume.mock.calls.map((call) => call[0].key);
+    expect(keys).toEqual(expect.arrayContaining(["bluetiger47", "203.0.113.9"]));
+    expect(rateLimit.consume.mock.invocationCallOrder[0]).toBeLessThan(
+      port.findLoginSubject.mock.invocationCallOrder[0],
     );
   });
 
-  it("SES-10: a username bucket over the limit refuses before the password check", async () => {
-    const { db, adapter, rateLimit } = readyLogin();
-    rateLimit.consume.mockImplementation(async ({ kind }: { kind: string }) => ({
-      allowed: kind !== "username",
-      remaining: 0,
-    }));
+  it.each(["username", "ip"])(
+    "SES-16: a full %s bucket refuses with 429 before the password check, independent of the other bucket",
+    async (full) => {
+      const { adapter, port, rateLimit } = readyLogin(hash);
+      rateLimit.consume.mockImplementation(async ({ kind }) => ({
+        allowed: kind !== full,
+        remaining: kind === full ? 0 : 4,
+      }));
 
-    await expect(
-      adapter.login({
-        username: "fixture.alpha.one",
-        password: "secret-password",
-        program: "reading",
-        ipAddress: "203.0.113.9",
-      }),
-    ).rejects.toMatchObject({ statusCode: 429 });
-    expect(db.verifyPassword).not.toHaveBeenCalled();
+      await expect(adapter.login(passwordLogin())).rejects.toMatchObject({ statusCode: 429 });
+
+      expect(port.findLoginSubject).not.toHaveBeenCalled();
+      expect(port.createSession).not.toHaveBeenCalled();
+    },
+  );
+
+  it("SES-16: a wrong password counts one failure in each bucket", async () => {
+    const { adapter, rateLimit } = readyLogin(hash);
+
+    await expect(adapter.login(passwordLogin({ password: "wrong-password-1" }))).rejects.toMatchObject({
+      statusCode: 401,
+    });
+
+    const kinds = rateLimit.recordFailure.mock.calls.map((call) => call[0].kind).sort();
+    expect(kinds).toEqual(["ip", "username"]);
   });
 
-  it("SES-10: an IP bucket over the limit refuses independently of the username", async () => {
-    const { db, adapter, rateLimit } = readyLogin();
-    rateLimit.consume.mockImplementation(async ({ kind }: { kind: string }) => ({
-      allowed: kind !== "ip",
-      remaining: 0,
-    }));
+  it("SES-16: a database error counts no failure and returns 503", async () => {
+    const { adapter, port, rateLimit } = readyLogin(hash);
+    port.findLoginSubject.mockRejectedValue(new Error("directory unreachable"));
 
-    await expect(
-      adapter.login({
-        username: "fixture.alpha.one",
-        password: "secret-password",
-        program: "reading",
-        ipAddress: "203.0.113.9",
-      }),
-    ).rejects.toMatchObject({ statusCode: 429 });
-    expect(db.verifyPassword).not.toHaveBeenCalled();
+    await expect(adapter.login(passwordLogin())).rejects.toMatchObject({ statusCode: 503 });
+
+    expect(rateLimit.recordFailure).not.toHaveBeenCalled();
+  });
+
+  it("SES-16: an error in the rate limit store returns 503 and creates no session", async () => {
+    const { adapter, port, rateLimit } = readyLogin(hash);
+    rateLimit.consume.mockRejectedValue(new Error("store unreachable"));
+
+    await expect(adapter.login(passwordLogin())).rejects.toMatchObject({ statusCode: 503 });
+
+    expect(port.createSession).not.toHaveBeenCalled();
   });
 });
 
-describe("audit through the adapter (SES-13)", () => {
-  it("SES-13: a successful login writes an audit row with no token and no password", async () => {
-    const { adapter, audit } = readyLogin();
-    const result = await adapter.login({
-      username: "fixture.alpha.one",
-      password: "secret-password",
-      program: "reading",
-      ipAddress: "203.0.113.9",
+describe("login_rate_limits buckets (SES-16)", () => {
+  /** Builds a limiter over a port that holds one bucket row. */
+  function limiterWith(row) {
+    const port = makePort();
+    port.getRateLimit.mockResolvedValue(row);
+    return { port, limiter: createLoginRateLimit({ db: port, now: () => NOW }) };
+  }
+
+  /** Builds a bucket row with a count and a window age in milliseconds. */
+  function bucket(kind, failedCount, ageMs) {
+    return {
+      identifier: kind === "ip" ? "203.0.113.9" : "bluetiger47",
+      kind,
+      failed_count: failedCount,
+      window_start: new Date(NOW.getTime() - ageMs).toISOString(),
+      last_attempt_at: new Date(NOW.getTime() - 1000).toISOString(),
+    };
+  }
+
+  it("SES-16: a username bucket with 4 failures in the window still allows", async () => {
+    const { limiter } = limiterWith(bucket("username", 4, 5 * MINUTE));
+    expect(await limiter.consume({ kind: "username", key: "bluetiger47" })).toMatchObject({
+      allowed: true,
     });
+  });
+
+  it("SES-16: a username bucket with 5 failures inside 15 minutes refuses", async () => {
+    const { limiter } = limiterWith(bucket("username", 5, 15 * MINUTE - 1000));
+    expect(await limiter.consume({ kind: "username", key: "bluetiger47" })).toMatchObject({
+      allowed: false,
+    });
+  });
+
+  it("SES-16: a username bucket with 5 failures allows when the 15 minute window has passed", async () => {
+    const { limiter } = limiterWith(bucket("username", 5, 15 * MINUTE));
+    expect(await limiter.consume({ kind: "username", key: "bluetiger47" })).toMatchObject({
+      allowed: true,
+    });
+  });
+
+  it("SES-16: an IP bucket with 29 failures allows and 30 refuses", async () => {
+    const allow = limiterWith(bucket("ip", 29, 5 * MINUTE));
+    expect(await allow.limiter.consume({ kind: "ip", key: "203.0.113.9" })).toMatchObject({
+      allowed: true,
+    });
+    const refuse = limiterWith(bucket("ip", 30, 5 * MINUTE));
+    expect(await refuse.limiter.consume({ kind: "ip", key: "203.0.113.9" })).toMatchObject({
+      allowed: false,
+    });
+  });
+
+  it("SES-16: a username refusal does not read the IP bucket", async () => {
+    const { port, limiter } = limiterWith(bucket("username", 5, MINUTE));
+    await limiter.consume({ kind: "username", key: "bluetiger47" });
+    expect(port.getRateLimit).toHaveBeenCalledTimes(1);
+    expect(port.getRateLimit).toHaveBeenCalledWith({ kind: "username", identifier: "bluetiger47" });
+  });
+
+  it("SES-16: a failure writes the bucket row with the count raised by one", async () => {
+    const { port, limiter } = limiterWith(bucket("username", 2, MINUTE));
+
+    await limiter.recordFailure({ kind: "username", key: "bluetiger47" });
+
+    expect(port.putRateLimit).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: "username", identifier: "bluetiger47", failed_count: 3 }),
+    );
+  });
+
+  it("SES-16: a failure after the window starts a new window with a count of 1", async () => {
+    const { port, limiter } = limiterWith(bucket("username", 5, 16 * MINUTE));
+
+    await limiter.recordFailure({ kind: "username", key: "bluetiger47" });
+
+    const written = port.putRateLimit.mock.calls[0][0];
+    expect(written.failed_count).toBe(1);
+    expect(new Date(written.window_start).getTime()).toBe(NOW.getTime());
+  });
+});
+
+describe("sign-in methods and audit through the adapter (SES-10, SES-13)", () => {
+  it("SES-10: a username and password sign-in creates a full session", async () => {
+    const { adapter, port } = readyLogin(hash);
+
+    const result = await adapter.login(passwordLogin());
+
+    expect(result.authStrength).toBe("full");
+    expect(port.createSession.mock.calls[0][0].auth_strength).toBe("full");
+  });
+
+  it("SES-13: a successful sign-in writes an audit row with no token, hash or password", async () => {
+    const { adapter, port, audit } = readyLogin(hash);
+
+    const result = await adapter.login(passwordLogin());
 
     expect(audit.record).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -192,95 +217,191 @@ describe("audit through the adapter (SES-13)", () => {
     );
     const payload = JSON.stringify(audit.record.mock.calls);
     expect(payload).not.toContain(result.token);
-    expect(payload).not.toContain("secret-password");
+    expect(payload).not.toContain(port.createSession.mock.calls[0][0].token_hash);
+    expect(payload).not.toContain("correct-horse-battery");
   });
 
-  it("SES-13: a failed login writes an audit row with no password", async () => {
-    const { db, adapter, audit } = readyLogin();
-    db.verifyPassword.mockResolvedValue(false);
+  it("SES-13: a failed sign-in writes an audit row with no password", async () => {
+    const { adapter, audit } = readyLogin(hash);
 
-    await expect(
-      adapter.login({
-        username: "fixture.alpha.one",
-        password: "wrong-password",
-        program: "reading",
-        ipAddress: "203.0.113.9",
-      }),
-    ).rejects.toBeInstanceOf(AccountAdapterError);
+    await expect(adapter.login(passwordLogin({ password: "wrong-password-1" }))).rejects.toThrow();
 
     expect(audit.record).toHaveBeenCalledWith(
       expect.objectContaining({ action: "auth.login_failed" }),
     );
-    expect(JSON.stringify(audit.record.mock.calls)).not.toContain("wrong-password");
+    expect(JSON.stringify(audit.record.mock.calls)).not.toContain("wrong-password-1");
+  });
+
+  it("SES-13: an unknown username answers like a wrong password", async () => {
+    const { adapter, port } = readyLogin(hash);
+    port.findLoginSubject.mockResolvedValue(null);
+
+    await expect(adapter.login(passwordLogin({ username: "nobody00" }))).rejects.toMatchObject({
+      statusCode: 401,
+    });
+  });
+});
+
+describe("credentials in directory mode (SES-9, spec section 6.1)", () => {
+  it("SES-9: a temporary password answers 403 PASSWORD_CHANGE_REQUIRED and creates no session", async () => {
+    const { adapter, port } = readyLogin(hash, "STUDENT", {
+      credentials: [
+        {
+          provider: "credential",
+          password_hash: hash,
+          temporary_password_issued_at: "2026-12-09T09:00:00+07:00",
+        },
+      ],
+    });
+
+    await expect(adapter.login(passwordLogin())).rejects.toMatchObject({
+      statusCode: 403,
+      code: "PASSWORD_CHANGE_REQUIRED",
+    });
+    expect(port.createSession).not.toHaveBeenCalled();
+  });
+
+  it("SES-9: a good password on the legacy provider is adopted into the credential provider", async () => {
+    const { adapter, port } = readyLogin(hash, "STUDENT", {
+      credentials: [
+        { provider: "legacy", password_hash: hash, temporary_password_issued_at: null },
+      ],
+    });
+
+    await adapter.login(passwordLogin());
+
+    expect(port.adoptLegacyCredential).toHaveBeenCalledWith(
+      expect.objectContaining({ personId: PERSON_ID }),
+    );
+    expect(port.createSession).toHaveBeenCalledTimes(1);
+  });
+
+  it("SES-9: a wrong password on the legacy provider adopts nothing", async () => {
+    const { adapter, port } = readyLogin(hash, "STUDENT", {
+      credentials: [
+        { provider: "legacy", password_hash: hash, temporary_password_issued_at: null },
+      ],
+    });
+
+    await expect(adapter.login(passwordLogin({ password: "wrong-password-1" }))).rejects.toThrow();
+
+    expect(port.adoptLegacyCredential).not.toHaveBeenCalled();
   });
 });
 
 describe("password change through the adapter (SES-13)", () => {
-  it("SES-13: changePassword verifies the current password and stores a hash", async () => {
-    const db = makeDb();
-    db.verifyPassword.mockResolvedValue(true);
-    db.replacePassword.mockResolvedValue(undefined);
-    const { adapter, audit } = makeAdapter(db);
+  /** Builds an adapter whose session belongs to the person with the hash. */
+  function signedIn() {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation());
+    port.findLoginSubject.mockResolvedValue(
+      loginSubject([{ provider: "credential", password_hash: hash, temporary_password_issued_at: null }]),
+    );
+    return makeAdapter(port);
+  }
+
+  it("SES-13: changePassword verifies the current password and stores a new Argon2id hash", async () => {
+    const { adapter, port, audit } = signedIn();
 
     await adapter.changePassword({
-      personId: PERSON_ID,
-      currentPassword: "old-secret",
-      newPassword: "new-secret",
+      token: "tok",
+      program: "reading",
+      currentPassword: "correct-horse-battery",
+      newPassword: "a-new-long-password-9",
     });
 
-    expect(db.verifyPassword).toHaveBeenCalledWith({
-      personId: PERSON_ID,
-      password: "old-secret",
-    });
-    const row = db.replacePassword.mock.calls[0]![0] as Record<string, unknown>;
+    const row = port.replaceCredential.mock.calls[0][0];
     expect(row.personId).toBe(PERSON_ID);
-    expect(row.passwordHash).not.toBe("new-secret");
-    expect(typeof row.passwordHash).toBe("string");
+    expect(row.passwordHash).toMatch(/^\$argon2id\$/);
+    expect(row.passwordHash).not.toContain("a-new-long-password-9");
     expect(audit.record).toHaveBeenCalledWith(
       expect.objectContaining({ action: "auth.password_changed" }),
     );
+    expect(JSON.stringify(audit.record.mock.calls)).not.toContain("a-new-long-password-9");
   });
 
   it("SES-13: changePassword refuses a wrong current password and writes nothing", async () => {
-    const db = makeDb();
-    db.verifyPassword.mockResolvedValue(false);
-    const { adapter } = makeAdapter(db);
+    const { adapter, port } = signedIn();
 
     await expect(
       adapter.changePassword({
-        personId: PERSON_ID,
-        currentPassword: "wrong-secret",
-        newPassword: "new-secret",
+        token: "tok",
+        program: "reading",
+        currentPassword: "wrong-password-1",
+        newPassword: "a-new-long-password-9",
       }),
-    ).rejects.toBeInstanceOf(AccountAdapterError);
-    expect(db.replacePassword).not.toHaveBeenCalled();
+    ).rejects.toMatchObject({ statusCode: 401 });
+    expect(port.replaceCredential).not.toHaveBeenCalled();
+  });
+
+  it("SES-13: changePassword without a valid session is refused", async () => {
+    const { adapter, port } = signedIn();
+    port.validateSession.mockResolvedValue(null);
+
+    await expect(
+      adapter.changePassword({
+        token: "tok",
+        program: "reading",
+        currentPassword: "correct-horse-battery",
+        newPassword: "a-new-long-password-9",
+      }),
+    ).rejects.toMatchObject({ statusCode: 401 });
+    expect(port.replaceCredential).not.toHaveBeenCalled();
   });
 });
 
 describe("role checks (SES-13, MEM-1)", () => {
-  it("SES-13/MEM-1: requireRole refuses a STUDENT membership for the ADMIN role", async () => {
-    const context = accessContext();
-    const db = makeDb();
-    db.loadSessionContext.mockResolvedValue({
-      session: {
-        id: "ses_live_1",
-        personId: PERSON_ID,
-        authStrength: "full",
-        expiresAt: new Date("2026-12-11T10:00:00+07:00"),
-        idleTimeoutSeconds: null,
-        lastSeenAt: null,
-      },
-      ...context,
-    });
-    const { adapter } = makeAdapter(db);
+  it("MEM-1: requireRole refuses a STUDENT for the ADMIN role", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation({ role: "STUDENT" }));
+    const { adapter } = makeAdapter(port);
 
     await expect(
-      adapter.requireRole({
-        token: "tok",
-        program: "reading",
-        role: "ADMIN",
-        schoolId: SCHOOL_ID,
-      }),
+      adapter.requireRole({ token: "tok", program: "reading", roles: ["ADMIN"] }),
     ).rejects.toMatchObject({ statusCode: 403 });
+  });
+
+  it("MEM-1: requireRole allows the role that the active school gives", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(validation({ role: "ADMIN" }));
+    const { adapter } = makeAdapter(port);
+
+    await expect(
+      adapter.requireRole({ token: "tok", program: "reading", roles: ["ADMIN", "TEACHER"] }),
+    ).resolves.toMatchObject({ role: "ADMIN", schoolId: SCHOOL_ID });
+  });
+
+  it("ACC-3: requireUser answers 403 when the access decision of the page refuses", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(
+      validation({ access: { allowed: false, reason: "seat_missing" } }),
+    );
+    const { adapter } = makeAdapter(port);
+
+    await expect(adapter.requireUser({ token: "tok", program: "reading" })).rejects.toMatchObject({
+      statusCode: 403,
+    });
+  });
+
+  it("ACC-3: getCurrentUser returns null when the access decision of the page refuses", async () => {
+    const port = makePort();
+    port.validateSession.mockResolvedValue(
+      validation({ access: { allowed: false, reason: "membership_ended" } }),
+    );
+    const { adapter } = makeAdapter(port);
+
+    expect(
+      await adapter.getCurrentUser({ token: "tok", program: "reading", page: {} }),
+    ).toBeNull();
+  });
+
+  it("SES-13: the deps audit and rate limit are the only places that write audit and bucket rows", async () => {
+    const { adapter, port, audit, rateLimit } = readyLogin(hash);
+
+    await adapter.login(passwordLogin());
+
+    expect(audit.record).toHaveBeenCalled();
+    expect(rateLimit.consume).toHaveBeenCalled();
+    expect(port.putRateLimit).not.toHaveBeenCalled();
   });
 });
