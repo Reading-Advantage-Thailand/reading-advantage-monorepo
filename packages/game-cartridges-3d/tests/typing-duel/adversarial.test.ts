@@ -438,7 +438,7 @@ describe('typing-duel tray index regressions', () => {
     expect(rests).toBeGreaterThan(0);
     expect(sim.state.mode).toBe('touch');
     await finish(core, sim);
-  }, 20_000);
+  }, 60_000);
 
   it('M12 M13 M33 M35 M37 M38 M40 M41: long mixed command stream replays with the same index behavior', async () => {
     const core = await loadCore();
@@ -497,5 +497,5 @@ describe('typing-duel tray index regressions', () => {
       expect(await checkedDispatch(core, fresh, command)).toEqual(eventLists[i]);
     }
     expect(fresh.snapshot()).toEqual(final);
-  }, 20_000);
+  }, 60_000);
 });

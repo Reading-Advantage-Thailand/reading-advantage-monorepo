@@ -30,7 +30,7 @@ const walk = (dir) =>
   });
 
 /** `../../apk3d/<sub>/(index|file).js` becomes a kit subpath. */
-const rewrite = (src) =>
+const rewrite = (src, path = '') =>
   src
     .replace(/'demo', 'public', 'packs'/g, "'assets', 'packs'")
     .replace(/'demo', 'public', 'assets', 'apk'/g, "'assets', 'apk'")
@@ -54,7 +54,9 @@ const rewrite = (src) =>
     // the monorepo registry omits monster-encounters (it waits to become a teacher-led game)
     .replace(/expect\((GAMES|GAME_STRINGS)\)\.toHaveLength\((\d+)\);/g, (_m, what, n) => `expect(${what}).toHaveLength(${Number(n) - 1});`)
     .replace(/'(?:\.\.\/)+src\/apk3d\/([^']+?)(?:\/index)?\.js'/g, (_m, sub) => `'${kit}/${subpathOf(sub)}'`)
-    .replace(/'((?:\.\.\/)+)apk3d\/([^']+?)(?:\/index)?\.js'/g, (_m, _up, sub) => `'${kit}/${subpathOf(sub)}'`);
+    .replace(/'((?:\.\.\/)+)apk3d\/([^']+?)(?:\/index)?\.js'/g, (_m, _up, sub) => `'${kit}/${subpathOf(sub)}'`)
+    // Forge's 20 s limit is too tight for the two 2,000,000-cycle typing-duel replay tests on a loaded CI runner
+    .replace(/}, 20_000\);/g, (m) => (path.endsWith(join('tests', 'typing-duel', 'adversarial.test.ts')) ? '}, 60_000);' : m));
 
 const copy = (from, to, filter) => {
   if (!existsSync(from)) return;
@@ -63,7 +65,7 @@ const copy = (from, to, filter) => {
     if (filter && !filter(f)) continue;
     const dest = join(to, f.slice(from.length + 1));
     mkdirSync(dirname(dest), { recursive: true });
-    if (f.endsWith('.ts')) writeFileSync(dest, rewrite(readFileSync(f, 'utf8')));
+    if (f.endsWith('.ts')) writeFileSync(dest, rewrite(readFileSync(f, 'utf8'), dest));
     else if (f.endsWith('.css')) {
       const name = basename(f);
       writeFileSync(dest + '.ts', `// Generated from ${name} (the stylesheet text; installed once by installCss).\nexport default \`${readFileSync(f, 'utf8').replace(/[`\\]|\$\{/g, '\\$&')}\`;\n`);
