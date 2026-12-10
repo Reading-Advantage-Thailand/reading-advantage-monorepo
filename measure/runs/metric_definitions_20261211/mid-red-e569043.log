@@ -1,0 +1,80 @@
+# Mid-Red log — Metric definitions and collector, phase 3, finding F1
+
+Role `measure-mid-red`. Track `metric_definitions_20261211`, phase "Phase 3: Production equality".
+Task 3.1 stays `[x]`; this round adds the checker tests for phase acceptance finding F1. No push.
+
+`phase_base_sha=e5690433eb5d29d29b4e772e93a0ea68df6aa8da`.
+`role_base_sha=e5690433eb5d29d29b4e772e93a0ea68df6aa8da`.
+Both SHAs resolve. HEAD at spawn equalled both.
+
+The phase acceptance file `measure/runs/metric_definitions_20261211/phase-acceptance-p3-f396749.json`
+is not in the tree. The brief supplied finding F1 and the four correct mutations.
+
+The test commit is 0505471a0. This log commit is the final HEAD.
+
+## Scope
+
+`measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts` (new),
+`measure/tracks/metric_definitions_20261211/evidence/red-tests-checker.md` (new), and this
+log. No edit of `check-evidence.ts`, `plan.md`, production source, or any other file.
+
+## Command
+
+`./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts`
+
+- exit 1.
+- 36 tests: 32 pass, 4 fail.
+- The test file runs the checker as a child process on a temporary evidence file.
+  The file deletes the temporary folder at the end.
+
+## Failing tests at the role base
+
+Each failing test expects exit 1. The checker exits 0, so the new rule is missing.
+
+- CK-3: an EQUAL file with `schools: []` passes. Finding F1; spec section 9 step 1
+  needs at least 1 school on the day.
+- CK-22: a MISMATCH file with every `diff` 0 passes. Spec section 9 steps 8 and 9
+  need a difference for a MISMATCH.
+- CK-24: labels S2, S1 pass. Spec section 9 step 8 prints the labels S1, S2 in order.
+- CK-28: an EQUAL file with `day` 2026-09-13, a Sunday, passes. Spec section 9 step 1
+  picks a closed Bangkok weekday.
+
+## Passing tests at the role base
+
+CK-1, CK-2, CK-4 to CK-21, CK-23, CK-25 to CK-27, and CK-29 to CK-36. These guard the
+rules the checker already holds. CK-1 and CK-2 run the two real evidence files.
+
+## Unspecified
+
+`red-tests-checker.md` lists six cases where the spec is silent. No test covers them.
+
+## Role gate
+
+Command:
+
+`RED_TEST_COMMAND='./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role mid-red --track metric_definitions_20261211 --phase "Phase 3: Production equality" --baseline e5690433eb5d29d29b4e772e93a0ea68df6aa8da --log-file measure/runs/metric_definitions_20261211/mid-red-e569043.log`
+
+Exit 1. One failure:
+
+`FAIL: expected at least one current phase task marked [~]`
+
+Phase 3 has no `[~]` task. Task 3.1 stays `[x]` and task 3.2 is `[ ]`. The brief forbids
+a `plan.md` edit, so the orchestrator owns this marker.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+baseline_sha: e5690433eb5d29d29b4e772e93a0ea68df6aa8da
+role_base_sha: e5690433eb5d29d29b4e772e93a0ea68df6aa8da
+commits: 0505471a0
+tests_run: `./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts` exit 1; 36 tests, 32 pass, 4 fail
+red_test: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 1)
+red_status: CK-3 (EQUAL with empty schools, F1), CK-22 (MISMATCH with all diffs 0), CK-24 (labels S2, S1 out of order) and CK-28 (EQUAL day on a Sunday) fail because the checker exits 0; the other 32 tests pass
+files_changed: measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (new), measure/tracks/metric_definitions_20261211/evidence/red-tests-checker.md (new)
+plan_updates: none; task 3.1 stays [x] and the orchestrator records the evidence
+known_failures: the 4 tests CK-3, CK-22, CK-24 and CK-28 fail at HEAD; that is the intended Red
+handoff: Green edits check-evidence.ts only. Reject an EQUAL file with no school, a MISMATCH with no nonzero diff, labels that are not S1, S2 ... in order, and an EQUAL day that is not a weekday. Keep the 32 passing tests green. Do not edit the tests. The four gap rules come from spec section 9 steps 1, 8 and 9. The role gate reports only the missing [~] task; the brief forbids a plan.md edit, so the orchestrator sets the marker.
+dispositions: F1=FIX
+END_MEASURE_AGENT_RESULT
