@@ -27,6 +27,8 @@
 
 ## Phase 1: Zhongwen graph and package
 
+> **Input (2026-12-10):** Mastery released Zhongwen YCT 1-2 r01 on 2026-12-10. Folder in mastery-advantage: zhongwen/yct1-2/versions/zhongwen-yct1-2-20261209-r01/ ; report: zhongwen/yct1-2/review/release-report-zhongwen-yct1-2-20261209-r01.md ; 432 nodes, 1022 edges.
+
 - [ ] Task: Node ID pattern and metadata schema (`zhongwen.yct.<level>.vocab.<word>`, `zhongwen.char.<char>`, `zhongwen.grammar.<pattern>`, `zhongwen.reading.<level>.<cando>`); tests.
 - [ ] Task: Graph v0 — YCT 1 vocabulary and characters with radical prerequisite edges; validation gate passes.
 - [ ] Task: `packages/zhongwen-knowledge` from the `science-knowledge` pattern; tests.

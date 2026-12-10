@@ -42,13 +42,14 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
+- [~] **Track: Primary levels 5-9 production import (light card)** *(primary_levels_prod_import_20261210)* — *created 2026-12-10; after Workbooks writes a level to production primary_v2, import its lesson packages and backfill the primary tags; outcome primary-levels-5-9-monorepo.* *Link: [./tracks/primary_levels_prod_import_20261210/](./tracks/primary_levels_prod_import_20261210/)*
+- Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
+
 - [x] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Board mirror of reading_standard_base_20261126 (branch reading/standard-base, unpushed). P1 to P4 accepted (P4 at 908a5a537). P5 cutover to the new database reading_advantage_v2: sign-in parity and the legacy transform are reviewed; the rehearsal passed on Cloud SQL; the pre-cutover fixes, the deploy plan and the night runbook are done; Phase P5 accepted (APP_SHA e2e3e618d); scope changed 2026-12-04: Google sign-in removed (P5.9), content-only cutover with the legacy DB as archive (P5.10); both reviewed; release image 494c8b636 built (digest ed322c27); cutover done 2026-12-05 23:28 ICT; track closed 2026-12-06 (closeout c2b55e421 on reading/standard-base); merge into master waits for the PM word. Release 2 live 2026-12-07 11:06 ICT on reading-advantage-web-00817-zup (build 3ed4089b, commit 3a13f6c18); Refresh-Demo-Acc enabled; rollback target reading-advantage-web-00815-hiy.*
 
 
 - [~] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4.* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
-
-- [~] **Track: Typing Duel port (light card)** *(typing_duel_port_20261209)* — *created 2026-12-09; port the game typing-duel from ../advantage-forge with scripts/port-game.mjs in packages/game-cartridges-3d, and add typing-duel to the ALL list of qc/run.mjs; one pull request; no deploy.* *Link: [./tracks/typing_duel_port_20261209/](./tracks/typing_duel_port_20261209/)*
 
 - [ ] **Track: Directory contract and gates** *(directory_contract_20261207)* — *created 2026-12-04; start the week of 2026-12-07, after the Reading cutover and TS7 Phase 7 closeout* *Link: [./tracks/directory_contract_20261207/](./tracks/directory_contract_20261207/)*
   *Status: queued (PM 2026-12-04). Track 1 of the auth and dashboards plan, size S. Plan: /home/daniebo/Desktop/advantage-pr/measure/tracks/pm_ops_20261129/auth-dashboards-plan-20261204.md (sources: the -astra and -fable files in the same folder).*
@@ -806,6 +807,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Typing Duel port (light card)** *(typing_duel_port_20261209)* — *created 2026-12-09; archived 2026-12-10; done* *Link: [./archive/typing_duel_port_20261209/](./archive/typing_duel_port_20261209/)* — Archived 2026-12-10; PR #26 merged `40f2131`.
+  *Description: Port the game typing-duel from ../advantage-forge with scripts/port-game.mjs in packages/game-cartridges-3d, and add typing-duel to the ALL list of qc/run.mjs; one pull request; no deploy.*
 
 - [x] **Track: Measure housekeeping (light card)** *(measure_housekeeping_20261209)* — *created 2026-12-09; archived 2026-12-09; done* *Link: [./archive/measure_housekeeping_20261209/](./archive/measure_housekeeping_20261209/)*
   *Description: Measure housekeeping: 24 December 2026 rows of measure/tech-debt.md moved verbatim to measure/archive/tech-debt-archive-2026-12.md; tech-debt.md is back under its 50-line cap; phase-10-closeout.test.ts passes.*

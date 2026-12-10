@@ -149,3 +149,69 @@ describe("step map", () => {
     expect(() => toTagRows(pkg, ID, null, { gse: "7344a27", vocabulary: "2daf568" })).toThrow(/o3-2\/1.*R99\.9/);
   });
 });
+
+describe("vocabulary node ids with a sense number", () => {
+  const RELEASE = { gse: "7344a27", vocabulary: "2daf568" };
+
+  const packageWithNodes = (nodeIds: string[], key = "o3-2/1") =>
+    samplePackage({ key }, { tags: { targetObjectives: [], supportingObjectives: [], glossedNodes: nodeIds, recycledNodes: [] } });
+
+  const expectRejected = (nodeId: string): void => {
+    const pkg = packageWithNodes([nodeId], "q5/12");
+    expect(() => toTagRows(pkg, ID, null, RELEASE)).toThrow(/q5\/12/);
+    expect(() => toTagRows(pkg, ID, null, RELEASE)).toThrow(/vocabulary node id/);
+  };
+
+  it("reads the word and the part of speech from an id with a sense number", () => {
+    const tags = toTagRows(packageWithNodes(["english.vocabulary.skill.stomach-ache.noun.2"]), ID, null, RELEASE);
+    expect(tags.wordNodes).toEqual([
+      { articleId: ID, word: "stomach-ache", pos: "noun", nodeId: "english.vocabulary.skill.stomach-ache.noun.2", role: "glossed", graphRelease: "2daf568" },
+    ]);
+  });
+
+  it("reads a hyphenated word with a sense number", () => {
+    const tags = toTagRows(packageWithNodes(["english.vocabulary.skill.no-one.pronoun.2"]), ID, null, RELEASE);
+    expect(tags.wordNodes.map((row) => [row.word, row.pos])).toEqual([["no-one", "pronoun"]]);
+  });
+
+  it("keeps two senses of one word as two nodes with their own full ids", () => {
+    const tags = toTagRows(packageWithNodes(["english.vocabulary.skill.stomach-ache.noun", "english.vocabulary.skill.stomach-ache.noun.2"]), ID, null, RELEASE);
+    expect(tags.wordNodes.map((row) => row.nodeId)).toEqual([
+      "english.vocabulary.skill.stomach-ache.noun",
+      "english.vocabulary.skill.stomach-ache.noun.2",
+    ]);
+    expect(tags.wordNodes.map((row) => [row.word, row.pos])).toEqual([
+      ["stomach-ache", "noun"],
+      ["stomach-ache", "noun"],
+    ]);
+  });
+
+  it("refuses a node id whose sense number is not a positive integer", () => {
+    for (const nodeId of [
+      "english.vocabulary.skill.stomach-ache.noun.0",
+      "english.vocabulary.skill.stomach-ache.noun.-1",
+      "english.vocabulary.skill.stomach-ache.noun.x",
+    ]) {
+      expectRejected(nodeId);
+    }
+  });
+
+  it("refuses a node id with a seventh segment", () => {
+    for (const nodeId of [
+      "english.vocabulary.skill.stomach-ache.noun.1.5",
+      "english.vocabulary.skill.stomach-ache.noun.2.3",
+    ]) {
+      expectRejected(nodeId);
+    }
+  });
+
+  it("refuses a node id with a wrong prefix or too few segments", () => {
+    for (const nodeId of [
+      "english.grammar.skill.stomach-ache.noun",
+      "other.vocabulary.skill.stomach-ache.noun",
+      "english.vocabulary.skill.noun",
+    ]) {
+      expectRejected(nodeId);
+    }
+  });
+});
