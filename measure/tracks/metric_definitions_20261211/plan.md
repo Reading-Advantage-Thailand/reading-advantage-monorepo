@@ -31,5 +31,6 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 
 ## Phase 3: Production equality
 
-- [ ] 3.1 Read-only production comparison for one Bangkok day on Primary: the collector counts equal the Primary dashboard counts; evidence file with counts only.
+- [~] 3.1 Read-only production comparison for one Bangkok day on Primary: the collector counts equal the Primary dashboard counts; evidence file with counts only.
+  - The comparison has not started. This turn delivers the phase 2 branch: merge of PR #30 into master after the analyzer-reconciliation pin conflict, then a V2 pin refresh on the merged tree.
 - [ ] 3.2 Closeout.
