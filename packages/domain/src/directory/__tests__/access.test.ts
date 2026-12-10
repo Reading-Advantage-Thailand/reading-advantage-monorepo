@@ -40,7 +40,13 @@ describe("student access (ACC-1)", () => {
     ]);
 
     expect(decision).toMatchObject({ allowed: true, rule: "ACC-1", reason: "allowed" });
-    expect(decision.checks).toEqual({ membership: true, seat: true, licence: true, term: true });
+    expect(decision.checks).toEqual({
+      active: true,
+      membership: true,
+      seat: true,
+      licence: true,
+      term: true,
+    });
     expect(db.select).toHaveBeenCalledTimes(1);
   });
 
@@ -79,7 +85,7 @@ describe("student access (ACC-1)", () => {
     expect(decision).toMatchObject({ allowed: false, reason: "seat_released" });
   });
 
-  it("ACC-1: no licence for the subject denies the student (sc_07)", async () => {
+  it("ACC-1/ACC-9: no licence for the subject denies the student (sc_07)", async () => {
     const { decision } = await decide(accessRow(LABELS.studentA1, LABELS.schoolA), [
       LABELS.studentA1,
       LABELS.schoolA,
@@ -87,9 +93,10 @@ describe("student access (ACC-1)", () => {
     ]);
     expect(decision.allowed).toBe(false);
     expect(decision.checks.licence).toBe(false);
+    expect(decision.reason).toBe(scenario("sc_07_zhongwen_not_bought").reason);
   });
 
-  it("ACC-1: the licence of another school gives no access (sc_08)", async () => {
+  it("ACC-1/ACC-9: the licence of another school gives no access (sc_08)", async () => {
     const { decision } = await decide(accessRow(LABELS.studentB1, LABELS.schoolB), [
       LABELS.studentB1,
       LABELS.schoolB,
@@ -97,9 +104,10 @@ describe("student access (ACC-1)", () => {
     ]);
     expect(decision.allowed).toBe(false);
     expect(decision.checks.licence).toBe(false);
+    expect(decision.reason).toBe(scenario("sc_08_science_only_in_school_a").reason);
   });
 
-  it("ACC-1: an expired Math licence denies the student (sc_05)", async () => {
+  it("ACC-1/ACC-9: an expired Math licence denies the student (sc_05)", async () => {
     const { decision } = await decide(accessRow(LABELS.studentB5ExpiredMath, LABELS.schoolB), [
       LABELS.studentB5ExpiredMath,
       LABELS.schoolB,
@@ -107,6 +115,7 @@ describe("student access (ACC-1)", () => {
     ]);
     expect(decision.allowed).toBe(false);
     expect(decision.checks.licence === false || decision.checks.term === false).toBe(true);
+    expect(decision.reason).toBe(scenario("sc_05_expired_math_licence").reason);
   });
 
   it.each(["suspended", "archived"])("ACC-1: a person with the status %s is denied", async (status) => {

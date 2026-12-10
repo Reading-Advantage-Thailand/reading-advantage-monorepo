@@ -56,12 +56,27 @@ export const LABELS = {
   studentB1: "fx-person-b-1",
   studentB5ExpiredMath: "fx-person-b-5",
   teacherBAdminRevoked: "fx-person-b-3",
+  studentRel5: "fx-person-rel5-1",
+  studentRel6One: "fx-person-rel6-1",
+  studentRel6Two: "fx-person-rel6-2",
   licenceEnglishA: "fx-lic-a-english-1",
   licenceScienceA: "fx-lic-a-science-1",
   licenceMathA: "fx-lic-a-math-1",
+  licenceMathAT1: "fx-lic-a-math-t1-first",
+  licenceMathAT1b: "fx-lic-a-math-t1b-second",
   licenceEnglishB: "fx-lic-b-english-1",
   licenceMathBExpired: "fx-lic-b-math-1",
 } as const;
+
+/**
+ * The labels of the rows that break a rule on purpose.
+ * The fixture lists them under `scenario_only_rows`. A test that uses one of
+ * them reads only the rows of that scenario.
+ */
+export function scenarioOnlyRows(): string[] {
+  const value = set["scenario_only_rows"];
+  return Array.isArray(value) ? (value as string[]) : [];
+}
 
 /**
  * Lists the rows of one entity of the fixture.

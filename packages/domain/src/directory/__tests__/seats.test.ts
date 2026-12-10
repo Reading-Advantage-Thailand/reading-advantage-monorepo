@@ -3,6 +3,8 @@
 import { describe, expect, it } from "vitest";
 import {
   directorySeatRefusalSchema,
+  directorySeatReleaseRefusalSchema,
+  directorySeatReleaseResultSchema,
   directorySeatResultSchema,
 } from "@reading-advantage/types/directory";
 import { assignSeat, releaseSeat } from "../index.js";
@@ -376,42 +378,66 @@ describe("seat release (SEAT-4)", () => {
   const SEAT = rows("licence_seats").find((seat) => seat.label === "fx-seat-a-sci-a1");
   const RELEASED = rows("licence_seats").find((seat) => seat.label === "fx-seat-a-sci-a2");
 
-  /** Runs `releaseSeat` over a seat row that the read returns. */
+  /**
+   * Runs `releaseSeat` over a seat row that the read returns.
+   * The request is `DirectorySeatReleaseRequest` (SEAT-4).
+   */
   async function release(seat) {
     const { label: _label, ...seatRow } = seat;
     const db = createMockDb({ selectSequence: [[seatRow]], updateReturning: [{ ...seatRow }] });
+    let result;
     await atInstant(NOW, async () => {
-      await releaseSeat({
+      result = await releaseSeat({
         db,
         actor: actorOf(LABELS.schoolA),
         input: { seat_id: seatRow.id },
       });
     });
-    return db;
+    return { result, db };
   }
 
   it("SEAT-4: a release sets released_at and frees the seat at once", async () => {
-    const db = await release(SEAT);
+    const { result, db } = await release(SEAT);
+    directorySeatReleaseResultSchema.parse(result);
+    expect(result).toMatchObject({ seat_id: SEAT.id, already_released: false });
     expect(updatedRows(db)[0]).toMatchObject({ released_at: expect.anything() });
     expect(new Date(updatedRows(db)[0].released_at).getTime()).toBe(NOW.getTime());
     expect(scenario("sc_47_free_seat_after_release").result).toBe("allowed");
   });
 
   it("SEAT-4: a release keeps the history and deletes no row", async () => {
-    const db = await release(SEAT);
+    const { db } = await release(SEAT);
     expect(db.delete).not.toHaveBeenCalled();
   });
 
   it("SEAT-4: a release writes one audit row", async () => {
-    const db = await release(SEAT);
+    const { db } = await release(SEAT);
     const audit = insertedRows(db).filter((value) => String(value.action ?? "").includes("seat"));
     expect(audit).toHaveLength(1);
   });
 
   it("SEAT-4: a second release changes nothing and writes no audit row (sc_46)", async () => {
-    const db = await release(RELEASED);
+    const { result, db } = await release(RELEASED);
     expect(scenario("sc_46_seat_release_idempotent").result).toBe("allowed");
+    directorySeatReleaseResultSchema.parse(result);
+    expect(result).toMatchObject({ seat_id: RELEASED.id, already_released: true });
     expect(updatedRows(db)).toHaveLength(0);
+    expect(insertedRows(db)).toHaveLength(0);
+  });
+
+  it("SEAT-4: a release of an unknown seat is refused with seat_not_found", async () => {
+    const db = createMockDb({ selectSequence: [[]] });
+    let result;
+    await atInstant(NOW, async () => {
+      result = await releaseSeat({
+        db,
+        actor: actorOf(LABELS.schoolA),
+        input: { seat_id: "00000000-0000-4000-8000-000000009999" },
+      });
+    });
+
+    directorySeatReleaseRefusalSchema.parse(result);
+    expect(result).toMatchObject({ reason: "seat_not_found" });
     expect(insertedRows(db)).toHaveLength(0);
   });
 });

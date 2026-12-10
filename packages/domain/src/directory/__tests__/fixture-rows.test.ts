@@ -11,6 +11,7 @@ import {
   directoryUsernameClaimRowSchema,
 } from "@reading-advantage/types/directory";
 import { fx, omitLabel, rows, scenario } from "./fixtures/load-fixture.js";
+import { isStudentUsername } from "./fixtures/student-username.js";
 
 /**
  * Guards of the fixture loaders of the draft tests (task 1.7).
@@ -37,6 +38,7 @@ const CITED_SCENARIOS = [
   "sc_08_science_only_in_school_a",
   "sc_09_transfer_old_membership_ended",
   "sc_10_transfer_new_membership",
+  "sc_11_transfer_old_seat_released",
   "sc_12_released_seat_grants_nothing",
   "sc_13_revoked_teacher",
   "sc_14_revoked_role_keeps_students",
@@ -48,13 +50,17 @@ const CITED_SCENARIOS = [
   "sc_22_teacher_needs_no_seat",
   "sc_25_class_code_scope",
   "sc_26_seat_scope",
+  "sc_27_seat_last_one_success",
   "sc_28_seat_last_one_full",
   "sc_29_seat_free_available",
   "sc_34_licence_inclusive_end_day",
   "sc_36_membership_inclusive_end_day",
   "sc_37_membership_gap",
   "sc_38_future_revoke_live",
+  "sc_40_licence_dates_overlap",
+  "sc_41_membership_dates_overlap",
   "sc_42_student_two_schools",
+  "sc_43_student_and_staff_role",
   "sc_44_admin_precedence",
   "sc_45_all_programs_fallback",
   "sc_46_seat_release_idempotent",
@@ -62,7 +68,7 @@ const CITED_SCENARIOS = [
   "sc_48_seat_matches_licence",
 ];
 
-describe("fixture rows follow the row contracts (CON-1, CON-3)", () => {
+describe("fixture rows follow the row contracts (CON-3)", () => {
   const contracts = [
     ["schools", directorySchoolRowSchema],
     ["people", directoryPersonRowSchema],
@@ -84,6 +90,20 @@ describe("fixture rows follow the row contracts (CON-1, CON-3)", () => {
   it("CON-3: a label is never a stored id", () => {
     const school = fx("schools", "fx-school-a-1");
     expect(school.id).not.toBe(school.label);
+  });
+});
+
+describe("the student username rule (USR-3)", () => {
+  it("USR-3: every student username of the fixture passes the rule of the lists", () => {
+    const students = rows("people").filter((person) => !String(person.username).includes("@"));
+    expect(students.length).toBeGreaterThan(0);
+    for (const person of students) {
+      expect(isStudentUsername(String(person.username)), String(person.username)).toBe(true);
+    }
+  });
+
+  it("USR-3: the name that the spec names fails the rule", () => {
+    expect(isStudentUsername("fixturefox42")).toBe(false);
   });
 });
 
