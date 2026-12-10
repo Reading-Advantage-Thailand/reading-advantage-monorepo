@@ -1,6 +1,7 @@
+RESULT: FAIL
 # Connection count for the directory
 
-RESULT: FAIL (count dated 2026-12-10). The unverified limit of 50 gives an application budget of 42 (50 - 3 superuser - 5 administration). Basis: both as two named lines. Steady worst case, no overlap: 1,315 connections. Rollout worst case, factor 2: 2,617 connections. Headroom is -1,273 steady and -2,575 with rollout. The gate uses the rollout line. Track 3 stays blocked.
+RESULT: FAIL (count dated 2026-12-10). The unverified limit of 50 gives an application budget of 42 (50 - 3 superuser - 5 administration). Basis: both as two named lines. Steady worst case, no overlap: 1,336 connections. Rollout worst case, factor 2: 2,656 connections. Headroom is -1,294 steady and -2,614 with rollout. The gate uses the rollout line. Track 3 stays blocked.
 
 Track: `directory_contract_20261207`. Phase 1, task 1.4. Gate: FAIL-8. The file holds no secret and no connection string.
 
@@ -45,14 +46,17 @@ No pooler runs in front of the instance today. The deployed Cloud Run services h
 
 ## 3. The two statements the PM runs
 
-This count opened no database connection. The PM runs the two statements below on the instance `cloud-sql` in the project `reading-advantage`. The PM is the person who runs them. Both statements are read-only and change no row.
+This count opened no database connection. The PM runs the statements below on the instance `cloud-sql` in the project `reading-advantage`. The PM is the person who runs them. All statements are read-only and change no row.
 
 ```sql
 SHOW max_connections;
+SHOW superuser_reserved_connections;
 SELECT count(*) FROM pg_stat_activity;
 ```
 
-`SHOW max_connections;` returns the live limit. Replace 50 in section 2 with that value. `SELECT count(*) FROM pg_stat_activity;` returns the open session count today. The value 50 stays marked "unverified until then".
+`SHOW max_connections;` returns the live limit. Replace 50 in section 2 with that value. `SHOW superuser_reserved_connections;` returns the live reserve. Replace 3 in section 2 with that value. `SELECT count(*) FROM pg_stat_activity;` returns the open session count today. That count shows the capacity in use now. The values 50 and 3 stay marked "unverified until then".
+
+The pooler setting of option 2 in section 10 has a third check. The pooler does not exist yet. After a build track creates it, the PM runs `SHOW DATABASES;` and `SHOW CONFIG;` on the pooler admin console. Both are read-only. The PM adds the server cap of every row of `SHOW DATABASES;`. The sum must not exceed the total cap T of section 10. `SHOW CONFIG;` must show a reserve pool of 0 and one pooler instance.
 
 ## 4. Pool size per process
 
@@ -65,17 +69,20 @@ SELECT count(*) FROM pg_stat_activity;
 | Accounting pool | 3 | `packages/db/src/accounting/client.ts:113` |
 | Storytime pool | 3 | `packages/backend/src/modules/storytime-access/runtime.ts:19` |
 | Migration pool | 1 | `packages/db/src/migration.ts:188` |
+| Learning pool of a new subject app | 3, assumed | `packages/db/src/connection-options.ts:49`, `DEFAULT_POOL_MAX`. The apps do not run yet. |
 | Primary evidence pool | 2 | `apps/primary-advantage/lib/primary-evidence-sql.ts:16` |
 
 Primary holds two pools in one process. The main pool holds 3. The evidence queue holds 2, because the route path builds a second client at `apps/primary-advantage/lib/primary-evidence-queue.ts:15`. The `learning-service` holds three pools of 3, so its pool per process is 9. The evidence is `measure/archive/credential_rotation_20261206/inventory.md:278-280`.
 
 The pools per process in section 5 are the sum of the pools of one process. The second Primary pool of 2 is the evidence queue. The directory pool of 2 applies to a learner process (SES-9). The directory pool of 1 applies to a job process.
 
+A new subject app has its own learning database (Q3 of `spec.md`), so it holds a learning pool and a directory pool. The count assumes the default pool of 3 for the learning pool of Science, Math and Zhongwen. The Science app exists in the repository but has no Cloud Run service. The assumption for Math and Zhongwen follows the Primary base that their product pages name.
+
 ## 5. Service caps and worst case
 
 Every service with a pool reaches the shared instance. The database list of the instance holds the databases of each app. The list holds `reading_advantage_v2`, `reading_advantage`, `primary_v2`, `primary_advantage`, `codecamp_advantage`, `sales_advantage`, `marketing`, `accounting`, `company_identity`, `storytime`, `tutor_advantage`, and `tutor_advantage_staging`.
 
-"Steady worst case" below means current cap times pools per process. "Rollout worst case" adds the factor of 2 of section 7. New apps have no current cap. Their worst case uses the planned caps of the earlier version of this file: 2 for Science, Math and Zhongwen, and 3 for the console.
+"Steady worst case" below means current cap times pools per process. "Rollout worst case" adds the factor of 2 of section 7. New apps have no current cap. Their worst case uses the planned caps of the earlier version of this file: 2 for Science, Math and Zhongwen, and 3 for the console. Each new subject app holds its own learning pool of 3 and a directory pool of 2. The console holds a directory pool of 2 only.
 
 | Service | Current cap | Proposed cap | Pools per process (explicit sum) | Steady worst case | Rollout worst case |
 | --- | --- | --- | --- | --- | --- |
@@ -92,11 +99,11 @@ Every service with a pool reaches the shared instance. The database list of the 
 | `finance-mlm-service` | 3 | 1 | 3 application = 3 | 3 × 3 = 9 | 9 × 2 = 18 |
 | `identity-service` | 3 | 1 | 3 company identity = 3 | 3 × 3 = 9 | 9 × 2 = 18 |
 | `learning-service` | 3 | 1 | 3 + 3 + 3 = 9 | 3 × 9 = 27 | 27 × 2 = 54 |
-| `science-advantage`, proposed | none | 2 | 2 directory = 2 | 2 × 2 = 4 | 4 × 2 = 8 |
-| `math-advantage`, proposed | none | 2 | 2 directory = 2 | 2 × 2 = 4 | 4 × 2 = 8 |
-| `zhongwen-advantage`, proposed | none | 2 | 2 directory = 2 | 2 × 2 = 4 | 4 × 2 = 8 |
+| `science-advantage`, proposed | none | 2 | 3 learning + 2 directory = 5 | 2 × 5 = 10 | 10 × 2 = 20 |
+| `math-advantage`, proposed | none | 2 | 3 learning + 2 directory = 5 | 2 × 5 = 10 | 10 × 2 = 20 |
+| `zhongwen-advantage`, proposed | none | 2 | 3 learning + 2 directory = 5 | 2 × 5 = 10 | 10 × 2 = 20 |
 | `console`, proposed | none | 3 | 2 directory = 2 | 3 × 2 = 6 | 6 × 2 = 12 |
-| Sum of the service rows | | | | 20 + 140 + 50 + 60 + 300 + 300 + 300 + 30 + 30 + 9 + 9 + 9 + 27 + 4 + 4 + 4 + 6 = 1,302 | 40 + 280 + 100 + 120 + 600 + 600 + 600 + 60 + 60 + 18 + 18 + 18 + 54 + 8 + 8 + 8 + 12 = 2,604 |
+| Sum of the service rows | | | | 20 + 140 + 50 + 60 + 300 + 300 + 300 + 30 + 30 + 9 + 9 + 9 + 27 + 4 + 4 + 4 + 6 = 1,320 | 40 + 280 + 100 + 120 + 600 + 600 + 600 + 60 + 60 + 18 + 18 + 18 + 54 + 20 + 20 + 20 + 12 = 2,640 |
 
 The services `www-reading-advantage`, `student-liff` and `tutor-pwa` hold no database pool. They add 0. The rollout overlap of section 7 is in each rollout cell.
 
@@ -139,7 +146,11 @@ Each job runs one task and holds one connection. The job list of the reading-adv
 
 The build steps run the Cloud SQL proxy during a deploy. Two such steps can run at once, as the guard and the migration in `apps/primary-advantage/cloudbuild-traffic.yaml:35` and `apps/primary-advantage/cloudbuild-traffic.yaml:44`. They add 2.
 
-Six day-facts jobs add one connection each. They add 6. The jobs and the proxies add 5 + 2 + 6 = 13.
+Six day-facts jobs add one connection each. They add 6.
+
+The mirror job of MAP-2 and MAP-4 runs each hour in school hours. One execution reads the Primary database, reads the Reading database and writes the directory. It holds 1 + 1 + 1 = 3 connections. The count assumes one execution at a time. A build track must enforce this with a lock or with one task and parallelism 1. A job does not run as a revision, so the factor of 2 does not apply.
+
+The jobs and the proxies add 5 + 2 + 6 + 3 = 16.
 
 ## 9. The worst case against the budget
 
@@ -149,54 +160,80 @@ Basis: both as two named lines. The steady line assumes no rollout overlap. The 
 | --- | --- | --- | --- |
 | Before the directory, capped services, steady | 1,216 + 13 = 1,229 | 42 | -1,187 |
 | Before the directory, capped services with rollout | 2,432 + 13 = 2,445 | 42 | -2,403 |
-| After the directory, capped services, steady | 1,216 + 86 = 1,302, then 1,302 + 13 = 1,315 | 42 | -1,273 |
-| After the directory, capped services with rollout | 2,432 + 172 = 2,604, then 2,604 + 13 = 2,617 | 42 | -2,575 |
-| After the directory, all services with rollout | 2,617 + 42,000 = 44,617 | 42 | -44,575 |
+| After the directory, capped services, steady | 1,216 + 104 = 1,320, then 1,320 + 16 = 1,336 | 42 | -1,294 |
+| After the directory, capped services with rollout | 2,432 + 208 = 2,640, then 2,640 + 16 = 2,656 | 42 | -2,614 |
+| After the directory, all services with rollout | 2,656 + 42,000 = 44,656 | 42 | -44,614 |
 
-The directory pool adds 2 per learner process. The steady addition is 8 + 40 + 20 + 4 + 4 + 4 + 6 = 86. The rollout addition is 2 × 86 = 172. Jobs and proxies add 13 in every case: 5 jobs, 2 proxy steps and 6 day-facts jobs.
+The steady addition has two parts. The directory pools add 8 + 40 + 20 + 4 + 4 + 4 + 6 = 86. The learning pools of the three new subject apps add 2 × 3 + 2 × 3 + 2 × 3 = 18. The steady addition is 86 + 18 = 104. The rollout addition is 2 × 104 = 208. The jobs and the proxies of section 8 add 16 in every case after the directory. The 16 is 5 jobs, 2 proxy steps, 6 day-facts jobs and 3 for the mirror job. Before the directory they add 13, because the mirror job does not exist.
 
 The directory pool of 2 per learner process is not the cause. The declared caps of the existing services exceed the budget before the directory exists. The instance relies on most services scaling to zero when idle. The idle state today holds 6 connections. The services with one minimum instance are Sales at 3 and Codecamp in its own project at 3.
 
 ## 10. No-spend options, in order of preference
 
-The numbers below use the proposed caps of section 5, the rollout factor of 2 and the directory pools of SES-9. The budget is 42. At the proposed caps alone, the worst case is 287 = 274 + 13. The 274 is the sum of 22 service values. 20 + 28 + 10 + 18 + 12 + 12 + 18 + 18 + 18 + 6 + 6 + 6 + 18 + 8 + 8 + 8 + 12 + 12 + 6 + 6 + 6 + 18 = 274. The 13 is jobs and proxies. Headroom: 42 - 287 = -245. It does not fit.
+The numbers below use the proposed caps of section 5, the rollout factor of 2 and the directory pools of SES-9. They include the learning pools of the new subject apps and the mirror job. The budget is 42. At the proposed caps alone, the worst case is 326 = 310 + 16. The 310 is the sum of 22 service values. 20 + 28 + 10 + 18 + 12 + 12 + 18 + 18 + 18 + 6 + 6 + 6 + 18 + 20 + 20 + 20 + 12 + 12 + 6 + 6 + 6 + 18 = 310. The 16 is jobs and proxies. Headroom: 42 - 326 = -284. It does not fit.
 
 ### Option 1: smaller pools per process
 
 Set every pool to 1 connection. Set the directory pool to 1 for a learner process and 1 for a job. Add an idle timeout so a closed request frees its connection. The idle timeout lowers the steady state. It does not lower the worst case, because the gate assumes every pool is full.
 
-Worst case: 115 = 102 + 6 + 5 + 2. The 22 services give 8 + 12 + 4 + 6 + 4 + 4 + 6 + 6 + 6 + 2 + 2 + 2 + 6 + 4 + 4 + 4 + 6 + 4 + 2 + 2 + 2 + 6 = 102. The 6 is the day-facts jobs. The 5 and the 2 are the jobs and the proxy. Headroom: 42 - 115 = -73. It does not fit.
+Worst case: 130 = 114 + 6 + 5 + 2 + 3. The 22 services give 8 + 12 + 4 + 6 + 4 + 4 + 6 + 6 + 6 + 2 + 2 + 2 + 6 + 8 + 8 + 8 + 6 + 4 + 2 + 2 + 2 + 6 = 114. The 6 is the day-facts jobs. The 5 and the 2 are the jobs and the proxy. The 3 is the mirror job. Headroom: 42 - 130 = -88. It does not fit.
 
 ### Option 2: one shared pooler for the services
 
-Run one PgBouncer service in transaction mode on Cloud Run in the project `reading-advantage`. A managed pooler from the platform gives the same cap if the platform offers one. The pooler holds a server pool of N connections to `cloud-sql`. No tier change is needed.
+Run one PgBouncer service in transaction mode on Cloud Run in the project `reading-advantage`. A managed pooler from the platform gives the same cap if the platform offers one. No tier change is needed.
 
-Connection math: the clients connect to the pooler. The service clients reach 2,604 at the current caps with rollout, or 102 after option 1. The six day-facts jobs also connect to the pooler. These are client connections. They do not count against the instance. The pooler connects to the server with N connections. The pooler can run two revisions, so the server sees at most 2 × N. Choose N = 16. The server sees 2 × 16 = 32. Add 7 direct job and proxy connections. Worst case: 32 + 7 = 39. Headroom: 42 - 39 = 3. It fits with no spend.
+The cap rule is a total server cap T across all database and role pairs. A cap for each pair is not enough. A pooler holds a server pool for each pair of database and role. The pairs multiply the connections that the instance sees. PgBouncer has no single setting for the total. The build track sets a cap for each database, with one pooled role for each database. The caps must add up to T. The reserve pool must be 0, because it adds connections above the cap. The pooler runs as one instance only. A second instance would hold its own pools.
 
-The app code already supports a pooler. `packages/db/src/connection-options.ts:69` sets `prepare: false` for a pooler. The routes of the jobs can use the pooler too. Then the 7 direct connections go away and the server sees only 32.
+Choose T = 17. The pairs and their caps are:
+
+- Directory 3, Primary 2, Reading 2.
+- Storytime 1, Science 1, Math 1, Zhongwen 1.
+- Company identity 1, Codecamp 1, Sales 1, Marketing 1, Accounting 1.
+- Tutor 1.
+
+T = 3 + 2 + 2 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 17. The count assumes one role for each database. The count also assumes that the Admin console, Finance and Identity services use databases in this list. The pairs for these services are not verified.
+
+Connection math: the clients connect to the pooler. These are client connections. They do not count against the instance. The six day-facts jobs and the mirror job also connect to the pooler. The pooler runs as two revisions during a deploy, so the server sees at most 2 × 17 = 34. Add 7 direct connections: 5 jobs and 2 proxy steps. Worst case: 34 + 7 = 41. Headroom: 42 - 41 = 1. It fits with 1 to spare.
+
+The earlier count used N = 16 and did not state a total across pairs. A cap of 16 for each of 13 pairs allows 13 × 16 = 208 server connections. The total cap rule replaces that figure.
+
+The fit holds only if both conditions hold. The live `max_connections` is 50 or more. The live `superuser_reserved_connections` is 3 or less. Section 3 names the statements. The margin is 1, so any new pair or any higher cap breaks the fit.
+
+The app code already supports a pooler. `packages/db/src/connection-options.ts:69` sets `prepare: false` for a pooler. The routes of the jobs can use the pooler too. Then the 7 direct connections go away and the server sees only 34.
+
+Counts as no-spend only if the pooler runs on capacity we already pay for. The PM checks that before a build track uses this option. Section 11 lists it as not verified.
 
 ### Option 3: fewer instances of an app
 
 Lower `max-instances` to 1 for every app. Keep the current pools of 3, 5 and 9. Keep the directory pool of 2.
 
-Worst case: 177 = 106 + 16 + 42 + 6 + 7. The 106 is the 13 services of section 5 at one instance. The 16 is the four new apps at one instance. The 42 is the five services of section 6 at one instance. The 6 is the day-facts jobs. The 7 is the five jobs and two proxies. Headroom: 42 - 177 = -135. It does not fit.
+Worst case: 198 = 106 + 34 + 42 + 6 + 7 + 3. The 106 is the 13 services of section 5 at one instance. The 34 is the four new apps at one instance: 10 + 10 + 10 + 4. The 42 is the five services of section 6 at one instance. The 6 is the day-facts jobs. The 7 is the five jobs and two proxies. The 3 is the mirror job. Headroom: 42 - 198 = -156. It does not fit.
 
 User-facing risk: one instance serves all traffic of an app. A traffic spike gives slow responses or errors. A rolling deploy has no second instance to absorb requests. An instance restart causes a visible sign-in delay.
 
 ### Combination that fits with no spend
 
-Only option 2 fits with no spend. Options 1 and 3, alone or together, do not fit. Options 1 and 3 together give 73 = 60 + 6 + 7. The 22 services give 4 + 6 + 4 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 6 = 60. Headroom: 42 - 73 = -31. Combine option 2 with option 1 if the team also wants smaller client pools. The server cap stays at N = 16.
+Only option 2 fits with no spend. Options 1 and 3, alone or together, do not fit. Options 1 and 3 together give 82 = 66 + 6 + 7 + 3. The 22 services give 4 + 6 + 4 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 6 + 4 + 4 + 4 + 2 + 2 + 2 + 2 + 2 + 6 = 66. Headroom: 42 - 82 = -40. Combine option 2 with option 1 if the team also wants smaller client pools. The server total stays at T = 17.
 
 ### Daniel's gate, only when a build track needs it and no no-spend option fits
 
-Raise the tier to `db-n1-standard-1` or a larger tier. The memory class starts at 3.75 GB. `max_connections` becomes 100, unverified until section 3. The application budget becomes 100 - 3 - 5 = 92. The proposed-cap worst case of 287 still exceeds 92. The pooler of option 2 is still needed. This is a spend decision for the owner. Track 1 opens no Task.
+Raise the tier to `db-n1-standard-1` or a larger tier. The memory class starts at 3.75 GB. `max_connections` becomes 100, unverified until section 3. The application budget becomes 100 - 3 - 5 = 92. The proposed-cap worst case of 326 still exceeds 92. The pooler of option 2 is still needed. This is a spend decision for the owner. Track 1 opens no Task.
 
 ## 11. What this count could not verify
 
 - The live `max_connections` value and the open session count today. Section 3 names the two statements and the person who runs them. The value 50 stays unverified until then.
 - The pool size of the Tutor `learning-service`. That code lives in another repository. The count assumes 3 per pool.
+- The learning pool of Science, Math and Zhongwen. The apps do not run. The count assumes 3 per app, with a cap of 2.
+- The mirror job. It does not exist. The count assumes 3 connections and one execution at a time.
+- The pooler. It does not exist. The pair list, one role for each database, and the cost of the pooler service are not verified. The per-database cap as a way to bound the total is also not verified. The PM checks the pooler setting as section 3 describes.
 - The instance behind each database secret. The database list of the instance holds the database of each app, which supports the mapping.
 - The current `max-instances` of the five services in section 6. The count assumes 1,000, and notes the documented default of 100.
 - The live cap of a service during a deploy. Section 7 assumes a rollout factor of 2.
 
 No production write, migration, DNS change or cloud login was made for this revision. No commit to another branch was made.
+
+## 12. Gate decision
+
+Date: 2026-12-10. Result: FAIL.
+
+Gate decision: no spend now. Track 3 stays blocked until a revised count passes. A spend request goes to Daniel only when a build track needs it and no no-spend option fits. Next step: the PM runs the statements of section 3 and reports the live values. Track 1 opens no Task.
