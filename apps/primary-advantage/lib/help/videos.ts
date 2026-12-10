@@ -116,5 +116,6 @@ export const HELP_VIDEOS: readonly HelpVideo[] = [
   { id: "I26", audience: "student", format: "9x16", routes: ["/student/games/apk/rune-forge-chamber"], general: false, title: { th: "Rune Forge Chamber", en: "Play Rune Forge Chamber: build the sentence" }, durationSec: 30, enabled: true },
   { id: "I27", audience: "student", format: "9x16", routes: ["/student/games/apk/sorcerer-ziggurat"], general: false, title: { th: "Sorcerer's Ziggurat", en: "Play Sorcerer's Ziggurat: build the sentence" }, durationSec: 32, enabled: true },
   { id: "I28", audience: "student", format: "9x16", routes: ["/student/games/apk/storm-castle-tower"], general: false, title: { th: "Storm Castle Tower", en: "Play Storm Castle Tower: build the sentence" }, durationSec: 32, enabled: true },
+  { id: "I29", audience: "student", format: "9x16", routes: ["/student/games/apk/typing-duel"], general: false, title: { th: "Typing Duel", en: "Play Typing Duel: type the saved word to strike the enemy" }, durationSec: 1, enabled: false },
   { id: "A4", audience: "parent", format: "16x9", routes: [], general: false, title: { th: "สำหรับผู้ปกครอง: ฮีโร่ GP และรีดี้", en: "For parents: heroes, GP, and Reedy" }, durationSec: 54, enabled: true },
 ];

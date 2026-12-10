@@ -48,7 +48,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("gameCardsFor", () => {
   it("opens every game when the student has enough saved items, and never lists Monster Encounters", () => {
     const cards = gameCardsFor(practice(10, 8));
-    expect(cards.length).toBe(28);
+    expect(cards.length).toBe(29);
     expect(cards.every((c) => c.missing.vocabulary === 0 && c.missing.sentences === 0)).toBe(true);
     expect(cards.map((c) => c.game.id)).not.toContain("monster-encounters");
   });
