@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+track: primary_levels_prod_import_20261210
+phase: Phase 0c: parser fix for a vocabulary id without a part of speech, Red and Green
+task: 0.5
+phase_base_sha: db9fe5d8ddcdf00f4b57c61f5f4e2e92de86c3e4
+role_base_sha: b6f08098cbc16adc9f2f717c7d41c96610ee8fca
+implementation_commit: 66b7fe18d
+pin_commit: 1313261c2
+status: pass
+tasks_done: 0.5 [x] `66b7fe1`
+tasks_deferred: none
+red_command: pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/__tests__/mapping.test.ts (before fix: 3 failed, 26 passed; after: exit 0, 29 passed)
+gates: domain test exit 0 (187 files passed, 4 skipped; 2467 tests passed, 19 skipped); check-types exit 0; lint exit 0 (0 errors, 38 warnings); architecture check v2 with and without --skip-input-snapshot-pin exit 0, parseErrors=0
+new_files: none (this log only)
+changed_files: packages/domain/src/primary-books/mapping.ts; packages/domain/src/primary-books/__tests__/mapping.test.ts (one old test entry); packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json
+handoff: One old test, "refuses a node id with a wrong prefix or too few segments", listed english.vocabulary.skill.noun (four segments) as a reject. This contradicts the new rule. I changed it to english.vocabulary.skill (three segments). No Red test was changed. Unique key is (article_id, node_id); nothing keys a node by word+pos. coverage.ts matches a node by word and splits pos on "-": a no-pos node has pos equal to its word, so a glossary entry may report a pos mismatch. This is a report only, not a key.
+END_MEASURE_AGENT_RESULT
