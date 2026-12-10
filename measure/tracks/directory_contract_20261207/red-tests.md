@@ -1,12 +1,14 @@
 # Red tests: the auth adapter and the directory port (track 2)
 
-Status: DRAFT. The files are drafts. They are not proof of Red.
+Status: DRAFT. The files are drafts with a `.draft` extension. They are not proof of Red.
 
 Revision round 4. The spec (round 4 commit `38dce1dc6` and the figures commit `12c9ee6d3`) is final for this round. The schema and contracts (commits `5d6a500f7`, `e4a53e7bf`, `68079eaa1`) and the fixture (commit `5666cfedb`) are final too. The drafts follow them.
 
 ## What a draft means
 
 Track 1 adds no production code (PM order of 2026-12-10). So no stub exists. Every draft file imports a module that does not exist yet.
+
+The `.draft` extension keeps the test run and the architecture analyzer from reading a file. Track 2 renames each file back with `git mv` when its module exists.
 
 The only proof today is "module not found". That error shows that the file loads and that the module is missing. It does not show a failed behaviour.
 
@@ -20,13 +22,15 @@ Each draft file starts with `// @ts-nocheck`. The line keeps `tsc` of `packages/
 
 Run all commands from the repository root.
 
+Vitest matches no `.draft` file today. The commands below apply after track 2 renames the files back.
+
 ```bash
 pnpm --filter @reading-advantage/types build
 pnpm --filter @reading-advantage/auth exec vitest run src/__tests__/account-adapter
 pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__
 ```
 
-Result today: both test commands exit with status 1. Every draft file fails to load with `Cannot find module`. The guard file `fixture-rows.test.ts` needs no module of track 2, and it passes.
+Result after the rename: both test commands exit with status 1. Every draft file fails to load with `Cannot find module`. The guard file `fixture-rows.test.ts` needs no module of track 2, and it passes.
 
 The domain suite imports `@reading-advantage/types/directory`. That path resolves to the built `dist` of the types package. The first command builds it. The `dist` folder is not tracked, so run it again after a change of the contracts.
 
@@ -35,11 +39,11 @@ The guard file reads `packages/db/src/student-usernames.ts` as text. It builds t
 Existing suites must still pass. Run these two commands:
 
 ```bash
-pnpm --filter @reading-advantage/auth exec vitest run --exclude "**/account-adapter/**"
+pnpm --filter @reading-advantage/auth test
 pnpm --filter @reading-advantage/api exec vitest run src/routes/auth/__tests__
 ```
 
-Both commands exit with status 0. The `pnpm --filter @reading-advantage/auth test` command exits with status 1 while the draft files exist. Only the draft files fail.
+Both commands exit with status 0. The parked `.draft` files are not in the run.
 
 ## Test files: auth adapter
 
@@ -47,12 +51,12 @@ The folder is `packages/auth/src/__tests__/account-adapter/`. Each test name sta
 
 | File | Rule ids | What the adapter must do | Failing reason today |
 |---|---|---|---|
-| `mode-selection.test.ts` | SES-1, SES-9, SES-15 | Select `local` or `directory` from `AUTH_ACCOUNT_STORE`. Default `local`. Refuse an unknown value. Hold both cookie names in one constant. Name the cookie `__Secure-ra_session` on `.reading-advantage.com` in production directory mode. Use `ra_session` with no `Domain` outside production. Keep `session_token` in local mode. Return pool size 2 for a learner process and 1 for a job process. In local mode, never call the directory port. Clear the cookie with `Max-Age=0`, the same `Domain` and the same `Path`. | Module `account-adapter/index.js` not found. |
-| `session-lifecycle.test.ts` | SES-2, SES-3, SES-4, SES-6, SES-7, SES-15, ACC-5, MOD-6 | Return a 32-byte hex token. Store only its SHA-256 hash. Make the session `id` as random text. Send `createSession` exactly the twelve fields of section 18.1, and use no return value of it. Apply the student rules to every program. Give teachers and admins 7 days with no idle limit. Cap live sessions at 10 and end the oldest. Create a session in one transaction under a person lock for every role. Set the cookie `Expires` to `expires_at`. Honour the session end, the idle and the last-seen boundaries. Delete by the hash of the token in one transaction, and delete no other row for an unknown token. Read once for each request. Fail closed. Take the school from the session. Run `chooseSchool` in one transaction. | Module `account-adapter/index.js` not found. |
-| `code-only-sessions.test.ts` | SES-3, SES-5, SES-10, SES-14, ACC-5 | Send `resolveStudentLogin` the fields of the three methods and nothing else: `classCode` and `studentId` (and `pictures`), or `token`. Answer 401 and create no session when the port gives null. Make a `code_only` session from a class login. Fill `class_id`, `class_login_session_id` and `origin_program`. Keep picture and QR sign-in `full`. End at the first of the student end and the class login `expires_at`. Open a page only when the page allows code-only, names the same class and runs in the same program. Never gain strength. Close a class login with the port `closeClassLogin` and then `deleteSessionsByClassLogin` in one transaction. A failed delete rolls back the close. A second close changes nothing. The sessions of another class login stay. | Module `account-adapter/index.js` not found. |
-| `rate-limit-and-audit.test.ts` | SES-9, SES-10, SES-13, SES-16, MEM-1, ACC-3, PRV-5 | Expose the six calls and `adapter.session` with `create`, `validate`, `delete`, `chooseSchool` and `closeClassLogin`. Check the username bucket and the IP bucket as two buckets before the password. Refuse with 429. Count a failure in both buckets. Return 503 on a database error and count no failure. Hold the bucket rule: 5 and 30 in 15 minutes. Translate the adapter key to the port identifier for both kinds, with no `kind:` prefix. Keep the `kind:` store key in local mode. Write audit rows with ids only: no token, hash, password, username or name. Answer 403 `PASSWORD_CHANGE_REQUIRED` for a temporary password. Adopt a legacy hash on the first good sign-in. Verify the current password before a change. Map a refused access decision to 403. | Modules `account-adapter/index.js` and `account-adapter/rate-limit.js` not found. |
+| `mode-selection.test.ts.draft` | SES-1, SES-9, SES-15 | Select `local` or `directory` from `AUTH_ACCOUNT_STORE`. Default `local`. Refuse an unknown value. Hold both cookie names in one constant. Name the cookie `__Secure-ra_session` on `.reading-advantage.com` in production directory mode. Use `ra_session` with no `Domain` outside production. Keep `session_token` in local mode. Return pool size 2 for a learner process and 1 for a job process. In local mode, never call the directory port. Clear the cookie with `Max-Age=0`, the same `Domain` and the same `Path`. | Module `account-adapter/index.js` not found. |
+| `session-lifecycle.test.ts.draft` | SES-2, SES-3, SES-4, SES-6, SES-7, SES-15, ACC-5, MOD-6 | Return a 32-byte hex token. Store only its SHA-256 hash. Make the session `id` as random text. Send `createSession` exactly the twelve fields of section 18.1, and use no return value of it. Apply the student rules to every program. Give teachers and admins 7 days with no idle limit. Cap live sessions at 10 and end the oldest. Create a session in one transaction under a person lock for every role. Set the cookie `Expires` to `expires_at`. Honour the session end, the idle and the last-seen boundaries. Delete by the hash of the token in one transaction, and delete no other row for an unknown token. Read once for each request. Fail closed. Take the school from the session. Run `chooseSchool` in one transaction. | Module `account-adapter/index.js` not found. |
+| `code-only-sessions.test.ts.draft` | SES-3, SES-5, SES-10, SES-14, ACC-5 | Send `resolveStudentLogin` the fields of the three methods and nothing else: `classCode` and `studentId` (and `pictures`), or `token`. Answer 401 and create no session when the port gives null. Make a `code_only` session from a class login. Fill `class_id`, `class_login_session_id` and `origin_program`. Keep picture and QR sign-in `full`. End at the first of the student end and the class login `expires_at`. Open a page only when the page allows code-only, names the same class and runs in the same program. Never gain strength. Close a class login with the port `closeClassLogin` and then `deleteSessionsByClassLogin` in one transaction. A failed delete rolls back the close. A second close changes nothing. The sessions of another class login stay. | Module `account-adapter/index.js` not found. |
+| `rate-limit-and-audit.test.ts.draft` | SES-9, SES-10, SES-13, SES-16, MEM-1, ACC-3, PRV-5 | Expose the six calls and `adapter.session` with `create`, `validate`, `delete`, `chooseSchool` and `closeClassLogin`. Check the username bucket and the IP bucket as two buckets before the password. Refuse with 429. Count a failure in both buckets. Return 503 on a database error and count no failure. Hold the bucket rule: 5 and 30 in 15 minutes. Translate the adapter key to the port identifier for both kinds, with no `kind:` prefix. Keep the `kind:` store key in local mode. Write audit rows with ids only: no token, hash, password, username or name. Answer 403 `PASSWORD_CHANGE_REQUIRED` for a temporary password. Adopt a legacy hash on the first good sign-in. Verify the current password before a change. Map a refused access decision to 403. | Modules `account-adapter/index.js` and `account-adapter/rate-limit.js` not found. |
 
-Support files `fixtures/load-fixture.ts` and `fixtures/make-adapter.ts` hold the loader and the builders. The second file imports the missing module, so it fails to load too.
+Support files `fixtures/load-fixture.ts` and `fixtures/make-adapter.ts.draft` hold the loader and the builders. The second file imports the missing module, so it fails to load too.
 
 ## Test files: directory port
 
@@ -60,15 +64,15 @@ The folder is `packages/domain/src/directory/__tests__/`. The tests use `createM
 
 | File | Rule ids | What the port must do | Failing reason today |
 |---|---|---|---|
-| `access.test.ts` | ACC-1, ACC-2, ACC-3, ACC-5, ACC-6, ACC-7, ACC-9, SEAT-3, SEAT-5 | Decide the access of a student (membership, seat, licence, term) and of a teacher or admin (membership, licence, no seat) in one read. Return a decision that parses with `directoryAccessDecisionSchema`. Use the Bangkok day D. Apply the date bounds, the revoke instant, the licence status, the person status and the school status. Give `licence_inactive` to a licence with status `expired` even after its end day, and `licence_out_of_term` to an active licence whose dates exclude D, also for a teacher. Use one English seat for Primary, Reading, Storytime and Games. | Module `directory/index.js` not found. |
-| `memberships.test.ts` | ACC-5, MEM-1, MEM-2, MEM-5, MOD-6 | Scope the admin role by the membership of the active school. Let a live program row win over an all-programs row. Let a revoked or ended program row never block the all-programs row. Give ADMIN when TEACHER and ADMIN overlap at one specificity. Let a program `TEACHER` row win over an all-programs `ADMIN` row for that program, and give ADMIN for the other programs. Give each program of parallel `STUDENT` rows its own row. | Module `directory/index.js` not found. |
-| `seats.test.ts` | SEAT-1, SEAT-2, SEAT-3, SEAT-4, SEAT-5, REL-1, REL-2, LCK-1 | Assign a seat in one transaction under the person lock and the licence lock. Check in the order of SEAT-2. Return `already_held` for a repeat request. Leave one winner when two requests take the last seat. Copy school, subject and term from the licence. Refuse a holder that is not an active student of the school. Release with `released_at`, write an audit row, and change nothing on a second release. | Module `directory/index.js` not found. |
-| `usernames.test.ts` | USR-1, USR-2, USR-3, USR-4, USR-6, USR-7, USR-8, USR-9, USR-10, LCK-1, PRV-5 | Compute the canonical form (NFKC, trim, lower case). Refuse a collision with a `people` row or a claim of the same program or another program. Never block the owner of a claim. Write one audit row of ids only on a refusal: no username, canonical form, e-mail or name. Merge nothing. Refuse the prefixes in one constant. Skip Storytime. Apply the e-mail rule of USR-7 to a `person` claim only. Refuse an empty and a blank name with `username_empty` and a null `canonical`, and keep the order of USR-9. Store a `local` claim with its local id. Convert the `local` claim of the same owner in place and change nothing on a repeat. Take the claim lock before the first read. | Module `directory/index.js` not found. |
-| `licence-writers.test.ts` | REL-3, REL-4, SEAT-1, SEAT-7, SYN-1 | Refuse a licence whose days overlap a live licence of the same school and subject. Refuse a second licence of one school, subject and term. Ignore a cancelled licence in both checks. Refuse a seat count below the live seats. Take the licence lock. Release every unreleased seat of a cancelled licence in the same transaction, write one audit row for each seat, and delete no row. Let a new licence of the same school, subject and term key give a seat to the same person with no `seat_held`. Raise the version of the school and write one audit row for the licence in the same transaction. Let only `SYSTEM` write a licence. | Module `directory/licence-writers.js` not found. |
-| `membership-writers.test.ts` | REL-5, REL-6, MEM-5, MEM-6, SEAT-4 | Refuse two overlapping rows of one person, school, program and role, with both ends counted. Refuse a second live `STUDENT` school. Refuse a `STUDENT` row beside an overlapping `TEACHER` or `ADMIN` row, in any school, with `student_and_staff_overlap`. Accept parallel `STUDENT` rows of one school. Accept a `TEACHER` row beside an `ADMIN` row. Ignore a revoked row. End an all-programs row at the day before D and add the other programs from D. Release the seat of a subject only when no other live `STUDENT` row covers it: ending one English program row keeps the English seat, and ending the last one releases it. | Module `directory/membership-writers.js` not found. |
-| `transfer.test.ts` | MEM-3, CLS-1, SEAT-2, SEAT-4, SYN-1 | End the old rows at D minus 1, release the old seat before the new seat request, and start the new rows at D. Refuse a person who owns a class that is not archived. Fail the whole transfer when one seat request is refused. Raise the version of both schools and write one audit row in one transaction. | Module `directory/transfer.js` not found. |
-| `school-area.test.ts` | ACC-8, DSH-6 | Open the school area to a live `ADMIN` or `TEACHER` of that school. Need no licence and no seat. Ignore the program key of the row. Refuse a revoked row, an ended row, a student-only person and an inactive person or school. | Module `directory/index.js` not found. |
-| `port.test.ts` | SES-2, SES-3, SES-6, SES-7, SES-10, SES-13, SES-14, SES-16 | Implement every member of the auth `DirectoryPort`. Run `transaction` on one database transaction, and reject on a throw. Lock the person row `FOR UPDATE`. Store `id` and `token_hash` in `createSession` and return nothing. Set `closed_at` in `closeClassLogin` and change nothing on a second call. Read once in `validateSession`, write nothing, return the members of section 18.1, and give null for an unknown hash. Give null from `resolveStudentLogin` for each of the three methods when no row matches. Read and write a bucket row by `kind` and `identifier`. | Module `directory/port.js` not found. |
+| `access.test.ts.draft` | ACC-1, ACC-2, ACC-3, ACC-5, ACC-6, ACC-7, ACC-9, SEAT-3, SEAT-5 | Decide the access of a student (membership, seat, licence, term) and of a teacher or admin (membership, licence, no seat) in one read. Return a decision that parses with `directoryAccessDecisionSchema`. Use the Bangkok day D. Apply the date bounds, the revoke instant, the licence status, the person status and the school status. Give `licence_inactive` to a licence with status `expired` even after its end day, and `licence_out_of_term` to an active licence whose dates exclude D, also for a teacher. Use one English seat for Primary, Reading, Storytime and Games. | Module `directory/index.js` not found. |
+| `memberships.test.ts.draft` | ACC-5, MEM-1, MEM-2, MEM-5, MOD-6 | Scope the admin role by the membership of the active school. Let a live program row win over an all-programs row. Let a revoked or ended program row never block the all-programs row. Give ADMIN when TEACHER and ADMIN overlap at one specificity. Let a program `TEACHER` row win over an all-programs `ADMIN` row for that program, and give ADMIN for the other programs. Give each program of parallel `STUDENT` rows its own row. | Module `directory/index.js` not found. |
+| `seats.test.ts.draft` | SEAT-1, SEAT-2, SEAT-3, SEAT-4, SEAT-5, REL-1, REL-2, LCK-1 | Assign a seat in one transaction under the person lock and the licence lock. Check in the order of SEAT-2. Return `already_held` for a repeat request. Leave one winner when two requests take the last seat. Copy school, subject and term from the licence. Refuse a holder that is not an active student of the school. Release with `released_at`, write an audit row, and change nothing on a second release. | Module `directory/index.js` not found. |
+| `usernames.test.ts.draft` | USR-1, USR-2, USR-3, USR-4, USR-6, USR-7, USR-8, USR-9, USR-10, LCK-1, PRV-5 | Compute the canonical form (NFKC, trim, lower case). Refuse a collision with a `people` row or a claim of the same program or another program. Never block the owner of a claim. Write one audit row of ids only on a refusal: no username, canonical form, e-mail or name. Merge nothing. Refuse the prefixes in one constant. Skip Storytime. Apply the e-mail rule of USR-7 to a `person` claim only. Refuse an empty and a blank name with `username_empty` and a null `canonical`, and keep the order of USR-9. Store a `local` claim with its local id. Convert the `local` claim of the same owner in place and change nothing on a repeat. Take the claim lock before the first read. | Module `directory/index.js` not found. |
+| `licence-writers.test.ts.draft` | REL-3, REL-4, SEAT-1, SEAT-7, SYN-1 | Refuse a licence whose days overlap a live licence of the same school and subject. Refuse a second licence of one school, subject and term. Ignore a cancelled licence in both checks. Refuse a seat count below the live seats. Take the licence lock. Release every unreleased seat of a cancelled licence in the same transaction, write one audit row for each seat, and delete no row. Let a new licence of the same school, subject and term key give a seat to the same person with no `seat_held`. Raise the version of the school and write one audit row for the licence in the same transaction. Let only `SYSTEM` write a licence. | Module `directory/licence-writers.js` not found. |
+| `membership-writers.test.ts.draft` | REL-5, REL-6, MEM-5, MEM-6, SEAT-4 | Refuse two overlapping rows of one person, school, program and role, with both ends counted. Refuse a second live `STUDENT` school. Refuse a `STUDENT` row beside an overlapping `TEACHER` or `ADMIN` row, in any school, with `student_and_staff_overlap`. Accept parallel `STUDENT` rows of one school. Accept a `TEACHER` row beside an `ADMIN` row. Ignore a revoked row. End an all-programs row at the day before D and add the other programs from D. Release the seat of a subject only when no other live `STUDENT` row covers it: ending one English program row keeps the English seat, and ending the last one releases it. | Module `directory/membership-writers.js` not found. |
+| `transfer.test.ts.draft` | MEM-3, CLS-1, SEAT-2, SEAT-4, SYN-1 | End the old rows at D minus 1, release the old seat before the new seat request, and start the new rows at D. Refuse a person who owns a class that is not archived. Fail the whole transfer when one seat request is refused. Raise the version of both schools and write one audit row in one transaction. | Module `directory/transfer.js` not found. |
+| `school-area.test.ts.draft` | ACC-8, DSH-6 | Open the school area to a live `ADMIN` or `TEACHER` of that school. Need no licence and no seat. Ignore the program key of the row. Refuse a revoked row, an ended row, a student-only person and an inactive person or school. | Module `directory/index.js` not found. |
+| `port.test.ts.draft` | SES-2, SES-3, SES-6, SES-7, SES-10, SES-13, SES-14, SES-16 | Implement every member of the auth `DirectoryPort`. Run `transaction` on one database transaction, and reject on a throw. Lock the person row `FOR UPDATE`. Store `id` and `token_hash` in `createSession` and return nothing. Set `closed_at` in `closeClassLogin` and change nothing on a second call. Read once in `validateSession`, write nothing, return the members of section 18.1, and give null for an unknown hash. Give null from `resolveStudentLogin` for each of the three methods when no row matches. Read and write a bucket row by `kind` and `identifier`. | Module `directory/port.js` not found. |
 | `fixture-rows.test.ts` | CON-1, CON-3, CON-5, USR-2, USR-3, PRV-5 | Needs no module of track 2. It parses the fixture rows with the `*Row` contracts. It checks that each cited scenario exists, that its rule ids appear in `spec.md`, and that its labels name rows. It checks the student username rule. It proves that the default read excludes every scenario-only row, that an explicit read finds it, that each claim holds one owner and that no audit row holds a username key or a personal text. | None. It passes. |
 
 Support files `fixtures/load-fixture.ts`, `fixtures/directory-db.ts` and `fixtures/student-username.ts` hold the loader and the builders.
@@ -148,14 +152,14 @@ A rule is listed when a draft test carries its id in a test name or in the title
 
 | Group | Rules | Files |
 |---|---|---|
-| Session and cookie | SES-1, SES-2, SES-3, SES-4, SES-5, SES-6, SES-7, SES-9, SES-10, SES-13, SES-14, SES-15, SES-16 | auth folder, `port.test.ts` |
-| Access | ACC-1, ACC-2, ACC-3, ACC-5, ACC-6, ACC-7, ACC-8, ACC-9 | `access.test.ts`, `memberships.test.ts`, `school-area.test.ts`, `session-lifecycle.test.ts`, `rate-limit-and-audit.test.ts` |
-| Membership | MEM-1, MEM-2, MEM-3, MEM-5, MEM-6 | `memberships.test.ts`, `membership-writers.test.ts`, `transfer.test.ts`, `rate-limit-and-audit.test.ts` |
-| Seats and relations | SEAT-1 to SEAT-5, SEAT-7, REL-1 to REL-6, LCK-1 | `seats.test.ts`, `access.test.ts`, `licence-writers.test.ts`, `membership-writers.test.ts`, `transfer.test.ts`, `usernames.test.ts` |
-| Usernames | USR-1 to USR-4, USR-6 to USR-10, PRV-5 | `usernames.test.ts`, `fixture-rows.test.ts`, `rate-limit-and-audit.test.ts` |
-| Classes and dashboard | CLS-1, DSH-6 | `transfer.test.ts`, `school-area.test.ts` |
-| Local ids | MOD-6 | `session-lifecycle.test.ts`, `memberships.test.ts` |
-| Sync and write | SYN-1 | `licence-writers.test.ts`, `transfer.test.ts` |
+| Session and cookie | SES-1, SES-2, SES-3, SES-4, SES-5, SES-6, SES-7, SES-9, SES-10, SES-13, SES-14, SES-15, SES-16 | auth folder, `port.test.ts.draft` |
+| Access | ACC-1, ACC-2, ACC-3, ACC-5, ACC-6, ACC-7, ACC-8, ACC-9 | `access.test.ts.draft`, `memberships.test.ts.draft`, `school-area.test.ts.draft`, `session-lifecycle.test.ts.draft`, `rate-limit-and-audit.test.ts.draft` |
+| Membership | MEM-1, MEM-2, MEM-3, MEM-5, MEM-6 | `memberships.test.ts.draft`, `membership-writers.test.ts.draft`, `transfer.test.ts.draft`, `rate-limit-and-audit.test.ts.draft` |
+| Seats and relations | SEAT-1 to SEAT-5, SEAT-7, REL-1 to REL-6, LCK-1 | `seats.test.ts.draft`, `access.test.ts.draft`, `licence-writers.test.ts.draft`, `membership-writers.test.ts.draft`, `transfer.test.ts.draft`, `usernames.test.ts.draft` |
+| Usernames | USR-1 to USR-4, USR-6 to USR-10, PRV-5 | `usernames.test.ts.draft`, `fixture-rows.test.ts`, `rate-limit-and-audit.test.ts.draft` |
+| Classes and dashboard | CLS-1, DSH-6 | `transfer.test.ts.draft`, `school-area.test.ts.draft` |
+| Local ids | MOD-6 | `session-lifecycle.test.ts.draft`, `memberships.test.ts.draft` |
+| Sync and write | SYN-1 | `licence-writers.test.ts.draft`, `transfer.test.ts.draft` |
 | Fixture | CON-3, CON-5 | `fixture-rows.test.ts` |
 
 Rules with no draft test, and the reason:
@@ -194,12 +198,12 @@ Track 2 fills this section. One row for each test: the test name, the rule id an
 
 ## Handoff to track 2
 
-1. Create the stub first. The files are `packages/auth/src/account-adapter/index.ts`, `rate-limit.ts`, `port.ts`, `packages/domain/src/directory/index.ts`, `port.ts`, `licence-writers.ts`, `membership-writers.ts` and `transfer.ts`. Each member throws `NotImplemented`.
-2. Run both test commands. Record each failure in the section above. A failure for any other reason is a defect of the test or of the stub. Fix it first.
-3. Confirm or change the scripted reads listed above, and the lock call of the claim. Record each change in this file in the same commit.
-4. Add the types package to the dependencies of the auth package. Replace the run-time load in `rate-limit-and-audit.test.ts` with an import.
-5. Remove `// @ts-nocheck` from a file when its module exists.
-6. Keep `fixture-rows.test.ts`. It guards the loaders, the cited scenarios, the scenario-only rows and the student username rule.
-7. Add the tests for the rules with no draft test, once the writers have their contracts.
-8. Do not merge these tests to master before track 2 turns them green.
-9. Remove the two exclude lines in `packages/auth/vitest.config.ts` and `packages/domain/vitest.config.ts`, then run the drafts; they must fail for the missing modules before the stub exists.
+1. `git mv` each `*.draft` file back to its name without `.draft` when the modules exist; run the drafts; they must fail for the missing modules before the stub exists and pass after.
+2. Create the stub first. The files are `packages/auth/src/account-adapter/index.ts`, `rate-limit.ts`, `port.ts`, `packages/domain/src/directory/index.ts`, `port.ts`, `licence-writers.ts`, `membership-writers.ts` and `transfer.ts`. Each member throws `NotImplemented`.
+3. Run both test commands. Record each failure in the section above. A failure for any other reason is a defect of the test or of the stub. Fix it first.
+4. Confirm or change the scripted reads listed above, and the lock call of the claim. Record each change in this file in the same commit.
+5. Add the types package to the dependencies of the auth package. Replace the run-time load in `rate-limit-and-audit.test.ts.draft` with an import.
+6. Remove `// @ts-nocheck` from a file when its module exists.
+7. Keep `fixture-rows.test.ts`. It guards the loaders, the cited scenarios, the scenario-only rows and the student username rule.
+8. Add the tests for the rules with no draft test, once the writers have their contracts.
+9. Do not merge these tests to master before track 2 turns them green.
