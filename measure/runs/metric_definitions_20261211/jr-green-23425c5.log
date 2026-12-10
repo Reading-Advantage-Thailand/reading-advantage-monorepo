@@ -127,6 +127,10 @@ Red wrote real `*.test.ts` files from the start (not `*.test.ts.draft`) and impo
 round 2 Red moved the public API imports to `../index.js` and added `directory-index-contract.test.ts`. Green renamed
 no draft and removed no `@ts-nocheck` line, because none existed.
 
+### Findings routed to Red
+
+A2 to A6 are test findings fixed by Red in df7405a. A7 test side by Red; the mutation table is in this log. Green changed no test.
+
 MEASURE_AGENT_RESULT
 role: measure-jr-green
 status: complete
@@ -142,5 +146,5 @@ tasks_flipped_b: none
 files_changed: packages/domain/src/directory/metrics.ts, packages/domain/src/directory/feed-coverage.ts, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pin only), measure/tracks/metric_definitions_20261211/plan.md
 known_failures: none
 handoff: A1 and A8 fixed. A7 mutation results recorded above: all 9 mutations (the 6 of section 13 and the 3 named by review A) are caught. A2 to A6 are test changes of Red and pass. Review A can re-audit HEAD.
-dispositions: A1=FIX; A2=FIX(Red tests, pass); A3=FIX(Red tests, pass); A4=FIX(Red tests, pass); A5=FIX(Red tests, pass); A6=FIX(Red tests, pass); A7=FIX(mutation table in this log, barrel test by Red); A8=FIX
+dispositions: A1=FIX; A8=FIX
 END_MEASURE_AGENT_RESULT
