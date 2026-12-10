@@ -19,7 +19,8 @@ import {
  *
  * PRV-5, PRV-8: the purge role holds DELETE on this table and nothing else on
  * it. Every other directory role holds INSERT only. The purge deletes rows
- * older than the audit retention period only. This is the SQL of track 3:
+ * older than the audit retention period only. This is the shape of the SQL of
+ * track 3, with example role names:
  *
  *   GRANT INSERT ON directory_audit_events TO directory_app;
  *   GRANT INSERT ON directory_audit_events TO directory_console;
