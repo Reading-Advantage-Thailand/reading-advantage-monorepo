@@ -2,7 +2,7 @@
 // @ts-nocheck DRAFT: the modules under test do not exist until track 2 (red-tests.md).
 import { vi } from "vitest";
 import { createMockDb } from "../../../__tests__/mock-db.js";
-import { LABELS, fx, omitLabel, rows } from "./load-fixture.js";
+import { LABELS, fx, fxScenarioOnly, omitLabel, rows } from "./load-fixture.js";
 
 /**
  * Builders of the draft tests of the directory port.
@@ -29,9 +29,17 @@ export const SUBJECT_OF = {
   zhongwen: "zhongwen",
 } as const;
 
-/** Reads one fixture row without its label, so a contract can parse it. */
+/** Reads one good-path fixture row without its label, so a contract can parse it. */
 export function row(entity: string, label: string) {
   return omitLabel(fx(entity, label));
+}
+
+/**
+ * Reads one scenario-only fixture row without its label (explicit read).
+ * A conflict test of sc_40 to sc_43 names each row that it uses.
+ */
+export function scenarioRow(entity: string, label: string) {
+  return omitLabel(fxScenarioOnly(entity, label));
 }
 
 /**
@@ -194,15 +202,30 @@ export function auditRows(db): unknown[] {
 }
 
 /**
- * Builds the mocked database for one licence write (REL-3, REL-4).
+ * Builds the mocked database for one `createLicence` call (REL-3).
  *
- * The assumed read order of `createLicence` is one read: the licences of the
- * school. The assumed read order of `changeLicence` is three reads: the
- * licence row, the licences of the school, then the live seats of the
- * licence. The first read takes the lock of LCK-1.
+ * The assumed read order is one read: the licences of the school. The read
+ * takes the lock of LCK-1.
+ * @param licences The licences that the school holds.
+ * @returns The mocked database.
+ */
+export function licenceCreateDb({ licences = [] } = {}) {
+  return createMockDb({
+    selectSequence: [licences],
+    insertReturning: [{ id: "00000000-0000-4000-8000-00000000d001" }],
+    updateReturning: [{ id: "00000000-0000-4000-8000-00000000d001" }],
+  });
+}
+
+/**
+ * Builds the mocked database for one `changeLicence` call (REL-3, REL-4).
+ *
+ * The assumed read order is three reads: the licence row, the licences of the
+ * school, then the live seats of the licence. The first read takes the lock
+ * of LCK-1.
  * @param licences The licences that the school holds.
  * @param liveSeats The live seats of the licence that the call changes.
- * @param licence The licence row that a change reads.
+ * @param licence The licence row that the change reads.
  * @returns The mocked database.
  */
 export function licenceWriteDb({ licences = [], liveSeats = [], licence = null } = {}) {

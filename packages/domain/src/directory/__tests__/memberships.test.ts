@@ -128,17 +128,42 @@ describe("overlap and precedence (MEM-5)", () => {
     expect(decision.role).toBe("ADMIN");
   });
 
-  it("MEM-5: a STUDENT program row wins over an all-programs ADMIN row of the same school", async () => {
+  it("MEM-5: parallel STUDENT rows of one school give each program its own row (the invariant allows them)", async () => {
     const student = membershipsOf(LABELS.studentA1, LABELS.schoolA)[0];
     const rows = [
-      member(student, { program: "reading" }),
-      member(student, { id: "00000000-0000-4000-8000-0000000ffff1", program: null, role: "ADMIN" }),
+      member(student, { id: "00000000-0000-4000-8000-0000000ffff1", program: "reading" }),
+      member(student, { id: "00000000-0000-4000-8000-0000000ffff3", program: "primary" }),
     ];
-    const decision = await decide(
+    const reading = await decide(
       accessRow(LABELS.studentA1, LABELS.schoolA, { memberships: rows }),
       [LABELS.studentA1, LABELS.schoolA, "reading"],
     );
-    expect(decision).toMatchObject({ rule: "ACC-1", role: "STUDENT" });
+    const science = await decide(
+      accessRow(LABELS.studentA1, LABELS.schoolA, { memberships: rows }),
+      [LABELS.studentA1, LABELS.schoolA, "science"],
+    );
+
+    expect(reading).toMatchObject({ rule: "ACC-1", role: "STUDENT", allowed: true });
+    expect(science).toMatchObject({ allowed: false, reason: "membership_missing" });
+  });
+
+  it("MEM-5: a program TEACHER row wins over an all-programs ADMIN row for that program (F-14)", async () => {
+    const teacher = membershipsOf(LABELS.teacherAAdminB, LABELS.schoolA)[0];
+    const rows = [
+      member(teacher, { id: "00000000-0000-4000-8000-0000000ffff2", program: "science", role: "TEACHER" }),
+      member(teacher, { id: "00000000-0000-4000-8000-0000000ffff4", program: null, role: "ADMIN" }),
+    ];
+    const science = await decide(
+      accessRow(LABELS.teacherAAdminB, LABELS.schoolA, { memberships: rows, licences: [{ ...fx("licences", LABELS.licenceScienceA) }] }),
+      [LABELS.teacherAAdminB, LABELS.schoolA, "science"],
+    );
+    const reading = await decide(
+      accessRow(LABELS.teacherAAdminB, LABELS.schoolA, { memberships: rows }),
+      [LABELS.teacherAAdminB, LABELS.schoolA, "reading"],
+    );
+
+    expect(science.role).toBe("TEACHER");
+    expect(reading.role).toBe("ADMIN");
   });
 
   it("MEM-5: a program row of one role wins over an all-programs row of another role", async () => {

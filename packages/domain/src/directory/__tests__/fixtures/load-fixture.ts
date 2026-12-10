@@ -70,35 +70,78 @@ export const LABELS = {
 
 /**
  * The labels of the rows that break a rule on purpose.
- * The fixture lists them under `scenario_only_rows`. A test that uses one of
- * them reads only the rows of that scenario.
+ * The fixture lists them under `scenario_only_rows`. The default reads
+ * (`rows`, `fx`) exclude them. A conflict test names its rows and reads them
+ * with `scenarioRows` or `fxScenarioOnly` (task 1.6).
  */
 export function scenarioOnlyRows(): string[] {
   const value = set["scenario_only_rows"];
   return Array.isArray(value) ? (value as string[]) : [];
 }
 
+const SCENARIO_ONLY = new Set(scenarioOnlyRows());
+
 /**
- * Lists the rows of one entity of the fixture.
+ * Lists every row of one entity, scenario-only rows included.
+ * Only the guard test of the loader and the explicit scenario reads use it.
  * @param entity The entity name, for example `memberships`.
  * @returns The rows, or an empty list when the fixture has none.
  */
-export function rows(entity: string): FixtureRow[] {
+export function allRows(entity: string): FixtureRow[] {
   const value = set[entity];
   return Array.isArray(value) ? (value as FixtureRow[]) : [];
 }
 
 /**
- * Finds one fixture row by its label.
+ * Lists the good-path rows of one entity of the fixture (the default read).
+ * The rows of `scenario_only_rows` are excluded.
+ * @param entity The entity name, for example `memberships`.
+ * @returns The rows, or an empty list when the fixture has none.
+ */
+export function rows(entity: string): FixtureRow[] {
+  return allRows(entity).filter((candidate) => !SCENARIO_ONLY.has(candidate.label));
+}
+
+/**
+ * Finds one good-path fixture row by its label (the default read).
  * @param entity The entity name, for example `licences`.
  * @param label The `fx-` label of the row.
  * @returns A copy of the row, so a test can change it.
- * @throws When the fixture holds no such row.
+ * @throws When the fixture holds no such row, or when the row is scenario-only.
  */
 export function fx(entity: string, label: string): FixtureRow {
   const row = rows(entity).find((candidate) => candidate.label === label);
-  if (!row) throw new Error(`Fixture row ${entity}/${label} is missing`);
+  if (!row) throw new Error(`Fixture row ${entity}/${label} is missing from the default read`);
   return structuredClone(row);
+}
+
+/**
+ * Reads the scenario-only rows that a conflict test names (explicit read).
+ * @param entity The entity name, for example `licences`.
+ * @param labels The labels of the rows, all listed in `scenario_only_rows`.
+ * @returns A copy of each named row, in the order of the labels.
+ * @throws When a label is not scenario-only or the entity holds no such row.
+ */
+export function scenarioRows(entity: string, labels: string[]): FixtureRow[] {
+  return labels.map((label) => {
+    if (!SCENARIO_ONLY.has(label)) {
+      throw new Error(`Row ${label} is not scenario-only: use the default read`);
+    }
+    const row = allRows(entity).find((candidate) => candidate.label === label);
+    if (!row) throw new Error(`Scenario-only row ${entity}/${label} is missing`);
+    return structuredClone(row);
+  });
+}
+
+/**
+ * Reads one scenario-only fixture row by its label (explicit read).
+ * @param entity The entity name.
+ * @param label The label of the row.
+ * @returns A copy of the row.
+ * @throws When the label is not scenario-only or the row is missing.
+ */
+export function fxScenarioOnly(entity: string, label: string): FixtureRow {
+  return scenarioRows(entity, [label])[0];
 }
 
 /**
@@ -108,7 +151,7 @@ export function fx(entity: string, label: string): FixtureRow {
  * @throws When the fixture or `expected.json` holds no such scenario.
  */
 export function scenario(id: string): FixtureScenario {
-  const entry = (rows("scenarios") as unknown as Array<Record<string, unknown>>).find(
+  const entry = (allRows("scenarios") as unknown as Array<Record<string, unknown>>).find(
     (candidate) => candidate.id === id,
   );
   const outcome = expected.find((candidate) => candidate.scenario_id === id);

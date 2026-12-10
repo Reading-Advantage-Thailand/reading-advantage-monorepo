@@ -10,7 +10,16 @@ import {
   directorySchoolRowSchema,
   directoryUsernameClaimRowSchema,
 } from "@reading-advantage/types/directory";
-import { fx, omitLabel, rows, scenario } from "./fixtures/load-fixture.js";
+import {
+  allRows,
+  fx,
+  fxScenarioOnly,
+  omitLabel,
+  rows,
+  scenario,
+  scenarioOnlyRows,
+  scenarioRows,
+} from "./fixtures/load-fixture.js";
 import { isStudentUsername } from "./fixtures/student-username.js";
 
 /**
@@ -66,6 +75,7 @@ const CITED_SCENARIOS = [
   "sc_46_seat_release_idempotent",
   "sc_47_free_seat_after_release",
   "sc_48_seat_matches_licence",
+  "sc_49_same_program_username_collision",
 ];
 
 describe("fixture rows follow the row contracts (CON-3)", () => {
@@ -107,6 +117,79 @@ describe("the student username rule (USR-3)", () => {
   });
 });
 
+describe("the default read excludes the scenario-only rows (task 1.6)", () => {
+  const ENTITIES = [
+    "schools", "people", "memberships", "classes", "class_members", "licences",
+    "licence_seats", "sessions", "class_login_sessions", "username_claims",
+    "username_attempts", "audit_events", "program_id_map",
+  ];
+
+  it("the fixture lists scenario-only rows", () => {
+    expect(scenarioOnlyRows().length).toBeGreaterThan(0);
+  });
+
+  it.each(ENTITIES)("the default read of %s holds no scenario-only row", (entity) => {
+    const hidden = new Set(scenarioOnlyRows());
+    for (const row of rows(entity)) {
+      expect(hidden.has(row.label), `${entity}/${row.label}`).toBe(false);
+    }
+  });
+
+  it("every scenario-only label is found by the explicit read and by no default read", () => {
+    for (const label of scenarioOnlyRows()) {
+      const entity = ENTITIES.find((name) => allRows(name).some((row) => row.label === label)) as string;
+      expect(entity, label).toBeDefined();
+      expect(scenarioRows(entity, [label])).toHaveLength(1);
+      expect(() => fx(entity, label)).toThrow();
+    }
+  });
+
+  it("the default read of the licences of one school holds none of the licences of sc_40", () => {
+    const pair = scenario("sc_40_licence_dates_overlap").records;
+    for (const school of rows("schools")) {
+      const labels = rows("licences")
+        .filter((licence) => licence.school_id === school.id)
+        .map((licence) => licence.label);
+      for (const label of pair) expect(labels).not.toContain(label);
+    }
+    expect(fxScenarioOnly("licences", pair[0]).label).toBe(pair[0]);
+  });
+
+  it("an explicit scenario read refuses a good-path label", () => {
+    expect(() => scenarioRows("schools", ["fx-school-a-1"])).toThrow();
+  });
+});
+
+describe("one owner for each claim and ids only in the audit rows (USR-2, PRV-5, CON-5)", () => {
+  it("CON-5: every claim row holds exactly one owner", () => {
+    for (const claim of rows("username_claims")) {
+      const owners = [claim.person_id, claim.local_id].filter(
+        (value) => value !== null && value !== undefined,
+      );
+      expect(owners, String(claim.label)).toHaveLength(1);
+    }
+  });
+
+  it("PRV-5: no audit row holds a username key, or the username, e-mail or name of a person", () => {
+    const people = rows("people");
+    const texts = people.flatMap((person) =>
+      [person.username, person.display_username, person.email, person.name]
+        .filter((value) => typeof value === "string" && value.length > 0)
+        .map((value) => String(value).toLowerCase()),
+    );
+    for (const audit of rows("audit_events")) {
+      const keys = JSON.stringify(Object.keys(audit.metadata ?? {})).toLowerCase();
+      for (const key of ["username", "canonical", "email", "name"]) {
+        expect(keys, `${audit.label} key ${key}`).not.toContain(key);
+      }
+      const payload = JSON.stringify(audit).toLowerCase();
+      for (const text of texts) {
+        expect(payload, `${audit.label} holds ${text}`).not.toContain(text);
+      }
+    }
+  });
+});
+
 describe("cited scenarios exist (fixture contract)", () => {
   it.each(CITED_SCENARIOS)("%s has a result, a reason and rule ids that the spec names", (id) => {
     const entry = scenario(id);
@@ -123,7 +206,7 @@ describe("cited scenarios exist (fixture contract)", () => {
         "licence_seats", "sessions", "class_login_sessions", "class_activities",
         "student_day_facts", "feed_status", "school_term_totals", "program_id_map",
         "username_claims", "username_attempts", "audit_events",
-      ].some((entity) => rows(entity).some((row) => row.label === label));
+      ].some((entity) => allRows(entity).some((row) => row.label === label));
       expect(found, `${id} names ${label}`).toBe(true);
     }
   });

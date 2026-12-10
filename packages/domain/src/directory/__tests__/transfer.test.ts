@@ -112,6 +112,38 @@ describe("the rows of the transfer (MEM-3)", () => {
     });
   });
 
+  it("SEAT-4: the old seat is released before the new seat request of the same transaction (MEM-3)", async () => {
+    const person = row("people", LABELS.studentA2Transferred);
+    const { db } = await transfer(
+      {
+        person_id: person.id,
+        from_school_id: SCHOOL_A,
+        to_school_id: SCHOOL_B,
+        day: DAY,
+        seats: [{ subject: "english", term_key: "2026-T2" }],
+        reason: "moved",
+      },
+      {
+        person,
+        memberships: [oldMembership()],
+        seats: [oldSeat()],
+        licences: licencesOfSchoolB(),
+      },
+    );
+
+    const set = db.update.mock.results[0].value.set;
+    const releaseAt = set.mock.calls.findIndex((call) => call[0].released_at !== undefined);
+    const values = db.insert.mock.results[0].value.values;
+    const assignAt = values.mock.calls.findIndex(
+      (call) => !Array.isArray(call[0]) && call[0].licence_id !== undefined,
+    );
+    expect(releaseAt).toBeGreaterThanOrEqual(0);
+    expect(assignAt).toBeGreaterThanOrEqual(0);
+    expect(set.mock.invocationCallOrder[releaseAt]).toBeLessThan(
+      values.mock.invocationCallOrder[assignAt],
+    );
+  });
+
   it("SYN-1: the transfer raises the version of both schools", async () => {
     const person = row("people", LABELS.studentA2Transferred);
     const { result } = await transfer(

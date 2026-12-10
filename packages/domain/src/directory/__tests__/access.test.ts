@@ -338,6 +338,32 @@ describe("date bounds (ACC-7)", () => {
     expect(decision).toMatchObject({ allowed: false, reason: "licence_inactive" });
   });
 
+  it("ACC-9: a licence with status expired and D after ends_on gives licence_inactive", async () => {
+    const licences = [{ ...fx("licences", LABELS.licenceEnglishA), status: "expired", ends_on: "2026-12-09" }];
+    const { decision } = await decide(accessRow(LABELS.studentA1, LABELS.schoolA, { licences }), [
+      LABELS.studentA1,
+      LABELS.schoolA,
+      "reading",
+    ]);
+    expect(decision).toMatchObject({ allowed: false, reason: "licence_inactive" });
+  });
+
+  it("ACC-9: a licence with status active and D after ends_on gives licence_out_of_term, also for a teacher", async () => {
+    const licences = [{ ...fx("licences", LABELS.licenceEnglishA), status: "active", ends_on: "2026-12-09" }];
+    const student = await decide(accessRow(LABELS.studentA1, LABELS.schoolA, { licences }), [
+      LABELS.studentA1,
+      LABELS.schoolA,
+      "reading",
+    ]);
+    const teacher = await decide(accessRow(LABELS.teacherAAdminB, LABELS.schoolA, { licences }), [
+      LABELS.teacherAAdminB,
+      LABELS.schoolA,
+      "reading",
+    ]);
+    expect(student.decision).toMatchObject({ allowed: false, reason: "licence_out_of_term" });
+    expect(teacher.decision).toMatchObject({ allowed: false, reason: "licence_out_of_term" });
+  });
+
   it("ACC-7: a membership is live on its end day while the revoke time lies after the request (sc_36)", async () => {
     const at = new Date("2026-11-20T00:00:00+07:00");
     expect(scenario("sc_36_membership_inclusive_end_day").result).toBe("allowed");
