@@ -19,7 +19,7 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 ## Phase 2: Collector read side
 
 - [x] 2.1 Red: one failing test for each rule DSH-9 to DSH-13 and the cases of the spec. Tests added in `f4fb63c`
-- [x] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write. Directory tests pass (8 files, 98 tests), domain test, check-types and lint exit 0, V2 pin refreshed in `759f343`; `b58bcc8`
+- [x] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write. Directory tests pass (8 files, 98 tests), domain test, check-types and lint exit 0, V2 pin refreshed in `759f343` and `b4a7fb6`; first Green commit `b58bcc8`; review A fix `74cd20e`
 
 ## Phase 3: Production equality
 

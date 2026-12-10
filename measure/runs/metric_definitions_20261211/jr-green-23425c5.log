@@ -69,3 +69,78 @@ files_changed: packages/architecture-enforcement/src/config/analyzer-reconciliat
 known_failures: none
 handoff: Read side only. No write, no migration, no table. No Red test or fixture changed. Every T-id of section 7 passes. T-12.4 holds with 3 statements. Review the nearest-end choice in licenceEndDay and the events count in `rejected`.
 END_MEASURE_AGENT_RESULT
+
+## Round 2 (review A failed `aa1d1b8`; Red strengthened the tests in `df7405a`, log `5f8ce73`)
+
+Role `measure-jr-green`, round 2. `phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`,
+`role_base_sha=5f8ce73eb7493691aefe1a70809faed5e668c397` (HEAD at spawn, checked). No coder spawned. No test,
+fixture, `spec.md` or `metrics.md` edited. No test looks wrong.
+
+### Fix (production code in `packages/domain/src/directory/` only)
+
+- A1: `assertBangkokDay` added to `seatHolders` (`lastDay`), `schoolRow` and `classRow` (`window.startDay`,
+  `window.endDay`), `schoolNeedsCall` (`day`, and `licenceEnd` when not null), `seatsSoldUsed` (`day`),
+  `licenceEndDay` (`day`) and `feedDayState` (`day`). Each check comes before any other use of the argument.
+  `@throws {RangeError}` added to their JSDoc. Checked the others: `metricWindow`, `daysSinceLastActivity`,
+  `lastActivityDay`, `assertDayCorrectable` (day, today, term end) and `collectStudentDay` already throw.
+  `activePercent` takes no day.
+- A8: the JSDoc of `isLiveStudent` now says the membership stays live only before the Bangkok day of the revoke (QM-10).
+- A2 to A6 and the barrel part of A7 are test changes of Red. They pass on the current code.
+
+### Gates after the fix
+
+- `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`: exit 0, 10 files, 110 tests.
+- `pnpm --filter @reading-advantage/domain test`: exit 0, 196 files passed (4 skipped), 2505 tests passed (19 skipped).
+- `pnpm --filter @reading-advantage/domain check-types`: exit 0.
+- `pnpm --filter @reading-advantage/domain lint`: exit 0, 0 errors, 38 warnings, none in `src/directory/`.
+- `primary-dashboards-activity.pglite.test.ts` and `tenant-coverage.test.ts`: exit 0, 2 files, 29 tests.
+- `pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core`: exit 0.
+- `pnpm architecture:pin:refresh` preview exit 1 (by design); `--acknowledge` exit 0; only
+  `analyzer-reconciliation.v2.json` changed.
+- `pnpm architecture:check --skip-input-snapshot-pin --policy v2`: exit 0 (files=7335, parseErrors=0).
+- `pnpm architecture:check --policy v2`: exit 0 (files=7335, parseErrors=0).
+
+### Mutation results (A7, spec section 13)
+
+Each mutation was applied alone in a scratch copy under `/tmp/mut-g2` (copy of `packages/domain/src` and its config;
+`node_modules`, `packages/db/drizzle`, `packages/db/src` and `measure/archive` linked read only). The worktree was never
+edited for a mutation. Baseline in the copy: 10 files, 110 tests passed. After each run the file was restored. The copy
+was deleted afterwards. Command in the copy: `vitest run src/directory/__tests__` (the same filter as the brief).
+
+| Mutation | File | Tests that fail |
+|---|---|---|
+| 1. `seatHolders` ignores the membership | metrics.ts | T-13.1 |
+| 2. `schoolNeedsCall` takes the rounded percent | metrics.ts | T-9.4, T-9.6 |
+| 3. event SQL joins `users.role` (current-role filter) | student-day-sql.ts | T-10.3, T-10.6 |
+| 4. guard skips the retention of an `open` term | correction-guard.ts | T-11.3 |
+| 5. `lastActivityDay` ignores the school (omitted school) | metrics.ts | T-13.8 |
+| 6. collector clamps negative XP to 0 | collect-student-day.ts | T-10.7 |
+| 7. `lessons_done` = 0 (named in review A) | collect-student-day.ts | T-10.1, T-11.1 |
+| 8. `rejected` counted per person (named in review A) | collect-student-day.ts | T-10.3 |
+| 9. `revokedAt` predicate removed (named in review A) | metrics.ts | T-13.1 |
+
+Every mutation is caught. No mutation passes unseen.
+
+### Red format deviation (A7)
+
+Red wrote real `*.test.ts` files from the start (not `*.test.ts.draft`) and imported the module files directly. In
+round 2 Red moved the public API imports to `../index.js` and added `directory-index-contract.test.ts`. Green renamed
+no draft and removed no `@ts-nocheck` line, because none existed.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+phase_base_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+role_base_sha: 5f8ce73eb7493691aefe1a70809faed5e668c397
+commits: 74cd20e (fix), b4a7fb6 (pin), plan-evidence commit (docs(measure), after this log)
+tests_run: directory tests exit 0 (10 files, 110 tests); domain test exit 0 (2505 passed); check-types exit 0; lint exit 0 (0 errors); primary-dashboards-activity.pglite + tenant-coverage exit 0 (29); architecture:check v2 both forms exit 0 (parseErrors=0)
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 0 now)
+tasks_flipped_x: 2.2 (`74cd20e`)
+tasks_flipped_b: none
+files_changed: packages/domain/src/directory/metrics.ts, packages/domain/src/directory/feed-coverage.ts, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pin only), measure/tracks/metric_definitions_20261211/plan.md
+known_failures: none
+handoff: A1 and A8 fixed. A7 mutation results recorded above: all 9 mutations (the 6 of section 13 and the 3 named by review A) are caught. A2 to A6 are test changes of Red and pass. Review A can re-audit HEAD.
+dispositions: A1=FIX; A2=FIX(Red tests, pass); A3=FIX(Red tests, pass); A4=FIX(Red tests, pass); A5=FIX(Red tests, pass); A6=FIX(Red tests, pass); A7=FIX(mutation table in this log, barrel test by Red); A8=FIX
+END_MEASURE_AGENT_RESULT
