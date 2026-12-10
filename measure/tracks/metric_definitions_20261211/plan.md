@@ -13,8 +13,8 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 ## Phase 1: Definitions and documents
 
 - [x] 1.1 Spec (spec.md of this card). spec.md written (300 lines, metrics M-01 to M-19, equality contract EQ-1 to EQ-6, tests, open questions QM-1 to QM-8); `3a5aa5d`
-- [~] 1.2 metrics.md: one row for each metric with name, definition, source query, window and rule ids.
-- [ ] 1.3 Spec review on a family other than the author.
+- [x] 1.2 metrics.md: one row for each metric with name, definition, source query, window and rule ids. metrics.md written (19 rows, M-01 to M-19, source queries on the real schema names, five spec corrections applied to the spec); `025d4ad`
+- [~] 1.3 Spec review on a family other than the author.
 
 ## Phase 2: Collector read side
 
