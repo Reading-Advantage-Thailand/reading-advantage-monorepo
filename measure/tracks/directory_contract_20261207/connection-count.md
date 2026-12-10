@@ -1,7 +1,7 @@
 RESULT: FAIL
 # Connection count for the directory
 
-RESULT: FAIL (count dated 2026-12-10). The unverified limit of 50 gives an application budget of 42 (50 - 3 superuser - 5 administration). Basis: both as two named lines. Steady worst case, no overlap: 1,336 connections. Rollout worst case, factor 2: 2,656 connections. Headroom is -1,294 steady and -2,614 with rollout. The gate uses the rollout line. Track 3 stays blocked.
+RESULT: FAIL (count dated 2026-12-10). The verified limit of 50 gives an application budget of 42 (50 - 3 superuser - 5 administration). Basis: both as two named lines. Steady worst case, no overlap: 1,336 connections. Rollout worst case, factor 2: 2,656 connections. Headroom is -1,294 steady and -2,614 with rollout. The gate uses the rollout line. Track 3 stays blocked.
 
 Track: `directory_contract_20261207`. Phase 1, task 1.4. Gate: FAIL-8. The file holds no secret and no connection string.
 
@@ -27,22 +27,39 @@ One instance holds the databases of every app that the session could check. Each
 | --- | --- | --- |
 | Instance | `cloud-sql` | `gcloud sql instances list --project=reading-advantage` |
 | Project and region | `reading-advantage`, `asia-southeast1` | same command |
-| Tier | `db-g1-small` | `gcloud sql instances describe cloud-sql --project=reading-advantage` |
+| Tier | `db-g1-small`, VERIFIED 2026-12-10 | `gcloud sql instances describe cloud-sql --project=reading-advantage`; live read below |
 | Memory class | small, about 1.7 GB | Google machine series for `db-g1-small` |
 | Edition and version | Enterprise, PostgreSQL 17 | same describe command |
 | Availability | zonal | same describe command |
 | Database flags | none, `settings.databaseFlags` is null | same describe command |
-| `max_connections` | 50, unverified until section 3 | Google default for the small memory class |
-| `superuser_reserved_connections` | 3 | PostgreSQL default |
+| `max_connections` | 50, VERIFIED 2026-12-10 | Google default for the small memory class; live read below |
+| `superuser_reserved_connections` | 3, VERIFIED 2026-12-10 | PostgreSQL default; live read below |
 | Administration reserve | 5 | `spec.md`, section 14, task 1.4, "an administration reserve of 5" |
 | Application budget | 42 = 50 - 3 - 5 | computed from the three rows above |
 | Connector enforcement | not required | same describe command, `settings.connectorEnforcement` |
 
-Google sets `max_connections` from the memory of the largest instance in the replication chain. The table gives 25 for the tiny class and 50 for the small class. The instance sets no flag, so the default applies. The plan value of about 50 shared connections matches this tier.
+Google sets `max_connections` from the memory of the largest instance in the replication chain. The table gives 25 for the tiny class and 50 for the small class. The instance sets no flag, so the default applies. The plan value of about 50 shared connections matches this tier. The live read below confirms the value.
 
-FAIL-8 in `spec.md` section 13 stops track 3 when the count fails. Section 14 task 1.4 sets the PASS rule: worst case plus reserve must not exceed `max_connections` minus `superuser_reserved_connections`. With the reserve of 5, the worst case must not exceed 42. The value of 50 stays unverified until section 3. While it is unverified, the result stays FAIL.
+FAIL-8 in `spec.md` section 13 stops track 3 when the count fails. Section 14 task 1.4 sets the PASS rule: worst case plus reserve must not exceed `max_connections` minus `superuser_reserved_connections`. With the reserve of 5, the worst case must not exceed 42. The live read below confirms the limit of 50 and the reserve of 3. The result stays FAIL because the worst case exceeds the budget.
 
 No pooler runs in front of the instance today. The deployed Cloud Run services hold no Cloud SQL volume. Each client connection becomes one database session. Connector enforcement is off, so the connector is optional.
+
+## Live read, 2026-12-10
+
+The PM ran the three read-only statements through the Cloud SQL proxy. The run was late evening, Bangkok time. No write, no migration and no cloud login ran.
+
+| Fact | Live value | Equals the assumption |
+| --- | --- | --- |
+| Instance | `reading-advantage:asia-southeast1:cloud-sql` | yes |
+| Tier | `db-g1-small`; Enterprise, PostgreSQL 17, zonal | yes |
+| `max_connections` | 50 | yes |
+| `superuser_reserved_connections` | 3 | yes |
+| Open sessions | 14 | not an assumption |
+| Application sessions | 6 | not an assumption |
+
+The 14 sessions break down as follows: 5 sessions of database `tutor_advantage` (role `postgres`), 1 session of `primary_v2` (role `postgres`; the reading session's own connection), 2 sessions of `cloudsqladmin` (role `cloudsqladmin`), 1 background session of `cloudsqladmin` with no database, and 5 background processes with no role. The application part was 6.
+
+The three assumed values equal the live values: the limit of 50, the reserve of 3 and the tier `db-g1-small`. The application budget stays 42 = 50 - 3 - 5. The worst cases of section 9 exceed this budget, so the result stays FAIL.
 
 ## 3. The two statements the PM runs
 
@@ -54,7 +71,7 @@ SHOW superuser_reserved_connections;
 SELECT count(*) FROM pg_stat_activity;
 ```
 
-`SHOW max_connections;` returns the live limit. Replace 50 in section 2 with that value. `SHOW superuser_reserved_connections;` returns the live reserve. Replace 3 in section 2 with that value. `SELECT count(*) FROM pg_stat_activity;` returns the open session count today. That count shows the capacity in use now. The values 50 and 3 stay marked "unverified until then".
+`SHOW max_connections;` returns the live limit. `SHOW superuser_reserved_connections;` returns the live reserve. `SELECT count(*) FROM pg_stat_activity;` returns the open session count at the moment of the run. The PM ran these three statements on 2026-12-10; the live read section records the values. The values 50, 3 and the tier `db-g1-small` are verified.
 
 The pooler setting of option 2 in section 10 has a third check. The pooler does not exist yet. After a build track creates it, the PM runs `SHOW DATABASES;` and `SHOW CONFIG;` on the pooler admin console. Both are read-only. The PM adds the server cap of every row of `SHOW DATABASES;`. The sum must not exceed the total cap T of section 10. `SHOW CONFIG;` must show a reserve pool of 0 and one pooler instance.
 
@@ -217,15 +234,15 @@ Only option 2 fits with no spend. Options 1 and 3, alone or together, do not fit
 
 ### Daniel's gate, only when a build track needs it and no no-spend option fits
 
-Raise the tier to `db-n1-standard-1` or a larger tier. The memory class starts at 3.75 GB. `max_connections` becomes 100, unverified until section 3. The application budget becomes 100 - 3 - 5 = 92. The proposed-cap worst case of 326 still exceeds 92. The pooler of option 2 is still needed. This is a spend decision for the owner. Track 1 opens no Task.
+Raise the tier to `db-n1-standard-1` or a larger tier. The memory class starts at 3.75 GB. `max_connections` becomes 100, unverified for the larger tier. The application budget becomes 100 - 3 - 5 = 92. The proposed-cap worst case of 326 still exceeds 92. The pooler of option 2 is still needed. This is a spend decision for the owner. Track 1 opens no Task.
 
 ## 11. What this count could not verify
 
-- The live `max_connections` value and the open session count today. Section 3 names the two statements and the person who runs them. The value 50 stays unverified until then.
+- The live `max_connections` value and the open session count were read on 2026-12-10. The live read section records them. The role list of the new apps stays unverified.
 - The pool size of the Tutor `learning-service`. That code lives in another repository. The count assumes 3 per pool.
 - The learning pool of Science, Math and Zhongwen. The apps do not run. The count assumes 3 per app, with a cap of 2.
 - The mirror job. It does not exist. The count assumes 3 connections and one execution at a time.
-- The pooler. It does not exist. The pair list, one role for each database, and the cost of the pooler service are not verified. The per-database cap as a way to bound the total is also not verified. The PM checks the pooler setting as section 3 describes.
+- The pooler. It does not exist. The pair list, one role for each database, and the cost of the pooler service are not verified. The per-database cap as a way to bound the total is also not verified. The PM verifies `SHOW DATABASES;` and `SHOW CONFIG;` on the pooler when a pooler exists, as section 3 describes.
 - The instance behind each database secret. The database list of the instance holds the database of each app, which supports the mapping.
 - The current `max-instances` of the five services in section 6. The count assumes 1,000, and notes the documented default of 100.
 - The live cap of a service during a deploy. Section 7 assumes a rollout factor of 2.
@@ -236,4 +253,4 @@ No production write, migration, DNS change or cloud login was made for this revi
 
 Date: 2026-12-10. Result: FAIL.
 
-Gate decision: no spend now. Track 3 stays blocked until a revised count passes. A spend request goes to Daniel only when a build track needs it and no no-spend option fits. Next step: the PM runs the statements of section 3 and reports the live values. Track 1 opens no Task.
+Gate decision: Verified 2026-12-10: the limit is 50 and the budget is 42; the result stays FAIL; no spend; track 3 stays blocked until a revised count passes; a spend question to Daniel comes only when track 3 starts and no no-spend option fits (PM 2026-12-10 23:35).
