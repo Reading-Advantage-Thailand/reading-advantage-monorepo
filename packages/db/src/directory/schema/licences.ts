@@ -34,6 +34,11 @@ import { directorySchools } from "./schools.js";
  *     ) WHERE (status <> 'cancelled');
  *
  * The exclusion needs `CREATE EXTENSION IF NOT EXISTS btree_gist`.
+ *
+ * REL-4 (a change never drops `seat_count` below the live seats) and SEAT-2
+ * (the `licence_full` refusal) are domain rules under the licence lock of
+ * LCK-1. They compare the count to the live seat rows, so no check can hold
+ * them.
  */
 export const directoryLicences = pgTable(
   "licences",
@@ -74,7 +79,7 @@ export const directoryLicences = pgTable(
       "directory_licences_date_bounds_check",
       sql`${table.endsOn} >= ${table.startsOn}`,
     ),
-    // REL-4: a seat count is never negative.
+    // A seat count is never negative; SEAT-2 and REL-4 compare it to the seats.
     check("directory_licences_seat_count_check", sql`${table.seatCount} >= 0`),
   ],
 );
