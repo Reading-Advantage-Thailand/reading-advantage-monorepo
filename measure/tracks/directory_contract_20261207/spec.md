@@ -153,7 +153,7 @@ Tenant class is the class of `packages/domain/src/tenant-registry.ts`: FLAT has 
 | MEM-3 | A transfer on day D is one transaction. It takes the locks in LCK-1 order. It ends the old membership and the `class_members` rows at D minus 1. It releases the old seats. It sets `people.school_id`. It adds the new membership from D. It raises both school versions and writes an audit row. The transfer may carry seat requests for the new school. Each is a SEAT-2 call, and one refusal fails the transfer. A teacher with owned classes that are not archived cannot transfer (CLS-1). Old learning records stay in the old school. |
 | MEM-4 | Role `GUARDIAN` and a guardian-to-student link are reserved for the parent phase. No table now. |
 | MEM-5 | Overlap and precedence. One invariant holds for the live rows of one person on every day. Either all live rows are `STUDENT` rows of one school, or no live row is a `STUDENT` row. Parallel `STUDENT` rows of one school with different program keys are allowed (MEM-6 makes them). A `TEACHER` or `ADMIN` row may coexist with another such row, in any school. REL-6 holds the constraints. The effective role in school S for program P: MEM-2 picks the row by specificity. At equal specificity `ADMIN` wins over `TEACHER`. So a program `TEACHER` row wins over an all-programs `ADMIN` row for that program. |
-| MEM-6 | A removal from one program ends that program row. For an all-programs row, the function ends it at D minus 1 and adds one row of the same role for each other program from D. MEM-5 still holds. One transaction. One audit row. SEAT-4 states the seat effect. |
+| MEM-6 | A removal from one program ends that program row. For an all-programs row, the function ends it at D minus 1. It adds one row of the same role for each other program from D. MEM-5 still holds. One transaction. One audit row. SEAT-4 states the seat effect. |
 
 ### 5.4 What each program copies
 
@@ -544,7 +544,7 @@ A reviewer checks each line by a command or by reading the named file.
 
 - Every record has a `label` field that starts with `fx-`. The `id` is a valid UUID where the column is `uuid`. Names are labels (for example "Student A1"). E-mail addresses use `example.invalid`. No real person, school or username.
 - Rows follow the contracts: `people` have `username` and `display_username`. Roles are `STUDENT`, `TEACHER`, `ADMIN`. Licences have `term_key` and `seat_count`. Seats have `released_at` and no status or date. Sessions carry `origin_program`, `class_id` and `class_login_session_id`. `program_id_map` rows have the kind `person`, `school` or `class`. Storytime class accounts are not people or memberships. Student usernames pass `isStudentUsername` (USR-3). Each username attempt holds the fields of `DirectoryUsernameClaimRequest` (USR-9).
-- The good-path rows satisfy the schema, not only the contracts. Every primary key and unique key is unique, partial unique indexes included (for example `classes.class_code`, the active seat, `people.username`). Every composite reference resolves, for example a seat to its licence on `(licence_id, school_id, subject, term_key)`. Every check holds, for example one owner for each claim and `events` of 1 or more. The loader test `packages/db/src/directory/__tests__/fixture-constraints.test.ts` reads the table configs and the default rows. It fails today on the repeated class code, the repeated keys and the claims with two owners.
+- The good-path rows satisfy the schema, not only the contracts. Every primary key and unique key is unique, partial unique indexes included (for example `classes.class_code`, the active seat, `people.username`). Every composite reference resolves, for example a seat to its licence on `(licence_id, school_id, subject, term_key)`. Every check holds, for example one owner for each claim and `events` of 1 or more. The loader test `packages/db/src/directory/__tests__/fixture-constraints.test.ts` reads the table configs and the default rows. It now passes on the good-path rows. It checks the scenario-only rows separately.
 - No audit row, `metadata` included, holds a username, a canonical name, an e-mail or a name. A test scans keys and values (USR-2, PRV-5).
 - Every scenario below has input data, an expected result in `expected.json`, and its rule ids.
 - The rows that break REL-3, REL-5 or REL-6 on purpose (sc_40 to sc_43) are separate scenario-only rows. Each scenario has its own persons or its own pair of licences. No good-path scenario shares a person, a program row or a licence with them. The default loader and every read of a school exclude them. A test shows that the default read of the licences of a school holds none. A conflict test names its rows.
@@ -755,10 +755,8 @@ Round 4: findings closed F2, F5 to F8, F10 to F15, F18 to F20, F23, F25 to F30, 
 
 Connection figures aligned to `connection-count.md` at commit `23ab6e4cd`.
 
-Open work after round 4. Each item is an acceptance line of section 14.
+Work after round 4. Each item is an acceptance line of section 14.
 
-- Task 1.2: the changes in its lines: X2 and X3, the map index, `report_feed_day`, the term state, the value tests, the empty username.
-- Task 1.6: the fixture changes in its lines (the three key defects, the loader test, scenarios F-15 to F-18, the scenario-only loader).
-- Task 1.7: the draft changes in its lines (close and delete, key translation, writer tests, the empty name, the audit scan).
-- Task 1.3: the owner of Q4. Task 1.4: the inputs of FAIL-8. Task 1.5: the advice values of F22.
-- Task 1.8: the next review round. After it, the owner accepts what remains as risks or stops.
+- Closed: tasks 1.2 to 1.7 on the spec side. That covers the schema and contract values, the fixed fixture keys, the passing loader test, the draft tests, the Q4 owner, the FAIL-8 inputs and the F22 advice values.
+- Open: `accepted-risks.md` lists each open finding, its owner track and the condition. It also holds the connection gate, the DNS export precondition and scenarios F-15 to F-18.
+- Task 1.8: round 3 ran at `cf98a92` and failed. The owner accepts the remaining findings as risks in `accepted-risks.md`. The PM may reverse that default.
