@@ -454,11 +454,11 @@ Tests of PRV-8 (track 3): `packages/domain/src/directory/__tests__/directory-sco
 | FAIL-8 | The connection count fails (task 1.4). | Track 3 stays blocked until a revised count passes. Choose a no-spend option first (below). A spend decision goes to Daniel only when a build track needs it and no no-spend option fits. Track 1 opens no Task. |
 | FAIL-9 | Track 1 itself. | Delete the branch. Nothing in production changed. |
 
-No-spend options of FAIL-8. The figures come from `connection-count.md` at commit `7f0d036a8`. The application budget is 42 (50 minus 3 superuser slots minus an administration reserve of 5). The capped services need 1,216, the directory pools add 92, and the worst case is 1,315, with headroom -1,273. The revised file is the authority.
+No-spend options of FAIL-8. The figures come from `connection-count.md` at commit `a55ff0cc5`. The application budget is 42 (50 minus 3 superuser slots minus an administration reserve of 5). The capped services need 1,302 in the steady case and 2,604 with rollout. The directory pools add 2 per learner process. With 13 jobs and proxies, the worst case is 1,315 steady and 2,617 with rollout. Headroom is -1,273 steady and -2,575 with rollout. The revised file is the authority.
 
 | Option | Numbers | Fit |
 |---|---|---|
-| Smaller pools per process (pool of 1) | The cap set needs 105 against 42 (`connection-count.md`, section 10, option 1). | Does not fit: headroom 42 - 105 = -63. Needs code changes in Storytime and the Primary evidence pool. |
+| Smaller pools per process (pool of 1) | The cap set needs 115 against 42 (`connection-count.md`, section 10, option 1). | Does not fit: headroom 42 - 115 = -73. Needs code changes in Storytime and the Primary evidence pool. |
 | Fewer instances of an app (the cap set of 1 to 2 instances) | 177 against 42 at today's pool sizes (`connection-count.md`, section 10, option 3). | Does not fit alone: headroom 42 - 177 = -135. |
 | One shared pooler in transaction mode | 39 against 42, with server pool N = 16 and 7 direct connections (`connection-count.md`, section 10, option 2). Client pools stop counting. `connection-options.ts:69` already sets `prepare: false`. | Fits with 3 to spare. Counts as no-spend only if it runs on capacity we already pay for. |
 | Options 1 and 3 together | 73 against 42 (`connection-count.md`, section 10, "Combination that fits with no spend"). | Does not fit: headroom 42 - 73 = -31. |
@@ -620,6 +620,8 @@ Facts below come from the code on this branch (master at `e16d28b1b`). "Differs"
 Round 1 answers the spec review of base `1f1ac1f` (findings F1 to F24). Commit `72887bef5`, header `docs(measure): revise the directory spec after review`.
 
 Connection figures aligned to `connection-count.md` at commit `7f0d036a8`.
+
+Connection figures re-aligned to `connection-count.md` at commit `a55ff0cc5`.
 
 | Findings | Where this file closes them |
 |---|---|
