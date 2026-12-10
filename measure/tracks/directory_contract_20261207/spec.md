@@ -751,7 +751,7 @@ Round 4 answers the spec review of base `6dabbd9` (findings F2 to F30). Where tw
 | F30 | Section 3 (Q4) and the line of task 1.3. Daniel decides the console host. |
 | F2 | Task 1.6: one file applies, and the constraint loader test. |
 
-Round 4: findings closed F2, F5 to F8, F10 to F15, F18 to F20, F23, F25 to F30, commit `SHA-TBD`. Every finding closes on the spec side. The schema, the contracts, the fixture and the drafts follow the spec, as the open work below states.
+Round 4: findings closed F2, F5 to F8, F10 to F15, F18 to F20, F23, F25 to F30, commit `38dce1dc6`. Every finding closes on the spec side. The schema, the contracts, the fixture and the drafts follow the spec, as the open work below states.
 
 Open work after round 4. Each item is an acceptance line of section 14.
 
