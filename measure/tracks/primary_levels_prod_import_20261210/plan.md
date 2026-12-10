@@ -34,6 +34,15 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
 
 - [x] 0.3 Open one pull request for fix/primary-vocab-sense-id, wait for CI green, merge on green, record the merge sha here. PR #27 merged 2026-12-10 (CI run 48475302257 green). `7af0029`
 
+## Phase 0c: parser fix for a vocabulary id without a part of speech, Red and Green
+
+- [~] 0.4 Red: tests in packages/domain/src/primary-books/__tests__/mapping.test.ts (new describe block) that fail today: english.vocabulary.skill.a-m-for-time and english.vocabulary.skill.p-m-for-time parse, word and pos both equal the segment ("a-m-for-time"), the full node id stays in nodeId; they still give two distinct rows from a package that also holds english.vocabulary.skill.a-m.adverb; rejects stay: three segments (english.vocabulary.skill), a seventh segment, a wrong prefix, an empty word, a sense number without a pos. Branch fix/primary-vocab-no-pos in the worktree /home/daniebo/Desktop/rama-worktrees/primary-vocab-no-pos.
+- [ ] 0.5 Green: the smallest change in splitVocabularyNode; packages/domain tests, check-types and lint pass; the V2 architecture pin is refreshed (mapping.ts is an analyzer input).
+
+## Phase 0d: parser fix, pull request
+
+- [ ] 0.6 Open one pull request for fix/primary-vocab-no-pos, wait for CI green, merge on green (PM order 2026-12-10 for the same class: PR #27), record the merge sha here.
+
 ## Phase 1
 
 - [x] 1.1 Level 5 (book q5 and bank-5): linked 50/50 on production on 2026-12-10 (backfill from tags.json 48494fbc, quest-5 import, three-link count 50 of 50 in each set; evidence below). `86837aa`
