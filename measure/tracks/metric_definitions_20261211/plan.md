@@ -16,7 +16,7 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 - [x] 1.2 metrics.md: one row for each metric with name, definition, source query, window and rule ids. metrics.md written (19 rows, M-01 to M-19, source queries on the real schema names, five spec corrections applied to the spec); `025d4ad`
 - [x] 1.3 Spec review on a family other than the author. review round 1 failed (6 Blockers), the spec and metrics.md were revised, round 2 passed (gate PASS, 12 of 13 findings closed, no Blocker); the Majors F12 and F14 and the Nit F15 were fixed after the pass and were not reviewed again; `fbfbb40`
 
-## Phase 2: Collector read side
+## Phase 2: Collector read side [checkpoint: be17456]
 
 - [x] 2.1 Red: one failing test for each rule DSH-9 to DSH-13 and the cases of the spec. Tests added in `f4fb63c` and strengthened after review A in `df7405a`
 - [x] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write. The directory tests, the domain suite, check-types and lint pass; V2 pin refreshed in `759f343` and `b4a7fb6`; first Green commit `b58bcc8`; review A fix `74cd20e`; adversarial fix `26dd069`; round four fix `5ed665c`
@@ -27,6 +27,7 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 - Late finding ADV-9: tech-debt (a membership map entry with an invalid role is not rejected; injected view only)
 - Late finding A11: tech-debt (the coercion and the null map value; lines that predate the remediation)
 - Late finding A12: tech-debt (sparse arrays skip holes; three adversarial cases assert Error, not the fixed code; one uses a lowercase id)
+- Phase 2 accepted at be17456 (phase acceptance gate PASS; reviews A and B and the adversarial pass repeated on that head and passed; nonblocking: A11, A12, ADV-7 to ADV-9 in tech debt)
 
 ## Phase 3: Production equality
 
