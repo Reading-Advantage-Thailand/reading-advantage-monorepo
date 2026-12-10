@@ -1,0 +1,59 @@
+# Mid-Red log — Metric definitions and collector, phase 2 task 2.1 (2026-12-11)
+
+Role `measure-mid-red`. Track `metric_definitions_20261211`, phase "Phase 2: Collector read side", task 2.1 Red.
+Worktree `/home/daniebo/Desktop/rama-worktrees/metric-definitions`, branch `metrics/collector-20261211`. No push.
+
+`phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`.
+`role_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`.
+Both SHAs resolve. HEAD at spawn equalled the role base.
+
+## Scope
+
+Test files under `packages/domain/src/directory/__tests__/` only, plus the fixture
+`fixtures/student-day-fixture.ts` and `red-tests.md`. No production file. No edit of
+`packages/domain/src/primary-dashboards/`, `spec.md`, `metrics.md`, or
+`fixture-rows.test.ts`. One `it` per T-id of section 7.
+
+## Commands
+
+`pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`
+
+- exit 1.
+- 7 test files fail at import; `fixture-rows.test.ts` passes (66 tests passed).
+- `dsh-2-read-side.pglite.test.ts`: cannot find module `../collect-student-day.js`.
+- `dsh-9-windows.pglite.test.ts`: cannot find module `../metrics.js` (collection under test).
+- `dsh-10-attribution.pglite.test.ts`: cannot find module `../collect-student-day.js`.
+- `dsh-11-corrections.pglite.test.ts`: cannot find module `../collect-student-day.js`.
+- `dsh-12-zero-absent.pglite.test.ts`: cannot find module `../collect-student-day.js`.
+- `dsh-13-active-percent.test.ts`: cannot find module `../metrics.js`.
+- `student-day-privacy.pglite.test.ts`: cannot find module `../collect-student-day.js`.
+
+`pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/primary-dashboards-activity.pglite.test.ts`
+
+- exit 0. 18 passed. The PGlite harness still passes.
+
+## Failing files and reasons
+
+All seven new files fail for one reason: the section 8 module they import does not exist
+yet. The value imports are `collectStudentDay`, `currentSchoolView`, `CollectStudentDayError`
+(`collect-student-day.ts`); `metricWindow`, `seatHolders`, `activePercent`, `schoolRow`,
+`classRow`, `daysSinceLastActivity`, `lastActivityDay`, `schoolNeedsCall`, `seatsSoldUsed`,
+`licenceEndDay`, `THIS_WEEK_DAYS`, `ALERT_ACTIVITY_WINDOW_DAYS` (`metrics.ts`);
+`feedDayState` (`feed-coverage.ts`); `assertDayCorrectable`, `DayCorrectionError`
+(`correction-guard.ts`). No false pass: the fixture file imports no stub name.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+baseline_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+commits: f4fb63c, d673ee1
+tests_run: `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__` exit 1, 7 files fail on missing section 8 modules, fixture-rows passes; `pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/primary-dashboards-activity.pglite.test.ts` exit 0, 18 passed
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 1)
+red_status: dsh-2-read-side, dsh-9-windows, dsh-10-attribution, dsh-11-corrections, dsh-12-zero-absent, dsh-13-active-percent and student-day-privacy fail at import on the missing section 8 modules; fixture-rows.test.ts passes
+files_changed: packages/domain/src/directory/__tests__/dsh-2-read-side.pglite.test.ts, dsh-9-windows.pglite.test.ts, dsh-10-attribution.pglite.test.ts, dsh-11-corrections.pglite.test.ts, dsh-12-zero-absent.pglite.test.ts, dsh-13-active-percent.test.ts, student-day-privacy.pglite.test.ts, fixtures/student-day-fixture.ts; measure/tracks/metric_definitions_20261211/red-tests.md
+plan_updates: 2.1 set to [x] with the test commit `f4fb63c`; 2.2 set to [~]
+known_failures: the seven new test files fail at import because collect-student-day.ts, metrics.ts, feed-coverage.ts and correction-guard.ts do not exist; this is the intended Red state
+handoff: Green creates the section 8 modules and index.ts. The tests are already `*.test.ts`, so Green renames nothing and removes no `@ts-nocheck`. T-12.4 assumes the collector issues at least three statements (spec says "db that throws on the third statement"); if the Green build issues fewer, that test must be reconciled with the spec.
+END_MEASURE_AGENT_RESULT
