@@ -93,7 +93,7 @@ Both pages state that the app is under construction on the Primary Advantage bas
 
 Tutor Advantage has no app folder. The DNS record list names a Cloud Run service `tutor-pwa` for `tutor.reading-advantage.com`. The sign-in system and the database are not verified.
 
-The console app does not exist today. `apps/console` is absent. Q4 proposes the host `school.reading-advantage.com`. The PM owns that host decision.
+The console app does not exist today. `apps/console` is absent. Q4 proposes the host `school.reading-advantage.com`. Daniel decides the public console host (Q4 of `spec.md`).
 
 Q9 asks whether Storytime and Advantage Games always count as English. The default is `english`, from the plan. Q9 is decided by the PM 2026-12-10. The owner confirms for each school contract.
 
@@ -101,22 +101,22 @@ The directory needs a program key and a host name for each subject program befor
 
 ## 5. Gaps
 
-These rows are not settled by the code. Each one needs an answer before the directory schema freezes.
+These rows are not settled by the code. Each one stays open and has a later track or a named decider. None of them blocks the directory schema.
 
-1. **Science Advantage host.** The repo states no live host. An archived document names `science-advantage.vercel.app`. The app has no Dockerfile and no Cloud Build file. It has `vercel.json`. `apps/science-advantage/docs/archive/architecture/security-performance.md`, `apps/science-advantage/vercel.json`
-2. **Science Advantage future.** A decision marks the app for deletion after a salvage step. `measure/tracks/science_advantage_relaunch_20261006/decisions.md` D10
-3. **Advantage Games host and database.** The repo states neither. The app reads the shared schema through `@reading-advantage/db`. `apps/advantage-games/package.json`
-4. **Workbooks database.** The repo names the secret only. `apps/workbooks/cloudbuild.yaml`
-5. **Sales Advantage database.** The local example names `reading_advantage`. The deploy secrets are `SALES_DATABASE_URL` and `SALES_LEGACY_DATABASE_URL`. The live name is not stated. `apps/sales-advantage/.env.example`, `apps/sales-advantage/cloudbuild.yaml`
-6. **The Accounting local example is stale.** It names `reading_advantage`. The dedicated client accepts only the `accounting` pathname. `apps/accounting/.env.example`, `packages/db/src/accounting/environment.ts`
-7. **Storytime has no school scope.** The accounts table has no school column and no tenant scopes it. A Storytime row cannot join a school licence until a school mapping exists. `packages/db/src/schema/storytime/index.ts`
-8. **Advantage Games has no stated host owner.** The shared schema holds a school column on `users` and on `game_completions`. The repo does not state which host owns each game result. `packages/db/src/schema/analytics.ts`
-9. **No subject column exists today.** The licence table names a school, a seat count and dates. The user table has no subject. `packages/db/src/schema/licenses.ts`, `packages/db/src/schema/users.ts`
-10. **The Accounts catalogue is short.** It lists Marketing, Sales and Codecamp. Accounting and Workbooks are OIDC clients but are not in the catalogue. `apps/accounts/lib/server/application-catalogue.ts`
-11. **The session service is not containerized.** The folder has no Dockerfile. The APK multiplayer track is still open. `services/session-service/`, `measure/tracks.md`
-12. **The console app does not exist.** `apps/console` is absent. Q4 proposes `school.reading-advantage.com`. The PM owns that host decision. `measure/tracks/directory_contract_20261207/spec.md`, Q4
+1. **Science Advantage host.** The repo states no live host. An archived document names `science-advantage.vercel.app`. The app has no Dockerfile and no Cloud Build file. It has `vercel.json`. `apps/science-advantage/docs/archive/architecture/security-performance.md`, `apps/science-advantage/vercel.json` Later track: the Science program track, after track 10.
+2. **Science Advantage future.** A decision marks the app for deletion after a salvage step. `measure/tracks/science_advantage_relaunch_20261006/decisions.md` D10 Later track: the Science program track, after track 10.
+3. **Advantage Games host and database.** The repo states neither. The app reads the shared schema through `@reading-advantage/db`. `apps/advantage-games/package.json` Later track: the Advantage Games program track, after track 10.
+4. **Workbooks database.** The repo names the secret only. `apps/workbooks/cloudbuild.yaml` Owner: the Workbooks app track. The directory does not read this database.
+5. **Sales Advantage database.** The local example names `reading_advantage`. The deploy secrets are `SALES_DATABASE_URL` and `SALES_LEGACY_DATABASE_URL`. The live name is not stated. `apps/sales-advantage/.env.example`, `apps/sales-advantage/cloudbuild.yaml` Owner: the Sales app track. The directory does not read this database.
+6. **The Accounting local example is stale.** It names `reading_advantage`. The dedicated client accepts only the `accounting` pathname. `apps/accounting/.env.example`, `packages/db/src/accounting/environment.ts` Owner: the Accounting app track. The directory does not read this database.
+7. **Storytime has no school scope.** The accounts table has no school column and no tenant scopes it. A Storytime row cannot join a school licence until a school mapping exists. `packages/db/src/schema/storytime/index.ts` Later track: track M (id mapping and mirror) and the Storytime program track.
+8. **Advantage Games has no stated host owner.** The shared schema holds a school column on `users` and on `game_completions`. The repo does not state which host owns each game result. `packages/db/src/schema/analytics.ts` Later track: the Advantage Games program track, after track 10.
+9. **No subject column exists today.** The licence table names a school, a seat count and dates. The user table has no subject. `packages/db/src/schema/licenses.ts`, `packages/db/src/schema/users.ts` Closed by the directory schema of track 3, which adds the subject to the licence.
+10. **The Accounts catalogue is short.** It lists Marketing, Sales and Codecamp. Accounting and Workbooks are OIDC clients but are not in the catalogue. `apps/accounts/lib/server/application-catalogue.ts` Later track: the console track, where the console becomes an Accounts client (SES-8).
+11. **The session service is not containerized.** The folder has no Dockerfile. The APK multiplayer track is still open. `services/session-service/`, `measure/tracks.md` Later track: the open APK multiplayer track.
+12. **The console app does not exist.** `apps/console` is absent. Q4 proposes `school.reading-advantage.com`. Daniel decides the public console host (Q4 of `spec.md`). `measure/tracks/directory_contract_20261207/spec.md`, Q4 Later track: the console track.
 13. **Storytime and Advantage Games under English is a question.** Q9 asks the question. The default is `english`, from the plan. Q9 is decided by the PM 2026-12-10. The owner confirms for each school contract.
-14. **Tutor has no app.** No folder under `apps/` serves Tutor. The DNS names a Cloud Run service `tutor-pwa`. The sign-in system and the database are not verified. `measure/tracks/directory_contract_20261207/dns-records.md`
+14. **Tutor has no app.** No folder under `apps/` serves Tutor. The DNS names a Cloud Run service `tutor-pwa`. The sign-in system and the database are not verified. Tutor takes no licence seat. A later program track names its sign-in. `measure/tracks/directory_contract_20261207/dns-records.md`
 
 ## 6. What this map means for the directory
 
