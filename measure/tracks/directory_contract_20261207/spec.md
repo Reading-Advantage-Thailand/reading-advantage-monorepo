@@ -471,16 +471,16 @@ Tests of PRV-8 (track 3): `packages/domain/src/directory/__tests__/directory-sco
 | FAIL-8 | The connection count fails (task 1.4). | Track 3 stays blocked until a revised count passes. Choose a no-spend option first (below). A spend decision goes to Daniel only when a build track needs it and no no-spend option fits. Track 1 opens no Task. |
 | FAIL-9 | Track 1 itself. | Delete the branch. Nothing in production changed. |
 
-The revised count must add four inputs. First, the learning-database pools of the planned subject apps. Second, the pools of the mirror job and the other jobs (MAP-2). Third, the total server cap across all database and role pairs: the pooler figure below holds only when that total fits the budget. Fourth, a verified `max_connections` and `superuser_reserved_connections`. Until then line 1 of `connection-count.md` stays `Result: FAIL`. The doc session changes that file.
+The revised count must add four inputs. First, the learning-database pools of the planned subject apps. Second, the pools of the mirror job and the other jobs (MAP-2). Third, the total server cap across all database and role pairs: the pooler figure below holds only when that total fits the budget. Fourth, a verified `max_connections` and `superuser_reserved_connections`. Until then line 1 of `connection-count.md` stays `RESULT: FAIL`. The doc session changes that file.
 
-No-spend options of FAIL-8. The figures come from `connection-count.md` at commit `a55ff0cc5`. The application budget is 42 (50 minus 3 superuser slots minus an administration reserve of 5). The capped services need 1,302 in the steady case and 2,604 with rollout. The directory pools add 2 per learner process. With 13 jobs and proxies, the worst case is 1,315 steady and 2,617 with rollout. Headroom is -1,273 steady and -2,575 with rollout. The revised file is the authority.
+No-spend options of FAIL-8. The figures come from `connection-count.md` at commit `23ab6e4cd`. The application budget is 42 (50 minus 3 superuser slots minus an administration reserve of 5). The capped services alone need 1,320 in the steady case and 2,640 with rollout. Jobs and proxies add 16. So the worst case is 1,336 steady and 2,656 with rollout. At the proposed caps alone, the worst case is 326, which includes the 16. The all-service rollout case is 44,656. Headroom is -1,294 steady and -2,614 with rollout. The revised file is the authority.
 
 | Option | Numbers | Fit |
 |---|---|---|
-| Smaller pools per process (pool of 1) | The cap set needs 115 against 42 (`connection-count.md`, section 10, option 1). | Does not fit: headroom 42 - 115 = -73. Needs code changes in Storytime and the Primary evidence pool. |
-| Fewer instances of an app (the cap set of 1 to 2 instances) | 177 against 42 at today's pool sizes (`connection-count.md`, section 10, option 3). | Does not fit alone: headroom 42 - 177 = -135. |
-| One shared pooler in transaction mode | 39 against 42, with server pool N = 16 and 7 direct connections (`connection-count.md`, section 10, option 2). Client pools stop counting. `connection-options.ts:69` already sets `prepare: false`. | Fits with 3 to spare. Counts as no-spend only if it runs on capacity we already pay for. |
-| Options 1 and 3 together | 73 against 42 (`connection-count.md`, section 10, "Combination that fits with no spend"). | Does not fit: headroom 42 - 73 = -31. |
+| Smaller pools per process (pool of 1) | The cap set needs 130 against 42 (`connection-count.md`, section 10, option 1). | Does not fit: headroom 42 - 130 = -88. Needs code changes in Storytime and the Primary evidence pool. |
+| Fewer instances of an app (the cap set of 1 to 2 instances) | 198 against 42 at today's pool sizes (`connection-count.md`, section 10, option 3). | Does not fit alone: headroom 42 - 198 = -156. |
+| One shared pooler in transaction mode | 41 against 42, with total server cap T = 17 and 7 direct connections (`connection-count.md`, section 10, option 2). Client pools stop counting. `connection-options.ts:69` already sets `prepare: false`. | Fits with 1 to spare. Counts as no-spend only if it runs on capacity we already pay for. |
+| Options 1 and 3 together | 82 against 42 (`connection-count.md`, section 10, "Combination that fits with no spend"). | Does not fit: headroom 42 - 82 = -40. |
 
 A raise of the instance tier is a spend option (`db-n1-standard-1`: 100 connections, 92 for applications from `connection-count.md`). It is not chosen here (Q18).
 
@@ -520,10 +520,10 @@ A reviewer checks each line by a command or by reading the named file.
 
 **Deliverable:** `measure/tracks/directory_contract_20261207/connection-count.md`.
 
-- Line 1 is `Result: PASS` or `Result: FAIL`.
+- Line 1 is `RESULT: FAIL`.
 - A table lists each service, `max-instances`, pool size, rollout overlap, and the worst-case connections. The source of each number is a file path or a command.
 - The table adds the directory pools of SES-9 for each learner process, the console, the jobs (day facts and the mirror job of MAP-2), and an administration reserve of 5. It also adds the learning-database pools of the planned subject apps (FAIL-8).
-- The pooler figure states the total server cap across all database and role pairs. Both server settings are verified before any `Result: PASS`.
+- The pooler figure states the total server cap across all database and role pairs. Both server settings are verified before any `RESULT: PASS`.
 - The file states `max_connections` and `superuser_reserved_connections` with their source. A reviewer can redo the sum. It lists the proposed service caps.
 - PASS needs: worst case plus reserve is not above `max_connections` minus `superuser_reserved_connections`. If the limit cannot be read, the result is `FAIL` and the file says "limit not verified".
 - The file lists the no-spend options of FAIL-8 first, with their numbers, and ends with a dated section "Gate decision" (date, result, next step).
@@ -534,7 +534,7 @@ A reviewer checks each line by a command or by reading the named file.
 **Deliverable:** `measure/tracks/directory_contract_20261207/dns-records.md`.
 
 - One row for each name under `reading-advantage.com` found in `apps/*/cloudbuild*.yaml`, `docs/`, and `apps/accounts/lib/server/application-catalogue.ts`, and from public lookups.
-- Columns: name, type, target, owner, purpose, receives the cookie, advice, and source. Every row has all eight. The owner is a program or a third party. Advice is keep, remove, or check. The source is a path or a command.
+- Columns: name, type, target, owner, purpose, receives the cookie, advice, and source. Every row has all eight. The owner is a program or a third party. Advice is keep, review, remove, or move. The source is a path or a command.
 - A third-party host is flagged. A section "Needs the export from Daniel" lists what outside lookups cannot show. The live zone is Google Cloud DNS. The file states the apex precondition of section 6.2 and its owner, the PM.
 - The file holds no secret.
 
@@ -752,6 +752,8 @@ Round 4 answers the spec review of base `6dabbd9` (findings F2 to F30). Where tw
 | F2 | Task 1.6: one file applies, and the constraint loader test. |
 
 Round 4: findings closed F2, F5 to F8, F10 to F15, F18 to F20, F23, F25 to F30, commit `38dce1dc6`. Every finding closes on the spec side. The schema, the contracts, the fixture and the drafts follow the spec, as the open work below states.
+
+Connection figures aligned to `connection-count.md` at commit `23ab6e4cd`.
 
 Open work after round 4. Each item is an acceptance line of section 14.
 
