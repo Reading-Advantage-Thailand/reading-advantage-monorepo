@@ -386,3 +386,5 @@ Round 2: findings F1 to F13 closed in the text; decisions: D1 to D10. D1: a seat
 Round 3 (after review round 2): F12, F14 and F15 fixed in the text; not reviewed again.
 
 Round 4 (after the adversarial round): the error code `query_response_invalid` added; commit 26dd069.
+
+Phase 2 note (2026-12-11): the Red tests are normal *.test.ts files, not parked .draft files, because this branch merges only after Green passes. The .draft wording in section 8, section 13 (tasks 2.1 and 2.2) and decision D6 applies only to a card that merges with Red alone. Phase 2 was accepted at be17456.
