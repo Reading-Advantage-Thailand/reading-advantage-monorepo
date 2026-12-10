@@ -209,7 +209,72 @@ describe("vocabulary node ids with a sense number", () => {
     for (const nodeId of [
       "english.grammar.skill.stomach-ache.noun",
       "other.vocabulary.skill.stomach-ache.noun",
-      "english.vocabulary.skill.noun",
+      "english.vocabulary.skill",
+    ]) {
+      expectRejected(nodeId);
+    }
+  });
+});
+
+describe("vocabulary node ids without a part of speech", () => {
+  const RELEASE = { gse: "7344a27", vocabulary: "2daf568" };
+
+  const packageWithNodes = (nodeIds: string[]) =>
+    samplePackage({ key: "q6-1/1" }, { tags: { targetObjectives: [], supportingObjectives: [], glossedNodes: nodeIds, recycledNodes: [] } });
+
+  const expectRejected = (nodeId: string): void => {
+    const pkg = packageWithNodes([nodeId]);
+    expect(() => toTagRows(pkg, ID, null, RELEASE)).toThrow(/q6-1\/1/);
+    expect(() => toTagRows(pkg, ID, null, RELEASE)).toThrow(/vocabulary node id/);
+  };
+
+  it("reads a four-segment id as a word whose part of speech is the same segment", () => {
+    const tags = toTagRows(packageWithNodes(["english.vocabulary.skill.a-m-for-time"]), ID, null, RELEASE);
+    expect(tags.wordNodes).toEqual([
+      { articleId: ID, word: "a-m-for-time", pos: "a-m-for-time", nodeId: "english.vocabulary.skill.a-m-for-time", role: "glossed", graphRelease: "2daf568" },
+    ]);
+  });
+
+  it("reads the p.m. node the same way", () => {
+    const tags = toTagRows(packageWithNodes(["english.vocabulary.skill.p-m-for-time"]), ID, null, RELEASE);
+    expect(tags.wordNodes.map((row) => [row.word, row.pos, row.nodeId])).toEqual([
+      ["p-m-for-time", "p-m-for-time", "english.vocabulary.skill.p-m-for-time"],
+    ]);
+  });
+
+  it("keeps the no-pos node and a pos node of the same word as two rows", () => {
+    const tags = toTagRows(packageWithNodes(["english.vocabulary.skill.a-m-for-time", "english.vocabulary.skill.a-m.adverb"]), ID, null, RELEASE);
+    expect(tags.wordNodes.map((row) => [row.word, row.pos, row.nodeId])).toEqual([
+      ["a-m-for-time", "a-m-for-time", "english.vocabulary.skill.a-m-for-time"],
+      ["a-m", "adverb", "english.vocabulary.skill.a-m.adverb"],
+    ]);
+  });
+
+  it("still refuses too few segments, a seventh segment, and a wrong prefix", () => {
+    for (const nodeId of [
+      "english.vocabulary.skill",
+      "english.vocabulary.skill.a-m-for-time.noun.2.3",
+      "english.grammar.skill.a",
+      "other.vocabulary.skill.a",
+    ]) {
+      expectRejected(nodeId);
+    }
+  });
+
+  it("still refuses an empty word or an empty part of speech", () => {
+    for (const nodeId of [
+      "english.vocabulary.skill.",
+      "english.vocabulary.skill.a-m.",
+    ]) {
+      expectRejected(nodeId);
+    }
+  });
+
+  it("still refuses a sense number that is not a positive integer", () => {
+    for (const nodeId of [
+      "english.vocabulary.skill.word.noun.0",
+      "english.vocabulary.skill.word.noun.01",
+      "english.vocabulary.skill.word.noun.x",
     ]) {
       expectRejected(nodeId);
     }

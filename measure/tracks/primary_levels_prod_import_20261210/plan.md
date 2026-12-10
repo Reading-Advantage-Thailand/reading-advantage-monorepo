@@ -34,6 +34,22 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
 
 - [x] 0.3 Open one pull request for fix/primary-vocab-sense-id, wait for CI green, merge on green, record the merge sha here. PR #27 merged 2026-12-10 (CI run 48475302257 green). `7af0029`
 
+## Phase 0c: parser fix for a vocabulary id without a part of speech, Red and Green
+
+- [x] 0.4 Red: tests in packages/domain/src/primary-books/__tests__/mapping.test.ts (new describe block) that fail today: english.vocabulary.skill.a-m-for-time and english.vocabulary.skill.p-m-for-time parse, word and pos both equal the segment ("a-m-for-time"), the full node id stays in nodeId; they still give two distinct rows from a package that also holds english.vocabulary.skill.a-m.adverb; rejects stay: three segments (english.vocabulary.skill), a seventh segment, a wrong prefix, an empty word, a sense number without a pos. Branch fix/primary-vocab-no-pos in the worktree /home/daniebo/Desktop/rama-worktrees/primary-vocab-no-pos. `8818c9a`
+  Red command: pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/__tests__/mapping.test.ts. Exit 1. Result: 3 failed, 26 passed, 29 total.
+  Fails today: "reads a four-segment id as a word whose part of speech is the same segment"; "reads the p.m. node the same way"; "keeps the no-pos node and a pos node of the same word as two rows".
+  Failure reason: toTagRows throws `q6-1/1: vocabulary node id "english.vocabulary.skill.a-m-for-time" is not english.vocabulary.skill.<word>.<pos>[.<n>]`.
+  Passes today: the three new reject tests and the 23 existing tests. The reject tests cover three segments, a seventh segment, a wrong prefix, an empty word, an empty pos, and the sense numbers 0, 01, and x.
+  No production file changed. splitVocabularyNode stays private. The tests reach it through toTagRows.
+- [x] 0.5 Green: the smallest change in splitVocabularyNode; packages/domain tests, check-types and lint pass; the V2 architecture pin is refreshed (mapping.ts is an analyzer input). `66b7fe1`
+  Green: mapping.ts regex now takes english.vocabulary.skill.<word> (pos = the same segment). Pin refresh commit 1313261. mapping.test.ts 29 passed; domain test 2467 passed, 19 skipped; check-types and lint exit 0 (0 errors); architecture check v2 exit 0, parseErrors=0.
+  One old test fixed: the sense-number block listed the four-segment id english.vocabulary.skill.noun as a reject; it now lists the three-segment id english.vocabulary.skill.
+
+## Phase 0d: parser fix, pull request
+
+- [~] 0.6 Open one pull request for fix/primary-vocab-no-pos, wait for CI green, merge on green (PM order 2026-12-10 for the same class: PR #27), record the merge sha here.
+
 ## Phase 1
 
 - [x] 1.1 Level 5 (book q5 and bank-5): linked 50/50 on production on 2026-12-10 (backfill from tags.json 48494fbc, quest-5 import, three-link count 50 of 50 in each set; evidence below). `86837aa`

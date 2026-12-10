@@ -1,0 +1,48 @@
+Red round evidence for Phase 0c, task 0.4
+Track: primary_levels_prod_import_20261210. Phase: Phase 0c: parser fix for a vocabulary id without a part of speech, Red and Green.
+Branch: fix/primary-vocab-no-pos, worktree /home/daniebo/Desktop/rama-worktrees/primary-vocab-no-pos.
+phase_base_sha: db9fe5d8ddcdf00f4b57c61f5f4e2e92de86c3e4
+role_base_sha: db9fe5d8ddcdf00f4b57c61f5f4e2e92de86c3e4
+result_head_sha: 4cabbc5d1accd34e20d12ecb7d163576392208e2
+
+Red test command: pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/__tests__/mapping.test.ts
+Red status: FAIL. Exit 1. Result: 3 failed, 26 passed, 29 total.
+
+Failing tests:
+- reads a four-segment id as a word whose part of speech is the same segment
+- reads the p.m. node the same way
+- keeps the no-pos node and a pos node of the same word as two rows
+
+Failure reason: toTagRows throws the parser error.
+The error is: q6-1/1: vocabulary node id "english.vocabulary.skill.a-m-for-time" is not english.vocabulary.skill.<word>.<pos>[.<n>]
+The throw comes from splitVocabularyNode at packages/domain/src/primary-books/mapping.ts:227.
+toTagRows calls it at packages/domain/src/primary-books/mapping.ts:276.
+
+Passing today: the three new reject tests and the 23 existing tests.
+The new reject tests cover three segments, a seventh segment, a wrong prefix, an empty word, an empty pos, and the sense numbers 0, 01, and x.
+The ambiguous case english.vocabulary.skill.word.2 is not tested.
+
+Baseline before the new tests: the same command exited 0 with 23 passed.
+
+Checks on the test file:
+- eslint packages/domain/src/primary-books/__tests__/mapping.test.ts: exit 0
+- tsc --noEmit in packages/domain: exit 0
+
+Production code: unchanged. splitVocabularyNode stays private. The tests reach it through toTagRows.
+The requested subject was 113 characters. The used subject is 99 characters.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: primary_levels_prod_import_20261210
+phase: Phase 0c: parser fix for a vocabulary id without a part of speech, Red and Green
+baseline_sha: db9fe5d8ddcdf00f4b57c61f5f4e2e92de86c3e4
+role_base_sha: db9fe5d8ddcdf00f4b57c61f5f4e2e92de86c3e4
+result_head_sha: 4cabbc5d1accd34e20d12ecb7d163576392208e2
+commits: 8818c9a28 test(domain): check no-pos vocab ids in tag mapping (track_id: primary_levels_prod_import_20261210); 4cabbc5d1 docs(measure): record Red for no-pos vocabulary ids (track_id: primary_levels_prod_import_20261210)
+tests_run: pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/__tests__/mapping.test.ts; exit 1; 3 failed, 26 passed, 29 total; failing: reads a four-segment id as a word whose part of speech is the same segment; reads the p.m. node the same way; keeps the no-pos node and a pos node of the same word as two rows
+files_changed: packages/domain/src/primary-books/__tests__/mapping.test.ts; measure/tracks/primary_levels_prod_import_20261210/plan.md; measure/runs/primary_levels_prod_import_20261210/mid-red-db9fe5d.log
+plan_updates: Task 0.4 set to [x] with the test commit sha `8818c9a` as the last token. Task 0.5 set to [~]. The Red command, the exit status, and the failing test names are recorded under task 0.4.
+known_failures: Three new tests fail today in packages/domain/src/primary-books/__tests__/mapping.test.ts. The four-segment ids english.vocabulary.skill.a-m-for-time and english.vocabulary.skill.p-m-for-time throw "is not english.vocabulary.skill.<word>.<pos>[.<n>]". The third test fails on the same throw. The three reject tests pass today.
+handoff: Green changes only splitVocabularyNode in packages/domain/src/primary-books/mapping.ts. Accept english.vocabulary.skill.<word> for a four-segment id. Set word and pos to that segment. Set pos to the last segment, per the primary_article_word_nodes.pos comment. Keep the full node id in the nodeId field, so the no-pos node and english.vocabulary.skill.a-m.adverb stay two rows. Keep the existing rejects. Keep the error style, and name the package key in it. The Red command stays the same and must pass. No push, no merge, no deploy.
+END_MEASURE_AGENT_RESULT
