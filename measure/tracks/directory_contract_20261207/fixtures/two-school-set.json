@@ -241,7 +241,7 @@
   "classes": [
     { "label": "fx-class-a-reading-1", "id": "00000000-0000-4000-8000-000000002001", "school_id": "00000000-0000-4000-8000-0000000000a1", "name": "Fixture Class A Reading One", "teacher_id": "dir_person_a_0003", "grade": 4, "archived": false, "class_code": "FIXTURE-CODE-3001", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": true },
     { "label": "fx-class-a-science-1", "id": "00000000-0000-4000-8000-000000002002", "school_id": "00000000-0000-4000-8000-0000000000a1", "name": "Fixture Class A Science One", "teacher_id": "dir_person_a_0003", "grade": 4, "archived": false, "class_code": "FIXTURE-CODE-3003", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": true },
-    { "label": "fx-class-b-reading-1", "id": "00000000-0000-4000-8000-000000002003", "school_id": "00000000-0000-4000-8000-0000000000b1", "name": "Fixture Class B Reading One", "teacher_id": "dir_person_b_0003", "grade": 5, "archived": false, "class_code": "FIXTURE-CODE-3001", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": true },
+    { "label": "fx-class-b-reading-1", "id": "00000000-0000-4000-8000-000000002003", "school_id": "00000000-0000-4000-8000-0000000000b1", "name": "Fixture Class B Reading One", "teacher_id": "dir_person_b_0003", "grade": 5, "archived": false, "class_code": "FIXTURE-CODE-3005", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": true },
     { "label": "fx-class-b-storytime-1", "id": "00000000-0000-4000-8000-000000002004", "school_id": "00000000-0000-4000-8000-0000000000b1", "name": "Fixture Class B Storytime One", "teacher_id": "dir_person_b_0003", "grade": 1, "archived": false, "class_code": "FIXTURE-CODE-3004", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": false }
   ],
   "class_members": [
@@ -293,42 +293,48 @@
     { "label": "fx-feed-a-reading-1", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": "reading", "last_run_at": "2026-12-10T08:00:00+07:00", "last_day": "2026-12-09", "status": "ok" },
     { "label": "fx-feed-b-math-1", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": "math", "last_run_at": null, "last_day": null, "status": "missing" }
   ],
+  "feed_days": [
+    { "label": "fx-feed-day-a-reading-1", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": "reading", "day": "2026-12-09", "last_run_at": "2026-12-10T08:00:00+07:00", "rows_written": 0 }
+  ],
   "school_term_totals": [
     { "label": "fx-totals-a-reading-1", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": "reading", "term_key": "2026-T2", "students": 3, "events": 10, "lessons_done": 20, "items_read": 30, "xp_earned": 100 }
   ],
   "program_id_map": [
     { "label": "fx-map-school-a-reading-1", "kind": "school", "program": "reading", "local_id": "9001", "directory_id": "00000000-0000-4000-8000-0000000000a1", "school_id": "00000000-0000-4000-8000-0000000000a1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
-    { "label": "fx-map-school-b-reading-1", "kind": "school", "program": "reading", "local_id": "9001", "directory_id": "00000000-0000-4000-8000-0000000000b1", "school_id": "00000000-0000-4000-8000-0000000000b1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-school-b-reading-1", "kind": "school", "program": "reading", "local_id": "9002", "directory_id": "00000000-0000-4000-8000-0000000000b1", "school_id": "00000000-0000-4000-8000-0000000000b1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
     { "label": "fx-map-person-a1-reading-1", "kind": "person", "program": "reading", "local_id": "1001", "directory_id": "dir_person_a_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
-    { "label": "fx-map-person-b1-reading-1", "kind": "person", "program": "reading", "local_id": "1001", "directory_id": "dir_person_b_0001", "school_id": "00000000-0000-4000-8000-0000000000b1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
-    { "label": "fx-map-person-a3-reading-1", "kind": "person", "program": "reading", "local_id": "1003", "directory_id": "dir_person_a_0003", "school_id": "00000000-0000-4000-8000-0000000000a1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" }
+    { "label": "fx-map-person-b1-math-1", "kind": "person", "program": "math", "local_id": "1001", "directory_id": "dir_person_b_0001", "school_id": "00000000-0000-4000-8000-0000000000b1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-person-a3-reading-1", "kind": "person", "program": "reading", "local_id": "1003", "directory_id": "dir_person_a_0003", "school_id": "00000000-0000-4000-8000-0000000000a1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-class-a-reading-1", "kind": "class", "program": "reading", "local_id": "3001", "directory_id": "00000000-0000-4000-8000-000000002001", "school_id": "00000000-0000-4000-8000-0000000000a1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" },
+    { "label": "fx-map-class-b-math-1", "kind": "class", "program": "math", "local_id": "3001", "directory_id": "00000000-0000-4000-8000-000000002003", "school_id": "00000000-0000-4000-8000-0000000000b1", "state": "mapped", "mapped_at": "2026-12-01T01:00:00+07:00" }
   ],
   "username_claims": [
-    { "label": "fx-claim-a1-reading-1", "canonical": "bluetiger47", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0001", "local_id": "1001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-a1-math-1", "canonical": "bluetiger47", "program": "math", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0001", "local_id": "1001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-a2-reading-1", "canonical": "happyowl53", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0002", "local_id": "1002", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-a3-reading-1", "canonical": "cedar@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0003", "local_id": "1003", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-a4-reading-1", "canonical": "delta@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0004", "local_id": "1004", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-a5-reading-1", "canonical": "echo@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0005", "local_id": "1005", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-a6-reading-1", "canonical": "bravepanda61", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0006", "local_id": "1006", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-b1-reading-1", "canonical": "quickfox72", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0001", "local_id": "1001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-b2-reading-1", "canonical": "coolbear84", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0002", "local_id": "1002", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-b3-reading-1", "canonical": "hotel@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0003", "local_id": "1003", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-b4-reading-1", "canonical": "india@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0004", "local_id": "1004", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-b5-reading-1", "canonical": "royalwhale37", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0005", "local_id": "1005", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-rel5-1-reading-1", "canonical": "amberotter33", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_rel5_0001", "local_id": "1007", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-rel6-1-reading-1", "canonical": "frostypanda45", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_rel6_0001", "local_id": "1008", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
-    { "label": "fx-claim-rel6-2-reading-1", "canonical": "jadekoala56", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_rel6_0002", "local_id": "1009", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" }
+    { "label": "fx-claim-a1-reading-1", "canonical": "bluetiger47", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a1-math-1", "canonical": "bluetiger47", "program": "math", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a2-reading-1", "canonical": "happyowl53", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0002", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a3-reading-1", "canonical": "cedar@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0003", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a4-reading-1", "canonical": "delta@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0004", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a5-reading-1", "canonical": "echo@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0005", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-a6-reading-1", "canonical": "bravepanda61", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_a_0006", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b1-reading-1", "canonical": "quickfox72", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b2-reading-1", "canonical": "coolbear84", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0002", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b3-reading-1", "canonical": "hotel@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0003", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b4-reading-1", "canonical": "india@example.invalid", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0004", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-b5-reading-1", "canonical": "royalwhale37", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_b_0005", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-rel5-1-reading-1", "canonical": "amberotter33", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_rel5_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-rel6-1-reading-1", "canonical": "frostypanda45", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_rel6_0001", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" },
+    { "label": "fx-claim-rel6-2-reading-1", "canonical": "jadekoala56", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_rel6_0002", "kind": "person", "claimed_at": "2026-05-04T09:00:00+07:00" }
   ],
   "username_attempts": [
     { "label": "fx-attempt-001", "username": "bluetiger47", "requested_username": "bluetiger47", "kind": "person", "role": "STUDENT", "program": "math", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:00:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0001", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "username_taken" },
     { "label": "fx-attempt-002", "username": "BLUETIGER47", "requested_username": "BLUETIGER47", "kind": "person", "role": "STUDENT", "program": "science", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:05:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0001", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "username_taken" },
     { "label": "fx-attempt-003", "username": "happyowl53", "requested_username": "happyowl53", "kind": "person", "role": "STUDENT", "program": "primary", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:10:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0002", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "username_taken" },
     { "label": "fx-attempt-004", "username": "fixturenew48", "requested_username": "fixturenew48", "kind": "person", "role": "STUDENT", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000b1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:15:00+07:00", "outcome": "allowed", "existing_person_id": null, "existing_program": null, "existing_school_id": null, "reason": null },
-    { "label": "fx-attempt-005", "username": "fixturenew49", "requested_username": "fixturenew49", "kind": "local", "role": "TEACHER", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": null, "local_id": "1010", "email": "cedar@example.invalid", "requested_email": "cedar@example.invalid", "attempted_at": "2026-12-09T10:20:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0003", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "email_in_use" }
+    { "label": "fx-attempt-005", "username": "fixturenew49", "requested_username": "fixturenew49", "kind": "local", "role": "TEACHER", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": null, "local_id": "1010", "email": "cedar@example.invalid", "requested_email": "cedar@example.invalid", "attempted_at": "2026-12-09T10:20:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0003", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "email_in_use" },
+    { "label": "fx-attempt-006", "username": "bluetiger47", "requested_username": "bluetiger47", "kind": "person", "role": "STUDENT", "program": "reading", "school_id": "00000000-0000-4000-8000-0000000000a1", "person_id": "dir_person_pending_0001", "local_id": null, "email": null, "requested_email": null, "attempted_at": "2026-12-09T10:25:00+07:00", "outcome": "denied", "existing_person_id": "dir_person_a_0001", "existing_program": "reading", "existing_school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "username_taken" }
   ],
   "audit_events": [
-    { "label": "fx-audit-username-refused-1", "id": "00000000-0000-4000-8000-000000006001", "at": "2026-12-09T10:20:00+07:00", "actor_person_id": null, "actor_staff_id": "staff-operator-1", "action": "username_claim_refused", "target_type": "person", "target_id": "dir_person_a_0003", "school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "email_in_use", "metadata": { "canonical": "fixturenew49", "program": "reading" } }
+    { "label": "fx-audit-username-refused-1", "id": "00000000-0000-4000-8000-000000006001", "at": "2026-12-09T10:20:00+07:00", "actor_person_id": null, "actor_staff_id": "staff-operator-1", "action": "username_claim_refused", "target_type": "person", "target_id": "dir_person_a_0003", "school_id": "00000000-0000-4000-8000-0000000000a1", "reason": "email_in_use", "metadata": { "program": "reading", "role": "TEACHER", "other_holder_person_id": "dir_person_a_0003" } }
   ],
   "scenario_only_rows": [
     "fx-person-rel5-1",
@@ -355,8 +361,8 @@
     },
     {
       "id": "sc_02_same_local_id_two_schools",
-      "sentence": "Two people with one local id in two schools stay two people.",
-      "records": ["fx-person-a-1", "fx-person-b-1", "fx-map-person-a1-reading-1", "fx-map-person-b1-reading-1"],
+      "sentence": "Two people with one local id in two programs stay two people.",
+      "records": ["fx-person-a-1", "fx-person-b-1", "fx-map-person-a1-reading-1", "fx-map-person-b1-math-1"],
       "rule_ids": ["MOD-1", "MOD-5", "F-1"]
     },
     {
@@ -433,8 +439,8 @@
     },
     {
       "id": "sc_15_username_collision_other_program",
-      "sentence": "A name held in Reading is not free in Math.",
-      "records": ["fx-attempt-001", "fx-claim-a1-reading-1", "fx-claim-a1-math-1"],
+      "sentence": "A name held in another program is not free in Math.",
+      "records": ["fx-attempt-001", "fx-claim-a1-reading-1"],
       "rule_ids": ["USR-1", "USR-8"]
     },
     {
@@ -481,8 +487,8 @@
     },
     {
       "id": "sc_23_class_local_id_collision",
-      "sentence": "Two classes in two schools share one local class code.",
-      "records": ["fx-class-a-reading-1", "fx-class-b-reading-1"],
+      "sentence": "Two classes of two schools keep one local class id in two programs.",
+      "records": ["fx-class-a-reading-1", "fx-class-b-reading-1", "fx-map-class-a-reading-1", "fx-map-class-b-math-1"],
       "rule_ids": ["MOD-5"]
     },
     {
@@ -542,7 +548,7 @@
     {
       "id": "sc_33_feed_ok_zero_rows",
       "sentence": "A feed that ran with no new row shows zero.",
-      "records": ["fx-feed-a-reading-1", "fx-dayfact-a1-reading-1"],
+      "records": ["fx-feed-a-reading-1", "fx-feed-day-a-reading-1", "fx-dayfact-a1-reading-1"],
       "rule_ids": ["DSH-12", "DSH-3", "F-12"]
     },
     {
@@ -638,6 +644,12 @@
       "sentence": "A seat names the school, subject and term of its licence.",
       "records": ["fx-seat-b-eng-a2", "fx-lic-b-english-1"],
       "rule_ids": ["REL-1"]
+    },
+    {
+      "id": "sc_49_same_program_username_collision",
+      "sentence": "A name held in the same program is not free.",
+      "records": ["fx-attempt-006", "fx-claim-a1-reading-1"],
+      "rule_ids": ["USR-1", "USR-8"]
     }
   ]
 }

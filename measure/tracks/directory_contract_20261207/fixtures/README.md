@@ -32,9 +32,10 @@ Each record array parses with the contract named below. A test removes the `labe
 | `class_activities` | `directoryClassDayFactRowSchema` | One Storytime class activity and one Science class activity (DSH-7). |
 | `student_day_facts` | `directoryStudentDayFactRowSchema` | Student day counts for the zero-versus-absent check (DSH-12). |
 | `feed_status` | `directoryFeedStatusRowSchema` | A missing feed and a feed that ran (DSH-3). |
+| `feed_days` | `directoryReportFeedDayRowSchema` | A covered day with zero written rows (DSH-12). |
 | `school_term_totals` | `directorySchoolTermTotalsRowSchema` | School totals for the small-group check (DSH-5). |
-| `program_id_map` | `directoryProgramIdMapRowSchema` | Local ids and directory ids. Two schools keep the local id `1001` (MOD-5). |
-| `username_claims` | `directoryUsernameClaimRowSchema` | Canonical usernames across programs (USR-1). |
+| `program_id_map` | `directoryProgramIdMapRowSchema` | Local ids and directory ids of the kinds `person`, `school` and `class`. Two persons keep the local id `1001` in two programs (MOD-5). |
+| `username_claims` | `directoryUsernameClaimRowSchema` | Canonical usernames across programs. A claim names one owner, equal to its `kind` (USR-1, CON-5). |
 | `audit_events` | `directoryAuditEventRowSchema` | The audit row of a refused account request (USR-2). |
 | `programs_used`, `terms`, `username_attempts` | none | Reference rows and input rows for the scenarios. |
 | `scenario_only_rows` | none | The labels of the rows that only the conflict scenarios use. |
@@ -47,7 +48,7 @@ Every record row has a `label` that starts with `fx-`. The label is the stable k
 
 A stored id follows CON-3. A column of type `uuid` holds a fixed readable UUID, such as `00000000-0000-4000-8000-0000000000a1`. No value is random. The `people.id` column is text, so a person keeps a text id. Class members, id-map rows, username claims, day facts, feed status and term totals have no id column. They carry a label only.
 
-A test checks that each foreign key names a row of the same file. The `directory_id` of `program_id_map` names a person or a school by its `kind`.
+A test checks that each foreign key names a row of the same file. The `directory_id` of `program_id_map` names a person, a school or a class by its `kind`.
 
 ## Usernames
 
@@ -92,7 +93,7 @@ type Row = { label: string; [key: string]: unknown };
 const arrays = [
   "schools", "people", "memberships", "classes", "class_members",
   "licences", "licence_seats", "sessions", "class_login_sessions",
-  "class_activities", "student_day_facts", "feed_status",
+  "class_activities", "student_day_facts", "feed_status", "feed_days",
   "school_term_totals", "program_id_map", "username_claims",
   "username_attempts", "audit_events",
 ];
@@ -128,8 +129,15 @@ describe("two-school set", () => {
 
 The helper `decide` is the code under test. It reads the labels of the scenario and returns the result and the reason. The fixture holds no password hash and no token. A test may add its own values in memory.
 
+A default load drops every label of `scenario_only_rows`. The good-path rows then satisfy the schema. The tests below prove it.
+
+| Test | What it checks |
+|---|---|
+| `packages/types/src/directory/__tests__/fixture-parses.test.ts` | Each row parses with its contract; labels, expected entries and rule ids agree; each student name passes the validator. |
+| `packages/db/src/directory/__tests__/fixture-constraints.test.ts` | Every primary key, unique key, foreign key and table check holds on the good-path rows. It reads the keys from the Drizzle table config. Each scenario-only row breaks exactly its named rule. |
+
 ## Scenario coverage
 
-The scenarios keep the ids of the earlier set. New ids cover the full seat, the free seat, the account collision, the small group, the two feed states, the date boundaries, the overlap rules, the future revoke and the class scope. Read `expected.json` for the result of each scenario.
+The scenarios keep the ids of the earlier set. New ids cover the full seat, the free seat, the account collision, the small group, the two feed states, the date boundaries, the overlap rules, the future revoke, the class scope and the same-program claim. Read `expected.json` for the result of each scenario.
 
 The dates use the Bangkok calendar day. A time field carries the `+07:00` offset. The map document of the track stays the authority for the program-to-subject map.

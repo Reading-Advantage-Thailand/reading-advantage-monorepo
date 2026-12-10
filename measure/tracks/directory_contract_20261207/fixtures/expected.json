@@ -27,7 +27,7 @@
         "fx-person-a-1",
         "fx-person-b-1",
         "fx-map-person-a1-reading-1",
-        "fx-map-person-b1-reading-1"
+        "fx-map-person-b1-math-1"
       ],
       "result": "denied",
       "reason": "local_id_collision"
@@ -206,8 +206,7 @@
       ],
       "record_labels": [
         "fx-attempt-001",
-        "fx-claim-a1-reading-1",
-        "fx-claim-a1-math-1"
+        "fx-claim-a1-reading-1"
       ],
       "result": "denied",
       "reason": "username_taken"
@@ -311,7 +310,9 @@
       ],
       "record_labels": [
         "fx-class-a-reading-1",
-        "fx-class-b-reading-1"
+        "fx-class-b-reading-1",
+        "fx-map-class-a-reading-1",
+        "fx-map-class-b-math-1"
       ],
       "result": "denied",
       "reason": "class_local_id_collision"
@@ -448,6 +449,7 @@
       ],
       "record_labels": [
         "fx-feed-a-reading-1",
+        "fx-feed-day-a-reading-1",
         "fx-dayfact-a1-reading-1"
       ],
       "result": "allowed",
@@ -639,6 +641,19 @@
       ],
       "result": "allowed",
       "reason": "seat_matches_licence"
+    },
+    {
+      "scenario_id": "sc_49_same_program_username_collision",
+      "rule_ids": [
+        "USR-1",
+        "USR-8"
+      ],
+      "record_labels": [
+        "fx-attempt-006",
+        "fx-claim-a1-reading-1"
+      ],
+      "result": "denied",
+      "reason": "username_taken"
     }
   ]
 }
