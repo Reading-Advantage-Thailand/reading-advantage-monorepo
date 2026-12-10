@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   directoryRateLimitCheckSchema,
+  directoryRateLimitPortArgsSchema,
   directoryRateLimitRequestSchema,
+  toDirectoryRateLimitPortArgs,
+  toLocalRateLimitStoreKey,
 } from "../rate-limit.js";
 
 describe("directory rate limit request (SES-16)", () => {
@@ -24,6 +27,38 @@ describe("directory rate limit request (SES-16)", () => {
     expect(
       directoryRateLimitRequestSchema.safeParse({ kind: "username", key: "" }).success,
     ).toBe(false);
+  });
+
+  it("translates the key to the bare identifier for both kinds (SES-16)", () => {
+    const username = directoryRateLimitRequestSchema.parse({
+      kind: "username",
+      key: "bluetiger47",
+    });
+    expect(toDirectoryRateLimitPortArgs(username)).toEqual({
+      kind: "username",
+      identifier: "bluetiger47",
+    });
+    const ip = directoryRateLimitRequestSchema.parse({
+      kind: "ip",
+      key: "203.0.113.9",
+    });
+    expect(toDirectoryRateLimitPortArgs(ip)).toEqual({
+      kind: "ip",
+      identifier: "203.0.113.9",
+    });
+    expect(directoryRateLimitPortArgsSchema.safeParse(toDirectoryRateLimitPortArgs(ip)).success).toBe(
+      true,
+    );
+  });
+
+  it("keeps the kind prefix in the local store key only (SES-16)", () => {
+    expect(toLocalRateLimitStoreKey("username", "bluetiger47")).toBe(
+      "username:bluetiger47",
+    );
+    expect(toLocalRateLimitStoreKey("ip", "203.0.113.9")).toBe("ip:203.0.113.9");
+    expect(toDirectoryRateLimitPortArgs({ kind: "ip", key: "203.0.113.9" }).identifier).toBe(
+      "203.0.113.9",
+    );
   });
 });
 

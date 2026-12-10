@@ -38,6 +38,16 @@ describe("membership add request (REL-5, REL-6)", () => {
     ).toBe(true);
   });
 
+  it("accepts a row that ends on the day it starts", () => {
+    expect(
+      directoryMembershipAddRequestSchema.safeParse({
+        ...ADD,
+        starts_on: "2026-05-04",
+        ends_on: "2026-05-04",
+      }).success,
+    ).toBe(true);
+  });
+
   it("refuses a row that ends before it starts", () => {
     expect(
       directoryMembershipAddRequestSchema.safeParse({ ...ADD, ends_on: "2026-05-03" }).success,
@@ -124,6 +134,39 @@ describe("membership remove request (MEM-6, SEAT-4)", () => {
         membership_id: MEMBERSHIP,
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("the English seat on a program removal (MEM-6, SEAT-4)", () => {
+  it("releases no seat while another English program row lives", () => {
+    const result = directoryMembershipRemoveResultSchema.safeParse({
+      membership_id: MEMBERSHIP,
+      ended_on: "2026-12-09",
+      added_membership_ids: [],
+      released_seat_ids: [],
+      school_version: 12,
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("releases the English seat when the last English row ends", () => {
+    const result = directoryMembershipRemoveResultSchema.safeParse({
+      membership_id: MEMBERSHIP,
+      ended_on: "2026-12-09",
+      added_membership_ids: [],
+      released_seat_ids: [SEAT],
+      school_version: 13,
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("names one program of the removal", () => {
+    const parsed = directoryMembershipRemoveRequestSchema.parse({
+      membership_id: MEMBERSHIP,
+      program: "primary",
+      day: "2026-12-10",
+    });
+    expect(parsed.program).toBe("primary");
   });
 });
 

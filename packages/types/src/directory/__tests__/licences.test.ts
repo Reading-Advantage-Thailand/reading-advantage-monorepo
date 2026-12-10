@@ -6,6 +6,7 @@ import {
   directoryLicenceRefusalSchema,
   directoryLicenceWriteResultSchema,
 } from "../licences.js";
+import { directorySeatRequestSchema } from "../seat.js";
 
 const SCHOOL_A = "11111111-1111-4111-8111-111111111111";
 const LICENCE = "66666666-6666-4666-8666-666666666666";
@@ -82,6 +83,26 @@ describe("licence change request (REL-3, REL-4)", () => {
       directoryLicenceChangeRequestSchema.safeParse({ licence_id: LICENCE, status: "active" })
         .success,
     ).toBe(false);
+  });
+});
+
+describe("replacement licence (REL-4, SEAT-7)", () => {
+  it("accepts a cancel that releases every unreleased seat", () => {
+    const result = directoryLicenceChangeRequestSchema.safeParse({
+      licence_id: LICENCE,
+      status: "cancelled",
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("accepts a seat for the same subject and term after the release", () => {
+    const result = directorySeatRequestSchema.safeParse({
+      person_id: "dir_person_a_0001",
+      school_id: SCHOOL_A,
+      subject: "english",
+      term_key: "2026-T2",
+    });
+    expect(result.success).toBe(true);
   });
 });
 

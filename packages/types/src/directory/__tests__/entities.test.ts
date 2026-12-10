@@ -13,6 +13,7 @@ import {
   directoryOutboxRowSchema,
   directoryPersonRowSchema,
   directoryProgramIdMapRowSchema,
+  directoryReportFeedDayRowSchema,
   directorySchoolRowSchema,
   directorySchoolTermTotalsRowSchema,
   directoryStudentDayFactRowSchema,
@@ -291,6 +292,24 @@ const CASES: ContractCase[] = [
     },
   },
   {
+    name: "report feed day",
+    schema: directoryReportFeedDayRowSchema,
+    valid: {
+      school_id: SCHOOL_A,
+      program: "science",
+      day: "2026-12-08",
+      last_run_at: AT,
+      rows_written: 0,
+    },
+    invalid: {
+      school_id: SCHOOL_A,
+      program: "science",
+      day: "2026-12-08",
+      last_run_at: AT,
+      rows_written: -1,
+    },
+  },
+  {
     name: "school term totals",
     schema: directorySchoolTermTotalsRowSchema,
     valid: {
@@ -302,12 +321,22 @@ const CASES: ContractCase[] = [
       lessons_done: 2,
       items_read: 24,
       xp_earned: 60,
+      state: "frozen",
+      term_ends_on: "2026-12-31",
+      frozen_at: AT,
+      completed_at: null,
     },
     invalid: {
       school_id: SCHOOL_A,
       program: "science",
       term_key: "2026-T2",
-      students: -1,
+      students: 2,
+      events: 8,
+      lessons_done: 2,
+      items_read: 24,
+      xp_earned: 60,
+      state: "frozen",
+      frozen_at: null,
     },
   },
   {
@@ -323,7 +352,7 @@ const CASES: ContractCase[] = [
       mapped_at: AT,
     },
     invalid: {
-      kind: "class",
+      kind: "student",
       program: "reading",
       local_id: "1001",
       directory_id: PERSON_A,
@@ -390,5 +419,99 @@ describe("directory row contracts (CON-1, section 5.2)", () => {
   it.each(CASES)("refuses an invalid $name row", ({ schema, invalid }) => {
     const result = schema.safeParse(invalid);
     expect(result.success).toBe(false);
+  });
+});
+
+describe("CON-5: the value rules of the row contracts", () => {
+  const DAY_FACT = {
+    day: "2026-12-08",
+    school_id: SCHOOL_A,
+    person_id: PERSON_A,
+    program: "science",
+    term_key: "2026-T2",
+    events: 1,
+    lessons_done: 0,
+    items_read: 0,
+    xp_earned: 0,
+    last_event_at: null,
+  };
+
+  const CLAIM = {
+    canonical: "bluetiger47",
+    program: "reading",
+    school_id: SCHOOL_A,
+    person_id: PERSON_A,
+    local_id: null,
+    kind: "person",
+    claimed_at: AT,
+  };
+
+  it("accepts one event and refuses zero events (DSH-12)", () => {
+    expect(directoryStudentDayFactRowSchema.safeParse(DAY_FACT).success).toBe(true);
+    expect(
+      directoryStudentDayFactRowSchema.safeParse({ ...DAY_FACT, events: 0 }).success,
+    ).toBe(false);
+  });
+
+  it("refuses a claim with two owners and a claim with no owner", () => {
+    expect(
+      directoryUsernameClaimRowSchema.safeParse({ ...CLAIM, local_id: "1001" }).success,
+    ).toBe(false);
+    expect(
+      directoryUsernameClaimRowSchema.safeParse({
+        ...CLAIM,
+        person_id: null,
+        local_id: null,
+      }).success,
+    ).toBe(false);
+  });
+
+  it("refuses a claim whose kind does not name its owner", () => {
+    expect(
+      directoryUsernameClaimRowSchema.safeParse({
+        ...CLAIM,
+        kind: "local",
+      }).success,
+    ).toBe(false);
+  });
+
+  it("keeps a frozen term with a freeze time and no completed time", () => {
+    const row = {
+      school_id: SCHOOL_A,
+      program: "science",
+      term_key: "2026-T2",
+      students: 1,
+      events: 1,
+      lessons_done: 0,
+      items_read: 0,
+      xp_earned: 0,
+      state: "frozen",
+      frozen_at: AT,
+      completed_at: null,
+    };
+    expect(directorySchoolTermTotalsRowSchema.safeParse(row).success).toBe(true);
+    expect(
+      directorySchoolTermTotalsRowSchema.safeParse({ ...row, frozen_at: null }).success,
+    ).toBe(false);
+  });
+
+  it("moves a completed term to its completed time (PRV-4)", () => {
+    const row = {
+      school_id: SCHOOL_A,
+      program: "science",
+      term_key: "2026-T2",
+      students: 1,
+      events: 1,
+      lessons_done: 0,
+      items_read: 0,
+      xp_earned: 0,
+      state: "completed",
+      frozen_at: AT,
+      completed_at: AT,
+    };
+    expect(directorySchoolTermTotalsRowSchema.safeParse(row).success).toBe(true);
+    expect(
+      directorySchoolTermTotalsRowSchema.safeParse({ ...row, completed_at: null }).success,
+    ).toBe(false);
   });
 });

@@ -175,6 +175,23 @@ export type DirectoryFeedStatusValue = z.infer<
   typeof directoryFeedStatusValueSchema
 >;
 
+/** The durable lifecycle state of one school term (PRV-4). */
+export const DIRECTORY_TERM_LIFECYCLE_STATES = [
+  "open",
+  "frozen",
+  "completed",
+] as const;
+
+/** One term lifecycle state. */
+export const directoryTermLifecycleStateSchema = z.enum(
+  DIRECTORY_TERM_LIFECYCLE_STATES,
+);
+
+/** One term lifecycle state. */
+export type DirectoryTermLifecycleState = z.infer<
+  typeof directoryTermLifecycleStateSchema
+>;
+
 /**
  * The status of a membership.
  *
@@ -209,7 +226,7 @@ export type DirectoryRateLimitKind = z.infer<
 >;
 
 /** The kinds of a `program_id_map` row (MOD-5). */
-export const DIRECTORY_ID_MAP_KINDS = ["person", "school"] as const;
+export const DIRECTORY_ID_MAP_KINDS = ["person", "school", "class"] as const;
 
 /** One id map kind. */
 export const directoryIdMapKindSchema = z.enum(DIRECTORY_ID_MAP_KINDS);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { ZodTypeAny } from "zod";
 import {
   DIRECTORY_USERNAME_CLAIM_REFUSAL_REASONS,
   directoryUsernameClaimRefusalSchema,
@@ -6,6 +7,27 @@ import {
   directoryUsernameClaimResultSchema,
 } from "../usernames.js";
 import { DIRECTORY_USERNAME_CLAIM_KINDS } from "../common.js";
+
+/**
+ * Reads the shape of one contract.
+ *
+ * Zod 3 wraps a schema that carries a refinement (CON-5). The helper unwraps
+ * to the inner object before it reads the shape.
+ * @param schema The contract to read.
+ * @returns The shape of the contract.
+ * @throws When the contract holds no object shape.
+ */
+function contractShape(schema: ZodTypeAny): Record<string, unknown> {
+  let current = schema as unknown as {
+    shape?: Record<string, unknown>;
+    _def?: { schema?: ZodTypeAny };
+  };
+  while (current.shape === undefined && current._def?.schema !== undefined) {
+    current = current._def.schema as typeof current;
+  }
+  if (current.shape === undefined) throw new Error("The contract has no shape");
+  return current.shape;
+}
 
 const SCHOOL_A = "11111111-1111-4111-8111-111111111111";
 
@@ -75,10 +97,16 @@ describe("username claim request (USR-1, USR-7, USR-8)", () => {
     expect(directoryUsernameClaimRequestSchema.safeParse(rest).success).toBe(false);
   });
 
-  it("refuses an empty name", () => {
+  it("accepts an empty name, so the function returns username_empty (USR-9)", () => {
     expect(
       directoryUsernameClaimRequestSchema.safeParse({ ...PERSON_CLAIM, username: "" }).success,
-    ).toBe(false);
+    ).toBe(true);
+  });
+
+  it("accepts a blank name, so the function canonicalises it (USR-9)", () => {
+    expect(
+      directoryUsernameClaimRequestSchema.safeParse({ ...PERSON_CLAIM, username: "   " }).success,
+    ).toBe(true);
   });
 
   it("keeps the raw name, so the function derives the canonical form", () => {
@@ -99,8 +127,9 @@ describe("username claim result and refusal (USR-1, USR-2)", () => {
 
   it("accepts each refusal reason", () => {
     for (const reason of DIRECTORY_USERNAME_CLAIM_REFUSAL_REASONS) {
+      const canonical = reason === "username_empty" ? null : "bluetiger47";
       expect(
-        directoryUsernameClaimRefusalSchema.safeParse({ reason, canonical: "bluetiger47" }).success,
+        directoryUsernameClaimRefusalSchema.safeParse({ reason, canonical }).success,
       ).toBe(true);
     }
   });
@@ -112,6 +141,22 @@ describe("username claim result and refusal (USR-1, USR-2)", () => {
     ).toBe(true);
   });
 
+  it("refuses a null canonical form for another reason (USR-9)", () => {
+    expect(
+      directoryUsernameClaimRefusalSchema.safeParse({ reason: "username_taken", canonical: null })
+        .success,
+    ).toBe(false);
+  });
+
+  it("refuses a canonical form for an empty-name refusal (USR-9)", () => {
+    expect(
+      directoryUsernameClaimRefusalSchema.safeParse({
+        reason: "username_empty",
+        canonical: "bluetiger47",
+      }).success,
+    ).toBe(false);
+  });
+
   it("refuses a reason outside the list", () => {
     expect(
       directoryUsernameClaimRefusalSchema.safeParse({ reason: "name_matches", canonical: "x" }).success,
@@ -119,7 +164,8 @@ describe("username claim result and refusal (USR-1, USR-2)", () => {
   });
 
   it("holds no field that names the other holder", () => {
-    const keys = Object.keys(directoryUsernameClaimRefusalSchema.shape).sort();
+    const shape = contractShape(directoryUsernameClaimRefusalSchema);
+    const keys = Object.keys(shape).sort();
     expect(keys).toEqual(["canonical", "reason"]);
   });
 });

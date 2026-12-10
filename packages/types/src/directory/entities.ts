@@ -13,6 +13,7 @@ import {
   directoryRoleSchema,
   directorySchoolStatusSchema,
   directorySubjectSchema,
+  directoryTermLifecycleStateSchema,
   directoryUsernameClaimKindSchema,
   directoryUuidSchema,
   isoTimestampSchema,
@@ -195,14 +196,19 @@ export type DirectoryAuditEventRow = z.infer<
   typeof directoryAuditEventRowSchema
 >;
 
-/** One day fact row of one student in one program (DSH-1). */
+/**
+ * One day fact row of one student in one program (DSH-1, DSH-12).
+ *
+ * DSH-12: a row exists only for a day with one event or more. The counts are
+ * 0 or more, and `events` is 1 or more.
+ */
 export const directoryStudentDayFactRowSchema = z.object({
   day: bangkokDaySchema,
   school_id: directoryUuidSchema,
   person_id: directoryIdSchema,
   program: directoryProgramSchema,
   term_key: z.string().min(1),
-  events: z.number().int().nonnegative(),
+  events: z.number().int().min(1),
   lessons_done: z.number().int().nonnegative(),
   items_read: z.number().int().nonnegative(),
   xp_earned: z.number().int().nonnegative(),
@@ -242,17 +248,69 @@ export type DirectoryFeedStatusRow = z.infer<
   typeof directoryFeedStatusRowSchema
 >;
 
-/** One term totals row of one school and one program (PRV-4). */
-export const directorySchoolTermTotalsRowSchema = z.object({
+/**
+ * One covered day of one feed of one school and one program (DSH-12, DSH-13).
+ *
+ * The row exists for each day that a run covered, also a day with zero
+ * student rows. `rows_written` is the count of the last run for that day, 0 or
+ * more.
+ */
+export const directoryReportFeedDayRowSchema = z.object({
   school_id: directoryUuidSchema,
   program: directoryProgramSchema,
-  term_key: z.string().min(1),
-  students: z.number().int().nonnegative(),
-  events: z.number().int().nonnegative(),
-  lessons_done: z.number().int().nonnegative(),
-  items_read: z.number().int().nonnegative(),
-  xp_earned: z.number().int().nonnegative(),
+  day: bangkokDaySchema,
+  last_run_at: isoTimestampSchema.nullable().default(null),
+  rows_written: z.number().int().nonnegative().default(0),
 });
+
+/** One covered day of one feed of one school and one program. */
+export type DirectoryReportFeedDayRow = z.infer<
+  typeof directoryReportFeedDayRowSchema
+>;
+
+/**
+ * One term totals row of one school and one program (PRV-4).
+ *
+ * `state` moves from `open` to `frozen` to `completed`. Each state carries its
+ * own time. The refinement mirrors the table check
+ * `report_school_term_state_times_check` (CON-5).
+ */
+export const directorySchoolTermTotalsRowSchema = z
+  .object({
+    school_id: directoryUuidSchema,
+    program: directoryProgramSchema,
+    term_key: z.string().min(1),
+    students: z.number().int().nonnegative(),
+    events: z.number().int().nonnegative(),
+    lessons_done: z.number().int().nonnegative(),
+    items_read: z.number().int().nonnegative(),
+    xp_earned: z.number().int().nonnegative(),
+    state: directoryTermLifecycleStateSchema.default("open"),
+    term_ends_on: bangkokDaySchema.nullable().default(null),
+    frozen_at: isoTimestampSchema.nullable().default(null),
+    completed_at: isoTimestampSchema.nullable().default(null),
+  })
+  .superRefine((row, ctx) => {
+    const okOpen =
+      row.state === "open" &&
+      row.frozen_at === null &&
+      row.completed_at === null;
+    const okFrozen =
+      row.state === "frozen" &&
+      row.frozen_at !== null &&
+      row.completed_at === null;
+    const okCompleted =
+      row.state === "completed" &&
+      row.frozen_at !== null &&
+      row.completed_at !== null;
+    if (!okOpen && !okFrozen && !okCompleted) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["state"],
+        message: "Each term state carries its own time and no other time",
+      });
+    }
+  });
 
 /** One term totals row of one school and one program. */
 export type DirectorySchoolTermTotalsRow = z.infer<
@@ -275,16 +333,40 @@ export type DirectoryProgramIdMapRow = z.infer<
   typeof directoryProgramIdMapRowSchema
 >;
 
-/** One username claim row (USR-1, USR-8). */
-export const directoryUsernameClaimRowSchema = z.object({
-  canonical: z.string().min(1),
-  program: directoryProgramSchema,
-  school_id: directoryUuidSchema,
-  person_id: directoryIdSchema.nullable().default(null),
-  local_id: z.string().min(1).nullable().default(null),
-  kind: directoryUsernameClaimKindSchema,
-  claimed_at: isoTimestampSchema,
-});
+/**
+ * One username claim row (USR-1, USR-8).
+ *
+ * CON-5: the row holds exactly one owner, and the owner equals `kind`. A
+ * `person` claim holds `person_id` and no `local_id`. A `local` claim holds
+ * `local_id` and no `person_id`. The refinements mirror the checks
+ * `username_claims_one_owner_check` and `username_claims_kind_owner_check`.
+ */
+export const directoryUsernameClaimRowSchema = z
+  .object({
+    canonical: z.string().min(1),
+    program: directoryProgramSchema,
+    school_id: directoryUuidSchema,
+    person_id: directoryIdSchema.nullable().default(null),
+    local_id: z.string().min(1).nullable().default(null),
+    kind: directoryUsernameClaimKindSchema,
+    claimed_at: isoTimestampSchema,
+  })
+  .superRefine((row, ctx) => {
+    if ((row.person_id === null) === (row.local_id === null)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["person_id"],
+        message: "A claim holds exactly one owner",
+      });
+    }
+    if ((row.kind === "person") !== (row.person_id !== null)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["kind"],
+        message: "The claim kind names its owner",
+      });
+    }
+  });
 
 /** One username claim row. */
 export type DirectoryUsernameClaimRow = z.infer<

@@ -91,9 +91,10 @@ export type DirectoryClassLoginSessionSummary = z.infer<
  * One session of one signed-in person (SES-2, SES-5, SES-14).
  *
  * `school_id` projects the `active_school_id` column of the session row
- * (CON-2). A `code_only` session also names its class and class login
- * (SES-14). The schema is strict, so a token, a token hash or a password
- * field fails the parse.
+ * (CON-2). A `code_only` session also names its class, its class login and its
+ * origin program (SES-14). The refinement refuses a `code_only` summary
+ * without that scope. The schema is strict, so a token, a token hash or a
+ * password field fails the parse.
  */
 export const directorySessionSummarySchema = z
   .object({
@@ -111,7 +112,20 @@ export const directorySessionSummarySchema = z
     user_agent: z.string().nullish(),
     created_at: isoTimestampSchema.optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((session, ctx) => {
+    if (session.auth_strength !== "code_only") return;
+    const missing = (["class_id", "class_login_session_id", "origin_program"] as const).filter(
+      (field) => session[field] === null || session[field] === undefined,
+    );
+    for (const field of missing) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: [field],
+        message: "A code_only session names its class, class login and program",
+      });
+    }
+  });
 
 /** One session of one signed-in person. */
 export type DirectorySessionSummary = z.infer<

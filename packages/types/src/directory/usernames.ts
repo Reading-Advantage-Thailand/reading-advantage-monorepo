@@ -26,10 +26,14 @@ import {
  * is an e-mail address (USR-7). The shape rule applies to `person` claims
  * only. A `local` claim copies the name as it is (USR-8). `email` is the
  * address that the account carries, if any (sc_30).
+ *
+ * USR-9: `username` is `z.string()` with no minimum length and no trim, so an
+ * empty or a blank name parses. The function canonicalises first. A name that
+ * is empty after the trim gives `username_empty`.
  */
 export const directoryUsernameClaimRequestSchema = z
   .object({
-    username: z.string().min(1),
+    username: z.string(),
     kind: directoryUsernameClaimKindSchema,
     role: directoryRoleSchema,
     program: directoryProgramSchema,
@@ -95,11 +99,26 @@ export type DirectoryUsernameClaimRefusalReason = z.infer<
   typeof directoryUsernameClaimRefusalReasonSchema
 >;
 
-/** The result of a claim that failed. `canonical` is null for an empty name. */
-export const directoryUsernameClaimRefusalSchema = z.object({
-  reason: directoryUsernameClaimRefusalReasonSchema,
-  canonical: z.string().min(1).nullable(),
-});
+/**
+ * The result of a claim that failed.
+ *
+ * USR-9: `canonical` is null for `username_empty`, and only then. The
+ * refinement keeps both directions of the rule.
+ */
+export const directoryUsernameClaimRefusalSchema = z
+  .object({
+    reason: directoryUsernameClaimRefusalReasonSchema,
+    canonical: z.string().min(1).nullable(),
+  })
+  .superRefine((refusal, ctx) => {
+    if ((refusal.reason === "username_empty") !== (refusal.canonical === null)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["canonical"],
+        message: "canonical is null for username_empty and only then",
+      });
+    }
+  });
 
 /** The result of a claim that failed. */
 export type DirectoryUsernameClaimRefusal = z.infer<
