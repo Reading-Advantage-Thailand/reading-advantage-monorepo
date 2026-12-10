@@ -19,7 +19,7 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 ## Phase 2: Collector read side
 
 - [x] 2.1 Red: one failing test for each rule DSH-9 to DSH-13 and the cases of the spec. Tests added in `f4fb63c` and strengthened after review A in `df7405a`
-- [x] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write. The directory tests, the domain suite, check-types and lint pass; V2 pin refreshed in `759f343` and `b4a7fb6`; first Green commit `b58bcc8`; review A fix `74cd20e`
+- [x] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write. The directory tests, the domain suite, check-types and lint pass; V2 pin refreshed in `759f343` and `b4a7fb6`; first Green commit `b58bcc8`; review A fix `74cd20e`; adversarial fix `26dd069`
   - Review A round 2 passed at 856096c (gate PASS, no Blocker); review B passed. Listed for the PM, not blocking: A1 residual (Major: the exported helper studentDayEventsSql has no date check; the collector validates the day first, so no collector result changes), A9 (Major: the schoolRow and classRow window tests set both bounds invalid; removing either single validation still throws), A10 (Minor: stale counts in this plan, fixed in this commit).
 
 ## Phase 3: Production equality

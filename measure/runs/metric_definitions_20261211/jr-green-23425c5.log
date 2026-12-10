@@ -148,3 +148,61 @@ known_failures: none
 handoff: A1 and A8 fixed. A7 mutation results recorded above: all 9 mutations (the 6 of section 13 and the 3 named by review A) are caught. A2 to A6 are test changes of Red and pass. Review A can re-audit HEAD.
 dispositions: A1=FIX; A8=FIX
 END_MEASURE_AGENT_RESULT
+
+## Round 3 (adversarial testing failed `33813b0`: 44 tests added, 3 failed)
+
+Role `measure-jr-green`, round 3. `phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`,
+`role_base_sha=33813b070907ee41389e6502dd1443d329483f99` (HEAD at spawn, checked). No coder spawned. No test,
+fixture, `spec.md` or `metrics.md` edited. No adversarial test looks wrong. `packages/domain/src/primary-dashboards/`
+is unchanged (`git diff 00ed4fd0c` of that folder is empty).
+
+### Fix (production code in `packages/domain/src/directory/` only)
+
+- ADV-1: `studentDayEventsSql` calls `assertBangkokDay` first, so `2026-02-30` throws `RangeError`.
+- ADV-2: `collectStudentDay` deduplicates the covered school ids (`new Set`) before the coverage map (C-4). The
+  sort keeps the order stable.
+- ADV-3: a new `strictRowsOf` reads each raw query response. An array, or an object with a `rows` array, is a valid
+  read (an empty array stays a valid empty read). `undefined`, `null` and an object with no `rows` array reject with
+  `CollectStudentDayError` code `query_response_invalid`. The error carries only the fixed code, no input. It guards
+  the events query, the default-view membership query and the default-view coverage query. `rowsOf` of Primary is
+  not used any more by the collector and is not changed.
+- Error code list: `CollectStudentDayErrorCode` now has `query_response_invalid`. The spec lines that list the
+  codes and need the new code: section 5, the line `class CollectStudentDayError extends Error { code: "negative_xp" |
+  "program_not_supported" }` (spec.md line 123), and the `error_code` row of the section 9 step 8 table (line 316,
+  today `negative_xp`, `program_not_supported` or `unknown`). The spec is not edited here.
+
+### Gates after the fix
+
+- `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`: exit 0, 12 files, 154 tests (all adversarial tests included).
+- `pnpm --filter @reading-advantage/domain test`: exit 0, 198 files passed (4 skipped), 2549 tests passed (19 skipped).
+- `pnpm --filter @reading-advantage/domain check-types`: exit 0.
+- `pnpm --filter @reading-advantage/domain lint`: exit 0, 0 errors, 38 warnings, none in `src/directory/`.
+- `primary-dashboards-activity.pglite.test.ts` and `tenant-coverage.test.ts`: exit 0, 29 tests.
+- `pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core`: exit 0.
+- `pnpm architecture:pin:refresh` preview exit 1 (by design); `--acknowledge` exit 0; only `analyzer-reconciliation.v2.json` changed.
+- `pnpm architecture:check --skip-input-snapshot-pin --policy v2`: exit 0 (files=7337, parseErrors=0).
+- `pnpm architecture:check --policy v2`: exit 0 (files=7337, parseErrors=0).
+
+### Commits
+
+- `26dd069` fix(domain): fail closed on bad replies, dedupe coverage
+- `a05d5f2` chore(architecture): refresh the V2 pin after the fixes
+- plan evidence and this log: docs(measure) commit after them
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+phase_base_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+role_base_sha: 33813b070907ee41389e6502dd1443d329483f99
+commits: 26dd069 (fix), a05d5f2 (pin), plan-evidence commit (docs(measure), after this log)
+tests_run: directory tests exit 0 (12 files, 154 tests); domain test exit 0 (2549 passed); check-types exit 0; lint exit 0 (0 errors); primary-dashboards-activity.pglite + tenant-coverage exit 0 (29); architecture:check v2 both forms exit 0 (parseErrors=0)
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 0 now)
+tasks_flipped_x: 2.2 (`26dd069`)
+tasks_flipped_b: none
+files_changed: packages/domain/src/directory/collect-student-day.ts, packages/domain/src/directory/student-day-sql.ts, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pin only), measure/tracks/metric_definitions_20261211/plan.md
+known_failures: none
+handoff: ADV-1, ADV-2 and ADV-3 fixed in production code only. The new error code query_response_invalid needs a line in spec section 5 (spec.md line 123) and in the section 9 step 8 error_code row (line 316); the spec is not edited here.
+dispositions: ADV-1=FIX; ADV-2=FIX; ADV-3=FIX
+END_MEASURE_AGENT_RESULT
