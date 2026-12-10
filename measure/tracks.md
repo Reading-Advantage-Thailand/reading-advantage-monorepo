@@ -51,9 +51,6 @@ This file tracks all major tracks for the project.
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
-- [x] **Track: Directory contract and gates** *(directory_contract_20261207)* — *created 2026-12-04; start the week of 2026-12-07, after the Reading cutover and TS7 Phase 7 closeout* *Link: [./tracks/directory_contract_20261207/](./tracks/directory_contract_20261207/)*
-  *Status: done on branch directory/contract-20261207 (tasks 1.1 to 1.8 [x]; worktree /home/daniebo/Desktop/rama-worktrees/directory-contract, unpushed; no migration, no production write). Spec review failed three rounds (13, 10, then 4 Blockers); the remaining findings are accepted as risks with later owners (accepted-risks.md; orchestrator default of 2026-12-10, the PM may reverse it). Connection count RESULT FAIL, no spend; track 3 stays blocked. Next: merge into master on the PM word, then closeout and archive. Plan: /home/daniebo/Desktop/advantage-pr/measure/tracks/pm_ops_20261129/auth-dashboards-plan-20261204.md.*
-
 - [ ] **Track: Next.js 16.5 upgrade (light card)** *(nextjs_16_5_20261203)* — *created 2026-12-03; starts after TypeScript 7 Phase 9 and after the Reading production cutover (P5.7)* *Link: [./tracks/nextjs_16_5_20261203/](./tracks/nextjs_16_5_20261203/)*
   *Description: Move next 16.4.6 to 16.5.x in every app and packages/api, the same way as the 16.4.6 rollout. The Reading cutover ships the build that the rehearsal used, so this card waits for P5.7.*
 
@@ -810,6 +807,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 
 - [x] **Track: Typing Duel port (light card)** *(typing_duel_port_20261209)* — *created 2026-12-09; archived 2026-12-10; done* *Link: [./archive/typing_duel_port_20261209/](./archive/typing_duel_port_20261209/)* — Archived 2026-12-10; PR #26 merged `40f2131`.
   *Description: Port the game typing-duel from ../advantage-forge with scripts/port-game.mjs in packages/game-cartridges-3d, and add typing-duel to the ALL list of qc/run.mjs; one pull request; no deploy.*
+
+- [x] **Track: Directory contract and gates** *(directory_contract_20261207)* — *created 2026-12-04; archived 2026-12-11; done* *Link: [./archive/directory_contract_20261207/](./archive/directory_contract_20261207/)* — Merged: PR #28, merge commit `f4115ca`.
+  *Description: Track 1 of the one sign-in and dashboards plan: spec, directory schema and Zod contracts (no migration), subject map, connection count (RESULT FAIL, no spend, live limit 50 verified), DNS record list, two-school fixture, Red drafts parked as .draft files for track 2. Spec review failed three rounds; the remaining findings are accepted as risks (accepted-risks.md, confirmed by the PM 2026-12-10 23:35). Merged: PR #28, merge commit f4115ca. Archived 2026-12-11.*
 
 - [x] **Track: Measure housekeeping (light card)** *(measure_housekeeping_20261209)* — *created 2026-12-09; archived 2026-12-09; done* *Link: [./archive/measure_housekeeping_20261209/](./archive/measure_housekeeping_20261209/)*
   *Description: Measure housekeeping: 24 December 2026 rows of measure/tech-debt.md moved verbatim to measure/archive/tech-debt-archive-2026-12.md; tech-debt.md is back under its 50-line cap; phase-10-closeout.test.ts passes.*
