@@ -1,7 +1,7 @@
 /**
  * The two-school fixture set against the directory table configs.
  *
- * The loader reads `measure/tracks/directory_contract_20261207/fixtures/`
+ * The loader reads `measure/archive/directory_contract_20261207/fixtures/`
  * `two-school-set.json`. It drops every row of `scenario_only_rows`, so the
  * good-path rows are the default load. It then checks the good-path rows
  * against the Drizzle table config of `packages/db/src/directory/schema/`.
@@ -32,7 +32,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_PATH = resolve(
   HERE,
   "../../../../..",
-  "measure/tracks/directory_contract_20261207/fixtures/two-school-set.json",
+  "measure/archive/directory_contract_20261207/fixtures/two-school-set.json",
 );
 const fixture = JSON.parse(readFileSync(FIXTURE_PATH, "utf8")) as Fixture;
 

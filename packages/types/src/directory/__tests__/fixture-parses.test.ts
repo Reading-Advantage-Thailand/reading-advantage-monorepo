@@ -44,13 +44,13 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, "../../../../..");
 const FIXTURE_DIR = resolve(
   REPO_ROOT,
-  "measure/tracks/directory_contract_20261207/fixtures",
+  "measure/archive/directory_contract_20261207/fixtures",
 );
 const FIXTURE_PATH = resolve(FIXTURE_DIR, "two-school-set.json");
 const EXPECTED_PATH = resolve(FIXTURE_DIR, "expected.json");
 const SPEC_PATH = resolve(
   REPO_ROOT,
-  "measure/tracks/directory_contract_20261207/spec.md",
+  "measure/archive/directory_contract_20261207/spec.md",
 );
 const STUDENT_USERNAMES_PATH = resolve(
   REPO_ROOT,

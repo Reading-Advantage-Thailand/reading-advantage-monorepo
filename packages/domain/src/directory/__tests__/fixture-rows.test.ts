@@ -30,7 +30,7 @@ import { isStudentUsername } from "./fixtures/student-username.js";
 const SPEC = readFileSync(
   fileURLToPath(
     new URL(
-      "../../../../../measure/tracks/directory_contract_20261207/spec.md",
+      "../../../../../measure/archive/directory_contract_20261207/spec.md",
       import.meta.url,
     ),
   ),

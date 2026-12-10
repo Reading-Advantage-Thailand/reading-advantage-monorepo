@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 /**
  * Loader of the two-school fixture for the draft tests of the directory port.
  *
- * The files live in measure/tracks/directory_contract_20261207/fixtures/.
+ * The files live in measure/archive/directory_contract_20261207/fixtures/.
  * `two-school-set.json` holds one array of rows for each entity and the list
  * of scenarios. `expected.json` holds one expected outcome for each scenario.
  * A row carries a `label` that starts with `fx-` (CON-3). A test names a row
@@ -25,7 +25,7 @@ export interface FixtureScenario {
 
 const FIXTURE_DIR = fileURLToPath(
   new URL(
-    "../../../../../../measure/tracks/directory_contract_20261207/fixtures/",
+    "../../../../../../measure/archive/directory_contract_20261207/fixtures/",
     import.meta.url,
   ),
 );
