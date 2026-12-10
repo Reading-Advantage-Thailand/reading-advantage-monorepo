@@ -42,6 +42,8 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
+- [~] **Track: Metric definitions and collector** *(metric_definitions_20261211)* — *created 2026-12-11; track 4 of the one sign-in and dashboards plan; outcome auth-dashboards; read-only on production; the level 6 import of primary_levels_prod_import_20261210 preempts it.* *Link: [./tracks/metric_definitions_20261211/](./tracks/metric_definitions_20261211/)*
+  *Status: in progress (PM 2026-12-10 23:35, card 7). Done when each metric has a written definition and a source query and the collector numbers equal the Primary dashboard for the same day. Plan: /home/daniebo/Desktop/advantage-pr/measure/tracks/pm_ops_20261129/auth-dashboards-plan-20261204.md (track 4).*
 - [~] **Track: Primary levels 5-9 production import (light card)** *(primary_levels_prod_import_20261210)* — *created 2026-12-10; after Workbooks writes a level to production primary_v2, import its lesson packages and backfill the primary tags; outcome primary-levels-5-9-monorepo.* *Link: [./tracks/primary_levels_prod_import_20261210/](./tracks/primary_levels_prod_import_20261210/)*
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 

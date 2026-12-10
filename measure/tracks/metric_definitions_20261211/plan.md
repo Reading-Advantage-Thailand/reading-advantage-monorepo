@@ -1,0 +1,27 @@
+# Plan — Metric definitions and collector
+
+Track: `metric_definitions_20261211`. Outcome: auth-dashboards. Track 4 of the one sign-in and dashboards plan.
+
+Source: PM order 2026-12-10 23:35 (card 7). Plan: `/home/daniebo/Desktop/advantage-pr/measure/tracks/pm_ops_20261129/auth-dashboards-plan-20261204.md` (track 4 row, sections 5 and 6).
+
+Contract: `measure/archive/directory_contract_20261207/spec.md` (DSH-9 to DSH-13, PRV-4, section 11, track 4 paragraph).
+
+Rules: read-only on production; no migration; no sign-in change; no secret; no write to any production table.
+
+Gates: TDD Red then Green on different families. Spec review on a family other than the author. The Measure phase roles run per the orchestrator skill.
+
+## Phase 1: Definitions and documents
+
+- [~] 1.1 Spec (spec.md of this card).
+- [ ] 1.2 metrics.md: one row for each metric with name, definition, source query, window and rule ids.
+- [ ] 1.3 Spec review on a family other than the author.
+
+## Phase 2: Collector read side
+
+- [ ] 2.1 Red: one failing test for each rule DSH-9 to DSH-13 and the cases of the spec.
+- [ ] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write.
+
+## Phase 3: Production equality
+
+- [ ] 3.1 Read-only production comparison for one Bangkok day on Primary: the collector counts equal the Primary dashboard counts; evidence file with counts only.
+- [ ] 3.2 Closeout.

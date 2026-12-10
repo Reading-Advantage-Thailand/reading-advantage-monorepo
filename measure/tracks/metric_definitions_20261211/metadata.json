@@ -1,0 +1,12 @@
+{
+  "track_id": "metric_definitions_20261211",
+  "type": "feature",
+  "status": "in-progress",
+  "outcome": "auth-dashboards",
+  "created_at": "2026-12-11T00:00:00Z",
+  "updated_at": "2026-12-11T00:00:00Z",
+  "description": "Track 4 of the one sign-in and dashboards plan: one written definition and one source query for each metric, plus the read side of the student-day collector. Read-only on production; no write, table, migration or sign-in change.",
+  "estimated_tasks": 7,
+  "actual_tasks": null,
+  "deviation_notes": "PM order 2026-12-10 23:35 (card 7). Created 2026-12-11 after PR #28 (f4115ca). The level 6 import of primary_levels_prod_import_20261210 preempts it."
+}
