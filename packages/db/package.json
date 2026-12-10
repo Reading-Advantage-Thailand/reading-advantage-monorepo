@@ -39,6 +39,16 @@
       "import": "./dist/accounting/schema/index.js",
       "default": "./dist/accounting/schema/index.js"
     },
+    "./directory/schema": {
+      "types": "./dist/directory/schema/index.d.ts",
+      "import": "./dist/directory/schema/index.js",
+      "default": "./dist/directory/schema/index.js"
+    },
+    "./directory/classification": {
+      "types": "./dist/directory/classification.d.ts",
+      "import": "./dist/directory/classification.js",
+      "default": "./dist/directory/classification.js"
+    },
     "./storytime/schema": {
       "types": "./dist/schema/storytime/index.d.ts",
       "import": "./dist/schema/storytime/index.js",
@@ -79,6 +89,7 @@
     "accounting:generate": "drizzle-kit generate --config accounting/drizzle.config.ts",
     "accounting:migrate": "tsx src/accounting/commands/migrate.ts",
     "accounting:doctor": "tsx src/accounting/commands/doctor.ts",
+    "directory:generate": "drizzle-kit generate --config directory/drizzle.config.ts",
     "storytime:generate": "drizzle-kit generate --config drizzle.storytime.config.ts",
     "storytime:migrate": "tsx scripts/storytime-migrate.ts",
     "lint": "eslint .",
