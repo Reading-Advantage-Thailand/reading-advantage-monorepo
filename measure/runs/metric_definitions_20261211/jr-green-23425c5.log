@@ -1,0 +1,71 @@
+# Jr-Green log — Metric definitions and collector, phase 2 task 2.2 (2026-12-11)
+
+Role `measure-jr-green`. Track `metric_definitions_20261211`, phase "Phase 2: Collector read side".
+Worktree `/home/daniebo/Desktop/rama-worktrees/metric-definitions`, branch `metrics/collector-20261211`. No push.
+
+`phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`.
+`role_base_sha=23425c5ecf5a5bc5e26e26534e35b8a959f8c47b`.
+The Red commit `f4fb63c` lies inside `phase_base_sha..HEAD`. No coder was spawned.
+
+## Targeted Red command, before the change
+
+`pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`
+exit 1: 7 files failed at import (the section 8 modules did not exist).
+
+## Gates after the change
+
+- `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`: exit 0, 8 files, 98 tests passed.
+- `pnpm --filter @reading-advantage/domain test`: exit 0, 194 files passed, 4 skipped; 2493 tests passed, 19 skipped.
+- `pnpm --filter @reading-advantage/domain check-types`: exit 0.
+- `pnpm --filter @reading-advantage/domain lint`: exit 0, 0 errors, 38 warnings, none in `src/directory/`.
+- `src/__tests__/primary-dashboards-activity.pglite.test.ts`: exit 0, 18 passed.
+- `src/__tests__/tenant-coverage.test.ts`: exit 0 (10 files, 127 tests with the two commands above).
+
+Setup note: the first `test` and `check-types` runs failed in this fresh worktree because the sibling
+workspace packages had no `dist` (game-contracts, avatar-kit, sales-knowledge, ai/voice, and others). No
+failure named `src/directory/`. `pnpm turbo run build --filter='@reading-advantage/domain^...'` built them and
+all gates then passed. No tracked file changed by that build.
+
+## Analyzer pin
+
+`pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core` exit 0.
+`pnpm architecture:pin:refresh` preview exit 1 (by design). `--acknowledge` exit 0. Only
+`packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json` changed.
+`pnpm architecture:check --skip-input-snapshot-pin --policy v2` exit 0 (files=7333, parseErrors=0).
+`pnpm architecture:check --policy v2` exit 0 (files=7333, parseErrors=0).
+
+## Commits
+
+- `b58bcc8` feat(domain): add the metric collector read side
+- `759f343` chore(architecture): refresh the V2 pin for the collector
+- plan evidence and this log: docs(measure) commit after them
+
+## Design notes
+
+- One SELECT, grouped by person, over the three event tables; no `users` join, no role filter (C-2).
+- The default view `currentSchoolView` reads `users` through `createTenantDB(db, { schoolId: null }).unscoped(reason)`.
+- `rejected` counts the events of a person with no membership entry or a STUDENT with no school (C-2).
+- Statements in a run on the default view: the events query, `membershipsOnDay` (one per 1000 persons), `coveredSchools`.
+  That is 3 on a day with events, so T-12.4 (throw on the third statement) fails the run at `coveredSchools`.
+- `licenceEndDay` takes the nearest `ends_on` when two live licences exist (the spec says "the live licence").
+- `feedDayState.covered` is true only when a feed day row exists.
+- `assertBangkokDay` is exported from `metrics.ts` and reused by the collector and the guard.
+- `packages/domain/src/index.ts` and `package.json` exports unchanged (section 8 names none).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+phase_base_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+role_base_sha: 23425c5ecf5a5bc5e26e26534e35b8a959f8c47b
+commits: b58bcc8, 759f343, plan-evidence commit (docs(measure), after this log)
+tests_run: directory tests exit 0 (8 files, 98 tests); domain test exit 0 (2493 passed); check-types exit 0; lint exit 0 (0 errors); primary-dashboards-activity.pglite exit 0 (18); tenant-coverage exit 0; architecture:check v2 both forms exit 0
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 0 now)
+tasks_flipped_x: 2.2 (`b58bcc8`)
+tasks_flipped_b: none
+files_added: packages/domain/src/directory/collect-student-day.ts, student-day-sql.ts, metrics.ts, feed-coverage.ts, correction-guard.ts, index.ts
+files_changed: packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pin refresh only); measure/tracks/metric_definitions_20261211/plan.md
+known_failures: none
+handoff: Read side only. No write, no migration, no table. No Red test or fixture changed. Every T-id of section 7 passes. T-12.4 holds with 3 statements. Review the nearest-end choice in licenceEndDay and the events count in `rejected`.
+END_MEASURE_AGENT_RESULT
