@@ -454,15 +454,16 @@ Tests of PRV-8 (track 3): `packages/domain/src/directory/__tests__/directory-sco
 | FAIL-8 | The connection count fails (task 1.4). | Track 3 stays blocked until a revised count passes. Choose a no-spend option first (below). A spend decision goes to Daniel only when a build track needs it and no no-spend option fits. Track 1 opens no Task. |
 | FAIL-9 | Track 1 itself. | Delete the branch. Nothing in production changed. |
 
-No-spend options of FAIL-8. The numbers are from `connection-count.md` at this revision (application budget 44; capped services 1,216; directory pools +92; worst case 1,315). The revised file is the authority.
+No-spend options of FAIL-8. The figures come from `connection-count.md` at commit `7f0d036a8`. The application budget is 42 (50 minus 3 superuser slots minus an administration reserve of 5). The capped services need 1,216, the directory pools add 92, and the worst case is 1,315, with headroom -1,273. The revised file is the authority.
 
 | Option | Numbers | Fit |
 |---|---|---|
-| Smaller pools per process (pool of 1) | The cap set needs 36 of 44 (section 7, option 3 of the file). | Fits with 8 to spare. Needs code changes in Storytime and the Primary evidence pool. |
-| Fewer instances of an app (the cap set of 1 to 2 instances) | 78 at today's pool sizes (option 4). | Does not fit alone. |
-| One shared pooler in transaction mode | Client pools stop counting. `connection-options.ts:69` already sets `prepare: false`. | Counts as no-spend only if it runs on capacity we already pay for. The revised file states its server pool. |
+| Smaller pools per process (pool of 1) | The cap set needs 105 against 42 (`connection-count.md`, section 10, option 1). | Does not fit: headroom 42 - 105 = -63. Needs code changes in Storytime and the Primary evidence pool. |
+| Fewer instances of an app (the cap set of 1 to 2 instances) | 177 against 42 at today's pool sizes (`connection-count.md`, section 10, option 3). | Does not fit alone: headroom 42 - 177 = -135. |
+| One shared pooler in transaction mode | 39 against 42, with server pool N = 16 and 7 direct connections (`connection-count.md`, section 10, option 2). Client pools stop counting. `connection-options.ts:69` already sets `prepare: false`. | Fits with 3 to spare. Counts as no-spend only if it runs on capacity we already pay for. |
+| Options 1 and 3 together | 73 against 42 (`connection-count.md`, section 10, "Combination that fits with no spend"). | Does not fit: headroom 42 - 73 = -31. |
 
-A raise of the instance tier is a spend option (`db-n1-standard-1`: 100 connections, 94 for applications). It is not chosen here (Q18).
+A raise of the instance tier is a spend option (`db-n1-standard-1`: 100 connections, 92 for applications from `connection-count.md`). It is not chosen here (Q18).
 
 ## 14. Acceptance criteria for tasks 1.2 to 1.7
 
@@ -609,7 +610,7 @@ Facts below come from the code on this branch (master at `e16d28b1b`). "Differs"
 | Storytime has `family`, `class`, `teacher` accounts, no `school_id`, cookie `__Host-st_session` for 1 year. Progress is a flag in `localStorage`. | `packages/db/src/schema/storytime/index.ts`, `apps/storytime/lib/auth/cookie.ts`, `apps/storytime/lib/done.ts` | Same | Same. DSH-7 follows. |
 | Primary dashboards share one activity rule, Bangkok days, and alert limits. They have no small-group rule. | `packages/domain/src/primary-dashboards/` | "Hide small groups" | New rule: DSH-5. |
 | `AUTH_ACCOUNT_STORE` does not exist in production code. It occurs only in the new tests. | `packages/auth/src/__tests__/account-adapter/mode-selection.test.ts` | `local\|directory` | New: SES-9. |
-| The default pool is 3 per process (`DATABASE_POOL_MAX`). The instance tier and its limit are not in the repository. | `packages/db/src/connection-options.ts` | "About 50", from the brief | Not verified. Task 1.4 reads it. |
+| The default pool is 3 per process (`DATABASE_POOL_MAX`). The instance tier and its limit are not in the repository. | `packages/db/src/connection-options.ts` | "About 50", from the brief | Not verified. Task 1.4 reads it. `connection-count.md` at commit `7f0d036a8` sets the application budget at 42 (50 - 3 - 5). |
 | `apps/` has no console, Math or Zhongwen app. `science-advantage` and `advantage-games` have no Dockerfile. | `apps/*/Dockerfile` | Plan lists them as programs | Task 1.3 records this. |
 | The live DNS zone is on Google Cloud DNS. The apex answers from Squarespace. | `dns-records.md` | Old spec and deploy doc place the zone at Squarespace | Differs. Section 6.2. |
 | The Astra plan keeps a separate Accounts session for each app. It links an employee who teaches to one person. It keeps pseudonymous events for 90 days. The merged plan chose one cookie, two accounts, and day facts for the term plus 1 year. | `auth-dashboards-plan-astra-20261204.md` | PM choice | The merged plan wins (Q2, USR-5, PRV-4). |
@@ -617,6 +618,8 @@ Facts below come from the code on this branch (master at `e16d28b1b`). "Differs"
 ## Revision record
 
 Round 1 answers the spec review of base `1f1ac1f` (findings F1 to F24). Commit `72887bef5`, header `docs(measure): revise the directory spec after review`.
+
+Connection figures aligned to `connection-count.md` at commit `7f0d036a8`.
 
 | Findings | Where this file closes them |
 |---|---|
