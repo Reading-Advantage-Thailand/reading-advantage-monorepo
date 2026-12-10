@@ -18,7 +18,7 @@ The card covers the **read side** only. It computes the day fact rows of each sc
 |---|---|
 | Definitions M-01 to M-19 in `metrics.md`. | Any write, the upsert, `report_feed_status` and `report_feed_day` writes (track 5). |
 | `collectStudentDay({ db, day })`: reads one program database, returns `report_student_day` rows and the feed coverage of the day. | A table, a migration, the directory database (tracks 3 and 5). |
-| Pure functions on rows (section 5.1): windows, seat holders, school row, class row, days since last activity, seats, licence end day, day cell state, correction guard. | Id translation through `program_id_map` (MOD-5), track M and track 5. |
+| Pure functions on rows (section 5.1). Windows, seat holders, school row, class row, days since last activity, seats, licence end day, day cell state, correction guard. | Id translation through `program_id_map` (MOD-5), track M and track 5. |
 | One equality test on fixtures and one read-only production comparison. | Event sources of Reading and other programs (track 5). This card reads the Primary sources. |
 | | `report_class_day` and Storytime (DSH-7), term totals and retention jobs (PRV-4, track 5). The card changes no retention job. Audit rows and the `SYSTEM` actor of a correction run (DSH-11, track 5). Console pages (tracks 6 and 11). |
 
@@ -30,7 +30,7 @@ Vocabulary. One word has one meaning.
 | Run | One call of `collectStudentDay` for one day. |
 | View | The injected port that gives the role, school and term of a person on a day (`StudentDayView`, section 5). |
 | Live | ACC-7 on day D. Licence: `status = 'active'` and `starts_on <= D <= ends_on`. Membership: `starts_on <= D`, `ends_on` null or `>= D`, and `revoked_at` null or on a Bangkok day after D (QM-10). Class link (SYN-10): `joined_on <= D` and `ends_on` null or `>= D`. |
-| Seat holder | A person who holds a seat with `released_at` null in a live licence of the subject on the last day of a window. The person also holds a live `STUDENT` membership of the school, for a program of the subject or for all programs, on that day (DSH-13, REL-2). |
+| Seat holder | A person who holds a seat with `released_at` null in a live licence of the subject on the last day of a window. The person also holds a live `STUDENT` membership of the school on that day. The membership is for a program of the subject or for all programs (DSH-13, REL-2). |
 
 ## 2. Inputs
 
@@ -50,7 +50,7 @@ Vocabulary. One word has one meaning.
 |---|---|---|
 | DSH-9 | Windows M-07 and M-08. | The two constants `THIS_WEEK_DAYS` and `ALERT_ACTIVITY_WINDOW_DAYS` do not exist in `school-rules.ts`. The card defines them (QM-5). |
 | DSH-10 | The view and `rejected`. | The collector never reads the program row for the school or the role of a day. It asks the view. The SQL has no role filter. Only the default view reads the current `users` row (C-6). |
-| DSH-11 | The full recompute and `assertDayCorrectable`. | A run always recomputes its whole day. The guard refuses a `frozen` or `completed` term. It also refuses a day past retention: the term end plus 1 year for an `open` term, the day plus 1 year for `none` (PRV-4, P-8). |
+| DSH-11 | The full recompute and `assertDayCorrectable`. | A run always recomputes its whole day. The guard refuses a `frozen` or `completed` term. It also refuses a day past retention. For an `open` term the retention day is the term end plus 1 year. For `none` it is the day plus 1 year (PRV-4, P-8). |
 | DSH-12 | Coverage and the cell state. | A run covers its own day only. It never fills an earlier day. |
 | DSH-13 | M-09 to M-11. | Only seat holders (section 1) count in the numerator and the denominator. A teacher, an admin, a student with no seat and a student with no live membership never count (QM-7). |
 
@@ -235,7 +235,7 @@ Each test name starts with its id. Each test is falsifiable: the last column nam
 | F-NEG | F-SEED. Student `sn` has `xp_logs` rows of +10 and -30 on one day. Student `sz` has rows of +10 and -10 on another day. Each row has its own `activity_id`. |
 | F-LATE | F-SEED. One `xp_logs` row at 2026-10-12T03:00:00Z, inserted after run 1. |
 | F-COVERAGE | F-SEED. School C has student `sc1` with no event. Runs for 2026-10-10 and 2026-10-12. Day 2026-10-11 never runs, and `s2` has an event on it. |
-| F-SEATS | Rows only. School A, subject `english`, X 2026-10-12. Licences: `english` live (`seat_count` 10, 2026-09-01 to 2027-02-28), `english` ended 2026-08-31, `science` cancelled, `math` live to 2026-11-11 with no seat. Unreleased seats of the live licence: `s1`, `s2`, `s3` (live `STUDENT` membership, all programs), `t1` (`TEACHER` membership only), `s5` (`STUDENT` membership for `science` only), `s6` (`STUDENT` membership ended 2026-10-11). `s7` has a released seat. `s4` has no seat. Facts: `s1` on X in `primary` and in `reading`; `s2` on 2026-10-07; `s4` on 2026-10-10; `s7` on 2026-10-11. Classes, none archived: C1 links `s1`, `s3`, `s4` (live) and `s2` (ended 2026-10-11). C2 links `s1`, `s2` (live) and `s3` (starts 2026-10-13). C3 links `t1` (role `teacher`) and `s4`. C4 has no link. |
+| F-SEATS | Rows only. School A, subject `english`, X 2026-10-12. Licences: `english` live (`seat_count` 10, 2026-09-01 to 2027-02-28), `english` ended 2026-08-31, `science` cancelled, `math` live to 2026-11-11 with no seat. Unreleased seats of the live licence: `s1`, `s2`, `s3` (live `STUDENT` membership, all programs), `t1` (`TEACHER` membership only). Also unreleased: `s5` (`STUDENT` membership for `science` only), `s6` (`STUDENT` membership ended 2026-10-11). `s7` has a released seat. `s4` has no seat. Facts: `s1` on X in `primary` and in `reading`; `s2` on 2026-10-07; `s4` on 2026-10-10; `s7` on 2026-10-11. Classes, none archived: C1 links `s1`, `s3`, `s4` (live) and `s2` (ended 2026-10-11). C2 links `s1`, `s2` (live) and `s3` (starts 2026-10-13). C3 links `t1` (role `teacher`) and `s4`. C4 has no link. |
 | F-FACTS | Rows only, X 2026-10-12. Person `p1`: school A `primary` on 2026-10-09; school A `science` on 2026-10-11; school A `primary` on 2026-10-14 (after X); school B `primary` on X. |
 | F-TERMS | School A has term `2026-T2`. School B has no licence. |
 | F-PRIVACY | F-SEED. Sentinel strings in `users.name`, `users.username`, `user_activity.metadata`, `user_activity.details` and `xp_logs.activity_id`. |
@@ -298,7 +298,7 @@ The PM order of 2026-12-10 23:35 allows read-only access to production for this 
 
 **What this run proves.** Parity of the event rule, the bounds and the counts under current attribution (EQ-3). It does not prove DSH-10 or the absence of a transfer. The fixtures prove DSH-10 (T-10.2, T-10.6).
 
-1. **Day.** Pick the closed Bangkok weekday (before today in Bangkok) with the MOST events in the last 90 days, over the three sources, with at least 1 school and at least 20 events; ties go to the newest day. If no day qualifies, the verdict is ERROR with the stop reason `no_day`. The day probe also counts the distinct schools of the day. The rule does not search for a day that gives a pass: it is fixed before the comparison runs. A production day with 2 schools is not required; multi-school attribution and a transfer day are proved on the fixtures F-TRANSFER and F-FORMER (T-10.1, T-10.2, T-10.6), as EQ-3 already says.
+1. **Day.** Pick the closed Bangkok weekday (before today in Bangkok) with the MOST events in the last 90 days, over the three sources. The day needs at least 1 school and at least 20 events. Ties go to the newest day. If no day qualifies, the verdict is ERROR with the stop reason `no_day`. The day probe also counts the distinct schools of the day. The rule does not search for a day that gives a pass: it is fixed before the comparison runs. A production day with 2 schools is not required. Multi-school attribution and a transfer day are proved on the fixtures F-TRANSFER and F-FORMER (T-10.1, T-10.2, T-10.6), as EQ-3 already says.
 2. **Script.** `/tmp/metric-defs-3.1/compare.ts`. It stays outside the repository and is deleted after the run. It calls `createPrivilegedDb`, the Primary count functions and `collectStudentDay` with the default view. Run it from `packages/domain` with `tsx`. The import paths are fixed when the script is written.
 3. **Access.** Set `DIRECT_DATABASE_URL` inside the one command. Read it from Secret Manager `PRIMARY_V2_DATABASE_URL` (project `primary-advantage`) through the Cloud SQL proxy, as the Access section of `measure/tracks/primary_levels_prod_import_20261210/plan.md` states. Print no URL. Write no URL to a file.
 4. **Read only.** The script holds `SELECT` and `WITH` statements only. It runs all reads in one `db.transaction(fn, { isolationLevel: "repeatable read", accessMode: "read only" })`. The database refuses a write.
@@ -312,7 +312,7 @@ The PM order of 2026-12-10 23:35 allows read-only access to production for this 
 | `day`, `run_date` | Text `YYYY-MM-DD`. |
 | `collector_commit` | 40 hexadecimal characters: the git commit of the collector. |
 | `verdict`, `stop_reason` | `EQUAL`: every compared number equals. `MISMATCH`: a completed comparison whose numbers differ. `ERROR`: a caught failure of any step, or no usable day in step 1. `stop_reason` is `none`, `mismatch`, `error` or `no_day`. |
-| `schools[]` | For each school: `label` (`S` and 1 or 2 digits); for each of `events`, `lessons`, `items`, `xp`, `active`: integers `collector`, `primary`, `diff` (collector minus primary); integers `primary_total_students`, `week_active_collector`, `week_active_primary`. |
+| `schools[]` | For each school: `label` (`S` and 1 or 2 digits). For each of `events`, `lessons`, `items`, `xp` and `active`, the row holds integers `collector`, `primary` and `diff` (collector minus primary). The row also holds integers `primary_total_students`, `week_active_collector` and `week_active_primary`. |
 | `identity_ok` | Boolean. |
 | `rejected`, `rejected_reference`, `negative_xp_rows`, `elapsed_ms` | Integers. |
 | `error` | Only with `ERROR`: `error_class` is one of `query_error`, `schema_parse_error`, `collector_error`, `unexpected_error`. `error_code` is one of `negative_xp`, `program_not_supported`, `query_response_invalid` or `unknown`. `step` is an integer 1 to 8. The checker rejects any other string. |
@@ -353,7 +353,7 @@ No question here touches money, a public date, Thai text or a deletion. Each def
 | QM-3 | What happens when the XP of one student on one day is below 0? | The run fails with `negative_xp`. Task 3.1 counts negative rows. If task 3.1 finds negative-XP rows on production, it reports the count to the orchestrator before the collector fails on them (PM 2026-12-11). | decided: PM 2026-12-11 (default accepted) |
 | QM-4 | Do school hours (07:00 to 17:00 Bangkok, Monday to Friday) and the `missing` limit of 10 school hours of Q12 stay? | They stay as M-16 defines them. Track 4 has no data to test them. | decided: PM 2026-12-11 (default accepted) |
 | QM-5 | Where do the two window constants live? | In `metrics.ts`. A test pins them to Primary behaviour. No Primary file changes. | decided: orchestrator 2026-12-11 (default) |
-| QM-6 | How does 3.1 pick the day? | Default changed 2026-12-11 after the first probe found no day in 14 days (Primary production had no activity since 2026-11-24): the 90-day most-events rule of section 9 step 1. | decided: orchestrator 2026-12-11. |
+| QM-6 | How does 3.1 pick the day? | Default changed 2026-12-11 after the first probe found no day in 14 days. Primary production had no activity since 2026-11-24. The new default is the 90-day most-events rule of section 9 step 1. | decided: orchestrator 2026-12-11. |
 | QM-7 | Does the numerator count only seat holders of the last day? | Yes. Percent never exceeds 100. This follows "students with no seat never count" (DSH-13). | decided: PM 2026-12-11 (default accepted) |
 | QM-8 | Does M-12 look at all programs of the school? | Yes. A student active in any program is active. | decided: PM 2026-12-11 (default accepted) |
 | QM-9 | Is the retention day (term end plus 1 year) still inside the window? | Yes. The guard refuses from the next day (P-8). PRV-4 says retention starts when that day "has passed". | decided: PM 2026-12-11 (default accepted) |
@@ -387,7 +387,7 @@ Round 3 (after review round 2): F12, F14 and F15 fixed in the text; not reviewed
 
 Round 4 (after the adversarial round): the error code `query_response_invalid` added; commit 26dd069.
 
-Round 5 (task 3.1, 2026-12-11): the day rule of section 9 step 1 changed to the 90-day most-events rule (QM-6); the first probe at f1bb68c87 had returned no_day.
+Round 5 (task 3.1, 2026-12-11): the day rule of section 9 step 1 changed to the 90-day most-events rule (QM-6). The first probe at f1bb68c87 had returned no_day.
 
 Phase 2 note (2026-12-11): the Red tests are normal *.test.ts files, not parked .draft files, because this branch merges only after Green passes. The .draft wording in section 8, section 13 (tasks 2.1 and 2.2) and decision D6 applies only to a card that merges with Red alone. Phase 2 was accepted at be17456.
 
