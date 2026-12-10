@@ -19,9 +19,14 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 ## Phase 2: Collector read side
 
 - [x] 2.1 Red: one failing test for each rule DSH-9 to DSH-13 and the cases of the spec. Tests added in `f4fb63c` and strengthened after review A in `df7405a`
-- [x] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write. The directory tests, the domain suite, check-types and lint pass; V2 pin refreshed in `759f343` and `b4a7fb6`; first Green commit `b58bcc8`; review A fix `74cd20e`; adversarial fix `26dd069`
+- [x] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write. The directory tests, the domain suite, check-types and lint pass; V2 pin refreshed in `759f343` and `b4a7fb6`; first Green commit `b58bcc8`; review A fix `74cd20e`; adversarial fix `26dd069`; round four fix `5ed665c`
   - Adversarial round 2 at 86303ea failed (ADV-4 to ADV-6, Blockers in the response guard; ADV-1 to ADV-3 closed). Round limit reached; escalation key added by the orchestrator under the PM board check of 2026-12-11; one bounded third round for ADV-4 to ADV-6 follows; later findings go to tech-debt.
   - Review A round 2 passed at 856096c (gate PASS, no Blocker); review B passed. Listed for the PM, not blocking: A1 residual (Major: the exported helper studentDayEventsSql has no date check; the collector validates the day first, so no collector result changes), A9 (Major: the schoolRow and classRow window tests set both bounds invalid; removing either single validation still throws), A10 (Minor: stale counts in this plan, fixed in this commit).
+- Late finding ADV-7: tech-debt (invalid numeric types are coerced; malformed input from an injected view; no wrong result on valid input)
+- Late finding ADV-8: tech-debt (conflicting duplicate membership rows overwrite each other; a valid users query cannot return them)
+- Late finding ADV-9: tech-debt (a membership map entry with an invalid role is not rejected; injected view only)
+- Late finding A11: tech-debt (the coercion and the null map value; lines that predate the remediation)
+- Late finding A12: tech-debt (sparse arrays skip holes; three adversarial cases assert Error, not the fixed code; one uses a lowercase id)
 
 ## Phase 3: Production equality
 
