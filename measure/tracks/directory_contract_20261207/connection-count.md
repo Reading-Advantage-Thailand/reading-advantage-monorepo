@@ -1,6 +1,6 @@
 # Connection count for the directory
 
-RESULT: FAIL (count dated 2026-12-10). The unverified limit of 50 gives an application budget of 42 (50 - 3 superuser - 5 administration). The declared service caps need 1,315 connections after the directory. A two-revision rollout needs 2,617. Headroom is -1,273, or -2,575 during a rollout. Track 3 stays blocked.
+RESULT: FAIL (count dated 2026-12-10). The unverified limit of 50 gives an application budget of 42 (50 - 3 superuser - 5 administration). Basis: both as two named lines. Steady worst case, no overlap: 1,315 connections. Rollout worst case, factor 2: 2,617 connections. Headroom is -1,273 steady and -2,575 with rollout. The gate uses the rollout line. Track 3 stays blocked.
 
 Track: `directory_contract_20261207`. Phase 1, task 1.4. Gate: FAIL-8. The file holds no secret and no connection string.
 
@@ -69,36 +69,36 @@ SELECT count(*) FROM pg_stat_activity;
 
 Primary holds two pools in one process. The main pool holds 3. The evidence queue holds 2, because the route path builds a second client at `apps/primary-advantage/lib/primary-evidence-queue.ts:15`. The `learning-service` holds three pools of 3, so its pool per process is 9. The evidence is `measure/archive/credential_rotation_20261206/inventory.md:278-280`.
 
-The pool per process in section 5 is the sum of the pools of one process. It adds the directory pool of 2 for a learner process (SES-9). It adds the directory pool of 1 for a job process.
+The pools per process in section 5 are the sum of the pools of one process. The second Primary pool of 2 is the evidence queue. The directory pool of 2 applies to a learner process (SES-9). The directory pool of 1 applies to a job process.
 
 ## 5. Service caps and worst case
 
 Every service with a pool reaches the shared instance. The database list of the instance holds the databases of each app. The list holds `reading_advantage_v2`, `reading_advantage`, `primary_v2`, `primary_advantage`, `codecamp_advantage`, `sales_advantage`, `marketing`, `accounting`, `company_identity`, `storytime`, `tutor_advantage`, and `tutor_advantage_staging`.
 
-"Worst case" below means current cap times pool per process times the rollout factor of 2 (section 7). New apps have no current cap. Their worst case uses the planned caps of the earlier version of this file: 2 for Science, Math and Zhongwen, and 3 for the console.
+"Steady worst case" below means current cap times pools per process. "Rollout worst case" adds the factor of 2 of section 7. New apps have no current cap. Their worst case uses the planned caps of the earlier version of this file: 2 for Science, Math and Zhongwen, and 3 for the console.
 
-| Service | Current cap | Proposed cap | Pool per process | Worst case |
-| --- | --- | --- | --- | --- |
-| `reading-advantage-web` | 4 | 2 | 3 + 2 directory = 5 | 4 × 5 × 2 = 40 |
-| `primary-advantage-app` | 20 | 2 | 5 + 2 directory = 7 | 20 × 7 × 2 = 280 |
-| `storytime-app` | 10 | 1 | 3 + 2 directory = 5 | 10 × 5 × 2 = 100 |
-| `accounts` | 20 | 3 | 3 | 20 × 3 × 2 = 120 |
-| `codecamp-advantage` in reading-advantage | 100 | 2 | 3 | 100 × 3 × 2 = 600 |
-| `codecamp-advantage` in codecamp-advantage | 100 | 2 | 3 | 100 × 3 × 2 = 600 |
-| `sales-advantage` | 100 | 3 | 3 | 100 × 3 × 2 = 600 |
-| `marketing` | 10 | 3 | 3 | 10 × 3 × 2 = 60 |
-| `accounting` | 10 | 3 | 3 | 10 × 3 × 2 = 60 |
-| `admin-console` | 3 | 1 | 3 | 3 × 3 × 2 = 18 |
-| `finance-mlm-service` | 3 | 1 | 3 | 3 × 3 × 2 = 18 |
-| `identity-service` | 3 | 1 | 3 | 3 × 3 × 2 = 18 |
-| `learning-service` | 3 | 1 | 9 | 3 × 9 × 2 = 54 |
-| `science-advantage`, proposed | none | 2 | 2 directory | 2 × 2 × 2 = 8 |
-| `math-advantage`, proposed | none | 2 | 2 directory | 2 × 2 × 2 = 8 |
-| `zhongwen-advantage`, proposed | none | 2 | 2 directory | 2 × 2 × 2 = 8 |
-| `console`, proposed | none | 3 | 2 directory | 3 × 2 × 2 = 12 |
-| Sum of the service rows | | | | 40 + 280 + 100 + 120 + 600 + 600 + 600 + 60 + 60 + 18 + 18 + 18 + 54 + 8 + 8 + 8 + 12 = 2,604 |
+| Service | Current cap | Proposed cap | Pools per process (explicit sum) | Steady worst case | Rollout worst case |
+| --- | --- | --- | --- | --- | --- |
+| `reading-advantage-web` | 4 | 2 | 3 application + 2 directory = 5 | 4 × 5 = 20 | 20 × 2 = 40 |
+| `primary-advantage-app` | 20 | 2 | 3 main + 2 evidence + 2 directory = 7 | 20 × 7 = 140 | 140 × 2 = 280 |
+| `storytime-app` | 10 | 1 | 3 storytime + 2 directory = 5 | 10 × 5 = 50 | 50 × 2 = 100 |
+| `accounts` | 20 | 3 | 3 application = 3 | 20 × 3 = 60 | 60 × 2 = 120 |
+| `codecamp-advantage` in reading-advantage | 100 | 2 | 3 application = 3 | 100 × 3 = 300 | 300 × 2 = 600 |
+| `codecamp-advantage` in codecamp-advantage | 100 | 2 | 3 application = 3 | 100 × 3 = 300 | 300 × 2 = 600 |
+| `sales-advantage` | 100 | 3 | 3 application = 3 | 100 × 3 = 300 | 300 × 2 = 600 |
+| `marketing` | 10 | 3 | 3 application = 3 | 10 × 3 = 30 | 30 × 2 = 60 |
+| `accounting` | 10 | 3 | 3 accounting = 3 | 10 × 3 = 30 | 30 × 2 = 60 |
+| `admin-console` | 3 | 1 | 3 application = 3 | 3 × 3 = 9 | 9 × 2 = 18 |
+| `finance-mlm-service` | 3 | 1 | 3 application = 3 | 3 × 3 = 9 | 9 × 2 = 18 |
+| `identity-service` | 3 | 1 | 3 company identity = 3 | 3 × 3 = 9 | 9 × 2 = 18 |
+| `learning-service` | 3 | 1 | 3 + 3 + 3 = 9 | 3 × 9 = 27 | 27 × 2 = 54 |
+| `science-advantage`, proposed | none | 2 | 2 directory = 2 | 2 × 2 = 4 | 4 × 2 = 8 |
+| `math-advantage`, proposed | none | 2 | 2 directory = 2 | 2 × 2 = 4 | 4 × 2 = 8 |
+| `zhongwen-advantage`, proposed | none | 2 | 2 directory = 2 | 2 × 2 = 4 | 4 × 2 = 8 |
+| `console`, proposed | none | 3 | 2 directory = 2 | 3 × 2 = 6 | 6 × 2 = 12 |
+| Sum of the service rows | | | | 20 + 140 + 50 + 60 + 300 + 300 + 300 + 30 + 30 + 9 + 9 + 9 + 27 + 4 + 4 + 4 + 6 = 1,302 | 40 + 280 + 100 + 120 + 600 + 600 + 600 + 60 + 60 + 18 + 18 + 18 + 54 + 8 + 8 + 8 + 12 = 2,604 |
 
-The services `www-reading-advantage`, `student-liff` and `tutor-pwa` hold no database pool. They add 0. The rollout overlap of section 7 is in each worst-case cell.
+The services `www-reading-advantage`, `student-liff` and `tutor-pwa` hold no database pool. They add 0. The rollout overlap of section 7 is in each rollout cell.
 
 Evidence for the current caps and the pools:
 
@@ -116,14 +116,14 @@ Evidence for the current caps and the pools:
 
 These services have no `max-instances` value. The earlier count assumed the Cloud Run default of 1,000. Google documents a default of 100 instances per revision at `https://cloud.google.com/run/docs/configuring/max-instances`. The gate fails under either value. The table uses 1,000 for continuity with the earlier count.
 
-| Service | Current cap | Proposed cap | Pool per process | Worst case now |
-| --- | --- | --- | --- | --- |
-| `reading-advantage-review` | 1,000 assumed | 2 | 3 | 1,000 × 3 × 2 = 6,000 |
-| `admin-console-staging` | 1,000 assumed | 1 | 3 | 1,000 × 3 × 2 = 6,000 |
-| `finance-mlm-service-staging` | 1,000 assumed | 1 | 3 | 1,000 × 3 × 2 = 6,000 |
-| `identity-service-staging` | 1,000 assumed | 1 | 3 | 1,000 × 3 × 2 = 6,000 |
-| `learning-service-staging` | 1,000 assumed | 1 | 9 | 1,000 × 9 × 2 = 18,000 |
-| Sum | | | | 6,000 + 6,000 + 6,000 + 6,000 + 18,000 = 42,000 |
+| Service | Current cap | Proposed cap | Pools per process | Steady worst case | Rollout worst case |
+| --- | --- | --- | --- | --- | --- |
+| `reading-advantage-review` | 1,000 assumed | 2 | 3 | 1,000 × 3 = 3,000 | 3,000 × 2 = 6,000 |
+| `admin-console-staging` | 1,000 assumed | 1 | 3 | 1,000 × 3 = 3,000 | 3,000 × 2 = 6,000 |
+| `finance-mlm-service-staging` | 1,000 assumed | 1 | 3 | 1,000 × 3 = 3,000 | 3,000 × 2 = 6,000 |
+| `identity-service-staging` | 1,000 assumed | 1 | 3 | 1,000 × 3 = 3,000 | 3,000 × 2 = 6,000 |
+| `learning-service-staging` | 1,000 assumed | 1 | 9 | 1,000 × 9 = 9,000 | 9,000 × 2 = 18,000 |
+| Sum | | | | 3,000 + 3,000 + 3,000 + 3,000 + 9,000 = 21,000 | 6,000 + 6,000 + 6,000 + 6,000 + 18,000 = 42,000 |
 
 The services `storytime-staging`, `student-liff-staging` and `tutor-pwa-staging` hold no database secret. They add nothing.
 
@@ -143,31 +143,35 @@ Six day-facts jobs add one connection each. They add 6. The jobs and the proxies
 
 ## 9. The worst case against the budget
 
-| Case | Connections | Budget | Headroom |
+Basis: both as two named lines. The steady line assumes no rollout overlap. The rollout line uses the factor of 2 of section 7. The gate uses the rollout line as the binding case. The budget is 42 in every row.
+
+| Case | Connections (explicit sum) | Budget | Headroom |
 | --- | --- | --- | --- |
-| Before the directory, capped services, 1,216 + 7 | 1,223 | 42 | -1,181 |
-| Before the directory, capped services with rollout, 2,432 + 7 | 2,439 | 42 | -2,397 |
-| After the directory, capped services, 1,216 + 92 + 7 | 1,315 | 42 | -1,273 |
-| After the directory, capped services with rollout, 2,604 + 6 + 7 | 2,617 | 42 | -2,575 |
-| After the directory, all services with rollout, 2,617 + 42,000 | 44,617 | 42 | -44,575 |
+| Before the directory, capped services, steady | 1,216 + 13 = 1,229 | 42 | -1,187 |
+| Before the directory, capped services with rollout | 2,432 + 13 = 2,445 | 42 | -2,403 |
+| After the directory, capped services, steady | 1,216 + 86 = 1,302, then 1,302 + 13 = 1,315 | 42 | -1,273 |
+| After the directory, capped services with rollout | 2,432 + 172 = 2,604, then 2,604 + 13 = 2,617 | 42 | -2,575 |
+| After the directory, all services with rollout | 2,617 + 42,000 = 44,617 | 42 | -44,575 |
+
+The directory pool adds 2 per learner process. The steady addition is 8 + 40 + 20 + 4 + 4 + 4 + 6 = 86. The rollout addition is 2 × 86 = 172. Jobs and proxies add 13 in every case: 5 jobs, 2 proxy steps and 6 day-facts jobs.
 
 The directory pool of 2 per learner process is not the cause. The declared caps of the existing services exceed the budget before the directory exists. The instance relies on most services scaling to zero when idle. The idle state today holds 6 connections. The services with one minimum instance are Sales at 3 and Codecamp in its own project at 3.
 
 ## 10. No-spend options, in order of preference
 
-The numbers below use the proposed caps of section 5, the rollout factor of 2 and the directory pools of SES-9. The budget is 42. At the proposed caps alone, the worst case is 267 = 254 + 13. The 254 is the 22 services at their proposed caps. The 13 is jobs and proxies. Headroom: 42 - 267 = -225. It does not fit.
+The numbers below use the proposed caps of section 5, the rollout factor of 2 and the directory pools of SES-9. The budget is 42. At the proposed caps alone, the worst case is 287 = 274 + 13. The 274 is the sum of 22 service values. 20 + 28 + 10 + 18 + 12 + 12 + 18 + 18 + 18 + 6 + 6 + 6 + 18 + 8 + 8 + 8 + 12 + 12 + 6 + 6 + 6 + 18 = 274. The 13 is jobs and proxies. Headroom: 42 - 287 = -245. It does not fit.
 
 ### Option 1: smaller pools per process
 
 Set every pool to 1 connection. Set the directory pool to 1 for a learner process and 1 for a job. Add an idle timeout so a closed request frees its connection. The idle timeout lowers the steady state. It does not lower the worst case, because the gate assumes every pool is full.
 
-Worst case: 105 = 8 + 4 + 12 + 4 + 6 + 4 + 4 + 6 + 6 + 6 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 2 + 6 + 5 + 2. The first 22 terms are the services. The 6 is the day-facts jobs. The 5 and the 2 are the jobs and the proxy. Headroom: 42 - 105 = -63. It does not fit.
+Worst case: 115 = 102 + 6 + 5 + 2. The 22 services give 8 + 12 + 4 + 6 + 4 + 4 + 6 + 6 + 6 + 2 + 2 + 2 + 6 + 4 + 4 + 4 + 6 + 4 + 2 + 2 + 2 + 6 = 102. The 6 is the day-facts jobs. The 5 and the 2 are the jobs and the proxy. Headroom: 42 - 115 = -73. It does not fit.
 
 ### Option 2: one shared pooler for the services
 
 Run one PgBouncer service in transaction mode on Cloud Run in the project `reading-advantage`. A managed pooler from the platform gives the same cap if the platform offers one. The pooler holds a server pool of N connections to `cloud-sql`. No tier change is needed.
 
-Connection math: the clients connect to the pooler. The clients reach 2,617 at the current caps with rollout, or 105 after option 1. These are client connections. They do not count against the instance. The pooler connects to the server with N connections. The pooler can run two revisions, so the server sees at most 2 × N. Choose N = 16. The server sees 2 × 16 = 32. Add 7 direct job and proxy connections. Worst case: 32 + 7 = 39. Headroom: 42 - 39 = 3. It fits with no spend.
+Connection math: the clients connect to the pooler. The service clients reach 2,604 at the current caps with rollout, or 102 after option 1. The six day-facts jobs also connect to the pooler. These are client connections. They do not count against the instance. The pooler connects to the server with N connections. The pooler can run two revisions, so the server sees at most 2 × N. Choose N = 16. The server sees 2 × 16 = 32. Add 7 direct job and proxy connections. Worst case: 32 + 7 = 39. Headroom: 42 - 39 = 3. It fits with no spend.
 
 The app code already supports a pooler. `packages/db/src/connection-options.ts:69` sets `prepare: false` for a pooler. The routes of the jobs can use the pooler too. Then the 7 direct connections go away and the server sees only 32.
 
@@ -181,11 +185,11 @@ User-facing risk: one instance serves all traffic of an app. A traffic spike giv
 
 ### Combination that fits with no spend
 
-Only option 2 fits with no spend. Options 1 and 3, alone or together, do not fit. Options 1 and 3 together give 73 = 60 + 6 + 7, where 60 = 4 + 2 + 6 + 4 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 2. Headroom: 42 - 73 = -31. Combine option 2 with option 1 if the team also wants smaller client pools. The server cap stays at N = 16.
+Only option 2 fits with no spend. Options 1 and 3, alone or together, do not fit. Options 1 and 3 together give 73 = 60 + 6 + 7. The 22 services give 4 + 6 + 4 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 6 = 60. Headroom: 42 - 73 = -31. Combine option 2 with option 1 if the team also wants smaller client pools. The server cap stays at N = 16.
 
 ### Daniel's gate, only when a build track needs it and no no-spend option fits
 
-Raise the tier to `db-n1-standard-1` or a larger tier. The memory class starts at 3.75 GB. `max_connections` becomes 100, unverified until section 3. The application budget becomes 100 - 3 - 5 = 92. The proposed-cap worst case of 267 still exceeds 92. The pooler of option 2 is still needed. This is a spend decision for the owner. Track 1 opens no Task.
+Raise the tier to `db-n1-standard-1` or a larger tier. The memory class starts at 3.75 GB. `max_connections` becomes 100, unverified until section 3. The application budget becomes 100 - 3 - 5 = 92. The proposed-cap worst case of 287 still exceeds 92. The pooler of option 2 is still needed. This is a spend decision for the owner. Track 1 opens no Task.
 
 ## 11. What this count could not verify
 
