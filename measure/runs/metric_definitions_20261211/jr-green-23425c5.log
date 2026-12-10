@@ -1,0 +1,271 @@
+# Jr-Green log — Metric definitions and collector, phase 2 task 2.2 (2026-12-11)
+
+Role `measure-jr-green`. Track `metric_definitions_20261211`, phase "Phase 2: Collector read side".
+Worktree `/home/daniebo/Desktop/rama-worktrees/metric-definitions`, branch `metrics/collector-20261211`. No push.
+
+`phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`.
+`role_base_sha=23425c5ecf5a5bc5e26e26534e35b8a959f8c47b`.
+The Red commit `f4fb63c` lies inside `phase_base_sha..HEAD`. No coder was spawned.
+
+## Targeted Red command, before the change
+
+`pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`
+exit 1: 7 files failed at import (the section 8 modules did not exist).
+
+## Gates after the change
+
+- `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`: exit 0, 8 files, 98 tests passed.
+- `pnpm --filter @reading-advantage/domain test`: exit 0, 194 files passed, 4 skipped; 2493 tests passed, 19 skipped.
+- `pnpm --filter @reading-advantage/domain check-types`: exit 0.
+- `pnpm --filter @reading-advantage/domain lint`: exit 0, 0 errors, 38 warnings, none in `src/directory/`.
+- `src/__tests__/primary-dashboards-activity.pglite.test.ts`: exit 0, 18 passed.
+- `src/__tests__/tenant-coverage.test.ts`: exit 0 (10 files, 127 tests with the two commands above).
+
+Setup note: the first `test` and `check-types` runs failed in this fresh worktree because the sibling
+workspace packages had no `dist` (game-contracts, avatar-kit, sales-knowledge, ai/voice, and others). No
+failure named `src/directory/`. `pnpm turbo run build --filter='@reading-advantage/domain^...'` built them and
+all gates then passed. No tracked file changed by that build.
+
+## Analyzer pin
+
+`pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core` exit 0.
+`pnpm architecture:pin:refresh` preview exit 1 (by design). `--acknowledge` exit 0. Only
+`packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json` changed.
+`pnpm architecture:check --skip-input-snapshot-pin --policy v2` exit 0 (files=7333, parseErrors=0).
+`pnpm architecture:check --policy v2` exit 0 (files=7333, parseErrors=0).
+
+## Commits
+
+- `b58bcc8` feat(domain): add the metric collector read side
+- `759f343` chore(architecture): refresh the V2 pin for the collector
+- plan evidence and this log: docs(measure) commit after them
+
+## Design notes
+
+- One SELECT, grouped by person, over the three event tables; no `users` join, no role filter (C-2).
+- The default view `currentSchoolView` reads `users` through `createTenantDB(db, { schoolId: null }).unscoped(reason)`.
+- `rejected` counts the events of a person with no membership entry or a STUDENT with no school (C-2).
+- Statements in a run on the default view: the events query, `membershipsOnDay` (one per 1000 persons), `coveredSchools`.
+  That is 3 on a day with events, so T-12.4 (throw on the third statement) fails the run at `coveredSchools`.
+- `licenceEndDay` takes the nearest `ends_on` when two live licences exist (the spec says "the live licence").
+- `feedDayState.covered` is true only when a feed day row exists.
+- `assertBangkokDay` is exported from `metrics.ts` and reused by the collector and the guard.
+- `packages/domain/src/index.ts` and `package.json` exports unchanged (section 8 names none).
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+phase_base_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+role_base_sha: 23425c5ecf5a5bc5e26e26534e35b8a959f8c47b
+commits: b58bcc8, 759f343, plan-evidence commit (docs(measure), after this log)
+tests_run: directory tests exit 0 (8 files, 98 tests); domain test exit 0 (2493 passed); check-types exit 0; lint exit 0 (0 errors); primary-dashboards-activity.pglite exit 0 (18); tenant-coverage exit 0; architecture:check v2 both forms exit 0
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 0 now)
+tasks_flipped_x: 2.2 (`b58bcc8`)
+tasks_flipped_b: none
+files_added: packages/domain/src/directory/collect-student-day.ts, student-day-sql.ts, metrics.ts, feed-coverage.ts, correction-guard.ts, index.ts
+files_changed: packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pin refresh only); measure/tracks/metric_definitions_20261211/plan.md
+known_failures: none
+handoff: Read side only. No write, no migration, no table. No Red test or fixture changed. Every T-id of section 7 passes. T-12.4 holds with 3 statements. Review the nearest-end choice in licenceEndDay and the events count in `rejected`.
+END_MEASURE_AGENT_RESULT
+
+## Round 2 (review A failed `aa1d1b8`; Red strengthened the tests in `df7405a`, log `5f8ce73`)
+
+Role `measure-jr-green`, round 2. `phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`,
+`role_base_sha=5f8ce73eb7493691aefe1a70809faed5e668c397` (HEAD at spawn, checked). No coder spawned. No test,
+fixture, `spec.md` or `metrics.md` edited. No test looks wrong.
+
+### Fix (production code in `packages/domain/src/directory/` only)
+
+- A1: `assertBangkokDay` added to `seatHolders` (`lastDay`), `schoolRow` and `classRow` (`window.startDay`,
+  `window.endDay`), `schoolNeedsCall` (`day`, and `licenceEnd` when not null), `seatsSoldUsed` (`day`),
+  `licenceEndDay` (`day`) and `feedDayState` (`day`). Each check comes before any other use of the argument.
+  `@throws {RangeError}` added to their JSDoc. Checked the others: `metricWindow`, `daysSinceLastActivity`,
+  `lastActivityDay`, `assertDayCorrectable` (day, today, term end) and `collectStudentDay` already throw.
+  `activePercent` takes no day.
+- A8: the JSDoc of `isLiveStudent` now says the membership stays live only before the Bangkok day of the revoke (QM-10).
+- A2 to A6 and the barrel part of A7 are test changes of Red. They pass on the current code.
+
+### Gates after the fix
+
+- `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`: exit 0, 10 files, 110 tests.
+- `pnpm --filter @reading-advantage/domain test`: exit 0, 196 files passed (4 skipped), 2505 tests passed (19 skipped).
+- `pnpm --filter @reading-advantage/domain check-types`: exit 0.
+- `pnpm --filter @reading-advantage/domain lint`: exit 0, 0 errors, 38 warnings, none in `src/directory/`.
+- `primary-dashboards-activity.pglite.test.ts` and `tenant-coverage.test.ts`: exit 0, 2 files, 29 tests.
+- `pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core`: exit 0.
+- `pnpm architecture:pin:refresh` preview exit 1 (by design); `--acknowledge` exit 0; only
+  `analyzer-reconciliation.v2.json` changed.
+- `pnpm architecture:check --skip-input-snapshot-pin --policy v2`: exit 0 (files=7335, parseErrors=0).
+- `pnpm architecture:check --policy v2`: exit 0 (files=7335, parseErrors=0).
+
+### Mutation results (A7, spec section 13)
+
+Each mutation was applied alone in a scratch copy under `/tmp/mut-g2` (copy of `packages/domain/src` and its config;
+`node_modules`, `packages/db/drizzle`, `packages/db/src` and `measure/archive` linked read only). The worktree was never
+edited for a mutation. Baseline in the copy: 10 files, 110 tests passed. After each run the file was restored. The copy
+was deleted afterwards. Command in the copy: `vitest run src/directory/__tests__` (the same filter as the brief).
+
+| Mutation | File | Tests that fail |
+|---|---|---|
+| 1. `seatHolders` ignores the membership | metrics.ts | T-13.1 |
+| 2. `schoolNeedsCall` takes the rounded percent | metrics.ts | T-9.4, T-9.6 |
+| 3. event SQL joins `users.role` (current-role filter) | student-day-sql.ts | T-10.3, T-10.6 |
+| 4. guard skips the retention of an `open` term | correction-guard.ts | T-11.3 |
+| 5. `lastActivityDay` ignores the school (omitted school) | metrics.ts | T-13.8 |
+| 6. collector clamps negative XP to 0 | collect-student-day.ts | T-10.7 |
+| 7. `lessons_done` = 0 (named in review A) | collect-student-day.ts | T-10.1, T-11.1 |
+| 8. `rejected` counted per person (named in review A) | collect-student-day.ts | T-10.3 |
+| 9. `revokedAt` predicate removed (named in review A) | metrics.ts | T-13.1 |
+
+Every mutation is caught. No mutation passes unseen.
+
+### Red format deviation (A7)
+
+Red wrote real `*.test.ts` files from the start (not `*.test.ts.draft`) and imported the module files directly. In
+round 2 Red moved the public API imports to `../index.js` and added `directory-index-contract.test.ts`. Green renamed
+no draft and removed no `@ts-nocheck` line, because none existed.
+
+### Findings routed to Red
+
+A2 to A6 are test findings fixed by Red in df7405a. A7 test side by Red; the mutation table is in this log. Green changed no test.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+phase_base_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+role_base_sha: 5f8ce73eb7493691aefe1a70809faed5e668c397
+commits: 74cd20e (fix), b4a7fb6 (pin), plan-evidence commit (docs(measure), after this log)
+tests_run: directory tests exit 0 (10 files, 110 tests); domain test exit 0 (2505 passed); check-types exit 0; lint exit 0 (0 errors); primary-dashboards-activity.pglite + tenant-coverage exit 0 (29); architecture:check v2 both forms exit 0 (parseErrors=0)
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 0 now)
+tasks_flipped_x: 2.2 (`74cd20e`)
+tasks_flipped_b: none
+files_changed: packages/domain/src/directory/metrics.ts, packages/domain/src/directory/feed-coverage.ts, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pin only), measure/tracks/metric_definitions_20261211/plan.md
+known_failures: none
+handoff: A1 and A8 fixed. A7 mutation results recorded above: all 9 mutations (the 6 of section 13 and the 3 named by review A) are caught. A2 to A6 are test changes of Red and pass. Review A can re-audit HEAD.
+dispositions: A1=FIX; A8=FIX
+END_MEASURE_AGENT_RESULT
+
+## Round 3 (adversarial testing failed `33813b0`: 44 tests added, 3 failed)
+
+Role `measure-jr-green`, round 3. `phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`,
+`role_base_sha=33813b070907ee41389e6502dd1443d329483f99` (HEAD at spawn, checked). No coder spawned. No test,
+fixture, `spec.md` or `metrics.md` edited. No adversarial test looks wrong. `packages/domain/src/primary-dashboards/`
+is unchanged (`git diff 00ed4fd0c` of that folder is empty).
+
+### Fix (production code in `packages/domain/src/directory/` only)
+
+- ADV-1: `studentDayEventsSql` calls `assertBangkokDay` first, so `2026-02-30` throws `RangeError`.
+- ADV-2: `collectStudentDay` deduplicates the covered school ids (`new Set`) before the coverage map (C-4). The
+  sort keeps the order stable.
+- ADV-3: a new `strictRowsOf` reads each raw query response. An array, or an object with a `rows` array, is a valid
+  read (an empty array stays a valid empty read). `undefined`, `null` and an object with no `rows` array reject with
+  `CollectStudentDayError` code `query_response_invalid`. The error carries only the fixed code, no input. It guards
+  the events query, the default-view membership query and the default-view coverage query. `rowsOf` of Primary is
+  not used any more by the collector and is not changed.
+- Error code list: `CollectStudentDayErrorCode` now has `query_response_invalid`. The spec lines that list the
+  codes and need the new code: section 5, the line `class CollectStudentDayError extends Error { code: "negative_xp" |
+  "program_not_supported" }` (spec.md line 123), and the `error_code` row of the section 9 step 8 table (line 316,
+  today `negative_xp`, `program_not_supported` or `unknown`). The spec is not edited here.
+
+### Gates after the fix
+
+- `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`: exit 0, 12 files, 154 tests (all adversarial tests included).
+- `pnpm --filter @reading-advantage/domain test`: exit 0, 198 files passed (4 skipped), 2549 tests passed (19 skipped).
+- `pnpm --filter @reading-advantage/domain check-types`: exit 0.
+- `pnpm --filter @reading-advantage/domain lint`: exit 0, 0 errors, 38 warnings, none in `src/directory/`.
+- `primary-dashboards-activity.pglite.test.ts` and `tenant-coverage.test.ts`: exit 0, 29 tests.
+- `pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core`: exit 0.
+- `pnpm architecture:pin:refresh` preview exit 1 (by design); `--acknowledge` exit 0; only `analyzer-reconciliation.v2.json` changed.
+- `pnpm architecture:check --skip-input-snapshot-pin --policy v2`: exit 0 (files=7337, parseErrors=0).
+- `pnpm architecture:check --policy v2`: exit 0 (files=7337, parseErrors=0).
+
+### Commits
+
+- `26dd069` fix(domain): fail closed on bad replies, dedupe coverage
+- `a05d5f2` chore(architecture): refresh the V2 pin after the fixes
+- plan evidence and this log: docs(measure) commit after them
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+phase_base_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+role_base_sha: 33813b070907ee41389e6502dd1443d329483f99
+commits: 26dd069 (fix), a05d5f2 (pin), plan-evidence commit (docs(measure), after this log)
+tests_run: directory tests exit 0 (12 files, 154 tests); domain test exit 0 (2549 passed); check-types exit 0; lint exit 0 (0 errors); primary-dashboards-activity.pglite + tenant-coverage exit 0 (29); architecture:check v2 both forms exit 0 (parseErrors=0)
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 0 now)
+tasks_flipped_x: 2.2 (`26dd069`)
+tasks_flipped_b: none
+files_changed: packages/domain/src/directory/collect-student-day.ts, packages/domain/src/directory/student-day-sql.ts, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pin only), measure/tracks/metric_definitions_20261211/plan.md
+known_failures: none
+handoff: ADV-1, ADV-2 and ADV-3 fixed in production code only. The new error code query_response_invalid needs a line in spec section 5 (spec.md line 123) and in the section 9 step 8 error_code row (line 316); the spec is not edited here.
+dispositions: ADV-1=FIX; ADV-2=FIX; ADV-3=FIX
+END_MEASURE_AGENT_RESULT
+
+## Round 4 (adversarial round 2 failed `86303ea`: ADV-4, ADV-5, ADV-6; one bounded round allowed by the escalation key of `0527c13`)
+
+Role `measure-jr-green`, round 4. `phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`,
+`role_base_sha=0527c131df435e7f79e00c0b55a5164c7d1a2934` (HEAD at spawn, checked). No coder spawned. No test,
+fixture, `spec.md` or `metrics.md` edited. No adversarial test looks wrong. `packages/domain/src/primary-dashboards/`
+is unchanged. The only production file changed is `packages/domain/src/directory/collect-student-day.ts`. No new
+error code: `query_response_invalid` is used.
+
+### Fix
+
+- ADV-4: `strictRowsOf` now also requires every row of a response to be an object (not a number, string, `null` or
+  array). A row is parsed with `parseRow`, which uses `safeParse` and throws the fixed `query_response_invalid`
+  error, so no value of the row reaches the error. This covers the events response, the default membership response
+  (new `membershipRowSchema`) and the default coverage response (new `coverageRowSchema`). A membership
+  result that is not a `Map` also fails closed.
+- ADV-5: new `normaliseSchoolId` checks a school id with `directoryUuidSchema` and writes it in lower case. The
+  collector applies it to the school of each accepted membership and to each covered school, before the term key
+  call, the dedupe and the coverage map. `10000000-0000-4000-8000-00000000000A` and `...00a` are one school
+  (CON-3, C-4). A non-UUID school id (for example one padded with spaces) fails closed with `query_response_invalid`.
+- ADV-6: the collector checks `Array.isArray` on the coverage view result before the `Set`. `undefined`, `null`
+  and a rows-shaped object fail closed with `query_response_invalid`. A valid empty array stays a valid empty read.
+
+### Gates after the fix
+
+- `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`: exit 0, 13 files, 174 tests (every adversarial test included).
+- `pnpm --filter @reading-advantage/domain test`: exit 0, 199 files passed (4 skipped), 2569 tests passed (19 skipped).
+- `pnpm --filter @reading-advantage/domain check-types`: exit 0.
+- `pnpm --filter @reading-advantage/domain lint`: exit 0, 0 errors, 38 warnings, none in `src/directory/`.
+- `primary-dashboards-activity.pglite.test.ts` and `tenant-coverage.test.ts`: exit 0, 29 tests.
+- `pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core`: exit 0.
+- `pnpm architecture:pin:refresh` preview exit 1 (by design); `--acknowledge` exit 0; only `analyzer-reconciliation.v2.json` changed.
+- `pnpm architecture:check --skip-input-snapshot-pin --policy v2`: exit 0 (files=7338, parseErrors=0).
+- `pnpm architecture:check --policy v2`: exit 0 (files=7338, parseErrors=0).
+
+### Commits
+
+- `5ed665c` fix(domain): validate response rows and normalise school ids
+- `7158ded` chore(architecture): refresh the V2 pin after round three
+- plan evidence and this log: docs(measure) commit after them
+
+### Doubts
+
+- A custom view that returns a non-UUID school id now fails with `query_response_invalid`, where before it failed with a Zod error. Both reject; the fixed code is the better contract.
+- The default view lowers the school id at the collector, not in the view. A custom view may return either case.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+phase_base_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+role_base_sha: 0527c131df435e7f79e00c0b55a5164c7d1a2934
+commits: 5ed665c (fix), 7158ded (pin), plan-evidence commit (docs(measure), after this log)
+tests_run: directory tests exit 0 (13 files, 174 tests); domain test exit 0 (2569 passed); check-types exit 0; lint exit 0 (0 errors); primary-dashboards-activity.pglite + tenant-coverage exit 0 (29); architecture:check v2 both forms exit 0 (parseErrors=0)
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 0 now)
+tasks_flipped_x: 2.2 (`5ed665c`)
+tasks_flipped_b: none
+files_changed: packages/domain/src/directory/collect-student-day.ts, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (pin only), measure/tracks/metric_definitions_20261211/plan.md
+known_failures: none
+handoff: ADV-4, ADV-5 and ADV-6 fixed in one production file. No new error code. No test looks wrong.
+dispositions: ADV-4=FIX; ADV-5=FIX; ADV-6=FIX
+END_MEASURE_AGENT_RESULT

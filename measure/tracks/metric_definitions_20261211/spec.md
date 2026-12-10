@@ -120,8 +120,10 @@ interface StudentDayView {
   membershipsOnDay(day: string, persons: string[]): Promise<Map<string, DayMembership>>; // no entry = no membership
   termKey(day: string, schoolId: string): Promise<string>;   // PRV-4; "none" when no licence holds the day
 }
-class CollectStudentDayError extends Error { code: "negative_xp" | "program_not_supported" }
+class CollectStudentDayError extends Error { code: "negative_xp" | "program_not_supported" | "query_response_invalid" }
 ```
+
+A raw query response that is not a row array fails closed with `query_response_invalid`; an empty array stays a valid empty read. The error carries only the code.
 
 | Id | Rule of the function |
 |---|---|
@@ -313,7 +315,7 @@ The PM order of 2026-12-10 23:35 allows read-only access to production for this 
 | `schools[]` | For each school: `label` (`S` and 1 or 2 digits); for each of `events`, `lessons`, `items`, `xp`, `active`: integers `collector`, `primary`, `diff` (collector minus primary); integers `primary_total_students`, `week_active_collector`, `week_active_primary`. |
 | `identity_ok` | Boolean. |
 | `rejected`, `rejected_reference`, `negative_xp_rows`, `elapsed_ms` | Integers. |
-| `error` | Only with `ERROR`: `error_class` is one of `query_error`, `schema_parse_error`, `collector_error`, `unexpected_error`. `error_code` is one of `negative_xp`, `program_not_supported` or `unknown`. `step` is an integer 1 to 8. The checker rejects any other string. |
+| `error` | Only with `ERROR`: `error_class` is one of `query_error`, `schema_parse_error`, `collector_error`, `unexpected_error`. `error_code` is one of `negative_xp`, `program_not_supported`, `query_response_invalid` or `unknown`. `step` is an integer 1 to 8. The checker rejects any other string. |
 
 The checker fails an `EQUAL` file unless every `diff` is 0, `identity_ok` is true and `negative_xp_rows` is 0. It requires an integer in each `collector`, `primary`, `diff`, `week_active_collector`, `week_active_primary`, `rejected` and `rejected_reference` field. It recomputes each `diff` as `collector` minus `primary` and fails a file that differs. A school block with a zero `diff` and different source counts fails. A UUID, a URL or a name cannot pass, because no field accepts free text.
 
@@ -382,3 +384,7 @@ QM-1 to QM-4, QM-7 and QM-8 decided by the PM 2026-12-11; QM-5 and QM-6 decided 
 Round 2: findings F1 to F13 closed in the text; decisions: D1 to D10. D1: a seat holder needs a live `STUDENT` membership on the last day, so REL-2 wins over a bare seat count. D2: M-14 takes raw counts, so the Primary alert rule wins and M-10 stays a display percent. D3: the SQL has no role filter and the view gives the role, so DSH-10 wins over the old C-2 and EQ-4. D4: production proves parity under current attribution only, and EQ-3 no longer says "by construction". D5: the guard applies the PRV-4 retention to an `open` term, and the retention day stays inside (QM-9). D6: Red parks `.draft` files and writes no throwing stub, so the directory card convention wins over the old task 2.1 text. D7: a person with a role other than `STUDENT` gives no row and no `rejected`, and a person with no entry counts in `rejected`. D8: M-14 is per school and subject (QM-12). D9: class rows list the non-archived classes (QM-11). D10: the evidence is a strict JSON block with a checker, not a grep. Where each finding closed: F1 section 1, M-10, P-1, F-SEATS, T-13.1. F2 M-14, P-7, T-9.6, T-9.7. F3 C-2, C-6, EQ-4, T-10.6. F4 EQ-3, section 6 table, section 9 step 1 and its lead paragraph. F5 section 3, P-8, T-11.3. F6 section 5.1, section 8, task 2.1. F7 M-12, M-13, P-6, F-FACTS, T-13.8. F8 T-10.7, T-10.8. F9 section 4.2 rows M-02, M-12, M-17, section 6 lessons row. F10 M-16. F11 M-11, P-5, F-SEATS, T-13.4. F12 section 9 steps 7 and 8, task 3.1. F13 section 4.2 and section 2 citations, `metrics.md`.
 
 Round 3 (after review round 2): F12, F14 and F15 fixed in the text; not reviewed again.
+
+Round 4 (after the adversarial round): the error code `query_response_invalid` added; commit 26dd069.
+
+Phase 2 note (2026-12-11): the Red tests are normal *.test.ts files, not parked .draft files, because this branch merges only after Green passes. The .draft wording in section 8, section 13 (tasks 2.1 and 2.2) and decision D6 applies only to a card that merges with Red alone. Phase 2 was accepted at be17456.

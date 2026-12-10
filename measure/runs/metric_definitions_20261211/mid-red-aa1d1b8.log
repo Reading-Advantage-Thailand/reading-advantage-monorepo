@@ -1,0 +1,99 @@
+# Mid-Red log — Metric definitions and collector, phase 2 task 2.1 Red round 2 (2026-12-11)
+
+Role `measure-mid-red`. Track `metric_definitions_20261211`, phase "Phase 2: Collector read side", task 2.1 Red round 2 after review A.
+Worktree `/home/daniebo/Desktop/rama-worktrees/metric-definitions`, branch `metrics/collector-20261211`. No push.
+
+`phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c`.
+`role_base_sha=aa1d1b8f1ae023c30a698a2fd75daad271bb976b`.
+Both SHAs resolve. HEAD at spawn equalled the role base.
+
+## Scope
+
+Test files under `packages/domain/src/directory/__tests__/` only, plus the fixture
+`fixtures/student-day-fixture.ts` and `red-tests.md`. No production file. No edit of
+`packages/domain/src/directory/` outside `__tests__/`, `spec.md`, `metrics.md`, or
+`plan.md`. One test per T-id for the changed cases. New ids A1 and A7 name the review
+findings.
+
+## Commands
+
+`pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__`
+
+- exit 1.
+- 1 test file fails: `metric-invalid-day.test.ts`.
+- 9 test files pass: `dsh-2-read-side`, `dsh-9-windows`, `dsh-10-attribution`,
+  `dsh-11-corrections`, `dsh-12-zero-absent`, `dsh-13-active-percent`,
+  `student-day-privacy`, `directory-index-contract`, `fixture-rows`.
+- The A1 tests fail because the function does not throw `RangeError` for day `2026-13-01`:
+  - A1 section 5.1: seatHolders refuses an invalid last day.
+  - A1 section 5.1: schoolRow refuses an invalid window bound.
+  - A1 section 5.1: classRow refuses an invalid window bound.
+  - A1 section 5.1: schoolNeedsCall refuses an invalid day and an invalid licence end.
+  - A1 section 5.1: seatsSoldUsed refuses an invalid day.
+  - A1 section 5.1: licenceEndDay refuses an invalid day.
+  - A1 section 5.1: feedDayState refuses an invalid day.
+- The A1 tests that pass today: `metricWindow`, `daysSinceLastActivity`,
+  `lastActivityDay`, `assertDayCorrectable` (day, today and term end).
+
+`pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/primary-dashboards-activity.pglite.test.ts`
+
+- exit 0. 18 passed. The PGlite harness still passes.
+
+`pnpm exec tsc --noEmit` in `packages/domain` reports no error in `src/directory/__tests__`.
+
+`pnpm exec eslint src/directory/__tests__` in `packages/domain` exits 0.
+
+## Changes by finding
+
+- A1: `metric-invalid-day.test.ts` adds one invalid-date test for each public metric
+  function that takes a day or a window: `metricWindow`, `seatHolders`, `schoolRow`,
+  `classRow`, `daysSinceLastActivity`, `lastActivityDay`, `schoolNeedsCall` (day and
+  licence end), `seatsSoldUsed`, `licenceEndDay`, `feedDayState`, `assertDayCorrectable`
+  (day, today and term end).
+- A2: T-10.1 now compares every day from 2026-09-20 through 2026-10-13. It asserts the
+  school set of the day, the row count against Primary active students, and one row for
+  each student. `collectorNumbers` counts rows, not distinct persons. T-11.1 also compares
+  the lesson-step day 2026-10-08 and asserts `lessons_done` 1.
+- A3: T-10.3 gives `sx` three events and adds a person with no view entry (`ghost`, no
+  users row) with two events. It asserts the exact rejected event sum 5 and unchanged
+  accepted rows.
+- A4: T-13.1 adds four extra seat rows and memberships: starts tomorrow, another school,
+  revoked on the last day, and revoked on the next day. Only the next-day revoke is a
+  holder on the last day (QM-10). The test asserts the exact holder set and the extended
+  cell 2 of 4.
+- A5: T-12.4 throws one sentinel error object on the third statement, asserts the exact
+  object with `rejects.toBe`, and asserts a statement counter of at least 3.
+- A6: T-9.7 asserts the complete alert result. T-12.2 passes a fixed `now` and asserts
+  every `last_run_at`. T-12.3 asserts the complete feed state and adds the fact-without-feed
+  case (`covered` false, `rowsWritten` null, cell `values`).
+- A7: `directory-index-contract.test.ts` imports every public collector name through
+  `../index.js`. The other test files now import the public API through `../index.js`.
+
+## Defects found
+
+None. The strengthened T-ids of A2 to A6 pass on the current implementation. The only
+failures are the A1 invalid-date tests, as intended.
+
+## Findings that are not a test
+
+- A7 also asks to record the Red format deviation and the six required mutation results in
+  the phase evidence. The task says Green records the mutation results. No test records a
+  mutation result.
+- A8 is a production JSDoc comment. Green owns the comment edit. No test asserts a comment.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+baseline_sha: 00ed4fd0c597a77e95514c61ae834df841cce14c
+role_base_sha: aa1d1b8f1ae023c30a698a2fd75daad271bb976b
+commits: df7405a
+tests_run: `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__` exit 1, 7 A1 invalid-date tests fail, 9 files pass; `pnpm --filter @reading-advantage/domain exec vitest run src/__tests__/primary-dashboards-activity.pglite.test.ts` exit 0, 18 passed; `tsc --noEmit` and `eslint src/directory/__tests__` exit 0
+red_test: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ (exit 1)
+red_status: 7 A1 tests fail with RangeError not thrown for seatHolders, schoolRow, classRow, schoolNeedsCall, seatsSoldUsed, licenceEndDay and feedDayState; metricWindow, daysSinceLastActivity, lastActivityDay and assertDayCorrectable pass; all other directory tests pass
+files_changed: packages/domain/src/directory/__tests__/metric-invalid-day.test.ts (new), directory-index-contract.test.ts (new), dsh-2-read-side.pglite.test.ts, dsh-9-windows.pglite.test.ts, dsh-10-attribution.pglite.test.ts, dsh-11-corrections.pglite.test.ts, dsh-12-zero-absent.pglite.test.ts, dsh-13-active-percent.test.ts, student-day-privacy.pglite.test.ts, fixtures/student-day-fixture.ts; measure/tracks/metric_definitions_20261211/red-tests.md
+plan_updates: none; task 2.1 stays [x] and the orchestrator adds the new sha to its evidence line
+known_failures: the 7 A1 invalid-date tests fail today because 7 public metric functions do not validate their date arguments; this is the intended Red for A1
+handoff: Green adds assertBangkokDay to the date arguments of seatHolders (lastDay), schoolRow and classRow (window.startDay and window.endDay), schoolNeedsCall (day and licenceEnd), seatsSoldUsed (day), licenceEndDay (day) and feedDayState (day). All directory tests then pass. Green records the six section 13 mutation results and fixes the A8 JSDoc comment. Do not weaken or delete a test.
+END_MEASURE_AGENT_RESULT
