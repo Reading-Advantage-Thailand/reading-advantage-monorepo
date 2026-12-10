@@ -37,6 +37,7 @@ Each record array parses with the contract named below. A test removes the `labe
 | `username_claims` | `directoryUsernameClaimRowSchema` | Canonical usernames across programs (USR-1). |
 | `audit_events` | `directoryAuditEventRowSchema` | The audit row of a refused account request (USR-2). |
 | `programs_used`, `terms`, `username_attempts` | none | Reference rows and input rows for the scenarios. |
+| `scenario_only_rows` | none | The labels of the rows that only the conflict scenarios use. |
 
 A Storytime class account is not a person and not a membership. The set holds it as a class login and a class activity. The class owner is a teacher.
 
@@ -50,7 +51,17 @@ A test checks that each foreign key names a row of the same file. The `directory
 
 ## Usernames
 
-A student username is two words and two digits without a separator, for example `fixturefox42`. The digits stay between 10 and 99 and avoid 69 and 88 (USR-3). A teacher or admin username is a lower-case e-mail with the synthetic domain `example.invalid` (USR-7). A username attempt with upper-case letters proves the case rule (USR-1). No username holds a reserved prefix (USR-4).
+A student username is one adjective, one noun and two digits without a separator, for example `bluetiger47`. The digits stay between 10 and 99 and avoid 69 and 88 (USR-3). Every student name of the set passes `isStudentUsername` of `packages/db/src/student-usernames.ts`. A test proves this for every person that holds a student membership. A teacher or admin username is a lower-case e-mail with the synthetic domain `example.invalid` (USR-7). A username attempt with upper-case letters proves the case rule (USR-1). No username holds a reserved prefix (USR-4).
+
+## Username attempts
+
+Each username attempt holds the fields of `DirectoryUsernameClaimRequest` (USR-9). The fields are `username`, `kind`, `role`, `program`, `school_id`, `person_id` or `local_id`, and `email`. The fields `requested_username` and `requested_email` repeat the raw name and the e-mail. A person claim names the person id `dir_person_pending_0001`. The directory has not created that person yet. The attempt of sc_16 asks in upper case. Its canonical form is lower case (USR-1). A refused attempt holds a reason code of the contract. An allowed attempt holds no reason.
+
+## Scenario-only rows
+
+The scenarios sc_40 to sc_43 break REL-3, REL-5 or REL-6 on purpose. Their rows live apart from the good path. The list `scenario_only_rows` names every one of those rows. A scenario that names one of them has the field `scenario_only` set to true. A test checks that a good-path scenario names none of them.
+
+The pair of licences of sc_40 uses the terms `2026-T1` and `2026-T1b`. The term `2026-T1b` sits inside the term `2026-T1`. Both licences of the pair are active.
 
 ## How a test loads the files
 

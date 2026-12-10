@@ -64,7 +64,8 @@
       "scenario_id": "sc_05_expired_math_licence",
       "rule_ids": [
         "ACC-1",
-        "ACC-7"
+        "ACC-7",
+        "ACC-9"
       ],
       "record_labels": [
         "fx-person-b-5",
@@ -73,7 +74,7 @@
         "fx-seat-b-math-b5"
       ],
       "result": "denied",
-      "reason": "licence_out_of_term"
+      "reason": "licence_inactive"
     },
     {
       "scenario_id": "sc_06_science_seat_full",
@@ -92,7 +93,8 @@
     {
       "scenario_id": "sc_07_zhongwen_not_bought",
       "rule_ids": [
-        "ACC-1"
+        "ACC-1",
+        "ACC-9"
       ],
       "record_labels": [
         "fx-lic-a-english-1",
@@ -101,12 +103,13 @@
         "fx-lic-b-math-1"
       ],
       "result": "denied",
-      "reason": "no_licence"
+      "reason": "licence_missing"
     },
     {
       "scenario_id": "sc_08_science_only_in_school_a",
       "rule_ids": [
-        "ACC-1"
+        "ACC-1",
+        "ACC-9"
       ],
       "record_labels": [
         "fx-person-b-1",
@@ -114,7 +117,7 @@
         "fx-lic-a-science-1"
       ],
       "result": "denied",
-      "reason": "licence_other_school"
+      "reason": "licence_missing"
     },
     {
       "scenario_id": "sc_09_transfer_old_membership_ended",
@@ -199,8 +202,7 @@
       "scenario_id": "sc_15_username_collision_other_program",
       "rule_ids": [
         "USR-1",
-        "USR-8",
-        "F-14"
+        "USR-8"
       ],
       "record_labels": [
         "fx-attempt-001",
@@ -208,20 +210,19 @@
         "fx-claim-a1-math-1"
       ],
       "result": "denied",
-      "reason": "username_claimed_other_program"
+      "reason": "username_taken"
     },
     {
       "scenario_id": "sc_16_username_case_collision",
       "rule_ids": [
-        "USR-1",
-        "F-14"
+        "USR-1"
       ],
       "record_labels": [
         "fx-attempt-002",
         "fx-claim-a1-reading-1"
       ],
       "result": "denied",
-      "reason": "username_case_collision"
+      "reason": "username_taken"
     },
     {
       "scenario_id": "sc_17_username_free",
@@ -400,6 +401,7 @@
       "scenario_id": "sc_30_duplicate_name_email",
       "rule_ids": [
         "USR-2",
+        "USR-9",
         "F-7"
       ],
       "record_labels": [
@@ -408,7 +410,7 @@
         "fx-person-a-3"
       ],
       "result": "denied",
-      "reason": "person_not_merged"
+      "reason": "email_in_use"
     },
     {
       "scenario_id": "sc_31_small_group_hidden",
@@ -466,13 +468,14 @@
     {
       "scenario_id": "sc_35_licence_after_end_day",
       "rule_ids": [
-        "ACC-7"
+        "ACC-7",
+        "ACC-9"
       ],
       "record_labels": [
         "fx-lic-a-math-1"
       ],
       "result": "denied",
-      "reason": "after_end_day"
+      "reason": "licence_out_of_term"
     },
     {
       "scenario_id": "sc_36_membership_inclusive_end_day",
@@ -530,11 +533,11 @@
         "REL-3"
       ],
       "record_labels": [
-        "fx-lic-a-math-1",
-        "fx-lic-a-math-overlap"
+        "fx-lic-a-math-t1-first",
+        "fx-lic-a-math-t1b-second"
       ],
       "result": "denied",
-      "reason": "licence_dates_overlap"
+      "reason": "licence_overlap"
     },
     {
       "scenario_id": "sc_41_membership_dates_overlap",
@@ -542,11 +545,12 @@
         "REL-5"
       ],
       "record_labels": [
-        "fx-mem-b5-all",
-        "fx-mem-b5-overlap"
+        "fx-person-rel5-1",
+        "fx-mem-rel5-first",
+        "fx-mem-rel5-second"
       ],
       "result": "denied",
-      "reason": "membership_dates_overlap"
+      "reason": "membership_overlap"
     },
     {
       "scenario_id": "sc_42_student_two_schools",
@@ -555,8 +559,9 @@
         "MEM-5"
       ],
       "record_labels": [
-        "fx-mem-a1-all",
-        "fx-mem-a1-conflict"
+        "fx-person-rel6-1",
+        "fx-mem-rel6-1-school-a",
+        "fx-mem-rel6-1-school-b"
       ],
       "result": "denied",
       "reason": "student_in_two_schools"
@@ -568,11 +573,12 @@
         "MEM-5"
       ],
       "record_labels": [
-        "fx-mem-a1-all",
-        "fx-mem-a1-teacher-conflict"
+        "fx-person-rel6-2",
+        "fx-mem-rel6-2-student",
+        "fx-mem-rel6-2-teacher"
       ],
       "result": "denied",
-      "reason": "student_and_staff_role"
+      "reason": "student_and_staff_overlap"
     },
     {
       "scenario_id": "sc_44_admin_precedence",
