@@ -616,7 +616,7 @@ Facts below come from the code on this branch (master at `e16d28b1b`). "Differs"
 
 ## Revision record
 
-Round 1 answers the spec review of base `1f1ac1f` (findings F1 to F24). Commit header: `docs(measure): revise the directory spec after review`.
+Round 1 answers the spec review of base `1f1ac1f` (findings F1 to F24). Commit `72887bef5`, header `docs(measure): revise the directory spec after review`.
 
 | Findings | Where this file closes them |
 |---|---|
