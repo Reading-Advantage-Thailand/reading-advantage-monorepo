@@ -3,6 +3,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { createLoginRateLimit } from "../../account-adapter/rate-limit.js";
 import { hashPassword } from "../../password.js";
+import { configureRateLimiter, recordFailure as recordLocalFailure } from "../../rate-limit.js";
+import { fileURLToPath } from "node:url";
 import {
   NOW,
   PERSON_ID,
@@ -17,6 +19,18 @@ import {
 } from "./fixtures/make-adapter.js";
 
 const MINUTE = 60 * 1000;
+
+/**
+ * The two translation helpers of SES-16 live in `packages/types/src/directory/rate-limit.ts`.
+ * The auth package has no dependency on the types package, and a static import by path breaks
+ * the `rootDir` of `tsc`. So the test loads the file by its absolute path at run time.
+ * Track 2 adds the dependency and replaces this load with a normal import.
+ */
+const { toDirectoryRateLimitPortArgs, toLocalRateLimitStoreKey } = await import(
+  /* @vite-ignore */ fileURLToPath(
+    new URL("../../../../types/src/directory/rate-limit.ts", import.meta.url),
+  )
+);
 
 let hash: string;
 beforeAll(async () => {
@@ -38,9 +52,9 @@ describe("adapter surface (SES-13)", () => {
     }
   });
 
-  it("SES-13: the adapter owns session create, validate and delete", () => {
+  it("SES-13: the adapter owns session create, validate, delete, chooseSchool and closeClassLogin", () => {
     const { adapter } = makeAdapter(makePort());
-    for (const name of ["create", "validate", "delete"]) {
+    for (const name of ["create", "validate", "delete", "chooseSchool", "closeClassLogin"]) {
       expect(typeof adapter.session[name], name).toBe("function");
     }
   });
@@ -153,6 +167,111 @@ describe("sign-in rate limits (SES-16)", () => {
     await expect(adapter.login(passwordLogin())).rejects.toMatchObject({ statusCode: 503 });
 
     expect(port.createSession).not.toHaveBeenCalled();
+  });
+});
+
+describe("rate limit key translation (SES-16)", () => {
+  const BUCKETS = [
+    ["username", "bluetiger47"],
+    ["ip", "203.0.113.9"],
+  ];
+
+  /** Builds a limiter over a port that holds no bucket row. */
+  function emptyLimiter() {
+    const port = makePort();
+    port.getRateLimit.mockResolvedValue(null);
+    return { port, limiter: createLoginRateLimit({ db: port, now: () => NOW }) };
+  }
+
+  it.each(BUCKETS)(
+    "SES-16: consume of the %s bucket reads the port with kind and identifier from the bare key",
+    async (kind, key) => {
+      const { port, limiter } = emptyLimiter();
+
+      await limiter.consume({ kind, key });
+
+      expect(port.getRateLimit).toHaveBeenCalledTimes(1);
+      const input = port.getRateLimit.mock.calls[0][0];
+      expect(input).toEqual(toDirectoryRateLimitPortArgs({ kind, key }));
+      expect(input).toEqual({ kind, identifier: key });
+      expect(input).not.toHaveProperty("key");
+      expect(input.identifier).not.toBe(toLocalRateLimitStoreKey(kind, key));
+    },
+  );
+
+  it.each(BUCKETS)(
+    "SES-16: recordFailure of the %s bucket writes a row whose identifier is the bare key",
+    async (kind, key) => {
+      const { port, limiter } = emptyLimiter();
+
+      await limiter.recordFailure({ kind, key });
+
+      expect(port.putRateLimit).toHaveBeenCalledTimes(1);
+      const written = port.putRateLimit.mock.calls[0][0];
+      expect(written).toMatchObject(toDirectoryRateLimitPortArgs({ kind, key }));
+      expect(written).not.toHaveProperty("key");
+      expect(written.identifier).not.toContain(":");
+      expect(written.identifier).not.toBe(toLocalRateLimitStoreKey(kind, key));
+    },
+  );
+
+  it.each(BUCKETS)(
+    "SES-16: the store key `kind:key` belongs to local mode, and the local limiter uses it for the %s bucket",
+    async (kind, key) => {
+      const seen = [];
+      configureRateLimiter({
+        store: {
+          get: async (storeKey) => {
+            seen.push(storeKey);
+            return undefined;
+          },
+          set: async (storeKey) => {
+            seen.push(storeKey);
+          },
+          delete: async () => undefined,
+        },
+      });
+
+      await recordLocalFailure("bluetiger47", "203.0.113.9");
+
+      expect(seen).toContain(toLocalRateLimitStoreKey(kind, key));
+      expect(toLocalRateLimitStoreKey(kind, key)).toBe(`${kind}:${key}`);
+    },
+  );
+
+  it("SES-16: a sign-in through the real limiter reads both buckets with bare identifiers", async () => {
+    const { port } = readyLogin(hash, "STUDENT");
+    port.getRateLimit.mockResolvedValue(null);
+    const limiter = createLoginRateLimit({ db: port, now: () => NOW });
+    const built = makeAdapter(port, { rateLimit: limiter });
+
+    await built.adapter.login(passwordLogin());
+
+    const reads = port.getRateLimit.mock.calls.map((call) => call[0]);
+    expect(reads).toEqual(
+      expect.arrayContaining([
+        toDirectoryRateLimitPortArgs({ kind: "username", key: "bluetiger47" }),
+        toDirectoryRateLimitPortArgs({ kind: "ip", key: "203.0.113.9" }),
+      ]),
+    );
+    for (const read of reads) expect(read.identifier).not.toContain(":");
+  });
+
+  it("SES-16: a wrong password writes both buckets with bare identifiers through the real limiter", async () => {
+    const { port } = readyLogin(hash);
+    port.getRateLimit.mockResolvedValue(null);
+    const limiter = createLoginRateLimit({ db: port, now: () => NOW });
+    const built = makeAdapter(port, { rateLimit: limiter });
+
+    await expect(
+      built.adapter.login(passwordLogin({ password: "wrong-password-1" })),
+    ).rejects.toMatchObject({ statusCode: 401 });
+
+    const written = port.putRateLimit.mock.calls.map((call) => call[0]);
+    expect(written.map((row) => [row.kind, row.identifier]).sort()).toEqual([
+      ["ip", "203.0.113.9"],
+      ["username", "bluetiger47"],
+    ]);
   });
 });
 
@@ -270,6 +389,26 @@ describe("sign-in methods and audit through the adapter (SES-10, SES-13)", () =>
     expect(payload).not.toContain("correct-horse-battery");
   });
 
+  it("SES-13: an audit row of a sign-in holds ids only and no username, name or e-mail (PRV-5)", async () => {
+    const { adapter, audit } = readyLogin(hash);
+
+    await adapter.login(passwordLogin());
+    await expect(adapter.login(passwordLogin({ password: "wrong-password-1" }))).rejects.toThrow();
+
+    const calls = audit.record.mock.calls.map((call) => call[0]);
+    expect(calls.length).toBeGreaterThan(0);
+    for (const call of calls) {
+      for (const key of ["username", "display_username", "canonical", "email", "name"]) {
+        expect(call, key).not.toHaveProperty(key);
+        expect(call.metadata ?? {}, `metadata.${key}`).not.toHaveProperty(key);
+      }
+    }
+    const payload = JSON.stringify(calls);
+    for (const text of ["bluetiger47", "BlueTiger47", "Student A1"]) {
+      expect(payload.toLowerCase(), text).not.toContain(text.toLowerCase());
+    }
+  });
+
   it("SES-13: a failed sign-in writes an audit row with no password", async () => {
     const { adapter, audit } = readyLogin(hash);
 
@@ -288,6 +427,15 @@ describe("sign-in methods and audit through the adapter (SES-10, SES-13)", () =>
     await expect(adapter.login(passwordLogin({ username: "nobody00" }))).rejects.toMatchObject({
       statusCode: 401,
     });
+  });
+
+  it("SES-13: the audit row of an unknown username holds no username (PRV-5)", async () => {
+    const { adapter, port, audit } = readyLogin(hash);
+    port.findLoginSubject.mockResolvedValue(null);
+
+    await expect(adapter.login(passwordLogin({ username: "nobody00" }))).rejects.toThrow();
+
+    expect(JSON.stringify(audit.record.mock.calls)).not.toContain("nobody00");
   });
 });
 

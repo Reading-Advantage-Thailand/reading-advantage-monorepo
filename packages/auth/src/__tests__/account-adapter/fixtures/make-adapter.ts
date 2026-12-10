@@ -8,8 +8,8 @@ import { createAccountAdapter } from "../../../account-adapter/index.js";
  *
  * The adapter reaches the directory only through `DirectoryPort` (spec 6.1).
  * The port below is a set of `vi.fn()` calls. No Postgres and no secret.
- * The member names are a draft: the spec names the port and does not list
- * its members. red-tests.md lists the members that these tests use.
+ * The members and their inputs are those of section 18.1 of the spec.
+ * red-tests.md lists them.
  */
 
 /** The clock of the tests: 03:00 on 2026-12-10 in Bangkok (a Thursday). */
@@ -37,7 +37,9 @@ export function makePort() {
     replaceCredential: vi.fn().mockResolvedValue(undefined),
     resolveSignIn: vi.fn(),
     resolveStudentLogin: vi.fn(),
-    createSession: vi.fn().mockResolvedValue({ id: "ses-new" }),
+    // Section 18.1: `createSession` returns void. The adapter makes the id.
+    createSession: vi.fn().mockResolvedValue(undefined),
+    closeClassLogin: vi.fn().mockResolvedValue(undefined),
     countLiveSessions: vi.fn().mockResolvedValue(0),
     deleteOtherSessions: vi.fn().mockResolvedValue(undefined),
     deleteOldestSessions: vi.fn().mockResolvedValue(undefined),
@@ -213,6 +215,72 @@ export function readyLogin(hash, role = "STUDENT", options = {}) {
   );
   port.resolveSignIn.mockResolvedValue(signIn(role));
   return makeAdapter(port, options);
+}
+
+/**
+ * Builds a class login session in the shape of `DirectoryClassLoginSessionSummary`
+ * (SES-14). The contract is strict, so the summary holds no other field.
+ * @param overrides The parts that the caller changes.
+ * @returns The class login summary.
+ */
+export function classLoginSummary(overrides = {}) {
+  return {
+    id: CLASS_LOGIN_ID,
+    school_id: SCHOOL_ID,
+    class_id: CLASS_ID,
+    teacher_id: "dir_teacher_0001",
+    starts_at: NOW.toISOString(),
+    expires_at: new Date(NOW.getTime() + 6 * 60 * 60 * 1000).toISOString(),
+    closed_at: null,
+    ...overrides,
+  };
+}
+
+/** Builds the person summary that `resolveStudentLogin` returns (CON-2). */
+export function personSummary(overrides = {}) {
+  return {
+    id: PERSON_ID,
+    username: "bluetiger47",
+    display_username: "BlueTiger47",
+    name: "Student A1",
+    school_id: SCHOOL_ID,
+    ...overrides,
+  };
+}
+
+/**
+ * The three student sign-in inputs of section 18.1, without `program` and `now`.
+ * The adapter sends `method` and these fields in place of `username` and
+ * `password`. `studentId` is the person id.
+ */
+export const STUDENT_LOGIN_INPUT = {
+  picture_password: {
+    method: "picture_password",
+    classCode: "FIXTURE-CODE",
+    studentId: PERSON_ID,
+    pictures: [3, 1, 4],
+  },
+  qr_card: { method: "qr_card", token: "card-token-value" },
+  class_code_name: {
+    method: "class_code_name",
+    classCode: "FIXTURE-CODE",
+    studentId: PERSON_ID,
+  },
+} as const;
+
+/**
+ * Removes `now` from a port call and checks that it names the instant `at`.
+ * The port may take a `Date` or an ISO text. The test accepts both.
+ * @param input The input that the port received.
+ * @param at The instant that `now` must name.
+ * @returns The input without `now`, so a test can compare the other fields exactly.
+ */
+export function withoutNow(input: { now: Date | string }, at: Date = NOW) {
+  const { now, ...rest } = input;
+  if (new Date(now).getTime() !== at.getTime()) {
+    throw new Error(`The port call carries the instant ${String(now)}, not ${at.toISOString()}`);
+  }
+  return rest;
 }
 
 /** The sign-in request of a username and password. */

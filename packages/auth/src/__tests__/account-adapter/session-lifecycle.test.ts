@@ -41,6 +41,53 @@ describe("session token storage (SES-2)", () => {
     expect(row).not.toHaveProperty("password");
   });
 
+  it("SES-2: the adapter makes the session id as random text and createSession returns nothing (section 18.1)", async () => {
+    const first = readyLogin(hash);
+    const second = readyLogin(hash);
+
+    const result = await first.adapter.login(passwordLogin());
+    await second.adapter.login(passwordLogin());
+
+    const row = createdRow(first.port);
+    expect(typeof row.id).toBe("string");
+    expect(row.id.length).toBeGreaterThan(0);
+    expect(row.id).not.toBe(result.token);
+    expect(row.id).not.toBe(row.token_hash);
+    expect(row.id).not.toBe(createdRow(second.port).id);
+    // The port returns void, so the login result needs no value from the call.
+    await expect(first.port.createSession.mock.results[0].value).resolves.toBeUndefined();
+    expect(result.token).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it("SES-2: createSession gets exactly the fields of section 18.1", async () => {
+    const { adapter, port } = readyLogin(hash);
+
+    await adapter.login(passwordLogin());
+
+    expect(Object.keys(createdRow(port)).sort()).toEqual(
+      [
+        "id",
+        "token_hash",
+        "person_id",
+        "expires_at",
+        "auth_strength",
+        "idle_timeout_seconds",
+        "origin_program",
+        "active_school_id",
+        "class_id",
+        "class_login_session_id",
+        "ip_address",
+        "user_agent",
+      ].sort(),
+    );
+    expect(createdRow(port)).toMatchObject({
+      person_id: PERSON_ID,
+      origin_program: "reading",
+      ip_address: "203.0.113.9",
+      user_agent: "vitest",
+    });
+  });
+
   it("SES-2: two sign-ins make two different tokens", async () => {
     const first = await readyLogin(hash).adapter.login(passwordLogin());
     const second = await readyLogin(hash).adapter.login(passwordLogin());
@@ -277,6 +324,31 @@ describe("sign-out (SES-6)", () => {
     });
   });
 
+  it("SES-6: a sign-out of an unknown token deletes no other row and raises no error", async () => {
+    const { adapter, port } = makeAdapter(makePort());
+
+    await expect(
+      adapter.logout({ token: "token-that-no-row-holds", program: "reading" }),
+    ).resolves.toMatchObject({ cookie: { maxAge: 0 } });
+
+    expect(port.deleteSessionByTokenHash).toHaveBeenCalledTimes(1);
+    for (const name of ["deleteOtherSessions", "deleteOldestSessions", "deleteSessionsByClassLogin"]) {
+      expect(port[name], name).not.toHaveBeenCalled();
+    }
+  });
+
+  it("SES-6: session.delete removes the one row of the token hash", async () => {
+    const { adapter, port } = makeAdapter(makePort());
+
+    await adapter.session.delete({ token: "raw-token-value" });
+
+    expect(port.transaction).toHaveBeenCalledTimes(1);
+    expect(port.deleteSessionByTokenHash).toHaveBeenCalledTimes(1);
+    expect(port.deleteSessionByTokenHash).toHaveBeenCalledWith({
+      tokenHash: createHash("sha256").update("raw-token-value").digest("hex"),
+    });
+  });
+
   it("SES-6: the deleted row ends the session in every program", async () => {
     const { adapter, port } = makeAdapter(makePort());
 
@@ -427,6 +499,7 @@ describe("request validation and the school of a session (SES-7, ACC-5)", () => 
 
     await adapter.session.chooseSchool({ token: "tok", program: "reading", schoolId: SCHOOL_ID });
 
+    expect(port.transaction).toHaveBeenCalledTimes(1);
     expect(port.setActiveSchool).toHaveBeenCalledTimes(1);
     expect(audit.record).toHaveBeenCalledTimes(1);
   });

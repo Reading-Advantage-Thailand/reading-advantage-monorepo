@@ -66,14 +66,23 @@ export const LABELS = {
   classReadingB: "fx-class-b-reading-1",
 } as const;
 
+/** The labels of the rows that break a rule on purpose (`scenario_only_rows`). */
+const SCENARIO_ONLY = new Set(
+  Array.isArray(set["scenario_only_rows"]) ? (set["scenario_only_rows"] as string[]) : [],
+);
+
 /**
- * Lists the rows of one entity of the fixture.
+ * Lists the good-path rows of one entity of the fixture (the default read).
+ * The rows of `scenario_only_rows` are excluded (task 1.6). The adapter
+ * drafts use no scenario-only row.
  * @param entity The entity name, for example `memberships`.
  * @returns The rows, or an empty list when the fixture has none.
  */
 export function rows(entity: string): FixtureRow[] {
   const value = set[entity];
-  return Array.isArray(value) ? (value as FixtureRow[]) : [];
+  return Array.isArray(value)
+    ? (value as FixtureRow[]).filter((candidate) => !SCENARIO_ONLY.has(candidate.label))
+    : [];
 }
 
 /**
