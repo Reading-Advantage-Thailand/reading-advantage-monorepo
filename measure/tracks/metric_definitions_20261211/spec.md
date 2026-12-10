@@ -101,14 +101,14 @@ Privacy class `C` means counts, days, instants and state words. No metric holds 
 | M-09 | Distinct `person_id` of `report_student_day` with `day` in the window, `events >= 1`, one school, and the programs of the subject (`DIRECTORY_PROGRAM_SUBJECTS`). | `activeStudentIdsSql` `activity.ts:144-146`, `countActiveStudents` `:171-181`, `getPlatformSchoolActivity` `:415-462` | Computes with the current school, role `STUDENT` and no subject. |
 | M-10 | M-09 restricted to `licence_seats.person_id` with `released_at` null in a live licence of the subject on the last day, divided by the count of those seats. `Math.round(100 * a / b)`. | `countActiveStudents` `activity.ts:171-181` (denominator: all `STUDENT` users), `platform.ts:48`, `lowActivityAlert` `school-rules.ts:61-65` | Computes with another denominator. |
 | M-11 | M-10 and `class_members` with `role = 'student'`, `joined_on <= last day`, and `ends_on` null or `>= last day` (SYN-10). | `countActiveStudentsByClass` `activity.ts:348-357`, `classMembersSql` `:86-95` (current links, no dates) | Computes with another link rule. |
-| M-12 | Latest `day` of the rows of the person. Subtract the day numbers (`calendarDayNumber`). | `teacher-home.ts:159,172`, `TEACHER_HOME_INACTIVE_DAYS` `teacher-contracts.ts:4` | Computes in the teacher home, from an instant. |
-| M-13 | `max(day)` of the rows of the school. | `lastActivityDay` `platform.ts:53`, `last_by` `activity.ts:432-440` | Computes. |
+| M-12 | Latest `day` of the rows of the person. Subtract the day numbers (`calendarDayNumber`). | `packages/domain/src/primary-home/teacher-home.ts:159,172`, `TEACHER_HOME_INACTIVE_DAYS` `packages/domain/src/primary-home/teacher-contracts.ts:4` | Computes in the teacher home, from an instant. |
+| M-13 | `max(day)` of the rows of the school. | `lastActivityDay` `platform.ts:53`, `last_by` `activity.ts:434-440` | Computes. |
 | M-14 | `lowActivityAlert` on M-10 over M-08. `licenseEndsSoonAlert` on M-19. | `school-rules.ts:6,10,61-65,72-75`, `school.ts:317-322` | Computes in the school dashboard. The system dashboard shows only `platformSchoolStatus` (`platform-rules.ts:13-21`). |
 | M-15 | `report_feed_day` row `(school_id, program, day)` and its `rows_written`. Cell: a `report_student_day` row gives `values`. No row and a feed day row give `zero`. Neither gives `no_data`. | None. Primary reads live tables and has no coverage. | New. |
 | M-16 | `report_feed_status.last_run_at` and the clock. School hours: 07:00 to 17:00 Bangkok, Monday to Friday. | None. | New. Function and test belong to track 5. |
-| M-17 | `licences.seat_count` with `status = 'active'` and `starts_on <= X <= ends_on`. | `getSchoolSeatUsage` `usage.ts:50-61`, `getSeatUsageBySchool` `:99-123`, `platform.ts:70-71` | Computes, without subject (`max_users`). |
+| M-17 | Directory `licences.seat_count` with `status = 'active'` and `starts_on <= X <= ends_on`. Primary: `licenses.max_users` with `status = 'active'` and `expiry_date` from today. | `getSchoolSeatUsage` `usage.ts:50-61`, `getSeatUsageBySchool` `:99-123`, `platform.ts:70-71` | Computes, without subject (`max_users`). |
 | M-18 | `licence_seats` with `released_at` null in those licences. | `seatsUsed` is the count of `STUDENT` users: `usage.ts:58,115`, `platform.ts:50` | Computes with another rule. |
-| M-19 | `licences.ends_on` of the live licence. | `LICENSE_END_DAY` `usage.ts:39`, `getSchoolLicenseTiming` `:71-88` | Computes days to the end (30 days). The end day is new. |
+| M-19 | Directory `licences.ends_on` of the live licence. Primary: `licenses.expiry_date`. | `LICENSE_END_DAY` `usage.ts:39`, `getSchoolLicenseTiming` `:71-88` | Computes days to the end (30 days). The end day is new. |
 
 ## 5. The collector
 
@@ -298,3 +298,7 @@ A reviewer checks each line by a command or by reading the named file.
 | 2.2 | The `directory/` files of section 8 | `pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__` exits 0. `check-types` and `lint` of the package exit 0. T-2.1 shows no write statement. `git diff` of `packages/domain/src/primary-dashboards/` is empty. |
 | 3.1 | `evidence/equality-<day>.md` | The verdict is `EQUAL`. Each school row shows equal numbers. The file has no UUID, URL or name (a `grep` finds none). `/tmp/metric-defs-3.1/` is deleted. |
 | 3.2 | Closeout note on the plan line | Each task 1.1 to 3.1 has a result line. The note has a "facts changed" list. An empty list is valid. The answers to QM-1 to QM-8 are recorded. |
+
+## Revision record
+
+Round 1: five facts corrected from metrics.md (commit 025d4ad).
