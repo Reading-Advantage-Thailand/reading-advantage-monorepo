@@ -5,7 +5,7 @@ Replaces: shared_accounts_20261009
 
 **Track ID:** `directory_contract_20261207`
 **Type:** specification (documents and new files only)
-**Written:** 2026-12-10. Revision round 1 on 2026-12-10, after the spec review of base `1f1ac1f`.
+**Written:** 2026-12-10. Revision round 1 on 2026-12-10, after the spec review of base `1f1ac1f`. Round 3 on 2026-12-10, after the Red draft tests.
 **Source plan (read-only, outside the repository):** `/home/daniebo/Desktop/advantage-pr/measure/tracks/pm_ops_20261129/auth-dashboards-plan-20261204.md`, sections 1 to 8. Detail is in the `-astra` and `-fable` files of the same folder.
 **Status of the decisions:** every default below stands "default until Daniel answers". A question marked "decided by the PM 2026-12-10" is closed. Work starts on the default.
 **Precedence:** this spec and the Zod and Drizzle files win over the fixture. The fixture follows in a later round (PM decision 2026-12-10).
@@ -131,7 +131,7 @@ Tenant class is the class of `packages/domain/src/tenant-registry.ts`: FLAT has 
 | `report_feed_status` | `school_id` + `program` | `last_run_at`, `last_day`, `status` | FLAT | new (DSH-3) |
 | `report_school_term` | `school_id` + `program` + `term_key` | `students` and the school totals of the same counts | FLAT | new (PRV-4) |
 | `program_id_map` | `kind` + `program` + `local_id` | `directory_id`, `school_id`, `state`, `mapped_at`. `kind` is `person` or `school`. | FLAT | new (MOD-5) |
-| `username_claims` | `canonical` + `program` | `school_id`, `person_id` or `local_id`, `kind`, `claimed_at` | FLAT | new (USR-1) |
+| `username_claims` | `canonical` + `program` | `school_id`, `person_id` or `local_id`, `kind` (`person` or `local`, USR-9), `claimed_at` | FLAT | new (USR-1) |
 | `directory_outbox` | `id` uuid | `school_id`, `program`, `kind`, `person_id`, `state`, `attempts`, `created_at`, `done_at`, `last_error_code` | FLAT | new (STG-2) |
 
 ### 5.3 Model rules
@@ -173,6 +173,7 @@ A program adds one table, `directory_sync_state` (`school_id`, `version`, `synce
 | CON-1 | A persisted-row contract (`*Row`) has exactly the columns of its table. A test compares the two key sets. A field with no column is a defect of the contract. |
 | CON-2 | A projected summary (`*Summary`, `*Decision`, `*Check`) is a separate contract in a separate file. It may add derived fields. Example: the `school_id` of a session summary is `active_school_id`. Example: a seat summary may carry the `starts_on` and `ends_on` of its licence. It never serves as a row contract. |
 | CON-3 | A stored id is a valid UUID where the column is `uuid`. A fixture label (`fx-...`) is a separate field and never a stored id. |
+| CON-4 | A call contract (`*Request`, `*Result`, `*Refusal`) belongs to one operation of section 18. A refusal holds a reason from a closed list. It never names another person, school or hash. |
 
 ## 6. Sign-in and session
 
@@ -222,24 +223,21 @@ Boundaries (SES-15):
 
 ### 6.1 Adapter port: modules and signatures
 
-The domain operations and the auth adapter are two modules. Auth does not import domain. The adapter calls the directory through the port `DirectoryPort`, which `packages/auth/src/account-adapter/port.ts` defines. `packages/domain/src/directory/port.ts` implements it. The app wires the two.
+The domain operations and the auth adapter are two modules. Auth does not import domain. The adapter reaches the directory only through `DirectoryPort`, which `packages/auth/src/account-adapter/port.ts` defines. `packages/domain/src/directory/port.ts` implements it with `createDirectoryPort({ db })`. The app wires the two. Section 18 lists every member, its contracts and its reasons.
 
 | Module | Operation | Shape (all take one object) | Rules |
 |---|---|---|---|
-| `packages/domain/src/directory/` | `checkAccess` | `({ db, input: DirectoryAccessInput }) => DirectoryAccessDecision` | ACC-1, ACC-2 |
-| same | `assignSeat` | `({ db, actor, input: DirectorySeatRequest }) => DirectorySeatResult` or `DirectorySeatRefusal` | SEAT-2 |
-| same | `releaseSeat` | `({ db, actor, input: DirectorySeatReleaseRequest }) => void` | SEAT-4 |
-| same | `claimUsername` | `({ db, actor, input: { username, kind, program, school_id } }) => { canonical } \| refusal` | USR-1, USR-2 |
-| same | `syncSchool`, `transferStudent`, `collectStudentDay`, `exportPerson`, `deletePerson` | One object each | SYN-4, MEM-3, DSH-2, PRV-6 |
 | `packages/auth/src/account-adapter/` | `createAccountAdapter` | `(deps: { store, production, db: DirectoryPort, audit, rateLimit, now? }) => AccountAdapter` | SES-9 |
 | same | `login` | `({ username, password, program, ip, userAgent }) => LoginResult` | SES-10, SES-16 |
 | same | `logout` | `({ token, program }) => LogoutResult` (returns the cookie clear) | SES-6 |
-| same | `getCurrentUser`, `requireUser` | `({ token, program, page?, ip?, userAgent? }) => CurrentUser \| null` (`requireUser` throws) | SES-7, SES-14 |
-| same | `requireRole` | the same plus `roles` | MEM-1 |
+| same | `getCurrentUser`, `requireUser`, `requireRole` | `({ token, program, page?, ip?, userAgent? }) => CurrentUser \| null`; `requireRole` adds `roles`; the `require` calls throw | SES-7, SES-14, MEM-1 |
 | same | `changePassword` | `({ token, program, currentPassword, newPassword }) => void` | SES-13 |
-| same | session create, validate, delete; rate limit; audit | `adapter.session.*`, `deps.rateLimit.consume`, `deps.audit.record` | SES-2 to SES-4, SES-16 |
+| same | `adapter.session` | `create`, `validate`, `delete`, `chooseSchool`, `closeClassLogin` | SES-2 to SES-4, SES-14 |
+| same | `deps.rateLimit` | The full set is two calls. `consume(DirectoryRateLimitRequest) => DirectoryRateLimitCheck` reads one bucket, counts nothing, and refuses at the maximum. `recordFailure(DirectoryRateLimitRequest) => void` counts one failure. No call resets a bucket. A bucket ends with its window. | SES-16 |
+| same | `deps.audit.record`, helpers | `({ action, actorPersonId, schoolId, ... }) => void`; `SESSION_COOKIE_NAMES`, `resolveAccountStore`, `resolveSessionCookie`, `directoryPoolMax`, `AccountAdapterError` (`statusCode`, `code`) | SES-1, SES-9, SES-13 |
+| `packages/domain/src/directory/` | the operations of section 18.2 | `({ db, input })` or `({ db, actor, input })` | section 18.2 |
 
-- The adapter never exports the four domain operations. The draft tests in `access-and-seats.test.ts` and `username-claims.test.ts` call them through the adapter. Track 2 moves those calls to the domain package or to the port and records the move in `red-tests.md`.
+- The adapter never exports a domain operation, and a domain function never imports the adapter. A refused rule returns a value with a reason from a closed list. A failed permission check throws `DirectoryPermissionError` with the code `actor_not_allowed`. An infrastructure error rejects, and the caller fails closed (SES-7).
 - `local` mode keeps the contracts of `packages/api/src/routes/auth/login.ts`: the options `legacyUsersPasswordFallback`, `studentSessionPolicy` and `temporaryPasswordChange` (Primary only), the 403 code `PASSWORD_CHANGE_REQUIRED`, and the cookie `session_token`.
 - `directory` mode reads the temporary-password flag from `credentials.temporary_password_issued_at` and the legacy hash from the `legacy` provider. It adopts a legacy hash into the `credential` provider on the first good sign-in, as today. The student policy applies to every program, not to Primary only.
 
@@ -271,7 +269,8 @@ Day D is the Bangkok calendar day of the request time. ACC-7 defines "live".
 | ACC-5 | Active school. The session stores `active_school_id`. A person with one live school gets it at sign-in. A person with several gets the answer "school choice required" and a session that opens only the choice page. A student always has the home school. A `code_only` session takes the school of its class. The choice is a POST that checks a live membership, writes one update, and writes an audit row. Every request checks that a live membership still exists for `active_school_id`. If not, the session asks for a choice again. It never picks another school. A request parameter or header never sets the school. |
 | ACC-6 | A revoked membership, an ended licence, or a released seat denies access at the next request. A revoked teacher does not change the access of the teacher's students. |
 | ACC-7 | Date bounds. A membership is live when three things hold: `starts_on` is on or before D; `ends_on` is null or on or after D; `revoked_at` is null or after now. A licence is live when `status=active` and D is between `starts_on` and `ends_on`, both days included. A seat has no date of its own. It lives while `released_at` is null and its licence is live. |
-| ACC-8 | The console school area needs a live `ADMIN` or `TEACHER` membership and no licence. An admin can see an ended licence there (DSH-6). |
+| ACC-8 | The console school area needs a live `ADMIN` or `TEACHER` membership and no licence. An admin can see an ended licence there (DSH-6). `checkSchoolArea` decides it. The function ignores the program key of the row (Q21). |
+| ACC-9 | Reasons. The caller sends `DirectoryAccessRequest` and no subject, term or day. The function reads the subject of the program from `DIRECTORY_PROGRAM_SUBJECTS` (Q1) and the day D from the instant. The decision names the first failed condition, in the order of this list. 1: `school_not_selected` (no active school; the function never picks one, ACC-5). 2: `person_inactive`. 3: `school_inactive`. 4: the membership (`membership_missing`, `membership_ended`, `membership_revoked`). 5: the seat of a student (`seat_missing`, `seat_released`). 6: `licence_missing`. 7: `licence_inactive` (status `expired` or `cancelled`). 8: `licence_out_of_term` (a live licence whose dates exclude D). The term check applies to a teacher and an admin (ACC-2 (3)). `rule` and `role` are null when no live membership resolves. |
 
 Relationships (REL) and locks (LCK):
 
@@ -292,6 +291,7 @@ Boundary tests that track 2 and track 3 must carry (each names its rule id):
 | Membership: D equals `starts_on`. D equals `ends_on`. D is the day after `ends_on`. D is the day before `starts_on`. | live, live, not live, not live |
 | Membership revoked at the request instant, one second earlier, one second later. | not live, not live, live |
 | Licence: D equals `starts_on`. D equals `ends_on`. D is one day after. | live, live, not live |
+| Licence with status `expired` and D after `ends_on`. Licence with status `active` and D after `ends_on`. | `licence_inactive`; `licence_out_of_term` (ACC-9) |
 | Program row revoked, all-programs row live. | the all-programs row applies |
 | Program row `STUDENT`, all-programs row `ADMIN`, same school. | `STUDENT` (MEM-5) |
 | `TEACHER` and `ADMIN` rows overlap. | `ADMIN` |
@@ -315,13 +315,14 @@ Boundary tests that track 2 and track 3 must carry (each names its rule id):
 | Id | Rule |
 |---|---|
 | USR-1 | Canonical form: Unicode NFKC, trimmed, lower case (locale-independent). The check compares canonical forms. A new username is free when no `people` row and no `username_claims` row of any program has that canonical form. `people.username` holds the canonical form. The check is not case-sensitive. |
-| USR-2 | The directory never merges two people by name or email. A collision refuses the new account and writes an audit row. A link of two accounts of one human is an operator action (Q14), never automatic. |
-| USR-3 | A student username is two words and two digits, with no separator, for example `bluetiger47`. The generator `generateStudentUsername` and the validator `isStudentUsername` are in `packages/db/src/student-usernames.ts`. The digits are 10 to 99 without 69 and 88. The student username never changes. The fixture follows this shape. |
+| USR-2 | The directory never merges two people by name or e-mail. The directory refuses a claim that meets a taken username (`username_taken`) or an equal e-mail address of another person (`email_in_use`, F-7, Q20), and it writes an audit row. A name alone never refuses a claim. A link of two accounts of one human is an operator action (Q14), never automatic. |
+| USR-3 | A student username is one adjective, one noun and two digits, all lower case, with no separator, for example `bluetiger47`. The pattern is `^(adjective)(noun)(NN)$`. The words come from `STUDENT_USERNAME_ADJECTIVES` and `STUDENT_USERNAME_NOUNS`. `NN` is 10 to 99 without 69 and 88. The generator `generateStudentUsername` and the validator `isStudentUsername` are in `packages/db/src/student-usernames.ts`. The validator is the authority: `fixturefox42` fails it. Every student username of the fixture passes it. `claimUsername` does not test this shape. The caller generates the name, and a moved name keeps its form (MOD-1). The student username never changes. |
 | USR-4 | Reserved prefixes: `staff-` (SES-8) and `mirror-` (MAP-2). One constant in `packages/domain/src/directory/` lists them. The directory refuses a new username with a reserved prefix. |
 | USR-5 | A staff member who also teaches has two accounts: an Accounts account and a learner person. An admin links nothing by name or email. |
 | USR-6 | Storytime usernames are outside the check until the guardian phase (question Q7). |
-| USR-7 | A teacher or admin username is the e-mail address: trimmed and lower case. These paths do this today (verified): `apps/primary-advantage/app/api/upload/csv/route.ts:297-312` and `apps/primary-advantage/app/api/upload/classes/route.ts:566,746`. The character set is ASCII after NFKC. The address has one `@` and 254 characters or fewer. The directory refuses a non-ASCII address until the PM adds a rule. No check of look-alike characters exists. |
+| USR-7 | The username of a person with the role `TEACHER` or `ADMIN` is the e-mail address: trimmed and lower case. `claimUsername` tests this form for a `person` claim only; a `local` claim copies the name as it is (USR-8). These paths do this today (verified): `apps/primary-advantage/app/api/upload/csv/route.ts:297-312` and `apps/primary-advantage/app/api/upload/classes/route.ts:566,746`. The character set is ASCII after NFKC. The address has one `@` and 254 characters or fewer. The directory refuses a non-ASCII address until the PM adds a rule. No check of look-alike characters exists. |
 | USR-8 | Authority in the transition. In `local` mode nothing changes (SES-9): a program creates its accounts as today. The mirror job copies every canonical username into `username_claims` each hour in school hours. At a move, `claimUsername` decides each collision. A collision stops the move for that school until an operator resolves it (Q14). After the move, the directory decides every new username at once. |
+| USR-9 | The input of `claimUsername` is `DirectoryUsernameClaimRequest`. Its fields: `username` (the raw name or e-mail), `kind`, `role`, `program`, `school_id`, `person_id` or `local_id`, and `email` if the account has one. `kind` has two values, as the column has. `person`: a directory person owns the claim, and `person_id` is set. `local`: a program row that has not moved owns it, and `local_id` is set. Student and teacher are values of `role` (`STUDENT`, `TEACHER`, `ADMIN`), never of `kind`. `role` picks the shape rule (USR-3, USR-7). The checks run in this order: empty name (`username_empty`), reserved prefix (`reserved_prefix`, USR-4), e-mail form of a `person` claim (`address_invalid`, USR-7), `username_taken` (USR-1), `email_in_use` (USR-2). Scenario sc_30 (F-7) is a `local` claim of the role `TEACHER`. It has a legacy username and the e-mail of an existing person. The name of that person is a label only. The directory refuses it with `email_in_use`. The refusal never names the other holder. The audit row holds ids. Storytime returns the canonical form and stores nothing (USR-6). |
 
 ## 10. Sync
 
@@ -479,7 +480,7 @@ A reviewer checks each line by a command or by reading the named file.
 - Unique indexes exist for `people.username`, `people.display_username`, `student_credentials.card_token_hash`, and the active seat `(person_id, subject, term_key)`. The constraints REL-1, REL-3, REL-5 and CLS-1 exist. If Drizzle cannot express an exclusion constraint, the schema file holds the SQL in a comment and a test names it.
 - A test compares the keys of each `*Row` contract with the columns of its table (CON-1). Summaries sit in separate files (CON-2).
 - The directory schema is absent from `packages/db/src/schema/index.ts`. `tenant-coverage.test.ts` passes unchanged. A new test fails when a directory table has no class (MOD-3).
-- Zod contracts exist for the cookie, the session, the access decision (ACC-1, ACC-2), and the seat request. Each has a parse test with one valid and one invalid input.
+- Zod contracts exist for the cookie, the session, the access request and decision (ACC-1, ACC-2, ACC-9), the seat and seat release requests, the username claim, the licence and membership writers, the transfer, the school area check, the actor and the rate limit calls (section 18). Each has a parse test with one valid and one invalid input.
 - `pnpm turbo run check-types --filter=@reading-advantage/db --filter=@reading-advantage/types` exits 0, and the run output is in the plan line of task 1.2.
 - No `drizzle-kit migrate` or `push` ran. The folder `packages/db/directory/drizzle/` does not exist. No existing migration file changed.
 
@@ -519,8 +520,10 @@ A reviewer checks each line by a command or by reading the named file.
 **Deliverable:** `measure/tracks/directory_contract_20261207/fixtures/` with `README.md`, one JSON file for each entity of section 5.2 that the scenarios need, and `expected.json`.
 
 - Every record has a `label` field that starts with `fx-`. The `id` is a valid UUID where the column is `uuid`. Names are labels (for example "Student A1"). E-mail addresses use `example.invalid`. No real person, school or username.
-- Rows follow the contracts: `people` have `username` and `display_username`. Roles are `STUDENT`, `TEACHER`, `ADMIN`. Licences have `term_key` and `seat_count`. Seats have `released_at` and no status or date. Sessions carry `origin_program`, `class_id` and `class_login_session_id`. Storytime class accounts are not people or memberships. Usernames follow USR-3.
+- Rows follow the contracts: `people` have `username` and `display_username`. Roles are `STUDENT`, `TEACHER`, `ADMIN`. Licences have `term_key` and `seat_count`. Seats have `released_at` and no status or date. Sessions carry `origin_program`, `class_id` and `class_login_session_id`. Storytime class accounts are not people or memberships. Student usernames pass `isStudentUsername` (USR-3). Each username attempt holds the fields of `DirectoryUsernameClaimRequest` (USR-9).
 - Every scenario below has input data, an expected result in `expected.json`, and its rule ids.
+- The rows that break REL-3, REL-5 or REL-6 on purpose (sc_40 to sc_43) are separate scenario-only rows. Each scenario has its own persons or its own pair of licences. No good-path scenario shares a person, a program row or a licence with them.
+- A licence with status `expired` gives `licence_inactive`. `licence_out_of_term` applies only to a live licence whose dates exclude the day. So sc_05 expects `licence_inactive`, or its licence has status `active` with past dates. A scenario that a function decides uses the reasons of section 18.2: sc_15 and sc_16 expect `username_taken`. Scenario sc_30 follows USR-9.
 - Every file parses as JSON, and every array parses with the 1.2 contracts. No test expects a parse failure.
 
 | Id | Scenario | Expected | Rule ids |
@@ -584,6 +587,9 @@ Q1 to Q5 are in section 3. The questions below came from the code check and the 
 | Q16 | Does a retention or person deletion run need the owner gate each time? | Yes, each production run, until Daniel approves a standing rule. | Daniel |
 | Q17 | Is the apex DNS change a public change that needs Daniel? | The PM decides. No zone work starts before that answer. | PM |
 | Q18 | A spend decision on the instance tier or a managed pooler. | None now. It goes to Daniel only when a build track needs it and no no-spend option fits. | Daniel |
+| Q19 | Who may call each writer? | Licence writers: `SYSTEM`. `assignSeat`, `releaseSeat`, `claimUsername`, `addMembership`, `removeMembership`: `SYSTEM` or a live `ADMIN` of the school. `transferPerson`: `SYSTEM` or a live `ADMIN` of both schools. | PM |
+| Q20 | Does an equal e-mail address refuse a new account (sc_30, F-7)? | Yes, with `email_in_use`. A name never refuses. An operator links two accounts (Q14). | PM |
+| Q21 | Does a program-scoped `TEACHER` or `ADMIN` row open the school area (ACC-8)? | Yes. The program key is ignored. DSH-6 still limits a teacher to the classes of the teacher. | PM |
 
 ## 17. Code facts and differences
 
@@ -615,6 +621,56 @@ Facts below come from the code on this branch (master at `e16d28b1b`). "Differs"
 | The live DNS zone is on Google Cloud DNS. The apex answers from Squarespace. | `dns-records.md` | Old spec and deploy doc place the zone at Squarespace | Differs. Section 6.2. |
 | The Astra plan keeps a separate Accounts session for each app. It links an employee who teaches to one person. It keeps pseudonymous events for 90 days. The merged plan chose one cookie, two accounts, and day facts for the term plus 1 year. | `auth-dashboards-plan-astra-20261204.md` | PM choice | The merged plan wins (Q2, USR-5, PRV-4). |
 
+## 18. Annex: members of the ports
+
+### 18.1 `DirectoryPort`
+
+The auth adapter defines the port. A member that rejects makes the adapter fail closed (SES-7). No member returns a refusal reason: a missing row is null. Inputs are object types in `port.ts`, and outputs name a contract of `packages/types/src/directory/` where one exists. A password hash leaves the directory only in `findLoginSubject`. It never enters a log or an audit row (SES-2).
+
+| Member | Input | Output | Rules |
+|---|---|---|---|
+| `transaction`, `lockPerson` | `(run)`, `{ personId }` | the result of `run` (a throw rolls back); void (`FOR UPDATE` on the `people` row) | SES-3, SES-14, LCK-1 |
+| `findLoginSubject` | `{ canonical }` | `{ person: DirectoryPersonRow, credentials: [{ provider, password_hash, temporary_password_issued_at }] }` or null | SES-10 |
+| `adoptLegacyCredential`, `replaceCredential` | `{ personId, passwordHash }` | void | section 6.1 |
+| `resolveSignIn` | `{ personId, program, now }` | `{ role, schools: [{ school_id, version }], activeSchoolId, access: DirectoryAccessDecision or null }` | ACC-5, MEM-2 |
+| `resolveStudentLogin` | `{ method, program, now, ... }` | `{ person, classLogin: DirectoryClassLoginSessionSummary or null }` or null | SES-10, SES-14 |
+| `createSession` | `{ token_hash, person_id, expires_at, auth_strength, idle_timeout_seconds, origin_program, active_school_id, class_id, class_login_session_id, ip_address, user_agent }` | `{ id }` | SES-2, SES-14 |
+| `countLiveSessions`, `deleteOtherSessions`, `deleteOldestSessions`, `deleteSessionByTokenHash`, `deleteSessionsByClassLogin`, `deleteExpiredSession` | `{ personId, now }`, `{ personId }`, `{ personId, keep }`, `{ tokenHash }`, `{ classLoginSessionId }`, `{ sessionId }` | a count, then void for each other member | SES-3, SES-4, SES-6, SES-14, SES-15 |
+| `validateSession` | `{ tokenHash, program, now }` | `{ session: DirectorySessionSummary, person: DirectoryPersonSummary, role, liveMembershipForActiveSchool, access: DirectoryAccessDecision, schoolVersion, classLogin }` or null. One read, no write. | SES-7, SES-15 |
+| `touchSession`, `setActiveSchool`, `getRateLimit`, `putRateLimit` | `{ sessionId, lastSeenAt }`, `{ sessionId, schoolId }`, `{ kind, identifier }`, `DirectoryLoginRateLimitRow` | void, void, the row or null, void | SES-15, ACC-5, SES-16 |
+
+### 18.2 Domain operations and writers
+
+All live in `packages/domain/src/directory/`, exported by `index.ts`. The writers sit in `licence-writers.ts` (`createLicence`, `changeLicence`), `membership-writers.ts` (`addMembership`, `removeMembership`) and `transfer.ts` (`transferPerson`). `checkAccess` makes one read: the person, the school, and the memberships, licences and seats of the person. It derives `DirectoryAccessInput`. That contract stays as the internal view of the pure function `directoryAccessDecision`, and the adapter never sends it. With no live row, the reason is `membership_revoked` or `membership_ended` from the latest row of the school, else `membership_missing`.
+
+| Operation | Who may call (Q19) | Input contract | Output contract | Refusal reasons | Rules |
+|---|---|---|---|---|---|
+| `checkAccess` | the adapter | `DirectoryAccessRequest` | `DirectoryAccessDecision` | none; the decision holds the reason | ACC-1 to ACC-7, ACC-9 |
+| `checkSchoolArea` | the console | `DirectorySchoolAreaRequest` | `DirectorySchoolAreaDecision` | `person_inactive`, `school_inactive`, `membership_missing`, `membership_ended`, `membership_revoked` | ACC-8 |
+| `assignSeat` | school `ADMIN`, `SYSTEM` | `DirectorySeatRequest` | `DirectorySeatResult` or `DirectorySeatRefusal` | `person_not_a_student`, `licence_missing`, `licence_inactive`, `licence_out_of_term`, `seat_held`, `licence_full` | SEAT-1 to SEAT-5, REL-1, REL-2 |
+| `releaseSeat` | school `ADMIN`, `SYSTEM` | `DirectorySeatReleaseRequest` | `DirectorySeatReleaseResult` or `DirectorySeatReleaseRefusal` | `seat_not_found` | SEAT-4 |
+| `claimUsername` | school `ADMIN`, `SYSTEM`, the move | `DirectoryUsernameClaimRequest` | `DirectoryUsernameClaimResult` or `DirectoryUsernameClaimRefusal` | `username_empty`, `reserved_prefix`, `address_invalid`, `username_taken`, `email_in_use` | USR-1 to USR-9 |
+| `createLicence` | `SYSTEM` | `DirectoryLicenceCreateRequest` | `DirectoryLicenceWriteResult` or `DirectoryLicenceRefusal` | `licence_term_exists`, `licence_overlap` | REL-3 |
+| `changeLicence` | `SYSTEM` | `DirectoryLicenceChangeRequest` | the same | `licence_not_found`, `licence_overlap`, `seat_count_below_live_seats` | REL-3, REL-4 |
+| `addMembership` | school `ADMIN`, `SYSTEM` | `DirectoryMembershipAddRequest` | `DirectoryMembershipAddResult` or `DirectoryMembershipAddRefusal` | `person_inactive`, `school_inactive`, `membership_overlap`, `student_in_two_schools`, `student_and_staff_overlap` | REL-5, REL-6, MEM-5 |
+| `removeMembership` | school `ADMIN`, `SYSTEM` | `DirectoryMembershipRemoveRequest` | `DirectoryMembershipRemoveResult` or `DirectoryMembershipRemoveRefusal` | `membership_not_found`, `membership_not_live`, `program_not_in_membership` | MEM-6, SEAT-4 |
+| `transferPerson` | `SYSTEM`, or `ADMIN` of both schools | `DirectoryTransferRequest` | `DirectoryTransferResult` or `DirectoryTransferRefusal` | the `addMembership` reasons, `membership_missing`, `owns_open_classes`, `seat_refused` (with the SEAT-2 refusal) | MEM-3, CLS-1 |
+| `syncSchool`, `collectStudentDay`, `exportPerson`, `deletePerson` | the sync, the jobs, `SYSTEM` | contracts come with tracks 3 to 6 | | | SYN-4, DSH-2, PRV-6 |
+
+Every writer takes `{ db, actor: DirectoryActor, input }` and takes the locks of LCK-1. A `SYSTEM` actor holds a `staff_id` and no `person_id`. A writer raises `schools.version` and writes an audit row (SYN-1). The name `transferPerson` replaces `transferStudent`, because MEM-3 covers a teacher too.
+
+### 18.3 Tests that the writers need
+
+The drafts of track 2 add these tests. They use a mocked database. Each name carries its rule id. Folder: `packages/domain/src/directory/__tests__/`.
+
+| File | Cases | Rules |
+|---|---|---|
+| `licence-writers.test.ts` | Overlapping days are refused (sc_40). A second active licence of one school, subject and term is refused. A seat count below the live seats is refused. A cancel keeps its seats. | REL-3, REL-4 |
+| `membership-writers.test.ts` | Overlapping rows of one person, school, program and role are refused (sc_41). A second live `STUDENT` school is refused (sc_42). A `STUDENT` row and an overlapping `TEACHER` row are refused (sc_43). A program removal ends an all-programs row at D minus 1 and adds the other programs from D. The last `STUDENT` row of a subject releases its seat. | REL-5, REL-6, MEM-5, MEM-6, SEAT-4 |
+| `transfer.test.ts` | Old rows end at D minus 1, the old seat is released, new rows start at D (sc_09 to sc_11). A teacher with an open class is refused. One refused seat request fails the whole transfer and writes nothing. Both school versions rise. | MEM-3, CLS-1, SYN-1 |
+| `school-area.test.ts` | A live `TEACHER` row opens the area with an ended licence. A revoked row, an ended row, and a student-only person do not. | ACC-8, DSH-6 |
+| `usernames.test.ts` | The `it.todo` of sc_30 becomes a test: an equal e-mail is refused with `email_in_use`, an audit row exists, nothing merges. | USR-2, USR-9 |
+
 ## Revision record
 
 Round 1 answers the spec review of base `1f1ac1f` (findings F1 to F24). Commit `72887bef5`, header `docs(measure): revise the directory spec after review`.
@@ -622,6 +678,7 @@ Round 1 answers the spec review of base `1f1ac1f` (findings F1 to F24). Commit `
 Connection figures aligned to `connection-count.md` at commit `7f0d036a8`.
 
 Connection figures re-aligned to `connection-count.md` at commit `a55ff0cc5`.
+Round 3: Red gaps closed, commit pending.
 
 | Findings | Where this file closes them |
 |---|---|
@@ -638,5 +695,6 @@ Connection figures re-aligned to `connection-count.md` at commit `a55ff0cc5`.
 | F15, F17 | FAIL-8 and task 1.4 (spec side). DSH-3 and Q12. |
 | F18, F19, F21 | DSH-9 to DSH-13 and track 4. PRV-3 and PRV-8. SES-15 and SES-16. |
 | F2, F20 | CON-1 to CON-3 and task 1.6 (spec side). |
+| Red gaps 1 to 10 | Section 6.1 and section 18 (port members, request contracts, writers, tests). ACC-9 (reasons, staff term, inactive person or school). USR-2, USR-3, USR-9 (claim input, one `kind` vocabulary, sc_30, student format). Task 1.6 (conflict rows, expired licence). Q19 to Q21. |
 
 Not closed here: F1 (the fixture follows the spec in a later round, PM decision 2026-12-10), F16 (`subject-map.md`), F22 (`dns-records.md`), F23 (`plan.md`). The acceptance lines of tasks 1.3, 1.5 and 1.6 state what those files must hold.
