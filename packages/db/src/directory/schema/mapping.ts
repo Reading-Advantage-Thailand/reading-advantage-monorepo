@@ -6,6 +6,7 @@ import {
   primaryKey,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
 import {
@@ -17,10 +18,26 @@ import { directoryPeople } from "./people.js";
 import { directorySchools } from "./schools.js";
 
 /**
- * One local id of one program and its directory id (MOD-5).
+ * One local id of one program and its directory id (MOD-5, MOD-7, MOD-8).
  *
- * The key is the kind, the program and the local id. A person and a school
- * have their own kind. Equal ids give a row that says so.
+ * The key is the kind, the program and the local id. The kind is `person`,
+ * `school` or `class`. A person, a school and a class have their own kind.
+ * Equal ids give a row that says so.
+ *
+ * MOD-5: the unique index on `(kind, program, directory_id)` gives one local id
+ * for each directory id in each program. So the map pairs the two ids one to
+ * one.
+ *
+ * MOD-7: the sync writes the map row first and then reads it back, all in one
+ * transaction. This SQL is the write:
+ *
+ *   INSERT INTO program_id_map (kind, program, local_id, directory_id, school_id)
+ *     VALUES ($1, $2, $3, $4, $5)
+ *     ON CONFLICT (kind, program, directory_id) DO NOTHING;
+ *
+ * MOD-8: only a staff decision links an existing local row. `linkLocalRow`
+ * refuses a second local row for one directory id with
+ * `local_id_already_mapped`. The unique index is its final guard.
  */
 export const directoryProgramIdMap = pgTable(
   "program_id_map",
@@ -42,8 +59,13 @@ export const directoryProgramIdMap = pgTable(
       name: "program_id_map_pkey",
       columns: [table.kind, table.program, table.localId],
     }),
+    // MOD-5: one local id for each directory id in each program.
+    uniqueIndex("program_id_map_kind_program_directory_id_unique").on(
+      table.kind,
+      table.program,
+      table.directoryId,
+    ),
     index("program_id_map_school_id_idx").on(table.schoolId),
-    index("program_id_map_directory_id_idx").on(table.directoryId),
     // MOD-5: both ids are stored ids and never empty.
     check(
       "program_id_map_local_id_check",

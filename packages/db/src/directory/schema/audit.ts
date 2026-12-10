@@ -16,6 +16,19 @@ import {
  * delete right on this table. The event names one actor, one action, and one
  * target. A system event, such as the daily count check of SYN-7, names no
  * actor. The reason is required for a staff support view (PRV-3).
+ *
+ * PRV-5, PRV-8: the purge role holds DELETE on this table and nothing else on
+ * it. Every other directory role holds INSERT only. The purge deletes rows
+ * older than the audit retention period only. This is the SQL of track 3:
+ *
+ *   GRANT INSERT ON directory_audit_events TO directory_app;
+ *   GRANT INSERT ON directory_audit_events TO directory_console;
+ *   REVOKE ALL ON directory_audit_events FROM directory_audit_purge;
+ *   GRANT DELETE ON directory_audit_events TO directory_audit_purge;
+ *
+ * The purge job is `audit:retention_purge`. A deleted person leaves a
+ * pseudonymous id until that job removes the row (PRV-5). No row holds a name,
+ * an e-mail, a username, a canonical name, a token, or a password.
  */
 export const directoryAuditEvents = pgTable(
   "directory_audit_events",

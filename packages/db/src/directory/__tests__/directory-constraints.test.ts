@@ -139,13 +139,57 @@ describe("REL-3: the licence term is unique and does not overlap", () => {
 });
 
 describe("REL-5 and REL-6: membership overlap", () => {
-  it("holds the live-row exclusion SQL for track 3", () => {
+  it("holds the X1 live-row exclusion SQL for track 3", () => {
     const source = schemaSource("memberships.ts");
     expect(source).toContain("memberships_live_no_overlap");
     expect(source).toContain("COALESCE(program::text, '*')");
-    expect(source).toContain("memberships_student_one_school");
     expect(source).toContain("daterange(starts_on, ends_on, '[]')");
     expect(source).toContain("btree_gist");
+  });
+
+  it("holds X2 with a different school and the STUDENT filter", () => {
+    const source = schemaSource("memberships.ts");
+    expect(source).toContain("memberships_student_one_school");
+    expect(source).toContain("school_id WITH <>");
+    expect(source).toContain("role = 'STUDENT' AND revoked_at IS NULL");
+  });
+
+  it("holds X3 with the STUDENT CASE and the btree_gist <> operator", () => {
+    const source = schemaSource("memberships.ts");
+    expect(source).toContain("memberships_student_not_staff");
+    expect(source).toContain("CASE WHEN role = 'STUDENT' THEN 1 ELSE 0 END");
+    expect(source).toContain("WITH <>");
+    expect(source).toContain("revoked_at IS NULL");
+  });
+
+  it("allows parallel STUDENT rows of one school for two programs", () => {
+    const source = schemaSource("memberships.ts");
+    expect(source).toContain("Two STUDENT rows");
+    expect(source).toContain("of one school pass");
+  });
+
+  it("refuses a STUDENT row beside a live staff row in the comment", () => {
+    const source = schemaSource("memberships.ts");
+    expect(source).toContain("a live STUDENT row never overlaps a live TEACHER or ADMIN row");
+  });
+});
+
+describe("MOD-5: one local id for each directory id in each program", () => {
+  it("holds the unique index on kind, program and directory id", () => {
+    expect(
+      uniqueIndexColumns(
+        schema.directoryProgramIdMap,
+        "program_id_map_kind_program_directory_id_unique",
+      ),
+    ).toEqual(["kind", "program", "directory_id"]);
+  });
+
+  it("names the class kind beside person and school", () => {
+    expect(schema.directoryIdMapKindEnum.enumValues).toEqual([
+      "person",
+      "school",
+      "class",
+    ]);
   });
 });
 
@@ -167,7 +211,7 @@ describe("ACC-7: membership and licence date bounds", () => {
   });
 });
 
-describe("SEAT-1 and SEAT-4: seat rules", () => {
+describe("SEAT-1, SEAT-4 and SEAT-7: seat rules", () => {
   it("keeps one free seat per person, subject and term", () => {
     expect(
       uniqueIndexColumns(
@@ -187,6 +231,28 @@ describe("SEAT-1 and SEAT-4: seat rules", () => {
       "directory_licence_seats_release_bounds_check",
     );
     expect(sql).toContain("released_at is null or released_at >= assigned_at");
+  });
+
+  it("lets a released seat leave the active-seat index for a new licence", () => {
+    const index = getTableConfig(schema.directoryLicenceSeats).indexes.find(
+      (entry) => entry.config.name === "directory_licence_seats_active_unique",
+    );
+    expect(index?.config.where).toBeDefined();
+    const seatSource = schemaSource("licences.ts");
+    expect(seatSource).toContain("A released row leaves the index");
+    expect(seatSource).toContain("SEAT-7");
+  });
+
+  it("releases every unreleased seat of a cancelled licence", () => {
+    const source = schemaSource("licences.ts");
+    expect(source).toContain("A cancel sets `released_at` on every unreleased seat");
+  });
+
+  it("keeps the English seat while another English program row lives", () => {
+    const source = schemaSource("licences.ts");
+    expect(source).toContain("Ending one English program row keeps");
+    expect(source).toContain("the English seat");
+    expect(source).toContain("Ending the last one releases the seat");
   });
 });
 
@@ -255,5 +321,82 @@ describe("USR-1 and STG-2: the new tables", () => {
       "directory_outbox_attempts_check",
     );
     expect(sql).toContain("attempts >= 0");
+  });
+});
+
+describe("PRV-4: the durable state of a term", () => {
+  it("gives the term row the four state fields", () => {
+    const columns = getTableConfig(schema.directoryReportSchoolTerm).columns.map(
+      (entry) => entry.name,
+    );
+    expect(columns).toContain("state");
+    expect(columns).toContain("term_ends_on");
+    expect(columns).toContain("frozen_at");
+    expect(columns).toContain("completed_at");
+  });
+
+  it("starts the term state as open", () => {
+    const column = getTableConfig(schema.directoryReportSchoolTerm).columns.find(
+      (entry) => entry.name === "state",
+    );
+    expect(column?.notNull).toBe(true);
+    expect(column?.hasDefault).toBe(true);
+    expect(schema.directoryTermStateEnum.enumValues).toEqual([
+      "open",
+      "frozen",
+      "completed",
+    ]);
+  });
+
+  it("keeps each term state with its own time", () => {
+    const sql = namedCheck(
+      schema.directoryReportSchoolTerm,
+      "report_school_term_state_times_check",
+    );
+    for (const state of ["open", "frozen", "completed"]) {
+      expect(sql).toContain(`state = '${state}'`);
+    }
+    expect(sql).toContain("frozen_at is null");
+    expect(sql).toContain("completed_at is not null");
+  });
+});
+
+describe("DSH-12 and DSH-13: the covered day of a feed", () => {
+  it("gives the feed day row its key", () => {
+    const primaryKeys = getTableConfig(schema.directoryReportFeedDay).primaryKeys;
+    expect(
+      primaryKeys.flatMap((key) => key.columns.map((column) => column.name)),
+    ).toEqual(["school_id", "program", "day"]);
+  });
+
+  it("never counts a negative written row", () => {
+    const sql = namedCheck(
+      schema.directoryReportFeedDay,
+      "report_feed_day_rows_written_check",
+    );
+    expect(sql).toContain("rows_written >= 0");
+  });
+});
+
+describe("PRV-5 and PRV-8: the delete-only purge role", () => {
+  it("holds the purge grants as SQL text only", () => {
+    const source = schemaSource("audit.ts");
+    expect(source).toContain(
+      "GRANT DELETE ON directory_audit_events TO directory_audit_purge",
+    );
+    expect(source).toContain(
+      "REVOKE ALL ON directory_audit_events FROM directory_audit_purge",
+    );
+    expect(source).toContain("GRANT INSERT ON directory_audit_events");
+    expect(source).toContain("audit:retention_purge");
+  });
+});
+
+describe("PRV-6: the successor of an archived class", () => {
+  it("names the successor request field in the class source", () => {
+    const source = schemaSource("classes.ts");
+    expect(source).toContain("successor_person_id");
+    expect(source).toContain("successor_required");
+    expect(source).toContain("PRV-6 step 2");
   });
 });

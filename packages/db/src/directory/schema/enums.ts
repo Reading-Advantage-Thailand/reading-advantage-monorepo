@@ -72,10 +72,18 @@ export const directoryFeedStatusEnum = pgEnum("feed_status", [
   "missing",
 ]);
 
-/** The kind of one row of `program_id_map` (MOD-5). */
+/** The durable state of one school term (PRV-4). */
+export const directoryTermStateEnum = pgEnum("term_state", [
+  "open",
+  "frozen",
+  "completed",
+]);
+
+/** The kind of one row of `program_id_map` (MOD-5, MOD-7). */
 export const directoryIdMapKindEnum = pgEnum("id_map_kind", [
   "person",
   "school",
+  "class",
 ]);
 
 /** The owner kind of one row of `username_claims` (USR-1, USR-8). */

@@ -32,6 +32,7 @@ const ROW_CONTRACTS: { table: string; row: string }[] = [
   },
   { table: "directoryReportClassDay", row: "directoryClassDayFactRowSchema" },
   { table: "directoryReportFeedStatus", row: "directoryFeedStatusRowSchema" },
+  { table: "directoryReportFeedDay", row: "directoryReportFeedDayRowSchema" },
   {
     table: "directoryReportSchoolTerm",
     row: "directorySchoolTermTotalsRowSchema",
@@ -90,13 +91,23 @@ function columnNames(table: PgTable): string[] {
 
 /**
  * Reads the keys of one Zod object contract.
+ *
+ * A row contract may carry a cross-field refinement (CON-5). Zod 3 wraps that
+ * schema, so the helper unwraps to the inner object before it reads the shape.
  * @param contract The contract to read.
  * @returns The keys of the contract shape.
+ * @throws When the contract holds no object shape.
  */
 function contractKeys(contract: unknown): string[] {
-  const shape = (contract as { shape?: Record<string, unknown> }).shape;
-  if (shape === undefined) throw new Error("The contract has no shape");
-  return Object.keys(shape).sort();
+  let current = contract as {
+    shape?: Record<string, unknown>;
+    _def?: { schema?: unknown };
+  };
+  while (current.shape === undefined && current._def?.schema !== undefined) {
+    current = current._def.schema as typeof current;
+  }
+  if (current.shape === undefined) throw new Error("The contract has no shape");
+  return Object.keys(current.shape).sort();
 }
 
 const contracts = await loadContracts();

@@ -25,6 +25,7 @@ import {
   directoryPeople,
   directoryProgramIdMap,
   directoryReportClassDay,
+  directoryReportFeedDay,
   directoryReportFeedStatus,
   directoryReportSchoolTerm,
   directoryReportStudentDay,
@@ -65,6 +66,7 @@ register(directoryLicenceSeats, "FLAT");
 register(directoryReportStudentDay, "FLAT");
 register(directoryReportClassDay, "FLAT");
 register(directoryReportFeedStatus, "FLAT");
+register(directoryReportFeedDay, "FLAT");
 register(directoryReportSchoolTerm, "FLAT");
 register(directoryProgramIdMap, "FLAT");
 register(directoryUsernameClaims, "FLAT");

@@ -30,6 +30,10 @@ export const directoryClasses = pgTable(
       .references(() => directorySchools.id),
     name: text("name").notNull(),
     // CLS-1: every class has one owner. A change archives or reassigns it.
+    // PRV-6 step 2: a person deletion sets this column to the successor. The
+    // successor comes from the request field `successor_person_id`, which may
+    // be null. The request is refused with `successor_required` while an
+    // archived class of the person has no successor.
     teacherId: text("teacher_id")
       .notNull()
       .references(() => directoryPeople.id),

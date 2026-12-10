@@ -96,6 +96,7 @@ const EXPECTED_KEYS: Record<string, string[]> = {
   directoryReportStudentDay: ["day", "school_id", "person_id", "program"],
   directoryReportClassDay: ["day", "school_id", "class_id", "program"],
   directoryReportFeedStatus: ["school_id", "program"],
+  directoryReportFeedDay: ["school_id", "program", "day"],
   directoryReportSchoolTerm: ["school_id", "program", "term_key"],
   directoryProgramIdMap: ["kind", "program", "local_id"],
   directoryUsernameClaims: ["canonical", "program"],

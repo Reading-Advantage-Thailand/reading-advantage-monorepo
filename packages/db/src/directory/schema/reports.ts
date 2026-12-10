@@ -10,7 +10,11 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
-import { directoryFeedStatusEnum, directoryProgramEnum } from "./enums.js";
+import {
+  directoryFeedStatusEnum,
+  directoryProgramEnum,
+  directoryTermStateEnum,
+} from "./enums.js";
 import { directoryClasses } from "./classes.js";
 import { directoryPeople } from "./people.js";
 import { directorySchools } from "./schools.js";
@@ -118,6 +122,12 @@ export const directoryReportFeedStatus = pgTable(
  * The key is the school id, the program, and the term key. The row holds the
  * same counts as the day facts. A job writes it before it deletes the student
  * day rows (PRV-4).
+ *
+ * PRV-4: `state` moves from `open` to `frozen` to `completed`. The collector
+ * creates the row as `open`, with the licence `ends_on` as `term_ends_on`
+ * (null for the `none` term). Step A sets the totals and `frozen_at` on an
+ * `open` row. Step B deletes the student rows and sets `completed_at`. The
+ * check below keeps each state with its time.
  */
 export const directoryReportSchoolTerm = pgTable(
   "report_school_term",
@@ -132,6 +142,10 @@ export const directoryReportSchoolTerm = pgTable(
     lessonsDone: integer("lessons_done").default(0).notNull(),
     itemsRead: integer("items_read").default(0).notNull(),
     xpEarned: integer("xp_earned").default(0).notNull(),
+    state: directoryTermStateEnum("state").default("open").notNull(),
+    termEndsOn: date("term_ends_on"),
+    frozenAt: timestamp("frozen_at", { withTimezone: true }),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
   },
   (table) => [
     primaryKey({
@@ -146,5 +160,39 @@ export const directoryReportSchoolTerm = pgTable(
     ),
     check("report_school_term_items_read_check", sql`${table.itemsRead} >= 0`),
     check("report_school_term_xp_earned_check", sql`${table.xpEarned} >= 0`),
+    // PRV-4: each state carries its own time, and only its own time.
+    check(
+      "report_school_term_state_times_check",
+      sql`(${table.state} = 'open' and ${table.frozenAt} is null and ${table.completedAt} is null) or (${table.state} = 'frozen' and ${table.frozenAt} is not null and ${table.completedAt} is null) or (${table.state} = 'completed' and ${table.frozenAt} is not null and ${table.completedAt} is not null)`,
+    ),
+  ],
+);
+
+/**
+ * One covered day of one feed of one school and one program (DSH-12, DSH-13).
+ *
+ * The key is the school id, the program, and the day. A run for day X writes
+ * or updates the row of X, also when it finds zero student rows. The console
+ * shows 0 for a day only when this row exists, and "no data" when it does not.
+ * `rows_written` is the count of the last run for that day, 0 or more.
+ */
+export const directoryReportFeedDay = pgTable(
+  "report_feed_day",
+  {
+    schoolId: uuid("school_id")
+      .notNull()
+      .references(() => directorySchools.id),
+    program: directoryProgramEnum("program").notNull(),
+    day: date("day").notNull(),
+    lastRunAt: timestamp("last_run_at", { withTimezone: true }),
+    rowsWritten: integer("rows_written").default(0).notNull(),
+  },
+  (table) => [
+    primaryKey({
+      name: "report_feed_day_pkey",
+      columns: [table.schoolId, table.program, table.day],
+    }),
+    index("report_feed_day_school_day_idx").on(table.schoolId, table.day),
+    check("report_feed_day_rows_written_check", sql`${table.rowsWritten} >= 0`),
   ],
 );

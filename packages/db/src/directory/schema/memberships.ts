@@ -20,10 +20,13 @@ import { directorySchools } from "./schools.js";
  *
  * ACC-7 date bounds: `ends_on` is null or on or after `starts_on`.
  *
- * Drizzle cannot express an exclusion constraint. Two SQL rules belong to the
- * migration of track 3 and the domain writer of MEM-5:
+ * Drizzle cannot express an exclusion constraint. Three SQL rules belong to
+ * the migration of track 3. The domain writer of MEM-5 and REL-6 checks the
+ * same rules under the person lock.
  *
- * REL-5, equal person, school, program key and role never overlap:
+ * X1, REL-5: two live rows with equal person, school, program key and role
+ * never overlap. The writer never stores a `revoked_at` later than the write
+ * instant, so the rule ignores revoked rows:
  *   ALTER TABLE memberships ADD CONSTRAINT memberships_live_no_overlap
  *     EXCLUDE USING gist (
  *       person_id WITH =,
@@ -33,20 +36,30 @@ import { directorySchools } from "./schools.js";
  *       daterange(starts_on, ends_on, '[]') WITH &&
  *     ) WHERE (revoked_at IS NULL);
  *
- * REL-6, a person never holds a live STUDENT row in two schools:
+ * X2, REL-6: a live STUDENT row never overlaps a live STUDENT row of another
+ * school. Equal person, different school, overlapping days. Two STUDENT rows
+ * of one school pass, because the school comparison is `<>`:
  *   ALTER TABLE memberships ADD CONSTRAINT memberships_student_one_school
  *     EXCLUDE USING gist (
  *       person_id WITH =,
+ *       school_id WITH <>,
  *       daterange(starts_on, ends_on, '[]') WITH &&
  *     ) WHERE (role = 'STUDENT' AND revoked_at IS NULL);
  *
- * REL-6 also forbids a live STUDENT row beside a TEACHER or ADMIN row. A gist
- * exclusion cannot compare the role of the other row, so the domain writer
- * enforces that part under the person lock (LCK-1).
+ * X3, REL-6: a live STUDENT row never overlaps a live TEACHER or ADMIN row.
+ * Equal person, a different value of the CASE, overlapping days. Two staff
+ * rows pass, and parallel STUDENT rows of one school pass:
+ *   ALTER TABLE memberships ADD CONSTRAINT memberships_student_not_staff
+ *     EXCLUDE USING gist (
+ *       person_id WITH =,
+ *       (CASE WHEN role = 'STUDENT' THEN 1 ELSE 0 END) WITH <>,
+ *       daterange(starts_on, ends_on, '[]') WITH &&
+ *     ) WHERE (revoked_at IS NULL);
  *
- * Both constraints need `CREATE EXTENSION IF NOT EXISTS btree_gist`. A row
- * with a future `revoked_at` is still live under ACC-7; the domain writer
- * checks that case because SQL cannot compare against the clock.
+ * All three constraints need `CREATE EXTENSION IF NOT EXISTS btree_gist` with
+ * its `<>` operator. A row with a future `revoked_at` is still live under
+ * ACC-7. The domain writer checks that clock case, because SQL cannot compare
+ * against the clock.
  */
 export const directoryMemberships = pgTable(
   "memberships",

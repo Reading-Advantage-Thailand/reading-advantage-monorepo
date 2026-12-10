@@ -35,10 +35,14 @@ import { directorySchools } from "./schools.js";
  *
  * The exclusion needs `CREATE EXTENSION IF NOT EXISTS btree_gist`.
  *
- * REL-4 (a change never drops `seat_count` below the live seats) and SEAT-2
- * (the `licence_full` refusal) are domain rules under the licence lock of
- * LCK-1. They compare the count to the live seat rows, so no check can hold
- * them.
+ * REL-4: a change that cancels or shortens a licence, or lowers `seat_count`,
+ * takes the licence lock. The directory refuses a `seat_count` below the live
+ * seats. A cancel sets `released_at` on every unreleased seat of the licence in
+ * the same transaction (SEAT-4). The seat rows stay as history.
+ *
+ * REL-4 (the seat count against the live seats) is a domain rule under the
+ * licence lock of LCK-1. SEAT-2 (the `licence_full` refusal) compares the count
+ * to the live seat rows too. No check can hold either rule.
  */
 export const directoryLicences = pgTable(
   "licences",
@@ -88,8 +92,14 @@ export const directoryLicences = pgTable(
  * One named seat of one student for one subject and one term.
  *
  * The row is free while the release time is null. One student holds one seat
- * per subject and term (SEAT-1). The index keeps one active seat per student,
- * subject, and term.
+ * per subject and term (SEAT-1). The partial unique index below keeps one
+ * active seat per student, subject, and term. A released row leaves the index,
+ * so a replacement licence can give the same seat again (SEAT-7).
+ *
+ * SEAT-4: a seat is held for a subject. Ending one English program row keeps
+ * the English seat while another live student row covers an English program.
+ * Ending the last one releases the seat. This rule is a domain rule, because it
+ * reads the other membership rows.
  *
  * REL-1: `(licence_id, school_id, subject, term_key)` is a composite foreign
  * key to `licences (id, school_id, subject, term_key)`. A seat never names a
