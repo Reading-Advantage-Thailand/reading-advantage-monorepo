@@ -678,7 +678,7 @@ Round 1 answers the spec review of base `1f1ac1f` (findings F1 to F24). Commit `
 Connection figures aligned to `connection-count.md` at commit `7f0d036a8`.
 
 Connection figures re-aligned to `connection-count.md` at commit `a55ff0cc5`.
-Round 3: Red gaps closed, commit pending.
+Round 3: Red gaps closed, commit `cee5136d8`. Contracts: commit `89537eb3d`.
 
 | Findings | Where this file closes them |
 |---|---|
