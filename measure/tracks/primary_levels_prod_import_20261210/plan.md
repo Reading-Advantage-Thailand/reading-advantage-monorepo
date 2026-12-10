@@ -15,7 +15,7 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
 
 ## Phase 1
 
-- [~] 1.1 Level 5 (book q5): dry run now (read-only). The real import waits for the Workbooks line "level 5 written", which the PM forwards.
+- [b] 1.1 Level 5 (book q5): dry run done 2026-12-10 (13 of 14 linked; q5/12 fails to parse on the hyphen of stomach-ache). Waits for Workbooks: fix quest-5/l12.json and write "level 5 written"; then re-run the dry run (must show 14 of 14 linked or linked-new), do the real import, backfill the tags, count, report. deferred:workbooks Task 1.1
   Dry run 2026-12-10 (read-only, production primary_v2, folder ~/Desktop/Workbooks/content/primary/quest-5, 14 packages, meta key q5): 13 linked (q5/1 to q5/11, q5/13, q5/14), 0 linked-new, 0 unmapped, 0 skipped, 1 failed.
   STOP: quest-5/l12.json (q5/12) fails to parse: vocabulary node id english.vocabulary.skill.stomach-ache.noun.2 does not match english.vocabulary.skill.<word>.<pos> (the hyphen in stomach-ache). The step stays open until Workbooks fixes that package; the PM routes it. The real import also waits for the Workbooks line "level 5 written".
   (1) In `packages/domain` run: `pnpm import-lesson-packages <the Workbooks folders of the level's books under ~/Desktop/Workbooks/content/primary/> --dry-run` on production; every package must be `linked` or `linked-new`; any `unmapped` stops the step.
