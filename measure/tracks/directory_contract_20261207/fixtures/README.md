@@ -1,162 +1,124 @@
 # Two-school synthetic test set
 
-This folder holds one synthetic data set for the directory contract. It supports the later steps of track `directory_contract_20261207`.
+This folder holds one synthetic data set for the directory contract. It supports task 1.6 of track `directory_contract_20261207`.
 
-Every name, id, date and code in the set is invented. No real person, school, email or phone appears in it. The set never reaches a production database.
+Every name, id, label and date here is invented. No real person, school, email or phone appears in it. The set never reaches a production database.
 
 ## Files
 
-| File | Purpose |
+| File | What it proves |
 |---|---|
-| `two-school-set.json` | The data set and its scenarios. |
+| `two-school-set.json` | The record rows, the scenarios and the rule ids of each scenario. |
+| `expected.json` | One expected outcome per scenario: the result, the reason code, the labels and the rule ids. |
+| `README.md` | The file guide and the loading pattern. |
 
-## What the set contains
+`expected.json` repeats the labels and rule ids of its scenario. A test checks that the two agree. A test also checks that each rule id appears in `spec.md`.
 
-| Array | Purpose |
-|---|---|
-| `schools` | The schools of the set: `sch_fixture_a` and `sch_fixture_b`. Each carries a `version` and a local id per program. |
-| `people` | The people of the set. Each carries a directory id, a school id, and a local id per program and school. |
-| `memberships` | One row gives one person one role in one school for one program. A row carries a status, a start day, an end day, and a revoke day. |
-| `classes` | The classes of the set. Each carries a school id, a program, a local id, and a teacher id. |
-| `class_memberships` | The students of each class. A row carries a join day and an end day. |
-| `licences` | One licence per school and subject. Each carries a term, a status, a seat capacity, a start day, and an end day. |
-| `licence_seats` | One named seat per student per subject per term. Each carries a status and a start day. |
-| `sessions` | One full session and one class code session. Each carries an auth strength. |
-| `class_activities` | One day row per class. Each carries a student count and a class activity count. |
-| `username_claims` | The usernames in use. Each row ties one name to one person in one program. |
-| `username_attempts` | New username requests with the outcome of each request. |
-| `programs_used` | The program-to-subject map for the programs in this set. The map document of the track stays the authority. |
-| `terms` | The terms of the set. |
-| `scenarios` | The checks that the later steps run. |
+## Record arrays
 
-## Rules the set exercises
+Each record array parses with the contract named below. A test removes the `label` field before the parse, because a label is a fixture field and not a table column (CON-3).
 
-- A row of school A never appears in a query for school B.
-- A local id repeats across schools. The directory id alone separates two people.
-- A role comes from the membership of the school that the request names.
-- A student opens a program with a named seat under an active licence of that subject.
-- A teacher and a school admin use no seat. The school licence is enough.
-- One seat per student per subject per term.
-- A transfer ends the old membership and releases the old seat on the same day.
-- A licence with a past end day grants nothing.
-- A revoked role grants nothing. The students of that person keep their access.
-- A new username must be free in every program. A name is never merged between two people.
-- A Storytime class account counts as one class activity and never as a student.
-- A class code session opens its own class only. It never opens a full session page.
+| Array | Contract | What it holds |
+|---|---|---|
+| `schools` | `directorySchoolRowSchema` | Two schools, each with a fixed UUID id. |
+| `people` | `directoryPersonRowSchema` | Students, teachers and admins. A school admin is a membership role, not a person kind. |
+| `memberships` | `directoryMembershipRowSchema` | Upper-case roles, date bounds and revoke times. |
+| `classes` | `directoryClassRowSchema` | Classes with a non-null owner (CLS-1). |
+| `class_members` | `directoryClassMemberRowSchema` | Class links with the lower-case roles `student` and `teacher`. |
+| `licences` | `directoryLicenceRowSchema` | `term_key`, `seat_count`, date bounds and status. |
+| `licence_seats` | `directoryLicenceSeatRowSchema` | `assigned_at` and `released_at`. No status and no dates of its own. |
+| `sessions` | `directorySessionSummarySchema` | `origin_program`, `class_id`, `class_login_session_id` and strength. |
+| `class_login_sessions` | `directoryClassLoginSessionSummarySchema` | The class logins named by the code-only sessions. |
+| `class_activities` | `directoryClassDayFactRowSchema` | One Storytime class activity and one Science class activity (DSH-7). |
+| `student_day_facts` | `directoryStudentDayFactRowSchema` | Student day counts for the zero-versus-absent check (DSH-12). |
+| `feed_status` | `directoryFeedStatusRowSchema` | A missing feed and a feed that ran (DSH-3). |
+| `school_term_totals` | `directorySchoolTermTotalsRowSchema` | School totals for the small-group check (DSH-5). |
+| `program_id_map` | `directoryProgramIdMapRowSchema` | Local ids and directory ids. Two schools keep the local id `1001` (MOD-5). |
+| `username_claims` | `directoryUsernameClaimRowSchema` | Canonical usernames across programs (USR-1). |
+| `audit_events` | `directoryAuditEventRowSchema` | The audit row of a refused account request (USR-2). |
+| `programs_used`, `terms`, `username_attempts` | none | Reference rows and input rows for the scenarios. |
 
-## How a test loads the file
+A Storytime class account is not a person and not a membership. The set holds it as a class login and a class activity. The class owner is a teacher.
 
-The file is plain JSON. A test reads it from disk and parses it.
+## Label and stored id
+
+Every record row has a `label` that starts with `fx-`. The label is the stable key that a test uses. Labels are unique across the file.
+
+A stored id follows CON-3. A column of type `uuid` holds a fixed readable UUID, such as `00000000-0000-4000-8000-0000000000a1`. No value is random. The `people.id` column is text, so a person keeps a text id. Class members, id-map rows, username claims, day facts, feed status and term totals have no id column. They carry a label only.
+
+A test checks that each foreign key names a row of the same file. The `directory_id` of `program_id_map` names a person or a school by its `kind`.
+
+## Usernames
+
+A student username is two words and two digits without a separator, for example `fixturefox42`. The digits stay between 10 and 99 and avoid 69 and 88 (USR-3). A teacher or admin username is a lower-case e-mail with the synthetic domain `example.invalid` (USR-7). A username attempt with upper-case letters proves the case rule (USR-1). No username holds a reserved prefix (USR-4).
+
+## How a test loads the files
+
+The files are plain JSON. A test reads both files from the module URL, so the working directory does not matter.
 
 ```ts
 import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const path = fileURLToPath(
-  new URL("./two-school-set.json", import.meta.url),
+const folder = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  "../../../../..",
+  "measure/tracks/directory_contract_20261207/fixtures",
 );
-
-const fixture = JSON.parse(readFileSync(path, "utf8"));
+const fixture = JSON.parse(
+  readFileSync(resolve(folder, "two-school-set.json"), "utf8"),
+);
+const expected = JSON.parse(
+  readFileSync(resolve(folder, "expected.json"), "utf8"),
+).expected;
 ```
 
-A test then finds a record by its id. The helper below reads every record array.
+A test indexes each record array by label.
 
 ```ts
-type Record = {
-  id: string;
-  school_id: string | null;
-  [key: string]: unknown;
-};
-
-const ARRAYS = [
-  "schools",
-  "people",
-  "memberships",
-  "classes",
-  "class_memberships",
-  "licences",
-  "licence_seats",
-  "sessions",
-  "class_activities",
-  "username_claims",
-  "username_attempts",
-] as const;
-
-function indexRecords(data: typeof fixture): Map<string, Record> {
-  const index = new Map<string, Record>();
-  for (const name of ARRAYS) {
-    for (const row of (data[name] ?? []) as Record[]) {
-      index.set(row.id, row);
-    }
-  }
-  return index;
+type Row = { label: string; [key: string]: unknown };
+const arrays = [
+  "schools", "people", "memberships", "classes", "class_members",
+  "licences", "licence_seats", "sessions", "class_login_sessions",
+  "class_activities", "student_day_facts", "feed_status",
+  "school_term_totals", "program_id_map", "username_claims",
+  "username_attempts", "audit_events",
+];
+const records = new Map<string, Row>();
+for (const name of arrays) {
+  for (const row of fixture[name] as Row[]) records.set(row.label, row);
 }
-
-const records = indexRecords(fixture);
-const schoolA = records.get("sch_fixture_a");
+const schoolA = records.get("fx-school-a-1");
 ```
 
-A test then runs one scenario. Each scenario names the records it uses and the outcome it expects.
+A test then runs one scenario from `fixture.scenarios` and compares the outcome with the matching entry of `expected`. The entry holds `result` (`allowed` or `denied`) and a `reason` code.
 
 ```ts
 import { describe, expect, it } from "vitest";
 
 describe("two-school set", () => {
-  it.each(fixture.scenarios)("$id: $sentence", (scenario) => {
-    for (const id of scenario.records) {
-      expect(records.has(id)).toBe(true);
+  it.each(expected)("$scenario_id: $reason", (entry) => {
+    const scenario = fixture.scenarios.find(
+      (item: { id: string }) => item.id === entry.scenario_id,
+    );
+    for (const label of entry.record_labels) {
+      expect(records.has(label)).toBe(true);
+    }
+    for (const rule of entry.rule_ids) {
+      expect(scenario.rule_ids).toContain(rule);
     }
     const outcome = decide(scenario, records);
-    expect(outcome.result).toBe(scenario.expected.result);
-    expect(outcome.reason).toBe(scenario.expected.reason);
+    expect(outcome.result).toBe(entry.result);
+    expect(outcome.reason).toBe(entry.reason);
   });
 });
 ```
 
-The helper `decide` is the code under test. It takes a scenario and the record index. It returns the result and the reason. Each scenario names the records it reads, so the helper stays small.
+The helper `decide` is the code under test. It reads the labels of the scenario and returns the result and the reason. The fixture holds no password hash and no token. A test may add its own values in memory.
 
-## Scenarios
+## Scenario coverage
 
-| Scenario | What it proves | Expected |
-|---|---|---|
-| `sc_01_cross_school_row` | A student of school A cannot read a row of school B. | denied |
-| `sc_02_same_local_id_two_schools` | Two people with one shared local id never share a directory row. | denied |
-| `sc_03_teacher_and_admin` | The teacher of school A is a school admin of school B. | allowed |
-| `sc_04_not_admin_in_school_a` | The same person has no admin right in school A. | denied |
-| `sc_05_expired_math_licence` | The Math licence of school B ended, so the student is denied. | denied |
-| `sc_06_science_seat_full` | A full subject has no free seat. | denied |
-| `sc_07_zhongwen_not_bought` | No school buys Zhongwen, so the program stays closed. | denied |
-| `sc_08_science_only_in_school_a` | Science is active in school A only. | denied |
-| `sc_09_transfer_old_membership_ended` | The transfer ends the old membership on its day. | denied |
-| `sc_10_transfer_new_membership` | The transfer starts the new membership and seat on its day. | allowed |
-| `sc_11_transfer_old_seat_released` | The transfer releases the old seat on its day. | denied |
-| `sc_12_released_seat_grants_nothing` | A released seat grants no access. | denied |
-| `sc_13_revoked_teacher` | The revoked teacher is denied. | denied |
-| `sc_14_revoked_role_keeps_students` | The students of the revoked teacher keep their access. | allowed |
-| `sc_15_username_collision_other_program` | A name in use in another program is refused. | denied |
-| `sc_16_username_case_collision` | A name that differs only in letter case is refused. | denied |
-| `sc_17_username_free` | A free name is accepted. | allowed |
-| `sc_18_storytime_class_account` | A class account counts as one class activity and never as a student. | allowed |
-| `sc_19_class_activity_counts_students` | A normal class activity counts its students. | allowed |
-| `sc_20_code_only_session_class` | A class code opens its own class. | allowed |
-| `sc_21_code_only_session_not_full` | A class code never opens a full session page. | denied |
-| `sc_22_teacher_needs_no_seat` | A teacher opens a program on the school licence alone. | allowed |
-| `sc_23_class_local_id_collision` | A local class id repeats across schools. | denied |
-| `sc_24_teacher_scope` | A teacher of school A sees only the classes of school A. | denied |
-| `sc_25_class_code_scope` | A class code of school A opens no class of school B. | denied |
-| `sc_26_seat_scope` | A seat of school A serves no student of school B. | denied |
+The scenarios keep the ids of the earlier set. New ids cover the full seat, the free seat, the account collision, the small group, the two feed states, the date boundaries, the overlap rules, the future revoke and the class scope. Read `expected.json` for the result of each scenario.
 
-## Naming rules
-
-- A school name reads `Fixture School A` or `Fixture School B`.
-- A person name reads `Fixture <Role> <Word>`. The word never names a real person.
-- A username reads `fixture.<word>.<word>`. The same name appears in several programs of one person.
-- A class code reads `FIXTURE-CODE-<local id>`.
-- A directory id reads `dir_person_<school>_<number>`. A local id reads a short number.
-
-## Notes for the later steps
-
-- The set gives no real person, school, email or phone. It is safe to commit.
-- A test may load the file from any working directory. The helper uses the file URL of the module.
-- The set uses no password hash and no token. A test may add its own values in memory.
-- The dates are Bangkok days. A time field carries the `+07:00` offset.
+The dates use the Bangkok calendar day. A time field carries the `+07:00` offset. The map document of the track stays the authority for the program-to-subject map.
