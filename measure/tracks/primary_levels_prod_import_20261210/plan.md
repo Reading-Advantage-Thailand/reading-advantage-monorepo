@@ -36,8 +36,13 @@ Rules: Light card. No spec, no review, no gates. The orchestrator runs the produ
 
 ## Phase 0c: parser fix for a vocabulary id without a part of speech, Red and Green
 
-- [~] 0.4 Red: tests in packages/domain/src/primary-books/__tests__/mapping.test.ts (new describe block) that fail today: english.vocabulary.skill.a-m-for-time and english.vocabulary.skill.p-m-for-time parse, word and pos both equal the segment ("a-m-for-time"), the full node id stays in nodeId; they still give two distinct rows from a package that also holds english.vocabulary.skill.a-m.adverb; rejects stay: three segments (english.vocabulary.skill), a seventh segment, a wrong prefix, an empty word, a sense number without a pos. Branch fix/primary-vocab-no-pos in the worktree /home/daniebo/Desktop/rama-worktrees/primary-vocab-no-pos.
-- [ ] 0.5 Green: the smallest change in splitVocabularyNode; packages/domain tests, check-types and lint pass; the V2 architecture pin is refreshed (mapping.ts is an analyzer input).
+- [x] 0.4 Red: tests in packages/domain/src/primary-books/__tests__/mapping.test.ts (new describe block) that fail today: english.vocabulary.skill.a-m-for-time and english.vocabulary.skill.p-m-for-time parse, word and pos both equal the segment ("a-m-for-time"), the full node id stays in nodeId; they still give two distinct rows from a package that also holds english.vocabulary.skill.a-m.adverb; rejects stay: three segments (english.vocabulary.skill), a seventh segment, a wrong prefix, an empty word, a sense number without a pos. Branch fix/primary-vocab-no-pos in the worktree /home/daniebo/Desktop/rama-worktrees/primary-vocab-no-pos. `8818c9a`
+  Red command: pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/__tests__/mapping.test.ts. Exit 1. Result: 3 failed, 26 passed, 29 total.
+  Fails today: "reads a four-segment id as a word whose part of speech is the same segment"; "reads the p.m. node the same way"; "keeps the no-pos node and a pos node of the same word as two rows".
+  Failure reason: toTagRows throws `q6-1/1: vocabulary node id "english.vocabulary.skill.a-m-for-time" is not english.vocabulary.skill.<word>.<pos>[.<n>]`.
+  Passes today: the three new reject tests and the 23 existing tests. The reject tests cover three segments, a seventh segment, a wrong prefix, an empty word, an empty pos, and the sense numbers 0, 01, and x.
+  No production file changed. splitVocabularyNode stays private. The tests reach it through toTagRows.
+- [~] 0.5 Green: the smallest change in splitVocabularyNode; packages/domain tests, check-types and lint pass; the V2 architecture pin is refreshed (mapping.ts is an analyzer input).
 
 ## Phase 0d: parser fix, pull request
 
