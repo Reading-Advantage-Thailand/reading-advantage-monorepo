@@ -1,16 +1,12 @@
 # Connection count for the directory
 
-Track: directory_contract_20261207. Phase 1, task 1.4. Date: 2026-12-10.
+RESULT: FAIL (count dated 2026-12-10). The unverified limit of 50 gives an application budget of 42 (50 - 3 superuser - 5 administration). The declared service caps need 1,315 connections after the directory. A two-revision rollout needs 2,617. Headroom is -1,273, or -2,575 during a rollout. Track 3 stays blocked.
 
-**RESULT: FAIL.** The instance allows 44 application connections. The declared service caps need 1,216 connections before the directory. The directory pool adds 92. The worst case after the change is 1,315. The headroom is -1,271.
-
-The existing caps exceed the limit before the directory exists. The gate fails on the current configuration, not on the directory pool alone. One service alone exceeds the limit: Codecamp at 100 instances gives 300 connections. Primary alone gives 100.
-
-Five services have no cap. At the Cloud Run default of 1,000 instances they add 21,000 connections. The worst case with them is 22,315 against 44.
+Track: `directory_contract_20261207`. Phase 1, task 1.4. Gate: FAIL-8. The file holds no secret and no connection string.
 
 ## 1. Method
 
-Every command was read-only. The session opened no database connection. The session printed no secret value.
+Every command was read-only. The session opened no database connection. The session printed no secret value. No migration ran. No production write happened. No Task opened in track 1.
 
 Commands used:
 
@@ -22,9 +18,9 @@ Commands used:
 
 The projects `primary-advantage`, `codecamp-advantage`, `www-reading-advantage`, and `tutor-advantage` hold no Cloud SQL instance. The projects `science-advantage` and `zhongwen-advantage` refuse read access.
 
-## 2. The instance
+## 2. The limit and the budget
 
-One instance holds the databases of every app that the session could check. The command for each row is a `gcloud sql` read command.
+One instance holds the databases of every app that the session could check. Each row names its source.
 
 | Fact | Value | Source |
 | --- | --- | --- |
@@ -34,18 +30,31 @@ One instance holds the databases of every app that the session could check. The 
 | Memory class | small, about 1.7 GB | Google machine series for `db-g1-small` |
 | Edition and version | Enterprise, PostgreSQL 17 | same describe command |
 | Availability | zonal | same describe command |
-| Database flags | none | same describe command, `settings.databaseFlags` is null |
-| `max_connections` | 50 | Google default for the small memory class |
-| Superuser slots | 3 | PostgreSQL default for `superuser_reserved_connections` |
-| Reserved role slots | 0 | PostgreSQL default for `reserved_connections` |
-| Application budget | 44 | 50 minus 3 superuser slots minus a margin of 3 for admin sessions |
+| Database flags | none, `settings.databaseFlags` is null | same describe command |
+| `max_connections` | 50, unverified until section 3 | Google default for the small memory class |
+| `superuser_reserved_connections` | 3 | PostgreSQL default |
+| Administration reserve | 5 | `spec.md`, section 14, task 1.4, "an administration reserve of 5" |
+| Application budget | 42 = 50 - 3 - 5 | computed from the three rows above |
 | Connector enforcement | not required | same describe command, `settings.connectorEnforcement` |
 
 Google sets `max_connections` from the memory of the largest instance in the replication chain. The table gives 25 for the tiny class and 50 for the small class. The instance sets no flag, so the default applies. The plan value of about 50 shared connections matches this tier.
 
-No pooler runs in front of the instance today. The deployed Cloud Run services hold no Cloud SQL volume, so each client connection becomes one database session. The connector enforcement is off, so the connector is optional.
+FAIL-8 in `spec.md` section 13 stops track 3 when the count fails. Section 14 task 1.4 sets the PASS rule: worst case plus reserve must not exceed `max_connections` minus `superuser_reserved_connections`. With the reserve of 5, the worst case must not exceed 42. The value of 50 stays unverified until section 3. While it is unverified, the result stays FAIL.
 
-## 3. Pool size per process
+No pooler runs in front of the instance today. The deployed Cloud Run services hold no Cloud SQL volume. Each client connection becomes one database session. Connector enforcement is off, so the connector is optional.
+
+## 3. The two statements the PM runs
+
+This count opened no database connection. The PM runs the two statements below on the instance `cloud-sql` in the project `reading-advantage`. The PM is the person who runs them. Both statements are read-only and change no row.
+
+```sql
+SHOW max_connections;
+SELECT count(*) FROM pg_stat_activity;
+```
+
+`SHOW max_connections;` returns the live limit. Replace 50 in section 2 with that value. `SELECT count(*) FROM pg_stat_activity;` returns the open session count today. The value 50 stays marked "unverified until then".
+
+## 4. Pool size per process
 
 | Pool | Size | Path |
 | --- | --- | --- |
@@ -58,35 +67,40 @@ No pooler runs in front of the instance today. The deployed Cloud Run services h
 | Migration pool | 1 | `packages/db/src/migration.ts:188` |
 | Primary evidence pool | 2 | `apps/primary-advantage/lib/primary-evidence-sql.ts:16` |
 
-Primary holds two pools in one process. The main pool holds 3. The evidence queue holds 2, because the route path builds a second client at `apps/primary-advantage/lib/primary-evidence-queue.ts:15`.
+Primary holds two pools in one process. The main pool holds 3. The evidence queue holds 2, because the route path builds a second client at `apps/primary-advantage/lib/primary-evidence-queue.ts:15`. The `learning-service` holds three pools of 3, so its pool per process is 9. The evidence is `measure/archive/credential_rotation_20261206/inventory.md:278-280`.
 
-The concurrency of a service changes the request queue. It does not add connections above the pool size.
+The pool per process in section 5 is the sum of the pools of one process. It adds the directory pool of 2 for a learner process (SES-9). It adds the directory pool of 1 for a job process.
 
-## 4. Services that connect
+## 5. Service caps and worst case
 
 Every service with a pool reaches the shared instance. The database list of the instance holds the databases of each app. The list holds `reading_advantage_v2`, `reading_advantage`, `primary_v2`, `primary_advantage`, `codecamp_advantage`, `sales_advantage`, `marketing`, `accounting`, `company_identity`, `storytime`, `tutor_advantage`, and `tutor_advantage_staging`.
 
-| Service | Project | Max instances | Min | Concurrency | Pools | Connections at max |
-| --- | --- | --- | --- | --- | --- | --- |
-| `reading-advantage-web` | reading-advantage | 4 | 0 | 80 | 1 of 3 | 12 |
-| `reading-advantage-review` | reading-advantage | no cap | 0 | 80 | 1 of 3 | 3,000 |
-| `primary-advantage-app` | primary-advantage | 20 | 0 | 80 | 3 plus 2 | 100 |
-| `storytime-app` | primary-advantage | 10 | 0 | 80 | 1 of 3 | 30 |
-| `accounts` | reading-advantage | 20 | 0 | 40 | 1 of 3 | 60 |
-| `codecamp-advantage` | reading-advantage | 100 | 0 | 80 | 1 of 3 | 300 |
-| `codecamp-advantage` | codecamp-advantage | 100 | 1 | 80 | 1 of 3 | 300 |
-| `sales-advantage` | reading-advantage | 100 | 1 | 80 | 1 of 3 | 300 |
-| `marketing` | reading-advantage | 10 | 0 | 80 | 1 of 3 | 30 |
-| `accounting` | reading-advantage | 10 | 0 | 80 | 1 of 3 | 30 |
-| `admin-console` | reading-advantage | 3 | 0 | 80 | 1 of 3 | 9 |
-| `finance-mlm-service` | reading-advantage | 3 | 0 | 80 | 1 of 3 | 9 |
-| `identity-service` | reading-advantage | 3 | 0 | 80 | 1 of 3 | 9 |
-| `learning-service` | reading-advantage | 3 | 0 | 80 | 3 of 3 | 27 |
-| `www-reading-advantage` | www-reading-advantage | 10 | 1 | 80 | none | 0 |
-| `student-liff` | reading-advantage | 5 | 0 | 80 | none | 0 |
-| `tutor-pwa` | reading-advantage | 5 | 0 | 80 | none | 0 |
+"Worst case" below means current cap times pool per process times the rollout factor of 2 (section 7). New apps have no current cap. Their worst case uses the planned caps of the earlier version of this file: 2 for Science, Math and Zhongwen, and 3 for the console.
 
-Evidence for the caps and the connections:
+| Service | Current cap | Proposed cap | Pool per process | Worst case |
+| --- | --- | --- | --- | --- |
+| `reading-advantage-web` | 4 | 2 | 3 + 2 directory = 5 | 4 × 5 × 2 = 40 |
+| `primary-advantage-app` | 20 | 2 | 5 + 2 directory = 7 | 20 × 7 × 2 = 280 |
+| `storytime-app` | 10 | 1 | 3 + 2 directory = 5 | 10 × 5 × 2 = 100 |
+| `accounts` | 20 | 3 | 3 | 20 × 3 × 2 = 120 |
+| `codecamp-advantage` in reading-advantage | 100 | 2 | 3 | 100 × 3 × 2 = 600 |
+| `codecamp-advantage` in codecamp-advantage | 100 | 2 | 3 | 100 × 3 × 2 = 600 |
+| `sales-advantage` | 100 | 3 | 3 | 100 × 3 × 2 = 600 |
+| `marketing` | 10 | 3 | 3 | 10 × 3 × 2 = 60 |
+| `accounting` | 10 | 3 | 3 | 10 × 3 × 2 = 60 |
+| `admin-console` | 3 | 1 | 3 | 3 × 3 × 2 = 18 |
+| `finance-mlm-service` | 3 | 1 | 3 | 3 × 3 × 2 = 18 |
+| `identity-service` | 3 | 1 | 3 | 3 × 3 × 2 = 18 |
+| `learning-service` | 3 | 1 | 9 | 3 × 9 × 2 = 54 |
+| `science-advantage`, proposed | none | 2 | 2 directory | 2 × 2 × 2 = 8 |
+| `math-advantage`, proposed | none | 2 | 2 directory | 2 × 2 × 2 = 8 |
+| `zhongwen-advantage`, proposed | none | 2 | 2 directory | 2 × 2 × 2 = 8 |
+| `console`, proposed | none | 3 | 2 directory | 3 × 2 × 2 = 12 |
+| Sum of the service rows | | | | 40 + 280 + 100 + 120 + 600 + 600 + 600 + 60 + 60 + 18 + 18 + 18 + 54 + 8 + 8 + 8 + 12 = 2,604 |
+
+The services `www-reading-advantage`, `student-liff` and `tutor-pwa` hold no database pool. They add 0. The rollout overlap of section 7 is in each worst-case cell.
+
+Evidence for the current caps and the pools:
 
 - `gcloud run services describe` in each project gives the max instances and the concurrency.
 - `apps/accounts/cloudbuild.yaml:31` gives 20 for Accounts.
@@ -98,106 +112,87 @@ Evidence for the caps and the connections:
 - `measure/archive/credential_rotation_20261206/inventory.md:278` binds the Tutor database secrets to the Tutor services.
 - `docs/deployment/tutor-switch-brief.md:100` names the shared instance for the Primary database that Tutor reads.
 
-The `learning-service` holds three pools. It reads the Tutor database, the Reading database, and the Primary database. The evidence is `measure/archive/credential_rotation_20261206/inventory.md:278-280`.
+## 6. The five services without a cap
 
-The services without a cap hold these connections at the Cloud Run default of 1,000 instances:
+These services have no `max-instances` value. The earlier count assumed the Cloud Run default of 1,000. Google documents a default of 100 instances per revision at `https://cloud.google.com/run/docs/configuring/max-instances`. The gate fails under either value. The table uses 1,000 for continuity with the earlier count.
 
-| Service | Pools | Connections at the default |
-| --- | --- | --- |
-| `reading-advantage-review` | 1 of 3 | 3,000 |
-| `admin-console-staging` | 1 of 3 | 3,000 |
-| `finance-mlm-service-staging` | 1 of 3 | 3,000 |
-| `identity-service-staging` | 1 of 3 | 3,000 |
-| `learning-service-staging` | 3 of 3 | 9,000 |
-| Sum | | 21,000 |
+| Service | Current cap | Proposed cap | Pool per process | Worst case now |
+| --- | --- | --- | --- | --- |
+| `reading-advantage-review` | 1,000 assumed | 2 | 3 | 1,000 × 3 × 2 = 6,000 |
+| `admin-console-staging` | 1,000 assumed | 1 | 3 | 1,000 × 3 × 2 = 6,000 |
+| `finance-mlm-service-staging` | 1,000 assumed | 1 | 3 | 1,000 × 3 × 2 = 6,000 |
+| `identity-service-staging` | 1,000 assumed | 1 | 3 | 1,000 × 3 × 2 = 6,000 |
+| `learning-service-staging` | 1,000 assumed | 1 | 9 | 1,000 × 9 × 2 = 18,000 |
+| Sum | | | | 6,000 + 6,000 + 6,000 + 6,000 + 18,000 = 42,000 |
 
-The `storytime-staging`, `student-liff-staging`, and `tutor-pwa-staging` services hold no database secret. They add nothing.
+The services `storytime-staging`, `student-liff-staging` and `tutor-pwa-staging` hold no database secret. They add nothing.
 
-### Jobs
+## 7. Rollout overlap
+
+A Cloud Run deploy can run an old revision and a new revision together. The new revision scales up before the old one stops serving. Traffic can split across both revisions. Both revisions can reach the same cap. Source: `https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration`, which states that requests may reach a new or a previous revision during the transition. Source for the cap: `https://cloud.google.com/run/docs/configuring/max-instances`, which sets max instances per revision.
+
+The factor assumed here is 2. Worst case equals current cap times pool per process times 2. Jobs and proxies do not run as revisions, so the factor does not apply to them. A deploy of one service doubles only that service. The table applies 2 to every service to bound the case where a deploy runs on any service.
+
+## 8. Jobs and proxies
 
 Each job runs one task and holds one connection. The job list of the reading-advantage project holds five such jobs: `reading-advantage-review-db-migrate`, `tutor-advantage-db-inspect`, `tutor-advantage-db-migrate`, `tutor-advantage-db-migrate-staging`, and `tutor-advantage-db-recover`. They add 5.
 
 The build steps run the Cloud SQL proxy during a deploy. Two such steps can run at once, as the guard and the migration in `apps/primary-advantage/cloudbuild-traffic.yaml:35` and `apps/primary-advantage/cloudbuild-traffic.yaml:44`. They add 2.
 
-The jobs and the proxy add 7.
+Six day-facts jobs add one connection each. They add 6. The jobs and the proxies add 5 + 2 + 6 = 13.
 
-## 5. The worst case before the directory
-
-| Group | Connections |
-| --- | --- |
-| Services with a declared cap | 1,216 |
-| Services without a cap, at the Cloud Run default | 21,000 |
-| Jobs and the proxy | 7 |
-| Sum | 22,223 |
-
-The sum against the budget of 44 is over by 22,179.
-
-The capped services alone reach 1,216. The limit is already broken at the declared caps. The instance relies on the fact that most services scale to zero when they are idle.
-
-The idle state today holds 6 connections. The services with one minimum instance are Sales at 3, Codecamp in its own project at 3, and the public site at 0.
-
-## 6. The directory addition
-
-Each learning app that reads the directory needs one more pool. The plan allows a pool of 1 or 2 per process. This count uses 2, the larger allowed value, so the result holds for either choice.
-
-| Process | Max instances | Directory pool | Connections |
-| --- | --- | --- | --- |
-| `reading-advantage-web` | 4 | 2 | 8 |
-| `primary-advantage-app` | 20 | 2 | 40 |
-| `storytime-app` | 10 | 2 | 20 |
-| `science-advantage` | 2, proposed | 2 | 4 |
-| `math-advantage` | 2, proposed | 2 | 4 |
-| `zhongwen-advantage` | 2, proposed | 2 | 4 |
-| `console` | 3, proposed | 2 | 6 |
-| Day facts jobs | 6 programs | 1 each | 6 |
-| Sum | | | 92 |
-
-The proposed caps for the new apps match the small service caps in the repository.
+## 9. The worst case against the budget
 
 | Case | Connections | Budget | Headroom |
 | --- | --- | --- | --- |
-| Before the change, capped services | 1,216 | 44 | -1,172 |
-| After the change, capped services | 1,315 | 44 | -1,271 |
-| After the change, all services | 22,315 | 44 | -22,271 |
+| Before the directory, capped services, 1,216 + 7 | 1,223 | 42 | -1,181 |
+| Before the directory, capped services with rollout, 2,432 + 7 | 2,439 | 42 | -2,397 |
+| After the directory, capped services, 1,216 + 92 + 7 | 1,315 | 42 | -1,273 |
+| After the directory, capped services with rollout, 2,604 + 6 + 7 | 2,617 | 42 | -2,575 |
+| After the directory, all services with rollout, 2,617 + 42,000 | 44,617 | 42 | -44,575 |
 
-The result is a fail in every case. The directory pool of 2 per process is not the cause. The cause is the declared caps of the existing services against a tier that allows 50 connections.
+The directory pool of 2 per learner process is not the cause. The declared caps of the existing services exceed the budget before the directory exists. The instance relies on most services scaling to zero when idle. The idle state today holds 6 connections. The services with one minimum instance are Sales at 3 and Codecamp in its own project at 3.
 
-## 7. Smallest remedy, as a proposal
+## 10. No-spend options, in order of preference
 
-This task does not apply any remedy. The options below are for the owner.
+The numbers below use the proposed caps of section 5, the rollout factor of 2 and the directory pools of SES-9. The budget is 42. At the proposed caps alone, the worst case is 267 = 254 + 13. The 254 is the 22 services at their proposed caps. The 13 is jobs and proxies. Headroom: 42 - 267 = -225. It does not fit.
 
-The cap set below keeps one instance of each service and cuts the caps of the learning apps. The sum of every pool must stay at or below 44.
+### Option 1: smaller pools per process
 
-| Service or group | Instances | Pools | Connections |
-| --- | --- | --- | --- |
-| `primary-advantage-app` | 2 | 5 plus 2 | 14 |
-| `reading-advantage-web` | 2 | 3 plus 2 | 10 |
-| `storytime-app` | 1 | 3 plus 2 | 5 |
-| `console` | 1 | 2 | 2 |
-| `learning-service` | 1 | 3 of 3 | 9 |
-| Eight staff and review services | 1 each | 3 each | 24 |
-| `codecamp-advantage` in two projects | 1 each | 3 each | 6 |
-| Day facts jobs | 6 | 1 each | 6 |
-| Jobs and the proxy | | | 2 |
-| Sum | | | 78 |
+Set every pool to 1 connection. Set the directory pool to 1 for a learner process and 1 for a job. Add an idle timeout so a closed request frees its connection. The idle timeout lowers the steady state. It does not lower the worst case, because the gate assumes every pool is full.
 
-The eight staff and review services are Accounts, Admin Console, Finance, Identity, Sales, Marketing, Accounting, and the review service.
+Worst case: 105 = 8 + 4 + 12 + 4 + 6 + 4 + 4 + 6 + 6 + 6 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 2 + 6 + 5 + 2. The first 22 terms are the services. The 6 is the day-facts jobs. The 5 and the 2 are the jobs and the proxy. Headroom: 42 - 105 = -63. It does not fit.
 
-Options:
+### Option 2: one shared pooler for the services
 
-1. Put one transaction-mode pooler in front of the instance. The app code already supports it. `packages/db/src/connection-options.ts:69` sets `prepare: false` for a pooler. The client pools then stop counting against the instance. This option needs owner approval for spend.
-2. Raise the tier to `db-n1-standard-1`. The memory class then starts at 3.75 GB, which gives 100 connections and 94 for the applications. The cap set of 78 then fits with 16 to spare. This option needs owner approval for spend.
-3. Lower the pool size to 1 in the apps that own the pool code. The cap set then needs 36 connections, which fits with 8 to spare. This option needs code changes in Storytime and in the Primary evidence pool. The Tutor service pool lives in another repository, so the owner team must set it there.
-4. Cap the services without any other change. The cap set of 78 does not fit in 44.
+Run one PgBouncer service in transaction mode on Cloud Run in the project `reading-advantage`. A managed pooler from the platform gives the same cap if the platform offers one. The pooler holds a server pool of N connections to `cloud-sql`. No tier change is needed.
 
-The smallest change that needs no spend is option 3 with option 4. It lowers the burst capacity of the learning apps.
+Connection math: the clients connect to the pooler. The clients reach 2,617 at the current caps with rollout, or 105 after option 1. These are client connections. They do not count against the instance. The pooler connects to the server with N connections. The pooler can run two revisions, so the server sees at most 2 × N. Choose N = 16. The server sees 2 × 16 = 32. Add 7 direct job and proxy connections. Worst case: 32 + 7 = 39. Headroom: 42 - 39 = 3. It fits with no spend.
 
-## 8. What this count could not verify
+The app code already supports a pooler. `packages/db/src/connection-options.ts:69` sets `prepare: false` for a pooler. The routes of the jobs can use the pooler too. Then the 7 direct connections go away and the server sees only 32.
 
-- The live `max_connections` value. The number 50 comes from the tier and the Google table. A read-only query would confirm it.
-- The open session count today. The session did not connect to the database. A read-only query on `pg_stat_activity` would give it.
+### Option 3: fewer instances of an app
+
+Lower `max-instances` to 1 for every app. Keep the current pools of 3, 5 and 9. Keep the directory pool of 2.
+
+Worst case: 177 = 106 + 16 + 42 + 6 + 7. The 106 is the 13 services of section 5 at one instance. The 16 is the four new apps at one instance. The 42 is the five services of section 6 at one instance. The 6 is the day-facts jobs. The 7 is the five jobs and two proxies. Headroom: 42 - 177 = -135. It does not fit.
+
+User-facing risk: one instance serves all traffic of an app. A traffic spike gives slow responses or errors. A rolling deploy has no second instance to absorb requests. An instance restart causes a visible sign-in delay.
+
+### Combination that fits with no spend
+
+Only option 2 fits with no spend. Options 1 and 3, alone or together, do not fit. Options 1 and 3 together give 73 = 60 + 6 + 7, where 60 = 4 + 2 + 6 + 4 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 6 + 2 + 2 + 2 + 2. Headroom: 42 - 73 = -31. Combine option 2 with option 1 if the team also wants smaller client pools. The server cap stays at N = 16.
+
+### Daniel's gate, only when a build track needs it and no no-spend option fits
+
+Raise the tier to `db-n1-standard-1` or a larger tier. The memory class starts at 3.75 GB. `max_connections` becomes 100, unverified until section 3. The application budget becomes 100 - 3 - 5 = 92. The proposed-cap worst case of 267 still exceeds 92. The pooler of option 2 is still needed. This is a spend decision for the owner. Track 1 opens no Task.
+
+## 11. What this count could not verify
+
+- The live `max_connections` value and the open session count today. Section 3 names the two statements and the person who runs them. The value 50 stays unverified until then.
 - The pool size of the Tutor `learning-service`. That code lives in another repository. The count assumes 3 per pool.
 - The instance behind each database secret. The database list of the instance holds the database of each app, which supports the mapping.
-- The max instances of the services without a cap. The count assumes the Cloud Run default of 1,000.
+- The current `max-instances` of the five services in section 6. The count assumes 1,000, and notes the documented default of 100.
+- The live cap of a service during a deploy. Section 7 assumes a rollout factor of 2.
 
-A read-only check by the owner team would close the first two gaps. The command reads `max_connections` and counts the rows of `pg_stat_activity`.
+No production write, migration, DNS change or cloud login was made for this revision. No commit to another branch was made.
