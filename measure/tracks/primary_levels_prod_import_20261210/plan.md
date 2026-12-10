@@ -1,0 +1,39 @@
+# Plan — Primary levels 5-9 production import (light card)
+
+Why: Workbooks writes the Primary level 5-9 lessons to production primary_v2. Each level then needs an import and a tag backfill. PM order 2026-12-10 10:40. Daniel approved these lessons into the app (Google Task Rl9uUWJfNk5randUOUlFMw).
+
+Outcome: primary-levels-5-9-monorepo.
+
+Rules: Light card. No spec, no review, no gates. The PM runs every production step. The importer is a CLI script.
+
+## Access
+
+- `DIRECT_DATABASE_URL` comes from Secret Manager `PRIMARY_V2_DATABASE_URL` (project `primary-advantage`).
+- Read the URL inside the command only, through `dashboard/scripts/db/proxy-url.js` in the Workbooks repository.
+- The Cloud SQL proxy listens on `127.0.0.1:5433`.
+- Never print the URL. Never put it in a file, plan, log or commit.
+
+## Phase 1
+
+- [~] 1.1 Level 5 (book q5): dry run now (read-only). The real import waits for the Workbooks line "level 5 written", which the PM forwards.
+  (1) In `packages/domain` run: `pnpm import-lesson-packages <the Workbooks folders of the level's books under ~/Desktop/Workbooks/content/primary/> --dry-run` on production; every package must be `linked` or `linked-new`; any `unmapped` stops the step.
+  (2) The same without `--dry-run`, then `pnpm backfill-primary-tags` for those articles, so `primary_article_objectives`, `primary_article_word_nodes` and `primary_question_objectives` exist for each.
+  (3) Count read-only that each of the level's articles has all three link sets; report counts and the commit sha to the PM.
+- [ ] 1.2 Level 6 (books q6-1, q6-2)
+  (1) In `packages/domain` run: `pnpm import-lesson-packages <the Workbooks folders of the level's books under ~/Desktop/Workbooks/content/primary/> --dry-run` on production; every package must be `linked` or `linked-new`; any `unmapped` stops the step.
+  (2) The same without `--dry-run`, then `pnpm backfill-primary-tags` for those articles, so `primary_article_objectives`, `primary_article_word_nodes` and `primary_question_objectives` exist for each.
+  (3) Count read-only that each of the level's articles has all three link sets; report counts and the commit sha to the PM.
+- [ ] 1.3 Level 7 (books a7-1, a7-2)
+  (1) In `packages/domain` run: `pnpm import-lesson-packages <the Workbooks folders of the level's books under ~/Desktop/Workbooks/content/primary/> --dry-run` on production; every package must be `linked` or `linked-new`; any `unmapped` stops the step.
+  (2) The same without `--dry-run`, then `pnpm backfill-primary-tags` for those articles, so `primary_article_objectives`, `primary_article_word_nodes` and `primary_question_objectives` exist for each.
+  (3) Count read-only that each of the level's articles has all three link sets; report counts and the commit sha to the PM.
+- [ ] 1.4 Level 8 (books a8-1, a8-2, a8-3)
+  (1) In `packages/domain` run: `pnpm import-lesson-packages <the Workbooks folders of the level's books under ~/Desktop/Workbooks/content/primary/> --dry-run` on production; every package must be `linked` or `linked-new`; any `unmapped` stops the step.
+  (2) The same without `--dry-run`, then `pnpm backfill-primary-tags` for those articles, so `primary_article_objectives`, `primary_article_word_nodes` and `primary_question_objectives` exist for each.
+  (3) Count read-only that each of the level's articles has all three link sets; report counts and the commit sha to the PM.
+- [ ] 1.5 Level 9 (books a9-1, a9-2, a9-3)
+  (1) In `packages/domain` run: `pnpm import-lesson-packages <the Workbooks folders of the level's books under ~/Desktop/Workbooks/content/primary/> --dry-run` on production; every package must be `linked` or `linked-new`; any `unmapped` stops the step.
+  (2) The same without `--dry-run`, then `pnpm backfill-primary-tags` for those articles, so `primary_article_objectives`, `primary_article_word_nodes` and `primary_question_objectives` exist for each.
+  (3) Count read-only that each of the level's articles has all three link sets; report counts and the commit sha to the PM.
+
+Wait: Task 1.1b real import and later levels wait for the Workbooks line "level N written", forwarded by the PM.
