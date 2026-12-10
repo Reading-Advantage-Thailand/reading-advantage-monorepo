@@ -7,13 +7,13 @@ import {
   CollectStudentDayError,
   collectStudentDay,
   currentSchoolView,
-} from "../collect-student-day.js";
+} from "../index.js";
 import type {
   CollectStudentDayInput,
   CollectStudentDayResult,
   DayMembership,
   StudentDayView,
-} from "../collect-student-day.js";
+} from "../index.js";
 import {
   addNegativeStudents,
   collectorNumbers,
@@ -24,6 +24,7 @@ import {
   seedTermView,
   seedTransfer,
   transferView,
+  type FiveNumbers,
 } from "./fixtures/student-day-fixture.js";
 
 /**
@@ -32,7 +33,7 @@ import {
  * filter.
  */
 describe("DSH-10: attribution at event time", () => {
-  const days = Array.from({ length: 14 }, (_, index) => {
+  const days = Array.from({ length: 24 }, (_, index) => {
     const start = Date.parse("2026-09-20T00:00:00Z");
     return new Date(start + index * 86_400_000).toISOString().slice(0, 10);
   });
@@ -52,26 +53,49 @@ describe("DSH-10: attribution at event time", () => {
       for (const day of days) {
         const input: CollectStudentDayInput = { db, day };
         const result: CollectStudentDayResult = await collectStudentDay(input);
+        const primaryBySchool = new Map<string, FiveNumbers>();
         for (const schoolId of [SCHOOL_A, SCHOOL_B]) {
           const primary = await primaryDayNumbers(db, schoolId, day);
+          primaryBySchool.set(schoolId, primary);
           expect(collectorNumbers(result.rows, schoolId)).toEqual(primary);
           const branches = await primaryBranchCounts(db, schoolId, day);
           expect(primary.events).toBe(branches.userActivity + branches.xpLogs + branches.lessonSteps);
         }
+        // The school set is the schools with one event or more (EQ-6).
+        const expectedSchools = [SCHOOL_A, SCHOOL_B].filter(
+          (schoolId) => (primaryBySchool.get(schoolId)?.active ?? 0) > 0,
+        );
+        expect([...new Set(result.rows.map((row) => row.school_id))].sort()).toEqual(expectedSchools);
+        expect(result.rows.length).toBe(
+          [...primaryBySchool.values()].reduce((total, primary) => total + primary.active, 0),
+        );
+        // One row for each student: no duplicate school and person key.
+        expect(new Set(result.rows.map((row) => `${row.school_id}:${row.person_id}`)).size).toBe(
+          result.rows.length,
+        );
       }
       const empty = await collectStudentDay({ db, day: "2026-09-25" });
       expect(empty.rows).toEqual([]);
     });
 
-    it("T-10.3 DSH-10: a student with no school is rejected and gets no row", async () => {
+    it("T-10.3 DSH-10: a student with no school and a person with no entry are rejected by event", async () => {
       const before = await collectStudentDay({ db, day: "2026-10-12" });
+      await h.db.execute(sql.raw("set session_replication_role = replica"));
       await h.db.execute(sql.raw(`insert into users (id, username, display_username, name, role, school_id, created_at) values
         ('sx', 'sx', 'sx', 'Name sx', 'STUDENT', null, '2026-01-01T00:00:00')`));
+      await h.db.execute(sql.raw(`insert into user_activity (user_id, activity_type, created_at, target_id) values
+        ('sx', 'ARTICLE_READ', '2026-10-12T02:00:00', 'sx-a1'),
+        ('sx', 'ARTICLE_READ', '2026-10-12T03:00:00', 'sx-a2')`));
       await h.db.execute(sql.raw(`insert into xp_logs (user_id, xp_earned, activity_id, activity_type, created_at) values
-        ('sx', 5, 'sx-1', 'article', '2026-10-12T02:00:00')`));
+        ('sx', 5, 'sx-x1', 'article', '2026-10-12T04:00:00')`));
+      // No users row for ghost: the view gives no entry at all.
+      await h.db.execute(sql.raw(`insert into xp_logs (user_id, xp_earned, activity_id, activity_type, created_at) values
+        ('ghost', 5, 'ghost-x1', 'article', '2026-10-12T05:00:00'),
+        ('ghost', 5, 'ghost-x2', 'article', '2026-10-12T06:00:00')`));
+      await h.db.execute(sql.raw("set session_replication_role = origin"));
       const after = await collectStudentDay({ db, day: "2026-10-12" });
-      expect(after.rejected).toBe(1);
-      expect(after.rows.some((row) => row.person_id === "sx")).toBe(false);
+      expect(after.rejected).toBe(5);
+      expect(after.rows.some((row) => row.person_id === "sx" || row.person_id === "ghost")).toBe(false);
       expect(after.rows).toEqual(before.rows);
     });
 

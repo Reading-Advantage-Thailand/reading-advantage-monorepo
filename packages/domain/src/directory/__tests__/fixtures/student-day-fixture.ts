@@ -426,6 +426,14 @@ export async function addPrivacySentinels(h: TestDb): Promise<void> {
 }
 
 /** Counts one school's five numbers from the collector rows of a run. */
+/**
+ * Counts one school's five numbers from the collector rows of a one-day run.
+ * A run has one row for each person of the school, so the active count is the
+ * count of rows (not a fresh distinct-person set): a duplicate row must fail.
+ * @param rows The collector rows.
+ * @param schoolId The school.
+ * @returns The five numbers.
+ */
 export function collectorNumbers(rows: DirectoryStudentDayFactRow[], schoolId: string): FiveNumbers {
   const mine = rows.filter((row) => row.school_id === schoolId);
   return {
@@ -433,7 +441,7 @@ export function collectorNumbers(rows: DirectoryStudentDayFactRow[], schoolId: s
     lessons: mine.reduce((total, row) => total + row.lessons_done, 0),
     items: mine.reduce((total, row) => total + row.items_read, 0),
     xp: mine.reduce((total, row) => total + row.xp_earned, 0),
-    active: new Set(mine.map((row) => row.person_id)).size,
+    active: mine.length,
   };
 }
 

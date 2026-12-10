@@ -15,8 +15,8 @@ import {
   metricWindow,
   schoolNeedsCall,
   schoolRow,
-} from "../metrics.js";
-import { collectStudentDay } from "../collect-student-day.js";
+} from "../index.js";
+import { collectStudentDay } from "../index.js";
 import { SEED_FACTS } from "./fixtures/student-day-fixture.js";
 
 /**
@@ -208,14 +208,16 @@ describe("DSH-9: the two windows and the alert limits", () => {
 
   it("T-9.7 DSH-9: the licence end boundary is 30 days", () => {
     expect(
-      schoolNeedsCall({ active: 1, total: 1, day: "2026-10-12", licenceEnd: "2026-11-11" }).licenceEndsSoon,
-    ).toBe(true);
+      schoolNeedsCall({ active: 1, total: 1, day: "2026-10-12", licenceEnd: "2026-11-11" }),
+    ).toEqual({ lowActivity: false, licenceEndsSoon: true, needsCall: true });
     expect(
-      schoolNeedsCall({ active: 1, total: 1, day: "2026-10-11", licenceEnd: "2026-11-11" }).licenceEndsSoon,
-    ).toBe(false);
+      schoolNeedsCall({ active: 1, total: 1, day: "2026-10-11", licenceEnd: "2026-11-11" }),
+    ).toEqual({ lowActivity: false, licenceEndsSoon: false, needsCall: false });
     expect(
-      schoolNeedsCall({ active: 1, total: 1, day: "2026-10-12", licenceEnd: "2026-10-12" }).licenceEndsSoon,
-    ).toBe(true);
-    expect(schoolNeedsCall({ active: 1, total: 1, day: "2026-10-12", licenceEnd: null }).licenceEndsSoon).toBe(false);
+      schoolNeedsCall({ active: 1, total: 1, day: "2026-10-12", licenceEnd: "2026-10-12" }),
+    ).toEqual({ lowActivity: false, licenceEndsSoon: true, needsCall: true });
+    expect(
+      schoolNeedsCall({ active: 1, total: 1, day: "2026-10-12", licenceEnd: null }),
+    ).toEqual({ lowActivity: false, licenceEndsSoon: false, needsCall: false });
   });
 });

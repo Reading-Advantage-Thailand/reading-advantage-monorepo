@@ -4,7 +4,7 @@ import { PgDialect } from "drizzle-orm/pg-core";
 import type { DB } from "@reading-advantage/db";
 import { createTestDb, type TestDb } from "../../__tests__/helpers/testDb.js";
 import { seedDashboard } from "../../__tests__/helpers/dashboardSeed.js";
-import { CollectStudentDayError, collectStudentDay } from "../collect-student-day.js";
+import { CollectStudentDayError, collectStudentDay } from "../index.js";
 
 /**
  * DSH-2: `collectStudentDay` is the read side only. It reads with SELECT and

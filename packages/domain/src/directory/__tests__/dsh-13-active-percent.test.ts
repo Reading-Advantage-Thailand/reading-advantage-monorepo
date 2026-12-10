@@ -8,11 +8,13 @@ import {
   seatHolders,
   seatsSoldUsed,
   type ActiveCell,
+  type MembershipIn,
   type MetricWindow,
+  type SeatIn,
   metricWindow,
   licenceEndDay,
   schoolRow,
-} from "../metrics.js";
+} from "../index.js";
 import {
   CLASS_C1,
   CLASS_C2,
@@ -52,6 +54,40 @@ describe("DSH-13: active percent, seats and last activity", () => {
       holders,
     });
     expect(row.cell).toEqual({ state: "ok", active: 2, total: 3, percent: 67 });
+
+    // A membership that starts tomorrow, belongs to another school, is revoked
+    // on the last day, or is revoked on the next day. Only the last one is a
+    // holder on the last day (QM-10).
+    const tomorrow = "2026-10-13";
+    const extraSeats: SeatIn[] = [
+      { licenceId: "lic-english-live", personId: "p-start-tomorrow", releasedAt: null },
+      { licenceId: "lic-english-live", personId: "p-other-school", releasedAt: null },
+      { licenceId: "lic-english-live", personId: "p-revoked-today", releasedAt: null },
+      { licenceId: "lic-english-live", personId: "p-revoked-tomorrow", releasedAt: null },
+    ];
+    const extraMemberships: MembershipIn[] = [
+      { personId: "p-start-tomorrow", schoolId: SCHOOL_A, program: null, role: "STUDENT", startsOn: tomorrow, endsOn: null, revokedAt: null },
+      { personId: "p-other-school", schoolId: SCHOOL_B, program: null, role: "STUDENT", startsOn: "2026-01-01", endsOn: null, revokedAt: null },
+      { personId: "p-revoked-today", schoolId: SCHOOL_A, program: null, role: "STUDENT", startsOn: "2026-01-01", endsOn: null, revokedAt: "2026-10-12T03:00:00+07:00" },
+      { personId: "p-revoked-tomorrow", schoolId: SCHOOL_A, program: null, role: "STUDENT", startsOn: "2026-01-01", endsOn: null, revokedAt: "2026-10-13T03:00:00+07:00" },
+    ];
+    const extended = seatHolders({
+      schoolId: SCHOOL_A,
+      subject: "english",
+      lastDay: window.endDay,
+      licences: SEATS.licences,
+      seats: [...SEATS.seats, ...extraSeats],
+      memberships: [...SEATS.memberships, ...extraMemberships],
+    });
+    expect([...extended].sort()).toEqual(["p-revoked-tomorrow", "s1", "s2", "s3"]);
+    const extendedRow = schoolRow({
+      schoolId: SCHOOL_A,
+      subject: "english",
+      window,
+      facts: SEATS.facts,
+      holders: extended,
+    });
+    expect(extendedRow.cell).toEqual({ state: "ok", active: 2, total: 4, percent: 50 });
   });
 
   it("T-13.2 DSH-13: a subject with a licence and no seat shows no seats", () => {

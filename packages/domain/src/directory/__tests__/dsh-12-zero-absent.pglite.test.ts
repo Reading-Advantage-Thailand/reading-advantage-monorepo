@@ -2,8 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { DB } from "@reading-advantage/db";
 import { createTestDb, type TestDb } from "../../__tests__/helpers/testDb.js";
 import { SCHOOL_A, seedDashboard } from "../../__tests__/helpers/dashboardSeed.js";
-import { collectStudentDay } from "../collect-student-day.js";
-import { feedDayState } from "../feed-coverage.js";
+import { collectStudentDay } from "../index.js";
+import { feedDayState } from "../index.js";
 import {
   SCHOOL_C,
   addCoverageSchool,
@@ -35,20 +35,22 @@ describe("DSH-12: zero and absent", () => {
     });
 
     it("T-12.4 DSH-12: a failed run returns no rows and no coverage", async () => {
+      const injected = new Error("SENTINEL-THIRD-STATEMENT-FAILURE");
       let calls = 0;
       const failing = new Proxy(h.db as unknown as DB, {
         get(target, property, receiver) {
           if (property === "execute") {
             return async (...args: unknown[]) => {
               calls += 1;
-              if (calls === 3) throw new Error("injected failure on the third statement");
+              if (calls === 3) throw injected;
               return (target.execute as unknown as (...values: unknown[]) => unknown)(...args);
             };
           }
           return Reflect.get(target, property, receiver);
         },
       });
-      await expect(collectStudentDay({ db: failing, day: "2026-10-12" })).rejects.toThrow();
+      await expect(collectStudentDay({ db: failing, day: "2026-10-12" })).rejects.toBe(injected);
+      expect(calls).toBeGreaterThanOrEqual(3);
     });
   });
 
@@ -65,7 +67,9 @@ describe("DSH-12: zero and absent", () => {
     afterAll(async () => h?.close());
 
     it("T-12.2 DSH-12: a covered day with zero rows shows zero, not no data", async () => {
-      const run = await collectStudentDay({ db, day: "2026-10-12" });
+      const fixed = new Date("2026-12-11T03:00:00Z");
+      const run = await collectStudentDay({ db, day: "2026-10-12", now: fixed });
+      expect(run.coverage.every((row) => row.last_run_at === fixed.toISOString())).toBe(true);
       const coveredC = run.coverage.find((row) => row.school_id === SCHOOL_C);
       expect(coveredC?.rows_written).toBe(0);
       const coveredA = run.coverage.find((row) => row.school_id === SCHOOL_A);
@@ -108,7 +112,19 @@ describe("DSH-12: zero and absent", () => {
         rows,
         feedDays,
       });
-      expect(covered.cell).toBe("values");
+      const expectedRows = second.rows.filter((row) => row.school_id === SCHOOL_A).length;
+      expect(covered).toEqual({ covered: true, rowsWritten: expectedRows, cell: "values" });
+
+      // A fact without a feed day: values, not covered, and no row count.
+      const factWithoutFeed = feedDayState({
+        schoolId: SCHOOL_A,
+        program: "primary",
+        day: "2026-10-12",
+        personId: "s1",
+        rows: factRefs(second.rows),
+        feedDays: feedDayRefs(first.coverage),
+      });
+      expect(factWithoutFeed).toEqual({ covered: false, rowsWritten: null, cell: "values" });
       expect(second.rows.some((row) => row.day === "2026-10-11")).toBe(false);
     });
   });

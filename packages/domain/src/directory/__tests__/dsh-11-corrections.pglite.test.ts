@@ -2,9 +2,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { DB } from "@reading-advantage/db";
 import { createTestDb, type TestDb } from "../../__tests__/helpers/testDb.js";
 import { SCHOOL_A, seedDashboard } from "../../__tests__/helpers/dashboardSeed.js";
-import { collectStudentDay } from "../collect-student-day.js";
-import { DayCorrectionError, assertDayCorrectable } from "../correction-guard.js";
-import type { CorrectionTerm } from "../metrics.js";
+import { collectStudentDay } from "../index.js";
+import { DayCorrectionError, assertDayCorrectable } from "../index.js";
+import type { CorrectionTerm } from "../index.js";
 import { addLateXp, collectorNumbers, primaryDayNumbers } from "./fixtures/student-day-fixture.js";
 
 /** Reads the error code of a synchronous call, or null when the call passes. */
@@ -45,6 +45,13 @@ describe("DSH-11: corrections and the correction guard", () => {
       );
       const run3 = await collectStudentDay({ db, day: "2026-10-12" });
       expect(run3.rows).toEqual(run2.rows);
+
+      // A day with lesson steps: the lessons count is part of the recompute.
+      const lessonDay = await collectStudentDay({ db, day: "2026-10-08" });
+      expect(collectorNumbers(lessonDay.rows, SCHOOL_A)).toEqual(
+        await primaryDayNumbers(db, SCHOOL_A, "2026-10-08"),
+      );
+      expect(lessonDay.rows.find((row) => row.person_id === "s2")?.lessons_done).toBe(1);
     });
 
     it("T-11.2 DSH-11: a correction returns rows and coverage of its own day only", async () => {

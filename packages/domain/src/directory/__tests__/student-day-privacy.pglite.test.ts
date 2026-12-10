@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { DB } from "@reading-advantage/db";
 import { createTestDb, type TestDb } from "../../__tests__/helpers/testDb.js";
 import { seedDashboard } from "../../__tests__/helpers/dashboardSeed.js";
-import { collectStudentDay } from "../collect-student-day.js";
+import { collectStudentDay } from "../index.js";
 import { PRIVACY_SENTINELS, addPrivacySentinels } from "./fixtures/student-day-fixture.js";
 
 /**
