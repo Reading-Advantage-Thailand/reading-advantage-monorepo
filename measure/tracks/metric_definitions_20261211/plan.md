@@ -18,8 +18,8 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 
 ## Phase 2: Collector read side
 
-- [~] 2.1 Red: one failing test for each rule DSH-9 to DSH-13 and the cases of the spec.
-- [ ] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write.
+- [x] 2.1 Red: one failing test for each rule DSH-9 to DSH-13 and the cases of the spec. Tests added in `f4fb63c`
+- [~] 2.2 Green: collectStudentDay (read side) in packages/domain/src/directory/ so the tests pass; no write.
 
 ## Phase 3: Production equality
 
