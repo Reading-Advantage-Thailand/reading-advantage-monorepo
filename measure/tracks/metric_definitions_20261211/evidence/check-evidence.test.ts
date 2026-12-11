@@ -478,3 +478,272 @@ test("CK-36 a collector_commit that is not 40 hexadecimal characters fails", () 
   doc.collector_commit = "0123456789abcdef0123456789abcdef0123456";
   assertRejected("CK-36", fenced(doc), /collector_commit must be 40 hexadecimal characters/);
 });
+
+// ---------------------------------------------------------------------------
+// Round 2: tests for the Phase 3 audit findings (task 3.4). Each title starts
+// with its id and the rule. The ids continue after CK-36.
+// ---------------------------------------------------------------------------
+
+const LEAK_URL = "https://leak.example.com/evidence";
+const LEAK_UUID = "123e4567-e89b-12d3-a456-426614174000";
+const LEAK_MARKER = "LEAKMARKER7F3A9";
+const LEAK_TEXTS: ReadonlyArray<readonly [string, string]> = [
+  ["URL", LEAK_URL],
+  ["UUID", LEAK_UUID],
+  ["marker", LEAK_MARKER],
+];
+
+/**
+ * Runs the checker on one file that must be rejected, and asserts that no text
+ * of the file appears in stdout or stderr (spec section 9 steps 3 and 7).
+ * @param id The test id.
+ * @param content The whole evidence file.
+ */
+function assertRejectedPrivately(id: string, content: string): void {
+  const run = runChecker(writeEvidence(id, content));
+  assert.equal(run.status, 1, `${id}: expected exit 1, got ${String(run.status)}; first line: ${run.firstLine}`);
+  for (const [label, value] of LEAK_TEXTS) {
+    assert.ok(!run.stdout.includes(value), `${id}: stdout echoed the ${label}`);
+    assert.ok(!run.stderr.includes(value), `${id}: stderr echoed the ${label}`);
+  }
+}
+
+/**
+ * Renders an EQUAL file whose event number tokens are raw JSON text, so a test
+ * can write a token that JSON.stringify cannot keep (a fraction or 1e-400).
+ * @param collector Raw JSON text of the events collector count.
+ * @param primary Raw JSON text of the events primary count.
+ * @param diff Raw JSON text of the events diff.
+ * @returns The whole markdown file text.
+ */
+function rawEvents(collector: string, primary: string, diff = "0"): string {
+  const json = JSON.stringify(equalDoc(), null, 2)
+    .replace('"collector": 355', `"collector": ${collector}`)
+    .replace('"primary": 355', `"primary": ${primary}`)
+    .replace('"diff": 0', `"diff": ${diff}`);
+  return `# Production equality evidence (test fixture)\n\n\`\`\`json\n${json}\n\`\`\`\n`;
+}
+
+// CK-37: the day is before run_date (spec section 9 step 1, EQ-5).
+test("CK-37 date window: an EQUAL day equal to run_date fails", () => {
+  const doc = equalDoc();
+  doc.day = "2026-12-11";
+  doc.run_date = "2026-12-11";
+  assertRejected("CK-37", fenced(doc), /^FAIL /);
+});
+
+// CK-38: the day is before run_date (spec section 9 step 1, EQ-5).
+test("CK-38 date window: an EQUAL day after run_date fails", () => {
+  const doc = equalDoc();
+  doc.day = "2026-12-14";
+  doc.run_date = "2026-12-11";
+  assertRejected("CK-38", fenced(doc), /^FAIL /);
+});
+
+// CK-39: the day is within the 90 calendar days before run_date (spec section 9 step 1).
+test("CK-39 date window: an EQUAL day 91 days before run_date fails", () => {
+  const doc = equalDoc();
+  doc.day = "2026-09-11"; // Friday, 91 days before 2026-12-11.
+  doc.run_date = "2026-12-11";
+  assertRejected("CK-39", fenced(doc), /^FAIL /);
+});
+
+// CK-40: the day of a completed MISMATCH is a closed Bangkok weekday (spec section 9 step 1).
+test("CK-40 date window: a MISMATCH on a Sunday fails", () => {
+  const doc = mismatchDoc();
+  doc.day = "2026-09-13"; // Sunday.
+  doc.run_date = "2026-12-11";
+  assertRejected("CK-40", fenced(doc), /^FAIL /);
+});
+
+// CK-41: the day 1 day before run_date is in the window (spec section 9 step 1).
+test("CK-41 date window: an EQUAL day 1 day before run_date passes", () => {
+  const doc = equalDoc();
+  doc.day = "2026-12-10"; // Thursday.
+  doc.run_date = "2026-12-11";
+  assertAccepted("CK-41", fenced(doc), "OK verdict=EQUAL stop_reason=none schools=1");
+});
+
+// CK-42: the day exactly 90 days before run_date is in the window (spec section 9 step 1).
+test("CK-42 date window: an EQUAL day exactly 90 days before run_date passes", () => {
+  const doc = equalDoc();
+  doc.day = "2026-09-11"; // Friday, 90 days before 2026-12-10.
+  doc.run_date = "2026-12-10";
+  assertAccepted("CK-42", fenced(doc), "OK verdict=EQUAL stop_reason=none schools=1");
+});
+
+// CK-43: the date window applies only to a completed verdict (spec section 9 step 1).
+test("CK-43 date window: an ERROR no_day file with day equal to run_date stays valid", () => {
+  const doc = errorDoc();
+  doc.day = "2026-12-11";
+  doc.run_date = "2026-12-11";
+  assertAccepted("CK-43", fenced(doc), "OK verdict=ERROR stop_reason=no_day schools=0");
+});
+
+// CK-44: the school set holds schools with an event (spec section 6 EQ-6 and section 9 step 1).
+test("CK-44 school set: an EQUAL school with events 0 on both sides fails", () => {
+  const doc = equalDoc();
+  doc.schools[0]!.events = compared(0, 0);
+  assertRejected("CK-44", fenced(doc), /^FAIL /);
+});
+
+// CK-45: the school set holds schools with an event (spec section 6 EQ-6 and section 9 step 1).
+test("CK-45 school set: an EQUAL school with all five counts zero fails", () => {
+  const doc = equalDoc();
+  for (const key of ["events", "lessons", "items", "xp", "active"] as const) {
+    doc.schools[0]![key] = compared(0, 0);
+  }
+  assertRejected("CK-45", fenced(doc), /^FAIL /);
+});
+
+// CK-46: a completed verdict needs at least one school (spec section 9 step 1; A-P3-2).
+test("CK-46 school set: a MISMATCH with no school fails", () => {
+  const doc = equalDoc();
+  doc.verdict = "MISMATCH";
+  doc.stop_reason = "mismatch";
+  doc.schools = [];
+  doc.identity_ok = false;
+  assertRejected("CK-46", fenced(doc), /^FAIL /);
+});
+
+// CK-47: the school rule leaves an ERROR record valid (spec section 9 step 1 and step 8).
+test("CK-47 school set: an ERROR error file with no school stays valid", () => {
+  const doc = errorDoc();
+  doc.stop_reason = "error";
+  doc.error = { error_class: "query_error", error_code: "query_response_invalid", step: 5 };
+  assertAccepted("CK-47", fenced(doc), "OK verdict=ERROR stop_reason=error schools=0");
+});
+
+// CK-48: a count is an exact integer and an unequal pair fails (spec section 9 step 8; adversarial F1).
+test("CK-48 exact integers: unequal counts beyond 2^53 with diff 0 fail", () => {
+  assertRejected("CK-48", rawEvents("9007199254740993", "9007199254740992", "0"), /^FAIL /);
+});
+
+// CK-49: a count token is a decimal integer (spec section 9 step 8; adversarial F1).
+test("CK-49 exact integers: a fraction token that rounds to an integer fails", () => {
+  assertRejected("CK-49", rawEvents("355.000000000000001", "355", "0"), /^FAIL /);
+});
+
+// CK-50: a count token is a decimal integer (spec section 9 step 8; adversarial F1).
+test("CK-50 exact integers: an underflow token 1e-400 fails", () => {
+  assertRejected("CK-50", rawEvents("1e-400", "0", "0"), /^FAIL /);
+});
+
+// CK-51: a count token is a decimal integer (spec section 9 step 8; adversarial F1).
+test("CK-51 exact integers: an exponent token 3.55e2 fails", () => {
+  assertRejected("CK-51", rawEvents("3.55e2", "355", "0"), /^FAIL /);
+});
+
+// CK-52: the largest safe integer is a valid exact count (spec section 9 step 8; adversarial F1).
+test("CK-52 exact integers: 9007199254740991 on both sides passes", () => {
+  assertAccepted("CK-52", rawEvents("9007199254740991", "9007199254740991", "0"), "OK verdict=EQUAL stop_reason=none schools=1");
+});
+
+// CK-53: a source count is 0 or more (spec sections 4 and 9 step 5; adversarial F2).
+test("CK-53 negative source counts: EQUAL negative events fail", () => {
+  const doc = equalDoc();
+  doc.schools[0]!.events = compared(-1, -1);
+  assertRejected("CK-53", fenced(doc), /^FAIL /);
+});
+
+// CK-54: a source count is 0 or more (spec sections 4 and 9 step 5; adversarial F2).
+test("CK-54 negative source counts: EQUAL negative lessons fail", () => {
+  const doc = equalDoc();
+  doc.schools[0]!.lessons = compared(-1, -1);
+  assertRejected("CK-54", fenced(doc), /^FAIL /);
+});
+
+// CK-55: a source count is 0 or more (spec sections 4 and 9 step 5; adversarial F2).
+test("CK-55 negative source counts: EQUAL negative items fail", () => {
+  const doc = equalDoc();
+  doc.schools[0]!.items = compared(-1, -1);
+  assertRejected("CK-55", fenced(doc), /^FAIL /);
+});
+
+// CK-56: a source count is 0 or more (spec sections 4 and 9 step 5; adversarial F2).
+test("CK-56 negative source counts: EQUAL negative XP fail", () => {
+  const doc = equalDoc();
+  doc.schools[0]!.xp = compared(-1, -1);
+  assertRejected("CK-56", fenced(doc), /^FAIL /);
+});
+
+// CK-57: a source count is 0 or more (spec sections 4 and 9 step 5; adversarial F2).
+test("CK-57 negative source counts: EQUAL negative active fail", () => {
+  const doc = equalDoc();
+  doc.schools[0]!.active = compared(-1, -1);
+  assertRejected("CK-57", fenced(doc), /^FAIL /);
+});
+
+// CK-58: a difference is signed collector minus primary (spec section 9 step 8).
+test("CK-58 negative source counts: a MISMATCH with a true negative diff passes", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.events = compared(3, 5); // diff -2.
+  assertAccepted("CK-58", fenced(doc), "OK verdict=MISMATCH stop_reason=mismatch schools=1");
+});
+
+// CK-59: a rejected file never echoes its text (spec section 9 steps 3 and 7; review B F1).
+test("CK-59 fixed diagnostics: an extra key with a URL, a UUID and a marker is not echoed", () => {
+  const doc = equalDoc();
+  record(doc)[`extra ${LEAK_URL} ${LEAK_UUID} ${LEAK_MARKER}`] = 1;
+  assertRejectedPrivately("CK-59", fenced(doc));
+});
+
+// CK-60: a rejected file never echoes its text (spec section 9 steps 3 and 7; review B F1).
+test("CK-60 fixed diagnostics: a string value that should be a number is not echoed", () => {
+  const doc = equalDoc();
+  record(doc.schools[0]!.events).collector = `${LEAK_URL} ${LEAK_UUID} ${LEAK_MARKER}`;
+  assertRejectedPrivately("CK-60", fenced(doc));
+});
+
+// CK-61: no UUID or URL sits anywhere in the evidence (spec section 9 step 8; review B F2).
+test("CK-61 fixed diagnostics: a title line with a URL or a UUID fails and is not echoed", () => {
+  const content = `# Production equality evidence ${LEAK_URL} ${LEAK_UUID} ${LEAK_MARKER}\n\n\`\`\`json\n${JSON.stringify(equalDoc(), null, 2)}\n\`\`\`\n`;
+  assertRejectedPrivately("CK-61", content);
+});
+
+// CK-62: no_day denotes the failed day probe in step 1 (spec section 9 steps 1, 7 and 8; A-P3-5).
+test("CK-62 no_day step: an ERROR no_day file with step 8 fails", () => {
+  const doc = errorDoc();
+  doc.error!.step = 8;
+  assertRejected("CK-62", fenced(doc), /^FAIL /);
+});
+
+// CK-63: no_day denotes the failed day probe in step 1 (spec section 9 steps 1 and 8).
+test("CK-63 no_day step: an ERROR no_day file with step 1 passes", () => {
+  const doc = errorDoc();
+  doc.error!.step = 1;
+  assertAccepted("CK-63", fenced(doc), "OK verdict=ERROR stop_reason=no_day schools=0");
+});
+
+// CK-64: EQUAL means every diff is 0 (spec section 9 step 8 verdict row; A-P3-3).
+test("CK-64 test gap: an EQUAL file with unequal counts and the correct nonzero diff fails", () => {
+  const doc = equalDoc();
+  doc.schools[0]!.events = compared(356, 355);
+  assertRejected("CK-64", fenced(doc), /^FAIL /);
+});
+
+// CK-65: a MISMATCH has one number that differs (spec section 9 steps 8 and 9; A-P3-4).
+test("CK-65 test gap: a valid MISMATCH for identity_ok false passes", () => {
+  const doc = mismatchDoc();
+  doc.identity_ok = false;
+  doc.schools[0]!.events = compared(355, 355);
+  assertAccepted("CK-65", fenced(doc), "OK verdict=MISMATCH stop_reason=mismatch schools=1");
+});
+
+// CK-66: a MISMATCH has one number that differs (spec section 9 steps 6, 8 and 9; A-P3-4).
+test("CK-66 test gap: a valid MISMATCH for unequal rejected counts passes", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.events = compared(355, 355);
+  doc.rejected = 1;
+  doc.rejected_reference = 0;
+  assertAccepted("CK-66", fenced(doc), "OK verdict=MISMATCH stop_reason=mismatch schools=1");
+});
+
+// CK-67: a MISMATCH has one number that differs (spec section 9 steps 5, 8 and 9; A-P3-4).
+test("CK-67 test gap: a valid MISMATCH for unequal week active numbers passes", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.events = compared(355, 355);
+  doc.schools[0]!.week_active_collector = 25;
+  doc.schools[0]!.week_active_primary = 24;
+  assertAccepted("CK-67", fenced(doc), "OK verdict=MISMATCH stop_reason=mismatch schools=1");
+});
