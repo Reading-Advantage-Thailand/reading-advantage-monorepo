@@ -1,0 +1,41 @@
+# Jr Green log — Metric definitions and collector, phase 3, finding F1
+
+phase_base_sha=e5690433eb5d29d29b4e772e93a0ea68df6aa8da
+role_base_sha=4ac0ed0ea02c01fdd57bb5f8919a156dda3cbcbb
+The Red commit 0505471a0 is inside phase_base_sha..HEAD.
+Implementation commit: 73e27db51 (only check-evidence.ts changed, +21 -1 lines).
+
+## Rules added
+
+- CK-3: an EQUAL file needs at least 1 school (spec step 1). Message: `an EQUAL file needs at least 1 school`.
+- CK-28: an EQUAL file needs a day from Monday to Friday (spec step 1). The check reads the weekday of the calendar date.
+- CK-24: the label at position n must be S(n+1) (spec step 8). This also covers a gap.
+- CK-22: a MISMATCH file needs one differing number (spec step 9). A difference is a nonzero diff, unequal week active numbers, rejected unequal to rejected_reference, or identity_ok false.
+- Each message holds counts or field names only.
+
+## Gate
+
+- `./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts`: exit 0, 36 of 36 pass.
+- The checker on equality-2026-09-14.md: `OK verdict=EQUAL stop_reason=none schools=1`, exit 0.
+- The checker on equality-2026-12-11.md: `OK verdict=ERROR stop_reason=no_day schools=0`, exit 0.
+- `pnpm exec tsc --noEmit --skipLibCheck --module esnext --moduleResolution bundler --target es2022 --strict` on the file: exit 0.
+
+## Notes
+
+- No Red test is wrong. No Red test was edited. plan.md was not edited.
+- The CK-22 definition of a difference mirrors the EQUAL conditions of step 8. Negative XP rows are not a difference, because step 9 calls them a collector error.
+- The six unspecified cases of red-tests-checker.md stay unspecified.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+commits: 73e27db51
+tests_run: tsx --test check-evidence.test.ts (36 of 36 pass); checker on both real evidence files (OK, exit 0); tsc --strict --noEmit on check-evidence.ts (exit 0)
+files_changed: measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts
+plan_updates: none (the orchestrator records the evidence)
+known_failures: none
+handoff: Finding F1 fixed with CK-3, CK-22, CK-24 and CK-28 rules. phase_base_sha e5690433eb5d29d29b4e772e93a0ea68df6aa8da. Green HEAD is the log commit after 73e27db51. No task flipped; no [b] task.
+dispositions: F1=FIX
+END_MEASURE_AGENT_RESULT
