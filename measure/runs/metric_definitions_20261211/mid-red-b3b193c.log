@@ -1,0 +1,83 @@
+# Mid Red — task 3.6, metric_definitions_20261211, checker round 3
+
+Route: opencode/deepseek-v4.1-flash#high (run_id 10110). Session: Red · P3 T3.6 · metric_definitions · checker r3.
+
+Base: `b3b193c34d4774dfa97e7a07095fb29f187a09d9` (phase base and role base).
+Track: `metric_definitions_20261211`. Phase: Phase 3: Production equality. Task 3.6.
+
+The tree held the uncommitted files of another work stream. I did not touch, stage or
+restore them. I edited only `measure/tracks/metric_definitions_20261211/evidence/`
+`check-evidence.test.ts` and `red-tests-checker.md`. I did not edit `check-evidence.ts`
+or `plan.md`.
+
+## Sources read
+
+- The Phase 3 re-review of Review A: `review-a-p3-9481839.json`. It keeps A-P3-2 and F2
+  as Blockers.
+- `spec.md` section 4, section 6 EQ-6 and section 9 steps 1, 5 and 8, the whole
+  `check-evidence.ts`, the 67 tests CK-1 to CK-67, and `red-tests-checker.md`.
+- The review artifact states the two residual rules. The checker applies the
+  school-event rule and the nonnegative-source rule to an EQUAL file only.
+
+## Tests added
+
+8 new tests, CK-68 to CK-75. Each title starts with its id and the rule.
+
+- School set (A-P3-2 residual, EQ-6): CK-68 and CK-69.
+  Fail: a MISMATCH school with events 0 on both sides and `identity_ok` false.
+  Pass control: a MISMATCH school with events on one side only (collector 0, primary 5,
+  diff -5).
+- Negative source counts (F2 residual): CK-70 to CK-74.
+  Fail: a MISMATCH with events collector -1 and primary 355 (diff -356); lessons
+  collector -1 and primary 0 (diff -1); items collector -1 and primary 0 (diff -1);
+  active collector -1 and primary 0 (diff -1); events collector 355 and primary -1
+  (diff 356).
+  Pass control: CK-75, a MISMATCH with nonnegative counts and a nonzero lessons diff.
+- Each test changes one field only, and the diff stays collector minus primary. Each
+  failing file already holds one differing number, so it is a valid MISMATCH at the
+  current checker. The failure comes only from the missing rule.
+
+## Red command and result
+
+`./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts`
+
+Exit 1. 75 tests run: 69 pass and 6 fail. The 67 old tests stay passing and unchanged.
+
+Failing tests and the reason (the checker exits 0 where the test expects 1):
+
+- CK-68: the checker accepts a MISMATCH school with events 0 on both sides.
+- CK-70: the checker accepts a MISMATCH with negative collector events.
+- CK-71: the checker accepts a MISMATCH with negative collector lessons.
+- CK-72: the checker accepts a MISMATCH with negative collector items.
+- CK-73: the checker accepts a MISMATCH with negative collector active.
+- CK-74: the checker accepts a MISMATCH with negative primary events.
+
+Passing new tests: the controls CK-69 and CK-75.
+
+## Unspecified cases
+
+- The XP source count on a MISMATCH. The negative XP sum stays deferred in tech debt.
+  This round writes no negative XP test. `red-tests-checker.md` states this case.
+
+## Evidence
+
+- `git diff` of the two committed files: test file +63 lines, `red-tests-checker.md`
+  +31 lines. Both paths are test or Measure files. No production file changed.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+task: 3.6
+baseline_sha: b3b193c34d4774dfa97e7a07095fb29f187a09d9
+role_base_sha: b3b193c34d4774dfa97e7a07095fb29f187a09d9
+commits: 148bc7d75
+tests_run: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 1; 69 pass, 6 fail)
+red_test: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 1)
+red_status: 6 new tests fail because check-evidence.ts applies the school-event rule and the nonnegative-source rule to an EQUAL file only; the 67 old tests pass and are unchanged; the controls CK-69 and CK-75 pass
+files_changed: measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (CK-68 to CK-75), measure/tracks/metric_definitions_20261211/evidence/red-tests-checker.md (table rows, round 3 run, unspecified XP case)
+plan_updates: none; task 3.6 stays [~] and the orchestrator records the evidence
+known_failures: CK-68, CK-70, CK-71, CK-72, CK-73, CK-74 (the intended Red)
+handoff: Green applies the school-event rule and the nonnegative-source rule to every completed verdict (EQUAL and MISMATCH). A school with events 0 on both sides fails. A school with events on one side only passes. A negative collector or primary source count fails. Keep the diff signed and the 67 old tests passing. Keep no XP test in this round.
+END_MEASURE_AGENT_RESULT
