@@ -37,9 +37,9 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
   - Fix committed at `8ead89b62`. PR #30 merged to master at `deff7d9e6`; master run `48665814385` is green and both test files pass there.
 - [x] 3.2 Red: tests for the evidence checker (check-evidence.test.ts; the phase acceptance of Phase 3 found that the checker accepted an EQUAL file with no school); the first run failed on an empty EQUAL, a MISMATCH with no nonzero diff, labels out of order and an EQUAL on a weekend. `0505471`
 - [x] 3.3 Green: check-evidence.ts rejects the four cases; the Red tests and both real evidence files pass. `73e27db`
-- [~] 3.4 Red: tests for the checker findings of the Phase 3 audits (date window and closed day for EQUAL and MISMATCH, school with events, exact integers, negative source counts, fixed diagnostics, no_day only with step 1, the two test gaps).
-- [ ] 3.5 Green: check-evidence.ts passes the new tests.
+- [x] 3.4 Red: tests for the checker findings of the Phase 3 audits (date window and closed day for EQUAL and MISMATCH, school with events, exact integers, negative source counts, fixed diagnostics, no_day only with step 1, the two test gaps). `cf146b6`
+- [x] 3.5 Green: check-evidence.ts passes the new tests. `667368f`
 
 ## Phase 4: Closeout
 
-- [ ] 4.1 Closeout. Open: Phase 3 reviews A and B and an adversarial pass on the checker; then the Phase 2 audits, the three phase acceptances and the final acceptance repeat on the final head; then the closeout archives the card. The earlier git-ignored audit artifacts of Phase 2 were lost when a worktree was removed; the audits repeat on the final head.
+- [~] 4.1 Closeout. Open: Phase 3 reviews A and B and an adversarial pass on the checker; then the Phase 2 audits, the three phase acceptances and the final acceptance repeat on the final head; then the closeout archives the card. The earlier git-ignored audit artifacts of Phase 2 were lost when a worktree was removed; the audits repeat on the final head.
