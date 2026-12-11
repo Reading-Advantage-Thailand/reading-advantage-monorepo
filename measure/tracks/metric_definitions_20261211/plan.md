@@ -46,4 +46,4 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 
 ## Phase 4: Closeout
 
-- [~] 4.1 Closeout. Open: Phase 3 reviews A and B and an adversarial pass on the checker; then the Phase 2 audits, the three phase acceptances and the final acceptance repeat on the final head; then the closeout archives the card. The earlier git-ignored audit artifacts of Phase 2 were lost when a worktree was removed; the audits repeat on the final head.
+- [b] 4.1 Closeout. The Phase 1, 2 and 3 acceptances and the final acceptance passed at the final head (final-acceptance-3596559.json). The closeout role archives the card, records the run evidence and pushes master. deferred:closeout Task 4.1
