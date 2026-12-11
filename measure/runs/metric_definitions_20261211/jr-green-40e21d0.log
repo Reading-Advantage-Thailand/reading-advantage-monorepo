@@ -32,6 +32,6 @@ phase_base_sha: 51b2b7ce15dd0de19f9accd75680b94e3d465fbc
 role_base_sha: 40e21d0a016aeed2f8d592dfd6ad98bf405c58e2
 head: 667368ff2a6389f46341ce66d3b46c405e9cd61d
 files: measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts
-dispositions: A-P3-1=FIX, A-P3-2=FIX, F1=FIX, F2=FIX, F3=FIX, F4=FIX, B-F1=FIX, B-F2=FIX, A-P3-5=FIX
+dispositions: A-P3-1=FIX; A-P3-2=FIX; F1=FIX; F2=FIX; F3=FIX; F4=FIX; B-F1=FIX; B-F2=FIX; A-P3-5=FIX
 handoff: Task 3.5 passes its gate. The orchestrator records the plan evidence.
 END_MEASURE_AGENT_RESULT
