@@ -79,6 +79,14 @@ Command: `./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261
 | CK-65 | A MISMATCH with `identity_ok` false and every diff 0 | A MISMATCH has one number that differs (A-P3-4, gap). | 314, 322 | 0 |
 | CK-66 | A MISMATCH with `rejected` 1 and `rejected_reference` 0 | A MISMATCH has one number that differs (A-P3-4, gap). | 306, 314, 322 | 0 |
 | CK-67 | A MISMATCH with week active 25 and 24 | A MISMATCH has one number that differs (A-P3-4, gap). | 305, 314, 322 | 0 |
+| CK-68 | A MISMATCH with events 0 on both sides and `identity_ok` false | The compared school set holds schools with an event, for every completed verdict (A-P3-2 residual). | 201, 301 | 1 |
+| CK-69 | A MISMATCH with events collector 0, primary 5 and diff -5 | A school with events on one side only stays in the compared set (A-P3-2 control). | 201, 301 | 0 |
+| CK-70 | A MISMATCH with events collector -1, primary 355 and diff -356 | A source count is 0 or more, for every completed verdict (F2 residual). | 57, 305 | 1 |
+| CK-71 | A MISMATCH with lessons collector -1, primary 0 and diff -1 | A source count is 0 or more, for every completed verdict (F2 residual). | 57, 305 | 1 |
+| CK-72 | A MISMATCH with items collector -1, primary 0 and diff -1 | A source count is 0 or more, for every completed verdict (F2 residual). | 57, 305 | 1 |
+| CK-73 | A MISMATCH with active collector -1, primary 0 and diff -1 | A source count is 0 or more, for every completed verdict (F2 residual). | 57, 305 | 1 |
+| CK-74 | A MISMATCH with events collector 355, primary -1 and diff 356 | A Primary source count is 0 or more, for every completed verdict (F2 residual). | 57, 305 | 1 |
+| CK-75 | A MISMATCH with nonnegative counts and a lessons diff of 2 | A valid MISMATCH with nonnegative counts stays valid (F2 control). | 57, 305 | 0 |
 
 ## Red run at the first role base (task 3.2)
 
@@ -123,6 +131,27 @@ The 12 new tests that pass at this base:
     the MISMATCH rule, and each file exits 1.
   - CK-60: echo the raw file text on a schema failure, and stderr holds the marker.
 
+## Red run at the round 3 role base (task 3.6)
+
+The command exits 1. 75 tests run: 69 pass and 6 fail.
+The 67 tests of the earlier rounds stay passing and unchanged.
+The checker applies the school-event rule and the nonnegative-source rule to an EQUAL
+file only, so six MISMATCH files exit 0:
+
+- CK-68: a MISMATCH school with events 0 on both sides and `identity_ok` false exits 0.
+- CK-70: a MISMATCH with events collector -1 and primary 355 exits 0.
+- CK-71: a MISMATCH with lessons collector -1 and primary 0 exits 0.
+- CK-72: a MISMATCH with items collector -1 and primary 0 exits 0.
+- CK-73: a MISMATCH with active collector -1 and primary 0 exits 0.
+- CK-74: a MISMATCH with events collector 355 and primary -1 exits 0.
+
+The 2 new tests that pass at this base are the controls CK-69 and CK-75.
+Each control fails when the new rules are too broad:
+
+- CK-69: reject a school with a zero collector count as well as a zero on both sides,
+  and the file exits 1.
+- CK-75: reject a school with any nonzero count, and the file exits 1.
+
 ## Unspecified cases
 
 The spec is silent on these cases. This round writes no test for them.
@@ -134,6 +163,8 @@ The spec is silent on these cases. This round writes no test for them.
   CK-61 rejects a URL or a UUID in the title only.
 - A weekday `run_date`. Only the comparison `day` is a weekday.
 - Free text in the title other than a URL or a UUID.
+- The XP source count on a MISMATCH. The negative XP sum stays deferred in tech debt.
+  This round writes no negative XP test.
 
 ## Evidence limits
 

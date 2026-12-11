@@ -747,3 +747,66 @@ test("CK-67 test gap: a valid MISMATCH for unequal week active numbers passes", 
   doc.schools[0]!.week_active_primary = 24;
   assertAccepted("CK-67", fenced(doc), "OK verdict=MISMATCH stop_reason=mismatch schools=1");
 });
+
+// ---------------------------------------------------------------------------
+// Round 3: tests for the Phase 3 re-review of Review A (task 3.6). Each title
+// starts with its id and the rule. The ids continue after CK-67.
+// ---------------------------------------------------------------------------
+
+// CK-68: the school set holds schools with an event, for every completed verdict (spec section 6 EQ-6; A-P3-2).
+test("CK-68 school set: a MISMATCH school with events 0 on both sides fails", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.events = compared(0, 0);
+  doc.identity_ok = false;
+  assertRejected("CK-68", fenced(doc), /^FAIL /);
+});
+
+// CK-69: a school with events on one side only is a school with an event (spec section 6 EQ-6; A-P3-2 control).
+test("CK-69 school set: a MISMATCH school with events on one side only passes", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.events = compared(0, 5); // diff -5.
+  assertAccepted("CK-69", fenced(doc), "OK verdict=MISMATCH stop_reason=mismatch schools=1");
+});
+
+// CK-70: a source count is 0 or more, for every completed verdict (spec sections 4 and 9 step 5; F2).
+test("CK-70 negative source counts: a MISMATCH with negative collector events fails", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.events = compared(-1, 355); // diff -356.
+  assertRejected("CK-70", fenced(doc), /^FAIL /);
+});
+
+// CK-71: a source count is 0 or more, for every completed verdict (spec sections 4 and 9 step 5; F2).
+test("CK-71 negative source counts: a MISMATCH with negative collector lessons fails", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.lessons = compared(-1, 0); // diff -1.
+  assertRejected("CK-71", fenced(doc), /^FAIL /);
+});
+
+// CK-72: a source count is 0 or more, for every completed verdict (spec sections 4 and 9 step 5; F2).
+test("CK-72 negative source counts: a MISMATCH with negative collector items fails", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.items = compared(-1, 0); // diff -1.
+  assertRejected("CK-72", fenced(doc), /^FAIL /);
+});
+
+// CK-73: a source count is 0 or more, for every completed verdict (spec sections 4 and 9 step 5; F2).
+test("CK-73 negative source counts: a MISMATCH with negative collector active fails", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.active = compared(-1, 0); // diff -1.
+  assertRejected("CK-73", fenced(doc), /^FAIL /);
+});
+
+// CK-74: a source count is 0 or more on the Primary side too (spec sections 4 and 9 step 5; F2).
+test("CK-74 negative source counts: a MISMATCH with negative primary events fails", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.events = compared(355, -1); // diff 356.
+  assertRejected("CK-74", fenced(doc), /^FAIL /);
+});
+
+// CK-75: a valid MISMATCH with nonnegative counts stays valid (spec sections 4 and 9 steps 5 and 8; F2 control).
+test("CK-75 negative source counts: a MISMATCH with nonnegative counts and a nonzero diff passes", () => {
+  const doc = mismatchDoc();
+  doc.schools[0]!.events = compared(355, 355);
+  doc.schools[0]!.lessons = compared(3, 1); // diff 2.
+  assertAccepted("CK-75", fenced(doc), "OK verdict=MISMATCH stop_reason=mismatch schools=1");
+});
