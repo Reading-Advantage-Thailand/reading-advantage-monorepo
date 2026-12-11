@@ -39,7 +39,11 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 - [x] 3.3 Green: check-evidence.ts rejects the four cases; the Red tests and both real evidence files pass. `73e27db`
 - [x] 3.4 Red: tests for the checker findings of the Phase 3 audits (date window and closed day for EQUAL and MISMATCH, school with events, exact integers, negative source counts, fixed diagnostics, no_day only with step 1, the two test gaps). `cf146b6`
 - [x] 3.5 Green: check-evidence.ts passes the new tests. `667368f`
+- [~] 3.6 Red: tests for a MISMATCH with a school that has no events on either side and for a MISMATCH with a negative events, lessons, items or active source count (the Phase 3 re-review of Review A).
+- [ ] 3.7 Green: check-evidence.ts passes the new tests.
+- Late finding F6: tech-debt (a MISMATCH shape of a gate script; no delivered product file; the committed evidence is correct)
+- Late finding B-F2: tech-debt (the spec states no title shape; the committed titles are clean)
 
 ## Phase 4: Closeout
 
-- [~] 4.1 Closeout. Open: Phase 3 reviews A and B and an adversarial pass on the checker; then the Phase 2 audits, the three phase acceptances and the final acceptance repeat on the final head; then the closeout archives the card. The earlier git-ignored audit artifacts of Phase 2 were lost when a worktree was removed; the audits repeat on the final head.
+- [ ] 4.1 Closeout. Open: Phase 3 reviews A and B and an adversarial pass on the checker; then the Phase 2 audits, the three phase acceptances and the final acceptance repeat on the final head; then the closeout archives the card. The earlier git-ignored audit artifacts of Phase 2 were lost when a worktree was removed; the audits repeat on the final head.
