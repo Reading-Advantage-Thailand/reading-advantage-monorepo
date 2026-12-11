@@ -1,0 +1,37 @@
+Green · P3 T3.5 · metric_definitions · checker r2
+phase_base_sha: 51b2b7ce15dd0de19f9accd75680b94e3d465fbc
+role_base_sha: 40e21d0a016aeed2f8d592dfd6ad98bf405c58e2
+implementation commit: 667368ff2a6389f46341ce66d3b46c405e9cd61d
+red route: opencode/deepseek-v4.1-flash#high (run_id 10105); green route: claude-agent/sonnet#high (run_id 10106)
+
+Gate: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts
+Result: 67 tests, 67 pass, 0 fail (19 failed at the role base).
+Real files: equality-2026-09-14.md gives "OK verdict=EQUAL stop_reason=none schools=1" (exit 0).
+Real files: equality-2026-12-11.md gives "OK verdict=ERROR stop_reason=no_day schools=0" (exit 0).
+tsc --strict --noEmit (es2022, nodenext, skipLibCheck, types node) on check-evidence.ts: exit 0.
+
+Change (only evidence/check-evidence.ts):
+- Date window: EQUAL and MISMATCH need a Monday to Friday day, 1 to 90 days before run_date.
+- School set: EQUAL and MISMATCH need 1 school or more. An EQUAL school with events 0 fails.
+- Exact integers: a raw token scan fails each number token that is not an exact safe integer.
+- Source counts: an EQUAL file fails a negative collector or primary count. The diff stays signed.
+- Fixed diagnostics: no Zod message, key name or value is printed. The title fails on a URL or a UUID.
+- no_day needs step 1.
+
+Tests: no test judged wrong. Doubt: CK-21 expects the text "error" after "Unrecognized key",
+so the checker prints a key name only when it is a field name of the schema.
+Plan.md not edited: the orchestrator records the evidence.
+
+MEASURE_AGENT_RESULT
+status: done
+role: green
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+task: 3.5
+phase_base_sha: 51b2b7ce15dd0de19f9accd75680b94e3d465fbc
+role_base_sha: 40e21d0a016aeed2f8d592dfd6ad98bf405c58e2
+head: 667368ff2a6389f46341ce66d3b46c405e9cd61d
+files: measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts
+dispositions: A-P3-1=FIX, A-P3-2=FIX, F1=FIX, F2=FIX, F3=FIX, F4=FIX, B-F1=FIX, B-F2=FIX, A-P3-5=FIX
+handoff: Task 3.5 passes its gate. The orchestrator records the plan evidence.
+END_MEASURE_AGENT_RESULT
