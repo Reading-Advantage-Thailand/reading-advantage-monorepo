@@ -156,9 +156,11 @@ function readEvidence(path: string): EvidenceDocument | null {
  */
 function checkRules(document: EvidenceDocument): void {
   const labels = new Set<string>();
-  for (const school of document.schools) {
+  for (const [index, school] of document.schools.entries()) {
     if (labels.has(school.label)) fail(`${school.label}: label appears twice`);
     labels.add(school.label);
+    // Spec step 8: the labels are S1, S2 and so on, in order.
+    if (school.label !== `S${index + 1}`) fail(`schools.${index}: label must be S${index + 1}`);
     for (const key of COMPARED_KEYS) {
       const value: Compared = school[key];
       const expected = value.collector - value.primary;
@@ -169,6 +171,10 @@ function checkRules(document: EvidenceDocument): void {
   }
 
   if (document.verdict === "EQUAL") {
+    // Spec step 1: the day is a closed Bangkok weekday (Monday to Friday) with at least 1 school.
+    const weekday = new Date(`${document.day}T00:00:00Z`).getUTCDay();
+    if (weekday === 0 || weekday === 6) fail("an EQUAL file needs a day from Monday to Friday");
+    if (document.schools.length < 1) fail("an EQUAL file needs at least 1 school");
     for (const school of document.schools) {
       for (const key of COMPARED_KEYS) {
         if (school[key].diff !== 0) fail(`${school.label}.${key}: an EQUAL file needs every diff 0`);
@@ -182,6 +188,20 @@ function checkRules(document: EvidenceDocument): void {
     if (document.rejected !== document.rejected_reference) {
       fail("an EQUAL file needs rejected equal to rejected_reference");
     }
+  }
+
+  if (document.verdict === "MISMATCH") {
+    // Spec step 9: a MISMATCH is a completed comparison with a difference. Every number that
+    // step 8 compares must equal in an EQUAL file, so one of them must differ here.
+    const differs =
+      !document.identity_ok ||
+      document.rejected !== document.rejected_reference ||
+      document.schools.some(
+        (school) =>
+          school.week_active_collector !== school.week_active_primary ||
+          COMPARED_KEYS.some((key) => school[key].diff !== 0),
+      );
+    if (!differs) fail("a MISMATCH file needs at least one number that differs");
   }
 }
 
