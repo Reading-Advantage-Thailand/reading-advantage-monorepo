@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 2: Collector read side",
+  "baseline_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "phase_base_sha": "00ed4fd0c597a77e95514c61ae834df841cce14c",
+  "role_base_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "audited_head_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "status": "pass",
+  "summary": "The collector source and tests are unchanged from the earlier passing audits. All three gates pass. No Blocker, one Major and one Minor remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A11 [Major] packages/domain/src/directory/collect-student-day.ts:128-135,219-227: The existing event schema coerces non-numeric values, such as a null XP value, to zero. The existing attribution loop also treats a null membership map value as a missing entry. These malformed values can still give successful output despite the new envelope guard. These lines predate the remediation. Tech debt: restrict count inputs to numbers or numeric strings, validate membership map values, and test the malformed values.",
+    "A12 [Minor] packages/domain/src/directory/collect-student-day.ts:80-86,253-255 and __tests__/adversarial/response-guard.test.ts:82-86,129-152: Array.some and Array.map skip holes in sparse arrays. Such malformed reads still reject later, but may bypass the fixed error code. The new adversarial cases also check only Error for ADV-4 and ADV-6, and ADV-5 uses a lowercase membership ID. Tech debt: reject sparse elements, assert the fixed code for malformed shapes, and exercise an uppercase accepted membership ID."
+  ],
+  "evidence": [
+    "HEAD before and after the audit: 0c8df3b11d151005ea57489be1f34bb51799aac7. The exact phase base is 00ed4fd0c597a77e95514c61ae834df841cce14c.",
+    "The full phase base to final HEAD tree diff has 47 files. The delta since 948183953 is confined to eight Measure files. The evidence checker and its tests belong to the later phase.",
+    "The collector source, collector tests and Primary dashboard files have an empty tree diff from the earlier passing audit HEAD af28c9ab9. The Primary dashboard diff from the phase base is also empty.",
+    "The plan at lines 19-30 retains checkpoint be17456 and all five phase 2 late findings as tech debt. The worktree measure/tech-debt.md:49 retains the Open row dated 2026-12-11 and the fixes for A11 and A12.",
+    "The final directory test suite passes: 13 files, 174 tests. Type checking passes. The V2 architecture check reports 7338 files, no parse errors and no debt changes.",
+    "A11 and A12 carry over verbatim from the earlier audits. No new finding is open."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after): 0c8df3b11d151005ea57489be1f34bb51799aac7",
+    "git diff --stat af28c9ab9 HEAD -- packages/domain/src/directory packages/domain/src/primary-dashboards: empty",
+    "git diff --quiet af28c9ab9 HEAD -- packages/domain/src/directory packages/domain/src/primary-dashboards: exit 0",
+    "git diff --quiet 00ed4fd0c..HEAD -- packages/domain/src/primary-dashboards: exit 0",
+    "git diff --stat 948183953..HEAD: eight Measure files",
+    "git diff --stat 00ed4fd0c..HEAD: 47 files",
+    "git diff --check 00ed4fd0c..HEAD: exit 0",
+    "rg plan.md for Phase 2 and Late finding: phase heading and five dispositions at lines 19 and 25-29",
+    "rg measure/tech-debt.md for 2026-12-11 metric_definitions_20261211: phase 2 Open row at line 49",
+    "pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__: exit 0, 13 files, 174 tests",
+    "pnpm --filter @reading-advantage/domain check-types: exit 0",
+    "pnpm architecture:check --skip-input-snapshot-pin --policy v2: exit 0, 7338 files, 0 parse errors, 0 debt changes"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/review-a-0c8df3b.json",
+    "measure/runs/metric_definitions_20261211/review-a-0c8df3b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

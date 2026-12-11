@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+commits: none
+tests_run: checker suite 67 pass; both evidence files OK; Red reproduction 19 fail as intended; 12 mutations fail; two closeout tests fail the tech debt cap
+files_changed: review-a-p3-9481839.json and review-a-p3-9481839.log
+plan_updates: none
+known_failures: A-P3-2 and F2 residual MISMATCH validation; A-P3-7 tech debt line cap
+handoff: FAIL. Two Blockers and one Major. Resolve the routed findings under the round limit. Restore the tech debt cap before final acceptance. Both committed evidence files pass.
+END_MEASURE_AGENT_RESULT

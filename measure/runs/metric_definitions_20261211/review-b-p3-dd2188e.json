@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 3: Production equality",
+  "baseline_sha": "dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+  "role_base_sha": "dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+  "phase_base_sha": "deff7d9e6d7f74158707380ac7d656b254bdd967",
+  "audited_head_sha": "dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+  "security_applicability": "applicable",
+  "status": "fail",
+  "summary": "The 36 checker tests pass. Eight additional invalid-input checks reject the files. One check exposes a synthetic URL in a diagnostic. The committed evidence files contain counts and approved labels only.",
+  "blocking_findings": [
+    "F1 [Blocker] review-b: check-evidence.ts:145-148 emits unsanitized validation messages. A local input check confirmed that a rejected file can expose sensitive text in stderr. Use fixed diagnostic text and known schema fields only. Route to Green.",
+    "F2 [Blocker] review-b: check-evidence.ts:100-117 and 138-150 do not validate all original evidence text against the counts-only policy. The title has no content restriction, and parsing can discard duplicate fields before validation. Validate the complete evidence format before acceptance. Route to Green."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD before and after: dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107. Git status was clean before and after the audit.",
+    "Security is applicable: the phase diff adds five evidence files, including a validator. The Red strategy is evidence/red-tests-checker.md:14-50 and spec.md:295-322; there is no separate test-strategy.md.",
+    "check-evidence.test.ts:227-480: 36 passed, 0 failed. CK-5 and CK-6 check extra keys. CK-26 checks invalid UUID and URL values. Tests check the first output line but do not require redaction.",
+    "Local rejection checks: 8 executed, 8 rejected with exit 1. Seven omitted synthetic values from both streams. One did not. The check stopped on the failed privacy assertion. The temporary directory was removed.",
+    "Installed Zod version 3.25.76. node_modules/zod/v3/locales/en.cjs:19-30 confirms validation messages may contain untrusted text.",
+    "check-evidence.ts:125-150 reads only the CLI path. It does not spawn a process. check-evidence.test.ts:19-30 and 75-98 use fixed executable paths and arguments, default shell=false, a timeout, and an os.tmpdir() directory with cleanup.",
+    "Read all three evidence markdown files. The grep returned zero matching lines in each for URLs, connection strings, UUIDs, sensitive identity keys and secret keys. The two evidence records contain no school name or school ID.",
+    "Production record: equality-2026-09-14.md:10-47 records one anonymized school with five zero differences; weekly counts agree, rejected counts are zero, and negative XP rows are zero. equality-2026-12-11.md:8-20 records ERROR/no_day and zero schools.",
+    "spec.md:297-307 and plan.md:9,34-35 record permitted read-only access, a read-only repeatable-read transaction requirement, and a counts-only comparison. The temporary comparison directory is absent. The deleted script and production transaction cannot be independently checked from this checkout. No production access was made.",
+    "No auth, database writes, migration, tenant boundary changes, or draft publish gates occur in the phase diff. The metric track registry text is unchanged and claims no newly resolved security state.",
+    "No CONTEST items were supplied. The prior Phase 3 acceptance finding is recorded on plan.md:38. The supplied record does not identify a third review round for this phase."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short (before and after)",
+    "git diff --name-status deff7d9e6d7f74158707380ac7d656b254bdd967..dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+    "./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 0, 36 passed)",
+    "Python temporary-directory validation checks with subprocess.run fixed argv (8 executed; 8 rejected; 1 failed diagnostic privacy assertion; temporary files removed)",
+    "grep -Eic for URLs, connection strings, UUIDs, identity and secret keys in evidence/*.md (0 matching lines in each of three files)",
+    "node -p require(\"zod/package.json\").version (3.25.76)",
+    "git diff --stat deff7d9e6d7f74158707380ac7d656b254bdd967..HEAD -- packages/domain/src/primary-dashboards (empty)",
+    "git show of f1bb68c87, a23db7959 and d4ce35d92; read spec.md, plan.md and evidence files"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

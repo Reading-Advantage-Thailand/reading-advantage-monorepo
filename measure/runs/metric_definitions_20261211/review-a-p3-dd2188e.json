@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 3: Production equality",
+  "baseline_sha": "dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+  "phase_base_sha": "deff7d9e6d7f74158707380ac7d656b254bdd967",
+  "role_base_sha": "dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+  "audited_head_sha": "dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+  "status": "fail",
+  "summary": "Both evidence files and all 36 tests pass. F1 is fixed. One Blocker, four Majors, one Minor and no Nits remain.",
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "blocking_findings": [
+    "A-P3-1 [Blocker] evidence/check-evidence.ts:173-177,193-205: The new day check omits part of the date rule of spec.md:301 and EQ-5. A same-day EQUAL (day = run_date = 2026-12-11), an out-of-window EQUAL (2026-09-01), and a Sunday MISMATCH all exit 0. Both completed verdicts require a closed weekday in the 90-day window. Add the missing date checks and tests. Preserve the ERROR/no_day record."
+  ],
+  "nonblocking_findings": [
+    "A-P3-2 [Major] evidence/check-evidence.ts:177-185,193-205; spec.md:201,301: The checker accepts an EQUAL school with all five counts zero. It also accepts a MISMATCH with no schools and identity_ok false. EQ-6 defines the school set as schools with an event. Step 1 requires at least one school for a completed comparison. Check the school set for both completed verdicts; allow incomplete ERROR records.",
+    "A-P3-3 [Major] evidence/check-evidence.test.ts:269-281,376-387: No test rejects an EQUAL with a correct nonzero diff. Removing the EQUAL diff check at check-evidence.ts:180 leaves all 36 tests green. Add a fixture with unequal counts and the correct nonzero diff, retaining verdict EQUAL.",
+    "A-P3-4 [Major] evidence/check-evidence.test.ts:376-387; check-evidence.ts:196-204: Only a per-school diff has a valid MISMATCH test. Removing the identity, rejected and weekly comparisons from the MISMATCH rule leaves all 36 tests green. Add three separate valid MISMATCH cases, one for each condition.",
+    "A-P3-5 [Major] evidence/check-evidence.ts:77-85; spec.md:301,307,314,322: ERROR/no_day with step 8 exits 0. The no_day stop reason denotes the failed day probe in step 1, not a later failure. Test and enforce no_day with step 1.",
+    "A-P3-6 [Minor] evidence/red-tests-checker.md:64-71: The claim that the spec is silent about dates and the event minimum is inaccurate. Step 1 explicitly states the date bounds and the 20-event minimum. The schema has no independent probe total, so the checker cannot in general prove the 20-event minimum. Distinguish the run rules from the limits of evidence validation."
+  ],
+  "evidence": [
+    "HEAD matched dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107 before and after the tests. The exact phase diff has 13 files; two paths relate to a separate Primary import track. No collector or Primary dashboard code changed.",
+    "Read measure/index.md, workflow.md, anti-patterns.md, the track registry diff, metadata.json, plan.md, spec.md, red-tests-checker.md, Red and Green logs, and the earlier Phase 3 acceptance result. No test-strategy.md exists at project or track level. The spec and Red table supply the test strategy.",
+    "No changed exported symbols exist. The checker is a CLI and its tests call it as a process. build-graph is installed but graph.db is absent; graph analysis is not applicable.",
+    "F1 is fixed: CK-3 passes at HEAD and a separate schools=[] EQUAL fixture exits 1. A nonexistent evidence file also exits 1. The original checker at Red commit 0505471a0 fails CK-3, CK-22, CK-24 and CK-28 (32 pass, 4 fail).",
+    "Nine independent mutations each cause the targeted test to fail on exit status: CK-3, CK-22, CK-24, CK-28, CK-8, CK-16, CK-19, CK-17 and CK-18. Each test expects exit 1 but observes exit 0. All temporary copies were deleted.",
+    "All 36 tests exercise the actual CLI and assert an exit status plus an output line. No individual test is vacuous. CK-25 also fixes the exact error text even though sequential labels already rule out duplicate labels. The two surviving mutations establish incomplete rule coverage, not vacuous individual assertions.",
+    "MISMATCH semantics: spec.md:305-306,314,320,322 support nonzero per-school diff, unequal week active, unequal rejected or false identity. Independent fixtures for week-only, rejected-only and identity-only each exit 0. Negative XP rows are a diagnostic count, not a pair of compared counts. A negative XP sum is the collector error under C-8. A negative-rows-only MISMATCH exits 1. The Green note should distinguish a negative row from a negative sum.",
+    "Six unspecified cases: an empty completed MISMATCH contradicts the school requirement; partial ERROR schools are not forbidden; the day must precede run_date for a completed comparison; 20 events is a run rule but the probe total is not an evidence field; a bare # is not a title but syntax details are unspecified; run_date need not be a weekday.",
+    "The strict discriminated schemas enforce required keys, fixed verdict and stop reason pairings, nested keys, integer fields, label syntax, error lists and step bounds. Recomputed diffs and EQUAL identity, negative XP rows, rejected and week counts work. Nonnegative diagnostic counts reflect count semantics. Uppercase hex is rejected as noncanonical Git text; the actual git commit text is lowercase. Labels are sequential, but Primary event sort direction and ties are unspecified.",
+    "The real EQUAL file records Monday 2026-09-14, 88 days before the run date. S1 records events 355, lessons 0, items 46, XP 677, active 17, week active 25, identity true, zero rejected and negative rows, and elapsed 2033 ms. Both evidence files match plan.md:34-39 and exit 0. The required evidence schema cannot independently establish the highest event count. No production or network access was used.",
+    "A5: Red and Green test claims in plan.md:38-39 match the commands. Both historical CI failure test files now pass locally (11 and 9 tests). The fix 8ead89b62 is an ancestor of deff7d9e6. I did not independently verify claims about the historical CI service.",
+    "A3 and A4: no bare-digit count assertions in the changed checker tests. Missing-file and empty-EQUAL checks both fail now. The separate registry change is a different track readiness note, not a new claim for this track. No orchestration script or framework contract test changed.",
+    "The temporary comparison script directory does not exist. The current phase has two committed evidence records and a committed checker. I cannot independently rerun the original comparison under this brief."
+  ],
+  "commands": [
+    "git rev-parse HEAD before and after: dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+    "git diff --stat and --name-only deff7d9e6..dd2188e1d: 13 files; git diff --check: exit 0",
+    "./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts: exit 0, 36 pass, 0 fail",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-09-14.md: exit 0, OK verdict=EQUAL stop_reason=none schools=1",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-12-11.md: exit 0, OK verdict=ERROR stop_reason=no_day schools=0",
+    "Python TemporaryDirectory under /tmp/opencode with original Red checker from git show 0505471a0: full tsx suite exit 1, 32 pass and 4 fail",
+    "Python TemporaryDirectory with nine single-rule mutations; tsx --test --test-name-pattern for each CK id: nine exit 1 results with expected exit 1, got 0; copies removed",
+    "Python TemporaryDirectory with full suites for two mutations: remove EQUAL diff guard and remove three MISMATCH alternatives; each exit 0, 36 pass; copies removed",
+    "Python temporary evidence variants: same-day EQUAL, outside-90-day EQUAL, zero-event EQUAL, one-event EQUAL, empty MISMATCH, weekend MISMATCH, no_day step 8 each exit 0; empty EQUAL and negative-rows-only MISMATCH exit 1; copies removed",
+    "tsx checker on nonexistent /tmp/opencode/metric-review-nonexistent-evidence-10101.md: exit 1",
+    "pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts: exit 0, 11 pass",
+    "pnpm --filter science-advantage exec vitest run --config vitest.unit.config.ts lib/__tests__/housekeeping-phase12-closeout.test.ts: exit 0, 9 pass",
+    "git merge-base --is-ancestor 8ead89b62 deff7d9e6: exit 0; test ! -e /tmp/metric-defs-3.1: exit 0",
+    "git diff --exit-code deff7d9e6..HEAD -- packages/domain/src/primary-dashboards/ packages/domain/src/directory/: exit 0, empty"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/review-a-p3-dd2188e.json",
+    "measure/runs/metric_definitions_20261211/review-a-p3-dd2188e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "check-evidence.ts:173-177 accepts a same-day EQUAL despite spec.md:301."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Nine targeted mutations fail but removal of the EQUAL diff rule leaves all 36 tests green."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Commit 73e27db51 changes only the evidence checker; the production code diff is empty."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The Red and Green logs match the reproduced exits; the required evidence schema cannot retain the ranked day probe."}
+  ]
+}

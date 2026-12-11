@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "metric_definitions_20261211",
+  "phase": "track setup",
+  "baseline_sha": "fbfbb4028cf1063ef476d7174e63e850d30e960c",
+  "audited_head_sha": "fbfbb4028cf1063ef476d7174e63e850d30e960c",
+  "status": "pass",
+  "summary": "No Blockers remain. Twelve earlier findings are closed. One is partly closed. Two Majors and one Nit remain.",
+  "paraphrase": {
+    "proposes": "The track defines the dashboard metrics and adds a read-only collector for one Primary day. It supplies historical attribution through a view and computes coverage and activity metrics from rows. Fixtures verify the directory rules. One production comparison verifies event counts under current attribution only.",
+    "current_system": "The Primary dashboard counts three event sources with Bangkok day bounds. It uses the current school and role of each student. Its active percent uses all students, and its class counts use current links. The directory contract requires membership on the event day, seat holders for the percent, dated class links and feed coverage."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F12 [Major] spec.md section 9 steps 7-9 and section 13: The stated whitelist accepts names in error_class and error_code. The checker does not explicitly check the weekly counts, rejected counts or diff arithmetic. Step 7 assigns ERROR to a caught failure, but step 9 assigns MISMATCH to negative_xp and parse failures. Rationale: An alphabetic name satisfies the permitted error pattern. Zero diff fields can pass even when their source counts differ. Use fixed error words, consistent verdicts and checks of the source counts.",
+    "F14 [Major] spec.md section 7 T-9.4: The test names a mock of the two exported alert limits. A mock of those exports alone does not change the limits inside the existing functions. Rationale: school-rules.ts:6,10,61-75 uses module-local constant bindings. A module mock can replace the alert functions to test delegation without a change to Primary. Specify that seam.",
+    "F15 [Nit] spec.md section 5.1: Line 172 says each function takes one object, but line 159 and T-13.5 use two arguments for activePercent. Rationale: The signature and tests identify the intended call. State the exception in the prose."
+  ],
+  "evidence": [
+    "F1 withdrawn: spec.md:32-33,74-75,100,150-151,176,236,266; metrics.md:34,129-153. The live membership join excludes non-students, wrong subjects and ended memberships. The fixture gives 2 of 3. REL-1 and REL-2 support the join.",
+    "F2 withdrawn: spec.md:78,104,182,249-250; metrics.md:38,199. Raw counts go to the existing alert rule. The 29 of 98 case and the licence end limits are correct.",
+    "F3 withdrawn: spec.md:117-133,196-197,232,256; metrics.md:25,47-68. The event SQL has no role filter. The historical view returns the former student. The default view uses the current role.",
+    "F4 withdrawn: spec.md:190,196-199,217,222,297-299; metrics.md:249; plan.md:26. Production proves current attribution only. The transfer fixture proves historical attribution. The probe counts distinct schools.",
+    "F5 withdrawn: spec.md:53,155,168-169,183,186,261,357. The guard rejects frozen and completed terms and days past retention. The test includes the inclusive limit and leap day.",
+    "F6 withdrawn: spec.md:139-186,278-290,371-372; plan.md:21-22. The contracts and export list permit parked Red drafts. The small wording conflict is F15.",
+    "F7 withdrawn: spec.md:76-77,102-103,181,237,273; metrics.md:36-37,182-197. Both metrics filter school and date. M-13 also filters subject. The fixture covers these filters.",
+    "F8 withdrawn: spec.md:135,233,257-258; metrics.md:28-29. The negative and zero XP cases and three exact UTC instants have tests. The instants match dashboardSeed.ts:57-73.",
+    "F9 withdrawn: spec.md:92,102,107,206; metrics.md:26,36,41,288,291-292. M-02 uses a reference count. M-12 states that Primary returns no days-since value. M-17 includes null expiry.",
+    "F10 withdrawn: spec.md:80,106,352; metrics.md:40,277. Both definitions state the 3-hour and 10-hour limits and no-run case. Track 5 owns the function and tests.",
+    "F11 withdrawn: spec.md:75,101,180,236,269,359; metrics.md:35,156-179. The query starts at classes and retains empty classes. The four class outcomes and multi-class student are exact.",
+    "F12 partly closed: spec.md:302-320,373 and plan.md:26 define the strict block and catch. The residual concerns appear in F12.",
+    "F13 withdrawn: spec.md:44,107-109; metrics.md:17,41-43,237-241,290,293. Schema declarations, usage return statements and last_by citation now match the code.",
+    "D1: licences.ts:112-155 has no seat role. memberships.ts:64-78 has the role and dates. REL-1 binds the seat to the licence; REL-2 supplies eligibility. P-1 rechecks membership on the last day.",
+    "D2: school-rules.ts:61-75 takes raw counts and the day difference. P-7 and T-9.6/T-9.7 match. F14 clarifies the test mock.",
+    "D3: activity.ts:102-125 filters the current role. The historical view supplies the role in the revised collector. T-10.6 tests the former student.",
+    "D4: EQ-3 correctly limits the proof to current attribution. T-10.2 proves historical attribution.",
+    "D5: P-8 and T-11.3 follow PRV-4 and DSH-11, including retention. Track 5 owns the use of the guard and the retention job.",
+    "D6: the existing directory access.test.ts.draft imports ../index.js before the index exists. Section 8 lists the exports and draft paths. The fixture can expose the Primary references without a production file.",
+    "D7: C-2 distinguishes known non-students from a missing entry. C-6 maps SYSTEM and other roles to OTHER. DSH-10 counts rejected student events.",
+    "D8: under QM-12, DSH-4 uses the OR of subject alerts for the school. The subject rows use the raw M-10 counts and licence end day.",
+    "D9: under QM-11, classes.ts:24-41 supplies archived and classes.ts:67-96 supplies dated links. The query retains empty classes.",
+    "D10: the transaction and strict JSON format are explicit. F12 records the remaining error and checker gaps.",
+    "Read the archived contract DSH-1 to DSH-13, ACC-7, REL-1 to REL-3, SEAT-1, SYN-10, MAP-1 to MAP-6, PRV-2 and PRV-4. Read accepted-risks.md. No accepted item is reopened.",
+    "Checked schema/progress.ts:8-24, schema/analytics.ts:10-27, schema/primary-books.ts:134-155 and schema/users.ts:26-37; directory/schema/reports.ts:30-63,179-198 and types/directory/entities.ts:205-216,258-264. common.ts:48-56 supplies the subject map.",
+    "Checked activity.ts:35-37,69-78,86-95,102-125,144-146,171-181,208-214,223-232,241-250,348-357,384-392,415-462; window.ts:13-24; platform.ts:12,30-33,48-53,71-72; school.ts:260-263,281-295,317-322; teacher-home.ts:159-173; teacher-contracts.ts:4; licenses/usage.ts:39,55-60,71-88,112-120.",
+    "The metric tables have matching windows and numeric limits. F-SEATS gives 3 holders, 4 raw active students, 67 percent, 50 percent for C1 and 100 percent for C2. C3 and C4 have no seats. Used seats are 6.",
+    "QM-1 to QM-4, QM-7 and QM-8 record PM decisions. QM-5 and QM-6 record orchestrator decisions. QM-9 to QM-12 name the PM and a default. None requires a human gate.",
+    "The spec and plan prohibit production writes and migrations. Section 9 specifies a read-only transaction. No production connection or secret access occurred. The plan has no deferred:pm line. No pinned test count appears.",
+    "ASD-STE100: compared new prose with b2fa1ae. Sampled 183 new prose segments, including more than 40 complete sentences. The maximum was 25 prose words with inline code excluded. Sample lines: spec.md:13,31-33,44,52-53,55,65,69,74-78,80,82,87,91-92,100-102,104,107,129,131,133,135-137,141,172,176-184,186,190,196-197,199,211,217,222,297,299-300,302,304-306,318,320,332-335,345,351,355-360.",
+    "HEAD matched the supplied SHA before and after the source reads. The initial provisional write used an unavailable Python launcher. The corrected launcher wrote both provisional artifacts before final refinement."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after): matched",
+    "git show HEAD:<track, archive, project, domain, db and types files>: read-only review",
+    "git diff --unified=0 b2fa1ae HEAD -- measure/tracks/metric_definitions_20261211: revision review",
+    "git ls-tree -r --name-only HEAD packages/domain/src/directory: draft convention and absence of production files",
+    "python3 read-only sentence sample: 183 segments, max 25 prose words",
+    "git show HEAD:measure/tracks/metric_definitions_20261211/plan.md | grep deferred:pm: no match"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/spec-review-fbfbb40.json",
+    "measure/runs/metric_definitions_20261211/spec-review-fbfbb40.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

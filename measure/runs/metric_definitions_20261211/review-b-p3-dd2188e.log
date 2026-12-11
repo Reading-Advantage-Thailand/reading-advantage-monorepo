@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+commits: none
+tests_run: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts: 36 passed; 8 local rejection checks: 8 rejected, 1 privacy assertion failed
+files_changed: result JSON and log only
+plan_updates: none
+known_failures: F1 unsafe diagnostics; F2 incomplete evidence text validation
+handoff: Route the two privacy findings to Green. The current evidence files contain counts and approved labels only. No production access occurred.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

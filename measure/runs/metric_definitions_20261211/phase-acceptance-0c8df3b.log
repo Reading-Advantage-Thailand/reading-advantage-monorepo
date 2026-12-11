@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+commits: none
+tests_run: directory Vitest exit 0 (174); full domain test exit 0 (2575 passed); check-types exit 0; lint exit 0; architecture V2 without pin exit 0; architecture V2 with pin exit 0; Primary PGlite exit 0 (18); tenant coverage exit 0 (11)
+files_changed: measure/runs/metric_definitions_20261211/phase-acceptance-0c8df3b.json, measure/runs/metric_definitions_20261211/phase-acceptance-0c8df3b.log
+plan_updates: none
+known_failures: none; A11, A12 and ADV-7 to ADV-9 remain nonblocking debt; the spec revision resolves the draft wording
+handoff: Accepted immutable HEAD 0c8df3b11d151005ea57489be1f34bb51799aac7. Earlier audit files were lost with the old worktree. This acceptance relies on the repeated audits at this HEAD and the surviving Red and Green logs. No further Phase 2 Green round is required.
+END_MEASURE_AGENT_RESULT

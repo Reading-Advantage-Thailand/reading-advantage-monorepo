@@ -1,0 +1,79 @@
+# Round 2 spec review
+
+HEAD: fbfbb4028cf1063ef476d7174e63e850d30e960c
+Verdict: PASS. Blocker: 0. Major: 2. Nit: 1.
+Earlier findings: 12 closed, 1 partly closed, 0 fully open.
+
+### What this track proposes
+The track defines the dashboard metrics and adds a read-only collector for one Primary day. It supplies historical attribution through a view and computes coverage and activity metrics from rows. Fixtures verify the directory rules. One production comparison verifies event counts under current attribution only.
+
+### How the current system works, per this spec
+The Primary dashboard counts three event sources with Bangkok day bounds. It uses the current school and role of each student. Its active percent uses all students, and its class counts use current links. The directory contract requires membership on the event day, seat holders for the percent, dated class links and feed coverage.
+
+### Findings
+- F12 [Major] spec.md section 9 steps 7-9 and section 13: The stated whitelist accepts names in error_class and error_code. The checker does not explicitly check the weekly counts, rejected counts or diff arithmetic. Step 7 assigns ERROR to a caught failure, but step 9 assigns MISMATCH to negative_xp and parse failures. Rationale: An alphabetic name satisfies the permitted error pattern. Zero diff fields can pass even when their source counts differ. Use fixed error words, consistent verdicts and checks of the source counts.
+- F14 [Major] spec.md section 7 T-9.4: The test names a mock of the two exported alert limits. A mock of those exports alone does not change the limits inside the existing functions. Rationale: school-rules.ts:6,10,61-75 uses module-local constant bindings. A module mock can replace the alert functions to test delegation without a change to Primary. Specify that seam.
+- F15 [Nit] spec.md section 5.1: Line 172 says each function takes one object, but line 159 and T-13.5 use two arguments for activePercent. Rationale: The signature and tests identify the intended call. State the exception in the prose.
+
+## Round 1 dispositions
+
+| Finding | Status | File and line | Evidence |
+|---|---|---|---|
+| F1 | closed | spec.md:32-33,74-75,100,150-151,176,236,266; metrics.md:34,129-153 | The live membership join excludes non-students, wrong subjects and ended memberships. The fixture gives 2 of 3. REL-1 and REL-2 support the join. |
+| F2 | closed | spec.md:78,104,182,249-250; metrics.md:38,199 | Raw counts go to the existing alert rule. The 29 of 98 case and licence end limits are correct. |
+| F3 | closed | spec.md:117-133,196-197,232,256; metrics.md:25,47-68 | The event SQL has no role filter. The historical view returns the former student. The default view uses the current role. |
+| F4 | closed | spec.md:190,196-199,217,222,297-299; metrics.md:249; plan.md:26 | Production proves current attribution only. The transfer fixture proves historical attribution. The probe counts distinct schools. |
+| F5 | closed | spec.md:53,155,168-169,183,186,261,357 | The guard rejects frozen and completed terms and days past retention. The test includes the inclusive limit and leap day. |
+| F6 | closed | spec.md:139-186,278-290,371-372; plan.md:21-22 | The contracts and export list permit parked Red drafts. The small wording conflict is F15. |
+| F7 | closed | spec.md:76-77,102-103,181,237,273; metrics.md:36-37,182-197 | Both metrics filter school and date. M-13 also filters subject. The fixture covers these filters. |
+| F8 | closed | spec.md:135,233,257-258; metrics.md:28-29 | The negative and zero XP cases and three exact UTC instants have tests. The instants match dashboardSeed.ts:57-73. |
+| F9 | closed | spec.md:92,102,107,206; metrics.md:26,36,41,288,291-292 | M-02 uses a reference count. M-12 states that Primary returns no days-since value. M-17 includes null expiry. |
+| F10 | closed | spec.md:80,106,352; metrics.md:40,277 | Both definitions state the 3-hour and 10-hour limits and no-run case. Track 5 owns the function and tests. |
+| F11 | closed | spec.md:75,101,180,236,269,359; metrics.md:35,156-179 | The query starts at classes and retains empty classes. The four class outcomes and multi-class student are exact. |
+| F12 | partly closed | spec.md:302-320,373; plan.md:26 | The strict JSON block and catch are specified. The error patterns and stop verdict still need clarification. The checker needs explicit checks of source counts. |
+| F13 | closed | spec.md:44,107-109; metrics.md:17,41-43,237-241,290,293 | Schema declarations, usage return statements and the last_by citation now match the code. |
+
+## Decision checks
+
+| Decision | Evidence |
+|---|---|
+| D1 | Sound. licences.ts:112-155 has no seat role. memberships.ts:64-78 supplies role and dates. REL-1 binds the seat to the licence; REL-2 supplies eligibility. P-1 rechecks membership on the last day. |
+| D2 | Sound. school-rules.ts:61-75 takes raw counts and the day difference. P-7 and T-9.6/T-9.7 match. F14 clarifies the test mock. |
+| D3 | Sound. activity.ts:102-125 filters the current role. The historical view supplies the role in the revised collector. T-10.6 tests the former student. |
+| D4 | Sound. EQ-3 limits the proof to current attribution. T-10.2 proves historical attribution. |
+| D5 | Sound. P-8 and T-11.3 follow PRV-4 and DSH-11, including retention. Track 5 owns the use of the guard and the retention job. |
+| D6 | Sound. The existing directory access.test.ts.draft imports ../index.js before the index exists. Section 8 lists the exports and draft paths. The fixture can expose the Primary references without a production file. |
+| D7 | Sound. C-2 distinguishes known non-students from a missing entry. C-6 maps SYSTEM and other roles to OTHER. DSH-10 counts rejected student events. |
+| D8 | Sound under QM-12. DSH-4 uses the OR of subject alerts for the school. Subject rows use raw M-10 counts and licence end day. |
+| D9 | Sound under QM-11. classes.ts:24-41 supplies archived and classes.ts:67-96 supplies dated links. The query retains empty classes. |
+| D10 | Partly sound. The transaction and strict JSON format are explicit. F12 records the remaining error and checker gaps. |
+
+## Other checks
+
+- Read the archived rules DSH-1 to DSH-13, ACC-7, REL-1 to REL-3, SEAT-1, SYN-10, MAP-1 to MAP-6, PRV-2 and PRV-4. Read accepted-risks.md. No accepted item is reopened.
+- Checked the schemas, type contracts and Primary source citations. The result JSON gives the line ranges.
+- Both metric tables have matching windows and numeric limits. F-SEATS gives 3 holders, 4 raw active students, 67 percent, 50 percent for C1 and 100 percent for C2. C3 and C4 have no seats. Used seats are 6.
+- QM-1 to QM-4, QM-7 and QM-8 record PM decisions. QM-5 and QM-6 record orchestrator decisions. QM-9 to QM-12 name the PM and a default. None requires a human gate.
+- No production connection, secret access, migration or database write occurred. The plan has no deferred:pm line. No pinned test count appears.
+- ASD-STE100: sampled 183 new prose segments against b2fa1ae, including more than 40 complete sentences. Maximum: 25 prose words, excluding inline code. The result JSON lists sample lines.
+- HEAD matched before and after source reads. The initial provisional write used an unavailable Python launcher. The corrected launcher wrote both provisional artifacts before final refinement.
+
+## Risks for later owners (not accepted)
+
+- F12: Task 3.1 can define fixed error words and check the counts from their source fields. Until then the checker alone cannot establish privacy or equality.
+- F14: Task 2.1 can mock both alert functions with the test limits. A constant-only mock cannot show the intended change.
+- F15: Use the positional signature in section 5.1 and T-13.5.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: metric_definitions_20261211
+phase: track setup
+commits: none
+tests_run: read-only source and contract checks; HEAD matched; ASD-STE100 sample passed
+files_changed: measure/runs/metric_definitions_20261211/spec-review-fbfbb40.json, measure/runs/metric_definitions_20261211/spec-review-fbfbb40.log
+plan_updates: none
+known_failures: no Blockers; F12 and F14 Major, F15 Nit
+handoff: Review passes. Twelve earlier findings closed. F12 is partly closed. Clarify the safe evidence checker and alert mock seam before the relevant tasks.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

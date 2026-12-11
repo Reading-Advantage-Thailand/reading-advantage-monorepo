@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: metric_definitions_20261211
+phase: Phase 1: Definitions and documents
+commits: none
+tests_run: Document and token checks pass. Historical spec-review gate rejects later commits. The ASD-STE100 sample identifies one 22-word procedure. The Revision record lacks the editorial commit. No code gate applies.
+files_changed: Result JSON and log only.
+plan_updates: none
+known_failures: F1: spec.md:301 exceeds the 20-word procedural limit. F2: the Revision record does not name e5690433e.
+handoff: FAIL at 0c8df3b11d151005ea57489be1f34bb51799aac7. Split the first day selection instruction. Record the editorial change in the Revision record. No new spec review is necessary. Repeat acceptance on the new HEAD.
+END_MEASURE_AGENT_RESULT

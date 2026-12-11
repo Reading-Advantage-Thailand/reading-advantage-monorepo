@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "metric_definitions_20261211",
+  "phase": "final acceptance (Phases 1-3 verified; Phase 4 closeout stays open)",
+  "track_base_sha": "1bd3097ed80c152556d87f9f08fe475223a53731",
+  "role_base_sha": "3596559c9f635343a39d78323585485f4cc1a17a",
+  "audited_head_sha": "3596559c9f635343a39d78323585485f4cc1a17a",
+  "status": "pass",
+  "summary": "Final acceptance passes at 3596559c9. Every phase has exactly one passing phase-acceptance result and all three role gates exit 0. Every required command on this head exits 0. The plan is honest, the late findings sit in one tech-debt row, and the hard limits hold.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Coverage nuance: the one later commit 3596559c9 changes measure/tracks/metric_definitions_20261211/spec.md, a track path outside the plan/evidence allowlist. In substance the change is covered: it is the spec document that Phase 1 owns, the Phase 1 acceptance at this exact HEAD diffed 0c8df3b..HEAD, found an editorial sentence split plus one Revision entry with no rule change, and passed. The Phase 2 and Phase 3 substance (collector, checker, evidence) has an empty diff from audited head 0c8df3b11 to HEAD.",
+    "Review A and Review B share the openai family at 0c8df3b. The Phase 3 acceptance records this as a routing deviation owned by the orchestrator; the dispatch brief confirms the quota routing.",
+    "The measure/tracks.md registry status line predates the Phase 2 and Phase 3 completion (it still names the removed worktree and pending steps). It does not overstate the adversarial test state: it records the round 2 Blockers and the authorized bounded third round. Closeout task 4.1 refreshes the entry.",
+    "Spec section 13 row 3.2 (closeout note and facts-changed list) applies to plan task 4.1 and stays open until the closeout runs. That is the expected state at final acceptance.",
+    "Tech-debt residuals stay open by design under the escalation key (A11, A12, ADV-7 to ADV-9, F5, F6, duplicate JSON keys, input limits, A-P3-6, B-F2 residual). None shows a wrong result on valid input.",
+    "The equality record proves parity for the selected day. It cannot prove the 90-day probe maximum or its tie-break; the strict schema omits probe totals. This limitation is recorded in the Phase 3 acceptance."
+  ],
+  "evidence": [
+    "git rev-parse HEAD before and after all checks: 3596559c9f635343a39d78323585485f4cc1a17a both times; the audited HEAD did not move.",
+    "Path diff git diff --name-only 3596559c9f635343a39d78323585485f4cc1a17a HEAD: empty. My audited HEAD equals current HEAD.",
+    "Path diff git diff --name-only 0c8df3b11d151005ea57489be1f34bb51799aac7 HEAD: one line, measure/tracks/metric_definitions_20261211/spec.md (the single later commit 3596559c9).",
+    "Path diff git diff --exit-code be17456 HEAD -- packages/domain/src/directory: exit 0, empty. The Phase 2 collector content at checkpoint be17456 is identical to HEAD.",
+    "Path diff git diff --exit-code deff7d9e6d7f74158707380ac7d656b254bdd967 HEAD -- packages/domain/src/primary-dashboards: exit 0, empty (spec row 3.1).",
+    "Track scope: 71 track commits in 1bd3097e..HEAD; the union of their changed paths is measure/runs/metric_definitions_20261211/*.log, measure/tech-debt.md, measure/tech-debt-archive.md, measure/tracks.md, measure/tracks/metric_definitions_20261211/** (metadata, metrics, plan, red-tests, spec, evidence files), packages/domain/src/directory/** (six source files, twelve test files, one fixture) and packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json. Exactly the planned scope.",
+    "Phase results: phase-acceptance-p1-3596559.json is the only passing Phase 1 result, audited_head_sha 3596559c9 (current HEAD). phase-acceptance-0c8df3b.json is the only passing Phase 2 result and phase-acceptance-p3-0c8df3b.json the only passing Phase 3 result, both audited_head_sha 0c8df3b11, an ancestor of HEAD (merge-base verified). The older f396749 results are fail, so exactly one pass per phase.",
+    "Baselines: Phase 1 baseline 3596559c9 equals its audited HEAD. Phase 2 phase base 00ed4fd0c and Phase 3 phase base deff7d9e6 are ancestors of their audited HEAD 0c8df3b11 (merge-base verified by the results and by my ancestor checks).",
+    "Role gates: measure_interphase_checks.py role-gate --role phase-acceptance for Phase 1 (baseline 3596559c9), Phase 2 (baseline 0c8df3b11, PROJECT_TESTS set to the directory vitest command) and Phase 3 (baseline 0c8df3b11, PROJECT_TESTS set to the checker tsx command): PASS, exit 0 each.",
+    "Six audits at 0c8df3b pass with zero blocking findings and audited_head_sha 0c8df3b11: review-a-0c8df3b, review-b-0c8df3b, adversarial-0c8df3b, review-a-p3-0c8df3b, review-b-p3-0c8df3b, adversarial-p3-0c8df3b. spec-review-fbfbb40 passes (historical round 2).",
+    "Plan: tasks 1.1 to 3.7 are [x] with commit tokens; all 18 tokens resolve to commits (git cat-file -t). Task 4.1 is the only open task. No pinned test count and no deferred:pm in plan.md (grep exit 1).",
+    "Late finding lines: plan lines 25-29 (ADV-7, ADV-8, ADV-9, A11, A12) and 44-45 (F6, B-F2) match the contract form '- Late finding <id>: <tech-debt|one-fix-round> (<reason>)'. Tech-debt.md row 49 carries the same ids; the file holds 50 lines and the housekeeping row is restored (row 50).",
+    "Escalation: metadata.json holds the escalation key with the rounds and the cause class 'an input class found one form at a time'. The extra remediation rounds are covered.",
+    "A5: no PASS=N, FAIL=0 or all-checks-pass claim in plan.md (grep exit 1). The qualitative claims match reality: I re-ran the directory tests, check-types and lint and they exit 0. The 'accepted at be17456' claim is materially true: be17456 is an ancestor of 0c8df3b11 and the directory diff be17456..HEAD is empty. The plan counts match the evidence file (355 events, 0 lessons, 46 items, 677 XP, 17 active, 25 week active, elapsed 2033 ms).",
+    "A6: the registry note (measure/tracks.md lines 45-46) names the adversarial round 2 Blockers and the authorized third round; it states no false pass. Nonblocking staleness noted above.",
+    "A9: no tests/*.sh file references an archived track path. The matches are a variable track_id, generic prefixes, and fixture ids written into temp roots.",
+    "Hard limits: the evidence files hold no URL, UUID, school id, name or secret (grep exit 1). test ! -e /tmp/metric-defs-3.1 exits 0. The track diff adds no migration, no sign-in change, no dashboard edit, no secret file. The evidence JSON holds only the section 9 step 8 whitelist fields.",
+    "Spec section 13 rows: 1.1 and 1.2 verified by the Phase 1 acceptance (M-01 to M-19 exact; I read metrics.md: 19 rows, M-16 limits stated). 1.3 by the passing spec-review round 2. 2.1 and 2.2 by the Phase 2 acceptance; the draft wording is superseded by the spec revision note at spec.md:392. 3.1 verified by my own runs (checker exit 0, EQUAL, diffs 0, temp script absent, dashboard diff empty). Row 3.2 belongs to the open closeout task 4.1.",
+    "doctor: bash measure/doctor.sh exits 0. Its step 4 boundary verdict exits 1 by design and does not gate; the three structural guard steps gate and pass.",
+    "Model families: final acceptance (glm) differs from Review A and phase acceptance (openai), Red (deepseek) and Green (claude), per the dispatch brief.",
+    "equality-2026-09-14.md: one title line, one json block, strict schema fields only, verdict EQUAL, stop_reason none, one school S1, identity_ok true, rejected 0 equals rejected_reference 0, negative_xp_rows 0, collector_commit deff7d9e6. The checker exits 0 on it. equality-2026-12-11.md keeps the first-probe ERROR no_day record and also exits 0."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain: 3596559c9f635343a39d78323585485f4cc1a17a, clean tracked tree (exit 0)",
+    "role-gate Phase 1 (baseline 3596559c9): PASS, exit 0",
+    "role-gate Phase 2 (baseline 0c8df3b11, PROJECT_TESTS=directory vitest): PASS, exit 0",
+    "role-gate Phase 3 (baseline 0c8df3b11, PROJECT_TESTS=checker tsx --test): PASS, exit 0",
+    "pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__: exit 0, 13 files, 174 tests passed",
+    "pnpm --filter @reading-advantage/domain check-types: exit 0",
+    "pnpm --filter @reading-advantage/domain lint: exit 0, 0 errors, 38 warnings outside directory",
+    "pnpm architecture:check --policy v2: exit 0, files=7338, parseErrors=0, debt clean (additions=0, removals=0, renames=0)",
+    "./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts: exit 0, 75 pass, 0 fail",
+    "check-evidence.ts on equality-2026-09-14.md: exit 0, OK verdict=EQUAL stop_reason=none schools=1",
+    "check-evidence.ts on equality-2026-12-11.md: exit 0, OK verdict=ERROR stop_reason=no_day schools=0",
+    "bash measure/doctor.sh: exit 0",
+    "git merge-base --is-ancestor 0c8df3b11 HEAD and be17456 0c8df3b11: exit 0 both",
+    "git diff --exit-code be17456 HEAD -- packages/domain/src/directory: exit 0",
+    "git diff --exit-code deff7d9e6 HEAD -- packages/domain/src/primary-dashboards: exit 0",
+    "git diff --name-only 0c8df3b11 HEAD: measure/tracks/metric_definitions_20261211/spec.md only",
+    "git cat-file -t on all 18 plan sha tokens: commit each",
+    "grep for PASS=N, FAIL=0, all checks pass, deferred:pm in plan.md: exit 1, no match",
+    "grep for URL, UUID, password, secret, connection strings in the two evidence files: exit 1, no match",
+    "test ! -e /tmp/metric-defs-3.1: exit 0",
+    "grep for measure/tracks/<archived> literals in tests/*.sh: none; matches are variables and temp fixtures only"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/final-acceptance-3596559.json",
+    "measure/runs/metric_definitions_20261211/final-acceptance-3596559.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash (run_id 10115)",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The collector implements DSH-9 to DSH-13 read side with 174 passing tests including 64 adversarial cases, and the production equality run is EQUAL with every diff 0 (equality-2026-09-14.md, checker exit 0)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Each claim has a failing-first record: Red commits 0505471, cf146b6 and 148bc7d precede Green 73e27db, 667368f and ea626c8, the Green round recorded nine caught mutations, and I re-ran 174 directory plus 75 checker tests green."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The 71 track commits change only the directory package files, the v2 analyzer pin and Measure records; git diff deff7d9e6..HEAD -- packages/domain/src/primary-dashboards is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim I checked has a command result or file:line, but the pre-worktree audit artifacts are lost (documented) and the equality record cannot prove the 90-day probe maximum (recorded limitation)."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-0c8df3b passes with zero blockers bound to 0c8df3b11; its gate claims match my re-runs (174 tests, lint 0 errors)."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "openai/gpt-6.2-sol#high (run_id 10102)",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-0c8df3b passes bound to 0c8df3b11; its unchanged-collector claim matches my empty be17456..HEAD directory diff."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "adversarial-0c8df3b passes bound to 0c8df3b11 and reports all 64 adversarial tests; my run of the 174-test suite confirms."
+    },
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-p3-0c8df3b passes bound to 0c8df3b11; its 75-test claim matches my tsx --test run (75 pass, 0 fail)."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-p3-0c8df3b passes bound to 0c8df3b11; the evidence files hold no URL, UUID or id, matching its privacy finding."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high (run_id 10103)",
+      "agreed": true,
+      "score": 5,
+      "evidence": "adversarial-p3-0c8df3b passes bound to 0c8df3b11 with F6 closed and F5 deferred; the debt row and plan line 44 record exactly that."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 3: Production equality",
+  "baseline_sha": "948183953da3bdbbc29725c4cf420f5d7a479c00",
+  "phase_base_sha": "deff7d9e6d7f74158707380ac7d656b254bdd967",
+  "role_base_sha": "948183953da3bdbbc29725c4cf420f5d7a479c00",
+  "audited_head_sha": "948183953da3bdbbc29725c4cf420f5d7a479c00",
+  "status": "fail",
+  "summary": "All 67 checker tests and both evidence files pass. Two Blockers remain in the completed MISMATCH rules. One Major concerns the tech debt line cap. Twelve independent mutations fail as expected.",
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "blocking_findings": [
+    "A-P3-2 [Blocker] evidence/check-evidence.ts:255-275: The new school set guard checks for nonempty schools in both completed verdicts, but checks for events only in EQUAL. A MISMATCH with one school, events 0 on both sides and identity_ok false exits 0. EQ-6 at spec.md:201 requires schools with events. This is a residual of A-P3-2 in changed lines. Preserve a MISMATCH with events on one side only, but reject a school with no events on either side.",
+    "F2 [Blocker] evidence/check-evidence.ts:271-281: The new nonnegative source guard runs only for EQUAL. A completed MISMATCH with lessons collector -1, primary 0 and diff -1 exits 0. A MISMATCH with events collector -1 and primary 355 also exits 0. F2 requires nonnegative metric values, not nonnegative differences. This residual concerns event and lesson counts, not the deferred negative XP case."
+  ],
+  "nonblocking_findings": [
+    "A-P3-7 [Major] measure/tech-debt.md:50: The added row increases the document to 51 lines. The AI and science closeout tests both exit 1 on the 50-line cap. This is outside the re-review evidence scope. The orchestrator must restore the cap without removing the required housekeeping row before final acceptance."
+  ],
+  "evidence": [
+    "HEAD matched 948183953da3bdbbc29725c4cf420f5d7a479c00 before and after the audit. Phase base deff7d9e6d7f74158707380ac7d656b254bdd967 is an ancestor. Reviewed the exact phase diff and the remediation diff dd2188e1d..HEAD. The collector and Primary dashboard paths have an empty diff.",
+    "Read the routing artifacts, plan, spec, metadata, previous Phase 3 reviews, the adversarial result, the Green dispositions, the Red test table and the deferred tech debt row. No separate test-strategy.md or changed exported symbol exists. No graph database exists; the checker is a CLI.",
+    "A-P3-1 and adversarial F4 fixed: check-evidence.ts:255-264 requires a weekday 1 to 90 days before run_date for both completed verdicts. CK-37 to CK-43 cover rejection, both inclusive boundaries, MISMATCH and an ERROR control. Independent lower-bound, upper-bound and weekday mutations fail CK-37, CK-39 and CK-40.",
+    "A-P3-2 partially fixed: CK-44 and CK-45 reject zero events in EQUAL; CK-46 rejects an empty MISMATCH. CK-47 permits an incomplete ERROR. Separate mutations of the school events and school count guards fail CK-44 and CK-46. The school set residual is in blocking findings.",
+    "A-P3-3 fixed: CK-64 supplies the correct nonzero diff on an EQUAL record. Removal of the EQUAL zero-diff guard makes CK-64 fail on exit status.",
+    "A-P3-4 fixed: CK-65, CK-66 and CK-67 each supply one independent MISMATCH reason. Removing each corresponding condition individually makes its test fail on exit status.",
+    "A-P3-5 fixed: check-evidence.ts:266-269 requires step 1 for no_day. CK-62 rejects step 8 and CK-63 accepts step 1. Removing the condition makes CK-62 fail on exit status.",
+    "Adversarial F1 fixed: the raw numeric token scan rejects unsafe integer tokens, rounded fractional tokens and exponent tokens. CK-48 to CK-52 pass. Removal of the scan failure guard makes CK-49 fail. Adversarial F3 fixed for EQUAL by CK-44 and CK-45.",
+    "Adversarial F2 partially fixed: CK-53 to CK-57 reject negative sources in EQUAL and CK-58 accepts a signed MISMATCH diff. Removing the new nonnegative source guard makes CK-54 fail. The completed MISMATCH residual for negative ordinary counts is in blocking findings.",
+    "Review B F1 and the tested title portion of B-F2: CK-59 to CK-61 now pass. Unknown schema names and messages receive fixed text. The title guard rejects URL and UUID syntax. Duplicate-key handling is explicitly deferred; exact title wording is unspecified. The committed evidence contains neither URL nor UUID.",
+    "Red reproduction: copied the pre-remediation checker from dd2188e1d and ran the full current suite. It exited 1 with 48 pass and 19 fail. The report matches the Red and Green records. Twelve single-rule mutations in temporary copies failed their designated tests with the expected exit-status inversions. All copies were deleted.",
+    "A4: an independent empty EQUAL fixture exits 1 and the missing schools test CK-4 passes. No framework contract test or orchestration script changed. A3: no bare-digit count assertion occurs in the checker tests.",
+    "A5: tasks 3.4 and 3.5 match the reproduced Red and Green results. Both committed evidence files pass, and the recorded production numbers are unchanged. The temporary comparison script directory remains absent. No production access occurred.",
+    "The new tech debt row exceeds the line cap. The AI tests now give 10 pass and 1 fail; the science tests give 8 pass and 1 fail. Both failures name the line cap, not the housekeeping row. The historical CI claim is unchanged, but the current HEAD fails these two local gates.",
+    "The round limit is recorded in metadata.json. The deferred items themselves are not findings. No new accepted EQUAL defect is demonstrated by the two residual MISMATCH findings. The orchestrator owns the round-limit disposition."
+  ],
+  "commands": [
+    "git rev-parse HEAD before and after: 948183953da3bdbbc29725c4cf420f5d7a479c00; git merge-base --is-ancestor deff7d9e6 HEAD: exit 0",
+    "git diff --stat and --name-only deff7d9e6..HEAD; git diff --check deff7d9e6..HEAD: exit 0; git diff dd2188e1d..HEAD -- measure/tracks/metric_definitions_20261211/evidence",
+    "./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts: exit 0, 67 pass, 0 fail",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-09-14.md: exit 0, OK verdict=EQUAL stop_reason=none schools=1",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-12-11.md: exit 0, OK verdict=ERROR stop_reason=no_day schools=0",
+    "Python TemporaryDirectory under /tmp/opencode, independent mutations with tsx --test --test-name-pattern: CK-37, CK-39, CK-40, CK-44, CK-46, CK-62, CK-64, CK-65, CK-66, CK-67, CK-49, CK-54 each exit 1",
+    "Python temporary fixtures on unmutated checker: MISMATCH zero events on both sides, MISMATCH zero events on one side, MISMATCH negative lessons and MISMATCH negative events each exit 0; empty EQUAL exits 1",
+    "Python TemporaryDirectory with dd2188e1d checker and 67 current tests: exit 1, 48 pass and 19 fail; temporary directory removed",
+    "pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts: exit 1, 10 pass, 1 cap failure",
+    "pnpm --filter science-advantage exec vitest run --config vitest.unit.config.ts lib/__tests__/housekeeping-phase12-closeout.test.ts: exit 1, 8 pass, 1 cap failure",
+    "wc -l measure/tech-debt.md: 51; git diff dd2188e1d..HEAD -- measure/tech-debt.md: one added row",
+    "test ! -e /tmp/metric-defs-3.1: exit 0; git diff --exit-code deff7d9e6..HEAD -- packages/domain/src/directory packages/domain/src/primary-dashboards: exit 0; git status --short: empty"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/review-a-p3-9481839.json",
+    "measure/runs/metric_definitions_20261211/review-a-p3-9481839.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": []
+}

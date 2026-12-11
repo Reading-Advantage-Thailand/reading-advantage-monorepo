@@ -1,0 +1,15 @@
+Verdict: PASS. All 174 directory tests pass, including all 64 adversarial tests. Type check and ESLint pass.
+HEAD before and after: dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107. The directory subtree has no diff from af28c9ab9 or f396749. The prior 16 probe results carry over; ADV-7, ADV-8 and ADV-9 remain nonblocking late findings in plan.md and tech-debt.md. No new commit.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+commits: none
+tests_run: directory suite PASS (174 of 174, including all 64 adversarial tests); check-types PASS; adversarial eslint PASS
+files_changed: adversarial-dd2188e.json; adversarial-dd2188e.log
+plan_updates: none
+known_failures: none blocking; ADV-7, ADV-8, ADV-9 unchanged nonblocking late findings
+handoff: Confirmation gate passes on immutable final HEAD dd2188e. The prior probe evidence carries over because the collector and tests are unchanged. Continue final acceptance.
+END_MEASURE_AGENT_RESULT

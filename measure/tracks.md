@@ -42,8 +42,6 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
-- [~] **Track: Metric definitions and collector** *(metric_definitions_20261211)* — *created 2026-12-11; track 4 of the one sign-in and dashboards plan; outcome auth-dashboards; read-only on production; the level 6 import of primary_levels_prod_import_20261210 preempts it.* *Link: [./tracks/metric_definitions_20261211/](./tracks/metric_definitions_20261211/)*
-  *Status: in progress (PM 2026-12-10 23:35, card 7). Done when each metric has a written definition and a source query and the collector numbers equal the Primary dashboard for the same day. Spec reviewed (round 2 passed); Red and Green done; reviews A and B passed; adversarial round 2 found three Blockers in the response guard; one bounded third round authorised (PM board check 2026-12-11); then re-review of the changed lines, phase acceptance, the pull request and task 3.1 (read-only production comparison). Work runs on branch metrics/collector-20261211 in worktree /home/daniebo/Desktop/rama-worktrees/metric-definitions. Plan: /home/daniebo/Desktop/advantage-pr/measure/tracks/pm_ops_20261129/auth-dashboards-plan-20261204.md (track 4).*
 - [~] **Track: Primary levels 5-9 production import (light card)** *(primary_levels_prod_import_20261210)* — *created 2026-12-10; after Workbooks writes a level to production primary_v2, import its lesson packages and backfill the primary tags; outcome primary-levels-5-9-monorepo.* Level 5 done 2026-12-10. Level 6 done 2026-12-11: 100 of 100 articles with rows in all three sets, 28 of 28 book lesson rows, merge commit 314f2a4a1. Level 7 waits for the Workbooks level 7 tags.json export. Levels 8 and 9 wait for the Workbooks line "level N written" and a fresh export; the local readiness checks for both levels pass 2026-12-11 (150 packages each, 0 parse failures, every objective short id in the code key), so the runs need no code change in this repository. *Link: [./tracks/primary_levels_prod_import_20261210/](./tracks/primary_levels_prod_import_20261210/)*
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 
@@ -806,6 +804,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Metric definitions and collector** *(metric_definitions_20261211)* — *created 2026-12-11; archived 2026-12-11; done* *Link: [./archive/metric_definitions_20261211/](./archive/metric_definitions_20261211/)* — Archived 2026-12-11; PR #30 merged `deff7d9e6`; final acceptance at `3596559`.
+  *card done 2026-12-11; collector read side and evidence checker delivered; Phase 3 equality on Primary EQUAL for 2026-09-14; nonblocking findings in tech debt; no migration, no write, no sign-in change*
 
 - [x] **Track: Typing Duel port (light card)** *(typing_duel_port_20261209)* — *created 2026-12-09; archived 2026-12-10; done* *Link: [./archive/typing_duel_port_20261209/](./archive/typing_duel_port_20261209/)* — Archived 2026-12-10; PR #26 merged `40f2131`.
   *Description: Port the game typing-duel from ../advantage-forge with scripts/port-game.mjs in packages/game-cartridges-3d, and add typing-duel to the ALL list of qc/run.mjs; one pull request; no deploy.*

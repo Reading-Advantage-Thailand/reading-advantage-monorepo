@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 2: Collector read side",
+  "baseline_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "role_base_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "phase_base_sha": "00ed4fd0c597a77e95514c61ae834df841cce14c",
+  "audited_head_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "status": "pass",
+  "summary": "Final confirmation PASS. All 174 directory tests pass, including all 64 adversarial tests. The type check and adversarial ESLint pass. Three recorded nonblocking late findings carry over unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-7 [Major] adversarial-testing: collect-student-day.ts:127-135 coerces invalid numeric fields instead of rejecting them. Given an otherwise valid grouped event row for s1 with events=2, lessons=0, items=1, xp=null, the collector returns xp_earned=0 and coverage A:1. Replacing items with true returns items_read=1 and coverage A:1. These are invalid SQL response values: the grouped query returns numeric counts and coalesces the XP sum. Bounded fix: accept only integer numbers or valid decimal integer strings before conversion; reject null, booleans and other values with query_response_invalid. Late finding: tech debt.",
+    "ADV-8 [Major] adversarial-testing: collect-student-day.ts:168-180 silently overwrites conflicting membership query rows. For s1 with two events, two STUDENT rows with school IDs A then B produce a fact for B and coverage A:0,B:1; reversing the rows produces a fact for A and coverage A:1,B:0. A valid users query cannot return two rows for one primary key. Bounded fix: reject conflicting duplicate memberships before adding to the map, while permitting identical duplicates if desired. Late finding: tech debt.",
+    "ADV-9 [Major] adversarial-testing: collect-student-day.ts:212-226 checks the Map container but not the entry shape of an injected view. A Map with s1 mapped to {role:37,schoolId:A} and a grouped event row with two events returns rows=[], rejected=0 and coverage A:0. The role is not a valid DayMembership value. Bounded fix: parse each returned membership entry against the DayMembership schema before attribution; use query_response_invalid for malformed entries. Late finding: tech debt."
+  ],
+  "evidence": [
+    "HEAD before and after this confirmation: 0c8df3b11d151005ea57489be1f34bb51799aac7. The detached metric-final worktree remains clean. No commit and no change to a test or production file.",
+    "The directory subtree has no diff from af28c9ab9 or 9481839. The collector and adversarial test files are byte-identical to the files in the prior audits.",
+    "The directory test run passes all 13 files and 174 tests. This includes 110 original tests and 64 adversarial tests. ADV-1 through ADV-6 remain closed.",
+    "The prior 16 probe results carry over on the unchanged implementation. No probe was rerun for this confirmation. ADV-7 through ADV-9 retain the same finding text and classification as adversarial-9481839.json.",
+    "measure/tracks/metric_definitions_20261211/plan.md:25-27 records ADV-7 through ADV-9 as late findings for tech debt. measure/tech-debt.md:49 records all three findings and bounded fixes.",
+    "The type check and adversarial ESLint both exit 0. No production access occurred."
+  ],
+  "commands": [
+    "git rev-parse HEAD before: 0c8df3b11d151005ea57489be1f34bb51799aac7",
+    "git diff --stat af28c9ab9 HEAD -- packages/domain/src/directory: empty",
+    "git diff --exit-code af28c9ab9 HEAD -- packages/domain/src/directory: exit 0, empty",
+    "git diff --stat 9481839 HEAD -- packages/domain/src/directory: empty",
+    "git diff --check af28c9ab9 HEAD -- packages/domain/src/directory: exit 0",
+    "pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__: exit 0, 13 files, 174 passing tests",
+    "pnpm --filter @reading-advantage/domain check-types: exit 0",
+    "pnpm --filter @reading-advantage/domain exec eslint src/directory/__tests__/adversarial: exit 0",
+    "git rev-parse HEAD after: 0c8df3b11d151005ea57489be1f34bb51799aac7",
+    "git status --short: empty outside ignored audit outputs"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/adversarial-0c8df3b.json",
+    "measure/runs/metric_definitions_20261211/adversarial-0c8df3b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

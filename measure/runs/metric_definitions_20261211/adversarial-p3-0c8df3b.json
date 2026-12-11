@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 3: Production equality",
+  "phase_base_sha": "deff7d9e6d7f74158707380ac7d656b254bdd967",
+  "role_base_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "baseline_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "audited_head_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "status": "pass",
+  "summary": "PASS. F6 closed. No Blockers and no new defects in scope. 75 tests pass. 49 probes completed: 12 exit 0 and 37 exit 1. F5 remains deferred.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F5 [Major] Deferred from the first audit. A MISMATCH with a negative collector XP sum still exits 0. Section 9 step 9 requires ERROR. The debt is recorded in measure/tech-debt.md.",
+    "Unspecified: the prior groups remain unchanged. These include duplicate JSON keys, negative zero and exponent token style, the 20-event day probe evidence limit, title and fence syntax, file size, CLI arity, and commit text case."
+  ],
+  "evidence": [
+    "HEAD before and after: 0c8df3b11d151005ea57489be1f34bb51799aac7. The phase base is an ancestor. Git status is clean outside ignored audit artifacts.",
+    "Red 148bc7d75 adds CK-68 to CK-75. Green ea626c88c extends both guards to MISMATCH. I reviewed the exact diff 948183953..HEAD for the evidence directory.",
+    "F6 closed: zero events on both sides and an items difference exits 1. A zero-event school with an identity difference or a week difference also exits 1. A zero-event S2 with a difference in S1 exits 1.",
+    "Section 4 and section 9 step 5: 20 MISMATCH probes cover negative events, lessons, items and active in both source positions, both negative, and negative versus zero in both directions. Every probe exits 1.",
+    "Section 6 EQ-6: one-sided events 0 versus 5, 5 versus 0, 0 versus 1, and 1 versus 0 each pass as MISMATCH. All four use the correct signed diff.",
+    "EQUAL regression: negative values in all five metrics exit 1. Zero events on both sides and on either side alone exit 1. Positive equal events pass. Zero secondary metric counts pass the count guard.",
+    "Section 9 step 8: valid MISMATCH controls for an items difference, nonnegative counts, zero secondary counts and a signed negative difference exit 0. The EQUAL cases with wrong diff and correct nonzero diff exit 1.",
+    "Section 9 step 1: empty EQUAL and empty MISMATCH each fail. ERROR/no_day with step 1 passes. Step 2 fails.",
+    "F5 stays deferred: a negative collector XP sum with MISMATCH still exits 0. The EQUAL negative XP probe remains rejected. No new XP behavior was introduced.",
+    "Full test file exits 0: 75 passes, 0 failures. Both committed evidence files exit 0. A5: the plan claims for tasks 3.1 and 3.7 hold locally.",
+    "49 independent CLI probes completed. Each result matches the expected re-review result, including the deferred F5 case. 12 exit 0, 37 exit 1.",
+    "No framework marker or banned-term filter changed. A4 and A7 do not apply to this implementation. The previous audit read the spec and routing artifacts.",
+    "No production access, network action, code edit or commit occurred. All probe files and test temporary files used a new directory under /tmp. The directory was removed."
+  ],
+  "commands": [
+    "git rev-parse HEAD before and after: 0c8df3b11d151005ea57489be1f34bb51799aac7",
+    "git merge-base --is-ancestor deff7d9e6d7f74158707380ac7d656b254bdd967 HEAD: exit 0",
+    "git diff 948183953..HEAD -- measure/tracks/metric_definitions_20261211/evidence: reviewed exact change",
+    "git diff --check deff7d9e6d7f74158707380ac7d656b254bdd967..HEAD: exit 0",
+    "./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts: exit 0, 75 pass, 0 fail",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts <temporary file>: 49 calls, 12 exit 0, 37 exit 1",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-09-14.md: exit 0, OK verdict=EQUAL stop_reason=none schools=1",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-12-11.md: exit 0, OK verdict=ERROR stop_reason=no_day schools=0",
+    "git status --short: empty"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/adversarial-p3-0c8df3b.json",
+    "measure/runs/metric_definitions_20261211/adversarial-p3-0c8df3b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (run_id 10103)"
+}

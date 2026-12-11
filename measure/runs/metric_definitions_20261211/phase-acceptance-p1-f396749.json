@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 1: Definitions and documents",
+  "baseline_sha": "f396749cb683168ad8a0b14f488086426a7e005a",
+  "phase_base_sha": "8843138073007b73228502c97a88790a14bba418",
+  "role_base_sha": "f396749cb683168ad8a0b14f488086426a7e005a",
+  "audited_head_sha": "f396749cb683168ad8a0b14f488086426a7e005a",
+  "status": "fail",
+  "summary": "The metric definitions, task records and review dispositions meet the substantive Phase 1 criteria. The revised day rule fails the requested ASD-STE100 sample.",
+  "blocking_findings": [
+    "F1 [Blocker] spec.md:301,356: The new day selection instruction contains 38 words. Its final descriptive sentence contains 33 words including rule references. Even without those references, it exceeds 25 words. The QM-6 decision also exceeds 25 words. Split these sentences without changing the selection rule. The requested style check must pass."
+  ],
+  "nonblocking_findings": [
+    "The spec-review role gate exits 1 on the final HEAD because the range includes later spec, plan and implementation commits. The round 2 artifacts are bound to fbfbb40, not the final HEAD. The brief permits this historical review. The plan records the subsequent changes.",
+    "The reviewer family comes from the dispatch brief. The historical result JSON and log do not independently record the model id.",
+    "F12, F14 and F15 were fixed at cb46132ab without a third spec review. The later checker and collector tests show the fixes in effect. The checker validates the JSON fields, not the privacy of arbitrary title text. Both actual evidence titles contain counts or status only.",
+    "The revision record at spec.md:384 says all 13 findings closed in round 2. F12 was partly closed at that time. The plan and round 3 revision entry correctly record its later fix.",
+    "The September evidence meets the weekday, age, school and event limits. The retained counts do not establish that no qualifying day had more events. This is a limitation of the Phase 3 evidence, not a contradiction of the Phase 1 rule."
+  ],
+  "evidence": [
+    "HEAD before and after the audit equals f396749cb683168ad8a0b14f488086426a7e005a. The resolved phase base is 8843138073007b73228502c97a88790a14bba418.",
+    "Plan tasks 1.1, 1.2 and 1.3 are marked [x]. Their last tokens resolve to 3a5aa5d, 025d4ad and fbfbb40. The first commit adds the 300-line spec. The second adds the metric table. The third is the reviewed spec revision.",
+    "The phase 1 doc range 884313807..bfc30d621 contains the spec, metrics and plan plus one unrelated Primary levels plan. Both document diff checks have no whitespace errors. The later range contains subsequent phases. It is not a new Phase 1 code delivery.",
+    "The round 1 JSON and log report six Blockers, six Majors and one Nit. The round 2 JSON and log report a pass with no Blocker, 12 closed findings, one partly closed finding, two Majors and one Nit. Both round 2 SHA fields equal fbfbb4028cf1063ef476d7174e63e850d30e960c.",
+    "A5: the current gate reports only the later committed-file scope failure. The plan's PASS is explicitly the historical round 2 review, not a claim that the role gate passes at f396749. The artifacts support the historical verdict. No Phase 1 automated code test pass is claimed.",
+    "Spec sections 1 to 13 exist. Sections 4.1 and 4.2 and the metrics table each contain M-01 through M-19 in order, with no duplicate in each table. Section 7 includes DSH-9 through DSH-13. All 21 distinct cited directory rule ids occur in the archive.",
+    "The definitions, sources, windows and rule ids agree across both tables. M-16 includes the 3-hour and 10-hour limits and the no-run case. Track 5 owns its implementation.",
+    "Verified the five original spec corrections in adf89b2 and at HEAD. The teacher-home paths and threshold filter, directory licences spelling, Primary max_users, Primary expiry_date and activity.ts:434-440 agree with the source. The later revision adds the null-expiry case.",
+    "Read the Primary activity, platform, school, window, school-rules, teacher-home and usage citations. The named code remains at the cited lines. The Primary dashboard source diff is empty.",
+    "Verified the membership time zone column and class link fields against memberships.ts:64-90 and classes.ts:67-103. The source queries use the matching schema fields.",
+    "All QM-1 through QM-12 have a dated decision. The PM decides ten. The orchestrator decides the constants and the day selection rule only. Neither decision touches spend, a public date, Thai text or deletion.",
+    "Compared fbfbb40..HEAD for spec.md and metrics.md. The five later spec commits are cb46132ab, 86303ea, 4ad0e53aa, 9b9972ec0 and a23db7959. The revision record describes each change. metrics.md has no later change.",
+    "The first evidence file has ERROR/no_day at step 1. Commit a23db7959 changes the rule before d4ce35d records EQUAL. The successful day is Monday, 88 days before the run date, with one school and 355 events. Section 9 and QM-6 specify the same selection rule.",
+    "F12: check-evidence.ts uses fixed error enums, strict JSON objects, recomputed diffs, equal weekly counts and equal rejected counts. Both evidence files use the specified verdicts and fields. The collector tests assert negative_xp, program_not_supported and query_response_invalid.",
+    "F14: dsh-9-windows.pglite.test.ts:122-151 replaces the alert functions and checks both arguments. F15: dsh-13-active-percent.test.ts:152-157 uses two positional arguments, as spec.md:174 now says.",
+    "Review A for the subsequent phase targets the same final HEAD. Its result records directory tests and type checks that pass. These are supporting evidence only, not a new Phase 1 test run.",
+    "No pinned test totals or deferred:pm appear in the three documents. Metric, finding and fixture counts are not test totals.",
+    "ASD-STE100: sampled more than 30 sentences in spec.md:13,15,25,33,59,87,126,174,188,192,203,213,224,228,299,301,302,304,307,308,318,320,356. The revised paragraph on line 301 exceeds both applicable sentence limits."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 884313807: matched",
+    "git diff --stat 884313807..HEAD; git log --oneline 884313807..HEAD: inspected the full range",
+    "git diff 884313807..bfc30d621 -- measure/tracks/metric_definitions_20261211/plan.md: inspected Phase 1 tasks",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/rama-worktrees/metric-final --role spec-review --track metric_definitions_20261211 --phase 'track setup' --baseline fbfbb4028cf1063ef476d7174e63e850d30e960c --result-file /home/daniebo/Desktop/rama-worktrees/metric-final/measure/runs/metric_definitions_20261211/spec-review-fbfbb40.json --log-file /home/daniebo/Desktop/rama-worktrees/metric-final/measure/runs/metric_definitions_20261211/spec-review-fbfbb40.log: exit 1, later committed-file scope",
+    "git show --stat 3a5aa5d 025d4ad fbfbb40 cb46132ab: resolved task commits",
+    "git show adf89b2 --format=short: five spec corrections",
+    "git diff fbfbb40..HEAD -- measure/tracks/metric_definitions_20261211/spec.md measure/tracks/metric_definitions_20261211/metrics.md: reviewed revisions",
+    "git diff --check 884313807..bfc30d621 -- measure/tracks/metric_definitions_20261211: no errors",
+    "git diff --check fbfbb40..HEAD -- measure/tracks/metric_definitions_20261211/spec.md: no errors",
+    "Python read-only checks: exact metric id lists, directory rule citations, decision list, task SHAs, pinned test total search and sentence sample",
+    "git diff 884313807..HEAD -- packages/domain/src/primary-dashboards: empty",
+    "git rev-parse HEAD: matched final audited HEAD"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/phase-acceptance-p1-f396749.json",
+    "measure/runs/metric_definitions_20261211/phase-acceptance-p1-f396749.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

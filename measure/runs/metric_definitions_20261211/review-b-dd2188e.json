@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 2: Collector read side",
+  "phase_base_sha": "00ed4fd0c597a77e95514c61ae834df841cce14c",
+  "role_base_sha": "dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+  "baseline_sha": "dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+  "audited_head_sha": "dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+  "security_applicability": "applicable",
+  "head_current": true,
+  "status": "pass",
+  "summary": "The Phase 2 confirmation audit passes at the new HEAD. The collector and its reviewed dependencies are unchanged. All three requested checks pass. The previous verdict and recorded late-finding dispositions remain unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD before and after the audit is dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107. The supplied phase base resolves and the role base equals HEAD.",
+    "The phase diff includes collector source and tests that process student activity and school membership, so security review is applicable. The merged range also includes other-track primary-books work and Phase 3 evidence checker changes; this confirmation is scoped to Phase 2.",
+    "git diff --stat af28c9ab9 HEAD -- packages/domain/src/directory is empty. The diff for the collector, directory types, dashboard bounds helpers and db-contract.ts is also empty.",
+    "collect-student-day.ts:65-67,80-101,215,254 uses fixed error codes for response guard failures. parseRow discards the Zod issues and the rejected raw row. This confirmation does not extend that guarantee to arbitrary exceptions from the injected database or view.",
+    "collect-student-day.ts:110-111,225,255 validates the school UUID before case normalisation and deduplicates coverage. Case variants represent the same UUID, not distinct UUIDs.",
+    "collect-student-day.ts:114-115,158,207 retains the explicit unscoped read reason and requires the injected database. Lines 161-174 issue SELECT statements with bound membership IDs.",
+    "student-day-sql.ts:21-42 validates the day and builds a parameterised SELECT with fixed table names. No collector write or transaction is present.",
+    "collect-student-day.ts:236-266 projects the specified fact and coverage fields. The privacy and response guard tests pass without printing private fixture values.",
+    "The directory suite passes with 13 files and 174 tests, and both check-types and eslint exit 0.",
+    "A2 and A6 do not apply to the collector confirmation. The collector has no publication operation, and the existing Phase 2 acceptance record documents the late findings as tech debt."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after): dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107",
+    "git rev-parse --verify 00ed4fd0c597a77e95514c61ae834df841cce14c: exit 0",
+    "git diff --stat af28c9ab9 HEAD -- packages/domain/src/directory: empty",
+    "git diff --name-only 00ed4fd0c597a77e95514c61ae834df841cce14c..HEAD: collector, Measure records, architecture pin and separate primary-books changes",
+    "git diff --quiet af28c9ab9 HEAD -- packages/domain/src/directory packages/types/src/directory packages/domain/src/primary-dashboards/activity.ts packages/domain/src/primary-dashboards/window.ts packages/domain/src/db-contract.ts: exit 0",
+    "pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__: exit 0, 13 files and 174 tests passed",
+    "pnpm --filter @reading-advantage/domain check-types: exit 0",
+    "pnpm --filter @reading-advantage/domain exec eslint src/directory: exit 0",
+    "git status --porcelain: empty"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/review-b-dd2188e.json",
+    "measure/runs/metric_definitions_20261211/review-b-dd2188e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (run_id 10102)"
+}

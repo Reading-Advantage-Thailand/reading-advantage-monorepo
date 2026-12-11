@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "metric_definitions_20261211",
+  "phase": "track setup",
+  "baseline_sha": "b2fa1ae8863e4a6c171c356de243e81b50c6b8f3",
+  "audited_head_sha": "b2fa1ae8863e4a6c171c356de243e81b50c6b8f3",
+  "status": "fail",
+  "summary": "Six Blockers, six Majors, and one Nit. The documents cover the read side and the required test categories. The denominator, alert, attribution, equality, retention and function contracts need corrections.",
+  "paraphrase": {
+    "proposes": "The track defines the dashboard metrics and computes one day of Primary student facts. It returns rows and coverage without writing them. An injected view supplies school attribution and term keys. The track checks the results against Primary counts on fixtures and one closed production day.",
+    "current_system": "Primary counts activity from user activity, XP logs and completed lesson steps. Its queries use Bangkok calendar days and each student's current school and role. Primary uses all students for its active percent and current class links for class activity. The directory contracts instead require day-based school attribution, student seats, dated class links and feed coverage."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] spec.md sections 4 and 7, M-10/M-11 and T-13.1: The denominator counts all unreleased seat rows, but the fixture includes a teacher with a seat and requires a denominator of three. Rationale: DSH-13 excludes teachers and admins. Neither the source query nor the input contract specifies a student-role filter; the seat rows have no role column (directory/schema/licences.ts:115-128).",
+    "F2 [Blocker] spec.md section 4, M-14: The definition compares a rounded percent with the limit, but lowActivityAlert accepts raw active and total counts. Rationale: school-rules.ts:61-65 uses an exact ratio. For 29 active students of 98, M-10 rounds to 30 but the Primary rule raises an alert. Specify the raw counts, the no-seats case and the day difference passed to licenseEndsSoonAlert.",
+    "F3 [Blocker] spec.md sections 5 and 6, C-2 and EQ-4: The SQL discards events of a person whose current role is not STUDENT before the historical view can resolve that person. Rationale: DSH-10 requires the membership on the day. A former student who is now a teacher loses valid facts during a correction. The current-role filter belongs to the current-school comparison; the historical view needs eligibility information and a test for this case.",
+    "F4 [Blocker] spec.md sections 6 and 9, EQ-3: The production check claims the no-transfer condition holds by construction, but the default view only reads the current school. Rationale: Equality of the current school and itself cannot establish the absence of a transfer after the day. State that production proves parity under current attribution only, and use the historical view fixture to prove transfer behavior. The day probe must also count distinct schools, not just events.",
+    "F5 [Blocker] spec.md sections 3 and 7, DSH-11 and T-11.3: The correction guard accepts an open term without checking whether its end day plus one year has passed. Rationale: An open term can remain open after the retention limit. DSH-11 requires corrections inside the retention window, and PRV-4 defines that limit. Specify this case and test the boundary without changing any retention job.",
+    "F6 [Blocker] spec.md sections 8 and 13, tasks 2.1 and 2.2: The spec names pure functions but does not define their input and output contracts. Rationale: Red must decide the shapes for school and class rows, seat eligibility, coverage lookup and correction errors. Define these contracts and the Red stubs for the functions that the tests import, not only collectStudentDay."
+  ],
+  "nonblocking_findings": [
+    "F7 [Major] spec.md sections 4 and 7, M-12/M-13: M-12's source does not restrict rows to the school, and M-13's source omits the subject. Neither source states day <= X. Rationale: These filters are in the metric definitions. A later fact or a fact in another scope can give a wrong last day. Add fixtures with those rows.",
+    "F8 [Major] spec.md sections 5 and 7, C-8 and M-05: No test asserts a negative day XP sum gives negative_xp, or checks the exact last event instant. Rationale: T-10.1 only checks five counts and the row parse. The row contract accepts null for last_event_at, so a build that never computes it can pass.",
+    "F9 [Major] spec.md section 4 and metrics.md, Primary status and source citations: M-02 says Yes in metrics.md but has no standalone Primary count. M-12 cites a threshold filter, not a days-since output. M-17 omits the null expiry case. Rationale: activity.ts:123-124, teacher-home.ts:159-172 and usage.ts:55-57,113 demonstrate the differences. The five corrections did not resolve these remaining source descriptions.",
+    "F10 [Major] spec.md section 4, M-16: The metric cites Q12 limits but metrics.md omits the three-hour and ten-hour boundaries and the no-run case. Rationale: DSH-3 states these conditions. Track 5 owns the implementation, but this track owns the written definition.",
+    "F11 [Major] spec.md sections 4 and 7, M-11/T-13.4: The class source groups only classes with a qualifying holder, and the fixture specifies membership counts but not exact class percentages or empty classes. Rationale: DSH-6 requires a row per class and DSH-13 requires no_seats for a subject without seats. A class that has no eligible holder can disappear instead of returning the required state.",
+    "F12 [Major] spec.md sections 9 and 13, task 3.1: The output rule forbids ids and URLs, but it does not say how to handle an exception from a query or schema parse. Rationale: An unhandled error can include input values. Specify a safe error summary and a whitelist of evidence fields for EQUAL and MISMATCH. A grep for an unnamed school or student name is not a falsifiable acceptance check.",
+    "F13 [Nit] spec.md section 4 and metrics.md: The Primary licence and window citations are not exact in four places. Rationale: platform.ts:71-72 gives the licensed totals, not :70-71. usage.ts:60 and :115-120 return seat usage, not :58,115 alone. Update the stale M-13 correction text and distinguish the actual directory schema declaration lines from the SQL table-name lines."
+  ],
+  "evidence": [
+    "HEAD matched b2fa1ae8863e4a6c171c356de243e81b50c6b8f3 before and after source reads. All repository source reads used git show HEAD or git grep HEAD.",
+    "Read the standard, audit contract, project index, product, tech stack and workflow. Reviewed the PM plan sections 5 and 6, archived contract DSH-1 to DSH-13, ACC-7, REL-1 to REL-3, SEAT-1, SYN-10, MAP-1 to MAP-6, PRV-2 and PRV-4. Read accepted-risks.md and did not reopen an accepted item.",
+    "Code check 1: activity.ts:35-37 gives the Bangkok date expression from a UTC timestamp without zone. Code check 2: :69-78 supplies half-open UTC bounds. Code check 3: :86-95 links current classroom_students to users and classrooms in the scope school.",
+    "Code check 4: activity.ts:102-110 uses current school and STUDENT; the platform scope excludes null school ids. Code check 5: :118-125 uses UNION ALL over all three events with done status and a non-null done_at. Code check 6: :133-146 filters the window and selects distinct students.",
+    "Code check 7: activity.ts:171-181 counts all students as total and rounds percent. Code check 8: :208-214 counts all events. Code check 9: :223-232 counts ARTICLE_READ rows. Code check 10: :241-250 sums only xp_logs.xp_earned and returns zero for an empty sum.",
+    "Code check 11: activity.ts:348-357 gives active class counts. Code check 12: :384-392 formats the maximum instant as UTC. Code check 13: :415-462 returns each school, including schools with zero activity; its last_by CTE is :434-440.",
+    "Code check 14: platform.ts:12,33 specifies seven days. Code check 15: school.ts:44,260-263 specifies a 30-day alert window independently of the range. Code check 16: window.ts:13-24 includes the final day and excludes the following midnight.",
+    "Code check 17: school-rules.ts:6,10 defines both limits and :61-75 defines the alert predicates. Code check 18: teacher-home.ts:159-172 and teacher-contracts.ts:4 implement an inactivity threshold. Code check 19: usage.ts:39,50-61,71-88,99-123 reads end dates, max_users, current student counts and days to the nearest end.",
+    "Code check 20: schema/progress.ts:8-22 and schema/analytics.ts:10-18 define the event fields and UTC timestamp columns. Code check 21: schema/primary-books.ts:134-155 defines student_id, status and done_at. Code check 22: schema/users.ts:26-48 defines text person ids, nullable UUID schools and uppercase roles.",
+    "Code check 23: schema/licenses.ts:8-31 defines max_users, start_date and expiry_date but no subject or term. Code check 24: schema/classrooms.ts:7-36 defines current links. Code check 25: directory/schema/classes.ts:67-99 defines dated links and lowercase class roles via enums.ts:30-33.",
+    "Code check 26: directory/schema/reports.ts:30-63,100-114,179-198 defines day facts, feed status and coverage. Code check 27: directory/types common.ts:48-56 maps Primary, Reading, Storytime and Games to English. Code check 28: entities.ts:205-216,258-264 defines the result contracts; common.ts:110-136 accepts text person ids and UUID school ids.",
+    "Code check 29: directory/schema/licences.ts:47-89,112-155 defines licence fields, seat release, and seat uniqueness. Code check 30: db-contract.ts:353-356 returns the raw database unchanged; privileged.ts:13-35 creates a separate connection with a one-connection pool. The comparison can pass a read-only transaction to both query sets.",
+    "Checked the five changes in adf89b2. The teacher-home paths, directory licence spelling, max_users and expiry_date distinction, and last_by line range are correct. The null expiry detail and the source scope omissions remain.",
+    "All M-01 through M-19 have rows, units, windows, source descriptions, rule ids and Primary status. The cited rule ids exist. M-01 through M-08 and M-09's raw active count have matching source fields. M-10 through M-14 need the scope or contract corrections above. M-15 and M-17 through M-19 have matching table fields. M-16 is a required definition with implementation assigned to track 5.",
+    "The test list includes every rule DSH-9 through DSH-13, transfer day, late correction, zero versus absent, missed day, denominator and PRV-2. Read seedDashboard and primary-dashboards-activity.pglite.test.ts; the quoted seed events and midnight boundaries match. The existing PGlite harness is reusable.",
+    "Read acceptance rows for 1.1 through 3.2. Each names a deliverable. Section 13 needs the contract and evidence changes in the findings. The eight QM questions have a default and a named decider. None sets a spend, public date, Thai text or deletion.",
+    "The hard limits prohibit production writes, migrations, sign-in changes and a directory database. The plan has no deferred:pm line. No production connection was opened.",
+    "Sampled more than 40 prose sentences across spec.md sections 1, 3, 5, 6, 9, 10 and 12, and the metrics.md reading instructions. The sampled complete prose sentences fit the 25-word limit, with code and file paths excluded. No pinned test count appears in the three documents."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after): matched the supplied SHA",
+    "git show HEAD:<track, archive, project context, domain, db and types paths>: read-only source review",
+    "git show adf89b2 --format=short -- measure/tracks/metric_definitions_20261211/spec.md: five corrections reviewed",
+    "git grep -n <database symbols> HEAD -- packages/db/src packages/domain/src/db-contract.ts",
+    "git ls-tree -r --name-only HEAD packages/domain/src/directory"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/spec-review-b2fa1ae.json",
+    "measure/runs/metric_definitions_20261211/spec-review-b2fa1ae.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

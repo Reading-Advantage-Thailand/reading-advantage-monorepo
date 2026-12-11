@@ -1,0 +1,93 @@
+{
+  "manifest_version": 1,
+  "track_id": "metric_definitions_20261211",
+  "title": "Metric definitions and collector",
+  "closeout_date": "2026-12-11",
+  "role": "measure-closeout",
+  "pre_closeout": {
+    "audited_head_sha": "3596559c9f635343a39d78323585485f4cc1a17a",
+    "current_head_at_role_start": "7f96f56b9aa883c5eda33bee5c25d83b90ad2642",
+    "provenance_match": true,
+    "provenance_source": "measure/runs/metric_definitions_20261211/final-acceptance-3596559.json audited_head_sha equals the final acceptance head 3596559c9; the current HEAD 7f96f56 descends from it",
+    "plan_markers_before": "12 [x], 0 [~], 0 [ ], 1 [b] (task 4.1 with deferred:closeout)",
+    "plan_markers_after": "13 [x], 0 [~], 0 [ ], 0 [b]",
+    "deferred_tasks_remaining": "none; task 4.1 is [x] with the done SHA 3596559",
+    "owner_informed": "The orchestrator handed task 4.1 to the closeout role after the role gate PASS; the PM order of 2026-12-10 23:35 already carries the push word",
+    "a5_false_claim": "pass; no PASS=N, FAIL=0 or all-checks-pass text in plan.md or spec.md; the plan counts match the committed evidence file (355 events, 0 lessons, 46 items, 677 XP, 17 active, 25 week active)",
+    "a6_registry_note": "pass; the archived row states the delivered collector read side and evidence checker, the EQUAL verdict of 2026-09-14, and the tech-debt findings; it claims no resolved state that a red test contradicts",
+    "a9_archived_track_path": "pass; no test, script or support file hardcodes measure/tracks/metric_definitions_20261211/; the only matches are historical text inside the track's own spec and evidence files"
+  },
+  "final_acceptance": {
+    "file": "measure/runs/metric_definitions_20261211/final-acceptance-3596559.json",
+    "log": "measure/runs/metric_definitions_20261211/final-acceptance-3596559.log",
+    "status": "pass",
+    "audited_head_sha": "3596559c9f635343a39d78323585485f4cc1a17a",
+    "blocking_findings": [],
+    "phase_acceptances": "phase-acceptance-p1-3596559.json (Phase 1 at the final head); phase-acceptance-0c8df3b.json (Phase 2); phase-acceptance-p3-0c8df3b.json (Phase 3); each status pass and each audited head an ancestor of or equal to the final head"
+  },
+  "archive_move": {
+    "from": "measure/tracks/metric_definitions_20261211/",
+    "to": "measure/archive/metric_definitions_20261211/",
+    "method": "git mv, then an explicit pathspec commit",
+    "registry_row": "the active row and its status line were removed; a new [x] row sits at the top of Archived Tracks with the ./archive/metric_definitions_20261211/ link",
+    "registry_description_matches_metadata": true,
+    "metadata": "status done; completed 2026-12-11; updated_at 2026-12-11T00:00:00Z; actual_tasks 13; description equal to the registry Description line",
+    "plan": "task 4.1 is [x] with the done SHA 3596559, a facts-changed list (none), the QM-1 to QM-12 record pointer and the tech-debt note"
+  },
+  "task_shas": [
+    "3a5aa5d spec.md",
+    "025d4ad metrics.md and the five spec corrections",
+    "fbfbb40 spec review round 2 pass",
+    "f4fb63c Phase 2 Red tests; df7405a the strengthened tests",
+    "b58bcc8 Phase 2 Green; 759f343 and b4a7fb6 V2 pin; 74cd20e review A fix; 26dd069 adversarial fix; 5ed665c round four fix",
+    "d4ce35d Phase 3 production equality",
+    "0505471 Phase 3.2 Red; 73e27db checker Green",
+    "cf146b6 Phase 3.4 Red; 667368f checker Green",
+    "148bc7d Phase 3.6 Red; ea626c8 checker Green",
+    "3596559 final acceptance head and task 4.1 done SHA",
+    "deff7d9e6 PR #30 merge to master"
+  ],
+  "gates": {
+    "generated_check_command": "GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' supplied in the environment, because measure/gates.json is absent. measure/generated was stale at sourceRevision 47634d10d; generate.sh refreshed architecture.json and routes.md to 7f96f56b9, and both were staged before the gate.",
+    "closeout_role_gate": "PASS: closeout gate passed, exit 0",
+    "doctor": "bash measure/doctor.sh, exit 0",
+    "tech_debt_cap": "wc -l measure/tech-debt.md is 50 or fewer",
+    "project_tests_rerun": "the final acceptance reran the domain directory vitest suite (174 tests), check-types, lint, architecture:check and the checker suite (75 tests) at 3596559, all exit 0; the closeout changes no product file",
+    "post_move_project_gate": "not run through heavy-run.sh: the only committed change is measure metadata and evidence, and the final acceptance already ran the project gates at the same product tree"
+  },
+  "a9_archived_track_path": {
+    "status": "pass",
+    "tests_and_scripts_hits": 0,
+    "hits": [],
+    "historic_evidence_hits": "the archived spec.md section 13 rows and the evidence command comments name measure/tracks/metric_definitions_20261211/; they are records of what ran before the move and are not executable test paths",
+    "post_move_rerun": "grep over tests, scripts and measure after the move: 0 executable hits"
+  },
+  "retained_evidence": [
+    "measure/archive/metric_definitions_20261211/ (plan.md, metadata.json, spec.md, metrics.md, red-tests.md, evidence/, this manifest)",
+    "measure/runs/metric_definitions_20261211/ (the final acceptance PASS at 3596559 and its log, every phase acceptance, review A and B, adversarial and spec-review round results and every Red and Green log, including the older f396749, dd2188e and 9481839 history files)",
+    "measure/generated/architecture.json and measure/generated/routes.md refreshed to 7f96f56b9 and committed",
+    "measure/tracks.md (the archived row with the metadata description)"
+  ],
+  "artifact_cleanup": {
+    "policy": "No bulky run artifact was deleted. The orchestrator named none.",
+    "deleted": [],
+    "kept": [
+      "the final acceptance evidence and its log",
+      "every phase acceptance, review and adversarial result and log",
+      "the worktree /home/daniebo/Desktop/rama-worktrees/metric-final is removed after the evidence copy; diff -rq between the worktree runs folder and the main runs folder printed nothing"
+    ]
+  },
+  "lessons_learned_updates": "measure/lessons-learned.md stays unchanged; the closeout surfaced no new recurring pattern.",
+  "tech_debt_updates": "measure/tech-debt.md stays unchanged; row 49 already holds A11, A12, ADV-7 to ADV-9, F5, F6 and B-F2.",
+  "commands": [
+    "cp -rn rama-worktrees/metric-final/measure/runs/metric_definitions_20261211/. measure/runs/metric_definitions_20261211/; diff -rq between the two folders printed nothing",
+    "git mv measure/tracks/metric_definitions_20261211 measure/archive/metric_definitions_20261211",
+    "grep -rn measure/tracks/metric_definitions_20261211 over tests, scripts and measure: 0 executable hits",
+    "bash measure/generate.sh; staged measure/generated/architecture.json and measure/generated/routes.md",
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role closeout --track metric_definitions_20261211 --phase track --baseline 3596559c9f635343a39d78323585485f4cc1a17a --result-file measure/runs/metric_definitions_20261211/closeout-7f96f56.json --log-file measure/runs/metric_definitions_20261211/closeout-7f96f56.log -> PASS: closeout gate passed, exit 0",
+    "bash measure/doctor.sh -> exit 0",
+    "wc -l measure/tech-debt.md -> 50"
+  ],
+  "blocking_findings": [],
+  "retry_recommendation": "none"
+}

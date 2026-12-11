@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 3: Production equality",
+  "baseline_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "role_base_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "phase_base_sha": "deff7d9e6d7f74158707380ac7d656b254bdd967",
+  "audited_head_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "All 75 checker tests and 18 local privacy checks pass. The new MISMATCH guards disclose no sensitive input. No blocking finding remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "B-F2 residual: the title text beyond a URL or UUID is unrestricted; the spec states no title shape; the committed titles are clean"
+  ],
+  "evidence": [
+    "HEAD before and after: 0c8df3b11d151005ea57489be1f34bb51799aac7. The tracked working tree remained clean.",
+    "Security is applicable: the phase diff adds an evidence validator and tests. The remediation diff changes check-evidence.ts, check-evidence.test.ts and red-tests-checker.md.",
+    "75 of 75 checker tests passed. CK-68 to CK-75 exercise the new MISMATCH guards and controls. CK-59 to CK-61 retain the diagnostic privacy checks.",
+    "18 of 18 independent invalid-input and privacy checks passed. Each file was rejected with exit 1. Neither output stream contained the synthetic URL, UUID or marker.",
+    "The 18 local checks repeat the prior 11 cases and add six MISMATCH guard failures and one EQUAL XP guard failure. All seven expected guard messages occurred. The temporary directory was removed.",
+    "check-evidence.ts:271-299 uses fixed diagnostic text, schema-validated labels and constant metric field names. The new code reads no path and starts no process.",
+    "B-F1 remains fixed: the remediation does not modify the diagnostic sanitization at check-evidence.ts:105-138 and 223-228. The earlier privacy tests pass on this HEAD.",
+    "B-F2 remains nonblocking per the prior scope decision. spec.md:308, 320 and 375 define the schema and title structure but no title content rule.",
+    "Grep found zero matching lines for URLs, UUIDs, connection strings, secret keys and sensitive identity keys in each of three evidence Markdown files.",
+    "The two committed production evidence files have no changes since the prior review. The counts-only evidence and read-only requirement remain unchanged. No production access occurred."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short (before and after)",
+    "git diff --name-status deff7d9e6d7f74158707380ac7d656b254bdd967..HEAD",
+    "git diff 948183953..HEAD -- measure/tracks/metric_definitions_20261211/evidence",
+    "./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 0, 75 passed)",
+    "Python temporary-directory checks with subprocess.run fixed argv (18 of 18 passed; directory removed)",
+    "grep -Eic for URLs, UUIDs, connection strings, secret and identity keys in evidence/*.md (zero matches in each of three files)",
+    "git diff --exit-code 948183953..HEAD -- measure/tracks/metric_definitions_20261211/evidence/equality-2026-09-14.md measure/tracks/metric_definitions_20261211/evidence/equality-2026-12-11.md (exit 0)"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

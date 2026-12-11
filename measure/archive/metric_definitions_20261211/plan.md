@@ -46,4 +46,7 @@ Gates: TDD Red then Green on different families. Spec review on a family other t
 
 ## Phase 4: Closeout
 
-- [b] 4.1 Closeout. The Phase 1, 2 and 3 acceptances and the final acceptance passed at the final head (final-acceptance-3596559.json). The closeout role archives the card, records the run evidence and pushes master. deferred:closeout Task 4.1
+- [x] 4.1 Closeout. The Phase 1, 2 and 3 acceptances and the final acceptance passed at the final head (final-acceptance-3596559.json). The closeout role archived the card on 2026-12-11, recorded the run evidence and pushed master. Done SHA `3596559` (the final acceptance head) and the closeout record `closeout-7f96f56`.
+  - Facts changed: none. No price, date, status, number or name moved.
+  - The answers to QM-1 to QM-12 are recorded in spec.md section 12.
+  - Nonblocking findings A11, A12, ADV-7 to ADV-9, F5, F6 and B-F2 stay in measure/tech-debt.md row 49, as the escalation key records.

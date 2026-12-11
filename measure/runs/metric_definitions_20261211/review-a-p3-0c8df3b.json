@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 3: Production equality",
+  "baseline_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "phase_base_sha": "deff7d9e6d7f74158707380ac7d656b254bdd967",
+  "role_base_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "audited_head_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "status": "pass",
+  "summary": "All routed findings in this re-review are fixed. All 75 checker tests, both evidence files and both closeout tests pass. No new finding remains within the review scope.",
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matched 0c8df3b11d151005ea57489be1f34bb51799aac7 before and after the audit. The phase base is an ancestor. The exact phase diff has 19 files and no change to the collector or Primary dashboard code.",
+    "Read the remediation diff 948183953..HEAD, the phase plan, spec section 9, EQ-6, metadata, Red and Green records, and the merged tech debt row. The prior review read the routing artifacts on the same track. No separate strategy file or changed exported symbol exists.",
+    "A-P3-2 fixed: check-evidence.ts:271-277 rejects a school with zero events on both sides for either completed verdict. CK-68 rejects the original MISMATCH defect. CK-69 accepts a MISMATCH with events on one side only. Removing the guard fails CK-68; changing the conjunction to a disjunction fails CK-69.",
+    "F2 fixed: check-evidence.ts:278-285 validates nonnegative events, lessons, items and active counts on both sides for either completed verdict. CK-70 to CK-74 reject the negative source counts. CK-75 retains the valid MISMATCH with a nonzero diff. Removing the collector check fails CK-71; removing the Primary check fails CK-74; removing both fails CK-72.",
+    "The existing EQUAL XP guard remains at check-evidence.ts:295-298. Its removal fails CK-56. The MISMATCH XP case remains deferred as F5/F6 under the recorded escalation. No deferred or unspecified case is reopened.",
+    "The date, school count, equality, difference and no_day rules from the prior audit remain unchanged. All earlier tests CK-1 to CK-67 pass. The new rules leave incomplete ERROR records valid.",
+    "Red reproduction with the 948183953 checker and current tests gives 69 pass and 6 fail. CK-68 and CK-70 to CK-74 fail for the expected exit status. Both controls CK-69 and CK-75 pass. The current full suite gives 75 pass and 0 fail. All temporary copies were removed.",
+    "A-P3-7 fixed: wc -l measure/tech-debt.md reports 50. The required housekeeping row remains. Both closeout tests exit 0 (AI 11 pass, science 9 pass). Both deferred-findings records now share their track row.",
+    "A5: the phase plan tasks 3.6 and 3.7 cite 148bc7d and ea626c8. The Red and Green test claims match the reproduced exits. Both committed evidence files pass and their numbers are unchanged. The original production comparison was not repeated.",
+    "A4: CK-3 and CK-4 reject an empty or missing schools list. An independent missing-file input exits 1. A3: the tests assert labeled verdict outputs and actual integer counts. No orchestration script or framework contract test changed.",
+    "The temporary comparison script directory remains absent. No production or network access occurred. The round limit is recorded in metadata.json. No new defect in the changed lines remains."
+  ],
+  "commands": [
+    "git rev-parse HEAD before and after: 0c8df3b11d151005ea57489be1f34bb51799aac7; git merge-base --is-ancestor deff7d9e6 HEAD: exit 0",
+    "git diff --stat deff7d9e6..HEAD; git diff --check deff7d9e6..HEAD: exit 0; git diff 948183953..HEAD -- measure/tracks/metric_definitions_20261211/evidence",
+    "./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts: exit 0, 75 pass, 0 fail",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-09-14.md: exit 0, OK verdict=EQUAL stop_reason=none schools=1",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-12-11.md: exit 0, OK verdict=ERROR stop_reason=no_day schools=0",
+    "Python TemporaryDirectory under /tmp/opencode with six independent mutations and tsx --test --test-name-pattern: CK-68, CK-69, CK-71, CK-74, CK-72, CK-56 each exit 1 on expected status mismatch",
+    "Python TemporaryDirectory with 948183953 checker and current 75 tests: exit 1, 69 pass and 6 fail; temporary directory removed",
+    "wc -l measure/tech-debt.md: 50",
+    "pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts: exit 0, 11 pass",
+    "pnpm --filter science-advantage exec vitest run --config vitest.unit.config.ts lib/__tests__/housekeeping-phase12-closeout.test.ts: exit 0, 9 pass",
+    "tsx checker on nonexistent /tmp/opencode/metric-review-nonexistent-evidence-10101.md: exit 1",
+    "test ! -e /tmp/metric-defs-3.1: exit 0; git diff --exit-code deff7d9e6..HEAD -- packages/domain/src/directory packages/domain/src/primary-dashboards: exit 0; git status --short: empty"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/review-a-p3-0c8df3b.json",
+    "measure/runs/metric_definitions_20261211/review-a-p3-0c8df3b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": []
+}

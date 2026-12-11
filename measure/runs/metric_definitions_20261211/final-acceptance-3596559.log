@@ -1,0 +1,29 @@
+Final acceptance log for track metric_definitions_20261211.
+
+Verdict: PASS. Audited HEAD 3596559c9f635343a39d78323585485f4cc1a17a equals the role base and did not move during the audit.
+
+Checks and exit status:
+1. Phase acceptances and role gates: Phase 1 passes at 3596559c9, Phase 2 and Phase 3 pass at 0c8df3b11 (an ancestor of HEAD). Exactly one passing result per phase; the older f396749 results are fail. All three role-gate runs exit 0.
+2. Plan: tasks 1.1 to 3.7 are [x] and all 18 commit tokens resolve. Task 4.1 is the only open task. No pinned test count, no deferred:pm. Seven Late finding lines match the contract form. The escalation key in metadata.json covers the extra rounds (cause class: an input class found one form at a time).
+3. Commands on this head, all exit 0: directory vitest 174 tests, check-types, lint (0 errors, 38 warnings), architecture:check --policy v2, checker tsx --test 75 tests, checker on equality-2026-09-14.md (EQUAL) and equality-2026-12-11.md (ERROR no_day). doctor.sh exits 0.
+4. Nonblocking items consistent: tech-debt.md row 49 holds A11, A12, ADV-7 to ADV-9, F5, F6, duplicate keys, limits, A-P3-6 and the B-F2 residual; the file holds 50 lines with the housekeeping row restored.
+5. Hard limits: no URL, UUID, id or secret in the evidence (grep exit 1); /tmp/metric-defs-3.1 absent; no migration, no sign-in change, no dashboard edit in the track diff; spec section 13 rows verified (row 3.2 belongs to the open closeout task 4.1).
+6. No stale artifact: every result names its audited_head_sha. The one later commit after 0c8df3b11 (3596559c9) changes only spec.md of the track; Phase 1 acceptance at this exact HEAD reviewed that diff (editorial, no rule change) and passed; the collector and checker diffs are empty.
+
+Anti-pattern audit: A5 pass (no false claim; plan counts match the evidence file), A6 pass (registry note states no false pass; staleness is nonblocking), A9 pass (no archived track path in tests/*.sh).
+
+Result JSON: measure/runs/metric_definitions_20261211/final-acceptance-3596559.json
+
+MEASURE_AGENT_RESULT
+role: measure-final-acceptance
+status: complete
+track: metric_definitions_20261211
+phase: final acceptance (Phases 1-3 verified; Phase 4 closeout stays open)
+commits: none (report-only; audited HEAD 3596559c9)
+tests_run: role-gate x3 exit 0; vitest src/directory/__tests__ 174 passed exit 0; domain check-types exit 0; domain lint exit 0 (0 errors, 38 warnings); pnpm architecture:check --policy v2 exit 0; tsx --test check-evidence.test.ts 75 passed exit 0; check-evidence.ts on equality-2026-09-14.md exit 0 (EQUAL) and equality-2026-12-11.md exit 0 (ERROR no_day); bash measure/doctor.sh exit 0
+files_changed: measure/runs/metric_definitions_20261211/final-acceptance-3596559.json, measure/runs/metric_definitions_20261211/final-acceptance-3596559.log
+plan_updates: none written (report-only); task 4.1 stays open for the closeout
+known_failures: none
+handoff: Route the track to measure-closeout. The closeout archives the card, marks 4.1 done with its result, refreshes the measure/tracks.md registry entry and writes the section 13 row 3.2 closeout note with the facts-changed list. Nonblocking notes for the orchestrator: the registry status line predates the Phase 2/3 completion; Review A and Review B share the openai family at 0c8df3b (recorded deviation); the spec.md-only later commit is covered in substance by the Phase 1 acceptance at the final head.
+dispositions: none
+END_MEASURE_AGENT_RESULT

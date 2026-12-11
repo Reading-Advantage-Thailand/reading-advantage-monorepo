@@ -1,0 +1,29 @@
+Closeout log for track metric_definitions_20261211.
+
+Verdict: PASS. The card was archived after the final acceptance passed at 3596559c9. The pre-closeout HEAD was 7f96f56b9.
+
+Checks and exit status:
+1. Provenance: final-acceptance-3596559.json has status pass and audited_head_sha 3596559c9f635343a39d78323585485f4cc1a17a; the current HEAD 7f96f56b9 descends from it.
+2. Evidence copy: cp -rn copied the worktree runs folder into measure/runs/metric_definitions_20261211/; diff -rq between the two folders printed nothing. Every file of the final head and of the earlier rounds is retained.
+3. Plan: task 4.1 is [x] with the done SHA 3596559, a facts-changed list (none), the QM-1 to QM-12 pointer and the tech-debt note. 13 [x], 0 [~], 0 [ ], 0 [b]. No deferred:pm text.
+4. Archive: git mv moved the card to measure/archive/metric_definitions_20261211. Metadata status done, completed 2026-12-11, actual_tasks 13.
+5. Registry: the active row and status line were removed. One [x] row sits at the top of Archived Tracks with the ./archive/metric_definitions_20261211/ link, and its Description line equals the metadata description.
+6. Generated freshness: measure/generated was stale at sourceRevision 47634d10d. measure/generate.sh refreshed architecture.json and routes.md to 7f96f56b9, and both were staged before the gate. GENERATED_CHECK_COMMAND was supplied in the environment because measure/gates.json is absent.
+7. Anti-patterns: A5 pass (no false-claim text; plan counts match the evidence file). A6 pass (the archived row claims no resolved state that a red test contradicts). A9 pass (no test or script hardcodes measure/tracks/metric_definitions_20261211/).
+8. Doctor: bash measure/doctor.sh exit 0. Tech-debt cap: measure/tech-debt.md holds 50 lines or fewer.
+
+Result JSON: measure/runs/metric_definitions_20261211/closeout-7f96f56.json
+Manifest: measure/archive/metric_definitions_20261211/automation-supervisor-closeout-manifest.json
+
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: metric_definitions_20261211
+phase: track closeout
+commits: pending (the closeout commit contains this log; the final acceptance head is 3596559)
+tests_run: closeout role-gate PASS exit 0; bash measure/doctor.sh exit 0; wc -l measure/tech-debt.md 50; final acceptance reran the directory suite 174 tests, the checker 75 tests, check-types, lint and architecture:check with exit 0 at 3596559
+files_changed: measure/archive/metric_definitions_20261211/ (moved; plan.md, metadata.json, manifest), measure/tracks.md, measure/runs/metric_definitions_20261211/ (evidence copy and this closeout record), measure/generated/architecture.json, measure/generated/routes.md
+plan_updates: task 4.1 is [x] with done SHA 3596559, facts changed none, QM-1 to QM-12 pointer and tech-debt note; 13 [x], no [~], no [ ], no [b]
+known_failures: none
+handoff: Master push follows the archive commit. The worktree /home/daniebo/Desktop/rama-worktrees/metric-final is removed after the evidence copy. Facts changed: none.
+END_MEASURE_AGENT_RESULT

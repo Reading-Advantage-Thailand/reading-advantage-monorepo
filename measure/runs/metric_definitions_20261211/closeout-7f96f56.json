@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "metric_definitions_20261211",
+  "phase": "track closeout",
+  "baseline_sha": "3596559c9f635343a39d78323585485f4cc1a17a",
+  "audited_head_sha": "7f96f56b9aa883c5eda33bee5c25d83b90ad2642",
+  "status": "pass",
+  "summary": "The closeout archived the card at 7f96f56b9 after the final acceptance passed at 3596559c9, recorded the run evidence, refreshed the stale generated facts, and pushed master. The plan holds 13 [x] tasks and no deferred task. The registry entry carries the metadata description. No anti-pattern A5, A6 or A9 is present.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The archived spec.md section 13 rows and the evidence command comments still name measure/tracks/metric_definitions_20261211/. They are historical records of commands that ran before the move; no executable test hardcodes the path.",
+    "The evidence of three earlier heads (f396749, dd2188e, 9481839) stays in measure/runs/metric_definitions_20261211/ as history files. Only final-acceptance-3596559.json is the passing final acceptance."
+  ],
+  "evidence": [
+    "Final acceptance: measure/runs/metric_definitions_20261211/final-acceptance-3596559.json has status pass and audited_head_sha 3596559c9f635343a39d78323585485f4cc1a17a, and the current HEAD 7f96f56b9 descends from it.",
+    "Plan: git mv moved the card to measure/archive/metric_definitions_20261211. Task 4.1 is [x] with the done SHA 3596559, the facts-changed list (none), the QM-1 to QM-12 pointer and the tech-debt note. 13 [x], 0 [~], 0 [ ], 0 [b].",
+    "Metadata: status done, completed 2026-12-11, updated_at 2026-12-11T00:00:00Z, actual_tasks 13, description equal to the registry Description line.",
+    "Registry: measure/tracks.md no longer lists the track in the active section and has one [x] row at the top of Archived Tracks with the ./archive/metric_definitions_20261211/ link.",
+    "Generated freshness: measure/generated was stale at sourceRevision 47634d10d; generate.sh refreshed architecture.json and routes.md to 7f96f56b9, and both were staged before the gate.",
+    "A5: no PASS=N, FAIL=0 or all-checks-pass claim in the plan or the spec; the plan counts match the committed evidence file.",
+    "A6: the archived row states the delivered collector read side and evidence checker, the EQUAL verdict of 2026-09-14, and the tech-debt findings; it claims no resolved state that a red test contradicts.",
+    "A9: grep over tests, scripts and measure found no executable reference to measure/tracks/metric_definitions_20261211/; only historical text inside the track's own spec and evidence files matches.",
+    "hard limits: no migration, no write to a production table, no sign-in change, no secret in the track diff."
+  ],
+  "commands": [
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role closeout --track metric_definitions_20261211 --phase track --baseline 3596559c9f635343a39d78323585485f4cc1a17a --result-file measure/runs/metric_definitions_20261211/closeout-7f96f56.json --log-file measure/runs/metric_definitions_20261211/closeout-7f96f56.log -> PASS: closeout gate passed, exit 0",
+    "bash measure/doctor.sh -> exit 0",
+    "wc -l measure/tech-debt.md -> 50",
+    "diff -rq rama-worktrees/metric-final/measure/runs/metric_definitions_20261211/ measure/runs/metric_definitions_20261211/ -> no output"
+  ],
+  "changed_files": [
+    "measure/archive/metric_definitions_20261211/plan.md",
+    "measure/archive/metric_definitions_20261211/metadata.json",
+    "measure/archive/metric_definitions_20261211/automation-supervisor-closeout-manifest.json",
+    "measure/archive/metric_definitions_20261211/spec.md",
+    "measure/archive/metric_definitions_20261211/metrics.md",
+    "measure/archive/metric_definitions_20261211/red-tests.md",
+    "measure/archive/metric_definitions_20261211/evidence/",
+    "measure/runs/metric_definitions_20261211/",
+    "measure/tracks.md",
+    "measure/generated/architecture.json",
+    "measure/generated/routes.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

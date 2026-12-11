@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 3: Production equality",
+  "baseline_sha": "f396749cb683168ad8a0b14f488086426a7e005a",
+  "phase_base_sha": "deff7d9e6d7f74158707380ac7d656b254bdd967",
+  "role_base_sha": "f396749cb683168ad8a0b14f488086426a7e005a",
+  "audited_head_sha": "f396749cb683168ad8a0b14f488086426a7e005a",
+  "status": "fail",
+  "summary": "The committed comparison records equality and passes the prescribed local checks. Acceptance fails because the checker accepts an empty EQUAL comparison and the Phase 3 review results are missing.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: evidence/check-evidence.ts:57,171-185 accepts an EQUAL document with no schools. The local mutation exits 0 with schools=0. Section 9 step 1 requires at least one school and 20 events. Reject an empty EQUAL comparison and test this case.",
+    "F2 [Blocker] phase-acceptance: The review A, review B and adversarial results at f396749 all pass for Phase 2 only. No result covers the new Phase 3 evidence checker. Provide passing Phase 3 correctness, security and adversarial results on the remediation HEAD. Review C and UX browser review have no applicable UI or API surface."
+  ],
+  "nonblocking_findings": [
+    "The evidence records a single school. Section 9 step 1 permits one school; the transfer and multi-school cases belong to fixtures.",
+    "The lesson-step count is zero on both sides. The record does not show the reported scarcity of lesson steps across production. I cannot verify that explanation.",
+    "The selected day is eligible by date and recorded counts. The evidence does not retain the ranked day probe or its tie-break result. It cannot independently establish that the selected day had the most events. Section 9 step 8 does not permit extra probe fields in the evidence JSON.",
+    "The evidence does not independently prove the read-only transaction, source queries, identity calculation, exact school set or production execution. The specification requires the script to be deleted. I verified the committed record only, not production."
+  ],
+  "evidence": [
+    "HEAD before and after local checks: f396749cb683168ad8a0b14f488086426a7e005a. Phase base deff7d9e6d7f74158707380ac7d656b254bdd967 is an ancestor. No test-only commits were needed as exceptions.",
+    "plan.md:34-38 marks task 3.1 complete with d4ce35d as the final token and leaves task 3.2 open. No test count or deferred:pm appears. The evidence commit adds the named equality file.",
+    "evidence/equality-2026-09-14.md:1-49 has one title and one JSON block. Its fields match the section 9 step 8 whitelist. S1 only; events 355, lessons 0, items 46, XP 677, active 17, week active 25 on both sides; all diffs 0; identity true; rejected 0 equals reference 0; negative XP rows 0; elapsed 2033 ms; denominator 218.",
+    "The first-probe file has ERROR/no_day, step 1, no schools and fixed error names. Its history remains at f1bb68c87. Both normal evidence files pass the local checker.",
+    "spec.md:301,356,390 records the revised day rule; a23db7959 precedes the successful evidence commit. September 14 was Monday, 88 days before December 11, with 355 events and one school. The spec allows this day if it was the maximum eligible day.",
+    "Section 13 task 3.1: the checker rejects a changed diff, unequal source counts with zero diff, and unknown error class or code. The temporary script directory is absent. No negative-XP row appears in the evidence. The empty-school case still passes incorrectly.",
+    "A5: both checker commands exit 0. The two historical CI failure tests now pass locally. The recorded fix 8ead89b62 is an ancestor of deff7d9e6; the row is restored at measure/tech-debt.md:50. I did not query the historical CI service.",
+    "The exact phase diff contains the evidence checker, two evidence files, spec and plan changes, and unrelated Primary levels readiness documents. No collector or dashboard path changed. A3, A4 and A7 framework surfaces did not change. The registry diff adds no resolved claim for this track; A6 has no applicable new claim.",
+    "No URL, UUID, secret marker or connection-string pattern appears in the evidence directory scan. The JSON uses S1 rather than a school id. All twelve QM decisions are recorded. Task 3.2 and its facts changed note remain for closeout.",
+    "Review A, review B and adversarial results all target the audited HEAD but explicitly identify Phase 2 and cover the directory code. They do not test the Phase 3 checker. No phase-specific test-strategy.md exists; spec sections 7, 9 and 13 and red-tests.md supply the test plan."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after local checks): exit 0, f396749cb683168ad8a0b14f488086426a7e005a",
+    "git merge-base --is-ancestor deff7d9e6 HEAD: exit 0",
+    "git diff --exit-code deff7d9e6..HEAD -- packages/domain/src/directory packages/domain/src/primary-dashboards: exit 0, empty",
+    "git diff --check deff7d9e6..HEAD: exit 0",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-09-14.md: exit 0, OK verdict=EQUAL stop_reason=none schools=1",
+    "./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-12-11.md: exit 0, OK verdict=ERROR stop_reason=no_day schools=0",
+    "Python temporary evidence copies under /tmp/opencode, same tsx checker: changed diff 0 to 1 exits 1; changed collector events 355 to 356 with diff 0 exits 1; invalid error class exits 1; invalid error code exits 1. Copies removed.",
+    "Python temporary evidence copy with schools=[] and other EQUAL fields unchanged: same tsx checker exits 0, OK verdict=EQUAL stop_reason=none schools=0. Copy removed.",
+    "Python datetime check: 2026-09-14 is Monday and 88 days before 2026-12-11.",
+    "test ! -e /tmp/metric-defs-3.1: exit 0",
+    "rg -l -i for URL, UUID, password, secret, database URL, connection string, API key and bearer patterns in evidence/: exit 1, no matches",
+    "rg for PASS=N, FAIL=0, all checks pass, deferred:pm and numeric passing test/check counts in plan.md: exit 1, no matches",
+    "git merge-base --is-ancestor 8ead89b62 deff7d9e6: exit 0",
+    "pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts: exit 0",
+    "pnpm --filter science-advantage exec vitest run --config vitest.unit.config.ts lib/__tests__/housekeeping-phase12-closeout.test.ts: exit 0",
+    "git status --short: exit 0, no tracked changes"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/phase-acceptance-p3-f396749.json",
+    "measure/runs/metric_definitions_20261211/phase-acceptance-p3-f396749.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

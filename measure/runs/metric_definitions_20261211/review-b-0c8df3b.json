@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 2: Collector read side",
+  "phase_base_sha": "00ed4fd0c597a77e95514c61ae834df841cce14c",
+  "role_base_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "baseline_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "audited_head_sha": "0c8df3b11d151005ea57489be1f34bb51799aac7",
+  "security_applicability": "applicable",
+  "head_current": true,
+  "status": "pass",
+  "summary": "The Phase 2 confirmation audit passes. The collector and reviewed dependencies are unchanged. All requested checks pass. The previous verdict and late-finding dispositions remain unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD before and after the audit is 0c8df3b11d151005ea57489be1f34bb51799aac7. The phase base resolves and the role base equals HEAD.",
+    "Security review is applicable because the phase diff contains student activity collection and school membership processing. This confirmation covers Phase 2, not the separate Phase 3 checker changes or merged primary-books work.",
+    "The collector path diff from af28c9ab9 is empty. The directory types, dashboard bounds helpers and db-contract.ts are also unchanged.",
+    "collect-student-day.ts:65-67,80-101,215,254 uses fixed response guard errors. parseRow discards the rejected row and Zod issues. This guarantee does not extend to arbitrary injected dependency exceptions.",
+    "collect-student-day.ts:110-111,225,255 validates each school UUID before lower-casing and deduplicates coverage. Case variants represent the same UUID.",
+    "collect-student-day.ts:114-115,158,207 retains the explicit reason for the injected unscoped database read. Lines 161-174 use parameterised SELECT statements.",
+    "student-day-sql.ts:21-42 validates the day and builds a parameterised read-only query. The collector creates no write statement or transaction.",
+    "collect-student-day.ts:236-266 projects the specified fact and coverage fields. The privacy and response guard tests pass without printing private fixture values.",
+    "The directory suite passes with 13 files and 174 tests. Type checking and eslint also exit 0.",
+    "A2 and A6 remain inapplicable to this collector confirmation. No publication operation or new security resolution claim is introduced. Prior late findings remain recorded for tech debt."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after): 0c8df3b11d151005ea57489be1f34bb51799aac7",
+    "git rev-parse --verify 00ed4fd0c597a77e95514c61ae834df841cce14c: exit 0",
+    "git diff --stat af28c9ab9 HEAD -- packages/domain/src/directory: empty",
+    "git diff --quiet af28c9ab9 HEAD -- packages/domain/src/directory packages/types/src/directory packages/domain/src/primary-dashboards/activity.ts packages/domain/src/primary-dashboards/window.ts packages/domain/src/db-contract.ts: exit 0",
+    "git diff --stat 9481839..HEAD: eight Measure paths only",
+    "git diff --name-only 00ed4fd0c..HEAD: collector, Measure records, architecture pin and other-track primary-books changes",
+    "pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__: exit 0, 13 files and 174 tests passed",
+    "pnpm --filter @reading-advantage/domain check-types: exit 0",
+    "pnpm --filter @reading-advantage/domain exec eslint src/directory: exit 0",
+    "git status --porcelain: empty"
+  ],
+  "changed_files": [
+    "measure/runs/metric_definitions_20261211/review-b-0c8df3b.json",
+    "measure/runs/metric_definitions_20261211/review-b-0c8df3b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (run_id 10102)"
+}

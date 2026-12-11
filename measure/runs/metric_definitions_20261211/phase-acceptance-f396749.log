@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side
+commits: none
+tests_run: directory Vitest exit 0 (174); full domain test exit 0 (2575 passed); check-types exit 0; lint exit 0; architecture V2 without pin exit 0; architecture V2 with pin exit 0; Primary PGlite exit 0 (18); tenant coverage exit 0 (11)
+files_changed: measure/runs/metric_definitions_20261211/phase-acceptance-f396749.json, measure/runs/metric_definitions_20261211/phase-acceptance-f396749.log
+plan_updates: none
+known_failures: HEAD advanced from f396749 to e5690433 during final artifact validation; the intervening commit changes metrics.md, red-tests.md and spec.md
+handoff: All gates passed at f396749. Supply the immutable role base and current prerequisite audits at e5690433 before acceptance. Earlier audit artifacts were lost with the old worktree; this run relied on the repeated audits at f396749 and the surviving Red and Green logs. No further Green round is requested.
+END_MEASURE_AGENT_RESULT

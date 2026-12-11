@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 2: Collector read side [checkpoint: be17456]",
+  "phase_base_sha": "00ed4fd0c597a77e95514c61ae834df841cce14c",
+  "role_base_sha": "f396749cb683168ad8a0b14f488086426a7e005a",
+  "audited_head_sha": "f396749cb683168ad8a0b14f488086426a7e005a",
+  "baseline_sha": "f396749cb683168ad8a0b14f488086426a7e005a",
+  "head_current": true,
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The final-HEAD confirmation audit passes. The collector under packages/domain/src/directory is byte-identical to the code that rounds 3 and 4 passed, and every gate exits 0 here. Fixed error codes only, no row or Zod issue or id quoted, read-only SQL, no write path, the same privileged read reason and UUID lower-casing all hold.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "provenance: git rev-parse HEAD returned f396749cb683168ad8a0b14f488086426a7e005a before and after the audit. The worktree status was clean. role_base_sha equals the audited HEAD and is current.",
+    "empty-collector-diff: git diff --stat af28c9ab9 HEAD -- packages/domain/src/directory produced no output, so the six collector files are byte-identical to the af28c9a code that rounds 3 and 4 audited and passed.",
+    "phase-range-note: git diff --name-only af28c9ab9 HEAD lists measure evidence, plan and spec files, the architecture pin, and packages/domain/src/primary-books/mapping.ts with its test. The primary-books files come from the merged master and hold no collector code; the directory path is empty.",
+    "tests: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ exited 0 with 13 files and 174 tests passed.",
+    "check-types-and-lint: pnpm --filter @reading-advantage/domain check-types exited 0. pnpm --filter @reading-advantage/domain exec eslint src/directory exited 0.",
+    "privacy-codes: collect-student-day.ts:80-89 strictRowsOf and 97-101 parseRow throw CollectStudentDayError('query_response_invalid'). The constructor at 65-67 builds the message from the code only; the safeParse issue, its path and the row value are discarded.",
+    "uuid: collect-student-day.ts:110-111 normaliseSchoolId validates directoryUuidSchema then lower-cases; two case forms are one UUID value, so no two distinct ids join.",
+    "sql-and-read-only: student-day-sql.ts:22 calls assertBangkokDay before the query build; the SQL text is unchanged and parameterised. collect-student-day.ts:114 holds RAW_DB_REASON and lines 158 and 207 open the raw DB with unscoped(RAW_DB_REASON). The two files hold no insert, update, delete, truncate, create, alter or drop.",
+    "a2-consent-gate: not_triggered. No test under packages/domain/src/directory flips a draft to a published status; no published status field exists.",
+    "a6-registry: not_triggered. plan.md:30 records phase 2 acceptance at be17456 with the Late findings A11, A12 and ADV-7 to ADV-9 in tech debt; it makes no resolved security claim that the tests do not support."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> f396749cb683168ad8a0b14f488086426a7e005a (before and after)",
+    "git diff --stat af28c9ab9 HEAD -- packages/domain/src/directory -> no output",
+    "git diff --name-only af28c9ab9 HEAD -> measure evidence, plan, spec, pin and merged master primary-books files",
+    "pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ -> exit 0, 13 files, 174 tests passed",
+    "pnpm --filter @reading-advantage/domain check-types -> exit 0",
+    "pnpm --filter @reading-advantage/domain exec eslint src/directory -> exit 0",
+    "grep for insert, update, delete, truncate, create, alter and drop in collect-student-day.ts and student-day-sql.ts -> no match"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high (run_id 10054)",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All 174 directory tests pass at f396749, and the collector directory is byte-identical to the round 3 pass at af28c9a."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The adversarial and privacy tests pass unchanged; git diff af28c9ab9 HEAD -- packages/domain/src/directory is empty."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The collector directory is unchanged since af28c9a; the extra phase files are measure evidence and merged master primary-books work."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The vitest, check-types and eslint commands exited 0 here, and each claim cites the diff or a file:line."
+    }
+  ]
+}

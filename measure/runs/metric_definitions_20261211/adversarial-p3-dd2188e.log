@@ -1,0 +1,144 @@
+FAIL. 4 Blockers, 1 Major, 0 Minor; 7 unspecified groups. The suite passes 36 of 36 tests. 89 probes: 28 exit 0, 61 exit 1.
+
+Blockers:
+F1 [Blocker] Numeric precision loses unequal counts. check-evidence.ts:37-39,140,166 accepts unequal integers 9007199254740992 and 9007199254740993 with diff 0. It also accepts a fractional count that rounds to an integer. Section 9 step 8 requires integer counts and rejects unequal source counts with diff 0. Validate numeric tokens exactly and reject values outside the supported exact range.
+F2 [Blocker] Compared source counts may be negative. check-evidence.ts:37-47,178-181 accepts -355 events and -1 for lessons, items, XP or active on both sides. Section 9 step 5 compares the metrics of section 6. Section 4 defines nonnegative values, and step 9 requires ERROR for a negative XP sum. Require nonnegative source values while keeping signed differences.
+F3 [Blocker] The evidence may list a school with no events. check-evidence.ts:173-185 accepts S1 with events 0 on both sides and diff 0. Section 6 EQ-6 requires schools with at least one event. Section 9 step 5 uses that set. Reject a school with zero compared events in EQUAL.
+F4 [Blocker] The checker ignores the closed-day and 90-day constraints. check-evidence.ts:173-177 accepts an EQUAL record with a future day, the run day or a day 91 days before the run. Section 9 step 1 requires a closed Bangkok weekday in the last 90 days. Compare day with the Bangkok run_date and enforce 1 to 90 calendar days.
+
+Nonblocking:
+F5 [Major] check-evidence.ts:193-205 accepts MISMATCH when the collector XP sum is -1 and negative_xp_rows is 1. Section 9 step 9 requires ERROR for a negative XP sum. This is not an accepted EQUAL verdict.
+Unspecified: duplicate known JSON keys use the last value. The count and verdict probes exit 0. The spec defines allowed fields but does not define duplicate-key processing.
+Unspecified: the maximum count is not stated. Equal values beyond the safe integer range pass; F1 covers the distinct values that lose precision.
+Unspecified: the 20-event day probe uses the three raw sources. The evidence holds scoped school totals, not the full day probe count. An accepted scoped total of 19 alone cannot establish a violation.
+Unspecified: alternate fence syntax, indentation, quote wrapper and BOM handling. Each single alternative failed. A second block in any tested form failed as required.
+Unspecified: title syntax beyond one title line. Level-two, plain, bare and indented titles fail; a tab after # passes. Two title lines and an empty title fail.
+Unspecified: maximum file size and CLI arity. A file with 16 MiB of whitespace passes. The missing argument fails; an extra argument is ignored.
+Unspecified: hexadecimal case for the commit text. The uppercase control fails. The actual Git commit values are lowercase.
+
+Commands:
+git rev-parse HEAD before and after: exit 0, dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107
+git merge-base --is-ancestor deff7d9e6d7f74158707380ac7d656b254bdd967 HEAD: exit 0
+git diff --check deff7d9e6d7f74158707380ac7d656b254bdd967..HEAD: exit 0
+./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts: exit 0; 36 pass, 0 fail
+./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts <temporary file>: 89 calls; see the probe list for outcomes
+./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-09-14.md: exit 0; EQUAL
+./node_modules/.bin/tsx measure/tracks/metric_definitions_20261211/evidence/check-evidence.ts measure/tracks/metric_definitions_20261211/evidence/equality-2026-12-11.md: exit 0; ERROR/no_day
+git status --short after test runs: empty
+
+Evidence:
+HEAD before and after is dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107. Phase base deff7d9e6d7f74158707380ac7d656b254bdd967 is an ancestor. Git status is clean outside ignored audit artifacts.
+Read spec, plan, metadata, Red tests, prior Phase 3 acceptance and the exact phase diff. No separate test-strategy.md exists. The checker is a local CLI, with no exported API and no graph.db in this worktree.
+The test suite calls the actual checker through tsx. It uses exact exit status and an anchored failure message or exact OK line. It has no mock of the parser or process.
+All 36 existing tests pass. Both committed files pass the checker. A5: the cited local test and checker claims for this phase hold.
+A4 and A7 concern framework checks, not the delivered checker. The phase diff adds no markers-consistency or banned-term filter implementation. No framework changes were tested.
+All probe files stayed in newly created /tmp directories. The shell removed both directories. No production access, network, commit or code change occurred.
+Each probe uses a synthetic copy of the committed evidence and changes only the fields or file form named in the probe. All exit 0 EQUAL probes print OK verdict=EQUAL stop_reason=none schools=1. The negative-XP MISMATCH probe prints OK verdict=MISMATCH stop_reason=mismatch schools=1.
+Build-graph: no-report-warranted. No graph problem was observed; the direct CLI and its test have no exported symbol dependency to query.
+Date order is marked unspecified in red-tests-checker.md. Section 9 step 1 explicitly states before today in Bangkok and last 90 days; run_date supplies the reference day. This audit follows the supplied scope rather than the Red note.
+The recorded day and school remain valid controls. The audit tests the checker, not the historical production query.
+
+Probe results: case | rule | exit | result
+valid | §9.8 valid control | 0 | EQUAL, one school
+zero-schools | §9.1 at least one school | 1 | school required
+missing-schools | §9.8 schools required | 1 | schema required
+school-object | §9.8 schools array | 1 | object rejected
+school-null | §9.8 schools array | 1 | null rejected
+huge | §9.8 integers; maximum unspecified | 0 | both events 9007199254740993 accepted
+safe-max | §9.8 integers | 0 | both events 9007199254740991 accepted
+float | §9.8 integers | 1 | 355.5 rejected
+negative | §4 M-01; §9.5 counts | 0 | both events -355 accepted (F2)
+string | §9.8 integers | 1 | string 355 rejected
+negative-lessons | §4 M-02; §9.5 counts | 0 | both -1 accepted (F2)
+negative-items | §4 M-03; §9.5 counts | 0 | both -1 accepted (F2)
+negative-xp | §4 M-04; §9.9 negative XP sum | 0 | both -1 accepted (F2)
+negative-active | §4 M-09; §9.5 counts | 0 | both -1 accepted (F2)
+zero-events | §6 EQ-6; §9.5 school set | 0 | both events 0 accepted (F3)
+under-20 | §9.1 at least 20 probe events; checker cutoff on scoped counts unspecified | 0 | both events 19 accepted
+nan | §9.8 JSON integer | 1 | invalid JSON
+infinity | §9.8 JSON integer | 1 | invalid JSON
+overflow | §9.8 integer | 1 | 1e400 rejected
+round-fraction | §9.8 integer and equal counts | 0 | collector 355.000000000000001, primary 355, diff 0 accepted (F1)
+underflow-fraction | §9.8 integer and equal counts | 0 | lessons collector 1e-400, primary 0, diff 0 accepted (F1)
+huge-different | §9.8 different source counts with zero diff fail | 0 | events collector 9007199254740992, primary 9007199254740993, diff 0 accepted (F1)
+duplicate-count | §9.8 duplicate known key behavior unspecified | 0 | last collector value accepted
+duplicate-verdict | §9.8 duplicate known key behavior unspecified | 0 | last verdict accepted
+top-key-__proto__ | §9.8 no extra key | 1 | unknown key rejected
+school-key-__proto__ | §9.8 no extra key | 1 | unknown key rejected
+triple-key-__proto__ | §9.8 no extra key | 1 | unknown key rejected
+top-key-constructor | §9.8 no extra key | 1 | unknown key rejected
+school-key-constructor | §9.8 no extra key | 1 | unknown key rejected
+triple-key-constructor | §9.8 no extra key | 1 | unknown key rejected
+top-key-prototype | §9.8 no extra key | 1 | unknown key rejected
+school-key-prototype | §9.8 no extra key | 1 | unknown key rejected
+triple-key-prototype | §9.8 no extra key | 1 | unknown key rejected
+nested-extra | §9.8 no extra key | 1 | nested extra object rejected
+label-s1 | §9.8 ordered S1 labels | 1 | lowercase rejected
+label-S01 | §9.8 ordered S1 labels | 1 | leading zero rejected
+label-fullwidth | §9.8 ordered S1 labels | 1 | fullwidth characters rejected
+label-zero-width | §9.8 ordered S1 labels | 1 | zero-width character rejected
+label-trailing-newline | §9.8 ordered S1 labels | 1 | newline rejected
+label-S2 | §9.8 ordered S1 labels | 1 | gap rejected
+date-leap-valid | §9.1 weekday; §9.8 YYYY-MM-DD | 0 | 2024-02-29, run 2024-03-01
+date-leap-invalid | §9.8 real day | 1 | 2026-02-29 rejected
+date-year-end | §9.1 weekday | 0 | Thursday 2026-12-31, run 2027-01-01
+date-new-year | §9.1 weekday | 0 | Friday 2027-01-01, run 2027-01-02
+date-new-year-future | §9.1 closed day before run | 0 | 2027-01-01, run 2026-12-11 (F4)
+date-same-day | §9.1 closed day before run | 0 | 2026-12-11, run 2026-12-11 (F4)
+date-outside-90 | §9.1 last 90 days | 0 | 2026-09-11, run 2026-12-11 (F4)
+date-boundary-90 | §9.1 weekday | 1 | Saturday 2026-09-12, run 2026-12-11
+date-time-suffix | §9.8 YYYY-MM-DD | 1 | 2026-09-14T00:00:00+07:00 rejected
+date-weekend | §9.1 weekday | 1 | Sunday rejected
+verdict-equal | §9.8 verdict enumeration | 1 | lowercase rejected
+verdict-Equal | §9.8 verdict enumeration | 1 | mixed case rejected
+verdict-trailing-space | §9.8 verdict enumeration | 1 | trailing space rejected
+verdict-leading-space | §9.8 verdict enumeration | 1 | leading space rejected
+two-fences | §9.8 one block | 1 | two backtick blocks rejected
+tilde-second | §9.8 one block | 1 | extra tilde block rejected
+indent-second | §9.8 one block | 1 | extra indented block rejected
+quote-second | §9.8 one block | 1 | extra quoted block rejected
+tilde-only | §9.8 fence style unspecified | 1 | tilde fence rejected
+indent-only | §9.8 indentation unspecified | 1 | two-space indentation rejected
+quote-only | §9.8 quote wrapper unspecified | 1 | quoted block rejected
+crlf | §9.8 valid shape | 0 | CRLF accepted
+bom | §9.8 BOM unspecified | 1 | BOM rejected
+title-h2 | §9.8 title syntax unspecified | 1 | level-two heading rejected
+title-plain | §9.8 title syntax unspecified | 1 | plain title rejected
+title-bare | §9.8 title syntax unspecified | 1 | bare # rejected
+title-blank | §9.8 one title required | 1 | empty title rejected
+title-start-space | §9.8 title indentation unspecified | 1 | leading space rejected
+title-setext | §9.8 one title line | 1 | two-line title rejected
+title-second | §9.8 one title line | 1 | second heading rejected
+title-tab | §9.8 title syntax unspecified | 0 | tab after # accepted
+empty | §9.8 title and block required | 1 | empty file rejected
+large-file | §9.8 size limit unspecified | 0 | 16 MiB trailing whitespace accepted in 0.29 seconds
+directory | §9.8 file input | 1 | read failure
+missing-file | §9.8 file input | 1 | read failure
+missing-arg | CLI arity unspecified | 1 | usage message
+extra-arg | CLI arity unspecified | 0 | second positional ignored
+weekday-90 | §9.1 last 90 days | 0 | Friday 2026-09-11, run 2026-12-10
+weekday-91 | §9.1 last 90 days | 0 | Friday 2026-09-11, run 2026-12-11 (F4)
+negative-rejected | §9.8 integer count | 1 | both rejected counts -1 rejected
+negative-denominator | §9.8 integer count | 1 | denominator -1 rejected
+negative-week | §9.8 integer count | 1 | both week counts -1 rejected
+bad-diff | §9.8 recompute diff | 1 | events 356 vs 355 with diff 0 rejected
+wrong-identity | §9.8 identity true | 1 | false rejected
+nonzero-xp-rows | §9.8 negative_xp_rows 0 | 1 | 1 rejected
+rejected-unequal | §9.8 every compared number equals | 1 | 1 vs 0 rejected
+week-unequal | §9.8 every compared number equals | 1 | 24 vs 25 rejected
+mismatch-negative-xp | §9.9 negative XP sum gives ERROR | 0 | MISMATCH accepted (F5)
+upper-commit | §9.8 hexadecimal characters; case unspecified | 1 | uppercase SHA rejected
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+commits: none
+tests_run: tsx --test check-evidence.test.ts (36 pass, 0 fail); 89 CLI probes; both real files exit 0
+files_changed: measure/runs/metric_definitions_20261211/adversarial-p3-dd2188e.json and .log only
+plan_updates: none
+known_failures: F1 precision; F2 negative counts; F3 school without events; F4 invalid comparison day; F5 MISMATCH with negative XP
+handoff: Audit FAIL. Route F1-F4 to the orchestrator for disposition under the late-finding and round-limit rules. F5 is nonblocking. HEAD stays dd2188e1d3e8c2bb5da0c034b9c82cc72ebef107. Repeat the audit after any implementation change.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

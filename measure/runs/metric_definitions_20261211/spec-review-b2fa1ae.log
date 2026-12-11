@@ -1,0 +1,14 @@
+status: fail
+retry_recommendation: escalate_human
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: metric_definitions_20261211
+phase: track setup
+commits: none
+tests_run: git rev-parse HEAD matched before and after; committed source review complete; no runtime or production tests
+files_changed: measure/runs/metric_definitions_20261211/spec-review-b2fa1ae.json, measure/runs/metric_definitions_20261211/spec-review-b2fa1ae.log
+plan_updates: none
+known_failures: Spec gate failed: 6 Blockers, 6 Majors, 1 Nit.
+handoff: Review F1-F6 before Red. Define the seat role filter, exact alert behavior, historical eligibility, production parity scope, retention boundary and pure function contracts. See the JSON for all findings and evidence.
+END_MEASURE_AGENT_RESULT

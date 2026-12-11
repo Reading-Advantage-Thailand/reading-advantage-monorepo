@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "metric_definitions_20261211",
+  "phase": "Phase 3: Production equality",
+  "baseline_sha": "948183953da3bdbbc29725c4cf420f5d7a479c00",
+  "role_base_sha": "948183953da3bdbbc29725c4cf420f5d7a479c00",
+  "phase_base_sha": "deff7d9e6d7f74158707380ac7d656b254bdd967",
+  "audited_head_sha": "948183953da3bdbbc29725c4cf420f5d7a479c00",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "All 67 checker tests and 11 local privacy checks pass on this HEAD. Both routed fixes satisfy the specified checker rules. One unspecified title restriction remains as tech debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "B-F2 residual: the title text beyond a URL or UUID is unrestricted; the spec states no title shape; the committed titles are clean"
+  ],
+  "evidence": [
+    "HEAD before and after: 948183953da3bdbbc29725c4cf420f5d7a479c00. The tracked working tree remained clean.",
+    "Security is applicable. The phase diff adds the evidence validator and tests. The remediation diff changes check-evidence.ts, check-evidence.test.ts and red-tests-checker.md.",
+    "B-F1 fixed: check-evidence.ts:105-138 and 223-228 restrict diagnostic messages and field names. The original enum diagnostic failure is closed.",
+    "67 of 67 checker tests passed. CK-59 to CK-61 confirm no synthetic URL, UUID or marker is printed on either stream.",
+    "11 of 11 independent invalid-input and privacy checks passed. The original eight checks and three additional checks rejected their inputs with exit 1. Neither output stream contained any synthetic URL, UUID or marker. The temporary directory was removed.",
+    "B-F2 withdrawn: spec.md:308 limits the title to one line and applies the strict schema to the JSON block. spec.md:320 refers to schema fields, not title text. Acceptance row 3.1 at spec.md:375 states no title content rule.",
+    "spec.md:326 and 342 require clean evidence and counts-only output, which the committed files satisfy. They do not require a fixed title pattern. The residual is therefore nonblocking.",
+    "check-evidence.ts:150-154 rejects URL and UUID patterns in the title. CK-61 passed on this HEAD. Duplicate fields are already deferred at measure/tech-debt.md:50.",
+    "The metadata.json escalation limits further work to the specified checker rules. The residual goes to tech debt. No test rerun was necessary for this scope decision on the same HEAD.",
+    "check-evidence.ts:205-221 handles read and JSON parse errors without printing file contents. The read error can print a CLI path, not text read from the file.",
+    "check-evidence.ts:239-329 prints fixed messages, validated labels, counts and verdicts. The checker starts no other process. The tests retain their fixed arguments and temporary directory cleanup.",
+    "Duplicate JSON keys are already recorded in measure/tech-debt.md and are not raised again.",
+    "Grep found zero matching lines for URLs, UUIDs, connection strings, secret keys or sensitive identity keys in each of the three evidence Markdown files.",
+    "The two production evidence files are unchanged from the previous audit. The recorded comparison stays counts-only and the read-only requirement is unchanged. No production access occurred."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short (before and after)",
+    "git diff --name-status deff7d9e6d7f74158707380ac7d656b254bdd967..HEAD",
+    "git diff dd2188e1d..HEAD -- measure/tracks/metric_definitions_20261211/evidence",
+    "./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 0, 67 passed)",
+    "Python temporary-directory checks with subprocess.run fixed argv (11 of 11 passed; directory removed)",
+    "grep -Eic for URLs, UUIDs, connection strings, secret and identity keys in evidence/*.md (zero matches in each of three files)",
+    "git diff --exit-code dd2188e1d..HEAD -- measure/tracks/metric_definitions_20261211/evidence/equality-2026-09-14.md measure/tracks/metric_definitions_20261211/evidence/equality-2026-12-11.md (exit 0)",
+    "Read spec.md:303-327 and 368-376, measure/tech-debt.md:48-51, and metadata.json on the unchanged audited HEAD"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

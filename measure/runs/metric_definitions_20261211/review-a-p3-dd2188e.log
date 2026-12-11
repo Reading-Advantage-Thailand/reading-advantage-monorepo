@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+commits: none
+tests_run: checker suite 36 pass; both evidence files OK; Red 4 fail as intended; nine targeted mutations fail; two full-suite mutations survive; historical CI tests 20 pass
+files_changed: review-a-p3-dd2188e.json and review-a-p3-dd2188e.log
+plan_updates: none
+known_failures: A-P3-1 incomplete date rule; four Majors and one Minor in JSON
+handoff: FAIL. F1 is fixed. Route A-P3-1 to Green under the phase round limit. Apply the late-finding rule to other items. Both real evidence files pass.
+END_MEASURE_AGENT_RESULT

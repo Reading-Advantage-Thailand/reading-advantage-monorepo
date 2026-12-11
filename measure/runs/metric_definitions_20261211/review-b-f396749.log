@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: metric_definitions_20261211
+phase: Phase 2: Collector read side [checkpoint: be17456]
+commits: none (audit-only; audited HEAD f396749cb683168ad8a0b14f488086426a7e005a)
+tests_run: pnpm --filter @reading-advantage/domain exec vitest run src/directory/__tests__ -> exit 0, 13 files, 174 tests passed; pnpm --filter @reading-advantage/domain check-types -> exit 0; pnpm --filter @reading-advantage/domain exec eslint src/directory -> exit 0
+files_changed: measure/runs/metric_definitions_20261211/review-b-f396749.json and measure/runs/metric_definitions_20261211/review-b-f396749.log only
+plan_updates: none
+known_failures: none
+handoff: PASS confirmation at the final HEAD. phase_base_sha=00ed4fd0c597a77e95514c61ae834df841cce14c; role_base_sha=f396749cb683168ad8a0b14f488086426a7e005a; audited_head_sha=f396749cb683168ad8a0b14f488086426a7e005a; HEAD was current before and after. Counts: 0 blockers, 0 majors, 0 minors. git diff --stat af28c9ab9 HEAD -- packages/domain/src/directory is empty, so the collector is byte-identical to the code rounds 3 and 4 passed. All gates exit 0 in this worktree. The privacy points hold: fixed error codes only; no row, Zod issue or id quoted; read-only SQL; no write path; the same privileged read reason at line 114; UUID lower-casing. A2 and A6 do not trigger. Nothing routes to Green; phase acceptance may bind to this HEAD.
+END_MEASURE_AGENT_RESULT

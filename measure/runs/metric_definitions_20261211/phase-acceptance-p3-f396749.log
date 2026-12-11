@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+commits: none
+tests_run: both evidence checks exit 0; four invalid evidence mutations exit 1; empty EQUAL mutation incorrectly exits 0; two closeout regression files pass; cleanup and phase code diff pass
+files_changed: measure/runs/metric_definitions_20261211/phase-acceptance-p3-f396749.json, measure/runs/metric_definitions_20261211/phase-acceptance-p3-f396749.log
+plan_updates: none; task 3.2 stays open
+known_failures: F1 empty EQUAL passes; F2 Phase 3 review results missing
+handoff: Green must reject and test empty EQUAL evidence. Run required Phase 3 reviews and adversarial testing on the new HEAD before acceptance. The selected day is eligible but its maximum rank is unverified. No production access.
+END_MEASURE_AGENT_RESULT
