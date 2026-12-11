@@ -1,0 +1,22 @@
+# Jr Green — task 3.7, metric_definitions_20261211, checker round 3
+
+Route: claude-agent/sonnet#high (run_id 10113). Session: Green · P3 T3.7 · metric_definitions · checker r3.
+phase_base_sha: b3b193c34d4774dfa97e7a07095fb29f187a09d9. role_base_sha: 4b80a78027545498619f7618473936006a83ddae.
+Implementation commit: ea626c88c24b42b49de118a32e20fe5907cc1e9a.
+
+Change (check-evidence.ts only): the school-events rule and the nonnegative source count rule
+(events, lessons, items, active) now run for EQUAL and MISMATCH. The xp count rule stays in the
+EQUAL block only. The diff stays signed.
+
+Targeted command: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts
+Result: 75 tests, 75 pass, 0 fail (exit 0).
+Real evidence files: equality-2026-09-14.md OK exit 0; equality-2026-12-11.md OK exit 0.
+tsc --strict --noEmit: exit 0.
+
+MEASURE_AGENT_RESULT
+status: done
+phase_base_sha: b3b193c34d4774dfa97e7a07095fb29f187a09d9
+role_base_sha: 4b80a78027545498619f7618473936006a83ddae
+implementation_commit: ea626c88c24b42b49de118a32e20fe5907cc1e9a
+dispositions: A-P3-2=FIX; F2=FIX
+END_MEASURE_AGENT_RESULT
