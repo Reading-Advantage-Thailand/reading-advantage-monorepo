@@ -1,0 +1,116 @@
+# Mid Red — task 3.4, metric_definitions_20261211, checker round 2
+
+Route: opencode/deepseek-v4.1-flash#high (run_id 10105). Session: Red · P3 T3.4 · metric_definitions · checker r2.
+
+Base: `51b2b7ce15dd0de19f9accd75680b94e3d465fbc` (phase base and role base).
+Track: `metric_definitions_20261211`. Phase: Phase 3: Production equality. Task 3.4.
+
+The tree held the uncommitted files of another work stream. I did not touch, stage or
+restore them. I edited only `measure/tracks/metric_definitions_20261211/evidence/`
+`check-evidence.test.ts` and `red-tests-checker.md`.
+
+## Sources read
+
+- The three Phase 3 audit results: `review-a-p3-dd2188e.json`,
+  `review-b-p3-dd2188e.json`, `adversarial-p3-dd2188e.json` and the `.log` files.
+- `spec.md` section 9 and the whole spec, the evidence table, `check-evidence.ts`,
+  the 36 tests CK-1 to CK-36, and `red-tests-checker.md`.
+- The contract section "Gap-Closing Red" in
+  `~/.agents/skills/measure-orchestrator/references/contracts.md`.
+
+## Tests added
+
+31 new tests, CK-37 to CK-67. Each title starts with its id and the rule.
+
+- Date window (A-P3-1, F4): CK-37 to CK-43.
+  Fail: day equal to run_date; day after run_date; day 91 days before; a Sunday
+  MISMATCH. Pass controls: 1 day before, exactly 90 days before, and an ERROR
+  `no_day` file with day equal to run_date.
+- School set (A-P3-2, F3, EQ-6): CK-44 to CK-47.
+  Fail: an EQUAL school with events 0; an EQUAL school with all five counts zero;
+  a MISMATCH with no school. Pass control: an ERROR `error` file with no school.
+- Exact integers (F1): CK-48 to CK-52.
+  Fail: 9007199254740993 vs 9007199254740992 with diff 0; `355.000000000000001`
+  vs 355; `1e-400` vs 0; `3.55e2`. Pass control: 9007199254740991 on both sides.
+- Negative source counts (F2): CK-53 to CK-58.
+  Fail: EQUAL with -1 events, lessons, items, XP or active on both sides.
+  Pass control: a MISMATCH with a true negative diff (3 minus 5).
+- Fixed diagnostics (review B F1 and F2): CK-59 to CK-61.
+  A URL, a UUID and a unique marker sit in an extra key name, a string that should
+  be a number, and the title line. Each rejected file must exit 1 and neither stream
+  may hold the URL, the UUID or the marker.
+- `no_day` with step 1 only (A-P3-5): CK-62 and CK-63.
+  Fail: `no_day` with step 8. Pass control: `no_day` with step 1.
+- Test gaps (A-P3-3, A-P3-4): CK-64 to CK-67.
+  EQUAL with unequal counts and a correct nonzero diff fails. Three separate MISMATCH
+  files, each valid for one reason (identity false; rejected different; week active
+  different), pass with exit 0.
+
+## Red command and result
+
+`./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts`
+
+Exit 1. 67 tests run: 48 pass and 19 fail. The 36 old tests stay passing and unchanged.
+
+Failing tests and the reason (the checker exits 0 where the test expects 1, except CK-59):
+
+- CK-37, CK-38, CK-39: the checker does not compare `day` with `run_date`.
+- CK-40: the checker does not check a weekday on a MISMATCH.
+- CK-44, CK-45: the checker accepts a school with events 0.
+- CK-46: the checker accepts a MISMATCH with no school.
+- CK-48, CK-49, CK-50, CK-51: `JSON.parse` loses the exact integer, so the file passes.
+- CK-53 to CK-57: the checker accepts a negative source count.
+- CK-59: the checker exits 1 but stderr echoes the extra key, so the URL leaks.
+- CK-61: the checker accepts a title line with a URL and a UUID.
+- CK-62: the checker accepts an ERROR `no_day` file with step 8.
+
+Passing new tests: CK-41, CK-42, CK-43, CK-47, CK-52, CK-58, CK-60, CK-63 and the
+gap tests CK-64 to CK-67.
+
+## Breakage proof for the gap tests
+
+Mutations ran on copies in `/tmp/opencode/mut` with a `node_modules` symlink. The
+temporary files are outside the repository.
+
+- CK-64: remove the EQUAL per-school diff guard. The CK-64 file then exits 0
+  (`OK verdict=EQUAL stop_reason=none schools=1`). The test expects 1, so it fails.
+- CK-65, CK-66, CK-67: remove the identity, rejected and week comparisons from the
+  MISMATCH rule. Each file then exits 1
+  (`FAIL a MISMATCH file needs at least one number that differs`). The tests expect
+  0, so they fail.
+- CK-60: echo the raw file text on a schema failure. stderr then holds
+  `LEAKMARKER7F3A9`, so the privacy assertion fails.
+
+## Unspecified cases
+
+The spec is silent on these cases, so this round writes no test:
+
+- An ERROR file with a non-empty school list.
+- Duplicate JSON keys.
+- A title line that is a bare `#`.
+- A weekday `run_date`.
+- Free text in the title other than a URL or a UUID.
+
+The 20-event minimum is a run rule of step 1. The evidence holds school totals and no
+day-probe total, so the checker cannot prove it. The checker can enforce the date
+window and the school set only. `red-tests-checker.md` now states this.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: metric_definitions_20261211
+phase: Phase 3: Production equality
+baseline_sha: 51b2b7ce15dd0de19f9accd75680b94e3d465fbc
+role_base_sha: 51b2b7ce15dd0de19f9accd75680b94e3d465fbc
+commits: cf146b6ed
+tests_run: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 1; 48 pass, 19 fail)
+red_test: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 1)
+red_status: 19 new tests fail because check-evidence.ts lacks the date window, the school set, exact integer tokens, nonnegative source counts, fixed diagnostics, and no_day-with-step-1; CK-59 leaks the extra key text in stderr; the 36 old tests pass and are unchanged
+red_kind: failing
+gaps: A-P3-3 (CK-64); A-P3-4 (CK-65, CK-66, CK-67); review-b F1/F2 string-value diagnostic control (CK-60)
+breakage_proof: CK-64: remove the EQUAL diff guard, the file exits 0; CK-65, CK-66, CK-67: remove the identity, rejected and week MISMATCH comparisons, each file exits 1; CK-60: echo the raw file text on a schema failure, stderr holds LEAKMARKER7F3A9
+files_changed: measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (CK-37 to CK-67), measure/tracks/metric_definitions_20261211/evidence/red-tests-checker.md (table rows, round 2 run, evidence limits, unspecified cases)
+plan_updates: none; task 3.4 stays [~] and the orchestrator records the evidence
+known_failures: CK-37, CK-38, CK-39, CK-40, CK-44, CK-45, CK-46, CK-48, CK-49, CK-50, CK-51, CK-53, CK-54, CK-55, CK-56, CK-57, CK-59, CK-61, CK-62 (the intended Red)
+handoff: Green adds the date window (closed weekday, 1 to 90 calendar days before run_date) to EQUAL and MISMATCH; rejects a school with events 0 and a completed verdict with no school; reads the raw JSON tokens as exact decimal integers in the safe range; rejects negative collector and primary counts but keeps a signed diff; emits fixed diagnostics and rejects a title with a URL or a UUID; pairs no_day with step 1. Keep the 36 old tests passing, especially their exact first lines.
+END_MEASURE_AGENT_RESULT
