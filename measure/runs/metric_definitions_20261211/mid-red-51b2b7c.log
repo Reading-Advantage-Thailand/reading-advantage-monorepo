@@ -106,7 +106,6 @@ commits: cf146b6ed
 tests_run: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 1; 48 pass, 19 fail)
 red_test: ./node_modules/.bin/tsx --test measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (exit 1)
 red_status: 19 new tests fail because check-evidence.ts lacks the date window, the school set, exact integer tokens, nonnegative source counts, fixed diagnostics, and no_day-with-step-1; CK-59 leaks the extra key text in stderr; the 36 old tests pass and are unchanged
-red_kind: failing
 gaps: A-P3-3 (CK-64); A-P3-4 (CK-65, CK-66, CK-67); review-b F1/F2 string-value diagnostic control (CK-60)
 breakage_proof: CK-64: remove the EQUAL diff guard, the file exits 0; CK-65, CK-66, CK-67: remove the identity, rejected and week MISMATCH comparisons, each file exits 1; CK-60: echo the raw file text on a schema failure, stderr holds LEAKMARKER7F3A9
 files_changed: measure/tracks/metric_definitions_20261211/evidence/check-evidence.test.ts (CK-37 to CK-67), measure/tracks/metric_definitions_20261211/evidence/red-tests-checker.md (table rows, round 2 run, evidence limits, unspecified cases)
