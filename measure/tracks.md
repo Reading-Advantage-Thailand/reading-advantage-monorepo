@@ -42,7 +42,6 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
-- [~] **Track: Primary levels 5-9 production import (light card)** *(primary_levels_prod_import_20261210)* — *created 2026-12-10; after Workbooks writes a level to production primary_v2, import its lesson packages and backfill the primary tags; outcome primary-levels-5-9-monorepo.* Level 5 done 2026-12-10. Level 6 done 2026-12-11: 100 of 100 articles with rows in all three sets, 28 of 28 book lesson rows, merge commit 314f2a4a1. Level 7 done 2026-12-11: 100 of 100 articles with rows in all three sets, 28 of 28 book lesson rows. Level 8 done 2026-12-11: 150 of 150 articles with rows in all three sets, 42 of 42 book lesson rows. Level 9 done 2026-12-12: 150 of 150 articles with rows in all three sets (1087 article objectives, 1917 word nodes, 4503 question objectives), 42 of 42 book lesson rows, tags.json d619e0db. *Link: [./tracks/primary_levels_prod_import_20261210/](./tracks/primary_levels_prod_import_20261210/)*
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 
 - [x] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
@@ -804,6 +803,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Primary levels 5-9 production import (light card)** *(primary_levels_prod_import_20261210)* — *created 2026-12-10; archived 2026-12-12; done* *Link: [./archive/primary_levels_prod_import_20261210/](./archive/primary_levels_prod_import_20261210/)*
+  *card done 2026-12-12; levels 5 to 9 of the Primary lessons imported and linked in production primary_v2 (level 5 50 of 50, level 6 100 of 100, level 7 100 of 100, level 8 150 of 150, level 9 150 of 150; the three link sets and the book lesson rows); parser fixes PR #27 and PR #29; last evidence commit a3aca1cb4; no migration*
 
 - [x] **Track: Metric definitions and collector** *(metric_definitions_20261211)* — *created 2026-12-11; archived 2026-12-11; done* *Link: [./archive/metric_definitions_20261211/](./archive/metric_definitions_20261211/)* — Archived 2026-12-11; PR #30 merged `deff7d9e6`; final acceptance at `3596559`.
   *card done 2026-12-11; collector read side and evidence checker delivered; Phase 3 equality on Primary EQUAL for 2026-09-14; nonblocking findings in tech debt; no migration, no write, no sign-in change*
