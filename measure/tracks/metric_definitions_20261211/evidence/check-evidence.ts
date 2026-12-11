@@ -268,17 +268,33 @@ function checkRules(document: EvidenceDocument): void {
     fail("a no_day file needs step 1");
   }
 
+  if (document.verdict === "EQUAL" || document.verdict === "MISMATCH") {
+    for (const school of document.schools) {
+      // Spec section 6 EQ-6: the compared set is the schools with one event or more, so a school
+      // needs events on at least one side. This holds for EQUAL and MISMATCH files.
+      if (school.events.collector === 0 && school.events.primary === 0) {
+        fail(`${school.label}: a completed school needs events above 0 on one side`);
+      }
+      // Spec section 4 and step 5: a source count is a metric, so it is 0 or more. The diff stays
+      // signed. This holds for EQUAL and MISMATCH files. The xp count is not part of this rule.
+      for (const key of COMPARED_KEYS) {
+        if (key === "xp") continue;
+        if (school[key].collector < 0 || school[key].primary < 0) {
+          fail(`${school.label}.${key}: a completed file needs a source count of 0 or more`);
+        }
+      }
+    }
+  }
+
   if (document.verdict === "EQUAL") {
     for (const school of document.schools) {
-      // Spec section 6 EQ-6: the compared set is the schools with one event or more.
+      // Spec section 6 EQ-6: an EQUAL school has events on both sides.
       if (school.events.collector === 0 || school.events.primary === 0) {
         fail(`${school.label}: an EQUAL school needs events above 0`);
       }
-      // Spec section 4 and step 5: a source count is a metric, so it is 0 or more. The diff stays signed.
-      for (const key of COMPARED_KEYS) {
-        if (school[key].collector < 0 || school[key].primary < 0) {
-          fail(`${school.label}.${key}: an EQUAL file needs a source count of 0 or more`);
-        }
+      // Spec section 4 and step 5: the xp source count is 0 or more in an EQUAL file.
+      if (school.xp.collector < 0 || school.xp.primary < 0) {
+        fail(`${school.label}.xp: an EQUAL file needs a source count of 0 or more`);
       }
       for (const key of COMPARED_KEYS) {
         if (school[key].diff !== 0) fail(`${school.label}.${key}: an EQUAL file needs every diff 0`);
