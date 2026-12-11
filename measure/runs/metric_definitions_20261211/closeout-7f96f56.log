@@ -20,7 +20,7 @@ role: measure-closeout
 status: complete
 track: metric_definitions_20261211
 phase: track closeout
-commits: pending (the closeout commit contains this log; the final acceptance head is 3596559)
+commits: 872d3a31d (the closeout commit that holds this log; the final acceptance head is 3596559)
 tests_run: closeout role-gate PASS exit 0; bash measure/doctor.sh exit 0; wc -l measure/tech-debt.md 50; final acceptance reran the directory suite 174 tests, the checker 75 tests, check-types, lint and architecture:check with exit 0 at 3596559
 files_changed: measure/archive/metric_definitions_20261211/ (moved; plan.md, metadata.json, manifest), measure/tracks.md, measure/runs/metric_definitions_20261211/ (evidence copy and this closeout record), measure/generated/architecture.json, measure/generated/routes.md
 plan_updates: task 4.1 is [x] with done SHA 3596559, facts changed none, QM-1 to QM-12 pointer and tech-debt note; 13 [x], no [~], no [ ], no [b]

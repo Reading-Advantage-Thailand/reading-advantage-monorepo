@@ -5,6 +5,7 @@
   "phase": "track closeout",
   "baseline_sha": "3596559c9f635343a39d78323585485f4cc1a17a",
   "audited_head_sha": "7f96f56b9aa883c5eda33bee5c25d83b90ad2642",
+  "closeout_commit": "872d3a31d",
   "status": "pass",
   "summary": "The closeout archived the card at 7f96f56b9 after the final acceptance passed at 3596559c9, recorded the run evidence, refreshed the stale generated facts, and pushed master. The plan holds 13 [x] tasks and no deferred task. The registry entry carries the metadata description. No anti-pattern A5, A6 or A9 is present.",
   "blocking_findings": [],

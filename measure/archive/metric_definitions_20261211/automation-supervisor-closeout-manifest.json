@@ -4,6 +4,7 @@
   "title": "Metric definitions and collector",
   "closeout_date": "2026-12-11",
   "role": "measure-closeout",
+  "closeout_commit": "872d3a31d",
   "pre_closeout": {
     "audited_head_sha": "3596559c9f635343a39d78323585485f4cc1a17a",
     "current_head_at_role_start": "7f96f56b9aa883c5eda33bee5c25d83b90ad2642",
@@ -48,7 +49,7 @@
     "deff7d9e6 PR #30 merge to master"
   ],
   "gates": {
-    "generated_check_command": "GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' supplied in the environment, because measure/gates.json is absent. measure/generated was stale at sourceRevision 47634d10d; generate.sh refreshed architecture.json and routes.md to 7f96f56b9, and both were staged before the gate.",
+    "generated_check_command": "GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' supplied in the environment, because measure/gates.json is absent. measure/generated was stale at sourceRevision 47634d10d; generate.sh refreshed architecture.json and routes.md to 7f96f56b9, and both were staged before the gate. The gate passed at that pre-commit state. A replay after the closeout commit regenerates sourceRevision 872d3a31d and differs from the committed facts, which bind to the pre-closeout head 7f96f56b9, as the www_features_pricing closeout records.",
     "closeout_role_gate": "PASS: closeout gate passed, exit 0",
     "doctor": "bash measure/doctor.sh, exit 0",
     "tech_debt_cap": "wc -l measure/tech-debt.md is 50 or fewer",
