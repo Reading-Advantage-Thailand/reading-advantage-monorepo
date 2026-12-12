@@ -27,4 +27,4 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run internal-link
 
 ## Phase 2: Closeout
 
-- [b] 2.1 Closeout. The Phase 1 acceptance passed at 011a360. The closeout role archives the card, pushes master and reports the facts changed. The role lists the Thai promo video `public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4` as unchanged. deferred:closeout Task 2.1
+- [x] 2.1 Closeout. The Phase 1 acceptance passed at 011a360. The final acceptance passed at 7d2cdad (`measure/runs/www_managed_service_link_20261212/final-acceptance-7d2cdad.json`). The closeout role recorded the run evidence, archived the card and pushes master. The Thai promo video `public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4` is unchanged. Result: `measure/runs/www_managed_service_link_20261212/closeout-7d2cdad.json`. `7d2cdad`

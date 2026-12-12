@@ -1,0 +1,13 @@
+{
+  "track_id": "www_managed_service_link_20261212",
+  "type": "bug",
+  "status": "done",
+  "outcome": "www-ux-review",
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z",
+  "completed": "2026-12-12",
+  "description": "card done 2026-12-12; the Managed Service article link now points to /services/managed-service in the English and Thai EP article product values and bold paths and in the Thai segments file (five path words in three files), so the call to action opens the Managed Service page with the label Managed Service; tests in the blog posts folder; finding G-3 (F-03) of the www UX review closed; nonblocking findings in tech debt, including the 404 tag chips (needs its own card); the Thai promo video is unchanged and still shows the old path text; no migration, no new string, no deploy",
+  "estimated_tasks": 3,
+  "actual_tasks": 3,
+  "deviation_notes": "Review A, Review C, the adversarial pass, the UX browser review, the phase acceptance and the final acceptance ran on the claude family, as Red (the contract allows a family that wrote only tests to accept; PM order 2026-12-12 13:30). Green ran on minimax-cn-coding-plan/MiniMax-M3.1-Flash. Review B was not applicable (content text only). The Review A result JSON needed one shape fix (missing summary and four keys) before its gate passed. The UX browser role, the adversarial role result and the phase and final acceptance roles could not commit through the shell, so build sessions or this closeout committed their files. The audits are bound to 5369dd10e, eaf56bd44, 36ac0158d and 011a360d7 with the content files unchanged since 1cb6e8c00 and the Red test since 0db6c08da. The V2 pin refresh 7d2cdadba sits outside the app (mechanical). The first Red commit headers were shortened for commitlint."
+}

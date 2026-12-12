@@ -1,0 +1,27 @@
+Closeout log for track www_managed_service_link_20261212.
+
+Verdict: PASS. The card was archived after the final acceptance passed at 7d2cdadba1d34e03ebe4f19ccee17901dffe0551. The evidence commit was 5fce68bf4.
+
+Checks and exit status:
+1. Provenance: final-acceptance-7d2cdad.json has status pass and audited_head_sha 7d2cdadba1d34e03ebe4f19ccee17901dffe0551; the pre-closeout HEAD was the same commit.
+2. Tech debt: PA-4, PA-6 and PA-7 joined line 49 (commit f0f621f51); wc -l and grep -c '' give 50; the two closeout tests exit 0 (11 and 9 passed).
+3. Evidence copy: the whole runs folder was committed in 5fce68bf4 (no dev.log, no node_modules, no file over 400 KB).
+4. Archive: git mv to measure/archive/www_managed_service_link_20261212; plan 3 [x]; metadata done; registry entry equals the metadata description.
+5. A9: 0 references to measure/tracks/www_managed_service_link_20261212/ in tests, scripts, apps and packages.
+6. Gates: the closeout role gate and bash measure/doctor.sh run after the board edit; the gate rewrites this result file with its own verdict.
+
+Result JSON: measure/runs/www_managed_service_link_20261212/closeout-7d2cdad.json
+Manifest: measure/archive/www_managed_service_link_20261212/automation-supervisor-closeout-manifest.json
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: www_managed_service_link_20261212
+phase: track closeout
+commits: recorded in the archive commit (the closeout commits f0f621f51 and 5fce68bf4 precede this gate run; the final acceptance head is 7d2cdad)
+tests_run: closeout role-gate and bash measure/doctor.sh through heavy-run.sh (results in the report of the role); packages/ai phase-10-closeout 11 passed; science-advantage housekeeping-phase12-closeout 9 passed; wc -l and grep -c on measure/tech-debt.md both 50; the final acceptance ran the project tests, lint and tsc at 7d2cdad
+files_changed: measure/archive/www_managed_service_link_20261212/ (moved; plan.md, metadata.json, manifest), measure/tracks.md, measure/tech-debt.md (f0f621f51), measure/runs/www_managed_service_link_20261212/ (evidence commit 5fce68bf4 and this closeout record), measure/generated/ (if refreshed)
+plan_updates: task 2.1 is [x] with done SHA 7d2cdad; 3 [x], no [~], no [ ], no [b]
+known_failures: none
+handoff: Master push follows the archive commit. Deviations: Review A, Review C, the adversarial pass, the UX browser review, the phase acceptance and the final acceptance ran on the claude family, as Red (PM order 2026-12-12 13:30); Green ran on minimax-cn-coding-plan/MiniMax-M3.1-Flash; Review B was not applicable (content text only); one Review A result JSON needed a shape fix; the UX browser, adversarial, phase acceptance and final acceptance roles could not commit through the shell, so build sessions or this closeout committed their files; the audits are bound to 5369dd10e, eaf56bd44, 36ac0158d and 011a360d7 with the content files unchanged since 1cb6e8c00 and the Red test since 0db6c08da; the V2 pin refresh 7d2cdadba sits outside the app; the first Red commit headers were shortened for commitlint. Facts changed: card www_managed_service_link_20261212 archived as done 2026-12-12; the Managed Service article link points to /services/managed-service in the English and Thai EP article product values and bold paths and in the Thai segments file (five path words in three files); finding G-3 (F-03) of the www UX review closed; the 404 tag chips need their own card; the Thai promo video is unchanged and still shows the old path text; no migration, no new string, no deploy.
+END_MEASURE_AGENT_RESULT

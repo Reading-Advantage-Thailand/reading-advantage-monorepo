@@ -1,0 +1,109 @@
+{
+  "manifest_version": 1,
+  "track_id": "www_managed_service_link_20261212",
+  "title": "Managed Service article link",
+  "closeout_date": "2026-12-12",
+  "role": "measure-closeout",
+  "closeout_commit": "5fce68bf4 (evidence commit); the archive commit sha is recorded in the archive commit itself",
+  "pre_closeout": {
+    "audited_head_sha": "7d2cdadba1d34e03ebe4f19ccee17901dffe0551",
+    "current_head_at_role_start": "7d2cdadba1d34e03ebe4f19ccee17901dffe0551",
+    "provenance_match": true,
+    "provenance_source": "measure/runs/www_managed_service_link_20261212/final-acceptance-7d2cdad.json audited_head_sha equals 7d2cdadba1d34e03ebe4f19ccee17901dffe0551; the pre-closeout HEAD was the same commit (later commits of the closeout itself, f0f621f51 and 5fce68bf4, are measure metadata and evidence only)",
+    "plan_markers_before": "2 [x] in Phase 1, 0 [~], 0 [ ], 1 [b] (task 2.1 with a deferred closeout field)",
+    "plan_markers_after": "3 [x], 0 [~], 0 [ ], 0 [b]",
+    "deferred_tasks_remaining": "none; task 2.1 is [x] with the done SHA 7d2cdad (the final acceptance head)",
+    "owner_informed": "The orchestrator handed task 2.1 to the closeout role after the final acceptance role gate PASS; the push word is carried by PM 2026-12-10 23:35",
+    "a5_false_claim": "pass; the plan and the spec hold no PASS=N, FAIL=0 or all-checks-pass text; the count lines of tasks 1.1 and 1.2 are indented and name the command and the file they were true for",
+    "a6_registry_note": "pass; the archived entry states the delivered link change, the closed finding G-3 (F-03), the tests, the nonblocking findings in tech debt including the 404 tag chips, and the unchanged Thai promo video; it claims no resolved state that a red test contradicts",
+    "a9_archived_track_path": "pass; no test, script or support file hardcodes measure/tracks/www_managed_service_link_20261212/; grep found zero matches"
+  },
+  "final_acceptance": {
+    "file": "measure/runs/www_managed_service_link_20261212/final-acceptance-7d2cdad.json",
+    "log": "measure/runs/www_managed_service_link_20261212/final-acceptance-7d2cdad.log",
+    "status": "pass",
+    "audited_head_sha": "7d2cdadba1d34e03ebe4f19ccee17901dffe0551",
+    "blocking_findings": [],
+    "phase_acceptances": "phase-acceptance-011a360.json (Phase 1 at 011a360, status pass)"
+  },
+  "archive_move": {
+    "from": "measure/tracks/www_managed_service_link_20261212/",
+    "to": "measure/archive/www_managed_service_link_20261212/",
+    "method": "git mv, then an explicit pathspec commit",
+    "registry_row": "the active [~] entry was removed as the last write; a new [x] entry sits at the top of Archived Tracks with the ./archive/www_managed_service_link_20261212/ link",
+    "registry_description_matches_metadata": true,
+    "metadata": "status done; completed 2026-12-12; updated_at 2026-12-12T00:00:00Z; actual_tasks 3; estimated_tasks 3; deviation_notes added; description equal to the registry Description line",
+    "plan": "task 2.1 is [x] with the done SHA 7d2cdad; the closeout log and result JSON sit in measure/runs/www_managed_service_link_20261212/"
+  },
+  "task_shas": [
+    "0db6c08da task 1.1 Red (internal-links.test.ts)",
+    "1cb6e8c00 task 1.2 Green (five path words in three content files)",
+    "5369dd10e Review A and Review C head (tasks 1.1 and 1.2 marked done)",
+    "eaf56bd44 task 2.1 marked [~] during audits (adversarial pass head)",
+    "71b434bf7 adversarial test file (internal-links adversarial tests)",
+    "36ac0158d adversarial result recorded (UX browser review head)",
+    "011a360d7 phase acceptance head and checkpoint (UX browser result recorded)",
+    "7d2cdadba V2 pin refresh (outside the app, mechanical); final acceptance head and task 2.1 done SHA",
+    "f0f621f51 tech-debt row update (PA-4, PA-6, PA-7 added to line 49; file stays at 50 lines)",
+    "5fce68bf4 closeout evidence commit (the whole measure/runs/www_managed_service_link_20261212/ folder)"
+  ],
+  "gates": {
+    "closeout_role_gate": "see measure/runs/www_managed_service_link_20261212/closeout-7d2cdad.json (the role gate result)",
+    "doctor": "bash measure/doctor.sh through heavy-run.sh",
+    "tech_debt_cap": "wc -l and grep -c '' on measure/tech-debt.md are both 50 after the edit of f0f621f51; the two closeout tests (packages/ai phase-10-closeout, apps/science-advantage housekeeping-phase12-closeout) pass",
+    "project_tests_rerun": "the closeout role gate reruns PROJECT_TESTS, PROJECT_LINT and PROJECT_CHECKS through heavy-run.sh; the closeout changes no product file",
+    "post_move_project_gate": "the whole-repo project test gate was not run: the closeout moves only measure files and no test hardcodes the archived path (0 grep hits)"
+  },
+  "deviations": [
+    "Review A, Review C, the adversarial pass, the UX browser review, the phase acceptance and the final acceptance ran on the claude family, as Red (the contract allows a family that wrote only tests to accept; PM order 2026-12-12 13:30).",
+    "Green ran on minimax-cn-coding-plan/MiniMax-M3.1-Flash.",
+    "Review B was not applicable (content text only).",
+    "The Review A result JSON needed one shape fix (missing summary and four keys) before its gate passed.",
+    "The UX browser role, the adversarial role result and the phase and final acceptance roles could not commit through the shell, so build sessions or this closeout committed their files.",
+    "The audits are bound to 5369dd10e, eaf56bd44, 36ac0158d and 011a360d7 with the content files unchanged since 1cb6e8c00 and the Red test since 0db6c08da.",
+    "The V2 pin refresh 7d2cdadba sits outside the app (mechanical).",
+    "The first Red commit headers were shortened for commitlint.",
+    "The closeout tech-debt edit (f0f621f51) added the final acceptance finding FA-8 items PA-4, PA-6 and PA-7 to line 49 without a new line; its first header was 103 characters and was shortened to pass commitlint.",
+    "The measure guard needs one [~] track on the board while the closeout writes; the board edit (the archived entry, then the removal of the active entry) was the last write of the closeout."
+  ],
+  "a9_archived_track_path": {
+    "status": "pass",
+    "tests_and_scripts_hits": 0,
+    "hits": [],
+    "pre_move_grep": "grep -rIl measure/tracks/www_managed_service_link_20261212 over tests, scripts, apps, packages, .github, measure/*.sh, measure/*.py: 0 hits",
+    "post_move_rerun": "same grep after the move: 0 hits"
+  },
+  "retained_evidence": [
+    "measure/archive/www_managed_service_link_20261212/ (plan.md, metadata.json, spec.md, red-tests.md, this manifest)",
+    "measure/runs/www_managed_service_link_20261212/ (35 files before this closeout record: the final acceptance PASS at 7d2cdad, the phase acceptance, reviews A and C, the adversarial result, the UX browser review, both spec-review rounds, the Red and Green logs, and the ux/ WebP screenshots and ux/scripts)"
+  ],
+  "artifact_cleanup": {
+    "policy": "No bulky run artifact was deleted. The orchestrator named none. No ux/dev.log or node_modules existed in the runs folder; no file over 400 KB (du 772K before the evidence commit).",
+    "deleted": [],
+    "kept": [
+      "the final acceptance evidence and its log",
+      "every phase acceptance, review, adversarial, spec-review and UX result and log",
+      "the ux/ WebP screenshots and the ux/scripts/ scratch scripts (small)"
+    ]
+  },
+  "unchanged_assets": [
+    "apps/www-reading-advantage/public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4 is unchanged and still shows the old path text; a re-render is paid generation and needs Daniel"
+  ],
+  "lessons_learned_updates": "measure/lessons-learned.md stays unchanged; the closeout surfaced no new recurring pattern.",
+  "tech_debt_updates": "measure/tech-debt.md line 49 gained PA-4, PA-6 and PA-7 of this card (commit f0f621f51); the file stays at 50 lines.",
+  "commands": [
+    "wc -l and grep -c '' on measure/tech-debt.md -> 50 and 50 (after the edit)",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts' -> 11 passed",
+    "heavy-run.sh -c 'pnpm --filter ./apps/science-advantage exec vitest run --config vitest.unit.config.ts lib/__tests__/housekeeping-phase12-closeout.test.ts' -> 9 passed",
+    "git commit -- measure/tech-debt.md -> f0f621f51",
+    "find measure/runs/www_managed_service_link_20261212 -size +400k -> no file; du -sh -> 772K",
+    "git add -f measure/runs/www_managed_service_link_20261212; commit 5fce68bf4",
+    "grep -rIl measure/tracks/www_managed_service_link_20261212 over tests, scripts, apps, packages, .github, measure/*.sh, measure/*.py: 0 hits",
+    "git mv measure/tracks/www_managed_service_link_20261212 measure/archive/www_managed_service_link_20261212",
+    "bash measure/generate.sh through heavy-run.sh; git add measure/generated",
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' PROJECT_TESTS='pnpm --filter www-reading-advantage exec vitest run internal-links' PROJECT_LINT='pnpm --filter www-reading-advantage lint' PROJECT_CHECKS='pnpm --filter www-reading-advantage exec tsc --noEmit' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role closeout --track www_managed_service_link_20261212 --phase track --baseline 7d2cdadba1d34e03ebe4f19ccee17901dffe0551 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --result-file measure/runs/www_managed_service_link_20261212/closeout-7d2cdad.json --log-file measure/runs/www_managed_service_link_20261212/closeout-7d2cdad.log",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh'"
+  ],
+  "blocking_findings": [],
+  "retry_recommendation": "none"
+}
