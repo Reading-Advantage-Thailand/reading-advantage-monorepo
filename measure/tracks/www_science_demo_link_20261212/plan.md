@@ -7,7 +7,7 @@ Spec: `spec.md` of this card.
 Rules: TDD Red then Green. The reviews (A and C; B when it applies), the adversarial pass, the UX browser review at 390 px and 1440 px in English and Thai, the phase acceptance and the final acceptance run as roles of the Measure orchestrator and are recorded in `measure/runs/www_science_demo_link_20261212/`; Review B is recorded as not applicable when the diff holds no input or data flow. No new Thai string. No deploy.
 Test command: `pnpm --filter www-reading-advantage exec vitest run science-advantage` (the whole-suite command `pnpm --filter www-reading-advantage test` stays as information only).
 
-## Phase 1: Route the Science demo action
+## Phase 1: Route the Science demo action [checkpoint: 8961412]
 
 - [x] 1.1 Red: extend `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx`. Normal case: render the page with `locale: 'en'`. Assert the anchor with text `pages.products.scienceAdvantage.hero.cta` has href `/contact?program=science`. Normal case: assert the anchor with text `cta.buttons.requestDemo`, the replacement `Link` where the form stood, has href `/contact?program=science`. Normal case: assert `document.querySelector('form')` and `document.querySelector('input[type=email]')` are null. Edge case: assert each `a[href^='#']` points to an id in the document. Leave the Thai check to the UX browser review role. `4106728`
   Red command `pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test`: exit 1, 4 failed, 4 passed.
@@ -33,4 +33,4 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run science-advan
   Log: `measure/runs/www_science_demo_link_20261212/mid-red-a08c809.log`.
 ## Phase 2: Closeout
 
-- [ ] 2.1 Closeout: archive the card. Push master. Report the facts changed.
+- [b] 2.1 Closeout. The Phase 1 acceptance passed at 8961412. The final acceptance runs next. The closeout role archives the card, records the run evidence and pushes master. deferred:closeout Task 2.1
