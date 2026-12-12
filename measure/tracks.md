@@ -51,7 +51,7 @@ This file tracks all major tracks for the project.
 - [ ] **Track: Managed Service article link** *(www_managed_service_link_20261212)* — *created 2026-12-12; finding G-3 (F-03); outcome www-ux-review* *Link: [./tracks/www_managed_service_link_20261212/](./tracks/www_managed_service_link_20261212/)*
   *Description: Point the EP article link and its product metadata to the localized Managed Service page.*
 
-- [ ] **Track: Science demo intent** *(www_science_demo_intent_20261212)* — *created 2026-12-12; finding C-1 (Review C of the home demo handoff card); outcome www-ux-review* *Link: [./tracks/www_science_demo_intent_20261212/](./tracks/www_science_demo_intent_20261212/)*
+- [~] **Track: Science demo intent** *(www_science_demo_intent_20261212)* — *created 2026-12-12; finding C-1 (Review C of the home demo handoff card); outcome www-ux-review* *Link: [./tracks/www_science_demo_intent_20261212/](./tracks/www_science_demo_intent_20261212/)*
   *Description: Point both Science Request Demo links at /contact?request=demo&program=science so the contact page shows the demo intent and the email drafts carry the subject.*
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
