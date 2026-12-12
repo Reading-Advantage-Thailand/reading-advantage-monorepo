@@ -86,7 +86,7 @@ export default async function ScienceAdvantage({
                 {t("hero.description")}
               </p>
               <Link
-                href="#waitlist"
+                href="/contact?program=science"
                 className="inline-flex items-center gap-2 bg-white text-rose-800 px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl shadow-lg hover:bg-rose-50"
               >
                 {t("hero.cta")}
@@ -390,25 +390,19 @@ export default async function ScienceAdvantage({
               {t("hero.comingSoon")}
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900">
-              {t("waitlist.heading")}
+              {t("cta.heading")}
             </h2>
             <p className="text-xl text-site-body mb-12 max-w-xl mx-auto">
-              {t("waitlist.description")}
+              {t("cta.description")}
             </p>
             <div className="bg-white rounded-3xl shadow-xl border border-rose-100 p-8">
-              <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-                <input
-                  type="email"
-                  placeholder={t("waitlist.form.placeholder")}
-                  className="flex-1 px-6 py-4 border border-rose-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-transparent text-lg"
-                />
-                <button
-                  type="submit"
-                  className="bg-gradient-to-r from-rose-400 to-rose-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 hover:from-rose-600 hover:to-rose-600 hover:shadow-lg hover:-translate-y-1"
-                >
-                  {t("waitlist.form.button")}
-                </button>
-              </form>
+              <Link
+                href="/contact?program=science"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-rose-400 to-rose-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 hover:from-rose-600 hover:to-rose-600 hover:shadow-lg hover:-translate-y-1"
+              >
+                {t("cta.buttons.requestDemo")}
+                <ArrowRight className="w-5 h-5" />
+              </Link>
             </div>
           </div>
         </div>
