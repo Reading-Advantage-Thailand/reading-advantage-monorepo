@@ -44,7 +44,7 @@ const CORE_PACKAGES = ["next", "react", "react-dom", "sharp"];
  */
 const STRATEGY_REQUIRED_PINS: Record<string, string> = {
   "drizzle-orm": "0.45.2",
-  next: "16.4.6",
+  next: "16.5.1",
   react: "19.2.9",
   "react-dom": "19.2.9",
   vitest: "4.1.8",
