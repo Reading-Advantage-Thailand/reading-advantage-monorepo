@@ -77,6 +77,32 @@ describe("Home", () => {
       name: /pages\.home\.impact\.cta/i,
     });
     expect(contactLink).toBeInTheDocument();
-    expect(contactLink).toHaveAttribute("href", "/contact");
+    expect(contactLink).toHaveAttribute("href", "/contact?request=demo");
+  });
+
+  it("routes the hero demo CTA to the contact page with the demo request", async () => {
+    const element = await Home({
+      params: Promise.resolve({ locale: "en" }),
+    });
+    render(element);
+    const heroLink = screen.getByRole("link", {
+      name: /pages\.home\.hero\.cta/i,
+    });
+    expect(heroLink).toBeInTheDocument();
+    expect(heroLink).toHaveAttribute("href", "/contact?request=demo");
+  });
+
+  it("keeps the mastery-advantage secondary links unchanged", async () => {
+    const element = await Home({
+      params: Promise.resolve({ locale: "en" }),
+    });
+    render(element);
+    const secondaryLinks = screen.getAllByRole("link", {
+      name: /secondaryCta/i,
+    });
+    expect(secondaryLinks).toHaveLength(2);
+    for (const link of secondaryLinks) {
+      expect(link).toHaveAttribute("href", "/mastery-advantage");
+    }
   });
 });
