@@ -4,8 +4,7 @@ Track: `www_science_demo_link_20261212`. Outcome: www-ux-review.
 Source: PM order 2026-12-12, finding G-1 (F-01) of the www UX review.
 Spec: `spec.md` of this card.
 
-Rules: TDD Red then Green. Full gates: review, adversarial, UX browser review, phase acceptance, final acceptance, closeout. No new Thai string. No deploy.
-Review B: the orchestrator runs it and records not_applicable when the diff holds no input or data flow.
+Rules: TDD Red then Green. The reviews (A and C; B when it applies), the adversarial pass, the UX browser review at 390 px and 1440 px in English and Thai, the phase acceptance and the final acceptance run as roles of the Measure orchestrator and are recorded in `measure/runs/www_science_demo_link_20261212/`; Review B is recorded as not applicable when the diff holds no input or data flow. No new Thai string. No deploy.
 Test command: `pnpm --filter www-reading-advantage test`.
 
 ## Phase 1: Route the Science demo action
@@ -20,10 +19,6 @@ Test command: `pnpm --filter www-reading-advantage test`.
   Red command after the fix: exit 0, 8 passed. App lint: exit 0, 0 errors. `tsc --noEmit`: exit 0.
   Whole app suite: exit 1 with ONE failure, `src/lib/__tests__/primary-page-images.test.ts`, reported by Green as present before this change (to be confirmed by Review A).
   Log: `measure/runs/www_science_demo_link_20261212/jr-green-2e8e22c.log`.
-- [ ] 1.3 Review A (correctness): audit the diff for plan compliance and defects. Fix each High finding or stop.
-- [ ] 1.4 Review C (route and user flow): audit the demo route wiring. Fix each High finding or stop.
-- [ ] 1.5 Adversarial tests: add risk-based attack tests for the changed path. Fix each failure or stop.
-- [ ] 1.6 UX browser review: check 390 px and 1440 px in English and Thai. Confirm the opened URL carries `program=science` and the contact page returns HTTP 200.
-- [ ] 1.7 Phase acceptance: accept Phase 1 on its frozen head. Record the head sha on the phase line.
-- [ ] 1.8 Final acceptance: accept the track on its final head. Record the head sha on this line.
-- [ ] 1.9 Closeout: archive the card. Push master. Report the facts changed.
+## Phase 2: Closeout
+
+- [ ] 2.1 Closeout: archive the card. Push master. Report the facts changed.
