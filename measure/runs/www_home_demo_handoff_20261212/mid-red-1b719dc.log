@@ -1,0 +1,54 @@
+# Mid-red role log — second contact gap round
+
+Track: `www_home_demo_handoff_20261212`.
+Phase: Phase 1: Keep the home demo purpose at contact.
+Role: mid-red (gap-closing round 2, task 1.4).
+Base: 1b719dc1cad9393aed3cf19353e9cd75c11ebff1.
+Test commit: 61b555a241a731307a0335b8782c6450a82afaaf.
+
+## Changes
+
+Only `contact/page.test.tsx` and `red-tests.md` changed. No production
+file changed. `contact/page.tsx` was mutated nine times for breakage
+proof and reverted with `git checkout --` after each run.
+
+## Commands
+
+Red command (through heavy-run):
+`pnpm --filter www-reading-advantage exec vitest run '(home)/page.test'
+'contact/page' phase-4 no-gse-in-customer-copy`
+Result: exit code 0. Test files 10 passed. Tests 57 passed.
+
+Lint (through heavy-run):
+`pnpm --filter www-reading-advantage exec eslint` on the test file.
+Result: exit status 0.
+
+Typecheck (through heavy-run):
+`pnpm --filter www-reading-advantage exec tsc --noEmit`.
+Result: exit status 0.
+
+Breakage proof runs (through heavy-run, each exit 1, each reverted):
+m5 purpose twice, cases 2,4,7 fail; m9 label with "?", cases 2,4,7
+fail; m8 raw request as text, cases 2,4,5,6,7,9 fail; m6 lines
+swapped, case 4 fails; m7 trailing space in one mailto, all 9 fail;
+m1 next step out of hero, all 9 fail; m2 next step dropped for
+science alone, case 3 fails; m3 generic mailtos to /contact, cases
+1,3,5,6,8,9 fail; m4 program=SCIENCE accepted, case 8 fails.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+baseline_sha: 1b719dc1cad9393aed3cf19353e9cd75c11ebff1
+head_sha: 61b555a241a731307a0335b8782c6450a82afaaf
+commits: 61b555a241a731307a0335b8782c6450a82afaaf
+red_kind: gap_closing
+gaps: n5 purpose shown twice, n9 extra character on a label, n8 raw query shown as escaped text; class rows R1 exact-once elements, R2 document order, R3 hero text whitelist, R4 email-card next step once, R5 raw absent from attributes innerHTML and textContent, R6 exact mailto hrefs
+breakage_proof: m5 exit 1 cases 2,4,7 fail; m9 exit 1 cases 2,4,7 fail; m8 exit 1 cases 2,4,5,6,7,9 fail; m6 exit 1 case 4 fails; m7 exit 1 all 9 fail; m1 exit 1 all 9 fail; m2 exit 1 case 3 fails; m3 exit 1 cases 1,3,5,6,8,9 fail; m4 exit 1 case 8 fails
+tests_run: Red command exit 0 (57 passed); lint exit 0; tsc exit 0
+files_changed: apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.test.tsx, measure/tracks/www_home_demo_handoff_20261212/red-tests.md, measure/runs/www_home_demo_handoff_20261212/mid-red-1b719dc.log
+plan_updates: none (task 1.4 already [~]; proof appended to red-tests.md)
+known_failures: none (gap-closing round; all tests pass)
+handoff: no production change in this round; probes n5, n8, n9 and m1-m7 now fail as shown
+END_MEASURE_AGENT_RESULT
