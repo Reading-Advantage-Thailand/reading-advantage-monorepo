@@ -4,7 +4,7 @@ date: "2026-06-05"
 excerpt: "Research-backed analysis of English Program schools in Thailand: Are they worth the investment?"
 coverImage: "/blog/day44-ep-programs-is-the-roi-worth-it_001_001.jpg"
 author: "Reading Advantage Marketing Team"
-product: "/products/managed-services"
+product: "/services/managed-service"
 tags: ["EP Programs", "Thai Education", "English Program", "Managed Services", "EdTech"]
 readingTime: 7
 ---
@@ -93,6 +93,6 @@ readingTime: 7
 
 ไม่ว่าคุณจะเป็นผู้ปกครองที่ต้องการให้ลูกได้รับประสบการณ์เรียนภาษาอังกฤษที่มีคุณภาพ หรือผู้บริหารโรงเรียนที่มองหาระบบจัดการที่ช่วยยกระดับหลักสูตร EP ของสถานศึกษา Reading Advantage Managed Services พร้อมเป็นพาร์ทเนอร์ที่เดินข้างคุณไปด้วยกัน
 
-สำรวจโซลูชันและเริ่มต้นเส้นทางสู่การเรียนรู้ภาษาอังกฤษที่มีประสิทธิภาพได้ที่ **/products/managed-services**
+สำรวจโซลูชันและเริ่มต้นเส้นทางสู่การเรียนรู้ภาษาอังกฤษที่มีประสิทธิภาพได้ที่ **/services/managed-service**
 
 การศึกษาที่ดีที่สุดไม่ได้วัดจากจำนวนเงินที่จ่าย แต่วัดจากผลลัพธ์ที่เป็นรูปธรรม และวันนี้ เรามีข้อมูลเพียงพอที่จะทำให้ทุกบาทที่ลงทุนในภาษาอังกฤษของลูกหลานคือบาทที่คุ้มค่าที่สุด

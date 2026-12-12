@@ -4,7 +4,7 @@ date: "2026-06-05"
 excerpt: "Research-backed analysis of English Program schools in Thailand: Are they worth the investment?"
 coverImage: "/blog/day44-ep-programs-is-the-roi-worth-it_001_001.jpg"
 author: "Reading Advantage Marketing Team"
-product: "/products/managed-services"
+product: "/services/managed-service"
 tags: ["EP Programs", "Thai Education", "English Program", "Managed Services", "EdTech"]
 readingTime: 7
 ---
@@ -119,4 +119,4 @@ The investment in EP education is substantial, and Thai families deserve program
 
 Reading Advantage Managed Services provides the infrastructure that transforms EP promises into measurable student growth. It gives administrators the data they need to manage effectively, the reports they need to communicate clearly, and the evidence they need to justify the investment families make.
 
-The path to genuine EP value is not mysterious. It requires the right tools, the right data, and the commitment to measure what matters. For schools ready to demonstrate real outcomes, the path begins at **/products/managed-services**.
+The path to genuine EP value is not mysterious. It requires the right tools, the right data, and the commitment to measure what matters. For schools ready to demonstrate real outcomes, the path begins at **/services/managed-service**.
