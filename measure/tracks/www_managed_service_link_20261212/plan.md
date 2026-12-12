@@ -7,7 +7,7 @@ Spec: `spec.md` of this card.
 Rules: TDD Red then Green. Reviews A and C run as roles of the Measure orchestrator. The adversarial pass runs as a role of the Measure orchestrator. The UX browser review runs at 390 px and 1440 px in English and Thai. The phase acceptance and the final acceptance run as roles of the Measure orchestrator. They are recorded in `measure/runs/www_managed_service_link_20261212/`. Review B does not apply: this card changes path text and holds no input flow. No new Thai string. No deploy.
 Test command: `pnpm --filter www-reading-advantage exec vitest run internal-links`.
 
-## Phase 1: Repair the Managed Service article link
+## Phase 1: Repair the Managed Service article link [checkpoint: 011a360]
 
 - [x] 1.1 Red: create `apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/internal-links.test.ts`. The test reads the targets as follows. In each Markdown file it reads the `product` value. In each Markdown body it reads each Markdown link target. It reads each bold span that starts with `/`. In the segments file it reads each token that starts with `/` in each `text` value. It skips `coverImage` and `imageDescription`. An internal path matches `^/[a-z0-9-]+(/[a-z0-9-]+)*$` after the test trims `*`, `(`, `)`, `.`, and `,`. The route set comes from the `page.tsx` files under `apps/www-reading-advantage/src/app/[locale]/(marketing)`. The test drops each `(group)` segment, drops the `[locale]` segment, and lets each `[param]` segment match one path segment. The test checks plain paths without a locale prefix, as `ProductCTA` (the `Link` of `@/locales/navigation`) and the sibling post `en/the-paperwork-trap.md:68` do. `0db6c08`
   Red command `pnpm --filter www-reading-advantage exec vitest run internal-links`: exit 1, 1 failed (F-1: five unresolved lines, each `/products/managed-services`: en `product` and bold path, th `product` and bold path, the th segments token), 13 passed (the route set, the read rule and the resolver negative controls as labelled controls).
@@ -27,4 +27,4 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run internal-link
 
 ## Phase 2: Closeout
 
-- [~] 2.1 Closeout: archive the card. Push master. Report the facts changed. List the Thai promo video `public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4` as unchanged.
+- [b] 2.1 Closeout. The Phase 1 acceptance passed at 011a360. The closeout role archives the card, pushes master and reports the facts changed. The role lists the Thai promo video `public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4` as unchanged. deferred:closeout Task 2.1
