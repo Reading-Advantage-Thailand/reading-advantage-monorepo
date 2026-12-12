@@ -1,0 +1,67 @@
+# Mid-Red log — Phase 1 Task 1.3: closing link contrast
+
+Track: www_science_demo_link_20261212
+Phase: Phase 1: Route the Science demo action
+Role: mid-red (Red, task 1.3)
+Session: Red · P1 T1.3 · www_science_demo_link
+
+phase_base_sha: 6da7abb7df3194506b2caea9e480f97c500ab867
+role_base_sha: 81a12024a79d5989ccc95d547477be9b9ea3d9b2
+
+## Scope
+
+Task 1.3 extends ONLY
+apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx
+with four tests for spec criterion A-6 (finding C-1). No production file changed.
+page.adversarial.test.tsx untouched. plan.md untouched (task stays [~] per instruction).
+
+## Evidence
+
+page.tsx:401 closing link classes today:
+inline-flex items-center gap-2 bg-gradient-to-r from-rose-400 to-rose-600
+text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300
+hover:from-rose-600 hover:to-rose-600 hover:shadow-lg hover:-translate-y-1
+
+Hero link (page.tsx:90) already solid: bg-white text-rose-800 hover:bg-rose-50.
+
+## Red command
+
+pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test
+Exit code: 1. Tests: 3 failed, 8 passed (11 total).
+
+Failing (each for the gradient classes on the link):
+- 1 closing link uses a solid background class and no gradient class (A-6):
+  anchor holds bg-gradient-to-r from-rose-400 to-rose-600, neither bg-rose-800 nor bg-white.
+- 2 closing link keeps the white label class on a non-gradient background (A-6):
+  text-white present, but gradient tokens present on the anchor.
+- 3 edge: closing link hover state is also solid with no gradient class (A-6):
+  anchor holds hover:from-rose-600 hover:to-rose-600.
+
+Passing controls:
+- 4 control: closing link href is still /contact?program=science (A-6).
+- 8 pre-existing tests (4 layout, 4 from task 1.1).
+
+## Lint
+
+pnpm --filter www-reading-advantage exec eslint on the test file. Exit code: 0.
+
+## Commits
+
+- 3d7f1642c test(www): tests for Science closing link contrast
+  (track_id: www_science_demo_link_20261212): page.test.tsx + red-tests.md.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+baseline_sha: 6da7abb7df3194506b2caea9e480f97c500ab867
+role_base_sha: 81a12024a79d5989ccc95d547477be9b9ea3d9b2
+head: 7fde7dc3379d98dc158bc7ee1639cf55fc6b8de7
+commits: 3d7f1642c test(www): tests for Science closing link contrast; 7fde7dc33 chore(measure): mid-red log for closing link contrast
+tests_run: pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test (exit 1; 3 failed, 8 passed); pnpm --filter www-reading-advantage exec eslint on page.test.tsx (exit 0)
+files_changed: apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx; measure/tracks/www_science_demo_link_20261212/red-tests.md; measure/runs/www_science_demo_link_20261212/mid-red-81a1202.log
+plan_updates: none (task 1.3 stays [~]; plan.md untouched per instruction)
+known_failures: test 1 (no bg-rose-800 or bg-white on the anchor; gradient tokens present); test 2 (text-white present but gradient tokens present); test 3 (hover:from-rose-600 hover:to-rose-600 present); passing control test 4 (href /contact?program=science)
+handoff: Green (task 1.4) gives the closing link a solid background class (bg-rose-800 per Review C) with text-white, keeps solid hover classes with no gradient token, and keeps href /contact?program=science. Then the Red command must exit 0. Real contrast proof stays with the UX browser review.
+END_MEASURE_AGENT_RESULT
