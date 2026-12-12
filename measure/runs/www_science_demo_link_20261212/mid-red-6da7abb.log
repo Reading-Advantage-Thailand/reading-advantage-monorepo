@@ -1,0 +1,25 @@
+# Mid-red log — Phase 1 Task 1.1: Route the Science demo action
+
+Track: www_science_demo_link_20261212. Role: mid-red. Session: Red · P1 T1.1 · www_science_demo_link.
+Phase base: 6da7abb7df3194506b2caea9e480f97c500ab867. Role base: 6da7abb7df3194506b2caea9e480f97c500ab867.
+Red commit: 41067288961841a2beb0128d1b7fef9e82b7592f.
+
+Work: extended page.test.tsx with cases 1.1-1.4, kept the 4 existing tests unchanged.
+Red command `pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test` exits 1.
+Failing: 1.1 (href is #waitlist), 1.2 (replacement Link missing), 1.3 (form and email input exist), 1.4 (dangling ['#waitlist']).
+Passing controls: 4 pre-existing layout tests. ESLint on the test file exits 0.
+No production file changed. No Thai strings tested. Evidence file: measure/tracks/www_science_demo_link_20261212/red-tests.md.
+
+MEASURE_AGENT_RESULT
+status: done
+role: mid-red
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+baseline_sha: 6da7abb7df3194506b2caea9e480f97c500ab867
+resulting_head: 41067288961841a2beb0128d1b7fef9e82b7592f
+commits: 41067288961841a2beb0128d1b7fef9e82b7592f
+tests: 1.1 hero demo link routes to contact (FAIL, href is #waitlist); 1.2 CTA replacement link routes to contact (FAIL, element missing); 1.3 no form and no email input (FAIL, form exists); 1.4 edge hash links resolve (FAIL, dangling ['#waitlist']); 4 pre-existing layout tests (PASS, controls)
+files: apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx, measure/tracks/www_science_demo_link_20261212/red-tests.md, measure/tracks.md
+remaining_failures: 1.1, 1.2, 1.3, 1.4 (expected Red failures; Green fixes them)
+handoff: Green sets the hero Link href to /contact?program=science and replaces the form at page.tsx:399-411 with one Link labelled cta.buttons.requestDemo to the same target, keeps cta.heading and cta.description text, keeps every waitlist.* key, and touches no file outside apps/www-reading-advantage.
+END_MEASURE_AGENT_RESULT
