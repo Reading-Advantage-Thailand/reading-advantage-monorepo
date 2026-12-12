@@ -38,10 +38,30 @@ export async function generateMetadata(props: {
 
 /**
  * Renders the public contact page.
+ * @param props The locale route query. `request=demo` and `program=science`
+ * are known; every other value counts as absent.
  * @returns The rendered contact page.
  */
-export default async function ContactPage() {
+export default async function ContactPage(
+  props?: {
+    searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+  },
+) {
   const t = await getScopedI18n("pages.contact");
+  const query = props?.searchParams ? await props.searchParams : undefined;
+  const requestKnown = query?.request === "demo";
+  const programKnown = query?.program === "science";
+  const homeT = requestKnown
+    ? await getScopedI18n("pages.home")
+    : undefined;
+  const purposeLabel = homeT?.("hero.cta");
+  const scienceT = programKnown
+    ? await getScopedI18n("pages.products.scienceAdvantage")
+    : undefined;
+  const programLabel = scienceT?.("hero.title");
+  const mailtoHref = purposeLabel
+    ? `mailto:${contactDetails.supportEmail}?subject=${encodeURIComponent(purposeLabel)}`
+    : `mailto:${contactDetails.supportEmail}`;
 
   return (
     <main className="flex min-h-screen flex-col overflow-x-hidden">
@@ -51,12 +71,26 @@ export default async function ContactPage() {
         description={
           <div>
             <p className="text-xl text-sky-800 mb-2">{t("description")}</p>
-            <p className="text-lg text-site-body">{t("subtitle")}</p>
+            {requestKnown || programKnown ? (
+              <>
+                {purposeLabel && (
+                  <p className="text-lg text-site-body">{purposeLabel}</p>
+                )}
+                {programLabel && (
+                  <p className="text-lg text-site-body">{programLabel}</p>
+                )}
+                <p className="text-lg text-site-body">
+                  {t("email.description")}
+                </p>
+              </>
+            ) : (
+              <p className="text-lg text-site-body">{t("subtitle")}</p>
+            )}
           </div>
         }
         ctaButton={{
           text: contactDetails.supportEmail,
-          href: `mailto:${contactDetails.supportEmail}`,
+          href: mailtoHref,
           variant: "primary",
         }}
         height="medium"
@@ -87,7 +121,7 @@ export default async function ContactPage() {
               </h3>
               <p className="text-site-body mb-6">{t("email.description")}</p>
               <Button asChild>
-                <a href={`mailto:${contactDetails.supportEmail}`}>
+                <a href={mailtoHref}>
                   {contactDetails.supportEmail}
                   <ArrowRight className="w-4 h-4" />
                 </a>
@@ -208,7 +242,7 @@ export default async function ContactPage() {
             {t("description")}
           </p>
           <Button variant="white" size="lg" asChild>
-            <a href={`mailto:${contactDetails.supportEmail}`}>
+            <a href={mailtoHref}>
               {t("email.title")}
               <ArrowRight className="w-5 h-5" />
             </a>

@@ -132,7 +132,7 @@ export default async function Home({
 
               <div className="flex flex-wrap items-center gap-6">
                 <Button size="lg" variant="default" asChild>
-                  <Link href="/contact">
+                  <Link href="/contact?request=demo">
                     {t("hero.cta")}
                     <ArrowRight className="w-5 h-5" />
                   </Link>
@@ -425,7 +425,7 @@ export default async function Home({
 
           <div className="flex flex-wrap justify-center items-center gap-6">
             <Button size="lg" variant="default" asChild>
-              <Link href="/contact">
+              <Link href="/contact?request=demo">
                 <Mail className="w-5 h-5" />
                 {t("impact.cta")}
               </Link>
