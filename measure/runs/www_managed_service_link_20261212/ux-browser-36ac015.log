@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10628
+role: measure-ux-browser-review
+status: pass
+track: www_managed_service_link_20261212
+phase: Phase 1: Repair the Managed Service article link
+commits: one chore(measure) commit of these files; the SHA is in the final message
+tests_run: One heavy-run.sh command ran a local next dev server on port 3014 and a Playwright check. It covered en and th at 390×844 and 1440×900 (4 combinations): 0 blockers, 4 CTA clicks or taps, 0 console errors, 24 own-origin link fetches (10 tag links returned HTTP 404). The server stopped; pgrep matched no next dev process. A first attempt died when next dev exited after an upgrade reminder; it was repeated once.
+files: measure/runs/www_managed_service_link_20261212/ux-browser-36ac015.json; measure/runs/www_managed_service_link_20261212/ux-browser-36ac015.log; measure/runs/www_managed_service_link_20261212/ux/ (8 WebP files, scripts/)
+plan_updates: none
+known_failures: No Blocker. U-1 Major, outside this card: the five tag chips under the title link to /{locale}/blog/tag/<tag>, which returns HTTP 404 (blog-tags.tsx:14, no route). U-2 to U-8 are Minor observations.
+handoff: Orchestrator: proceed to phase acceptance. Add a plan note for U-1 (tag chip 404 in src/components/blog/blog-tags.tsx:14), outside this card.
+END_MEASURE_AGENT_RESULT

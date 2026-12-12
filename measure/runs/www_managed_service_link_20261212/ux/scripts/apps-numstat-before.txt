@@ -1,0 +1,4 @@
+1	0	apps/accounting/next-env.d.ts
+5	1	apps/activity-vinext-fixture/next-env.d.ts
+1	2	apps/marketing/next-env.d.ts
+10	0	apps/www-reading-advantage/AGENTS.md
