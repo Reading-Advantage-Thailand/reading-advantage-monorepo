@@ -1,0 +1,102 @@
+# Green role log — EP article link
+
+Track: `www_managed_service_link_20261212`.
+Phase: Phase 1: Repair the Managed Service article link.
+Role: jr-green, task 1.2.
+Phase base: fa82e204ebfb460d09914eb82bbda1233b831ca2.
+Role base: 7236afe242e3377e7ddbf780498fd87b4e871134.
+Implementation commit: 1cb6e8c00.
+
+## Changes
+
+The path text `/products/managed-services` changed to `/services/managed-service`
+at five places in three files. No other character changed. No other file
+changed. No test file changed. No locale file changed. The Thai promo video
+`public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4` stays unchanged and
+was not regenerated.
+
+| File | Line | Kind | Old | New |
+|---|---|---|---|---|
+| `en/ep-programs-is-the-roi-worth-it.md` | 7 | `product` front matter | `/products/managed-services` | `/services/managed-service` |
+| `en/ep-programs-is-the-roi-worth-it.md` | 122 | bold body path | `**/products/managed-services**` | `**/services/managed-service**` |
+| `th/ep-programs-is-the-roi-worth-it.md` | 7 | `product` front matter | `/products/managed-services` | `/services/managed-service` |
+| `th/ep-programs-is-the-roi-worth-it.md` | 96 | bold body path | `**/products/managed-services**` | `**/services/managed-service**` |
+| `th/ep-programs-is-the-roi-worth-it-segments.json` | 31 | path token after the Thai text | ` /products/managed-services` | ` /services/managed-service` |
+
+The files hold exactly five occurrences of the old path before the change. Each
+was at the planned line. Each file keeps LF line endings, its Thai words, its
+title, its tags and its other copy.
+
+## Commands
+
+Every command ran through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`.
+
+Red command before the change (baseline check):
+`pnpm --filter www-reading-advantage exec vitest run internal-links`
+Result: exit code 1. Test files 1 failed. Tests 1 failed, 13 passed. Failing
+test: "internal links: EP article paths > resolves every internal path of the
+three article files to a route". The received list held the five lines with
+`/products/managed-services`.
+
+Green command after the change:
+`pnpm --filter www-reading-advantage exec vitest run internal-links`
+Result: exit code 0. Test files 1 passed. Tests 14 passed (14).
+
+Lint:
+`pnpm --filter www-reading-advantage lint`
+Result: exit code 0. One warning, `beforeEach` unused in
+`src/__tests__/www-reading-card.red.test.ts`. That file was not touched by this
+role. No error. No `shadcn/*` error.
+
+Typecheck:
+`pnpm --filter www-reading-advantage exec tsc --noEmit`
+Result: exit code 0.
+
+Blog tests:
+`pnpm --filter www-reading-advantage exec vitest run blog`
+Result: exit code 0. Test files 14 passed (14). Tests 127 passed (127).
+
+The app suite was not run. Its one known failure,
+`primary-page-images.test.ts`, sits outside this card.
+
+## Word diff
+
+`git diff --word-diff -U0 --word-diff-regex='[A-Za-z0-9/_-]+' 7236afe24..HEAD -- <the three files>`
+
+The diff shows five changed words only:
+
+```
+@@ -7 +7 @@ author: "Reading Advantage Marketing Team"
+product: "[-/products/managed-services-]{+/services/managed-service+}"
+@@ -122 +122 @@ Reading Advantage Managed Services provides the infrastructure that transforms E
+The path to genuine EP value is not mysterious. It requires the right tools, the right data, and the commitment to measure what matters. For schools ready to demonstrate real outcomes, the path begins at **[-/products/managed-services-]{+/services/managed-service+}**.
+@@ -31 +31 @@
+   "text": "สำรวจโซลูชันที่ช่วยยกระดับการศึกษาได้ที่ [-/products/managed-services-]{+/services/managed-service+}",
+@@ -7 +7 @@ author: "Reading Advantage Marketing Team"
+product: "[-/products/managed-services-]{+/services/managed-service+}"
+@@ -96 +96 @@ readingTime: 7
+สำรวจโซลูชันและเริ่มต้นเส้นทางสู่การเรียนรู้ภาษาอังกฤษที่มีประสิทธิภาพได้ที่ **[-/products/managed-services-]{+/services/managed-service+}**
+```
+
+No other file appears in `7236afe24..HEAD`.
+
+## Notes
+
+No coder subagent was used. The change is five path tokens in three files. A
+delegation would not improve the fit or the throughput.
+
+No plan.md or measure/tracks.md edit. The orchestrator records the evidence for
+task 1.1 and task 1.2.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: www_managed_service_link_20261212
+phase: Phase 1: Repair the Managed Service article link
+commits: 1cb6e8c00
+tests_run: Green command `pnpm --filter www-reading-advantage exec vitest run internal-links` exit 0 (14 passed); lint `pnpm --filter www-reading-advantage lint` exit 0 (1 pre-existing warning in an untouched file); typecheck `pnpm --filter www-reading-advantage exec tsc --noEmit` exit 0; blog `pnpm --filter www-reading-advantage exec vitest run blog` exit 0 (14 files, 127 tests passed)
+files_changed: apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/en/ep-programs-is-the-roi-worth-it.md, apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/th/ep-programs-is-the-roi-worth-it.md, apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/th/ep-programs-is-the-roi-worth-it-segments.json
+plan_updates: none. The orchestrator marks task 1.1 and task 1.2 with the commit SHA 1cb6e8c00.
+known_failures: none
+handoff: The five path words changed at en/ep-programs-is-the-roi-worth-it.md:7 and :122, th/ep-programs-is-the-roi-worth-it.md:7 and :96, th/ep-programs-is-the-roi-worth-it-segments.json:31. The old path /products/managed-services no longer appears in any blog post file. No new file was added. The Thai promo video public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4 stays unchanged. The UX browser review at 390 px and 1440 px in English and Thai still must run; the ProductCTA link now resolves to /services/managed-service. Phase base fa82e204ebfb460d09914eb82bbda1233b831ca2, role base 7236afe242e3377e7ddbf780498fd87b4e871134, Green HEAD 1cb6e8c00 before this log commit.
+END_MEASURE_AGENT_RESULT
