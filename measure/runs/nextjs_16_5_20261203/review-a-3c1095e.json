@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "fail",
+  "track_id": "nextjs_16_5_20261203",
+  "track": "nextjs_16_5_20261203",
+  "phase": "Phase 1: Next.js 16.5 upgrade (light card)",
+  "phase_base_sha": "3c1095e78c9608207a94f3752e09a2dd7a300437",
+  "baseline_sha": "3c1095e78c9608207a94f3752e09a2dd7a300437",
+  "role_base_sha": "3a9cd9538a0f36f17cab67214d3254a75af50cda",
+  "audited_head_sha": "3c1095e78c9608207a94f3752e09a2dd7a300437",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "verdict": "fail",
+  "summary": "Verdict fail. Blocker 1, Major 0, Minor 2. The upgrade itself is consistent: 11 apps and packages/api pin next 16.5.1, the workspace override is 16.5.1, and the lockfile resolves one next version. The branch leaves the repository security version guard red: 2 guard tests that pass on master fail on the branch with key=next expected=16.4.6 actual=16.5.1. The plan for task 1.3 records no such failure.",
+  "blocking_findings": [
+    "A-1 [Blocker] review-a: the branch changes the live next pin to 16.5.1 and leaves the repository security version guard at 16.4.6. tests/security-upgrade-version-guard.test.ts:163 holds REQUIRED_OVERRIDE_PINS.next = 16.4.6, tests/security-upgrade-adversarial.test.ts:47 holds STRATEGY_REQUIRED_PINS.next = 16.4.6, tests/security-upgrade-p2-adversarial.test.ts:710 holds the same old pin and tests/security-upgrade-guard-list.ts:43 names the old floor. Rationale: the guard run on the branch fails 18 of 121 tests and the same run on master fails 16 of 121, so the branch adds 2 red contract tests: keeps the ten override pins exact and allows only a same-line floor pin at tests/security-upgrade-version-guard.test.ts:592 with key=next expected=16.4.6 actual=16.5.1, and passes the real override block of the repository at tests/security-upgrade-adversarial.test.ts:956 with the same message. Two tests that already fail on master gain the same next violation at tests/security-upgrade-adversarial.test.ts:1081 and tests/security-upgrade-p2-adversarial.test.ts:1234. The archived security upgrade plan required the live expectations to move with the pin (measure/archive/nextjs_security_upgrade_20261127/plan.md lines 28 and 60) and commit a6fe894b07ab364ae6cd02fa46f637b1228935a4 did that for 16.4.6. The plan for task 1.3 records no such failure. Green moves the live next expectations to 16.5.1 in the four guard files and keeps every historical advisory fixture."
+  ],
+  "nonblocking_findings": [
+    "A-2 [Minor] review-a: the plan for task 1.2 calls the lockfile growth a few transitive bumps, but next 16.5.1 takes @next/safe-image-optimization 0.0.5 as a mandatory dependency and the lockfile adds 11 platform packages of that family. Rationale: the lockfile grows by 615 lines and every app install and Docker image now carries the new packages. The plan should name the new dependency family so the team knows the install cost.",
+    "A-3 [Minor] review-a: the branch does not commit the next-env.d.ts files that the 16.5 build rewrites. Rationale: 16.5 adds the line import ./.next/types/root-params.d.ts to the file, so every 16.5 build leaves 7 committed files changed in the working tree. No app imports next/root-params, so no type check changes."
+  ],
+  "evidence": [
+    "Audited HEAD: origin/deps/nextjs-16-5 at 3c1095e78c9608207a94f3752e09a2dd7a300437, subject chore(deps): upgrade next to 16.5.1 (track_id: nextjs_16_5_20261203). The worktree /home/daniebo/Desktop/rama-worktrees/nextjs-16-5 sits at the same commit. The master checkout sits at 3a9cd9538a0f36f17cab67214d3254a75af50cda.",
+    "Audited diff: git diff --name-only master...origin/deps/nextjs-16-5 lists 14 files: 11 app package.json files, packages/api/package.json, pnpm-workspace.yaml and pnpm-lock.yaml. The stat is 628 insertions and 167 deletions. The branch is one commit ahead of master.",
+    "Check 1 override: pnpm-workspace.yaml:118 sets overrides next: 16.5.1. The catalog in the same file holds no next entry; line 64 holds eslint-config-next ^16.0.0, line 76 next-intl and line 77 next-themes.",
+    "Check 1 pins: 11 app package.json files and packages/api/package.json:67 hold the literal 16.5.1. packages/api/package.json:73 keeps the peer range >=15.0.0 || >=16.0.0, unchanged since commit c654b06ae.",
+    "Check 1 vinext apps: apps/marketing/package.json and apps/activity-vinext-fixture/package.json depend on vinext 1.2.0 and hold no next dependency. The branch lockfile resolves vinext against next 16.5.1.",
+    "Check 1 single version: the branch lockfile holds next@16.5.1 in the packages section and no 16.4.6 string. All 12 importers record next specifier 16.5.1.",
+    "Check 2 lockfile: the lockfile diff is 615 insertions and 154 deletions. next, @next/swc-* and @next/env move from 16.4.6 to 16.5.1. jest 30.4.2, tsup 8.5.1, nuqs 2.8.9, onborda 1.2.5, @unpic/react 1.0.2, @vercel/analytics 1.6.1 and vinext 1.2.0 keep their versions and change only the next peer hash.",
+    "Check 2 transitive moves: @swc/helpers 0.5.23 to 0.5.24, sharp 0.35.5 to 0.35.6, caniuse-lite 1.0.30001799 to 1.0.30001819 and semver 7.8.5 to 7.8.6. No major move. pnpmfileChecksum is unchanged.",
+    "Check 2 new family: next@16.5.1 takes @next/safe-image-optimization 0.0.5 as a mandatory dependency, and the lockfile adds 11 platform packages of that family.",
+    "Check 2 frozen install readiness: every Dockerfile and cloudbuild step runs pnpm install --frozen-lockfile. The 12 lockfile importer entries match the 12 package.json pins, and the lockfile overrides block at line 321 matches pnpm-workspace.yaml:118. The audit ran no install, because the brief forbids installs.",
+    "Check 3 release notes: nextjs.org/blog/next-16-5 lists no breaking change. Go route handlers, Go Proxy, imgOptSafeMode, requestInsights and next build --analyze are opt-in. The only default change is the Turbopack cache cleanup.",
+    "Check 3 config scan: a grep for turbopackGc, use cache, imgOptSafeMode, goRoutes and requestInsights over apps/ and packages/ on the branch returns no code hit. Only apps/accounting/next.config.ts:23 holds a turbopack key, with resolveAlias.",
+    "Check 3 runtime: next 16.5.1 needs node >=20.9.0. Every app Dockerfile uses node:22-alpine, and .github/workflows/ci.yml uses node-version 22 at lines 43, 148 and 329.",
+    "Check 3 generated files: the 16.5 build rewrote 7 next-env.d.ts files in the worktree. The apps accounting, accounts, science-advantage, workbooks and sales-advantage gained the line import ./.next/types/root-params.d.ts, sales-advantage also changed .next/dev/types/routes.d.ts to .next/types/routes.d.ts, and apps/marketing with apps/activity-vinext-fixture changed to import vinext/types. The branch commits none of these files.",
+    "Check 3 root-params use: a grep for next/root-params over apps/ and packages/ on the branch returns no hit, so the missing wiring changes no type check.",
+    "Check 4 plan claims: plan.md task 1.3 states that all 13 apps pass check-types, lint and build on 16.5.1, that tests pass for 12 apps, and that www-reading-advantage fails 1 of 1631 tests in src/lib/__tests__/primary-page-images.test.ts. The audit ran no build, because the brief forbids builds.",
+    "Check 4 guard suite on the branch: the guard command in the branch worktree gives exit 1 with 18 failed and 103 passed of 121 tests.",
+    "Check 4 guard suite on master: the same command in the master checkout gives exit 1 with 16 failed and 105 passed of 121 tests. The 2 new failures on the branch are the only difference.",
+    "Check 4 new failure 1: tests/security-upgrade-version-guard.test.ts:592 keeps the ten override pins exact and allows only a same-line floor pin fails on the branch with key=next expected=16.4.6 actual=16.5.1 and passes on master.",
+    "Check 4 new failure 2: tests/security-upgrade-adversarial.test.ts:956 passes the real override block of the repository fails on the branch with key=next expected=16.4.6 actual=16.5.1 and passes on master.",
+    "Check 4 other next violation: two tests that already fail on master gain the same next violation at tests/security-upgrade-adversarial.test.ts:1081 and tests/security-upgrade-p2-adversarial.test.ts:1234.",
+    "Check 4 pre-existing failures: 16 tests fail on master. They cover the image-size missing_line, the typescript pin drift 7.0.2 against 5.9.3, the pin count 12 against 10, the audit fixed value 16.4.1 and the missing ledger logs under measure/runs/security_upgrade_20261026/p2. The branch does not cause them.",
+    "Check 4 guard pins still at the old version: tests/security-upgrade-version-guard.test.ts:163 REQUIRED_OVERRIDE_PINS.next, line 277 nextEntry.fixedVersion, line 373 the expected label, tests/security-upgrade-guard-list.ts:43 next.fixedVersion, tests/security-upgrade-adversarial.test.ts:47 STRATEGY_REQUIRED_PINS.next and tests/security-upgrade-p2-adversarial.test.ts:710 REQUIRED_OVERRIDE_PINS.next.",
+    "Check 4 precedent: measure/archive/nextjs_security_upgrade_20261127/plan.md lines 28 and 60 require the live next expectations to move with the pin, and commit a6fe894b07ab364ae6cd02fa46f637b1228935a4 did that for 16.4.6.",
+    "Check 5 deploy parity: the diff touches no Dockerfile, no cloudbuild file, no workflow file and no next.config file. The deploy inputs change only through the locked next version.",
+    "Check 5 CI scope: .github/workflows/ci.yml runs pnpm install --frozen-lockfile at line 152, pnpm exec vitest run scripts/ci at line 186, the archive evidence file at line 206, the tenant and provider guard files at line 220 and pnpm turbo run build lint check-types test at line 365. No workflow runs the root tests/ folder, so the 2 new guard failures do not break the pipeline.",
+    "Plan state: plan.md task 1.2 is done, task 1.3 is open and task 1.4 is the review. The track folder holds plan.md and baseline-16.4.6.md and no test-strategy.md, so no test-strategy rule applies.",
+    "Anti-pattern scope: the diff changes no Measure orchestration script, no contract test and no registry file, so the framework-wide anti-pattern checks for orchestration do not apply. The tests/security-upgrade-* files are product guard tests, not Measure contracts."
+  ],
+  "commands": [
+    "git rev-parse HEAD : master checkout 3a9cd9538a0f36f17cab67214d3254a75af50cda; git log --oneline -1 origin/deps/nextjs-16-5 : 3c1095e78; git diff --name-only master...origin/deps/nextjs-16-5 : 14 files; git diff --stat master...origin/deps/nextjs-16-5 : 628 insertions, 167 deletions",
+    "git show origin/deps/nextjs-16-5:pnpm-workspace.yaml | sed -n '60,125p' : the catalog holds no next entry and line 118 holds overrides next: 16.5.1",
+    "git grep -n next: origin/deps/nextjs-16-5 -- apps/*/package.json packages/*/package.json : 11 apps plus packages/api:67 hold 16.5.1, and packages/api:73 holds the peer range",
+    "git show origin/deps/nextjs-16-5:pnpm-lock.yaml | grep -n ^next@ : only next@16.5.1; grep -c 'specifier: 16.5.1' : 12; grep -n 16.4.6 : no hit",
+    "git diff master...origin/deps/nextjs-16-5 -- pnpm-lock.yaml | grep -E '^[+-]  [^ ]+@[0-9]' : the added and removed package list",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/nextjs-16-5 && pnpm exec vitest run --maxWorkers=1 tests/security-upgrade-version-guard.test.ts tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts' : exit 1, 18 failed / 103 passed of 121",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm exec vitest run --maxWorkers=1 tests/security-upgrade-version-guard.test.ts tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts' : exit 1, 16 failed / 105 passed of 121, the master baseline",
+    "git grep -n 'turbopackGc|use cache|imgOptSafeMode|goRoutes|requestInsights' origin/deps/nextjs-16-5 -- apps/ packages/ : no code hit",
+    "git grep -n next/root-params origin/deps/nextjs-16-5 -- apps/ packages/ : no hit",
+    "git grep -n ^FROM origin/deps/nextjs-16-5 -- 'apps/*/Dockerfile*' : node:22-alpine in every app image",
+    "git show origin/deps/nextjs-16-5:.github/workflows/ci.yml : install --frozen-lockfile at line 152, vitest run scripts/ci at line 186, turbo build lint check-types test at line 365",
+    "git grep -n 'vitest run' origin/deps/nextjs-16-5 -- .github/workflows/ : only ci.yml lines 186, 206 and 220, and none runs the root tests/ folder",
+    "git show origin/deps/nextjs-16-5:tests/security-upgrade-version-guard.test.ts | grep -n 16.4.6 : lines 163, 277, 287, 290, 291 and 373",
+    "node -e 'require next/package.json' in the branch worktree : version 16.5.1 and engines node >=20.9.0",
+    "webfetch https://nextjs.org/blog/next-16-5 : the 16.5 feature list with no breaking change"
+  ],
+  "changed_files": [
+    "measure/runs/nextjs_16_5_20261203/review-a-3c1095e.json",
+    "measure/runs/nextjs_16_5_20261203/review-a-3c1095e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "A-1: the live override contract for next moved from 16.4.6 to 16.5.1 in pnpm-workspace.yaml:118, while the guard files tests/security-upgrade-version-guard.test.ts:163, tests/security-upgrade-adversarial.test.ts:47, tests/security-upgrade-p2-adversarial.test.ts:710 and tests/security-upgrade-guard-list.ts:43 still hold 16.4.6."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "confidence": "high",
+  "retry_recommendation": "retry_implementation",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "pnpm-workspace.yaml:118 and 12 package.json pins hold 16.5.1 and the lockfile resolves one next version, but tests/security-upgrade-version-guard.test.ts:592 fails on the branch with key=next expected=16.4.6 actual=16.5.1."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The guard tests are real and caught the pin change: the branch run fails 18 of 121 and the master run fails 16 of 121, but the plan for task 1.3 records no guard-suite result."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only master...origin/deps/nextjs-16-5 lists the 11 app package.json files, packages/api/package.json, pnpm-workspace.yaml and pnpm-lock.yaml, and no other file."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "plan.md task 1.3 states that all 13 apps pass check-types, lint and build with no per-app exit code, and it lists only the www 1-of-1631 failure as open, while this review measured 2 new guard failures."}
+  ]
+}

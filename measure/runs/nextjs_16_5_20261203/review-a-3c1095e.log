@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: fail
+track: nextjs_16_5_20261203
+phase: Phase 1: Next.js 16.5 upgrade (light card)
+commits: 3c1095e78c9608207a94f3752e09a2dd7a300437
+tests_run: heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/nextjs-16-5 && pnpm exec vitest run --maxWorkers=1 tests/security-upgrade-version-guard.test.ts tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts' : exit 1, 18 failed / 103 passed of 121; heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm exec vitest run --maxWorkers=1 tests/security-upgrade-version-guard.test.ts tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts' : exit 1, 16 failed / 105 passed of 121, the master baseline; no build, no install, no test of the app suites, because the brief forbids them
+files: measure/runs/nextjs_16_5_20261203/review-a-3c1095e.json, measure/runs/nextjs_16_5_20261203/review-a-3c1095e.log
+plan_updates: none, the review role writes no plan line
+known_failures: 2 new guard failures on the branch, tests/security-upgrade-version-guard.test.ts:592 and tests/security-upgrade-adversarial.test.ts:956, both with key=next expected=16.4.6 actual=16.5.1; 16 guard failures that already fail on master stay and stay out of scope
+handoff: Green retries the implementation on branch deps/nextjs-16-5. Green moves the live next expectations to 16.5.1 in tests/security-upgrade-version-guard.test.ts at lines 163, 277 and 373, tests/security-upgrade-guard-list.ts at line 43, tests/security-upgrade-adversarial.test.ts at line 47 and tests/security-upgrade-p2-adversarial.test.ts at line 710, keeps every historical advisory fixture, and re-runs the three guard files. The orchestrator then runs Review A again on the new HEAD. Checks 1, 2, 3 and 5 pass. No product decision is needed from the user.
+END_MEASURE_AGENT_RESULT

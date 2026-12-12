@@ -19,14 +19,16 @@ Start conditions met: TypeScript 7 archived as shipped 2026-12-08, Reading produ
   - Version: next 16.5.1 (newest stable; 16.5.0 and 16.5.1 are the only stable 16.5 releases). The 16.5 release notes list no breaking change for our config; no config change was needed.
   - Files changed: 11 app package.json files, packages/api/package.json, pnpm-workspace.yaml (overrides next), pnpm-lock.yaml. 14 files, +628 -167 lines; the lockfile is +769 lines in the diff, and it includes 12 new @next/safe-image-optimization packages (the base package and 11 platform packages, all 0.0.5) that next 16.5.1 adds, plus a few small bumps (for example @swc/helpers 0.5.24).
   - Not changed: @next/mdx ^16.2.9 and @next/env 16.2.9 (they do not pin next's own version); eslint-config-next ^16.0.0 (catalog range).
-- [~] 1.3 Types, lint, tests and build pass for each app.
+- [x] 1.3 Types, lint, tests and build pass for each app. (f7af314)
+  - Evidence: branch deps/nextjs-16-5, tip f7af314. 13 apps pass check-types, lint and build. Tests pass except the www-reading-advantage primary-page-images drift guard (1 of 1631; it also fails on master and failed at the Managed Service card before any 16.5 change). The Science tests pass (1588) with a throwaway Postgres. The root guard suite fails the same 16 of 121 tests as master.
   - Result on 3c1095e78 (build with turbo through heavy-run, HEAVY_MEMORY_MAX=14G): all 13 apps pass check-types, lint and build on 16.5.1. Tests pass for 12 apps.
   - codecamp-advantage build: failed once with a Google Fonts network timeout, passed on retry (not a 16.5 fault).
   - science-advantage test: passes (1588 tests) with a throwaway Postgres 16 container and `build-graph scan` (as CI does); without them it fails with ECONNREFUSED and a missing graph.db.
   - Open: www-reading-advantage test fails 1 of 1631, src/lib/__tests__/primary-page-images.test.ts "drift guard" (two Primary Advantage fixture strings are not a cell of the brief). The test compares repository files only; the branch changes none of them. Treat as pre-existing; not fixed here.
-  - Review A minor A-3: the 7 regenerated apps/*/next-env.d.ts files are not committed. The build adds an import of ./.next/types/root-params.d.ts to them; no app imports next/root-params, so nothing breaks.
+  - Review A minor A-3: the 7 regenerated apps/*/next-env.d.ts files are not committed. Only 5 of the 7 gain the import of ./.next/types/root-params.d.ts; apps/marketing and apps/activity-vinext-fixture switch to vinext/types, and apps/sales-advantage moves its routes.d.ts path (Review A A-4). No app imports next/root-params, so nothing breaks.
   - Review A blocker A-1 fixed: branch commit f7af314b0 (tip of deps/nextjs-16-5, pushed) moves the live next guard pin from 16.4.6 to 16.5.1 in tests/security-upgrade-version-guard.test.ts (4 refutation fixtures included), tests/security-upgrade-guard-list.ts, tests/security-upgrade-adversarial.test.ts and tests/security-upgrade-p2-adversarial.test.ts. Historical fixtures (16.4.1, 16.2.9) unchanged. Guard files, 121 tests: branch before 18 failed / 103 passed; after 16 failed / 105 passed; master 3a9cd9538 is 16 failed / 105 passed with the same 16 test names (out of scope). The two new failures (version-guard.test.ts:592, adversarial.test.ts:956) are gone. The second Review A runs next.
-- [ ] 1.4 One review pass.
-- [ ] 1.5 Review deploys of the six gated apps and www.
-- [ ] 1.6 Measure the cold build time and peak memory of the same app on 16.5.x, inside heavy-run, and record the difference.
-- [ ] 1.7 Promotion by the team, as for 16.4.6.
+- [x] 1.4 One review pass. (f7af314)
+  - Evidence: Review A round 1 fail (A-1 Blocker, fixed in f7af314b0). Round 2 pass (Blocker 0, Major 0, Minor 1: A-4). Route minimax-cn-coding-plan/MiniMax-M3.1-Flash (claude built the change). Logs under `measure/runs/nextjs_16_5_20261203/` (review-a-3c1095e.*, review-a-f7af314.*).
+- [b] 1.5 Review deploys of the six gated apps and www. The review deploys use the branch deps/nextjs-16-5 at the tip recorded in the plan (f7af314b0); no deploy runs before Daniel says so. deferred:public Task 1.5
+- [~] 1.6 Measure the cold build time and peak memory of the same app on 16.5.x, inside heavy-run, and record the difference.
+- [b] 1.7 Promotion by the team, as for 16.4.6. deferred:public Task 1.7

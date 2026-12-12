@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10644
+role: review-a
+status: pass
+track: nextjs_16_5_20261203
+phase: Phase 1: Next.js 16.5 upgrade (light card)
+commits: f7af314b07e6eec6bd672dc99d55d00db5e944ba
+tests_run: heavy-run.sh -c 'cd /home/daniebo/Desktop/rama-worktrees/nextjs-16-5 && pnpm exec vitest run --maxWorkers=1 --reporter=verbose tests/security-upgrade-version-guard.test.ts tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts' : exit 1, 16 failed / 105 passed of 121; heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm exec vitest run --maxWorkers=1 --reporter=verbose tests/security-upgrade-version-guard.test.ts tests/security-upgrade-adversarial.test.ts tests/security-upgrade-p2-adversarial.test.ts' : exit 1, 16 failed / 105 passed of 121, the master baseline; heavy-run.sh -c 'node -e vitest --reporter=json in both folders, then compare the failed names' : IDENTICAL=true, ONLY_BRANCH=[], ONLY_MASTER=[]; no build, no install, no app test suite, because the brief forbids them
+files: measure/runs/nextjs_16_5_20261203/review-a-f7af314.json, measure/runs/nextjs_16_5_20261203/review-a-f7af314.log
+plan_updates: none, the review role writes no plan line
+known_failures: 16 guard failures that also fail on master stay and stay out of scope; they cover the image-size missing_line, the typescript pin drift 7.0.2 against 5.9.3, the pin count 12 against 10, the audit fixed value 16.4.1 and the missing ledger logs under measure/runs/security_upgrade_20261026/p2
+handoff: Review A round 2 passes. Blocker 0, Major 0, Minor 1. The fix commit f7af314b0 changes only 4 test files and moves the live next guard pin to 16.5.1. The branch guard run now matches master exactly: 16 failed / 105 passed of 121 with the same test names. The two new failures of round 1 at tests/security-upgrade-version-guard.test.ts:592 and tests/security-upgrade-adversarial.test.ts:956 are gone. No historical fixture changed, no assertion was weakened, no test was skipped, and no live 16.4.6 string stays outside measure/. The plan lines for A-1, A-2 and A-3 are accurate, except for Minor A-4: plan.md line 27 says all 7 regenerated next-env.d.ts files gain the root-params import, but only 5 do. The plan owner can fix that sentence. Green has no work. No product decision is needed from the user.
+END_MEASURE_AGENT_RESULT
