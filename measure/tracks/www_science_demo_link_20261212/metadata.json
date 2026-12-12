@@ -6,6 +6,6 @@
   "created_at": "2026-12-12T00:00:00Z",
   "updated_at": "2026-12-12T00:00:00Z",
   "description": "Route the Science Request Demo action to contact with Science selected; remove the inactive form (finding G-1, F-01)",
-  "estimated_tasks": 5,
+  "estimated_tasks": 6,
     "actual_tasks": 0
 }

@@ -27,7 +27,10 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run science-advan
   Command `pnpm --filter www-reading-advantage exec vitest run science-advantage`: exit 0, 20 passed. App lint: exit 0 with 0 errors. `tsc --noEmit`: exit 0.
   Log: `measure/runs/www_science_demo_link_20261212/jr-green-8ea58ae.log`.
   Known failure, not part of this card: src/lib/__tests__/primary-page-images.test.ts fails on the base commit 6da7abb7d (two Primary fixture strings do not match cells of the external brief; finding A-1 of Review A). The orchestrator reports it to the PM.
-- [~] 1.5 Red (gap-closing round, finding A-3 of Review A): strengthen the contrast tests of the closing link. A white or light background at rest or on hover must fail. Assert the approved foreground and background together for each state: the rest state and the hover state must both hold the solid dark background class bg-rose-800 and the white label class text-white. The tests must keep passing on the current head, and each of two new mutations (white background at rest, white background on hover) must make a test fail. No production change.
+- [x] 1.5 Red (gap-closing round, finding A-3 of Review A): strengthen the contrast tests of the closing link. A white or light background at rest or on hover must fail. Assert the approved foreground and background together for each state: the rest state and the hover state must both hold the solid dark background class bg-rose-800 and the white label class text-white. The tests must keep passing on the current head, and each of two new mutations (white background at rest, white background on hover) must make a test fail. No production change. `92c6cd3`
+  Red command `pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test`: exit 0, 11 passed. The rest and hover contrast tests assert bg-rose-800 with text-white together and forbid every other bg-* and hover:bg-* class.
+  Breakage proof: mutation m1 (closing link rest background bg-white): exit 1, two failing tests. Mutation m2 (hover:bg-white): exit 1, one failing test.
+  Log: `measure/runs/www_science_demo_link_20261212/mid-red-a08c809.log`.
 ## Phase 2: Closeout
 
 - [ ] 2.1 Closeout: archive the card. Push master. Report the facts changed.
