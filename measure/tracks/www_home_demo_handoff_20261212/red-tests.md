@@ -93,3 +93,43 @@ time; `contact/page.tsx` holds no mutation at commit.
 | m2 | next-step line dropped for `program=science` alone | 3 |
 | m3 | generic mailto links redirected to `/contact` | 1, 3, 5, 6, 8, 9 |
 | m4 | `program=SCIENCE` accepted | 8 |
+
+## Gap-closing round 3 (task 1.5, base 79e24243f8bbedbef82d6014c66704fcd0b0363b)
+
+No production change. The test file now covers the visibility class:
+V1 `expectLineVisible` asserts `toBeVisible()` plus a non-zero computed
+font size for the purpose line, the program line, the hero next-step
+line, and the email-card next-step line, in every arrival where each
+shows (cases 1-4, 7, and the case-7 English label set); V2 each hidden
+form fails a test (t9, v2-v5 below); V3 test 10 is the negative control:
+each hidden form applied to the located element or its parent makes
+`expectLineVisible` throw, and the restored line passes again; V4 the
+visibility assertion lives in `expectArrivalLineOrder` and in the
+email-card checks, so every present and future call gets it. A
+Tailwind-style `sr-only` or `invisible` class is out of scope for jsdom:
+no stylesheet loads in the test env, so such a class cannot hide the
+line there; the inline-style and attribute forms above are all jsdom
+can observe.
+
+Red command result: exit code 0. Test files 10 passed. Tests 57 passed.
+Lint on the test file: exit 0. `tsc --noEmit`: exit 0.
+
+## Breakage proof, round 3
+
+Each run: `pnpm --filter www-reading-advantage exec vitest run
+'contact/page.test'` through heavy-run against a reverted mutation of
+`contact/page.tsx` (`git checkout --` after each run). Exit code 1 each
+time; `contact/page.tsx` holds no mutation at commit.
+
+| ID | Mutation | Failing tests |
+|---|---|---|
+| t9 | hero next step with `opacity: 0` | 2, 3, 4, 7 |
+| v2 | `visibility: hidden` on the purpose line | 2, 4, 7 |
+| v3 | `display: none` on the program line | 3, 4 |
+| v4 | `hidden` attribute on the email-card next step | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
+| v5 | `font-size: 0` on the hero next step | 2, 3, 4, 7 |
+| n5 | purpose line rendered twice | 2, 4, 7 |
+| n8 | raw request value rendered as visible text | 2, 4, 5, 6, 7, 9 |
+| n9 | purpose label with "?" appended | 2, 4, 7, 10 |
+| m1 | next-step line moved out of the hero | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
+| m3 | generic mailto links redirected to `/contact` | 1, 3, 5, 6, 8, 9 |

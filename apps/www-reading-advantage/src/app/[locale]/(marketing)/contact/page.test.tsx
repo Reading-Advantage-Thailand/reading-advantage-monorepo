@@ -92,8 +92,23 @@ function expectHeroVisibleText(
 }
 
 /**
+ * Asserts a located arrival line is visible: shown by the visibility
+ * matcher (opacity, visibility, display, and the hidden attribute, on the
+ * element and its ancestors) and set in a non-zero font size.
+ */
+function expectLineVisible(element: HTMLElement, label: string): void {
+  expect(element, `${label}: the line is visible`).toBeVisible();
+  const fontSize =
+    element.ownerDocument.defaultView?.getComputedStyle(element).fontSize;
+  expect(
+    fontSize,
+    `${label}: the line has a non-zero font size`,
+  ).not.toBe("0px");
+}
+
+/**
  * Asserts each arrival line sits in the hero exactly once as its own
- * element, in the given document order.
+ * element, in the given document order, and is visible.
  */
 function expectArrivalLineOrder(
   hero: HTMLElement,
@@ -106,6 +121,7 @@ function expectArrivalLineOrder(
       found,
       `${label}: ${line} sits in the hero exactly once`,
     ).toHaveLength(1);
+    expectLineVisible(found[0], `${label}: ${line}`);
     return found[0];
   });
   for (let index = 1; index < elements.length; index += 1) {
@@ -227,10 +243,18 @@ async function expectGenericView(
     rendered.getAllByText(NEXT_STEP_LABEL),
     `${label}: one next-step line in the page`,
   ).toHaveLength(1);
+  const cardNextSteps = ownLabelElements(
+    emailCard(rendered),
+    NEXT_STEP_LABEL,
+  );
   expect(
-    ownLabelElements(emailCard(rendered), NEXT_STEP_LABEL),
+    cardNextSteps,
     `${label}: the email card holds the next-step line exactly once`,
   ).toHaveLength(1);
+  expectLineVisible(
+    cardNextSteps[0],
+    `${label}: the email card next-step line`,
+  );
   const hrefs = mailtoHrefs(rendered.container);
   expect(hrefs, `${label}: three mailto anchors render`).toHaveLength(3);
   for (const href of hrefs) {
@@ -266,10 +290,18 @@ async function expectArrivalView(
     rendered.getAllByText(NEXT_STEP_LABEL),
     `${label}: two next-step lines in the page`,
   ).toHaveLength(2);
+  const cardNextSteps = ownLabelElements(
+    emailCard(rendered),
+    NEXT_STEP_LABEL,
+  );
   expect(
-    ownLabelElements(emailCard(rendered), NEXT_STEP_LABEL),
+    cardNextSteps,
     `${label}: the email card holds the next-step line exactly once`,
   ).toHaveLength(1);
+  expectLineVisible(
+    cardNextSteps[0],
+    `${label}: the email card next-step line`,
+  );
   const hrefs = mailtoHrefs(rendered.container);
   expect(hrefs, `${label}: three mailto anchors render`).toHaveLength(3);
   for (const href of hrefs) {
@@ -461,5 +493,61 @@ describe("Home demo handoff at the contact page", () => {
       const raws = label === "string props" ? ["request=demo"] : [];
       await expectGenericView(label, value, raws);
     }
+  });
+
+  it("10 hidden forms fail the visibility check", async () => {
+    const rendered = await renderContact(
+      Promise.resolve({ request: "demo", program: "science" }),
+    );
+    const hero = heroSection(rendered.container);
+    const purpose = ownLabelElements(hero, PURPOSE_LABEL)[0];
+    expect(purpose, "the purpose line is located").toBeDefined();
+    type HiddenForm = {
+      name: string;
+      apply: () => void;
+      restore: () => void;
+    };
+    const forms: HiddenForm[] = [
+      {
+        name: "opacity 0 on the line",
+        apply: () => purpose.style.setProperty("opacity", "0"),
+        restore: () => purpose.style.removeProperty("opacity"),
+      },
+      {
+        name: "opacity 0 on the parent",
+        apply: () => hero.style.setProperty("opacity", "0"),
+        restore: () => hero.style.removeProperty("opacity"),
+      },
+      {
+        name: "visibility hidden",
+        apply: () => purpose.style.setProperty("visibility", "hidden"),
+        restore: () => purpose.style.removeProperty("visibility"),
+      },
+      {
+        name: "display none",
+        apply: () => purpose.style.setProperty("display", "none"),
+        restore: () => purpose.style.removeProperty("display"),
+      },
+      {
+        name: "hidden attribute",
+        apply: () => purpose.setAttribute("hidden", ""),
+        restore: () => purpose.removeAttribute("hidden"),
+      },
+      {
+        name: "font-size 0",
+        apply: () => purpose.style.setProperty("font-size", "0"),
+        restore: () => purpose.style.removeProperty("font-size"),
+      },
+    ];
+    for (const form of forms) {
+      form.apply();
+      expect(
+        () => expectLineVisible(purpose, form.name),
+        `${form.name} is reported hidden`,
+      ).toThrow();
+      form.restore();
+    }
+    expectLineVisible(purpose, "restored line");
+    rendered.unmount();
   });
 });
