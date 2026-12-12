@@ -1,0 +1,11 @@
+{
+  "track_id": "www_science_demo_intent_20261212",
+  "type": "bug",
+  "status": "open",
+  "outcome": "www-ux-review",
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z",
+  "description": "Point both Science Request Demo links at /contact?request=demo&program=science so the contact page shows the demo intent and the email drafts carry the subject (finding C-1 of Review C of www_home_demo_handoff_20261212)",
+  "estimated_tasks": 3,
+  "actual_tasks": 0
+}
