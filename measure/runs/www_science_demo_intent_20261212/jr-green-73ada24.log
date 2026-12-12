@@ -1,0 +1,52 @@
+# Jr Green role log — Phase 1 Task 1.2
+
+Track: `www_science_demo_intent_20261212`.
+Phase: Phase 1: Point the Science links at the demo arrival.
+Role: jr-green.
+Immutable phase base: `caeab6a23d3afb5c6d3f75092f6a4683bb8811fe`.
+Role base: `73ada241b6b6cb35557faed9f74f8459f1b3b24b`.
+Red commits `b364ee87a` and `73ada241b` are inside the phase base range.
+
+## Implementation
+
+Commit `751e4e9d45c6cf56d3b62aa00d83896b768540ac` changes only two href strings in
+`apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx`.
+Both old values were `/contact?program=science`. Both new values are
+`/contact?request=demo&program=science`.
+No test file or unrelated file changed in the implementation commit.
+
+## Verification
+
+The targeted Red command was rerun through `heavy-run.sh` before implementation.
+It exited 1 with 14 failed and 21 passed tests, as expected.
+
+The Green command
+`pnpm --filter www-reading-advantage exec vitest run science-advantage`
+exited 0: 2 files passed and 35 tests passed.
+
+`pnpm --filter www-reading-advantage lint` exited 0 with one warning in the untouched
+`src/__tests__/www-reading-card.red.test.ts` file.
+`pnpm --filter www-reading-advantage exec tsc --noEmit` exited 0.
+`git diff --check` exited 0.
+
+The first role-gate run reported `FAIL: missing MEASURE_AGENT_RESULT block` and
+`FAIL: current phase still has 2 non-deferred incomplete tasks`. The receipt file was
+not present during that first run. The phase task statuses are owned by the orchestrator.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: www_science_demo_intent_20261212
+phase: Phase 1: Point the Science links at the demo arrival
+phase_base_sha: caeab6a23d3afb5c6d3f75092f6a4683bb8811fe
+role_base_sha: 73ada241b6b6cb35557faed9f74f8459f1b3b24b
+implementation_commit: 751e4e9d45c6cf56d3b62aa00d83896b768540ac
+final_green_head: commit containing this role log
+targeted_red_command: exit 1, 14 failed and 21 passed (expected Red)
+targeted_green_command: exit 0, 2 test files passed, 35 tests passed
+lint: exit 0, one warning in untouched www-reading-card.red.test.ts
+typecheck: exit 0
+role_gate: exit 1; FAIL: current phase still has 2 non-deferred incomplete tasks
+changed_files: apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx; measure/runs/www_science_demo_intent_20261212/jr-green-73ada24.log
+handoff: The implementation changes only the hero and closing href values from /contact?program=science to /contact?request=demo&program=science. The targeted Green tests, lint, type check, and diff check passed. The role gate remains blocked because task 1.1 is [~] and task 1.2 is not yet marked complete by the orchestrator. Rerun the role gate after the orchestrator records the task evidence.
+END_MEASURE_AGENT_RESULT
