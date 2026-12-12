@@ -26,3 +26,34 @@ Date: 2026-12-12.
 Result: exit code 1. Test files 2 failed, 7 passed. Tests 6 failed, 34 passed.
 The 6 failures are H-1, H-2, C-2, C-3, C-4, C-7, each for the reason in the table.
 The 5 existing phase-4 contact tests and the no-gse tests keep passing.
+
+## Gap-closing round (task 1.3, base 199e64edc9466063e03993541a1101167c4290e2)
+
+No production change. New assertions in `contact/page.test.tsx`:
+`expectHeroLineOrder` checks the arrival lines inside the first `main > section`
+in spec order; the second `email.description` must sit in the email card.
+`expectGenericView` renders the no-argument call, a resolved empty object,
+and each generic case, and asserts exactly three bare mailto hrefs plus no
+raw value in any attribute or the innerHTML. New cases: 8 (program `SCIENCE`,
+empty, array) and 9 (hostile keys, non-object props). `ContactPage` is
+called directly with the typed prop; no cast through `unknown`.
+
+Red command result: exit code 0. Test files 9 passed. Tests 42 passed.
+Lint on the test file: exit 0. `tsc --noEmit`: exit 0.
+
+## Breakage proof
+
+Each run: `pnpm --filter www-reading-advantage exec vitest run
+'contact/page.test'` through heavy-run against a reverted mutation of
+`contact/page.tsx` (`git checkout --` after each run). Exit code 1 each
+time; `contact/page.tsx` holds no mutation at commit.
+
+| ID | Mutation | Failing tests |
+|---|---|---|
+| m1 | next-step line moved from the hero to the closing call to action | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
+| m2 | next-step line dropped for `program=science` alone | 3 |
+| m3 | generic mailto links redirected to `/contact` when a query is supplied | 1, 3, 5, 6, 8, 9 |
+| m4 | `program=SCIENCE` accepted (case-insensitive program) | 8 |
+| o1 | `request` accepted case-insensitively (old) | 5 |
+| o2 | subject not encoded (old) | 7 |
+| o3 | query ignored, always generic (old) | 2, 3, 4, 7 |
