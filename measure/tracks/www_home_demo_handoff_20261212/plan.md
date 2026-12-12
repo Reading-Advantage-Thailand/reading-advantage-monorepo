@@ -4,13 +4,22 @@ Track: `www_home_demo_handoff_20261212`. Outcome: www-ux-review.
 Source: PM order 2026-12-12, finding G-2 (F-02) of the www UX review.
 Spec: `spec.md` of this card.
 
-Rules: TDD Red then Green. The reviews (A and C; B when it applies), the adversarial pass, the UX browser review at 390 px and 1440 px in English and Thai, the phase acceptance and the final acceptance run as roles of the Measure orchestrator and are recorded in `measure/runs/www_home_demo_handoff_20261212/`; Review B is recorded as not applicable when the diff holds no input or data flow. No new Thai string. No deploy.
-Test command: `pnpm --filter www-reading-advantage test`.
+Rules: TDD Red then Green. Reviews A and C, the adversarial pass, the UX browser review at 390 px and 1440 px in English and Thai, and the phase acceptance and final acceptance run as roles of the Measure orchestrator. They are recorded in `measure/runs/www_home_demo_handoff_20261212/`. Review B applies: the contact page reads a query value, and it renders no query value. No new Thai string. No deploy.
+Test command: `pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy`.
 
 ## Phase 1: Keep the home demo purpose at contact
 
-- [ ] 1.1 Red: extend `apps/www-reading-advantage/src/app/[locale]/(marketing)/(home)/page.test.tsx`. Normal case: assert the home demo link href is `/contact?request=demo`. Edge case: assert other home calls to action keep their hrefs. Create `apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.test.tsx`. Normal case: render contact with `request=demo` and `program=science`. Assert the page reads `request` and shows the next step. Edge case: render contact without a query and assert the generic contact view. Assert the mailto action carries a subject.
-- [ ] 1.2 Green: set the home demo link href to `/contact?request=demo`. Read `request` and `program` from the query in `contact/page.tsx` and its caller. Show the next step on arrival. Set the mailto subject to the existing locale label `pages.home.hero.cta` from `apps/www-reading-advantage/src/locales/pages/home.ts`. Run the app lint command. Fix each shadcn error in the touched files.
+- [ ] 1.1 Red: extend `apps/www-reading-advantage/src/app/[locale]/(marketing)/(home)/page.test.tsx`. Edit the existing impact CTA test (page.test.tsx:71-81) to expect `/contact?request=demo`. Add the same assertion for the link named `pages.home.hero.cta`. Edge case: the two links to `/mastery-advantage` (`hero.secondaryCta` and `impact.secondaryCta`) keep their href. Create `apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.test.tsx`. Call `ContactPage({ searchParams: Promise.resolve({ request: 'demo', program: 'science' }) })`, as the home test passes `params`. Cover these cases:
+  1. Neither value: no element with the text `pages.home.hero.cta`, one element with the text `pages.contact.email.description`, and one anchor whose href is exactly `mailto:support@reading-advantage.com` (the generic view).
+  2. `request=demo`: the text `pages.home.hero.cta` shows, two elements hold `pages.contact.email.description` (the hero line and the email card), and every mailto anchor ends in `?subject=pages.home.hero.cta`.
+  3. `program=science` alone: the text `pages.products.scienceAdvantage.hero.title` shows, the text `pages.home.hero.cta` does not, and the mailto href has no subject.
+  4. Both values: both lines show.
+  5. Unknown values: `request=DEMO`, `request=` (empty), `program=math`, and `request=<script>` give the generic view, and the page text holds none of the raw values.
+  6. Repeated key: `request=demo&request=x` (an array) gives the generic view.
+  7. Encoding: override the `getScopedI18n` mock so that `hero.cta` returns "Book a 20-min demo". Assert the href equals `mailto:support@reading-advantage.com?subject=Book%20a%2020-min%20demo`. The setup mock returns `scope.key`, so the plain mock cannot show a space or an ampersand.
+  Leave the Thai check to the UX browser review role, because the mock does not change strings by locale. Add `vi.stubGlobal('IntersectionObserver', ...)` only if `HeroSection` needs it. It does not use `IntersectionObserver` today. The test mechanics follow the home test (`await Page(props)`, then `render(element)`).
+- [ ] 1.2 Green: set both home demo links, `hero.cta` (page.tsx:135) and `impact.cta` (page.tsx:428), to the string href `/contact?request=demo`. Add the optional prop `searchParams?: Promise<{ [key: string]: string | string[] | undefined }>` to `ContactPage` and await it. Do not use `useSearchParams`. Build one `mailtoHref` per spec section 1 and use it in the three mailto links. Render the purpose line, the program line, and the next-step line per spec section 1 rule (b). Render no query value. Run `pnpm --filter www-reading-advantage lint`. Fix every `shadcn/*` error in the files you touched.
+
 ## Phase 2: Closeout
 
 - [ ] 2.1 Closeout: archive the card. Push master. Report the facts changed.

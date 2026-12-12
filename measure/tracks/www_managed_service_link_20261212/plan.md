@@ -4,13 +4,20 @@ Track: `www_managed_service_link_20261212`. Outcome: www-ux-review.
 Source: PM order 2026-12-12, finding G-3 (F-03) of the www UX review.
 Spec: `spec.md` of this card.
 
-Rules: TDD Red then Green. The reviews (A and C; B when it applies), the adversarial pass, the UX browser review at 390 px and 1440 px in English and Thai, the phase acceptance and the final acceptance run as roles of the Measure orchestrator and are recorded in `measure/runs/www_managed_service_link_20261212/`; Review B is recorded as not applicable when the diff holds no input or data flow. No new Thai string. No deploy.
-Test command: `pnpm --filter www-reading-advantage test`.
+Rules: TDD Red then Green. Reviews A and C, the adversarial pass, the UX browser review at 390 px and 1440 px in English and Thai, and the phase acceptance and final acceptance run as roles of the Measure orchestrator. They are recorded in `measure/runs/www_managed_service_link_20261212/`. Review B does not apply: this card changes path text and holds no input flow. No new Thai string. No deploy.
+Test command: `pnpm --filter www-reading-advantage exec vitest run internal-links`.
 
 ## Phase 1: Repair the Managed Service article link
 
-- [ ] 1.1 Red: create `apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/internal-links.test.ts`. It reads the two EP article markdown files and the Thai segments JSON file `th/ep-programs-is-the-roi-worth-it-segments.json`, extracts internal links and the `product` metadata, and asserts each target resolves to an existing route. Normal case: the English and Thai article links, their `product` values, and the Thai segments link resolve to `/services/managed-service`. Edge case: every other internal link in the two files resolves. If the scan finds more broken links than the finding names, scope the test to the two EP article files and record the other broken links in a plan note.
-- [ ] 1.2 Green: point the `product` metadata and the body link to `/services/managed-service` in both markdown files. Run the app lint command and fix each shadcn error in the touched files.
+- [ ] 1.1 Red: create `apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/internal-links.test.ts`. The test reads: the `product` value of each Markdown file; each Markdown link target and each bold span that starts with `/` in each Markdown body; each token that starts with `/` in each `text` value of the segments file. It skips `coverImage` and `imageDescription`. An internal path matches `^/[a-z0-9-]+(/[a-z0-9-]+)*$` after the test trims `*`, `(`, `)`, `.`, and `,`. The route set comes from the `page.tsx` files under `apps/www-reading-advantage/src/app/[locale]/(marketing)`. The test drops each `(group)` segment, drops the `[locale]` segment, and lets each `[param]` segment match one path segment. The test checks plain paths without a locale prefix, as `ProductCTA` (the `Link` of `@/locales/navigation`) and the sibling post `the-paperwork-trap.md:68` do.
+  Normal case: the English and Thai article paths, their `product` values, and the Thai segments path resolve to `/services/managed-service`. Edge cases:
+  1. A bold path resolves after the trim of `**` (en line 122).
+  2. A path after Thai text in a JSON `text` value is found (segments line 31).
+  3. `coverImage` is skipped.
+  4. A path `/blog/some-slug` resolves through `/blog/[slug]` as a positive control.
+  5. The failure message names the file and the unresolved path.
+- [ ] 1.2 Green: point the `product` metadata and the body path to `/services/managed-service` in both Markdown files and in `th/ep-programs-is-the-roi-worth-it-segments.json`. In each of the three files, change only the path text. Run `pnpm --filter www-reading-advantage lint`. Fix every `shadcn/*` error in the files you touched.
+
 ## Phase 2: Closeout
 
 - [ ] 2.1 Closeout: archive the card. Push master. Report the facts changed.
