@@ -1,0 +1,15 @@
+Provisional. The audit started at 957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1.
+Route: openai/gpt-6.2-astra#high (run_id 10540). Green used openai/gpt-6-luna#high. Both routes use the same model family.
+Role gate: exit 1. The checker rejected the inconclusive audit. No test or mutation result exists.
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: blocked
+track: www_science_demo_intent_20261212
+phase: Phase 1: Point the Science links at the demo arrival
+commits: none
+tests_run: No new tests or mutations ran.
+files_changed: measure/runs/www_science_demo_intent_20261212/adversarial-957bb2a.json and adversarial-957bb2a.log
+plan_updates: none
+known_failures: The guard requires an active task before an app test can change. Both Phase 1 tasks are complete.
+handoff: Orchestrator: Which path should we take? A: Activate a scoped test task and reroute the durable test work. B: Keep the audit report-only and authorize temporary tests without a test commit.
+END_MEASURE_AGENT_RESULT

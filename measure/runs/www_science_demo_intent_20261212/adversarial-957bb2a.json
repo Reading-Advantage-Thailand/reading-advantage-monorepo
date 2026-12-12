@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "www_science_demo_intent_20261212",
+  "phase": "Phase 1: Point the Science links at the demo arrival",
+  "phase_base_sha": "caeab6a23d3afb5c6d3f75092f6a4683bb8811fe",
+  "baseline_sha": "caeab6a23d3afb5c6d3f75092f6a4683bb8811fe",
+  "role_base_sha": "957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1",
+  "audited_head_sha": "957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1",
+  "route": "openai/gpt-6.2-astra#high",
+  "status": "inconclusive",
+  "summary": "The guard requires an active task before a test file can change. No task is active. This audit cannot edit the plan.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD matched the requested revision.",
+    "plan.md:12 and :35 mark both Phase 1 tasks complete. Line 42 lists closeout as pending.",
+    "The brief prohibits plan edits. The guard applies to the proposed test file outside measure/.",
+    "The adversarial role gate exited 1: audit status must be pass, got inconclusive. No product verdict."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "measure_interphase_checks.py role-gate --role adversarial with the supplied baseline, runner, log, and result."
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_intent_20261212/adversarial-957bb2a.json",
+    "measure/runs/www_science_demo_intent_20261212/adversarial-957bb2a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "low"
+}
