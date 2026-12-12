@@ -65,9 +65,12 @@ describe("ScienceAdvantage", () => {
       .closest("a");
     expect(link).not.toBeNull();
     const own = (link!.getAttribute("class") ?? "").split(/\s+/);
-    expect(
-      own.includes("bg-rose-800") || own.includes("bg-white"),
-    ).toBe(true);
+    expect(own).toContain("bg-rose-800");
+    expect(own).toContain("text-white");
+    const otherBg = own.filter(
+      (token) => token.startsWith("bg-") && token !== "bg-rose-800",
+    );
+    expect(otherBg).toEqual([]);
     const scoped = `${link!.getAttribute("class") ?? ""} ${link!.parentElement?.getAttribute("class") ?? ""}`
       .split(/\s+/)
       .filter((token) => /^(hover:)?(bg-gradient-|from-|via-|to-)/.test(token));
@@ -81,9 +84,13 @@ describe("ScienceAdvantage", () => {
       .getByText("pages.products.scienceAdvantage.cta.buttons.requestDemo")
       .closest("a");
     expect(link).not.toBeNull();
-    expect((link!.getAttribute("class") ?? "").split(/\s+/)).toContain(
-      "text-white",
+    const own = (link!.getAttribute("class") ?? "").split(/\s+/);
+    expect(own).toContain("text-white");
+    expect(own).toContain("bg-rose-800");
+    const otherBg = own.filter(
+      (token) => token.startsWith("bg-") && token !== "bg-rose-800",
     );
+    expect(otherBg).toEqual([]);
     const scoped = `${link!.getAttribute("class") ?? ""} ${link!.parentElement?.getAttribute("class") ?? ""}`
       .split(/\s+/)
       .filter((token) => /^(hover:)?(bg-gradient-|from-|via-|to-)/.test(token));
@@ -97,12 +104,22 @@ describe("ScienceAdvantage", () => {
       .getByText("pages.products.scienceAdvantage.cta.buttons.requestDemo")
       .closest("a");
     expect(link).not.toBeNull();
-    const hoverGradients = (link!.getAttribute("class") ?? "")
-      .split(/\s+/)
-      .filter((token) =>
-        /^(hover:bg-gradient-|hover:from-|hover:via-|hover:to-)/.test(token),
-      );
+    const own = (link!.getAttribute("class") ?? "").split(/\s+/);
+    expect(own).toContain("hover:bg-rose-800");
+    const otherHoverBg = own.filter(
+      (token) =>
+        token.startsWith("hover:bg-") && token !== "hover:bg-rose-800",
+    );
+    expect(otherHoverBg).toEqual([]);
+    const hoverGradients = own.filter((token) =>
+      /^(hover:bg-gradient-|hover:from-|hover:via-|hover:to-)/.test(token),
+    );
     expect(hoverGradients).toEqual([]);
+    const otherHoverText = own.filter(
+      (token) =>
+        token.startsWith("hover:text-") && token !== "hover:text-white",
+    );
+    expect(otherHoverText).toEqual([]);
   });
 
   it("4 control: closing link href is still /contact?program=science (A-6)", async () => {
