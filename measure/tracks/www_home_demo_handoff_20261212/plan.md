@@ -7,7 +7,7 @@ Spec: `spec.md` of this card.
 Rules: TDD Red then Green. Reviews A and C run as roles of the Measure orchestrator. The adversarial pass runs as a role of the Measure orchestrator. The UX browser review runs at 390 px and 1440 px in English and Thai. The phase acceptance and the final acceptance run as roles of the Measure orchestrator. They are recorded in `measure/runs/www_home_demo_handoff_20261212/`. Review B applies: the contact page reads a query value, and it renders no query value. No new Thai string. No deploy.
 Test command: `pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy`.
 
-## Phase 1: Keep the home demo purpose at contact
+## Phase 1: Keep the home demo purpose at contact [checkpoint: cb15cfa]
 
 - [x] 1.1 Red: extend `apps/www-reading-advantage/src/app/[locale]/(marketing)/(home)/page.test.tsx`. Edit the existing impact CTA test (page.test.tsx:71-81) to expect `/contact?request=demo`. Add the same assertion for the link named `pages.home.hero.cta`. Edge case: the two links to `/mastery-advantage` (`hero.secondaryCta` and `impact.secondaryCta`) keep their href. Create `apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.test.tsx`. Call `ContactPage({ searchParams: Promise.resolve({ request: 'demo', program: 'science' }) })`, as the home test passes `params`. Cover these cases: `6c5ba4f`
   Red command `pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy`: exit 1, 6 failed (the two home link hrefs; request=demo; program=science alone; both values; the encoded subject), 34 passed (labelled controls: mastery links, generic view, unknown values, repeated key).
@@ -42,6 +42,6 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run '(home)/page.
 
 ## Phase 2: Closeout
 
-- [ ] 2.1 Closeout: archive the card. Push master. Report the facts changed.
+- [b] 2.1 Closeout. The Phase 1 acceptance passed at cb15cfa. The final acceptance runs next. The closeout role archives the card, records the run evidence and pushes master. deferred:closeout Task 2.1
 
 Findings routed outside this card: C-1 of Review C (a Science buyer loses the demo intent at the email step) goes to a follow-up card that sends the Science link to /contact?request=demo&program=science; C-2 (five links under 44 px) belongs to group G-7 of the UX review; B-1 (a rejected searchParams Promise throws) needs no change.
