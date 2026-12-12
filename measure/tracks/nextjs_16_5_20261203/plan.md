@@ -6,7 +6,7 @@ Start conditions met: TypeScript 7 archived as shipped 2026-12-08, Reading produ
 
 ## Phase 1
 
-- [x] 1.1 Measure the cold build time and peak memory of one large app on next 16.4.6, inside heavy-run (baseline).
+- [x] 1.1 Measure the cold build time and peak memory of one large app on next 16.4.6, inside heavy-run (baseline). `b9c92bb`
   - Evidence: raw numbers and full method in `measure/tracks/nextjs_16_5_20261203/baseline-16.4.6.md`. App: apps/reading-advantage, commit 570ff2bbb, 2026-12-12. Recorded in commit b9c92bbb2.
   - Versions: next 16.4.6 (Turbopack), node v24.19.0, pnpm 11.8.0.
   - Command: `HEAVY_MEMORY_MAX=14G heavy-run.sh --next-build -c 'cold-build.sh <run>'`. The script deletes `.next`, then runs `/usr/bin/time -v pnpm build` (`cross-env NODE_OPTIONS=--max-old-space-size=8192 next build`) with `NEXT_TELEMETRY_DISABLED=1` and `NODE_ENV=production`. No secret and no `.env.local`.
@@ -14,12 +14,12 @@ Start conditions met: TypeScript 7 archived as shipped 2026-12-08, Reading produ
   - Run 1: 100.51 s wall, peak 5722 MiB (tree sum), 4831 MiB (largest process), CPU 169.7 s.
   - Run 2: 38.93 s wall, peak 7109 MiB (tree sum), 4964 MiB (largest process), CPU 179.3 s.
   - Mean: 69.72 s wall, 6416 MiB (tree sum), 4898 MiB (largest process). The wall time depends on machine load (CPU share 168 % and 460 %); compare CPU time and peak memory on task 1.6.
-- [x] 1.2 Upgrade next to 16.5.x in every app and packages/api; lockfile updated.
+- [x] 1.2 Upgrade next to 16.5.x in every app and packages/api; lockfile updated. `3c1095e`
   - Branch deps/nextjs-16-5, commit 3c1095e78 (pushed to origin; not merged). Worktree: /home/daniebo/Desktop/rama-worktrees/nextjs-16-5.
   - Version: next 16.5.1 (newest stable; 16.5.0 and 16.5.1 are the only stable 16.5 releases). The 16.5 release notes list no breaking change for our config; no config change was needed.
   - Files changed: 11 app package.json files, packages/api/package.json, pnpm-workspace.yaml (overrides next), pnpm-lock.yaml. 14 files, +628 -167 lines; the lockfile is +769 lines in the diff, and it includes 12 new @next/safe-image-optimization packages (the base package and 11 platform packages, all 0.0.5) that next 16.5.1 adds, plus a few small bumps (for example @swc/helpers 0.5.24).
   - Not changed: @next/mdx ^16.2.9 and @next/env 16.2.9 (they do not pin next's own version); eslint-config-next ^16.0.0 (catalog range).
-- [x] 1.3 Types, lint, tests and build pass for each app. (e61a37f)
+- [x] 1.3 Types, lint, tests and build pass for each app. `e61a37f`
   - Evidence: branch deps/nextjs-16-5 tip f7af314b0. 13 apps pass check-types, lint and build. Tests pass except the www-reading-advantage primary-page-images drift guard (1 of 1631; it also fails on master and failed at the Managed Service card before any 16.5 change). The Science tests pass (1588) with a throwaway Postgres. The root guard suite fails the same 16 of 121 tests as master.
   - Result on 3c1095e78 (build with turbo through heavy-run, HEAVY_MEMORY_MAX=14G): all 13 apps pass check-types, lint and build on 16.5.1. Tests pass for 12 apps.
   - codecamp-advantage build: failed once with a Google Fonts network timeout, passed on retry (not a 16.5 fault).
@@ -27,10 +27,10 @@ Start conditions met: TypeScript 7 archived as shipped 2026-12-08, Reading produ
   - Open: www-reading-advantage test fails 1 of 1631, src/lib/__tests__/primary-page-images.test.ts "drift guard" (two Primary Advantage fixture strings are not a cell of the brief). The test compares repository files only; the branch changes none of them. Treat as pre-existing; not fixed here.
   - Review A minor A-3: the 7 regenerated apps/*/next-env.d.ts files are not committed. Only 5 of the 7 gain the import of ./.next/types/root-params.d.ts; apps/marketing and apps/activity-vinext-fixture switch to vinext/types, and apps/sales-advantage moves its routes.d.ts path (Review A A-4). No app imports next/root-params, so nothing breaks.
   - Review A blocker A-1 fixed: branch commit f7af314b0 (tip of deps/nextjs-16-5, pushed) moves the live next guard pin from 16.4.6 to 16.5.1 in tests/security-upgrade-version-guard.test.ts (4 refutation fixtures included), tests/security-upgrade-guard-list.ts, tests/security-upgrade-adversarial.test.ts and tests/security-upgrade-p2-adversarial.test.ts. Historical fixtures (16.4.1, 16.2.9) unchanged. Guard files, 121 tests: branch before 18 failed / 103 passed; after 16 failed / 105 passed; master 3a9cd9538 is 16 failed / 105 passed with the same 16 test names (out of scope). The two new failures (version-guard.test.ts:592, adversarial.test.ts:956) are gone. The second Review A runs next.
-- [x] 1.4 One review pass. (e61a37f)
+- [x] 1.4 One review pass. `e61a37f`
   - Evidence: branch deps/nextjs-16-5 tip f7af314b0. Review A round 1 fail (A-1 Blocker, fixed in f7af314b0). Round 2 pass (Blocker 0, Major 0, Minor 1: A-4). Route minimax-cn-coding-plan/MiniMax-M3.1-Flash (claude built the change). Logs under `measure/runs/nextjs_16_5_20261203/` (review-a-3c1095e.*, review-a-f7af314.*).
 - [b] 1.5 Review deploys of the six gated apps and www. The review deploys use the branch deps/nextjs-16-5 at the tip recorded in the plan (f7af314b0); no deploy runs before Daniel says so. deferred:public Task 1.5
-- [x] 1.6 Measure the cold build time and peak memory of the same app on 16.5.x, inside heavy-run, and record the difference. (17c3756)
+- [x] 1.6 Measure the cold build time and peak memory of the same app on 16.5.x, inside heavy-run, and record the difference. `17c3756`
   - Evidence: `measure/tracks/nextjs_16_5_20261203/measure-16.5.1.md`, same method as the baseline, branch tip f7af314b0, node v24.19.0, both runs cold ("No build cache found", Next.js 16.5.1 Turbopack).
   - Run 1: 27.82 s wall, peak 5019 MiB (tree sum), 3720 MiB (largest process), CPU 146.9 s (527 % share). Run 2: 26.87 s, 5597 MiB, 3761 MiB, CPU 151.0 s (562 %).
   - Mean: 27.35 s wall, 5308 MiB (tree sum), 3741 MiB (largest), CPU 148.9 s.
