@@ -30,5 +30,9 @@ Start conditions met: TypeScript 7 archived as shipped 2026-12-08, Reading produ
 - [x] 1.4 One review pass. (f7af314)
   - Evidence: Review A round 1 fail (A-1 Blocker, fixed in f7af314b0). Round 2 pass (Blocker 0, Major 0, Minor 1: A-4). Route minimax-cn-coding-plan/MiniMax-M3.1-Flash (claude built the change). Logs under `measure/runs/nextjs_16_5_20261203/` (review-a-3c1095e.*, review-a-f7af314.*).
 - [b] 1.5 Review deploys of the six gated apps and www. The review deploys use the branch deps/nextjs-16-5 at the tip recorded in the plan (f7af314b0); no deploy runs before Daniel says so. deferred:public Task 1.5
-- [~] 1.6 Measure the cold build time and peak memory of the same app on 16.5.x, inside heavy-run, and record the difference.
+- [x] 1.6 Measure the cold build time and peak memory of the same app on 16.5.x, inside heavy-run, and record the difference.
+  - Evidence: `measure/tracks/nextjs_16_5_20261203/measure-16.5.1.md`, same method as the baseline, branch tip f7af314b0, node v24.19.0, both runs cold ("No build cache found", Next.js 16.5.1 Turbopack).
+  - Run 1: 27.82 s wall, peak 5019 MiB (tree sum), 3720 MiB (largest process), CPU 146.9 s (527 % share). Run 2: 26.87 s, 5597 MiB, 3761 MiB, CPU 151.0 s (562 %).
+  - Mean: 27.35 s wall, 5308 MiB (tree sum), 3741 MiB (largest), CPU 148.9 s.
+  - Against 16.4.6 means: wall -60.8 % (inflated: baseline run 1 had a 168 % CPU share; against baseline run 2 only, -29.7 %), tree-sum peak -17.3 %, largest process -23.6 %, CPU time -14.6 %. The PM expectation was about 2x faster and 38 % lower peak memory; this app shows about 1.4x (fair wall comparison) and 17 % lower peak.
 - [b] 1.7 Promotion by the team, as for 16.4.6. deferred:public Task 1.7
