@@ -24,7 +24,10 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run '(home)/page.
   Green changed the two page.tsx files: both home demo links are now `/contact?request=demo`; `ContactPage` reads an optional `searchParams` Promise prop; only the exact strings `demo` and `science` are known; one `mailtoHref` serves the three mailto links; existing locale strings only; no new key.
   Red command after the fix: exit 0, 40 passed. App lint: exit 0, 0 errors. `tsc --noEmit`: exit 0.
   Log: `measure/runs/www_home_demo_handoff_20261212/jr-green-2638f99.log`.
+- [~] 1.3 Red (gap-closing round, findings A-1 to A-4 of Review A and B-2 of Review B): strengthen contact/page.test.tsx without a production change. Assert the localized next-step line inside the hero, in order, for the demo, Science and combined arrivals (A-1). Render a resolved empty object and each generic case and assert three exact bare mailto hrefs each (A-2). Add program cases for another case, empty text and arrays (A-3). Call ContactPage directly with no cast through unknown (A-4). Add one hostile test: hostile keys and non-object props give the generic view and no raw value in any attribute or innerHTML (B-2). Each of four mutations (next step moved out of the hero, next step dropped for Science alone, generic email links redirected to /contact, program=SCIENCE accepted) must make a test fail while all tests pass on the current head.
 
 ## Phase 2: Closeout
 
 - [ ] 2.1 Closeout: archive the card. Push master. Report the facts changed.
+
+Findings routed outside this card: C-1 of Review C (a Science buyer loses the demo intent at the email step) goes to a follow-up card that sends the Science link to /contact?request=demo&program=science; C-2 (five links under 44 px) belongs to group G-7 of the UX review; B-1 (a rejected searchParams Promise throws) needs no change.
