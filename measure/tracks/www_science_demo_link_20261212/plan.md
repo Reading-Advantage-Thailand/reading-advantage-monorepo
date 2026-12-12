@@ -5,7 +5,7 @@ Source: PM order 2026-12-12, finding G-1 (F-01) of the www UX review.
 Spec: `spec.md` of this card.
 
 Rules: TDD Red then Green. The reviews (A and C; B when it applies), the adversarial pass, the UX browser review at 390 px and 1440 px in English and Thai, the phase acceptance and the final acceptance run as roles of the Measure orchestrator and are recorded in `measure/runs/www_science_demo_link_20261212/`; Review B is recorded as not applicable when the diff holds no input or data flow. No new Thai string. No deploy.
-Test command: `pnpm --filter www-reading-advantage test`.
+Test command: `pnpm --filter www-reading-advantage exec vitest run science-advantage` (the whole-suite command `pnpm --filter www-reading-advantage test` stays as information only).
 
 ## Phase 1: Route the Science demo action
 
@@ -27,6 +27,7 @@ Test command: `pnpm --filter www-reading-advantage test`.
   Command `pnpm --filter www-reading-advantage exec vitest run science-advantage`: exit 0, 20 passed. App lint: exit 0 with 0 errors. `tsc --noEmit`: exit 0.
   Log: `measure/runs/www_science_demo_link_20261212/jr-green-8ea58ae.log`.
   Known failure, not part of this card: src/lib/__tests__/primary-page-images.test.ts fails on the base commit 6da7abb7d (two Primary fixture strings do not match cells of the external brief; finding A-1 of Review A). The orchestrator reports it to the PM.
+- [~] 1.5 Red (gap-closing round, finding A-3 of Review A): strengthen the contrast tests of the closing link. A white or light background at rest or on hover must fail. Assert the approved foreground and background together for each state: the rest state and the hover state must both hold the solid dark background class bg-rose-800 and the white label class text-white. The tests must keep passing on the current head, and each of two new mutations (white background at rest, white background on hover) must make a test fail. No production change.
 ## Phase 2: Closeout
 
 - [ ] 2.1 Closeout: archive the card. Push master. Report the facts changed.
