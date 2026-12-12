@@ -1,0 +1,81 @@
+# Review A — Phase 1: Repair the Managed Service article link
+
+Track: www_managed_service_link_20261212. Route: claude-agent/opus#high (run_id 10624).
+Phase base: fa82e204ebfb460d09914eb82bbda1233b831ca2. Audited HEAD: 5369dd10e1edc27e46f2eeca18ae9f23223fe5fb.
+HEAD at start and end: eaf56bd44. That commit changes only plan.md (task 2.1 marker).
+
+Verdict: pass. Blocker 0, Major 0, Minor 4.
+
+Deviation: Red ran on claude-agent/sonnet#high, which is the same family as this reviewer.
+For that reason this review judged the Red test with extra care: 8 Red mutations and 21 new mutations were run again.
+
+## Checks
+
+- Word diff: five path words only. No Thai word, title, tag or line ending changed (0 CR at base and HEAD).
+- Video public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4: unchanged. No locale file changed.
+- grep /products/managed-services in src and public: no hit outside the test constants.
+- internal-links: exit 0, 14 passed. blog: exit 0, 127 passed. lint: exit 0 (0 errors). tsc --noEmit: exit 0.
+- The test: exact five-target list (D-1), exact final list equals [] (F-1), route set from real page.tsx files.
+
+## Mutation table (copies under /tmp/opencode/www-review-a-link)
+
+| ID | Mutation | Exit | Result |
+|---|---|---|---|
+| m9 | Green state | 0 | control passes |
+| m3r | en bold back to old path | 1 | caught (F-1) |
+| m6 | all five plural | 1 | caught |
+| m7 | all five /en prefix | 1 | caught |
+| m10 | second bold /products/nope | 1 | caught |
+| m17 | no space before segments path | 1 | caught |
+| m20 | en product line removed | 1 | caught |
+| m22 | bold to Markdown link | 1 | caught |
+| m27 | route page.tsx renamed | 1 | caught |
+| n1 | Markdown link to old path | 1 | caught |
+| n2 | HTML anchor to old path | 0 | survived (A-1, outside read rule) |
+| n3 | tags value with old path | 0 | survived (label, not a link) |
+| n3b | canonical with old path | 1 | caught by line shift only (A-4) |
+| n4 | uppercase in en product | 1 | caught |
+| n5 | inner double slash | 1 | caught |
+| n5b | leading double slash | 1 | caught |
+| n6 | query string | 1 | caught |
+| n7a | old path in inline code | 0 | survived (A-2) |
+| n7b | old path in code fence | 0 | survived (A-2) |
+| n7c | valid bold path in inline code | 1 | too strict (A-2) |
+| n8 | JSON key with old path | 0 | survived (not rendered) |
+| n9 | second bold old path, same line | 1 | caught |
+| n10 | product emptied | 1 | caught |
+| n11 | new post with old path | 0 | survived (three files by design, A-3) |
+| n12 | route dir renamed to plural | 1 | caught |
+| n13 | product trailing dot | 1 | caught by D-2 only (A-4) |
+| n14 | product in parens | 1 | caught by D-2 only (A-4) |
+| n15 | product leading space | 1 | caught |
+| n16 | route moved into new group | 0 | expected pass (not too strict) |
+| n17 | uppercase in segments token | 1 | caught |
+
+No survived mutation breaks a spec criterion A-1 to A-6.
+
+## Findings
+
+- A-1 [Minor]: an HTML anchor with the old path survives. The page renders raw HTML. Outside the spec read rule.
+- A-2 [Minor]: the old path in code survives. A valid bold path in inline code fails (too strict).
+- A-3 [Minor]: the test reads only the three files by design. A new post with the old path passes.
+- A-4 [Minor]: the trim lets a malformed product pass F-1. Only the line-7 control D-2 catches it.
+
+## Notes
+
+- An untracked file internal-links.adversarial.test.ts appeared during this review (parallel role).
+- The shell denied the delete of /tmp/opencode/www-review-a-link. The copies remain there.
+
+MEASURE_AGENT_RESULT
+run_id: 10624
+role: review-a
+status: pass
+track: www_managed_service_link_20261212
+phase: Phase 1: Repair the Managed Service article link
+commits: none
+tests_run: internal-links exit 0 (14 passed); blog exit 0 (127 passed); lint exit 0; tsc --noEmit exit 0; 30 mutation runs: 8 Red mutations caught, 21 new (13 caught, 1 too strict, 6 survived outside the spec read rule, 1 expected pass)
+files: measure/runs/www_managed_service_link_20261212/review-a-5369dd1.json, measure/runs/www_managed_service_link_20261212/review-a-5369dd1.log
+plan_updates: none
+known_failures: No Blocker. A-1 to A-4 Minor: HTML anchor and code paths are not read, the test reads three files only, the trim depends on the line-7 control.
+handoff: Orchestrator: record A-1 to A-4 as tech debt or a later site-wide link-check card. Cleanup denied: /tmp/opencode/www-review-a-link. An untracked internal-links.adversarial.test.ts is in the working tree.
+END_MEASURE_AGENT_RESULT

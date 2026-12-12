@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "www_managed_service_link_20261212",
+  "phase": "track setup",
+  "baseline_sha": "3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d",
+  "audited_head_sha": "3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d",
+  "status": "pass",
+  "summary": "Verdict: pass. Round 2 found 0 Blockers, 0 Majors, and 6 Nits (F10 kept in part, F12 to F16 new). F1 to F9 and F11 are fixed. In memory, the read rule and the route-set rule give 5 unresolved paths at the audited head and 5 resolved paths after a path-only change, so Red fails for the right reason and Green passes. HEAD moved to 129f67796 by a commit of the track www_science_demo_link_20261212; the track files and the app are identical at both heads.",
+  "paraphrase": {
+    "proposes": "This track repairs the link to Managed Service in the EP ROI article. The English post, the Thai post, and the Thai video segments file point readers to /products/managed-services, a path that returns HTTP 404. The card changes only that path text to /services/managed-service in the three files. A new vitest test, internal-links.test.ts, reads the paths in the three files and checks that each resolves against the page.tsx route set.",
+    "current_system": "Per the spec, the English and Thai posts name /products/managed-services in the product metadata (line 7) and in a bold text path in the body (en line 122, th line 96). The Thai segments file holds the same path in a text value at line 31. The clickable link is the ProductCTA link that the product value builds, and its label comes from the last path segment. The path returned HTTP 404 in both languages, and /services/managed-service returned HTTP 200."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F10 [Nit] plan.md line 7 and task 1.1 (line 12): ASD-STE100, fixed in part. Each sentence of spec.md is 25 words or less. Plan line 7 still has one sentence of 35 words (\"Reviews A and C, the adversarial pass, ... run as roles of the Measure orchestrator.\"), and task 1.1 still has one sentence of 40 words (\"The test reads: the `product` value ...; each Markdown link target ...; each token ...\"). Split both into sentences of 25 words or less, as spec.md line 36 already does. Rationale: the global rule sets these limits for new prose; the spec form is already correct and the plan should copy it.",
+    "F12 [Nit] spec.md line 36: The text says \"three kinds of targets\" but lists four: the `product` value, the Markdown link target, and the bold span in the Markdown files, and the token in the segments file. Write \"four kinds\". Rationale: the count should match the list so that the implementer does not look for a missing kind.",
+    "F13 [Nit] plan.md task 2.1 and spec.md line 47: The spec says \"The closeout lists the video as unchanged\". Task 2.1 says only \"Report the facts changed.\" Add to task 2.1: \"List the Thai promo video `public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4` as unchanged.\" Rationale: the closeout role reads the plan task, and the spec duty should show there.",
+    "F14 [Nit] spec.md A-6 (line 32): The criterion has no revision range, and the default word diff compares whole words, so git prints `[-**/products/managed-services**-]{+**/services/managed-service**+}` and `[-\"/products/managed-services\"-]{+\"/services/managed-service\"+}`. The `**` and the quotes sit inside the changed word. Write: `git diff --word-diff -U0 --word-diff-regex='[A-Za-z0-9/_-]+' <base>..HEAD -- <the three files>`. Rationale: with this regex only the path words differ, so the reviewer can check the word \"only\" by command and not by eye.",
+    "F15 [Nit] plan.md task 1.1, edge case 5 (line 18): \"The failure message names the file and the unresolved path\" does not say how a test asserts it. Write: \"The test collects one line `<file>: <path>` for each unresolved path and asserts that the list equals `[]`.\" Rationale: the sibling validation test uses this pattern (`src/lib/blog-posts-validation.test.ts`, `violationsFor`), and it gives Red one clear failure output.",
+    "F16 [Nit] spec.md line 28 and plan.md task 1.1: The reference `the-paperwork-trap.md:68` has no locale folder. Line 68 is the English file; the Thai file holds the link at line 60. Write `en/the-paperwork-trap.md:68`. Rationale: one path form names one file."
+  ],
+  "evidence": [
+    "F1 fixed: spec.md line 34 and plan.md line 8 hold `pnpm --filter www-reading-advantage exec vitest run internal-links`; spec.md line 34 says the whole-suite command is information only and that the failure of `primary-page-images.test.ts` is outside the card; A-4 is spec.md line 30.",
+    "F2 fixed: spec.md line 36 and plan.md task 1.1 (line 12) define the read rule: the `product` value, Markdown link targets, bold spans that start with `/`, and tokens that start with `/` in segments `text` values; `coverImage` and `imageDescription` skipped; path form `^/[a-z0-9-]+(/[a-z0-9-]+)*$` after a trim of `*`, `(`, `)`, `.`, `,`.",
+    "F3 fixed: spec.md A-2 (line 28) and plan.md line 12 name the route set (the `page.tsx` files under `src/app/[locale]/(marketing)`, `(group)` and `[locale]` dropped, `[param]` matches one segment, plain paths without a locale prefix).",
+    "F4 fixed: plan.md task 1.2 (line 19) names `th/ep-programs-is-the-roi-worth-it-segments.json` and the two Markdown files; spec.md line 48 says \"only the three files of section 4\".",
+    "F5 fixed: spec.md line 47 leaves out `public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4`, names the paid-generation gate, and says the closeout lists the video as unchanged (see F13 for the plan line).",
+    "F6 fixed: spec.md line 17 says the body path is bold text, Green adds no Markdown link, and the clickable link is the ProductCTA link; A-3 (line 29) uses the word path; section 5 (line 62) checks the ProductCTA link and the bold path text.",
+    "F7 fixed: plan.md lines 13 to 18 hold the normal case and five edge cases; the conditional \"scope the test\" sentence is gone.",
+    "F8 fixed: spec.md line 46 limits each of the three files to the path text; A-6 (line 32) adds the word-diff check (see F14 for its form).",
+    "F9 fixed: spec.md line 62 says \"The CTA name changes to Managed Service. This change is expected and is not a copy rewrite.\"",
+    "F11 fixed: plan.md task 1.2 (line 19) names `pnpm --filter www-reading-advantage lint` and the rule to fix every `shadcn/*` error in the touched files.",
+    "Red check, in memory with node (no file written): the route scan of `src/app/[locale]/(marketing)/**/page.tsx` gives 23 routes. `/services/managed-service` resolves; `/products/managed-services` does not; `/blog/some-slug` resolves through `/blog/[slug]`.",
+    "Red check: at the audited head the read rule finds 5 paths and all 5 are unresolved: en `product` (line 7), en bold span (line 122), th `product` (line 7), th bold span (line 96), segments text token (line 31). The files hold no Markdown link target. `coverImage` is skipped. So Red fails for the right reason: the old path is not a route.",
+    "Green check: after an in-memory change of only the path text, the same rule finds the same 5 paths and all 5 resolve to `/services/managed-service`. So the test passes after a path-only Green. Edge cases 2, 3, and 4 are controls that already pass at Red; the normal case and edge case 1 fail at Red.",
+    "A-6 check: `git diff --no-index --word-diff -U0` on the Thai post with an in-memory path change prints only the two changed words, `[-\"/products/managed-services\"-]{+\"/services/managed-service\"+}` and `[-**/products/managed-services**-]{+**/services/managed-service**+}`. The criterion can run; see F14 for the tighter form.",
+    "Test filter: the file `internal-links.test.ts` carries the substring `internal-links`, and no other file in the app has that substring in its path (glob of `apps/www-reading-advantage/**/*internal-links*` found none). `vitest.config.ts` includes `src/**/*.test.ts`. The same filter pattern runs in the Science card.",
+    "Checker status line: `measure_interphase_checks.py status --repo .` lists `www_managed_service_link_20261212 -- Phase 1: Repair the Managed Service article link (2/2 remaining)` and `Phase 2: Closeout (1/1 remaining)`. Phase 1 holds Red (1.1) and Green (1.2) only. plan.md holds no pinned count and no `deferred:pm`. metadata.json `estimated_tasks` is 3.",
+    "ASD-STE100: a script counted the words of every sentence of spec.md and plan.md (code spans as one word). Spec sentences: 22 words or less. Plan: line 7 sentence of 35 words and task 1.1 sentence of 40 words are over the limit (F10). All procedural sentences of task 1.2 and the spec hard limits are 20 words or less.",
+    "HEAD at the start of the review: 3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d. During the review HEAD moved to 129f67796dc9dc92dc3d4e3d1021c68cc5ca17e8 (commit 129f67796, track_id www_science_demo_link_20261212, files measure/tech-debt.md and measure/tracks/www_science_demo_link_20261212/plan.md). `git diff 3cf05fa87 HEAD` shows no change in `measure/tracks/www_managed_service_link_20261212` or in `apps/www-reading-advantage`.",
+    "Process note: the commits c95ee5980 and 3cf05fa87 changed spec.md and plan.md of this track, but their subjects carry `(track_id: www_home_demo_handoff_20261212)`. Under the Track scope rule in contracts.md, a gate that scopes by track tag treats them as commits of another track. This is not a finding against spec.md or plan.md."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start 3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d; end 129f67796dc9dc92dc3d4e3d1021c68cc5ca17e8)",
+    "git log 896141298..HEAD; git diff 896141298 3cf05fa87 -- measure/tracks/www_managed_service_link_20261212",
+    "git diff --quiet 3cf05fa87 HEAD -- measure/tracks/www_managed_service_link_20261212 apps/www-reading-advantage (exit 0)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .",
+    "node -e (in-memory route scan, read rule, and path-only change; no file written)",
+    "git diff --no-index --word-diff -U0 with process substitution (in-memory path change of the Thai post)",
+    "python3 -I -c (sentence length count of spec.md and plan.md)",
+    "grep and glob searches for bold spans, slash tokens in the segments file, and the internal-links name filter"
+  ],
+  "changed_files": [
+    "measure/runs/www_managed_service_link_20261212/spec-review-3cf05fa.json",
+    "measure/runs/www_managed_service_link_20261212/spec-review-3cf05fa.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

@@ -1,0 +1,33 @@
+Final acceptance log, track www_managed_service_link_20261212, audited HEAD 7d2cdadba1d34e03ebe4f19ccee17901dffe0551.
+Route: claude-agent/sonnet#xhigh. Result file: measure/runs/www_managed_service_link_20261212/final-acceptance-7d2cdad.json.
+
+Verdict: pass. No blocking finding. Ten nonblocking items (FA-1 to FA-10).
+
+Checks:
+1. Phase acceptance: phase-acceptance-011a360.json passes at 011a360d7. The role gate prints PASS, exit 0 (I re-ran it with the brief env and the heavy-run runner). The later commits ba56fb932 (acceptance records), 7ff7d631f (plan.md, tech-debt.md) and 7d2cdadba (the V2 pin json) are covered: the only paths of the track in git diff --name-only 011a360d7 HEAD are plan.md and the two run records. tech-debt.md and the pin json are not paths of the track.
+2. Plan: tasks 1.1 and 1.2 are [x] with resolving shas (0db6c08, 1cb6e8c). Task 2.1 is the only open task, a [b] line that ends with deferred:closeout Task 2.1. The Phase 1 heading carries [checkpoint: 011a360]. No pinned count on a non-indented line. No deferred:pm, no deferred:spend. Spec criteria A-1 to A-6 hold.
+3. Gates through heavy-run.sh on this head: internal-links exit 0 (2 files, 40 passed); blog exit 0 (15 files, 153 passed); app lint exit 0 (0 errors, 1 old warning in an untouched file); tsc --noEmit exit 0; bash measure/doctor.sh exit 0 (the architecture step exits 1 with the accounting next-env.d.ts MODULE_RESOLUTION_ERROR of another stream and does not gate). The V2 pin equals the HEAD snapshot: input snapshot 792f3e05, analyzer tree 1e079a8c, implementation and test tree 1bfd56f2 and report c662b3b3 were recomputed read-only. No refresh ran.
+4. git diff fa82e204e..HEAD --name-status -- apps packages lists the three content files, internal-links.test.ts, internal-links.adversarial.test.ts and the one pin json. git diff --check is clean. The Thai promo video and public/ have no diff. No locale file changed. The word diff shows five path words.
+5. Tech debt: wc -l, grep -c '' and awk all give 50, and the file ends with a newline. Line 49 holds A-1 to A-4, C-1, C-2, U-1, PA-1 (the tag chip 404), M21 and M22. It omits PA-4, PA-6 and PA-7 (FA-8).
+6. Stale artifacts: each result names its head (5369dd10e, eaf56bd44, 36ac0158d, 011a360d7). The freeze holds: the content files and both test files have an empty diff since 1cb6e8c00, 0db6c08da and 71b434bf7. The failed spec review round 1 (spec-review-8961412) is superseded by round 2 (spec-review-3cf05fa). A5, A6 and A9 hold. The audit-result checker prints PASS for the six prerequisite results.
+
+Deviations: the claude family is shared with Red, Review C, the adversarial pass, the UX review and the phase acceptance (PM order of 2026-12-12 13:30; Review A ran on claude-agent/opus#high); Review B is not applicable; the Review A result JSON needed one shape fix before its gate passed (the brief states this); the UX role could not commit and a build session did (the brief states this); Review A, Review C, the adversarial result and the UX review are bound to older heads with the content frozen; Phase 2 (closeout) has no phase acceptance; the track base is e6787f864; the closeout must align the registry description in measure/tracks.md with metadata.json (FA-1).
+Open item: eight run records of this card (review-a-5369dd1, review-c-5369dd1, spec-review-3cf05fa, spec-review-8961412; each .json and .log) exist on disk but are ignored by .gitignore line 56 and not committed (FA-7). Run git add -f on them before the archive move.
+Superseded noise: spec-review-8961412.json and .log (fail, round 1).
+
+Role gate: the gate of the brief (role-gate --role final-acceptance --phase track --baseline 7d2cdadba1d34e03ebe4f19ccee17901dffe0551 with the PROJECT_* env and the heavy-run runner) ran after this file and the result JSON were written. It printed PASS: final-acceptance gate passed and exited 0 (GATE_EXIT=0).
+
+HEAD before and after the run: 7d2cdadba1d34e03ebe4f19ccee17901dffe0551. No commit landed.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: www_managed_service_link_20261212
+phase: track review
+commits: none
+tests_run: internal-links exit 0 (2 files, 40 passed); blog exit 0 (15 files, 153 passed); app lint exit 0 (0 errors); tsc --noEmit exit 0; bash measure/doctor.sh exit 0; phase-acceptance role gate exit 0; audit-result checker PASS for six prerequisite results; final-acceptance role gate on this result and log exit 0 (PASS: final-acceptance gate passed); V2 pin hashes equal the HEAD snapshot (read-only)
+files_changed: measure/runs/www_managed_service_link_20261212/final-acceptance-7d2cdad.json, measure/runs/www_managed_service_link_20261212/final-acceptance-7d2cdad.log
+plan_updates: none
+known_failures: none
+handoff: Route to measure-closeout. The closeout role archives the card, aligns the registry description in measure/tracks.md with metadata.json (FA-1), runs git add -f on the eight untracked review and spec-review records (FA-7), appends PA-4, PA-6 and PA-7 to measure/tech-debt.md (FA-8), marks deferred:closeout 2.1 done with its sha, and pushes master. Facts changed for the PM: the EP article CTA now reaches /{locale}/services/managed-service (HTTP 200) in en and th and reads Managed Service; the five tag chips under every blog post still return 404 and need their own card; the Thai promo video day44-ep-programs-is-the-roi-worth-it-th.mp4 is unchanged and still shows the old path text (a re-render needs Daniel).
+END_MEASURE_AGENT_RESULT

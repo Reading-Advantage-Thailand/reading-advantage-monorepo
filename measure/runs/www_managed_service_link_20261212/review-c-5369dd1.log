@@ -1,0 +1,38 @@
+Review C, route and user flow. Track: www_managed_service_link_20261212. Phase: Phase 1: Repair the Managed Service article link.
+phase_base_sha: fa82e204ebfb460d09914eb82bbda1233b831ca2. Audited head: 5369dd10e1edc27e46f2eeca18ae9f23223fe5fb.
+HEAD at the start and at the end: eaf56bd442e32b49cbcd78e1051c7f946db0e254. Commit eaf56bd44 changes only plan.md (task 2.1 marker). The content files did not change after 5369dd10e.
+Result JSON: measure/runs/www_managed_service_link_20261212/review-c-5369dd1.json.
+
+Verdict: pass. Blocker 0. Major 0. Minor 4.
+
+### Checks
+1. CTA wiring. blog/[slug]/page.tsx:199 passes post.product to ProductCTA. product-cta.tsx:38-41 sets href={product} on the Link of @/locales/navigation. That Link uses createNavigation(routing) with the locales en, th and zh and the default prefix always. The href is /en/..., /th/... and /zh/services/managed-service. The page exists at src/app/[locale]/(marketing)/services/managed-service/page.tsx and has strings for all three locales. Its page test passed. I reasoned the href from code. The test setup mocks Link, so I ran no real render.
+2. CTA label. getProductName takes the last path segment. The label changes from "Managed Services" to "Managed Service". en: "Learn more about Managed Service". th: "เรียนรู้เพิ่มเติมเกี่ยวกับ Managed Service". zh: "进一步了解 Managed Service". The en page hero title is "Managed Service", so the en label now matches the page. The change is expected.
+3. Bold body path. The text reads /services/managed-service as plain text. The spec accepts this. The clickable link is the CTA box. A typed unprefixed path gets a locale prefix from src/proxy.ts (by code reading).
+4. Thai video. public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4 is unchanged. It still narrates and shows the old path text. A new render is paid generation and needs Daniel. List the video as unchanged in the closeout.
+5. Other internal paths. The two articles hold no Markdown link. The only other internal path is the coverImage asset, which exists. All product values of all posts match a page route. git grep finds the old path only in the test control.
+6. New claim, price, date or number. None. The word-diff holds only the path text.
+
+### Findings (all Minor, nonblocking)
+- C-1: th and zh labels hold the English name "Managed Service" next to a local page title. The cause is old (path-derived name). No change requested.
+- C-2: The CTA description says "help your child". The wording is old and unchanged. Route it to a copy review.
+- C-3: The bold path is not clickable. The spec accepts this.
+- C-4: Closeout fact. The Thai video is unchanged and keeps the old path.
+
+### Tests
+- heavy-run.sh: pnpm --filter www-reading-advantage exec vitest run internal-links: 1 file, 14 tests passed.
+- heavy-run.sh: pnpm --filter www-reading-advantage exec vitest run "managed-service/page" phase-3-i18n.red: 2 files, 3 tests passed.
+
+MEASURE_AGENT_RESULT
+run_id: 10626
+role: review-c
+status: pass
+track: www_managed_service_link_20261212
+phase: Phase 1: Repair the Managed Service article link
+commits: none
+tests_run: heavy-run.sh vitest run internal-links (14 passed); heavy-run.sh vitest run "managed-service/page" phase-3-i18n.red (3 passed)
+files: measure/runs/www_managed_service_link_20261212/review-c-5369dd1.json; measure/runs/www_managed_service_link_20261212/review-c-5369dd1.log
+plan_updates: none
+known_failures: C-1 to C-4 remain nonblocking. The Thai promo video keeps the old path text.
+handoff: Phase 1 passes review C. List the Thai promo video public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4 as unchanged in the closeout. Route C-2 to a copy review if the owner wants one.
+END_MEASURE_AGENT_RESULT

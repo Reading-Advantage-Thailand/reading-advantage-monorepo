@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "www_managed_service_link_20261212",
+  "track": "www_managed_service_link_20261212",
+  "phase": "Phase 1: Repair the Managed Service article link",
+  "phase_base_sha": "fa82e204ebfb460d09914eb82bbda1233b831ca2",
+  "baseline_sha": "fa82e204ebfb460d09914eb82bbda1233b831ca2",
+  "role_base_sha": "5369dd10e1edc27e46f2eeca18ae9f23223fe5fb",
+  "audited_head_sha": "5369dd10e1edc27e46f2eeca18ae9f23223fe5fb",
+  "route": "claude-agent/opus#high",
+  "verdict": "pass",
+  "summary": "Verdict pass. Blocker 0, Major 0, Minor 4. The five path words changed and nothing else; internal-links, blog tests, lint and tsc exit 0. Of 30 mutation runs, all 8 Red mutations and 13 of 21 new ones were caught; the 6 survivors are outside the spec read rule.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-1 [Minor] review-a: an HTML anchor with the old path survives (mutation n2, exit 0). The blog page renders raw HTML (blog/[slug]/page.tsx:196 dangerouslySetInnerHTML), so such an anchor is a live broken link. The spec read rule (spec.md section 2) has no HTML anchor kind, and the three files hold no anchor today. Route to tech debt or a later link-check card.",
+    "A-2 [Minor] review-a: the old path in inline code or in a code fence survives (n7a, n7b, exit 0). A reader sees that text, as with the bold path. The spec read rule excludes code. In the reverse case, a valid bold path inside inline code is read and fails D-1 and D-3 (n7c): too strict in a case the files do not hold.",
+    "A-3 [Minor] review-a: the test reads only the three named files by design (internal-links.test.ts:27-29, 129-135). A new post with the old path passes (n11, exit 0). This matches spec.md section 3, last hard limit. A site-wide internal link check needs its own card.",
+    "A-4 [Minor] review-a: the trim of internal-links.test.ts:81 lets a malformed product value pass F-1. product \"/services/managed-service.\" (n13) and \"(/services/managed-service)\" (n14) fail only D-2, the line-7 control at :268-271. The suite still fails, so both are caught. The catch depends on fixed line numbers; a canonical line added above line 7 (n3b) failed only D-3 because the bold line moved."
+  ],
+  "evidence": [
+    "HEAD at start and end: eaf56bd442e32b49cbcd78e1051c7f946db0e254. The only commit after 5369dd10e is eaf56bd44, which changes only measure/tracks/www_managed_service_link_20261212/plan.md (task 2.1 marker). The three content files and the test are unchanged.",
+    "Word diff fa82e204e..5369dd10e on the three files: five changed words only, each [-/products/managed-services-]{+/services/managed-service+}, at en md 7 and 122, th md 7 and 96, th segments json 31. No Thai word, title, tag or other word changed.",
+    "Line endings: 0 CR characters in each of the three files at base and at HEAD. file reports UTF-8 text and JSON text.",
+    "No commit in fa82e204e..HEAD touches apps/www-reading-advantage/public. The video day44-ep-programs-is-the-roi-worth-it-th.mp4 last changed at 3dd853ff1 and has no working-tree change. No locale file changed.",
+    "grep -rn /products/managed-services in apps/www-reading-advantage/src and public: no hit outside internal-links.test.ts (BROKEN_PATH constant and controls).",
+    "Changed files under apps in the phase diff: the test (Red 0db6c08da) and the three content files (Green 1cb6e8c00). No scope creep.",
+    "Test strength: D-1 asserts the exact (file, kind) list of five targets (internal-links.test.ts:259). F-1 asserts the unresolved list toEqual([]) (:348). The route set comes from the real page.tsx walk (:144-165). Every loop runs over a fixed list or after an exact-length check.",
+    "A-3 holds by combination: D-1 pins each path to BROKEN_PATH or FIXED_PATH (:260-262), and BROKEN_PATH does not resolve (:252), so F-1 passes only with /services/managed-service.",
+    "Red came from the claude family (claude-agent/sonnet#high), as this reviewer does. For that reason the review re-ran 8 Red mutations and 21 new ones on throwaway copies.",
+    "m9-green: exit 0, 14 passed (control).",
+    "Re-applied Red mutations, all caught (exit 1): m3r en bold back to old path (F-1, one line); m6 plural (D-1, F-1); m7 /en prefix (D-1, F-1); m10 second bold /products/nope (D-1, D-3, F-1); m17 no space before the segments path (D-1, D-4, F-1); m20 en product line removed (D-1, D-2, D-3, F-1); m22 bold to Markdown link (D-1, D-3, F-1); m27 managed-service page.tsx renamed (R-1, N-2, F-1).",
+    "New mutations caught (exit 1): n1 Markdown link to old path (D-1, F-1); n3b canonical frontmatter with old path (D-3 by line shift only); n4 uppercase in en product (D-1, F-1); n5 inner double slash in th product (D-1, F-1); n5b leading double slash in segments (D-1, F-1); n6 query string in th bold (D-1, F-1); n9 second bold old path on line 122 (D-1, D-3, F-1); n10 en product emptied (D-1, D-2, F-1); n12 route dir renamed to managed-services (R-1, N-2, N-3, F-1); n13 product trailing dot (D-2); n14 product in parens (D-2); n15 product leading space (D-1, D-2, F-1); n17 uppercase in segments token (D-1, F-1).",
+    "New mutations that pass: n2 HTML anchor (A-1); n3 tags value with old path (a label, not a link); n7a inline code and n7b code fence with old path (A-2); n8 JSON key named with old path (not rendered); n11 new post with old path (A-3, by design). n16 services dir moved into a new route group passes as expected: the group is dropped, so the test is not too strict.",
+    "n7c valid bold path inside inline code fails D-1 and D-3: too strict in a case the files do not hold (A-2).",
+    "No survived mutation breaks a spec criterion A-1 to A-6: each survivor is outside the four target kinds of spec.md section 2 or outside the three files of section 4.",
+    "Accessibility: the ProductCTA link text changes from Managed Services to Managed Service, as spec.md section 5 expects. No markup changed.",
+    "Plan claims checked: internal-links 14 passed, blog 127 passed in 14 files, lint exit 0 with 0 errors, tsc exit 0. Each matches plan.md task 1.2 and jr-green-7236afe.log.",
+    "Working tree: an untracked file internal-links.adversarial.test.ts appeared during this review, likely from the parallel adversarial pass. apps/www-reading-advantage/AGENTS.md was already modified at session start.",
+    "The shell denied the delete of /tmp/opencode/www-review-a-link. The copies and the out-*.json reports remain there."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline fa82e204e..HEAD; git diff --stat fa82e204e..5369dd10e; git diff --stat 5369dd10e..HEAD",
+    "git diff --word-diff -U0 --word-diff-regex='[A-Za-z0-9/_-]+' fa82e204e..5369dd10e -- <the three content files>",
+    "grep -c CR on the three files at fa82e204e and 5369dd10e; git log fa82e204e..HEAD -- apps/www-reading-advantage/public; grep -rn /products/managed-services apps/www-reading-advantage/src apps/www-reading-advantage/public",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run internal-links' : exit 0, 14 passed",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run blog' : exit 0, 127 passed in 14 files",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage lint' : exit 0, 0 errors, 1 old warning in www-reading-card.red.test.ts:3",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec tsc --noEmit' : exit 0",
+    "git archive 5369dd10e of the app src and config into /tmp/opencode/www-review-a-link/base, with node_modules symlinks; one heavy-run.sh python3 -I -c job reset a work copy per mutation and ran the repo vitest run internal-links --reporter=json"
+  ],
+  "changed_files": [
+    "measure/runs/www_managed_service_link_20261212/review-a-5369dd1.json",
+    "measure/runs/www_managed_service_link_20261212/review-a-5369dd1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "confidence": "high",
+  "retry_recommendation": "none",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The word diff shows five path words only, and vitest run internal-links passes 14 of 14 at HEAD."},
+    {"axis": "test_meaning", "score": 4, "evidence": "21 of 29 defect mutations fail the suite; the 6 survivors (n2, n3, n7a, n7b, n8, n11) are outside the spec read rule, and n13/n14 are caught only by the line-7 control D-2."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff fa82e204e..5369dd10e -- apps holds only internal-links.test.ts and the three planned content files."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each plan.md claim of task 1.2 (14 passed, 127 blog tests, lint 0, tsc 0) matches the heavy-run results of this review."}
+  ]
+}

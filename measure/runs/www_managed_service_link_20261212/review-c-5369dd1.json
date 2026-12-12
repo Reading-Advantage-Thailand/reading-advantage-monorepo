@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track_id": "www_managed_service_link_20261212",
+  "track": "www_managed_service_link_20261212",
+  "phase": "Phase 1: Repair the Managed Service article link",
+  "baseline_sha": "fa82e204ebfb460d09914eb82bbda1233b831ca2",
+  "phase_base_sha": "fa82e204ebfb460d09914eb82bbda1233b831ca2",
+  "role_base_sha": "5369dd10e1edc27e46f2eeca18ae9f23223fe5fb",
+  "audited_head_sha": "5369dd10e1edc27e46f2eeca18ae9f23223fe5fb",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Verdict: pass. Blocker 0, Major 0, Minor 4. The CTA link of both articles reaches the Managed Service page. The path text is the only change in the three content files. The reader flow works in en, th and zh.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-1 [Minor] review-c: In th and zh, the CTA label holds the English name 'Managed Service', and the target page title is local ('บริการจัดการแบบครบวงจร', '托管服务'). getProductName (product-cta.tsx:10-16) builds the name from the path, so this mix existed before the card. The card only removed the final 's'. The zh locale has no EP article, so zh readers see the en body (blog.ts:100-105) with the zh CTA. No change requested here.",
+  "C-2 [Minor] review-c: The CTA description reads 'Explore how Managed Service can help your child.' (blog.ts locale en:10). This template wording is for parents, and the article also serves school leaders. The wording is unchanged by the card. Route it to a copy review. Thai and zh strings stay as they are.",
+  "C-3 [Minor] review-c: The bold body path '**/services/managed-service**' (en line 122, th line 96) is plain text and not a link. The spec accepts this (spec.md section 1). The reader clicks the CTA box under the article. A reader who types the path after the domain reaches the page: src/proxy.ts runs the next-intl middleware, which adds the locale prefix (by code reading, not run).",
+  "C-4 [Minor] review-c: Closeout fact. The Thai promo video apps/www-reading-advantage/public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4 is unchanged. It still narrates and shows the old path text, because the segments file fed it before the card. A new render is paid generation and needs Daniel. List the video as unchanged in the closeout."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned eaf56bd442e32b49cbcd78e1051c7f946db0e254 at the start and at the end. The audited head is 5369dd10e. The commit eaf56bd44 changes only measure/tracks/www_managed_service_link_20261212/plan.md (task 2.1 marker). git diff --stat 5369dd10e..HEAD shows only that file. The content files did not change after 5369dd10e.",
+    "git diff fa82e204e..5369dd10e -- apps lists four files: the three content files and internal-links.test.ts. No file under public/ changed, so the Thai video is unchanged.",
+    "git diff --word-diff -U0 --word-diff-regex='[A-Za-z0-9/_-]+' over the three files shows five changes. Each change is /products/managed-services to /services/managed-service. No Thai word, title or tag changed (acceptance line A-6).",
+    "Route wiring: blog/[slug]/page.tsx:199 passes post.product to ProductCTA. product-cta.tsx:1 imports Link from @/locales/navigation, and :38-41 sets href={product}. navigation.ts:6-7 builds Link with createNavigation(routing). routing.ts sets locales en, th, zh and sets no localePrefix, so the default prefix is always. The href is /en/services/managed-service, /th/services/managed-service and /zh/services/managed-service. Reasoned from code; the test setup mocks Link, so no real render ran.",
+    "Page exists: apps/www-reading-advantage/src/app/[locale]/(marketing)/services/managed-service/page.tsx exports ManagedService and generateMetadata (path /services/managed-service). Its locale strings exist in en, th and zh (src/locales/pages/managed-service.ts:3,73,143). Its page test and phase-3-i18n.red test passed: 2 files, 3 tests.",
+    "Label check. getProductName on /services/managed-service returns 'Managed Service'; the old path returned 'Managed Services'. en: 'Learn more about Managed Service'. th: 'เรียนรู้เพิ่มเติมเกี่ยวกับ Managed Service'. zh: '进一步了解 Managed Service'. The en page hero title is 'Managed Service' (managed-service.ts:3), so the en label now matches the page. The label change is expected (spec.md section 5).",
+    "Other internal paths: the two articles hold no Markdown link. Their only other internal path is coverImage /blog/day44-ep-programs-is-the-roi-worth-it_001_001.jpg, a static asset that exists under public/blog. No broken internal path remains. git grep finds the old path only in internal-links.test.ts, as the test control (lines 32, 207).",
+    "Wider check, informational: each product value of all posts (/products, nine /products/<name> pages and /services/managed-service) matches a page.tsx route. src/app/[locale]/(marketing)/products and services hold those pages.",
+    "No new claim, price, date or number: the word-diff holds only the path text. The article text of the two articles has no other change.",
+    "The worktree holds an uncommitted change in apps/www-reading-advantage/AGENTS.md. It is outside the audited diff and outside this card. This role did not touch it."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --oneline fa82e204e..HEAD",
+    "git diff --stat 5369dd10e..HEAD",
+    "git diff fa82e204e..5369dd10e -- apps",
+    "git diff --word-diff -U0 --word-diff-regex='[A-Za-z0-9/_-]+' fa82e204e..5369dd10e -- <three content files>",
+    "git grep -n products/managed-services -- apps",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --filter www-reading-advantage exec vitest run internal-links' (exit 0, 1 file, 14 tests passed)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --filter www-reading-advantage exec vitest run \"managed-service/page\" phase-3-i18n.red' (exit 0, 2 files, 3 tests passed)"
+  ],
+  "changed_files": [
+    "measure/runs/www_managed_service_link_20261212/review-c-5369dd1.json",
+    "measure/runs/www_managed_service_link_20261212/review-c-5369dd1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "product-cta.tsx:38-41 plus the three-locale routing (routing.ts) give /{locale}/services/managed-service, and page.tsx exists at that route."},
+    {"axis": "test_meaning", "score": 4, "evidence": "internal-links.test.ts passed 14 tests and fails on the old path, but src/test/setup.ts mocks Link, so no test proves the locale prefix on the rendered href."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --word-diff over the three content files shows only the path text; no file under public/ changed."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Two heavy-run vitest commands passed and the HEAD check ran twice; the rendered href is reasoned from code, not rendered."}
+  ]
+}
