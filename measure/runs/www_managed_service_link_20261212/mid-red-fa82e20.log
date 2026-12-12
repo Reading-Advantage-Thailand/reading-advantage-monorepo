@@ -1,0 +1,51 @@
+# Mid-red role log — EP article link test
+
+Track: `www_managed_service_link_20261212`.
+Phase: Phase 1: Repair the Managed Service article link.
+Role: mid-red, task 1.1.
+Base: fa82e204ebfb460d09914eb82bbda1233b831ca2.
+Test commit: 0db6c08daf00834ebc4b960c8f14b74a34f3f306.
+
+## Changes
+
+New file `internal-links.test.ts` (14 tests) and `red-tests.md`. No content file
+and no production file changed. Mutations of the content files (and one
+`page.tsx`) were reverted with `git checkout --` after each run.
+
+## Commands
+
+Red command (through heavy-run):
+`pnpm --filter www-reading-advantage exec vitest run internal-links`
+Result: exit code 1. Test files 1 failed. Tests 1 failed, 13 passed.
+Failing test: "EP article paths > resolves every internal path of the three
+article files to a route". It received five lines:
+`en/...md: /products/managed-services` (twice), `th/...md: /products/managed-services`
+(twice), `th/...-segments.json: /products/managed-services`.
+The 13 controls pass: route set (4), negative controls (3), read rule (6).
+
+Lint (through heavy-run): `pnpm --filter www-reading-advantage exec eslint` on the test file. Exit status 0.
+Typecheck (through heavy-run): `pnpm --filter www-reading-advantage exec tsc --noEmit`. Exit status 0.
+
+## Mutation runs (each through heavy-run, each reverted)
+
+m1 to m5 (fix one of five): exit 1, final test fails, other four lines named.
+m6 plural typo, m7 locale prefix, m8 trailing slash (all five fixed): exit 1, read-rule control and final test fail.
+m9 all five fixed: exit 0, 14 passed.
+m10 second wrong path in the English body: exit 1, final test names `en/ep-programs-is-the-roi-worth-it.md: /products/nope`.
+m11 other Thai words: exit 0. m12 coverImage changed: exit 0.
+Own mutations m10b, m10c, m13, m15, m16, m17, m19 to m27: see `red-tests.md`. None of the required mutations survives.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: www_managed_service_link_20261212
+phase: Phase 1: Repair the Managed Service article link
+baseline_sha: fa82e204ebfb460d09914eb82bbda1233b831ca2
+head_sha: 0db6c08daf00834ebc4b960c8f14b74a34f3f306
+commits: 0db6c08daf00834ebc4b960c8f14b74a34f3f306
+tests_run: Red command exit 1 (1 failed, 13 passed); lint exit 0; tsc exit 0
+files_changed: apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/internal-links.test.ts, measure/tracks/www_managed_service_link_20261212/red-tests.md
+plan_updates: none (task 1.1 already [~])
+known_failures: EP article paths > resolves every internal path of the three article files to a route (five unresolved lines, all /products/managed-services)
+handoff: Green changes only the path text /products/managed-services to /services/managed-service at en/ep-programs-is-the-roi-worth-it.md:7 and :122, th/ep-programs-is-the-roi-worth-it.md:7 and :96, th/ep-programs-is-the-roi-worth-it-segments.json:31. Add no link, no second path, no locale prefix. Breakage proof (failing tests per mutation) is in red-tests.md.
+END_MEASURE_AGENT_RESULT
