@@ -27,4 +27,4 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run internal-link
 
 ## Phase 2: Closeout
 
-- [ ] 2.1 Closeout: archive the card. Push master. Report the facts changed. List the Thai promo video `public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4` as unchanged.
+- [~] 2.1 Closeout: archive the card. Push master. Report the facts changed. List the Thai promo video `public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4` as unchanged.
