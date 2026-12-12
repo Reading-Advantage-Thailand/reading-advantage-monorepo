@@ -1,0 +1,44 @@
+# Phase acceptance role log — Managed Service article link
+
+Track: `www_managed_service_link_20261212`.
+Phase: Phase 1: Repair the Managed Service article link.
+Role: phase-acceptance. Session: Phase Accept · P1 · www_managed_service_link.
+Route: claude-agent/sonnet#xhigh (run_id 10629).
+phase_base_sha: fa82e204ebfb460d09914eb82bbda1233b831ca2.
+role_base_sha and audited_head_sha: 011a360d7070334a4abd503c372b347cd89022ed (HEAD before and after the run).
+
+## Verdict
+
+Pass. Checks 1 to 6 hold. No Blocker. Three deviations are recorded in the result JSON (evidence DEVIATION 1 and 2, and the plan.md note in DEVIATION 2).
+
+## Checks
+
+1. plan.md: task 1.1 is [x] with last sha 0db6c08 (resolves to 0db6c08da). Task 1.2 is [x] with last sha 1cb6e8c (resolves to 1cb6e8c00). Task 2.1 is the only open task and is [~]. No test count on a non-indented line. No blocked line and no deferred line. Result: holds.
+2. Criteria A-1 to A-6: each has a test line, a git command result or a UX entry in the result JSON. Result: holds.
+3. Commands through heavy-run.sh at 011a360d7: vitest run internal-links exit 0 (2 files, 40 passed). vitest run internal-links.test exit 0 (14 passed). vitest run blog exit 0 (15 files, 153 passed). App lint exit 0 (0 errors, 1 old warning in an untouched file). tsc --noEmit exit 0.
+4. Hard limits: git diff --name-status fa82e204e..HEAD -- apps packages lists the three content files, internal-links.test.ts and internal-links.adversarial.test.ts. No locale file, no change under public/ (the Thai promo video is unchanged), no new string, no claim, price, date or number change. measure/tech-debt.md and measure/tracks.md have no diff. The word diff shows five path words. Result: holds.
+5. Freeze since the audits: git diff 1cb6e8c00..HEAD over the three content files is empty. git diff 0db6c08da..HEAD over the Red test is empty. After 5369dd10e only plan.md (the task 2.1 marker), the new adversarial test file and run records changed. Result: holds.
+6. Nonblocking items PA-1 to PA-8 are in the result JSON. PA-1 is the 404 of the five tag chips (route /blog/tag/[tag] does not exist; outside this card; a plan note for the orchestrator under spec section 3).
+
+## Deviations
+
+1. This acceptance, Red, Review C, the adversarial pass and the UX review share the Claude family. Review A ran on claude-agent/opus#high. The PM order of 2026-12-12 13:30 allows this family to accept. I re-ran the commands and re-read the diff and the Red test myself.
+2. Review A and Review C are bound to 5369dd10e. The adversarial result is bound to eaf56bd44. The UX review is bound to 36ac0158d. The commits after 5369dd10e changed only the adversarial test file, plan.md (the task 2.1 marker) and measure/runs/. The audited content is identical.
+
+## Role gate
+
+The role gate ran after this file and the result JSON were written. It printed `PASS: phase-acceptance gate passed` and exited 0 (GATE_EXIT=0). The gate checks the result JSON, the result block of this log, and the phase task counts. HEAD stayed 011a360d7070334a4abd503c372b347cd89022ed before and after the run.
+
+MEASURE_AGENT_RESULT
+run_id: 10629
+role: phase-acceptance
+status: pass
+track: www_managed_service_link_20261212
+phase: Phase 1: Repair the Managed Service article link
+commits: none
+tests_run: heavy-run.sh vitest run internal-links exit 0 (2 files, 40 passed) | vitest run internal-links.test exit 0 (14 passed) | vitest run blog exit 0 (15 files, 153 passed) | pnpm --filter www-reading-advantage lint exit 0 | pnpm --filter www-reading-advantage exec tsc --noEmit exit 0 | measure_interphase_checks.py role-gate --role phase-acceptance exit 0 (PASS: phase-acceptance gate passed)
+files_changed: measure/runs/www_managed_service_link_20261212/phase-acceptance-011a360.json, measure/runs/www_managed_service_link_20261212/phase-acceptance-011a360.log
+plan_updates: none
+known_failures: none blocking; nonblocking PA-1 to PA-8 go to measure/tech-debt.md and the closeout facts; PA-1 (tag chips 404) needs a new card
+handoff: Orchestrator: record PA-1 to PA-8 in measure/tech-debt.md, then continue task 2.1 closeout (already [~]). Closeout facts: the three content files changed five path words only; the Thai promo video public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4 is unchanged and still shows the old path text, and a new render needs Daniel; the five tag chips of every blog post return HTTP 404 and need a separate card; the CTA name now reads Managed Service. Deviations: shared family with Red and the audits; Review A and Review C bound to 5369dd10e, the adversarial result to eaf56bd44, the UX review to 36ac0158d.
+END_MEASURE_AGENT_RESULT
