@@ -398,7 +398,7 @@ export default async function ScienceAdvantage({
             <div className="bg-white rounded-3xl shadow-xl border border-rose-100 p-8">
               <Link
                 href="/contact?program=science"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-rose-400 to-rose-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 hover:from-rose-600 hover:to-rose-600 hover:shadow-lg hover:-translate-y-1"
+                className="inline-flex items-center gap-2 bg-rose-800 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 hover:bg-rose-800 hover:shadow-lg hover:-translate-y-1"
               >
                 {t("cta.buttons.requestDemo")}
                 <ArrowRight className="w-5 h-5" />
