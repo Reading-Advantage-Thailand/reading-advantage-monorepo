@@ -19,7 +19,10 @@ Fix: both demo links, `hero.cta` (page.tsx:135) and `impact.cta` (page.tsx:428),
 Arrival rules:
 
 - (a) `request` is known only when it is the string `demo`. `program` is known only when it is the string `science`. Any other value counts as absent: another letter case, an empty value, a repeated key (an array), or other text. A query value is never rendered as text and never put in the subject. Only the locale strings below are rendered.
-- (b) With at least one known value, the hero description shows these elements in this order, in place of `pages.contact.subtitle`: for `request=demo` the purpose line `pages.home.hero.cta` (read with `getScopedI18n('pages.home')`, key `hero.cta`); for `program=science` the program line `pages.products.scienceAdvantage.hero.title` (reads "Science Advantage" in en, th, and zh; read with `getScopedI18n('pages.products.scienceAdvantage')`, key `hero.title`); then the next-step line `pages.contact.email.description`.
+- (b) With at least one known value, the hero description shows these elements in this order, in place of `pages.contact.subtitle`:
+  - For `request=demo`, the purpose line is `pages.home.hero.cta`. Read it with `getScopedI18n('pages.home')`, key `hero.cta`.
+  - For `program=science`, the program line is `pages.products.scienceAdvantage.hero.title`. It reads "Science Advantage" in en, th, and zh. Read it with `getScopedI18n('pages.products.scienceAdvantage')`, key `hero.title`.
+  - Then the next-step line is `pages.contact.email.description`.
 - (c) With no known value the page renders as today.
 
 The Science card `www_science_demo_link_20261212` sends only `program=science`. Rule (b) defines the arrival for that value.
@@ -40,11 +43,11 @@ A reviewer checks each line by command or file read.
 |---|---|
 | A-1 | A new test fails on master because the href of the home demo link is `/contact` without `request=demo`. |
 | A-2 | With `request=demo` each mailto link href ends in `?subject=` and the encoded label. In the generic view each mailto href is exactly `mailto:support@reading-advantage.com`. |
-| A-3 | The test asserts the contact page reads `request` from the query and shows the next-step line `pages.contact.email.description` on arrival. |
+| A-3 | The test asserts the contact page reads `request` from the query, and `pages.contact.email.description` shows in two elements (the hero line and the email card) on arrival. |
 | A-4 | After the fix, the files of the test command, the app lint, and `tsc --noEmit` pass. The failure of `primary-page-images.test.ts` in the whole suite predates this card and is out of scope. |
 | A-5 | The UX check of section 5 passes at both widths in both languages. |
-| A-6 | Neither value: no text `pages.home.hero.cta`, one text `pages.contact.email.description`, and one mailto href exactly `mailto:support@reading-advantage.com`. |
-| A-7 | `request=demo`: the purpose line `pages.home.hero.cta` shows, and the next-step line shows. |
+| A-6 | Neither value: no text `pages.home.hero.cta`, one text `pages.contact.email.description`, and each of the three mailto links has the href exactly `mailto:support@reading-advantage.com`. |
+| A-7 | `request=demo`: the purpose line `pages.home.hero.cta` shows, and `pages.contact.email.description` shows in two elements (the hero line and the email card). |
 | A-8 | `program=science` alone: the program line `pages.products.scienceAdvantage.hero.title` shows, the purpose line does not, and the mailto href has no subject. |
 | A-9 | Both values: the purpose line and the program line show. |
 | A-10 | Unknown values `request=DEMO`, `request=` (empty), `program=math`, and `request=<script>` give the generic view. The page text holds none of the raw values. |
@@ -67,7 +70,7 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run '(home)/page.
 | File | Use |
 |---|---|
 | `apps/www-reading-advantage/src/app/[locale]/(marketing)/(home)/page.tsx:135,428` | Home demo action. |
-| `apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.tsx:57-61` | The contact page reads the query, shows the next step, and builds the email action. |
+| `apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.tsx:57-61,90,211` | The contact page reads the query, shows the next step, and builds the email action. |
 
 This card owns `contact/page.tsx`. The Science card `www_science_demo_link_20261212` does not edit it.
 
