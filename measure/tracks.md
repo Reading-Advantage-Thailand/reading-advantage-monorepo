@@ -50,6 +50,15 @@ This file tracks all major tracks for the project.
 
 - [~] **Track: www UI/UX review by GPT Astra (light card)** *(www_ux_review_20261212)* — *created 2026-12-12; report only; outcome www-ux-review* *Link: [./tracks/www_ux_review_20261212/](./tracks/www_ux_review_20261212/)*
 
+- [ ] **Track: Science demo action route** *(www_science_demo_link_20261212)* — *created 2026-12-12; finding G-1 (F-01); outcome www-ux-review* *Link: [./tracks/www_science_demo_link_20261212/](./tracks/www_science_demo_link_20261212/)*
+  *Description: Route the Science Request Demo action to the existing contact channel with Science selected; remove the inactive form from the inquiry path.*
+
+- [ ] **Track: Home demo handoff** *(www_home_demo_handoff_20261212)* — *created 2026-12-12; finding G-2 (F-02); outcome www-ux-review* *Link: [./tracks/www_home_demo_handoff_20261212/](./tracks/www_home_demo_handoff_20261212/)*
+  *Description: Carry the home demo choice into the contact page and its email action; show the next step on arrival.*
+
+- [ ] **Track: Managed Service article link** *(www_managed_service_link_20261212)* — *created 2026-12-12; finding G-3 (F-03); outcome www-ux-review* *Link: [./tracks/www_managed_service_link_20261212/](./tracks/www_managed_service_link_20261212/)*
+  *Description: Point the EP article link and its product metadata to the localized Managed Service page.*
+
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
 - [ ] **Track: Next.js 16.5 upgrade (light card)** *(nextjs_16_5_20261203)* — *created 2026-12-03; starts after TypeScript 7 Phase 9 and after the Reading production cutover (P5.7)* *Link: [./tracks/nextjs_16_5_20261203/](./tracks/nextjs_16_5_20261203/)*
