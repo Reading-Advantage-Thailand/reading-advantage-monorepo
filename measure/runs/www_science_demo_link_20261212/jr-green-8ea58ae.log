@@ -1,0 +1,99 @@
+# jr-green log — www_science_demo_link_20261212 · Phase 1: Route the Science demo action · Task 1.4
+
+Route: volcengine-agent-plan/glm-5.3-flash#high (run_id 10350). Red route: opencode-go/muse-spark-1.3-contributor#high (run_id 10348).
+phase_base_sha: 6da7abb7df3194506b2caea9e480f97c500ab867
+role_base_sha: 8ea58aebfbca30232f84277ca222ef2c1a721abd (verified with git rev-parse HEAD before any edit)
+Green HEAD after implementation commit: 88660c5689492819c0e33dcb1c69c672862f5b7e
+Red result: measure/runs/www_science_demo_link_20261212/mid-red-81a1202.log (commits 3d7f1642c, 8ea58aebf)
+Finding fixed: C-1 (Review C, review-c-5f1ce6c.json; browser-confirmed 2.76:1; target 4.5:1 at least) — spec criterion A-6.
+
+## Rerun of the targeted Red command (before the change)
+
+Command (repo root): `pnpm --filter www-reading-advantage exec vitest run science-advantage`
+Exit code 1. Tests: 3 failed | 17 passed (20). Failing: tests 1, 2, 3 of the A-6 block
+(closing link holds `bg-gradient-to-r from-rose-400 to-rose-600`, `hover:from-rose-600 hover:to-rose-600`,
+no solid background class). Passing control: test 4 (href stays /contact?program=science), plus the
+8 pre-existing tests and the adversarial file.
+
+## Change (implementation commit 88660c5689492819c0e33dcb1c69c672862f5b7e)
+
+File: apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx
+(one line, the closing Link class, label cta.buttons.requestDemo). No other file changed. No test edited.
+Hero link untouched. No new color key: `rose-800` (#9F1239) is in DESIGN.md (Science Advantage palette)
+and in the app theme (globals.css). Size, padding, rounded-xl, label, target, ArrowRight icon,
+transition and focus behaviour unchanged.
+
+Old anchor class:
+`inline-flex items-center gap-2 bg-gradient-to-r from-rose-400 to-rose-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 hover:from-rose-600 hover:to-rose-600 hover:shadow-lg hover:-translate-y-1`
+
+New anchor class:
+`inline-flex items-center gap-2 bg-rose-800 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 hover:bg-rose-800 hover:shadow-lg hover:-translate-y-1`
+
+Hover note: the brief suggested `hover:bg-rose-900`, but the app theme has no rose-900 token
+(globals.css holds rose-50, 100, 200, 300, 400, 600, 800) and the shadcn lint rule
+(`shadcn/no-raw-colors`) rejected `hover:bg-rose-900` with exit 1. The darkest palette rose is
+rose-800 itself, so the hover keeps `hover:bg-rose-800` (white text at 8.02:1, well above 4.5:1)
+with the existing `hover:shadow-lg hover:-translate-y-1` hover feedback. No gradient token remains
+on the anchor; no gradient token sits on the anchor's background wrapper (`div.bg-white`).
+
+## Gates (all run from the repo root)
+
+1. GREEN_TEST_COMMAND `pnpm --filter www-reading-advantage exec vitest run science-advantage`
+   — exit 0. Test Files 2 passed (2). Tests 20 passed (20): page.test.tsx (11 tests incl. the
+   3 new A-6 tests and the control) and the adversarial file.
+2. `pnpm --filter www-reading-advantage lint` — exit 0. 0 errors. 1 warning in
+   src/__tests__/www-reading-card.red.test.ts (a file this role did not touch, not a shadcn error).
+   During work, one shadcn error appeared in the touched file (hover:bg-rose-900) and was fixed
+   by the palette-compliant hover above; the re-run shows no error in touched files.
+3. `pnpm --filter www-reading-advantage exec tsc --noEmit` — exit 0, no output.
+
+build-graph: not run. The change touches one className string; no exported signature, schema,
+import or JSX structure change.
+
+## Role gate
+
+Command: env GREEN_TEST_COMMAND=... python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py
+role-gate --repo ... --role jr-green --track www_science_demo_link_20261212 --phase "Phase 1: Route the Science demo action"
+--baseline 8ea58aebfbca30232f84277ca222ef2c1a721abd --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+--log-file measure/runs/www_science_demo_link_20261212/jr-green-8ea58ae.log
+
+The checker accepted the --runner flag. Output (exit 1, expected per brief):
+FAIL: missing MEASURE_AGENT_RESULT block
+FAIL: current phase still has 2 non-deferred incomplete tasks
+
+The 2 tasks are plan tasks 1.3 (Red, currently [~]) and 1.4 (Green). The brief states the
+orchestrator records the evidence and marks them done; this log closes that loop.
+
+## Task status and handoff
+
+- Task 1.4 (spec criterion A-6): implemented in commit 88660c5689492819c0e33dcb1c69c672862f5b7e.
+  This role does not edit plan.md; the orchestrator flips 1.4 to [x] with this SHA evidence and
+  marks 1.3 done with the mid-red-81a1202.log evidence.
+- No task was flipped to [b]; nothing was deferred. No fabrication was needed: the change is a
+  style fix on an existing route, verifiable by the tests above.
+- New files added by Green: none (only the role log, committed separately).
+- Handoff to review roles: audit scope is the single-line diff of page.tsx in commit 88660c568
+  (old and new class strings above). Contrast expectation for a browser check: white
+  (#FFFFFF) on rose-800 (#9F1239) = 8.02:1, AA pass; the hover state uses the same pair.
+
+MEASURE_AGENT_RESULT
+status: PASS
+role: jr-green
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+phase_base_sha: 6da7abb7df3194506b2caea9e480f97c500ab867
+role_base_sha: 8ea58aebfbca30232f84277ca222ef2c1a721abd
+implementation_commit: 88660c5689492819c0e33dcb1c69c672862f5b7e
+green_head: 88660c5689492819c0e33dcb1c69c672862f5b7e
+plan_evidence_commit: (orchestrator owns plan.md; task 1.4 evidence is commit 88660c5689492819c0e33dcb1c69c672862f5b7e)
+tasks_flipped_x: 1.4 (implemented; evidence commit 88660c5689492819c0e33dcb1c69c672862f5b7e, all gates exit 0)
+tasks_deferred: none
+red_command: pnpm --filter www-reading-advantage exec vitest run science-advantage
+red_command_before: exit 1, 3 failed (A-6 tests 1, 2, 3), 17 passed
+green_gate_after: exit 0, 2 files passed, 20/20 tests passed
+lint: exit 0, 0 errors, 1 pre-existing warning in an untouched file
+typecheck: exit 0
+role_gate: exit 1 with "current phase still has 2 non-deferred incomplete tasks" (expected; orchestrator marks 1.3 and 1.4)
+new_files: none (this role log is the only new artifact, committed as chore(measure))
+handoff: Review C finding C-1 is fixed at 88660c568; re-check contrast in the browser against the new solid pair (white on rose-800, 8.02:1). Audit scope: one line in apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx.
+END_MEASURE_AGENT_RESULT
