@@ -160,7 +160,7 @@ function parseFlatBlock(src: string, blockName: string): Record<string, string> 
 /** The ten override pins that must stay exact. An added key is not in this map. */
 const REQUIRED_OVERRIDE_PINS: Record<string, string> = {
   "drizzle-orm": "0.45.2",
-  next: "16.4.6",
+  next: "16.5.1",
   react: "19.2.9",
   "react-dom": "19.2.9",
   vitest: "4.1.8",
@@ -274,7 +274,7 @@ describe("refutation fixtures", () => {
     advisoryIds: ["GHSA-673q-mjm6-r5xr", "GHSA-2464-fhr4-w9xw", "GHSA-p3m5-59mp-jv5r"],
     packageName: "next",
     linePrefix: "",
-    fixedVersion: "16.4.6",
+    fixedVersion: "16.5.1",
     requirePresent: true,
   };
 
@@ -284,11 +284,11 @@ describe("refutation fixtures", () => {
     expect(msg).toContain("advisory=");
     expect(msg).toContain("package=next");
     expect(msg).toContain("locked=16.2.9");
-    expect(msg).toContain("fixed=16.4.6");
+    expect(msg).toContain("fixed=16.5.1");
   });
 
-  it("a comment containing 16.2.9 does not fail a next@16.4.6 key (A1)", () => {
-    const locked = parseLockedVersions("  next@16.4.6:\n    resolution: {integrity: x}\n  # old locked 16.2.9\n");
+  it("a comment containing 16.2.9 does not fail a next@16.5.1 key (A1)", () => {
+    const locked = parseLockedVersions("  next@16.5.1:\n    resolution: {integrity: x}\n  # old locked 16.2.9\n");
     expect(evaluateGuard(locked, [nextEntry])).toEqual([]);
   });
 
@@ -370,7 +370,7 @@ describe("refutation fixtures", () => {
     const actual = { ...REQUIRED_OVERRIDE_PINS, next: "16.2.9" };
     const msg = evaluateOverrideContract(actual, REQUIRED_OVERRIDE_PINS, GUARD_ENTRIES).join("\n");
     expect(msg).toContain("key=next");
-    expect(msg).toContain("expected=16.4.6");
+    expect(msg).toContain("expected=16.5.1");
     expect(msg).toContain("actual=16.2.9");
   });
 

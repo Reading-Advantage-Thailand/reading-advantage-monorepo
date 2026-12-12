@@ -17,7 +17,7 @@
     "@reading-advantage/backend": "workspace:*",
     "@reading-advantage/read-along": "workspace:*",
     "@reading-advantage/storage": "workspace:*",
-    "next": "16.4.6",
+    "next": "16.5.1",
     "next-intl": "catalog:",
     "react": "19.2.9",
     "react-dom": "19.2.9",
