@@ -10,7 +10,7 @@ Test command: `pnpm --filter www-reading-advantage test`.
 
 ## Phase 1: Repair the Managed Service article link
 
-- [ ] 1.1 Red: create `apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/internal-links.test.ts`. It reads the two EP article markdown files, extracts internal links and the `product` metadata, and asserts each target resolves to an existing route. Normal case: the English and Thai article links and `product` values resolve to `/services/managed-service`. Edge case: every other internal link in the two files resolves. If the scan finds more broken links than the finding names, scope the test to the two EP article files and record the other broken links in a plan note.
+- [ ] 1.1 Red: create `apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/internal-links.test.ts`. It reads the two EP article markdown files and the Thai segments JSON file `th/ep-programs-is-the-roi-worth-it-segments.json`, extracts internal links and the `product` metadata, and asserts each target resolves to an existing route. Normal case: the English and Thai article links, their `product` values, and the Thai segments link resolve to `/services/managed-service`. Edge case: every other internal link in the two files resolves. If the scan finds more broken links than the finding names, scope the test to the two EP article files and record the other broken links in a plan note.
 - [ ] 1.2 Green: point the `product` metadata and the body link to `/services/managed-service` in both markdown files. Run the app lint command and fix each shadcn error in the touched files.
 - [ ] 1.3 Review A (correctness): audit the diff for plan compliance and defects. Fix each High finding or stop.
 - [ ] 1.4 Review C (route and user flow): audit the article link and route wiring. Fix each High finding or stop.
@@ -19,5 +19,3 @@ Test command: `pnpm --filter www-reading-advantage test`.
 - [ ] 1.7 Phase acceptance: accept Phase 1 on its frozen head. Record the head sha on the phase line.
 - [ ] 1.8 Final acceptance: accept the track on its final head. Record the head sha on this line.
 - [ ] 1.9 Closeout: archive the card. Push master. Report the facts changed.
-
-Notes for the orchestrator: `th/ep-programs-is-the-roi-worth-it-segments.json` also holds `/products/managed-services`. It is outside the two files of this card. The full-post scan may name further broken links. Record each in this section.

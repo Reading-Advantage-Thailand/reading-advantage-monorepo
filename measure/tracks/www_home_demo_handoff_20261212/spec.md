@@ -14,7 +14,7 @@ Screenshots: `measure/archive/www_ux_review_20261212/screenshots/home-demo.webp`
 
 What is wrong: "Book a 20-min demo" opens a generic contact page. Its main action opens a support email without a subject or any sign of a demo request.
 
-Fix: set the home demo link href to the string `/contact?request=demo`. The contact page (`contact/page.tsx` lines 57–61 and its caller) reads `request` and `program` from the query and shows the next step on arrival. `program=science` from G-1 is read and shown as the program name only if an existing locale string names the program. Otherwise the page shows the request purpose only. The mailto action carries a subject. No existing subject locale string exists, so the subject is English only, and a plan line `[b] deferred:thai` covers the Thai subject for Daniel.
+Fix: set the home demo link href to the string `/contact?request=demo`. The contact page (`contact/page.tsx` lines 57–61 and its caller) reads `request` and `program` from the query and shows the next step on arrival. `program=science` from G-1 is read and shown as the program name only if an existing locale string names the program. Otherwise the page shows the request purpose only. The mailto action carries a subject. The subject is the existing, already localized label of the home demo button, the key `pages.home.hero.cta` in `apps/www-reading-advantage/src/locales/pages/home.ts`. The en file holds "Book a 20-min demo" (line 66) and the th file holds "จองสาธิต 20 นาที" (line 292). No new Thai string is needed, and no Task for Daniel is needed.
 
 Source: `apps/www-reading-advantage/src/app/[locale]/(marketing)/(home)/page.tsx:135,428`; `apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.tsx:57–61`.
 

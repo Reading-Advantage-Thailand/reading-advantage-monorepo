@@ -14,7 +14,7 @@ Screenshots: `measure/archive/www_ux_review_20261212/screenshots/science-demo.we
 
 What is wrong: "Request Demo" points to `#waitlist`, but the page source has no matching target. The visible email form has no submission handler, destination, or named email field.
 
-Fix: set the demo link href to the string `/contact?program=science` on the existing `Link` from `@/locales/navigation`. Replace the `<form>` (page.tsx:399–411) with one `Link` to the hero target. Its label is `cta.buttons.requestDemo`. The section heading and text are `cta.heading` and `cta.description`. Keep every `waitlist.*` key, because `www-batch-20261116.locale.test.ts` and `www-batch-20261119.locale.test.ts` read `waitlist.description`. Remove the form from the Science page. This card does not edit the contact page. G-2 reads and shows `program`.
+Fix: set the demo link href to the string `/contact?program=science` on the existing `Link` from `@/locales/navigation`. Replace the `<form>` (page.tsx:399–411) with one `Link` to the hero target. Its label is `cta.buttons.requestDemo`. The section heading and text are `cta.heading` and `cta.description`. Keep every `waitlist.*` key, because `www-batch-20261116.locale.test.ts` and `www-batch-20261119.locale.test.ts` read `waitlist.description`. This card does not edit the contact page. G-2 reads `program`. G-2 shows it when an existing locale string names the program.
 
 Source: `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx:89,399–411`.
 
@@ -47,7 +47,7 @@ Test command: `pnpm --filter www-reading-advantage test`.
 |---|---|
 | `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx:89,399–411` | Demo action and the inactive form. |
 
-This card does not edit the contact page. G-2 reads and shows `program`.
+This card does not edit the contact page. G-2 reads `program`. G-2 shows it when an existing locale string names the program. The contact page may show the generic view for `program=science` until the card `www_home_demo_handoff_20261212` ships; no gate of this card depends on it.
 
 ## 5. UX check
 

@@ -24,9 +24,9 @@ A reviewer checks each line by command or file read.
 
 | # | Criterion |
 |---|---|
-| A-1 | A new test fails on master. It scans the EP article markdown for internal links. |
+| A-1 | A new test fails on master. It scans the two EP article markdown files and the Thai segments JSON file for internal links. |
 | A-2 | The test asserts each internal link resolves to an existing route. |
-| A-3 | The test asserts the EP article link and its `product` metadata resolve to the localized `/services/managed-service` page. |
+| A-3 | The test asserts the EP article link, its `product` metadata, and the Thai segments link resolve to the localized `/services/managed-service` page. |
 | A-4 | After the fix, the test command below passes. |
 | A-5 | The UX check of section 5 passes at both widths in both languages. |
 
@@ -48,6 +48,7 @@ Test command: `pnpm --filter www-reading-advantage test`.
 |---|---|
 | `apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/en/ep-programs-is-the-roi-worth-it.md:7,122` | English article link and metadata. |
 | `apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/th/ep-programs-is-the-roi-worth-it.md:7,96` | Thai article link and metadata. |
+| `apps/www-reading-advantage/src/app/[locale]/(marketing)/blog/posts/th/ep-programs-is-the-roi-worth-it-segments.json:31` | Thai segments link. The link path changes to `/services/managed-service` only; the copy stays. |
 
 The line ranges match the files at this HEAD. Line 7 holds the `product` metadata. Lines 122 and 96 hold the body link.
 
