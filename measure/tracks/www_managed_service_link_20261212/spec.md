@@ -25,15 +25,15 @@ A reviewer checks each line by command or file read.
 | # | Criterion |
 |---|---|
 | A-1 | A new test fails on master. It scans the two EP article markdown files and the Thai segments JSON file for internal paths. |
-| A-2 | The test asserts each internal path resolves to an existing route. The route set comes from the `page.tsx` files under `apps/www-reading-advantage/src/app/[locale]/(marketing)`. The test drops each `(group)` segment, drops the `[locale]` segment, and lets each `[param]` segment match one path segment. The test checks plain paths without a locale prefix, as `ProductCTA` (the `Link` of `@/locales/navigation`) and the sibling post `the-paperwork-trap.md:68` do. |
+| A-2 | The test asserts each internal path resolves to an existing route. The route set comes from the `page.tsx` files under `apps/www-reading-advantage/src/app/[locale]/(marketing)`. The test drops each `(group)` segment, drops the `[locale]` segment, and lets each `[param]` segment match one path segment. The test checks plain paths without a locale prefix, as `ProductCTA` (the `Link` of `@/locales/navigation`) and the sibling post `en/the-paperwork-trap.md:68` do. |
 | A-3 | The test asserts the EP article path, its `product` metadata, and the Thai segments path resolve to the localized `/services/managed-service` page. |
 | A-4 | After the fix, the test command below passes. |
 | A-5 | The UX check of section 5 passes at both widths in both languages. |
-| A-6 | `git diff --word-diff -U0` of the three files shows only that path text changed. |
+| A-6 | `git diff --word-diff -U0 --word-diff-regex='[A-Za-z0-9/_-]+' <base>..HEAD -- <the three files>` shows only that path text changed. |
 
 Test command: `pnpm --filter www-reading-advantage exec vitest run internal-links`. The whole-suite command `pnpm --filter www-reading-advantage test` is information only. The failure of `primary-page-images.test.ts` is outside this card.
 
-The test reads three kinds of targets. In each Markdown file it reads the `product` value, each Markdown link target, and each bold span that starts with `/`. In the segments file it reads each token that starts with `/` in each `text` value. It skips `coverImage` and `imageDescription`. An internal path matches `^/[a-z0-9-]+(/[a-z0-9-]+)*$` after the test trims `*`, `(`, `)`, `.`, and `,`.
+The test reads four kinds of targets. In each Markdown file it reads the `product` value, each Markdown link target, and each bold span that starts with `/`. In the segments file it reads each token that starts with `/` in each `text` value. It skips `coverImage` and `imageDescription`. An internal path matches `^/[a-z0-9-]+(/[a-z0-9-]+)*$` after the test trims `*`, `(`, `)`, `.`, and `,`.
 
 ## 3. Hard limits
 
