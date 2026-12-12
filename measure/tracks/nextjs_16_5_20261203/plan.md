@@ -7,7 +7,7 @@ Start conditions met: TypeScript 7 archived as shipped 2026-12-08, Reading produ
 ## Phase 1
 
 - [x] 1.1 Measure the cold build time and peak memory of one large app on next 16.4.6, inside heavy-run (baseline).
-  - Evidence: raw numbers and full method in `measure/tracks/nextjs_16_5_20261203/baseline-16.4.6.md`. App: apps/reading-advantage, commit 570ff2bbb, 2026-12-12.
+  - Evidence: raw numbers and full method in `measure/tracks/nextjs_16_5_20261203/baseline-16.4.6.md`. App: apps/reading-advantage, commit 570ff2bbb, 2026-12-12. Recorded in commit b9c92bbb2.
   - Versions: next 16.4.6 (Turbopack), node v24.19.0, pnpm 11.8.0.
   - Command: `HEAVY_MEMORY_MAX=14G heavy-run.sh --next-build -c 'cold-build.sh <run>'`. The script deletes `.next`, then runs `/usr/bin/time -v pnpm build` (`cross-env NODE_OPTIONS=--max-old-space-size=8192 next build`) with `NEXT_TELEMETRY_DISABLED=1` and `NODE_ENV=production`. No secret and no `.env.local`.
   - Method: detached worktree `/home/daniebo/Desktop/rama-worktrees/nextjs-baseline-16-4-6`; `pnpm install --frozen-lockfile --filter "reading-advantage..."`; untimed `pnpm turbo run build --filter="reading-advantage^..."` before the timed run; a ps sampler (0.5 s) sums the RSS of the process tree; the 6G heavy-run default scope killed an earlier attempt, so 14G.
