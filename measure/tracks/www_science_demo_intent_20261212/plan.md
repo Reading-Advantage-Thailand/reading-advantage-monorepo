@@ -7,7 +7,7 @@ Spec: `spec.md` of this card.
 Rules: TDD Red then Green. The reviews A and C run as roles of the Measure orchestrator. The adversarial pass, the UX browser review, the phase acceptance, and the final acceptance run as roles too. The UX browser review runs at 390 px and 1440 px in English and Thai. The roles record their results in `measure/runs/www_science_demo_intent_20261212/`. Review B is not applicable. The diff holds a constant href and no input flow. Every test runs through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`. No new string. No locale file change. No contact page change. No deploy.
 Test command: `pnpm --filter www-reading-advantage exec vitest run science-advantage`.
 
-## Phase 1: Point the Science links at the demo arrival
+## Phase 1: Point the Science links at the demo arrival [checkpoint: 9d4a70b]
 
 - [x] 1.1 Red: edit `page.test.tsx` and `page.adversarial.test.tsx` in `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/`. `b364ee8`
   Red command `pnpm --filter www-reading-advantage exec vitest run science-advantage`: exit 1, 14 failed (the two exact href checks in page.test.tsx; the page-level href list; the key-set check; the hero and overlapping-section hrefs in en, th and zh; the request key checks; the exactly-two-Link check), 21 passed (the program key check and the visibility checks as labelled controls).
@@ -39,4 +39,4 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run science-advan
 
 ## Phase 2: Closeout
 
-- [~] 2.1 Closeout. Record the phase acceptance, the final acceptance and the run evidence in `measure/runs/www_science_demo_intent_20261212/`.
+- [b] 2.1 Closeout. The Phase 1 acceptance passed at 9d4a70b. The final acceptance runs next on the route that the quota pick gives. The closeout role archives the card, records the run evidence and pushes master. deferred:closeout Task 2.1
