@@ -1,0 +1,30 @@
+Final acceptance log, track www_science_demo_intent_20261212, audited HEAD ad10371372e184a0e7be95fb4f7b9620ce7736ff.
+Route: claude-agent/sonnet#xhigh. Result file: measure/runs/www_science_demo_intent_20261212/final-acceptance-ad10371.json.
+
+Verdict: pass. No blocking finding. Nine nonblocking items (FA-1 to FA-9).
+
+Checks:
+1. Phase acceptance: phase-acceptance-9d4a70b.json passes at 9d4a70b19. The role gate of the brief prints PASS, exit 0. The later commits 0800eb3d7 (tech-debt.md and plan.md) and ad1037137 (the V2 pin json) are covered: the only path of the track in git diff --name-only 9d4a70b19 HEAD is plan.md.
+2. Plan: tasks 1.1 and 1.2 are [x] with resolving shas (b364ee8, 751e4e9). Task 2.1 is the only open task, a [b] line with deferred:closeout. No pinned count outside indented lines. No deferred:pm, no deferred:spend. Spec criteria A-1 to A-5 hold.
+3. Gates through heavy-run.sh on this head: Science tests exit 0 (3 files, 44 passed); app lint exit 0 (0 errors, 1 old warning in an untouched file); tsc --noEmit exit 0; bash measure/doctor.sh exit 0 (the architecture step exits 1 and does not gate). The V2 pin equals the HEAD snapshot: input snapshot f80d0b56, both tree hashes and the report hash a041c249 were recomputed read-only. No refresh ran.
+4. git diff caeab6a23..ad1037137 -- apps packages lists page.tsx (2 lines), page.test.tsx, page.adversarial.test.tsx, page.adversarial2.test.tsx and the one pin json. git diff --check is clean. The contact page and the locale files have no diff.
+5. Tech debt: wc -l, grep -c and awk all give 50, and the file ends with a newline. Line 49 holds PA-1 to PA-7 of this card.
+6. Stale artifacts: each result names its head. The failed spec review round 1 was fixed at 75ade49de and round 2 passed. The inconclusive first adversarial run (guard block, no [~] task) was fixed by 07bfba8d1 and adversarial-07bfba8 passed. A5, A6 and A9 hold.
+
+Deviations: the claude family is shared with Red, the phase acceptance, the spec review and the UX review (PM order of 2026-12-12 13:30); Review A, Review C and the adversarial result are bound to 957bb2a93 with page.tsx unchanged since 751e4e9d4; Phase 2 (closeout) has no phase acceptance; the track base is d53d3fd13.
+Superseded noise: spec-review-b05b7b2.json and .log (fail, round 1); adversarial-957bb2a.json and .log (inconclusive).
+
+HEAD before and after the run: ad10371372e184a0e7be95fb4f7b9620ce7736ff. No commit landed.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: www_science_demo_intent_20261212
+phase: track review
+commits: none
+tests_run: Science test command exit 0 (3 files, 44 passed); app lint exit 0 (0 errors); tsc --noEmit exit 0; bash measure/doctor.sh exit 0; phase-acceptance role gate exit 0; final-acceptance role gate on this result and log exit 0 (PASS: final-acceptance gate passed); V2 pin hashes equal the HEAD snapshot (read-only)
+files_changed: measure/runs/www_science_demo_intent_20261212/final-acceptance-ad10371.json, measure/runs/www_science_demo_intent_20261212/final-acceptance-ad10371.log
+plan_updates: none
+known_failures: none
+handoff: Route to measure-closeout. The closeout role archives the card, aligns the registry description in measure/tracks.md with metadata.json (FA-1), marks deferred:closeout 2.1 done with its sha, and pushes master. Facts changed for the PM: the Science Request Demo links now send request=demo and program=science; the three arrival email drafts carry the demo label as subject and do not name Science Advantage (a fix needs a separate card that changes the contact page).
+END_MEASURE_AGENT_RESULT

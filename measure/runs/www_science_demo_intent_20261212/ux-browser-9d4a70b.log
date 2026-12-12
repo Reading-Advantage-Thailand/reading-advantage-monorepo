@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10545
+role: measure-ux-browser-review
+status: pass
+track: www_science_demo_intent_20261212
+phase: Phase 1: Point the Science links at the demo arrival
+commits: none
+tests_run: One heavy-run.sh command ran a local next dev server on port 3013 and a Playwright check. It passed for en and th at 390×844 and 1440×900: 0 blockers, 8 clicks, 12 mailto reads of 3 links each (36 hrefs). The server stopped; pgrep matched only the checking shell.
+files: measure/runs/www_science_demo_intent_20261212/ux-browser-9d4a70b.json; measure/runs/www_science_demo_intent_20261212/ux-browser-9d4a70b.log; measure/runs/www_science_demo_intent_20261212/ux/ (12 WebP files, dev.log, scripts/)
+plan_updates: none
+known_failures: No Blocker. Three observations: N-1 label wording differs by design, N-2 the subject omits the program by design, N-3 the focus ring is the browser default.
+handoff: Orchestrator: proceed to phase acceptance.
+END_MEASURE_AGENT_RESULT

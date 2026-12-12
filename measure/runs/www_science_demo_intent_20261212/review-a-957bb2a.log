@@ -1,0 +1,81 @@
+# Review A log — Phase 1: Point the Science links at the demo arrival
+
+Track: `www_science_demo_intent_20261212`. Route: claude-agent/opus#high (run_id 10539).
+Audited range: caeab6a23..957bb2a93. HEAD at start: 957bb2a93. HEAD at end: 07bfba8d1.
+The two later commits (03a9a55ba, 07bfba8d1) change only measure files of this track.
+`git diff --stat 957bb2a93..HEAD -- apps` lists no file.
+
+Route deviation: this reviewer shares the claude family with Red (claude-agent/sonnet#high).
+I judged the Red tests with extra care. I added 18 new mutations and read each assertion.
+
+## Verdict
+
+Pass. Blocker 0, Major 0, Minor 1.
+
+## Gates (through heavy-run.sh)
+
+- `pnpm --filter www-reading-advantage exec vitest run science-advantage`: exit 0, 2 files, 35 of 35 pass.
+- `pnpm --filter www-reading-advantage lint`: exit 0, 0 errors, 1 warning in the untouched `www-reading-card.red.test.ts`.
+- `pnpm --filter www-reading-advantage exec tsc --noEmit`: exit 0.
+
+## Diff checks
+
+- `page.tsx`: numstat 2 2. Lines 89 and 400 changed only the href string. Both read `/contact?request=demo&program=science`.
+- A-3: no file under the contact folder changed since b05b7b2.
+- No locale file changed. No new string. `git diff --check`: exit 0.
+- No accessibility change: names, roles, classes and order are unchanged.
+
+## Mutations (throwaway copy /tmp/opencode/www-review-a-intent/base; baseline 35 of 35 pass)
+
+| # | Mutation | Result | Failed tests |
+|---|---|---|---|
+| m1 | hero old href | caught | 12 |
+| m2 | closing old href | caught | 13 |
+| m4 | request dropped, both | caught | 14 |
+| m5 | key order swapped, both | caught | 10 |
+| m8 | hard-coded /en prefix | caught | 12 |
+| x9 | closing fontSize 0 | caught | 3 (a5 en, th, zh) |
+| n1 | closing key order only | caught | 9 |
+| n2 | closing `%26` | caught | 17 |
+| n3 | hero literal `&amp;` (JS string) | caught | 16 |
+| n4 | hero `&amp;` in JSX attribute | survived (equivalent: JSX decodes it, same href) | 0 |
+| n5 | trailing `&`, both | caught | 10 |
+| n6 | hero `Request` uppercase key | caught | 12 |
+| n7 | closing `#demo` fragment | caught | 9 |
+| n8 | third Link with old href | caught | 10 |
+| n9 | hero text changed | caught | 9 |
+| n10 | closing style opacity 0 | caught | 6 |
+| n11 | closing class `opacity-0` | survived (jsdom applies no CSS) | 0 |
+| n12 | closing link moved out of its section | caught | 9 |
+| n13 | hero `locale="en"` in th only | caught | 1 (a1 th) |
+| n14 | closing aria-hidden | caught | 12 |
+| n15 | hero `hidden` attribute | caught | 9 |
+| n16 | closing `program=sciences` | caught | 14 |
+| n17 | hero duplicate request key | caught | 12 |
+| n18 | closing visibility hidden | caught | 12 |
+
+Caught 22 of 24. n4 is an equivalent mutant. n11 is finding A-1.
+
+## Findings
+
+- A-1 [Minor] Test a5 cannot detect a link that a Tailwind class hides (n11). jsdom loads no CSS. n11 breaks no criterion A-1 to A-5 as written. The A-5 UX browser review must confirm that both links are visible at 390 px and 1440 px in en and th.
+
+## Cleanup
+
+The shell denied `rm -rf /tmp/opencode/www-review-a-intent`. The copy stays at that path.
+It holds base/, out.json, and two node_modules symlinks into the repo. Delete it with `rm -rf /tmp/opencode/www-review-a-intent`.
+No repo file was edited except this log and `review-a-957bb2a.json`.
+
+MEASURE_AGENT_RESULT
+run_id: 10539
+role: review-a
+status: pass
+track: www_science_demo_intent_20261212
+phase: Phase 1: Point the Science links at the demo arrival
+commits: none (audit only; audited caeab6a23..957bb2a93)
+tests_run: heavy-run vitest science-advantage exit 0 (35/35); lint exit 0 (0 errors); tsc --noEmit exit 0; 24 mutations, 22 caught, 2 survived (n4 equivalent, n11 jsdom CSS limit)
+files: measure/runs/www_science_demo_intent_20261212/review-a-957bb2a.json, measure/runs/www_science_demo_intent_20261212/review-a-957bb2a.log
+plan_updates: none
+known_failures: none. A-1 [Minor]: test a5 cannot detect class-based hiding (n11 opacity-0 survived).
+handoff: Orchestrator: Phase 1 passes Review A with 0 Blocker, 0 Major, 1 Minor. HEAD moved to 07bfba8d1 by measure-only commits of this track. The UX browser review must confirm link visibility. Delete /tmp/opencode/www-review-a-intent (the shell denied rm).
+END_MEASURE_AGENT_RESULT

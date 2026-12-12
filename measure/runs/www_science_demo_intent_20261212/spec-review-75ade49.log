@@ -1,0 +1,35 @@
+Spec review of www_science_demo_intent_20261212 at 75ade49, round 2. Verdict: pass. No Blocker. 2 Majors (F7, F8) and 2 Nits (F9, F10) are new.
+HEAD was 75ade49de1ee15815d0bd3c6cf7cf364727919dc at the start and at the end. The spec.md, plan.md, and metadata.json of this track did not change during the review.
+
+### What this track proposes
+This track points both Science page links, the hero link and the closing link, at the string href `/contact?request=demo&program=science`. The contact page, shipped by the home demo card, already reads that query. It shows the purpose line, the program line, and the next-step line, and it puts the localized home demo label in the subject of its three email links. The drafts do not name the program, and the spec records this as by design with a closeout note for the PM. The change touches only the Science `page.tsx` and its two test files, and it adds no string, claim, or contact page change.
+
+### How the current system works, per this spec
+Per the spec, both Science links point to `/contact?program=science`. The contact page knows the exact values `request=demo` and `program=science`. With only the program, it shows the program name and the general email instruction, and its three mailto links have no subject. The two Science test files pin the old href in three forms: the setup-mock anchor href, the locale-prefixed DOM href, and the `Link` prop href with a count of 2.
+
+### Findings
+Round 1 findings F1 to F6 are fixed: F1 at spec.md:27, F2 at plan.md:12-29, F3 at spec.md:17 and in metadata.json, F4 at spec.md:28-29, F5 in spec.md and plan.md:7, F6 at plan.md:30 and spec.md:30. New findings go to the next remediation, not to a new round.
+- F7 [Major] plan 1.1 line 19 and line 29: line 19 says each new check must FAIL on the current head with the received value `/contact?program=science`, and line 29 says all tests pass except the new href checks. The `toBeVisible()` check and the `getAll('program')` check pass today, and the `request` checks receive an empty list. The Mid Red gate expects only that the whole Red command fails, so the gate still runs. Edit: replace line 19 with 'Each new href check must FAIL on the current head. The exact href checks receive `/contact?program=science`. The `request` key checks receive an empty list. The visibility check and the `program` key check pass today and stay as controls.'
+- F8 [Major] plan 1.1 line 20 and line 29: 'apply each mutation alone to `page.tsx`' conflicts with the Mid Red rule 'Do not edit production source', and it does not say how Red restores the file. Edit: 'Red applies each mutation as a temporary edit of `page.tsx`, runs the test command, and restores the file with `git checkout -- <page.tsx path>`. The Red commit holds test files and plan updates only. Red records the failing test of each mutation in its log and in the `handoff` field.'
+- F9 [Nit] plan 1.1 lines 12-13: a stray folder path starts the first sub-bullet; 'The old value is pinned in three forms' is passive; 'setup-mock anchor href' has 4 nouns. Edit: end line 12 with the folder path, and write 'Three forms pin the old value. The anchor href in the setup mock is at `page.test.tsx` lines 41, 50, and 131.'
+- F10 [Nit] plan 1.1 lines 18 and 21-28: the mutation list gives no resulting href (m4 gives the old value, the same as m1 and m2), and the visibility check names no file. Edit: write the resulting href after each mutation, and write 'Both links pass `toBeVisible()` in `page.adversarial.test.tsx` in en, th, and zh.'
+
+### Answers to the questions
+Q1. F1 to F6 are fixed, with the lines above. The A-3 pathspec is not vacuous (the same path lists commits of the home card in an earlier range).
+Q2. No new Blocker. The spec sections agree. Plan 1.1 names all three pinned forms with the right lines (41, 50, 131; 68; 82-83) and the three titles (35, 44, 125). The test set fails on the current head with Received `/contact?program=science`, and a Green change of exactly two href strings passes it. The mutation list m1 to m8 is concrete, and the exact key check and the visibility check are specified. The test command exits 0 on the new head (2 files, 20 tests). The checker lists Phase 1 (2/2 remaining) and Phase 2 (1/1 remaining).
+Q3. 20 sentences sampled: 2 minor violations, both in plan 1.1 (F9). No sentence exceeds the length limits.
+
+Files: measure/runs/www_science_demo_intent_20261212/spec-review-75ade49.json and measure/runs/www_science_demo_intent_20261212/spec-review-75ade49.log
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: www_science_demo_intent_20261212
+phase: track setup
+commits: none
+tests_run: vitest run science-advantage via heavy-run.sh (exit 0, 2 files, 20 tests passed); interphase status (Phase 1 2/2 and Phase 2 1/1 remaining); lint and tsc not re-run (no app file changed since round 1, which ran both with exit 0)
+files_changed: measure/runs/www_science_demo_intent_20261212/spec-review-75ade49.json, measure/runs/www_science_demo_intent_20261212/spec-review-75ade49.log
+plan_updates: none
+known_failures: none
+handoff: Verdict pass, no Blocker, retry_recommendation none. Send F7 and F8 (Majors) and F9 and F10 (Nits) to the next remediation; each is a text edit of plan 1.1 and none needs a new review round. HEAD stayed 75ade49 and the track files did not change. Red may start with task 1.1 after the author applies F7 and F8.
+END_MEASURE_AGENT_RESULT

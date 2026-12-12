@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "status": "pass",
+  "track_id": "www_science_demo_intent_20261212",
+  "track": "www_science_demo_intent_20261212",
+  "phase": "Phase 1: Point the Science links at the demo arrival",
+  "phase_base_sha": "caeab6a23d3afb5c6d3f75092f6a4683bb8811fe",
+  "baseline_sha": "caeab6a23d3afb5c6d3f75092f6a4683bb8811fe",
+  "role_base_sha": "9d4a70b1977ef33ac155a93ad690477da80f0ca4",
+  "audited_head_sha": "9d4a70b1977ef33ac155a93ad690477da80f0ca4",
+  "route": "claude-agent/sonnet#xhigh",
+  "verdict": "pass",
+  "summary": "Pass. All six checks hold at 9d4a70b19. Criteria A-1 to A-5 have evidence. The test command exits 0 with 3 files and 44 passed. App lint exits 0 with 0 errors. tsc --noEmit exits 0. The phase diff in apps lists exactly page.tsx (2 lines) and three test files. No locale file, no contact page change, no new string, no claim, price or number. Review B is not applicable. Three deviations are recorded: this role shares the Claude family with Red, the spec review and the UX review; Reviews A and C are bound to 957bb2a93; the production code is unchanged since 751e4e9d4.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "PA-1 [Minor] phase-acceptance: A-1 [Minor] of review-a. The visibility test a5 (page.adversarial.test.tsx:124-139) cannot detect a link hidden by a Tailwind class, because jsdom loads no CSS (mutation n11 survived). Closed by the UX review at 9d4a70b19: all eight links have opacity 1, a direct hit test, 8.02:1 contrast and a box of 44 px or more at 390 px. Record in measure/tech-debt.md as a jsdom limit.",
+    "PA-2 [Nit] phase-acceptance: N-1 of the UX review. The Science link reads Request Demo (th: ขอสาธิต). The arrival purpose line reads Book a 20-min demo (th: จองสาธิต 20 นาที). The words differ and the meaning matches. The spec fixes this wording (sections 1 and 5). No action. Record in measure/tech-debt.md.",
+    "PA-3 [Nit] phase-acceptance: N-2 of the UX review, by design. All three arrival email drafts carry the demo label as subject and do not name Science Advantage. Spec section 1 states this gap, and the hard limit forbids a contact page change. This is a closeout fact for the PM: finding C-1 of the home card closes for the demo half only. A fix needs a separate card that changes the contact page. Record in measure/tech-debt.md and in the closeout facts.",
+    "PA-4 [Nit] phase-acceptance: N-3 of the UX review. Both Science links use the browser default focus ring (1 px, offset 1 px). In phone emulation the orange ring measures 2.40:1 on the white card and 3.34:1 on the rose link. No author-styled ring exists. Owner: group G-7 of the www UX review. Record in measure/tech-debt.md.",
+    "PA-5 [Nit] phase-acceptance: record drift, not a false claim. Plan 1.1 and 1.2 (indented lines 14 and 37) record 35 of 35 passing. That count was true at 751e4e9d4 (jr-green-73ada24.log). The adversarial commit 1d35931b4 added 9 tests in page.adversarial2.test.tsx, so the command now gives 3 files and 44 passed. Reference the role logs in place of a count. Record in measure/tech-debt.md.",
+    "PA-6 [Nit] phase-acceptance: adversarial-957bb2a.json has status inconclusive. The guard blocked the test edit because no task was active. Commit 07bfba8d1 marked task 2.1 [~], and adversarial-07bfba8.json then passed. The first record stays in measure/runs/ as a superseded record. Record in measure/tech-debt.md as a role-hygiene note: mark the task [~] before the adversarial role starts.",
+    "PA-7 [Nit] phase-acceptance: src/lib/__tests__/primary-page-images.test.ts fails in the whole app suite. It predates the card, matches no part of the Science test command, and is out of scope under criterion A-4. Record in measure/tech-debt.md. App lint also reports one old warning at src/__tests__/www-reading-card.red.test.ts:3 in a file this card did not touch."
+  ],
+  "evidence": [
+    "HEAD before and after the run: 9d4a70b1977ef33ac155a93ad690477da80f0ca4. No commit landed during the run. Every commit in caeab6a23..9d4a70b19 carries the track_id of this card. Uncommitted working-tree edits (apps/www-reading-advantage/AGENTS.md, packages/advantage-play-kit-3d/src, three next-env.d.ts files) were in the start status and are not part of the audited HEAD. Production code under apps/ did not change during the run.",
+    "CHECK 1 plan.md. Task 1.1 is [x] at line 12 with last sha b364ee8, which resolves to b364ee87a (test commit). Task 1.2 is [x] at line 35 with last sha 751e4e9, which resolves to 751e4e9d4 (fix commit). Task 2.1 at line 42 is the only open task and is [~]. A python scan finds no non-indented line with a pass or fail count. The counts at lines 13, 14, 36 and 37 sit on indented lines. grep finds no deferred: line and no [b] line in plan.md, spec.md and metadata.json. measure/tracks.md line 54 shows the track as [~]. The second Red commit 73ada241b is the mid-red log record (chore).",
+    "CHECK 2 A-1. Production page.tsx lines 89 and 400 pass the string /contact?request=demo&program=science as the href prop of Link (git diff caeab6a23..HEAD shows the two hunks). page.test.tsx:5 DEMO_HREF, tests 1.1 and 1.2 (lines 39 and 46) and the page-level list at line 95 assert the exact string for the hero link and the closing link. page.adversarial.test.tsx:63 and :72 find the closing link in overlapping-section and assert /${locale}/contact?request=demo&program=science in en, th and zh. page.adversarial2.test.tsx:30-31 asserts [href, href] in document order. No old contact?program=science string remains in apps/www-reading-advantage/src outside the new tests (grep). The UX review shows /{locale}/contact?request=demo&program=science in en and th for both links.",
+    "CHECK 2 A-2. git diff caeab6a23..HEAD -- page.tsx is two hunks, one line each (4 changed lines in the stat: 2 insertions, 2 deletions). Each change replaces only the href string. The jr-green log records the same.",
+    "CHECK 2 A-3. git diff --stat b05b7b24f..HEAD -- apps/www-reading-advantage/src/app/[locale]/(marketing)/contact lists no file (empty output). git diff caeab6a23..HEAD over the same path is empty too.",
+    "CHECK 2 A-4. Run through heavy-run.sh at 9d4a70b19: vitest run science-advantage exit 0 (3 files, 44 passed, VITEST_EXIT=0), app lint exit 0 (0 errors, 1 old warning at www-reading-card.red.test.ts:3), tsc --noEmit exit 0 (TSC_EXIT=0).",
+    "CHECK 2 A-5. ux-browser-9d4a70b.json status pass at 9d4a70b19 (same HEAD as the audited HEAD). It covers 390 px and 1440 px in en and th, 8 clicks (hero and closing). After each click the arrival shows the purpose line, the program line and the next-step line in DOM and visual order, each with opacity 1, visible, a direct hit and a minimum sampled contrast of 6.68:1 or more. The three mailto hrefs are read from the DOM, none clicked, and are identical per configuration: en mailto:support@reading-advantage.com?subject=Book%20a%2020-min%20demo, th the encoded label of จองสาธิต 20 นาที. HTTP 200 for each direct load. No horizontal overflow.",
+    "CHECK 3 role gate. measure_interphase_checks.py role-gate --role phase-acceptance with the brief's env and flags printed PASS: phase-acceptance gate passed and exited 0. HEAD stayed 9d4a70b1977ef33ac155a93ad690477da80f0ca4. The checker named no missing or stale audit file.",
+    "CHECK 4 hard limits. git diff --stat caeab6a23..9d4a70b19 -- apps packages lists four files: page.tsx (2 insertions, 2 deletions), page.test.tsx, page.adversarial.test.tsx and the new page.adversarial2.test.tsx. No other file under apps or packages. No locale or message file (the only name matches are the [locale] route folder). The only literal added to production is the href string, twice. No new string key, no claim, price, date or number. git diff --check is clean. The contact page has no diff.",
+    "CHECK 4 production freeze. git diff --stat 751e4e9d4..HEAD -- apps lists only page.adversarial2.test.tsx (65 insertions). The commits after 957bb2a93 are 03a9a55ba (measure/runs), 07bfba8d1 (plan.md), 1d35931b4 (the adversarial2 test file) and 9d4a70b19 (measure/runs).",
+    "CHECK 5. src/lib/__tests__/primary-page-images.test.ts exists, does not contain science-advantage in its path, and is not part of the command. The known whole-suite failure predates the card and stays out of scope (spec A-4).",
+    "CHECK 6. The nonblocking items PA-1 to PA-7 above list the Review A Minor, UX N-1 to N-3, the by-design email subject gap, the record drift and the superseded inconclusive adversarial record.",
+    "A3, A4, A6 and A7 do not apply. The phase diff touches no contract test, no filter and not measure/tracks.md. Only measure/runs/ and measure/tracks/www_science_demo_intent_20261212/ change under measure/.",
+    "A5 holds. The plan claims match the logs and a fresh run: task 1.1 exit 1 with 14 failed and 21 passed and 19 mutations killed (mid-red-caeab6a.log); task 1.2 exit 0 with 35 passed, lint exit 0, tsc exit 0 (jr-green-73ada24.log). Fresh run at 9d4a70b19: exit 0 with 44 passed (9 more tests from page.adversarial2.test.tsx), lint exit 0, tsc exit 0. No plan line claims PASS=N, FAIL=0 or all checks pass without a matching exit 0.",
+    "Prerequisites. spec-review round 1 (spec-review-b05b7b2, status fail, F1 to F6) was fixed. spec-review round 2 (spec-review-75ade49) passed with F7 to F10 nonblocking. F7 to F10 are applied in caeab6a23 (plan.md lines 16, 22, 32-33 and the mutation result hrefs). review-a-957bb2a passed (22 of 24 mutations caught, A-1 Minor). review-c-957bb2a passed with no findings. Review B is NOT APPLICABLE: the diff holds a constant href and no input or data flow. adversarial-957bb2a was inconclusive and is superseded by adversarial-07bfba8 (pass, 44 tests, 10 mutations, new file page.adversarial2.test.tsx in commit 1d35931b4). ux-browser-9d4a70b passed at the final HEAD.",
+    "DEVIATION 1 family. This acceptance runs on claude-agent/sonnet#xhigh. The spec review and the UX review ran on the same route, and the brief records that Red is of the Claude family too (the contract allows a family that wrote only tests to accept). Review A ran on claude-agent/opus#high, Review C on opencode/hy4-flash-free#high, the adversarial pass on openai/gpt-6.2-astra#high. I re-ran the three commands myself and re-read page.tsx and the diff, so the acceptance does not rest on the UX review alone.",
+    "DEVIATION 2 stale HEAD. Review A and Review C are bound to 957bb2a93. The adversarial result is bound to 957bb2a93 with role_base 07bfba8d1. The commits after 957bb2a93 touch only measure/runs/, plan.md (task 2.1 marked [~]) and the test file page.adversarial2.test.tsx. git diff 751e4e9d4..HEAD -- apps lists only that test file, so the production content the audits judged is identical. The root rule names test files and measure/runs/ only. plan.md holds no implementation, so I judge that the prerequisite results still apply and I record this as a deviation. The UX review is bound to 9d4a70b19, the exact audited HEAD.",
+    "DEVIATION 3 in-flight adversarial record. adversarial-957bb2a.json (inconclusive) stays in the phase diff as a superseded record (PA-6). It has no blocking_findings, and the later adversarial-07bfba8.json passes.",
+    "Dispositions. No routed finding of this phase is open. No CONTEST item is open. No finding needs a withdrawal."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after the run: 9d4a70b1977ef33ac155a93ad690477da80f0ca4)",
+    "git log --oneline caeab6a23..HEAD; git diff --name-status caeab6a23..HEAD; git diff --stat caeab6a23..9d4a70b19 -- apps packages; git diff --stat 751e4e9d4..HEAD -- apps; git diff caeab6a23..HEAD -- page.tsx; git diff --stat b05b7b24f..HEAD -- contact; git diff --check caeab6a23..HEAD",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run science-advantage; echo VITEST_EXIT=$?' (exit 0, 3 files, 44 passed)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage lint; echo LINT_EXIT=$?' (exit 0, 0 errors, 1 old warning)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec tsc --noEmit; echo TSC_EXIT=$?' (exit 0)",
+    "python3 -I (plan.md task, sha, [~], [b], deferred and count scan); python3 -I (result JSON read of the prerequisite files)",
+    "env PROJECT_TESTS=... PROJECT_LINT=... PROJECT_CHECKS=... python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role phase-acceptance (result in the log)"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_intent_20261212/phase-acceptance-9d4a70b.json",
+    "measure/runs/www_science_demo_intent_20261212/phase-acceptance-9d4a70b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "page.tsx:89 and :400 carry /contact?request=demo&program=science and the 44-test command exits 0, with the UX review showing the arrival lines and the encoded subject in en and th."},
+    {"axis": "test_meaning", "score": 4, "evidence": "page.test.tsx:5 and page.adversarial.test.tsx:72 assert exact hrefs, keys and visibility, and the Red log kills 19 of 19 mutations, but class-based hiding survives jsdom (PA-1) and falls to the UX review."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat caeab6a23..9d4a70b19 -- apps packages lists page.tsx (2 lines) and three test files, with no locale file and no contact page change."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each criterion A-1 to A-5 cites a test line, a production line or a UX entry, and the three gate commands ran through heavy-run.sh with exit codes."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "review-a-957bb2a passes and its A-1 Minor is right: the UX review at 9d4a70b19 shows opacity 1 and a direct hit for all eight links; I did not re-run its 24 mutations."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "review-c-957bb2a passes with no findings, and the UX review confirms the arrival and the three drafts; the program gap in the subject is stated in spec section 1, so it is not a missed blocker."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 4, "evidence": "adversarial-07bfba8 passes and my fresh run shows 44 passed with exit 0 including page.adversarial2.test.tsx; I did not re-run its 10 mutations."}
+  ]
+}

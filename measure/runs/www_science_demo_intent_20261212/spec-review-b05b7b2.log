@@ -1,0 +1,39 @@
+Spec review of www_science_demo_intent_20261212 at b05b7b2, round 1. Verdict: fail. 2 Blockers (F1, F2), 1 Major (F3), 3 Nits (F4 to F6).
+HEAD was b05b7b24fb8fc6614e4c7a8e7a763979bc0ce4cb at the start and at the end. The spec.md, plan.md, and metadata.json of this track did not change.
+
+### What this track proposes
+This track points both Science page links, the hero link and the closing link, at the string href `/contact?request=demo&program=science`. The contact page, shipped by the home demo card, already reads that query. It then shows the purpose line, the program line, and the next-step line, and it puts the localized home demo label in the subject of its three email links. The change touches only the Science `page.tsx` and its two test files, and it adds no string, claim, or contact page change. It closes finding C-1 of Review C of the home card.
+
+### How the current system works, per this spec
+Per the spec, both Science links point to `/contact?program=science`. The contact page knows the exact values `request=demo` and `program=science`. With only the program, it shows the program name and the general email instruction, and the three mailto links have no subject. The two existing Science test files pin the old href string, and the contact page file stays as it is.
+
+### Findings
+- F1 [Blocker] spec §2 A-1: 'The English and Thai pages render the same hrefs' is false for the rendered DOM. The real localized Link renders `/${locale}/contact?...` (`page.adversarial.test.tsx:68`). Only the `href` prop of `Link` is one string. The setup mock ignores the locale, so `page.test.tsx` renders only en. The hero and closing links have the same label in each locale, so a test finds each in its own section. Edit: replace A-1 with 'Both Science links (hero and closing) pass the string `/contact?request=demo&program=science` as the `href` prop of `Link`. The rendered anchor href is `/${locale}/contact?request=demo&program=science` in en, th, and zh. A test finds the hero link in the hero section and the closing link in `overlapping-section`.'
+- F2 [Blocker] plan 1.1: the Red task leaves the test shape to the implementer. The old value is pinned in three forms (`page.test.tsx:41,50,131` setup-mock href; `page.adversarial.test.tsx:68` locale-prefixed DOM href; `page.adversarial.test.tsx:82-83` `Link` prop href, count 2). The key check at `page.adversarial.test.tsx:71-78` reads only `program`. There is no exact key check, no visibility assertion, and no mutation list. Edit: replace plan 1.1 with the text in the result JSON (finding F2): exact value per pinned form, exact query keys, `toBeVisible()` on both links, the three test titles renamed, FAIL on the current head with Received `/contact?program=science`, and mutations m1 to m8 that each fail a test.
+- F3 [Major] spec §1 Fix and §2 A-5: after the fix, the three drafts carry the demo label as subject, and they do not name the program. C-1 says the drafts omit both. Edit: add to §1 'After the fix, the page shows the demo request and the program, and the three drafts carry the demo label as subject. The drafts do not name the program. The contact page stays unchanged, so the closeout lists this gap as a fact for the PM.'
+- F4 [Nit] spec §2 A-2 and A-3: A-2 cannot fail, because `page.tsx` holds exactly two hrefs. A-3 names no base for `git diff --stat`. Edit: A-2 'The diff of `page.tsx` changes only line 89 and line 400, and each change replaces only the href string.' A-3 '`git diff --stat b05b7b2..HEAD -- apps/www-reading-advantage/src/app/[locale]/(marketing)/contact` lists no file.'
+- F5 [Nit] spec §1 Fix, §2 A-5, §5, plan Rules: 4 ASD-STE100 violations in a sample of 20 spec sentences (27, 38, and 26 words; one sentence with two instructions). The plan Rules sentence about the roles has 58 words. Edit: split each sentence; the result JSON gives the split of the plan Rules sentence.
+- F6 [Nit] plan 1.2, spec §2 A-4: write the two commands `pnpm --filter www-reading-advantage lint` and `pnpm --filter www-reading-advantage exec tsc --noEmit`. Both exit 0 on master, so A-4 can pass.
+
+### Answers to the questions
+Q1. A-1 fails as written (F1). The test finds the links by `getByText(<key>).closest('a')` under the setup mock, or by `within(section).getByRole('link', { name })` with real catalogs. The Red task names both files that pin the old href (page.test.tsx and page.adversarial.test.tsx), and a grep finds no other pin. A new test fails on the current head for the right reason (Received `/contact?program=science`). The test command exits 0 today (2 files, 20 tests).
+Q2. The arrival matches `contact/page.tsx:52-85` and `contact/page.test.tsx` case 4. Both values give the purpose line, the program line, and the next-step line in that order, and the subject is `pages.home.hero.cta` (en, th, zh exist). No new string. The program stays out of the draft (F3).
+Q3. Hard limits hold: no contact page change, no locale change, no claim.
+Q4. Review B is not applicable (precedent: `phase-acceptance-8961412.json` of the earlier Science card). Review C applies.
+Q5. The checker lists Phase 1 (2/2 remaining) and Phase 2 (1/1 remaining). The plan holds only Red, Green, and closeout. It holds no pinned count and no `deferred:pm`. The plan Rules sentence has 58 words (F5). Lint, tsc, and the test command pass on master.
+Q6. 4 violations in 20 sentences (F5).
+
+Files: measure/runs/www_science_demo_intent_20261212/spec-review-b05b7b2.json and measure/runs/www_science_demo_intent_20261212/spec-review-b05b7b2.log
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: www_science_demo_intent_20261212
+phase: track setup
+commits: none
+tests_run: vitest run science-advantage via heavy-run.sh (exit 0, 2 files, 20 tests passed); pnpm --filter www-reading-advantage exec tsc --noEmit via heavy-run.sh (exit 0); pnpm --filter www-reading-advantage lint via heavy-run.sh (exit 0, 0 errors, 1 warning); interphase status (Phase 1 2/2 and Phase 2 1/1 remaining)
+files_changed: measure/runs/www_science_demo_intent_20261212/spec-review-b05b7b2.json, measure/runs/www_science_demo_intent_20261212/spec-review-b05b7b2.log
+plan_updates: none
+known_failures: none
+handoff: Verdict fail, retry_recommendation escalate_human. 2 Blockers. F1: replace A-1 in spec.md (the rendered anchor href has the locale prefix; the Link prop href does not). F2: replace plan 1.1 with the text in the result JSON (exact value for each of the three pinned forms, exact query keys, toBeVisible on both links, mutation list m1 to m8). Apply F3 (Major: the drafts do not name the program) and the Nits F4 to F6 in the same edit. HEAD stayed b05b7b2 and the track files did not change. Run round 2 after the author commits the edit.
+END_MEASURE_AGENT_RESULT

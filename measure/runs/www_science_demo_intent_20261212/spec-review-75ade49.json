@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "www_science_demo_intent_20261212",
+  "track_id": "www_science_demo_intent_20261212",
+  "phase": "track setup",
+  "round": "r2",
+  "baseline_sha": "75ade49de1ee15815d0bd3c6cf7cf364727919dc",
+  "audited_head_sha": "75ade49de1ee15815d0bd3c6cf7cf364727919dc",
+  "route": "claude-agent/sonnet#xhigh",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Pass. No Blocker. F1 to F6 of round 1 are fixed as written. The revision adds no contradiction between spec sections. Plan 1.1 names the three pinned forms with the right lines, and the mutation list m1 to m8 is concrete. The test command exits 0 on the new head (2 files, 20 tests), and the checker lists Phase 1 (2/2 remaining) and Phase 2 (1/1 remaining). Two new Majors (F7, F8) and two new Nits (F9, F10) go to the next remediation. F7: plan 1.1 says each new check must FAIL on the current head, but the visibility check and the program check pass today. F8: the mutation step edits page.tsx, and the Mid Red role may not edit production source.",
+  "paraphrase": {
+    "proposes": "This track points both Science page links, the hero link and the closing link, at the string href `/contact?request=demo&program=science`. The contact page, shipped by the home demo card, already reads that query. It shows the purpose line, the program line, and the next-step line, and it puts the localized home demo label in the subject of its three email links. The drafts do not name the program, and the spec records this as by design with a closeout note for the PM. The change touches only the Science `page.tsx` and its two test files, and it adds no string, claim, or contact page change.",
+    "current_system": "Per the spec, both Science links point to `/contact?program=science`. The contact page knows the exact values `request=demo` and `program=science`. With only the program, it shows the program name and the general email instruction, and its three mailto links have no subject. The two Science test files pin the old href in three forms: the setup-mock anchor href, the locale-prefixed DOM href, and the `Link` prop href with a count of 2."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F7 [Major] plan 1.1 line 19 and line 29: Line 19 says 'Each new check must FAIL on the current head with the received value `/contact?program=science`'. Line 29 says 'All tests pass on the current head after the Red edit, except the new href checks'. The two lines disagree. The `toBeVisible()` check and the `getAll('program')` check pass today. The `request` key checks fail with an empty list, not with the href string. The Mid Red gate expects only that the whole Red command fails (checker lines 1345 and 1348), so the gate still runs. Edit: replace line 19 with 'Each new href check must FAIL on the current head. The exact href checks receive `/contact?program=science`. The `request` key checks receive an empty list. The visibility check and the `program` key check pass today and stay as controls.' Rationale: the Mid Red role must tighten a test that passes at HEAD, so a literal reading of line 19 makes Red rewrite a correct control.",
+    "F8 [Major] plan 1.1 line 20 and line 29: The mutation step says 'apply each mutation alone to `page.tsx`', but the Mid Red role file says 'Do not edit production source' and the step does not say how Red restores the file. The result block has no field for the mutation record. Edit: write 'Red applies each mutation as a temporary edit of `page.tsx`, runs the test command, and restores the file with `git checkout -- <page.tsx path>`. The Red commit holds test files and plan updates only. Red records the failing test of each mutation in its log and in the `handoff` field.' Rationale: the task must not tell Red to break its own role rule, and the Green diff must stay two strings (A-2).",
+    "F9 [Nit] plan 1.1 line 13 and line 12: The first sub-bullet starts with a stray folder path (`apps/www-reading-advantage/.../science-advantage/`) that belongs to line 12. The sentence 'The old value is pinned in three forms' is passive, and 'setup-mock anchor href' is a noun cluster of 4 nouns. Edit: end line 12 with the folder path, and write 'Three forms pin the old value. The anchor href in the setup mock is at `page.test.tsx` lines 41, 50, and 131.' Rationale: the global writing rules require the active voice and 3 nouns or less in a cluster.",
+    "F10 [Nit] plan 1.1 lines 18 and 21-28: The mutation list gives no resulting href. m4 gives `/contact?program=science`, the same string as the old value and as m1 and m2. The visibility check names no test file. Edit: write the resulting href after each mutation (m3 `/contact?request=demo`, m4 `/contact?program=science`, m5 `/contact?program=science&request=demo`, m6 `/contact?request=Demo&program=science`, m7 `/contact?request=demo&program=science&utm=x`, m8 `/en/contact?request=demo&program=science`). In line 18 write 'Both links pass `toBeVisible()` in `page.adversarial.test.tsx` in en, th, and zh.' Rationale: a mutation without its value lets Red pick a mutation that no test can tell from another."
+  ],
+  "evidence": [
+    "HEAD was 75ade49de1ee15815d0bd3c6cf7cf364727919dc at the start and at the end. The spec.md, plan.md, and metadata.json of this track did not change during the review. `git diff --stat b05b7b2 75ade49` lists 4 files: measure/tracks.md, metadata.json, plan.md, and spec.md. No app file changed.",
+    "Standard read: ~/.agents/skills/measure/references/spec-review.md (round 1). The role did not read a spec-review.md of the track.",
+    "F1 fixed: spec.md:27 (A-1) says the Link prop href is the exact string and the rendered anchor href is `/${locale}/contact?request=demo&program=science` in en, th, and zh, with the hero link found in the hero section and the closing link in `overlapping-section`.",
+    "F2 fixed: plan.md:12-29 names the three pinned forms with lines. I compared each line with the files: `page.test.tsx` lines 41, 50, 131 (href), lines 35, 44, 125 (the three titles with `program=science`), `page.adversarial.test.tsx` line 68 (locale-prefixed) and lines 82-83 (Link prop, count 2). The plan gives the exact keys check (line 17), the visibility check (line 18), the failing-first rule (line 19), and the mutation list m1 to m8 (lines 20-28). New gaps in this text are F7 and F8, and both are non-blocking.",
+    "F3 fixed: spec.md:17 says the drafts carry only the demo label as subject, the drafts do not name the program, this is by design, and the closeout lists the gap as a fact for the PM. metadata.json description says the same. The record behind 'by design' is the hard limit at spec.md:38 (no contact page change).",
+    "F4 fixed: spec.md:28 (A-2) and spec.md:29 (A-3). I ran the A-3 pathspec check: `git log --oneline -2 -- 'apps/www-reading-advantage/src/app/[locale]/(marketing)/contact'` lists commits a98811409 and 61b555a24, and `git diff --stat 3cf05fa..b05b7b2` with the same path lists 3 changed files. The pathspec with brackets and parentheses is not vacuous. `git diff --stat b05b7b2..HEAD` with the same path lists no file today.",
+    "F5 fixed: a sentence count of spec.md and plan.md (72 and 50 fragments) finds no sentence over 25 words, and no instruction over 20 words. The longest are 24 words (plan.md:15) and 22 words (spec.md:17 and spec.md:57). The plan Rules (plan.md:7) are now short sentences. The spec A-5 and §5 split into one instruction each.",
+    "F6 fixed: plan.md:30 and spec.md:30 name `pnpm --filter www-reading-advantage lint` and `pnpm --filter www-reading-advantage exec tsc --noEmit`. Both exited 0 on master in round 1, and no app file changed since.",
+    "Contradictions between spec sections: none found. §1 (line 15) and §3 (lines 37-38) agree on no contact page change and no new string. A-1 and plan 1.1 agree on the hero section and `overlapping-section`. A-5 and §5 agree on the order of the three lines. §6 and plan Rules agree that Review B is not applicable.",
+    "Right-reason failure: with the plan 1.1 checks, `page.test.tsx` 1.1, 1.2, and 4 fail with Received `/contact?program=science`. The adversarial exact href check fails with the same value, and the `Link` count filter returns 0 calls. The `request` key checks fail with an empty list. A Green that changes exactly the two strings at page.tsx lines 89 and 400 satisfies each check: the setup-mock href, the locale-prefixed DOM href, the `Link` prop count, and the key checks. The real Link keeps the query; `review-c-ea8ef87.json` of the home card records the real Link markup at /en/contact and /th/contact with both keys.",
+    "Mutation list: m1 and m2 revert one href, m3 and m4 drop one key, m5 reorders, m6 changes the case, m7 adds a key, m8 adds a prefix. Each gives a string that differs from the exact href, so each fails the exact check in `page.test.tsx` (the closing and hero tests) and in the adversarial test. m8 gives `/en/en/contact...` in the real Link and `/en/contact...` in the setup mock.",
+    "Test command on the new head: `pnpm --filter www-reading-advantage exec vitest run science-advantage` through heavy-run.sh exit 0, 2 files, 20 tests passed.",
+    "Checker status: '[228] www_science_demo_intent_20261212 -- Phase 1: Point the Science links at the demo arrival (2/2 remaining)' and '[229] ... Phase 2: Closeout (1/1 remaining)'. The nested bullets of task 1.1 do not count as tasks. The plan holds only Red (1.1), Green (1.2), and closeout (2.1). estimated_tasks is 3. A grep finds no `deferred:pm` in spec.md and plan.md. The board marker of the card is [~] in measure/tracks.md, and the task markers stay [ ].",
+    "ASD-STE100: 20 sentences sampled from spec.md and plan.md gave 2 minor violations, both in plan 1.1 (a passive sentence and a noun cluster of 4 nouns, F9). No sentence exceeds the length limits.",
+    "Not verified: the real Link output for a string href with `&` was not run in this round, because a throwaway test file would edit a file outside the two artifacts. Round 1 and the Review C record of the home card cover it, and the UX browser review (A-5) checks it in the browser."
+  ],
+  "commands": [
+    "git rev-parse HEAD (75ade49de1ee15815d0bd3c6cf7cf364727919dc at start and end)",
+    "git diff --stat b05b7b24fb8fc6614e4c7a8e7a763979bc0ce4cb 75ade49de1ee15815d0bd3c6cf7cf364727919dc (4 files, all under measure/)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run science-advantage; echo VITEST_EXIT=$?' (exit 0, 2 files, 20 tests passed)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . (Phase 1: 2/2 remaining; Phase 2: 1/1 remaining)",
+    "git log --oneline -2 -- 'apps/www-reading-advantage/src/app/[locale]/(marketing)/contact' and git diff --stat b05b7b2..HEAD with the same path (empty)",
+    "grep for program=science in the two Science test files (lines 35, 41, 44, 50, 125, 131, 68, 82)",
+    "grep for deferred:pm in spec.md and plan.md (0 matches)",
+    "read: spec.md, plan.md, metadata.json, the diff of tracks.md and metadata.json, ~/.config/opencode/agents/measure-mid-red.md, the checker lines 1345-1357"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_intent_20261212/spec-review-75ade49.json",
+    "measure/runs/www_science_demo_intent_20261212/spec-review-75ade49.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

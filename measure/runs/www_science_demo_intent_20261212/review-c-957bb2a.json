@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "www_science_demo_intent_20261212",
+  "phase": "Phase 1: Point the Science links at the demo arrival",
+  "baseline_sha": "caeab6a23d3afb5c6d3f75092f6a4683bb8811fe",
+  "phase_base_sha": "caeab6a23d3afb5c6d3f75092f6a4683bb8811fe",
+  "role_base_sha": "957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1",
+  "audited_head_sha": "957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "Pass. No Blocker, no Major, no Minor. Both Science links carry request=demo and program=science, and the arrival and three email drafts read sensibly in en and th. 35 tests pass. Result: measure/runs/www_science_demo_intent_20261212/review-c-957bb2a.json; measure/runs/www_science_demo_intent_20261212/review-c-957bb2a.log.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD before the review returned 957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1, equal to role_base_sha and the brief audited HEAD. After the runs HEAD was 07bfba8d172db8805736d531be25ad8c50ae2f8b. The new commits 03a9a55ba and 07bfba8d1 touch only measure/runs/www_science_demo_intent_20261212/adversarial-957bb2a.json, its log, and measure/tracks/www_science_demo_intent_20261212/plan.md. No production code under apps/ changed, so the advance does not block this review.",
+    "An untracked test file apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.adversarial2.test.tsx appeared during the audit. It is a test file outside the audited commit, not production code.",
+    "Contract applicability: spec.md:58 states that Review C applies because the change touches a route and a flow. The phase diff under apps holds two href strings and no input flow.",
+    "Scope: git diff caeab6a23d3afb5c6d3f75092f6a4683bb8811fe..957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1 -- apps changes only two lines, products/science-advantage/page.tsx:89 and :400, each from /contact?program=science to /contact?request=demo&program=science. Grep finds exactly two /contact anchors in that file, both with the demo href. The file has no form; page.test.tsx:98-103 asserts no form and no email input.",
+    "Link render: navigation.ts:3-8 exports Link from createNavigation(routing); routing.ts:3-6 declares en, th and zh with default en. page.adversarial.test.tsx:60-77 wraps the real Link and asserts /${locale}/contact?request=demo&program=science for en, th and zh. The wrapped Vitest run passed those assertions, so the locale prefix is added and both query keys survive in the rendered href.",
+    "Redirect: proxy.ts:28-42 runs the next-intl middleware and edits Location only on status 307 or 308. Line 40 rebuilds the target from target.pathname, target.search and target.hash, so the query is preserved. A request that already carries a valid locale prefix is not redirected. No redirect strips either query key.",
+    "Arrival: contact/page.tsx:52-64 reads request and program independently. With request=demo and program=science the purpose label is pages.home hero.cta, the program label is pages.products.scienceAdvantage hero.title, and mailtoHref carries encodeURIComponent(purposeLabel) as subject.",
+    "Order: contact/page.tsx:73-84 renders the description, then the purpose line, the program line, and the next-step line. En buyers read Book a 20-min demo, Science Advantage, then Send us an email and we'll get back to you as soon as possible. Thai buyers read จองสาธิต 20 นาที, Science Advantage, then ส่งอีเมลถึงเราและเราจะติดต่อกลับโดยเร็วที่สุด. The three lines read sensibly after a Science Request Demo click; no mismatch of meaning was found.",
+    "Email links: contact/page.tsx:91-95, 123-128 and 244-249 all use mailtoHref. The recipient is support@reading-advantage.com from config/contact.ts:2. The subject carries only the demo label, not the program, as spec.md:17 states by design; this is not raised as a defect. No Thai copy was rewritten.",
+    "No new public claim, price, date or number: the two changed lines are href strings only. The phase diff lists no locale file.",
+    "Test results through the wrapper: vitest run science-advantage passed 2 files and 35 tests; lint exited 0 with one pre-existing unused-import warning in src/__tests__/www-reading-card.red.test.ts; tsc --noEmit exited 0 with no output.",
+    "Test strength: mid-red-caeab6a.log:19-41 records 14 failing-first tests on the base and 19 mutations killed. The Green commit makes all 35 tests pass."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status --short",
+    "git diff --stat caeab6a23d3afb5c6d3f75092f6a4683bb8811fe..957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1; git log --oneline over the same range",
+    "git diff caeab6a23d3afb5c6d3f75092f6a4683bb8811fe..957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1 -- apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run science-advantage' — exit 0, 2 files and 35 tests passed",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage lint' — exit 0, 0 errors and 1 pre-existing warning",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec tsc --noEmit' — exit 0, no output",
+    "git rev-parse HEAD after the runs; git log --oneline caeab6a23d3afb5c6d3f75092f6a4683bb8811fe..HEAD; git diff-tree --no-commit-id --name-only -r 03a9a55ba 07bfba8d1"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_intent_20261212/review-c-957bb2a.json",
+    "measure/runs/www_science_demo_intent_20261212/review-c-957bb2a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/hy4-flash-free#high",
+  "ratings": [
+    "correctness 5: page.tsx:89,400 pass the exact demo href and contact/page.tsx:52-84 renders the three arrival lines in order.",
+    "test_meaning 5: mid-red-caeab6a.log:19-41 records 14 failing-first tests and 19 killed mutations, and the audited HEAD passes 35 tests.",
+    "scope_discipline 5: git diff caeab6a23..957bb2a93 -- apps changes only the two href strings at page.tsx:89,400.",
+    "evidence_quality 5: each claim has a wrapped command result or a file:line read, including the post-run HEAD recheck."
+  ]
+}

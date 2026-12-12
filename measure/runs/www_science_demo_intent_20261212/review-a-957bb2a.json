@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "summary": "Review A passes Phase 1 with 0 Blocker, 0 Major and 1 Minor finding. The tests caught 22 of 24 mutations; A-1 (Minor) records that jsdom cannot detect a link hidden by a Tailwind class.",
+  "commands": [
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run science-advantage'",
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage lint'",
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage exec tsc --noEmit'",
+    "heavy-run.sh -c 'vitest run science-advantage --reporter=json' in /tmp/opencode/www-review-a-intent/base for the baseline and 24 single mutations of page.tsx (22 caught, 2 survived)"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_intent_20261212/review-a-957bb2a.json",
+    "measure/runs/www_science_demo_intent_20261212/review-a-957bb2a.log"
+  ],
+  "confidence": "high",
+  "track_id": "www_science_demo_intent_20261212",
+  "phase": "Phase 1: Point the Science links at the demo arrival",
+  "phase_base_sha": "caeab6a23d3afb5c6d3f75092f6a4683bb8811fe",
+  "role_base_sha": "957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1",
+  "audited_head_sha": "957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1",
+  "head_at_end": "07bfba8d172db8805736d531be25ad8c50ae2f8b",
+  "verdict": "pass",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-1 [Minor] The visibility test a5 (page.adversarial.test.tsx:124-139) cannot detect a link hidden by a Tailwind class. Mutation n11 (class opacity-0 on the closing link) survived because jsdom loads no CSS. The diff does not touch a className, and n11 breaks no criterion A-1 to A-5 as written. The UX browser review (A-5) is the gate for rendered visibility. Action: the UX browser review must confirm both links are visible at 390 px and 1440 px in en and th."
+  ],
+  "evidence": [
+    "git rev-parse HEAD at start: 957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1 (equals audited_head_sha).",
+    "git rev-parse HEAD at end: 07bfba8d1. Two commits of this track landed during the audit: 03a9a55ba (adversarial-957bb2a.json and .log) and 07bfba8d1 (plan.md marks 2.1 [~]). git diff --stat 957bb2a93..HEAD -- apps lists no file.",
+    "git diff --numstat caeab6a23..957bb2a93 -- page.tsx: 2 2. Green commit 751e4e9d4 changes only page.tsx:89 and page.tsx:400. Both now read href=\"/contact?request=demo&program=science\". No className, text or other prop changed.",
+    "A-3: git diff --stat b05b7b2..HEAD -- apps/www-reading-advantage/src/app/[locale]/(marketing)/contact lists no file.",
+    "No locale change: git diff --stat caeab6a23..HEAD -- apps/www-reading-advantage/src/locales lists no file. The phase range changes only page.tsx, page.test.tsx and page.adversarial.test.tsx under apps.",
+    "git diff --check caeab6a23..957bb2a93: exit 0.",
+    "heavy-run pnpm --filter www-reading-advantage exec vitest run science-advantage: exit 0, Test Files 2 passed (2), Tests 35 passed (35).",
+    "heavy-run pnpm --filter www-reading-advantage lint: exit 0, 0 errors, 1 warning in the untouched src/__tests__/www-reading-card.red.test.ts:3.",
+    "heavy-run pnpm --filter www-reading-advantage exec tsc --noEmit: exit 0.",
+    "Test strength: page.adversarial.test.tsx:60-77 finds the hero link inside the h1 section and the closing link inside overlapping-section in en, th and zh, asserts the exact href /${locale}/contact?request=demo&program=science with toHaveAttribute, and asserts two different elements.",
+    "Test strength: page.adversarial.test.tsx:92-106 and page.test.tsx:68-86 assert getAll('request') equals ['demo'], getAll('program') equals ['science'], and the sorted key set equals ['program','request']. No substring or indexOf check exists in the new tests.",
+    "Test strength: page.adversarial.test.tsx:108-122 asserts the Link href list equals [DEMO_HREF, DEMO_HREF]; page.test.tsx:88-96 asserts the /contact anchor href list equals [DEMO_HREF, DEMO_HREF]. A third link or a duplicate line fails both.",
+    "Test strength: page.adversarial.test.tsx:124-139 asserts toBeVisible and a font size other than 0px for both links in en, th and zh.",
+    "Baseline in the throwaway copy /tmp/opencode/www-review-a-intent/base: 35 of 35 pass, exit 0.",
+    "Mutations re-applied from red-tests.md (6, all caught): m1 hero old href (12 failed); m2 closing old href (13); m4 request dropped on both (14); m5 key order swapped on both (10); m8 hard-coded /en prefix (12); x9 closing fontSize 0 (3, a5 en/th/zh).",
+    "New mutations caught (16): n1 closing key order (9 failed); n2 closing %26 (17); n3 hero literal &amp; as a JS string (16); n5 trailing & on both (10); n6 hero uppercase Request key (12); n7 closing #demo fragment (9); n8 third Link with the old href after the section (10); n9 hero text replaced by 'Contact us' (9); n10 closing style opacity 0 (6); n12 closing link moved out of overlapping-section (9); n13 hero locale=en in th only (1: a1 th); n14 closing aria-hidden (12); n15 hero hidden attribute (9); n16 closing program=sciences (14); n17 hero duplicate request key (12); n18 closing visibility hidden (12).",
+    "New mutations survived (2): n4 &amp; inside the JSX string attribute is an equivalent mutant: JSX decodes the entity, so the rendered href is identical; no behavior changes. n11 Tailwind class opacity-0 on the closing link survived: jsdom applies no CSS (finding A-1, Minor).",
+    "Accessibility: the diff changes only two href strings. Link names, roles, classes and focus order are unchanged; the test 'keeps anchors named and resolvable' passes in en, th and zh.",
+    "Scope: no scope creep. The Red commit b364ee87a holds only the two test files and red-tests.md; the Green commit holds only page.tsx.",
+    "Plan claims verified: plan.md 1.1 (Red exit 1, 14 failed, 21 passed, 35 tests) matches mid-red-caeab6a.log; plan.md 1.2 (35 passed, lint exit 0, tsc exit 0) matches this rerun.",
+    "Route deviation: this reviewer shares the claude family with Red (claude-agent/sonnet#high). I judged the Red tests with extra care: I added 18 new mutations beyond the Red list and read each assertion for exact values.",
+    "Cleanup: the shell denied rm -rf /tmp/opencode/www-review-a-intent. The throwaway copy stays at that path (base/, out.json, and two node_modules symlinks into the repo). Delete it with: rm -rf /tmp/opencode/www-review-a-intent. The repo page.tsx was never edited; the copy page.tsx was restored (restored: True)."
+  ],
+  "retry_recommendation": "none",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "page.tsx:89 and page.tsx:400 both read href=\"/contact?request=demo&program=science\" and the vitest run exits 0 with 35 of 35 passing."},
+    {"axis": "test_meaning", "score": 4, "evidence": "22 of 24 mutations fail at least one test; only the equivalent n4 and the CSS-class n11 survive, the latter a jsdom limit left to the A-5 browser review."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --numstat caeab6a23..957bb2a93 -- page.tsx gives 2 2, and no locale or contact file changed."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "mid-red-caeab6a.log and jr-green-73ada24.log record exit codes and counts that match this rerun of the vitest, lint and tsc commands."}
+  ]
+}

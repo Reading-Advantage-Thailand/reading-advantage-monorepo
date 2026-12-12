@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10538
+role: review-c
+status: pass
+track: www_science_demo_intent_20261212
+phase: Phase 1: Point the Science links at the demo arrival
+commits: audited 957bb2a93ee3f5f0c25ce4039a0a2d0f9a0758b1; HEAD after runs 07bfba8d172db8805736d531be25ad8c50ae2f8b with measure-only commits 03a9a55ba and 07bfba8d1
+tests_run: heavy-run.sh -c pnpm --filter www-reading-advantage exec vitest run science-advantage — exit 0, 2 files and 35 tests passed; heavy-run.sh -c pnpm --filter www-reading-advantage lint — exit 0, 0 errors and 1 pre-existing warning; heavy-run.sh -c pnpm --filter www-reading-advantage exec tsc --noEmit — exit 0, no output
+files: measure/runs/www_science_demo_intent_20261212/review-c-957bb2a.json; measure/runs/www_science_demo_intent_20261212/review-c-957bb2a.log
+plan_updates: none because this role is report-only
+known_failures: none; lint has one pre-existing unused-import warning in src/__tests__/www-reading-card.red.test.ts
+handoff: Pass to the orchestrator. No Blocker, no Major, no Minor. Both Science links carry the demo intent and the arrival reads sensibly in en and th. The audited HEAD no longer matches current HEAD, but the two new commits touch only measure/ and no production code under apps/ changed. An untracked adversarial2 test file appeared; it is a test file outside the audited commit.
+END_MEASURE_AGENT_RESULT

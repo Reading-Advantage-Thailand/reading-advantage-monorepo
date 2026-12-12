@@ -1,0 +1,45 @@
+# Phase acceptance role log — Science demo intent
+
+Track: `www_science_demo_intent_20261212`.
+Phase: Phase 1: Point the Science links at the demo arrival.
+Role: phase-acceptance. Session: Phase Accept · P1 · www_science_demo_intent.
+Route: claude-agent/sonnet#xhigh (run_id 10546).
+phase_base_sha: caeab6a23d3afb5c6d3f75092f6a4683bb8811fe.
+role_base_sha and audited_head_sha: 9d4a70b1977ef33ac155a93ad690477da80f0ca4 (HEAD before and after the run).
+
+## Verdict
+
+Pass. Checks 1 to 6 hold. Three deviations are recorded in the result JSON (evidence DEVIATION 1, 2 and 3).
+
+## Checks
+
+1. plan.md: task 1.1 is [x] with last sha b364ee8 (resolves to b364ee87a). Task 1.2 is [x] with last sha 751e4e9 (resolves to 751e4e9d4). Task 2.1 is the only open task and is [~]. No test count on a non-indented line. No deferred: line and no [b] line. Result: holds.
+2. Criteria A-1 to A-5: each has a test line, a production line or a UX entry in the result JSON. Result: holds.
+3. Commands through heavy-run.sh at 9d4a70b19: vitest run science-advantage exit 0 (3 files, 44 passed). App lint exit 0 (0 errors, 1 old warning in an untouched file). tsc --noEmit exit 0. Role gate: see the section below.
+4. Hard limits: git diff --stat caeab6a23..9d4a70b19 -- apps packages lists page.tsx (2 lines) and three test files (page.test.tsx, page.adversarial.test.tsx, new page.adversarial2.test.tsx). No locale file, no contact page change (git diff --stat b05b7b24f..HEAD over the contact folder is empty), no new string, no claim, price or number. Result: holds.
+5. src/lib/__tests__/primary-page-images.test.ts predates the card and is not part of the command. Result: holds.
+6. Nonblocking items PA-1 to PA-7 are in the result JSON for measure/tech-debt.md and the closeout facts. They list the Review A Minor (class-based hiding), the UX notes N-1 to N-3, and the by-design gap that the email subject omits the program.
+
+## Deviations
+
+1. This acceptance, the spec review and the UX review share the Claude Sonnet route, and Red is of the Claude family. I re-ran the three commands and re-read the diff myself.
+2. Reviews A and C and the adversarial result are bound to 957bb2a93. Production code is unchanged since 751e4e9d4. The later commits changed measure/runs/, plan.md (task 2.1 marked [~]) and the test file page.adversarial2.test.tsx. The UX review is bound to the final HEAD.
+3. adversarial-957bb2a.json (inconclusive: no active task for the guard) stays as a superseded record. adversarial-07bfba8.json passes.
+
+## Role gate
+
+The role gate ran after this file and the result JSON were written. It printed `PASS: phase-acceptance gate passed` and exited 0 (GATE_EXIT=0). The gate checks the result JSON, the result block of this log, and the phase task counts. HEAD stayed 9d4a70b1977ef33ac155a93ad690477da80f0ca4 before and after the run.
+
+MEASURE_AGENT_RESULT
+run_id: 10546
+role: phase-acceptance
+status: pass
+track: www_science_demo_intent_20261212
+phase: Phase 1: Point the Science links at the demo arrival
+commits: none
+tests_run: heavy-run.sh vitest run science-advantage exit 0 (3 files, 44 passed) | pnpm --filter www-reading-advantage lint exit 0 | pnpm --filter www-reading-advantage exec tsc --noEmit exit 0 | measure_interphase_checks.py role-gate --role phase-acceptance exit 0 (PASS: phase-acceptance gate passed)
+files_changed: measure/runs/www_science_demo_intent_20261212/phase-acceptance-9d4a70b.json, measure/runs/www_science_demo_intent_20261212/phase-acceptance-9d4a70b.log
+plan_updates: none
+known_failures: none blocking; nonblocking PA-1 to PA-7 go to measure/tech-debt.md and the closeout facts; the whole-suite failure of primary-page-images.test.ts predates the card
+handoff: Orchestrator: record PA-1 to PA-7 in measure/tech-debt.md, then continue task 2.1 closeout (already [~]). Closeout fact for the PM: the three email drafts carry the demo label as subject and do not name Science Advantage; a fix needs a separate card that changes the contact page. Deviations: shared family with the spec review, the UX review and Red; Reviews A and C and the adversarial result bound to 957bb2a93 with production unchanged since 751e4e9d4.
+END_MEASURE_AGENT_RESULT
