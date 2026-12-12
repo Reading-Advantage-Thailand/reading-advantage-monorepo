@@ -1,0 +1,14 @@
+{
+  "track_id": "www_home_demo_handoff_20261212",
+  "type": "bug",
+  "status": "done",
+  "outcome": "www-ux-review",
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z",
+  "completed": "2026-12-12",
+  "description": "card done 2026-12-12; both home demo links now open /contact?request=demo; the contact page reads request and program (only the exact strings demo and science), shows the purpose, program and next-step lines, and builds one email link with the localized demo label as subject; no raw query value is rendered; finding F-02 (G-2) of the www UI/UX review closed; tests for the home page and the contact page; nonblocking findings in tech debt; no migration, no new string, no deploy",
+  "estimated_tasks": 6,
+  "actual_tasks": 6,
+  "escalation": "third remediation round: Review A round 3 found A-7 in the changed test helper (no visibility check of the arrival lines); cause class: an input class found one form at a time (CSS-hidden text); the round closes the whole class with one visibility assertion for every arrival line; the re-review checks the changed lines only",
+  "deviation_notes": "The final acceptance shares the claude family with the first phase acceptance and Review B (PM order 2026-12-12 13:30). Reviews B and C are bound to earlier heads; the production code is identical since 97cda94cf. One spec review round failed at 896141298 and passed after its fix. Three gap-closing Red rounds added tasks 1.3 to 1.5. An openai repeat phase acceptance was blocked by the gate and is kept as history only. The adversarial role wrote stray task lines into plan.md twice (restored). The run ids 10416 and 10417 in two spec-review re-run briefs were typed before a pick issued them (those reviews ran on claude-agent/sonnet#xhigh). A dev server for the Science UX review ran outside heavy-run once and was stopped at the PM's order."
+}

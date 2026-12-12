@@ -1,0 +1,27 @@
+Closeout log for track www_home_demo_handoff_20261212.
+
+Verdict: PASS. The card was archived after the final acceptance passed at d3a9a4691e50522ad6bc5cf9b4c358550c65a058. The evidence commit was 3ef49dbd1dfc74d00499fb50290ef5d443de8c10.
+
+Checks and exit status:
+1. Provenance: final-acceptance-d3a9a46.json has status pass and audited_head_sha d3a9a4691e50522ad6bc5cf9b4c358550c65a058; the pre-closeout HEAD was the same commit.
+2. Tech debt: the stray line was folded into the metric_definitions_20261211 row; wc -l and grep -c '' give 50; the two closeout tests exit 0.
+3. Evidence copy: the whole runs folder was committed in 3ef49dbd1 (ux/dev.log moved out; no file over 400 KB).
+4. Archive: git mv to measure/archive/www_home_demo_handoff_20261212; plan 6 [x]; metadata done; registry row equals the metadata description.
+5. A9: 0 references to measure/tracks/www_home_demo_handoff_20261212/ in tests, scripts, apps and packages.
+6. Gates: the closeout role gate and bash measure/doctor.sh run after the board edit; the gate rewrites this result file with its own verdict.
+
+Result JSON: measure/runs/www_home_demo_handoff_20261212/closeout-d3a9a46.json
+Manifest: measure/archive/www_home_demo_handoff_20261212/automation-supervisor-closeout-manifest.json
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: www_home_demo_handoff_20261212
+phase: track closeout
+commits: recorded in the archive commit (the closeout evidence commit 3ef49dbd1 precedes this gate run; the final acceptance head is d3a9a46)
+tests_run: closeout role-gate and bash measure/doctor.sh through heavy-run.sh (results in the report of the role); packages/ai phase-10-closeout 11 passed; science-advantage housekeeping-phase12-closeout 9 passed; wc -l and grep -c on measure/tech-debt.md both 50; the final acceptance reran PROJECT_TESTS, PROJECT_LINT and PROJECT_CHECKS with exit 0 at d3a9a46
+files_changed: measure/archive/www_home_demo_handoff_20261212/ (moved; plan.md, metadata.json, manifest), measure/tracks.md, measure/tech-debt.md, measure/runs/www_home_demo_handoff_20261212/ (evidence commit 3ef49dbd1 and this closeout record), measure/generated/architecture.json, measure/generated/routes.md
+plan_updates: task 2.1 is [x] with done SHA d3a9a46; 6 [x], no [~], no [ ], no [b]
+known_failures: none
+handoff: Master push follows the archive commit. Deviations: the final acceptance shares the claude family with the first phase acceptance and Review B (PM order 2026-12-12 13:30); Reviews B and C are bound to earlier heads, production code identical since 97cda94cf; one failed spec review round at 896141298 and its fix; three gap-closing Red rounds (escalation key); the openai repeat phase acceptance was blocked by the gate (history only); the adversarial role wrote stray task lines into plan.md twice (restored); run ids 10416 and 10417 in two spec-review briefs were typed before a pick issued them (reviews ran on claude-agent/sonnet#xhigh); a dev server for the Science UX review ran outside heavy-run once and was stopped at the PM's order; one phrase of the Science demo intent board entry changed so the gate does not read it as an active listing. Facts changed: card www_home_demo_handoff_20261212 archived as done 2026-12-12; both home demo links open /contact?request=demo; finding F-02 (G-2) closed; tech-debt line count 50; no migration, no new string, no deploy.
+END_MEASURE_AGENT_RESULT

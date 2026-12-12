@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "www_home_demo_handoff_20261212",
+  "phase": "track closeout",
+  "baseline_sha": "d3a9a4691e50522ad6bc5cf9b4c358550c65a058",
+  "audited_head_sha": "3ef49dbd1dfc74d00499fb50290ef5d443de8c10",
+  "closeout_commit": "recorded in the archive commit",
+  "status": "pass",
+  "summary": "The closeout archived the card after the final acceptance passed at d3a9a4691e50522ad6bc5cf9b4c358550c65a058, recorded the whole run evidence folder in commit 3ef49dbd1, folded the stray tech-debt line into the metric_definitions_20261211 row (50 lines), moved the card to measure/archive/, set metadata status done with completed 2026-12-12, and put the [x] row at the top of Archived Tracks. The plan holds 6 [x] tasks and no deferred task. The registry entry carries the metadata description. No anti-pattern A5, A6 or A9 is present.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The final acceptance shares the claude family with the first phase acceptance and Review B (PM order 2026-12-12 13:30); Reviews B and C are bound to earlier heads with production code unchanged since 97cda94cf.",
+    "The openai repeat phase acceptance files are blocked by the gate and kept as history only; the full deviation list is in metadata.json deviation_notes and the closeout manifest.",
+    "The Science demo intent board entry (www_science_demo_intent_20261212) had one phrase changed, 'Review C of www_home_demo_handoff_20261212' to 'Review C of the home demo handoff card', because the closeout gate reads the whole board above the Archived section for the track id (orchestrator decision). Its description, link and marker [ ] are unchanged."
+  ],
+  "evidence": [
+    "Final acceptance: measure/runs/www_home_demo_handoff_20261212/final-acceptance-d3a9a46.json has status pass and audited_head_sha d3a9a4691e50522ad6bc5cf9b4c358550c65a058; the pre-closeout HEAD was the same commit.",
+    "Evidence commit: 3ef49dbd1 committed the whole measure/runs/www_home_demo_handoff_20261212/ folder (ux/dev.log was moved out; no file over 400 KB) and the tech-debt fold.",
+    "Plan: 6 [x], 0 [~], 0 [ ], 0 [b]; task 2.1 is [x] with the done SHA d3a9a46.",
+    "Metadata: status done, completed 2026-12-12, updated_at 2026-12-12T00:00:00Z, actual_tasks 6, estimated_tasks 6, escalation key kept.",
+    "Registry: the track is no longer in the active section; one [x] row sits at the top of Archived Tracks and its description equals the metadata description; the Managed Service and Science demo intent entries are unchanged.",
+    "Tech debt: wc -l and grep -c '' both give 50; the two closeout tests exit 0.",
+    "A5, A6 and A9: no false claim in the plan or the spec; the registry note matches the tests; zero references to measure/tracks/www_home_demo_handoff_20261212/ in tests, scripts, apps and packages.",
+    "hard limits: no migration, no new string, no deploy, no write to a production table, no secret in the track diff."
+  ],
+  "commands": [
+    "wc -l and grep -c '' on measure/tech-debt.md after the fold -> 50 and 50; grep -c audit_20260603_housekeeping_batch -> 1",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts' -> exit 0, 11 passed",
+    "heavy-run.sh -c 'pnpm --filter ./apps/science-advantage exec vitest run --config vitest.unit.config.ts lib/__tests__/housekeeping-phase12-closeout.test.ts' -> exit 0, 9 passed",
+    "mv measure/runs/www_home_demo_handoff_20261212/ux/dev.log /tmp/opencode/www-home-demo-ux-dev.log; git add -f measure/runs/www_home_demo_handoff_20261212 measure/tech-debt.md; commit 3ef49dbd1 (51 files)",
+    "find measure/runs/www_home_demo_handoff_20261212 -size +400k -> no file; du -sh -> 788K",
+    "git mv measure/tracks/www_home_demo_handoff_20261212 measure/archive/www_home_demo_handoff_20261212",
+    "grep -rIl measure/tracks/www_home_demo_handoff_20261212 over tests, scripts, apps, packages, measure/*.sh, measure/*.py, .github: 0 hits",
+    "bash measure/generate.sh through heavy-run.sh; git add measure/generated",
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' PROJECT_TESTS=... PROJECT_LINT=... PROJECT_CHECKS=... python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role closeout --track www_home_demo_handoff_20261212 --phase track --baseline d3a9a4691e50522ad6bc5cf9b4c358550c65a058 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --result-file measure/runs/www_home_demo_handoff_20261212/closeout-d3a9a46.json --log-file measure/runs/www_home_demo_handoff_20261212/closeout-d3a9a46.log",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh'"
+  ],
+  "changed_files": [
+    "measure/archive/www_home_demo_handoff_20261212/plan.md",
+    "measure/archive/www_home_demo_handoff_20261212/metadata.json",
+    "measure/archive/www_home_demo_handoff_20261212/automation-supervisor-closeout-manifest.json",
+    "measure/runs/www_home_demo_handoff_20261212/ (committed in 3ef49dbd1, plus this closeout record)",
+    "measure/tracks.md",
+    "measure/tech-debt.md",
+    "measure/generated/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

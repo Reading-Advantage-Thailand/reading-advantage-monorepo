@@ -48,13 +48,10 @@ This file tracks all major tracks for the project.
   *Description: Board mirror of reading_standard_base_20261126 (branch reading/standard-base, unpushed). P1 to P4 accepted (P4 at 908a5a537). P5 cutover to the new database reading_advantage_v2: sign-in parity and the legacy transform are reviewed; the rehearsal passed on Cloud SQL; the pre-cutover fixes, the deploy plan and the night runbook are done; Phase P5 accepted (APP_SHA e2e3e618d); scope changed 2026-12-04: Google sign-in removed (P5.9), content-only cutover with the legacy DB as archive (P5.10); both reviewed; release image 494c8b636 built (digest ed322c27); cutover done 2026-12-05 23:28 ICT; track closed 2026-12-06 (closeout c2b55e421 on reading/standard-base); merge into master waits for the PM word. Release 2 live 2026-12-07 11:06 ICT on reading-advantage-web-00817-zup (build 3ed4089b, commit 3a13f6c18); Refresh-Demo-Acc enabled; rollback target reading-advantage-web-00815-hiy.*
 
 
-- [~] **Track: Home demo handoff** *(www_home_demo_handoff_20261212)* — *created 2026-12-12; finding G-2 (F-02); outcome www-ux-review* *Link: [./tracks/www_home_demo_handoff_20261212/](./tracks/www_home_demo_handoff_20261212/)*
-  *Description: Carry the home demo choice into the contact page and its email action; show the next step on arrival.*
-
 - [ ] **Track: Managed Service article link** *(www_managed_service_link_20261212)* — *created 2026-12-12; finding G-3 (F-03); outcome www-ux-review* *Link: [./tracks/www_managed_service_link_20261212/](./tracks/www_managed_service_link_20261212/)*
   *Description: Point the EP article link and its product metadata to the localized Managed Service page.*
 
-- [ ] **Track: Science demo intent** *(www_science_demo_intent_20261212)* — *created 2026-12-12; finding C-1 (Review C of www_home_demo_handoff_20261212); outcome www-ux-review* *Link: [./tracks/www_science_demo_intent_20261212/](./tracks/www_science_demo_intent_20261212/)*
+- [ ] **Track: Science demo intent** *(www_science_demo_intent_20261212)* — *created 2026-12-12; finding C-1 (Review C of the home demo handoff card); outcome www-ux-review* *Link: [./tracks/www_science_demo_intent_20261212/](./tracks/www_science_demo_intent_20261212/)*
   *Description: Point both Science Request Demo links at /contact?request=demo&program=science so the contact page shows the demo intent and the email drafts carry the subject.*
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
@@ -812,6 +809,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Home demo handoff** *(www_home_demo_handoff_20261212)* — *created 2026-12-12; archived 2026-12-12; done* *Link: [./archive/www_home_demo_handoff_20261212/](./archive/www_home_demo_handoff_20261212/)*
+  *card done 2026-12-12; both home demo links now open /contact?request=demo; the contact page reads request and program (only the exact strings demo and science), shows the purpose, program and next-step lines, and builds one email link with the localized demo label as subject; no raw query value is rendered; finding F-02 (G-2) of the www UI/UX review closed; tests for the home page and the contact page; nonblocking findings in tech debt; no migration, no new string, no deploy*
 
 - [x] **Track: Science demo action route** *(www_science_demo_link_20261212)* — *created 2026-12-12; archived 2026-12-12; done* *Link: [./archive/www_science_demo_link_20261212/](./archive/www_science_demo_link_20261212/)*
   *card done 2026-12-12; the Science page Request Demo links now open /contact?program=science, the inactive email form is replaced by one link, the closing link uses a solid style (contrast 8.02:1); finding F-01 (G-1) of the www UI/UX review closed; tests in the Science page folder; nonblocking findings in tech debt; no migration, no locale string, no deploy*

@@ -1,0 +1,105 @@
+{
+  "manifest_version": 1,
+  "track_id": "www_home_demo_handoff_20261212",
+  "title": "Home demo handoff",
+  "closeout_date": "2026-12-12",
+  "role": "measure-closeout",
+  "closeout_commit": "3ef49dbd1 (evidence commit); the archive commit sha is recorded in the archive commit itself",
+  "pre_closeout": {
+    "audited_head_sha": "d3a9a4691e50522ad6bc5cf9b4c358550c65a058",
+    "current_head_at_role_start": "d3a9a4691e50522ad6bc5cf9b4c358550c65a058",
+    "provenance_match": true,
+    "provenance_source": "measure/runs/www_home_demo_handoff_20261212/final-acceptance-d3a9a46.json audited_head_sha equals d3a9a4691e50522ad6bc5cf9b4c358550c65a058; the pre-closeout HEAD was the same commit (later commits of the closeout itself are measure metadata and evidence only)",
+    "plan_markers_before": "5 [x] in Phase 1, 0 [~], 0 [ ], 1 [b] (task 2.1 with a deferred closeout field)",
+    "plan_markers_after": "6 [x], 0 [~], 0 [ ], 0 [b]",
+    "deferred_tasks_remaining": "none; task 2.1 is [x] with the done SHA d3a9a46 (the final acceptance head)",
+    "owner_informed": "The orchestrator handed task 2.1 to the closeout role after the final acceptance role gate PASS; the push word is carried by PM 2026-12-10 23:35",
+    "a5_false_claim": "pass; the plan and the spec hold no PASS=N, FAIL=0 or all-checks-pass text",
+    "a6_registry_note": "pass; the archived row states the delivered link and contact page change, the closed finding F-02 (G-2), the tests, and the nonblocking findings in tech debt; it claims no resolved state that a red test contradicts",
+    "a9_archived_track_path": "pass; no test, script or support file hardcodes measure/tracks/www_home_demo_handoff_20261212/; grep found zero matches"
+  },
+  "final_acceptance": {
+    "file": "measure/runs/www_home_demo_handoff_20261212/final-acceptance-d3a9a46.json",
+    "log": "measure/runs/www_home_demo_handoff_20261212/final-acceptance-d3a9a46.log",
+    "status": "pass",
+    "audited_head_sha": "d3a9a4691e50522ad6bc5cf9b4c358550c65a058",
+    "blocking_findings": [],
+    "nonblocking_findings_handled": "FA-1 and FA-2 fixed in this closeout; FA-3 (track base is not unique) is a note and needs no change",
+    "phase_acceptances": "phase-acceptance-cb15cfa.json (Phase 1 at cb15cfa, status pass); the openai repeats phase-acceptance-f5bc7f1.* and phase-acceptance-cb15cfa-sol.* were blocked by the gate and are history only"
+  },
+  "archive_move": {
+    "from": "measure/tracks/www_home_demo_handoff_20261212/",
+    "to": "measure/archive/www_home_demo_handoff_20261212/",
+    "method": "git mv, then an explicit pathspec commit",
+    "registry_row": "the active [~] row was removed; a new [x] row sits at the top of Archived Tracks with the ./archive/www_home_demo_handoff_20261212/ link",
+    "registry_description_matches_metadata": true,
+    "metadata": "status done; completed 2026-12-12; updated_at 2026-12-12T00:00:00Z; actual_tasks 6; estimated_tasks 6; escalation key kept; description equal to the registry Description line",
+    "plan": "task 2.1 is [x] with the done SHA d3a9a46; the closeout log and result JSON sit in measure/runs/www_home_demo_handoff_20261212/"
+  },
+  "task_shas": [
+    "6c5ba4f task 1.1 Red (home page and contact page tests)",
+    "97cda94 task 1.2 Green (both home demo links to /contact?request=demo; contact page reads request and program)",
+    "150aa9c task 1.3 gap-closing Red",
+    "61b555a task 1.4 gap-closing Red round 2",
+    "a988114 task 1.5 gap-closing Red round 3 (visibility class)",
+    "cb15cfa phase acceptance head",
+    "d3a9a46 final acceptance head and task 2.1 done SHA",
+    "3ef49dbd1 closeout evidence commit (the whole measure/runs/www_home_demo_handoff_20261212/ folder and the tech-debt fold)"
+  ],
+  "gates": {
+    "closeout_role_gate": "see measure/runs/www_home_demo_handoff_20261212/closeout-d3a9a46.json (the role gate result)",
+    "doctor": "bash measure/doctor.sh through heavy-run.sh",
+    "tech_debt_cap": "wc -l and grep -c '' on measure/tech-debt.md are both 50; the two closeout tests (packages/ai phase-10-closeout, apps/science-advantage housekeeping-phase12-closeout) pass",
+    "project_tests_rerun": "the final acceptance reran PROJECT_TESTS, PROJECT_LINT and PROJECT_CHECKS at d3a9a46 through heavy-run.sh (10 files, 58 passed; lint 0 errors; tsc exit 0); the closeout changes no product file and the closeout role gate reran them again",
+    "post_move_project_gate": "the whole-repo project test gate was not run: the closeout moves only measure files and no test hardcodes the archived path (0 grep hits)"
+  },
+  "deviations": [
+    "The final acceptance shares the claude family with the first phase acceptance and Review B (PM order 2026-12-12 13:30).",
+    "Reviews B and C are bound to earlier heads; the production code is identical since 97cda94cf.",
+    "One round of the spec review failed at 896141298 and passed after its fix.",
+    "Three gap-closing Red rounds added tasks 1.3 to 1.5 (the escalation key in metadata.json; estimated_tasks 6 kept, actual_tasks 6).",
+    "An openai repeat phase acceptance (phase-acceptance-f5bc7f1.* and phase-acceptance-cb15cfa-sol.*) was blocked by the gate; the files are kept as history only.",
+    "The adversarial role wrote stray task lines into plan.md twice; the lines were restored.",
+    "The run ids 10416 and 10417 in two spec-review re-run briefs were typed before a pick issued them (provenance note: those reviews ran on claude-agent/sonnet#xhigh).",
+    "A dev server for the Science UX review ran outside heavy-run once and was stopped at the PM's order.",
+    "FA-1 (the tech-debt line count) was fixed in this closeout: the stray free-text line was folded into the metric_definitions_20261211 row; wc -l and grep -c both give 50. FA-2 (registry description) was fixed: the registry and metadata.json descriptions are now equal.",
+    "The measure guard needs one [~] track on the board while the closeout writes; the orchestrator ordered the board edit as the last write of the closeout (the board patch was saved and reapplied).",
+    "The Science demo intent board entry (www_science_demo_intent_20261212) had one phrase changed, 'Review C of www_home_demo_handoff_20261212' to 'Review C of the home demo handoff card', because the closeout gate reads the whole board above the Archived section for the track id (orchestrator decision). Its description, link and marker [ ] are unchanged."
+  ],
+  "a9_archived_track_path": {
+    "status": "pass",
+    "tests_and_scripts_hits": 0,
+    "hits": [],
+    "post_move_rerun": "grep over tests, scripts, apps, packages and measure shell and python files after the move: 0 hits for measure/tracks/www_home_demo_handoff_20261212/"
+  },
+  "retained_evidence": [
+    "measure/archive/www_home_demo_handoff_20261212/ (plan.md, metadata.json, spec.md, red-tests.md, this manifest)",
+    "measure/runs/www_home_demo_handoff_20261212/ (the final acceptance PASS at d3a9a46, the phase acceptances including the blocked openai repeats as history, reviews A, B and C, the adversarial results, the UX browser review, both spec-review rounds, every Red and Green log, the closeout result, and the ux/ WebP screenshots and ux/scripts)",
+    "measure/tracks.md (the archived row with the metadata description)"
+  ],
+  "artifact_cleanup": {
+    "policy": "No bulky run artifact was deleted. The orchestrator named none. ux/dev.log (a dev server log, excluded by the closeout order) was moved out of the tree to /tmp/opencode/www-home-demo-ux-dev.log before the evidence commit; no file over 400 KB existed in the runs folder.",
+    "deleted": [],
+    "kept": [
+      "the final acceptance evidence and its log",
+      "every phase acceptance, review, adversarial, spec-review and UX result and log",
+      "the ux/ WebP screenshots and the ux/scripts/ scratch scripts (small)"
+    ]
+  },
+  "lessons_learned_updates": "measure/lessons-learned.md stays unchanged; the closeout surfaced no new recurring pattern.",
+  "tech_debt_updates": "measure/tech-debt.md: the stray free-text line of this card was folded into the metric_definitions_20261211 row (FA-1); no row was added; the file has 50 lines.",
+  "commands": [
+    "wc -l and grep -c '' on measure/tech-debt.md after the fold -> 50 and 50; grep -c audit_20260603_housekeeping_batch -> 1",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts' -> exit 0, 11 passed",
+    "heavy-run.sh -c 'pnpm --filter ./apps/science-advantage exec vitest run --config vitest.unit.config.ts lib/__tests__/housekeeping-phase12-closeout.test.ts' -> exit 0, 9 passed",
+    "mv measure/runs/www_home_demo_handoff_20261212/ux/dev.log /tmp/opencode/www-home-demo-ux-dev.log; git add -f measure/runs/www_home_demo_handoff_20261212 measure/tech-debt.md; commit 3ef49dbd1 (51 files)",
+    "find measure/runs/www_home_demo_handoff_20261212 -size +400k -> no file; du -sh -> 788K",
+    "git mv measure/tracks/www_home_demo_handoff_20261212 measure/archive/www_home_demo_handoff_20261212",
+    "grep -rIl measure/tracks/www_home_demo_handoff_20261212 over tests, scripts, apps, packages, measure/*.sh, measure/*.py, .github: 0 hits",
+    "bash measure/generate.sh through heavy-run.sh; git add measure/generated",
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' PROJECT_TESTS=... PROJECT_LINT=... PROJECT_CHECKS=... python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role closeout --track www_home_demo_handoff_20261212 --phase track --baseline d3a9a4691e50522ad6bc5cf9b4c358550c65a058 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --result-file measure/runs/www_home_demo_handoff_20261212/closeout-d3a9a46.json --log-file measure/runs/www_home_demo_handoff_20261212/closeout-d3a9a46.log",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh'"
+  ],
+  "blocking_findings": [],
+  "retry_recommendation": "none"
+}

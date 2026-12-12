@@ -42,6 +42,6 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run '(home)/page.
 
 ## Phase 2: Closeout
 
-- [b] 2.1 Closeout. The Phase 1 acceptance passed. The final acceptance runs next on the route that the quota pick gives. The closeout role archives the card, records the run evidence and pushes master. deferred:closeout Task 2.1
+- [x] 2.1 Closeout. The Phase 1 acceptance passed. The final acceptance PASSED at d3a9a4691e50522ad6bc5cf9b4c358550c65a058 (final-acceptance-d3a9a46.json). The closeout role archived the card, recorded the run evidence and pushed master. Done SHA `d3a9a46` (the final acceptance head).
 
 Findings routed outside this card: C-1 of Review C (a Science buyer loses the demo intent at the email step) goes to a follow-up card that sends the Science link to /contact?request=demo&program=science; C-2 (five links under 44 px) belongs to group G-7 of the UX review; B-1 (a rejected searchParams Promise throws) needs no change.
