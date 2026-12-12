@@ -57,3 +57,39 @@ time; `contact/page.tsx` holds no mutation at commit.
 | o1 | `request` accepted case-insensitively (old) | 5 |
 | o2 | subject not encoded (old) | 7 |
 | o3 | query ignored, always generic (old) | 2, 3, 4, 7 |
+
+## Gap-closing round 2 (task 1.4, base 1b719dc1cad9393aed3cf19353e9cd75c11ebff1)
+
+No production change. The test file now covers the whole class:
+R1 each arrival line sits in the hero exactly once as its own element
+with strict text equality (`ownLabelElements`); R2 the document order of
+those elements equals rule (b)/(c) order (`compareDocumentPosition`); R3
+the full hero visible text equals the exact allowed list per arrival
+(`heroVisibleText` whitelist); R4 the email-card next-step line appears
+exactly once there; R5 every hostile and known query value (raw and
+HTML-escaped) is absent from every attribute, from innerHTML, and from
+textContent, except raws that are part of the legitimate output or
+single characters, which the whitelist pins instead; R6 the three
+mailto anchors keep the exact href checks.
+
+Red command result: exit code 0. Test files 10 passed. Tests 57 passed.
+Lint on the test file: exit 0. `tsc --noEmit`: exit 0.
+
+## Breakage proof, round 2
+
+Each run: `pnpm --filter www-reading-advantage exec vitest run
+'contact/page.test'` through heavy-run against a reverted mutation of
+`contact/page.tsx` (`git checkout --` after each run). Exit code 1 each
+time; `contact/page.tsx` holds no mutation at commit.
+
+| ID | Mutation | Failing tests |
+|---|---|---|
+| m5 | purpose line rendered twice | 2, 4, 7 |
+| m9 | purpose label with "?" appended | 2, 4, 7 |
+| m8 | raw request value rendered as visible text | 2, 4, 5, 6, 7, 9 |
+| m6 | purpose and program lines swapped | 4 |
+| m7 | one mailto href with a trailing space | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
+| m1 | next-step line moved out of the hero | 1, 2, 3, 4, 5, 6, 7, 8, 9 |
+| m2 | next-step line dropped for `program=science` alone | 3 |
+| m3 | generic mailto links redirected to `/contact` | 1, 3, 5, 6, 8, 9 |
+| m4 | `program=SCIENCE` accepted | 8 |

@@ -7,6 +7,23 @@ import { contactDetails } from "@/config/contact";
 
 type SearchParams = { [key: string]: string | string[] | undefined };
 
+const PURPOSE_LABEL = "pages.home.hero.cta";
+const PROGRAM_LABEL = "pages.products.scienceAdvantage.hero.title";
+const NEXT_STEP_LABEL = "pages.contact.email.description";
+const SUBTITLE_LABEL = "pages.contact.subtitle";
+const TITLE_LABEL = "pages.contact.title";
+const DESCRIPTION_LABEL = "pages.contact.description";
+const EMAIL_TITLE_LABEL = "pages.contact.email.title";
+const SUPPORT_EMAIL = contactDetails.supportEmail;
+const GENERIC_MAILTO = `mailto:${SUPPORT_EMAIL}`;
+
+const GENERIC_HERO_TEXTS = [
+  TITLE_LABEL,
+  DESCRIPTION_LABEL,
+  SUBTITLE_LABEL,
+  SUPPORT_EMAIL,
+];
+
 /**
  * Renders the contact page for the given query. ContactPage reads the query
  * from the optional searchParams prop and shows the purpose line, the
@@ -32,32 +49,77 @@ function heroSection(container: HTMLElement): HTMLElement {
   return hero;
 }
 
-/** Asserts the lines sit inside the hero in the given order. */
-function expectHeroLineOrder(
+/**
+ * Finds the elements whose own text equals the label exactly: one text-node
+ * child with that text. A duplicate line or a line with an extra character
+ * has no exact element here.
+ */
+function ownLabelElements(root: ParentNode, label: string): HTMLElement[] {
+  return Array.from(root.querySelectorAll("*")).filter(
+    (element): element is HTMLElement =>
+      element instanceof HTMLElement &&
+      element.childNodes.length === 1 &&
+      element.childNodes[0].nodeType === Node.TEXT_NODE &&
+      (element.textContent ?? "") === label,
+  );
+}
+
+/** Collects the visible text of the hero: trimmed non-empty text nodes. */
+function heroVisibleText(hero: HTMLElement): string[] {
+  const walker = hero.ownerDocument.createTreeWalker(hero, NodeFilter.SHOW_TEXT);
+  const texts: string[] = [];
+  let node = walker.nextNode();
+  while (node) {
+    const text = node.textContent?.trim() ?? "";
+    if (text !== "") {
+      texts.push(text);
+    }
+    node = walker.nextNode();
+  }
+  return texts;
+}
+
+/** Asserts the hero shows exactly the allowed strings in order. */
+function expectHeroVisibleText(
+  hero: HTMLElement,
+  expected: string[],
+  label: string,
+): void {
+  expect(
+    heroVisibleText(hero),
+    `${label}: the hero shows exactly the allowed text`,
+  ).toEqual(expected);
+}
+
+/**
+ * Asserts each arrival line sits in the hero exactly once as its own
+ * element, in the given document order.
+ */
+function expectArrivalLineOrder(
   hero: HTMLElement,
   lines: string[],
   label: string,
 ): void {
-  const text = hero.textContent ?? "";
-  const positions = lines.map((line) => text.indexOf(line));
-  lines.forEach((line, index) => {
+  const elements = lines.map((line) => {
+    const found = ownLabelElements(hero, line);
     expect(
-      positions[index],
-      `${label}: ${line} sits inside the hero`,
-    ).toBeGreaterThanOrEqual(0);
+      found,
+      `${label}: ${line} sits in the hero exactly once`,
+    ).toHaveLength(1);
+    return found[0];
   });
-  for (let index = 1; index < lines.length; index += 1) {
+  for (let index = 1; index < elements.length; index += 1) {
     expect(
-      positions[index],
-      `${label}: ${lines[index]} follows ${lines[index - 1]} in the hero`,
-    ).toBeGreaterThan(positions[index - 1]);
+      elements[index - 1].compareDocumentPosition(elements[index]),
+      `${label}: ${lines[index]} follows ${lines[index - 1]}`,
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   }
 }
 
 /** Locates the email card through its heading. */
 function emailCard(rendered: ReturnType<typeof render>): HTMLElement {
   const heading = rendered.getByRole("heading", {
-    name: "pages.contact.email.title",
+    name: EMAIL_TITLE_LABEL,
   });
   const card = heading.closest("div");
   if (!(card instanceof HTMLElement)) {
@@ -73,13 +135,75 @@ function mailtoHrefs(container: HTMLElement): string[] {
   );
 }
 
-const GENERIC_MAILTO = `mailto:${contactDetails.supportEmail}`;
+/** Encodes a raw value the way React escapes text into HTML. */
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/** Collects the non-empty string items of a typed query value. */
+function rawItems(value: string | string[] | undefined): string[] {
+  if (typeof value === "string") {
+    return value === "" ? [] : [value];
+  }
+  return Array.isArray(value) ? value.filter((item) => item !== "") : [];
+}
 
 /**
- * Renders the given query and asserts the generic view: the hero holds the
- * subtitle and no next-step line, one next-step line shows in the email
- * card, and all three mailto anchors carry the exact bare href. Also
- * asserts no raw query value reaches any attribute or the innerHTML.
+ * Asserts no raw value reaches the rendered page: not in any attribute, not
+ * in the innerHTML (raw or HTML-escaped), and not in the visible text. A raw
+ * value that is part of the legitimate output, or a single character that
+ * class names and SVG paths hold, is skipped for these sweeps; the hero
+ * whitelist proves the visible text exactly there.
+ */
+function expectNoRawOutput(
+  rendered: ReturnType<typeof render>,
+  label: string,
+  raws: string[],
+  legitimateText: string,
+): void {
+  const swept = raws.filter(
+    (raw) => raw.length >= 2 && !legitimateText.includes(raw),
+  );
+  const html = rendered.container.innerHTML;
+  const text = rendered.container.textContent ?? "";
+  for (const raw of swept) {
+    for (const element of Array.from(
+      rendered.container.querySelectorAll("*"),
+    )) {
+      for (const attribute of Array.from(element.attributes)) {
+        expect(
+          attribute.value,
+          `${label}: no attribute holds ${raw}`,
+        ).not.toContain(raw);
+      }
+    }
+    expect(
+      html,
+      `${label}: the innerHTML holds no ${raw}`,
+    ).not.toContain(raw);
+    const escaped = escapeHtml(raw);
+    if (escaped !== raw) {
+      expect(
+        html,
+        `${label}: the innerHTML holds no escaped ${raw}`,
+      ).not.toContain(escaped);
+    }
+    expect(
+      text,
+      `${label}: the visible text holds no ${raw}`,
+    ).not.toContain(raw);
+  }
+}
+
+/**
+ * Renders the given query and asserts the generic view: the hero shows
+ * exactly the generic strings, the arrival lines have no element in the
+ * hero, one next-step line shows in the email card, all three mailto
+ * anchors carry the exact bare href, and no raw query value is rendered.
  */
 async function expectGenericView(
   label: string,
@@ -88,56 +212,81 @@ async function expectGenericView(
 ): Promise<void> {
   const rendered = await renderContact(searchParams);
   const hero = heroSection(rendered.container);
+  expectHeroVisibleText(hero, GENERIC_HERO_TEXTS, label);
+  for (const line of [PURPOSE_LABEL, PROGRAM_LABEL, NEXT_STEP_LABEL]) {
+    expect(
+      ownLabelElements(hero, line),
+      `${label}: no ${line} element in the hero`,
+    ).toHaveLength(0);
+  }
   expect(
-    hero.textContent ?? "",
-    `${label}: the hero shows the subtitle`,
-  ).toContain("pages.contact.subtitle");
+    ownLabelElements(hero, SUBTITLE_LABEL),
+    `${label}: the subtitle sits in the hero exactly once`,
+  ).toHaveLength(1);
   expect(
-    hero.textContent ?? "",
-    `${label}: the hero shows no next-step line`,
-  ).not.toContain("pages.contact.email.description");
+    rendered.getAllByText(NEXT_STEP_LABEL),
+    `${label}: one next-step line in the page`,
+  ).toHaveLength(1);
   expect(
-    rendered.queryByText("pages.home.hero.cta"),
-    `${label}: no purpose line`,
-  ).toBeNull();
-  expect(
-    rendered.queryByText("pages.products.scienceAdvantage.hero.title"),
-    `${label}: no program line`,
-  ).toBeNull();
-  expect(
-    rendered.getAllByText("pages.contact.email.description"),
-    `${label}: one next-step line in the email card`,
+    ownLabelElements(emailCard(rendered), NEXT_STEP_LABEL),
+    `${label}: the email card holds the next-step line exactly once`,
   ).toHaveLength(1);
   const hrefs = mailtoHrefs(rendered.container);
   expect(hrefs, `${label}: three mailto anchors render`).toHaveLength(3);
   for (const href of hrefs) {
     expect(href, `${label}: the mailto href stays bare`).toBe(GENERIC_MAILTO);
   }
-  const html = rendered.container.innerHTML;
-  for (const raw of raws) {
-    expect(
-      html,
-      `${label}: the innerHTML holds no raw value`,
-    ).not.toContain(raw);
-    for (const element of Array.from(
-      rendered.container.querySelectorAll("*"),
-    )) {
-      for (const attribute of Array.from(element.attributes)) {
-        expect(
-          attribute.value,
-          `${label}: no attribute holds a raw value`,
-        ).not.toContain(raw);
-      }
-    }
+  expectNoRawOutput(
+    rendered,
+    label,
+    raws,
+    [...GENERIC_HERO_TEXTS, GENERIC_MAILTO].join("\n"),
+  );
+  rendered.unmount();
+}
+
+/**
+ * Renders an arrival query and asserts the hero whitelist, the exact
+ * arrival-line elements in order, the email-card next-step line, the
+ * mailto hrefs, and the raw-value sweep.
+ */
+async function expectArrivalView(
+  label: string,
+  searchParams: Promise<SearchParams>,
+  expectedHeroTexts: string[],
+  arrivalLines: string[],
+  expectedMailto: string,
+  raws: string[],
+): Promise<void> {
+  const rendered = await renderContact(searchParams);
+  const hero = heroSection(rendered.container);
+  expectHeroVisibleText(hero, expectedHeroTexts, label);
+  expectArrivalLineOrder(hero, arrivalLines, label);
+  expect(
+    rendered.getAllByText(NEXT_STEP_LABEL),
+    `${label}: two next-step lines in the page`,
+  ).toHaveLength(2);
+  expect(
+    ownLabelElements(emailCard(rendered), NEXT_STEP_LABEL),
+    `${label}: the email card holds the next-step line exactly once`,
+  ).toHaveLength(1);
+  const hrefs = mailtoHrefs(rendered.container);
+  expect(hrefs, `${label}: three mailto anchors render`).toHaveLength(3);
+  for (const href of hrefs) {
+    expect(href, `${label}: the mailto href is exact`).toBe(expectedMailto);
   }
+  expectNoRawOutput(
+    rendered,
+    label,
+    raws,
+    [...expectedHeroTexts, expectedMailto].join("\n"),
+  );
   rendered.unmount();
 }
 
 /** Collects the non-empty string values of a typed query. */
 function rawStrings(params: SearchParams): string[] {
-  return Object.values(params).filter(
-    (value): value is string => typeof value === "string" && value !== "",
-  );
+  return Object.values(params).flatMap((value) => rawItems(value));
 }
 
 afterEach(() => {
@@ -154,102 +303,55 @@ describe("Home demo handoff at the contact page", () => {
   });
 
   it("2 request=demo (rule b): shows the purpose line and the email subject", async () => {
-    const rendered = await renderContact(
-      Promise.resolve({ request: "demo" }),
-    );
-    const hero = heroSection(rendered.container);
-    expectHeroLineOrder(
-      hero,
-      ["pages.home.hero.cta", "pages.contact.email.description"],
+    await expectArrivalView(
       "request=demo",
+      Promise.resolve({ request: "demo" }),
+      [
+        TITLE_LABEL,
+        DESCRIPTION_LABEL,
+        PURPOSE_LABEL,
+        NEXT_STEP_LABEL,
+        SUPPORT_EMAIL,
+      ],
+      [PURPOSE_LABEL, NEXT_STEP_LABEL],
+      `${GENERIC_MAILTO}?subject=${PURPOSE_LABEL}`,
+      ["demo"],
     );
-    const nextSteps = rendered.getAllByText(
-      "pages.contact.email.description",
-    );
-    expect(
-      nextSteps,
-      "the next-step line shows in the hero and in the email card",
-    ).toHaveLength(2);
-    expect(hero, "the hero holds the first next-step line").toContainElement(
-      nextSteps[0],
-    );
-    expect(
-      hero,
-      "the hero holds no second next-step line",
-    ).not.toContainElement(nextSteps[1]);
-    expect(
-      emailCard(rendered),
-      "the email card holds the second next-step line",
-    ).toContainElement(nextSteps[1]);
-    const hrefs = mailtoHrefs(rendered.container);
-    expect(hrefs).toHaveLength(3);
-    for (const href of hrefs) {
-      expect(
-        href,
-        "every mailto link carries the demo subject",
-      ).toBe(`${GENERIC_MAILTO}?subject=pages.home.hero.cta`);
-    }
   });
 
   it("3 program=science alone (rule b): shows the program line with no subject", async () => {
-    const rendered = await renderContact(
-      Promise.resolve({ program: "science" }),
-    );
-    const hero = heroSection(rendered.container);
-    expectHeroLineOrder(
-      hero,
-      [
-        "pages.products.scienceAdvantage.hero.title",
-        "pages.contact.email.description",
-      ],
+    await expectArrivalView(
       "program=science",
+      Promise.resolve({ program: "science" }),
+      [
+        TITLE_LABEL,
+        DESCRIPTION_LABEL,
+        PROGRAM_LABEL,
+        NEXT_STEP_LABEL,
+        SUPPORT_EMAIL,
+      ],
+      [PROGRAM_LABEL, NEXT_STEP_LABEL],
+      GENERIC_MAILTO,
+      ["science"],
     );
-    expect(
-      rendered.queryByText("pages.home.hero.cta"),
-      "no purpose line without request=demo",
-    ).toBeNull();
-    const nextSteps = rendered.getAllByText(
-      "pages.contact.email.description",
-    );
-    expect(nextSteps).toHaveLength(2);
-    expect(
-      emailCard(rendered),
-      "the email card holds the second next-step line",
-    ).toContainElement(nextSteps[1]);
-    const hrefs = mailtoHrefs(rendered.container);
-    expect(hrefs).toHaveLength(3);
-    for (const href of hrefs) {
-      expect(href).toBe(GENERIC_MAILTO);
-    }
   });
 
   it("4 both values (rule b): shows the purpose line and the program line", async () => {
-    const rendered = await renderContact(
-      Promise.resolve({ request: "demo", program: "science" }),
-    );
-    const hero = heroSection(rendered.container);
-    expectHeroLineOrder(
-      hero,
-      [
-        "pages.home.hero.cta",
-        "pages.products.scienceAdvantage.hero.title",
-        "pages.contact.email.description",
-      ],
+    await expectArrivalView(
       "both values",
+      Promise.resolve({ request: "demo", program: "science" }),
+      [
+        TITLE_LABEL,
+        DESCRIPTION_LABEL,
+        PURPOSE_LABEL,
+        PROGRAM_LABEL,
+        NEXT_STEP_LABEL,
+        SUPPORT_EMAIL,
+      ],
+      [PURPOSE_LABEL, PROGRAM_LABEL, NEXT_STEP_LABEL],
+      `${GENERIC_MAILTO}?subject=${PURPOSE_LABEL}`,
+      ["demo", "science"],
     );
-    const nextSteps = rendered.getAllByText(
-      "pages.contact.email.description",
-    );
-    expect(nextSteps).toHaveLength(2);
-    expect(
-      emailCard(rendered),
-      "the email card holds the second next-step line",
-    ).toContainElement(nextSteps[1]);
-    const hrefs = mailtoHrefs(rendered.container);
-    expect(hrefs).toHaveLength(3);
-    for (const href of hrefs) {
-      expect(href).toBe(`${GENERIC_MAILTO}?subject=pages.home.hero.cta`);
-    }
   });
 
   it("5 unknown values (rule a): DEMO, empty, math, and script give the generic view", async () => {
@@ -272,6 +374,7 @@ describe("Home demo handoff at the contact page", () => {
     await expectGenericView(
       "repeated key",
       Promise.resolve({ request: ["demo", "x"] }),
+      ["demo", "x"],
     );
   });
 
@@ -291,21 +394,20 @@ describe("Home demo handoff at the contact page", () => {
       }) as never,
     );
     try {
-      const expected = `${GENERIC_MAILTO}?subject=Book%20a%2020-min%20demo`;
-      const rendered = await renderContact(
-        Promise.resolve({ request: "demo" }),
-      );
-      const hero = heroSection(rendered.container);
-      expectHeroLineOrder(
-        hero,
-        ["Book a 20-min demo", "pages.contact.email.description"],
+      await expectArrivalView(
         "encoded demo arrival",
+        Promise.resolve({ request: "demo" }),
+        [
+          TITLE_LABEL,
+          DESCRIPTION_LABEL,
+          "Book a 20-min demo",
+          NEXT_STEP_LABEL,
+          SUPPORT_EMAIL,
+        ],
+        ["Book a 20-min demo", NEXT_STEP_LABEL],
+        `${GENERIC_MAILTO}?subject=Book%20a%2020-min%20demo`,
+        ["demo"],
       );
-      const hrefs = mailtoHrefs(rendered.container);
-      expect(hrefs).toHaveLength(3);
-      for (const href of hrefs) {
-        expect(href).toBe(expected);
-      }
     } finally {
       if (previous) {
         scoped.mockImplementation(previous as never);
@@ -328,6 +430,7 @@ describe("Home demo handoff at the contact page", () => {
     await expectGenericView(
       "program array",
       Promise.resolve({ program: ["science", "x"] }),
+      ["science", "x"],
     );
   });
 
@@ -340,17 +443,10 @@ describe("Home demo handoff at the contact page", () => {
       { request: "<script>alert(1)</script>" },
     ];
     for (const params of hostileObjects) {
-      const raws = Object.values(params).flatMap((value): string[] =>
-        typeof value === "string" && value !== ""
-          ? [value]
-          : Array.isArray(value)
-            ? value.filter((item) => item !== "")
-            : [],
-      );
       await expectGenericView(
         `hostile ${JSON.stringify(params)}`,
         Promise.resolve(params),
-        ["polluted", ...raws.filter((raw) => raw !== "polluted")],
+        ["polluted", ...rawStrings(params).filter((raw) => raw !== "polluted")],
       );
     }
     const hostileProps: Array<{ label: string; value: Promise<SearchParams> }> = [
