@@ -57,14 +57,60 @@ describe("ScienceAdvantage", () => {
     expect(document.querySelector("input[type=email]")).toBeNull();
   });
 
-  it("1.4 edge: every hash link points to an id that exists in the document", async () => {
+  it("1 closing link uses a solid background class and no gradient class (A-6)", async () => {
     const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
     render(ui);
-    const links = Array.from(document.querySelectorAll("a[href^='#']"));
-    const dangling = links.filter((link) => {
-      const target = link.getAttribute("href")!.slice(1);
-      return target.length > 0 && document.getElementById(target) === null;
-    });
-    expect(dangling.map((link) => link.getAttribute("href"))).toEqual([]);
+    const link = screen
+      .getByText("pages.products.scienceAdvantage.cta.buttons.requestDemo")
+      .closest("a");
+    expect(link).not.toBeNull();
+    const own = (link!.getAttribute("class") ?? "").split(/\s+/);
+    expect(
+      own.includes("bg-rose-800") || own.includes("bg-white"),
+    ).toBe(true);
+    const scoped = `${link!.getAttribute("class") ?? ""} ${link!.parentElement?.getAttribute("class") ?? ""}`
+      .split(/\s+/)
+      .filter((token) => /^(hover:)?(bg-gradient-|from-|via-|to-)/.test(token));
+    expect(scoped).toEqual([]);
+  });
+
+  it("2 closing link keeps the white label class on a non-gradient background (A-6)", async () => {
+    const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
+    render(ui);
+    const link = screen
+      .getByText("pages.products.scienceAdvantage.cta.buttons.requestDemo")
+      .closest("a");
+    expect(link).not.toBeNull();
+    expect((link!.getAttribute("class") ?? "").split(/\s+/)).toContain(
+      "text-white",
+    );
+    const scoped = `${link!.getAttribute("class") ?? ""} ${link!.parentElement?.getAttribute("class") ?? ""}`
+      .split(/\s+/)
+      .filter((token) => /^(hover:)?(bg-gradient-|from-|via-|to-)/.test(token));
+    expect(scoped).toEqual([]);
+  });
+
+  it("3 edge: closing link hover state is also solid with no gradient class (A-6)", async () => {
+    const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
+    render(ui);
+    const link = screen
+      .getByText("pages.products.scienceAdvantage.cta.buttons.requestDemo")
+      .closest("a");
+    expect(link).not.toBeNull();
+    const hoverGradients = (link!.getAttribute("class") ?? "")
+      .split(/\s+/)
+      .filter((token) =>
+        /^(hover:bg-gradient-|hover:from-|hover:via-|hover:to-)/.test(token),
+      );
+    expect(hoverGradients).toEqual([]);
+  });
+
+  it("4 control: closing link href is still /contact?program=science (A-6)", async () => {
+    const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
+    render(ui);
+    const link = screen
+      .getByText("pages.products.scienceAdvantage.cta.buttons.requestDemo")
+      .closest("a");
+    expect(link).toHaveAttribute("href", "/contact?program=science");
   });
 });

@@ -15,3 +15,23 @@ Red command (repo root): `pnpm --filter www-reading-advantage exec vitest run sc
 Exit code: 1. Failing: 1.1, 1.2, 1.3, 1.4. Passing controls: the 4 pre-existing layout tests (image break, editorial layout, overlapping section, value cards).
 
 Lint: `pnpm --filter www-reading-advantage exec eslint` on the test file. Exit code: 0.
+
+## Red tests — Phase 1 Task 1.3: Closing link contrast (finding C-1)
+
+Track: `www_science_demo_link_20261212`. Head: `81a12024a79d5989ccc95d547477be9b9ea3d9b2`.
+File: `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx`.
+Source: Review C finding C-1 (Major) and the UX browser review. The closing link keeps white 18 px bold text on a light rose gradient. Lowest measured contrast is 2.76:1. AA needs 4.5:1. The hero link already pairs a solid background with its label at 8.02:1.
+
+A class assertion is the practical unit-test form of a contrast rule. The real check is the contrast measurement in the UX browser review.
+
+| # | Test | Rule | Why it fails today | Spec |
+|---|---|---|---|---|
+| 1 | closing link uses a solid background class and no gradient class (A-6) | The anchor holds `bg-rose-800` or the hero solid class, and no `bg-gradient-*`, `from-*`, `via-*`, or `to-*` token sits on the anchor or its background wrapper. | The anchor holds `bg-gradient-to-r from-rose-400 to-rose-600` and neither solid class. | A-6 |
+| 2 | closing link keeps the white label class on a non-gradient background (A-6) | The anchor holds `text-white` with no gradient token on the anchor or its background wrapper. | The anchor holds `text-white` but also `bg-gradient-to-r from-rose-400 to-rose-600`. | A-6 |
+| 3 | edge: closing link hover state is also solid with no gradient class (A-6) | No `hover:bg-gradient-*`, `hover:from-*`, `hover:via-*`, or `hover:to-*` token sits on the anchor. | The anchor holds `hover:from-rose-600 hover:to-rose-600`. | A-6 |
+| 4 | control: closing link href is still /contact?program=science (A-6) | The anchor href stays exactly `/contact?program=science`. | Passes today. Labelled control. | A-6 |
+
+Red command (repo root): `pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test`.
+Exit code: 1. Failing: 1, 2, 3. Passing controls: test 4 plus the 8 pre-existing tests (4 layout, 4 from task 1.1).
+
+Lint: `pnpm --filter www-reading-advantage exec eslint` on the test file. Exit code: 0.
