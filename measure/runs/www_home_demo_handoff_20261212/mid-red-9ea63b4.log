@@ -1,0 +1,51 @@
+# Mid-red role log — Home demo handoff
+
+Track: `www_home_demo_handoff_20261212`.
+Phase: Phase 1: Keep the home demo purpose at contact.
+Role: mid-red. Session: Red · P1 T1.1 · www_home_demo_handoff.
+Base: 9ea63b4ab5cc347b82ed763477ffdf21fb35c95f.
+Red commit: 6c5ba4f1238a1a402646ea84b9682f032ef138ba.
+
+## Commands
+
+Red command (through heavy-run):
+`pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy`
+Result: exit code 1. Test files 2 failed, 7 passed. Tests 6 failed, 34 passed.
+
+The 6 failures, each for the expected reason:
+- Home > renders impact CTA link: href is `/contact`, want `/contact?request=demo`.
+- Home > routes the hero demo CTA: href is `/contact`, want `/contact?request=demo`.
+- Contact case 2 `request=demo`: the purpose line is absent; mailto links have no subject.
+- Contact case 3 `program=science` alone: the program line is absent.
+- Contact case 4 both values: both lines are absent.
+- Contact case 7 encoding: mailto href is bare; want `?subject=Book%20a%2020-min%20demo`.
+
+Passing controls:
+- Home mastery-advantage edge: two `secondaryCta` links keep `/mastery-advantage`.
+- Contact case 1 neither value: generic view.
+- Contact case 5 unknown values: generic view, no raw value rendered.
+- Contact case 6 repeated key: generic view.
+- All 5 existing phase-4 contact tests and the no-gse tests pass.
+
+Lint (through heavy-run):
+`pnpm --filter www-reading-advantage exec eslint` on both test files.
+Result: exit status 0 (LINT_OK).
+
+## Production files
+
+None changed. Own test files and Measure docs only.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+baseline_sha: 9ea63b4ab5cc347b82ed763477ffdf21fb35c95f
+head_sha: 6c5ba4f1238a1a402646ea84b9682f032ef138ba
+commits: 6c5ba4f1238a1a402646ea84b9682f032ef138ba
+tests_run: pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy (exit 1; 6 failed for the expected reasons, 34 passed)
+files_changed: apps/www-reading-advantage/src/app/[locale]/(marketing)/(home)/page.test.tsx, apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.test.tsx, measure/tracks/www_home_demo_handoff_20261212/red-tests.md
+plan_updates: task 1.1 already [~]; command evidence recorded in red-tests.md
+known_failures: H-1, H-2 home hrefs still /contact; C-2, C-3, C-4, C-7 contact page ignores searchParams
+handoff: Green sets both home demo links to /contact?request=demo, adds the optional searchParams prop to ContactPage, builds one mailtoHref with the encoded hero.cta subject for request=demo, and renders the purpose, program, and next-step lines per spec rule (b)
+END_MEASURE_AGENT_RESULT
