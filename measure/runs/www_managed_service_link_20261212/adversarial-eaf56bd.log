@@ -1,0 +1,91 @@
+Route: claude-agent/sonnet#xhigh. Run 10625. Review A runs in parallel with its own mutations.
+Phase base: fa82e204ebfb460d09914eb82bbda1233b831ca2
+Role base and audited HEAD: eaf56bd442e32b49cbcd78e1051c7f946db0e254
+Test commit: 71b434bf7. No commit of another track landed. Content files unchanged since Green commit 1cb6e8c00.
+No production access, no dev server, no push.
+
+HEAD at start and at the audited base: eaf56bd442e32b49cbcd78e1051c7f946db0e254. Test commit 71b434bf7 is the only commit since. No commit of another track landed. Content files are unchanged since Green commit 1cb6e8c00.
+A-6 check: git show of the phase base for each of the three files, with /products/managed-services replaced by /services/managed-service, equals the current file (en md 2 replacements, th md 2, segments JSON 1). Word-diff shows five path replacements and nothing else.
+Thai promo video public/videos/day44-ep-programs-is-the-roi-worth-it-th.mp4: git diff of apps/www-reading-advantage/public from the phase base is empty. The video is unchanged.
+Segments base file holds 8 segments with the keys imageDescription and text. The current file holds the same 8 with the same keys.
+Neighbour sweep: 123 post files scanned for product values, Markdown links, and bold paths. 0 broken internal paths. No plan note needed.
+New file internal-links.adversarial.test.ts holds 26 tests. With the 14 tests of internal-links.test.ts the run shows 40 passed of 40 at HEAD, exit 0.
+New tests: every slash token of each file equals the exact list (cover, product, bold path); decoded JSON strings and keys hold one token; no /products/, plural, locale prefix, or capital form.
+New tests: exact bold line of each article; exact last Thai segment text; one product line; front matter key set; cover file exists in public.
+New tests: segments are 8 objects with the keys text and imageDescription; the format and the final newline stay; no CR, BOM, or bad bytes in the three files.
+New tests: an independent route walk resolves each path; the Managed Service page is a real page with the canonical path and no notFound or redirect call.
+New tests: the real post loader returns the product value; the rendered HTML holds one strong path and no href or src; the real ProductCTA with the real localized Link gives /en/services/managed-service and /th/services/managed-service with the Managed Service name.
+Lint of the new file exit 0. tsc --noEmit exit 0. App lint exit 0 with one existing warning in www-reading-card.red.test.ts:3.
+First lint run of the new file found react/no-children-prop. First tsc run found two type errors in the provider call. Both were fixed before the test commit.
+The mutation harness ran in a copy under /tmp/opencode/www-adv-link. The copy used real node_modules through links. The control passed 40 of 40. Each mutant ran both test files. No repo file changed.
+ID | Mutation | Exit | Red-file failures | New-file failures | First failing new test
+Control | Unchanged copy | 0 | 0 | 0 | none
+M01 | EN body gains a reference definition [ref]: /products/nope | 1 | 0 | 3 | every slash token: en md holds only the cover, the product, and the bold path
+M02 | TH body gains a raw HTML anchor to /products/nope | 1 | 0 | 4 | every slash token: th md holds only the cover, the product, and the bold path
+M03 | EN body gains an angle-bracket link [x](</products/nope>) | 1 | 0 | 4 | every slash token: en md holds only the cover, the product, and the bold path
+M04 | EN body gains an entity-encoded link [x](&#47;products&#47;nope) | 1 | 0 | 1 | rendered by the real loader (en): loads the product value and a body whose only path is the bold text
+M05 | TH excerpt gains (see /products/nope) | 1 | 0 | 3 | every slash token: th md holds only the cover, the product, and the bold path
+M06 | Segments: a new key caption holds /products/nope | 1 | 1 | 5 | every slash token: th segments JSON holds one slash token in its raw text
+M07 | Segments: the fixed path is written with JSON escaped slashes (same value) | 1 | 1 | 4 | every slash token: th segments JSON holds one slash token in its raw text
+M08 | TH product points to another real page /services/blended-learning | 1 | 1 | 5 | every slash token: th md holds only the cover, the product, and the bold path
+M09 | EN product line gains a YAML comment | 1 | 1 | 1 | exact edited lines: en md keeps one product line and the front matter keys
+M10 | TH bold path gains a full stop after the closing ** | 1 | 0 | 1 | exact edited lines: th md holds one bold path line with the exact text
+M11 | Segments: one Thai word dropped before the path | 1 | 0 | 1 | Thai segments file: edits only the last segment and keeps its Thai text before the path
+M12 | Segments: a ninth segment without a path | 1 | 0 | 2 | Thai segments file: is an array of eight objects with the keys text and imageDescription
+M13 | EN md uses CRLF line endings | 1 | 1 | 4 | exact edited lines: en md holds one bold path line with the exact text
+M14 | Segments file ends with two newlines | 1 | 0 | 2 | Thai segments file: keeps the two-space format of the file
+M15 | Cover image file missing from public/blog | 1 | 0 | 2 | exact edited lines: en md keeps one product line and the front matter keys
+M16 | Managed Service page calls notFound() | 1 | 0 | 1 | independent route walk: points at a real Managed Service page, not a stub that redirects or hides
+M17 | Managed Service page declares canonical path /services/managed-services | 1 | 0 | 1 | independent route walk: points at a real Managed Service page, not a stub that redirects or hides
+M18 | ProductCTA names the product from the first path segment | 1 | 0 | 2 | rendered by the real loader (en): builds a CTA link that reaches the localized Managed Service page
+M19 | ProductCTA prefixes the link with /products | 1 | 0 | 2 | rendered by the real loader (en): builds a CTA link that reaches the localized Managed Service page
+M20 | Post loader drops the product value | 1 | 0 | 4 | rendered by the real loader (en): loads the product value and a body whose only path is the bold text
+M21 | TH tags: Managed Services becomes Managed Service (copy outside the link contract) | 0 | 0 | 0 | none: survived
+M22 | TH title: one Thai word dropped (copy outside the link contract) | 0 | 0 | 0 | none: survived
+M23 | TH bold line: one Thai word dropped before the path | 1 | 0 | 1 | exact edited lines: th md holds one bold path line with the exact text
+M24 | EN bold path turned into italic *path* | 1 | 3 | 2 | exact edited lines: en md holds one bold path line with the exact text
+M25 | Segments: the path moves from the last segment to the one before it | 1 | 1 | 1 | Thai segments file: edits only the last segment and keeps its Thai text before the path
+Result: 25 mutations, 23 caught, 2 survived (M21, M22). Both survivors are copy edits outside the link contract.
+A4 and A7 do not apply. No marker checker or banned-word filter changed. A5 does not apply. The plan holds no claim of the form all checks pass.
+The run id 10625 copy under /tmp/opencode/www-adv-link/run10625 was deleted. The harness script stays at /tmp/opencode/www-adv-link/mutate-run10625.py.
+
+Non-blocking findings:
+[Info] Mutations M21 (Thai tag text) and M22 (Thai title word) pass both test files. They change copy outside the link contract. Criterion A-6 has no test by design. The git word-diff checks it. I ran that check: each file equals its phase base with only the path replaced. Do not pin editorial copy in a permanent test.
+[Info] The first test reads four target kinds by spec. Mutations M01 to M05, M10 to M12, M14 to M20, and M23 pass it unnoticed (Red-file failures 0). The new file catches each one. No action needed for this card.
+[Info] The new test pins the exact bold lines and the last Thai segment text. A later editorial change to those three lines needs a matching update of the test.
+[Info] Mutation M07 (JSON escaped slashes, same decoded value) fails the raw slash-token check. The check is format-strict on purpose. The file keeps its two-space JSON format.
+
+Commands:
+git rev-parse HEAD; git log --oneline eaf56bd44..HEAD
+git diff --word-diff -U0 --word-diff-regex='[A-Za-z0-9/_-]+' fa82e204e..HEAD -- the three content files
+pnpm --filter www-reading-advantage exec vitest run internal-links
+pnpm --filter www-reading-advantage exec eslint "src/app/[locale]/(marketing)/blog/posts/internal-links.adversarial.test.ts"
+pnpm --filter www-reading-advantage exec tsc --noEmit
+pnpm --filter www-reading-advantage lint
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 -I /tmp/opencode/www-adv-link/run10625/mutate.py'
+python3 -I script: phase-base comparison of the three files (base text with the path replaced equals the current file)
+python3 -I script: sweep of the product values, links, and bold paths of 123 post files against the route tree
+env PROJECT_TESTS="pnpm --filter www-reading-advantage exec vitest run internal-links" PROJECT_LINT="pnpm --filter www-reading-advantage lint" PROJECT_CHECKS="pnpm --filter www-reading-advantage exec tsc --noEmit" python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role adversarial --track www_managed_service_link_20261212 --phase "Phase 1: Repair the Managed Service article link" --baseline eaf56bd442e32b49cbcd78e1051c7f946db0e254 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --result-file measure/runs/www_managed_service_link_20261212/adversarial-eaf56bd.json --log-file measure/runs/www_managed_service_link_20261212/adversarial-eaf56bd.log
+
+Test run (vitest run internal-links, heavy runner, exit 0):
+ Test Files  2 passed (2)
+      Tests  40 passed (40)
+New-file eslint: exit 0. tsc --noEmit: exit 0.
+App lint: exit 0, one existing warning: www-reading-card.red.test.ts 3:21 'beforeEach' is defined but never used.
+
+Role gate output (HEAD 71b434bf7, baseline eaf56bd44):
+PASS: adversarial-testing gate passed
+Removed the temporary copy under /tmp/opencode/www-adv-link/run10625.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: www_managed_service_link_20261212
+phase: Phase 1: Repair the Managed Service article link
+commits: 71b434bf7 (tests)
+tests_run: vitest internal-links 40/40 (26 new, 14 first); 23 of 25 own mutations caught, 2 copy-edit survivors outside the link contract; new-file eslint, app lint, tsc exit 0; adversarial role gate passed.
+files_changed: internal-links.adversarial.test.ts; measure/runs/www_managed_service_link_20261212/adversarial-eaf56bd.json and adversarial-eaf56bd.log
+plan_updates: none
+known_failures: none
+handoff: No blocker. Four non-blocking info findings (copy edits outside the link contract are covered by the git word-diff check A-6, not by a test). The Thai promo video stays unchanged.
+END_MEASURE_AGENT_RESULT
