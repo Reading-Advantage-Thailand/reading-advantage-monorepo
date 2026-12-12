@@ -1,0 +1,142 @@
+Provisional. Initial HEAD: b2a6dbc543416c832ac9e65f47623e2f00e41b29
+
+ RUN  v4.1.8 /home/daniebo/Desktop/reading-advantage-monorepo/apps/www-reading-advantage
+
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+
+ Test Files  10 passed (10)
+      Tests  57 passed (57)
+   Start at  10:14:18
+   Duration  12.54s (transform 901ms, setup 494ms, import 4.05s, tests 2.71s, environment 4.37s)
+
+src/app/[locale]/(marketing)/contact/page.adversarial.test.tsx(95,31): error TS2353: Object literal may only specify known properties, and 'exact' does not exist in type 'ByRoleOptions'.
+undefined
+/home/daniebo/Desktop/reading-advantage-monorepo/apps/www-reading-advantage:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 2: tsc --noEmit
+M00 | control | exit 0 | 0/32 failed | none
+M01 | trim request | exit 1 | 2/32 failed | renders the exact arrival for leading space; renders the exact arrival for trailing space
+M02 | decode request twice | exit 1 | 1/32 failed | renders the exact arrival for literal percent text
+M03 | discard tracked requests | exit 1 | 1/32 failed | renders the exact arrival for decoded request with tracking
+M04 | drop demo for an unknown program | exit 1 | 2/32 failed | renders the exact arrival for known request only; renders the exact arrival for repeated program
+M05 | take first repeated program | exit 1 | 2/32 failed | renders the exact arrival for repeated program; 8 program letter case, empty text, and arrays (rule a): give the generic view
+M06 | keep subtitle with known values | exit 1 | 6/32 failed | renders the exact arrival for known pair; renders the exact arrival for known request only; renders the exact arrival for known program only
+M07 | use English subject for non-ASCII labels | exit 1 | 2/32 failed | uses the th home label for all three demo subjects; uses the zh home label for all three demo subjects
+M08 | omit bottom demo subject | exit 1 | 10/32 failed | uses the en home label for all three demo subjects; uses the th home label for all three demo subjects; uses the zh home label for all three demo subjects
+M09 | show tracking text | exit 1 | 1/32 failed | renders the exact arrival for decoded request with tracking
+M10 | send query to the social link | exit 1 | 13/32 failed | renders the exact arrival for known pair; renders the exact arrival for known request only; renders the exact arrival for known program only
+M11 | remove hero query | exit 1 | 2/32 failed | routes the hero demo CTA to the contact page with the demo request; sends only the hero and impact demo links to the contact query
+M12 | add query to a third home link | exit 1 | 1/32 failed | sends only the hero and impact demo links to the contact query
+A4 fixture: total=2 complete=0 in_progress=2 incomplete=2
+public/probe.svg:1: GSE -> <svg><text>Do not use GSE.</text></svg>: expected [ Array(1) ] to deeply equal []
+A7 fixture exit: 1
+
+ RUN  v4.1.8 /home/daniebo/Desktop/reading-advantage-monorepo/apps/www-reading-advantage
+
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+Could not parse CSS stylesheet
+
+ Test Files  9 passed (9)
+      Tests  42 passed (42)
+   Start at  10:17:23
+   Duration  11.96s (transform 1.01s, setup 441ms, import 4.27s, tests 2.33s, environment 3.98s)
+
+$ eslint .
+
+/home/daniebo/Desktop/reading-advantage-monorepo/apps/www-reading-advantage/src/__tests__/www-reading-card.red.test.ts
+  3:21  warning  'beforeEach' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+
+
+After removal of the unsupported test option: file lint, app lint, and tsc --noEmit exited 0.
+Initial HEAD: b2a6dbc543416c832ac9e65f47623e2f00e41b29
+Test commit: 4bf441114fd61ec074b26131fd65fb846d7c8d7b
+No other track commit landed before the test commit.
+
+MEASURE_AGENT_RESULT
+run_id: 10447
+role: adversarial-testing
+status: pass
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: 4bf441114fd61ec074b26131fd65fb846d7c8d7b
+tests_run: 57 passed. All 12 mutations failed. File lint, app lint, and tsc passed.
+files: apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.adversarial.test.tsx; measure/runs/www_home_demo_handoff_20261212/adversarial-b2a6dbc.json; measure/runs/www_home_demo_handoff_20261212/adversarial-b2a6dbc.log
+plan_updates: Task 1.4 records the adversarial pass.
+known_failures: None in scope.
+handoff: The orchestrator owns the UX gate and phase acceptance.
+END_MEASURE_AGENT_RESULT
+PASS: adversarial-testing gate passed
