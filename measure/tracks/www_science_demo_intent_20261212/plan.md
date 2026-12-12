@@ -39,4 +39,4 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run science-advan
 
 ## Phase 2: Closeout
 
-- [ ] 2.1 Closeout. Record the phase acceptance, the final acceptance and the run evidence in `measure/runs/www_science_demo_intent_20261212/`.
+- [~] 2.1 Closeout. Record the phase acceptance, the final acceptance and the run evidence in `measure/runs/www_science_demo_intent_20261212/`.
