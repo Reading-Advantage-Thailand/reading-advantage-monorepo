@@ -1,0 +1,53 @@
+# Mid-red role log — contact test gap round
+
+Track: `www_home_demo_handoff_20261212`.
+Phase: Phase 1: Keep the home demo purpose at contact.
+Role: mid-red (gap-closing round, task 1.3).
+Base: 199e64edc9466063e03993541a1101167c4290e2.
+Test commit: 150aa9c4f9c4ab9463348cab2db722da9242dae7.
+
+## Changes
+
+Only `contact/page.test.tsx` and `red-tests.md` changed. No production
+file changed. `contact/page.tsx` was mutated seven times for breakage
+proof and reverted with `git checkout --` after each run.
+
+## Commands
+
+Red command (through heavy-run):
+`pnpm --filter www-reading-advantage exec vitest run '(home)/page.test'
+'contact/page.test' phase-4 no-gse-in-customer-copy`
+Result: exit code 0. Test files 9 passed. Tests 42 passed.
+
+Lint (through heavy-run):
+`pnpm --filter www-reading-advantage exec eslint` on the test file.
+Result: exit status 0.
+
+Typecheck (through heavy-run):
+`pnpm --filter www-reading-advantage exec tsc --noEmit`.
+Result: exit status 0.
+
+Breakage proof runs (through heavy-run, each exit 1, each reverted):
+m1 moved next-step out of hero, cases 1-9 fail; m2 dropped next-step for
+science alone, case 3 fails; m3 generic mailtos to /contact, cases
+1,3,5,6,8,9 fail; m4 program=SCIENCE accepted, case 8 fails; o1
+case-insensitive request, case 5 fails; o2 unencoded subject, case 7
+fails; o3 query ignored, cases 2,3,4,7 fail.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+baseline_sha: 199e64edc9466063e03993541a1101167c4290e2
+head_sha: 150aa9c4f9c4ab9463348cab2db722da9242dae7
+commits: 150aa9c4f9c4ab9463348cab2db722da9242dae7
+red_kind: gap_closing
+gaps: m1 next-step moved out of hero; m2 next-step dropped for science alone; m3 generic mailtos redirected to /contact; m4 program=SCIENCE accepted
+breakage_proof: m1 exit 1 cases 1-9 fail; m2 exit 1 case 3 fails; m3 exit 1 cases 1,3,5,6,8,9 fail; m4 exit 1 case 8 fails; o1 exit 1 case 5 fails; o2 exit 1 case 7 fails; o3 exit 1 cases 2,3,4,7 fail
+tests_run: Red command exit 0 (42 passed); lint exit 0; tsc exit 0
+files_changed: apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.test.tsx, measure/tracks/www_home_demo_handoff_20261212/red-tests.md
+plan_updates: none (task 1.3 already [~]; probe evidence appended to red-tests.md)
+known_failures: none (gap-closing round; all tests pass)
+handoff: Green changes nothing in this round; the next Green role implements the fix against these tests
+END_MEASURE_AGENT_RESULT
