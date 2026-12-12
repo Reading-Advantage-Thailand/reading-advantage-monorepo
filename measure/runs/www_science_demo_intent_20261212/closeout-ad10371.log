@@ -1,0 +1,27 @@
+Closeout log for track www_science_demo_intent_20261212.
+
+Verdict: PASS. The card was archived after the final acceptance passed at ad10371372e184a0e7be95fb4f7b9620ce7736ff. The evidence commit was fd2689815c8f0f95b452c676a42baf610e1e2317.
+
+Checks and exit status:
+1. Provenance: final-acceptance-ad10371.json has status pass and audited_head_sha ad10371372e184a0e7be95fb4f7b9620ce7736ff; the pre-closeout HEAD was the same commit.
+2. Tech debt: the file is unchanged; wc -l and grep -c '' give 50; the two closeout tests exit 0 (11 and 9 passed).
+3. Evidence copy: the whole runs folder was committed in fd2689815 (ux/dev.log moved to /tmp/opencode/www-science-intent-ux-dev.log; no file over 400 KB; 39 files).
+4. Archive: git mv to measure/archive/www_science_demo_intent_20261212; plan 3 [x]; metadata done; registry entry equals the metadata description.
+5. A9: 0 references to measure/tracks/www_science_demo_intent_20261212/ in tests, scripts, apps and packages.
+6. Gates: the closeout role gate and bash measure/doctor.sh run after the board edit; the gate rewrites this result file with its own verdict.
+
+Result JSON: measure/runs/www_science_demo_intent_20261212/closeout-ad10371.json
+Manifest: measure/archive/www_science_demo_intent_20261212/automation-supervisor-closeout-manifest.json
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: www_science_demo_intent_20261212
+phase: track closeout
+commits: recorded in the archive commit (the closeout evidence commit fd2689815 precedes this gate run; the final acceptance head is ad10371)
+tests_run: closeout role-gate and bash measure/doctor.sh through heavy-run.sh (results in the report of the role); packages/ai phase-10-closeout 11 passed; science-advantage housekeeping-phase12-closeout 9 passed; wc -l and grep -c on measure/tech-debt.md both 50; the final acceptance ran the project tests, lint and tsc at ad10371
+files_changed: measure/archive/www_science_demo_intent_20261212/ (moved; plan.md, metadata.json, manifest), measure/tracks.md, measure/runs/www_science_demo_intent_20261212/ (evidence commit fd2689815 and this closeout record), measure/generated/ (if refreshed)
+plan_updates: task 2.1 is [x] with done SHA ad10371; 3 [x], no [~], no [ ], no [b]
+known_failures: none
+handoff: Master push follows the archive commit. Deviations: the first adversarial run was blocked by the guard (no task was [~]); commit 07bfba8d1 marked task 2.1 [~]; adversarial-07bfba8 passed; adversarial-957bb2a.* is inconclusive history; one spec review round failed at b05b7b24f and was fixed; Review A ran on claude-agent/opus, the final acceptance, phase acceptance, UX review and Red on the claude family (PM order 2026-12-12 13:30); the adversarial pass ran on openai/gpt-6-luna; Review C ran on opencode/hy4-flash-free; Review B was not applicable (a constant href); the audits are bound to 957bb2a93, 07bfba8d1 and 9d4a70b19 with production code unchanged since 751e4e9d4; one Review A result JSON needed a shape fix; the V2 pin refresh ad1037137 sits outside the app. Facts changed: card www_science_demo_intent_20261212 archived as done 2026-12-12; both Science page links open /contact?request=demo&program=science; the email subject does not name Science Advantage (by design); finding C-1 closed for the demo half; no migration, no new string, no deploy.
+END_MEASURE_AGENT_RESULT

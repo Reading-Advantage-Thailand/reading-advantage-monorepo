@@ -1,0 +1,13 @@
+{
+  "track_id": "www_science_demo_intent_20261212",
+  "type": "bug",
+  "status": "done",
+  "outcome": "www-ux-review",
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z",
+  "completed": "2026-12-12",
+  "description": "card done 2026-12-12; both Science page links (the hero and the closing link) now open /contact?request=demo&program=science, so the contact page shows the purpose, program and next-step lines and the email drafts carry the localized demo label as subject; the subject does not name Science Advantage (by design; a fix needs a separate card that changes the contact page); finding C-1 of the home demo handoff review closed for the demo half; tests in the Science page folder; nonblocking findings in tech debt; no migration, no new string, no deploy",
+  "estimated_tasks": 3,
+  "actual_tasks": 3,
+  "deviation_notes": "The first adversarial run was blocked by the guard (it refused a test file edit while no plan task was [~]); commit 07bfba8d1 marked task 2.1 [~] and adversarial-07bfba8 passed; adversarial-957bb2a.* is inconclusive history. One spec review round failed at b05b7b24f and passed after its fix. Review A ran on claude-agent/opus; the final acceptance, phase acceptance, UX review and Red ran on the claude family (the contract allows a family that wrote only tests to accept; PM order 2026-12-12 13:30). The adversarial pass ran on the openai family (openai/gpt-6-luna, a different model than Green). Review C ran on opencode/hy4-flash-free. Review B was not applicable (a constant href). The audits are bound to 957bb2a93, 07bfba8d1 and 9d4a70b19; the production code is unchanged since 751e4e9d4. One Review A result JSON needed a shape fix (missing schema fields) before its gate passed. The V2 pin refresh ad1037137 sits outside the app (mechanical)."
+}

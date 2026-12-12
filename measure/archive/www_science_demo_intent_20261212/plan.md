@@ -39,4 +39,4 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run science-advan
 
 ## Phase 2: Closeout
 
-- [b] 2.1 Closeout. The Phase 1 acceptance passed at 9d4a70b. The final acceptance runs next on the route that the quota pick gives. The closeout role archives the card, records the run evidence and pushes master. deferred:closeout Task 2.1
+- [x] 2.1 Closeout. The Phase 1 acceptance passed at 9d4a70b. The final acceptance passed at ad10371 (`measure/runs/www_science_demo_intent_20261212/final-acceptance-ad10371.json`). The closeout role recorded the run evidence in fd2689815, archived the card and pushes master. Result: `measure/runs/www_science_demo_intent_20261212/closeout-ad10371.json`. `ad10371`

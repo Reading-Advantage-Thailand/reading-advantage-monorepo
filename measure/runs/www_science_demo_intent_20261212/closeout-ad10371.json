@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "www_science_demo_intent_20261212",
+  "phase": "track closeout",
+  "baseline_sha": "ad10371372e184a0e7be95fb4f7b9620ce7736ff",
+  "audited_head_sha": "fd2689815c8f0f95b452c676a42baf610e1e2317",
+  "closeout_commit": "recorded in the archive commit",
+  "status": "pass",
+  "summary": "The closeout archived the card after the final acceptance passed at ad10371372e184a0e7be95fb4f7b9620ce7736ff, recorded the whole run evidence folder in commit fd2689815, moved the card to measure/archive/ with metadata status done and completed 2026-12-12, and put the [x] entry at the top of Archived Tracks. The plan holds 3 [x] tasks and no deferred task. Tech debt stays at 50 lines. No anti-pattern A5, A6 or A9 is present.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The first adversarial run was blocked by the guard (no plan task was [~]); commit 07bfba8d1 marked task 2.1 [~]; adversarial-07bfba8 passed; adversarial-957bb2a.* is inconclusive history.",
+    "One spec review round failed at b05b7b24f and passed after its fix.",
+    "Review A ran on claude-agent/opus; the final acceptance, phase acceptance, UX review and Red ran on the claude family (PM order 2026-12-12 13:30). The adversarial pass ran on openai/gpt-6-luna. Review C ran on opencode/hy4-flash-free. Review B was not applicable (a constant href).",
+    "The audits are bound to 957bb2a93, 07bfba8d1 and 9d4a70b19; the production code is unchanged since 751e4e9d4. One Review A result JSON needed a shape fix before its gate passed. The V2 pin refresh ad1037137 sits outside the app (mechanical)."
+  ],
+  "evidence": [
+    "Final acceptance: final-acceptance-ad10371.json has status pass and audited_head_sha ad10371372e184a0e7be95fb4f7b9620ce7736ff; the pre-closeout HEAD was the same commit.",
+    "Evidence commit: fd2689815 committed the whole runs folder (ux/dev.log moved out; no file over 400 KB; 39 files).",
+    "Plan: 3 [x], 0 [~], 0 [ ], 0 [b]; task 2.1 is [x] with the done SHA ad10371.",
+    "Metadata: status done, completed 2026-12-12, updated_at 2026-12-12T00:00:00Z, actual_tasks 3, estimated_tasks 3.",
+    "Registry: the track is no longer in the active section; one [x] entry sits at the top of Archived Tracks and its description equals the metadata description; the Managed Service entry is unchanged.",
+    "Tech debt: wc -l and grep -c '' both give 50; the two closeout tests exit 0 (11 and 9 passed).",
+    "A5, A6 and A9: no false claim in the plan or the spec; the registry note matches the tests; zero references to measure/tracks/www_science_demo_intent_20261212/ in tests, scripts, apps and packages.",
+    "hard limits: no migration, no new string, no deploy, no write to a production table, no secret in the track diff."
+  ],
+  "commands": [
+    "wc -l and grep -c '' on measure/tech-debt.md -> 50 and 50",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts' -> exit 0, 11 passed",
+    "heavy-run.sh -c 'pnpm --filter ./apps/science-advantage exec vitest run --config vitest.unit.config.ts lib/__tests__/housekeeping-phase12-closeout.test.ts' -> exit 0, 9 passed",
+    "mv measure/runs/www_science_demo_intent_20261212/ux/dev.log /tmp/opencode/www-science-intent-ux-dev.log; git add -f measure/runs/www_science_demo_intent_20261212; commit fd2689815 (33 files added; 6 earlier files were already tracked; 39 files in the folder)",
+    "find measure/runs/www_science_demo_intent_20261212 -size +400k -> no file; du -sh -> 808K",
+    "git mv measure/tracks/www_science_demo_intent_20261212 measure/archive/www_science_demo_intent_20261212",
+    "grep -rIl measure/tracks/www_science_demo_intent_20261212 over tests, scripts, apps, packages, measure/*.sh, measure/*.py, .github: 0 hits",
+    "bash measure/generate.sh through heavy-run.sh; git add measure/generated",
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' PROJECT_TESTS='pnpm --filter www-reading-advantage exec vitest run science-advantage' PROJECT_LINT='pnpm --filter www-reading-advantage lint' PROJECT_CHECKS='pnpm --filter www-reading-advantage exec tsc --noEmit' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role closeout --track www_science_demo_intent_20261212 --phase track --baseline ad10371372e184a0e7be95fb4f7b9620ce7736ff --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --result-file measure/runs/www_science_demo_intent_20261212/closeout-ad10371.json --log-file measure/runs/www_science_demo_intent_20261212/closeout-ad10371.log",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh'"
+  ],
+  "changed_files": [
+    "measure/archive/www_science_demo_intent_20261212/plan.md",
+    "measure/archive/www_science_demo_intent_20261212/metadata.json",
+    "measure/archive/www_science_demo_intent_20261212/automation-supervisor-closeout-manifest.json",
+    "measure/runs/www_science_demo_intent_20261212/ (committed in fd2689815, plus this closeout record)",
+    "measure/tracks.md",
+    "measure/generated/ (if refreshed)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

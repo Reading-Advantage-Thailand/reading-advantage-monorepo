@@ -51,9 +51,6 @@ This file tracks all major tracks for the project.
 - [ ] **Track: Managed Service article link** *(www_managed_service_link_20261212)* — *created 2026-12-12; finding G-3 (F-03); outcome www-ux-review* *Link: [./tracks/www_managed_service_link_20261212/](./tracks/www_managed_service_link_20261212/)*
   *Description: Point the EP article link and its product metadata to the localized Managed Service page.*
 
-- [~] **Track: Science demo intent** *(www_science_demo_intent_20261212)* — *created 2026-12-12; finding C-1 (Review C of the home demo handoff card); outcome www-ux-review* *Link: [./tracks/www_science_demo_intent_20261212/](./tracks/www_science_demo_intent_20261212/)*
-  *Description: Point both Science Request Demo links at /contact?request=demo&program=science so the contact page shows the demo intent and the email drafts carry the subject.*
-
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
 - [ ] **Track: Next.js 16.5 upgrade (light card)** *(nextjs_16_5_20261203)* — *created 2026-12-03; starts after TypeScript 7 Phase 9 and after the Reading production cutover (P5.7)* *Link: [./tracks/nextjs_16_5_20261203/](./tracks/nextjs_16_5_20261203/)*
@@ -809,6 +806,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Science demo intent** *(www_science_demo_intent_20261212)* — *created 2026-12-12; archived 2026-12-12; done* *Link: [./archive/www_science_demo_intent_20261212/](./archive/www_science_demo_intent_20261212/)*
+  *card done 2026-12-12; both Science page links (the hero and the closing link) now open /contact?request=demo&program=science, so the contact page shows the purpose, program and next-step lines and the email drafts carry the localized demo label as subject; the subject does not name Science Advantage (by design; a fix needs a separate card that changes the contact page); finding C-1 of the home demo handoff review closed for the demo half; tests in the Science page folder; nonblocking findings in tech debt; no migration, no new string, no deploy*
 
 - [x] **Track: Home demo handoff** *(www_home_demo_handoff_20261212)* — *created 2026-12-12; archived 2026-12-12; done* *Link: [./archive/www_home_demo_handoff_20261212/](./archive/www_home_demo_handoff_20261212/)*
   *card done 2026-12-12; both home demo links now open /contact?request=demo; the contact page reads request and program (only the exact strings demo and science), shows the purpose, program and next-step lines, and builds one email link with the localized demo label as subject; no raw query value is rendered; finding F-02 (G-2) of the www UI/UX review closed; tests for the home page and the contact page; nonblocking findings in tech debt; no migration, no new string, no deploy*
