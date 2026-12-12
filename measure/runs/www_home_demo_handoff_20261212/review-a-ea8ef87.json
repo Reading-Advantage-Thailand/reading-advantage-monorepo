@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "www_home_demo_handoff_20261212",
+  "phase": "Phase 1: Keep the home demo purpose at contact",
+  "phase_base_sha": "9ea63b4ab5cc347b82ed763477ffdf21fb35c95f",
+  "baseline_sha": "9ea63b4ab5cc347b82ed763477ffdf21fb35c95f",
+  "role_base_sha": "ea8ef87f6c7cb92f1161b64456538bf974c726b4",
+  "audited_head_sha": "ea8ef87f6c7cb92f1161b64456538bf974c726b4",
+  "route": "openai/gpt-6.2-astra#high",
+  "status": "fail",
+  "summary": "The implementation matches the arrival rules, but the tests miss two blocking regressions. All ten requested mutations failed as expected. Four additional mutations passed all 40 tests. Findings: two Blockers, one Major, one Minor.",
+  "blocking_findings": [
+    "A-1 [Blocker] review-a: contact/page.test.tsx:67-70,81-95,110-112 counts text without locating the next step in the hero (A-3, A-7). Probe p1 moved the next step to the bottom CTA. Probe p3 removed it for Science-only arrivals. Each passed all 40 tests. Assert the localized lines in order inside the hero for demo, Science, and combined arrivals. Locate the second description inside the email card.",
+    "A-2 [Blocker] review-a: contact/page.test.tsx:42,140-142,171-173 misses a broken generic email action (A-2, A-6, A-10, A-11). Probe p4 redirected all three email links to /contact for a supplied query with no known value. All 40 tests passed. The generic test calls ContactPage() without props. The unknown and repeated cases loop over zero mailto anchors. Keep the no-argument test. Also render a resolved empty object and assert three exact bare mailto hrefs for each generic case."
+  ],
+  "nonblocking_findings": [
+    "A-3 [Major] review-a: contact/page.test.tsx:120-126 tests letter case only for request. Probe p2 accepted program=SCIENCE and still passed all 40 tests. Rule (a) requires the generic view. Add program cases for different case, empty text, and arrays.",
+    "A-4 [Minor] review-a: contact/page.test.tsx:14-24 still describes the Red implementation and casts ContactPage through unknown. Call ContactPage directly so TypeScript checks the test caller against the production signature."
+  ],
+  "evidence": [
+    "The initial git rev-parse HEAD matched the audited SHA.",
+    "The app diff contains two page files and their two tests. No locale, style, registry, orchestration script, or shared component changed.",
+    "(home)/page.tsx:135,428 use the string /contact?request=demo. The two secondary links still point to /mastery-advantage.",
+    "contact/page.tsx:45-64 accepts no argument, awaits the optional Promise, and compares the request and program independently by strict equality. No client hook reads the query.",
+    "contact/page.tsx:74-94 renders only translated labels, in purpose, program, next-step order. The generic branch retains the subtitle. The new paragraphs reuse existing classes.",
+    "contact/page.tsx:62-64,93,124,245 shares one href. The demo subject uses encodeURIComponent on the translated hero.cta label. src/config/contact.ts:2 gives the exact support address.",
+    "The Science page at lines 89 and 400 sends only program=science. Its arrival shows the existing program and next-step labels without a demo subject.",
+    "src/locales/pages/home.ts:66,292,518 and src/locales/pages/products/science-advantage.ts:8,192,374 supply the existing English, Thai, and Chinese labels.",
+    "build-graph inspect found both route exports. The graph returned no caller edges. Source inspection found six argument-free calls across five test files. All five files ran successfully.",
+    "The isolated Red replay gave six expected failures and 34 passes. The Green run passed all 40 tests in nine files. Both results match tasks 1.1 and 1.2.",
+    "App lint exited 0 with one existing warning at src/__tests__/www-reading-card.red.test.ts:3. The app type check exited 0.",
+    "No track test-strategy.md exists. The review used spec sections 1-6, plan tasks 1.1-1.2, red-tests.md, both role logs, archived F-02, and the Science card.",
+    "A-5 requires the separate UX review at 390 and 1440 px in English and Thai. This role did not start a server or certify A-5.",
+    "m1 caught: case-insensitive request. Contact case 5 failed on DEMO (exit 1; one failure).",
+    "m2 caught: take the first repeated request value. Contact case 6 failed (exit 1; one failure).",
+    "m3 caught: add the demo subject on generic arrivals. Contact cases 1, 3, 5, and 6 failed (exit 1).",
+    "m4 caught: use the unencoded locale label. Contact case 7 failed on spaces (exit 1; one failure).",
+    "m5 caught: render the raw request in a paragraph. Contact case 5 found DEMO in the page text (exit 1; one failure).",
+    "m6 caught: show the demo purpose for Science alone. Contact case 3 failed (exit 1; one failure).",
+    "m7 caught: leave the hero mailto bare. Contact cases 2, 4, and 7 failed (exit 1).",
+    "m8 caught: keep the impact href at /contact. The impact CTA test failed (exit 1; one failure).",
+    "m9 caught: use request=Demo for the hero href. The hero CTA test failed (exit 1; one failure).",
+    "m10 caught: ignore searchParams. Contact cases 2, 3, 4, and 7 failed (exit 1).",
+    "p1 survived: move the hero next step below the cards into the closing CTA. The complete Green selection passed (40/40).",
+    "p2 survived: accept program values case-insensitively. The complete Green selection passed (40/40).",
+    "p3 survived: omit the next step on Science-only arrivals. The complete Green selection passed (40/40).",
+    "p4 survived: return /contact instead of a bare mailto for a supplied query with no known value. The complete Green selection passed (40/40).",
+    "Final HEAD matched the initial HEAD. No other commit landed. The existing changes outside the reviewed files remained out of scope.",
+    "The shell denied removal of /tmp/opencode/www-review-a-home. The isolated copies remain there."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 9ea63b4ab..ea8ef87f6; git diff --check 9ea63b4ab..ea8ef87f6; git diff 9ea63b4ab..ea8ef87f6 -- apps",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run \"(home)/page.test\" \"contact/page.test\" phase-4 no-gse-in-customer-copy && pnpm --filter www-reading-advantage lint && pnpm --filter www-reading-advantage exec tsc --noEmit'",
+    "Wrapped build-graph inspect and callers for Home and ContactPage. Used source and the app type check for caller coverage.",
+    "Created the isolated app with git archive ea8ef87f6. Replaced only the two production pages with their phase-base versions for the Red replay.",
+    "Ran each mutant independently with /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c and the installed Vitest binary. Used the corresponding contact or home tests for m1-m10."
+  ],
+  "changed_files": ["measure/runs/www_home_demo_handoff_20261212/review-a-ea8ef87.json", "measure/runs/www_home_demo_handoff_20261212/review-a-ea8ef87.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"contact/page.tsx:51-93 implements the value branches and the localized mailto rule; A-5 still needs the scheduled browser review."},
+    {"axis":"test_meaning","score":3,"evidence":"All ten requested mutations failed, but p1 through p4 each passed 40 tests with incorrect behavior."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --stat 9ea63b4ab..ea8ef87f6 shows only the two planned pages, their tests, and Measure records."},
+    {"axis":"evidence_quality","score":5,"evidence":"Independent runs reproduced six Red failures, 40 Green passes, and successful lint and type checks."}
+  ]
+}

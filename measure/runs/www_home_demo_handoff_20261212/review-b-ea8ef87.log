@@ -1,0 +1,36 @@
+Review B (security and data handling) of www_home_demo_handoff_20261212 at ea8ef87. Verdict: pass.
+Counts: Blocker 0, Major 0, Minor 2 (B-1, B-2).
+Scope: git diff 9ea63b4ab..ea8ef87f6 -- apps (four files, all in apps/www-reading-advantage). HEAD was ea8ef87f6c7cb92f1161b64456538bf974c726b4 before and after. No commit of another track landed. No production code under apps/ changed during the run.
+Security applicability: applicable. The contact page reads a request-time query value on a public page.
+
+### Answers
+1. Injection into the mailto href: pass. The query is used only in `query?.request === "demo"` and `query?.program === "science"` (contact/page.tsx:52-53). Each gives a boolean. The subject is encodeURIComponent of the locale label `pages.home.hero.cta`, and it exists only when the request is the exact string demo. No query value reaches the href, the text, or an attribute. A plain Node run of those two lines on 30 odd inputs gave true only for the exact strings. CR/LF, spaces, a percent-encoded value, unicode, a 200 000-character value, arrays, request[], __proto__, constructor, toString, and HTML or script text all gave false.
+2. Type safety: pass, except a rejected Promise (B-1). No props, null, {}, undefined, and every non-object value give the generic view. The legacy tests that call ContactPage() with no argument pass.
+3. The Promise prop: awaited once (one await expression, one then call on a counted thenable). The diff adds no cookies, headers, or useSearchParams. The page already renders per request, because next-intl 4.13.0 reads headers() for the locale and src has no setRequestLocale, so the new read changes nothing for caching.
+4. Navigation: pass. The new hrefs are the fixed string /contact?request=demo and a constant mailto address with an optional encoded label. No user value forms a path.
+5. Locale labels: pass. The encoded subjects of en, th, and zh are valid UTF-8 percent-encoding and round-trip to the label. The space is %20.
+6. Privacy and logging: pass. Nothing logs the query. The diff adds no third party call. The metadata does not read the query.
+
+### Findings
+- B-1 [Minor] contact/page.tsx:51: a rejected searchParams Promise is not caught, so the page throws. A visitor cannot cause it. No fix needed, because a try/catch would also swallow Next's dynamic-rendering signals. Record it as an accepted edge.
+- B-2 [Minor] contact/page.test.tsx cases 5 and 6: the tests check page text and mailto hrefs only. They do not check other attributes or innerHTML, and they have no case for CR/LF, unicode, a long value, request[], a hostile key, or a non-object searchParams. No wrong output reaches a user today. Tech-debt is an acceptable route.
+
+### Limits of this run
+The throwaway render checks under /tmp/opencode/www-review-b-home did not run. The write tool returned "Permission denied: edit". A shell cp returned "Permission denied: shell". I did not use another route. I removed the symlink and the empty directory that I had made there. Nothing remains under that path. Static reading of the exact lines, the Node run, and the repo tests (9 files, 40 tests passed through heavy-run.sh) replace those checks. tsc, lint, next build, and the UX browser review did not run.
+A2 and A6 do not apply to this diff.
+
+Files: measure/runs/www_home_demo_handoff_20261212/review-b-ea8ef87.json and measure/runs/www_home_demo_handoff_20261212/review-b-ea8ef87.log
+
+MEASURE_AGENT_RESULT
+run_id: 10432
+role: review-b
+status: pass
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: none
+tests_run: vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy via heavy-run.sh (exit 0, 9 files, 40 tests passed); node -e on the exact query-read lines and on the three locale labels (no file written); throwaway render under /tmp not run (write and copy denied)
+files: measure/runs/www_home_demo_handoff_20261212/review-b-ea8ef87.json, measure/runs/www_home_demo_handoff_20261212/review-b-ea8ef87.log
+plan_updates: none
+known_failures: none
+handoff: Verdict pass, no Blocker. HEAD stayed ea8ef87f6 and no other track landed. Send B-1 and B-2 (both Minor) to the orchestrator. B-1 needs no code change. B-2 is one extra test and may go to measure/tech-debt.md. The throwaway render under /tmp could not run, because this role has no write or copy permission there. The orchestrator can accept the static proof or rerun that check with a role that has the permission.
+END_MEASURE_AGENT_RESULT

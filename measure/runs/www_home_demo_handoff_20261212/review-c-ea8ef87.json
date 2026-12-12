@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "www_home_demo_handoff_20261212",
+  "phase": "Phase 1: Keep the home demo purpose at contact",
+  "baseline_sha": "9ea63b4ab5cc347b82ed763477ffdf21fb35c95f",
+  "phase_base_sha": "9ea63b4ab5cc347b82ed763477ffdf21fb35c95f",
+  "role_base_sha": "ea8ef87f6c7cb92f1161b64456538bf974c726b4",
+  "audited_head_sha": "ea8ef87f6c7cb92f1161b64456538bf974c726b4",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The home demo request reaches all three email drafts in English and Thai. No Blocker. Two Major findings concern the Science handoff and tap height.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-1 [Major] review-c: Science buyers click “Request Demo” or “ขอสาธิต” but see only “Science Advantage” and a general email instruction. All three drafts omit both the demo request and the program. The buyer must supply both again. This follows spec.md rules (b) and A-8; it is a gap between the two specified flows, not a Green implementation error. Evidence: products/science-advantage/page.tsx:89,400 and contact/page.tsx:52-64,74-84.",
+    "C-2 [Major] review-c: All five changed links fall below the requested 44 px tap height. Both home links and the contact hero and closing links use h-10 (40 px). The contact email card uses h-9 (36 px). These sizes predate this patch. Give these links a local 44 px minimum without resizing unrelated buttons. Evidence: (home)/page.tsx:134,427; contact/page.tsx:91,123,244; hero-section.tsx:175; ui/button.tsx:27-31."
+  ],
+  "evidence": [
+    "Both HEAD checks returned ea8ef87f6c7cb92f1161b64456538bf974c726b4. No other commit landed. The reviewed app source had no working-tree changes.",
+    "The phase diff under apps contains only the home page, contact page and their tests. red-tests.md rows H-1–H-3 and C-1–C-7 define the route and email contract.",
+    "Real Link markup contained /en/contact and /th/contact with request=demo, program=science and both together. The in-process proxy returned 200 for all six requests and preserved each query. The Link did not prefix mailto. No server or network request was used.",
+    "With neither value, unknown values, or a repeated request, both locales kept the original subtitle and bare address. contact/page.tsx:51-53 checks each key independently.",
+    "Home buyers see “Contact Us” or “ติดต่อเรา”, the existing introduction, then “Book a 20-min demo” or “จองสาธิต 20 นาที”. The next line says “Send us an email and we'll get back to you as soon as possible.” In Thai it says “ส่งอีเมลถึงเราและเราจะติดต่อกลับโดยเร็วที่สุด”. This identifies email as the next step, not a completed booking.",
+    "With both values, the hero places “Science Advantage” between the localized demo label and the email instruction. The support cards follow the hero. They offer alternatives without implying that the booking is complete. The draft carries the demo label, not the program, as specified.",
+    "The local render used the real contact page, HeroSection, Link and en/th dictionaries. An in-memory translator replaced the request-scoped translation lookup. Twelve renders each produced one h1 and three matching mailto links. Both address labels identify the recipient. The closing label reads “Email Us” or “อีเมล”.",
+    "In demo views, each draft subject decoded to the localized home label. English encoded spaces as %20. Thai encoded the Thai characters and spaces. No query value supplied display text or subject text.",
+    "hero-section.tsx:145-163 renders the contact h1 and paragraph container. contact/page.tsx:74-87 uses consecutive paragraphs, not headings or inactive controls. The sections use h2, cards use h3 and the QR subsection uses h4.",
+    "globals.css:61,75-76,143-144 and DESIGN.md:5,8,35 supply the text colors or their base tokens. Body #55534e against the darkest hero stop, sky-100 (oklch(95.1% 0.026 236.824)), gives 6.69:1. The primary link pair (#f8fafc/#0f172a) gives 17.06:1. The white link pair (#0f172a/#ffffff) gives 17.85:1.",
+    "ui/button.tsx:8 supplies a 2 px keyboard focus ring (#146ef5) to all five anchors. Its contrast against sky-100 is 3.99:1. On the closing white button it contrasts with white, but only 1.64:1 with the surrounding sky-800.",
+    "The phase diff changes no locale file, price, date, duration or claim. home.ts:66,216,292,442 already contains both home labels. The localized purpose repeats the existing 20-minute duration.",
+    "The wrapped Vitest command passed 51 tests across 10 files. JSDOM reported CSS parse warnings. Token calculations and class definitions supplied the style evidence; this was not a viewport inspection."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before and after); git diff --name-only ea8ef87f6..HEAD -- apps; git status --short -- apps/www-reading-advantage/src",
+    "git diff --name-only 9ea63b4ab..ea8ef87f6 -- apps; git diff 9ea63b4ab..ea8ef87f6 -- apps",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy 'science-advantage/page.test'\"",
+    "Two heavy-run.sh -c probes used pnpm exec tsx -e from the www app: renderToStaticMarkup(Link) plus middleware(NextRequest), then renderToStaticMarkup(ContactPage) plus JSDOM.",
+    "python3 -c calculated WCAG relative luminance from the sRGB and OKLCH tokens."
+  ],
+  "changed_files": ["measure/runs/www_home_demo_handoff_20261212/review-c-ea8ef87.json", "measure/runs/www_home_demo_handoff_20261212/review-c-ea8ef87.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"Twelve localized renders matched spec.md A-6 through A-9, but ui/button.tsx:27-31 falls below the requested tap height."},
+    {"axis":"test_meaning","score":4,"evidence":"red-tests.md identifies six failing-first assertions, but src/test/setup.ts:5-18 replaces the locale-aware Link."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-only 9ea63b4ab..ea8ef87f6 -- apps lists only the two pages and their tests."},
+    {"axis":"evidence_quality","score":5,"evidence":"The wrapped probes checked six proxy responses and twelve localized renders, and the wrapped Vitest run passed 51 tests."}
+  ]
+}

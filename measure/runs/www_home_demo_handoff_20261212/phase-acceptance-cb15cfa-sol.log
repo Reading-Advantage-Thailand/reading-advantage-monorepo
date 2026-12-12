@@ -1,0 +1,33 @@
+Phase acceptance repeat, run 10514, openai/gpt-6.2-sol#high.
+Phase base: 9ea63b4ab5cc347b82ed763477ffdf21fb35c95f.
+Role base and audit target: cb15cfa26ec3a9f086fe3287a568cdb31ff2e719.
+Checkout HEAD at start: f5bc7f18c0a6ae6d1d5a12c53b808a075c5f6608.
+Checkout HEAD at the role gate: d3a9a4691e50522ad6bc5cf9b4c358550c65a058.
+d3a9a4691 landed during the run and changes only the Phase 2 closeout task line.
+
+The audit target is an ancestor, not the current HEAD.
+The app diff since the audit target is empty. Only Measure records and the V2 pin changed.
+The V2 pin refresh changes generated hashes, not the app behavior. The range is not limited to test files and measure/runs/.
+Review A, adversarial and UX browser match cb15cfa26. Review B and Review C do not. Their ranges contain plan and metadata edits.
+The result JSON cites the old plan and spec, app behavior, tests and current tech-debt entry.
+
+The wrapped Vitest command passed 58 tests in 10 files (exit 0). Lint exited 0 with one old warning. The type check exited 0.
+The role gate with baseline cb15cfa26 exited 1. Exact output:
+
+FAIL: audit status must be pass, got 'fail'; PA-10 [Blocker] phase-acceptance: Audited cb15cfa26ec3a9f086fe3287a568cdb31ff2e719 is not current HEAD. HEAD started at f5bc7f18c and advanced to d3a9a4691. The range touches the plan, registry, tech debt and V2 pin, so it does not meet the test-only exception.; PA-11 [Blocker] phase-acceptance: No passing Review B or Review C result targets cb15cfa26ec3a9f086fe3287a568cdb31ff2e719. The earlier results target ea8ef87f6 and b2a6dbc54. Both ranges to cb15cfa26 touch plan, metadata and Red records outside measure/runs/.
+
+The gate rejects the audit status. It does not independently report a missing or stale file.
+
+MEASURE_AGENT_RESULT
+run_id: 10514
+role: phase-acceptance
+status: blocked
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: none
+tests_run: Wrapped Vitest exit 0 (58 passed); app lint exit 0; tsc --noEmit exit 0; role gate exit 1 (PA-10 and PA-11).
+files: measure/runs/www_home_demo_handoff_20261212/phase-acceptance-cb15cfa-sol.json, measure/runs/www_home_demo_handoff_20261212/phase-acceptance-cb15cfa-sol.log
+plan_updates: none
+known_failures: The audit target is not the current HEAD. Review B and Review C do not target the audit target.
+handoff: Orchestrator: align the checkout, audit target and required prerequisite results before rerunning acceptance. Preserve the historical artifacts.
+END_MEASURE_AGENT_RESULT

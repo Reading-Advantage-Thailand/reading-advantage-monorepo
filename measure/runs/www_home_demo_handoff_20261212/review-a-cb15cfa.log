@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10473
+role: review-a
+status: pass
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: none
+tests_run: Wrapped Green command: 58 passed. App lint and tsc --noEmit exited 0. Mutations: 18 caught, six survived.
+files: measure/runs/www_home_demo_handoff_20261212/review-a-cb15cfa.json, measure/runs/www_home_demo_handoff_20261212/review-a-cb15cfa.log
+plan_updates: none
+known_failures: No Blocker. A-8 (Minor): red-tests.md:114 records 57 instead of 58.
+handoff: Orchestrator: route contrast and layout to the UX browser review. Record A-8 as tech debt. Cleanup denied: /tmp/opencode/www-review-a-home4.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,30 @@
+Final acceptance log, track www_home_demo_handoff_20261212, audited HEAD d3a9a4691e50522ad6bc5cf9b4c358550c65a058.
+Route: claude-agent/sonnet#xhigh. Result file: measure/runs/www_home_demo_handoff_20261212/final-acceptance-d3a9a46.json.
+
+Verdict: pass. No blocking finding. Eight nonblocking items (FA-1 to FA-8).
+
+Checks:
+1. Phase acceptance: phase-acceptance-cb15cfa.json passes at cb15cfa26. The role gate of the brief prints PASS, exit 0. Later commits d1d6f9952, d4129beb6, d53d3fd13, f5bc7f18c and d3a9a4691 are covered: the only path of the track in git diff --name-only cb15cfa26 HEAD is plan.md.
+2. Plan: tasks 1.1 to 1.5 are [x] with resolving shas (6c5ba4f12, 97cda94cf, 150aa9c4f, 61b555a24, a98811409). Task 2.1 is the only open task, a [b] line with deferred:closeout. No pinned count outside indented lines. No deferred:pm, no deferred:spend. Spec criteria A-1 to A-11 hold.
+3. Gates through heavy-run.sh on this head: test command exit 0 (10 files, 58 passed); app lint exit 0 (0 errors, 1 old warning in an untouched file); tsc --noEmit exit 0; bash measure/doctor.sh exit 0. The V2 pin equals the HEAD snapshot hash 5da68a9b (read-only check, no refresh).
+4. git diff --stat 9ea63b4ab..d3a9a4691 -- apps lists the two page.tsx files and three test files. git diff --name-only cb15cfa26..d3a9a4691 lists measure/ paths and the one pin json.
+5. Tech debt: wc -l prints 50. Line 51 holds A-8, B-1, C-1, C-2 and the six jsdom-unjudgeable mutations. The true line count is 51 (FA-1).
+6. Stale artifacts: each result names its head. The escalation key in metadata.json explains the third round. A5, A6 and A9 hold.
+
+Deviations: the claude family is shared with the phase acceptance and Review B (PM order of 2026-12-12 13:30); Reviews B and C are bound to earlier heads with production code unchanged since 97cda94cf; the track base is the phase baseline 9ea63b4ab.
+Superseded noise (status fail, openai run 10514): phase-acceptance-f5bc7f1.json and .log, phase-acceptance-cb15cfa-sol.json and .log.
+
+HEAD before and after the run: d3a9a4691e50522ad6bc5cf9b4c358550c65a058. No commit landed.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: www_home_demo_handoff_20261212
+phase: track review
+commits: none
+tests_run: test command exit 0 (10 files, 58 passed); app lint exit 0 (0 errors); tsc --noEmit exit 0; bash measure/doctor.sh exit 0; phase-acceptance role gate exit 0; final-acceptance role gate on this result exit 0 (PASS: final-acceptance gate passed); V2 pin equals the HEAD snapshot hash
+files_changed: measure/runs/www_home_demo_handoff_20261212/final-acceptance-d3a9a46.json, measure/runs/www_home_demo_handoff_20261212/final-acceptance-d3a9a46.log
+plan_updates: none
+known_failures: none
+handoff: Route to measure-closeout. The closeout role archives the card, aligns the registry description with metadata.json (FA-2), fixes the tech-debt line count (FA-1), and pushes master. Mark deferred:closeout 2.1 done with its sha.
+END_MEASURE_AGENT_RESULT

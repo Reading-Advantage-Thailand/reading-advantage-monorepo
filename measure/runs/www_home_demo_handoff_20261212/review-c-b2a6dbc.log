@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10446
+role: review-c
+status: pass
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: none
+tests_run: No rerun. The round diff changed only the contact test under apps.
+files: measure/runs/www_home_demo_handoff_20261212/review-c-b2a6dbc.json; measure/runs/www_home_demo_handoff_20261212/review-c-b2a6dbc.log
+plan_updates: none
+known_failures: C-1 and C-2 remain nonblocking.
+handoff: The earlier pass stands. Route C-1 to the Science follow-up and C-2 to UX group G-7.
+END_MEASURE_AGENT_RESULT

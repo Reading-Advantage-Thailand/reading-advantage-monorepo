@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10435
+role: review-a
+status: fail
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: none
+tests_run: Wrapped Vitest: Red 6 failed, 34 passed; Green 40 passed. App lint and tsc --noEmit exited 0. Vitest caught m1-m10. Each additional probe p1-p4 passed all 40 tests.
+files: measure/runs/www_home_demo_handoff_20261212/review-a-ea8ef87.json, measure/runs/www_home_demo_handoff_20261212/review-a-ea8ef87.log
+plan_updates: none
+known_failures: A-1: the next step can leave the hero. A-2: generic email links can disappear. A-3: program case can be ignored. A-4: the test bypasses the types.
+handoff: Green: strengthen the contact tests without changing the working pages. Route A-1 through A-4. The shell denied cleanup of /tmp/opencode/www-review-a-home.
+END_MEASURE_AGENT_RESULT

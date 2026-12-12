@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10460
+role: review-a
+status: fail
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: none
+tests_run: Wrapped Vitest: 57 passed. App lint and tsc --noEmit exited 0. Mutations: 16 caught, one survived. A visibility assertion caught the survivor in four tests.
+files: measure/runs/www_home_demo_handoff_20261212/review-a-33d1ef2.json, measure/runs/www_home_demo_handoff_20261212/review-a-33d1ef2.log
+plan_updates: none
+known_failures: A-7: all 57 tests pass with an invisible hero next step. A-5 and A-6 are fixed.
+handoff: Orchestrator: escalate A-7 at the round limit. Do not start another fix round. Cleanup denied: /tmp/opencode/www-review-a-home3.
+END_MEASURE_AGENT_RESULT

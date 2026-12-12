@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "www_home_demo_handoff_20261212",
+  "phase": "Phase 1: Keep the home demo purpose at contact",
+  "baseline_sha": "9ea63b4ab5cc347b82ed763477ffdf21fb35c95f",
+  "phase_base_sha": "9ea63b4ab5cc347b82ed763477ffdf21fb35c95f",
+  "role_base_sha": "b2a6dbc543416c832ac9e65f47623e2f00e41b29",
+  "audited_head_sha": "b2a6dbc543416c832ac9e65f47623e2f00e41b29",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "The earlier pass stands. Only the contact test changed under apps; the pages, locale routes and email actions are unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": ["C-1 [Major] review-c: The Science email omits the demo purpose and program. The follow-up card owns this finding.", "C-2 [Major] review-c: Five links have tap heights below 44 px. UX group G-7 owns this finding."],
+  "evidence": ["Both HEAD checks returned b2a6dbc543416c832ac9e65f47623e2f00e41b29.", "The phase diff includes both pages and their tests. The round diff includes only contact/page.test.tsx. At line 226, the test now checks the order of all three hero lines.", "review-c-ea8ef87.json records the six locale route checks and twelve contact renders for the unchanged production code."],
+  "commands": ["git rev-parse HEAD", "git diff ea8ef87f6..HEAD -- apps", "git diff --name-only 9ea63b4ab..HEAD -- apps", "git status --short -- apps/www-reading-advantage/src"],
+  "changed_files": ["measure/runs/www_home_demo_handoff_20261212/review-c-b2a6dbc.json", "measure/runs/www_home_demo_handoff_20261212/review-c-b2a6dbc.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"The diff since ea8ef87f6 contains no production change to either reviewed flow."},
+    {"axis":"test_meaning","score":4,"evidence":"contact/page.test.tsx:226 now checks line order, but src/test/setup.ts:5 still mocks Link."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-status ea8ef87f6..HEAD -- apps returned only contact/page.test.tsx."},
+    {"axis":"evidence_quality","score":5,"evidence":"git diff ea8ef87f6..HEAD -- apps binds the earlier route and render evidence to unchanged production files."}
+  ]
+}

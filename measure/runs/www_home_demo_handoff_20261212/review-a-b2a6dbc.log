@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10445
+role: review-a
+status: fail
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: none
+tests_run: Wrapped Vitest: 42 passed. App lint and tsc --noEmit exited 0. All four routed probes failed as expected. Six of nine new mutations failed. Three passed all 42 tests.
+files: measure/runs/www_home_demo_handoff_20261212/review-a-b2a6dbc.json, measure/runs/www_home_demo_handoff_20261212/review-a-b2a6dbc.log
+plan_updates: none
+known_failures: A-5: the hero test accepts duplicate or incorrect purpose labels. A-6: the generic test misses raw query text that React escapes in HTML.
+handoff: Green: restore exact, unique hero labels and the DOM text check. Keep the order and attribute checks. Do not change production. Cleanup denied: /tmp/opencode/www-review-a-home2.
+END_MEASURE_AGENT_RESULT

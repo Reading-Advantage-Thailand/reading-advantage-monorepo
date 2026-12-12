@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "www_home_demo_handoff_20261212",
+  "track_id": "www_home_demo_handoff_20261212",
+  "phase": "track setup",
+  "round": "r2",
+  "baseline_sha": "3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d",
+  "audited_head_sha": "3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d",
+  "route": "claude-agent/sonnet#xhigh",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Pass. No Blocker. The revision fixes F1 to F10 of round 1 as written. The arrival rules cover each case of the value table, the targeted test command exits 0 today, and the checker lists Phase 1 (2/2 remaining) and Phase 2 (1/1 remaining). Two new Majors (F11, F12) and three new Nits (F13 to F15) go to the next remediation. F11: plan case 1 and A-6 say one mailto anchor, but the page has three. F12: the next-step half of A-3 and A-7 already holds on master, because the email card shows the same text.",
+  "paraphrase": {
+    "proposes": "This track keeps the demo purpose from the home page to the contact page. Both home demo links, `hero.cta` and `impact.cta`, get the string href `/contact?request=demo`. The contact page takes an optional `searchParams` Promise prop and treats only the exact strings `demo` and `science` as known values. For a known value it shows existing locale lines in the hero (the purpose line, the program line, and the next-step line), and one shared `mailtoHref` carries the subject `pages.home.hero.cta` only for `request=demo`. The change adds no Thai string, claim, price, date, or number and stays in apps/www-reading-advantage.",
+    "current_system": "Per the spec, both home demo links point to the plain `/contact` route. The contact page takes no props and shows one view to every visitor, with the hero subtitle `pages.contact.subtitle`. Its three mailto links (lines 59, 90, and 211) point to the support address with no subject. The Science card, which is done, sends only `/contact?program=science`, so the contact page needs a rule for a program value without a request. Five existing tests call `ContactPage()` with no argument, so the generic view must stay the result of a call without props."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F11 [Major] plan 1.1 case 1, spec §2 A-6: Case 1 says 'one anchor whose href is exactly `mailto:support@reading-advantage.com`' and A-6 says 'one mailto href exactly'. The generic view has three mailto anchors (hero action `contact/page.tsx:59`, email card `:90`, bottom action `:211`), and spec §1 and A-2 say that all three use the same `mailtoHref`. A test that counts anchors finds three on master and after Green, so the literal wording cannot hold. Edit: in case 1 write 'each of the three mailto anchors has the href exactly `mailto:support@reading-advantage.com`'. In A-6 write 'each of the three mailto links has the href exactly `mailto:support@reading-advantage.com`'. Rationale: a count that no diff can meet misleads the Red author. The Red control case would fail on master, so the author finds it early, and this is why it is not a Blocker.",
+    "F12 [Major] spec §2 A-3 and A-7, plan 1.1 case 2: The next-step half of A-3 and A-7 ('the next-step line shows') already holds on master, because the email card shows `pages.contact.email.description` in every view (`contact/page.tsx:88`). Only plan case 2 ('two elements hold') makes the claim falsifiable. A reviewer who checks A-7 alone cannot tell the first view from the second. Edit: in A-7 write '`request=demo`: the purpose line `pages.home.hero.cta` shows, and `pages.contact.email.description` shows in two elements (the hero line and the email card)'. Write the same two-element count in A-3. Rationale: an acceptance criterion must fail on master to prove the change.",
+    "F13 [Nit] spec §4 Files row 2: The row cites `contact/page.tsx:57-61`, but the Source line in §1 cites the lines `59,90,211` and the email action spans those three lines. Edit: write `contact/page.tsx:57-61,90,211` in the row. Rationale: the file table and the source line name different ranges for the same work.",
+    "F14 [Nit] spec §1 rule (b), plan Rules and cases 1 and 2, plan 1.2: ASD-STE100 sample of 22 sentences gave five violations. Rule (b) is one sentence of about 75 words. The plan Rules sentence about the roles has 35 words. Cases 1 and 2 have about 34 and 32 words. Plan 1.2 'Add the optional prop ... and await it' gives two instructions in one sentence. Edit: split each sentence at its semicolons and commas into sentences of 25 words or less, one instruction each. Rationale: the global writing rules limit sentence length and instructions per sentence.",
+    "F15 [Nit] plan 1.2, spec §2 A-4: A-4 requires `tsc --noEmit`, but plan 1.2 runs only the app lint command. Edit: add 'Run `pnpm --filter www-reading-advantage exec tsc --noEmit`.' to plan 1.2 after the lint instruction. Rationale: a gate in the spec has no step in the plan that the implementer runs."
+  ],
+  "evidence": [
+    "HEAD was 3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d at the start of the review. HEAD then moved to 129f67796dc9dc92dc3d4e3d1021c68cc5ca17e8: the commit 'chore(measure): checkpoint 8961412 and closeout handoff (track_id: www_science_demo_link_20261212)' changed only measure/tech-debt.md and measure/tracks/www_science_demo_link_20261212/plan.md. The spec.md, plan.md, and metadata.json of this track are identical at both HEADs (an empty git diff). The audited head is 3cf05fa.",
+    "Standard read: ~/.agents/skills/measure/references/spec-review.md. The track holds no spec-review.md, and the role did not read one.",
+    "Commits since round 1 (896141298): c95ee5980 and 3cf05fa87. They changed spec.md and plan.md of this track and of www_managed_service_link_20261212. The Managed Service files were not reviewed.",
+    "F1 fixed: spec lines 19-25 define rules (a) known values, (b) arrival elements with the keys `pages.home.hero.cta`, `pages.products.scienceAdvantage.hero.title`, and `pages.contact.email.description` in place of `pages.contact.subtitle`, and (c) the generic view. Lines 46-51 (A-6 to A-11) cover neither, demo, science alone, both, unknown values (wrong case `DEMO`, empty, `math`, `<script>`), and a repeated key. The value table has no gap: any pair of values reduces to the known or absent form by rule (a). The keys exist: `pages.products.scienceAdvantage.hero.title` is 'Science Advantage' in en (line 8), th (192), and zh (374) of src/locales/pages/products/science-advantage.ts, and the Science page already calls `getScopedI18n('pages.products.scienceAdvantage')`.",
+    "F2 fixed: spec line 29 defines one `mailtoHref` for the three links, with the subject `encodeURIComponent(label)` only for `request=demo` and the exact `mailto:${contactDetails.supportEmail}` in every other case. A-2 (line 42) says 'each mailto link'. The existing test `phase-4-contact-authority.red.test.tsx:133-140` keeps passing in the generic view.",
+    "F3 fixed: spec line 17 and plan 1.1 and 1.2 (lines 12 and 21) name both links, the edit of the existing impact test at page.test.tsx:71-81 (checked: lines 71-81 hold that test), and the two `/mastery-advantage` links as the edge case.",
+    "F4 fixed: spec line 53 and plan line 8 hold the targeted test command, and A-4 (line 44) records that the failure of primary-page-images.test.ts predates the card. I ran the command through heavy-run.sh: exit 0, 8 test files passed, 31 tests passed. The six `phase-4*` files, the home test, and `no-gse-in-customer-copy` exist and pass. The filter 'contact/page.test' matches no file yet, which the new test file will change.",
+    "F5 fixed: spec line 27 names the optional prop `searchParams?: Promise<{ [key: string]: string | string[] | undefined }>`, says the page awaits it, rules out `useSearchParams`, and requires `ContactPage()` with no argument to render the generic view. The words 'and its caller' are gone from spec.md and plan.md (grep finds none). Plan 1.1 shows the call `ContactPage({ searchParams: Promise.resolve({ ... }) })`.",
+    "F6 fixed: plan lines 13-19 list seven cases (neither, demo, science alone, both, unknown values, repeated key, encoding with an overridden mock) and leave the Thai check to the UX browser review role. HeroSection has no IntersectionObserver (grep finds none), as plan line 20 says.",
+    "F7 fixed: plan line 7 says Review B applies, and spec line 63 says the page renders no query value.",
+    "F8 fixed: 'its caller' and 'request purpose' are gone, 'G-1' is replaced by the Science card id (spec lines 25 and 72), and the purpose line and the next-step line have keys. 'G-2' remains only in the Source line, as the name of the finding group in the archived findings.md.",
+    "F9 fixed: plan line 22 is a blank line before `## Phase 2: Closeout`.",
+    "F10 partly fixed: A-1, the §4 row, and the §3 sentence are fixed. New long sentences are in F14.",
+    "Contract with the Science card: its spec §1 sets the string href `/contact?program=science`, says this card reads `program`, and says the contact page may show the generic view until this card ships. Its link carries no `request` key, and rule (b) defines that arrival (program line and next-step line, no subject). The two specs agree. That card is done, so this card must not change its href, and it does not.",
+    "Hard limits hold: every rendered line and the subject come from an existing key. A grep of spec.md and plan.md finds no `deferred:pm` and no pinned test count. The zh strings exist for the three keys, so the three locales need no new string.",
+    "Plan check: the checker status lists '[226] www_home_demo_handoff_20261212 -- Phase 1: Keep the home demo purpose at contact (2/2 remaining)' and '[227] ... Phase 2: Closeout (1/1 remaining)'. Phase 1 holds Red (1.1) and Green (1.2). Phase 2 holds the closeout (2.1). The reviews, the adversarial pass, the UX browser review, and the acceptances are in the Rules line, not in plan tasks.",
+    "Mailto count: HeroSection renders the cta action once in the centered layout that the contact page uses (`alignment='center'`, no `productLogo`). The page has the hero action (line 59), the email card (line 90), and the bottom action (line 211). That is three anchors (F11).",
+    "Not verified: the whole suite and `tsc --noEmit` were not run, and the next-intl `Link` was not read to confirm that it keeps the query of a string href. The UX browser review (A-5) covers the last point."
+  ],
+  "commands": [
+    "git rev-parse HEAD (3cf05fa at start, 129f677 at end; the later commit touched only the Science track)",
+    "git diff --stat 3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d -- measure/tracks/www_home_demo_handoff_20261212 (empty)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy --reporter=dot\" (exit 0, 8 files, 31 tests passed)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . (track lines: Phase 1, 2/2 remaining; Phase 2, 1/1 remaining)",
+    "grep for G-1, caller, request purpose, and deferred:pm in spec.md and plan.md (no stale term)",
+    "read: spec.md, plan.md, hero-section.tsx, contact/page.tsx, science-advantage page.tsx, the Science card spec.md and plan.md"
+  ],
+  "changed_files": [
+    "measure/runs/www_home_demo_handoff_20261212/spec-review-3cf05fa.json",
+    "measure/runs/www_home_demo_handoff_20261212/spec-review-3cf05fa.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

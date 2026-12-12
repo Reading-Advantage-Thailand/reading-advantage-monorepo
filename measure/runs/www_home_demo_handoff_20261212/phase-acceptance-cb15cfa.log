@@ -1,0 +1,44 @@
+# Phase acceptance role log — Home demo handoff
+
+Track: `www_home_demo_handoff_20261212`.
+Phase: Phase 1: Keep the home demo purpose at contact.
+Role: phase-acceptance. Session: Phase Accept · P1 · www_home_demo_handoff.
+Route: claude-agent/sonnet#xhigh (run_id 10477).
+phase_base_sha: 9ea63b4ab5cc347b82ed763477ffdf21fb35c95f.
+role_base_sha and audited_head_sha: cb15cfa26ec3a9f086fe3287a568cdb31ff2e719 (HEAD before and after the run).
+
+## Verdict
+
+Pass. Checks 1 to 6 hold. Two deviations are recorded in the result JSON (evidence DEVIATION 1 and 2).
+
+## Checks
+
+1. plan.md: tasks 1.1 to 1.5 are [x] with a resolving last 7-character sha (6c5ba4f, 97cda94, 150aa9c, 61b555a, a988114). No [~]. No deferred line. Phase 2 holds the open task 2.1. No test count outside indented evidence lines. The escalation key in metadata.json is non-empty and matches the three remediation rounds. Result: holds.
+2. Criteria A-1 to A-11: each has a test line, a production line or a UX entry in the result JSON. Result: holds.
+3. Commands through heavy-run.sh at cb15cfa26: test command exit 0 (10 files, 58 passed). App lint exit 0 (0 errors, 1 old warning in an untouched file). tsc --noEmit exit 0.
+4. Hard limits: git diff 9ea63b4ab..cb15cfa26 -- apps lists five files: two page.tsx and three test files. No locale file, no new string, no public claim, price or number. No raw query value is rendered. Result: holds.
+5. src/lib/__tests__/primary-page-images.test.ts predates the card and is not part of the command. Result: holds.
+6. Nonblocking items PA-1 to PA-8 are in the result JSON for measure/tech-debt.md.
+
+## Deviations
+
+1. This acceptance and Review B share the Claude Sonnet family.
+2. Reviews B and C are bound to ea8ef87f6 and b2a6dbc54. Production code is unchanged since 97cda94cf. The later commits changed tests, plans, red-tests.md, metadata.json and run records.
+
+## Role gate
+
+The role gate ran after this file and the result JSON were written. It printed `PASS: phase-acceptance gate passed` and exited 0. The gate checks the result JSON, the result block of this log, and the phase task counts. HEAD stayed cb15cfa26ec3a9f086fe3287a568cdb31ff2e719.
+
+MEASURE_AGENT_RESULT
+run_id: 10477
+role: phase-acceptance
+status: pass
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: none
+tests_run: heavy-run.sh vitest run '(home)/page.test' 'contact/page' phase-4 no-gse-in-customer-copy exit 0 (10 files, 58 passed) | pnpm --filter www-reading-advantage lint exit 0 | pnpm --filter www-reading-advantage exec tsc --noEmit exit 0 | measure_interphase_checks.py role-gate --role phase-acceptance exit 0 (PASS: phase-acceptance gate passed)
+files: measure/runs/www_home_demo_handoff_20261212/phase-acceptance-cb15cfa.json, measure/runs/www_home_demo_handoff_20261212/phase-acceptance-cb15cfa.log
+plan_updates: none
+known_failures: none blocking; nonblocking PA-1 to PA-8 go to measure/tech-debt.md; the whole-suite failure of primary-page-images.test.ts predates the card
+handoff: Orchestrator: record PA-1 to PA-8 in measure/tech-debt.md, then start task 2.1 closeout (mark it [~] first). Deviations: shared family with Review B; Reviews B and C bound to earlier HEADs with production unchanged since 97cda94cf.
+END_MEASURE_AGENT_RESULT

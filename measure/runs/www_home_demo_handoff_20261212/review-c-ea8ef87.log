@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10436
+role: review-c
+status: pass
+track: www_home_demo_handoff_20261212
+phase: Phase 1: Keep the home demo purpose at contact
+commits: none
+tests_run: Wrapped Vitest passed 51 tests across 10 files. Wrapped tsx probes checked six locale routes and twelve contact renders.
+files: measure/runs/www_home_demo_handoff_20261212/review-c-ea8ef87.json; measure/runs/www_home_demo_handoff_20261212/review-c-ea8ef87.log
+plan_updates: none
+known_failures: No Blocker. Two Major findings: Science loses demo intent at email; five tap targets are below 44 px.
+handoff: Orchestrator: retain C-1 as a cross-track copy and route finding. Route C-2 to Green for a local size change.
+END_MEASURE_AGENT_RESULT

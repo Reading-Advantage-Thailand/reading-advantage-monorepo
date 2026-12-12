@@ -1,0 +1,42 @@
+Spec review of www_home_demo_handoff_20261212 at 8961412 (round 1). Verdict: fail.
+HEAD equaled 896141298fc50844c79f5596174b9bc0cafa8c10 before and after the review. The spec, plan, and metadata of the track did not change.
+
+### What this track proposes
+This track changes the home "Book a 20-min demo" action so the visitor keeps the demo purpose on the contact page. The home link gets the string href `/contact?request=demo`. The contact page reads `request` and `program` from the query, shows the request purpose and the next step on arrival, and gives the email action a subject. The subject is the existing localized label `pages.home.hero.cta`. The change stays inside apps/www-reading-advantage and adds no Thai string, claim, price, date, or number.
+
+### How the current system works, per this spec
+Per the spec, the home page links its demo button to the plain `/contact` route. The contact page takes no query value and shows the same view to every visitor. Its main action is a mailto link to the support address with no subject. The sibling Science card sends the string href `/contact?program=science`, and this card owns the contact page that must read it. The spec does not say how the page reads the query, which home demo links change, or what each query value shows.
+
+### Findings
+- F1 [Blocker] spec §1 Fix, §2 A-3, §5, plan 1.1 and 1.2: no arrival behavior for the values of request and program. Program-only (the Science link) is undefined. Edit: add to §1 the rule that only `request=demo` and `program=science` are known and every other value counts as absent. Name the existing keys: `pages.home.hero.cta` (purpose line), `pages.products.scienceAdvantage.hero.title` (program line, "Science Advantage" in en, th, zh), and `pages.contact.email.description` (next-step line). Put them in the hero description in place of `pages.contact.subtitle`. Add one §2 row for each of neither, demo, science, both, unknown, repeated key. A query value is never rendered and never put in the subject.
+- F2 [Blocker] spec §1 Fix, §2 A-2, plan 1.1 and 1.2: the page has three mailto links (contact/page.tsx:59, :90, :211) and the spec names one. A subject in the generic view breaks `phase-4-contact-authority.red.test.tsx:133-140`. Edit: one `mailtoHref` for all three links. With `request=demo` it ends in `?subject=` plus `encodeURIComponent(label)` where label is `pages.home.hero.cta`. Otherwise it is `mailto:support@reading-advantage.com` with no subject. Rewrite A-2 to match.
+- F3 [Blocker] spec §1, §4, plan 1.1 and 1.2: the home page has two demo links with the same label (page.tsx:135 `hero.cta`, page.tsx:428 `impact.cta`; home.ts lines 66, 216, 292, 442). The existing test `(home)/page.test.tsx:71-81` pins the impact href as `/contact`. Edit: both links get `/contact?request=demo`. Red edits the existing impact test. The edge case names the two `/mastery-advantage` links that keep their href.
+- F4 [Blocker] spec §2 A-4 and test command, plan Test command: `pnpm --filter www-reading-advantage test` fails on master because of `src/lib/__tests__/primary-page-images.test.ts` (run alone: 1 failed, 15 passed). Edit: use `pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy` and name the app lint and `tsc --noEmit` in A-4. Note that the whole-suite failure predates the card.
+- F5 [Blocker] spec §1 Fix, §4, plan 1.2: the spec does not name how the page reads the query. Next 16.4.6 gives `searchParams` as a Promise prop (docs page.md lines 67-120). `ContactPage` is an async server component, so `useSearchParams` does not fit. The page is already request-time rendered. Five existing tests call `ContactPage()` with no argument. Edit: name the optional prop `searchParams?: Promise<{ [key: string]: string | string[] | undefined }>`, require `ContactPage()` to render the generic view, delete "and its caller", and show the test call `ContactPage({ searchParams: Promise.resolve({ ... }) })`.
+- F6 [Major] plan 1.1, spec §2 A-1 to A-3: list the cases (neither, demo, science, both, unknown values, repeated key, encoding with an overridden label). Leave Thai to the UX browser review role.
+- F7 [Major] plan Rules (line 7): Review B applies, because a query value enters the page. The Rules sentence holds about 65 words. Edit the Review B clause and split the sentence. Add to §3: the page renders no query value.
+- F8 [Major] spec §1, §2, §5: Comprehension gap: "its caller", "request purpose", "next step", and "G-1" have no definition.
+- F9 [Nit] plan: no blank line before `## Phase 2: Closeout`.
+- F10 [Nit] spec §2 A-1, §4, plan: ASD-STE100 noun clusters "home demo link href" and "contact page query read", and the vague word "scope" in §3.
+
+### Answers to the questions
+Q1. A-1 is falsifiable with vitest: render `Home` as the existing test does, find the anchor named `pages.home.hero.cta`, and assert its href. The setup mock keeps a string href and drops the query of an object href. A-2 and A-3 are not falsifiable as written (F1, F2). The page must read the query through the async `searchParams` prop (F5).
+Q2. The contract with the Science card is not complete. The key names match (`request=demo`, `program=science`). The program-only arrival, which the Science link sends, is undefined. The spec names no arrival element, no key, no rule for unknown values, and no rule for the subject. No new string is needed: the keys of F1 exist. The subject is the label `pages.home.hero.cta`. The spec does not require `encodeURIComponent`, and it does not say that only the two known values count (F1, F2).
+Q3. The hard limits hold if the keys of F1 are used. No new claim, price, date, number, or Thai string. No deploy.
+Q4. The plan has the right shape (Phase 1 with Red and Green, Phase 2 closeout). The checker lists Phase 1 (2/2 remaining) and Phase 2 (1/1 remaining). It holds no pinned count and no deferred:pm. The Red task names two test files but too few cases (F6). Review B is wrongly recorded as not applicable (F7).
+Q5. A sample of 22 sentences gave 5 violations (F7, F8, F10).
+
+Files: measure/runs/www_home_demo_handoff_20261212/spec-review-8961412.json and measure/runs/www_home_demo_handoff_20261212/spec-review-8961412.log
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: www_home_demo_handoff_20261212
+phase: track setup
+commits: none
+tests_run: vitest run (home)/page.test.tsx via heavy-run.sh (6 passed on master); vitest run primary-page-images.test.ts via heavy-run.sh (1 failed, 15 passed on master); interphase status (track listed, Phase 1 2/2 and Phase 2 1/1 remaining); full suite not run
+files_changed: measure/runs/www_home_demo_handoff_20261212/spec-review-8961412.json, measure/runs/www_home_demo_handoff_20261212/spec-review-8961412.log
+plan_updates: none
+known_failures: verdict fail; Blockers F1 (no arrival behavior for the query values), F2 (mailto subject placement and generic view), F3 (two home demo links), F4 (test command cannot pass on master), F5 (searchParams API shape and no-argument calls)
+handoff: Verdict fail with retry_recommendation escalate_human. Revise spec.md and plan.md as the five Blocker edits say, then re-run the role once. The Science card sends only program=science, so F1 must define the program-only arrival. Five existing tests call ContactPage() with no argument, so searchParams must stay optional.
+END_MEASURE_AGENT_RESULT

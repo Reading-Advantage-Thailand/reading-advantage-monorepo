@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "www_home_demo_handoff_20261212",
+  "track_id": "www_home_demo_handoff_20261212",
+  "phase": "Phase 1: Keep the home demo purpose at contact",
+  "round": "r1",
+  "phase_base_sha": "9ea63b4ab5cc347b82ed763477ffdf21fb35c95f",
+  "role_base_sha": "ea8ef87f6c7cb92f1161b64456538bf974c726b4",
+  "audited_head_sha": "ea8ef87f6c7cb92f1161b64456538bf974c726b4",
+  "route": "claude-agent/sonnet#xhigh",
+  "security_applicability": "applicable",
+  "applicability_evidence": [
+    "apps/www-reading-advantage/src/app/[locale]/(marketing)/contact/page.tsx:51-53 reads a request-time query value on a public page.",
+    "apps/www-reading-advantage/src/app/[locale]/(marketing)/(home)/page.tsx:135,428 sends visitors to that page with a query."
+  ],
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Pass. No Blocker, no Major, two Minor. The contact page reads the query only in two exact string comparisons (page.tsx:52-53). Each comparison gives a boolean. No query value reaches the href, the text, or an attribute. The subject is encodeURIComponent of an existing locale label, added only for the exact value demo. The new hrefs are fixed strings. The subject is valid UTF-8 percent-encoding in en, th, and zh. The Promise is awaited once. No cookies, headers, logging, or third party call is added. The throwaway render checks under /tmp could not run, because this role was denied the write and the copy there. Static analysis of the exact lines, a plain Node run of those lines, and the repo tests (9 files, 40 tests passed) replace them. One case differs from the brief: a rejected searchParams Promise throws (B-1).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "B-1 [Minor] contact/page.tsx:51: A rejected searchParams Promise is not caught. ContactPage then rejects and Next shows its error page, not the generic view that the brief expects. A visitor cannot cause this: Next builds the Promise from the URL and does not reject it. No fix needed: a try/catch would also swallow the signals that Next sends as thrown errors for dynamic rendering. Record it as an accepted edge. Evidence: a Node run of the exact lines 51-53 printed 'rejected THROWS boom'. The vitest render of this case did not run.",
+    "B-2 [Minor] contact/page.test.tsx case 5 and case 6: The tests check page text (textContent) and the three mailto hrefs only. They do not check other attributes or innerHTML. No case covers CR/LF, a percent-encoded value, unicode, a very long value, the key request[], a hostile key, or a non-object searchParams. The code is safe today, because the query feeds only two boolean comparisons. The gap guards a later edit that echoes a value into an attribute. Suggested test: render each hostile query and expect container.innerHTML to equal the generic render. No wrong output reaches a user today, so tech-debt is an acceptable route."
+  ],
+  "check_answers": [
+    "1 Injection: pass. query is used only at page.tsx:52-53 as query?.request === 'demo' and query?.program === 'science'. grep of 'query|props|searchParams' finds no other use. purposeLabel exists only when requestKnown (lines 54-56). mailtoHref is encodeURIComponent(purposeLabel) or the bare address (lines 60-62). A Node run of the same two expressions gave [false,false] for CRLF, trailing CRLF, upper case, empty, a 200 000-character value, a unicode homoglyph, request=['demo','x'], request=['demo'], request[]=demo, __proto__, constructor, toString, and hasOwnProperty. Only the exact strings gave true.",
+    "2 Type safety: pass, except a rejected Promise (B-1). No props, null props, empty props, searchParams undefined or null, and a Promise of undefined, null, a string, a number, true, a symbol, a function, an array, {}, or URLSearchParams all gave [false,false]. That is the generic view. The legacy tests that call ContactPage() with no argument pass.",
+    "3 Promise prop: one await expression (page.tsx:51). A counted thenable got one then call. The searchParams property is read twice, once for the truthiness test and once for the await. The diff adds no cookies, headers, or useSearchParams, and no production import. Caching: the page already renders per request, because next-intl 4.13.0 getRequestLocale reads headers() and src has no setRequestLocale, so reading searchParams adds no new dynamic opt-in.",
+    "4 Navigation: pass. The home hrefs are the fixed string /contact?request=demo (page.tsx:135,428). The mailto href is a constant address plus an optional encoded locale label. next-intl 4.13.0 Link leaves a mailto: href unchanged (isLocalHref regex ^[a-z]+:) and prefixes the locale to /contact?request=demo by string concatenation, because routing has no pathnames. No user value forms a path.",
+    "5 Locale labels: pass. en line 66 gives Book%20a%2020-min%20demo. th line 292 gives %E0%B8%88%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%95%2020%20%E0%B8%99%E0%B8%B2%E0%B8%97%E0%B8%B5. zh line 518 gives %E9%A2%84%E7%BA%A620%E5%88%86%E9%92%9F%E6%BC%94%E7%A4%BA. Each decodes with a strict UTF-8 TextDecoder (fatal) to the label. Each label has no CR or LF and is NFC. new URL(href).searchParams.get('subject') equals the label. The space is %20, not +.",
+    "6 Privacy and logging: pass. The added lines hold no console, fetch, or logger call, and the only new imports are in the test file. A grep of src and package.json for gtag, googletagmanager, posthog, hotjar, clarity, fbq, sendBeacon, plausible, and @vercel/analytics finds no match outside a copy line. generateMetadata does not read the query, so canonical and alternate URLs carry no query (lib/seo.ts). The value is a fixed word, not personal data."
+  ],
+  "evidence": [
+    "HEAD was ea8ef87f6c7cb92f1161b64456538bf974c726b4 before and after the run. git log 9ea63b4ab..HEAD lists five commits, all of this track. No commit of another track landed. No production code under apps/ changed during the run.",
+    "git diff 9ea63b4ab..ea8ef87f6 -- apps lists four files: (home)/page.tsx, (home)/page.test.tsx, contact/page.tsx, contact/page.test.tsx. The production change is two href strings in (home)/page.tsx and the contact page.tsx edit. The diff has no change to a package file, a lockfile, a config file, or proxy.ts.",
+    "Uncommitted files under apps/ (next-env.d.ts of three apps and apps/www-reading-advantage/AGENTS.md) were in the working tree before the run. They are outside the audited commit. I did not read them.",
+    "Test run through heavy-run.sh: pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy --reporter=dot. Result: 9 test files passed, 40 tests passed. This matches the Green record in plan.md task 1.2.",
+    "Throwaway render checks did not run. The write tool to /tmp/opencode/www-review-b-home returned 'Permission denied: edit'. A shell cp into the same directory returned 'Permission denied: shell'. I did not use another route to write there. The directory held only a node_modules symlink that I made with ln -s. I removed the symlink (unlink) and the empty directory (rmdir). The repo node_modules is intact. Nothing remains under /tmp/opencode/www-review-b-home.",
+    "The Node run used node -e with the two query-read lines copied from page.tsx:51-53. It wrote no file. It models the read, not the full render. The data-flow proof (query feeds only two comparisons) covers the full render.",
+    "Legacy callers of ContactPage() with no argument: phase-4-contact-authority.red.test.tsx lines 114 and 133, no-gse-in-customer-copy.test.ts line 282, phase-4-accessibility-navigation-contact.red.test.tsx line 203, phase-4-contact-copy.red.test.tsx line 70, phase-4-browser-regressions.red.test.tsx line 113. No production file imports the contact page (phase-2-seo-assets.red.test.ts loads it for metadata).",
+    "An inherited request key counts as known: Object.create({request:'demo'}) gave [true,false]. This needs prototype pollution elsewhere. Next builds searchParams from the URL. I record it as a note, not a finding.",
+    "A2 (consent-blind publish gate): not applicable. The diff holds no draft to published flip and no named subject.",
+    "A6 (registry overstatement): not applicable. measure/tracks.md line 51 and the track plan.md make no 'resolved' security claim. plan.md only says Review B applies.",
+    "Not run: tsc --noEmit, lint, next build, the UX browser review (A-5), and the rendered anchors of the real next-intl Link. The Link result comes from reading next-intl 4.13.0 source (navigation/shared/createSharedNavigationFns.js and shared/utils.js)."
+  ],
+  "commands": [
+    "git rev-parse HEAD (ea8ef87f6c7cb92f1161b64456538bf974c726b4 before and after)",
+    "git log --oneline 9ea63b4ab5cc347b82ed763477ffdf21fb35c95f..HEAD",
+    "git diff 9ea63b4ab..ea8ef87f6 -- apps",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"pnpm --filter www-reading-advantage exec vitest run '(home)/page.test' 'contact/page.test' phase-4 no-gse-in-customer-copy --reporter=dot\" (exit 0, 9 files, 40 tests passed)",
+    "node -e (read the cta lines 66, 292, 518 of src/locales/pages/home.ts; encodeURIComponent; strict UTF-8 decode; URL parse): en, th, zh all round-trip",
+    "node -e (the two query-read lines on 30 odd inputs): only the exact strings gave true; a rejected Promise threw",
+    "grep for query, props, searchParams in contact/page.tsx; for analytics and logging terms in src and package.json; for setRequestLocale in src",
+    "read: spec.md, plan.md, contact/page.tsx, contact/page.test.tsx, (home)/page.tsx, hero-section.tsx, lib/seo.ts, proxy.ts, next.config.ts, next-intl 4.13.0 RequestLocale.js, createSharedNavigationFns.js, shared/utils.js"
+  ],
+  "changed_files": [
+    "measure/runs/www_home_demo_handoff_20261212/review-b-ea8ef87.json",
+    "measure/runs/www_home_demo_handoff_20261212/review-b-ea8ef87.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "contact/page.tsx:52-53 turns the query into two booleans and no value is rendered; one edge, a rejected Promise, throws (B-1)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "contact/page.test.tsx case 5 checks textContent and mailto hrefs only, with no attribute or odd-type case (B-2)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 9ea63b4ab..ea8ef87f6 -- apps lists four files, all in apps/www-reading-advantage, and no new import in production code."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "plan.md task 1.2 records exit 0 and 40 passed, and I reproduced 9 files and 40 tests through heavy-run.sh."
+    }
+  ]
+}
