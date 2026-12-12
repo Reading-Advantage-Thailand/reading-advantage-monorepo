@@ -2,7 +2,7 @@
 
 **Track ID:** `www_science_demo_link_20261212`
 **Type:** bug fix under the full Measure gates.
-**Source:** PM order 2026-12-12. Finding G-1 (F-01) of `measure/tracks/www_ux_review_20261212/findings.md` (commits 606ceda49 and df08f3819).
+**Source:** PM order 2026-12-12. Finding G-1 (F-01) of `measure/archive/www_ux_review_20261212/findings.md` (commits 606ceda49 and df08f3819).
 **Design authority:** `apps/www-reading-advantage/DESIGN.md`.
 **Scope:** `apps/www-reading-advantage` only. No change leaves that app.
 
@@ -10,13 +10,13 @@
 
 F-01. Page `/{locale}/products/science-advantage`. Widths 390 px and 1440 px. Languages English and Thai. Impact high.
 
-Screenshots: `measure/tracks/www_ux_review_20261212/screenshots/science-demo.webp`, `measure/tracks/www_ux_review_20261212/screenshots/science-form.webp`.
+Screenshots: `measure/archive/www_ux_review_20261212/screenshots/science-demo.webp`, `measure/archive/www_ux_review_20261212/screenshots/science-form.webp`.
 
 What is wrong: "Request Demo" points to `#waitlist`, but the page source has no matching target. The visible email form has no submission handler, destination, or named email field.
 
-Fix: route the demo action to the existing contact channel with the Science program selected. Remove the inactive form from the inquiry path.
+Fix: set the demo link href to the string `/contact?program=science` on the existing `Link` from `@/locales/navigation`. Replace the `<form>` (page.tsx:399–411) with one `Link` to the hero target. Its label is `cta.buttons.requestDemo`. The section heading and text are `cta.heading` and `cta.description`. Keep every `waitlist.*` key, because `www-batch-20261116.locale.test.ts` and `www-batch-20261119.locale.test.ts` read `waitlist.description`. Remove the form from the Science page. This card does not edit the contact page. G-2 reads and shows `program`.
 
-Source: `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx:89,399–410`.
+Source: `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx:89,399–411`.
 
 ## 2. Acceptance criteria
 
@@ -24,9 +24,9 @@ A reviewer checks each line by command or file read.
 
 | # | Criterion |
 |---|---|
-| A-1 | A new test fails on master. It asserts the Science demo action target exists. |
-| A-2 | The test asserts the target is the contact route with Science selected. |
-| A-3 | The test asserts no handler-less form remains in the inquiry path. |
+| A-1 | A new test fails on master because the demo link href is `#waitlist` and no element has that id. |
+| A-2 | The test asserts the demo link href is the string `/contact?program=science`. |
+| A-3 | The rendered Science page holds no `form` element and no email `input`. |
 | A-4 | After the fix, the test command below passes. |
 | A-5 | The UX check of section 5 passes at both widths in both languages. |
 
@@ -37,7 +37,7 @@ Test command: `pnpm --filter www-reading-advantage test`.
 - No new public claim.
 - No price, date, or number change.
 - No new Thai string. Reuse existing locale strings.
-- If a new Thai string proves necessary, add one plan line `[b] deferred:thai Task <id> for Daniel` and stop that scope.
+- If a new Thai string proves necessary, add one plan line `[b] deferred:thai Task <id> for Daniel`. Stop that scope.
 - No deploy. No production access. No network use.
 - No code change outside `apps/www-reading-advantage`.
 
@@ -45,12 +45,14 @@ Test command: `pnpm --filter www-reading-advantage test`.
 
 | File | Use |
 |---|---|
-| `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx:89,399–410` | Demo action and the inactive form. |
+| `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx:89,399–411` | Demo action and the inactive form. |
+
+This card does not edit the contact page. G-2 reads and shows `program`.
 
 ## 5. UX check
 
-Check 390 px and 1440 px widths. Check the English and Thai pages. Pages: `/{locale}/products/science-advantage` and the contact arrival page. Confirm the demo action reaches contact with Science selected. Confirm no inactive form remains in the path.
+Check 390 px and 1440 px widths. Check the English and Thai pages. Pages: `/{locale}/products/science-advantage` and the contact arrival page. Confirm the opened URL carries `program=science` and the contact page returns HTTP 200. Confirm no inactive form remains on the Science page.
 
 ## 6. Open questions
 
-None. The orchestrator decides the rest.
+None.
