@@ -50,8 +50,8 @@ This file tracks all major tracks for the project.
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
-- [ ] **Track: Next.js 16.5 upgrade (light card)** *(nextjs_16_5_20261203)* — *created 2026-12-03; starts after TypeScript 7 Phase 9 and after the Reading production cutover (P5.7)* *Link: [./tracks/nextjs_16_5_20261203/](./tracks/nextjs_16_5_20261203/)*
-  *Description: Move next 16.4.6 to 16.5.x in every app and packages/api, the same way as the 16.4.6 rollout. The Reading cutover ships the build that the rehearsal used, so this card waits for P5.7.*
+- [~] **Track: Next.js 16.5 upgrade (light card)** *(nextjs_16_5_20261203)* — *created 2026-12-03; started 2026-12-12; TypeScript 7 (archived 2026-12-08) and the Reading cutover (2026-12-05) are done* *Link: [./tracks/nextjs_16_5_20261203/](./tracks/nextjs_16_5_20261203/)*
+  *Description: Move next 16.4.6 to 16.5.x in every app and packages/api, the same way as the 16.4.6 rollout. The Reading cutover ships the build that the rehearsal used, Both start conditions are met.*
 
 - [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
 - [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
