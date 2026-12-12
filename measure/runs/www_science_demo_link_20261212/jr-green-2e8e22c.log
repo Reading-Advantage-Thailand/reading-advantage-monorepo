@@ -1,0 +1,52 @@
+# jr-green · Phase 1 Task 1.2 · www_science_demo_link_20261212
+
+Model: volcengine-agent-plan/glm-5.3-flash#high (run_id 10339). Red route: opencode-go/muse-spark-1.3-contributor (run_id 10335).
+phase_base_sha: 6da7abb7df3194506b2caea9e480f97c500ab867. role_base_sha / HEAD at start: 2e8e22cf7531237b00ee1159c9a09d311afd0b56.
+
+## Red rerun (targeted)
+
+Command: `pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test`
+Before the fix: 4 failed, 4 passed (8). Failures: 1.1 hero href is `#waitlist`; 1.2 replacement link missing; 1.3 form and email input exist; 1.4 dangling `#waitlist`.
+
+## Change
+
+Commit: 8be8f109ced47afad0a980c6271d078160f4b9a8 — `fix(www): route the Science demo link to contact (track_id: www_science_demo_link_20261212)`
+
+File: `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx` only. 10 insertions, 16 deletions.
+
+- Hero demo `Link` href: `#waitlist` → the string `/contact?program=science`. Classes and label unchanged.
+- Replaced the inactive `<form>` (email input + submit button) with one `Link` to `/contact?program=science`, labelled `cta.buttons.requestDemo`, with the `ArrowRight` icon already imported in the file.
+- Section heading and text now read the existing keys `cta.heading` and `cta.description`.
+- No locale file touched. Every `waitlist.*` key stays in `src/locales/pages/products/science-advantage.ts` (en, th, zh), so the two locale batch tests still read `waitlist.description`.
+- No new component, no new color; the replacement link reuses the classes of the submit button it replaces. No test file edited.
+
+## Gates
+
+- Targeted Red/Green command: PASS — 8 passed (8), exit 0, after the fix.
+- `pnpm --filter www-reading-advantage test`: exit 1 — 1527 passed, 1 failed: `src/lib/__tests__/primary-page-images.test.ts` (fixture strings vs brief cells). Pre-existing: the only commits in `6da7abb..2e8e22cf` touch `page.test.tsx` only, and this failure is unrelated to the Science page. Reported, not fixed, per the brief.
+- `pnpm --filter www-reading-advantage lint`: exit 0. One warning (`beforeEach` unused in `src/__tests__/www-reading-card.red.test.ts`, a file I did not touch). No shadcn error.
+- `pnpm --filter www-reading-advantage exec tsc --noEmit`: exit 0.
+
+## Tasks
+
+- Task 1.2 done: implementation commit 8be8f109ced47afad0a980c6271d078160f4b9a8, targeted command exit 0. Plan evidence is recorded by the orchestrator.
+
+## Handoff
+
+- Task flipped to `[x]`: 1.2 (commit 8be8f109ced47afad0a980c6271d078160f4b9a8; targeted command exit 0). No `[b]` tasks.
+- New files added by Green: none.
+- Known pre-existing failure in the whole-app suite: `src/lib/__tests__/primary-page-images.test.ts` (see Gates). Reviewers should not attribute it to this card.
+- phase_base_sha: 6da7abb7df3194506b2caea9e480f97c500ab867. Final Green HEAD: 8be8f109ced47afad0a980c6271d078160f4b9a8.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: 8be8f109ced47afad0a980c6271d078160f4b9a8
+tests_run: pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test (8 passed, exit 0 after fix; 4 failed before fix); pnpm --filter www-reading-advantage test (exit 1, pre-existing failure src/lib/__tests__/primary-page-images.test.ts); pnpm --filter www-reading-advantage lint (exit 0, 1 pre-existing warning in an untouched file); pnpm --filter www-reading-advantage exec tsc --noEmit (exit 0)
+files_changed: apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx
+plan_updates: none by Green (task 1.2 evidence recorded by the orchestrator)
+known_failures: src/lib/__tests__/primary-page-images.test.ts fails in the whole-app suite and fails at phase_base 6da7abb7df3194506b2caea9e480f97c500ab867 too; only page.test.tsx changed between phase_base and role_base, so this failure predates the Green work
+handoff: task 1.2 done at commit 8be8f109ced47afad0a980c6271d078160f4b9a8, targeted command exit 0, no [b] tasks, no new files; reviewers may audit 8be8f109c against the Red tests in page.test.tsx; phase_base_sha 6da7abb7df3194506b2caea9e480f97c500ab867, final Green HEAD 8be8f109ced47afad0a980c6271d078160f4b9a8
+END_MEASURE_AGENT_RESULT
