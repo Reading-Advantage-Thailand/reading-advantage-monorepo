@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "896141298fc50844c79f5596174b9bc0cafa8c10",
+  "audited_head_sha": "896141298fc50844c79f5596174b9bc0cafa8c10",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "Only the Science test changed under apps since 46342caea. The page and buyer flow are unchanged. C-2 remains a nonblocking Nit.",
+  "blocking_findings": [],
+  "nonblocking_findings": ["C-2 [Nit] review-c: At products/science-advantage/page.tsx:401, hover:bg-rose-800 repeats the base color. This is redundant styling, not a UX or accessibility defect. The shadow and 4 px lift give visible hover feedback without relying on color. No change is necessary."],
+  "evidence": ["git diff 46342caea..HEAD -- apps shows only stricter contrast assertions in products/science-advantage/page.test.tsx. Every other changed path is a Measure record.", "The phase diff still includes both demo links. The round diff changes neither link nor its destination, so the review-c-46342ca.json verdict carries over.", "Both HEAD checks returned 896141298fc50844c79f5596174b9bc0cafa8c10."],
+  "commands": ["git rev-parse HEAD", "git diff --name-status 46342caea..HEAD", "git diff 46342caea..HEAD -- apps", "git diff --name-only 6da7abb7d..HEAD -- apps"],
+  "changed_files": ["measure/runs/www_science_demo_link_20261212/review-c-8961412.json", "measure/runs/www_science_demo_link_20261212/review-c-8961412.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"git diff 46342caea..HEAD -- apps shows no change to the reviewed page or buyer flow."},
+    {"axis":"test_meaning","score":4,"evidence":"The diff for page.test.tsx:68 requires the white and rose-800 pair instead of accepting a white background."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-status 46342caea..HEAD lists one test and four Measure records."},
+    {"axis":"evidence_quality","score":5,"evidence":"The app diff contains only page.test.tsx, and both git rev-parse HEAD checks matched the brief."}
+  ]
+}

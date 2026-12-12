@@ -1,0 +1,43 @@
+Spec review: www_science_demo_link_20261212 (round 1, audited head 373ac69d977f0d3f5ac3cf9e40480c878361bb72)
+
+Verdict: fail. Blockers 3 (F1 to F3). Majors 3 (F4 to F6). Nits 3 (F7 to F9).
+
+### What this track proposes
+The track changes the Science Advantage page so the Request Demo action reaches the contact channel with the Science program identified. It removes the email form that has no handler, destination, or named field. The change stays in apps/www-reading-advantage and adds no Thai string, public claim, price, date, or number. A vitest test must fail on master and pass after the fix, and a browser check covers 390 px and 1440 px in English and Thai.
+
+### How the current system works, per this spec
+The hero action points to #waitlist, and no element on the page has that id, so the click opens nothing. The last section holds an email form with no handler, action, or field name, so a typed email is lost. Per the spec, the contact page is the existing channel that can show Science as selected. The source shows that the contact page takes no props, reads no query value, and shows no program, and the sibling card G-2 changes that page.
+
+### Findings
+See the result JSON for the full text of each finding and its exact edit.
+- F1 [Blocker] spec §1, §2 A-2, §4, §5, plan 1.2 and 1.5: no target shape; the contact page cannot show a selection.
+- F2 [Blocker] spec §1, §3, plan 1.2: nothing is named to replace the form; existing cta.* strings fit.
+- F3 [Blocker] plan 1.1: no test file and no normal or edge cases.
+- F4 [Major] spec header, §1, §5: stale paths; the UX review card is archived.
+- F5 [Major] spec §1, §2, §5, plan: Comprehension gap on 'inquiry path' and A-1.
+- F6 [Major] plan Phase 1: Review C applies and has no line; Review B needs a not_applicable note.
+- F7 [Nit] plan 1.2: the app lint command is missing.
+- F8 [Nit] spec and plan: four ASD-STE100 violations in a sample of 24 sentences.
+- F9 [Nit] spec: the form range is 399–411.
+
+### Answers to the questions
+Q1. A-1 to A-4 run with vitest. Render the async page and use Testing Library, as `science-advantage/page.test.tsx` does today. The setup mock returns `scope.key` strings and plain anchors. A-5 is a browser check and cannot pass on this diff until F1 is fixed.
+Q2. The two cards overlap on the contact arrival. G-2 must own `contact/page.tsx`. This card needs G-2 only for the visible Science selection. The cheapest scope: the string href `/contact?program=science` plus one Link that replaces the form, with the contact page untouched. The spec must be revised (F1, F2).
+Q3. The hard limits hold only if F2 is applied. Existing keys `cta.buttons.requestDemo`, `cta.heading`, and `cta.description` need no new en or th string. A program label on the contact page belongs to G-2 and its Thai gate.
+Q4. The plan order is correct. The checker accepts the phase heading and the 8 task lines. The plan has no Review B or Review C line (F6). It has no pinned count and no deferred:pm.
+Q5. A sample of 24 sentences gave four violations (F8).
+
+Files: measure/runs/www_science_demo_link_20261212/spec-review-373ac69.json and measure/runs/www_science_demo_link_20261212/spec-review-373ac69.log
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: www_science_demo_link_20261212
+phase: track setup
+commits: none
+tests_run: vitest run science-advantage/page.test.tsx (pass on master); eslint on science-advantage/page.tsx (no output); interphase status (track listed, 8/8 remaining); full suite not run
+files_changed: measure/runs/www_science_demo_link_20261212/spec-review-373ac69.json, measure/runs/www_science_demo_link_20261212/spec-review-373ac69.log
+plan_updates: none
+known_failures: verdict fail; Blockers F1 (no target shape, contact page cannot show Science), F2 (nothing named to replace the form), F3 (no test file or cases)
+handoff: Verdict fail with retry_recommendation escalate_human. Revise spec.md and plan.md as the three Blocker edits say, align the G-2 spec on the key program=science, then re-run the role once. G-2 owns contact/page.tsx.
+END_MEASURE_AGENT_RESULT

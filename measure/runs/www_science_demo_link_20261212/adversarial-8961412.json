@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "896141298fc50844c79f5596174b9bc0cafa8c10",
+  "audited_head_sha": "896141298fc50844c79f5596174b9bc0cafa8c10",
+  "head_is_current": true,
+  "status": "pass",
+  "summary": "No blocker on the audited page. All 20 Science tests passed. Of 47 edits, 18 failed assertions and 29 passed. Some passing edits preserve contrast.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-1 [Nit] adversarial-testing: Closing link overrides can hide the label while all 20 tests pass. Inline white background, hover white background and inline rose-on-rose text survived. The assertions inspect class tokens, not applied colors.",
+    "ADV-2 [Nit] adversarial-testing: The hero checks do not detect color regressions. White text on its white background passed all 20 tests. The transparent text and currentColor background probes also passed."
+  ],
+  "evidence": [
+    "The starting HEAD matched the assigned commit.",
+    "No production file changed after the previous UX check. The only app diff changed page.test.tsx. The graph had no Science page entry.",
+    "The checkout and isolated control each passed 20 tests. Folder lint and tsc --noEmit exited 0. App lint exited 0 with one unrelated unused-import warning.",
+    "ux-browser-46342ca.json records 8.02:1 for both links at rest and the desktop closing link on hover. This audit did not start a server.",
+    "All cases ran both Science test files separately against one changed declaration. The white hero background and white closing label were exact no-op controls.",
+    "Rest inline probes set the style attribute. Hover inline probes used an embedded stylesheet scoped to one anchor and :hover. Both kept the expected class tokens.",
+    "Token suffixes: white, gray-100, transparent, current and [#fff]. The current suffix represents currentColor. A passing probe alone does not prove poor contrast.",
+    "hero text: passed edits: white, gray-100, transparent, current, [#fff], inline; caught edits: none; identical controls: none.",
+    "hero bg: passed edits: gray-100, transparent, current, [#fff], inline; caught edits: none; identical controls: white.",
+    "hero hover:bg: passed edits: white, gray-100, transparent, current, [#fff], inline; caught edits: none; identical controls: none.",
+    "hero hover:text: passed edits: white, gray-100, transparent, current, [#fff], inline; caught edits: none; identical controls: none.",
+    "closing text: passed edits: inline, inline-matched-bg; caught edits: gray-100, transparent, current, [#fff]; identical controls: white.",
+    "closing bg: passed edits: inline; caught edits: white, gray-100, transparent, current, [#fff]; identical controls: none.",
+    "closing hover:bg: passed edits: inline; caught edits: white, gray-100, transparent, current, [#fff]; identical controls: none.",
+    "closing hover:text: passed edits: white, inline; caught edits: gray-100, transparent, current, [#fff]; identical controls: none.",
+    "The rose-on-rose probe used var(--color-rose-800) from globals.css:39, the same #9f1239 as the background. Its text contrast is 1:1.",
+    "Captured assertion failures, not just exit codes. The rest white background failed closing tests 1 and 2. The hover white background failed closing test 3.",
+    "Both late findings concern test coverage only. The current product has no demonstrated wrong output. Route both to tech debt, not another Green round.",
+    "The temporary app copy was removed. No source or test file changed.",
+    "The role gate exited 0. The final HEAD matched the starting HEAD, 896141298fc50844c79f5596174b9bc0cafa8c10."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff 46342caea..896141298 -- apps/www-reading-advantage",
+    "repo-graph files ./graph.db science-advantage --limit 2",
+    "heavy-run.sh -c: pnpm --filter www-reading-advantage exec vitest run science-advantage",
+    "heavy-run.sh -c: pnpm --filter www-reading-advantage exec eslint \"src/app/[locale]/(marketing)/products/science-advantage\"",
+    "heavy-run.sh -c: pnpm --filter www-reading-advantage exec tsc --noEmit",
+    "heavy-run.sh -c: pnpm --filter www-reading-advantage lint",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'python3 /tmp/opencode/science-10408-probe.py'",
+    "measure_interphase_checks.py role-gate --role adversarial with the assigned baseline, result, log and heavy-run wrapper"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/adversarial-8961412.json",
+    "measure/runs/www_science_demo_link_20261212/adversarial-8961412.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high"
+}

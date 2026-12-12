@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10341
+role: review-a
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none
+tests_run: Science Vitest: 8 passed. Red replay: 4 failed, 4 passed. Five mutations: each exited 1 as expected. Caller and locale tests: 115 passed. Lint and tsc --noEmit passed. Isolated Primary suite: 15 passed, 1 failed.
+files: measure/runs/www_science_demo_link_20261212/review-a-5f1ce6c.json; measure/runs/www_science_demo_link_20261212/review-a-5f1ce6c.log
+plan_updates: none
+known_failures: Two Primary fixture strings do not match the external brief. This pre-existing failure keeps A-4 red. The shell denied scratch cleanup.
+handoff: Orchestrator: record zero blockers and two minor findings. Keep A-4 distinct from the Science result. Run the A-5 UX check. Owner cleanup: rm -r /tmp/opencode/www-review-a.
+END_MEASURE_AGENT_RESULT

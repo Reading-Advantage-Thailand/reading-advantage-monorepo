@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10346
+role: measure-ux-browser-review
+status: blocked
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none
+tests_run: Initial Playwright run: four cases passed A-5. The required heavy-run repeat did not start.
+files: measure/runs/www_science_demo_link_20261212/ux-browser-5f1ce6c.json; measure/runs/www_science_demo_link_20261212/ux-browser-5f1ce6c.log; measure/runs/www_science_demo_link_20261212/ux/ (12 WebP files)
+plan_updates: none
+known_failures: C-1 [Major]: closing contrast reached 2.759:1 against a 4.5:1 minimum. Runner creation failed: Permission denied: edit.
+handoff: Orchestrator: which recovery should we use? A: grant write access to the prescribed temporary directory. B: supply the runner and check script there. Green owns C-1.
+END_MEASURE_AGENT_RESULT

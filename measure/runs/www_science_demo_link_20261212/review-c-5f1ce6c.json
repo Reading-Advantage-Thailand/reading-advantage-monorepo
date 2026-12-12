@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "5f1ce6cee9068f5fb59df8ab94b84a6f19be0a20",
+  "audited_head_sha": "5f1ce6cee9068f5fb59df8ab94b84a6f19be0a20",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "Both demo links keep the buyer's locale and the Science query. The closing link has insufficient text contrast. Findings: 0 Blocker, 1 Major, 0 Minor.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-1 [Major] review-c: The closing link at products/science-advantage/page.tsx:401 keeps the old button’s white label on a light rose gradient. With 18 px bold text, AA requires 4.5:1. Contrast reaches only 3.55:1 at the center and 3.09:1 at the first quarter. Use the existing solid rose-800 background with white text for the normal and hover states. That pair gives 8.02:1."
+  ],
+  "evidence": [
+    "The start and end HEAD checks matched 5f1ce6cee9068f5fb59df8ab94b84a6f19be0a20 on master. The phase base is its ancestor.",
+    "The contract applies: spec.md §1 changes a buyer’s destination. The app diff changes only products/science-advantage/page.tsx and its test. Red preceded Green at 410672889 and 8be8f109c.",
+    "Science page.tsx:3,89,400 uses the same locale-aware Link twice. The real Link rendered /en/contact?program=science and /th/contact?program=science under the corresponding locale providers.",
+    "For en and th, the real proxy passed through program=science and program=unknown. All four responses had status 200, x-middleware-next: 1, no Location, and no rewrite.",
+    "src/proxy.ts:28–42 preserves target.search when it repairs a redirect. The only next.config.ts redirects concern login. Neither redirect matches contact.",
+    "ContactPage at contact/page.tsx:43 takes no arguments. It renders the same contact options regardless of program. The contact copy test rendered the page with English and Thai messages.",
+    "No source match for #waitlist or science-advantage/?# remained in the www app or shared packages. The two hrefs on the Science page both point to contact. The Science render tests found no form or email input.",
+    "The English closing text asks about interest, invites contact about school needs, and labels the link “Request Demo”. Thai follows the same sequence and labels the link “ขอสาธิต”. See src/locales/pages/products/science-advantage.ts:122–128,304–310.",
+    "The old waitlist descriptions already showed 2027 and 2570. The old hero already offered the demo. The new closing text adds no claim, price, date, or number. Compare src/locales/pages/products/science-advantage.ts:11–15,122–129,163–169,195–199,304–311,345–351.",
+    "Both anchors have visible localized names. Neither suppresses native keyboard focus. At the default 16 px root, their 28 px line height and vertical padding give 68 px and 60 px targets. See page.tsx:88–94,399–405 and tailwindcss/theme.css:277,305–306.",
+    "The hero uses the DESIGN.md rose-800 and white pair. For C-1, globals.css declares rose-400 as #fb7185 and rose-600 as oklch(58.6% 0.253 17.585). Tailwind emits an Oklab gradient. docs/design-rules.md:21 requires AA.",
+    "This audit used no network or browser. The proxy result is not a full HTTP page response. The browser auditor owns the viewport, keyboard, and HTTP arrival checks."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor 6da7abb7d HEAD; git branch --show-current",
+    "git diff --name-status 6da7abb7d..5f1ce6cee; git diff 6da7abb7d..5f1ce6cee -- apps",
+    "git grep -n -E '#waitlist|science-advantage/?#' 5f1ce6cee -- apps/www-reading-advantage/src packages",
+    "heavy-run.sh pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test contact/page.test (one matching suite, eight tests passed)",
+    "heavy-run.sh pnpm --filter www-reading-advantage exec vitest run contact-authority-import-actual.adversarial.test phase-4-contact-copy.red.test proxy-redirect.test (three suites, twelve tests passed)",
+    "heavy-run.sh pnpm --filter www-reading-advantage exec tsx -e (renderToStaticMarkup with NextIntlClientProvider and the actual Link; actual proxy with four in-memory NextRequest values)",
+    "node -e (tailwindcss.compile for bg-gradient-to-r; @csstools/color-helpers for Oklab interpolation and WCAG relative luminance at five positions)"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/review-c-5f1ce6c.json",
+    "measure/runs/www_science_demo_link_20261212/review-c-5f1ce6c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"Both links deliver the correct query, but page.tsx:401 misses AA contrast at the center of the label."},
+    {"axis":"test_meaning","score":4,"evidence":"red-tests.md records four expected failures, but src/test/setup.ts:5–18 replaces the localized Link with a plain anchor."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff 6da7abb7d..5f1ce6cee -- apps shows only the Science page and its test."},
+    {"axis":"evidence_quality","score":4,"evidence":"Four in-memory proxy requests passed without redirects; no browser HTTP result forms part of this audit."}
+  ]
+}

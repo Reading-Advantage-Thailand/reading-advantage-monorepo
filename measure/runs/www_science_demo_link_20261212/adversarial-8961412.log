@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10408
+role: adversarial-testing
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none
+tests_run: Science Vitest: 20 passed. Contrast edits: 18 caught, 29 passed. Two more probes were unchanged controls. Lint, tsc and the role gate passed.
+files: measure/runs/www_science_demo_link_20261212/adversarial-8961412.json; measure/runs/www_science_demo_link_20261212/adversarial-8961412.log
+plan_updates: none
+known_failures: ADV-1 and ADV-2 are nonblocking test gaps.
+handoff: Orchestrator: record both late findings as tech debt. No implementation change is necessary.
+END_MEASURE_AGENT_RESULT

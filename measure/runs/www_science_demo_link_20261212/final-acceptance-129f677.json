@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "www_science_demo_link_20261212",
+  "phase": "final acceptance",
+  "track_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "129f67796dc9dc92dc3d4e3d1021c68cc5ca17e8",
+  "audited_head_sha": "129f67796dc9dc92dc3d4e3d1021c68cc5ca17e8",
+  "head_is_current": false,
+  "status": "fail",
+  "summary": "Final acceptance fails on one gate: bash measure/doctor.sh exits 1 at HEAD e95ffa459 from a stale V2 analyzer input snapshot pin. The six app and test commits of this track changed tracked .tsx files after the pin refresh c17618677. The Science tests, the app lint, and tsc --noEmit exit 0. Tasks 1.1 to 1.5 are done with resolving SHAs, task 2.1 is deferred:closeout, criteria A-1 to A-6 hold, and every later commit is covered.",
+  "blocking_findings": [
+    "D-1 [Blocker] final-acceptance: bash measure/doctor.sh exits 1 at the audited HEAD 129f67796 and at the current HEAD e95ffa459. The three structural guard steps pass; step 4 prints 'Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes' and 'DOCTOR: the architecture step did not produce a boundary verdict; the gate exits 1'. Closeout readiness needs doctor exit 0. Exact fix: refresh the V2 pin (pnpm architecture:pin:refresh) and commit the single config file packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, or obtain the PM waiver that the repo recorded before (measure/tech-debt.md line 31, 2026-11-24)."
+  ],
+  "nonblocking_findings": [
+    "The six routed Nits ADV-1, ADV-2, C-2, PA-1, PA-2, and PA-3 are recorded in the merged tech-debt row of measure/tech-debt.md; each stays nonblocking.",
+    "The working tree holds 11 tracked changes unrelated to this track: three other apps' next-env.d.ts, apps/www-reading-advantage/AGENTS.md, five packages/advantage-play-kit-3d sources, measure/tracks.md, and the home card plan. The last two appeared during the run as the sibling card's live work; both change only the home card marker and task. I did not touch any of them. The three www gates ignore them, and the architecture snapshot reads a clean HEAD projection, so they do not change the verdict.",
+    "The whole-suite failure src/lib/__tests__/primary-page-images.test.ts predates the card at base 6da7abb7d and is outside amended A-4.",
+    "Review B is not applicable: the diff holds one constant href, one key swap, one removed form, and one class change, with no input or data flow.",
+    "Task 2.1 is a [b] line with deferred:closeout; the closeout role still archives the card and updates metadata."
+  ],
+  "evidence": [
+    "Coverage of later commits: HEAD advanced during the run from 129f67796 to e95ffa459 by two sibling commits. git diff --name-only 129f67796..e95ffa459 lists measure/tracks/www_home_demo_handoff_20261212/plan.md, measure/tracks/www_home_demo_handoff_20261212/spec.md, measure/tracks/www_managed_service_link_20261212/plan.md, and measure/tracks/www_managed_service_link_20261212/spec.md. No path of this track appears. The two commits e6787f864 and e95ffa458 belong to the two sibling cards and change no app or package file.",
+    "Coverage against the phase acceptance: git diff --name-only 896141298..129f67796 lists measure/tech-debt.md, the four sibling plan and spec files, and measure/tracks/www_science_demo_link_20261212/plan.md. git diff --name-only 6da7abb7d..896141298 -- apps lists page.adversarial.test.tsx, page.test.tsx, and page.tsx. The only track path in the later diff is plan.md, so the later commits are covered.",
+    "Exactly one phase acceptance exists for Phase 1: measure/runs/www_science_demo_link_20261212/phase-acceptance-8961412.json status pass, role_base_sha and audited_head_sha 896141298, baseline 6da7abb7d. git merge-base --is-ancestor 6da7abb7d 896141298 exits 0, and git merge-base --is-ancestor 896141298 129f67796 exits 0. Phase 2 holds only task 2.1, a [b] deferred:closeout line.",
+    "The phase-acceptance role gate with PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS, and the heavy-run wrapper exits 0: 'PASS: phase-acceptance gate passed'.",
+    "Tasks 1.1 to 1.5 end with 4106728, 8be8f10, 3d7f164, 88660c5, and 92c6cd3. git rev-parse --verify resolves each to 41067288961841a2beb0128d1b7fef9e82b7592f, 8be8f109ced47afad0a980c6271d078160f4b9a8, 3d7f1642c4cfdbf985f20869a66b55673cf74754, 88660c5689492819c0e33dcb1c69c672862f5b7e, and 92c6cd30bdf538651cccd3111aab790bf3cff424. Task 2.1 is the only open task and holds deferred:closeout Task 2.1.",
+    "Science tests at e95ffa459: exit 0, 2 files, 20 tests. App lint at e95ffa459: exit 0, 0 errors, 1 warning in the untouched src/__tests__/www-reading-card.red.test.ts. tsc --noEmit at e95ffa459: exit 0.",
+    "BLOCKER D-1: bash measure/doctor.sh exits 1 at 129f67796 and at e95ffa459. The four guard lines PASS. Step 4 prints 'Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes' and 'DOCTOR: the architecture step did not produce a boundary verdict; the gate exits 1'.",
+    "Cause of D-1: packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json pins analyzerInputSnapshotSha256 92730714b30f3eab42cbf5cf4bf4a6d091d8c925d5e250239f7c72ce8f0a9057. computeAnalyzerInputSnapshotSha256Sync(repo) returns d595afafefc6389a113f1c7d03b5b894bf5f9425f748475258fe85fed8963500. The function hashes a clean HEAD projection (createV2EvidenceSourceProjectionSync), so uncommitted files do not cause the mismatch. git log c17618677..HEAD -- apps packages services integrations lists only this track's six commits 410672889, 8be8f109c, e00d912ea, 3d7f1642c, 88660c568, and 92c6cd30b; their .tsx files are in the snapshot. The pin refresh c17618677 changed only analyzer-reconciliation.v2.json.",
+    "A-1 holds: mid-red-6da7abb.log records the Red command at base with 4 failures (hero href #waitlist, missing replacement link, form and email input present, dangling #waitlist) and 4 passing controls.",
+    "A-2, A-3, and A-6 hold: page.test.tsx asserts both links at /contact?program=science, no form and no email input, and bg-rose-800 with text-white at rest and on hover. review-a-8961412 lists five mutations that each fail, and ux-browser-46342ca measured 8.015910591562179:1 in all four cases.",
+    "A-5 holds: ux-browser-46342ca.json passes en and th at 390 and 1440 px, Science page HTTP 200, arrival HTTP 200, 0 forms, and 0 email inputs. The production page has no diff since 88660c568, and the phase acceptance accepts the 46342caea binding as a recorded deviation.",
+    "A-4 holds as amended: the three gates above exit 0. src/lib/__tests__/primary-page-images.test.ts fails in the whole suite at base 6da7abb7d and is outside amended A-4.",
+    "A5 verified: every outcome claim in plan.md matches a log. 4 failed and 4 passed in mid-red-6da7abb.log; 8 passed with lint and tsc at exit 0 in jr-green-2e8e22c.log; 3 failed and 8 passed in mid-red-81a1202.log; 20 passed in the run above; 11 passed with two and one mutation failures in mid-red-a08c809.log.",
+    "A6 verified: measure/tracks.md line 51 holds the track marker and the description only; it makes no adversarial test-state claim. A9 verified: grep www_science_demo_link tests/*.sh returns nothing, and the archive references in tests/*.sh are test fixtures, not this track.",
+    "The app diff 6da7abb7d..129f67796 -- apps is exactly page.adversarial.test.tsx, page.test.tsx, and page.tsx. It changes one href, swaps two locale keys, removes the form, adds one Link, and changes one class. It adds no locale file, string, price, date, number, or public claim.",
+    "measure/tech-debt.md is 50 lines and holds ADV-1, ADV-2, C-2, PA-1, PA-2, and PA-3 in the merged row. Review B is not applicable. The extra rounds (failed spec review 373ac69, contrast remediation 1.3 and 1.4, gap-closing Red 1.5, and review-a-46342ca fail) are recorded and closed.",
+    "All eleven tracked unrelated working tree changes stay untouched, including measure/tracks.md and the home plan that the sibling card marked [~] during the run. The app gates are scoped to apps/www-reading-advantage, and the architecture projection reads committed HEAD, so the dirty paths do not alter the checks above.",
+    "Every test command ran through /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c. No development server ran. I edited no implementation, test, plan, registry, or metadata file."
+  ],
+  "commands": [
+    "git rev-parse HEAD (129f67796 at the start and for each early check; e95ffa459 after the two sibling commits)",
+    "git log --oneline 129f67796..e95ffa459; git diff --name-only 129f67796..e95ffa459; git diff --stat 129f67796..e95ffa459",
+    "git diff --name-only 896141298..129f67796; git diff --name-only 6da7abb7d..896141298 -- apps; git diff --name-only 6da7abb7d..129f67796 -- apps",
+    "git merge-base --is-ancestor 6da7abb7d 896141298; git merge-base --is-ancestor 896141298 129f67796; git rev-parse --verify <short sha> for 4106728, 8be8f10, 3d7f164, 88660c5, 92c6cd3",
+    "env PROJECT_TESTS=... PROJECT_LINT=... PROJECT_CHECKS=... python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role phase-acceptance --track www_science_demo_link_20261212 --phase 'Phase 1: Route the Science demo action' --baseline 896141298fc50844c79f5596174b9bc0cafa8c10 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --result-file measure/runs/www_science_demo_link_20261212/phase-acceptance-8961412.json --log-file measure/runs/www_science_demo_link_20261212/phase-acceptance-8961412.log: PASS",
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run science-advantage': exit 0, 2 files, 20 tests passed",
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage lint': exit 0, 0 errors, 1 warning",
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage exec tsc --noEmit': exit 0",
+    "bash measure/doctor.sh: exit 1 (three guard steps pass; architecture step is a tool failure)",
+    "pnpm exec tsx -e with computeAnalyzerInputSnapshotSha256Sync(repo): d595afafefc6389a113f1c7d03b5b894bf5f9425f748475258fe85fed8963500; manifest pins 92730714b30f3eab42cbf5cf4bf4a6d091d8c925d5e250239f7c72ce8f0a9057",
+    "git log --oneline c17618677..HEAD -- apps packages services integrations: six commits, all of this track",
+    "grep -rn 'www_science_demo_link' tests/*.sh: no match; wc -l measure/tech-debt.md: 50"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/final-acceptance-129f677.json",
+    "measure/runs/www_science_demo_link_20261212/final-acceptance-129f677.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "git diff 6da7abb7d..129f67796 -- page.tsx shows both links at /contact?program=science, no form, and bg-rose-800 with text-white; ux-browser-46342ca measured 8.016:1 in four cases."},
+    {"axis": "test_meaning", "score": 4, "evidence": "page.test.tsx:60-123 pairs bg-rose-800 with text-white at rest and on hover, and the five mutations of review-a-8961412 each fail; ADV-1 and ADV-2 show inline styles can still pass."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 6da7abb7d..129f67796 -- apps lists exactly the three planned Science files and no other app file."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim cites a log, a command exit, or a file line; the doctor failure is reproduced at 129f67796 and e95ffa459 and traced to the pinned snapshot value."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "review-a-8961412 pass: I re-read page.test.tsx:60-123 and confirmed that a white rest or hover background fails, as its five mutations showed."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "review-a-46342ca fail: its A-3 Blocker was valid because the earlier tests accepted bg-white; commit 92c6cd30b closed it, and the current file rejects white."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "review-c-8961412 pass: git diff 46342caea..896141298 -- apps lists only page.test.tsx, so its carried verdict holds; C-2 is a genuine Nit."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 4, "evidence": "adversarial-8961412 pass: ADV-1 and ADV-2 reproduce as class-token gaps, but the UX review measures the real 8.016:1, so the pass verdict is right."}
+  ]
+}

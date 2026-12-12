@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "896141298fc50844c79f5596174b9bc0cafa8c10",
+  "audited_head_sha": "896141298fc50844c79f5596174b9bc0cafa8c10",
+  "head_is_current": true,
+  "status": "pass",
+  "summary": "Zero open findings. All 20 Science tests passed. All five mutations failed the intended checks. Both routed findings are closed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "A-3 withdrawn: the tests reject white backgrounds at rest and on hover. The unmodified closing link passed in the repository and the clean scratch control.",
+    "A-4 withdrawn: plan.md:8 now specifies the Science test command. It lists the whole suite as informational, consistent with spec.md:30-34.",
+    "HEAD matched the supplied role base before and after review. The full phase diff contains three app files. The remediation changed only science-advantage/page.test.tsx under apps.",
+    "The Science page has no diff from 88660c568. The remediation changed no exported symbol, import or caller. The working src tree matched the audited commit.",
+    "Both Science files passed: 20 tests, exit 0. App lint exited 0 with one unrelated warning. The no-emit type check exited 0.",
+    "Replacing the rest background with bg-white failed tests 1 and 2. Replacing the hover background with hover:bg-white failed test 3. These results match plan.md:32.",
+    "Replacing the rest background with bg-gray-100 failed tests 1 and 2. Replacing text-white with text-black failed tests 1 and 2.",
+    "Adding hover:text-black while retaining text-white failed test 3. Each of the five independent mutations exited 1.",
+    "Every test ran through heavy-run.sh -c. The temporary directory for this round no longer exists. No development server ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 6da7abb7d..896141298; git diff 46342caea..896141298 -- apps",
+    "pnpm --filter www-reading-advantage exec vitest run science-advantage",
+    "pnpm exec vitest run science-advantage --reporter=json in the scratch control and five independent mutations",
+    "pnpm --filter www-reading-advantage lint",
+    "pnpm --filter www-reading-advantage exec tsc --noEmit --incremental false"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/review-a-8961412.json",
+    "measure/runs/www_science_demo_link_20261212/review-a-8961412.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The clean control passed 20/20, and all five changes to the closing link failed the intended checks."},
+    {"axis":"test_meaning","score":4,"evidence":"All five mutations failed; the tests enforce the approved classes rather than measuring rendered contrast."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-only 46342caea..896141298 -- apps lists only the Science page test."},
+    {"axis":"evidence_quality","score":5,"evidence":"The white-background mutations reproduced the two rest failures and one hover failure in plan.md:32."}
+  ]
+}

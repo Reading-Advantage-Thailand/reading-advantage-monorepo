@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10357
+role: measure-ux-browser-review
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none
+tests_run: Playwright under heavy-run passed A-5 and A-6 in four cases. All eight contact arrivals returned HTTP 200.
+files: measure/runs/www_science_demo_link_20261212/ux-browser-46342ca.json; measure/runs/www_science_demo_link_20261212/ux-browser-46342ca.log; measure/runs/www_science_demo_link_20261212/ux2/
+plan_updates: none
+known_failures: none in this UX gate
+handoff: Orchestrator: proceed to phase acceptance. C-1 is resolved.
+END_MEASURE_AGENT_RESULT

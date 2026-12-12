@@ -1,0 +1,46 @@
+Spec review: www_science_demo_link_20261212 (round 2, audited head 0de2963690896e766e93096dcc13de2380eb5f59)
+
+Verdict: pass. Blockers 0. Majors 2 (F10, F13). Nits 2 (F11, F12). The round 1 findings F1 to F9 are fixed.
+
+### What this track proposes
+This track sets the Science Advantage demo link to the string `/contact?program=science`. It replaces the email form that has no handler with one link to the same target, and it uses existing cta locale strings. The contact page change belongs to the sibling card G-2. A vitest test and a browser check at two widths in two languages prove the fix.
+
+### How the current system works, per this spec
+The hero link points to `#waitlist`, and no element on the page has that id. The last section holds an email form with no handler, action, or field name. The contact page takes no props today and shows no program. Per the spec, G-2 will read `request` and `program` from the query on that page.
+
+### Findings
+Round 1 findings, all fixed:
+- F1 fixed at spec.md:17, :28, :50, :54 and plan.md:14, :18.
+- F2 fixed at spec.md:17 and plan.md:14.
+- F3 fixed at plan.md:13.
+- F4 fixed at spec.md:5 and :13.
+- F5 fixed at spec.md:27, :29, :54.
+- F6 fixed at plan.md:8 and :16.
+- F7 fixed at plan.md:14.
+- F8 fixed at spec.md:27, :40, :58 and plan.md:21.
+- F9 fixed at spec.md:17, :19, :48.
+
+New findings (see the result JSON for the full text and each edit):
+- F10 [Major] spec §1 and §4: 'G-2 reads and shows program' overstates the G-2 spec.
+- F11 [Nit] metadata.json: estimated_tasks is 8, the plan holds 9 tasks.
+- F12 [Nit] spec §1, plan 1.2: one word for one meaning, one instruction per sentence.
+- F13 [Major] spec A-2, plan 1.1: no test for the href of the replacement link.
+
+Checker: `[228] www_science_demo_link_20261212 -- Phase 1: Route the Science demo action (9/9 remaining)`. The heading and task lines are accepted.
+
+Cross-card note: the sibling www_home_demo_handoff_20261212 shows 8/9 remaining. Its task 1.2 holds the text `[b] deferred:thai` inside the task line, and the checker seems to count that task as blocked.
+
+Files: measure/runs/www_science_demo_link_20261212/spec-review-0de2963.json and measure/runs/www_science_demo_link_20261212/spec-review-0de2963.log
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: www_science_demo_link_20261212
+phase: track setup
+commits: none
+tests_run: interphase status (track listed, 9/9 remaining); grep of removed terms (no match); no test suite run
+files_changed: measure/runs/www_science_demo_link_20261212/spec-review-0de2963.json, measure/runs/www_science_demo_link_20261212/spec-review-0de2963.log
+plan_updates: none
+known_failures: none for the gate; open Majors F10 and F13 and Nits F11 and F12 go to the next remediation
+handoff: Verdict pass with no Blocker. Round 2 is the last round. List Majors F10 and F13 for the user and route them to the next remediation. Fix the deferred:thai text in task 1.2 of the G-2 plan, because the checker counts that task as blocked.
+END_MEASURE_AGENT_RESULT

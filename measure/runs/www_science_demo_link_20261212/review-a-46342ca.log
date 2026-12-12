@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10354
+role: review-a
+status: fail
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none
+tests_run: Science Vitest: 20 passed. Lint and tsc --noEmit passed. Three requested mutations failed as expected. Two white-background mutations passed incorrectly.
+files: measure/runs/www_science_demo_link_20261212/review-a-46342ca.json; measure/runs/www_science_demo_link_20261212/review-a-46342ca.log
+plan_updates: none
+known_failures: The contrast tests accept 1:1 at rest and on hover. The unrelated Primary failure remains outside amended A-4.
+handoff: Green: make both white-on-white mutations fail. Keep the working link unchanged. Orchestrator: record the minor plan discrepancy.
+END_MEASURE_AGENT_RESULT

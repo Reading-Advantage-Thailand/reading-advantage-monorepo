@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10407
+role: review-c
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none
+tests_run: none; diff-only confirmation
+files: measure/runs/www_science_demo_link_20261212/review-c-8961412.json; measure/runs/www_science_demo_link_20261212/review-c-8961412.log
+plan_updates: none
+known_failures: none in scope
+handoff: Only the Science test changed under apps. The buyer flow is unchanged. C-2 remains a nonblocking Nit; there are no blockers.
+END_MEASURE_AGENT_RESULT

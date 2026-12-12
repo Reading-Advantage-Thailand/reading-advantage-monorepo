@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "www_science_demo_link_20261212",
+  "track_id": "www_science_demo_link_20261212",
+  "phase": "track setup",
+  "round": "r2",
+  "baseline_sha": "0de2963690896e766e93096dcc13de2380eb5f59",
+  "audited_head_sha": "0de2963690896e766e93096dcc13de2380eb5f59",
+  "route": "claude-agent/sonnet#xhigh",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "Pass. Each round 1 finding (F1 to F9) is fixed in spec.md and plan.md of this track. The revision adds no Blocker. Two new Majors (F10, F13) and two Nits (F11, F12) go to the next remediation, not to a new round. The checker lists the track as Phase 1 with 9 of 9 tasks remaining.",
+  "paraphrase": {
+    "proposes": "This track sets the Science Advantage demo link to the string `/contact?program=science`. It replaces the email form that has no handler with one link to the same target, and it uses existing cta locale strings. The contact page change belongs to the sibling card G-2. A vitest test and a browser check at two widths in two languages prove the fix.",
+    "current_system": "The hero link points to `#waitlist`, and no element on the page has that id. The last section holds an email form with no handler, action, or field name. The contact page takes no props today and shows no program. Per the spec, G-2 will read `request` and `program` from the query on that page."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F10 [Major] spec §1 Fix (line 17) and §4 (line 50): The text 'G-2 reads and shows `program`' overstates the sibling spec. G-2 (www_home_demo_handoff_20261212 spec.md line 17) shows the program name only when an existing locale string names it, and it shows the request purpose otherwise. Its plan task 1.1 never tests a query with `program` and no `request`. A Science visitor may land on the generic contact view. No gate of this card depends on it, because §5 and task 1.6 check only the opened URL and HTTP 200. Edit: in this spec write 'G-2 reads `program`. G-2 shows it when an existing locale string names the program.' and add one G-2 test case for `/contact?program=science` without `request`. Rationale: the Science selection may stay invisible after both cards land.",
+    "F11 [Nit] metadata.json: `estimated_tasks` is 8, and plan.md now holds 9 tasks (1.1 to 1.9). The status reference reads this value for its ratios. Edit: set `estimated_tasks` to 9. Rationale: the stored count differs from the plan.",
+    "F12 [Nit] spec §1 Fix (line 17), plan 1.2 (line 14): ASD-STE100. The spec says 'Replace the form' and then 'Remove the form', which names one action with two verbs. The plan sentence 'Run the app lint command and fix each shadcn error in the touched files' gives two instructions. Edit: delete 'Remove the form from the Science page.' and split the plan sentence in two. Rationale: the writing rules allow one word for one meaning and one instruction per sentence.",
+    "F13 [Major] spec §2 A-2, plan 1.1 (line 13): No test asserts the href of the replacement `Link` or the `cta.heading` text. Only the hero link has a normal case. The replacement link is the main deliverable that removes the form, and a wrong href there would pass Red and Green. Edit: add to plan 1.1 'Normal case: assert the anchor with text `pages.products.scienceAdvantage.cta.buttons.requestDemo` has href `/contact?program=science`.' and extend A-2 to cover both links. The case fails on master because the anchor does not exist. Rationale: a stated requirement has no test case."
+  ],
+  "evidence": [
+    "HEAD equals role_base_sha and audited_head_sha (0de2963690896e766e93096dcc13de2380eb5f59) before and after the review. Commit 0de296369 changed spec.md and plan.md of this track and of the two sibling tracks.",
+    "F1 fixed: spec.md:17 sets the string href `/contact?program=science` on the `Link` from `@/locales/navigation`; A-2 (spec.md:28) asserts it; spec.md:50 says this card does not edit the contact page; spec.md:54 and plan.md:18 (task 1.6) check the opened URL and HTTP 200. The G-2 spec.md:17 reads `request` and `program` from the query, and G-2 spec.md:51 says G-2 owns `contact/page.tsx`. The key `program=science` matches in both specs, and `request=demo` is only in the home link.",
+    "F2 fixed: spec.md:17 and plan.md:14 name `cta.buttons.requestDemo`, `cta.heading`, and `cta.description`, and keep every `waitlist.*` key. All three keys exist in en, th, and zh in the Science locale file, so no new string is needed.",
+    "F3 fixed: plan.md:13 names `science-advantage/page.test.tsx`, two normal cases, and one edge case (each `a[href^='#']` has an id). The Thai check goes to task 1.6, and the task number matches the renumbered plan.",
+    "F4 fixed: spec.md:5 and spec.md:13 use `measure/archive/www_ux_review_20261212/`, as does the G-2 spec (lines 5 and 13).",
+    "F5 fixed: A-1 (spec.md:27) says the test fails on master because the href is `#waitlist` and no element has that id. A-3 (spec.md:29) says the page holds no `form` and no email `input`. A grep for 'inquiry path' and 'the path' in spec.md and plan.md returns nothing.",
+    "F6 fixed: plan.md:16 is the Review C line (task 1.4), placed after Review A and before the adversarial task. plan.md:8 states the Review B rule.",
+    "F7 fixed: plan.md:14 ends with the app lint command and the shadcn rule (the wording is F12).",
+    "F8 fixed in the cited places: A-1 has no four-noun cluster, spec.md:40 is two sentences of 17 words and 3 words, spec.md:58 reads 'None.', and plan.md:21 is three short sentences.",
+    "F9 fixed: the range reads 399–411 in spec.md:17, :19, and :48.",
+    "Plan order: 1.1 Red, 1.2 Green, 1.3 Review A, 1.4 Review C, 1.5 Adversarial, 1.6 UX browser review, 1.7 Phase acceptance, 1.8 Final acceptance, 1.9 Closeout. Review B is covered by the plan.md:8 rule. Every task cross-reference in the plan points to the right number.",
+    "Checker status line: `[228] www_science_demo_link_20261212 -- Phase 1: Route the Science demo action (9/9 remaining)`. The phase heading and the task lines are accepted. The plan holds no pinned count and no deferred:pm.",
+    "Cross-card note for the orchestrator (not a finding of this track): the same status run lists the sibling as `[226] www_home_demo_handoff_20261212 -- Phase 1 (8/9 remaining)`. Its task 1.2 holds the text '[b] deferred:thai Task 1.2 for Daniel' inside the task line, and the checker seems to count that task as blocked. Move that text out of the task line in the G-2 plan.",
+    "Hard limits: no new Thai string, claim, price, date, or number is needed. The reused en and th strings are pinned by the batch locale tests. The Thai-gate line in spec §3 stays unused for this card.",
+    "ASD-STE100 sample of 28 sentences from spec.md and plan.md gave two violations (F12). Each other sentence is within 25 words (descriptive) or 20 words (procedural).",
+    "Not verified: the full suite `pnpm --filter www-reading-advantage test` was not run, and the next-intl handling of a string href with a query could not be checked here (the package did not resolve from the app folder). Task 1.6 checks the opened URL in a browser."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat 373ac69d9 0de296369",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . (track line: 9/9 remaining in Phase 1)",
+    "grep for 'inquiry path' and 'the path' in the track spec.md and plan.md (no match)",
+    "read: spec.md, plan.md, metadata.json of this track; spec.md and plan.md of www_home_demo_handoff_20261212"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/spec-review-0de2963.json",
+    "measure/runs/www_science_demo_link_20261212/spec-review-0de2963.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

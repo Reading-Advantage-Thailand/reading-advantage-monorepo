@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "896141298fc50844c79f5596174b9bc0cafa8c10",
+  "audited_head_sha": "896141298fc50844c79f5596174b9bc0cafa8c10",
+  "accepted_head_sha": "896141298fc50844c79f5596174b9bc0cafa8c10",
+  "head_is_current": true,
+  "status": "pass",
+  "summary": "Phase 1 passes on HEAD 896141298. Tasks 1.1 to 1.5 are done with resolving SHAs. Criteria A-1 to A-6 hold. The Science tests, the app lint, and tsc --noEmit exit 0 on this HEAD. Review B is not applicable. The UX browser review is bound to 46342caea and the production code has not changed since 88660c568. Six Nit items go to tech debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-1 [Nit] adversarial-testing: The closing link tests inspect class tokens. An inline style that hides the label still passes all 20 tests. Real contrast proof is the UX browser review (8.016:1 at 46342caea). Route to measure/tech-debt.md.",
+    "ADV-2 [Nit] adversarial-testing: The hero link checks do not detect a color regression. White text on the white hero background passes all 20 tests. The UX browser review measured the hero at 8.016:1. Route to measure/tech-debt.md.",
+    "C-2 [Nit] review-c: At products/science-advantage/page.tsx:401, hover:bg-rose-800 repeats the base color. The shadow and the 4 px lift give hover feedback. No change is needed. Route to measure/tech-debt.md.",
+    "PA-1 [Nit] phase-acceptance: Commit 3d7f1642c removed test 1.4 (every hash link points to an id) from page.test.tsx. The same check lives in page.adversarial.test.tsx:90-109 for en, th, and zh, so no coverage is lost. red-tests.md row 1.4 and mid-red-81a1202.log line 42 still say the page.test.tsx file holds 4 tests from task 1.1. Only 3 remain. Route to measure/tech-debt.md as record drift.",
+    "PA-2 [Nit] phase-acceptance: Commit 5f1ce6cee carries this track id but edits the plan.md and metadata.json of two sibling tracks (www_home_demo_handoff_20261212, www_managed_service_link_20261212). It touches no product code. The edit is outside the card scope. Route to measure/tech-debt.md.",
+    "PA-3 [Nit] phase-acceptance: The comment at page.tsx:383 still reads Overlapping Waitlist Card. The section now holds the demo link and no waitlist control. Route to measure/tech-debt.md."
+  ],
+  "evidence": [
+    "HEAD was 896141298fc50844c79f5596174b9bc0cafa8c10 at the start and for each check of the evidence. During the run, HEAD advanced to 3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d by two commits of another track: c95ee5980 and 3cf05fa87 (track www_home_demo_handoff_20261212). They change plan.md and spec.md of www_home_demo_handoff_20261212 and www_managed_service_link_20261212 only. git diff 896141298..HEAD -- apps packages is empty, and nothing under measure/tracks/www_science_demo_link_20261212 changed. I judge the advance harmless. This acceptance is bound to 896141298.",
+    "Check 1 holds. plan.md lines 12, 17, 22, 25, 30 end with 4106728, 8be8f10, 3d7f164, 88660c5, 92c6cd3. Each resolves with git rev-parse --verify to the Red or Green commit of its task. No [~], no [b], and no deferred word exists in plan.md. Phase 2 line 36 holds the open closeout task 2.1. No test count stands on a first task line. The phrase two new mutations on line 30 counts mutations, not tests.",
+    "A-1 holds. mid-red-6da7abb.log shows the Red command exited 1 at the base page.tsx with 4 failed tests: hero href #waitlist, replacement link missing, form and email input present, dangling ['#waitlist']. Commit 410672889 has parent 6da7abb7d and changes tests and Measure files only. At HEAD the hero test (page.test.tsx:35-42) and the hash test (page.adversarial.test.tsx:90-109) still cover the base defect.",
+    "A-2 holds. page.test.tsx:41 and :50 assert href /contact?program=science for the hero link and the replacement link. page.test.tsx:131 is the closing-link control. page.adversarial.test.tsx:58-88 asserts the localized URL and exactly two Link calls with that href in en, th, and zh.",
+    "A-3 holds. page.test.tsx:56-57 and page.adversarial.test.tsx:92-94 assert no form, no input, and no submit button. The UX review counted 0 forms and 0 email inputs in all four cases.",
+    "A-4 holds as amended. On this HEAD: vitest run science-advantage exit 0, 2 files, 20 passed; app lint exit 0 with 0 errors and 1 warning in the untouched file src/__tests__/www-reading-card.red.test.ts; tsc --noEmit exit 0. The whole-suite failure is src/lib/__tests__/primary-page-images.test.ts:578. I ran it alone through heavy-run: exit 1, 1 failed, 15 passed, two Primary fixture strings are not a cell of the external brief. The phase diff changes no Primary file and no brief. Review A at 5f1ce6c found that the test and its fixture have no diff from the phase base and import no Science file. jr-green-2e8e22c.log records the same failure at the base commit 6da7abb7d.",
+    "A-5 holds. ux-browser-46342ca.json status pass: en and th at 390 and 1440 px, Science page HTTP 200, hero and closing hrefs /en/contact?program=science and /th/contact?program=science, contact reload HTTP 200, 0 forms, 0 email inputs, 1 px keyboard outline on all 8 links.",
+    "A-6 holds. ux-browser-46342ca.json: the closing link measured white on rgb(159, 18, 57) at 8.015910591562179:1 in all four cases and on hover at 1440 px in en and th. AA needs 4.5:1. The tests at page.test.tsx:60-123 now assert bg-rose-800 with text-white together at rest and on hover, and forbid every other bg-* and hover:bg-* class.",
+    "Check 4 holds. git diff 6da7abb7d..896141298 -- apps lists exactly page.tsx, page.test.tsx, and page.adversarial.test.tsx of the Science page. No locale file, no contact page, and no other app file changed. page.tsx uses only existing keys cta.heading, cta.description, and cta.buttons.requestDemo. Every waitlist.* key stays in the locale file. The diff adds no price, date, number, or claim.",
+    "A5 verified. Each outcome claim in plan.md matches its log: line 13 (exit 1, 4 failed, 4 passed) matches mid-red-6da7abb.log; line 19 (exit 0, 8 passed, lint exit 0, tsc exit 0) matches jr-green-2e8e22c.log; line 23 (exit 1, 3 failed, 8 passed) matches mid-red-81a1202.log; line 27 (exit 0, 20 passed) matches my run on this HEAD; lines 31-32 (exit 0, 11 passed; m1 two failing, m2 one failing) match mid-red-a08c809.log and Review A.",
+    "A3, A4, A6, and A7 did not apply. The phase diff holds no framework contract test, no filter, and no registry claim. The only measure/tracks.md change is the marker of this track from [ ] to [~]. The Science tests use no digit-only count assertion.",
+    "Review B is not applicable. The diff holds one constant href, one swapped heading and text key pair, one removed form, and one class change. It holds no input handling and no data flow. No review-b result exists, and none is required.",
+    "Prerequisite results on this HEAD: review-a-8961412 pass (A-3 Blocker and A-4 closed), review-c-8961412 pass, adversarial-8961412 pass. Earlier rounds: review-a-5f1ce6c pass, review-a-46342ca fail (A-3), review-c-5f1ce6c (C-1 Major) and review-c-46342ca (C-1 fixed), adversarial-5f1ce6c and adversarial-46342ca pass, spec-review-0de2963 pass round 2. ux-browser-5f1ce6c was inconclusive and ux-browser-46342ca replaced it.",
+    "DEVIATION, accepted. ux-browser-46342ca.json is bound to 46342caea, not to 896141298. The commits between them are a08c809f8 (plan.md), 92c6cd30b (page.test.tsx and red-tests.md), 7ca1e741d (measure/runs log), and 896141298 (plan.md and metadata.json). Strictly, plan.md, metadata.json, and red-tests.md are neither test files nor measure/runs files. I accept the result because git diff 46342caea..896141298 -- apps lists page.test.tsx only, page.tsx has no diff since 88660c568, and the browser measures the rendered production code. Test-only commit allowed: 92c6cd30b. Record-only commits allowed: a08c809f8, 7ca1e741d, 896141298.",
+    "The working tree holds one uncommitted change, apps/www-reading-advantage/AGENTS.md. It is not part of the audited HEAD. The closeout must not stage it. The files in measure/runs/ are ignored by git except the ones force-added earlier; the closeout decides which audit files to add.",
+    "I ran every test command through heavy-run.sh -c. No development server ran. I edited no implementation, test, plan, or registry file."
+  ],
+  "commands": [
+    "git rev-parse HEAD (896141298fc50844c79f5596174b9bc0cafa8c10 for each check; 3cf05fa8750cbabd4ec3d8a49e7f95f3a8b98f6d after two commits of another track)",
+    "git log 896141298..HEAD; git diff --name-status 896141298..HEAD; git diff --name-only 896141298..HEAD -- apps packages (empty)",
+    "git diff --name-status 6da7abb7d..896141298; git diff --stat 6da7abb7d..896141298 -- apps; git diff 6da7abb7d..896141298 -- page.tsx; git diff 46342caea..896141298 --name-only -- apps; git diff 88660c568..896141298 --stat -- page.tsx",
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run science-advantage': exit 0, 2 files passed, 20 tests passed",
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage lint': exit 0, 0 errors, 1 warning in src/__tests__/www-reading-card.red.test.ts",
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage exec tsc --noEmit': exit 0",
+    "heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run src/lib/__tests__/primary-page-images.test.ts': exit 1, 1 failed, 15 passed (known failure, not part of this card)",
+    "heavy-run.sh -c 'env PROJECT_TESTS=... PROJECT_LINT=... PROJECT_CHECKS=... python3 measure_interphase_checks.py role-gate --role phase-acceptance --baseline 896141298 ...': PASS: phase-acceptance gate passed, exit 0"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/phase-acceptance-8961412.json",
+    "measure/runs/www_science_demo_link_20261212/phase-acceptance-8961412.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "git diff 6da7abb7d..896141298 -- page.tsx shows both links at /contact?program=science, no form, and bg-rose-800 with text-white; the UX review measured 8.016:1 in four cases."},
+    {"axis": "test_meaning", "score": 4, "evidence": "page.test.tsx:60-123 pairs bg-rose-800 with text-white at rest and on hover, and Review A broke each with five mutations; the tests read class tokens, not computed colors (ADV-1, ADV-2)."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git diff 6da7abb7d..896141298 -- apps lists three Science files; commit 5f1ce6cee also edited two sibling plans (PA-2)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each criterion A-1 to A-6 cites a log, a file line, or a command exit; the lint, tsc, and Science test runs exited 0 on this HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "review-a-8961412.json pass: I re-read page.test.tsx:60-123 and confirmed that a white rest or hover background fails a test, as its five mutations showed."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "review-a-46342ca.json fail: its A-3 Blocker was valid, because 3d7f1642c accepted bg-white; commit 92c6cd30b closed it."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "review-c-8961412.json pass: git diff 46342caea..896141298 -- apps lists only page.test.tsx, so its carry-over of the 46342ca verdict holds."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 4, "evidence": "adversarial-8961412.json pass with ADV-1 and ADV-2 as Nits; I agree they are test-meaning gaps, not wrong output, since the UX review measured 8.016:1."}
+  ]
+}

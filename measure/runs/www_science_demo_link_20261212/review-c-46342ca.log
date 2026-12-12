@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10355
+role: review-c
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none
+tests_run: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run science-advantage' (20 passed, exit 0).
+files: measure/runs/www_science_demo_link_20261212/review-c-46342ca.json; measure/runs/www_science_demo_link_20261212/review-c-46342ca.log
+plan_updates: none
+known_failures: none in the Science suites
+handoff: C-1 is fixed: 8.02:1 at rest and on hover. 0 Blocker, 0 Major, 0 Minor, 1 Nit. No Green change is needed.
+END_MEASURE_AGENT_RESULT

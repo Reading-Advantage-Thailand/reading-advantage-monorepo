@@ -1,0 +1,34 @@
+# Final acceptance — www_science_demo_link_20261212
+
+Verdict: FAIL.
+
+The track's work is correct: both Science demo links point to `/contact?program=science`, the inactive form is gone, and the closing link reaches 8.016:1 contrast. Tasks 1.1 to 1.5 are done with resolving SHAs. Task 2.1 is deferred to closeout. Criteria A-1 to A-6 hold. Every later commit is covered by a path diff.
+
+One gate fails. `bash measure/doctor.sh` exits 1 at the audited HEAD 129f67796 and at the current HEAD e95ffa459. The V2 analyzer input snapshot pin is stale: the manifest pins `92730714b30f3eab42cbf5cf4bf4a6d091d8c925d5e250239f7c72ce8f0a9057`, and `computeAnalyzerInputSnapshotSha256Sync` returns `d595afafefc6389a113f1c7d03b5b894bf5f9425f748475258fe85fed8963500` over the clean HEAD projection. This track's six app and test commits changed tracked `.tsx` files after the pin refresh c17618677. The fix is one pin-refresh commit of `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json`, or the PM waiver recorded for the same failure on 2026-11-24 (measure/tech-debt.md line 31).
+
+Gate results at e95ffa459:
+- Science tests: exit 0, 2 files, 20 tests.
+- App lint: exit 0, 0 errors, 1 unrelated warning.
+- tsc --noEmit: exit 0.
+- bash measure/doctor.sh: exit 1.
+
+Path coverage:
+- `git diff --name-only 896141298..129f67796` lists measure/tech-debt.md, four sibling plan and spec files, and this track's plan.md.
+- `git diff --name-only 129f67796..e95ffa459` lists the two sibling cards' plan.md and spec.md only.
+- `git diff --name-only 6da7abb7d..129f67796 -- apps` lists exactly the three Science page files.
+No later commit touches a track path except plan.md.
+
+During the run, HEAD advanced from 129f67796 to e95ffa459 by two sibling-card doc commits (e6787f864, e95ffa458). They change the two sibling plans and specs only. The working tree also gained the sibling card's [~] marks in measure/tracks.md and the home plan. Neither touches this track's folder or an app or package file. I judge both harmless, and the later commits are covered.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: www_science_demo_link_20261212
+phase: final acceptance
+commits: 129f67796 audited HEAD; e95ffa459 current HEAD; track commits 410672889, 8be8f109c, e00d912ea, 3d7f1642c, 88660c568, 92c6cd30b
+tests_run: science-advantage vitest exit 0 (20 passed); app lint exit 0 (0 errors, 1 warning); tsc --noEmit exit 0; phase-acceptance role gate PASS; bash measure/doctor.sh exit 1
+files_changed: measure/runs/www_science_demo_link_20261212/final-acceptance-129f677.json, measure/runs/www_science_demo_link_20261212/final-acceptance-129f677.log
+plan_updates: none
+known_failures: D-1 Blocker, bash measure/doctor.sh exits 1 from the stale V2 analyzer input snapshot pin (manifest 92730714, HEAD snapshot d595afaf) after this track changed tracked .tsx files; the whole-suite primary-page-images.test.ts failure predates the card and is outside amended A-4
+handoff: The orchestrator must choose one path. Option A: run pnpm architecture:pin:refresh, commit the single analyzer-reconciliation.v2.json change with this track id, then rerun final acceptance on the new HEAD. Option B: obtain the PM waiver for the doctor gate, as recorded on 2026-11-24 in measure/tech-debt.md line 31. Do not archive the track until one path is recorded. Every later commit is covered by the path diffs above.
+END_MEASURE_AGENT_RESULT

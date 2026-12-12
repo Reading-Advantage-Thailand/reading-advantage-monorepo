@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "46342caeace81da0d25291265823c27fa3494184",
+  "audited_head_sha": "46342caeace81da0d25291265823c27fa3494184",
+  "head_is_current": true,
+  "status": "fail",
+  "summary": "One blocker in the new contrast tests. One minor plan discrepancy. The implementation meets A-6 at 8.02:1. All amended A-4 checks pass.",
+  "blocking_findings": [
+    "A-3 [Blocker] page.test.tsx:69,84-86,100-105 accepts white text on a white background at rest or on hover. Each 1:1 mutation passed all 20 tests. Assert the approved foreground and background together for each state. Verify that both mutations fail."
+  ],
+  "nonblocking_findings": [
+    "A-4 [Minor] plan.md:8 still names the full suite as the test command. spec.md:30-34 makes it informational. Align the plan during closeout."
+  ],
+  "evidence": [
+    "HEAD matched the role base before and after review. The working source matched HEAD. An unrelated uncommitted app AGENTS.md change remained untouched.",
+    "The phase changed three app files: page.tsx, page.test.tsx and page.adversarial.test.tsx under the Science route. Since the prior audit, production changed only page.tsx:401.",
+    "The spec, plan, red-tests.md and role logs supplied the test strategy. The track has no test-strategy.md.",
+    "Localized Link tests verified both named actions, one Science query value, no waitlist controls and preserved locale keys in English, Thai and Chinese.",
+    "The prior A-5 browser run recorded English and Thai arrivals at both widths. The remediation changed no navigation. This re-review started no server and did not repeat HTTP arrivals.",
+    "Amended A-4: 2 Science files and 20 tests passed. Lint passed with one unrelated warning. The no-emit type check passed.",
+    "A-6: Offline Chromium used the closing classes and compiled app CSS. At 390 and 1440 px, rest and hover gave #ffffff on #9f1239 with background-image: none. Relative luminance gave 8.01591:1.",
+    "Restoring the prior page gave three A-6 failures and 17 passes. The nine adversarial tests passed; the unit file had three failures and eight passes.",
+    "Adding bg-gradient-to-r failed two tests. Replacing text-white with text-rose-800 failed one. Changing the closing query to program=primary failed five. Each run exited 1.",
+    "Replacing only the normal bg-rose-800 with bg-white passed 20/20. Replacing only hover:bg-rose-800 with hover:bg-white also passed 20/20. Each wrong state has 1:1 contrast.",
+    "All re-review tests used heavy-run.sh -c. The temporary directories for this re-review no longer exist.",
+    "A-1 is a documented pre-existing Primary fixture failure. The amended A-4 excludes it. A-2 withdrawn: plan.md:12 now names the UX browser review role instead of task 1.6.",
+    "A-3 concerns remediation lines added by 3d7f1642c. It is not a late finding outside the change. The minor record discrepancy does not require another Green change."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 6da7abb7d..46342caea; git diff 5f1ce6cee..46342caea -- apps",
+    "pnpm --filter www-reading-advantage exec vitest run science-advantage",
+    "pnpm --filter www-reading-advantage lint",
+    "pnpm --filter www-reading-advantage exec tsc --noEmit --incremental false",
+    "pnpm exec vitest run science-advantage --reporter=json in each scratch fixture",
+    "Offline Node/Chromium test using the app PostCSS output, the closing link classes, two widths and two pointer states"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/review-a-46342ca.json",
+    "measure/runs/www_science_demo_link_20261212/review-a-46342ca.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"Offline Chromium computed 8.01591:1 without a gradient for both states at 390 and 1440 px."},
+    {"axis":"test_meaning","score":3,"evidence":"Both 1:1 contrast mutations passed 20/20, although the gradient, label and href mutations failed."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff 5f1ce6cee..46342caea -- apps shows only one production line and Science tests."},
+    {"axis":"evidence_quality","score":4,"evidence":"The Red replay reproduced three failures, but plan.md:8 still names the superseded test command."}
+  ]
+}

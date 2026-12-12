@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10342
+role: review-c
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none
+tests_run: heavy-run.sh pnpm --filter www-reading-advantage exec vitest run (four selected suites, 20 passed); real Link and proxy checks passed for en and th.
+files: measure/runs/www_science_demo_link_20261212/review-c-5f1ce6c.json; measure/runs/www_science_demo_link_20261212/review-c-5f1ce6c.log
+plan_updates: none
+known_failures: C-1: closing link contrast is 3.55:1 at its center. Green previously reported an unrelated failure in primary-page-images.test.ts.
+handoff: 0 Blocker, 1 Major, 0 Minor. Route C-1 to Green. The browser auditor owns the live arrival check.
+END_MEASURE_AGENT_RESULT

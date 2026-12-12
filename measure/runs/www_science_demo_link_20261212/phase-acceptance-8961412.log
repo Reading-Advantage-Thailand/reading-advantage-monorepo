@@ -1,0 +1,56 @@
+# Phase acceptance log — www_science_demo_link_20261212 · Phase 1: Route the Science demo action
+
+Route: claude-agent/sonnet#xhigh (run_id 10413).
+phase_base_sha: 6da7abb7df3194506b2caea9e480f97c500ab867
+role_base_sha and audited HEAD: 896141298fc50844c79f5596174b9bc0cafa8c10 (HEAD at the start and for each check).
+HEAD advance during the run: c95ee5980 and 3cf05fa87 (track www_home_demo_handoff_20261212) changed plan.md and spec.md of www_home_demo_handoff_20261212 and www_managed_service_link_20261212 only. git diff 896141298..HEAD -- apps packages is empty. Nothing under measure/tracks/www_science_demo_link_20261212 changed. Judged harmless. This acceptance is bound to 896141298.
+Result JSON: measure/runs/www_science_demo_link_20261212/phase-acceptance-8961412.json
+
+## Verdict: PASS
+
+## Checks
+
+1. plan.md: PASS. Tasks 1.1 to 1.5 are [x]. Each first line ends with a resolving 7-character SHA: 4106728, 8be8f10, 3d7f164, 88660c5, 92c6cd3. No [~], no [b], no deferred word. No test count on a first task line. Phase 2 holds the open task 2.1.
+2. Spec criteria A-1 to A-6: PASS. Evidence for each is in the result JSON.
+   - A-1: mid-red-6da7abb.log, Red exit 1, 4 failed at the base page.tsx. The hero test and the hash test still cover it at HEAD.
+   - A-2: page.test.tsx:41, :50, :131 and page.adversarial.test.tsx:58-88.
+   - A-3: page.test.tsx:56-57, page.adversarial.test.tsx:92-94, and 0 forms and 0 email inputs in the UX review.
+   - A-4 (amended): Science tests exit 0, lint exit 0, tsc exit 0 on this HEAD. The Primary failure is outside the diff.
+   - A-5: ux-browser-46342ca.json, four cases (en and th, 390 and 1440 px), all pass.
+   - A-6: ux-browser-46342ca.json, 8.015910591562179:1 in four cases, and on hover at 1440 px.
+3. Commands on this HEAD, each through heavy-run.sh -c:
+   - vitest run science-advantage: exit 0, 2 files, 20 tests passed.
+   - pnpm --filter www-reading-advantage lint: exit 0, 0 errors, 1 warning in src/__tests__/www-reading-card.red.test.ts (a file this card did not touch).
+   - tsc --noEmit: exit 0.
+   - vitest run src/lib/__tests__/primary-page-images.test.ts: exit 1, 1 failed, 15 passed. Known failure, see check 5.
+   - role-gate (env PROJECT_TESTS, PROJECT_LINT, PROJECT_CHECKS; --baseline 896141298; --runner heavy-run.sh): "PASS: phase-acceptance gate passed", exit 0. Run through heavy-run.sh -c.
+4. Hard limits: PASS. git diff 6da7abb7d..896141298 -- apps lists page.tsx, page.test.tsx, and page.adversarial.test.tsx of the Science page only. No locale file, no contact page, no new string, no price, date, number, or claim. The page reuses cta.heading, cta.description, and cta.buttons.requestDemo. Every waitlist.* key stays.
+5. Amended A-4: PASS. The Primary failure is src/lib/__tests__/primary-page-images.test.ts:578. It reads an external brief and a Primary fixture. The phase diff changes neither. jr-green-2e8e22c.log records the same failure at the base commit.
+6. Nonblocking items for tech debt: ADV-1, ADV-2, C-2 (all three carried), PA-1 (record drift: test 1.4 moved to the adversarial file), PA-2 (commit 5f1ce6cee edited two sibling plans), PA-3 (stale Waitlist comment at page.tsx:383).
+
+## Deviation (accepted)
+
+The UX browser review is bound to 46342caea. Commits after it: a08c809f8 (plan.md), 92c6cd30b (page.test.tsx, red-tests.md), 7ca1e741d (measure/runs log), 896141298 (plan.md, metadata.json). git diff 46342caea..896141298 -- apps lists page.test.tsx only, and page.tsx has no diff since 88660c568. The browser measures the production code, which is identical. Strictly, plan.md, metadata.json, and red-tests.md are neither test files nor measure/runs files. I accept the result. Test-only commit allowed: 92c6cd30b. Record-only commits allowed: a08c809f8, 7ca1e741d, 896141298.
+
+## Review B
+
+Not applicable. The diff holds a constant href, a heading and text key swap, a removed form, and a class change. It holds no input and no data flow.
+
+## Notes for the closeout
+
+- The working tree holds an uncommitted change in apps/www-reading-advantage/AGENTS.md. Do not stage it.
+- measure/runs/ is ignored by git. Only some audit files were force-added. The closeout decides which audit files to add.
+
+MEASURE_AGENT_RESULT
+run_id: 10413
+role: phase-acceptance
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none (audited HEAD 896141298fc50844c79f5596174b9bc0cafa8c10; this role commits nothing)
+tests_run: heavy-run vitest run science-advantage exit 0 (20 passed); heavy-run app lint exit 0 (0 errors, 1 warning in an untouched file); heavy-run tsc --noEmit exit 0; heavy-run vitest run src/lib/__tests__/primary-page-images.test.ts exit 1 (known failure, predates the card); role-gate phase-acceptance exit 0 (PASS: phase-acceptance gate passed)
+files: measure/runs/www_science_demo_link_20261212/phase-acceptance-8961412.json, measure/runs/www_science_demo_link_20261212/phase-acceptance-8961412.log
+plan_updates: none (this role does not edit plan.md)
+known_failures: src/lib/__tests__/primary-page-images.test.ts:578 fails in the whole suite (two Primary fixture strings are not a cell of the external brief); it predates the card at base 6da7abb7d and is out of scope
+handoff: Orchestrator: Phase 1 is accepted on HEAD 896141298. Record the head sha on the phase acceptance line, then start Phase 2 task 2.1 (closeout). Send ADV-1, ADV-2, C-2, PA-1, PA-2, and PA-3 to measure/tech-debt.md. Report the Primary test failure to the PM. Do not stage apps/www-reading-advantage/AGENTS.md.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "46342caeace81da0d25291265823c27fa3494184",
+  "audited_head_sha": "46342caeace81da0d25291265823c27fa3494184",
+  "head_is_current": true,
+  "status": "pass",
+  "summary": "No blockers. All 20 Science tests passed. Each of the six mutations failed a named assertion.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "The first HEAD check matched the assigned commit.",
+    "Only the closing link classes changed in page.tsx since the previous adversarial pass. The graph returned no entry for this page.",
+    "The checkout and the disposable control each passed 20 tests in two files. Folder lint and the type check exited 0.",
+    "The hero object href and duplicate program mutations each failed four assertions: the English hero assertion and all three localized route assertions.",
+    "An orphan hidden text input failed the controls test in all three locales. A waitlist heading failed the missing-message test in all three locales.",
+    "Restoring only the hover gradient failed the solid background, white label without gradient, and solid hover tests in page.test.tsx.",
+    "Changing only the closing label to text-slate-900 failed the white label test in page.test.tsx. Each mutant exited 1.",
+    "No test change was necessary. No browser or dev server ran. The UX review owns the rendered contrast measurement.",
+    "The role gate exited 0. HEAD matched 46342caeace81da0d25291265823c27fa3494184 before and after the audit."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff 5f1ce6cee..46342caea -- apps/www-reading-advantage",
+    "repo-graph files ./graph.db science-advantage --limit 2",
+    "heavy-run.sh -c: pnpm --filter www-reading-advantage exec vitest run science-advantage",
+    "heavy-run.sh -c: pnpm --filter www-reading-advantage exec eslint \"src/app/[locale]/(marketing)/products/science-advantage\"",
+    "heavy-run.sh -c: pnpm --filter www-reading-advantage exec tsc --noEmit",
+    "heavy-run.sh -c: vitest run science-advantage --reporter=json --outputFile <case>.json in a disposable copy for each case",
+    "measure_interphase_checks.py role-gate --role adversarial with --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh and the assigned baseline"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/adversarial-46342ca.json",
+    "measure/runs/www_science_demo_link_20261212/adversarial-46342ca.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high"
+}

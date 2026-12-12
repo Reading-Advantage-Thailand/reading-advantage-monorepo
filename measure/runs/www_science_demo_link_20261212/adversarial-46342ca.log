@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10356
+role: adversarial-testing
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: none
+tests_run: Science Vitest: 20 passed. All six mutations failed assertions. Folder lint, tsc --noEmit and the role gate exited 0.
+files: measure/runs/www_science_demo_link_20261212/adversarial-46342ca.json; measure/runs/www_science_demo_link_20261212/adversarial-46342ca.log
+plan_updates: none
+known_failures: none in scope
+handoff: Orchestrator: use this result for 46342caea only.
+END_MEASURE_AGENT_RESULT

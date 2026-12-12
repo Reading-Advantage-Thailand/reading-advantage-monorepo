@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "46342caeace81da0d25291265823c27fa3494184",
+  "audited_head_sha": "46342caeace81da0d25291265823c27fa3494184",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "C-1 is fixed. The closing link gives 8.02:1 text contrast at rest and on hover. Findings: 0 Blocker, 0 Major, 0 Minor, 1 Nit.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C-2 [Nit] review-c: At products/science-advantage/page.tsx:401, hover:bg-rose-800 repeats the base color. This is redundant styling, not a UX or accessibility defect. The shadow and 4 px lift give visible hover feedback without relying on color. No change is necessary."
+  ],
+  "evidence": [
+    "C-1 withdrawn: page.tsx:401 now uses solid rose-800 and white text. The previous gradient is absent. Neither the foreground nor the background changes on hover.",
+    "src/app/[locale]/globals.css:39 defines rose-800 as #9f1239. Tailwind theme.css:275 defines white as #fff. Their WCAG contrast ratio is 8.01591:1, above the 4.5:1 requirement in spec.md A-6.",
+    "The closing link has no responsive color override. The same tokens apply at 390 px and 1440 px. This audit calculated contrast from the tokens, not from browser pixels.",
+    "At page.tsx:399–405, Link renders a named anchor with an href. Neither its classes nor globals.css removes the native keyboard focus outline. Actual focus-ring visibility belongs to the browser review.",
+    "At page.tsx:401, text-lg has a 28 px line height and py-4 adds 16 px above and below. The calculated target is 60 px at the default root size, above the 44 px minimum.",
+    "The new app diff changes only the closing link’s class in production. It keeps the href, label, and contact route unchanged. The phase contract applies because both Science actions link to the localized contact page.",
+    "The combined Science run passed all 20 tests. The adversarial suite used the real localized Link for both actions in en, th, and zh.",
+    "The phase base and the previous audited commit are ancestors of the assigned HEAD. Both start and end checks returned 46342caeace81da0d25291265823c27fa3494184. No server or browser ran for this audit."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor 6da7abb7d 46342caea; git merge-base --is-ancestor 5f1ce6cee 46342caea",
+    "git diff 5f1ce6cee..46342caea -- apps; git diff --name-only 6da7abb7d..46342caea -- apps",
+    "python3 -c (linearize the sRGB channels of #9f1239 and compute 1.05 / (0.05 + relative luminance)): 8.015910591562179",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter www-reading-advantage exec vitest run science-advantage': 2 files, 20 tests passed, exit 0"
+  ],
+  "changed_files": ["measure/runs/www_science_demo_link_20261212/review-c-46342ca.json", "measure/runs/www_science_demo_link_20261212/review-c-46342ca.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"At page.tsx:401, the normal and hover tokens give 8.02:1 contrast and retain shadow and lift feedback."},
+    {"axis":"test_meaning","score":4,"evidence":"page.test.tsx:69 permits bg-white, so the class check alone does not prove contrast; the separate token calculation verifies the shipped pair."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff 5f1ce6cee..46342caea -- apps shows one changed production line, at page.tsx:401."},
+    {"axis":"evidence_quality","score":5,"evidence":"The Science command passed 20 tests, and the independent calculation from globals.css:39 and theme.css:275 gives 8.01591:1."}
+  ]
+}

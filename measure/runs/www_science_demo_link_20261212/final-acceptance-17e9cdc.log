@@ -1,0 +1,40 @@
+# Final acceptance repeat — www_science_demo_link_20261212
+
+Verdict: PASS.
+
+Audited HEAD: 17e9cdc41ac0caa9bb247ab66330311cafe903ee. HEAD was the same before and after the checks, and no commit landed during the run.
+
+The previous failure is fixed. Commit 17e9cdc41 refreshed the V2 analyzer input snapshot pin to d595afaf, the value that computeAnalyzerInputSnapshotSha256Sync returns for the clean HEAD. The commit changes only packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json. `bash measure/doctor.sh` now exits 0.
+
+Gate results at 17e9cdc41:
+- bash measure/doctor.sh: exit 0 (four guard lines PASS; the architecture step is a boundary verdict).
+- Phase-acceptance role gate: PASS.
+- Science tests: exit 0, 2 files, 20 tests.
+- App lint: exit 0, 0 errors, 1 unrelated warning.
+- tsc --noEmit: exit 0.
+
+Scope and plan:
+- `git diff --name-only 6da7abb7d..17e9cdc41 -- apps packages` lists exactly the three Science page files and the one pin json file.
+- Tasks 1.1 to 1.5 are [x] with resolving SHAs. Task 2.1 is the only open task and holds deferred:closeout.
+- Criteria A-1 to A-6 hold. Review B is not applicable.
+- measure/tech-debt.md is 50 lines and holds ADV-1, ADV-2, C-2, and PA-1 to PA-3.
+- A5 and A6 hold. A9 returns no match.
+
+Later commits are covered. `git diff --name-only 896141298..17e9cdc41` lists only sibling plan and spec files, measure/tech-debt.md, this track's plan.md, and the pin json. No path of this track changes except plan.md.
+
+Nonblocking notes:
+- The known pnpm architecture:check --policy v2 exit 1 comes from the dirty generated apps/accounting/next-env.d.ts MODULE_RESOLUTION_ERROR. Doctor records it as a boundary verdict and does not gate on it.
+- The unrelated working tree changes stay untouched. The measure/tracks.md and home plan edits are the sibling card's intended Red marker.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: www_science_demo_link_20261212
+phase: final acceptance
+commits: 17e9cdc41 audited HEAD and current HEAD; track commits 410672889, 8be8f109c, e00d912ea, 3d7f1642c, 88660c568, 92c6cd30b; pin refresh 17e9cdc41
+tests_run: bash measure/doctor.sh exit 0; phase-acceptance role gate PASS; science-advantage vitest exit 0 (20 passed); app lint exit 0 (0 errors, 1 warning); tsc --noEmit exit 0
+files_changed: measure/runs/www_science_demo_link_20261212/final-acceptance-17e9cdc.json, measure/runs/www_science_demo_link_20261212/final-acceptance-17e9cdc.log
+plan_updates: none
+known_failures: none for this card; the dirty apps/accounting/next-env.d.ts causes the known v2 architecture check parse error, and the whole-suite primary-page-images.test.ts failure predates the card and is outside amended A-4
+handoff: Final acceptance passes at 17e9cdc41. Route the track to measure-closeout to archive the card, record the run evidence, and update metadata. The closeout needs the passing final-acceptance-17e9cdc.json.
+END_MEASURE_AGENT_RESULT

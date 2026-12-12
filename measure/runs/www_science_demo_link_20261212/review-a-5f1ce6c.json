@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "5f1ce6cee9068f5fb59df8ab94b84a6f19be0a20",
+  "audited_head_sha": "5f1ce6cee9068f5fb59df8ab94b84a6f19be0a20",
+  "head_is_current": true,
+  "status": "pass",
+  "summary": "Review A passes. Zero blockers and two minor findings. Eight Science tests passed. All five mutations failed as expected. A-4 remains red outside this change. A-5 awaits the UX review.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-1 [Minor] Pre-existing: two Primary fixture strings do not match cells in the external brief. Exact assertion at src/lib/__tests__/primary-page-images.test.ts:578: expect(missingInBrief, \"fixture strings that are not a cell of the brief\").toEqual([]);",
+    "A-2 [Minor] plan.md:12 assigns the Thai check to task 1.6, which no longer exists. Refer to the UX browser review at plan.md:7."
+  ],
+  "evidence": [
+    "git rev-parse HEAD matched the role base before and after the checks. The app working tree matched HEAD.",
+    "git diff --stat 6da7abb7d..5f1ce6cee -- apps listed two files: 46 insertions and 16 deletions.",
+    "apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.tsx:89,393-405 uses both literal hrefs and the required heading, description and visible label. One localized Link occupies the original form container.",
+    "apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx:35-69 checks both hrefs, the removed controls and dangling fragments.",
+    "No locale file, contact page, dependency or public interface changed. The EN, TH and ZH waitlist keys remain intact. Both locale batches and both caller controls passed: 115 tests.",
+    "The old button supplies the colors and spacing. The hero supplies inline-flex, items-center, gap-2 and the arrow. No new visual token appeared.",
+    "Offline Chromium at 390 px used the replacement classes and compiled app CSS. The isolated anchor measured 60 px high after Tab, with a 3 px auto outline.",
+    "The Red replay used the phase-base page and audited tests: four failed and four controls passed. The clean copy and audited Science suite each passed eight tests.",
+    "Restoring #waitlist failed 1.1 and 1.4. Restoring the form failed 1.3. Changing the replacement query to program=primary failed 1.2.",
+    "Removing the replacement link failed 1.2. Restoring only the email input failed the second assertion in 1.3. Each mutation exited 1.",
+    "Lint exited 0 with one unrelated warning. The type check exited 0.",
+    "The isolated Primary suite exited 1: 15 passed, one failed. Its test and literal fixture have no diff from the phase base. Neither imports either Science file.",
+    "primary-page-expected.ts:69 supplies the English and Thai strings. The failed assertion reads the external Primary brief, not the Science page or its images.",
+    "Green reported 1527 passed and one failed in the full suite. The isolated rerun confirms the cause, not a passing A-4. Review A did not rerun the full suite.",
+    "Source search found no link to science-advantage# or #waitlist. Remaining mentions are locale keys, unrelated content, tests and a Science code comment.",
+    "The existing graph had no ScienceAdvantage entry. Source inspection identified the route, page test and two caller controls. No exported signature changed. Graph checkpoint: no-report-warranted.",
+    "The track has no test-strategy.md. Review used spec.md, plan.md, red-tests.md and both role logs. The navigation mock cannot prove a localized HTTP arrival.",
+    "The shell denied cleanup of the disposable copies at /tmp/opencode/www-review-a."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 6da7abb7d..5f1ce6cee -- apps; git diff 6da7abb7d..5f1ce6cee -- apps",
+    "pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test",
+    "pnpm --filter www-reading-advantage lint",
+    "pnpm --filter www-reading-advantage exec tsc --noEmit --incremental false",
+    "pnpm --filter www-reading-advantage exec vitest run src/lib/__tests__/primary-page-images.test.ts",
+    "pnpm --filter www-reading-advantage exec vitest run www-batch-20261116.locale.test www-batch-20261119.locale.test no-gse-in-customer-copy.test phase-w3-claims.test",
+    "pnpm exec vitest run science-advantage/page.test in each disposable copy",
+    "build-graph inspect ./graph.db ScienceAdvantage; build-graph callers ./graph.db ScienceAdvantage",
+    "rg -ni 'science-advantage#|waitlist' apps/www-reading-advantage/src"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/review-a-5f1ce6c.json",
+    "measure/runs/www_science_demo_link_20261212/review-a-5f1ce6c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"page.tsx:89,399-405 implements both links; the separate UX role verifies localized arrivals."},
+    {"axis":"test_meaning","score":4,"evidence":"All five mutations failed the intended assertions; src/test/setup.ts:5 mocks localized navigation."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --stat 6da7abb7d..5f1ce6cee -- apps lists only the Science page and its test."},
+    {"axis":"evidence_quality","score":4,"evidence":"The Red replay reproduced all four failures; plan.md:12 retains the obsolete task 1.6 reference."}
+  ]
+}

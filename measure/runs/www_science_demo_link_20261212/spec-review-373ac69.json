@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "www_science_demo_link_20261212",
+  "track_id": "www_science_demo_link_20261212",
+  "phase": "track setup",
+  "round": "r1",
+  "baseline_sha": "373ac69d977f0d3f5ac3cf9e40480c878361bb72",
+  "audited_head_sha": "373ac69d977f0d3f5ac3cf9e40480c878361bb72",
+  "route": "claude-agent/sonnet#xhigh",
+  "status": "fail",
+  "verdict": "fail",
+  "summary": "Fail. Three Blockers (F1 to F3), three Majors (F4 to F6), three Nits (F7 to F9). The card fixes the right root problem, but it names no target shape, no form replacement, and no test file. It also asks for a Science selection that the contact page cannot show, and the sibling card G-2 owns that page. Cheapest scope for this card: link to `/contact?program=science` as a string href and swap the form for one Link that uses existing locale strings. G-2 must own `contact/page.tsx` and read the value.",
+  "paraphrase": {
+    "proposes": "This track changes the Science Advantage page so the Request Demo action reaches the contact channel with the Science program identified. It removes the email form that has no handler, destination, or named field. The change stays in apps/www-reading-advantage and adds no Thai string, public claim, price, date, or number. A vitest test must fail on master and pass after the fix, and a browser check covers 390 px and 1440 px in English and Thai.",
+    "current_system": "The hero action points to #waitlist, and no element on the page has that id, so the click opens nothing. The last section holds an email form with no handler, action, or field name, so a typed email is lost. Per the spec, the contact page is the existing channel that can show Science as selected. The source shows that the contact page takes no props, reads no query value, and shows no program, and the sibling card G-2 changes that page."
+  },
+  "blocking_findings": [
+    "F1 [Blocker] spec §1 Fix, §2 A-2, §4 Files, §5, plan 1.2 and 1.5: The spec names no target shape for 'Science selected', and the contact page cannot show a selection, so the arrival check cannot pass on this diff. `contact/page.tsx` takes no props (line 43), and no page under `src/app/[locale]` reads a query value. The Files table lists only the Science page, yet §5 and task 1.5 need Science visible on arrival. G-2 (`www_home_demo_handoff_20261212`) owns `contact/page.tsx:57–61` and names no query key either. Edit: (1) in §1 Fix and A-2 write the exact target as the string href `/contact?program=science` on the existing `Link` from `@/locales/navigation`; use a string, because the setup mock in `src/test/setup.ts` keeps only `pathname` of an object href. (2) In §4 add: 'This card does not edit the contact page. G-2 reads and shows `program`.' (3) In §5 and task 1.5 replace 'arrival shows Science selected' with 'the opened URL carries `program=science` and the contact page returns HTTP 200'. (4) Add the same key and value to the G-2 spec. Rationale: the API shape is left to the implementer, two cards could pick two different keys, and the UX gate would fail on this card's own diff.",
+    "F2 [Blocker] spec §1 Fix (second sentence), §3, plan 1.2: The spec does not say what replaces the form, and the section copy still tells the visitor to leave an email. `waitlist.description` reads 'Leave your email for news' (`src/locales/pages/products/science-advantage.ts:165`, Thai line 347). A new heading, label, or reworded copy is a new en or th string, which §3 forbids. The same locale file already holds `cta.heading`, `cta.description`, and `cta.buttons.requestDemo` in en, th, and zh (lines 122–130 and 304–312), and `page.tsx` does not use them. Edit: in §1 and task 1.2 write: 'Replace the `<form>` (page.tsx:399–411) with one `Link` to the hero target. Its label is `cta.buttons.requestDemo`. The section heading and text are `cta.heading` and `cta.description`. Keep every `waitlist.*` key, because `www-batch-20261116.locale.test.ts` and `www-batch-20261119.locale.test.ts` read `waitlist.description`.' Rationale: the replacement structure and the string source are left to the implementer, and a wrong pick breaks the no-new-string limit.",
+    "F3 [Blocker] plan 1.1, spec §2 A-1 to A-3: The plan names no test file and no test cases. Edit task 1.1 to add: file `apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx` (it exists and passes today; extend it). Normal case: render the page with `locale: 'en'`, find the anchor whose text is `pages.products.scienceAdvantage.hero.cta` (the setup mock returns `scope.key`), and assert its `href` equals `/contact?program=science`. Normal case: assert that `document.querySelector('form')` and `document.querySelector('input[type=email]')` are null. Edge case: assert that each `a[href^='#']` points to an id in the document; this fails on master because `#waitlist` has no id. Leave the Thai check to task 1.5, because the mock does not change strings by locale. Rationale: a file location and the normal and edge cases are left to the implementer."
+  ],
+  "nonblocking_findings": [
+    "F4 [Major] spec header Source, §1 Screenshots, §5: The paths `measure/tracks/www_ux_review_20261212/findings.md`, `.../screenshots/science-demo.webp`, and `.../screenshots/science-form.webp` do not exist. The UX review card is archived in `measure/archive/www_ux_review_20261212/`, and the three files are there. Edit: replace `measure/tracks/www_ux_review_20261212/` with `measure/archive/www_ux_review_20261212/` in the Source line and the Screenshots line. The G-2 spec has the same defect. Rationale: a reviewer who follows the cited evidence reaches a missing file.",
+    "F5 [Major] spec §1 Fix, §2 A-1 and A-3, §5, plan 1.1 and 1.2: Comprehension gap: 'inquiry path' has no definition, and 'target exists' in A-1 has no check. Edit A-1 to: 'The test fails on master because the demo link href is `#waitlist` and no element has that id.' Edit A-3 to: 'The rendered Science page holds no `form` element and no email `input`.' Replace 'inquiry path' with 'the Science page' in §1, §5, and the plan. Rationale: a term that the spec never defines cannot be falsified by a reviewer.",
+    "F6 [Major] plan Phase 1: Review B and Review C have no line, and Review C applies. The change moves a user-flow route (`/products/science-advantage` to `/contact`), which is the scope of `measure-review-c-ux-api`. Review B has no data or input flow with a constant href, so it may return `not_applicable`. Edit: after task 1.3 add 'Review C (route and user flow): audit the demo route wiring. Fix each High finding or stop.' and add to Rules: 'Review B: the orchestrator runs it and records not_applicable when the diff holds no input or data flow.' Rationale: an applicable review gate is missing, and the plan does not state why Review B is absent.",
+    "F7 [Nit] plan 1.2: The app rule in `apps/www-reading-advantage/AGENTS.md` requires `pnpm --filter www-reading-advantage lint` after a change, with each `shadcn/*` error in touched files fixed. The plan does not list it. ESLint on the Science page at this HEAD printed no error. Edit task 1.2 to end with 'Run the app lint command and fix each shadcn error in the touched files.' Rationale: the gate exists in the app rules, and the plan leaves it out.",
+    "F8 [Nit] spec §2 A-1, §3 line 40, §6, plan 1.8: ASD-STE100 sample of 24 sentences from spec.md and plan.md gave four violations. A-1 holds a four-noun cluster ('Science demo action target'). The §3 Thai-gate sentence has 21 words and two instructions (add a line, stop the scope). Task 1.8 gives two instructions in one sentence (archive the card and push master). §6 says 'The orchestrator decides the rest', which is vague and leaves decisions open. Edit: split each sentence, write 'the Science demo link' for the cluster, and delete 'The orchestrator decides the rest.' after F1 to F3 close the open choices. Rationale: the global writing rules limit noun clusters and one instruction per sentence.",
+    "F9 [Nit] spec header Source, §1 Source, §4 Files: The form spans `page.tsx:399–411`, not `399–410`; line 411 closes the `</form>` tag. Edit: change `399–410` to `399–411` in each place. Rationale: the cited range omits the closing tag line."
+  ],
+  "evidence": [
+    "HEAD equals role_base_sha and audited_head_sha (373ac69d977f0d3f5ac3cf9e40480c878361bb72) before and after the review.",
+    "Standard read: ~/.agents/skills/measure/references/spec-review.md. The track holds no spec-review.md, and the role did not read one.",
+    "science-advantage/page.tsx:89 has href '#waitlist'. A grep for the waitlist id finds no id attribute on the page, and `src/components/ui/overlapping-section.tsx` sets none.",
+    "science-advantage/page.tsx:399–411 is a form with an email input and a submit button. It has no onSubmit, no action, and no input name.",
+    "contact/page.tsx:43 declares `ContactPage()` with no props. It has no query read and no Science text. Its main action is a plain mailto without a subject (lines 57–61).",
+    "A grep for searchParams under apps/www-reading-advantage/src/app finds no page that reads a query value.",
+    "`src/components/contact/contact-form.tsx` has a product select, but only locale files and two red tests reference it. No page mounts it.",
+    "Seven other product pages (math, primary, reading, stem, storytime, tutor, zhongwen) link to `/contact` as a plain string. Math and Reading use a hard-coded English mailto subject (math-advantage/page.tsx:122, reading-advantage/page.tsx:521).",
+    "Science locale file holds hero.cta, cta.heading, cta.description, and cta.buttons.requestDemo in en (lines 14, 122–130), th (198, 304–312), and zh (380, 473–481). page.tsx uses none of the cta keys.",
+    "The batch locale tests pin the en and th text of `cta.description` and `waitlist.description`, so these strings passed an earlier gate (www-batch-20261119.locale.test.ts lines 182–190).",
+    "Testability: `science-advantage/page.test.tsx` awaits `ScienceAdvantage({ params })` and calls `render(ui)`. One run of that file with `vitest run --reporter=dot` passed on master. The setup mock returns `scope.key` for each string and renders the localized Link as a plain anchor with its string href.",
+    "The setup mock of `@/locales/navigation` returns `href.pathname` for an object href, so a query in an object href is invisible to a test. A string href keeps it.",
+    "Q2 answer: the two cards overlap on the contact arrival. G-2 must own `contact/page.tsx` (its §4 lists lines 57–61; the G-1 §4 does not). G-1 needs G-2 only for the visible Science selection on arrival, not for a working target. The cheapest G-1 scope is the string href `/contact?program=science` plus one Link that replaces the form, with the contact page untouched. A mailto with a subject was rejected: it conflicts with A-2 (contact route), and a hard-coded English subject is a new string in the Thai flow. The spec must be revised (F1).",
+    "Q3 answer: the hard limits hold only if F2 is applied. With `cta.buttons.requestDemo`, `cta.heading`, and `cta.description`, no new en or th string is needed, so the Thai-gate line in §3 stays unused. A program label on the contact page belongs to G-2 and to its own Thai gate.",
+    "Q4 answer: plan.md has Phase 1 with tasks 1.1 to 1.8 in the order Red, Green, Review A, adversarial, UX browser review, phase acceptance, final acceptance, closeout. Review B and Review C are absent (see F6). The checker status lists `[228] www_science_demo_link_20261212 -- Phase 1: Route the Science demo action (8/8 remaining)`, so it accepts the phase heading and the eight task lines. Neither spec.md nor plan.md holds a pinned test count or the word deferred:pm.",
+    "Q1 answer: A-1 to A-4 can run with the real vitest runner by rendering the async page with Testing Library (see F3). A-5 is a browser check by the UX role, and it cannot pass on this diff until F1 is fixed.",
+    "Not verified: the full suite `pnpm --filter www-reading-advantage test` was not run. A-4 assumes that suite is green on master."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . (track line: 8/8 remaining in Phase 1)",
+    "pnpm exec vitest run 'src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx' --reporter=dot (in apps/www-reading-advantage: pass on master)",
+    "pnpm exec eslint 'src/app/[locale]/(marketing)/products/science-advantage/page.tsx' (in apps/www-reading-advantage: no output)",
+    "read: spec.md, plan.md, metadata.json, www_home_demo_handoff_20261212/spec.md and plan.md, archived findings.md, science-advantage/page.tsx, contact/page.tsx, vitest.config.ts, src/test/setup.ts, package.json"
+  ],
+  "changed_files": [
+    "measure/runs/www_science_demo_link_20261212/spec-review-373ac69.json",
+    "measure/runs/www_science_demo_link_20261212/spec-review-373ac69.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}
