@@ -14,7 +14,7 @@ Start conditions met: TypeScript 7 archived as shipped 2026-12-08, Reading produ
   - Run 1: 100.51 s wall, peak 5722 MiB (tree sum), 4831 MiB (largest process), CPU 169.7 s.
   - Run 2: 38.93 s wall, peak 7109 MiB (tree sum), 4964 MiB (largest process), CPU 179.3 s.
   - Mean: 69.72 s wall, 6416 MiB (tree sum), 4898 MiB (largest process). The wall time depends on machine load (CPU share 168 % and 460 %); compare CPU time and peak memory on task 1.6.
-- [ ] 1.2 Upgrade next to 16.5.x in every app and packages/api; lockfile updated.
+- [~] 1.2 Upgrade next to 16.5.x in every app and packages/api; lockfile updated.
 - [ ] 1.3 Types, lint, tests and build pass for each app.
 - [ ] 1.4 One review pass.
 - [ ] 1.5 Review deploys of the six gated apps and www.
