@@ -33,7 +33,7 @@ A reviewer checks each line by command or file read.
 
 Test command: `pnpm --filter www-reading-advantage exec vitest run internal-links`. The whole-suite command `pnpm --filter www-reading-advantage test` is information only. The failure of `primary-page-images.test.ts` is outside this card.
 
-The test reads: the `product` value of each Markdown file; each Markdown link target and each bold span that starts with `/` in each Markdown body; each token that starts with `/` in each `text` value of the segments file. It skips `coverImage` and `imageDescription`. An internal path matches `^/[a-z0-9-]+(/[a-z0-9-]+)*$` after the test trims `*`, `(`, `)`, `.`, and `,`.
+The test reads three kinds of targets. In each Markdown file it reads the `product` value, each Markdown link target, and each bold span that starts with `/`. In the segments file it reads each token that starts with `/` in each `text` value. It skips `coverImage` and `imageDescription`. An internal path matches `^/[a-z0-9-]+(/[a-z0-9-]+)*$` after the test trims `*`, `(`, `)`, `.`, and `,`.
 
 ## 3. Hard limits
 
