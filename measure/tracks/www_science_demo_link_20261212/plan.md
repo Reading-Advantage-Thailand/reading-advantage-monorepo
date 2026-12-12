@@ -19,8 +19,13 @@ Test command: `pnpm --filter www-reading-advantage test`.
   Red command after the fix: exit 0, 8 passed. App lint: exit 0, 0 errors. `tsc --noEmit`: exit 0.
   Whole app suite: exit 1 with ONE failure, `src/lib/__tests__/primary-page-images.test.ts`, reported by Green as present before this change (to be confirmed by Review A).
   Log: `measure/runs/www_science_demo_link_20261212/jr-green-2e8e22c.log`.
-- [~] 1.3 Red: fix the contrast of the closing link (finding C-1, Major, from Review C and the UX browser review: the white label on the light rose gradient measured 2.76:1 to 3.55:1; AA needs 4.5:1). Extend page.test.tsx with a test that the closing link uses a solid background class and no gradient class, with the white label (the existing solid rose-800 style of the page gives 8.02:1).
-- [ ] 1.4 Green: give the closing link the solid style and keep its label, target and size. Run the app lint. Fix each shadcn error in the touched files.
+- [x] 1.3 Red: fix the contrast of the closing link (finding C-1, Major, from Review C and the UX browser review: the white label on the light rose gradient measured 2.76:1 to 3.55:1; AA needs 4.5:1). Extend page.test.tsx with a test that the closing link uses a solid background class and no gradient class, with the white label (the existing solid rose-800 style of the page gives 8.02:1). `3d7f164`
+  Red command `pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test`: exit 1, 3 failed (solid background, white label with no gradient, solid hover), 8 passed (the control keeps the href).
+  Log: `measure/runs/www_science_demo_link_20261212/mid-red-81a1202.log`.
+- [x] 1.4 Green: give the closing link the solid style and keep its label, target and size. Run the app lint. Fix each shadcn error in the touched files. `88660c5`
+  Green changed one line of page.tsx (the closing link: bg-gradient-to-r from-rose-400 to-rose-600 became bg-rose-800 with text-white; hover keeps bg-rose-800 because the app palette has no darker rose).
+  Command `pnpm --filter www-reading-advantage exec vitest run science-advantage`: exit 0, 20 passed. App lint: exit 0 with 0 errors. `tsc --noEmit`: exit 0.
+  Log: `measure/runs/www_science_demo_link_20261212/jr-green-8ea58ae.log`.
   Known failure, not part of this card: src/lib/__tests__/primary-page-images.test.ts fails on the base commit 6da7abb7d (two Primary fixture strings do not match cells of the external brief; finding A-1 of Review A). The orchestrator reports it to the PM.
 ## Phase 2: Closeout
 
