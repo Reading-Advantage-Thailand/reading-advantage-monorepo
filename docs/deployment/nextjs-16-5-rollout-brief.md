@@ -2,6 +2,8 @@
 
 Track: `nextjs_16_5_20261203`. Tasks 1.5 and 1.7 wait on this decision. Facts come from `.github/workflows/cd-apps.yml`, `.github/workflows/cd-www-reading-advantage.yml`, `scripts/ci/apps.json`, `docs/runbooks/traffic-moves.md`, the cloudbuild files of the apps, and the plan of the 16.4.6 card (`measure/archive/nextjs_security_upgrade_20261127/plan.md`). Nothing here is deployed.
 
+PM decision 2026-12-12 18:40: GO. This is not a Daniel gate. The orchestrator merges and pushes. The PM runs every traffic command.
+
 ## Decision needed
 
 Merge the branch `deps/nextjs-16-5` into `master`. The push builds next 16.5.1 for 7 services:
