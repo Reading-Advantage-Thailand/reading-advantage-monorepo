@@ -34,6 +34,7 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run '(home)/page.
   Breakage proof: mutation m5 (purpose line shown twice): exit 1. Mutation m9 (an extra character appended to a label): exit 1. Mutation m8 (raw query shown as escaped text): exit 1. Mutations m6, m7, m1, m2, m3, m4: each exit 1. All tests pass on the current head.
   App lint: exit 0. `tsc --noEmit`: exit 0.
   Log: `measure/runs/www_home_demo_handoff_20261212/mid-red-1b719dc.log`.
+- [~] 1.5 Red (gap-closing round 3, finding A-7 of Review A): close the visibility class in contact/page.test.tsx without a production change. Assert toBeVisible() for the purpose line, the program line, the next-step line in the hero and the next-step line in the email card, in every arrival where each shows. Add a negative control that renders a copy with each of these hidden forms and fails: opacity 0, visibility hidden, display none, the hidden attribute, and font-size 0. Each hidden form must make a test fail while all tests pass on the current head; the nine mutations of the earlier rounds and n5, n8, n9 must still fail.
 
 ## Phase 2: Closeout
 
