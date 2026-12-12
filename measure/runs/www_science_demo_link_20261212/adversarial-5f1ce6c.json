@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "www_science_demo_link_20261212",
+  "phase": "Phase 1: Route the Science demo action",
+  "baseline_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "phase_base_sha": "6da7abb7df3194506b2caea9e480f97c500ab867",
+  "role_base_sha": "5f1ce6cee9068f5fb59df8ab94b84a6f19be0a20",
+  "audited_head_sha": "5f1ce6cee9068f5fb59df8ab94b84a6f19be0a20",
+  "head_is_current": false,
+  "status": "pass",
+  "summary": "No new blockers or other findings. All 17 Science tests passed, including nine new tests across English, Thai and Chinese.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD matched the role base.",
+    "Both HEAD checks matched 5f1ce6cee before the test commit. Only the new test differs at e00d912ea. No production file changed.",
+    "The track has no test-strategy.md. The role used the spec, plan, Red evidence, Green log and both reviews.",
+    "page.adversarial.test.tsx:15-46 uses real catalog entries, the real translator and the real localized Link. Only the server request context is supplied.",
+    "routes both named actions to the same localized Science contact URL: passed for en, th and zh. Each Link received a string and no click or navigation handler.",
+    "keeps anchors named and resolvable without waitlist controls: passed for en, th and zh.",
+    "keeps the legacy waitlist messages without reading them to render the CTA: passed for en, th and zh. Missing message reads throw.",
+    "Source inspection found no request client or click handler in the Science page. This audit did not issue a real HTTP navigation.",
+    "The disposable control passed nine tests. The phase-base page failed all nine. An object href with identical output failed three tests.",
+    "A duplicate program parameter, an orphan text input and a legacy heading each failed three tests. Each isolated mutation exited 1.",
+    "The Science suite, file lint, app lint and type check exited 0. App lint retained one unrelated warning.",
+    "A4 and A7 do not apply to this page diff. The plan does not claim all checks passed. The graph index had no Science page entry; the audit used source instead.",
+    "The adversarial role gate exited 0 at e00d912ea."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff 6da7abb7d..5f1ce6cee",
+    "repo-graph files ./graph.db science-advantage --limit 5",
+    "pnpm --filter www-reading-advantage exec vitest run science-advantage",
+    "pnpm --filter www-reading-advantage exec eslint 'src/app/[locale]/(marketing)/products/science-advantage/page.adversarial.test.tsx'",
+    "pnpm --filter www-reading-advantage lint",
+    "pnpm --filter www-reading-advantage exec tsc --noEmit",
+    "vitest run science-advantage/page.adversarial.test in disposable local copies",
+    "measure_interphase_checks.py role-gate --role adversarial with baseline 5f1ce6cee and the Science test command"
+  ],
+  "changed_files": [
+    "apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.adversarial.test.tsx",
+    "measure/runs/www_science_demo_link_20261212/adversarial-5f1ce6c.json",
+    "measure/runs/www_science_demo_link_20261212/adversarial-5f1ce6c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high"
+}

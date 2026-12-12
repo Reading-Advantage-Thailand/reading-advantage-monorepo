@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 10344
+role: adversarial-testing
+status: pass
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+commits: e00d912ea
+tests_run: Science Vitest: 17 passed, including nine new tests. ESLint, tsc --noEmit and the role gate exited 0. Red replay: nine failed as expected. Four mutations each failed three tests.
+files: apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.adversarial.test.tsx; measure/runs/www_science_demo_link_20261212/adversarial-5f1ce6c.json; measure/runs/www_science_demo_link_20261212/adversarial-5f1ce6c.log
+plan_updates: none retained
+known_failures: No new failures in scope. See Review A for the separate full-suite failure.
+handoff: Orchestrator: run the viewport and HTTP arrival checks. Rerun this gate after any implementation change.
+END_MEASURE_AGENT_RESULT
