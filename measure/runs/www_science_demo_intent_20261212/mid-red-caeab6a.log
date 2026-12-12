@@ -1,0 +1,56 @@
+# Mid-red role log — Phase 1 Task 1.1
+
+Track: `www_science_demo_intent_20261212`.
+Phase: Phase 1: Point the Science links at the demo arrival.
+Role: mid-red (normal Red round, task 1.1).
+Base: caeab6a23d3afb5c6d3f75092f6a4683bb8811fe.
+Test commit: b364ee87a85703f12b188305eeac2b014064b18a.
+
+## Changes
+
+Only `page.test.tsx`, `page.adversarial.test.tsx`, and `red-tests.md` changed.
+No production file changed. `page.tsx` was mutated 19 times and restored with
+`git checkout --` (the diff of `page.tsx` is empty).
+
+## Commands
+
+Red command (through heavy-run):
+`pnpm --filter www-reading-advantage exec vitest run science-advantage`
+Result: exit code 1. Tests: 14 failed, 21 passed (35).
+Failing: 1.1, 1.2, 1.5, 1.6, 4 (page.test.tsx); a1 routes both named actions
+to the exact localized URL, a3 request=demo and no other key, a4 exact href in
+two Link calls (page.adversarial.test.tsx, each in en, th, zh).
+Controls that pass: 1.4 and a2 (program=science), a5 (both links visible with
+a non-zero font size), and every other pre-existing test.
+
+Lint (eslint on the two test files, through heavy-run): exit status 0.
+Typecheck (`tsc --noEmit`, through heavy-run): exit status 0.
+Green-state baseline (both hrefs set to the new value): exit 0, 35 of 35 pass.
+
+Mutation runs (on the Green state, each exit 1, each restored; table in red-tests.md):
+m1 fails 1.1,1.5,1.6,a1,a3,a4; m2 fails 1.2,1.5,1.6,4,a1,a3,a4;
+m3 fails 1.1,1.2,1.4,1.5,1.6,4,a1,a2,a3,a4; m4 fails 1.1,1.2,1.5,1.6,4,a1,a3,a4;
+m5 fails 1.1,1.2,1.5,4,a1,a4; m6 fails 1.1,1.2,1.5,1.6,4,a1,a3,a4;
+m7 fails 1.1,1.2,1.5,1.6,4,a1,a3,a4; m8 fails 1.1,1.2,1.4,1.5,1.6,4,a1,a4;
+x1 hero /contact fails 1.1,1.4,1.5,1.6,a1-a4; x2 closing /contact?request=demo
+fails 1.2,1.4,1.5,1.6,4,a1-a4; x3 third link fails 1.5,a2,a3,a4;
+x4 plus and x5 semicolon fail 1.1,1.2,1.4,1.5,1.6,4,a1-a4; x6 duplicate program
+fails 1.1,1.2,1.4,1.5,1.6,4,a1,a2,a4; x7 hash fails 1.1,1.2,1.5,4,a1,a4;
+x8 hero display none fails a5,a1; x9 closing font-size 0 fails a5;
+x10 closing label replaced fails 1.1,1.2,1.4,1.6,4 and 3 style tests;
+x11 hero order swapped fails 1.1,1.5,a1,a4. No mutation survived.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: www_science_demo_intent_20261212
+phase: Phase 1: Point the Science links at the demo arrival
+baseline_sha: caeab6a23d3afb5c6d3f75092f6a4683bb8811fe
+head_sha: b364ee87a85703f12b188305eeac2b014064b18a
+commits: b364ee87a85703f12b188305eeac2b014064b18a
+tests_run: Red command exit 1 (14 failed, 21 passed, expected Red); lint exit 0; tsc exit 0; 19 mutations all killed
+files_changed: apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx, apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.adversarial.test.tsx, measure/tracks/www_science_demo_intent_20261212/red-tests.md, measure/runs/www_science_demo_intent_20261212/mid-red-caeab6a.log
+plan_updates: none (task 1.1 already [~]; plan.md not edited by instruction)
+known_failures: 1.1, 1.2, 1.5, 1.6, 4 (page.test.tsx); a1, a3, a4 in en, th, zh (page.adversarial.test.tsx). Received href /contact?program=science; request key list empty.
+handoff: Green changes only the two href strings of page.tsx (lines 89 and 400) from /contact?program=science to /contact?request=demo&program=science. All 19 mutations (m1-m8, x1-x11) fail at least one test; the failing test names are in red-tests.md and this log.
+END_MEASURE_AGENT_RESULT
