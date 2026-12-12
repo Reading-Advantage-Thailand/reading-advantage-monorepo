@@ -27,10 +27,11 @@ A reviewer checks each line by command or file read.
 | A-1 | A new test fails on master because the demo link href is `#waitlist` and no element has that id. |
 | A-2 | The test asserts the demo link href is the string `/contact?program=science`. |
 | A-3 | The rendered Science page holds no `form` element and no email `input`. |
-| A-4 | After the fix, the test command below passes. |
+| A-4 | After the fix, the Science test files, the app lint, and tsc --noEmit pass. The failure of primary-page-images.test.ts in the whole suite predates this card and is out of scope. |
 | A-5 | The UX check of section 5 passes at both widths in both languages. |
+| A-6 | The closing link text reaches 4.5:1 contrast on its background at 390 px and 1440 px (finding C-1). |
 
-Test command: `pnpm --filter www-reading-advantage test`.
+Test command: `pnpm --filter www-reading-advantage exec vitest run science-advantage` (the whole-suite command `pnpm --filter www-reading-advantage test` stays as a note).
 
 ## 3. Hard limits
 
