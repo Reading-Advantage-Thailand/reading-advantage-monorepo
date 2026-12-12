@@ -29,6 +29,7 @@ Test command: `pnpm --filter www-reading-advantage exec vitest run '(home)/page.
   Breakage proof: mutation m1 (next step moved out of the hero): exit 1. Mutation m2 (next step dropped for Science alone): exit 1. Mutation m3 (generic email links redirected to /contact): exit 1. Mutation m4 (program=SCIENCE accepted): exit 1. The three old mutations still fail.
   App lint: exit 0. `tsc --noEmit`: exit 0.
   Log: `measure/runs/www_home_demo_handoff_20261212/mid-red-199e64e.log`.
+- [~] 1.4 Red (gap-closing round 2, findings A-5 and A-6 of Review A): restore exact checks in contact/page.test.tsx without a production change. Close the whole class, not one form. (a) Locate the purpose line, the program line and the next-step line each EXACTLY ONCE inside the hero as its own element whose text equals its localized label exactly (no substring search), and compare the document order of these elements. (b) The full visible text of the hero equals the allowed strings of spec rules (a) to (c) for each arrival, with no other text node (a text whitelist). (c) For every hostile and every known query value, the raw value is absent from every attribute, from innerHTML and from textContent of the whole rendered page. (d) Each of three mutations must make a test fail while all tests pass on the current head: the purpose line shown twice, an extra character appended to a label, the raw query shown as escaped text. The nine mutations of the earlier rounds must still fail.
 
 ## Phase 2: Closeout
 
