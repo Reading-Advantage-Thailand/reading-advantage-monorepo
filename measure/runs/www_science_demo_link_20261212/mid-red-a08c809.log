@@ -1,0 +1,35 @@
+# Mid-Red log — Phase 1 Task 1.5 (gap-closing round, finding A-3)
+
+Track: www_science_demo_link_20261212. Phase: Phase 1: Route the Science demo action.
+Role base: a08c809f8e3f63b72ca275c2a9b70f38bc27d2ac. HEAD after Red commit: 92c6cd30bdf538651cccd3111aab790bf3cff424.
+
+Work: strengthened the three contrast tests in page.test.tsx so rest and hover
+each assert the approved foreground and background together. Removed the
+bg-white alternative. No production change.
+
+Red command (through the wrapper):
+`pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test`
+Exit code: 0. Tests: 11 passed.
+
+Breakage proof (each mutation on page.tsx line 401 only, reverted after the run):
+- m1 rest bg-rose-800 to bg-white: exit 1, tests 1 and 2 fail, 9 pass.
+- m2 hover hover:bg-rose-800 to hover:bg-white: exit 1, test 3 fails, 10 pass.
+
+App lint on the test file: exit 0, 0 errors.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: www_science_demo_link_20261212
+phase: Phase 1: Route the Science demo action
+baseline_sha: 6da7abb7df3194506b2caea9e480f97c500ab867
+commits: 92c6cd30bdf538651cccd3111aab790bf3cff424
+tests_run: pnpm --filter www-reading-advantage exec vitest run science-advantage/page.test (exit 0, 11 passed)
+files_changed: apps/www-reading-advantage/src/app/[locale]/(marketing)/products/science-advantage/page.test.tsx, measure/tracks/www_science_demo_link_20261212/red-tests.md
+plan_updates: none (task 1.5 stays [~]; orchestrator owns plan.md)
+known_failures: src/lib/__tests__/primary-page-images.test.ts fails on base 6da7abb7d, out of scope for this card
+red_kind: gap_closing
+gaps: rest-state white background accepted (bg-rose-800 OR bg-white) and hover-state white background accepted (only gradient tokens forbidden)
+breakage_proof: m1 rest bg-white exit 1 with tests 1 and 2 failing; m2 hover hover:bg-white exit 1 with test 3 failing
+handoff: gap closed, Red command passes on head, ready for review
+END_MEASURE_AGENT_RESULT
