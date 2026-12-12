@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "www_science_demo_link_20261212",
+  "phase": "track closeout",
+  "baseline_sha": "17e9cdc41ac0caa9bb247ab66330311cafe903ee",
+  "audited_head_sha": "44b080017794c82adcd85716d32eb6713c3f76a9",
+  "closeout_commit": "44b08001",
+  "status": "pass",
+  "summary": "The closeout archived the card after the final acceptance passed at 17e9cdc41ac0caa9bb247ab66330311cafe903ee, recorded the whole run evidence folder in commit 44b08001, moved the card to measure/archive/, set metadata status done with completed 2026-12-12, and put the [x] row at the top of Archived Tracks. The plan holds 6 [x] tasks and no deferred task. The registry entry carries the metadata description. No anti-pattern A5, A6 or A9 is present.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The UX browser review is bound to 46342caea; the production code is identical at the final head 17e9cdc (only test and record commits followed).",
+    "Review B was not applicable (no input or data flow in the diff), and Review A and Review C share one model family with the adversarial and UX roles (openai); both are recorded in metadata deviation_notes."
+  ],
+  "evidence": [
+    "Final acceptance: measure/runs/www_science_demo_link_20261212/final-acceptance-17e9cdc.json has status pass and audited_head_sha 17e9cdc41ac0caa9bb247ab66330311cafe903ee, and the pre-closeout HEAD was the same commit.",
+    "Evidence commit: 44b08001 committed the whole measure/runs/www_science_demo_link_20261212/ folder (56 files: final acceptance, phase acceptance, reviews A and C, three adversarial results, two UX browser reviews, both spec-review rounds, every Red and Green log, and the ux/ and ux2/ WebP screenshots); ux2/dev.log was moved out; no file over 400 KB existed.",
+    "Plan: git mv moved the card to measure/archive/www_science_demo_link_20261212. Task 2.1 is [x] with the done SHA 17e9cdc and the closeout evidence commit 44b08001. 6 [x], 0 [~], 0 [ ], 0 [b].",
+    "Metadata: status done, completed 2026-12-12, updated_at 2026-12-12T00:00:00Z, actual_tasks 6, estimated_tasks kept, deviation_notes records the six closeout deviations.",
+    "Registry: measure/tracks.md no longer lists the track in the active section and has one [x] row at the top of Archived Tracks whose description equals the metadata description; the sibling www_home_demo_handoff_20261212 row stays [~] untouched.",
+    "Generated freshness: measure/generate.sh refreshed architecture.json and routes.md to source revision 44b08001; both are staged before the gate; GENERATED_CHECK_COMMAND is supplied in the environment because measure/gates.json is absent.",
+    "A5: no PASS=N, FAIL=0 or all-checks-pass claim in the plan or the spec; the plan records the real exit codes, including the known unrelated failure of src/lib/__tests__/primary-page-images.test.ts (finding A-1 of Review A, in tech debt).",
+    "A6: the archived row states the delivered route change, the closing-link contrast 8.02:1, the closed finding F-01 (G-1), the tests in the Science page folder, and the nonblocking findings in tech debt; it claims no resolved state that a red test contradicts.",
+    "A9: grep over tests, scripts and apps found zero references to measure/tracks/www_science_demo_link_20261212/, before and after the move.",
+    "hard limits: no migration, no locale string, no deploy, no write to a production table, no secret in the track diff."
+  ],
+  "commands": [
+    "mv measure/runs/www_science_demo_link_20261212/ux2/dev.log /tmp/opencode/www-science-ux2-dev.log; git add -f measure/runs/www_science_demo_link_20261212 -> commit 44b08001",
+    "git mv measure/tracks/www_science_demo_link_20261212 measure/archive/www_science_demo_link_20261212",
+    "bash measure/generate.sh -> architecture.json and routes.md refreshed to source revision 44b08001",
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role closeout --track www_science_demo_link_20261212 --phase track --baseline 17e9cdc41ac0caa9bb247ab66330311cafe903ee --result-file measure/runs/www_science_demo_link_20261212/closeout-17e9cdc.json --log-file measure/runs/www_science_demo_link_20261212/closeout-17e9cdc.log -> PASS: closeout gate passed, exit 0",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh' -> exit 0",
+    "wc -l measure/tech-debt.md -> 50 or fewer"
+  ],
+  "changed_files": [
+    "measure/archive/www_science_demo_link_20261212/plan.md",
+    "measure/archive/www_science_demo_link_20261212/metadata.json",
+    "measure/archive/www_science_demo_link_20261212/automation-supervisor-closeout-manifest.json",
+    "measure/runs/www_science_demo_link_20261212/ (committed in 44b08001, plus this closeout record)",
+    "measure/tracks.md",
+    "measure/generated/architecture.json",
+    "measure/generated/routes.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

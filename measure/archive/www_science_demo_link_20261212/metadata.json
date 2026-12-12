@@ -1,0 +1,13 @@
+{
+  "track_id": "www_science_demo_link_20261212",
+  "type": "bug",
+  "status": "done",
+  "outcome": "www-ux-review",
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z",
+  "completed": "2026-12-12",
+  "description": "card done 2026-12-12; the Science page Request Demo links now open /contact?program=science, the inactive email form is replaced by one link, the closing link uses a solid style (contrast 8.02:1); finding F-01 (G-1) of the www UI/UX review closed; tests in the Science page folder; nonblocking findings in tech debt; no migration, no locale string, no deploy",
+  "estimated_tasks": 6,
+    "actual_tasks": 6,
+  "deviation_notes": "The UX browser review is bound to 46342caea (the production code is identical at the final head 17e9cdc; only test and record commits followed). Review B was not applicable (the diff holds no input or data flow). Review A and Review C share one model family with the adversarial and UX roles (openai); the run ids 10416 and 10417 in two spec-review re-run briefs of the sibling cards were typed before a pick issued them (provenance note: those reviews ran on claude-agent/sonnet#xhigh as picked in runs 10409 and 10410). One round of the spec review failed at 373ac69d9 and passed at 0de296369. The contrast remediation round and the gap-closing Red round added tasks 1.3 to 1.5."
+}

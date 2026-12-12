@@ -1,0 +1,29 @@
+Closeout log for track www_science_demo_link_20261212.
+
+Verdict: PASS. The card was archived after the final acceptance passed at 17e9cdc41ac0caa9bb247ab66330311cafe903ee. The evidence commit was 44b080017794c82adcd85716d32eb6713c3f76a9.
+
+Checks and exit status:
+1. Provenance: final-acceptance-17e9cdc.json has status pass and audited_head_sha 17e9cdc41ac0caa9bb247ab66330311cafe903ee; the pre-closeout HEAD was the same commit. Later commits of the closeout itself carry measure metadata and evidence only.
+2. Evidence copy: the whole measure/runs/www_science_demo_link_20261212/ folder was committed with git add -f in commit 44b08001 (56 files). ux2/dev.log was moved to /tmp/opencode/www-science-ux2-dev.log; no file over 400 KB existed.
+3. Plan: task 2.1 is [x] with the done SHA 17e9cdc and the closeout evidence commit 44b08001. 6 [x], 0 [~], 0 [ ], 0 [b]. No deferred:closeout text remains.
+4. Archive: git mv moved the card to measure/archive/www_science_demo_link_20261212. Metadata status done, completed 2026-12-12, updated_at 2026-12-12T00:00:00Z, actual_tasks 6, estimated_tasks kept.
+5. Registry: the active row was removed. One [x] row sits at the top of Archived Tracks with the ./archive/www_science_demo_link_20261212/ link, and its description equals the metadata description. The sibling www_home_demo_handoff_20261212 row stays [~], untouched.
+6. Generated freshness: measure/generate.sh refreshed architecture.json and routes.md to source revision 44b08001; both staged before the gate. GENERATED_CHECK_COMMAND was supplied in the environment because measure/gates.json is absent.
+7. Anti-patterns: A5 pass (no false-claim text; the plan records real exit codes). A6 pass (the archived row claims no resolved state that a red test contradicts). A9 pass (zero references to measure/tracks/www_science_demo_link_20261212/ in tests, scripts and apps, before and after the move).
+8. Doctor: bash measure/doctor.sh through heavy-run.sh, exit 0. Tech-debt cap: measure/tech-debt.md holds 50 lines or fewer.
+
+Result JSON: measure/runs/www_science_demo_link_20261212/closeout-17e9cdc.json
+Manifest: measure/archive/www_science_demo_link_20261212/automation-supervisor-closeout-manifest.json
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: www_science_demo_link_20261212
+phase: track closeout
+commits: 44b08001 (the closeout evidence commit that holds the runs folder and precedes this gate run; the final acceptance head is 17e9cdc)
+tests_run: closeout role-gate PASS exit 0; bash measure/doctor.sh through heavy-run.sh exit 0; wc -l measure/tech-debt.md 50 or fewer; the final acceptance reran PROJECT_TESTS, PROJECT_LINT and PROJECT_CHECKS with exit 0 at 17e9cdc
+files_changed: measure/archive/www_science_demo_link_20261212/ (moved; plan.md, metadata.json, manifest), measure/tracks.md, measure/runs/www_science_demo_link_20261212/ (evidence commit 44b08001 and this closeout record), measure/generated/architecture.json, measure/generated/routes.md
+plan_updates: task 2.1 is [x] with done SHA 17e9cdc and the closeout evidence commit 44b08001; 6 [x], no [~], no [ ], no [b]
+known_failures: none
+handoff: Master push follows the archive commit. The sibling card www_home_demo_handoff_20261212 keeps its uncommitted plan.md and its [~] board row. Facts changed: none.
+END_MEASURE_AGENT_RESULT

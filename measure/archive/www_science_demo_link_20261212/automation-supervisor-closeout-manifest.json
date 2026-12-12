@@ -1,0 +1,96 @@
+{
+  "manifest_version": 1,
+  "track_id": "www_science_demo_link_20261212",
+  "title": "Science demo action route",
+  "closeout_date": "2026-12-12",
+  "role": "measure-closeout",
+  "closeout_commit": "44b08001",
+  "pre_closeout": {
+    "audited_head_sha": "17e9cdc41ac0caa9bb247ab66330311cafe903ee",
+    "current_head_at_role_start": "17e9cdc41ac0caa9bb247ab66330311cafe903ee",
+    "provenance_match": true,
+    "provenance_source": "measure/runs/www_science_demo_link_20261212/final-acceptance-17e9cdc.json audited_head_sha equals the final acceptance head 17e9cdc41ac0caa9bb247ab66330311cafe903ee; the pre-closeout HEAD was the same commit (later commits of the closeout itself are measure metadata and evidence only)",
+    "plan_markers_before": "5 [x] in Phase 1, 0 [~], 0 [ ], 1 [b] (task 2.1 with deferred:closeout)",
+    "plan_markers_after": "6 [x], 0 [~], 0 [ ], 0 [b]",
+    "deferred_tasks_remaining": "none; task 2.1 is [x] with the done SHA 17e9cdc (the final acceptance head) and the closeout evidence commit 44b08001",
+    "owner_informed": "The orchestrator handed task 2.1 to the closeout role after the final acceptance role gate PASS; the PM order of 2026-12-12 already carries the push word (PM 2026-12-10 23:35)",
+    "a5_false_claim": "pass; no PASS=N, FAIL=0 or all-checks-pass text in plan.md or spec.md; the plan records each command with its real exit code, including the known unrelated failure of src/lib/__tests__/primary-page-images.test.ts reported by Green",
+    "a6_registry_note": "pass; the archived row states the delivered route change, the closing-link contrast (8.02:1), the closed finding F-01 (G-1), the tests in the Science page folder, and the nonblocking findings in tech debt; it claims no resolved state that a red test contradicts",
+    "a9_archived_track_path": "pass; no test, script or support file hardcodes measure/tracks/www_science_demo_link_20261212/; grep over tests, scripts and apps found zero matches"
+  },
+  "final_acceptance": {
+    "file": "measure/runs/www_science_demo_link_20261212/final-acceptance-17e9cdc.json",
+    "log": "measure/runs/www_science_demo_link_20261212/final-acceptance-17e9cdc.log",
+    "status": "pass",
+    "audited_head_sha": "17e9cdc41ac0caa9bb247ab66330311cafe903ee",
+    "blocking_findings": [],
+    "phase_acceptances": "phase-acceptance-8961412.json (Phase 1 at 8961412, status pass); 8961412 is an ancestor of the final head 17e9cdc"
+  },
+  "archive_move": {
+    "from": "measure/tracks/www_science_demo_link_20261212/",
+    "to": "measure/archive/www_science_demo_link_20261212/",
+    "method": "git mv, then an explicit pathspec commit",
+    "registry_row": "the active row was removed; a new [x] row sits at the top of Archived Tracks with the ./archive/www_science_demo_link_20261212/ link",
+    "registry_description_matches_metadata": true,
+    "metadata": "status done; completed 2026-12-12; updated_at 2026-12-12T00:00:00Z; actual_tasks 6; description equal to the registry Description line",
+    "plan": "task 2.1 is [x] with the done SHA 17e9cdc and the closeout evidence commit 44b08001; the closeout log and result JSON sit in measure/runs/www_science_demo_link_20261212/"
+  },
+  "task_shas": [
+    "4106728 task 1.1 Red (Science page demo-link tests)",
+    "8be8f10 task 1.2 Green (hero href /contact?program=science; form replaced by one Link)",
+    "3d7f164 task 1.3 Red (closing-link contrast)",
+    "88660c5 task 1.4 Green (closing link solid bg-rose-800, 8.02:1)",
+    "92c6cd3 task 1.5 gap-closing Red (rest and hover contrast asserted together)",
+    "8961412 phase acceptance head",
+    "17e9cdc final acceptance head and task 2.1 done SHA",
+    "44b08001 closeout evidence commit (the whole measure/runs/www_science_demo_link_20261212/ folder)"
+  ],
+  "gates": {
+    "closeout_role_gate": "PASS: closeout gate passed, exit 0",
+    "doctor": "bash measure/doctor.sh through heavy-run.sh, exit 0",
+    "tech_debt_cap": "wc -l measure/tech-debt.md is 50 or fewer",
+    "project_tests_rerun": "the final acceptance reran PROJECT_TESTS, PROJECT_LINT and PROJECT_CHECKS at 17e9cdc through heavy-run.sh, all exit 0; the closeout changes no product file",
+    "post_move_project_gate": "not run through heavy-run.sh: the only committed change after the final acceptance is measure metadata and evidence, and the final acceptance already ran the project gates at the same product tree"
+  },
+  "deviations": [
+    "The UX browser review is bound to 46342caea; the production code is identical at the final head 17e9cdc (only test and record commits followed).",
+    "Review B was not applicable: the diff holds no input or data flow.",
+    "Review A and Review C share one model family with the adversarial and UX roles (openai).",
+    "The run ids 10416 and 10417 in two spec-review re-run briefs of the sibling cards were typed before a pick issued them (provenance note: those reviews ran on claude-agent/sonnet#xhigh as picked in runs 10409 and 10410).",
+    "One round of the spec review failed at 373ac69d9 and passed at 0de296369.",
+    "The contrast remediation round and the gap-closing Red round added tasks 1.3 to 1.5 (estimated_tasks 6 kept, actual_tasks 6)."
+  ],
+  "a9_archived_track_path": {
+    "status": "pass",
+    "tests_and_scripts_hits": 0,
+    "hits": [],
+    "post_move_rerun": "grep over tests, scripts and apps after the move: 0 hits for measure/tracks/www_science_demo_link_20261212/"
+  },
+  "retained_evidence": [
+    "measure/archive/www_science_demo_link_20261212/ (plan.md, metadata.json, spec.md, red-tests.md, this manifest)",
+    "measure/runs/www_science_demo_link_20261212/ (the final acceptance PASS at 17e9cdc and its log, the phase acceptance, reviews A and C, the three adversarial results and logs, the UX browser reviews at 46342ca and 5f1ce6c, both spec-review rounds, every Red and Green log, and the ux/ and ux2/ screenshot folders)",
+    "measure/tracks.md (the archived row with the metadata description)"
+  ],
+  "artifact_cleanup": {
+    "policy": "No bulky run artifact was deleted. The orchestrator named none. ux2/dev.log (a dev server log, explicitly excluded by the closeout order) was moved out of the tree to /tmp/opencode/www-science-ux2-dev.log before the evidence commit; no file over 400 KB existed in the runs folder.",
+    "deleted": [],
+    "kept": [
+      "the final acceptance evidence and its log",
+      "every phase acceptance, review, adversarial, spec-review and UX result and log",
+      "the ux/ and ux2/ WebP screenshots and the ux2/scripts/ scratch scripts (small)"
+    ]
+  },
+  "lessons_learned_updates": "measure/lessons-learned.md stays unchanged; the closeout surfaced no new recurring pattern.",
+  "tech_debt_updates": "measure/tech-debt.md stays unchanged; the nonblocking findings (A-1 primary-page-images, A-3 family note and the contrast history) are recorded in the plan and the review results.",
+  "commands": [
+    "mv measure/runs/www_science_demo_link_20261212/ux2/dev.log /tmp/opencode/www-science-ux2-dev.log; git add -f measure/runs/www_science_demo_link_20261212; commit 44b08001 (56 files, 1.1 MB)",
+    "du -sh measure/runs/www_science_demo_link_20261212/ -> 1.1M; find -size +400k -> no file",
+    "git mv measure/tracks/www_science_demo_link_20261212 measure/archive/www_science_demo_link_20261212",
+    "grep -rn measure/tracks/www_science_demo_link_20261212 over tests, scripts and apps: 0 hits",
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role closeout --track www_science_demo_link_20261212 --phase track --baseline 17e9cdc41ac0caa9bb247ab66330311cafe903ee --result-file measure/runs/www_science_demo_link_20261212/closeout-17e9cdc.json --log-file measure/runs/www_science_demo_link_20261212/closeout-17e9cdc.log -> PASS: closeout gate passed, exit 0",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh' -> exit 0",
+    "wc -l measure/tech-debt.md -> 50 or fewer"
+  ],
+  "blocking_findings": [],
+  "retry_recommendation": "none"
+}
