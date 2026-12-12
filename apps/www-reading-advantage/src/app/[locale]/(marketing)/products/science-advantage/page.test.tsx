@@ -2,6 +2,10 @@ import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import ScienceAdvantage from "@/app/[locale]/(marketing)/products/science-advantage/page";
 
+const DEMO_HREF = "/contact?request=demo&program=science";
+const HERO_LABEL = "pages.products.scienceAdvantage.hero.cta";
+const CLOSING_LABEL = "pages.products.scienceAdvantage.cta.buttons.requestDemo";
+
 afterEach(() => {
   cleanup();
 });
@@ -32,22 +36,63 @@ describe("ScienceAdvantage", () => {
     expect(cards.length).toBeGreaterThanOrEqual(3);
   });
 
-  it("1.1 hero demo link routes to the contact page with program=science", async () => {
+  it("1.1 hero demo link routes to the contact page with request=demo and program=science", async () => {
     const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
     render(ui);
-    const link = screen
-      .getByText("pages.products.scienceAdvantage.hero.cta")
-      .closest("a");
-    expect(link).toHaveAttribute("href", "/contact?program=science");
+    const link = screen.getByText(HERO_LABEL).closest("a");
+    expect(link).toHaveAttribute("href", DEMO_HREF);
   });
 
-  it("1.2 CTA replacement link routes to the contact page with program=science", async () => {
+  it("1.2 CTA replacement link routes to the contact page with request=demo and program=science", async () => {
     const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
     render(ui);
-    const link = screen
-      .getByText("pages.products.scienceAdvantage.cta.buttons.requestDemo")
-      .closest("a");
-    expect(link).toHaveAttribute("href", "/contact?program=science");
+    const link = screen.getByText(CLOSING_LABEL).closest("a");
+    expect(link).toHaveAttribute("href", DEMO_HREF);
+  });
+
+  it("1.4 control: each demo link keeps program=science as its only program value", async () => {
+    const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
+    render(ui);
+    for (const label of [HERO_LABEL, CLOSING_LABEL]) {
+      const href = screen.getByText(label).closest("a")?.getAttribute("href");
+      expect(href, `${label}: the anchor has an href`).toBeTruthy();
+      const url = new URL(href!, "https://example.test");
+      expect(url.pathname, `${label}: path`).toBe("/contact");
+      expect(url.searchParams.getAll("program"), `${label}: program`).toEqual([
+        "science",
+      ]);
+    }
+  });
+
+  it("1.6 each demo link carries request=demo and no key besides request and program", async () => {
+    const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
+    render(ui);
+    for (const label of [HERO_LABEL, CLOSING_LABEL]) {
+      const href = screen.getByText(label).closest("a")?.getAttribute("href");
+      expect(href, `${label}: the anchor has an href`).toBeTruthy();
+      const url = new URL(href!, "https://example.test");
+      expect(url.pathname, `${label}: path`).toBe("/contact");
+      expect(
+        [...new Set(url.searchParams.keys())].sort(),
+        `${label}: the query keys`,
+      ).toEqual(["program", "request"]);
+      expect(url.searchParams.getAll("request"), `${label}: request`).toEqual([
+        "demo",
+      ]);
+      expect(url.searchParams.getAll("program"), `${label}: program`).toEqual([
+        "science",
+      ]);
+    }
+  });
+
+  it("1.5 the page holds exactly two contact anchors and both carry the demo href", async () => {
+    const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
+    const { container } = render(ui);
+    const contactHrefs = Array.from(
+      container.querySelectorAll("a[href]"),
+      (a) => a.getAttribute("href"),
+    ).filter((href) => href!.startsWith("/contact"));
+    expect(contactHrefs).toEqual([DEMO_HREF, DEMO_HREF]);
   });
 
   it("1.3 page holds no form element and no email input", async () => {
@@ -122,12 +167,10 @@ describe("ScienceAdvantage", () => {
     expect(otherHoverText).toEqual([]);
   });
 
-  it("4 control: closing link href is still /contact?program=science (A-6)", async () => {
+  it("4 closing link href is the demo intent URL (A-6)", async () => {
     const ui = await ScienceAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
     render(ui);
-    const link = screen
-      .getByText("pages.products.scienceAdvantage.cta.buttons.requestDemo")
-      .closest("a");
-    expect(link).toHaveAttribute("href", "/contact?program=science");
+    const link = screen.getByText(CLOSING_LABEL).closest("a");
+    expect(link).toHaveAttribute("href", DEMO_HREF);
   });
 });

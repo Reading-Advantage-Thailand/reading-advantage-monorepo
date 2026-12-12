@@ -21,6 +21,8 @@ vi.mock("@/locales/navigation", async (importOriginal) => {
   };
 });
 
+const DEMO_HREF = "/contact?request=demo&program=science";
+
 const catalogs = { en, th, zh };
 type Locale = keyof typeof catalogs;
 
@@ -55,7 +57,71 @@ afterEach(() => {
 describe.each(["en", "th", "zh"] as const)("Science demo (%s)", (locale) => {
   const copy = catalogs[locale].pages.products.scienceAdvantage;
 
-  it("routes both named actions to the same localized Science contact URL", async () => {
+  it("routes both named actions to the exact localized Science demo URL", async () => {
+    const view = await renderScience(locale);
+    const hero = view.getByRole("heading", { level: 1 }).closest("section")!;
+    const closing = view.getByTestId("overlapping-section");
+    const found: HTMLElement[] = [];
+    for (const [section, name] of [
+      [hero, copy.hero.cta],
+      [closing, copy.cta.buttons.requestDemo],
+    ] as const) {
+      const link = within(section).getByRole("link", { name });
+      expect(link).toHaveAttribute(
+        "href",
+        `/${locale}/contact?request=demo&program=science`,
+      );
+      found.push(link);
+    }
+    expect(found[0]).not.toBe(found[1]);
+  });
+
+  it("control: every contact anchor keeps program=science as its only program value", async () => {
+    const view = await renderScience(locale);
+    const contactAnchors = Array.from(
+      view.container.querySelectorAll<HTMLAnchorElement>("a[href]"),
+    ).filter((link) => /\/contact\/?$/.test(new URL(link.href).pathname));
+    expect(contactAnchors).toHaveLength(2);
+    for (const link of contactAnchors) {
+      expect(new URL(link.href).searchParams.getAll("program")).toEqual([
+        "science",
+      ]);
+    }
+  });
+
+  it("gives every contact anchor request=demo and no key besides request and program", async () => {
+    const view = await renderScience(locale);
+    const contactAnchors = Array.from(
+      view.container.querySelectorAll<HTMLAnchorElement>("a[href]"),
+    ).filter((link) => /\/contact\/?$/.test(new URL(link.href).pathname));
+    expect(contactAnchors).toHaveLength(2);
+    for (const link of contactAnchors) {
+      const { searchParams } = new URL(link.href);
+      expect(searchParams.getAll("request")).toEqual(["demo"]);
+      expect([...new Set(searchParams.keys())].sort()).toEqual([
+        "program",
+        "request",
+      ]);
+    }
+  });
+
+  it("passes the exact demo href to exactly two Link calls", async () => {
+    await renderScience(locale);
+    const contactCalls = vi
+      .mocked(Link)
+      .mock.calls.map(([props]) => props)
+      .filter(({ href }) => String(href).startsWith("/contact"));
+    expect(contactCalls.map(({ href }) => href)).toEqual([
+      DEMO_HREF,
+      DEMO_HREF,
+    ]);
+    for (const action of contactCalls) {
+      expect(action.onClick).toBeUndefined();
+      expect(action.onNavigate).toBeUndefined();
+    }
+  });
+
+  it("shows the hero link and the closing link, each in its own section", async () => {
     const view = await renderScience(locale);
     const hero = view.getByRole("heading", { level: 1 }).closest("section")!;
     const closing = view.getByTestId("overlapping-section");
@@ -63,27 +129,12 @@ describe.each(["en", "th", "zh"] as const)("Science demo (%s)", (locale) => {
       [hero, copy.hero.cta],
       [closing, copy.cta.buttons.requestDemo],
     ] as const) {
-      expect(within(section).getByRole("link", { name })).toHaveAttribute(
-        "href",
-        `/${locale}/contact?program=science`,
-      );
-    }
-    for (const link of view.container.querySelectorAll<HTMLAnchorElement>(
-      "a[href]",
-    )) {
-      const url = new URL(link.href);
-      if (/\/contact\/?$/.test(url.pathname)) {
-        expect(url.searchParams.getAll("program")).toEqual(["science"]);
-      }
-    }
-    const actions = vi
-      .mocked(Link)
-      .mock.calls.map(([props]) => props)
-      .filter(({ href }) => href === "/contact?program=science");
-    expect(actions).toHaveLength(2);
-    for (const action of actions) {
-      expect(action.onClick).toBeUndefined();
-      expect(action.onNavigate).toBeUndefined();
+      const link = within(section).getByRole("link", { name });
+      expect(link, `${name}: the link is visible`).toBeVisible();
+      expect(
+        link.ownerDocument.defaultView?.getComputedStyle(link).fontSize,
+        `${name}: the link has a non-zero font size`,
+      ).not.toBe("0px");
     }
   });
 
