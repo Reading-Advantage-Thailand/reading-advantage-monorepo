@@ -48,9 +48,7 @@ This file tracks all major tracks for the project.
   *Description: Board mirror of reading_standard_base_20261126 (branch reading/standard-base, unpushed). P1 to P4 accepted (P4 at 908a5a537). P5 cutover to the new database reading_advantage_v2: sign-in parity and the legacy transform are reviewed; the rehearsal passed on Cloud SQL; the pre-cutover fixes, the deploy plan and the night runbook are done; Phase P5 accepted (APP_SHA e2e3e618d); scope changed 2026-12-04: Google sign-in removed (P5.9), content-only cutover with the legacy DB as archive (P5.10); both reviewed; release image 494c8b636 built (digest ed322c27); cutover done 2026-12-05 23:28 ICT; track closed 2026-12-06 (closeout c2b55e421 on reading/standard-base); merge into master waits for the PM word. Release 2 live 2026-12-07 11:06 ICT on reading-advantage-web-00817-zup (build 3ed4089b, commit 3a13f6c18); Refresh-Demo-Acc enabled; rollback target reading-advantage-web-00815-hiy.*
 
 
-- [~] **Track: www UI/UX review by GPT Astra (light card)** *(www_ux_review_20261212)* — *created 2026-12-12; report only; outcome www-ux-review* *Link: [./tracks/www_ux_review_20261212/](./tracks/www_ux_review_20261212/)*
-
-- [ ] **Track: Science demo action route** *(www_science_demo_link_20261212)* — *created 2026-12-12; finding G-1 (F-01); outcome www-ux-review* *Link: [./tracks/www_science_demo_link_20261212/](./tracks/www_science_demo_link_20261212/)*
+- [~] **Track: www UI/UX review by GPT Astra (light card)** *(www_ux_review_20261212)* — *created 2026-12-12; report only; outcome www-ux-review* - [ ] **Track: Science demo action route** *(www_science_demo_link_20261212)* — *created 2026-12-12; finding G-1 (F-01); outcome www-ux-review* *Link: [./tracks/www_science_demo_link_20261212/](./tracks/www_science_demo_link_20261212/)*
   *Description: Route the Science Request Demo action to the existing contact channel with Science selected; remove the inactive form from the inquiry path.*
 
 - [ ] **Track: Home demo handoff** *(www_home_demo_handoff_20261212)* — *created 2026-12-12; finding G-2 (F-02); outcome www-ux-review* *Link: [./tracks/www_home_demo_handoff_20261212/](./tracks/www_home_demo_handoff_20261212/)*
@@ -814,6 +812,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: www UI/UX review by GPT Astra (light card)** *(www_ux_review_20261212)* — *created 2026-12-12; archived 2026-12-12; done* *Link: [./archive/www_ux_review_20261212/](./archive/www_ux_review_20261212/)*
+  *card done 2026-12-12; Astra review of the www site, 18 findings (3 high, 11 medium, 4 low), findings.md at commit 606ceda49; code cards opened for the three high-impact groups.*
 
 - [x] **Track: Primary levels 5-9 production import (light card)** *(primary_levels_prod_import_20261210)* — *created 2026-12-10; archived 2026-12-12; done* *Link: [./archive/primary_levels_prod_import_20261210/](./archive/primary_levels_prod_import_20261210/)*
   *card done 2026-12-12; levels 5 to 9 of the Primary lessons imported and linked in production primary_v2 (level 5 50 of 50, level 6 100 of 100, level 7 100 of 100, level 8 150 of 150, level 9 150 of 150; the three link sets and the book lesson rows); parser fixes PR #27 and PR #29; last evidence commit a3aca1cb4; no migration*
