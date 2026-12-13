@@ -4,15 +4,17 @@ Track ID: `reading_mem_lazy_bundles_20260918`. Spec: `spec.md`. Test strategy: `
 
 All file paths are relative to `apps/reading-advantage/` unless noted. Every test and build command runs through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'`. Commit subjects end with `(track_id: reading_mem_lazy_bundles_20260918)` and stay under 100 characters. Stage exact paths only. Test file names, commands, and mutations are in `test-strategy.md`. A label is a full folder name (`bundle-baseline`, `bundle-phase2`, `bundle-after`). The build folder is `.next/<label>`.
 
+Spec review: five rounds, final verdict PASS. Round 1 (run 10977, `claude-agent/sonnet#xhigh`, commit 2457c90): FAIL, F1 to F17, 1 Blocker and 11 Majors. Round 2 (run 10983, `openai/gpt-6.3-astra#high`, commit 820459e): FAIL, SR2-1 to SR2-17, 2 Blockers and 13 Majors. Round 3 (run 10985, same route, commit 6e03b1f): FAIL, SR3-1 to SR3-11, 3 Blockers, 6 Majors, and 2 Nits. Round 4 (run 10990, same route, commit 82ff770): FAIL, SR4-1 to SR4-3, 1 Blocker, 1 Major, and 1 Nit. Round 5 (run 10993, same route, commit 1d5df03): PASS (the gate printed `PASS: spec-review gate passed`), one nonblocking finding SR5-1 (a line reference, fixed in `7c7e80e3f`). Independence: the spec author was `claude-agent/sonnet`, so independence was weak in round 1 only. Rounds 2 to 5 used a different model. Run files: `measure/runs/reading_mem_lazy_bundles_20260918/spec-review-*.json` and `.log` (commit `c9645c73e`).
+
 ## Phase 1: Baseline and strategy
 
-- [~] Task 1.1: Record the baseline before any code change
+- [x] Task 1.1: Record the baseline before any code change (6e03b1fb8)
   - [x] Run the command of record from `spec.md` (build, then measure script) on the unchanged tree. Evidence: build exit 0, 2026-12-13, output folder `apps/reading-advantage/.next/bundle-baseline`.
   - [x] Write `measure/tracks/reading_mem_lazy_bundles_20260918/baseline.md`: the command, the commits, the duration, and raw and gzip initial JS bytes per route. Evidence: `measure/tracks/reading_mem_lazy_bundles_20260918/baseline.md`.
   - [x] If the build fails for a reason outside this track, record the exact error. Evidence: the build did not fail.
   - [x] Build the unchanged tree a second time with label `bundle-baseline-2` and record the noise floor. Evidence: `baseline.md` section `## Noise floor` (1 gzip byte per route, 0 raw bytes).
   - [x] Run the script twice on one build output and record the marker-chunk bytes it reproduces. Evidence: `baseline.md` sections `## Marker chunks` and `## Per-unit markers`.
-- [ ] Task 1.2: Record the test and type baselines
+- [~] Task 1.2: Record the test and type baselines
   - [ ] Record `git rev-parse HEAD` as the implementation start in `baseline.md` (`<start>` of AC-6).
   - [ ] Run the full suite and the type check with the commands of `test-strategy.md` section 1. Keep each exit status. Run `check-types` while `.next/bundle-baseline-2` still exists.
   - [ ] Write `measure/tracks/reading_mem_lazy_bundles_20260918/baseline-failures.md`: the two exit statuses, the failing suite paths, the failing test names, and the diagnostic identities.
