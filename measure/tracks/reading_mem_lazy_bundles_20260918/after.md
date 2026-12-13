@@ -140,7 +140,7 @@ All 18 markers show lesson initial chunks 0 and whole-build chunks 1: `phase1` t
 | T-2, `recharts-wrapper` count in the initial set of `dashboard` and `reports` | 0 (baseline 1) | 0 and 0 | PASS |
 | T-2, gzip fall of `dashboard` and `reports` | at least 60,000 bytes each | 110,604 and 110,604 bytes | PASS |
 | T-3, `read`, `read/[articleId]`, `stories`, `stories/[storyId]/[chapterNumber]`, `sentences`, `vocabulary` | at most +1 gzip byte each against the baseline | -1,018, -1,997, -1,018, -1,001, -1,007, -1,007 | PASS |
-| Growth limit, all nine routes against the baseline | at most +1 gzip byte | -110,604 to -1,001; none grew | PASS |
+| Growth limit, all nine routes against the baseline | at most +1 gzip byte | -295,437 to -1,001; none grew | PASS |
 
 ### Observation (no target fails)
 
