@@ -202,6 +202,16 @@ describe("lazy bundle runtime fixture safety", () => {
     expect(remote).toMatch(/local|disposable/i);
   });
 
+  it("rejects a DATABASE_URL that differs from the validated argv target", () => {
+    const result = runNodeCase(`validateFixtureSafety({
+      argv: ${JSON.stringify(argvFor("postgres://user:pass@localhost/ra_lazy_demo"))},
+      env: { DATABASE_URL: "postgres://user:pass@db.example.com/other" },
+      demoUser: ${JSON.stringify(validUser)},
+      article: ${JSON.stringify(validArticle)},
+    })`);
+    expect(result).toMatch(/DATABASE_URL differs/i);
+  });
+
   it("requires the demo user and article before any fixture write", () => {
     const input = `{
       argv: ["--base", "http://localhost:3111", "--db-url", "postgres://localhost/ra_lazy_demo"],
