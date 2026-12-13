@@ -1,0 +1,41 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 2: Lazy lesson phases and games
+phase_base_sha: 4f76908ca06493437bd98459a3abca66758585bb
+role_base_sha: ba310205c13ada8c680c8f15b7fd280ae0c4c56c
+head: c6bb0f3b23
+commits:
+  - c6bb0f3b2 feat(lazy): lazy phases and load boundary in the bar (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage/__tests__/lazy-bundles/
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles --runInBand'
+    exit_code: 0
+    result: 7 suites passed, 99 tests passed, 0 failed.
+  - path: apps/reading-advantage/__tests__/qa-lesson-page/ and __test__/audio-highlight-correctness.test.tsx
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/qa-lesson-page __test__/audio-highlight-correctness.test.tsx --runInBand'
+    exit_code: 0
+    result: 18 suites passed, 128 tests passed. No other test file outside lazy-bundles references LessonProgressBar.
+  - path: apps/reading-advantage full Jest suite
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest'
+    exit_code: 0
+    result: 245 suites (231 passed, 14 skipped), 0 failed; 1762 tests (1748 passed, 14 skipped), 0 failed.
+  - path: lesson-progress-bar.tsx and phase-load-boundary.tsx
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint components/lesson/lesson-progress-bar.tsx components/lesson/phases/phase-load-boundary.tsx'
+    exit_code: 0
+    result: 0 errors, 3 warnings. The warnings (nextPhaseContent, 2 responseData unused) existed before this change.
+  - path: apps/reading-advantage
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics.
+files_changed:
+  - apps/reading-advantage/components/lesson/lesson-progress-bar.tsx
+  - apps/reading-advantage/components/lesson/phases/phase-load-boundary.tsx (new)
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-ba31020.log
+plan_updates: None. The orchestrator records plan evidence. Task 2.4 remains open until the orchestrator updates the plan.
+known_failures: None. Every Task 2.2 test passes. No Red test was changed.
+handoff: Task 2.4 passes. The bar imports LazyPhase1 to LazyPhase14 and tryPrefetchPhase from ./phases/lazy-phases, PhaseSkeleton from ./phases/phase-skeleton, and PhaseLoadBoundary from ./phases/phase-load-boundary. The raw prefetchPhase is not imported. Phase props and the switch are unchanged. data-testid="lesson-phase-area" is on the phase area div (line 655). PhaseLoadBoundary wraps getPhaseComponent (line 668) with key=currentPhase, so a back move resets a failed boundary. Request order: mount starts tryPrefetchPhase(1). Resume awaits tryPrefetchPhase(validPhase) before setCurrentPhase. A lookahead effect calls void tryPrefetchPhase(currentPhase + 1) after the state fetch ends. start, next, and back start tryPrefetchPhase(target) after setIsTransitioning, then fade, then (next at phase 13: activity-log PUT), then the save, then on ok await the prefetch, then setCurrentPhase. A failed save keeps the phase. skip starts void tryPrefetchPhase(Phase + 1), then (phase 13: activity-log PUT), then setCurrentPhase, then the lesson PUT; the destination stays after a failed PUT. New file: phase-load-boundary.tsx (class boundary, English text "Something went wrong" and button "Reload lesson", onReload default window.location.reload()). The boundary has no image, unlike error.tsx. Immutable phase_base_sha is 4f76908ca06493437bd98459a3abca66758585bb. The implementation commit c6bb0f3b2 is the code head before this receipt commit.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
