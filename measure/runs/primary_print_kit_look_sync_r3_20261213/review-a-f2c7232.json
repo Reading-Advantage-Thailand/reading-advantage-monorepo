@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "primary_print_kit_look_sync_r3_20261213",
+  "track": "primary_print_kit_look_sync_r3_20261213",
+  "phase": "Phase 1",
+  "phase_base_sha": "988d0ad18d057091ba2b68f8e8088331f75722e4",
+  "baseline_sha": "988d0ad18d057091ba2b68f8e8088331f75722e4",
+  "role_base_sha": "f2c7232647642d510ec0491e2bc592b751481a5d",
+  "audited_head_sha": "f2c7232647642d510ec0491e2bc592b751481a5d",
+  "route": "claude-agent/opus#high",
+  "verdict": "pass",
+  "summary": "Verdict pass. Blocker 0, Major 0, Minor 3 (A-10, A-11, A-12; all records, no code). The f32514b1 port in 4e2d3403b equals the Workbooks lines exactly. A fresh sync at f32514b1 is byte-identical to kit.generated.ts and the 38 fonts. 210 of 210 classic documents are byte-identical to the pre-port kit. 84 of 84 chibi documents match the f32514b1 rules (0 items or no list: no box; 1 item: no Good row; 2 or more: 508a40e1 text). The Red proof holds: exit 1, 15 failed and 77 passed at e4782d767; 92 of 92 pass at HEAD. No changed test assertion was weakened for 2 or more items or for the classic look. 38 of 38 mutations are caught. All gates pass. Port SHA: yes, 4e2d3403b. Independence limit: this reviewer is a Claude model, the same family as the Red author.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-10 (Minor, test comment): packages/domain/src/primary-books/print/__tests__/chibi-look-f32514b1.test.ts:11 says 'The commit changes two files'. git -C /home/daniebo/Desktop/Workbooks show --stat f32514b1 lists three files: template-renderer.ts (+6), comprehension-check.html (+4) and dashboard/__tests__/fixtures/section-order-hashes.json (3 lines, a Workbooks test fixture, not a kit path). scope.md:115 is correct. The port is not affected. Change the comment to 'two non-test files' in a later test edit, or leave it.",
+    "A-11 (Minor, plan evidence): plan.md task 3.1 has no line for Review A round 4 (head 66829b3a7, pass, finding A-9) and no line for this round 5. The round 4 run files review-a-66829b3.json and .log are not tracked: measure/runs/ is in .gitignore:57, and the earlier rounds were force-added. The closeout should record rounds 4 and 5 in task 3.1 and add the four run files with git add -f.",
+    "A-12 (Minor, records): print-check/comparison.md and print-check/classic-sweep.md name the pin 508a40e1 and predate f32514b1. Their results still hold: 156 of 156 documents (all 154 real chibi lessons with 4 questions, plus the 3- and 6-question variants of Quest 6.2 lesson 5) are byte-identical between 4e2d3403b^ (508a40e1 kit) and HEAD, and 210 of 210 classic documents are identical. A one-line note in each record ('pin moved to f32514b1 in 4e2d3403b; the 4-item and classic results are unchanged; f32514b1 changes only the chibi 0-item, 1-item and no-list cases') is recommended, not required."
+  ],
+  "evidence": [
+    "git rev-parse HEAD gives f2c7232647642d510ec0491e2bc592b751481a5d at the start and at the end of the review. No commit landed during the run.",
+    "Scope: git diff --stat 988d0ad18..HEAD on the four card paths lists 25 files. New since round 4 (66829b3a7): e4782d767 (new chibi-look-f32514b1.test.ts, edits in 5 test files, scope.md section 9, red-tests.md Addendum 2), 0c0478998 (mid-red-e4782d7.log), 26294e49a (plan.md), 4e2d3403b (kit.generated.ts 4 lines, render.ts +10/-1), 4b59a7faf (plan.md 1 line), f2c723264 (jr-green log). apps/primary-advantage has no change in the range.",
+    "Check 1, Workbooks f32514b1: git rev-parse gives f32514b1b99f189c485403440a0f8e8c6d7c3d6e. git show --stat lists 3 files: dashboard/lib/template-renderer.ts +6, dashboard/templates/partials/primary/comprehension-check.html +4, and the Workbooks test fixture dashboard/__tests__/fixtures/section-order-hashes.json (3 lines changed). The partial is in PRINT_KIT_PATHS.partialsDir (contracts.ts:14). So the claim 'two files' is true only for the non-test files (A-10).",
+    "Check 1, kit-path count: git rev-list --count 508a40e1..f32514b1 gives 62. git log 508a40e1..f32514b1 on the 8 PRINT_KIT_PATHS lists 1 commit, f32514b1. git log 508a40e1..f2018d52 on those paths lists 0. git log f32514b1..HEAD (Workbooks head 6a11bace) on the kit paths and template-renderer.ts lists 0 commits, so Workbooks has no later change of S9.F4 on these paths.",
+    "Check 1, pin and sync: kit.generated.ts:2 and the commit field name f32514b1b99f189c485403440a0f8e8c6d7c3d6e with date 2026-12-13T19:03:42+07:00. PRINT_KIT_COMMIT (render.ts:216) reads PRINT_KIT.commit. A fresh sync-print-kit.ts --repo-root /tmp/opencode/print-r3-review-a5/kit --commit f32514b1b99f189c485403440a0f8e8c6d7c3d6e writes 38 font files. cmp with kit.generated.ts gives no difference. diff -rq with apps/primary-advantage/public/print-fonts gives no difference.",
+    "Check 2, render.ts at HEAD: line 163 'const scoreTotal = lesson.comprehension_questions?.length ?? 0;' (f2018d52). Lines 182-184 set score_total, score_good = Math.max(scoreTotal - 1, 0), score_review = Math.max(scoreTotal - 2, 0) for the chibi look only (508a40e1). Lines 191-192 'score_show: look !== \"chibi-quest\" || scoreTotal > 0' and 'score_show_good: look !== \"chibi-quest\" || scoreTotal > 1' equal the Workbooks lines '!chibiQuest || scoreTotal > 0' and '!chibiQuest || scoreTotal > 1' of f32514b1 template-renderer.ts:521-522. Both flags are true for the classic look. The flags come after the '...lesson' spread, so a lesson field cannot override them.",
+    "Check 3, classic output: copies of packages/domain at 4432b443c^ (dc8ffef82) and HEAD under /tmp/opencode/print-r3-review-a5 render 294 documents each, 0 errors. Classic: 210 of 210 byte-identical. The set holds the 70 Workbooks print files at f32514b1 with the series look and with an explicit classic look (140, which include the 8 lessons of classic-sweep.md: 37 documents of those lessons), plus 10 lessons with no list and 0, 1, 2, 3, 5 and 6 questions (70). Every classic 0-item, 1-item and no-list document prints the box, '/ 5' and 'Good (4/5)'.",
+    "Check 3, chibi output: 84 of 84 chibi documents (6 lessons, series Quest 6.2 and explicit chibi look, with no list and 0, 1, 2, 3, 4, 6 questions; 12 per count) equal the pre-port render after the chibi style block is removed and the score box is replaced by the f32514b1 rule: no box and no strip for 0 items or no list; '/ 1', 'Excellent (1/1)', 'Review needed (0 or less)' and no Good row for 1 item; '/ n', 'Excellent (n/n)', 'Good (n-1/n)', 'Review needed (max(n-2,0) or less)' for 2 or more. The expected box text comes from the Workbooks rules, not from the code.",
+    "Check 4, DEVIATION: git diff e4782d767^..e4782d767 shows these test edits. R-f2018d52-1 and -2: the '/ 0', 'Excellent (0/0)', 'Good (0/0)' and 'Review needed (0 or less)' assertions became 'block is empty' and 'no MY SCORE, score-divider, Excellent, Good, Review needed'. R-f2018d52-5 changes only through ZERO_BLOCK = ''. green-r3-remediation absent-list test: the chibi part expects an empty block and no label; the classic part is unchanged. chibi-look-r3.test.ts: it.each([0,1,2,3,5,6]) became [2,3,5,6], and the 0 and 1 rows moved to R-f32514b1-3 with stronger assertions (box, strip and MY SCORE counts). Pins in chibi-look.test.ts and chibi-look-r3.test.ts moved to f32514b1. render.test.ts adds score_show and score_show_good to the field list.",
+    "Check 4, no weakening: each changed expectation is the f32514b1 rule from the Workbooks diff (box only if total > 0 for chibi; Good only if total > 1 for chibi). No assertion for 2 or more items changed: N11 chibi 2, 3, 5, 6 stay, and the 4-item, 11-series, explicit-look and no-state rows are unchanged. No classic assertion changed: R-f2018d52-3, -4, the classic half of -5, -6, the classic part of the absent-list test and the classic golden test are unchanged. The Good-band clamp at 0 stays pinned by R-f2018d52-6 ('0|0|0'), because the 0-item box is now hidden.",
+    "Check 4, Red proof: a detached worktree at e4782d767 (its parent ee5c7ae3b plus test files only; git diff --stat ee5c7ae3b e4782d767 on packages and apps lists only 6 test files) under /home/daniebo/Desktop/rama-worktrees/print-r3-review-a5, with node_modules linked, gives exit 1, 'Test Files 5 failed | 3 passed (8)', 'Tests 15 failed | 77 passed (92)'. The 15 failing tests are the ones that red-tests.md:231 names. At HEAD the print suite gives 92 of 92.",
+    "Check 5, mutations (copy /tmp/opencode/print-r3-review-a5/m at HEAD, baseline 92 of 92, restored 92 of 92): 38 of 38 caught. Earlier rounds (15): G1 (fails 'prints the exact uncapped total and bands for 121 questions'), G2, G3, Q5 (fails 'classic render: no chibi trace' and the classic golden test), Q6, M1, M2, M3, M4, M8 (fail 'B-4 rules'), M9, N1, N2/k10 (27 tests, with the classic golden test), N3, N5.",
+    "Check 5, Red Addendum 2 mutations (10 of 26): m1 (box hidden for 1 item), m2 (Good shown for 1 item), m3 (Good hidden for 2 items, fails N11 chibi 2 rows), m6 (classic show reads the count, fails R-f2018d52-3, R-f32514b1-9 and -10), m10 (flags swapped), m15 (classic show undefined, 26 tests), k2 (Good row guarded by score_show), k3 (box guarded by score_show_good), k7 (guard wraps the strip only), k8 (Good guard wraps the Review row). Each fails R-f32514b1-3 or -12 or a classic control.",
+    "Check 5, own mutations (13): O1 Good shown from 1 item (>= 1) fails R-f32514b1-3 (1), -5, -6, -7; O2 box shown from 0 items (>= 0) fails R-f2018d52-1, -2, R-f32514b1-3 (0); O3 classic box hidden for an absent list fails R-f2018d52-3, R-f32514b1-10, -12; O4 classic Good hidden for 1 item fails R-f32514b1-9 (1), -11, -12; O5 partial guards swapped fails R-f32514b1-2, -3 (1); O6 score_show tied to the Good rule (> 1) fails R-f32514b1-3 (1), -5, -6; O7 flags as strings ('false' is truthy) fails R-f32514b1-3 (0), R-f2018d52-1; O8 box guard reads score_total fails 26 tests (classic box lost); O9 pin commit set back to 508a40e1 fails 3 pin tests; O10 header names 508a40e1 fails 2 pin tests; O11 508a40e1 kit with HEAD render.ts (k5) fails 14 tests; O12 empty list shows the box fails R-f2018d52-2, R-f32514b1-3 (0); O13 Good hidden for 6 or more fails R-f32514b1-3 (6), N11 chibi 6. No survivor.",
+    "Check 6, gates at HEAD: print vitest exit 0 (8 files, 92 tests); full domain vitest exit 0 (207 files passed and 4 skipped, 2668 tests passed and 19 skipped; no failure in packages/domain/src/assignments or elsewhere); primary-advantage print page vitest exit 0 (1 file, 8 tests); domain tsc --noEmit exit 0; primary-advantage tsc --noEmit exit 0; eslint on render.ts and the 6 print test files exit 0, 0 errors, 1 older warning (A4_PAGE unused, render.ts:14).",
+    "Check 7, records: a copy at 4e2d3403b^ (26294e49a: 508a40e1 kit and the f2018d52 read) and HEAD render all 154 real chibi lessons from the Workbooks _workbook.json files at f32514b1 (every one has 4 questions; q6-2/5, q5/1 and a9-3/14 are in the set) and the 3- and 6-question variants of Quest 6.2 lesson 5: 156 of 156 byte-identical. The 294-document set gives the same split: 210 classic and 48 chibi documents with 2 or more items identical; only the 36 chibi documents with 0 items, 1 item or no list differ. So comparison.md and classic-sweep.md still hold (A-12 asks for a note).",
+    "Check 8, plan: the header Note of 19:30 (plan.md:12) is true: +6 and +4 lines, a kit path, the pin f32514b1b99f189c485403440a0f8e8c6d7c3d6e. Task 1.1 Addendum 1 lines are true (round 4 checked them; the m1-m5 rows still fail with the new row text). Task 1.1 Addendum 2 lines are true: 15 failed, 77 passed, 92 tests (reproduced); 1 of 62 Workbooks commits on a kit path (counted); 4 generated lines (git show 4e2d3403b: 4 insertions and 4 deletions in kit.generated.ts); all 154 chibi lessons have 4 items (counted). The '46 of 46 Workbooks documents' line was not re-run; the 210 of 210 classic result supports it. Task 3.1 lines state the round 3 numbers for head dba9c9b7e (170, 19, 64/2640/8), which match review-a-dba9c9b.json, but rounds 4 and 5 are not recorded (A-11).",
+    "Check 8, port SHA: yes, 4e2d3403b19c9439111134ee650d72b447f59bd1 holds all three Workbooks commits. git grep at 4e2d3403b and HEAD finds the f2018d52 read, the 508a40e1 score fields, the f32514b1 flags and the f32514b1 kit commit; 743bd3f21 and 26294e49a lack the flags and the pin. git log -p 4e2d3403b..HEAD on render.ts, kit.generated.ts and the print fonts prints 0 lines, so the port stays through HEAD. plan.md task 1.2 records this SHA.",
+    "Earlier findings: A-1, A-2, A-3 and A-4 (round 1) stay closed. The A-5 decline stays accepted. A-6, A-7 and A-8 (round 2) stay closed. A-9 (round 4) is closed: plan.md:26 now says 'An absent or empty list is pinned by the f2018d52 rows; since f32514b1 the chibi look prints no score box for it.'",
+    "Observation, not a finding: red-tests.md:290 notes that the PRINT_KIT_COMMIT mock in the primary-advantage print page test holds an old sha. It is a mock value; the 8 page tests pass.",
+    "Cleanup: the worktree /home/daniebo/Desktop/rama-worktrees/print-r3-review-a5 is removed with git worktree remove (without the force flag) and git worktree prune; the directory is gone. Scratch copies stay under /tmp/opencode/print-r3-review-a5.",
+    "Independence limit: this reviewer (claude-agent/opus) is in the same model family as the Red author (claude-agent/sonnet). Only the claude and openai families have quota, Green is openai, and minimax was blocked by its provider earlier on this card. The reviewer did not write the port, the remediation or the Red rows."
+  ],
+  "commands": [
+    "git rev-parse HEAD : f2c7232647642d510ec0491e2bc592b751481a5d (start and end)",
+    "git -C /home/daniebo/Desktop/Workbooks show --stat f32514b1 : 3 files (template-renderer.ts +6, comprehension-check.html +4, section-order-hashes.json 3 lines)",
+    "git -C /home/daniebo/Desktop/Workbooks rev-list --count 508a40e1..f32514b1 : 62; git log on the 8 PRINT_KIT_PATHS : 1 commit (f32514b1)",
+    "heavy-run.sh -c 'npx tsx scripts/sync-print-kit.ts --repo-root /tmp/opencode/print-r3-review-a5/kit --commit f32514b1b99f189c485403440a0f8e8c6d7c3d6e' : exit 0, 38 font files; cmp kit.generated.ts identical; diff -rq print-fonts identical",
+    "heavy-run.sh -c 'tsx probe.mts (pre at 4432b443c^, mid at 4e2d3403b^, head at HEAD)' : 294 and 156 documents each, 0 errors; classic 210 of 210 identical; chibi 84 of 84 match the f32514b1 rules; records set 156 of 156 identical mid vs head",
+    "git worktree add --detach /home/daniebo/Desktop/rama-worktrees/print-r3-review-a5 e4782d767; heavy-run.sh -c 'vitest run src/primary-books/print --reporter=dot' : exit 1, 15 failed, 77 passed (92)",
+    "heavy-run.sh -c 'python3 -I /tmp/opencode/print-r3-review-a5/mut.py' : baseline 92 of 92, 38 mutations, 38 caught, restored 92 of 92",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print --reporter=dot' : exit 0, 8 files, 92 tests pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run --reporter=dot' : exit 0, 207 files passed and 4 skipped, 2668 tests passed and 19 skipped",
+    "heavy-run.sh -c 'pnpm --filter primary-advantage exec vitest run \"app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print\"' : exit 0, 1 file, 8 tests pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec tsc --noEmit' : exit 0",
+    "heavy-run.sh -c 'pnpm --filter primary-advantage exec tsc --noEmit' : exit 0",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec eslint render.ts and 6 print test files' : exit 0, 0 errors, 1 older warning",
+    "git log -p 4e2d3403b..HEAD -- render.ts kit.generated.ts apps/primary-advantage/public/print-fonts : 0 lines",
+    "git worktree remove /home/daniebo/Desktop/rama-worktrees/print-r3-review-a5 and git worktree prune : exit 0, no entry left"
+  ],
+  "changed_files": [
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-f2c7232.json",
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-f2c7232.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "render.ts:191-192 equal the f32514b1 lines, 210 of 210 classic documents are byte-identical to 4432b443c^, and 84 of 84 chibi documents match the 0, 1 and 2+ item rules."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "At e4782d767 the print suite fails 15 of 92 for the stated reasons, and 38 of 38 mutations (boundary, flags, classic leak, partial text, pin) each fail a named test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "4e2d3403b changes only kit.generated.ts (4 generated lines) and render.ts (two flags and a local type); no later commit touches either file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The Addendum 2 numbers (15/77/92, 1 of 62, 4 lines, 154 lessons) reproduce, but task 3.1 lacks the round 4 record and the round 4 run files are untracked (A-11)."
+    }
+  ]
+}

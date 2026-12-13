@@ -1,0 +1,39 @@
+# Review A round 4, track primary_print_kit_look_sync_r3_20261213, Phase 1 (task 3.1)
+
+Session: Review A · P3 T3.1 · primary_print_kit_look_sync_r3 · r4. Date: 2026-12-13. Run id 10904.
+Route: claude-agent/opus#high.
+Independence limit: the reviewer is the same model family as the Red author (claude-agent/sonnet). Only the claude and openai families have quota, and Green is openai.
+phase_base_sha 988d0ad18d057091ba2b68f8e8088331f75722e4. role_base_sha = audited_head_sha = HEAD = 66829b3a74d6da33397318e2fe692ca37f5b7ecc (start and end).
+
+## Result
+
+Verdict pass. Blocker 0, Major 0, Minor 1.
+
+1. Red row f2018d52: the expected values come from the f2018d52 diff, the 508a40e1 partial and the 4432b443c^ classic partial. At 118bc0fad: 4 fail (rows 1, 3, 5, 6, TypeError at render.ts:157:54) and 2 pass. At HEAD: 6 pass. Addendum mutations m1 to m5 fail the stated rows. Own mutations F1 to F4 each fail a named row.
+2. f2018d52 changes 1 line of dashboard/lib/template-renderer.ts. It is not a kit path. PRINT_KIT_COMMIT is 508a40e1f47e43bab2cda8c29310ae5488e0e3ec.
+3. Port SHA: yes, 743bd3f21. It is the first commit from which both 508a40e1 and f2018d52 stay held to HEAD. 4432b443c held both, but 118bc0fad removed the f2018d52 read.
+4. Fresh sync at 508a40e1: kit.generated.ts and 38 fonts are byte-identical. Classic: 180 of 180 documents are identical to 4432b443c^, with the 8 sweep lessons. Chibi: 36 of 36 differ only in the chibi CSS and the score box. comparison.md and classic-sweep.md still hold.
+5. Mutations: 19 earlier (G1-G4, Q2, Q5, Q6, Q11-Q13, M1-M9), 5 addendum (m1-m5), 4 own on the f2018d52 row (F1-F4), 5 own new (N1-N5). 33 of 33 caught.
+6. Gates: print 70 of 70; domain 2646 passed and 19 skipped, exit 0; print page 8 of 8; domain tsc exit 0; primary-advantage tsc exit 0; eslint 0 errors.
+7. Plan: the header Note, the 1.1 addendum and the 3.1 evidence are true. plan.md:25 is stale (A-9). The Red gate refusal is explained: the fix landed before the row, and the proof at 118bc0fad shows a real failure first.
+
+## Findings
+
+- A-9 (Minor): plan.md:25 says that the absent list is not pinned. The addendum rows now pin it. Not blocking.
+- Earlier findings: A-1 to A-4 closed, A-5 decline accepted, A-6 to A-8 closed.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: pass
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+baseline_sha: 988d0ad18d057091ba2b68f8e8088331f75722e4
+head_sha: 66829b3a74d6da33397318e2fe692ca37f5b7ecc
+commits: none
+tests_run: print vitest exit 0 (70 tests); domain vitest exit 0 (2646 passed, 19 skipped); print page vitest exit 0 (8 tests); domain tsc exit 0; primary-advantage tsc exit 0; eslint exit 0; f2018d52 proof at 118bc0fad 4 failed and 2 passed; 33 of 33 mutations caught; 180 of 180 classic documents identical
+files_changed: measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-66829b3.json, measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-66829b3.log
+plan_updates: none (audit only)
+known_failures: none
+handoff: Pass with one Minor finding A-9 (plan.md:25 is stale; fix it in the closeout). The port SHA for the PM is 743bd3f21. The kit pin stays 508a40e1f47e43bab2cda8c29310ae5488e0e3ec. Record the Red gate refusal and its reason in task 1.1.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,42 @@
+# Review A round 5, track primary_print_kit_look_sync_r3_20261213, Phase 1 (task 3.1)
+
+Session: Review A · P3 T3.1 · primary_print_kit_look_sync_r3 · r5. Date: 2026-12-13. Run id 10912.
+Route: claude-agent/opus#high.
+Independence limit: the reviewer is the same model family as the Red author (claude-agent/sonnet). Only the claude and openai families have quota, Green is openai, and the provider blocked minimax earlier on this card.
+phase_base_sha 988d0ad18d057091ba2b68f8e8088331f75722e4. role_base_sha = audited_head_sha = HEAD = f2c7232647642d510ec0491e2bc592b751481a5d (start and end).
+
+## Result
+
+Verdict pass. Blocker 0, Major 0, Minor 3.
+
+1. f32514b1: 3 files in Workbooks (template-renderer.ts +6, comprehension-check.html +4, a Workbooks test fixture). The partial is a kit path. 1 of 62 commits after 508a40e1 touches a kit path. No later Workbooks commit touches the kit paths or template-renderer.ts. The pin and PRINT_KIT_COMMIT are f32514b1b99f189c485403440a0f8e8c6d7c3d6e. A fresh sync is byte-identical (kit.generated.ts and 38 fonts).
+2. render.ts: score_show and score_show_good equal the Workbooks lines. The f2018d52 read and the 508a40e1 fields are intact. The classic look reads true for both flags.
+3. Classic: 210 of 210 documents are byte-identical to 4432b443c^ (with the 8 sweep lessons and synthetic 0 to 6 items and no list). Chibi: 84 of 84 documents match the f32514b1 rules (0 items or no list: no box; 1 item: no Good row; 2 or more: 508a40e1 text).
+4. Red Addendum 2: every changed expectation is the f32514b1 rule. No assertion for 2 or more items or for the classic look was weakened. Red proof at e4782d767: exit 1, 15 failed, 77 passed (92). HEAD: 92 of 92.
+5. Mutations: 15 earlier, 10 of Red Addendum 2, 13 own. 38 of 38 caught.
+6. Gates: print 92 of 92; domain 2668 passed and 19 skipped, exit 0, no assignments failure; print page 8 of 8; domain tsc exit 0; primary-advantage tsc exit 0; eslint 0 errors.
+7. Records: 156 of 156 documents (154 real chibi lessons with 4 questions, plus the 3- and 6-question variants) are identical between 4e2d3403b^ and HEAD. comparison.md and classic-sweep.md still hold. A note is recommended (A-12).
+8. Plan: the header Note and the 1.1 Addendum 1 and 2 lines are true. Task 3.1 lacks rounds 4 and 5 (A-11). Port SHA: yes, 4e2d3403b holds all three Workbooks commits, and no later commit changes render.ts, kit.generated.ts or the fonts.
+
+## Findings
+
+- A-10 (Minor): chibi-look-f32514b1.test.ts:11 says the commit changes two files. Workbooks lists three; the third is a test fixture. scope.md:115 is correct.
+- A-11 (Minor): plan.md task 3.1 has no line for rounds 4 and 5. The round 4 run files are not tracked (measure/runs/ is ignored). Add them with git add -f in the closeout.
+- A-12 (Minor): comparison.md and classic-sweep.md name the pin 508a40e1. Their results still hold. A one-line note is recommended.
+- Earlier findings: A-1 to A-4 closed, A-5 decline accepted, A-6 to A-8 closed, A-9 closed.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: pass
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+baseline_sha: 988d0ad18d057091ba2b68f8e8088331f75722e4
+head_sha: f2c7232647642d510ec0491e2bc592b751481a5d
+commits: none
+tests_run: print vitest exit 0 (92 tests); domain vitest exit 0 (2668 passed, 19 skipped); print page vitest exit 0 (8 tests); domain tsc exit 0; primary-advantage tsc exit 0; eslint exit 0; Red proof at e4782d767 exit 1 with 15 failed and 77 passed; 38 of 38 mutations caught; 210 of 210 classic documents identical; 84 of 84 chibi documents match the f32514b1 rules
+files_changed: measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-f2c7232.json, measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-f2c7232.log
+plan_updates: none (audit only)
+known_failures: none
+handoff: Pass with three Minor findings (A-10 test comment, A-11 plan 3.1 and untracked round 4 run files, A-12 optional record notes); fix them in the closeout. The port SHA for the PM is 4e2d3403b19c9439111134ee650d72b447f59bd1. The kit pin is f32514b1b99f189c485403440a0f8e8c6d7c3d6e.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

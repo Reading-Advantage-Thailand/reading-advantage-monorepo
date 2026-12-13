@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "primary_print_kit_look_sync_r3_20261213",
+  "track": "primary_print_kit_look_sync_r3_20261213",
+  "phase": "Phase 1",
+  "phase_base_sha": "988d0ad18d057091ba2b68f8e8088331f75722e4",
+  "baseline_sha": "988d0ad18d057091ba2b68f8e8088331f75722e4",
+  "role_base_sha": "66829b3a74d6da33397318e2fe692ca37f5b7ecc",
+  "audited_head_sha": "66829b3a74d6da33397318e2fe692ca37f5b7ecc",
+  "route": "claude-agent/opus#high",
+  "verdict": "pass",
+  "summary": "Verdict pass. Blocker 0, Major 0, Minor 1 (A-9, a stale plan line). The Red row for f2018d52 is correct: its expected values come from the f2018d52 diff, the 508a40e1 partial and the 4432b443c^ classic partial. At 118bc0fad the new file gives 4 fail (rows 1, 3, 5, 6, TypeError at render.ts:157) and 2 pass. At HEAD 6 of 6 pass. f2018d52 changes one line of dashboard/lib/template-renderer.ts, which is not a kit path, so the pin stays 508a40e1. 743bd3f21 is the correct single port SHA. A fresh sync at 508a40e1 is byte-identical to kit.generated.ts. 180 of 180 classic documents are byte-identical to the pre-port kit. 33 of 33 mutations are caught. All gates pass. Independence limit: this reviewer is a Claude model, the same family as the Red author.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A-9 (Minor, plan evidence): plan.md:25 (task 1.1) still says 'An absent comprehension_questions list is not pinned (an empty list pins /0)'. The addendum rows R-f2018d52-1, 3, 5 and 6 now pin the absent list, and scope.md section 8 says that this risk is closed. Mark line 25 as true only for commit a08f88b, or point it to the addendum lines 27-31. The closeout can do this. It changes no code and no test."
+  ],
+  "evidence": [
+    "git rev-parse HEAD gives 66829b3a74d6da33397318e2fe692ca37f5b7ecc at the start and at the end of the review. No commit landed during the run.",
+    "Scope: git diff --stat 988d0ad18..HEAD on the four card paths lists 23 files. The new part after round 3 is 23da50324 (chibi-look-f2018d52.test.ts, scope.md section 8, red-tests.md addendum), 9abb01317 (mid-red-23da503.log), b4baecd3d (plan.md lines 27-31) and 8c8c55fa5 (earlier review run files). git log 743bd3f21..HEAD on packages/domain/src/primary-books/print and apps/primary-advantage lists only 23da50324, a test file. No production file changed after 743bd3f21.",
+    "Check 1, expected values: CLASSIC_BLOCK in chibi-look-f2018d52.test.ts:32-33 equals the comprehension-check partial of 4432b443c^ kit.generated.ts ('/ 5', 'Excellent (5/5)', 'Good (4/5)', 'Review needed (3 or less)'). chibiBlock at :28-29 equals the 508a40e1 partial chibi branch. ZERO_BLOCK uses total 0 and the Workbooks formula max(total-1,0) and max(total-2,0) of f2018d52 template-renderer.ts:514-516. Row 6 expects '||' for the classic look because Workbooks sets the three fields to undefined for that look. No value comes from a run of the code under test.",
+    "Check 1, failure proof: a detached worktree at 118bc0fad under /home/daniebo/Desktop/rama-worktrees/print-r3-review-a4, with only the new test file added and node_modules linked, gives exit 1, 'Tests 4 failed | 2 passed (6)'. The failing rows are R-f2018d52-1, 3, 5 and 6. Each has 'TypeError: Cannot read properties of undefined (reading 'length')' at render.ts:157:54 ('lesson.comprehension_questions!.length'). Rows 2 and 4 (empty list) pass. At HEAD the print suite gives 70 of 70, which includes the 6 rows.",
+    "Check 1, addendum mutations re-run (all 5): m1 absent list throws fails rows 1, 3, 5, 6; m2 absent list counts as 5 fails rows 1, 5, 6; m3 empty list counts as 5 fails rows 1, 2, 5, 6; m4 classic score fields set fails row 6 (and classic-score-context); m5 empty total shown as '/ 1' fails rows 1, 2, 5, 6. All 5 match the red-tests.md addendum table.",
+    "Check 1, own mutations of the f2018d52 row: F1 absent list counts as 1 fails rows 1, 5, 6; F2 Good band has no 0 floor fails rows 1, 2, 5, 6; F3 chibi score fields dropped when the total is 0 fails rows 1, 2, 5, 6; F4 classic gets zero fields only when the list is absent fails row 6 (no other test catches it).",
+    "Check 2: git -C /home/daniebo/Desktop/Workbooks show --stat f2018d52 gives f2018d52d2e3be401807fa24cc23b959c4e85545, 1 file, dashboard/lib/template-renderer.ts, 1 insertion and 1 deletion (line 499, '.length' to '?.length ?? 0'). 508a40e1 is an ancestor, 12 commits earlier. The file is not in PRINT_KIT_PATHS (contracts.ts:8-17, 8 paths). git log 508a40e1..f2018d52 on the 8 kit paths gives 0 commits. PRINT_KIT_COMMIT (render.ts:208) reads PRINT_KIT.commit, which is 508a40e1f47e43bab2cda8c29310ae5488e0e3ec (kit.generated.ts:75).",
+    "Check 3, port SHA: yes, 743bd3f21 is the correct answer. git log -L157,157 on render.ts shows '?.length ?? 0' added at 4432b443c, changed to '!.length' at 118bc0fad, and restored at 743bd3f21. kit.generated.ts changed only at 4432b443c. After 743bd3f21 no commit changes render.ts or kit.generated.ts. So 743bd3f21 is the first commit whose tree holds both 508a40e1 (pin, B-4, N11) and f2018d52 (the zero read), and every later commit to HEAD keeps both. 4432b443c also held both, but its successor 118bc0fad lost f2018d52, so it is not a stable port SHA.",
+    "Check 4, render.ts at HEAD: line 157 'const scoreTotal = lesson.comprehension_questions?.length ?? 0;' and lines 176-178 set score_total, score_good = Math.max(scoreTotal - 1, 0) and score_review = Math.max(scoreTotal - 2, 0) for the chibi look only. The diff 4432b443c..HEAD of render.ts is only the 118bc0fad form change from 'chibi ? value : undefined' keys to a conditional spread. The kit template reads score_* only in the chibi branches of the comprehension-check partial (4 uses), so the classic output does not change.",
+    "Check 4, kit sync: sync-print-kit.ts --repo-root /tmp/opencode/print-r3-review-a4/kit --commit 508a40e1f47e43bab2cda8c29310ae5488e0e3ec writes 38 font files. cmp with the checked-in kit.generated.ts gives no difference, and diff -rq of the font folder gives no difference.",
+    "Check 4, classic byte identity (copies of 4432b443c^ and HEAD packages/domain under /tmp/opencode/print-r3-review-a4): 70 Workbooks print files at 508a40e1, each with the series look and an explicit classic look (140), plus 10 lessons with an absent list, an empty list, 7 questions and 121 questions (40). 180 of 180 classic documents are identical, with 0 render errors. These include the 8 lessons of classic-sweep.md (origins-1 l01 l14, origins-2 l01 l11, origins-3.1 l01 l03, quest-4 l01 l09): 28 of 28 documents of those lessons are identical. Every classic document prints '/ 5' and 'Excellent (5/5)' and has no look-chibi-quest class in the body.",
+    "Check 4, chibi documents: 36 of 36 (6 lessons, Quest 6.2 series or explicit chibi look, with the original list, an absent list, or 3 questions) are identical to the pre-port render after the chibi style block and the score box are removed. In all 36 the HEAD score box prints '/ n', 'Excellent (n/n)', 'Good (max(n-1,0)/n)' and 'Review needed (max(n-2,0) or less)' for the question count n, and n is 0 for an absent list.",
+    "Check 4, records: comparison.md and classic-sweep.md were made at 4432b443c. All their lessons have a question list. For a lesson with a list, HEAD gives the same output as 4432b443c, because the f2018d52 line changes only the absent-list case and 180 of 180 classic documents are identical. So both records still hold.",
+    "Check 5, earlier mutations re-run (all 19): G1, G2, G3, G4, Q2, Q5, Q6, Q11, Q12, Q13, M1, M2, M3, M4, M5, M6, M7, M8, M9. Each fails a named test (for example G1 and M5: 'prints the exact uncapped total and bands for 121 questions'; Q5: 'classic render: no chibi trace'; M4 and M8: 'B-4 rules'). Baseline 70 of 70 pass, restored 70 of 70 pass.",
+    "Check 5, own new mutations beyond the f2018d52 row: N1 Excellent prints the Good value (kit partial) fails 13 tests; N2 classic divider reads score_total fails 16 tests, which include R-f2018d52-3 and 4 and the classic golden body; N3 Review band uses total minus 1 fails 11 N11 tests; N4 total reads the vocabulary count fails 17 tests; N5 chibi total off by one fails 17 tests. Total: 33 mutations, 33 caught, 0 survived.",
+    "Check 6, gates: print vitest exit 0 (7 files, 70 tests); full domain vitest exit 0 (206 files passed and 4 skipped, 2646 tests passed and 19 skipped, no failure in packages/domain/src/assignments or elsewhere); primary-advantage print page vitest exit 0 (1 file, 8 tests); domain tsc exit 0; primary-advantage tsc exit 0; eslint on render.ts and four print tests (including chibi-look-f2018d52.test.ts) exit 0, 0 errors, 1 older warning (A4_PAGE unused, render.ts:14).",
+    "Check 7, plan: the header Note (plan.md:11) is true: the pin is 508a40e1f47e43bab2cda8c29310ae5488e0e3ec, f2018d52 is 1 line of template-renderer.ts, and the 4432b443c, 118bc0fad, 743bd3f21 history is correct. Task 1.1 addendum lines 27-31 are true: 4 fail and 2 pass at 118bc0fad, rows 1, 3, 5, 6, and 5 mutations with the stated rows. Task 3.1 lines 63-65 are true for head dba9c9b7e: 170 of 170 classic, 19 of 19 mutations, and 64, 2640 and 8 tests. HEAD now has 70 print tests and 2646 domain tests because of the 6 new rows. plan.md:25 is stale (A-9).",
+    "Check 7, Red gate refusal: the refusal is explained. The Red role gate wants the Red command to fail at HEAD. The fix 743bd3f21 landed before the Red row, so the command exits 0 at HEAD. The reproduced proof at 118bc0fad shows that the same file fails without the f2018d52 line, with the expected TypeError. So the row is a real failing-first test, and the refusal is a limit of the gate for a test written after its fix. The card does not record the refusal. The orchestrator can add one line in task 1.1.",
+    "Classic context form: since 118bc0fad the kit omits the score keys for the classic look, and Workbooks sets them to undefined. A lesson field named score_total would stay in the classic context. The classic template reads no score_* field, so the print is the same. This is not a finding.",
+    "Earlier findings: A-1, A-2, A-3 and A-4 (round 1) stay closed. The A-5 decline stays accepted. A-6, A-7 and A-8 (round 2) stay closed, and the f2018d52 row adds more proof for A-6. No earlier finding reopens.",
+    "Cleanup: the worktree /home/daniebo/Desktop/rama-worktrees/print-r3-review-a4 is removed with git worktree remove (without the force flag) and git worktree prune. git worktree list has no entry for it. Scratch copies stay under /tmp/opencode/print-r3-review-a4.",
+    "Independence limit: this reviewer (claude-agent/opus) is in the same model family as the Red author (claude-agent/sonnet). Only the claude and openai families have quota, and Green is openai, so no more independent route exists. The reviewer did not write the port, the remediation or the Red row."
+  ],
+  "commands": [
+    "git rev-parse HEAD : 66829b3a74d6da33397318e2fe692ca37f5b7ecc (start and end)",
+    "git -C /home/daniebo/Desktop/Workbooks show --stat f2018d52 : 1 file, dashboard/lib/template-renderer.ts, 1 insertion, 1 deletion",
+    "git -C /home/daniebo/Desktop/Workbooks log 508a40e1..f2018d52 -- (8 PRINT_KIT_PATHS) : 0 commits",
+    "git log -L157,157:packages/domain/src/primary-books/print/render.ts 4432b443c^..HEAD : 4432b443c adds '?.length ?? 0', 118bc0fad sets '!.length', 743bd3f21 restores '?.length ?? 0'",
+    "git worktree add --detach /home/daniebo/Desktop/rama-worktrees/print-r3-review-a4 118bc0fad; heavy-run.sh -c 'vitest run src/primary-books/print/__tests__/chibi-look-f2018d52.test.ts' : exit 1, 4 failed (rows 1, 3, 5, 6), 2 passed",
+    "heavy-run.sh -c 'tsx scripts/sync-print-kit.ts --repo-root /tmp/opencode/print-r3-review-a4/kit --commit 508a40e1f47e43bab2cda8c29310ae5488e0e3ec' : exit 0, 38 font files; cmp kit.generated.ts identical; diff -rq print-fonts identical",
+    "heavy-run.sh -c 'tsx probe.mts (pre at 4432b443c^, head at HEAD)' : 216 rendered each, 0 errors; 180 of 180 classic identical; 36 of 36 chibi equal outside the chibi CSS and the score box",
+    "heavy-run.sh -c 'python3 /tmp/opencode/print-r3-review-a4/mut.py' : baseline 70 pass, 33 mutations, 33 caught, restored 70 pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print' : exit 0, 7 files, 70 tests pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run --reporter=dot' : exit 0, 206 files passed and 4 skipped, 2646 tests passed and 19 skipped",
+    "heavy-run.sh -c 'pnpm --filter primary-advantage exec vitest run \"app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print\"' : exit 0, 1 file, 8 tests pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec tsc --noEmit' : exit 0",
+    "heavy-run.sh -c 'pnpm --filter primary-advantage exec tsc --noEmit' : exit 0",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec eslint render.ts chibi-look-f2018d52.test.ts green-r3-remediation.test.ts classic-score-context.test.ts chibi-look-r3.test.ts' : exit 0, 0 errors, 1 older warning",
+    "git worktree remove /home/daniebo/Desktop/rama-worktrees/print-r3-review-a4 and git worktree prune : exit 0, no entry left"
+  ],
+  "changed_files": [
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-66829b3.json",
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-66829b3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "render.ts:157 reads '?.length ?? 0', 180 of 180 classic documents are byte-identical to 4432b443c^, and 36 of 36 chibi score boxes print the count-based bands with 0 for an absent list."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "chibi-look-f2018d52.test.ts fails 4 of 6 rows at 118bc0fad with the TypeError at render.ts:157, and 33 of 33 mutations fail a named test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git log 743bd3f21..HEAD on the print code and the app lists only 23da50324, which adds one test file and changes no production file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The addendum proof and the 5 mutation rows match the re-runs exactly, but plan.md:25 still says the absent list is not pinned (A-9)."
+    }
+  ]
+}
