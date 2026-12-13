@@ -6,7 +6,7 @@ All file paths are relative to `apps/reading-advantage/` unless noted. Every tes
 
 Spec review: five rounds, final verdict PASS. Round 1 (run 10977, `claude-agent/sonnet#xhigh`, commit 2457c90): FAIL, F1 to F17, 1 Blocker and 11 Majors. Round 2 (run 10983, `openai/gpt-6.3-astra#high`, commit 820459e): FAIL, SR2-1 to SR2-17, 2 Blockers and 13 Majors. Round 3 (run 10985, same route, commit 6e03b1f): FAIL, SR3-1 to SR3-11, 3 Blockers, 6 Majors, and 2 Nits. Round 4 (run 10990, same route, commit 82ff770): FAIL, SR4-1 to SR4-3, 1 Blocker, 1 Major, and 1 Nit. Round 5 (run 10993, same route, commit 1d5df03): PASS (the gate printed `PASS: spec-review gate passed`), one nonblocking finding SR5-1 (a line reference, fixed in `7c7e80e3f`). Independence: the spec author was `claude-agent/sonnet`, so independence was weak in round 1 only. Rounds 2 to 5 used a different model. Run files: `measure/runs/reading_mem_lazy_bundles_20260918/spec-review-*.json` and `.log` (commit `c9645c73e`).
 
-## Phase 1: Baseline and strategy
+## Phase 1: Baseline and strategy [checkpoint: 89d4cb4]
 
 - [x] Task 1.1: Record the baseline before any code change (6e03b1fb8)
   - [x] Run the command of record from `spec.md` (build, then measure script) on the unchanged tree. Evidence: build exit 0, 2026-12-13, output folder `apps/reading-advantage/.next/bundle-baseline`.
@@ -34,13 +34,13 @@ Spec review: five rounds, final verdict PASS. Round 1 (run 10977, `claude-agent/
   - [x] Add `test-support/lazy-bundles/mock-next-dynamic.tsx`. It records each `options` object and renders `options.loading()` until `resolveAll()`. `resolveAll()` calls each loader and accepts a component or a module with `default`. Evidence: `apps/reading-advantage/test-support/lazy-bundles/mock-next-dynamic.tsx` (`dynamic` default, `recordedOptions`, `resetDynamic`, `resolveAll`). The spike checked a module result and a component result.
   - [x] Spike, three results in a throwaway test: a real `next/dynamic` component renders under `jest.config.ts`; a rejected `next/dynamic` loader keeps the loading component; a rejected `React.lazy` reaches an error boundary. Record the three results in the plan line. If the first fails, record the reason and use the fallback of R-4. Evidence: 2026-12-14, throwaway test, deleted. (1) TRUE: a real `next/dynamic` component (`ssr: false`) renders under `jest.config.ts`: `loading` shows first, then the resolved component after the loader settles (`next/dist/shared/lib/dynamic`, the Pages version). (2) TRUE: a rejected `next/dynamic` loader keeps the loading component after 50 ms and no error reaches an error boundary. (3) TRUE: a rejected `React.lazy` reaches an error boundary. The fallback of R-4 does not apply: the render tests use the real `next/dynamic`.
   - [x] Run the full suite. It must show no failing suite and no failing test that the baseline lists did not hold. Evidence: `jest-exit=0`: 238 suites (224 passed, 0 failed, 14 skipped), 1663 tests (1649 passed, 0 failed, 14 skipped). The baseline had 237 suites and 1638 tests, so the new suite adds 25 tests. Failing suites and tests: none, equal to `baseline-failures.md`. `tsc-exit=0`, 0 `error TS`. eslint exit 0 on the helpers and the measure test.
-- [ ] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md). Evidence: Phase 1 changes no behavior: a characterization test of the measure script, test-support helpers, an analyzer snapshot and targets. There is nothing to verify by hand. Full Jest 238 suites and 1663 tests with 0 failing and check-types with 0 diagnostics at 89d4cb4d5.
 
 ## Phase 2: Lazy lesson phases and games
 
 Each Red task writes one group of tests. Exactly one later Green task makes that group pass, and no earlier task does. The table in `test-strategy.md` section 13 lists each group, its failing assertion, and its Green task.
 
-- [ ] Task 2.1 (Red): Tests for the lazy phase module (LB-1, group 1)
+- [~] Task 2.1 (Red): Tests for the lazy phase module (LB-1, group 1)
   - [ ] Add `lb1-loader-identity.test.ts`: each loader of `PHASE_LOADERS` resolves to its own phase stub. `prefetchPhase(0)` and `prefetchPhase(15)` resolve and load nothing. `tryPrefetchPhase` resolves `false` for a rejected loader.
   - [ ] Add `lb1-lazy-phases.test.tsx`: real `next/dynamic`, 14 phase stubs. Each `LazyPhaseN` shows `phase-skeleton` first, then `phase-N`.
   - [ ] Add `lb2-dynamic-options.test.tsx` with the 14 phases: each `LazyPhaseN` has `ssr: false` and a `loading` function that renders content.
