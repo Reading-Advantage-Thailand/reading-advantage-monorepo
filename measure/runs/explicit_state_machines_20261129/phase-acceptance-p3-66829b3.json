@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "status": "fail",
+  "track_id": "explicit_state_machines_20261129",
+  "track": "explicit_state_machines_20261129",
+  "phase": "Phase 3: Review",
+  "phase_base_sha": "dba9c9b7ea6cd326384d223cf4fc7d538c2db090",
+  "baseline_sha": "66829b3a74d6da33397318e2fe692ca37f5b7ecc",
+  "role_base_sha": "66829b3a74d6da33397318e2fe692ca37f5b7ecc",
+  "audited_head_sha": "66829b3a74d6da33397318e2fe692ca37f5b7ecc",
+  "route": "claude-agent/sonnet#xhigh",
+  "verdict": "fail",
+  "summary": "Fail. 1 Blocker. Commit 76f0ca16e replaced line 50 of measure/tech-debt.md (the row audit_20260603_housekeeping_batch) instead of adding a row. The test packages/ai/src/__tests__/phase-10-closeout.test.ts now fails at HEAD 66829b3a7 (1 failed, 10 passed), so pnpm turbo run test would exit non-zero. The same row was lost and restored twice before (commits 1419316e2 and 8ead89b62). Everything else in Phase 3 holds. Task 3.1 is [x]. The three review result files and plan.md agree: round 1 kimi fail, round 2 opus fail, round 3 opus pass, and the review-a gate prints PASS. The new tech-debt row lists all 6 open findings. The V2 pin commit 66829b3a7 changes only the 4 hash lines of analyzer-reconciliation.v2.json. bash measure/doctor.sh exits 0. Fix the row, then run the three acceptances again at the new HEAD. Review B, Review C, the adversarial pass and the UX review were not run (deviation recorded).",
+  "blocking_findings": [
+    "PA-1 [Blocker] phase-acceptance: commit 76f0ca16e ('docs(measure): add state machine findings to tech debt') did not add a row. It replaced line 50 of measure/tech-debt.md, the row '2026-06-03 | audit_20260603_housekeeping_batch | Batched science-advantage Medium/Low findings F-101 and F-202 | Medium | Resolved | F-101 ... and F-202 ... are Resolved by ai_adapter_package_20260603'. git show 76f0ca16e shows -1 +1 at line 50, and grep finds the track id nowhere in measure/tech-debt.md at HEAD (it finds it once at 76f0ca16e~1 and at 346a8e433). The test packages/ai/src/__tests__/phase-10-closeout.test.ts 'the audit_20260603_housekeeping_batch row names both F-101 and F-202 as Resolved by ai_adapter_package_20260603' fails at HEAD: 'tech-debt.md must contain a row with track ID audit_20260603_housekeeping_batch' (1 failed, 10 passed, through heavy-run.sh). Commit 8ead89b62 states that apps/science-advantage lib/__tests__/housekeeping-phase12-closeout.test.ts needs the same row (I could not run it: its vitest global setup needs a database). The same row was lost and restored twice before: 1419316e2 (2026-12-08) and 8ead89b62 (2026-12-11); the plan note of 8ead89b62 records a red master CI run. The file header caps measure/tech-debt.md at 50 lines and the test allows 51 entries from split, so the fix needs one other row moved verbatim to measure/tech-debt-archive.md. Fix (orchestrator, closeout owner): restore the row from git show 76f0ca16e~1:measure/tech-debt.md (line 50), keep the new state machine row, move one other row verbatim to the archive, then run the packages/ai test and the 50-line check. Run all three acceptances again at the new HEAD."
+  ],
+  "nonblocking_findings": [
+    "PA-2 [Nit] phase-acceptance: packages/architecture-enforcement src/__tests__/architecture-v2-route-14d.test.ts 'preview_stages_current_delta_and_rebinds_four_files' fails here with 'Architecture reconciliation preview found analyzer errors' (1 of 39 tests in the 4 pin test files; the other 3 files pass: 38 tests). The cause is the dirty file apps/accounting/next-env.d.ts of another stream. It adds import './.next/types/root-params.d.ts' (a file that does not exist), and doctor step 4 reports the same MODULE_RESOLUTION_ERROR. The card did not touch that file. I did not run the test on a clean tree, so the V2 pin hash values themselves are not independently proved.",
+    "PA-3 [Nit] phase-acceptance: origin/master (local ref) is b2e11225e, the end of Phase 1. HEAD is 34 commits ahead. The 34 commits include the commits of the print kit round 3 card, whose own audit runs now. plan.md task 3.2 says to push master together with that card. The push is a closeout step and not a defect.",
+    "PA-4 [Nit] phase-acceptance: the SHA of task 3.1 in plan.md is dba9c9b, a log commit ('chore(measure): log r4 guard mutation coverage'). It is the head that Review A round 3 audited. The fix commits (88adbc9a1 and b0cf3b3bf) sit in the Evidence lines. The plan and the commits agree, so no change is needed.",
+    "PA-5 [Nit] phase-acceptance: facts changed for the closeout. No fact that a customer sees moved (no price, date, status, count or name). Internal facts: the card fixed 3 of 30 state machines (assignment completion, accounting intake document status, monthly close sign and lock); 27 machines and 6 findings stay open in the tech-debt row; the reports are measure/reports/state-machines-20261213.md, -a.md and -b.md."
+  ],
+  "evidence": [
+    "HEAD before the checks, after the heavy runs and at the end: 66829b3a74d6da33397318e2fe692ca37f5b7ecc. No commit landed during the run. origin/master (local ref) is b2e11225eaf6529b160086323ee215142d1c1526. HEAD is 34 commits ahead (the commits are local; the push is a closeout step). git status --short measure is empty (measure/runs/ is ignored by .gitignore:57).",
+    "CHECK 1 plan.md. The heading is '## Phase 3: Review [checkpoint: dba9c9b]'. Task 3.1 is [x] with dba9c9b (resolves to dba9c9b7ea6c). Task 3.2 is the only open task and is a [b] line that ends 'deferred:closeout Task 3.2'. The plan holds 0 [~] markers and 0 [ ] markers, and the card directory holds 0 [~] markers.",
+    "CHECK 2 number 1: the review files. review-a-474bd63.json: route kimi-code-plan-cn/kimi-for-coding, status fail, audited head 474bd630f, 2 blocking and 5 nonblocking findings (1 Major and 4 Minors), run_id 10866 in the log. review-a-5cde75a.json: route claude-agent/opus#high, fail, head 5cde75a94, 1 Blocker (B-2) and 3 nonblocking, run_id 10889. review-a-dba9c9b.json: route claude-agent/opus#high, pass, head dba9c9b7e, 0 blocking and 4 nonblocking (B-1, B-3, A-3, B-4), run_id 10899. All three equal plan.md lines 41, 47 and 49.",
+    "CHECK 2 number 2: the gate claim. I ran the review-a role gate on review-a-dba9c9b.json and its log with --phase 'Phase 2: Fix the top 3 (Red/Green)' and --baseline dba9c9b7ea6cd326384d223cf4fc7d538c2db090: 'PASS: review-a gate passed'. The log itself holds no gate line, so the plan sentence rests on the orchestrator run, and my re-run confirms it.",
+    "CHECK 2 number 3: the suite numbers of plan.md line 51. Through heavy-run.sh at 66829b3a7: the Red command exit 0 (domain 12, backend 33, accounting 4 = 49); domain src/__tests__/assignment 47 passed; backend src/modules/accounting 688 passed (22 files); apps/accounting 590 passed (62 files); tsc exit 0 in domain, backend and accounting. The reviewer mutation totals (23 run, 22 caught, 1 equivalent) are in review-a-dba9c9b.json and I did not re-run them.",
+    "CHECK 3 tech-debt row. measure/tech-debt.md line 50 holds '2026-12-13 | explicit_state_machines_20261129 | State machine findings: 27 of 30 machines not fixed, 6 open findings | Medium | Open'. It names [A-3], [A-6], [A-7], [B-1], [B-3] and [B-4]. The six match plan.md lines 44 to 46 and 53 to 55 with the same file and line citations. 30 minus 3 fixed machines is 27. The deleted row is PA-1.",
+    "CHECK 3 the regression. git show 76f0ca16e -U0 shows '-' the audit_20260603_housekeeping_batch row and '+' the new row at line 50. wc -l gives 50 lines before and after. packages/ai phase-10-closeout.test.ts reads measure/tech-debt.md and requires a line with the track id audit_20260603_housekeeping_batch, F-101, F-202 and ai_adapter_package_20260603. Through heavy-run.sh at HEAD: 'Tests 1 failed | 10 passed (11)'. The row is the one that 1419316e2 and 8ead89b62 restored.",
+    "CHECK 4 V2 pin commit. git show --stat 66829b3a7 lists one file, packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, with 4 insertions and 4 deletions (analyzerInputSnapshotSha256, the two reportSha256s and reviewSubjectSha256). The commit holds no other path. The tests architecture-ci-input-pin, reconciliation-manifest-v2.red and v1-immutability-v2.red pass (3 files); see PA-2 for the fourth.",
+    "CHECK 5 doctor. bash measure/doctor.sh through heavy-run.sh exits 0 (DOCTOR_RC=0). Step 4 (architecture check) exits 1 with 'analysis-error (files=7360, findings=961, parseErrors=1)' and 'MODULE_RESOLUTION_ERROR apps/accounting/next-env.d.ts:4:1'. doctor prints that the step does not gate the exit code. The file is a dirty file of another stream.",
+    "CHECK 6 Phase 3 scope. git diff --name-status dba9c9b7e..HEAD without the print kit card paths holds measure files (the review run files, plan.md, tech-debt.md) and the V2 pin json. No product code changed in Phase 3. git status --short measure is empty.",
+    "CHECK 7 A3 to A7. The phase diff changes no contract test and no filter. measure/tracks.md has no line of this card with a 'resolved' claim (A6). The grep of plan.md for 'PASS=N, FAIL=0' and 'all checks pass' gives 0 hits (A5). A3, A4 and A7 do not apply. The one plan text error of the card (plan.md line 22, a split of 11 and 10) is PA-1 of the Phase 2 result.",
+    "Prerequisites. Review A passes at dba9c9b7e. The commits after it touch measure files, the print kit card files, and the V2 pin json. Review B, Review C, the adversarial pass and the UX browser review were NOT run. The review pass ran 3 rounds, with the plan scope of one review pass.",
+    "DEVIATION 1 skipped audits. The plan holds one review pass by the scope of the PM. The risk that stays is in the tech-debt row (A-3, A-6, A-7, B-1, B-3, B-4) and in the Postgres rollback that only PGlite proves.",
+    "DEVIATION 2 family. This acceptance runs on claude-agent/sonnet#xhigh. No model family is independent of both Red (claude-agent/sonnet#high) and Green (openai/gpt-6-luna#high) with quota. Review A rounds 2 and 3 ran on claude-agent/opus#high for the same reason. The role wrote none of the code.",
+    "Dispositions. No CONTEST item is open. PA-1 is a new Blocker. No finding needs a withdrawal."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before, after the heavy runs and at the end: 66829b3a74d6da33397318e2fe692ca37f5b7ecc); git rev-parse origin/master; git rev-list --count origin/master..HEAD; git status --short measure",
+    "git show 76f0ca16e -U0 -- measure/tech-debt.md; git show 76f0ca16e~1:measure/tech-debt.md; git show 346a8e433:measure/tech-debt.md | grep -c audit_20260603_housekeeping_batch; grep -c audit_20260603_housekeeping_batch measure/tech-debt.md (0 at HEAD)",
+    "git log -S'| Resolved |' -- measure/tech-debt.md; git show 8ead89b62 and 1419316e2 (the earlier restores)",
+    "heavy-run.sh -c 'cd packages/ai && npx vitest run src/__tests__/phase-10-closeout.test.ts' (1 failed, 10 passed)",
+    "heavy-run.sh -c 'cd apps/science-advantage && npx vitest run lib/__tests__/housekeeping-phase12-closeout.test.ts' (no result: the vitest global setup stops on a database migration error)",
+    "heavy-run.sh -c 'cd packages/architecture-enforcement && npx vitest run src/__tests__/architecture-ci-input-pin.test.ts reconciliation-manifest-v2.red.test.ts v1-immutability-v2.red.test.ts architecture-v2-route-14d.test.ts' (38 passed, 1 failed: PA-2)",
+    "heavy-run.sh -c 'bash measure/doctor.sh' (DOCTOR_RC=0; architecture step MODULE_RESOLUTION_ERROR apps/accounting/next-env.d.ts, not gating)",
+    "git show --stat 66829b3a7; git diff 66829b3a7~1 66829b3a7; git diff apps/accounting/next-env.d.ts",
+    "heavy-run.sh -c 'Red command; vitest assignment (47), backend accounting (688), accounting app (590); tsc in three packages' (all as in the Phase 2 result)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a on review-a-dba9c9b.json (PASS); the same script with --role phase-acceptance --phase 'Phase 3: Review' (the result is in the log)"
+  ],
+  "changed_files": [
+    "measure/runs/explicit_state_machines_20261129/phase-acceptance-p3-66829b3.json",
+    "measure/runs/explicit_state_machines_20261129/phase-acceptance-p3-66829b3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "git show 76f0ca16e removes the audit_20260603_housekeeping_batch row and packages/ai phase-10-closeout.test.ts fails at HEAD (1 failed, 10 passed), although the review files, the V2 pin commit and doctor all hold."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The Review A rounds ended in a pass after 22 of 23 mutations were caught, and the existing packages/ai closeout test caught the tech-debt regression."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "Commit 76f0ca16e deleted an unrelated Resolved row of measure/tech-debt.md (-1 +1 at line 50) while it added the card row."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "plan.md lines 41 to 55 match the three review JSON files, run_ids and verdicts, and the review-a gate re-run prints PASS, but the round 3 log holds no gate line."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 4, "evidence": "Round 1 failed 474bd630f with 2 Blockers that 88adbc9a1 fixed; I did not re-run its probes."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "Round 2 failed 5cde75a94 on B-2, which the tests of b0cf3b3bf now close; I did not re-run its mutations."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "Round 3 passes dba9c9b7e and its audited head holds no tech-debt row change; the tech-debt regression came in 76f0ca16e after its head, so it is no miss, and the review-a gate re-run prints PASS."}
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "status": "pass",
+  "track_id": "explicit_state_machines_20261129",
+  "track": "explicit_state_machines_20261129",
+  "phase": "Phase 1: Audit (report only)",
+  "phase_base_sha": "346a8e4336dfcef831528be762aa7399316a0ac3",
+  "baseline_sha": "66829b3a74d6da33397318e2fe692ca37f5b7ecc",
+  "role_base_sha": "66829b3a74d6da33397318e2fe692ca37f5b7ecc",
+  "audited_head_sha": "66829b3a74d6da33397318e2fe692ca37f5b7ecc",
+  "route": "claude-agent/sonnet#xhigh",
+  "verdict": "pass",
+  "summary": "Pass. Phase 1 holds at 66829b3a7. Tasks 1.1 and 1.2 are [x] with 16f788458 and their Evidence lines. Every SHA and path cited in plan.md exists. The merged report holds 30 machines from 37 findings (18 from audit A, 19 from audit B, each id used once), 7 machines with both sources, six classes in order, and the 6 Primary Advantage machines (M-25 to M-30) last. I read 5 findings against the code at the baseline: each has files, state strings, impossible combinations and an explicit form. The phase diff 346a8e433..b2e11225e holds 4 measure files and no product code. 0 Blocker, 0 Major, 0 Minor, 2 Nit. HEAD carries a red test from a Phase 3 commit: see PA-1 of the Phase 3 result. Review B, Review C, the adversarial pass and the UX review were not run (deviation recorded).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "PA-1 [Nit] phase-acceptance: the findings of audit B (measure/reports/state-machines-20261213-b.md, for example S-1 at line 53 and S-12 at line 212) have no separate 'flags and status strings' field like audit A. The strings (open, signed, locked, PROCESSING, COMPLETED, FAILED) sit in the prose and in the transition table, and each B finding has files, an impossible combination and an explicit form. The content is complete. No action.",
+    "PA-2 [Nit] phase-acceptance: task 1.2 (the report of the top 3 to the PM on 2026-12-13) and the void review duel d-10853 sit outside the repository. The plan Evidence lines are the only record, and I cannot check them. The merged report names the same duel at line 8."
+  ],
+  "evidence": [
+    "HEAD before the checks, after the heavy runs and at the end: 66829b3a74d6da33397318e2fe692ca37f5b7ecc. No commit landed during the run. origin/master (local ref) is b2e11225eaf6529b160086323ee215142d1c1526, the end of Phase 1. HEAD is 34 commits ahead; the push is a closeout step. git status --short measure is empty (measure/runs/ is ignored by .gitignore:57).",
+    "CHECK 1 plan.md. The heading is '## Phase 1: Audit (report only) [checkpoint: 16f788458]'. Task 1.1 and task 1.2 are [x] and both end with the SHA 16f788458. grep finds 0 [~] markers and 0 [ ] markers in the plan. The only open line of the track is task 3.2, a [b] line that ends deferred:closeout Task 3.2.",
+    "CHECK 2 SHA and path evidence. The 13 distinct SHAs of plan.md (16f788458, 1d583c2, 42247e821, 474bd630f, 5cde75a94, 88adbc9a1, 9559f95, b0cf3b3bf, cb4e426ac, cb82399e3, cf441cfbb, dba9c9b, dba9c9b7e) all give 'commit' with git cat-file -t. The 22 repository paths named in plan.md all exist, including the three reports under measure/reports/.",
+    "CHECK 3 number 1: report A. measure/reports/state-machines-20261213-a.md says 'Candidates screened: 230' and 'Findings kept: 18' (line 16). The plan says '18 findings from 230 candidates'. The headings S-1 to S-18 exist. Commit cb4e426ac adds only this file (611 lines).",
+    "CHECK 3 number 2: report B. measure/reports/state-machines-20261213-b.md line 5 says 443 candidate files and 19 findings (S-1 to S-19). The plan says '19 findings from 443 files'. Commit 42247e821 adds only this file (349 lines).",
+    "CHECK 3 number 3: the merged report. A python parse of the table in measure/reports/state-machines-20261213.md gives 30 machines (M-1 to M-30), 18 distinct A ids that equal A-S1 to A-S18, 19 distinct B ids that equal B-S1 to B-S19, and 7 rows with consensus 'both' (M-1, M-2, M-10, M-11, M-21, M-22, M-25). The sum is 37 findings. Commit 16f788458 adds only this file (239 lines).",
+    "CHECK 4 ranking. The class numbers of the 24 non-Primary rows (M-1 to M-24) never decrease from 1 to 6. The 6 Primary Advantage rows (M-25 to M-30) come last with classes 1, 1, 2, 3, 3, 6. Inside each class the 'both' rows come first, then the rows by maximum risk. Section (d) names P2-1 (M-10), P2-2 (M-1) and P2-3 (M-3), as the plan and the red-tests file say.",
+    "CHECK 5 spot-check of 5 findings against the sources. A-S1 (M-1): files, the status column and check constraint, 'parsed to failed' and 'duplicate to parsed' as impossible moves, a transition table and a function sketch. A-S8 (M-10): files, completed plus status stored twice, 'completed true while status reads CREATED', a union and a transition function. A-S12 (M-17): the five job states, 'a claimed job requeued while a worker holds it', a table. B-S1 (M-3): files, 'signed row without its sign event', a transition table. B-S12 (M-16): files, 'a late failure moves COMPLETED to FAILED', a table.",
+    "CHECK 5 code at the baseline. git show 346a8e433 of packages/domain/src/assignments/mutations.ts shows the update with completed true, score, completedAt and no status. packages/backend/src/modules/accounting/monthly-close.ts shows save then recordAuditEvent as two calls. packages/domain/src/codecamp/review-jobs.ts shows a requeue with a where clause on the job id only. packages/domain/src/mastery/record-run.ts shows an upsert that sets FAILED for any conflict. Each matches its finding.",
+    "CHECK 6 phase diff. git diff --name-status 346a8e433..b2e11225e lists 4 files: the three reports (A) and plan.md (M). git diff of that range outside measure/ is empty. The phase has no product code and no test, as the task text says (report only).",
+    "CHECK 7 A3 to A7. The phase diff changes no contract test, no filter and no measure/tracks.md line. The card row of tracks.md has no 'resolved' claim. grep of plan.md for 'PASS=N, FAIL=0' and 'all checks pass' gives 0 hits (A5). A3, A4, A6 and A7 do not apply.",
+    "Cross-phase note. HEAD carries a failing test, packages/ai src/__tests__/phase-10-closeout.test.ts, caused by the Phase 3 commit 76f0ca16e (see PA-1 of the Phase 3 result). It is no Phase 1 defect. The fix commit moves HEAD, and every acceptance result must run again at the new HEAD.",
+    "DEVIATION 1 skipped audits. Review B, Review C, the adversarial pass and the UX browser review were not run for this card. The plan holds one review pass by the scope of the PM. Phase 1 has no code, so the loss is small.",
+    "DEVIATION 2 family. This acceptance runs on claude-agent/sonnet#xhigh. No model family is independent of both Red (claude-agent/sonnet#high) and Green (openai/gpt-6-luna#high) with quota. Review A rounds 2 and 3 ran on claude-agent/opus#high for the same reason. The role wrote none of the code.",
+    "Dispositions. No CONTEST item and no routed finding was open for Phase 1. No finding needs a withdrawal."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before, after the heavy runs and at the end: 66829b3a74d6da33397318e2fe692ca37f5b7ecc); git rev-parse origin/master; git rev-list --count origin/master..HEAD; git status --short measure",
+    "git log --oneline 346a8e433..HEAD; git cat-file -t for the 13 SHAs of plan.md; os.path.exists for the 22 paths of plan.md",
+    "python3 on measure/reports/state-machines-20261213.md: table parse (30 rows, 18 A ids, 19 B ids, 7 both, class order, Primary Advantage last)",
+    "git show cb4e426ac, 42247e821, 16f788458 and b2e11225e with --stat; git diff --name-status 346a8e433..b2e11225e; git diff --stat 346a8e433..b2e11225e -- . ':!measure'",
+    "git show 346a8e433:<file> for mutations.ts, monthly-close.ts, review-jobs.ts and record-run.ts (the sites of 4 spot-checked findings)",
+    "grep for [~], [ ], PASS=N FAIL=0 and 'all checks pass' in plan.md",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 1: Audit (report only)' (the result is in the log)"
+  ],
+  "changed_files": [
+    "measure/runs/explicit_state_machines_20261129/phase-acceptance-p1-66829b3.json",
+    "measure/runs/explicit_state_machines_20261129/phase-acceptance-p1-66829b3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "measure/reports/state-machines-20261213.md parses to 30 machines, 37 finding ids (18 + 19, no repeat), 7 with both sources, and the cited code at 346a8e433 matches 4 spot-checked findings, but I read only 5 of 37 findings."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Phase 1 is report only and has no test, so the proof is a table parse and code reads, not a failing-first test."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 346a8e433..b2e11225e lists the three reports and plan.md only, with no product code."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Task 1.1 cites two commits, three report paths and counts (230, 443, 18, 19, 30) that I re-derived from the report text and the table parse."}
+  ],
+  "reviewer_ratings": []
+}

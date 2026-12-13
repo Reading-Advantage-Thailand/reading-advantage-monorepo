@@ -1,0 +1,62 @@
+# Phase acceptance, Phase 3: Review: explicit_state_machines_20261129
+
+Role: phase-acceptance. Route: claude-agent/sonnet#xhigh (run_id 10903). Date: 2026-12-13.
+phase_base_sha dba9c9b7ea6cd326384d223cf4fc7d538c2db090 (the Review A pass head). role_base_sha = audited head = 66829b3a74d6da33397318e2fe692ca37f5b7ecc.
+HEAD before, after the heavy runs and at the end: 66829b3a74d6da33397318e2fe692ca37f5b7ecc. origin/master (local ref) is b2e11225eaf6529b160086323ee215142d1c1526; HEAD is 34 commits ahead (the commits are local; the push is a closeout step). git status --short measure is empty.
+Verdict: FAIL. Blocker 1, Nit 4. The result JSON is `phase-acceptance-p3-66829b3.json`.
+
+## Independence limit
+
+No model family is independent of both Red (claude-agent/sonnet#high) and Green (openai/gpt-6-luna#high) with quota. This role runs on claude-agent/sonnet#xhigh. It wrote none of the code. Review A rounds 2 and 3 ran on claude-agent/opus#high for the same reason.
+
+## Blocker
+
+PA-1. Commit 76f0ca16e did not add a row to measure/tech-debt.md. It replaced line 50: the row `audit_20260603_housekeeping_batch` (Resolved) is gone, and the new state machine row sits in its place. The file stays at 50 lines.
+
+- `git show 76f0ca16e -U0 -- measure/tech-debt.md`: one `-` line (the old row) and one `+` line (the new row).
+- `grep -c audit_20260603_housekeeping_batch measure/tech-debt.md`: 0 at HEAD. It is 1 at 76f0ca16e~1 and at 346a8e433.
+- `cd packages/ai && npx vitest run src/__tests__/phase-10-closeout.test.ts`, through heavy-run.sh: 1 failed, 10 passed. The failing test is "the audit_20260603_housekeeping_batch row names both F-101 and F-202 as Resolved by ai_adapter_package_20260603". Message: "tech-debt.md must contain a row with track ID `audit_20260603_housekeeping_batch`".
+- Commits 1419316e2 (2026-12-08) and 8ead89b62 (2026-12-11) restored the same row. The plan note of 8ead89b62 says that apps/science-advantage `lib/__tests__/housekeeping-phase12-closeout.test.ts` needs the row too. I could not run that test: its vitest global setup stops on a database migration error.
+- The file header caps the file at 50 lines, and the packages/ai test allows 51 entries from split("\n"). So the fix restores the old row and moves one other row verbatim to measure/tech-debt-archive.md.
+
+Fix, owner orchestrator (closeout): restore the row from `git show 76f0ca16e~1:measure/tech-debt.md` (line 50). Keep the new state machine row. Move one other row to the archive. Run the packages/ai test. Then run the three acceptances again at the new HEAD.
+
+## What else I checked (all hold)
+
+1. plan.md. Heading `## Phase 3: Review [checkpoint: dba9c9b]`. Task 3.1 is [x] with dba9c9b. Task 3.2 is the one open task: a [b] line with `deferred:closeout Task 3.2`. 0 [~] markers.
+2. Review files and plan.md agree. Round 1 (run_id 10866, kimi-code-plan-cn/kimi-for-coding): fail, head 474bd630f, 2 blocking, 5 nonblocking (1 Major, 4 Minors). Round 2 (run_id 10889, claude-agent/opus#high): fail, head 5cde75a94, 1 Blocker (B-2), 3 nonblocking. Round 3 (run_id 10899, claude-agent/opus#high): pass, head dba9c9b7e, 0 blocking, 4 nonblocking.
+3. The review-a role gate on review-a-dba9c9b.json prints `PASS: review-a gate passed`. The round 3 log holds no gate line. My re-run confirms the plan sentence.
+4. Suites at 66829b3a7, through heavy-run.sh: Red command exit 0 (49); domain assignment 47; backend accounting 688; accounting app 590; tsc exit 0 in three packages.
+5. Tech-debt row (line 50): 6 open findings (A-3, A-6, A-7, B-1, B-3, B-4), "27 of 30 machines not fixed". They match plan.md lines 44 to 46 and 53 to 55.
+6. V2 pin commit 66829b3a7: one file, `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json`, 4 insertions and 4 deletions (the snapshot hash, the two report hashes, the review subject hash).
+7. `bash measure/doctor.sh`, through heavy-run.sh: exit 0 (DOCTOR_RC=0). The architecture step exits 1 with `analysis-error (files=7360, findings=961, parseErrors=1)` and `MODULE_RESOLUTION_ERROR apps/accounting/next-env.d.ts:4:1`. It does not gate the exit code. The file is a dirty file of another stream: it imports `./.next/types/root-params.d.ts`, which does not exist.
+8. The pin tests: architecture-ci-input-pin, reconciliation-manifest-v2.red and v1-immutability-v2.red pass (38 tests). `architecture-v2-route-14d.test.ts` fails 1 test with "Architecture reconciliation preview found analyzer errors". The cause is the same dirty file (PA-2, Nit). I did not run it on a clean tree.
+9. No product code changed in Phase 3. A3 to A7: not triggered.
+
+## Findings
+
+PA-1 Blocker. PA-2, PA-3, PA-4 and PA-5 are Nit. The full text is in the result JSON.
+
+## Deviations
+
+1. Review B, Review C, the adversarial pass and the UX browser review were not run. The plan holds one review pass by the scope of the PM.
+2. Family limit: see above.
+
+## Role gate
+
+The role gate ran after this file and the result JSON were written, with `--phase "Phase 3: Review"` and `--baseline 66829b3a74d6da33397318e2fe692ca37f5b7ecc`. It printed `FAIL: audit status must be pass, got 'fail'; PA-1 [Blocker] phase-acceptance: commit 76f0ca16e ...` (the full PA-1 text of the result JSON) and exited 1 (GATE_P3_EXIT=1). This is the expected result for a status fail. HEAD stayed 66829b3a74d6da33397318e2fe692ca37f5b7ecc before and after the run.
+
+MEASURE_AGENT_RESULT
+run_id: 10903
+role: phase-acceptance
+status: fail
+track: explicit_state_machines_20261129
+phase: Phase 3: Review
+commits: none
+tests_run: heavy-run.sh packages/ai phase-10-closeout.test.ts 1 failed and 10 passed (PA-1) | Red command exit 0 (49 passed) | domain assignment 47, backend accounting 688, accounting app 590 passed | tsc --noEmit exit 0 in three packages | bash measure/doctor.sh exit 0 (architecture step MODULE_RESOLUTION_ERROR on apps/accounting/next-env.d.ts, not gating) | pin tests 38 passed and 1 failed (PA-2, dirty file of another stream) | review-a role gate on review-a-dba9c9b.json PASS | measure_interphase_checks.py role-gate --role phase-acceptance (result above)
+files_changed: measure/runs/explicit_state_machines_20261129/phase-acceptance-p3-66829b3.json, measure/runs/explicit_state_machines_20261129/phase-acceptance-p3-66829b3.log
+plan_updates: none
+known_failures: PA-1 Blocker: commit 76f0ca16e deleted the audit_20260603_housekeeping_batch row of measure/tech-debt.md and packages/ai phase-10-closeout.test.ts fails at HEAD
+handoff: Orchestrator (closeout owner): restore the audit_20260603_housekeeping_batch row (git show 76f0ca16e~1:measure/tech-debt.md, line 50), keep the new state machine row, move one other row verbatim to measure/tech-debt-archive.md to hold 50 lines, and run the packages/ai phase-10-closeout test. In the same commit, change '11 fail' to '10 fail' for P2-2 on plan.md line 22 (Phase 2 PA-1, Minor). Then run the three acceptances again at the new HEAD. Facts changed: none that a customer sees; internal facts are in PA-5.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

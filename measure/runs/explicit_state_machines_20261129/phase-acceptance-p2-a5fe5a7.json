@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "status": "pass",
+  "track_id": "explicit_state_machines_20261129",
+  "track": "explicit_state_machines_20261129",
+  "phase": "Phase 2: Fix the top 3 (Red/Green)",
+  "phase_base_sha": "b2e11225eaf6529b160086323ee215142d1c1526",
+  "baseline_sha": "a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5",
+  "role_base_sha": "a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5",
+  "audited_head_sha": "a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5",
+  "route": "claude-agent/sonnet#xhigh",
+  "verdict": "pass",
+  "summary": "Pass (round 2). Phase 2 holds at a5fe5a7d0. Tasks 2.1 (9559f95) and 2.2 (1d583c2, which resolves to 1d583c20c) are [x] with Evidence lines. The Red command exits 0 with 49 tests (domain 12, backend 33, accounting 4). tsc --noEmit exits 0 in packages/domain, packages/backend and apps/accounting. The product diff holds exactly the five planned production files plus tests (same 20 paths as round 1, production files unchanged since round 1): no schema, migration, UI, dependency or stored-status change. The round 1 Minor is closed: plan.md now says P2-2 has 10 fail, 8 pass, and 8 + 10 + 11 is 29. 0 Blocker, 0 Major, 0 Minor, 2 Nit. Review B, Review C, the adversarial pass and the UX review were not run (deviation recorded).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "PA-1 [Nit] phase-acceptance: the fix covers submitAssignment only. Five other writers still bypass studentAssignmentTransition (lesson-controller.ts:173-178 and :274-279, attempts.ts:148-150, assignmentModel.ts:441-446 and :467-476). The tech-debt row records them as [A-6]. This is carried debt, not a Phase 2 defect. Carried from round 1.",
+    "PA-2 [Nit] phase-acceptance: the Postgres rollback of saveWithAuditEvent is proved by an in-memory PGlite test and by the call shape in the SQL double, not by the production database. plan.md line 33 and the tech-debt row say so. The company-identity integration tests need a Postgres container, so I did not run them. Green ran them (1,190 and then 1,202 passed with PostgreSQL 16). Carried from round 1."
+  ],
+  "evidence": [
+    "HEAD before the checks, after the heavy runs and at the end: a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5. No commit landed during the run. origin/master (local ref) is b2e11225eaf6529b160086323ee215142d1c1526. HEAD is 46 commits ahead (the commits are local; the push is a closeout step). git status --short measure is empty.",
+    "ROUND 1 STATUS. Round 1 Phase 2 PA-1 (Minor, the per-machine count of plan.md line 22) is CLOSED by ee5c7ae3b: the line now reads 'P2-2 accounting intake document status: 10 fail, 8 pass'. With P2-1 (8 fail, 4 pass) and P2-3 (11 fail, 8 pass) the sums are 29 failing and 20 passing, as the raw Red output says. Round 1 PA-2 and PA-3 stay as Nit (carried above). The round 1 Blocker of Phase 3 is closed: see the Phase 3 result.",
+    "CHECK 1 plan.md, re-read at a5fe5a7d0. The heading is '## Phase 2: Fix the top 3 (Red/Green) [checkpoint: 1d583c2]'. Task 2.1 is [x] with 9559f95 (resolves to 9559f9515cc8). Task 2.2 is [x] with 1d583c2 (resolves to 1d583c20ca52). Each task has 7 Evidence lines. The plan holds 0 [~] markers. All SHAs and paths of the plan exist (13 and 22). git log of plan.md since round 1 holds ee5c7ae3b only (one line changed).",
+    "CHECK 2 number 1: the Red command. The line of red-tests.md that starts with rc=0, run through heavy-run.sh at a5fe5a7d0: exit 0 (RED_RC=0). Domain 1 file 12 tests, backend 3 files 33 tests, accounting 1 file 4 tests: 49 tests, as plan.md line 29 says.",
+    "CHECK 2 number 2: type checks, through heavy-run.sh: tsc --noEmit in packages/domain exit 0 (DOMAIN_TSC=0); in packages/backend exit 0 (BACKEND_TSC=0); in apps/accounting exit 0 (ACCOUNTING_TSC=0).",
+    "CHECK 2 number 3: the Red result of task 2.1 and its sums. Plan lines 20 to 23 give 29 failing and 20 passing in total (P2-1 8 and 4, P2-2 10 and 8, P2-3 11 and 8). The sums are 29 and 20. The per-file test counts at HEAD are 12 (P2-1), 14 + 4 (P2-2) and 12 + 7 (P2-3) (read in round 1 with vitest --reporter=json; the Red command here shows the same totals 12, 33 and 4).",
+    "CHECK 3 scope. git diff --name-status 346a8e433..HEAD for packages/ and apps/ without measure/, packages/domain/src/primary-books/print and apps/primary-advantage lists the same 20 files as round 1: the 5 planned production files (packages/domain/src/assignments/mutations.ts, packages/backend/src/modules/accounting/intake.ts, apps/accounting/app/lib/accounting-intake-document-repository.ts, packages/backend/src/modules/accounting/monthly-close.ts, packages/backend/src/modules/accounting/postgres-monthly-close-repository.ts), 13 test files and the V2 pin json. git diff 66829b3a7..HEAD of the five production files is empty, and git diff --shortstat 346a8e433..HEAD of them is the same as in round 1 (336 insertions, 25 deletions). The print kit card changes only files under packages/domain/src/primary-books/print (and no file of apps/primary-advantage); I did not judge them.",
+    "CHECK 3 no hidden change. The grep of the changed paths for package.json, pnpm-lock, drizzle, migrations, schema, .tsx and .css gives 0 hits (outside apps/primary-advantage, which this card did not change). The lines of the diff that name a status are 'and status = pending' (5 writers), 'set status = close.status' and 'and status = expectedStatus' (saveWithAuditEvent). No stored status string is renamed. The 13 test files hold no .skip, .todo, xit, xdescribe, it.fails or .only (0 hits).",
+    "CHECK 4 dispositions and SHAs. 88adbc9a1 (A-1, A-2 fixed with failing-first tests; A-3 reverted; A-4, A-5, A-6 fixed; A-7 contested) and b0cf3b3bf (B-2, tests only) exist and match plan.md lines 42 to 48. The review-a role gate on review-a-dba9c9b.json prints 'PASS: review-a gate passed' (re-run now). The tech-debt row of this card exists (line 49) with the six open findings [A-3], [A-6], [A-7], [B-1], [B-3] and [B-4].",
+    "CHECK 5 A3 to A7. The phase diff changes no contract test, no filter and no measure/tracks.md line of this card. grep of plan.md for 'PASS=N, FAIL=0' and 'all checks pass' gives 0 hits (A5). A3, A4, A6 and A7 do not apply.",
+    "Prerequisites. review-a-dba9c9b.json passes at dba9c9b7e. The commits after it (the Phase 3 closeout commits a8bb04ecc and ee5c7ae3b of this card, and the print kit card commits) touch measure files, the print kit card files and the V2 pin json, and no production file or test file of this card, so Review A still applies. Review B, Review C, the adversarial pass and the UX browser review were NOT run.",
+    "DEVIATION 1 skipped audits. The plan holds one review pass by the scope of the PM. The pass ran three rounds (kimi fail, opus fail, opus pass) with 23 reviewer mutations, 22 caught and 1 equivalent. The risk that stays is in the tech-debt row (A-3, A-6, A-7, B-1, B-3, B-4).",
+    "DEVIATION 2 family. This acceptance runs on claude-agent/sonnet#xhigh. Red ran on claude-agent/sonnet#high and Green on openai/gpt-6-luna#high. No model family is independent of both with quota. The role wrote none of the code, and the same limit applies to Review A rounds 2 and 3 (claude-agent/opus#high).",
+    "Dispositions. No CONTEST item is open. A-7 was withdrawn by the reviewer in round 2 and stays tech debt by plan.md line 46. No finding needs a withdrawal."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before, after the heavy runs and at the end: a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5); git rev-parse origin/master; git rev-list --count origin/master..HEAD; git status --short measure",
+    "heavy-run.sh -c '<the rc=0 line of red-tests.md>' (exit 0: domain 12, backend 33, accounting 4 = 49 passed)",
+    "heavy-run.sh -c 'tsc --noEmit in packages/domain, packages/backend and apps/accounting' (all exit 0)",
+    "git diff --name-status 346a8e433..HEAD -- packages apps ':!measure' ':!packages/domain/src/primary-books/print' ':!apps/primary-advantage'; git diff --name-only 66829b3a7..HEAD -- the 5 production files (empty); git diff --shortstat 346a8e433..HEAD -- the 5 production files",
+    "git diff --name-only 346a8e433..HEAD | grep for package.json, lock, migration, schema, tsx, css (0 hits); grep for .skip, .todo, xit, xdescribe, it.fails and .only in the card test files (0 hits)",
+    "git show --stat for a8bb04ecc and ee5c7ae3b; git diff 66829b3a7..HEAD -- plan.md",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a on review-a-dba9c9b.json (PASS)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 2: Fix the top 3 (Red/Green)' (the result is in the log)"
+  ],
+  "changed_files": [
+    "measure/runs/explicit_state_machines_20261129/phase-acceptance-p2-a5fe5a7.json",
+    "measure/runs/explicit_state_machines_20261129/phase-acceptance-p2-a5fe5a7.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The Red command exits 0 with 49 tests at a5fe5a7d0, tsc exits 0 in three packages, the diff changes no stored status, and the plan.md Red counts now sum to 29 and 20."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The Red file lists a mutation per rule and Review A round 3 caught 22 of 23 mutations (1 equivalent), but the Postgres rollback is proved only in PGlite and the SQL double (PA-2)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 346a8e433..HEAD lists the 5 planned production files, 13 test files and the V2 pin json, with no schema, migration, UI or dependency path."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim has a command or a path, and I re-ran the Red command (49) and tsc in 3 packages and re-derived the plan.md count sums at this HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 4, "evidence": "Round 1 (review-a-474bd63.json) failed 474bd630f with 2 Blockers, and 88adbc9a1 fixed them with failing-first tests; I did not re-run its probes."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "Round 2 (review-a-5cde75a.json) found 3 surviving guard-widening mutations, and the exact where tests of b0cf3b3bf now fail them; I did not re-run its mutations."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "Round 3 (review-a-dba9c9b.json) passes dba9c9b7e; the review-a gate re-run prints PASS and the Red command (49) passes at a5fe5a7d0, but I did not re-run its 23 mutations."}
+  ]
+}
