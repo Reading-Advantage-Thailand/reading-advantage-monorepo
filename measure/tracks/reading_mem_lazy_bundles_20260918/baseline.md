@@ -27,13 +27,13 @@ Plain form without the wrapper:
 cd apps/reading-advantage && export NEXT_DIST_DIR=.next/bundle-baseline && pnpm build
 ```
 
-Step 2 (measure, from the repository root; before Task 1.3 the script is in the track folder):
+Step 2 (measure; the script was in the track folder until Task 1.3 moved it):
 
 ```bash
-cd apps/reading-advantage && node ../../measure/tracks/reading_mem_lazy_bundles_20260918/measure-route-js.mjs .next/bundle-baseline
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-baseline
 ```
 
-After Task 1.3 the script is `apps/reading-advantage/scripts/measure-route-js.mjs`, and the command is `node scripts/measure-route-js.mjs .next/bundle-baseline` from the app folder.
+Since Task 1.3 the script is `apps/reading-advantage/scripts/measure-route-js.mjs`. Builds 1 and 2 ran it from its old track-folder path. The output is the same.
 
 ## Initial client JS per route
 
@@ -59,7 +59,7 @@ Build 2 of the unchanged tree: label `bundle-baseline-2`, 2026-12-13, start 16:5
 
 ```bash
 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && export NEXT_DIST_DIR=.next/bundle-baseline-2 && pnpm build'
-cd apps/reading-advantage && node ../../measure/tracks/reading_mem_lazy_bundles_20260918/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-baseline-2
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-baseline-2
 ```
 
 The `--diff` value is the second folder minus the first. A positive number means that the second folder is larger.
