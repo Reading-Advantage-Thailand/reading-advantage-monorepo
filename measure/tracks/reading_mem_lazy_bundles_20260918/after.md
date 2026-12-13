@@ -78,6 +78,87 @@ T-2 is not due at Phase 2. The dashboard and reports still hold `recharts-wrappe
 
 The `Konva` chunk (the game chunk) is now a lazy chunk. It no longer holds `MuiRating`.
 
+## Phase 3 (Task 3.6)
+
+Date: 2026-12-14 (build start 2026-12-13 20:14:18Z, end 20:14:47Z, build exit 0, about 29 seconds). Label: `bundle-phase3`.
+
+Code tree: `HEAD` `3720af42c`. The last code commit is `0e5eb60ee` (MUI Rating subpath imports and native arrays). The lazy chart comes from `98249b9`. Only `measure/` files changed since `0e5eb60ee`. `git status --short apps/reading-advantage` printed nothing before and after the build (`next-env.d.ts` is ignored by git).
+
+### Command of record
+
+```bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && export NEXT_DIST_DIR=.next/bundle-phase3 && pnpm build'
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-phase3
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-phase3 --assert-lazy
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-phase3
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-phase2 --diff .next/bundle-phase3
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-phase3 --marker-chunks
+```
+
+The `--diff` value is the second folder minus the first. A negative number means that the Phase 3 build is smaller. The spec measures T-2, T-3, and the growth limit against the baseline (`--diff` with `bundle-baseline` first). The diff against `bundle-phase2` is information only.
+
+### Initial client JS per route
+
+| Route (`app/[locale]/(student)/...`) | Chunks | Raw bytes | Gzip bytes | Konva | MuiRating | lodash | recharts |
+|---|---|---|---|---|---|---|---|
+| `student/lesson/[articleId]` | 25 | 1,054,979 | 320,293 | 0 | 0 | 0 | 0 |
+| `student/dashboard` | 26 | 1,107,611 | 335,805 | 0 | 0 | 0 | 0 |
+| `student/reports` | 26 | 1,107,611 | 335,805 | 0 | 0 | 0 | 0 |
+| `student/read/[articleId]` | 30 | 1,367,889 | 420,005 | 0 | 2 | 0 | 0 |
+| `student/read` | 24 | 1,112,165 | 342,418 | 0 | 1 | 0 | 0 |
+| `student/stories` | 25 | 1,154,526 | 356,127 | 0 | 1 | 0 | 0 |
+| `student/stories/[storyId]/[chapterNumber]` | 30 | 1,282,368 | 394,957 | 0 | 2 | 0 | 0 |
+| `student/sentences` | 23 | 1,032,603 | 313,716 | 0 | 0 | 0 | 0 |
+| `student/vocabulary` | 24 | 1,050,453 | 320,264 | 0 | 0 | 0 | 0 |
+
+### Delta (gzip bytes)
+
+| Route | Baseline gzip | Phase 2 gzip | Phase 3 gzip | Difference (Phase 3 minus baseline) | Phase 3 minus Phase 2 | Raw difference against baseline |
+|---|---|---|---|---|---|---|
+| `student/lesson/[articleId]` | 615,730 | 320,277 | 320,293 | -295,437 (-48.0%) | +16 | -1,037,914 |
+| `student/dashboard` | 446,409 | 445,399 | 335,805 | -110,604 (-24.8%) | -109,594 | -363,243 |
+| `student/reports` | 446,409 | 445,399 | 335,805 | -110,604 (-24.8%) | -109,594 | -363,243 |
+| `student/read/[articleId]` | 422,002 | 420,015 | 420,005 | -1,997 | -10 | -1,268 |
+| `student/read` | 343,436 | 342,426 | 342,418 | -1,018 | -8 | -1,143 |
+| `student/stories` | 357,145 | 356,135 | 356,127 | -1,018 | -8 | -1,143 |
+| `student/stories/[storyId]/[chapterNumber]` | 395,958 | 394,967 | 394,957 | -1,001 | -10 | -1,131 |
+| `student/sentences` | 314,723 | 313,702 | 313,716 | -1,007 | +14 | -1,127 |
+| `student/vocabulary` | 321,271 | 320,248 | 320,264 | -1,007 | +16 | -1,081 |
+
+### Markers (`--assert-lazy`, exit 0)
+
+All 18 markers show lesson initial chunks 0 and whole-build chunks 1: `phase1` to `phase14`, `wizardZombie`, `runeMatch`, `dragonFlight`, and `magicDefense`. The dashboard and reports initial sets hold `recharts-wrapper` in 0 chunks (Phase 2: 1; baseline: 1). The whole build still holds `recharts-wrapper` in 1 chunk (248,242 raw / 73,558 gzip bytes), now a lazy chunk.
+
+### Verdict
+
+| Target | Rule | Measured | Verdict |
+|---|---|---|---|
+| T-1 again, `Konva` count in the lesson initial set | 0 | 0 | PASS |
+| T-1 again, `__lodash_hash_undefined__` count in the lesson initial set | 0 | 0 | PASS |
+| T-1 again, 14 phase markers and 4 game markers | initial 0, whole 1 or more; `--assert-lazy` exits 0 | initial 0, whole 1 for all 18; exit 0 | PASS |
+| T-1 again, lesson gzip fall | at least 80,000 bytes | 295,437 bytes | PASS |
+| T-2, `recharts-wrapper` count in the initial set of `dashboard` and `reports` | 0 (baseline 1) | 0 and 0 | PASS |
+| T-2, gzip fall of `dashboard` and `reports` | at least 60,000 bytes each | 110,604 and 110,604 bytes | PASS |
+| T-3, `read`, `read/[articleId]`, `stories`, `stories/[storyId]/[chapterNumber]`, `sentences`, `vocabulary` | at most +1 gzip byte each against the baseline | -1,018, -1,997, -1,018, -1,001, -1,007, -1,007 | PASS |
+| Growth limit, all nine routes against the baseline | at most +1 gzip byte | -110,604 to -1,001; none grew | PASS |
+
+### Observation (no target fails)
+
+- The spec measures the growth limit against the baseline. All nine routes are smaller than the baseline, so the limit holds.
+- Against the Phase 2 build, three routes are larger by more than 1 gzip byte: `lesson` +16, `sentences` +14, and `vocabulary` +16 (raw bytes -5 each). The other six routes are smaller by 8 to 109,594 bytes. The spec sets no limit against Phase 2. The cause was not checked at chunk level. The Phase 3 source change (native arrays and MUI subpath imports) changes shared chunk text by a few raw bytes, and the gzip size of those chunks can move up or down. This note is for the Phase 4 review and for the T-4 second diff.
+
+### Informational chunk counts (whole build, `--marker-chunks`)
+
+| Marker | Chunks | Raw / gzip bytes of each chunk | Phase 2 | Baseline |
+|---|---|---|---|---|
+| `Konva` | 1 | 309,097 / 93,946 | 1 chunk, same sizes | 1 chunk, 593,943 / 146,158 |
+| `recharts-wrapper` | 1 | 248,242 / 73,558 | 1 chunk, same sizes | 1 chunk, same sizes |
+| `MuiRating` | 3 | 77,324 / 27,156; 67,593 / 16,945; 22,109 / 7,520 | 3 chunks | 3 chunks |
+| `__lodash_hash_undefined__` | 1 | 253,779 / 84,313 | 4 chunks (38,672 / 12,973; 33,591 / 10,673; 27,669 / 9,035; 14,904 / 4,718) | 4 chunks |
+
+- The lodash marker count in the whole build fell from 4 chunks to 1 chunk. The one chunk is larger (253,779 raw bytes) than any chunk of Phase 2. It is in no initial set of the nine routes (lodash column 0 on every route). The chunk was not opened to name its content. The count is informational and has no pass or fail rule.
+- The `MuiRating` chunk list has the same 3 chunks as Phase 2. The first chunk changed by -49 raw and -25 gzip bytes.
+
 ### Facts changed (for the PM)
 
 None.

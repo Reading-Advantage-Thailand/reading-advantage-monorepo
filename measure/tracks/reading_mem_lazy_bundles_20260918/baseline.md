@@ -140,6 +140,24 @@ Gzip bytes diff (`--diff`, Phase 2 minus baseline). The full record is in `after
 
 No route grew, so the growth limit of 1 gzip byte holds. `--assert-lazy` exits 0.
 
+### Phase 3 (Task 3.6, label `bundle-phase3`, `HEAD` `3720af42c`)
+
+Gzip bytes diff (`--diff`, Phase 3 minus baseline). The full record is in `after.md`, section `## Phase 3`.
+
+| Route | Gzip bytes diff |
+|---|---|
+| `student/lesson/[articleId]` | -295,437 (T-1 needs at most -80,000: met) |
+| `student/dashboard` | -110,604 (T-2 needs at most -60,000: met) |
+| `student/reports` | -110,604 (T-2 needs at most -60,000: met) |
+| `student/read/[articleId]` | -1,997 |
+| `student/read` | -1,018 |
+| `student/stories` | -1,018 |
+| `student/stories/[storyId]/[chapterNumber]` | -1,001 |
+| `student/sentences` | -1,007 |
+| `student/vocabulary` | -1,007 |
+
+No route grew against the baseline, so the growth limit of 1 gzip byte and T-3 hold. `--assert-lazy` exits 0. The `recharts-wrapper` count is 0 in the initial set of `dashboard` and `reports`.
+
 ## Facts changed (for the PM)
 
 None.
