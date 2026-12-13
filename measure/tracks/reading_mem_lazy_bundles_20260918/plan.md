@@ -140,8 +140,8 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - [x] Run targeted lint and type checks. Evidence: heavy-run ESLint exit 0 (0 errors, 23 `require()` warnings); `pnpm run check-types` exit 0.
   - [x] Reconcile the added assertions against the repeat-review findings. The Start-prefetch ordering test passes at the current head; the code already starts phase-2 prefetch before the POST. Evidence: `red-tests-4-1s.md`.
   - [x] Verify the temporary implementation. The track test command passed 19 suites and 250 tests. Evidence: `red-tests-4-1s.md`; all temporary production edits were restored.
-  - [ ] Run and record mutations M1–M16 and N1–N16. The cited review artifacts do not provide the requested per-mutation Perl edits.
-  - The phase-14 transition reset has no visible control to assert. Mutation confirmation was not run in this test-writing round.
+  - [x] Run production mutation batch A: N1–N12, N16, M3–M7, M13, M15, and M16. Every applied mutation failed a named test. Three initial expressions reported `NOAPPLY`; corrected expressions were rerun and caught. Evidence: `red-tests-4-1s.md`, “Round 5: production mutation batch A”; output `/tmp/opencode/lazy-red-remediation2/mutate-a.out` and `mutate-a-survivors.out`. No production file remains changed.
+  - [ ] Run the remaining mutations. Runtime-script mutations and gate work are assigned to a later batch.
 - [ ] Task 4.1s (Green): Fix the repeat review findings
 - [ ] Task 4.1s (Review): Repeat the review on the corrected head
 - [ ] Task 4.2: After measurement

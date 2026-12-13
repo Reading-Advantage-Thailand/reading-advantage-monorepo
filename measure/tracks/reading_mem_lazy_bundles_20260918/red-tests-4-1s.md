@@ -118,3 +118,33 @@ The review artifacts describe mutation effects, but they do not contain the per-
 | N1–N16 | NOT RUN; exact edit recipes are not present in the cited artifacts. |
 
 The round-3 gate has not run. This record does not claim mutation completion or gate acceptance.
+
+## Round 5: production mutation batch A
+
+The loop ran the control first, then each requested mutation through the heavy-run wrapper. Each mutation restored its production file from `.mutbak`. Three first attempts reported `NOAPPLY`; corrected expressions were applied and rerun. The applied reruns caught named tests.
+
+| Mutation | Derived effect | Catching test |
+|---|---|---|
+| N1 | Swap the phase 7 and phase 8 lazy loaders. | `PHASE_LOADERS[7] resolves to the stub of its own phase file` |
+| N2 | Remove the `isTransitioning` guard from Skip. | `prevents Skip from racing a pending Back save` |
+| N3 | Omit the 500 ms Skip transition-lock reset. | `clears the Skip transition lock after a rejected request` |
+| N4 | Move the stale-resume guard after `setCurrentPhase`. | `ignores a stale resume after the article changes and completes the restarted load` |
+| N5 | Prefetch `currentPhase + 2` instead of the next phase. | `uses the safe wrapper for background lookahead and contains its rejection` |
+| N6 | Remove the boundary key from JSX while leaving the key in a comment. | `mounts a fresh boundary when navigation moves from a failed phase to the next phase` |
+| N7 | Make the fallback page reload unreachable. | `invokes the default page reload when the reload button is clicked` |
+| N8 | Remove the Phase 9 skeleton fallback. | `LazyPhase9 renders content while it loads` |
+| N9 | Load Dragon Flight from the Rune Match module path. | `Rune Match shows its loading fallback first, then only its own stub and saves completion` |
+| N10 | Enable SSR for the XP velocity chart. | `the XP velocity chart dynamic() call has ssr: false` |
+| N11 | Replace the Rating subpath import with the MUI barrel import. | `components/lesson/practics/lesson-saq.tsx exists and has no bare @mui/material import` |
+| N12 | Compare vocabulary IDs instead of vocabulary strings in Phase 4. | `executes the product phase-4 filter and includes expression against lodash` |
+| N16 | Show phase 2 before Start prefetch completes. | `saves Start before awaiting its pending prefetch and then shows phase 2` |
+| M3 | Remove the transition guard from Skip. | `prevents Skip from racing a pending Back save` |
+| M4 | Leave the Skip transition lock set after a rejected request. | `clears the Skip transition lock after a rejected request` |
+| M5 | Return from Back when the prefetch resolves false after a successful save. | `shows the Back destination after a successful save when its prefetch resolves false` |
+| M6 | Advance after a failed Next save. | `does not advance after a failed Next save` |
+| M7 | Pass the Phase 7 completion callback to Phase 8. | `passes phase identity and completion to phase 8, then saves its user and article IDs` |
+| M13 | Save phase 12 instead of phase 13 for Skip. | `sends one exact Skip payload for duplicate clicks` |
+| M15 | Start phase 2 prefetch only after the new-lesson POST. | `starts phase 2 prefetch before the new-lesson POST` |
+| M16 | Pass the article ID as Phase 8's user ID. | `passes phase identity and completion to phase 8, then saves its user and article IDs` |
+
+The table covers the production-code mutations requested in batch A. Runtime-script mutations are not part of this batch. The initial control found the existing Red failure `leaves phase 13 usable after a rejected Skip request`; the new transition-lock test passed at the unmutated production source.
