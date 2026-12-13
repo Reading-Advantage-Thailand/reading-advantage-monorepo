@@ -44,7 +44,6 @@ This file tracks all major tracks for the project.
 
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 
-- [~] **Track: CI red on master (light card)** *(ci_red_master_20261213)* — *created 2026-12-13; CI red at `41dc088cc` (run 49118207044): F1 accounting `sql.begin is not a function` (regression of explicit_state_machines_20261129; do not promote the accounting candidate until fixed), F2 stale pins in shadcn-ratchet-typescript7 test, F3 api test timeout; phase 1 starts with the diagnosis* *Link: [./tracks/ci_red_master_20261213/](./tracks/ci_red_master_20261213/)*
 
 - [x] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Board mirror of reading_standard_base_20261126 (branch reading/standard-base, unpushed). P1 to P4 accepted (P4 at 908a5a537). P5 cutover to the new database reading_advantage_v2: sign-in parity and the legacy transform are reviewed; the rehearsal passed on Cloud SQL; the pre-cutover fixes, the deploy plan and the night runbook are done; Phase P5 accepted (APP_SHA e2e3e618d); scope changed 2026-12-04: Google sign-in removed (P5.9), content-only cutover with the legacy DB as archive (P5.10); both reviewed; release image 494c8b636 built (digest ed322c27); cutover done 2026-12-05 23:28 ICT; track closed 2026-12-06 (closeout c2b55e421 on reading/standard-base); merge into master waits for the PM word. Release 2 live 2026-12-07 11:06 ICT on reading-advantage-web-00817-zup (build 3ed4089b, commit 3a13f6c18); Refresh-Demo-Acc enabled; rollback target reading-advantage-web-00815-hiy.*
@@ -793,6 +792,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: CI red on master (light card)** *(ci_red_master_20261213)* — *created 2026-12-13; archived 2026-12-13; done* *Link: [./archive/ci_red_master_20261213/](./archive/ci_red_master_20261213/)*
+  *F1 stale test double of the state machine card fixed (begin added); F2 ratchet test pins narrowed; F3 timeout of the signup scan raised; 26 earlier red runs since 01761d91e explained (all failed at CI selector tests); CI green at 3250a801f (run 49130807088).*
 
 - [x] **Track: GCR containers-only cleanup (light card)** *(gcr_containers_cleanup_20261130)* — *created 2026-11-30; archived 2026-12-13; done* *Link: [./archive/gcr_containers_cleanup_20261130/](./archive/gcr_containers_cleanup_20261130/)*
   *card done 2026-12-13; containers/images/ cleared: 3,338 objects, 344.9 GB, soft delete 7 days; the other prefixes (55.88 GB public content) untouched; billed bytes fall after about 2026-12-20; one open security point for the PM (a key value in a deleted config blob; rotation)*

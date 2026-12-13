@@ -36,4 +36,7 @@ Light card, created 2026-12-13. No spec. CI is red on master at `41dc088cc` (run
 
 ## Phase 2: Push and CI
 
-- [~] 2.1 Closeout: V2 pin refresh, push master (13 commits ahead), watch the CI of the pushed commit to green, archive the card, report the facts changed.
+- [x] 2.1 Closeout: V2 pin refresh, push master (13 commits ahead), watch the CI of the pushed commit to green, archive the card, report the facts changed.
+  - Evidence: V2 pin refresh `3250a801f`. Push of `3250a801f116dac9ef0030da3b91218a6cd1e9b8` to master (normal push, `41dc088cc..3250a801f`). CI run 49130807088: success (Build, Lint, and Test 27m16s). CD — apps run 49130806986: success. CD — www-reading-advantage run 49130807144: success. `node scripts/ci/affected-apps.mjs` listed no app (test-only change), so the deploy jobs were skipped and no accounting candidate was built.
+  - Pre-push checks: `measure/doctor.sh` exit 0; accounting 590 passed; CI selector step 269 passed and 1 skipped; fresh backend dist.
+
