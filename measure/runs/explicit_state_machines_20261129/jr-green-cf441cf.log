@@ -1,0 +1,65 @@
+# Measure Jr Green — explicit_state_machines_20261129
+
+Phase: Phase 2: Fix the top 3 (Red/Green)
+Task: 2.2
+phase_base_sha: b2e11225e
+role_base_sha: cf441cfbb42400dc0f89610dfbbe6e2bf0fceecd
+implementation_commit: 1d583c20ca5297f282d5290648d6f1496bc98328
+
+## Verification
+
+- Targeted Red command exited 0: 12 domain tests, 33 backend tests, and 4 accounting tests passed.
+- Domain suite: 2,603 passed and 19 skipped.
+- Backend suite with PostgreSQL 16: 1,190 passed and 52 skipped.
+- Accounting suite: 582 passed.
+- Changed-file lint passed. Backend lint reported one existing warning for `CONTRACTOR_ID`.
+- Domain, backend, backend test-config, and accounting TypeScript checks passed.
+- `bash measure/doctor.sh` stopped at the architecture check. The V2 input snapshot hash mismatch is expected and mechanical; closeout refreshes the pin. No pin or audit artifact changed.
+- Green role gate output: `FAIL: current phase still has 2 non-deferred incomplete tasks`. Task 2.2 remains for the orchestrator to mark; task 2.3 remains open.
+- Postgres adapter atomicity uses `sql.begin`: the status update runs first, then the audit insert on the transaction handle. An update with no returned row skips the insert. The SQL double checks call shape; it cannot prove PostgreSQL rollback.
+
+## Existing test updates
+
+1. `packages/domain/src/__tests__/assignments.test.ts` — `updates score for enrolled student`: return the stored assignment status for the added status read.
+2. `packages/backend/src/modules/accounting/__tests__/monthly-close.test.ts` — `lets a CEO sign and lock the close, with the sign and lock audit rows`: fake the new atomic repository method.
+3. Same file — `writes the three close audit actions across one open and one sign`: fake the new atomic repository method.
+4. Same file — `finishes the lock on a close stranded at status signed`: fake the new atomic repository method.
+5. Same file — `refuses a sign that lost the compare-and-swap with conflict and no audit row`: fake the new atomic repository method.
+6. Same file — `lets a CEO lock a signed close with one lock audit row`: fake the new atomic repository method.
+7. `packages/backend/src/modules/accounting/__tests__/monthly-close.adversarial.test.ts` — `saves with audit events at expected statuses open then signed`: assert the new atomic calls.
+8. Same file — `writes the lock row of the second CEO and no sign row on a stranded signed close`: assert the new atomic call.
+9. Same file — `writes the sign row but no lock row and reports conflict when the lock loses the compare-and-swap`: use the new atomic fake.
+10. Same file — `rethrows an audit failure of the sign step and writes no lock row`: inject the audit failure inside the atomic fake.
+11. Same file — `writes exactly one sign row and one lock row and ends locked under 300 interleavings of two signs`: count atomic repository calls.
+12. Same file — `writes exactly one sign row and one lock row under 300 interleavings of three signs`: count atomic repository calls.
+13. Same file — `reports conflict and writes no audit row when the lock loses the compare-and-swap`: assert the new atomic call.
+
+## Backend integration failure investigation
+
+- The five initial failures were in `postgres-admin-safety.integration.test.ts` (three cases) and `postgres-company-scope.integration.test.ts` (two cases), both under `packages/backend/src/modules/company-identity/__tests__/`.
+- Those tests import `../postgres-repository.js` and the shared company-identity PostgreSQL harness and migration. They import none of the eight changed implementation or test files.
+- Docker compatibility used Podman. PostgreSQL 16 ran in a throwaway container. The backend suite passed with `COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL=postgresql://postgres:pw@localhost:54329/postgres`. The harness requires the `postgresql:` protocol.
+- Baseline worktree `cf441cfbb42400dc0f89610dfbbe6e2bf0fceecd` ran those five tests with the same container and environment: 5 passed. The worktree was removed without `--force`; `git worktree prune` completed. Both containers were stopped and removed.
+
+New files: none.
+Unmet Red tests: none.
+
+MEASURE_AGENT_RESULT
+status: pass
+phase_base_sha: b2e11225e
+role_base_sha: cf441cfbb42400dc0f89610dfbbe6e2bf0fceecd
+implementation_commit: 1d583c20ca5297f282d5290648d6f1496bc98328
+plan_evidence_commit: pending
+tasks_flipped: none; the orchestrator owns the plan update.
+targeted_red: PASS — 49 tests passed.
+package_tests: domain 2603 passed, 19 skipped; backend 1190 passed, 52 skipped with PostgreSQL 16; accounting 582 passed.
+lint_types: lint and all requested TypeScript checks passed.
+doctor: expected V2 analyzer input snapshot hash mismatch; closeout refreshes the pin.
+role_gate: `FAIL: current phase still has 2 non-deferred incomplete tasks`.
+existing_test_updates: 13 tests updated as listed above, with reasons.
+postgres_atomicity: `sql.begin` contains the close update and audit insert. The unit double does not prove database rollback.
+new_files: none.
+unmet_red_tests: none.
+final_green_head: 1d583c20ca5297f282d5290648d6f1496bc98328
+handoff: Review the eight implementation files. The orchestrator must record task 2.2 evidence; task 2.3 remains open.
+END_MEASURE_AGENT_RESULT
