@@ -1,6 +1,6 @@
 # Tech debt archive
 
-> Moved verbatim from `measure/tech-debt.md` on 2026-12-06, 2026-12-08, and 2026-12-11 to hold the 50-line working-memory cap. No entry is deleted; statuses are unchanged. Pointer rows keep their meaning through the links they carry.
+> Moved verbatim from `measure/tech-debt.md` on 2026-12-06, 2026-12-08, 2026-12-11, and 2026-12-13 to hold the 50-line working-memory cap. No entry is deleted; statuses are unchanged. Pointer rows keep their meaning through the links they carry.
 
 | Date | Track | Item | Severity | Status | Notes |
 |------|-------|------|----------|--------|-------|
@@ -15,3 +15,4 @@
 | 2026-12-02 | codecamp_public_origin_fix_20261130 | codecamp-advantage: `getPublicOrigin` throws `PUBLIC_ORIGIN_INVALID` (HTTP 500) for an unapproved host such as the `*.run.app` URL; a 4xx would be cleaner | Low | Open | Found 2026-12-02 (`codecamp_public_origin_fix_20261130`). |
 | 2026-11-03 | www_primary_page_revamp_20261030 | Review B, UX, and crop-script lint gaps (B F1-F3, UX-N1/N2, lint) | Low | Open | (B F1) The demo iframe lacks `sandbox`. The demo is same-origin, first-party, and static, and the reviewer default was to accept. (B F2) `scripts/crop-primary-page-images.ts` does not validate output names against `^[a-z0-9-]+$`. (B F3) EXIF, ICC, and XMP checks did not run for the 16 WebP files, and the review accepted code reading. (UX-N1) Play click, keyboard focus ring, and new-tab behavior had static evidence only. (UX-N2) The start log showed `ENVIRONMENT_FALLBACK` from the header and the standalone-output warning, and all locales returned 200. ESLint ignores `scripts/crop-primary-page-images.ts`. Lint passed with one warning and did not check this file. |
 | 2026-11-24 | (PM 2026-11-24) | forge/filled-shelves-sync (1 ahead): owner check on 2026-12-01 | Low | Open | deferred:pm (owner check on 2026-12-01) trigger: 2026-12-01. No branch is deleted now; the branch is kept. |
+| 2026-11-24 | (PM 2026-11-24) | primary/build-info (1 ahead): owner check on 2026-12-01 | Low | Open | deferred:pm (owner check on 2026-12-01) trigger: 2026-12-01. No branch is deleted now; the branch is kept. |
