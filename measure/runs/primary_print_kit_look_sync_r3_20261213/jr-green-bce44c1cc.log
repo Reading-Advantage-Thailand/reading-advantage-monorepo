@@ -26,6 +26,45 @@ other_test_edits: none
 surprising_sync_output: none
 END_MEASURE_AGENT_RESULT
 
+## Round 4: f32514b1 score box
+
+The immutable `phase_base_sha` is `988d0ad18d057091ba2b68f8e8088331f75722e4`. The role started at `role_base_sha` `26294e49af902d4323a3a2b34e52f66313443072`. Red commits `e4782d767` and `0c0478998` are inside the phase range.
+
+The kit sync targets `f32514b1b99f189c485403440a0f8e8c6d7c3d6e`. It changes four generated lines: the source header, the comprehension-check partial, the commit, and the commit date. It reports 38 font files. No font files or `chibiCss` changed.
+
+`prepareLessonData` now sets `score_show` and `score_show_good` for both looks. The classic look keeps both flags true. Chibi totals use the existing `?.length ?? 0` fallback. The three score values remain chibi-only.
+
+The targeted Red command passes: eight test files and 92 tests. The classic golden body test passes unchanged. The full domain suite passes: 207 files, four skipped, 2668 tests passed, and 19 skipped. The print page test passes: one file and eight tests. Primary Advantage `tsc --noEmit` exits 0. Domain lint exits 0 with 38 warnings. Domain `tsc --noEmit` exits 0.
+
+The throwaway mutation copy is `/tmp/opencode/print-r3-green-r4`. Each of five mutations failed its named Red test:
+
+| Mutation | Failing test |
+|---|---|
+| m1: show threshold is greater than 1 | R-f32514b1-3, chibi 1 scored item |
+| m2: Good threshold is greater than 0 | R-f32514b1-3, chibi 1 scored item |
+| m4: score box always shows | R-f32514b1-3, chibi 0 scored items |
+| m6: classic show flag reads the count | R-f32514b1-9 |
+| m15: classic show flag is undefined | R-f32514b1-12 |
+
+No Red row remains unsatisfied. No new files were added. No plan task marker changed. The existing 1.2 task records the Round 4 implementation SHA as evidence. The separate plan-evidence commit is `4b59a7fafb3f4955076b691d98530a448092a919`.
+
+Implementation commit: `4e2d3403b19c9439111134ee650d72b447f59bd1`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+phase_base_sha: 988d0ad18d057091ba2b68f8e8088331f75722e4
+role_base_sha: 26294e49af902d4323a3a2b34e52f66313443072
+commits: 4e2d3403b19c9439111134ee650d72b447f59bd1, 4b59a7fafb3f4955076b691d98530a448092a919
+tests_run: targeted print 92 passed; full domain 2668 passed and 19 skipped; print page 8 passed; both tsc checks exit 0; lint exits 0 with 38 warnings; five mutations fail their named tests
+files_changed: packages/domain/src/primary-books/print/kit.generated.ts; packages/domain/src/primary-books/print/render.ts; measure/tracks/primary_print_kit_look_sync_r3_20261213/plan.md; Measure role log
+plan_updates: recorded implementation SHA in task 1.2 evidence; no task marker changed
+known_failures: none
+handoff: f32514b1 is synced. Both visibility flags follow the requested look and count rules. Final Green HEAD is recorded in the completion message.
+END_MEASURE_AGENT_RESULT
+
 ## Round 3 remediation
 
 The orchestrator correction restores the specification behavior. The kit counts an absent question list as zero, even though Workbooks 508a40e1 throws on that input. Workbooks f2018d52 uses the same zero fallback.
