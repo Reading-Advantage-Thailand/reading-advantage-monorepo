@@ -5,16 +5,19 @@ import { WidgetShell } from "./widget-shell";
 import { KPICard } from "./kpi-card";
 import { TrendingUp, Clock, Target, Activity } from "lucide-react";
 import { VelocityMetrics } from "@/server/services/metrics/velocity-service";
-import {
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import dynamic from "next/dynamic";
 import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useScopedI18n } from "@/locales/client";
+
+const XpVelocityChart = dynamic(() => import("./student-xp-velocity-chart"), {
+  ssr: false,
+  loading: () => (
+    <div data-testid="xp-chart-fallback" style={{ height: 200 }}>
+      <Skeleton className="h-full w-full animate-pulse" />
+    </div>
+  ),
+});
 
 interface XPVelocityWidgetProps {
   data: VelocityMetrics | null;
@@ -108,57 +111,7 @@ export function XPVelocityWidget({
 
         <Card>
           <CardContent className="pt-6">
-            <ResponsiveContainer width="100%" height={200}>
-              <LineChart data={chartData}>
-                <XAxis
-                  dataKey="label"
-                  stroke="#888888"
-                  fontSize={12}
-                  tickLine={false}
-                  axisLine={false}
-                />
-                <YAxis
-                  stroke="#888888"
-                  fontSize={12}
-                  tickLine={false}
-                  axisLine={false}
-                  tickFormatter={(value) => `${value.toFixed(0)}`}
-                />
-                <Tooltip
-                  content={({ active, payload }) => {
-                    if (active && payload && payload.length) {
-                      return (
-                        <div className="rounded-lg border bg-background p-2 shadow-sm">
-                          <div className="grid gap-2">
-                            <div className="flex flex-col">
-                              <span className="text-[0.70rem] uppercase text-muted-foreground">
-                                {payload[0].payload.period}
-                              </span>
-                              <span className="font-bold text-muted-foreground">
-                                {payload[0].value} {t("units.xpPerDay")}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="value"
-                  strokeWidth={2}
-                  activeDot={{
-                    r: 6,
-                    style: { fill: "hsl(var(--primary))" },
-                  }}
-                  style={{
-                    stroke: "hsl(var(--primary))",
-                  }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
+            <XpVelocityChart data={chartData} unitLabel={t("units.xpPerDay")} />
           </CardContent>
         </Card>
 
