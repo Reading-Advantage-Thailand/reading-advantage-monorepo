@@ -124,7 +124,7 @@ The scratch folder was removed after the check. The HTML and PDF files are not k
 - The monorepo print page itself (`/teacher/.../print`) was not opened in a browser. The proof is the `renderPrintLesson` output.
 - Paged.js print (the Workbooks `make-lesson-pdfs.ts` way) was not run. Only the plain Chrome print was run.
 - 3 real lessons only. The other 151 chibi lessons were not rendered. All 154 have 4 questions. No chibi lesson with another count exists, so the counts 3 and 6 are proved with synthetic variants only.
-- A print lesson with no `comprehension_questions` list (the box reads "/ 0") was not compared.
+- A print lesson with no question list was not compared. Since f32514b1 the chibi look prints no score box for it (covered by the f2018d52 and f32514b1 Red rows).
 - The pictures render from local files in the PDF. The bucket pictures of the chibi books do not exist yet.
 - The Workbooks `node_modules` is the head install, not the pin install.
 - Only the first page and the second QR page of each PDF were looked at as images. The other pages are proved equal by text and by byte equality of the page images.
