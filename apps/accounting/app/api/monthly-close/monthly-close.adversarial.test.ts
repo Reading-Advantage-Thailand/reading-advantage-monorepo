@@ -45,8 +45,15 @@ vi.mock("@/app/lib/private-evidence-storage", () => ({
 
 vi.mock("@reading-advantage/db/accounting/runtime", () => ({
   createAccountingRuntimeClient: vi.fn(async () => {
-    return (strings: TemplateStringsArray, ...values: unknown[]) =>
+    const statement = (strings: TemplateStringsArray, ...values: unknown[]) =>
       Promise.resolve(handleStatement(strings.join("?"), values));
+    // The real client is a postgres.js `Sql`, and the real adapter runs the close
+    // update and the audit insert inside `sql.begin`. The double keeps one
+    // statement handler, so the transaction runs against the same fake rows.
+    return Object.assign(statement, {
+      begin: (callback: (transaction: typeof statement) => Promise<unknown>) =>
+        callback(statement),
+    });
   }),
 }));
 
