@@ -26,8 +26,8 @@ All file paths are relative to `apps/reading-advantage/` unless noted. Every tes
   - [ ] Record the command and the output folder in `baseline.md`. If it fails, record the error and go on.
   - [ ] Confirm that `git status` shows no change in any `package.json`, in `pnpm-lock.yaml`, and in `next.config.ts`.
 - [ ] Task 1.5: Set the numeric target
-  - [ ] Read `baseline.md`. Review T-1 to T-4 and the growth rule in `spec.md`. They were set on 2026-12-13 from the baseline and the noise floor. Change them only with a written reason.
-- [ ] Task 1.6: Write the shared Red helpers and prove the test method
+  - [ ] Read `baseline.md`. Review T-1 to T-4 and the growth limit in `spec.md`. They were set on 2026-12-13 from the baseline and the noise floor. Change them only with a written reason.
+- [ ] Task 1.6: Write the shared test helpers and prove the test method (setup task, not a Red task)
   - [ ] Add `test-support/lazy-bundles/source-helpers.ts` (read a source file, strip comments, match static imports, resolve a specifier, list value edges). The folder is outside the Jest default `testMatch`, so Jest does not collect it.
   - [ ] Add `test-support/lazy-bundles/mock-next-dynamic.tsx`. It records each `options` object and renders `options.loading()` until `resolveAll()`. `resolveAll()` calls each loader and accepts a component or a module with `default`.
   - [ ] Spike, three results in a throwaway test: a real `next/dynamic` component renders under `jest.config.ts`; a rejected `next/dynamic` loader keeps the loading component; a rejected `React.lazy` reaches an error boundary. Record the three results in the plan line. If the first fails, record the reason and use the fallback of R-4.
@@ -36,39 +36,41 @@ All file paths are relative to `apps/reading-advantage/` unless noted. Every tes
 
 ## Phase 2: Lazy lesson phases and games
 
-- [ ] Task 2.1 (Red): Module tests for LB-1
-  - [ ] Add `lb1-static-imports.test.ts`: `lesson-progress-bar.tsx` has no import from `./phases` and no `phaseN-` import. It imports `./phases/lazy-phases`. `lazy-phases.tsx` has 14 `dynamic(` calls.
+Each Red task writes one group of tests. Exactly one later Green task makes that group pass, and no earlier task does. The table in `test-strategy.md` section 13 lists each group, its failing assertion, and its Green task.
+
+- [ ] Task 2.1 (Red): Tests for the lazy phase module (LB-1, group 1)
   - [ ] Add `lb1-loader-identity.test.ts`: each loader of `PHASE_LOADERS` resolves to its own phase stub. `prefetchPhase(0)` and `prefetchPhase(15)` resolve and load nothing. `tryPrefetchPhase` resolves `false` for a rejected loader.
   - [ ] Add `lb1-lazy-phases.test.tsx`: real `next/dynamic`, 14 phase stubs. Each `LazyPhaseN` shows `phase-skeleton` first, then `phase-N`.
-  - [ ] Add `lb-closure-scan.test.ts` with rules S1 to S4 of `test-strategy.md` section 7.
   - [ ] Add `lb2-dynamic-options.test.tsx` with the 14 phases: each `LazyPhaseN` has `ssr: false` and a `loading` function that renders content.
+  - [ ] Add the group `lazy-phases` of `lb1-static-imports.test.ts` and the rules S1 and S3 of `lb-closure-scan.test.ts` (`test-strategy.md` section 7).
   - [ ] Read each new module inside the test bodies, so a missing module does not stop collection. Confirm Red. Record the failing test names.
-- [ ] Task 2.2 (Red): Bar and boundary tests for LB-1
-  - [ ] Add `lb1-lesson-progress-bar.test.tsx` with the cases of `test-strategy.md` section 2. The mock of `lazy-phases` holds each `tryPrefetchPhase` promise open until the test resolves it. Cases: mount, resume, start, next, back, skip, lookahead (and the call at phase 14), a prefetch result of `false` after a successful save, and a failed save.
+- [ ] Task 2.2 (Red): Tests for the bar and the boundary (LB-1, group 2)
+  - [ ] Add `lb1-lesson-progress-bar.test.tsx` with the cases of `test-strategy.md` section 2. The mock of `lazy-phases` holds each prefetch promise open until the test settles it, and it exports the raw `prefetchPhase` and the safe `tryPrefetchPhase`.
   - [ ] Add `lb1-phase-load-boundary.test.tsx`: the boundary with a throwing child, the `onReload` call, and the bar with a rejecting `React.lazy` phase.
+  - [ ] Add the group `lesson-progress-bar` of `lb1-static-imports.test.ts` and the rule S2 of `lb-closure-scan.test.ts`.
   - [ ] Confirm Red. Record the failing test names.
 - [ ] Task 2.3 (Green): Skeleton and lazy phase module
-  - [ ] Extract `components/lesson/phases/phase-skeleton.tsx` from `lesson-progress-bar.tsx:619-628`. Use it in the same place.
+  - [ ] Add `components/lesson/phases/phase-skeleton.tsx` (the markup of `lesson-progress-bar.tsx:619-628`, with `data-testid="phase-skeleton"`). Do not change the bar in this task.
   - [ ] Add `components/lesson/phases/lazy-phases.tsx` with `PHASE_LOADERS`, `LazyPhase1` to `LazyPhase14`, `prefetchPhase`, and `tryPrefetchPhase`. Add JSDoc.
   - [ ] Run the tests of Task 2.1 until Green.
 - [ ] Task 2.4 (Green): Bar and boundary
-  - [ ] Change `lesson-progress-bar.tsx`: use `LazyPhaseN`, and follow the rejection policy of FR-1 items 5 to 8 (mount, resume, each transition, lookahead).
+  - [ ] Change `lesson-progress-bar.tsx`: use `LazyPhaseN` and `PhaseSkeleton`, add `data-testid="lesson-phase-area"` at `:617`, and follow the rejection policy of FR-1 items 5 to 8 (mount, resume, each transition, skip, lookahead).
   - [ ] Add `components/lesson/phases/phase-load-boundary.tsx` with the `onReload` prop. Wrap the phase content of the bar.
-  - [ ] Run the tests of Task 2.2 until Green. Run `__tests__/qa-lesson-page/` and the existing lesson tests.
-- [ ] Task 2.5 (Red): Tests for LB-2
+  - [ ] Run the tests of Task 2.2 until Green. Run `__tests__/qa-lesson-page/`, `__test__/audio-highlight-correctness.test.tsx`, and the existing lesson tests.
+- [ ] Task 2.5 (Red): Tests for the games (LB-2, group 3)
   - [ ] Add `lb2-phase10-games.test.tsx`: real `next/dynamic`, four game stubs with distinct test ids, and `fetch` fixtures for five article words, an empty history, and a successful completion. After a click, `game-loading` shows first, then only the stub of that game. `handleGameComplete` fires through the stub `onComplete`.
   - [ ] Extend `lb2-dynamic-options.test.tsx` (created in Task 2.1) with the four games: `ssr: false` and a `loading` function that renders content.
-  - [ ] Extend `lb1-static-imports.test.ts` (created in Task 2.1): `phase10-vocabulary-matching.tsx` has no static import of the four game files.
+  - [ ] Add the group `phase10` of `lb1-static-imports.test.ts`, and extend `lb-closure-scan.test.ts` with the rule S4 and the known edges.
   - [ ] Confirm Red. Record the failing test names.
 - [ ] Task 2.6 (Green): Make the four games lazy in `phase10-vocabulary-matching.tsx`
   - [ ] `next/dynamic` with `ssr: false` and `GameLoadingPanel`. The store and `handleGameComplete` stay as they are.
-  - [ ] Run the LB-2 tests until Green. Run the existing game tests (`components/games/**/*.test.tsx`).
+  - [ ] Run the tests of Task 2.5 until Green. Run the existing game tests (`components/games/**/*.test.tsx`) and `__tests__/host-proof-game-client.test.tsx`.
 - [ ] Task 2.7: Check game assets
   - [ ] Confirm by grep that no game reads an asset or opens an `Audio` or `AudioContext` at module scope (R-3). Record the result in the plan line.
 - [ ] Task 2.8: Phase 2 measurement against T-1
   - [ ] Run the command of record with label `bundle-phase2`. Run `node scripts/measure-route-js.mjs .next/bundle-phase2 --assert-lazy`. It must exit 0.
   - [ ] Check T-1: `Konva` and lodash counts are 0 in the lesson initial set, and the lesson gzip bytes fall by at least 80,000.
-  - [ ] Run `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-phase2`. Apply the growth rule of the spec to the six T-3 routes and to the dashboard. Append the numbers to `baseline.md` under `## Interim`.
+  - [ ] Run `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-phase2`. Check the growth limit of the spec (1 gzip byte) on the six T-3 routes, on `dashboard`, and on `reports`. Append the numbers to `baseline.md` under `## Interim`.
 - [ ] Task 2.9: Mutation check for Phase 2
   - [ ] Apply m1, m2, m3, m4, m8, m9, m10, and m12 of `test-strategy.md` one at a time. Each must fail the named test. Revert each with an edit. Do not commit a mutation.
 - [ ] Task: Measure - User Manual Verification 'Phase 2: Lazy lesson phases and games' (Protocol in workflow.md)
@@ -76,12 +78,12 @@ All file paths are relative to `apps/reading-advantage/` unless noted. Every tes
 ## Phase 3: Dashboard recharts, MUI Rating, lodash
 
 - [ ] Task 3.1 (Red): Tests for LB-3
-  - [ ] Add `lb3-xp-velocity-chart.test.tsx`: the real `XPVelocityWidget` in three states (empty, loading, data) with the chart module stubbed. In the data state, `xp-chart-fallback` shows first with a height of 200 px and an `animate-pulse` element, and the chart stub shows after load.
+  - [ ] Add `lb3-xp-velocity-chart.test.tsx`: the real `XPVelocityWidget` in three states (empty, loading, data) with the chart module stubbed. In the data state, `xp-chart-fallback` shows first with a height of 200 px and an `animate-pulse` element, and the chart stub shows after load. The empty and loading states may pass before Green.
   - [ ] Extend `lb-closure-scan.test.ts` with rule S5. Extend `lb2-dynamic-options.test.tsx` with the chart: `ssr: false` and a `loading` function that renders content.
   - [ ] Confirm Red. Record the failing test names.
 - [ ] Task 3.2 (Green): Split `student-xp-velocity-chart.tsx` out of `student-xp-velocity.tsx` and load it lazily
   - [ ] `next/dynamic`, `ssr: false`, fallback with a `Skeleton` of 200 px. Props `data` and `unitLabel`. The `Card` stays in the widget. Add JSDoc.
-  - [ ] Run the LB-3 tests until Green. The empty and loading branches of the widget keep their output.
+  - [ ] Run the tests of Task 3.1 until Green. The empty and loading branches of the widget keep their output.
 - [ ] Task 3.3 (Red): Tests for LB-4, LB-5, and LB-6
   - [ ] Edit `__test__/rating-popup-local-state.test.tsx`: mock `@mui/material/Rating` and `@mui/material/Stack` with `__esModule: true` and `default`. Keep every assertion. The edited test is green before and after Task 3.4. It is not the Red test.
   - [ ] Add `lb4-lb6-static-imports.test.ts`: no bare `from "@mui/material"` in the four Rating files, `Stack` from the subpath, and no `from "lodash"` in the four lodash files. This test is the Red test for LB-4 and LB-6.
@@ -89,15 +91,19 @@ All file paths are relative to `apps/reading-advantage/` unless noted. Every tes
   - [ ] Confirm Red. Record the failing test names.
 - [ ] Task 3.4 (Green): Apply FR-4 and FR-5
   - [ ] Rating subpath imports in four files. `Stack` subpath in `rating-popup.tsx`.
-  - [ ] Native `filter` in three files and native `includes` in phase 4, with the typed callbacks of FR-5. Delete the unused `lodash` import in `locales/en.ts`.
+  - [ ] Native `filter` in three files and native `includes` in phase 4. Type the callbacks as `Sentence & { update_score?: boolean }` and `Vocabulary & { update_score?: boolean }` (FR-5, type probe). Delete the unused `lodash` import in `locales/en.ts`.
   - [ ] Run the new tests and the edited `rating-popup-local-state.test.tsx` until Green.
 - [ ] Task 3.5: Full suite
   - [ ] Run the full app Jest suite and `check-types` with the commands of `test-strategy.md` section 1. Compare the failing suite paths, the failing test names, and the diagnostic identities with `baseline-failures.md`. Record the result.
 - [ ] Task 3.6: Phase 3 measurement against T-2
-  - [ ] Run the command of record with label `bundle-phase3`. Check T-2: `recharts-wrapper` count 0 on dashboard and reports, and gzip bytes down by at least 60,000.
-  - [ ] Run `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-phase3`. Check T-1 again, and check T-3 with the growth rule. Append the numbers to `baseline.md` under `## Interim`.
+  - [ ] Run the command of record with label `bundle-phase3`. Check T-2: `recharts-wrapper` count 0 on dashboard and reports, and gzip bytes down by at least 60,000 on both.
+  - [ ] Run `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-phase3`. Check T-1 again, and check the six T-3 routes against the growth limit. Append the numbers to `baseline.md` under `## Interim`.
 - [ ] Task 3.7: Mutation check for Phase 3
   - [ ] Apply m5, m6, m7, and m11 of `test-strategy.md` one at a time. Each must fail the named test. Revert each with an edit.
+- [ ] Task 3.8 (Green): Write the runtime check script and run it once
+  - [ ] Write `scripts/lazy-bundles-runtime-check.mjs` with the cases R1 to R5, the isolation check, and the route rule of `test-strategy.md` section 11. It imports `chromium` from `@playwright/test`, and the markers and `wholeBuildChunks` from `scripts/measure-route-js.mjs`.
+  - [ ] Run fixture steps 1 to 10 of section 11 on the build `bundle-phase3`. The script must exit 0. Fix the script until it does.
+  - [ ] Stop the server by its shell id. Run `docker rm -f ra-lazy-demo-db`. Do not delete a build folder.
 - [ ] Task: Measure - User Manual Verification 'Phase 3: Dashboard recharts, MUI Rating, lodash' (Protocol in workflow.md)
 
 ## Phase 4: After measurement and review
@@ -105,23 +111,25 @@ All file paths are relative to `apps/reading-advantage/` unless noted. Every tes
 The order is fixed: review first, then the final measurement, scope check, and runtime check. If Task 4.1 or a later task changes code, repeat Tasks 3.5, 4.2, 4.3, and 4.4 on the final tree. An old build or an old scope check is not evidence.
 
 - [ ] Task 4.1: Independent review
-  - [ ] One fresh review subagent reads the diff, the tests, `baseline.md`, and the interim numbers. Use a model other than the author model. Findings go to `plan-review.md`. Fix every Critical and High finding.
+  - [ ] One fresh review subagent reads the diff, the tests, the runtime script of Task 3.8, `baseline.md`, and the interim numbers. Use a model other than the author model. Findings go to `plan-review.md`. Fix every Critical and High finding.
 - [ ] Task 4.2: After measurement
   - [ ] Run the command of record on the final tree with label `bundle-after`. Run `--assert-lazy`, `--marker-chunks`, and `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after`.
-  - [ ] Build the same tree again with label `bundle-after-2`. Run `node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. Record the result as T-4.
-  - [ ] Write `after.md` with the command, the commits, the bytes per route, the delta against `baseline.md`, the noise floor, and the informational chunk counts.
-  - [ ] State pass or fail against T-1 to T-4 and the growth rule. If a target fails, record the cause and the decision in `after.md`. A failed build keeps this task open.
+  - [ ] Build the same tree again with label `bundle-after-2`. Run `node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. Record the result as T-4 (report only).
+  - [ ] Write `after.md` with the command, the commits, the bytes per route, the delta against `baseline.md`, the second diff, and the informational chunk counts.
+  - [ ] State pass or fail against T-1 to T-3 and the growth limit. If a target fails, record the chunk-level cause in `after.md`. A failed build keeps this task open.
 - [ ] Task 4.3: Scope check
   - [ ] `git diff --stat <start>..HEAD` lists files only under `apps/reading-advantage/` and `measure/` (AC-6). No `package.json` and no lockfile appear.
   - [ ] `git diff <start>..HEAD` adds no line that matches `sha256|checksum|digest` (NFR-5).
-- [ ] Task 4.4: Runtime check (AC-7)
-  - [ ] Write `scripts/lazy-bundles-runtime-check.mjs` with the cases R1 to R5 of `test-strategy.md` section 11. It imports `chromium` from `@playwright/test` and the markers from `scripts/measure-route-js.mjs`.
-  - [ ] Run fixture steps 1 to 9 of `test-strategy.md` section 11 on the build `bundle-after`. Run step 10. The script must exit 0. Record the one-line result of each case in `after.md`.
+- [ ] Task 4.4: Runtime check (AC-7), execution only
+  - [ ] Write no code in this task. Run fixture steps 1 to 10 of `test-strategy.md` section 11 on the build `bundle-after`. The script must exit 0. Record the one-line result of each case in `after.md`.
+  - [ ] If the script fails, the cause is a code or script defect. Fix it in a separate commit, and repeat Tasks 3.5, 4.2, 4.3, and 4.4.
+  - [ ] Verify `after.md` after all measurements. It must hold the command, the commits, the nine route rows, the delta, and the second diff. It must also hold the informational counts, a pass or fail line for T-1 to T-3, and the five runtime lines.
   - [ ] Leave the database container and the server running for the manual verification. Do not delete any build folder in this task.
-- [ ] Task 4.5: Closeout
-  - [ ] Mark tasks `[x]` with the commit sha. Move the board card to `[x]` with the result. Add a "facts changed" list for the PM (an empty list is valid).
 - [ ] Task: Measure - User Manual Verification 'Phase 4: After measurement and review' (Protocol in workflow.md). The manual verifier opens `http://localhost:3111` with the login `demo-student-a1` and the password `demo123`. The verifier throttles the network to Slow 4G, walks the lesson, opens each game, and writes what the student sees while a chunk loads (R-2). The look is not a gate.
-- [ ] Task 4.6: Cleanup after the manual verification
+- [ ] Task 4.5: Cleanup after the manual verification
   - [ ] Run this task only after the manual verification line above is `[x]`.
   - [ ] Stop the `next start` shell by its shell id. Run `docker rm -f ra-lazy-demo-db`.
   - [ ] Delete the folders `.next/bundle-*` (AGENTS.md clean-up rule). Run `pnpm exec next typegen` without `NEXT_DIST_DIR`. Confirm that `next-env.d.ts` no longer names a `bundle-*` folder.
+- [ ] Task 4.6: Closeout
+  - [ ] Run this task only after Task 4.5 is done.
+  - [ ] Mark tasks `[x]` with the commit sha. Move the board card to `[x]` with the result. Add a "facts changed" list for the PM (an empty list is valid).
