@@ -120,6 +120,12 @@ function qrDataUrl(url: string | undefined): string | undefined {
 
 type Img = { url: string; caption?: string; position: string };
 type Lesson = PrintLesson["lesson"] & Record<string, unknown>;
+type PrintTemplateData = Record<string, unknown> & {
+  /** Shows the score box and rating strip. */
+  score_show: boolean;
+  /** Shows the Good band in the rating strip. */
+  score_show_good: boolean;
+};
 
 /**
  * Port of Workbooks `prepareLessonData`: the lesson fields plus the series header, the images
@@ -128,7 +134,7 @@ type Lesson = PrintLesson["lesson"] & Record<string, unknown>;
  * @param print The print data of one lesson.
  * @returns The Handlebars context.
  */
-function prepareLessonData(print: PrintLesson, look: "classic" | "chibi-quest"): Record<string, unknown> {
+function prepareLessonData(print: PrintLesson, look: "classic" | "chibi-quest"): PrintTemplateData {
   const lesson = print.lesson as Lesson;
   const legacy = Array.isArray(lesson.article_image_url) ? (lesson.article_image_url as unknown[]) : [];
   const articleImages: Img[] =
@@ -182,6 +188,8 @@ function prepareLessonData(print: PrintLesson, look: "classic" | "chibi-quest"):
     answer_key_page: ids.some((id) => ["comprehension-check", "vocabulary-practice", "sentence-practice"].includes(id)),
     look,
     chibi_quest: look === "chibi-quest",
+    score_show: look !== "chibi-quest" || scoreTotal > 0,
+    score_show_good: look !== "chibi-quest" || scoreTotal > 1,
     ...(lesson.vocab_fill ? { vocab_fill: vocabFill } : {}),
   };
 }
