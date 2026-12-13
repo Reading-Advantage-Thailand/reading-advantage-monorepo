@@ -88,6 +88,8 @@ describe("renderPrintLesson", () => {
     derived.push("header_strip", "lesson_sections", "answer_key_mc", "answer_key_vocab", "answer_key_sentence", "answer_key_page", "look", "chibi_quest", "number", "crossword", "word_search");
     // N11 (Workbooks 508a40e1): the chibi score box reads the scored items of the lesson.
     derived.push("score_total", "score_good", "score_review");
+    // S9.F4 (Workbooks f32514b1): the score box and the Good row read two flags.
+    derived.push("score_show", "score_show_good");
     const supplied = new Set([...Object.keys(legacyWorkbookLessonSchema.shape), "writing_practice_url", ...Object.keys(printLesson.lesson), ...derived]);
     const used = new Set<string>();
     type Node = { type: string; path?: { original: string; data?: boolean; depth?: number; parts?: unknown[] }; params?: Node[]; hash?: { pairs: { value: Node }[] }; program?: { body: Node[] }; inverse?: { body: Node[] }; body?: Node[] };

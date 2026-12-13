@@ -24,7 +24,7 @@ const printLookOf = (render as unknown as { printLookOf?: (print: unknown) => un
  * The Workbooks commit that the port pins. Round 3 (track primary_print_kit_look_sync_r3_20261213) moves it from
  * d9a83b24e981c754364b7fe919456b1e0abad243 to the newest commit that touches a kit path.
  */
-const PIN = "508a40e1f47e43bab2cda8c29310ae5488e0e3ec";
+const PIN = "f32514b1b99f189c485403440a0f8e8c6d7c3d6e";
 
 /** The 11 book series that print in the Chibi Quest look: Workbooks `CHIBI_QUEST_BOOKS` as series names. */
 const CHIBI_SERIES = [

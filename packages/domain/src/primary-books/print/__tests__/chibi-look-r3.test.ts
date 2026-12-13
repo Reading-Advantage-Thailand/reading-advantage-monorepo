@@ -18,9 +18,9 @@ const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "__fixtures__");
 const printLesson = printLessonSchema.parse(JSON.parse(readFileSync(join(dir, "origins-3.2-5@08bb160.json"), "utf8")));
 const kitFileText = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "kit.generated.ts"), "utf8");
 
-/** The Workbooks commit of the port and its commit date (`git show -s --format=%cI`). */
-const PIN = "508a40e1f47e43bab2cda8c29310ae5488e0e3ec";
-const PIN_DATE = "2026-12-13T14:50:41+07:00";
+/** The Workbooks commit of the port and its commit date (`git show -s --format=%cI`). The pin moved from 508a40e1 to f32514b1 (the only later commit on a kit path). */
+const PIN = "f32514b1b99f189c485403440a0f8e8c6d7c3d6e";
+const PIN_DATE = "2026-12-13T19:03:42+07:00";
 
 const squash = (text: string): string => text.replace(/\s+/g, " ").trim();
 const occurrences = (text: string, part: string): number => text.split(part).length - 1;
@@ -129,9 +129,8 @@ const OLD_PARTIAL_LINES = [
 
 /** The score box text of the chibi look by count of scored items: divider, then the three labels. The numbers are literal. */
 const CHIBI_SCORE: Record<number, [divider: string, excellent: string, good: string, review: string]> = {
-  // Workbooks clamps the two bands at 0 (`Math.max(total - 1, 0)`, `Math.max(total - 2, 0)`); a lesson with an empty list prints 0.
-  0: ["/ 0", "Excellent (0/0)", "Good (0/0)", "Review needed (0 or less)"],
-  1: ["/ 1", "Excellent (1/1)", "Good (0/1)", "Review needed (0 or less)"],
+  // Workbooks clamps the two bands at 0 (`Math.max(total - 1, 0)`, `Math.max(total - 2, 0)`). The counts 0 and 1 are
+  // superseded by f32514b1 (S9.F4): 0 prints no box and 1 prints no Good row. Their rows are in chibi-look-f32514b1.test.ts.
   2: ["/ 2", "Excellent (2/2)", "Good (1/2)", "Review needed (0 or less)"],
   3: ["/ 3", "Excellent (3/3)", "Good (2/3)", "Review needed (1 or less)"],
   4: ["/ 4", "Excellent (4/4)", "Good (3/4)", "Review needed (2 or less)"],
@@ -182,7 +181,7 @@ const withSeries = (print: PrintLesson, seriesName: string, extra: Record<string
   ({ ...structuredClone(print), seriesName, ...extra }) as PrintLesson;
 
 describe("kit round 3: the pin", () => {
-  it("kit is pinned at the Workbooks commit 508a40e1 (commit, date, header)", () => {
+  it("kit is pinned at the Workbooks commit f32514b1 (commit, date, header)", () => {
     expect(PRINT_KIT.commit).toBe(PIN);
     expect(PRINT_KIT.commitDate).toBe(PIN_DATE);
     expect(kitFileText.split("\n")[1]).toBe(`// Source: ${PRINT_KIT.sourceRepo} at ${PIN} (${PIN_DATE}).`);
@@ -311,7 +310,7 @@ describe("N11: the score box in the chibi look", () => {
     expect(read.block).toBe(expectedBlock(CHIBI_SCORE[4]!));
   });
 
-  it.each([0, 1, 2, 3, 5, 6])("N11 chibi %i scored items: the box and the three labels use that total", (count) => {
+  it.each([2, 3, 5, 6])("N11 chibi %i scored items: the box and the three labels use that total", (count) => {
     const read = readScoreBox(renderOf(withScoredItems(withSeries(printLesson, "Quest 6.2"), count)));
     expect(read.questionBoxes, "question boxes").toBe(count);
     expect(read.dividers, "score box divider").toEqual([CHIBI_SCORE[count]![0]]);

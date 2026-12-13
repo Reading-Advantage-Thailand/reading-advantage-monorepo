@@ -57,13 +57,13 @@ function parseRules(css: string): Array<{ selectors: string[]; declarations: Map
 }
 
 describe("round 3 review remediation", () => {
-  it("prints zero chibi bands and the classic fixed box when questions are absent", () => {
+  it("prints no chibi score box and the classic fixed box when questions are absent", () => {
     const absent = structuredClone(printLesson) as PrintLesson & { lesson: { comprehension_questions?: PrintLesson["lesson"]["comprehension_questions"] } };
     delete absent.lesson.comprehension_questions;
     const chibi = renderPrintLesson({ printLesson: { ...absent, seriesName: "Quest 6.2" } });
-    expect(squash(scoreBlock(chibi))).toContain(
-      "score-divider\">/ 0</span> </div> </div> <div class=\"performance-check\"> <div class=\"perf-option\"><span class=\"checkbox\"></span> Excellent (0/0)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Good (0/0)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Review needed (0 or less)",
-    );
+    // Workbooks f32514b1 (S9.F4): a chibi lesson with no questions prints no score box and no rating strip.
+    expect(scoreBlock(chibi)).toBe("");
+    for (const text of ["MY SCORE", "Excellent (", "Review needed ("]) expect(textWithoutStyles(chibi), text).not.toContain(text);
     const classic = renderPrintLesson({ printLesson: absent });
     expect(squash(scoreBlock(classic))).toContain(
       "score-divider\">/ 5</span> </div> </div> <div class=\"performance-check\"> <div class=\"perf-option\"><span class=\"checkbox\"></span> Excellent (5/5)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Good (4/5)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Review needed (3 or less)",

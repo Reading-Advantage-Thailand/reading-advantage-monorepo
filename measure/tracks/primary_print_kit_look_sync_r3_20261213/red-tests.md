@@ -173,3 +173,119 @@ m4 changes no printed text, because the classic branch of the partial ignores th
 ### The port SHA rule
 
 The closeout sends one port SHA that holds both `508a40e1` and `f2018d52`. `743bd3f21` is the first commit from which both stay held up to HEAD. `4432b443c` held both first, but `118bc0fad` removed the `f2018d52` read.
+
+## Addendum 2: f32514b1
+
+Added 2026-12-13 (session "Red · P1 T1.1 · primary_print_kit_look_sync_r3 · r3", route claude-agent/sonnet#high, run_id 10908). `phase_base_sha` 988d0ad18d057091ba2b68f8e8088331f75722e4. `role_base_sha` ee5c7ae3bf96beebe7045e65c91594d10c52a152.
+
+The PM ordered a Red row for the third Workbooks commit `f32514b1b99f189c485403440a0f8e8c6d7c3d6e` (task S9.F4, the score box for few items). The scope note, section 9, holds the diff, the rules, and the evidence that the classic output does not change. Expected values come from the Workbooks diff of `f32514b1`, the `508a40e1` partial text, and the pre-port classic partial. None comes from a run of the code under test.
+
+### Red command
+
+```
+pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print
+```
+
+Run through `heavy-run.sh -c`. Exit code: 1. Result: 8 test files (5 failed, 3 passed). 92 tests: 15 failed, 77 passed.
+Lint: `pnpm --filter @reading-advantage/domain exec eslint` on the 6 changed or new test files, exit 0. Types: `pnpm --filter @reading-advantage/domain exec tsc --noEmit`, exit 0.
+The tests need no new export. They read the kit and call `renderPrintLesson`.
+
+### The new test file
+
+`packages/domain/src/primary-books/print/__tests__/chibi-look-f32514b1.test.ts` (12 row ids, 24 tests).
+
+| Row | What it pins | Today |
+|-----|--------------|-------|
+| R-f32514b1-1 | Kit pin: commit `f32514b1b99f189c485403440a0f8e8c6d7c3d6e`, date `2026-12-13T19:03:42+07:00`, line 2 of `kit.generated.ts`. | Fails: the commit is `508a40e1…`. |
+| R-f32514b1-2 | The kit partial holds the whole new block once: `{{#if score_show}}`, box, strip, `{{#if score_show_good}}` around the Good row, closing tags, then the Turn & Talk block. The `{{else}}` branches keep `5`, `5/5`, `4/5`, `3`. | Fails: the block is not in the partial. |
+| R-f32514b1-3 (counts 0 to 6) | Chibi look (Quest 6.2): 0 prints no box, no strip, no "MY SCORE", no label, no divider; 1 prints `/ 1`, `Excellent (1/1)`, `Review needed (0 or less)` and no "Good"; 2 prints all three rows (`Good (1/2)`, `Review needed (0 or less)`); 3, 4, 5, 6 print the 508a40e1 text. The question boxes equal the count. | Fails for 0 and 1. Counts 2 to 6 pass: controls. |
+| R-f32514b1-4 | Chibi look with no list: no throw, no box, no strip, no "/ 0". | Fails: the box prints "/ 0". |
+| R-f32514b1-5 | One item: the labels are exactly Excellent and Review needed; two items: three rows. | Fails: three rows for 1. |
+| R-f32514b1-6 | The 11 chibi series: 0 items print no box, 1 item prints the two-row strip. | Fails. |
+| R-f32514b1-7 | Explicit `look`; the order chibi 0, chibi 1, classic 0, chibi 2, chibi 0, chibi 1, classic 1 (no state between renders). | Fails. |
+| R-f32514b1-8 | Control: the page stays well formed (div and section counts balance, no `{{`, no `score_show` text) and the Turn & Talk block stays for 0, 1, 2 items. | Passes (control). |
+| R-f32514b1-9 (counts 0 to 6) | Control: the classic look prints `/ 5`, the three fixed rows, one box, one strip, for every count. | Passes (7 controls). |
+| R-f32514b1-10 | Control: classic with no list keeps the fixed box. | Passes. |
+| R-f32514b1-11 | Control: the 5 classic series keep the fixed box for 0, 1, 2 items. No `{{`, no `score_show` in the classic document. | Passes. |
+| R-f32514b1-12 | The kit template replaced with `{{score_show}}\|{{score_show_good}}`: chibi series and explicit chibi look read `false\|false` for 0 and no list, `true\|false` for 1, `true\|true` for 2 to 6. Classic series and explicit classic look read `true\|true` for every count. | Fails: the fields are empty. |
+
+R-f32514b1-12 pins the field names and the classic `true`. The kit partial reads these names, so Green must use them. The classic `true` is the rule that keeps the classic score box.
+
+### Edits to existing test files (pin and superseded rows)
+
+The PM order allows the pin edits. The second group is needed because `f32514b1` replaces the 508a40e1 text for the counts 0 and 1 in the chibi look (scope note, section 9.6). Without these edits Green would see 5 old rows fail after the port, and Green cannot edit tests.
+
+| File | Edit | Today |
+|------|------|-------|
+| `chibi-look.test.ts` | `PIN` is now `f32514b1b99f189c485403440a0f8e8c6d7c3d6e`. | Fails: the kit is at `508a40e1…`. |
+| `chibi-look-r3.test.ts` | `PIN` and `PIN_DATE` are now `f32514b1…` and `2026-12-13T19:03:42+07:00`. The test name reads "f32514b1". | Fails for the same reason. |
+| `chibi-look-r3.test.ts` | N11 chibi N scored items: `it.each([0, 1, 2, 3, 5, 6])` is now `[2, 3, 5, 6]`; the table entries for 0 and 1 are removed (moved to R-f32514b1-3). | Passes today and after. The 0 and 1 rows moved. |
+| `chibi-look-f2018d52.test.ts` | R-f2018d52-1, -2, -5: `ZERO_BLOCK` is now the empty string (no box). The assertions of "/ 0" and "Excellent (0/0)" became "no MY SCORE, no label". The test names of -1 and -2 read "with no score box". The unused `chibiBlock` helper is removed. | Fail today (the box prints). Pass after the port. |
+| `green-r3-remediation.test.ts` | The absent-list test: the chibi part expects no box (it expected the "/ 0" block). The test name reads "prints no chibi score box and the classic fixed box when questions are absent". The classic part and the 120 and 121 question parts are unchanged. | Fails today. Passes after. |
+| `render.test.ts` | The "template fields" test also allows `score_show` and `score_show_good` (like T1 in round 3). | Passes today and after. Without the edit it fails after the port. |
+
+No edit changes a row that tests the classic look, B-4, the kit CSS, or the counts 2 to 6.
+
+### Failing tests today (15)
+
+R-f32514b1-1, R-f32514b1-2, R-f32514b1-3 (0), R-f32514b1-3 (1), R-f32514b1-4, R-f32514b1-5, R-f32514b1-6, R-f32514b1-7, R-f32514b1-12 (9 of the new file); `chibi-look.test.ts` "kit is pinned at the Workbooks commit of the port"; `chibi-look-r3.test.ts` "kit is pinned at the Workbooks commit f32514b1 (commit, date, header)"; R-f2018d52-1, R-f2018d52-2, R-f2018d52-5; `green-r3-remediation.test.ts` "prints no chibi score box and the classic fixed box when questions are absent".
+Each failure has the expected reason: the pin reads `508a40e1…`; the partial block is missing; the chibi box prints for 0 items (`score boxes: expected 1 to be 0`); the label list has 3 rows for 1 item; the flags read `|` instead of `false|false`.
+
+### Passing controls (77 of 92 tests)
+
+- New file: R-f32514b1-3 (counts 2, 3, 4, 5, 6), R-f32514b1-8, R-f32514b1-9 (7 counts), R-f32514b1-10, R-f32514b1-11.
+- The f2018d52 rows R-f2018d52-3, -4, -6 and the other tests of the 508a40e1 rows are unchanged: the B-4 rows, the N11 partial row, N11 chibi 2, 3, 4, 5, 6 questions, the 11 series, the explicit look, no state, the 6 classic count rows, C2, C3, and the classic golden test ("has a body equal to the Workbooks golden fixture"), `classic-score-context.test.ts`, `kit-guard.test.ts`.
+- The f2018d52 and 508a40e1 rows stay as controls only where their text is the same at `f32514b1` (see the superseded table above).
+
+### Simulated implementation
+
+I wrote a temporary local patch and removed it before the commit:
+
+- `kit.generated.ts`: `pnpm --filter @reading-advantage/domain exec tsx scripts/sync-print-kit.ts --commit f32514b1b99f189c485403440a0f8e8c6d7c3d6e` (38 font files, no font diff). The diff against HEAD is 4 lines: the header, the comprehension-check partial, `commit`, `commitDate`. `chibiCss` does not change.
+- `render.ts` (2 lines in `prepareLessonData`, set for both looks): `score_show: look !== "chibi-quest" || scoreTotal > 0,` and `score_show_good: look !== "chibi-quest" || scoreTotal > 1,`.
+- Run: 8 files, 92 of 92 tests pass. The classic golden test passes unchanged.
+- `git checkout -- render.ts kit.generated.ts` restored both files. They are not in the commit. `git status` shows no production change.
+
+### Mutations
+
+Each mutation was a temporary edit of the simulated patch (one at a time, whole print folder). Each makes at least one named test fail. No survivor remains. Failing tests are named by row id; "N11 …" and "R-f2018d52-…" are older rows.
+
+| Id | Mutation | Failing tests (main) |
+|----|----------|----------------------|
+| m1 | box hidden for 1 item (`show` is `> 1`) | R-f32514b1-3 (1), -5, -6, -7, -12 |
+| m2 | Good shown for 1 item (`good` is `> 0`) | R-f32514b1-3 (1), -5, -6, -7, -12 |
+| m3 | Good hidden for 2 items (`good` is `> 2`) | R-f32514b1-3 (2), -5, -7, -12, N11 chibi 2 |
+| m4 | show threshold dropped (`show` always true) | R-f32514b1-3 (0), -4, -6, -7, -12, R-f2018d52-1, -2, -5, green-r3 absent list |
+| m5 | good threshold dropped (`good` always true) | R-f32514b1-3 (1), -5, -6, -7, -12 |
+| m6 | classic affected: `show` reads the count for both looks | R-f32514b1-7, -9 (0), -10, -11, -12, N11 classic 0, R-f2018d52-3, -4, -5 |
+| m7 | classic affected: `good` reads the count for both looks | R-f32514b1-7, -9 (0, 1), -10, -11, -12, N11 classic 0 and 1, R-f2018d52-3, -4, -5 |
+| m8 | rule applied to the normal counts (`good` is `> 4`) | R-f32514b1-3 (2, 3, 4), -5, -7, -12, N11 chibi 4, 2, 3, 11 series |
+| m9 | rule applied to the normal counts (`show` is `> 4`) | R-f32514b1-3 (1 to 4), -5, -6, -7, -12, N11 chibi 4, 2, 3 |
+| m10 | flags swapped (`show > 1`, `good > 0`) | R-f32514b1-3 (1), -5, -6, -7, -12 |
+| m11 | flags set for the classic look only (chibi unset) | R-f32514b1-3 (1 to 6), -5, -6, -7, -12, N11 chibi rows |
+| m12 | absent list counts as 1 | R-f32514b1-4, -12, R-f2018d52-1, -5, -6, green-r3 absent list |
+| m13 | absent list counts as 5 | R-f32514b1-4, -12, R-f2018d52-1, -5, -6, green-r3 absent list |
+| m14 | flags not set at all | 42 tests, among them R-f32514b1-3, -9, -10, -11, -12 and the classic golden test |
+| m15 | `show` undefined for the classic look | R-f32514b1-7, -9 (all 7), -10, -11, -12, R-f2018d52-3, -4, -5 |
+| k1 | Good label uses the review count | R-f32514b1-2, -3 (2 to 6), -5, N11 rows |
+| k2 | Good row guarded by `score_show` | R-f32514b1-2, -3 (1), -5, -6, -7 |
+| k3 | box guarded by `score_show_good` | R-f32514b1-2, -3 (1), -5, -6, -7 |
+| k4 | classic Good text changed to `4/6` | R-f32514b1-2, -7, -9, -10, -11, N11 classic rows, classic golden test |
+| k5 | kit not synced (the 508a40e1 kit with the new `render.ts`) | R-f32514b1-1, -2, -3 (0, 1), -4 to -7, both pin rows, R-f2018d52-1, -2, -5 |
+| k6 | Review label uses the total | R-f32514b1-2, -3 (1 to 6), -5, N11 rows |
+| k7 | the guard wraps the strip only (the box always prints) | R-f32514b1-2, -3 (0), -4, -6, -7, R-f2018d52-1, -2, green-r3 absent list |
+| k8 | the Good guard also wraps the Review row | R-f32514b1-2, -3 (1), -5, -6, -7, -8 |
+| k9 | chibi divider reads the good count | R-f32514b1-2, -3 (1 to 6), -5, -6, -7, N11 rows |
+| k10 | classic divider reads `score_total` | R-f32514b1-2, -7, -9, -10, -11, N11 classic rows, classic golden test |
+| k11 | the Review row outside the strip guard (nesting broken) | the kit does not compile, 30 of 43 tests fail |
+
+m = a change in `render.ts`; k = a change in the kit partial or the kit pin. The runs for m1 to m15 and k1 to k11 are listed in the Red log.
+
+### What Green must provide
+
+No new export, no new file, no schema change. Do not edit the tests of this commit.
+
+- Pin: the kit moves to `f32514b1b99f189c485403440a0f8e8c6d7c3d6e` (commit date `2026-12-13T19:03:42+07:00`). Command from the repository root: `pnpm --filter @reading-advantage/domain exec tsx scripts/sync-print-kit.ts --commit f32514b1b99f189c485403440a0f8e8c6d7c3d6e`. Do not edit `kit.generated.ts` by hand. Expected generated diff: 4 lines (header, partial, `commit`, `commitDate`).
+- `render.ts`, `prepareLessonData`: set `score_show` and `score_show_good` for BOTH looks, with these rules: `score_show` is `look !== "chibi-quest" || scoreTotal > 0` and `score_show_good` is `look !== "chibi-quest" || scoreTotal > 1`. `scoreTotal` is `lesson.comprehension_questions?.length ?? 0` (the f2018d52 read stays). The three fields `score_total`, `score_good`, `score_review` stay for the chibi look only.
+- Optional: the `PRINT_KIT_COMMIT` mock in `apps/primary-advantage/.../print/__tests__/page.test.tsx` holds an old sha. It is a mock value.
+- The closeout sends one port SHA that holds 508a40e1, f2018d52, and f32514b1. The port SHA must contain all three. The first commit with the sync at `f32514b1` and the `score_show` lines will be that SHA.

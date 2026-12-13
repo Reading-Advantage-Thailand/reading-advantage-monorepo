@@ -107,3 +107,116 @@ dashboard/lib/template-renderer.ts, line 499
   - The card had no Red row for `f2018d52` that failed first. The Red row is `chibi-look-f2018d52.test.ts` (rows `R-f2018d52-1` to `R-f2018d52-6`). The proof is in `red-tests.md`, "Addendum: f2018d52".
 - **Port SHA rule:** the closeout sends one port SHA that holds both `508a40e1` (the pin and the B-4 and N11 text) and `f2018d52` (the `?? 0` read), and holds both in every later commit up to the closeout head. That commit is `743bd3f21`. `4432b443c` held both first, but `118bc0fad` removed the `f2018d52` read, so `4432b443c` is not a stable port SHA.
 - **Fact for the orchestrator:** Risk 2 in section 7 said that the tests do not pin the absent list. That was true at the first Red commit. The rows `R-f2018d52-1`, `-3`, `-5`, and `-6` now pin it.
+
+## 9. Third Workbooks commit f32514b1
+
+Added 2026-12-13 (addendum 2 Red round, PM order 19:30). The Workbooks branch holds a third commit for this card. Task S9.F4 (the score box for few items).
+
+Commit `f32514b1b99f189c485403440a0f8e8c6d7c3d6e` (2026-12-13T19:03:42+07:00), track `primary_v2_look_20261020`, phase S9 task S9.F4. Its parent is `ae8fd0bf07a1fa39a7bbda561585a0ea96423493`. `git show --stat f32514b1` lists three files: the two files below and the Workbooks digest file `dashboard/__tests__/fixtures/section-order-hashes.json` (Workbooks test data, not a kit path).
+Source: Workbooks read only (`git show`, `git log`, `git archive`). No Workbooks file changed.
+
+### 9.1 The exact diff
+
+`dashboard/lib/template-renderer.ts` (+6 lines, no deletion):
+
+```
+@@ type PreparedLessonData (after score_review)
++  /** Print the score box and the rating strip; the chibi-quest look prints them for 1+ scored items. */
++  score_show: boolean;
++  /** Print the "Good" band; the chibi-quest look omits it for 1 scored item, where it equals "Review needed". */
++  score_show_good: boolean;
+@@ prepareLessonData (after score_review: chibiQuest ? Math.max(scoreTotal - 2, 0) : undefined,)
++    score_show: !chibiQuest || scoreTotal > 0,
++    score_show_good: !chibiQuest || scoreTotal > 1,
+```
+
+`dashboard/templates/partials/primary/comprehension-check.html` (+4 lines, no deletion). Each new line starts at column 0 (a standalone block tag, so Handlebars removes the whole line):
+
+```
+@@ before <div class="score-box mt-4">
++{{#if score_show}}
+@@ before the "Good" row
++{{#if score_show_good}}
+@@ after the "Good" row
++{{/if}}
+@@ after the closing </div> of .performance-check
++{{/if}}
+```
+
+### 9.2 What the change does
+
+The rule has two flags. Both read `scoreTotal`, which is the length of `comprehension_questions` (0 when the list is absent or empty: f2018d52).
+
+| Flag | Chibi look | Classic look |
+|------|-----------|--------------|
+| `score_show` (the box "MY SCORE:" and the whole rating strip) | `scoreTotal > 0` | always `true` |
+| `score_show_good` (the "Good" row) | `scoreTotal > 1` | always `true` |
+
+Printed result for the chibi look (the text of the 508a40e1 partial is unchanged):
+
+| Scored items | Box and strip | Divider | Rows |
+|--------------|---------------|---------|------|
+| 0 or no list | not printed (no "MY SCORE", no strip) | none | none |
+| 1 | printed | `/ 1` | `Excellent (1/1)`, `Review needed (0 or less)` (no "Good") |
+| 2 | printed | `/ 2` | `Excellent (2/2)`, `Good (1/2)`, `Review needed (0 or less)` |
+| 3 | printed | `/ 3` | `Excellent (3/3)`, `Good (2/3)`, `Review needed (1 or less)` |
+| 4 | printed | `/ 4` | `Excellent (4/4)`, `Good (3/4)`, `Review needed (2 or less)` |
+| 5 | printed | `/ 5` | `Excellent (5/5)`, `Good (4/5)`, `Review needed (3 or less)` |
+| 6 | printed | `/ 6` | `Excellent (6/6)`, `Good (5/6)`, `Review needed (4 or less)` |
+
+The thresholds are 0 and 1. Counts 2 and more print what 508a40e1 printed. The three fields `score_total`, `score_good`, and `score_review` keep their values (chibi look only, minimum 0). The `{{else}}` branches keep `5`, `5/5`, `4/5`, and `3`.
+
+Why: with 0 items the 508a40e1 box said "0/0" for three bands. With 1 item the "Good (0/1)" band and the "Review needed (0 or less)" band both covered the score 0 (Workbooks Review A finding R-A1). No printed book has such a lesson: the Workbooks plan says every lesson of the 11 chibi books has 4 scored items (154 of 154).
+
+### 9.3 Where each line lands
+
+| Workbooks line | Kit path? | Lands in |
+|----------------|-----------|----------|
+| Four lines of `comprehension-check.html` | Yes (`PRINT_KIT_PATHS.partialsDir`, `dashboard/templates/partials/primary/`) | `kit.generated.ts` (`partials["primary/comprehension-check"]`), by the sync script. 4 generated lines change: header, partial, `commit`, `commitDate`. `chibiCss` and the fonts do not change. |
+| Six lines of `template-renderer.ts` | No | `render.ts`, `prepareLessonData`: a hand port. |
+
+Hand port, exact (note: the monorepo `render.ts` names the look `look`, and it has no `chibiQuest` variable):
+
+```
+score_show: look !== "chibi-quest" || scoreTotal > 0,
+score_show_good: look !== "chibi-quest" || scoreTotal > 1,
+```
+
+Both fields are set for BOTH looks. The classic look must get `true`. If Green sets the fields for the chibi look only, the classic partial reads `undefined` and prints no score box. The classic golden test catches this.
+The monorepo `render.test.ts` "template fields" test lists the fields that the render step supplies. It must also allow `score_show` and `score_show_good` (this Red commit adds them).
+
+### 9.4 The pin moves
+
+The pin moves from `508a40e1f47e43bab2cda8c29310ae5488e0e3ec` to `f32514b1b99f189c485403440a0f8e8c6d7c3d6e`. Reason: `f32514b1` changes one kit path (`templates/partials/primary/comprehension-check.html`). `latestKitCommit` and `sync-print-kit.ts --check` report `f32514b1` as newer than `508a40e1`.
+
+Workbooks commits between `508a40e1` (exclusive) and `f32514b1` (inclusive): 62. `git log 508a40e1..f32514b1 -- <the 8 PRINT_KIT_PATHS>` lists ONE commit: `f32514b1` itself. The other 61 touch Adventure rebuilds, Workbooks tests, judge records, and Workbooks measure files. So no commit between the two pins changes the kit, and the sync at `f32514b1` carries only the S9.F4 partial change. `f2018d52` (not a kit path) is one of the 61 and has no kit effect.
+The sync needs a Workbooks kit path with no local change. `git status -- <kit paths>` in Workbooks was clean, and the sync ran without a refusal.
+
+### 9.5 Does the classic output change?
+
+No, for every lesson and every count, in both repositories. Evidence:
+
+1. Workbooks, throwaway copies (`git archive` of `dashboard/` at `f32514b1^` = `ae8fd0bf` and at `f32514b1`, with the Workbooks `node_modules` and content linked read only). A temporary test rendered 54 documents with `renderMultipleLessons` and the Workbooks code of each commit:
+   - 15 real classic lessons (Quest 4, Origins 2, Origins 3.1, Origins 3.2, Adventures 1.0: lessons 1 to 3 of each), type `primary` and type `secondary` (30 documents). Each of these lessons has 4 questions.
+   - A synthetic lesson (Adventure 9.3 lesson 1) with 0, 1, 2, 3, 4, 5, 6 and no list of questions: 8 counts in the classic `primary` print and in the classic `secondary` print (16 documents), and in the chibi look (8 documents).
+   - Result: all 46 classic documents are byte-identical before and after. In the chibi look, only the counts 0 and "no list" (the whole box and strip is gone) and 1 (the "Good (0/1)" row is gone) differ. Counts 2 to 6 are byte-identical in the chibi look too.
+2. The Workbooks digest file: `git show f32514b1 -- section-order-hashes.json` changes 3 lines. All 3 are `*/chibi-quest` keys (SPARSE, ABSENT, LEGACY: lessons with few items). Every `primary` and `secondary` key keeps its digest.
+3. The Workbooks tests `section-order-regression.test.ts` and `chibi-quest-score-box.test.ts` at `f32514b1`: 2 files, 48 tests pass (including R39 and R43, the classic score block digests).
+4. Monorepo: with the kit at `f32514b1` and the hand port, the classic golden test ("has a body equal to the Workbooks golden fixture") passes unchanged. See red-tests.md, Addendum 2.
+
+So the classic golden stays byte-identical. A classic lesson with a normal count (4 or 5) does not change. A classic lesson with a few-item count does not change either, because both flags are `true` for the classic look. No STOP condition applies.
+No real lesson has a few-item count: all 154 chibi lessons have 4 items (Workbooks R40). The three real lessons that task 2.1 compared have 4 items each.
+
+### 9.6 Effect on the older rows of this card (conflict, with a default)
+
+The PM order said that the rows of f2018d52 and 508a40e1 must still pass after the port. For the chibi look with 0 items and with 1 item this cannot hold. `f32514b1` replaces the 508a40e1 result for these counts:
+
+| Old row | Old expected text | Text at f32514b1 |
+|---------|-------------------|------------------|
+| `chibi-look-r3.test.ts` N11 chibi 0 scored items | `/ 0`, `Excellent (0/0)`, `Good (0/0)`, `Review needed (0 or less)` | no box, no strip |
+| `chibi-look-r3.test.ts` N11 chibi 1 scored items | `Good (0/1)` present | no "Good" row |
+| `chibi-look-f2018d52.test.ts` R-f2018d52-1, -2, -5 (chibi part) | `/ 0` block (absent list, empty list) | no box, no strip |
+| `green-r3-remediation.test.ts` "prints zero chibi bands ... when questions are absent" (chibi part) | `/ 0` block | no box, no strip |
+
+Default applied (no PM wait): this Red commit updates these rows to the f32514b1 text, so they fail today and pass after the port. Green cannot edit tests. The 0-item and 1-item rows are now in `chibi-look-f32514b1.test.ts`. The edits are listed in red-tests.md, Addendum 2. If the PM prefers to keep the 508a40e1 text for these counts, the order is wrong: the Workbooks code at `f32514b1` prints no box for 0 items.
+The rows R-f2018d52-3, -4, -6 (classic, fields) and the classic parts of -5 stay unchanged and pass after the port.

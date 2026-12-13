@@ -24,16 +24,15 @@ const withoutStyles = (html: string): string => html.replace(/<style[\s\S]*?<\/s
 const scoreBlock = (html: string): string =>
   squash(withoutStyles(html).match(/<div class="score-box[\s\S]*?<div class="performance-check">[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? "");
 
-/** The score block of the chibi look for a total, a good value, and a review value (508a40e1 partial). */
-const chibiBlock = (total: string, good: string, review: string): string =>
-  `<div class="score-box mt-4"> <span class="score-label">MY SCORE:</span> <div class="score-circles"> <span class="score-circle"></span> <span class="score-divider">/ ${total}</span> </div> </div> <div class="performance-check"> <div class="perf-option"><span class="checkbox"></span> Excellent (${total}/${total})</div> <div class="perf-option"><span class="checkbox"></span> Good (${good}/${total})</div> <div class="perf-option"><span class="checkbox"></span> Review needed (${review} or less)</div> </div>`;
-
 /** The fixed score block of the classic print (pre-port kit partial, 4432b443c^). */
 const CLASSIC_BLOCK =
   '<div class="score-box mt-4"> <span class="score-label">MY SCORE:</span> <div class="score-circles"> <span class="score-circle"></span> <span class="score-divider">/ 5</span> </div> </div> <div class="performance-check"> <div class="perf-option"><span class="checkbox"></span> Excellent (5/5)</div> <div class="perf-option"><span class="checkbox"></span> Good (4/5)</div> <div class="perf-option"><span class="checkbox"></span> Review needed (3 or less)</div> </div>';
 
-/** The zero block: f2018d52 reads a lesson with no questions as total 0, and the minimum of the bands is 0. */
-const ZERO_BLOCK = chibiBlock("0", "0", "0");
+/**
+ * The zero block: f2018d52 reads a lesson with no questions as total 0. Since Workbooks f32514b1 (S9.F4) the chibi
+ * look prints no score box and no rating strip for total 0, so the block is empty. 508a40e1 printed "/ 0" here.
+ */
+const ZERO_BLOCK = "";
 
 /** A lesson whose comprehension list is absent. */
 function withoutQuestions(): PrintLesson {
@@ -52,26 +51,20 @@ function withEmptyQuestions(): PrintLesson {
 const CHIBI_SERIES = "Quest 6.2";
 
 describe("Workbooks f2018d52: the score total of a lesson with no questions", () => {
-  it("R-f2018d52-1 prints the chibi total 0 for an absent list and does not throw", () => {
+  it("R-f2018d52-1 prints the chibi look with no score box for an absent list and does not throw", () => {
     const html = renderPrintLesson({ printLesson: { ...withoutQuestions(), seriesName: CHIBI_SERIES } });
     expect(html).toContain('<body class="look-chibi-quest">');
     const block = scoreBlock(html);
-    expect(block).toContain('<span class="score-divider">/ 0</span>');
-    expect(block).toContain("Excellent (0/0)");
-    expect(block).toContain("Good (0/0)");
-    expect(block).toContain("Review needed (0 or less)");
     expect(block).toBe(ZERO_BLOCK);
+    for (const text of ["MY SCORE", "score-divider", "Excellent (", "Good (", "Review needed ("]) expect(withoutStyles(html), text).not.toContain(text);
   });
 
-  it("R-f2018d52-2 prints the chibi total 0 for an empty list and does not throw", () => {
+  it("R-f2018d52-2 prints the chibi look with no score box for an empty list and does not throw", () => {
     const html = renderPrintLesson({ printLesson: { ...withEmptyQuestions(), seriesName: CHIBI_SERIES } });
     expect(html).toContain('<body class="look-chibi-quest">');
     const block = scoreBlock(html);
-    expect(block).toContain('<span class="score-divider">/ 0</span>');
-    expect(block).toContain("Excellent (0/0)");
-    expect(block).toContain("Good (0/0)");
-    expect(block).toContain("Review needed (0 or less)");
     expect(block).toBe(ZERO_BLOCK);
+    for (const text of ["MY SCORE", "score-divider", "Excellent (", "Good (", "Review needed ("]) expect(withoutStyles(html), text).not.toContain(text);
   });
 
   it("R-f2018d52-3 keeps the classic fixed score box for an absent list and does not throw", () => {
