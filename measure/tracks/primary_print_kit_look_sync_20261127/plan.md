@@ -24,4 +24,10 @@ The archived print kit track is `primary_parity_print_lesson_20261011`.
   - Evidence (orchestrator): `node scripts/ci/affected-apps.mjs` on the unpushed range lists accounts, codecamp-advantage, marketing, primary-advantage, reading-advantage, sales-advantage and workbooks. It lists no www-reading-advantage, so there is no direct deploy. The gated apps would build no-traffic candidates.
 ## Phase 2: Compare and report
 
-- [~] 2.1 Compare and report: print one Primary lesson with the kit and compare it with the Workbooks print of the same lesson at the pinned commit; record the comparison path under this task; push to master as the repository allows (no deploy); send the commit SHA to the PM. Evidence: the comparison path and the SHA.
+- [x] 2.1 Compare and report: print one Primary lesson with the kit and compare it with the Workbooks print of the same lesson at the pinned commit; record the comparison path under this task; push to master as the repository allows (no deploy); send the commit SHA to the PM. Evidence: the comparison path and the SHA. `642936e`
+  - Evidence: lesson Quest 6.2 lesson 5 "Ben, Meet Me at Ten" (q6-2/5). Comparison path: `measure/tracks/primary_print_kit_look_sync_20261127/print-check/comparison.md`.
+  - Evidence: the kit body equals the Workbooks body at the pin d9a83b24e981c754364b7fe919456b1e0abad243 (whitespace normalized, 77217 characters each). Allowed differences: the QR mask (2 codes), the font src URL against the data URL, the head script (Paged.js against the print bridge).
+  - Evidence: the look CSS is equal except the font-face src. The body class look-chibi-quest is in both. Each body holds one .chibi-step3-keep. Step 3 divs: 30 of 30. Whole body: 319 of 319.
+  - Evidence: PDFs (Chrome A4 plain print) hold 15 pages each (kit 1745078 bytes, Workbooks 1745091 bytes). The text is equal on every page. Page images at 50 dpi: 13 of 15 are byte-equal. Pages 4 and 12 differ only in the QR box.
+  - Not verified: a real browser print page, the other 13 lessons, and the pictures (the pictures use local /api/files URLs because l05.json has db.new.articleId and no db.legacy).
+- [b] 2.2 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. deferred:closeout Task 2.2
