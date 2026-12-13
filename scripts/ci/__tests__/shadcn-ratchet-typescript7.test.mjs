@@ -127,6 +127,44 @@ function overridesBlock(text) {
 }
 
 /**
+ * The override keys whose version other upgrade cards move. The Next 16.5.1
+ * merge and the test runner 5.1.2 upgrade moved their pins, and the block
+ * comparison went red on each of them.
+ */
+const OTHER_CARD_PINS = [
+  "drizzle-orm",
+  "next",
+  "react",
+  "react-dom",
+  "vitest",
+  "vite",
+  "typescript",
+];
+
+/**
+ * Drops the override lines that other upgrade cards move.
+ *
+ * The ratchet guards the exception set, not the version pins of the other
+ * cards. A full block comparison held old numbers and failed on every upgrade
+ * card. The exception-set lines stay in the comparison, and the root
+ * TypeScript pin stays guarded by the installed-version precondition above.
+ *
+ * @param {string} block The block text.
+ * @returns {string} The block text without the other cards' pin lines.
+ */
+function withoutOtherCardPins(block) {
+  return block
+    .split("\n")
+    .filter(
+      (line) =>
+        !OTHER_CARD_PINS.some((pin) =>
+          new RegExp(`^\\s*"?${pin}"?:\\s`).test(line),
+        ),
+    )
+    .join("\n");
+}
+
+/**
  * Find the trimmed `typescript5` declaration line in a manifest text.
  *
  * @param {string} text The manifest text.
@@ -246,11 +284,13 @@ describe("the negative control", () => {
 });
 
 describe("the exception set at the base commit", () => {
-  it("keeps the pnpm-workspace.yaml overrides block unchanged", () => {
-    const current = overridesBlock(
-      readFileSync(join(REPO_ROOT, "pnpm-workspace.yaml"), "utf8"),
+  it("keeps the pnpm-workspace.yaml overrides block unchanged, except for the pins other cards move", () => {
+    const current = withoutOtherCardPins(
+      overridesBlock(readFileSync(join(REPO_ROOT, "pnpm-workspace.yaml"), "utf8")),
     );
-    const base = overridesBlock(gitShow("pnpm-workspace.yaml"));
+    const base = withoutOtherCardPins(
+      overridesBlock(gitShow("pnpm-workspace.yaml")),
+    );
 
     expect(base.length).toBeGreaterThan(0);
     expect(current).toBe(base);
