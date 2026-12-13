@@ -30,4 +30,4 @@ Started 2026-12-13: typescript7_native_migration_20260710 is archived (2026-12-0
   - "- **Inner loops**: Red and Green inner loops run `vitest --changed <base>` (Vitest 5.1: runs only the tests that a change can affect); add `--since-last-run` for a re-run."
   - "- **Gates**: gates (role gates, phase acceptance, closeout) run the full suite, never `--changed`."
   - The lines reach master with the merge of task 1.5.
-- [ ] 1.5 Commit, push, and record the commit on each task.
+- [~] 1.5 Commit, push, and record the commit on each task.
