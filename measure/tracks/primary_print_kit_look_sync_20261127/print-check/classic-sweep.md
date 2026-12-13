@@ -26,7 +26,7 @@ Origins 1, Origins 2, Origins 3.1 and Quest 4 have no golden file at the pin. On
 
 | Check | Result |
 |-------|--------|
-| Workbooks render at the pin (`answerKey: false`, classic) vs `lesson-05-no-key.html` | Byte-equal (836716 bytes each) |
+| Workbooks render at the pin (`answerKey: false`, classic) vs `lesson-05-no-key.html` | Equal (836716 characters, 838242 bytes, each) |
 | Kit body vs golden body, whitespace normalized, QR reduced to its width | Equal |
 | Print CSS blocks of the kit, Workbooks and golden | Equal |
 
