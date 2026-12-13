@@ -112,8 +112,11 @@ Each Red task writes one group of tests. Exactly one later Green task makes that
 
 The order is fixed: review first, then the final measurement, scope check, and runtime check. If Task 4.1 or a later task changes code, repeat Tasks 3.5, 4.2, 4.3, and 4.4 on the final tree. An old build or an old scope check is not evidence.
 
-- [~] Task 4.1: Independent review
+- [x] Task 4.1: Independent review — Review ran at d67611c25: side a fail (3 Blockers A-1 to A-3, Majors A-4 to A-6), side b pass (3 Majors B-1 to B-3); results `review-a-d67611c.json` and `review-a-duel-d67611c.json`; fresh builds met T-1 to T-3; remediation follows.
   - [ ] One fresh review subagent reads the diff, the tests, the runtime script of Task 3.8, `baseline.md`, and the interim numbers. Use a model other than the author model. Findings go to `plan-review.md`. Fix every Critical and High finding.
+- [~] Task 4.1r (Red): Tests for the review findings
+- [ ] Task 4.1r (Green): Fix the review findings
+- [ ] Task 4.1r (Review): Repeat the review on the corrected head
 - [ ] Task 4.2: After measurement
   - [ ] Run the command of record on the final tree with label `bundle-after`. Run `--assert-lazy`, `--marker-chunks`, and `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after`.
   - [ ] Build the same tree again with label `bundle-after-2`. Run `node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. Record the result as T-4 (report only).
