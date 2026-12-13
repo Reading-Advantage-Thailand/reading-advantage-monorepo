@@ -1,0 +1,48 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 2: Lazy lesson phases and games
+phase_base_sha: 4f76908ca06493437bd98459a3abca66758585bb
+role_base_sha: 4f76908ca06493437bd98459a3abca66758585bb
+baseline_sha: 4f76908ca06493437bd98459a3abca66758585bb
+head: 4050f0c91e61d71456c6900d23b74272cf61b297
+commits:
+  - 4f76908ca06493437bd98459a3abca66758585bb — plan marker commit; prior Task 2.1 evidence and Task 2.2 start
+  - 6964a97ec57260f6e19a44742f9d8040bd5d7390 — initial Task 2.2 tests and Red record
+  - 4050f0c91e61d71456c6900d23b74272cf61b297 — corrected tests and completed simulation/mutation evidence
+
+tests_run:
+  - command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles --runInBand'
+    exit_code: 1
+    result: 7 suites failed; 90 failed, 9 passed, 99 total
+    Task 2.1 failing groups: 16 `lb1-lazy-phases` cases; 24 `lb1-loader-identity` cases; 17 phase `lb2-dynamic-options` cases; 6 `lazy-phases` static checks; S3 closure rule.
+    Task 2.2 failing groups: 20 bar cases (phase-area id; mount and resume safe prefetch; 14 saved-phase prefetch cases; lookahead; false-prefetch success; transition ordering); 3 boundary cases; 2 static-import checks; S2 closure rule.
+    passing: 9 unchanged-behavior and fixture controls, including corrected skip request-order behavior.
+  - temporary correct implementation (not committed; all production edits restored/deleted before Red)
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles --runInBand'
+    exit_code: 0
+    result: 7 suites passed; 99 tests passed, 99 total
+  - mutation proof (each individual mutation exited nonzero and failed the named test):
+    - Delay skip phase change until after the lesson PUT: `shows the phase destination before skip PUT settles and keeps it after a failed PUT`
+    - Remove transition safe-prefetch await: `keeps the old phase until a successful save and its phase prefetch settle`
+    - Remove boundary wrapper: `catches a rejected React.lazy phase in the lesson bar`
+    - Make `onReload` a no-op: `calls the provided onReload callback`
+    - Use raw prefetch for lookahead: `uses the safe wrapper for background lookahead and contains its rejection`
+    - Swap phase 7 and 8 in the switch: `prefetches saved phase 7 before showing it`
+    - Remove phase-area test id: `marks the phase area with lesson-phase-area`
+    - Replace skeleton with null: `keeps phase-skeleton visible while saved phase prefetch is pending`
+  - ESLint: targeted command via heavy-run, exit 0; 7 `require()` warnings, 0 errors
+  - check-types: `pnpm --filter reading-advantage check-types` via heavy-run, exit 0; no TypeScript diagnostics
+
+files_changed:
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-static-imports.test.ts
+  - apps/reading-advantage/__tests__/lazy-bundles/lb-closure-scan.test.ts
+  - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-2-2.md
+  - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-4050f0c.log
+plan_updates: No plan edit in this round. Prior plan-marker commit 4f76908 recorded Task 2.1 evidence and set Task 2.2 to [~].
+known_failures: The final Red has 90 intentional failures. Task 2.1: 64 failures for absent skeleton/lazy-phase modules and edges. Task 2.2: 26 failures for the missing lazy bar integration, test id, safe prefetch behavior, and boundary. No corrected test fails for a mock-resolution or request-order error.
+handoff: Green Task 2.3 adds `apps/reading-advantage/components/lesson/phases/phase-skeleton.tsx` (named prop-free `PhaseSkeleton`, `data-testid="phase-skeleton"`, existing skeleton markup at lesson-progress-bar.tsx:619-628) and `lazy-phases.tsx` (`PHASE_LOADERS` keys 1–14, 14 named `LazyPhase1`–`LazyPhase14` exports using `dynamic(PHASE_LOADERS[N], { loading: PhaseSkeleton, ssr: false })`, plus raw `prefetchPhase` and never-rejecting `tryPrefetchPhase`; plan lines 56–59, spec FR-1 lines 95–101). Green Task 2.4 updates `lesson-progress-bar.tsx`: replace static phase imports with lazy exports while retaining the switch, render `PhaseSkeleton`, add `data-testid="lesson-phase-area"` at the phase-area div near line 617, follow mount/resume/transition/skip/lookahead prefetch policy in spec FR-1 lines 102–112, and wrap phase content with a new `phase-load-boundary.tsx`. Export `PhaseLoadBoundary` with `children` and optional `onReload`; show “Something went wrong” and “Reload lesson”; default `onReload` calls `window.location.reload()` (plan lines 60–63, spec FR-1 lines 113–116). All production files from the temporary simulation were restored or deleted; no production path is modified or added.
+END_MEASURE_AGENT_RESULT
