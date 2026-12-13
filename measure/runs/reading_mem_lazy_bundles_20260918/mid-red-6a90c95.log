@@ -1,22 +1,27 @@
 MEASURE_AGENT_RESULT
 role: mid-red
-status: pass
+status: blocked
 track: reading_mem_lazy_bundles_20260918
 phase: Phase 4: After measurement and review
 phase_base_sha: 6a90c95078baecc8752abb1611f75297c8738f6c
 role_base_sha: 6a90c95078baecc8752abb1611f75297c8738f6c
 baseline_sha: 6a90c95078baecc8752abb1611f75297c8738f6c
-head: 713c70aa3965b7cbb5cfd607a7f27b04b8274d45
+head_before_receipt: cb13997060c7237b5ac0be3eea64c2eb07b36b78
+route: openai/gpt-6-luna#high
+run_id: 11070
+round: 3
 commits:
-  - 90254412d11b0864057bcfd93fa34dfff650cbab test(lazy): add remaining Red tests for repeat review (track_id: reading_mem_lazy_bundles_20260918)
-  - 538e07808cc4caed8a61e2bc1ed33ca1b2e36c39 docs(measure): record repeat-review Red test evidence (track_id: reading_mem_lazy_bundles_20260918)
-  - cfb3ba705 test(lazy): guard Start prefetch order (track_id: reading_mem_lazy_bundles_20260918)
-  - 713c70aa3965b7cbb5cfd607a7f27b04b8274d45 docs(measure): refresh repeat-review Red evidence (track_id: reading_mem_lazy_bundles_20260918)
+  - 10a17768d test(lazy): close repeat-review mutation gaps (track_id: reading_mem_lazy_bundles_20260918)
+  - 4e8cc5f07 docs(measure): record Red proofs for repeat review (track_id: reading_mem_lazy_bundles_20260918)
 tests:
-  - path: apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx, apps/reading-advantage/__tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx, apps/reading-advantage/__tests__/lazy-bundles/lb5-lodash-parity.test.ts, apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
+  - path: temporary implementation; __tests__/lazy-bundles, __test__/rating-popup-local-state.test.tsx, __tests__/scripts
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts --runInBand --silent'
+    exit_code: 0
+    result: 19 suites passed; 250 tests passed.
+  - path: restored production; four focused suites
     command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'
     exit_code: 1
-    result: 4 suites; 14 failed; 78 passed; 92 tests total. Failures are expected Red results.
+    result: four suites; 14 failed; 79 passed; 93 tests total. All 14 failures are the expected Red findings.
     failing:
       - refuses duplicate host with a remote last value before accepting the target
       - refuses mixed duplicate hostaddr before accepting the target
@@ -32,27 +37,61 @@ tests:
       - uses only the validated argv database URL for every database client
       - checks the target before opening the injected database client
       - leaves phase 13 usable after a rejected Skip request
-  - path: targeted lint
-    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts'
+  - path: targeted ESLint on the four changed test files
     exit_code: 0
-    result: 0 errors; 23 require-import warnings.
-  - path: targeted type check
-    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    result: zero errors; 23 require-import warnings.
+  - path: 'cd apps/reading-advantage && pnpm run check-types'
     exit_code: 0
     result: no diagnostics.
-files_changed:
-  - apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx
-  - apps/reading-advantage/__tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx
-  - apps/reading-advantage/__tests__/lazy-bundles/lb5-lodash-parity.test.ts
+gate:
+  command: RED_TEST_COMMAND='/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts"' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role mid-red --track reading_mem_lazy_bundles_20260918 --phase "Phase 4: After measurement and review" --baseline 6a90c95078baecc8752abb1611f75297c8738f6c --log-file measure/runs/reading_mem_lazy_bundles_20260918/mid-red-6a90c95.log
+  output: INFO: no heavy-run wrapper found; running gate commands directly; PASS: mid-red gate passed
+breakage_proof: Temporary URL validation rejected duplicate host/hostaddr values, unsupported schemes, socket paths, and username overrides before connecting. Injected main used only argv dbUrl, checked fixture rows before login/reset, and passed all 250 track tests. The temporary Skip catch passed the rejected-request test and restored controls after 500 ms.
+mutation_table:
+  M1: NOT RUN
+  M2: NOT RUN
+  M3: NOT RUN
+  M4: NOT RUN
+  M5: NOT RUN
+  M6: NOT RUN
+  M7: NOT RUN
+  M8: NOT RUN
+  M9: NOT RUN
+  M10: NOT RUN
+  M11: NOT RUN
+  M12: NOT RUN
+  M13: NOT RUN
+  M14: NOT RUN
+  M15: NOT RUN
+  M16: NOT RUN
+  N1: NOT RUN
+  N2: NOT RUN
+  N3: NOT RUN
+  N4: NOT RUN
+  N5: NOT RUN
+  N6: NOT RUN
+  N7: NOT RUN
+  N8: NOT RUN
+  N9: NOT RUN
+  N10: NOT RUN
+  N11: NOT RUN
+  N12: NOT RUN
+  N13: NOT RUN
+  N14: NOT RUN
+  N15: NOT RUN
+  N16: NOT RUN
+gaps:
+  - Reviewer narrative describes mutation behavior, but the cited review artifacts do not include the requested exact Perl edit recipes.
+  - Phase 14 has no visible Back control. The rejected-Skip test checks that previousPhase and nextPhase controls become enabled after the 500 ms lock.
+  - The DATABASE_URL mismatch test passes at HEAD, so the existing guard satisfies that behavior; no false Red claim is made.
+files:
   - apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
   - measure/tracks/reading_mem_lazy_bundles_20260918/plan.md
   - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1s.md
   - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-6a90c95.log
-plan_updates: Task 4.1s remains [~]. The Red record lists current failures and passing controls. A passing Start-prefetch test records behavior already present at HEAD.
-remaining_failures: The 14 named tests above fail. No temporary Green proof or mutation proof is claimed. The phase-14 transition reset has no visible control because phase 14 renders no Back control.
-handoff: Green can use the recorded main({ argv, env, deps }) contract. Fix the URL guard bypasses, dependency-injected runtime path, and rejected-Skip recovery. The Start-prefetch control already passes. Preserve unrelated dirty work.
 dirty_paths:
-  - generated or ignorable: apps/accounting/next-env.d.ts, apps/activity-vinext-fixture/next-env.d.ts, apps/marketing/next-env.d.ts, .pnpm-store/, .generated/, .qa-tmp/, .tmp-playwright/, .tmp/, apps/advantage-games/test-results/, test-results/.
-  - unrelated user work preserved: apps/www-reading-advantage/AGENTS.md; packages/advantage-play-kit-3d changes; remaining untracked paths from git status.
+  - generated_or_ignorable: apps/accounting/next-env.d.ts, apps/activity-vinext-fixture/next-env.d.ts, apps/marketing/next-env.d.ts, local caches and test outputs.
+  - unrelated_user_work_preserved: apps/www-reading-advantage/AGENTS.md, packages/advantage-play-kit-3d changes, remaining untracked paths.
+handoff: Can the orchestrator provide exact Perl edit recipes for M1–M16 and N1–N16, or authorize equivalent mutations derived from the reviewer narratives? Options: provide the recipes; authorize derived mutations.
 END_MEASURE_AGENT_RESULT
-RESULT: PASS
+RESULT: FAIL
