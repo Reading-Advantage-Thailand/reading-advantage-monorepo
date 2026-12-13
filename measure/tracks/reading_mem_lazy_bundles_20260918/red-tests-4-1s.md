@@ -148,3 +148,34 @@ The loop ran the control first, then each requested mutation through the heavy-r
 | M16 | Pass the article ID as Phase 8's user ID. | `passes phase identity and completion to phase 8, then saves its user and article IDs` |
 
 The table covers the production-code mutations requested in batch A. Runtime-script mutations are not part of this batch. The initial control found the existing Red failure `leaves phase 13 usable after a rejected Skip request`; the new transition-lock test passed at the unmutated production source.
+
+## Round 6: runtime mutation batch B and final Red result
+
+The temporary implementation was applied to the runtime script and the Skip handler. It validated the target before connecting, injected `database.createClient`, API, browser, and case-runner dependencies, used only the validated argv URL, checked fixture rows before login or deletion, and caught rejected Skip requests. The full command passed 19 suites and 251 tests. Both production files were restored before final tests and commits.
+
+| Mutation | Derived effect | Catching test |
+|---|---|---|
+| N13 | Remove the `host` and `hostaddr` query checks from fixture validation. | `refuses remote host override before accepting the target`; `refuses remote hostaddr override before accepting the target` |
+| N14 | Remove the `DATABASE_URL` versus `--db-url` comparison. | `rejects a DATABASE_URL that differs from the validated argv target` |
+| N15 | Catch and suppress the preflight validation error, then continue. | `rejects a host override before connect, login, writes, or deletes`; `checks the target before opening the injected database client` |
+| M1 | Remove the preflight validation call from injected `main`. | `rejects a host override before connect, login, writes, or deletes`; `checks the target before opening the injected database client` |
+| M-A | Move target validation after the injected database connection. | `rejects a host override before connect, login, writes, or deletes`; `checks the target before opening the injected database client` |
+| M-B | Give the injected database client a URL other than the validated argv URL. | `uses only the validated argv database URL for every database client` |
+
+N15's first Perl expression did not apply. The corrected expression applied, and both named tests failed. No test was needed for batch B.
+
+### Final Red command
+
+Command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts --runInBand --silent'`.
+
+Exit 1. The run reported 19 suites: 17 passed and 2 failed. It ran 251 tests: 237 passed and 14 failed. The 14 failures are the expected Red findings:
+
+- URL safety: `refuses duplicate host with a remote last value before accepting the target`; `refuses mixed duplicate hostaddr before accepting the target`; `refuses local first hostaddr and remote last hostaddr before accepting the target`; `refuses non-Postgres protocol before accepting the target`; `refuses Unix socket host query before accepting the target`; `refuses Unix socket URL form before accepting the target`; `refuses username override before accepting the target`.
+- Injected main: `rejects a host override before connect, login, writes, or deletes`; `missing demo user causes no login, writes, or fixture deletes`; `missing article causes no login, writes, or fixture deletes`; `reaches the fixture reset on a valid disposable target`; `uses only the validated argv database URL for every database client`; `checks the target before opening the injected database client`.
+- Skip recovery: `leaves phase 13 usable after a rejected Skip request`.
+
+Targeted ESLint exited 0 with 19 warnings and no errors. `pnpm run check-types` exited 0.
+
+The selected production contract is `main({ argv, env, deps })`. Green must validate the URL and fixture rows before login or writes, use the validated argv URL for every database client, and contain rejected Skip requests. The temporary implementation passed the full target suite. It was not retained.
+
+Batch A and batch B caught every requested mutation. The earlier “NOT RUN” entries in Part 2 describe the state before batches A and B; the tables above supersede them. No production file remains modified.

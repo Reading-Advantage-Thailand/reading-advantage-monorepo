@@ -141,7 +141,10 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - [x] Reconcile the added assertions against the repeat-review findings. The Start-prefetch ordering test passes at the current head; the code already starts phase-2 prefetch before the POST. Evidence: `red-tests-4-1s.md`.
   - [x] Verify the temporary implementation. The track test command passed 19 suites and 250 tests. Evidence: `red-tests-4-1s.md`; all temporary production edits were restored.
   - [x] Run production mutation batch A: N1–N12, N16, M3–M7, M13, M15, and M16. Every applied mutation failed a named test. Three initial expressions reported `NOAPPLY`; corrected expressions were rerun and caught. Evidence: `red-tests-4-1s.md`, “Round 5: production mutation batch A”; output `/tmp/opencode/lazy-red-remediation2/mutate-a.out` and `mutate-a-survivors.out`. No production file remains changed.
-  - [ ] Run the remaining mutations. Runtime-script mutations and gate work are assigned to a later batch.
+  - [x] Run production mutation batch B: N13–N15, M1, M-A, and M-B. Every corrected mutation failed named tests. Evidence: `red-tests-4-1s.md`; output `/tmp/opencode/lazy-red-remediation2/mutate-b.out` and `mutate-b-n15.out`.
+  - [x] Verify the temporary implementation after the final test addition. The full target command passed 19 suites and 251 tests. Evidence: `red-tests-4-1s.md`; all temporary production changes were restored.
+  - [x] Run the final Red command, lint, and type check. Evidence: `red-tests-4-1s.md`; Red exit 1 (19 suites, 14 failed, 237 passed); lint exit 0 (19 warnings, no errors); check-types exit 0.
+  - [x] Run the mid-red role gate. Record its output in `measure/runs/reading_mem_lazy_bundles_20260918/mid-red-6a90c95.log`.
 - [ ] Task 4.1s (Green): Fix the repeat review findings
 - [ ] Task 4.1s (Review): Repeat the review on the corrected head
 - [ ] Task 4.2: After measurement
