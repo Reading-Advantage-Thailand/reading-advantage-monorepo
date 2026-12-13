@@ -1,0 +1,55 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 2: Lazy lesson phases and games
+phase_base_sha: aae13f9d7954b25a05e63920fc6b628b4bc4457d
+role_base_sha: aae13f9d7954b25a05e63920fc6b628b4bc4457d
+baseline_sha: aae13f9d7954b25a05e63920fc6b628b4bc4457d
+head: 350c17878c5c7a21138d112208e2f70f71bf0251
+commits:
+  - aae13f9d7954b25a05e63920fc6b628b4bc4457d — Task 2.2 to 2.4 evidence and Task 2.5 start marker
+  - 350c17878c5c7a21138d112208e2f70f71bf0251 — Task 2.5 tests and Red report
+
+tests_run:
+  - command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles'
+    exit_code: 1
+    result: 8 suites, 4 failed; 110 tests, 9 failed and 101 passed
+    new_failures:
+      - group phase10: phase10-vocabulary-matching.tsx has no static import of the four game modules
+      - S4: only phase 10 has a dynamic edge to each game module, and no file has a value edge to a game
+      - phase 10 records exactly four game dynamic() calls
+      - each game dynamic() call has ssr: false
+      - each game dynamic() call has a loading function that renders content
+      - Wizard vs Zombie shows its loading fallback first, then only its own stub and saves completion
+      - Rune Match shows its loading fallback first, then only its own stub and saves completion
+      - Dragon Flight shows its loading fallback first, then only its own stub and saves completion
+      - Magic Defense shows its loading fallback first, then only its own stub and saves completion
+    passing: 99 earlier tests and two new controls; failures show four existing static value edges, no dynamic option records, or no synchronous game-loading fallback.
+  - temporary correct implementation (not committed; production path restored)
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles'
+    exit_code: 0
+    result: 8 suites passed; 110 tests passed
+  - mutation proof (each mutation exited nonzero and failed the named test):
+    - Keep a static Wizard Zombie import: phase10 static-import assertion and S4
+    - Change game-loading id: Wizard Zombie render case, missing game-loading
+    - Swap Wizard Zombie and Rune Match loaders: both matching stub lookup cases
+    - Set one game's ssr option to true: each game dynamic() call has ssr: false
+    - Remove Wizard Zombie onComplete: Wizard Zombie case does not send activity-log POST
+    - Keep Wizard Zombie loader pending: Wizard Zombie case cannot find its stub after game-loading
+  - targeted ESLint on the four changed test files: exit 0
+  - app check-types: exit 0; no TypeScript diagnostics
+
+files_changed:
+  - measure/tracks/reading_mem_lazy_bundles_20260918/plan.md
+  - apps/reading-advantage/__tests__/lazy-bundles/lb2-phase10-games.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb2-dynamic-options.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-static-imports.test.ts
+  - apps/reading-advantage/__tests__/lazy-bundles/lb-closure-scan.test.ts
+  - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-2-5.md
+  - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-350c178.log
+plan_updates: Plan marker commit aae13f9 records Tasks 2.2–2.4 evidence and sets Task 2.5 to [~]. No later plan edit.
+known_failures: The final Red has 9 intentional failures: 1 static game-import check, closure S4, 3 dynamic-options checks, and 4 game render cases. Each fails because the current source still imports games statically and lacks dynamic loading and the game-loading fallback. The 99 prior tests and two controls pass. No wrong-path, mock-resolution, or typo failure remains.
+handoff: Green Task 2.6 edits only `apps/reading-advantage/components/lesson/phases/phase10-vocabulary-matching.tsx`. Replace imports near lines 24–27 with `next/dynamic` loaders for named exports `WizardZombieGame`, `RuneMatchGame`, `DragonFlightGame`, and `GameContainer` (alias the latter `MagicDefenseGame`). Each loader must select its named export with `.then((m) => m.<Export>)`, use `{ ssr: false, loading: GameLoadingPanel }`, and remove each static game import. Define `GameLoadingPanel` with `data-testid="game-loading"`, a `bg-slate-950` panel, and an `animate-spin` child. Keep the four current game branches and their props: Wizard Zombie gets `vocabulary`, `difficulty="normal"`, and `onComplete`; Rune Match gets `vocabulary` and `onComplete`; Dragon Flight gets `vocabulary`, `onComplete`, and `onRestart`; Magic Defense gets `onComplete`. Keep `handleGameComplete`, `GameId`, and store behavior unchanged. Rendered branches are near lines 277–312. All new game render tests pass under the temporary patch; no source edit remains in this commit.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
