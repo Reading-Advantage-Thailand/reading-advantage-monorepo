@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "status": "pass",
+  "track_id": "primary_print_kit_look_sync_r3_20261213",
+  "track": "primary_print_kit_look_sync_r3_20261213",
+  "phase": "Phase 3: Review and closeout",
+  "phase_base_sha": "f2c7232647642d510ec0491e2bc592b751481a5d",
+  "baseline_sha": "a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5",
+  "role_base_sha": "a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5",
+  "audited_head_sha": "a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5",
+  "route": "claude-agent/sonnet#xhigh",
+  "verdict": "pass",
+  "summary": "Pass. Phase 3 holds at a5fe5a7d0. Task 3.1 is [x] with f2c7232 and 3.2 is a [b] line owned by the closeout (deferred:closeout). The five Review A result files (json and log) exist, are tracked, and hold the verdicts of the plan: rounds 1 and 2 fail, rounds 3, 4 and 5 pass. measure/tech-debt.md has exactly 50 lines and holds the print kit row, the housekeeping row (Resolved) and the state machine row. packages/ai phase-10-closeout.test.ts exits 0 (11 tests). The V2 pin commit a5fe5a7d0 changes one file. bash measure/doctor.sh exits 0. git status --short measure is empty. 0 Blocker, 0 Major, 0 Minor, 4 Nit. The facts for the closeout are in the handoff.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "PA-1 [Nit] phase-acceptance: measure/tracks.md line 53 still describes the old card: 'ports Workbooks rule B-4 and N11 (pin 508a40e1)'. The card now ports three Workbooks commits (508a40e1, f2018d52, f32514b1) and the pin is f32514b1b99f189c485403440a0f8e8c6d7c3d6e. The phase diff does not change measure/tracks.md (git log gives no commit), so A6 does not apply, and the line makes no 'was resolved' claim. Fix: the closeout archives the card, so it can write the three commits in the archived line.",
+    "PA-2 [Nit] phase-acceptance: the prerequisite rule lets a result carry over when the later commits touch only test files or measure/runs/. The commits after the Review A result f2c7232 are d25df625a (measure/runs), 40637a6b0 (plan.md and the two print-check records), 1eaff5258 (tech-debt.md and tech-debt-archive.md) and a5fe5a7d0 (the V2 pin json analyzer-reconciliation.v2.json). That is more than the literal rule. None of them is an implementation or test file of the card. I accept Review A as current and name these four commits.",
+    "PA-3 [Nit] phase-acceptance: the architecture step of bash measure/doctor.sh exits 1 with 'architecture check: analysis-error (files=7361, findings=961, parseErrors=1)' and '! MODULE_RESOLUTION_ERROR apps/accounting/next-env.d.ts:4:1'. The file apps/accounting/next-env.d.ts is modified in the working tree before this card (git status at the start of the run) and is not a path of this card. The doctor says that step 4 does not gate its exit code. The doctor exit code is 0 (DOCTOR_RC=0).",
+    "PA-4 [Nit] phase-acceptance: measure/runs/ is in .gitignore line 57. My six result files (phase-acceptance-p1, p2 and p3 for a5fe5a7, json and log) are ignored and will not show in git status. The Review A rounds 4 and 5 files were force-added (git ls-files lists all 10 review files). The closeout must run git add -f for these six files, or the final acceptance will not find them in the commit."
+  ],
+  "evidence": [
+    "HEAD before the checks, after the heavy runs and at the end: a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5. No commit landed during the run. git status --short measure is empty (0 lines). origin/master (local ref, no git fetch) is b2e11225eaf6529b160086323ee215142d1c1526 and HEAD is 46 commits ahead. The push is a closeout step (task 3.2). No worktree of this card remains in git worktree list.",
+    "CHECK 1 plan.md. The heading is '## Phase 3: Review and closeout [checkpoint: f2c7232]'. Task 3.1 is [x] with f2c7232 (resolves to f2c7232647642d51, commit 'record Green round 4') and 15 Evidence lines. Task 3.2 is '[b] ... deferred:closeout Task 3.2', owned by the closeout role. The plan holds 0 [~] markers. The gate does not count a deferred task, so 0 tasks are incomplete.",
+    "CHECK 2 number 1: the five Review A results. All 10 files exist in measure/runs/primary_print_kit_look_sync_r3_20261213/ and git ls-files lists all 10. Verdicts from the JSON: review-a-9dd8237 fail (2 Blockers A-1 and A-2, 3 Minors); review-a-5cde75a fail (1 Blocker A-6, 2 Minors); review-a-dba9c9b pass (0 findings); review-a-66829b3 pass (1 Minor A-9); review-a-f2c7232 pass (3 Minors A-10, A-11, A-12). This matches plan.md lines 71 to 85. Each result has audited_head_sha equal to its file name SHA.",
+    "CHECK 2 number 2: the numbers of task 3.1. Round 5 says 38 of 38 mutations caught, 210 of 210 classic documents, 84 of 84 chibi documents, 92 print tests, 2668 and 19 domain tests, and 8 page tests. The JSON of review-a-f2c7232 holds each of them. I reproduced 92, 2668 with 19 skipped, and 8 (see Phase 1). Round 3 says 64 print tests, 2640 and 19, and 8. The JSON of review-a-dba9c9b says 2640 because the other card added tests in b0cf3b3bf, and the round 3 mutation line says baseline 64 pass. I re-ran the review-a gate for review-a-f2c7232.json: 'PASS: review-a gate passed' (plan.md line 78).",
+    "CHECK 2 number 3: the A-9, A-11 and A-12 fixes. A-9 (a stale plan line): plan.md line 26 now says 'An absent or empty list is pinned by the f2018d52 rows', changed in 26294e49a. A-11 (rounds 4 and 5 missing in task 3.1): plan.md lines 74 to 85 hold both rounds. A-12 (records name the 508a40e1 pin): comparison.md line 132 and classic-sweep.md line 82 hold the note. A-10 stays open and sits in the tech debt row.",
+    "CHECK 3 tech debt. wc -l measure/tech-debt.md gives exactly 50. Line 50 is the row of primary_print_kit_look_sync_r3_20261213 (Low, Open). It holds [A-5] (the page.test.tsx mock of d9a83b24), [A-7] (a cap at 121 or more), [A-10] (the two-file test comment), [A-12] (the 508a40e1 pin in two records), and the three notes: the mid-red refusal for the f2018d52 row with the proof at 118bc0f, the five edited Red rows, and the Review A family limit. Line 48 is the audit_20260603_housekeeping_batch row (Resolved). Line 49 is the explicit_state_machines_20261129 row. The commit 1eaff5258 moved the primary_class_session_lifetime_20261111 row to measure/tech-debt-archive.md; the removed and the added line have the same md5, so the move is verbatim.",
+    "CHECK 4 phase-10 closeout test. heavy-run.sh -c 'pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts': exit 0 (AI_CLOSEOUT_RC=0), 1 file, 11 tests passed.",
+    "CHECK 4 the V2 pin commit. git show --stat a5fe5a7d0 lists one file: packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, 4 insertions and 4 deletions. The 4 changed lines are analyzerInputSnapshotSha256, the two reportSha256s entries and reviewSubjectSha256. No other file changed.",
+    "CHECK 4 doctor. heavy-run.sh -c 'bash measure/doctor.sh': exit 0 (DOCTOR_RC=0). The 3 structural guards print PASS (A12 and A13 guards, anti-pattern catalog A1-A15, 73 active plans use only valid markers). The architecture step printed 'architecture check: analysis-error (files=7361, findings=961, parseErrors=1)' and '! MODULE_RESOLUTION_ERROR apps/accounting/next-env.d.ts:4:1', then 'ARCHITECTURE: step 4 exits 1; this is a boundary verdict ... the step does not gate this exit code'. See PA-3.",
+    "CHECK 5 the port SHA for the PM. 4e2d3403b19c9439111134ee650d72b447f59bd1 holds all three Workbooks commits: the pin f32514b1 and the 508a40e1 CSS and partial (kit.generated.ts), the f2018d52 read '?.length ?? 0' (render.ts line 163), and the 508a40e1 score fields and the f32514b1 flags (render.ts lines 183, 191, 192). git log 4e2d3403b..HEAD for packages/domain/src/primary-books/print gives no commit, and git diff --name-only 4e2d3403b..HEAD outside measure/ lists only the V2 pin json. So no later commit changes render.ts, kit.generated.ts or the fonts. The plan lines 49, 84 and 86 name the same SHA. The older port SHA 743bd3f21 held two commits only.",
+    "CHECK 6 A3 to A7. grep of plan.md for 'PASS=', 'FAIL=0' and 'all checks pass' gives no hit (A5). The plan lines that state a gate result ('The gate printed PASS: review-a gate passed' and 'The mid-red gate printed PASS: mid-red gate passed') are true for the review-a gate (I re-ran it: PASS). I could not re-run the mid-red gate: it runs the Red command at HEAD, and that command exits 0 now. For mid-red, mid-red-e4782d7.log holds the Red result (exit 1, 15 failed, 77 passed), as plan.md line 34 says, and git show --stat e4782d767 lists test files and measure files only. The phase diff changes no contract test filter and no measure/tracks.md line, so A3, A4, A6 and A7 do not apply (see PA-1).",
+    "Prerequisites. review-a-f2c7232.json passes at f2c7232647642d510ec0491e2bc592b751481a5d. The commits after it are d25df625a, 40637a6b0, 1eaff5258 and a5fe5a7d0 (see PA-2). Phase 1 and Phase 2 acceptance results for this HEAD are phase-acceptance-p1-a5fe5a7.json and phase-acceptance-p2-a5fe5a7.json. Review B, Review C, the adversarial pass and the UX browser review were NOT run.",
+    "DEVIATION 1 skipped audits. The plan holds one review pass by the scope of the PM (light card). The pass ran five rounds. Review B, Review C, the adversarial pass and the UX review were not run. The residual risk is in measure/tech-debt.md line 50.",
+    "DEVIATION 2 independence limit. This acceptance runs on claude-agent/sonnet#xhigh. Red ran on claude-agent/sonnet#high and Green on openai/gpt-6-luna#high. No model family is independent of both Red and Green with quota. This role wrote none of the code. Review A rounds 2 to 5 ran on claude-agent/opus#high, the same family as Red, as plan.md line 83 says.",
+    "Dispositions. No CONTEST item is open. No finding needs a withdrawal."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before, after the heavy runs and at the end: a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5); git rev-parse origin/master; git rev-list --count origin/master..HEAD; git status --short measure; git worktree list",
+    "python3 -I (JSON read) of the five review-a-*.json files; git ls-files measure/runs/primary_print_kit_look_sync_r3_20261213; grep of the review JSON for 2640, 64 pass, 84 of 84, 38 of 38 and 2668",
+    "wc -l measure/tech-debt.md; grep -n for the print kit row, audit_20260603_housekeeping_batch and explicit_state_machines in measure/tech-debt.md; git show 1eaff5258 (the moved row compared by md5)",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/ai exec vitest run src/__tests__/phase-10-closeout.test.ts' (exit 0: 11 tests)",
+    "git show --stat a5fe5a7d0 and git show a5fe5a7d0 (one file, 4 lines); git diff --name-status f2c7232..HEAD; git log 4e2d3403b..HEAD -- packages/domain/src/primary-books/print; git diff --name-only 4e2d3403b..HEAD",
+    "heavy-run.sh -c 'bash measure/doctor.sh' (exit 0; architecture step 4 exits 1 and does not gate)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --phase 'Phase 1' on review-a-f2c7232.json (PASS)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 3: Review and closeout' (the result is in the log)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/phase-acceptance-p3-a5fe5a7.json",
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/phase-acceptance-p3-a5fe5a7.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The five review verdicts match plan.md lines 71 to 85, tech-debt.md has 50 lines with the three rows, and phase-10-closeout.test.ts exits 0 with 11 tests."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Review A ran 38 of 38 mutations in round 5 and I reproduced the 92 print tests, but I did not re-run the mutations and Review B, Review C and the adversarial pass were not run."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat a5fe5a7d0 lists one file (analyzer-reconciliation.v2.json), and the later commits touch measure files only."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each Phase 3 claim has a command result or a file line: wc -l tech-debt.md = 50, DOCTOR_RC=0, AI_CLOSEOUT_RC=0, and the review-a gate printed PASS."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "Round 1 (review-a-9dd8237.json) fail with A-1 and A-2: the fix files a8883d17b added exist at HEAD; I did not re-run its mutations."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 5, "evidence": "Round 2 (review-a-5cde75a.json) fail with A-6: git show confirms render.ts:157 reads !.length at 118bc0fad and ?.length ?? 0 at 743bd3f21."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "Round 3 (review-a-dba9c9b.json) pass: its 64 print tests and 2640 domain tests are consistent with the Green log, and I did not re-run its mutations."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "Round 4 (review-a-66829b3.json) pass with A-9: plan.md line 26 shows the fix, and its check 7 refusal note is now in tech-debt.md line 50."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 5, "evidence": "Round 5 (review-a-f2c7232.json) pass: the review-a gate re-run prints PASS and I reproduced its 92, 2668 and 19, and 8 test counts and A-10 still open."}
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "status": "pass",
+  "track_id": "primary_print_kit_look_sync_r3_20261213",
+  "track": "primary_print_kit_look_sync_r3_20261213",
+  "phase": "Phase 2: Compare and report",
+  "phase_base_sha": "4432b443c334125bdfcb2d8b95287e238581c32d",
+  "baseline_sha": "a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5",
+  "role_base_sha": "a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5",
+  "audited_head_sha": "a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5",
+  "route": "claude-agent/sonnet#xhigh",
+  "verdict": "pass",
+  "summary": "Pass. Phase 2 holds at a5fe5a7d0. Tasks 2.1 (a2acda8) and 2.2 (06021af) are [x] with Evidence lines and a record path that exists. print-check/comparison.md and print-check/classic-sweep.md exist, each ends with the pin note, and the numbers in the plan match them and the source: 154 of 154 chibi lessons have 4 questions, the 5 page counts equal, and the 8 classic body sizes equal the round 2 record. The two Phase 2 commits change only measure files. 0 Blocker, 0 Major, 0 Minor, 2 Nit. Review B, Review C, the adversarial pass and the UX review were not run (deviation recorded).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "PA-1 [Nit] phase-acceptance: measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/comparison.md, section 'Not verified', still says that a lesson with no question list 'the box reads \"/ 0\"'. Since f32514b1 the chibi look prints no score box for that case (R-f32514b1-4). The closing note of the file (line 132) names the pin move and says the record holds, but it does not correct this one phrase. The record itself was made at the 508a40e1 pin and stays true for 4 questions. Fix: change the phrase at closeout or add 'since f32514b1 no box' to the note.",
+    "PA-2 [Nit] phase-acceptance: both records were made at the kit pin 508a40e1 and at monorepo HEAD 738c2aedd. No render was made at the pin f32514b1 in task 2.1 or 2.2. The notes at the end of both files cover this with the Review A round 5 result (156 of 156 documents byte-identical to the 508a40e1 port, and 210 of 210 classic documents equal). I accept the notes. The tech debt row (line 50) lists this as [A-12]."
+  ],
+  "evidence": [
+    "HEAD before the checks, after the heavy runs and at the end: a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5. No commit landed during the run. git status --short measure is empty. origin/master (local ref) is b2e11225eaf6529b160086323ee215142d1c1526, so nothing was pushed and the task order 'No push, no deploy' holds.",
+    "CHECK 1 plan.md. The heading is '## Phase 2: Compare and report [checkpoint: 06021af]'. Task 2.1 is [x] with a2acda8 (resolves to a2acda82fc7d, commit 'record the r3 print comparison'). Task 2.2 is [x] with 06021af (resolves to 06021aff1439, commit 'record r3 classic print sweep'). Task 2.1 has 7 Evidence lines and task 2.2 has 4. The plan holds 0 [~] markers. Both record paths exist: print-check/comparison.md (132 lines) and print-check/classic-sweep.md (82 lines). git show --stat: a2acda82f adds comparison.md (130 lines) and 06021aff1 adds classic-sweep.md (80 lines), and nothing else.",
+    "CHECK 2 comparison.md number 1: the 5 page counts. The table gives 15/15, 14/14, 16/16, 14/14 and 15/15 (kit/Workbooks) for q6-2-5, q5-1, a9-3-14, syn-n3 and syn-n6. plan.md line 58 says 15, 14, 16, 14, 15 and equal. They match.",
+    "CHECK 2 comparison.md number 2: 'all 154 chibi lessons have 4 questions'. I read the 154 _workbook.json files of the 11 chibi books at Workbooks f32514b1 with git show (read only): 154 of 154 hold a list of 4 comprehension questions. plan.md line 54 and comparison.md say the same, and so do the 14 files per book (11 books times 14).",
+    "CHECK 2 comparison.md number 3: the score box text. For 4, 3 and 6 questions the file gives (3/4, 2 or less), (2/3, 1 or less) and (5/6, 4 or less). The Workbooks formula is score_good = max(total - 1, 0) and score_review = max(total - 2, 0), which gives 3 and 2 for 4, 2 and 1 for 3, and 5 and 4 for 6. plan.md line 57 matches. The same texts are pinned by the print tests that I ran (92 passed), and the 154 chibi lessons never reach the f32514b1 thresholds (a count of 0 or 1), so the table holds at HEAD.",
+    "CHECK 2 classic-sweep.md number 1: the lesson list. The 8 lessons are Origins 1 l01 and l14, Origins 2 l01 and l11, Origins 3.1 l01 and l03, Quest 4 l01 and l09, the same as the round 2 record (measure/archive/primary_print_kit_look_sync_20261127/print-check/classic-sweep.md). The control is Origins 3.2 l05. plan.md line 63 says 8 lessons.",
+    "CHECK 2 classic-sweep.md number 2: the sizes. All 8 body sizes equal the round 2 record: 74542, 74534, 74778, 76128, 76434, 77442, 76085 and 76010 characters. The CSS blocks (2037 and 12909 characters) and the control render (836716 characters) are the same numbers as in the round 2 record. The same sizes in both rounds fit an unchanged classic output. The classic golden test (kit body equals the Workbooks golden body) passes at HEAD in the 92 print tests. Review A round 5 found 210 of 210 classic documents byte-identical. I did not re-render the Workbooks documents (the scratch folders were removed by the task).",
+    "CHECK 2 classic-sweep.md number 3: the 'Not verified' numbers. 4 books times 14 print files gives 56 lessons (git ls-tree at f32514b1: 14 json files in each of origins-1, origins-2, origins-3.1 and quest-4). 56 minus 8 gives the 48 other lessons of plan.md line 65. Origins 3.1 holds e12.json and no l12.json, as the file says.",
+    "CHECK 3 scope. The two Phase 2 commits (a2acda82f and 06021aff1) and the Phase 2 record commits (665aad72b and 738c2aedd) touch only measure/ files. They change no production file and no test file. The kit and the render came from Phase 1.",
+    "CHECK 4 A3 to A7. grep of plan.md for 'PASS=', 'FAIL=0' and 'all checks pass' gives no hit (A5). The phase diff changes no contract test filter and no measure/tracks.md line, so A3, A4, A6 and A7 do not apply. The records state their limits in sections 'Not verified' (no browser print page, no Paged.js print, the 151 and 48 other lessons, bucket pictures). The plan repeats them, so the evidence does not overclaim: the plan says the proof is HTML body and CSS for the classic sweep and plain Chrome PDF for the comparison.",
+    "Prerequisites. review-a-f2c7232.json passes at f2c7232647642d510ec0491e2bc592b751481a5d and covers the Phase 1 and Phase 2 work. The commits after it (d25df625a, 40637a6b0, 1eaff5258, a5fe5a7d0) touch measure files and the V2 pin json only. I re-ran the review-a gate for that result: 'PASS: review-a gate passed'. Review B, Review C, the adversarial pass and the UX browser review were NOT run.",
+    "DEVIATION 1 skipped audits. The plan holds one review pass by the scope of the PM (light card). Review B, Review C, the adversarial pass and the UX review were not run. The risk that stays is in measure/tech-debt.md line 50.",
+    "DEVIATION 2 independence limit. This acceptance runs on claude-agent/sonnet#xhigh. Red ran on claude-agent/sonnet#high and Green on openai/gpt-6-luna#high. No model family is independent of both with quota. This role wrote none of the code and none of the records. Review A ran on claude-agent/opus#high.",
+    "Dispositions. No CONTEST item is open. No finding needs a withdrawal."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before, after the heavy runs and at the end: a5fe5a7d02a3d8779d139bc8aa217fcfd29659d5); git rev-parse origin/master; git status --short measure",
+    "git show --stat a2acda82f 06021aff1; git cat-file -t for a2acda8, 06021af and 4432b443c; grep of plan.md for [~], PASS=, FAIL=0 and 'all checks pass'",
+    "read of print-check/comparison.md (132 lines) and print-check/classic-sweep.md (82 lines) and of the round 2 record in measure/archive/primary_print_kit_look_sync_20261127/print-check/classic-sweep.md",
+    "git ls-tree and git show at Workbooks f32514b1 with python3 -I over the 154 chibi _workbook.json files (154 of 154 have 4 questions); git ls-tree for the 4 classic books (14 json files each)",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print' (exit 0: 92 tests, including the classic golden test)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role review-a --phase 'Phase 1' on review-a-f2c7232.json (PASS)",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 2: Compare and report' (the result is in the log)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/phase-acceptance-p2-a5fe5a7.json",
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/phase-acceptance-p2-a5fe5a7.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "comparison.md and classic-sweep.md match the plan and the source (154 of 154 lessons with 4 questions, 56 and 48 lesson counts, page counts), but one phrase on the no-list box is stale since f32514b1 (PA-1)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The records compare real Workbooks renders, and the classic golden test passes at HEAD, but the HTML and PDF comparison used scratch copies that no longer exist, so I could not re-render them."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat a2acda82f and 06021aff1 lists one new file each under print-check/ and no production or test file."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both records list method, allowed differences and 'Not verified', and I re-checked 154 of 154, 56 and 48, and the round 2 body sizes, but the PDF numbers rest on the record."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 5, "evidence": "Round 5 (review-a-f2c7232.json) covers the records, found A-12 (the 508a40e1 pin in both files), and both files now end with the note it asked for (comparison.md:132, classic-sweep.md:82)."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 4, "evidence": "Round 3 (review-a-dba9c9b.json) passes with the records already in the range, and its 170 of 170 classic documents agree with the 8 of 8 body sizes that equal the round 2 record; I did not re-run its render."}
+  ]
+}
