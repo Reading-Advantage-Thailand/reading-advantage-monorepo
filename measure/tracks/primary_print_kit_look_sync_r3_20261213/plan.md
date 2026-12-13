@@ -9,7 +9,7 @@ Pin: the Workbooks commit 508a40e1 (the Green role resolves the full sha and che
 The Workbooks repository is read only. Never write there.
 Note: rule A-1 (keep step 4 with step 5) closes 13 lone boxes in 5 books and moves every page of 11 books. Workbooks does not run it. The strategy with the numbers is Workbooks `measure/runs/primary_v2_look_20261020/strategy-s9-f3.md` (5b34a772). This note is not a task.
 
-## Phase 1
+## Phase 1 [checkpoint: 4432b44]
 
 - [x] 1.1 Scope and tests: read the Workbooks diff of 508a40e1 (read only) and write measure/tracks/primary_print_kit_look_sync_r3_20261213/scope.md (the file list of the port, the design, the risks, whether the sync pin moves); then write the Red tests that fail today for B-4 and N11, and the controls that pass (the classic golden body stays byte-identical; N11 is chibi look only: a classic lesson keeps its score box), and commit them alone. Evidence: commit SHA. `a08f88b`
   - Evidence: Red command `pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print` exit 1, 16 failed and 42 passed (58 tests).
@@ -34,8 +34,24 @@ Note: rule A-1 (keep step 4 with step 5) closes 13 lone boxes in 5 books and mov
   - Evidence: Doctor fails on the V2 pin hash as expected. The pin is refreshed in the closeout handoff.
   - Evidence: Green route openai/gpt-6-luna#high (Red claude-agent/sonnet#high). Log: measure/runs/primary_print_kit_look_sync_r3_20261213/jr-green-bce44c1cc.log.
 
-## Phase 2: Compare and report
+## Phase 2: Compare and report [checkpoint: 06021af]
 
-- [~] 2.1 Compare: print one Primary lesson with a score box with the kit and compare it with the Workbooks print at the pin; include a lesson with 4 questions and one with another count if one exists; record the comparison path under this task: measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/comparison.md. No push, no deploy. Evidence: the comparison path.
-- [ ] 2.2 Classic print sweep: the same 8 lessons as in round 2 (Origins 1 l01 and l14, Origins 2 l01 and l11, Origins 3.1 l01 and l03, Quest 4 l01 and l09), kit against Workbooks at the new pin; record the result in measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/classic-sweep.md. A difference that is not allowed goes to Green. Evidence: the record path.
-- [ ] 2.3 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. Evidence: the port SHA.
+- [x] 2.1 Compare: print one Primary lesson with a score box with the kit and compare it with the Workbooks print at the pin; include a lesson with 4 questions and one with another count if one exists; record the comparison path under this task: measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/comparison.md. No push, no deploy. Evidence: the comparison path. `a2acda8`
+  - Evidence: Lessons q6-2/5, q5/1 and a9-3/14 (4 questions each; all 154 chibi lessons have 4 questions, so no lesson with another count exists) plus two synthetic variants of q6-2/5 with 3 and 6 questions.
+  - Evidence: The kit body equals the Workbooks body at the pin 508a40e1f47e43bab2cda8c29310ae5488e0e3ec in all 5 documents. Allowed differences only: QR masks, font src URL, head script. The look CSS is equal.
+  - Evidence: B-4: `.chibi-hero-row` and `.chibi-hero-row .paragraph` hold `break-inside: auto` in both.
+  - Evidence: The score box text is equal. 4 questions: "/ 4", Excellent (4/4), Good (3/4), Review needed (2 or less). 3 questions: (3/3) (2/3) (1 or less). 6 questions: (6/6) (5/6) (4 or less).
+  - Evidence: PDFs (Chrome A4 plain print): page counts 15, 14, 16, 14, 15 are equal for kit and Workbooks, and the text is equal on every page. 2 pages per lesson differ at 50 dpi, only in the QR boxes.
+  - Evidence: The step 3 group (header, QR box, legend, hero row) is on one page in kit and Workbooks for all 5.
+  - Evidence: Not verified: the browser print page, Paged.js printing, the other 151 lessons, a lesson with no question list, bucket pictures. Workbooks node_modules is the head install.
+  - Evidence: Record path measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/comparison.md.
+- [x] 2.2 Classic print sweep: the same 8 lessons as in round 2 (Origins 1 l01 and l14, Origins 2 l01 and l11, Origins 3.1 l01 and l03, Quest 4 l01 and l09), kit against Workbooks at the new pin; record the result in measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/classic-sweep.md. A difference that is not allowed goes to Green. Evidence: the record path. `06021af`
+  - Evidence: 8 lessons (Origins 1 l01 and l14, Origins 2 l01 and l11, Origins 3.1 l01 and l03, Quest 4 l01 and l09): the kit body equals the Workbooks body at the pin in all 8. The classic print CSS blocks are equal (2037 and 12909 characters). No difference outside the allowed list.
+  - Evidence: Control Origins 3.2 l05: the Workbooks render is byte-equal to lesson-05-no-key.html (836716 characters), and the kit body equals the golden body.
+  - Evidence: Not verified: PDFs, a real browser print page, the other 48 lessons, Origins 3.1 e12, pictures, the answer-key page. Workbooks node_modules is the head install.
+  - Evidence: Record path measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/classic-sweep.md.
+
+## Phase 3: Review and closeout
+
+- [~] 3.1 One review pass of the Phase 1 and Phase 2 work (port diff 4432b443c against the Red tests and the spec).
+- [ ] 3.2 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. Evidence: the port SHA.
