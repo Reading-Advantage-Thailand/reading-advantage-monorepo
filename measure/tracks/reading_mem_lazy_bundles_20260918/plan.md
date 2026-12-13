@@ -134,7 +134,10 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - [x] Mutations: 8 caught (M1 to M8). M6 was checked for two of four games only.
   - Behavior change: Skip does nothing while a phase loads or a transition runs. `DATABASE_URL` no longer feeds the runtime script (`--db-url` is required). The script validates the demo rows before login.
   - Doubts: the runtime script rewrite was tested only by the pure-function test. The runtime run must pass `--db-url` explicitly.
-- [~] Task 4.1r (Review): Repeat the review on the corrected head
+- [x] Task 4.1r (Review): Repeat the review on the corrected head — Evidence: Repeat review at 6a90c9507: side a fail (Blockers A2-1 to A2-5), side b pass (Majors B2-1 to B2-3); results review-a-6a90c95.json and review-a-duel-6a90c95.json; fresh builds met T-1 to T-3; remediation round 2 follows
+- [~] Task 4.1s (Red): Tests for the repeat review findings
+- [ ] Task 4.1s (Green): Fix the repeat review findings
+- [ ] Task 4.1s (Review): Repeat the review on the corrected head
 - [ ] Task 4.2: After measurement
   - [ ] Run the command of record on the final tree with label `bundle-after`. Run `--assert-lazy`, `--marker-chunks`, and `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after`.
   - [ ] Build the same tree again with label `bundle-after-2`. Run `node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. Record the result as T-4 (report only).
