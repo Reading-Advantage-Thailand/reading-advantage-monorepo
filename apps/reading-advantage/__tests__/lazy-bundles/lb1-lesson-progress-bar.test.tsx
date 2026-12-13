@@ -270,6 +270,44 @@ describe("LessonProgressBar phase prefetch contract", () => {
     expect(await screen.findByTestId("phase-3")).toBeInTheDocument();
   });
 
+  it("shows the Back destination after a successful save when its prefetch resolves false", async () => {
+    mockTryPrefetch.mockImplementation((phase) => Promise.resolve(phase === 3 ? false : true));
+    const calls: Array<[string, RequestInit | undefined]> = [];
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      calls.push([String(url), init]);
+      return init?.method
+        ? { ok: true, json: async () => ({}) }
+        : { ok: true, json: async () => ({ currentPhase: 4, elapsedTime: 0 }) };
+    }) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    fireEvent.click(screen.getByRole("button", { name: "previousPhase" }));
+    await settleTimers(800);
+    expect(calls[1][1]).toEqual(expect.objectContaining({
+      method: "PUT",
+      body: JSON.stringify({ phase: 3, status: 1, elapsedTime: 0 }),
+    }));
+    expect(screen.getByTestId("phase-3")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "nextPhase" })).toBeEnabled();
+  });
+
+  it("does not advance after a failed Next save", async () => {
+    const fetchMock = jest.fn(async (_url: RequestInfo | URL, init?: RequestInit) =>
+      init?.method
+        ? { ok: false, status: 500, statusText: "failed", json: async () => ({}) }
+        : { ok: true, json: async () => ({ currentPhase: 2, elapsedTime: 0 }) },
+    );
+    global.fetch = fetchMock as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    fireEvent.click(screen.getByRole("button", { name: "nextPhase" }));
+    await settleTimers(800);
+    expect(screen.getByTestId("phase-2")).toBeInTheDocument();
+    expect(screen.queryByTestId("phase-3")).not.toBeInTheDocument();
+  });
+
   it("keeps the old phase inert during a pending phase-13 skip request", async () => {
     const activity = deferred<Response>();
     const calls: Array<[string, RequestInit | undefined]> = [];

@@ -136,6 +136,7 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - Doubts: the runtime script rewrite was tested only by the pure-function test. The runtime run must pass `--db-url` explicitly.
 - [x] Task 4.1r (Review): Repeat the review on the corrected head — Evidence: Repeat review at 6a90c9507: side a fail (Blockers A2-1 to A2-5), side b pass (Majors B2-1 to B2-3); results review-a-6a90c95.json and review-a-duel-6a90c95.json; fresh builds met T-1 to T-3; remediation round 2 follows
 - [~] Task 4.1s (Red): Tests for the repeat review findings
+  - Partial evidence: `red-tests-4-1s.md`; targeted command ran 3 suites, 8 failed and 44 passed. Coverage, temporary Green proof, and mutation proof remain open.
 - [ ] Task 4.1s (Green): Fix the repeat review findings
 - [ ] Task 4.1s (Review): Repeat the review on the corrected head
 - [ ] Task 4.2: After measurement

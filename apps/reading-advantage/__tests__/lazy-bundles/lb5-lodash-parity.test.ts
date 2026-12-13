@@ -36,7 +36,7 @@ describe("LB-5 native array parity with lodash", () => {
       "data",
       `return ${expression}`,
     ) as (wordList: Array<Item & { vocabulary: string }>, data: { items: string[] }) => Array<Item & { vocabulary: string }>;
-    const words = [{ id: "a", vocabulary: "a" }, { id: "b", vocabulary: "b" }, { id: "c", vocabulary: "c" }];
+    const words = [{ id: "word-a", vocabulary: "a" }, { id: "word-b", vocabulary: "b" }, { id: "word-c", vocabulary: "c" }];
     const selected = ["a", "c"];
     expect(productExpression(words, { items: selected })).toEqual(
       lodashFilter(words, (word) => lodashIncludes(selected, word.vocabulary)),
