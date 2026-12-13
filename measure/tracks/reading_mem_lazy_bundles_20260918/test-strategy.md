@@ -64,6 +64,8 @@ All paths are under `apps/reading-advantage/`. The first eleven rows are in `__t
   - The test uses fake timers (`advanceTimersByTimeAsync`) for the 100 ms, 200 ms, 50 ms, and 500 ms waits. It checks that no `unhandledRejection` event fires.
 - The boundary test does not use `next/dynamic`. In Jest, `next/dynamic` is the Pages Router version (`next/dist/shared/lib/dynamic`). A rejected loader keeps the loading component there. The App Router version throws to the boundary. A `React.lazy` stub that rejects throws in both. `window.location.reload` cannot be replaced in `jsdom`, so the test uses the `onReload` prop. The runtime script tests the real reload.
 - Task 1.6 holds a spike with three results: a real `next/dynamic` component renders under this Jest config; a rejected `next/dynamic` loader keeps the loading component; a rejected `React.lazy` reaches an error boundary. If the first result fails, the recording mock replaces the real component, and the test files and assertions stay. Task 1.6 records the reason.
+  - Task 1.6 result (2026-12-14, throwaway test, deleted). (1) true: the real `next/dynamic` component renders under `jest.config.ts`; `loading` shows first, then the resolved component. (2) true: a rejected `next/dynamic` loader keeps the loading component, and no error reaches a boundary. (3) true: a rejected `React.lazy` reaches an error boundary. The fallback of R-4 does not apply.
+  - Do not call `jest.resetModules()` with the recording mock. It loads a second copy of React, and the hooks of the mock fail. Use `resetDynamic()` in `beforeEach`.
 
 ## 4. Evidence classes
 
