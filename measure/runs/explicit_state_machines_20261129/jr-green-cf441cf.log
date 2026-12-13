@@ -143,3 +143,76 @@ role_gate: not run, as instructed.
 final_green_head: pending role-log commit.
 handoff: Review the Round 3 diff and its 12-test mutation table. The role log is a separate commit.
 END_MEASURE_AGENT_RESULT
+
+## Round 4 — SQL guard mutation gaps
+
+phase_base_sha: `b2e11225e`
+role_base_sha: `5cde75a94ed73d92b8234b80044dc0d679a37863`
+Start HEAD: `5cde75a94ed73d92b8234b80044dc0d679a37863`
+Test commit: `b0cf3b3bf`
+Scope: tests only. No production file changed.
+
+### B-2 test changes
+
+- Each of the five intake writers now has an exact `where` assertion. The expected guard is `scope_company_id = ? and id = ? and status = 'pending'`.
+- The monthly-close adapter tests assert the exact prior-state predicate for both sign (`open`) and lock (`signed`).
+- The PGlite test starts with a locked close. A stale sign must return undefined, keep the close locked, and write no second sign event.
+- The two behavior tests keep a parsed row parsed after `markFailed` and a duplicate row duplicate after `markParsed`.
+- The `@electric-sql/pglite` dependency already exists. No dependency changed.
+
+### Mutation checks
+
+| Mutation | Failing test |
+|---|---|
+| M-P2-a: widen `markFailed` to allow parsed | `keeps a parsed row parsed when markFailed runs`; exact `markFailed` guard assertion |
+| M-P2-b: widen `markParsed` to allow duplicate | `keeps a duplicate row duplicate when markParsed runs`; exact `markParsed` guard assertion |
+| Widen `markDuplicate` to allow parsed | `'markDuplicate' has only the pending prior-state predicate` |
+| Widen `markDuplicateOfIntakeDocument` to allow failed | `'markDuplicateOfIntakeDocument' has only the pending prior-state predicate` |
+| Widen `markYearFileParsed` to allow duplicate | `'markYearFileParsed' has only the pending prior-state predicate` |
+| M-P3-a: widen the close guard to allow locked | `keeps a locked close locked and writes no second sign event in PGlite`; exact sign and lock guard assertions |
+| Widen assignment CAS to allow `COMPLETED` | `binds only the observed non-null status in the assignment compare-and-swap` |
+
+All seven mutants failed named tests in `/tmp/opencode/state-green-r4`. I restored each throwaway source file after its run.
+
+### Gates
+
+- The committed Red command passed: 49 tests.
+- Red plus Round 3 and Round 4 tests passed: domain 17, backend 50, accounting app 12.
+- Backend accounting folder passed: 688 tests.
+- Accounting app suite passed: 590 tests.
+- Domain assignment tests passed: 47 tests.
+- Domain, backend, backend test-config, and accounting TypeScript checks passed.
+- ESLint passed on all three new test files.
+- The company-identity integration tests were not run. They need Postgres and were excluded by the brief.
+- `repo-graph update` refreshed the three changed TypeScript files.
+
+### Minor findings for tech debt
+
+- B-1: two crashes and a poll actor change can mark a submitted row duplicate of its own submission. The observed path leaves one submission, so it does not duplicate a money record.
+- B-3: concurrent resumes under two actors can write two submissions for one pending row. This matches the first-time path. The poll lease serializes runs for one company.
+
+new_files: `apps/accounting/app/lib/__tests__/accounting-intake-guard-review.test.ts`; `packages/backend/src/modules/accounting/__tests__/postgres-monthly-close-guard-review.test.ts`.
+updated_file: `packages/domain/src/__tests__/assignment-completion-review.test.ts`.
+production_files_changed: none.
+role_gate: not run, as instructed.
+handoff: Re-review the three exact SQL guard assertions, both terminal-state behavior tests, and the PGlite stale-sign test. B-1 and B-3 remain tech-debt items.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: explicit_state_machines_20261129
+phase: Phase 3: Review
+phase_base_sha: b2e11225e
+role_base_sha: 5cde75a94ed73d92b8234b80044dc0d679a37863
+implementation_commit: b0cf3b3bf
+role_log_commit: pending
+dispositions: B-1=DECLINE(recorded as tech debt); B-2=FIX; B-3=DECLINE(recorded as tech debt)
+targeted_red: PASS — 49 tests.
+round_tests: PASS — domain 17, backend 50, accounting app 12.
+package_tests: backend accounting 688; accounting app 590; domain assignments 47.
+lint_types: ESLint on three added test files and all requested TypeScript checks passed.
+mutations: 7 of 7 caught in /tmp/opencode/state-green-r4; M-P2-a, M-P2-b, M-P3-a included.
+new_files: accounting-intake-guard-review.test.ts; postgres-monthly-close-guard-review.test.ts.
+updated_files: assignment-completion-review.test.ts only.
+production_files_changed: none.
+handoff: Review the exact status predicates, terminal-state behavior, and stale-sign PGlite case. B-1 and B-3 stay in tech debt.
+END_MEASURE_AGENT_RESULT
