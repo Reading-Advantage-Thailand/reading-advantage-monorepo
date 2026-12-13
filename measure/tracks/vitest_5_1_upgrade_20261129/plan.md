@@ -31,3 +31,6 @@ Started 2026-12-13: typescript7_native_migration_20260710 is archived (2026-12-0
   - "- **Gates**: gates (role gates, phase acceptance, closeout) run the full suite, never `--changed`."
   - The lines reach master with the merge of task 1.5.
 - [~] 1.5 Commit, push, and record the commit on each task.
+  - Merge `92d4aae97` pushed 2026-12-13 06:19:19 UTC (13:19 ICT). Branch commits `ba18e090d`, `82b3f9182`, `d5a76655f`. Record: `measure/tracks/vitest_5_1_upgrade_20261129/rollout.md`.
+  - www: cd-www-reading-advantage run 49076034569 success; revision `www-reading-advantage-00286-gd7` took traffic about 06:35 UTC; codes equal the earlier release; ERROR logs 0 before, 0 at 6 and 10 minutes after. Rollback target `www-reading-advantage-00285-nrm`.
+  - Open: cd-apps run 49076034573 failed for `codecamp-advantage` only (5 of 6 gated builds passed; candidates in `rollout.md`). `next build` type check: `toHaveTextContent` and `toHaveAttribute` missing on `Assertion` in 2 test files. Cause: `apps/codecamp-advantage/jest-dom.d.ts` imports `@testing-library/jest-dom`, not `@testing-library/jest-dom/vitest` (Vitest 5 does not read `jest.Matchers`). Master cannot build codecamp-advantage until this changes. Task 1.5 stays `[~]` until the fix and a passing codecamp build.
