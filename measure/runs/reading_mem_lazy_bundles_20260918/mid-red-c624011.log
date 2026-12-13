@@ -1,0 +1,61 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 3: Dashboard recharts, MUI Rating, lodash
+phase_base_sha: d2e425e8d59145262d9e2909976d44c1ef9c597b
+role_base_sha: d2e425e8d59145262d9e2909976d44c1ef9c597b
+baseline_sha: d2e425e8d59145262d9e2909976d44c1ef9c597b
+head: c624011cf88a5642c0f19387d5454e713d1064ae
+commits:
+  - d2e425e8d plan marker: close Phase 2 manual verification and start Task 3.1
+  - c624011cf test(lazy): add failing tests for lazy XP chart
+tests_run:
+  - path: apps/reading-advantage/__tests__/lazy-bundles/
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles'
+    exit_code: 1
+    result: 9 suites; 119 tests; 6 failed, 113 passed; all 110 earlier tests passed
+    failing:
+      - `lb3-xp-velocity-chart` data state: expected xp-chart-fallback is absent while the widget renders its static chart
+      - `lb2-dynamic-options` exactly one XP chart dynamic call: recorded length is 0
+      - `lb2-dynamic-options` chart dynamic call has ssr false: the chart option is absent
+      - `lb2-dynamic-options` chart loading option renders a 200 px fallback: the chart option is absent
+      - `lb-closure-scan` S5 chart module exists and only widget imports it dynamically: the chart module does not exist
+      - `lb-closure-scan` S5 widget and dashboard content have no value edge to recharts: the widget has a static value edge
+    passing_now:
+      - XP widget empty state
+      - XP widget loading state
+      - S5 known dashboard chart edge
+      - All 110 tests from Tasks 2.1, 2.2, and 2.5
+  - path: apps/reading-advantage/__tests__/lazy-bundles/ with a temporary correct chart split, removed before commit
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles'
+    exit_code: 0
+    result: 9 suites passed; 119 tests passed
+  - path: mutation proof, temporary chart split
+    result: 5 of 5 mutations failed named tests; each source edit was restored
+    mutations:
+      - static recharts import in widget: S5 widget and dashboard content have no value edge to recharts
+      - ssr true: the XP velocity chart dynamic() call has ssr false
+      - fallback height 199 px: the XP velocity chart dynamic() call has a loading function that renders a 200 px fallback
+      - second static chart-module import: S5 chart module exists and only widget imports it dynamically
+      - no chart render in data state: shows the fixed-height chart fallback before the chart stub
+  - path: targeted ESLint on the three test files
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec eslint __tests__/lazy-bundles/lb3-xp-velocity-chart.test.tsx __tests__/lazy-bundles/lb-closure-scan.test.ts __tests__/lazy-bundles/lb2-dynamic-options.test.tsx'
+    exit_code: 0
+    result: no diagnostics
+  - path: app check-types
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage check-types'
+    exit_code: 0
+    result: no TypeScript diagnostics
+files_changed:
+  - apps/reading-advantage/__tests__/lazy-bundles/lb3-xp-velocity-chart.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb2-dynamic-options.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb-closure-scan.test.ts
+  - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-3-1.md
+  - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-c624011.log
+  - measure/tracks/reading_mem_lazy_bundles_20260918/plan.md (plan-marker commit d2e425e8d only)
+plan_updates: Phase 2 manual verification is [x] with measurement evidence; Phase 2 heading has checkpoint bb59cbc. Task 3.1 remained [~]. Plan was not edited after d2e425e8d.
+known_failures: Six new assertions fail for the required missing split and static import. The two render controls, known-edge control, and all 110 earlier tests pass. Green Task 3.2 resolves the failures.
+handoff: Green Task 3.2 creates `apps/reading-advantage/components/dashboard/student-xp-velocity-chart.tsx` with default export `XpVelocityChart` and props `data: { period: string; value: number; label: string }[]` and `unitLabel: string`. Move the current `ResponsiveContainer`, `LineChart`, axes, tooltip, and `Line` JSX into that module. In `student-xp-velocity.tsx`, remove static `recharts` imports; keep `Card`, `CardContent`, widget shell, KPIs, `chartData`, empty branch, and low-signal note. Add one `next/dynamic` loader for `./student-xp-velocity-chart` with `ssr: false`. Its `loading` option renders `<div data-testid="xp-chart-fallback" style={{ height: 200 }}><Skeleton className="h-full w-full animate-pulse" /></div>`. Render the dynamic chart inside the existing Card with `data={chartData}` and `unitLabel={t("units.xpPerDay")}`. Add JSDoc to the exported chart function. Strategy concern: none found in `test-strategy.md`; chart path, props, fallback id, height, and Skeleton agree across the plan, spec, and strategy.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
