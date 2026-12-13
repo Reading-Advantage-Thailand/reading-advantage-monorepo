@@ -10,7 +10,6 @@ head: 8cbf07e8203dcc0d5ae96a135f215b338ea4e62a
 route: openai/gpt-6-luna#high
 run_id: 11070
 round: 6
-red_kind: failing_first
 main_signature: main({ argv, env, deps })
 commits:
   - 83840531cb968c2c00e4e57c4f04ad5485e17dfa docs(measure): record repeat review and start Red
