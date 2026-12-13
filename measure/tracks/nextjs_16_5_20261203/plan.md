@@ -42,4 +42,14 @@ Start conditions met: TypeScript 7 archived as shipped 2026-12-08, Reading produ
   - Mean: 27.35 s wall, 5308 MiB (tree sum), 3741 MiB (largest), CPU 148.9 s.
   - Summary: wall time -60.8 percent against the baseline mean, but only -29.7 percent against baseline run 2 (run 1 had a 168 percent CPU share); tree-sum peak -17.3 percent; largest process -23.6 percent; CPU time -14.6 percent (the PM expected about 2x faster and 38 percent lower peak; this app shows about 1.4x faster and 17 percent lower peak).
   - Against 16.4.6 means: wall -60.8 % (inflated: baseline run 1 had a 168 % CPU share; against baseline run 2 only, -29.7 %), tree-sum peak -17.3 %, largest process -23.6 %, CPU time -14.6 %. The PM expectation was about 2x faster and 38 % lower peak memory; this app shows about 1.4x (fair wall comparison) and 17 % lower peak.
-- [b] 1.7 Promotion by the team, as for 16.4.6. Brief: docs/deployment/nextjs-16-5-rollout-brief.md. PM decision 2026-12-12 18:40: the PM runs the traffic commands after the smoke report. deferred:closeout Task 1.7
+- [x] 1.7 Promotion by the team, as for 16.4.6. Brief: docs/deployment/nextjs-16-5-rollout-brief.md. PM decision 2026-12-12 18:40. Done by the PM 2026-12-13. `01761d9`
+  - Order run (2026-12-13, ICT): marketing 10:31, accounting 10:42, storytime-app 10:52, accounts 11:03, primary-advantage-app 11:14 (last).
+  - codecamp-advantage skipped: pre-existing "/" 500 on live; its own card.
+  - Each move: `--update-tags=rollback=<old live> --to-tags=<candidate tag>=100` in one command (gcloud accepted the combination).
+  - Now serving 100 percent: marketing-00045-map, accounting-00032-leh, storytime-app-00057-gep, accounts-00040-zuk, primary-advantage-app-00171-jec.
+  - Tag rollback = old live revision: 00033-hip, 00025-giy, 00051-sam, 00028-pit, 00157-yit (same app order).
+  - Checks per app, codes at 1 and 10 minutes equal the smoke codes: marketing / 200 and /login 200; accounting / 307 and /login 200; storytime / 307 and /en/sign-in 200; accounts / 200 and /api/health 200; primary / 307 and /en 200.
+  - ERROR logs: 0 in the 10 minutes before and 0 in the 10 minutes after, every app.
+  - Not moved: the newer no-traffic candidates from the print kit push (accounts-00041-yij, primary-advantage-app-00172-kek, codecamp-advantage-00042-tuf, marketing-00047-gab); their promotion is a separate PM step.
+  - Facts changed for the company: none (framework upgrade, no customer-facing change).
+  - Evidence (outside this repository): /home/daniebo/Desktop/handoff/nextjs-16-5-promotions-20261213/promote-1651.log and promote-1651.sh.
