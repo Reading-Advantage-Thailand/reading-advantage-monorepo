@@ -7,18 +7,19 @@ All file paths are relative to `apps/reading-advantage/` unless noted. Every tes
 ## Phase 1: Baseline and strategy
 
 - [~] Task 1.1: Record the baseline before any code change
-  - [ ] Run the command of record from `spec.md` (build, then measure script) on the unchanged tree.
-  - [ ] Write `measure/tracks/reading_mem_lazy_bundles_20260918/baseline.md`: the command, the commit sha, the duration, and raw and gzip initial JS bytes per route.
-  - [ ] If the build fails for a reason outside this track, record the exact error and the fallback used.
+  - [x] Run the command of record from `spec.md` (build, then measure script) on the unchanged tree. Evidence: build exit 0, 2026-12-13, output folder `apps/reading-advantage/.next/bundle-baseline`.
+  - [x] Write `measure/tracks/reading_mem_lazy_bundles_20260918/baseline.md`: the command, the commit sha, the duration, and raw and gzip initial JS bytes per route. Evidence: `measure/tracks/reading_mem_lazy_bundles_20260918/baseline.md`.
+  - [x] If the build fails for a reason outside this track, record the exact error and the fallback used. Evidence: the build did not fail; no fallback.
 - [ ] Task 1.2: Record the test and type baselines
   - [ ] Run the full app Jest suite and `check-types`. Record the failing suite count and the tsc error count in `baseline.md`.
-- [ ] Task 1.3: Add the measure script
-  - [ ] Add `scripts/measure-route-js.mjs` (reads the `.next` manifests, no dependency) and a Jest test for its parsing of a fixture manifest.
+- [ ] Task 1.3: Move the measure script into the app
+  - [ ] Copy `measure/tracks/reading_mem_lazy_bundles_20260918/measure-route-js.mjs` to `scripts/measure-route-js.mjs` and add a Jest test for its parsing of a fixture manifest.
+  - [ ] Run the copy on `.next/bundle-baseline`. The numbers must equal `baseline.md`.
 - [ ] Task 1.4: Add the bundle analyzer behind an env flag
   - [ ] Add `@next/bundle-analyzer` as a `devDependency` of this app. Wrap `next.config.ts` only when `ANALYZE=true`. The lockfile changes.
   - [ ] Run `ANALYZE=true next build --webpack` once. Record the result in `baseline.md`. If it fails, record the error and go on.
 - [ ] Task 1.5: Set the numeric target
-  - [ ] Read `baseline.md`. Replace the `## Target` rule in `spec.md` with numbers (a byte or percent drop per route), or keep "no increase and a recorded decrease" when the baseline is too small to promise a number. Give the reason.
+  - [ ] Read `baseline.md`. Review the numeric `## Target` (T-1 to T-4) in `spec.md`, which was set on 2026-12-13 from the baseline. Change it only with a written reason.
 - [ ] Task 1.6: Write the shared Red helpers
   - [ ] Add `__tests__/lazy-bundles/source-helpers.ts` (read a source file, strip comments, match static imports) and the `next/dynamic` mock helper.
 - [ ] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md)
