@@ -1,0 +1,68 @@
+Review A, task 3.1, track primary_print_kit_look_sync_r3_20261213, gate phase "Phase 1".
+Session: Review A . P3 T3.1 . primary_print_kit_look_sync_r3. Route claude-agent/opus#high, run_id 10879.
+Independence limit: this reviewer is a Claude model, the same family as the Red author (claude-agent/sonnet). The Green author is openai. The review is strict for that reason.
+
+Verdict: fail. Blocker 2, Major 0, Minor 3.
+The port is correct. The Blockers are test gaps. They need new tests and no production change.
+
+Provenance
+- phase_base_sha 988d0ad18d057091ba2b68f8e8088331f75722e4. role_base_sha = audited_head_sha = HEAD = 9dd823785072f8fcfa0193a5bdca4fd3be91c886, before and after.
+- Green commit 4432b443c changes render.ts (4 lines), kit.generated.ts (5 lines) and plan.md. Print code is unchanged from 4432b443c to HEAD.
+
+Checks
+- (1) Scope: only render.ts and kit.generated.ts in code. No test, no font file changed.
+- (2) Kit: a fresh sync at 508a40e1 is byte-identical (136921 characters), 38 of 38 fonts equal.
+- (3) Render: score_total, score_good = max(total-1,0), score_review = max(total-2,0), chibi look only. Absent list gives 0. The look comes from printLookOf, so an explicit look wins.
+- (3) Classic: 51 of 51 classic full documents are byte-identical to the pre-port render. Chibi: 11 of 11 series differ only in chibiCss and the score box.
+- (4) PRINT_KIT_COMMIT readers: the print page and its test. The page test mocks the old sha (A-5). The pin is the same in the kit and in two tests.
+- (6) Gates: print tests 58 pass. Domain suite 2633 pass, 19 skipped. Page test 8 pass. Two tsc runs exit 0. eslint exit 0.
+- (7) Records: 154 chibi lessons with 4 questions, golden 836716 characters, print data 11018 and 14083 bytes, 132 commits: all match.
+- (8) Style: no new export, no console, no any.
+
+Mutations (20: 15 own, 5 from red-tests.md; 14 caught, 6 survived)
+- Q1 B-4 paragraph rule drops page-break-inside: caught (B-4 rules; B-4 render)
+- Q2 B-4 higher-specificity chibi override cancels the row rule: SURVIVED (A-3)
+- Q3 B-4 row break-inside avoid-page: caught (B-4 rules; B-4 render)
+- Q4 B-4 keep rule on the hero wrapper: caught (chibi look: keep container CSS)
+- Q5 B-4 classic leak, classic .paragraph override auto: SURVIVED (A-2)
+- Q6 N11 absent list counts 5: SURVIVED (A-1)
+- Q7 N11 Good band clamps at 1: caught (N11 chibi 0 and 1 scored items)
+- Q8 N11 Review band capped at 3: caught (N11 chibi 6 scored items; N11 no state between renders)
+- Q9 N11 fields follow the series name, not the look: caught (N11 explicit look: chibi-quest on an Origins series)
+- Q10 N11 total at least 1: caught (N11 chibi 0 scored items)
+- Q11 N11 absent list gives an undefined total: SURVIVED (A-1)
+- Q12 N11 total capped at 99: SURVIVED (A-1)
+- Q13 classic context carries score_total, output unchanged: SURVIVED (A-4, output-equivalent)
+- Q14 classic leak, classic divider reads score_total: caught (N11 partial; N11 explicit look; N11 no state between renders; 10 tests)
+- Q15 classic leak, an explicit classic look is ignored: caught (N11 explicit look; render: an explicit look wins; look selection)
+- red n2 Good band total minus 2: caught (N11 chibi 4 questions; 9 tests)
+- red n6 no clamp on the Review band: caught (N11 chibi 0 and 1 scored items)
+- red n11 N11 applied to the classic look: caught (N11 partial; C1; 11 tests)
+- red b1 row break-inside avoid: caught (B-4 rules; B-4 render)
+- red b6 classic .paragraph rule auto: caught (B-4 control; B-4 render; classic golden body test)
+
+Findings
+- A-1 [Blocker] review-a: no test pins the N11 total for an absent comprehension_questions list or for a count above 6. The mutations Q6 (an absent list counts 5), Q11 (an absent list gives an undefined total, so the chibi box prints '/ ' and 'Excellent (/)') and Q12 (the total is capped at 99) pass all 58 print tests. The contract allows an absent list: packages/domain/src/workbooks/legacy-workbook-importer.ts:31-42 marks comprehension_questions optional. The code is correct today: packages/domain/src/primary-books/print/render.ts:157 gives 0, and probes print '/ 0' for an absent list and '/ 100', '/ 1000' for large counts. red-tests.md line 102 makes 'an absent list counts as 0' a Green requirement, and Workbooks commit f2018d52 made the same fix after the pin. Fix: add a test for a chibi lesson with no list (prints / 0 and the 0 bands; a classic lesson with no list keeps / 5) and one count above 6. No production change is needed.
+- A-2 [Blocker] review-a: no test pins the classic print CSS, so a classic leak of B-4 into the head passes. The mutation Q5 appends '.paragraph { break-inside: auto; page-break-inside: auto; }' to PRINT_KIT.css, and all 58 print tests pass. The classic golden test compares the body only (packages/domain/src/primary-books/print/__tests__/render.test.ts:24 and :142-143). The classic CSS guards are a 'no chibi selector' check and two toContain checks (packages/domain/src/primary-books/print/__tests__/chibi-look-r3.test.ts:228-230 and :249), which an appended override does not break. The shipped classic output is correct: 51 of 51 classic full documents are byte-identical to the pre-port render, and PRINT_KIT.css and PRINT_KIT.template are unchanged. Fix: add a test that pins the classic .paragraph keep rule as the last .paragraph rule of the classic document, or pins the whole classic head against the pre-port value. No production change is needed.
+- A-3 [Minor] review-a: the B-4 rule test matches the exact selector text only. The mutation Q2 appends '.look-chibi-quest div.chibi-hero-row { break-inside: avoid; page-break-inside: avoid; }' to chibiCss. This higher-specificity rule cancels B-4 in a browser, and all 58 tests pass. ruleProblems at packages/domain/src/primary-books/print/__tests__/chibi-look-r3.test.ts:63-69 filters on the exact selector. The risk is low because kit.generated.ts is generated and the regeneration at the pin is byte-identical.
+- A-4 [Minor] review-a: the classic context carries no check for the three score fields. The mutation Q13 sets score_total for the classic look too (render.ts:176), and all 58 tests pass. The output does not change, because the partial gates on chibi_quest. scope.md section 4.2 says the fields stay undefined for the classic look.
+- A-5 [Minor] review-a: the primary print page test still mocks the old kit commit. apps/primary-advantage/app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print/__tests__/page.test.tsx:22 sets PRINT_KIT_COMMIT to d9a83b24e981c754364b7fe919456b1e0abad243. The value is a mock and the test passes. scope.md section 4.3 lists the update as optional.
+
+Files
+- measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-9dd8237.json
+- measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-9dd8237.log
+
+MEASURE_AGENT_RESULT
+run_id: 10879
+role: review-a
+status: complete
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+commits: none (report only); audited 4432b443c (Green port) at HEAD 9dd823785072f8fcfa0193a5bdca4fd3be91c886
+tests_run: print vitest (exit 0, 58 tests); full domain vitest (exit 0, 2633 passed, 19 skipped); domain tsc (exit 0); primary-advantage tsc (exit 0); print page test (exit 0, 8 tests); eslint render.ts and kit.generated.ts (exit 0); kit regen at 508a40e1 (identical); 20 mutations (14 caught, 6 survived)
+files_changed: measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-9dd8237.json, measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-9dd8237.log
+plan_updates: none, the review is report only
+known_failures: none in the runs; 2 Blocker test gaps (A-1 absent list and count above 6, A-2 classic head CSS)
+handoff: Route A-1 and A-2 to Green as test additions (or a gap-closing Red round); no production change is needed. A-3 to A-5 are Minor. This is round 1, so the late-finding stop rule does not apply.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

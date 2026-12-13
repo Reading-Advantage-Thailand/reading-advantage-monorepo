@@ -1,0 +1,45 @@
+Review A round 2 (re-review). Track primary_print_kit_look_sync_r3_20261213, task 3.1, Phase 1.
+Session: Review A · P3 T3.1 · primary_print_kit_look_sync_r3 · r2.
+Route: claude-agent/opus#high (run_id 10890).
+Independence limit: this reviewer is a Claude model, the same family as the Red author (claude sonnet). Green is openai. Only the claude and openai families have quota, so no more independent route exists.
+phase_base_sha 988d0ad18d057091ba2b68f8e8088331f75722e4. role_base_sha = audited_head_sha = HEAD = 5cde75a94ed73d92b8234b80044dc0d679a37863 at the start and at the end.
+
+Verdict: fail. Blocker 1, Major 0, Minor 2.
+
+Round 1 findings
+- A-1: closed for a count above 6. The absent-list part is not closed. It continues as A-6.
+- A-2: closed. The fixture is the exact pre-port classic CSS. Q5 and N6 fail the new test.
+- A-3: closed. Q2, N3, N4 and N5 fail a named test.
+- A-4: closed. Q13a, Q13b and N7 fail the new test. A residual gap is A-8.
+- A-5: the decline is accepted. page.test.tsx:72 and :77 expect "Kit d9a83b2", so a mock-only change fails two assertions. The stale mock is harmless. It stays a Minor record.
+
+New findings
+- A-6 [Blocker] review-a: the fix commit 118bc0fad changed render.ts:157 from '?.length ?? 0' to '!.length'. This change is not part of A-4. A schema-valid lesson with no question list now throws a TypeError for the classic look and the chibi look. The print page then calls notFound. Before the commit, the classic look printed '/ 5' and the chibi look printed '/ 0'. The test green-r3-remediation.test.ts:63-67 pins the throw. red-tests.md line 102 and scope.md lines 52 and 82 ask for 0. Workbooks 508a40e1 throws here, and Workbooks f2018d52 fixed it. A kit that differs from Workbooks only on an input that crashes Workbooks is acceptable. A copy of the crash is a Blocker, because it changes the classic output of a valid input. No current lesson is affected (70 of 70 print files have 4 questions). Fix: restore '?.length ?? 0'. Make the test expect '/ 0' and the 0 bands for chibi, and '/ 5' with the fixed labels for classic.
+- A-7 [Minor] review-a: the mutation N1 (total capped at 120) survives, because the count test uses exactly 120. Caps at 119 and 99 fail. No finite example catches a cap at its own count. No lesson has more than 6 questions. The brief makes a wrong-total survivor a Blocker; this review rates it Minor, because the wrong total starts at 121 questions only.
+- A-8 [Minor] review-a: the A-4 test reads the render.ts source text. The mutation N8 adds 'score_good' on its own line to the classic context, and all tests pass. The output does not change.
+
+Checks
+- Scope: 9dd823785..5cde75a94 adds the test and the fixture, changes render.ts and the Green log. The other changed file, measure/tracks/explicit_state_machines_20261129/plan.md, is commit f02769c61 of the other card. No Red test changed.
+- Byte identity before and after 118bc0fad: 140 of 140 real print documents (70 Workbooks print files at 508a40e1, with the 8 classic-sweep lessons), 73 of 73 synthetic classic documents and 55 of 55 synthetic chibi documents are identical.
+- Mutations: 20 run, 18 caught, 2 survived (N1, N8). Q2, Q5, Q6, Q11, Q12 and Q13 all fail a named test.
+- Gates: print vitest exit 0 (5 files, 62 tests); full domain vitest exit 0 (204 files passed, 4 skipped; 2637 tests passed, 19 skipped; no failure in packages/domain/src/assignments); print page vitest exit 0 (8 tests); domain tsc exit 0; primary-advantage tsc exit 0; eslint on render.ts and the new test exit 0 (1 older warning).
+- Style: no new exported function, no console, no any.
+
+Files
+- measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-5cde75a.json
+- measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-5cde75a.log
+
+MEASURE_AGENT_RESULT
+run_id: 10890
+role: review-a
+status: complete
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+commits: none (report only); audited 9dd823785..5cde75a94 (a8883d17b, 118bc0fad, 5cde75a94) at HEAD 5cde75a94ed73d92b8234b80044dc0d679a37863
+tests_run: print vitest (exit 0, 62 tests); full domain vitest (exit 0, 2637 passed, 19 skipped); print page vitest (exit 0, 8 tests); domain tsc (exit 0); primary-advantage tsc (exit 0); eslint render.ts and green-r3-remediation.test.ts (exit 0); byte probe (268 of 268 identical); 20 mutations (18 caught, 2 survived)
+files_changed: measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-5cde75a.json, measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-5cde75a.log
+plan_updates: none, the review is report only
+known_failures: none in the runs; 1 Blocker (A-6: an absent question list throws at render.ts:157 and the test pins the throw)
+handoff: Route A-6 to Green: restore '?.length ?? 0' at render.ts:157 and change the absent-list test to expect '/ 0' (chibi) and '/ 5' (classic). If the orchestrator told Green to copy the 508a40e1 crash, that instruction conflicts with scope.md risk 2 and red-tests.md; confirm it first. A-7 and A-8 are Minor. A-1 to A-4 are closed (A-1 for the count part), and the A-5 decline is accepted.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

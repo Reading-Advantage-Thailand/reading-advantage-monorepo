@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "primary_print_kit_look_sync_r3_20261213",
+  "track": "primary_print_kit_look_sync_r3_20261213",
+  "phase": "Phase 1",
+  "phase_base_sha": "988d0ad18d057091ba2b68f8e8088331f75722e4",
+  "baseline_sha": "988d0ad18d057091ba2b68f8e8088331f75722e4",
+  "role_base_sha": "dba9c9b7ea6cd326384d223cf4fc7d538c2db090",
+  "audited_head_sha": "dba9c9b7ea6cd326384d223cf4fc7d538c2db090",
+  "route": "claude-agent/opus#high",
+  "verdict": "pass",
+  "summary": "Verdict pass. Blocker 0, Major 0, Minor 0. The round 2 findings A-6, A-7 and A-8 are closed. The fix commit 743bd3f21 restores 'lesson.comprehension_questions?.length ?? 0' at render.ts:157. An absent list now prints '/ 0' and the 0 bands for the chibi look, and '/ 5' with the fixed labels for the classic look. These values match the pre-port kit partial, the spec and Workbooks f2018d52. A new test checks 121 questions, and a new behavior test checks through rendered output that the classic context has no score value. 170 of 170 classic documents are byte-identical to the pre-port kit. 24 of 24 chibi documents differ only in the chibi CSS and the score box. All 19 mutations fail a named test. All gates pass. Independence limit: this reviewer is a Claude model, the same family as the Red author.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD gives dba9c9b7ea6cd326384d223cf4fc7d538c2db090 at the start and at the end of the review.",
+    "Scope: git diff --name-status 5cde75a94..dba9c9b7e lists 8 files. For this card: render.ts (M), green-r3-remediation.test.ts (M), classic-score-context.test.ts (A) and jr-green-bce44c1cc.log (M). The other 4 files belong to explicit_state_machines_20261129 (commits b0cf3b3bf and dba9c9b7e). No Red test changed: chibi-look.test.ts, chibi-look-r3.test.ts, render.test.ts and kit-guard.test.ts are not in the diff.",
+    "render.ts change of 743bd3f21: 1 line. Line 157 changes 'lesson.comprehension_questions!.length' back to 'lesson.comprehension_questions?.length ?? 0'. Nothing else in render.ts changed.",
+    "A-6 closed: green-r3-remediation.test.ts:60-76 deletes the list and expects chibi '/ 0', 'Excellent (0/0)', 'Good (0/0)', 'Review needed (0 or less)', and classic '/ 5', 'Excellent (5/5)', 'Good (4/5)', 'Review needed (3 or less)'. The test does not expect a throw.",
+    "A-6 expected values verified: the comprehension-check partial in git show 4432b443c^ kit.generated.ts prints the fixed '/ 5', '5/5', '4/5', '3 or less'. The HEAD partial keeps these values in the {{else}} branch. Workbooks f2018d52 template-renderer.ts:499 reads '?.length ?? 0' and lines 514-516 give total, max(total-1,0) and max(total-2,0) for the chibi look only. red-tests.md:102 and scope.md:52 say an absent list counts as 0.",
+    "A-7 closed: green-r3-remediation.test.ts:78-83 renders 121 questions and expects '/ 121', 'Excellent (121/121)', 'Good (120/121)' and 'Review needed (119 or less)'. The mutations G1 (cap at 120) and M5 (bands capped at 120) fail this test. A cap at 121 or above still survives; no finite example catches a cap above its largest count, and no lesson has more than 6 questions.",
+    "A-8 closed: classic-score-context.test.ts replaces the kit template with '{{score_total}}|{{score_good}}|{{score_review}}' through vi.mock and expects '>||</div>' for an inferred and an explicit classic look. This is a behavior test through rendered output, and the source-text test is removed. The mutations G3 (classic score_good), Q13 (classic score_total) and M7 (classic score_review) fail both cases.",
+    "Byte identity (copies of 4432b443c^ and HEAD packages/domain under /tmp/opencode/print-r3-review-a3): 70 Workbooks print files at 508a40e1, each with the series look and with an explicit classic look, give 140 of 140 identical classic documents. These include the 8 lessons of classic-sweep.md: origins-1 l01 l14, origins-2 l01 l11, origins-3.1 l01 l03, quest-4 l01 l09.",
+    "Byte identity, synthetic classic: 30 of 30 more classic documents are identical (10 lessons with an absent list, 10 with 7 questions, 10 with 121 questions). Total classic: 170 of 170 identical.",
+    "Chibi documents: 24 of 24 (12 with the Quest 6.2 series or an explicit chibi look, and 12 of them with an absent list) are identical after the chibi style block and the score box are removed. For example, a 4-question chibi lesson prints 'Excellent (5/5)' before the port and 'Excellent (4/4)' at HEAD. The absent-list chibi lesson prints 'Excellent (0/0)', 'Good (0/0)', 'Review needed (0 or less)' at HEAD.",
+    "Mutation results (copy /tmp/opencode/print-r3-review-a3/m, baseline 64 of 64 pass, restored 64 of 64 pass): G1 total capped at 120 caught (prints the exact uncapped total and bands for 121 questions); G2 absent list throws caught (prints zero chibi bands and the classic fixed box when questions are absent); G3 classic data carries score_good caught (leaves all score values undefined, inferred and explicit); G4 absent list counts as 5 for chibi caught (absent-list test); Q2 higher-specificity B-4 override caught (has no later avoid declaration for either B-4 selector); Q5 classic CSS B-4 leak caught (4 tests, including B-4 render and the golden body test); Q6 absent list counts as 5 caught (absent-list test); Q11 absent list total undefined caught (absent-list test); Q12 total capped at 99 caught (absent-list test and 121 test); Q13 classic score_total populated caught (classic score context, both cases).",
+    "Own mutations: M1 Good band uses total minus 2 caught (11 N11 tests); M2 Review band has no 0 floor caught (N11 0 and 1 items, absent-list test); M3 explicit classic look ignored for a chibi series caught (4 tests, including render: an explicit look wins over the series name); M4 B-4 hero row back to avoid caught (B-4 rules, B-4 render, no later avoid declaration); M5 bands capped at 120 for 121 questions caught (121 test); M6 explicit chibi look ignored for a classic series caught (3 tests); M7 classic data carries score_review caught (classic score context, both cases); M8 B-4 paragraph 1 back to avoid caught (3 tests); M9 chibi_quest flag true for the classic look caught (18 tests). 19 of 19 mutations caught, 0 survived.",
+    "Gates: print vitest exit 0 (6 files, 64 tests); full domain vitest exit 0 (205 files passed and 4 skipped, 2640 tests passed and 19 skipped, no failure in packages/domain/src/assignments or elsewhere); print page vitest exit 0 (1 file, 8 tests); domain tsc exit 0; primary-advantage tsc exit 0; eslint on render.ts and the two tests exit 0 with 0 errors and 1 older warning (A4_PAGE unused, render.ts:14).",
+    "Green log claims match the re-runs: 64 print tests, 8 page tests, both type checks exit 0, and each of the 10 listed mutations fails the named test. Green counted 2639 domain tests at 743bd3f21; HEAD has 2640 because the other card added tests in b0cf3b3bf.",
+    "Style: 743bd3f21 adds no exported function, no console call and no any. The only console calls in the print folder are in the sync.ts CLI, which this diff does not change.",
+    "Round status: A-6 closed, A-7 closed, A-8 closed. Round 1 findings A-1 to A-4 stay closed, and the A-5 decline stays accepted.",
+    "Re-review scope: this is round 3 of Phase 1. No defect is in the lines that 743bd3f21 changed, and no mutation that gives a wrong total, a wrong band or a classic leak survives. So no finding is blocking.",
+    "Independence limit: this reviewer (claude-agent/opus) is in the same model family as the Red author (claude-agent/sonnet). Only the claude and openai families have quota, and Green is openai, so no more independent route exists. The reviewer did not write the port or the remediation."
+  ],
+  "commands": [
+    "git rev-parse HEAD : dba9c9b7ea6cd326384d223cf4fc7d538c2db090 (start and end)",
+    "git diff --name-status 5cde75a94..dba9c9b7e : 4 files of this card, 4 files of explicit_state_machines_20261129",
+    "git diff 5cde75a94..743bd3f21 -- packages/domain : render.ts line 157, green-r3-remediation.test.ts, classic-score-context.test.ts (new)",
+    "git -C /home/daniebo/Desktop/Workbooks show f2018d52:dashboard/lib/template-renderer.ts : line 499 '?.length ?? 0', lines 514-516 chibi-only score fields",
+    "heavy-run.sh -c 'pnpm exec tsx probe.mts <pre and head copies>' : 194 rendered each, 0 errors; 170 of 170 classic identical, 24 of 24 chibi equal outside the chibi CSS and the score box",
+    "heavy-run.sh -c 'python3 /tmp/opencode/print-r3-review-a3/mut.py' : baseline 64 pass, 19 mutations, 19 caught, restored 64 pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print' : exit 0, 6 files, 64 tests pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run' : exit 0, 205 files passed and 4 skipped, 2640 tests passed and 19 skipped",
+    "heavy-run.sh -c 'pnpm --filter primary-advantage exec vitest run \"app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print\"' : exit 0, 1 file, 8 tests pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec tsc --noEmit' : exit 0",
+    "heavy-run.sh -c 'pnpm --filter primary-advantage exec tsc --noEmit' : exit 0",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec eslint src/primary-books/print/render.ts src/primary-books/print/__tests__/green-r3-remediation.test.ts src/primary-books/print/__tests__/classic-score-context.test.ts' : exit 0, 0 errors, 1 older warning"
+  ],
+  "changed_files": [
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-dba9c9b.json",
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-dba9c9b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "render.ts:157 reads '?.length ?? 0', and 170 of 170 classic documents are byte-identical to the pre-port kit while the absent-list chibi box prints '/ 0' and the 0 bands."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "19 of 19 mutations fail a named test, and classic-score-context.test.ts checks the classic context through rendered output instead of source text."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 5cde75a94..743bd3f21 changes one line of render.ts and two test files only, and no Red test."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The Green log names a failing test for each of the 10 mutations, and the re-run of each mutation fails the same named test."
+    }
+  ]
+}

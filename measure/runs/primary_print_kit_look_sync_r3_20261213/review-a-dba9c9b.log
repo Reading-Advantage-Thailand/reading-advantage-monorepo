@@ -1,0 +1,41 @@
+Review A round 3 (re-review). Track primary_print_kit_look_sync_r3_20261213, task 3.1, Phase 1.
+Session: Review A · P3 T3.1 · primary_print_kit_look_sync_r3 · r3.
+Route: claude-agent/opus#high (run_id 10900).
+Independence limit: this reviewer is a Claude model, the same family as the Red author (claude sonnet). Green is openai. Only the claude and openai families have quota, so no more independent route exists.
+phase_base_sha 988d0ad18d057091ba2b68f8e8088331f75722e4. role_base_sha = audited_head_sha = HEAD = dba9c9b7ea6cd326384d223cf4fc7d538c2db090 at the start and at the end.
+
+Verdict: pass. Blocker 0, Major 0, Minor 0.
+
+Round 2 findings
+- A-6: closed. render.ts:157 reads '?.length ?? 0' again. An absent list prints chibi '/ 0', 'Excellent (0/0)', 'Good (0/0)', 'Review needed (0 or less)' and classic '/ 5' with the fixed labels. No throw. The values match the pre-port kit partial (git show 4432b443c^), the spec (red-tests.md:102, scope.md:52) and Workbooks f2018d52 (template-renderer.ts:499 and 514-516).
+- A-7: closed. A new test renders 121 questions and expects '/ 121', 'Good (120/121)' and 'Review needed (119 or less)'. A cap at 120 (G1) and bands capped at 120 (M5) fail it. A cap at 121 or above still survives; no finite example can catch that, and no lesson has more than 6 questions.
+- A-8: closed. classic-score-context.test.ts mocks the kit template as '{{score_total}}|{{score_good}}|{{score_review}}' and expects '>||</div>' for an inferred and an explicit classic look. It is a behavior test through rendered output. The source-text test is removed.
+- Round 1 findings A-1 to A-4 stay closed. The A-5 decline stays accepted.
+
+New findings: none.
+
+Checks
+- Scope: 5cde75a94..dba9c9b7e changes render.ts (1 line), green-r3-remediation.test.ts, the new classic-score-context.test.ts and the Green log for this card. The 4 other files belong to explicit_state_machines_20261129. No Red test changed.
+- Byte identity, pre-port kit (4432b443c^) against HEAD: 170 of 170 classic documents are identical. These are 70 Workbooks print files at 508a40e1 with the series look and with an explicit classic look (140, including the 8 lessons of classic-sweep.md), plus 30 synthetic classic documents (absent list, 7 and 121 questions). 24 of 24 chibi documents differ only in the chibi style block and the score box.
+- Mutations: 19 run, 19 caught, 0 survived. Green's 10 (G1, G2, G3, G4, Q2, Q5, Q6, Q11, Q12, Q13) each fail the test that Green named. Own 9 (M1 to M9: band thresholds, no 0 floor, explicit classic and chibi look, B-4 hero row and paragraph selectors, bands capped at 120, classic score_review leak, chibi flag leak) each fail a named test. Copy: /tmp/opencode/print-r3-review-a3/m (throwaway).
+- Gates: print vitest exit 0 (6 files, 64 tests); full domain vitest exit 0 (205 files passed, 4 skipped; 2640 tests passed, 19 skipped; no failure in packages/domain/src/assignments); print page vitest exit 0 (8 tests); domain tsc exit 0; primary-advantage tsc exit 0; eslint on render.ts and the two tests exit 0 (1 older warning, A4_PAGE unused).
+- Style: no new exported function, no console, no any.
+
+Files
+- measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-dba9c9b.json
+- measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-dba9c9b.log
+
+MEASURE_AGENT_RESULT
+run_id: 10900
+role: review-a
+status: complete
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+commits: none (report only); audited 988d0ad18..dba9c9b7e with the round 3 fix 743bd3f21 and log 5a1ea612f at HEAD dba9c9b7ea6cd326384d223cf4fc7d538c2db090
+tests_run: print vitest (exit 0, 64 tests); full domain vitest (exit 0, 2640 passed, 19 skipped); print page vitest (exit 0, 8 tests); domain tsc (exit 0); primary-advantage tsc (exit 0); eslint render.ts and the two tests (exit 0); byte probe (170 of 170 classic identical, 24 of 24 chibi equal outside chibi CSS and score box); 19 mutations (19 caught)
+files_changed: measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-dba9c9b.json, measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-dba9c9b.log
+plan_updates: none, the review is report only
+known_failures: none
+handoff: A-6, A-7 and A-8 are closed. No new finding. Phase 1 Review A passes at dba9c9b7e.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "fail",
+  "track_id": "primary_print_kit_look_sync_r3_20261213",
+  "track": "primary_print_kit_look_sync_r3_20261213",
+  "phase": "Phase 1",
+  "phase_base_sha": "988d0ad18d057091ba2b68f8e8088331f75722e4",
+  "baseline_sha": "988d0ad18d057091ba2b68f8e8088331f75722e4",
+  "role_base_sha": "5cde75a94ed73d92b8234b80044dc0d679a37863",
+  "audited_head_sha": "5cde75a94ed73d92b8234b80044dc0d679a37863",
+  "route": "claude-agent/opus#high",
+  "verdict": "fail",
+  "summary": "Verdict fail. Blocker 1, Major 0, Minor 2. Round 1 findings A-2, A-3 and A-4 are closed, and A-5 is a Minor decline that this review accepts. A-1 is closed for a count above 6, but the absent-list part became a new defect. The fix commit 118bc0fad changed render.ts:157 from '?.length ?? 0' to '!.length'. A schema-valid lesson with no question list now throws a TypeError for both looks, and the print page then shows notFound. Before this commit the classic look printed '/ 5' and the chibi look printed '/ 0'. The new test pins the throw, against scope.md risk 2 and red-tests.md 'an absent list counts as 0'. All other output is unchanged: 140 of 140 real print documents and 128 synthetic documents are byte-identical before and after the fix. The fixture is the exact pre-port classic CSS. Of 20 mutations, 18 fail a named test. All gates pass. Independence limit: this reviewer is a Claude model, the same family as the Red author.",
+  "blocking_findings": [
+    "A-6 [Blocker] review-a: the fix commit 118bc0fad changed packages/domain/src/primary-books/print/render.ts:157 from 'lesson.comprehension_questions?.length ?? 0' to 'lesson.comprehension_questions!.length'. This change is not part of A-4. A lesson with no comprehension_questions list now throws 'TypeError: Cannot read properties of undefined (reading 'length')' for the classic look and for the chibi look. The schema accepts this input: contracts.ts:74 uses legacyWorkbookLessonSchema, which marks the list optional at legacy-workbook-importer.ts:31-42 (safeParse gives success true). The print page catches the error and calls notFound (apps/primary-advantage/.../print/page.tsx:50-56), so a teacher gets a 404 page instead of the lesson. Probe: at 9dd823785, Origins 3.2, Quest 4 and Quest 6.2 with an explicit classic look print '/ 5', and Quest 6.2 prints '/ 0'. At HEAD all four throw. This is a classic regression: the classic look never reads the score fields, but the throw now comes before the look check. The track spec asks for 0: red-tests.md line 102 says 'an absent list counts as 0', and scope.md lines 52 and 82 (risk 2) say the same. The test green-r3-remediation.test.ts:63-67 pins the throw, so the spec behavior now fails a test (mutation N12 restores '?? 0' and fails that test). Answer to the brief question: the kit may differ from Workbooks 508a40e1 here. Workbooks 508a40e1 template-renderer.ts:499 throws on this input, and Workbooks f2018d52 fixed it to '?.length ?? 0'. A difference only on an input that crashes Workbooks is acceptable. A copy of the crash is a Blocker, because it changes the classic output of a valid input. No current lesson is affected: 70 of 70 Workbooks print files at the pin have 4 questions. Fix: restore '?.length ?? 0' at render.ts:157. Change the absent-list case of the test to expect '/ 0' and the 0 bands for a chibi lesson, and '/ 5' with the fixed labels for a classic lesson. This is a defect in the lines that the remediation changed, so it is blocking under the re-review scope rule."
+  ],
+  "nonblocking_findings": [
+    "A-7 [Minor] review-a: the mutation N1 (the total is capped at 120) survives all 62 print tests, because the new count test uses exactly 120 questions (green-r3-remediation.test.ts:69-72). The mutation N2 (capped at 119) and Q12 (capped at 99) fail that test. No finite example catches a cap at its own count, and no lesson has more than 6 questions (70 of 70 print files and 154 of 154 chibi files have 4). The brief makes a wrong-total survivor a Blocker. This review rates it Minor, because the wrong total starts at 121 questions only. A second count (for example 7 next to 120) or a generated count does not close it either; a cap above the largest count always survives.",
+    "A-8 [Minor] review-a: the A-4 test reads the render.ts source text, not the behavior (green-r3-remediation.test.ts:108-114). It checks the chibi spread and one forbidden 'score_total: scoreTotal,' line. The mutation N8 adds the line 'score_good: Math.max(scoreTotal - 1, 0),' to the classic context, and all 62 tests pass. The output does not change, because the partial reads the fields only when chibi_quest is set. A source-text test also fails on a refactor that keeps the behavior."
+  ],
+  "evidence": [
+    "git rev-parse HEAD gives 5cde75a94ed73d92b8234b80044dc0d679a37863 at the start and at the end of the review.",
+    "Scope: git diff --name-status 9dd823785..5cde75a94 lists classic-css-pre-port.txt (A), green-r3-remediation.test.ts (A), render.ts (M), jr-green-bce44c1cc.log (M) and measure/tracks/explicit_state_machines_20261129/plan.md (M). The plan.md change is commit f02769c61 of the other card (7 lines, track_id explicit_state_machines_20261129), not this card. No Red test changed: chibi-look.test.ts, chibi-look-r3.test.ts and render.test.ts are not in the diff.",
+    "render.ts change of 118bc0fad: 4 lines added, 4 lines removed. Lines 176-178 move the three score fields into a chibi-only object spread (A-4). Line 157 changes '?.length ?? 0' to '!.length' (A-6). Nothing else changed.",
+    "Byte identity (copies 9dd823785 and HEAD under /tmp/opencode/print-r3-review-a2): 70 Workbooks print files at 508a40e1 (all classic, including the 8 lessons of classic-sweep.md: origins-1 l01 l14, origins-2 l01 l11, origins-3.1 l01 l03, quest-4 l01 l09) rendered with the series look and with an explicit classic look give 140 of 140 identical documents.",
+    "Byte identity, synthetic: 73 of 73 classic documents (5 classic series with 0, 1, 3, 4, 5, 6, 100 and 120 questions, and 11 chibi series with an explicit classic look and 0, 4 and 120 questions) are identical. 55 of 55 chibi documents (11 series with 0, 1, 4, 6 and 120 questions) are identical.",
+    "Absent list probe: at 9dd823785 Origins 3.2 and Quest 4 print '/ 5', Quest 6.2 with an explicit classic look prints '/ 5', and Quest 6.2 prints '/ 0'. At HEAD all four throw a TypeError. printLessonSchema.safeParse of the lesson without the list gives success true.",
+    "Workbooks 508a40e1 dashboard/lib/template-renderer.ts:499 reads 'lesson.comprehension_questions.length' for both looks, so Workbooks throws on an absent list. Workbooks f2018d52 changes that line to '?.length ?? 0'. Green's log claim about the two commits is correct.",
+    "Fixture check: classic-css-pre-port.txt (17049 characters) is byte-identical to PRINT_KIT.css of git show 4432b443c^ (dc8ffef82) kit.generated.ts. That CSS is also identical to the CSS at HEAD, as round 1 found. The fixture keeps the __THEME_ tokens and has no '#228b22', so it does not come from a render of the code under test.",
+    "Fixture against Workbooks: Workbooks styles.ts is identical at d9a83b24 and 508a40e1. 712 of 727 non-blank fixture lines occur in the 508a40e1 styles.ts text. The 15 other lines are 14 theme token lines (Workbooks writes ${theme.primary} and ${theme.secondary}) and the page size line, which the kit sync writes.",
+    "A fixture of CSS text is acceptable: it is plain text that the test compares, it adds no hash, and the test replaces the three theme tokens with the Origins 3.2 colors (green-r3-remediation.test.ts:76-86).",
+    "A-1 test values: 120 questions give '/ 120', 'Excellent (120/120)', 'Good (119/120)' and 'Review needed (118 or less)'. These match the Workbooks formula total, max(total-1,0), max(total-2,0). The absent-list part pins a TypeError for Quest 6.2 and for Origins 3.2 (lines 66-67), against the spec (A-6).",
+    "A-2 test: the second style block of the classic Origins 3.2 render must equal the fixture after the token replacement (line 83). Q5 and N6 (one extra classic rule) fail it.",
+    "A-3 test: every chibiCss rule whose selector holds .chibi-hero-row must not set break-inside or page-break-inside to avoid, and the last value must be auto (lines 88-106). Q2, N3, N4 (an earlier 'avoid !important' rule) and N5 (a later 'avoid-page' paragraph rule) fail it or a Red B-4 test.",
+    "A-4 test: a regex on the render.ts source (lines 108-114). Q13a, Q13b and N7 fail it; N8 survives (A-8).",
+    "A-5 decline verified: page.test.tsx:72 and :77 expect 'Kit d9a83b2'. A change of the mock at line 22 alone makes both fail, and a change of the assertions edits a Red-era test. The mock value is arbitrary, and page.tsx:93 only slices it. The stale mock is harmless. A-5 stays a Minor record and the decline is accepted.",
+    "Round 1 status: A-1 closed for a count above 6 (Q12 and N2 caught); the absent-list part is not closed and continues as A-6. A-2 closed (Q5, N6 caught). A-3 closed (Q2, N3, N4, N5 caught). A-4 closed (Q13a, Q13b, N7 caught), with the residual gap A-8. A-5 decline accepted.",
+    "Mutation results (copy /tmp/opencode/print-r3-review-a2/h, baseline 62 pass, restored 62 pass): Q2 caught (has no later avoid declaration for either B-4 selector); Q5 caught (keeps the classic print CSS equal to the pre-port kit CSS); Q6 caught (pins the 508a40e1 absent-list behavior and the score above six questions); Q11 caught (same test); Q12 caught (same test); Q13a own-line classic score_total caught (supplies score fields only for the chibi look); Q13b classic score_total in the else object caught (same test); N1 total capped at 120 SURVIVED (A-7); N2 total capped at 119 caught (absent-list and above-six test); N3 later avoid rule after the B-4 row rule caught (B-4 rules; B-4 render; no later avoid declaration); N4 earlier 'avoid !important' rule caught (B-4 rules; B-4 render; chibi kit CSS); N5 later avoid-page paragraph rule caught (B-4 rules; B-4 render; no later avoid declaration); N6 classic CSS with one extra rule caught (classic print CSS test); N7 classic score_good in the else object caught (score fields test); N8 classic score_good on its own line SURVIVED (A-8, output-equivalent); N9 Good band capped at 99 caught (above-six test; score fields test); N10 Review band capped at 99 caught (same two tests); N11 classic divider reads score_total caught (12 tests, including N11 partial and the classic controls); N12 spec behavior '?? 0' restored caught by the absent-list test (this shows A-6); N13 throw only for the classic look caught (absent-list test).",
+    "Green log claims match the re-runs: 5 files and 62 print tests, 204 files passed and 4 skipped, 2637 tests passed and 19 skipped, 8 page tests, both type checks exit 0, and each of Q2, Q5, Q6, Q11, Q12, Q13 fails the named test.",
+    "Style: 118bc0fad adds no exported function, no console call and no any. The test helpers withQuestionCount, splitSelectors and parseRules have JSDoc. The one eslint warning (A4_PAGE unused, render.ts:14) is older than the port. The non-null assertion at render.ts:157 gives no lint warning under the domain config.",
+    "Late-finding rule: this is round 2 of Phase 1. A-6 is a defect in lines that the remediation changed, so it is blocking under the re-review scope rule. A-7 and A-8 are new and nonblocking.",
+    "Independence limit: this reviewer (claude-agent/opus) is in the same model family as the Red author (claude-agent/sonnet). Only the claude and openai families have quota, and Green is openai, so no more independent route exists. The reviewer did not write the port or the remediation."
+  ],
+  "commands": [
+    "git rev-parse HEAD : 5cde75a94ed73d92b8234b80044dc0d679a37863 (start and end)",
+    "git diff --name-status 9dd823785..5cde75a94 : 2 added, 3 modified files (one is the other card's plan.md)",
+    "git diff 9dd823785..5cde75a94 -- packages/domain/src/primary-books/print/render.ts : lines 157 and 176-178",
+    "git -C /home/daniebo/Desktop/Workbooks show 508a40e1:dashboard/lib/template-renderer.ts and git show f2018d52 : line 499 '.length' at the pin, '?.length ?? 0' after f2018d52",
+    "heavy-run.sh pnpm exec tsx -e '<fixture check>' : FIXTURE_EQ_PRE_CSS true, 17049 characters, 15 token or size lines",
+    "heavy-run.sh pnpm exec tsx -e '<before and after render probe>' : 140 of 140 real, 73 of 73 classic and 55 of 55 chibi synthetic documents identical; absent list throws at HEAD for 4 of 4 cases",
+    "python3 -c '<print file scan>' in Workbooks : 70 print files at 508a40e1, 0 without the list, all 70 with 4 questions",
+    "heavy-run.sh python3 -c '<mutation runner>' : baseline 62 pass, 20 mutations, 18 caught, 2 survived (N1, N8), restored 62 pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print' : exit 0, 5 files, 62 tests pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run' : exit 0, 204 files passed and 4 skipped, 2637 tests passed and 19 skipped",
+    "heavy-run.sh -c 'pnpm --filter primary-advantage exec vitest run \"app/[locale]/teacher/class-roster/[classroomId]/books/[classBookId]/lessons/[number]/print\"' : exit 0, 1 file, 8 tests pass",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec tsc --noEmit' : exit 0",
+    "heavy-run.sh -c 'pnpm --filter primary-advantage exec tsc --noEmit' : exit 0",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec eslint src/primary-books/print/render.ts src/primary-books/print/__tests__/green-r3-remediation.test.ts' : exit 0, 0 errors, 1 older warning"
+  ],
+  "changed_files": [
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-5cde75a.json",
+    "measure/runs/primary_print_kit_look_sync_r3_20261213/review-a-5cde75a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "All 268 compared documents are byte-identical, but render.ts:157 now throws for a schema-valid lesson with no question list in both looks."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "18 of 20 mutations fail a named test, but green-r3-remediation.test.ts:63-67 pins a TypeError that the spec forbids, and the A-4 test reads source text."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 3,
+      "evidence": "git diff 9dd823785..5cde75a94 on render.ts holds the A-4 spread and also the unrequested change of line 157 from '?? 0' to '!.length'."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The Green log counts (62, 2637, 8) and the six named failing tests match the re-runs, but the handoff calls the line 157 change a pin match and does not say that the classic look now throws."
+    }
+  ]
+}
