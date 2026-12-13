@@ -111,7 +111,9 @@ describe("phase-10 games with real next/dynamic", () => {
       await waitFor(() => expect(screen.getByRole("heading", { name: title, level: 3 })).toBeInTheDocument());
       fireEvent.click(screen.getByRole("heading", { name: title, level: 3 }));
 
-      expect(screen.getByTestId("game-loading")).toBeInTheDocument();
+      const loading = screen.getByTestId("game-loading");
+      expect(loading).toHaveClass("bg-slate-950");
+      expect(loading.querySelector(".animate-spin")).toBeInTheDocument();
       const game = await screen.findByTestId(testId);
       expect(screen.queryByTestId("game-loading")).not.toBeInTheDocument();
       expect(screen.getAllByTestId(/wizard-zombie-stub|rune-match-stub|dragon-flight-stub|magic-defense-stub/)).toEqual([game]);

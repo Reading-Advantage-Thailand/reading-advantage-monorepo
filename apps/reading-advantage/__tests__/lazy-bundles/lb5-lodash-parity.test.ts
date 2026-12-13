@@ -27,6 +27,22 @@ describe("LB-5 native array parity with lodash", () => {
     expect(phase4).toMatch(/\?\?\s*\[\]\)\.includes\(/);
   });
 
+  it("executes the product phase-4 filter and includes expression against lodash", () => {
+    const phase4 = readSource(join(APP_ROOT, routeFiles[0]));
+    const expression = phase4.match(/const foundWordsList = ([\s\S]*?);/)?.[1];
+    expect(expression).toBeDefined();
+    const productExpression = new Function(
+      "wordList",
+      "data",
+      `return ${expression}`,
+    ) as (wordList: Array<Item & { vocabulary: string }>, data: { items: string[] }) => Array<Item & { vocabulary: string }>;
+    const words = [{ id: "a", vocabulary: "a" }, { id: "b", vocabulary: "b" }, { id: "c", vocabulary: "c" }];
+    const selected = ["a", "c"];
+    expect(productExpression(words, { items: selected })).toEqual(
+      lodashFilter(words, (word) => lodashIncludes(selected, word.vocabulary)),
+    );
+  });
+
   it.each([
     ["undefined", undefined],
     ["empty list", []],

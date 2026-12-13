@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { Article } from "@/components/models/article-model";
 
 const mockPrefetch = jest.fn<Promise<void>, [phase: number]>();
+const mockSetTimer = jest.fn();
 const mockTryPrefetch = jest.fn<Promise<boolean>, [phase: number]>((phase) =>
   mockPrefetch(phase).then(() => true, () => false),
 );
@@ -34,7 +35,7 @@ jest.mock("@/components/lesson/phases", () => {
 });
 
 jest.mock("@/contexts/timer-context", () => ({
-  useTimer: () => ({ elapsedTime: 0, startTimer: jest.fn(), stopTimer: jest.fn(), setTimer: jest.fn() }),
+  useTimer: () => ({ elapsedTime: 0, startTimer: jest.fn(), stopTimer: jest.fn(), setTimer: mockSetTimer }),
 }));
 jest.mock("@/locales/client", () => ({
   useScopedI18n: () => (key: string) => key,
@@ -81,6 +82,7 @@ function mountBar(savedPhase = 1, putOk = true) {
 describe("LessonProgressBar phase prefetch contract", () => {
   beforeEach(() => {
     jest.useFakeTimers();
+    mockSetTimer.mockClear();
     mockPrefetch.mockReset().mockImplementation(() => Promise.resolve());
     mockTryPrefetch.mockReset().mockImplementation((phase) => mockPrefetch(phase).then(() => true, () => false));
   });
@@ -91,25 +93,68 @@ describe("LessonProgressBar phase prefetch contract", () => {
   });
 
   it("marks the phase area with lesson-phase-area", async () => {
-    mountBar();
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
     await settleTimers();
     expect(screen.getByTestId("lesson-phase-area")).toBeInTheDocument();
   });
 
   it("prefetches phase 1 at mount through the safe wrapper", async () => {
-    mountBar();
+    mountBar(5);
+    expect(mockTryPrefetch.mock.calls[0]).toEqual([1]);
+    expect(mockTryPrefetch).not.toHaveBeenCalledWith(5);
     await settleTimers();
-    expect(mockTryPrefetch).toHaveBeenCalledWith(1);
+    expect(mockTryPrefetch).toHaveBeenNthCalledWith(2, 5);
   });
 
   it("keeps phase-skeleton visible while saved phase prefetch is pending", async () => {
     const pending = deferred<boolean>();
     mockTryPrefetch.mockImplementation((phase) => phase === 4 ? pending.promise : Promise.resolve(true));
-    mountBar(4);
+    global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({ currentPhase: 4, elapsedTime: 0 }) })) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
     await settleTimers();
     expect(screen.getByTestId("phase-skeleton")).toBeInTheDocument();
     await act(async () => pending.resolve(true));
     expect(await screen.findByTestId("phase-4")).toBeInTheDocument();
+  });
+
+  it("does not update the timer after a pending resume prefetch resolves following unmount", async () => {
+    const pending = deferred<boolean>();
+    mockTryPrefetch.mockImplementation((phase) => phase === 4 ? pending.promise : Promise.resolve(true));
+    const view = mountBar(4);
+    await settleTimers();
+    expect(mockSetTimer).not.toHaveBeenCalled();
+    view.unmount();
+    await act(async () => pending.resolve(true));
+    expect(mockSetTimer).not.toHaveBeenCalled();
+  });
+
+  it("ignores a stale resume after the article changes and completes the restarted load", async () => {
+    const stalePrefetch = deferred<boolean>();
+    mockTryPrefetch.mockImplementation((phase) => phase === 4 ? stalePrefetch.promise : Promise.resolve(true));
+    const fetchMock = jest.fn(async (url: RequestInfo | URL) => {
+      const articleId = String(url).includes("articleId=article-2") ? "article-2" : "article-1";
+      return {
+        ok: true,
+        json: async () => ({
+          currentPhase: articleId === "article-1" ? 4 : 6,
+          elapsedTime: articleId === "article-1" ? 111 : 222,
+        }),
+      };
+    });
+    global.fetch = fetchMock as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    const props = { phases: Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`), article, userId: "user-1" };
+    const view = render(<Bar {...props} articleId="article-1" />);
+    await settleTimers();
+    expect(mockTryPrefetch).toHaveBeenCalledWith(4);
+    view.rerender(<Bar {...props} articleId="article-2" />);
+    await settleTimers();
+    expect(await screen.findByTestId("phase-6")).toBeInTheDocument();
+    await act(async () => stalePrefetch.resolve(true));
+    expect(mockSetTimer).not.toHaveBeenCalledWith(111);
+    expect(screen.getByTestId("phase-6")).toBeInTheDocument();
   });
 
   it.each(Array.from({ length: 14 }, (_, i) => i + 1))("prefetches saved phase %i before showing it", async (phase) => {
@@ -166,6 +211,88 @@ describe("LessonProgressBar phase prefetch contract", () => {
     await settleTimers(0);
     window.removeEventListener("unhandledrejection", listener);
     expect(unhandled).toEqual([]);
+    expect(mockPrefetch).toHaveBeenCalledTimes(mockTryPrefetch.mock.calls.length);
+  });
+
+  it("saves Start before awaiting its pending prefetch and then shows phase 2", async () => {
+    const prefetch = deferred<boolean>();
+    const calls: Array<[string, RequestInit | undefined]> = [];
+    mockTryPrefetch.mockImplementation((phase) => phase === 2 ? prefetch.promise : Promise.resolve(true));
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      calls.push([String(url), init]);
+      return init?.method === "POST"
+        ? { ok: true, json: async () => ({}) }
+        : { ok: true, json: async () => ({ currentPhase: 1, elapsedTime: 0 }) };
+    }) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    fireEvent.click(screen.getByRole("button", { name: "startLesson" }));
+    await settleTimers(250);
+    expect(calls).toEqual([
+      ["/api/v1/lesson/user-1?articleId=article-1", undefined],
+      ["/api/v1/lesson/user-1?articleId=article-1", expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ phase: 1, status: 2, elapsedTime: 0 }),
+      })],
+    ]);
+    expect(screen.getByTestId("phase-1")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Starting..." })).toBeDisabled();
+    await act(async () => prefetch.resolve(true));
+    expect(await screen.findByTestId("phase-2")).toBeInTheDocument();
+  });
+
+  it("saves Back to the requested phase before waiting for that phase chunk", async () => {
+    const prefetch = deferred<boolean>();
+    const calls: Array<[string, RequestInit | undefined]> = [];
+    mockTryPrefetch.mockImplementation((phase) => phase === 3 ? prefetch.promise : Promise.resolve(true));
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      calls.push([String(url), init]);
+      if (!init?.method) return { ok: true, json: async () => ({ currentPhase: 4, elapsedTime: 21 }) };
+      return { ok: true, json: async () => ({}) };
+    }) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    fireEvent.click(screen.getByRole("button", { name: "previousPhase" }));
+    await settleTimers(250);
+    expect(mockTryPrefetch).toHaveBeenCalledWith(3);
+    expect(calls).toEqual([
+      ["/api/v1/lesson/user-1?articleId=article-1", undefined],
+      ["/api/v1/lesson/user-1?articleId=article-1", expect.objectContaining({
+        method: "PUT",
+        body: JSON.stringify({ phase: 3, status: 1, elapsedTime: 0 }),
+      })],
+    ]);
+    expect(screen.getByTestId("phase-4")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Processing..." })[0]).toBeDisabled();
+    await act(async () => prefetch.resolve(true));
+    expect(await screen.findByTestId("phase-3")).toBeInTheDocument();
+  });
+
+  it("keeps the old phase inert during a pending phase-13 skip request", async () => {
+    const activity = deferred<Response>();
+    const calls: Array<[string, RequestInit | undefined]> = [];
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      calls.push([String(url), init]);
+      if (!init?.method) return { ok: true, json: async () => ({ currentPhase: 13, elapsedTime: 0 }) };
+      if (String(url).includes("activitylog")) return activity.promise;
+      return { ok: true, json: async () => ({}) };
+    }) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    const skip = screen.getByRole("button", { name: "skip" });
+    const prefetchCallsBeforeSkip = mockTryPrefetch.mock.calls.length;
+    fireEvent.click(skip);
+    const previous = screen.queryByRole("button", { name: "previousPhase" })
+      ?? screen.getAllByRole("button", { name: "Processing..." })[0];
+    fireEvent.click(previous);
+    expect(mockTryPrefetch.mock.calls.slice(prefetchCallsBeforeSkip)).toContainEqual([14]);
+    expect(calls.filter(([url]) => url.includes("activitylog"))).toHaveLength(1);
+    expect(calls.filter(([url, init]) => url.includes("/api/v1/lesson/") && init?.method === "PUT")).toHaveLength(0);
+    expect(mockTryPrefetch).not.toHaveBeenCalledWith(12);
+    expect(screen.getByTestId("phase-13")).toBeInTheDocument();
   });
 
   it("keeps the old phase when a start save fails", async () => {
@@ -194,11 +321,37 @@ describe("LessonProgressBar phase prefetch contract", () => {
     expect(screen.getByTestId("phase-2")).toBeInTheDocument();
   });
 
+  it("does not cancel a successful Next save when its prefetch fails before the save settles", async () => {
+    const calls: Array<[string, RequestInit | undefined]> = [];
+    mockTryPrefetch.mockImplementation((phase) => Promise.resolve(phase === 3 ? false : true));
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      calls.push([String(url), init]);
+      return init?.method
+        ? { ok: true, json: async () => ({}) }
+        : { ok: true, json: async () => ({ currentPhase: 2, elapsedTime: 0 }) };
+    }) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    fireEvent.click(screen.getByRole("button", { name: "nextPhase" }));
+    await settleTimers(300);
+    expect(calls[1]).toEqual([
+      "/api/v1/lesson/user-1?articleId=article-1",
+      expect.objectContaining({
+        method: "PUT",
+        body: JSON.stringify({ phase: 2, status: 2, elapsedTime: 0 }),
+      }),
+    ]);
+    expect(screen.getByTestId("phase-3")).toBeInTheDocument();
+  });
+
   it("keeps the old phase until a successful save and its phase prefetch settle", async () => {
     const prefetch = deferred<boolean>();
     const save = deferred<Response>();
+    const calls: Array<[string, RequestInit | undefined]> = [];
     mockTryPrefetch.mockImplementation((phase) => phase === 3 ? prefetch.promise : Promise.resolve(true));
-    global.fetch = jest.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      calls.push([String(url), init]);
       if (!init?.method) return { ok: true, json: async () => ({ currentPhase: 2, elapsedTime: 0 }) };
       return save.promise;
     }) as unknown as typeof fetch;
@@ -209,6 +362,13 @@ describe("LessonProgressBar phase prefetch contract", () => {
     await settleTimers(250);
     expect(screen.getByTestId("phase-2")).toBeInTheDocument();
     expect(screen.queryByTestId("phase-3")).not.toBeInTheDocument();
+    expect(calls).toEqual([
+      ["/api/v1/lesson/user-1?articleId=article-1", undefined],
+      ["/api/v1/lesson/user-1?articleId=article-1", expect.objectContaining({
+        method: "PUT",
+        body: JSON.stringify({ phase: 2, status: 2, elapsedTime: 0 }),
+      })],
+    ]);
     await act(async () => save.resolve({ ok: true, json: async () => ({}) } as Response));
     await settleTimers(0);
     expect(screen.getByTestId("phase-2")).toBeInTheDocument();

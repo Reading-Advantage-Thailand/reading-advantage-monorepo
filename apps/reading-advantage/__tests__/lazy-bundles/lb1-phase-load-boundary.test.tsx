@@ -1,5 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { join } from "node:path";
+import { APP_ROOT, readSource } from "@/test-support/lazy-bundles/source-helpers";
 
 jest.mock("../../components/lesson/phases/lazy-phases", () => {
   const mockReact = jest.requireActual<typeof import("react")>("react");
@@ -23,6 +25,16 @@ jest.mock("@/components/lesson/phases", () => {
 });
 
 describe("PhaseLoadBoundary", () => {
+  it("keys the boundary by the current phase so navigation resets its error state", () => {
+    const source = readSource(join(APP_ROOT, "components/lesson/lesson-progress-bar.tsx"));
+    expect(source).toMatch(/<PhaseLoadBoundary\s+key=\{currentPhase\}>/);
+  });
+
+  it("uses a real page reload when no reload callback is supplied", () => {
+    const source = readSource(join(APP_ROOT, "components/lesson/phases/phase-load-boundary.tsx"));
+    expect(source).toMatch(/window\.location\.reload\(\)/);
+  });
+
   it("shows recovery content when a child throws", () => {
     const PhaseLoadBoundary = (require("@/components/lesson/phases/phase-load-boundary") as {
       PhaseLoadBoundary: React.ComponentType<{ children: React.ReactNode; onReload?: () => void }>;

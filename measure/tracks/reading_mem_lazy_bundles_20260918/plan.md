@@ -113,8 +113,12 @@ Each Red task writes one group of tests. Exactly one later Green task makes that
 The order is fixed: review first, then the final measurement, scope check, and runtime check. If Task 4.1 or a later task changes code, repeat Tasks 3.5, 4.2, 4.3, and 4.4 on the final tree. An old build or an old scope check is not evidence.
 
 - [x] Task 4.1: Independent review — Review ran at d67611c25: side a fail (3 Blockers A-1 to A-3, Majors A-4 to A-6), side b pass (3 Majors B-1 to B-3); results `review-a-d67611c.json` and `review-a-duel-d67611c.json`; fresh builds met T-1 to T-3; remediation follows.
-  - [ ] One fresh review subagent reads the diff, the tests, the runtime script of Task 3.8, `baseline.md`, and the interim numbers. Use a model other than the author model. Findings go to `plan-review.md`. Fix every Critical and High finding.
-- [~] Task 4.1r (Red): Tests for the review findings
+  - [x] Two independent review results read in full. Evidence: `measure/runs/reading_mem_lazy_bundles_20260918/review-a-d67611c.json` and `review-a-duel-d67611c.json`.
+- [x] Task 4.1r (Red): Tests for the review findings — Evidence: `red-tests-4-1r.md`; final Red run: 13 suites, 6 expected failures, 150 passed; temporary implementation: 13 suites, 156 passed; no production files retained.
+  - [x] Red command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __tests__/scripts/lazy-bundles-runtime-safety.test.ts __test__/rating-popup-local-state.test.tsx --runInBand --silent'`; exit 1 as expected.
+  - [x] Temporary implementation command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __tests__/scripts/lazy-bundles-runtime-safety.test.ts __test__/rating-popup-local-state.test.tsx --runInBand --silent'`; 13 suites and 156 tests passed. `check-types` exited 0.
+  - [x] Mutation checks: R3, R7, R12-R15, R17, R4b, M1-M5, and M18 failed their named checks; M20 failed `check-types`.
+  - [x] Final lint: exit 0, zero errors and 14 `require()` warnings. Final `check-types`: exit 1 only because the expected `@ts-expect-error` is unused with current `ComponentType<any>`.
 - [ ] Task 4.1r (Green): Fix the review findings
 - [ ] Task 4.1r (Review): Repeat the review on the corrected head
 - [ ] Task 4.2: After measurement
