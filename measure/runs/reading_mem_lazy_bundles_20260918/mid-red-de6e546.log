@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 2: Lazy lesson phases and games
+baseline_sha: c1b116961ea9c2b3fd159ef6e0984e3e718f9d8a
+role_base_sha: c1b116961ea9c2b3fd159ef6e0984e3e718f9d8a
+head: de6e5463b8bdea056f7b3595024e76350f23ccd3
+commits:
+  - c1b116961 docs(measure): close Phase 1, start task 2.1 (plan marker, before the role_base_sha)
+  - de6e5463b test(lazy): add Red tests for lazy phase modules
+tests_run:
+  - path: apps/reading-advantage/__tests__/lazy-bundles/ (5 files)
+    command: pnpm --filter reading-advantage exec jest __tests__/lazy-bundles
+    exit_code: 1
+    result: 5 suites failed; 64 failed, 5 passed, 69 total
+    failing:
+      - 24 tests of "lazy-phases loader identity" (lb1-loader-identity.test.ts): module lazy-phases does not exist
+      - 16 tests of PhaseSkeleton and LazyPhase1 to LazyPhase14 (lb1-lazy-phases.test.tsx): modules phase-skeleton and lazy-phases do not exist
+      - 17 tests of "dynamic options of the 14 lazy phases" (lb2-dynamic-options.test.tsx): module lazy-phases does not exist
+      - 6 tests of "group lazy-phases" (lb1-static-imports.test.ts): lazy-phases.tsx does not exist
+      - S3 of lb-closure-scan.test.ts: 0 dynamic edges to the 14 phase files, 14 expected
+    passing_now:
+      - control: the folder holds the 14 phase files (lb1-static-imports)
+      - closure scan fixture (static, re-export, dynamic, type-only, type list, comment, test file)
+      - control: the scan reads a non-empty set of files and edges
+      - control (known edge): phases/index.ts has one value edge to each of the 14 phase files
+      - S1: the only value edges to a phaseN- file come from phases/index.ts
+  - path: apps/reading-advantage/__tests__/lazy-bundles/ with a temporary patch of lazy-phases.tsx and phase-skeleton.tsx (deleted, not committed)
+    command: pnpm --filter reading-advantage exec jest __tests__/lazy-bundles
+    exit_code: 0
+    result: 69 passed, 69 total. 18 mutations of the patch each failed at least one named test; no survivor (see red-tests-2-1.md)
+  - path: eslint on __tests__/lazy-bundles
+    command: cd apps/reading-advantage && pnpm exec eslint __tests__/lazy-bundles
+    exit_code: 0
+    result: 0 problems
+  - path: check-types
+    command: pnpm --filter reading-advantage check-types
+    exit_code: 0
+    result: 0 error TS lines
+files_changed:
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-loader-identity.test.ts
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-lazy-phases.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb2-dynamic-options.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-static-imports.test.ts
+  - apps/reading-advantage/__tests__/lazy-bundles/lb-closure-scan.test.ts
+  - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-2-1.md
+  - measure/tracks/reading_mem_lazy_bundles_20260918/plan.md (plan-marker commit c1b116961 only)
+  - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-de6e546.log
+plan_updates: Phase 1 manual verification line set to [x] with evidence, checkpoint 89d4cb4 added to the Phase 1 heading, Task 2.1 set to [~] (commit c1b116961). plan.md was not edited again, as the orchestrator asked. The Task 2.1 sub-bullets stay [ ]; the orchestrator closes them. The failing test names are in red-tests-2-1.md.
+known_failures: 64 tests fail until Green Task 2.3 creates components/lesson/phases/lazy-phases.tsx and components/lesson/phases/phase-skeleton.tsx. Nothing else fails.
+handoff: Green Task 2.3 creates two files. (1) phase-skeleton.tsx: named export PhaseSkeleton, a function component with no props and no hooks (the recording mock calls it as options.loading()), root element data-testid="phase-skeleton", an animate-pulse element, four bg-gray-200 blocks (the markup of lesson-progress-bar.tsx:619-628). (2) lazy-phases.tsx: PHASE_LOADERS as a plain object with the keys 1 to 14, each () => import("./phaseN-<name>") that resolves to the module with default; LazyPhase1 to LazyPhase14 as exactly 14 calls dynamic(PHASE_LOADERS[N], { loading: PhaseSkeleton, ssr: false }) with the default import dynamic from "next/dynamic" (the static test counts the regex \bdynamic\s*\( and expects 14); prefetchPhase(n) returns PHASE_LOADERS[n]() or a resolved promise for n outside 1 to 14 (resolves to undefined, loads nothing), and rejects when the loader rejects; tryPrefetchPhase(n) never rejects, resolves true on success and for n outside 1 to 14, resolves false after one console.error whose arguments contain the error message. No static import of any phaseN- file or of ./index in lazy-phases.tsx, and no other file may import a phase file (S1, S3). No production code changed in Red.
+END_MEASURE_AGENT_RESULT
+
+Red round evidence
+Task 2.1 [~]. The Red command exits 1: 64 tests fail, 5 controls pass. Each failure has the stated reason that the new module does not exist.
+Test commit: de6e5463b8bdea056f7b3595024e76350f23ccd3.
