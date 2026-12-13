@@ -25,5 +25,9 @@ Started 2026-12-13: typescript7_native_migration_20260710 is archived (2026-12-0
   - The remaining failures equal the baseline by name (primary-page-images drift guard, 2 `architecture-enforcement`, `db` topology tests and the unbuilt `sales-knowledge` suites, Typing Duel port). One baseline failure (`storytime-page-images` SHA-256) passed on 5.1; its cause is not investigated. After the fix I re-ran only `types` and `storytime`.
   - Coverage: `activity-runtime` `test:coverage` gives the same report on 4.1.8 and 5.1.2. clearMocks, parent-config timeout, `vi.hoisted`: no failure.
   - Facts changed for the company: none.
-- [~] 1.4 Add two lines to AGENTS.md: Red/Green inner loops use `vitest --changed <base>`; gates run the full suite.
+- [x] 1.4 Add two lines to AGENTS.md: Red/Green inner loops use `vitest --changed <base>`; gates run the full suite. `d5a76655f`
+  - Evidence: branch `deps/vitest-5-1` commit `d5a76655f` (pushed): two lines in the root `AGENTS.md` "Project-Specific Testing" list.
+  - "- **Inner loops**: Red and Green inner loops run `vitest --changed <base>` (Vitest 5.1: runs only the tests that a change can affect); add `--since-last-run` for a re-run."
+  - "- **Gates**: gates (role gates, phase acceptance, closeout) run the full suite, never `--changed`."
+  - The lines reach master with the merge of task 1.5.
 - [ ] 1.5 Commit, push, and record the commit on each task.
