@@ -11,8 +11,19 @@ Note: rule A-1 (keep step 4 with step 5) closes 13 lone boxes in 5 books and mov
 
 ## Phase 1
 
-- [~] 1.1 Scope and tests: read the Workbooks diff of 508a40e1 (read only) and write measure/tracks/primary_print_kit_look_sync_r3_20261213/scope.md (the file list of the port, the design, the risks, whether the sync pin moves); then write the Red tests that fail today for B-4 and N11, and the controls that pass (the classic golden body stays byte-identical; N11 is chibi look only: a classic lesson keeps its score box), and commit them alone. Evidence: commit SHA.
-- [ ] 1.2 Port: make the print kit carry B-4 and N11, regenerate kit.generated.ts with the sync script, all kit tests pass, the classic golden body is byte-identical. Evidence: commit SHA.
+- [x] 1.1 Scope and tests: read the Workbooks diff of 508a40e1 (read only) and write measure/tracks/primary_print_kit_look_sync_r3_20261213/scope.md (the file list of the port, the design, the risks, whether the sync pin moves); then write the Red tests that fail today for B-4 and N11, and the controls that pass (the classic golden body stays byte-identical; N11 is chibi look only: a classic lesson keeps its score box), and commit them alone. Evidence: commit SHA. `a08f88b`
+  - Evidence: Red command `pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print` exit 1, 16 failed and 42 passed (58 tests).
+  - Evidence: the 16 failing tests by group. Pin (2): chibi-look-r3 and chibi-look, the kit is still at d9a83b24.
+  - Evidence: B-4 rules, comments, and render: the `.chibi-hero-row` and `.chibi-hero-row .paragraph` rules still hold `break-inside: avoid`, expected `auto`.
+  - Evidence: N11: the comprehension-check partial holds "/ 5" and fixed labels. The chibi score box prints "/ 5" for 4 questions, for the fixture lesson, for counts 0, 1, 2, 3 and 6, for the 11 chibi series, for an explicit look, and with no state between renders.
+  - Evidence: controls that pass today: the rest of the step 3 group keeps its rules, one keep container, N11 chibi with 5 items, the classic score box (6 count tests, 5 series, no score_total in the classic document), the classic golden body test.
+  - Evidence: 30 mutations (12 for B-4, 18 for N11) each failed a named test after a simulated implementation passed all 58 tests. One survivor (no clamp at 0 on the Good band) was closed with a 0-question test.
+  - Evidence: lint exit 0 and tsc exit 0 in packages/domain.
+  - Evidence: Workbooks 508a40e1 resolves to 508a40e1f47e43bab2cda8c29310ae5488e0e3ec. The pin moves from d9a83b24 to 508a40e1, the only one of 132 commits in that range that touches a kit path.
+  - Evidence: for Green: score_total, score_good = max(total-1,0), score_review = max(total-2,0) in render.ts for chibi only. Regenerate kit.generated.ts with the sync script at the new pin.
+  - Evidence: not proved by unit tests: that the step 3 group stays on one page (task 2.1 comparison covers it). An absent comprehension_questions list is not pinned (an empty list pins /0).
+  - Evidence: Red route claude-agent/sonnet#high. Files: red-tests.md, scope.md, the log measure/runs/primary_print_kit_look_sync_r3_20261213/mid-red-a08f88b.log.
+- [~] 1.2 Port: make the print kit carry B-4 and N11, regenerate kit.generated.ts with the sync script, all kit tests pass, the classic golden body is byte-identical. Evidence: commit SHA.
 
 ## Phase 2: Compare and report
 
