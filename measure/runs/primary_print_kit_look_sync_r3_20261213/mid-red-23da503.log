@@ -1,0 +1,42 @@
+# Mid-red log (addendum round r2), track primary_print_kit_look_sync_r3_20261213, Phase 1
+
+Session: Red · P1 T1.1 · primary_print_kit_look_sync_r3 · r2. Date: 2026-12-13.
+role_base_sha: dba9c9b7ea6cd326384d223cf4fc7d538c2db090. Red commit: 23da503 (the full sha is in the result block).
+
+The PM ordered a Red row for the second Workbooks commit `f2018d52` (one line in `dashboard/lib/template-renderer.ts`).
+The behavior is already in the kit (`render.ts` reads `comprehension_questions?.length ?? 0`). Commit `118bc0fad` removed it. Commit `743bd3f21` restored it.
+This round gives the card a Red row that fails at `118bc0fad`. The details are in `red-tests.md`, "Addendum: f2018d52".
+
+## Commands and outcomes
+
+- Control at HEAD: `pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print/__tests__/chibi-look-f2018d52.test.ts`. Exit 0. 6 of 6 pass (the fix is present).
+- Proof at `118bc0fad` (detached worktree, only the new test file copied in, `node_modules` of the main checkout linked): 4 failed, 2 passed.
+  Failing: R-f2018d52-1, R-f2018d52-3, R-f2018d52-5, R-f2018d52-6. Failure text: `TypeError: Cannot read properties of undefined (reading 'length')` at `render.ts:157` (`lesson.comprehension_questions!.length`).
+  Passing controls: R-f2018d52-2 and R-f2018d52-4 (empty list).
+- Mutations at HEAD (5): absent list throws, absent list counts as 5, empty list counts as 5, classic look score fields set, empty total shown as "/ 1". Each fails at least one named row.
+- Lint (`eslint` on the new file): exit 0. `tsc --noEmit` in `packages/domain`: exit 0.
+- Worktree removed with `git worktree remove` (no `--force`) and `git worktree prune`. No production file changed.
+
+## Kit path check
+
+`f2018d52` changes `dashboard/lib/template-renderer.ts` only. That file is not a kit path. The pin stays at `508a40e1f47e43bab2cda8c29310ae5488e0e3ec`.
+
+## Doubt for the orchestrator
+
+The PM order says the first kit commit that holds both `508a40e1` and `f2018d52` is `743bd3f21`. The git history shows that `4432b443c` held both first.
+`118bc0fad` removed the `f2018d52` read, and `743bd3f21` restored it. The scope note, section 8, states the rule as: the first commit from which both stay held up to HEAD. That commit is `743bd3f21`.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+baseline_sha: 988d0ad18d057091ba2b68f8e8088331f75722e4
+head_sha: 23da50324f8603098882e42177d1daa092041ae8
+commits: 23da50324f8603098882e42177d1daa092041ae8
+tests_run: control at HEAD exit 0 (6 of 6 pass); proof at 118bc0fad 4 failed and 2 passed (TypeError on the absent list); 5 mutations each fail a named row; lint exit 0; tsc exit 0
+files_changed: packages/domain/src/primary-books/print/__tests__/chibi-look-f2018d52.test.ts, measure/tracks/primary_print_kit_look_sync_r3_20261213/scope.md, measure/tracks/primary_print_kit_look_sync_r3_20261213/red-tests.md
+plan_updates: none (plan.md not edited by order)
+known_failures: none at HEAD; the Red rows fail only at 118bc0fad (4 rows)
+handoff: Orchestrator runs the role gate. Closeout port SHA rule: 743bd3f21 is the first commit from which both 508a40e1 and f2018d52 stay held to HEAD (4432b443c held both first, then 118bc0fad removed f2018d52). f2018d52 is not on a kit path; the pin stays at 508a40e1f47e43bab2cda8c29310ae5488e0e3ec.
+END_MEASURE_AGENT_RESULT
