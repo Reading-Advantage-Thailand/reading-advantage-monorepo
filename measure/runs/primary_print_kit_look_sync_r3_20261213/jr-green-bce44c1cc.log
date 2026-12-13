@@ -26,6 +26,45 @@ other_test_edits: none
 surprising_sync_output: none
 END_MEASURE_AGENT_RESULT
 
+## Round 3 remediation
+
+The orchestrator correction restores the specification behavior. The kit counts an absent question list as zero, even though Workbooks 508a40e1 throws on that input. Workbooks f2018d52 uses the same zero fallback.
+
+Review finding A-6 is fixed. The chibi absent-list case now prints `/ 0` and the zero bands. The classic absent-list case keeps `/ 5` and its fixed labels. Review finding A-7 is fixed with a 121-question case, alongside the existing 120-question case. Review finding A-8 is fixed with a runtime Handlebars probe for inferred and explicit classic looks. The probe confirms all three score values render as undefined.
+
+Mutation checks ran in `/tmp/opencode/print-r3-green-r3`. Each mutation failed its named test:
+
+| Mutation | Failing test |
+|---|---|
+| total capped at 120 | `prints the exact uncapped total and bands for 121 questions` |
+| absent list throws again | `prints zero chibi bands and the classic fixed box when questions are absent` |
+| classic context carries `score_good` | `leaves all score values undefined for an inferred classic look`; also fails for explicit classic |
+| absent list counts as 5 for chibi | `prints zero chibi bands and the classic fixed box when questions are absent` |
+| Q2 higher-specificity B-4 override | `has no later avoid declaration for either B-4 selector` |
+| Q5 classic CSS B-4 leak | `keeps the classic print CSS equal to the pre-port kit CSS` |
+| Q6 absent list counts as 5 | `prints zero chibi bands and the classic fixed box when questions are absent` |
+| Q11 absent list total is undefined | `prints zero chibi bands and the classic fixed box when questions are absent` |
+| Q12 total capped at 99 | `prints the exact uncapped total and bands for 121 questions` |
+| Q13 classic score total is populated | `leaves all score values undefined for an inferred classic look`; also fails for explicit classic |
+
+Targeted print tests pass: 6 files and 64 tests. The full domain suite passes: 205 files, 4 skipped, 2639 tests passed, 19 skipped, with no assignment-area failures. The print page test passes: 1 file and 8 tests. Domain lint exits 0 with 38 warnings. Domain and Primary Advantage type checks exit 0.
+
+Commit: `743bd3f217252995542fb2d29853ae0f6c8be498`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+commits: 743bd3f217252995542fb2d29853ae0f6c8be498
+tests_run: targeted print 64 passed; domain 2639 passed and 19 skipped; print page 8 passed; domain lint and both type checks exit 0; all 10 listed mutations fail their named test
+files_changed: packages/domain/src/primary-books/print/render.ts; packages/domain/src/primary-books/print/__tests__/green-r3-remediation.test.ts; packages/domain/src/primary-books/print/__tests__/classic-score-context.test.ts
+plan_updates: none; orchestrator owns plan.md and measure/tracks.md
+known_failures: domain lint reports 38 warnings and 0 errors
+handoff: A-6, A-7, and A-8 are fixed. The specification's absent-list fallback takes priority over the crashing Workbooks behavior at 508a40e1.
+dispositions: A-6=FIX; A-7=FIX; A-8=FIX
+END_MEASURE_AGENT_RESULT
+
 ## Round 2 remediation
 
 The 508a40e1 Workbooks source reads `lesson.comprehension_questions.length` directly. An absent list throws. Commit f2018d52 later adds `?.length ?? 0`. The new test pins the behavior at 508a40e1 and records this difference.
