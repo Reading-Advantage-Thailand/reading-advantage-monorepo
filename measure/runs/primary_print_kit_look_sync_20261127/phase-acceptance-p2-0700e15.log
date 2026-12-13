@@ -1,0 +1,46 @@
+# Phase acceptance, Phase 2: primary_print_kit_look_sync_20261127
+
+Role: phase-acceptance. Route: claude-agent/sonnet#xhigh. Date: 2026-12-13.
+phase_base_sha 9f1f959185e5ffe9113dc070c88497c5cd778f12. role_base_sha = audited head = 0700e1596c7fe6f515278957d16b0cbaff853b4b.
+HEAD before and after the run: 0700e1596c7fe6f515278957d16b0cbaff853b4b. origin/master equals HEAD.
+Verdict: pass. Blocker 0, Major 0, Minor 2, Nit 3. The result JSON is `phase-acceptance-p2-0700e15.json`.
+
+## What I checked
+
+1. plan.md. Heading `## Phase 2: Compare and report`. Task 2.1 is [x] with 642936e (resolves to 642936e360dc9bd70612a4bcc9fa1737cc6e2f1d), the comparison path and Evidence lines. Task 2.2 is the one open task and is a [b] line that ends `deferred:closeout Task 2.2`. No [~] marker. The PM and spend defer markers count 0.
+2. The comparison, re-done from the saved files in measure/tracks/primary_print_kit_look_sync_20261127/print-check/:
+   - Kit body and Workbooks body are equal after whitespace collapse and QR data URL reduction. Both open with `<body class="look-chibi-quest">`. Each holds one `chibi-step3-keep`. Each body has 319 div opens and 319 closes.
+   - Both PDF files hold 15 pages. `pdftotext -layout` gives equal text on all 15 pages. File sizes: 1745078 and 1745091 bytes.
+   - A fresh `renderPrintLesson` of quest-6.2-5-print-data.json (through heavy-run.sh) equals quest-6.2-5-kit.html (243416 characters). A classic variant of the same data has a plain body tag, no data-look style and 17 font faces. The chibi output has 26.
+3. Phase diff `git diff f59d286e0..0700e1596 --name-status`: 11 files. The two Review A files, tech-debt.md, plan.md, the 6 print-check files and the V2 pin json (4 hash lines). No product code and no test file.
+4. Re-runs through heavy-run.sh at 0700e1596: vitest run src/primary-books exit 0 (18 files, 231 tests); print folder exit 0 (3 files, 32 tests); full domain suite exit 0 (200 files passed and 4 skipped, 2591 tests passed and 19 skipped); primary print page test exit 0 (8 tests); domain tsc, primary-advantage tsc and domain lint exit 0; `bash measure/doctor.sh` exit 0 (the architecture step fails on apps/accounting/next-env.d.ts of another stream and does not gate).
+5. measure/tech-debt.md: `wc -l` 50 and `grep -c ""` 50. It carries A-1 to A-4 (tail of line 49).
+6. Deploy effect of the pushed commits: `node scripts/ci/affected-apps.mjs` lists no app for f59d286..HEAD and for the V2 pin commit alone. The phase range from the base lists accounts, codecamp-advantage, marketing, primary-advantage, reading-advantage, sales-advantage and workbooks, and not www-reading-advantage. The plan line matches.
+7. Workbooks: no card commit, no kit path change after the pin. The comparison ran from a git archive copy in /tmp/opencode.
+
+## Findings
+
+PA-1 and PA-2 are Minor, PA-3 to PA-5 are Nit. The full text is in the result JSON. None is a blocker.
+
+## Deviations
+
+1. Review B, Review C, the adversarial pass and the UX browser review were not run. Phase 2 adds no product code. The residual risk is PA-1 (one chibi lesson, no browser print) and PA-2 (one classic fixture).
+2. This role runs on the Claude family. Red ran on claude-agent/sonnet#high (tests only), Green on openai/gpt-6-luna#high, Review A on minimax-cn-coding-plan/MiniMax-M3.1-Flash. The PM order of 2026-12-12 13:30 allows this.
+
+## Role gate
+
+The role gate ran after this file and the result JSON were written, with `--phase "Phase 2: Compare and report"` and the environment PROJECT_TESTS, PROJECT_LINT and PROJECT_CHECKS of the order. It printed `PASS: phase-acceptance gate passed` and exited 0 (GATE_P2_EXIT=0). HEAD stayed 0700e1596c7fe6f515278957d16b0cbaff853b4b before and after the run. The gate checks the result JSON, the result block of this log, and the phase task counts.
+
+MEASURE_AGENT_RESULT
+run_id: 10812
+role: phase-acceptance
+status: pass
+track: primary_print_kit_look_sync_20261127
+phase: Phase 2: Compare and report
+commits: none
+tests_run: heavy-run.sh vitest run src/primary-books exit 0 (18 files, 231 passed) | print folder exit 0 (3 files, 32 passed) | full domain vitest run exit 0 (200 files passed, 4 skipped; 2591 tests passed, 19 skipped) | primary print page test exit 0 (8 passed) | domain tsc exit 0 | primary-advantage tsc exit 0 | domain lint exit 0 (0 errors, 38 warnings) | fresh renderPrintLesson equals quest-6.2-5-kit.html | bash measure/doctor.sh exit 0 | measure_interphase_checks.py role-gate --role phase-acceptance (result above)
+files_changed: measure/runs/primary_print_kit_look_sync_20261127/phase-acceptance-p2-0700e15.json, measure/runs/primary_print_kit_look_sync_20261127/phase-acceptance-p2-0700e15.log
+plan_updates: none
+known_failures: none blocking; PA-1 to PA-5 are nonblocking; the architecture step of doctor fails on another stream's dirty file
+handoff: Orchestrator: the phase passes with 0 Blocker. Task 2.2 closeout stays with you: archive the card, push master, send the commit SHA of the port 4b9a71739f9adcb6bea98130645013f7e4a2a625 to the PM. Facts changed: none that a customer sees; internal facts are in PA-5. Give the A-1 to A-4 notes their own row in measure/tech-debt.md and update the N6 text (PA-4). Before the first production print of a classic book, compare one lesson of each classic book (o1, o2, o3-1, q4) with the old kit (PA-2).
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "status": "pass",
+  "track_id": "primary_print_kit_look_sync_20261127",
+  "track": "primary_print_kit_look_sync_20261127",
+  "phase": "Phase 2: Compare and report",
+  "phase_base_sha": "9f1f959185e5ffe9113dc070c88497c5cd778f12",
+  "baseline_sha": "0700e1596c7fe6f515278957d16b0cbaff853b4b",
+  "role_base_sha": "0700e1596c7fe6f515278957d16b0cbaff853b4b",
+  "audited_head_sha": "0700e1596c7fe6f515278957d16b0cbaff853b4b",
+  "route": "claude-agent/sonnet#xhigh",
+  "verdict": "pass",
+  "summary": "Pass. Phase 2 holds at 0700e1596. Task 2.1 is [x] with 642936e (it resolves to 642936e360dc9bd70612a4bcc9fa1737cc6e2f1d) and the comparison path print-check/comparison.md. I re-checked the saved artifacts: the Quest 6.2 lesson 5 kit body equals the Workbooks body at the pin after the QR reduction, one keep container in each, 319 and 319 divs in each body, 15 PDF pages each with equal text on every page, and a fresh kit render equals the saved kit HTML (243416 characters). Task 2.2 is the only open task and is a [b] line that ends deferred:closeout Task 2.2. No [~] marker. The phase diff after the Phase 1 checkpoint f59d286 adds only the comparison files, plan.md, tech-debt.md, the Review A files and the V2 pin hash lines. Re-runs at 0700e1596 exit 0. origin/master equals HEAD. 0 Blocker, 0 Major, 2 Minor, 3 Nit. Review B, Review C, the adversarial pass and the UX review were not run (deviation recorded).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "PA-1 [Minor] phase-acceptance: comparison scope. measure/tracks/primary_print_kit_look_sync_20261127/print-check/comparison.md covers one lesson (Quest 6.2 lesson 5). It does not cover the other 13 lessons, the real print page in a browser, or the bucket pictures (the pictures keep local /api/files URLs because l05.json has db.new.articleId and no db.legacy). The Workbooks render used the head node_modules (Handlebars 4.7.10), not the pin install. plan.md line 32 and the comparison file say so. The claim that the kit prints like Workbooks holds for the body and the PDF text of one lesson. Carry the limits into the closeout facts.",
+    "PA-2 [Minor] phase-acceptance: carried from the Phase 1 result (PA-4). Phase 2 compares a chibi lesson only. All books that print today are classic and now render through the template shell and the partials. The byte-equal proof for the classic look covers the golden fixture only. Compare one classic lesson of each classic book (o1, o2, o3-1, q4) with the old kit before the first production print.",
+    "PA-3 [Nit] phase-acceptance: task 2.1 asks to push master and to send the commit SHA to the PM. The push is true: origin/master equals HEAD 0700e1596 at the start and at the end of the run. The message to the PM is outside the repository and I cannot check it. Task 2.2 repeats the send.",
+    "PA-4 [Nit] phase-acceptance: the V2 pin commit 0700e1596 changes only 4 hash lines of packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json. The file matches the path filter 'packages/**' of cd-www-reading-advantage.yml. The tech-debt note N6 says such a refresh needs a www deploy window. The selector scripts/ci/affected-apps.mjs lists no app for 0700e1596^..0700e1596 and for f59d286e0..0700e1596 (both give []), so no www deploy starts from this card. The closeout can update the N6 text.",
+    "PA-5 [Nit] phase-acceptance: facts changed for the closeout. No fact that a customer sees moved (no price, date, status, count or name). Internal facts: the print kit pin moved from c58fa54 to d9a83b24e981c754364b7fe919456b1e0abad243; the kit holds 15 partials and 38 font files; the series of Quest 5, 6.1, 6.2 and Adventure 7.1 to 9.3 (11 names) print in the chibi look; the catalogue of the monorepo still lists no Quest 5 or later book."
+  ],
+  "evidence": [
+    "HEAD before the checks, after the tests and at the end: 0700e1596c7fe6f515278957d16b0cbaff853b4b, equal to origin/master. No commit landed during the run. The uncommitted edits of other streams were in the start status. This role staged none of them.",
+    "CHECK 1 plan.md. The heading is '## Phase 2: Compare and report'. Task 2.1 is [x] with 642936e, which resolves to 642936e360dc9bd70612a4bcc9fa1737cc6e2f1d (docs commit that adds the print-check files). It carries the comparison path and 4 Evidence lines and 1 'Not verified' line. Task 2.2 is [b] and ends with deferred:closeout Task 2.2. It is the only open task. grep finds no [~] marker. The PM and spend defer markers count 0. Phase 1 tasks 1.1 (c175901) and 1.2 (4b9a717) are [x]. measure/tracks.md has no diff since the phase base.",
+    "CHECK 2 comparison, re-done from the saved files. In quest-6.2-5-kit.html and quest-6.2-5-workbooks-body.html, the text from <body to </body> is equal after whitespace collapse and QR data URL reduction. Both open with <body class=\"look-chibi-quest\">. Each holds 1 chibi-step3-keep container. Whole-body divs: 319 opens and 319 closes in each. The two PDF files hold 15 pages each. pdftotext -layout gives equal text for all 15 pages and for the whole text. The file sizes are 1745078 and 1745091 bytes, as the plan says. My own normalization replaces every data URL, so my character count (77199) differs from the 77217 of the plan; the bodies are equal in both.",
+    "CHECK 2 fresh render. Through heavy-run.sh, tsx rendered quest-6.2-5-print-data.json with renderPrintLesson at 0700e1596. The output equals quest-6.2-5-kit.html (243416 characters). So the saved kit file is the output of the current kit. A classic variant of the same data has a plain body tag, no data-look style and 17 font faces. The chibi output has 26 font faces.",
+    "CHECK 3 the phase diff. git diff f59d286e0..0700e1596 --name-status lists 11 files: the two Review A files, measure/tech-debt.md, plan.md, the 6 print-check files (comparison.md, kit.html, kit.pdf, print-data.json, workbooks-body.html, workbooks.pdf) and the V2 pin json (4 hash lines). No product code and no test file. The four commits after f59d286e0 are bbb651096, 642936e36, f3cebc851 and 0700e1596.",
+    "CHECK 4 re-runs, all through heavy-run.sh at 0700e1596 (the same HEAD as Phase 1): vitest run src/primary-books exit 0 (18 files, 231 tests); the print folder exit 0 (3 files, 32 tests); the full domain suite exit 0 (200 files passed and 4 skipped, 2591 tests passed and 19 skipped); the primary print page test exit 0 (8 tests); domain tsc exit 0; primary-advantage tsc exit 0; domain lint exit 0 (0 errors, 38 warnings); bash measure/doctor.sh exit 0 (the architecture step reports MODULE_RESOLUTION_ERROR at apps/accounting/next-env.d.ts, a dirty file of another stream, and does not gate).",
+    "CHECK 5 tech-debt. measure/tech-debt.md holds 50 lines by wc -l and by grep -c. It carries Review A A-1 to A-4 and the comparison limits at the tail of line 49, the row of the card metric_definitions_20261211 that the www EP link notes already extend. The text names the card id primary_print_kit_look_sync_20261127. Row hygiene: give the notes their own row at closeout.",
+    "CHECK 6 A5. No plan line of Phase 2 claims PASS=N, FAIL=0 or all checks pass. The numbers of task 2.1 (15 pages, 1745078 and 1745091 bytes, 319 of 319, 1 keep container, 30 of 30 step 3 divs) match the saved files and the comparison file. The count lines are indented Evidence lines. A3, A4, A6 and A7 do not apply (no framework contract test, marker check, filter or tracks.md change in the phase diff).",
+    "CHECK 7 scope. The card changes nothing in Workbooks: no card commit there, no change of a kit path after the pin, and the working tree changes belong to the primary_v2_look_20261020 stream. The comparison ran from a git archive copy in /tmp/opencode. No dev server and no production access.",
+    "Prerequisites. review-a-f59d286.json passes at f59d286e0 (Blocker 0, Major 0, Minor 4). The Phase 2 commits after it touch only measure files, print-check artifacts and the V2 pin hash lines, so Review A still applies. Review B, Review C, the adversarial pass and the UX browser review were NOT run. Phase 1 gate output: PASS (phase-acceptance-0700e15.log).",
+    "DEVIATION 1 skipped audits. The card is a print kit change with no new input path, no route and no app UI change. Phase 2 adds no product code at all. The risk that stays is PA-1 and PA-2 (one chibi lesson compared, no browser print). The guard gaps A-1 and A-2 do not reach a user: the partial text comes from the owner's Workbooks repository at a pinned commit, and the print page runs only for a teacher who manages the class (details in the Phase 1 result).",
+    "DEVIATION 2 family. This acceptance runs on claude-agent/sonnet#xhigh. Red ran on claude-agent/sonnet#high (tests only), Green on openai/gpt-6-luna#high, Review A on minimax-cn-coding-plan/MiniMax-M3.1-Flash. The PM order of 2026-12-12 13:30 allows the family that wrote only the tests to accept.",
+    "Dispositions. No routed finding is open as a blocker. No CONTEST item is open. No finding needs a withdrawal. Task 2.2 (archive the card, push master, report the facts changed, send the commit SHA 4b9a71739f9adcb6bea98130645013f7e4a2a625 of the port to the PM) stays with the orchestrator."
+  ],
+  "commands": [
+    "git rev-parse HEAD (before the checks, after the tests and at the end: 0700e1596c7fe6f515278957d16b0cbaff853b4b); git rev-parse origin/master",
+    "git log --oneline 9f1f95918..0700e1596; git diff f59d286e0..0700e1596 --name-status; git diff f59d286e0..0700e1596 -- plan.md; git diff 9f1f95918..0700e1596 -- the V2 pin json; git cat-file -t for c175901, 4b9a717 and 642936e (git log -1 resolves each SHA)",
+    "node on the saved print-check files: body compare after whitespace collapse and QR data URL reduction; keep container count; div balance; pdftotext -layout of both PDF files and a per-page text compare; pdfinfo page counts",
+    "heavy-run.sh -c 'cd packages/domain && pnpm exec tsx -e <render of quest-6.2-5-print-data.json and a classic variant>' (the fresh render equals quest-6.2-5-kit.html)",
+    "heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run src/primary-books' (exit 0, 18 files, 231 passed); the print folder (exit 0, 3 files, 32 passed); the full domain suite (exit 0, 200 files passed and 4 skipped, 2591 passed and 19 skipped)",
+    "heavy-run.sh -c 'pnpm --filter primary-advantage exec vitest run print/__tests__/page.test' (exit 0, 8 passed); domain tsc, primary-advantage tsc and domain lint (all exit 0; lint 0 errors, 38 warnings)",
+    "bash measure/doctor.sh (exit 0; the architecture step reports MODULE_RESOLUTION_ERROR at apps/accounting/next-env.d.ts, another stream, not gating)",
+    "node scripts/ci/affected-apps.mjs --base <40-char sha> --head <40-char sha> for 9f1f959..HEAD, f59d286..HEAD and the V2 pin commit alone; read of .github/workflows/cd-www-reading-advantage.yml",
+    "wc -l measure/tech-debt.md; grep -c \"\" measure/tech-debt.md; grep of plan.md for [~] and for the two banned defer markers",
+    "env PROJECT_TESTS=... PROJECT_LINT=... PROJECT_CHECKS=... python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --role phase-acceptance --phase 'Phase 2: Compare and report' (result in the log)"
+  ],
+  "changed_files": [
+    "measure/runs/primary_print_kit_look_sync_20261127/phase-acceptance-p2-0700e15.json",
+    "measure/runs/primary_print_kit_look_sync_20261127/phase-acceptance-p2-0700e15.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The saved kit and Workbooks bodies are equal after QR reduction with 319 of 319 divs, the PDF text is equal on all 15 pages, and a fresh render equals quest-6.2-5-kit.html, but only one lesson is compared (PA-1)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The comparison runs the real Workbooks renderer at the pin against renderPrintLesson, and it names its not-verified items, but no automated test keeps the Quest 6.2 comparison."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff f59d286e0..0700e1596 --name-status lists 11 files: comparison files, plan.md, tech-debt.md, Review A files and 4 hash lines of the V2 pin, with no product code."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Task 2.1 cites the comparison path and 642936e, and I re-derived its numbers from the saved files with node, pdftotext, pdfinfo and a fresh heavy-run.sh render."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 4, "evidence": "review-a-f59d286 passes, and no product code or test file changed after it (git diff f59d286e0..0700e1596 lists only measure files and the V2 pin), but I did not re-run its 19 mutations."}
+  ]
+}

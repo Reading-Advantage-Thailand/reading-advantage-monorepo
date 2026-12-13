@@ -1,0 +1,62 @@
+# Phase acceptance, Phase 1: primary_print_kit_look_sync_20261127
+
+Role: phase-acceptance. Route: claude-agent/sonnet#xhigh. Date: 2026-12-13.
+phase_base_sha 9f1f959185e5ffe9113dc070c88497c5cd778f12. role_base_sha = audited head = 0700e1596c7fe6f515278957d16b0cbaff853b4b.
+HEAD before and after the run: 0700e1596c7fe6f515278957d16b0cbaff853b4b. origin/master equals HEAD.
+Verdict: pass. Blocker 0, Major 0, Minor 4, Nit 3. The result JSON is `phase-acceptance-0700e15.json`.
+
+## What I checked
+
+1. plan.md. Heading `## Phase 1 [checkpoint: f59d286]`. Tasks 1.1 (c175901) and 1.2 (4b9a717) are [x] with Evidence lines. Both SHAs resolve. No [~] marker. Task 2.2 is the one open task and is a [b] line that ends `deferred:closeout Task 2.2`. The PM and spend defer markers count 0.
+2. The kit, read by a JSON parse of kit.generated.ts:
+   - commit d9a83b24e981c754364b7fe919456b1e0abad243; 15 partials (13 primary, 2 shared); 38 font names (29 woff2, 9 OFL texts); chibiTheme #5c391a, #a8781a, #5c391a.
+   - The template and the 15 partials are byte-equal to `git show` of the Workbooks pin. The 38 files in apps/primary-advantage/public/print-fonts are byte-equal to the pin.
+   - (a) 160dc453: `.look-chibi-quest .badge` ends with `white-space: nowrap`; `.look-chibi-quest .level-badges` is `flex-shrink: 0`.
+   - (b) d9a83b24: the three `.section-toc` rules (line-height 1.65; margin-top 0 and margin-bottom 16px; margin 0 and padding-bottom 17mm) stand in one block right after `.look-chibi-quest h2.section-header::after`.
+   - (c) 714893dc: `.chibi-step3-keep` has break-inside: avoid and page-break-inside: avoid; the step header has break-after: avoid; the partial read-the-article holds one keep container with the header, QR box, marking key and hero row.
+   - All added lines of the three Workbooks commits in chibi-quest-styles.ts (3, 4 and 15 lines) are in chibiCss.
+   - (d) Classic: the kit css and iconsSource are string-equal to the phase base kit. render.ts writes `<body>` and no data-look style for the classic look. The classic golden body test passes unchanged. A classic render of the Quest 6.2 data has a plain body tag, no data-look and 17 font faces; the chibi render has 26.
+3. Re-runs through heavy-run.sh:
+   - `vitest run src/primary-books` exit 0, 18 files, 231 tests.
+   - `vitest run src/primary-books/print` exit 0, 3 files, 32 tests.
+   - Full domain `vitest run` exit 0, 200 files passed and 4 skipped, 2591 tests passed and 19 skipped.
+   - primary-advantage `vitest run print/__tests__/page.test` exit 0, 1 file, 8 tests.
+   - domain `tsc --noEmit` exit 0. primary-advantage `tsc --noEmit` exit 0. domain lint exit 0 (0 errors, 38 warnings).
+   - `bash measure/doctor.sh` exit 0. The architecture step prints MODULE_RESOLUTION_ERROR at apps/accounting/next-env.d.ts:4:1. That file is a dirty file of another stream. The step does not gate the exit code.
+4. Phase diff `git diff 9f1f95918..0700e1596 --name-status`: 37 files. Print kit code (contracts.ts, kit-guard.ts, render.ts, sync.ts), kit.generated.ts, 13 new font files, 4 edited test files (kit-guard.test.ts by Red; render.test.ts, sync-print-kit.test.ts and the primary print page test by Green), 1 new test file (chibi-look.test.ts), the V2 pin json (4 hash lines), measure/tech-debt.md, plan.md, and files of this card under measure/runs and measure/tracks. Nothing else.
+5. Workbooks: the card commits nothing there and no kit path changed after the pin. The dirty files belong to the primary_v2_look_20261020 stream. I wrote nothing there.
+6. A5: the plan claims match my runs (32 print tests; 200 files and 2591 tests with 4 files and 19 tests skipped; 8 page tests; both tsc exit 0; domain lint exit 0). The affected-apps line matches: the phase range lists accounts, codecamp-advantage, marketing, primary-advantage, reading-advantage, sales-advantage, workbooks and not www-reading-advantage. The range f59d286..HEAD and the V2 pin commit alone list no app.
+7. measure/tech-debt.md: `wc -l` 50, `grep -c ""` 50. It carries A-1 to A-4 (tail of line 49).
+8. A3, A4, A6, A7 do not apply (no framework contract test, marker check, filter or tracks.md change).
+
+## Risk of the audits that did not run
+
+Review B, Review C, the adversarial pass and the UX browser review were not run. The card has no spec and no gates, adds no route, input, auth rule or data flow, and changes no app UI. A-1 and A-2 (the kit guard gaps) do not reach a user: the partial text comes from the owner's Workbooks repository at a pinned commit through a manual sync; the print page needs a teacher who manages the class and passes no partial text; the shipped template and partials hold 0 script tags, 0 event handler attributes, 0 http(s) strings and 0 javascript: strings; the only triple-stash {{{sentence}}} exists in the base template and prepareLessonData escapes it; the frame is sandbox=allow-scripts allow-modals without allow-same-origin. The residual risk is PA-4: the byte-equal proof covers one classic lesson and one chibi lesson, and no browser opened the print page.
+
+## Findings
+
+PA-1 to PA-4 are Minor and PA-5 to PA-7 are Nit. The full text is in the result JSON. None is a blocker.
+
+## Deviations
+
+1. Review B, Review C, the adversarial pass and the UX review were not run (see the risk section).
+2. This role runs on the Claude family. Red ran on claude-agent/sonnet#high (tests only), Green on openai/gpt-6-luna#high, Review A on minimax-cn-coding-plan/MiniMax-M3.1-Flash. The PM order of 2026-12-12 13:30 allows this.
+3. Review A is bound to f59d286e0. The four later commits (bbb651096, 642936e36, f3cebc851, 0700e1596) touch only measure files, print-check artifacts and the V2 pin json. No product code or test file changed after Review A.
+
+## Role gate
+
+The role gate ran after this file and the result JSON were written, with `--phase "Phase 1"` and the environment PROJECT_TESTS, PROJECT_LINT and PROJECT_CHECKS of the order. It printed `PASS: phase-acceptance gate passed` and exited 0 (GATE_P1_EXIT=0). HEAD stayed 0700e1596c7fe6f515278957d16b0cbaff853b4b before and after the run. The gate checks the result JSON, the result block of this log, and the phase task counts.
+
+MEASURE_AGENT_RESULT
+run_id: 10812
+role: phase-acceptance
+status: pass
+track: primary_print_kit_look_sync_20261127
+phase: Phase 1
+commits: none
+tests_run: heavy-run.sh vitest run src/primary-books exit 0 (18 files, 231 passed) | vitest run src/primary-books/print exit 0 (3 files, 32 passed) | full domain vitest run exit 0 (200 files passed, 4 skipped; 2591 tests passed, 19 skipped) | primary print page test exit 0 (8 passed) | domain tsc exit 0 | primary-advantage tsc exit 0 | domain lint exit 0 (0 errors, 38 warnings) | bash measure/doctor.sh exit 0 | measure_interphase_checks.py role-gate --role phase-acceptance (result above)
+files_changed: measure/runs/primary_print_kit_look_sync_20261127/phase-acceptance-0700e15.json, measure/runs/primary_print_kit_look_sync_20261127/phase-acceptance-0700e15.log
+plan_updates: none
+known_failures: none blocking; PA-1 to PA-7 are nonblocking; PA-1 to PA-4 go to the closeout list; the architecture step of doctor fails on another stream's dirty file
+handoff: Orchestrator: the phase passes with 0 Blocker. Record PA-1 to PA-4 with the A-1 to A-4 notes (they are in measure/tech-debt.md, tail of line 49; PA-7 suggests an own row). Before the first production print of a classic book, compare one lesson of each classic book (o1, o2, o3-1, q4) with the old kit. Facts changed for the closeout: none that a customer sees. Task 2.2 closeout stays with the orchestrator.
+END_MEASURE_AGENT_RESULT
