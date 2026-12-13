@@ -327,7 +327,7 @@ export async function submitAssignment({
     .returning();
 
   if (!updated) {
-    throw new Error("Student not assigned to this assignment");
+    throw new Error("Assignment changed while submitting; retry the submission.");
   }
 
   return updated;

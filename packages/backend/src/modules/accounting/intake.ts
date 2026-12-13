@@ -1037,7 +1037,35 @@ async function replaySeenFile(input: {
   const body = await fetchDocumentBytes(source, file);
   if (existing.status === "pending") {
     const request = input.request;
-    if (request === undefined) throw new AccountingSubmissionError("conflict");
+    if (request === undefined) {
+      if (existing.evidenceReference === null) {
+        await intakeRepository.bumpSighting({
+          scope,
+          id: existing.id,
+          sightingCount: existing.sightingCount + 1,
+          lastSeenAt: new Date().toISOString(),
+        });
+        return "replayed";
+      }
+      const stored = await evidenceStore.put({
+        companyId,
+        contentType: intakeContentType(file.mimeType),
+        body,
+      });
+      const same = await evidenceStore.sameEvidenceBytes({
+        companyId,
+        leftEvidenceReference: stored.evidenceReference,
+        rightEvidenceReference: existing.evidenceReference,
+      });
+      if (!same) throw new AccountingSubmissionError("conflict");
+      await intakeRepository.bumpSighting({
+        scope,
+        id: existing.id,
+        sightingCount: existing.sightingCount + 1,
+        lastSeenAt: new Date().toISOString(),
+      });
+      return "replayed";
+    }
     if (existing.evidenceReference === null) {
       const reason =
         file.byteSize !== undefined &&
@@ -1065,35 +1093,61 @@ async function replaySeenFile(input: {
     });
     if (!same) throw new AccountingSubmissionError("conflict");
 
+    const storedSubmission =
+      existing.submissionId === null
+        ? undefined
+        : await request.submissionRepository.findById({
+            scope,
+            submissionId: existing.submissionId,
+          });
     const priorSubmission =
-      await request.submissionRepository.findByIdempotencyKey({
+      storedSubmission ??
+      (await request.submissionRepository.findByIdempotencyKey({
         scope,
         submittedByAccountId: request.actor.accountId,
         idempotencyKey: file.id,
-      });
+      }));
     if (priorSubmission !== undefined) {
+      const read =
+        existing.extraction === null
+          ? await readDocument({ request, companyId, file, body })
+          : undefined;
       requirePendingUpdate(
         await intakeRepository.markParsed({
           scope,
           id: existing.id,
           submissionId: priorSubmission.id,
-          extraction:
-            existing.extraction === "local-text" ? "local-text" : "model",
+          extraction: existing.extraction ?? read?.extraction ?? "model",
         }),
       );
       return "parsed";
     }
 
+    const cap = resolveDuplicateScanCap(request);
     const candidates = await intakeRepository.listRecentSubmissionEvidence({
       scope,
-      limit: 500,
+      limit: cap,
     });
-    const duplicateSubmissionId = await findPassOneDuplicate({
+    let duplicateSubmissionId = await findPassOneDuplicate({
       evidenceStore,
       companyId,
       candidateEvidenceReference: stored.evidenceReference,
-      rows: candidates,
+      rows: candidates.filter(
+        (candidate) => candidate.submissionId !== existing.submissionId,
+      ),
     });
+    if (duplicateSubmissionId === undefined) {
+      const passTwoRows = await intakeRepository.findByEvidenceByteSize({
+        scope,
+        evidenceByteSize: body.byteLength,
+      });
+      duplicateSubmissionId = await findPassTwoDuplicate({
+        evidenceStore,
+        companyId,
+        candidateEvidenceReference: stored.evidenceReference,
+        rows: passTwoRows.filter((candidate) => candidate.id !== existing.id),
+      });
+    }
     if (duplicateSubmissionId !== undefined) {
       requirePendingUpdate(
         await intakeRepository.markDuplicate({
@@ -1105,9 +1159,11 @@ async function replaySeenFile(input: {
       );
       return "duplicate";
     }
+    let read: Awaited<ReturnType<typeof readDocument>>;
+    let submission: Awaited<ReturnType<typeof submitAccountingSubmissionWithOutcome>>;
     try {
-      const read = await readDocument({ request, companyId, file, body });
-      const submission = await submitAccountingSubmissionWithOutcome({
+      read = await readDocument({ request, companyId, file, body });
+      submission = await submitAccountingSubmissionWithOutcome({
         repository: request.submissionRepository,
         actor: request.actor,
         input: toSubmissionInput(read.draft, existing.evidenceReference),
@@ -1119,15 +1175,6 @@ async function replaySeenFile(input: {
             rightEvidenceReference: compare.storedEvidenceReference,
           }),
       });
-      requirePendingUpdate(
-        await intakeRepository.markParsed({
-          scope,
-          id: existing.id,
-          submissionId: submission.submission.id,
-          extraction: read.extraction,
-        }),
-      );
-      return "parsed";
     } catch (error) {
       if (
         error instanceof AccountingSubmissionError &&
@@ -1144,6 +1191,15 @@ async function replaySeenFile(input: {
       );
       return "failed";
     }
+    requirePendingUpdate(
+      await intakeRepository.markParsed({
+        scope,
+        id: existing.id,
+        submissionId: submission.submission.id,
+        extraction: read.extraction,
+      }),
+    );
+    return "parsed";
   }
   if (existing.evidenceReference === null) {
     await intakeRepository.bumpSighting({
