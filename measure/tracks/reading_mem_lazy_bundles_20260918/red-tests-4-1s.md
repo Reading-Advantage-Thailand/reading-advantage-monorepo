@@ -47,3 +47,49 @@ The Back/Next/Skip additions are incomplete. The tests do not yet cover every sa
 The tests do not yet prove boundary remount after phase change. They do not prove the reload action through the runtime path. B2-8 cleanup is not done.
 
 I did not run the mutations M1-M16 or N1-N16 against a temporary implementation. No mutation result is claimed.
+
+## Part 1 continuation
+
+This continuation adds the remaining requested tests. It does not change production code.
+The chosen main contract is `main({ argv, env, deps })`.
+The injected dependencies expose `database.createClient`, `api.login` and request methods, `browser.launch`, and `runCases`.
+The mock records connection strings, connects, reads, writes, logins, and deletes.
+
+### Coverage added
+
+1. Runtime tests cover a rejected host, missing user, missing article, a valid reset control, a conflicting operational database URL, and host validation before connect.
+   The prior source-order `indexOf` test is removed.
+2. Bar tests cover separate pending saves and raw loader rejection before and after successful and failed saves for Start, Next, and Back.
+   Table-driven phase tests cover phases 2 to 13; Start tests cover phase 1.
+   They assert phase IDs, completion-driven lesson saves, and the user/article URL.
+   Phase 13 receives the article object, not separate ID props; its stub asserts the article ID.
+   Skip tests cover both click orders, duplicate clicks, exact payloads, failed-request recovery, phase-14 Back recovery, and target-prefetch order.
+3. Boundary tests cover remount after moving from a failed phase to phase 2.
+   They test both the injected reload callback and the default reload action.
+   The default reload test observes jsdom's navigation error because jsdom does not support page navigation.
+4. The Phase 4 fixture uses word IDs that differ from vocabulary strings.
+
+### Test run and lint
+
+The final targeted Jest run exited 1:
+4 suites; 14 failed; 77 passed; 91 tests total.
+The command ran through the required heavy-run wrapper.
+
+| Finding | Failing tests |
+|---|---|
+| A2-1/B2-1 | `refuses duplicate host with a remote last value before accepting the target`; `refuses mixed duplicate hostaddr before accepting the target`; `refuses local first hostaddr and remote last hostaddr before accepting the target`; `refuses non-Postgres protocol before accepting the target`; `refuses Unix socket host query before accepting the target`; `refuses Unix socket URL form before accepting the target`; `refuses username override before accepting the target` |
+| A2-2/B2-3/B2-6 | `rejects a host override before connect, login, writes, or deletes`; `missing demo user causes no login, writes, or fixture deletes`; `missing article causes no login, writes, or fixture deletes`; `reaches the fixture reset on a valid disposable target`; `uses only the validated argv database URL for every database client`; `checks the target before opening the injected database client` |
+| A2-5/B2-2 | `prevents Skip from racing a pending Back save` is a passing control. Existing test `keeps the old phase inert during a pending phase-13 skip request` covers the reverse order. |
+| B2-7 | `leaves phase 13 usable after a rejected Skip request`; the current uncaught activity request rejection fails the test. |
+
+The first three attempted runs exposed test assertion defects. The final run follows corrections to the Back payload, Skip elapsed-time payload, and phase-14 control expectation. Those earlier results are superseded.
+
+Targeted ESLint exited 0 with 22 `require()` warnings and no errors. The app `check-types` command exited 0.
+
+### Handoff
+
+Points (1) through (4) have test code. The failing main tests use the selected dependency-injection contract.
+The pure URL tests fail because the current guard accepts those URL forms.
+The main tests fail because the current export does not accept the selected contract.
+The Skip test fails on the uncaught rejection. No production files changed.
+Temporary Green and mutation proofs are not part of this test-writing round and are not claimed.
