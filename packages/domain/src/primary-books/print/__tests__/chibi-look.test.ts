@@ -20,8 +20,11 @@ const printLesson = printLessonSchema.parse(JSON.parse(readFileSync(join(dir, "o
 const kit = PRINT_KIT as unknown as { chibiCss?: unknown; chibiTheme?: unknown; partials?: unknown; commit: string; fonts: string[] };
 const printLookOf = (render as unknown as { printLookOf?: (print: unknown) => unknown }).printLookOf;
 
-/** The Workbooks commit that the port pins (the newest commit of the four named changes). */
-const PIN = "d9a83b24e981c754364b7fe919456b1e0abad243";
+/**
+ * The Workbooks commit that the port pins. Round 3 (track primary_print_kit_look_sync_r3_20261213) moves it from
+ * d9a83b24e981c754364b7fe919456b1e0abad243 to the newest commit that touches a kit path.
+ */
+const PIN = "508a40e1f47e43bab2cda8c29310ae5488e0e3ec";
 
 /** The 11 book series that print in the Chibi Quest look: Workbooks `CHIBI_QUEST_BOOKS` as series names. */
 const CHIBI_SERIES = [
