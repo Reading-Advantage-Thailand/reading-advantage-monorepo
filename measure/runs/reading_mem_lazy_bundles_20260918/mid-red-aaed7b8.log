@@ -1,0 +1,80 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 3: Dashboard recharts, MUI Rating, lodash
+phase_base_sha: 78c731fbf3fac999fdcc092f10558f357354ffd4
+role_base_sha: 78c731fbf3fac999fdcc092f10558f357354ffd4
+baseline_sha: 78c731fbf3fac999fdcc092f10558f357354ffd4
+head: aaed7b8995c6040288014efe2ee9190f1a9712d7
+commits:
+  - 78c731fbf plan marker: record Tasks 3.1 and 3.2, start Task 3.3
+  - aaed7b899 test(lazy): add failing import hygiene tests
+tests_run:
+  - path: apps/reading-advantage/__tests__/lazy-bundles/ and apps/reading-advantage/__test__/rating-popup-local-state.test.tsx
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx'
+    exit_code: 1
+    result: 12 suites; 144 tests; 15 expected new failures and 129 passed; all 119 earlier lazy-bundle tests passed; both popup assertions passed.
+    failing:
+      - lb4-lb6-static-imports: lesson-saq.tsx has a bare MUI barrel import
+      - lb4-lb6-static-imports: rating-popup.tsx has a bare MUI barrel import and Stack is not imported from its subpath
+      - lb4-lb6-static-imports: article-showcase-card.tsx has a bare MUI barrel import
+      - lb4-lb6-static-imports: stories-showcase-card.tsx has a bare MUI barrel import
+      - lb4-lb6-static-imports: phase4-vocabulary-collection.tsx imports lodash and does not use the native filter replacement
+      - lb4-lb6-static-imports: manage-tab.tsx imports lodash and does not use the native filter replacement
+      - lb4-lb6-static-imports: tab-manage.tsx imports lodash and does not use the native filter replacement
+      - lb4-lb6-static-imports: locales/en.ts imports lodash
+      - lb4-lb6-static-imports: phase4-vocabulary-collection.tsx does not use the native includes replacement
+      - lb4-lb6-static-imports: update-score callbacks do not use the required local types
+      - lb5-lodash-parity: phase 4 source does not use the required null-safe native forms
+  - path: temporary correct source patch, removed before commit
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx'
+    exit_code: 0
+    result: 12 suites; 144 tests passed; the edited popup test stayed green.
+  - path: temporary correct source patch, removed before commit
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage check-types'
+    exit_code: 0
+    result: no TypeScript diagnostics, including for both typed callback forms.
+  - path: mutation m5, temporary correct patch
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles/lb4-lb6-static-imports.test.ts __test__/rating-popup-local-state.test.tsx'
+    exit_code: 1
+    result: static checks failed on the restored MUI barrel import; popup test passed.
+  - path: mutation m6, temporary correct patch
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles/lb4-lb6-static-imports.test.ts'
+    exit_code: 1
+    result: named locales/en.ts lodash-import assertion failed.
+  - path: mutation m7, temporary correct patch
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles/lb5-lodash-parity.test.ts'
+    exit_code: 1
+    result: source-null-safe-native-forms assertion failed after removing the nullish fallback from filter.
+  - path: mutation m8, temporary correct patch
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles/lb5-lodash-parity.test.ts'
+    exit_code: 1
+    result: source-null-safe-native-forms assertion failed after changing includes to optional chaining.
+  - path: mutation m9, temporary correct patch
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles/lb4-lb6-static-imports.test.ts'
+    exit_code: 1
+    result: named manage-tab.tsx lodash-import assertion failed.
+  - path: final Red tree
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec eslint __tests__/lazy-bundles/lb4-lb6-static-imports.test.ts __tests__/lazy-bundles/lb5-lodash-parity.test.ts __test__/rating-popup-local-state.test.tsx'
+    exit_code: 0
+    result: no diagnostics.
+  - path: final Red tree
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage check-types'
+    exit_code: 0
+    result: no TypeScript diagnostics.
+  - path: popup test before edit
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __test__/rating-popup-local-state.test.tsx'
+    exit_code: 0
+    result: 1 suite; 2 tests passed with barrel imports.
+files_changed:
+  - apps/reading-advantage/__tests__/lazy-bundles/lb4-lb6-static-imports.test.ts
+  - apps/reading-advantage/__tests__/lazy-bundles/lb5-lodash-parity.test.ts
+  - apps/reading-advantage/__test__/rating-popup-local-state.test.tsx
+  - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-3-3.md
+  - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-aaed7b8.log
+plan_updates: Task 3.1 and Task 3.2 were recorded [x], Task 3.3 [~] in 78c731fbf. No plan edits followed.
+known_failures: The 15 new assertions fail for the specified missing Rating subpath imports, Stack subpath, native null-safe lodash replacements, callback types, and locale import removal. The other 129 tests pass, including the popup test and all 119 earlier lazy-bundle tests.
+handoff: Green Task 3.4 changes Rating imports in components/lesson/practics/lesson-saq.tsx, components/rating-popup.tsx, components/article-showcase-card.tsx, and components/stories-showcase-card.tsx to default imports from @mui/material/Rating. Change Stack in rating-popup.tsx to a default import from @mui/material/Stack. In phase4-vocabulary-collection.tsx replace lodash filter/includes with (wordList ?? []).filter(...) and (data?.items ?? []).includes(...). In manage-tab.tsx replace lodash filter with (data.sentences ?? []).filter((item: Sentence & { update_score?: boolean }) => ...). In vocabulary/tab-manage.tsx replace lodash filter with (data.vocabularies ?? []).filter((item: Vocabulary & { update_score?: boolean }) => ...). Remove the unused lodash import from locales/en.ts. Preserve the predicates and output behavior.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
