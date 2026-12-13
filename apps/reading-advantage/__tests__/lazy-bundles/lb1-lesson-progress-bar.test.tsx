@@ -526,6 +526,28 @@ describe("LessonProgressBar phase prefetch contract", () => {
     expect(phasesSeenAtPrefetch[0]).not.toContain("opacity-0");
   });
 
+  it("starts phase 2 prefetch before the new-lesson POST", async () => {
+    const order: string[] = [];
+    const pendingPrefetch = deferred<boolean>();
+    mockTryPrefetch.mockImplementation((phase) => {
+      if (phase === 2) order.push("prefetch-phase-2");
+      return phase === 2 ? pendingPrefetch.promise : Promise.resolve(true);
+    });
+    global.fetch = jest.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      if (init?.method === "POST") order.push("start-post");
+      return { ok: true, json: async () => init?.method ? {} : ({ currentPhase: 1, elapsedTime: 0 }) };
+    }) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    order.length = 0;
+    fireEvent.click(screen.getByRole("button", { name: "startLesson" }));
+    await settleTimers(250);
+    expect(order).toEqual(["prefetch-phase-2", "start-post"]);
+    await act(async () => pendingPrefetch.resolve(true));
+    await settleTimers(800);
+  });
+
   it("keeps the old phase when a start save fails", async () => {
     const pending = deferred<boolean>();
     mockTryPrefetch.mockImplementation((phase) => phase === 2 ? pending.promise : Promise.resolve(true));
