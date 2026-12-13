@@ -135,4 +135,15 @@ describe("closure scan of app and components", () => {
       PHASE_FILES.map((p) => `${rel(LAZY_PHASES)} -> ${rel(p)}`).sort(),
     );
   });
+
+  it("S2: no value or dynamic edge reaches phases/index.ts or the phases folder", () => {
+    const phaseFolder = join(APP_ROOT, "components/lesson/phases");
+    const reachesPhases = edges.filter((edge) => {
+      if (!edge.to) return false;
+      return edge.to === BARREL || edge.to === phaseFolder || edge.to.startsWith(`${phaseFolder}/`);
+    });
+    expect(reachesPhases.map((edge) => `${rel(edge.from)} -> ${rel(edge.to)}`).sort()).toEqual([
+      ...PHASE_FILES.map((phase) => `${rel(BARREL)} -> ${rel(phase)}`),
+    ].sort());
+  });
 });

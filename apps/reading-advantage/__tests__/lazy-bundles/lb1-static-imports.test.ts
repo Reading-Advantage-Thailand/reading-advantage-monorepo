@@ -9,6 +9,7 @@ import { APP_ROOT, listEdges, matchImports, readSource, stripComments } from "@/
 
 const PHASES_DIR = join(APP_ROOT, "components/lesson/phases");
 const LAZY_PHASES = join(PHASES_DIR, "lazy-phases.tsx");
+const LESSON_PROGRESS_BAR = join(APP_ROOT, "components/lesson/lesson-progress-bar.tsx");
 
 /** The 14 phase files in phase order. The names come from `spec.md` FR-1 and the folder `components/lesson/phases/`. */
 const PHASE_FILES = [
@@ -75,5 +76,29 @@ describe("group lazy-phases", () => {
     expect(edges.length).toBeGreaterThan(0);
     const barrel = join(PHASES_DIR, "index.ts");
     expect(edges.filter((e) => e.to === barrel)).toEqual([]);
+  });
+});
+
+describe("group lesson-progress-bar", () => {
+  it("lesson-progress-bar.tsx exists and has a non-empty import list", () => {
+    expect(existsSync(LESSON_PROGRESS_BAR)).toBe(true);
+    expect(listEdges(LESSON_PROGRESS_BAR).length).toBeGreaterThan(0);
+  });
+
+  it("lesson-progress-bar.tsx has no static import of the phases barrel", () => {
+    const edges = listEdges(LESSON_PROGRESS_BAR);
+    expect(edges.length).toBeGreaterThan(0);
+    expect(edges.filter((e) => e.kind === "value" && e.to === join(PHASES_DIR, "index.ts"))).toEqual([]);
+  });
+
+  it("lesson-progress-bar.tsx has no static import of a phaseN- file", () => {
+    const edges = listEdges(LESSON_PROGRESS_BAR);
+    expect(edges.length).toBeGreaterThan(0);
+    expect(edges.filter((e) => e.kind === "value" && /\/phase\d+-[^/]*$/.test(e.specifier))).toEqual([]);
+  });
+
+  it("lesson-progress-bar.tsx imports lazy-phases", () => {
+    const imports = matchImports(readSource(LESSON_PROGRESS_BAR));
+    expect(imports).toContainEqual({ specifier: "./phases/lazy-phases", kind: "value" });
   });
 });
