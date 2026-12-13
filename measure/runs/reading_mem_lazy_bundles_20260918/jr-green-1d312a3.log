@@ -1,0 +1,41 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 2: Lazy lesson phases and games
+phase_base_sha: 4f76908ca06493437bd98459a3abca66758585bb
+role_base_sha: 1d312a3a1981d5af7f156a0fc09f6f7addf86a7e
+head: 7dc0848c2c
+commits:
+  - 7dc0848c2 feat(lazy): add phase skeleton and lazy module (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage/__tests__/lazy-bundles/ (Task 2.1 tests and Task 2.2 controls)
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles --runInBand'
+    exit_code: 1
+    result: 4 suites failed, 3 passed; 26 failed, 73 passed, 99 total. All 26 failures belong to Task 2.2. The Task 2.1 tests pass.
+  - path: Task 2.1 suites and assertions
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles/lb1-loader-identity.test.ts __tests__/lazy-bundles/lb1-lazy-phases.test.tsx __tests__/lazy-bundles/lb2-dynamic-options.test.tsx --runInBand && pnpm --filter reading-advantage exec jest __tests__/lazy-bundles/lb1-static-imports.test.ts --runInBand --testNamePattern="^group lazy-phases " && pnpm --filter reading-advantage exec jest __tests__/lazy-bundles/lb-closure-scan.test.ts --runInBand --testNamePattern="S1:|S3:"'
+    exit_code: 0
+    result: Loader identity 24/24; lazy phases 16/16; dynamic options 17/17; lazy-phases static group 7/7 (one control and six assertions); closure S1/S3 2/2.
+  - path: apps/reading-advantage/components/lesson/phases/phase-skeleton.tsx and lazy-phases.tsx
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec eslint components/lesson/phases/phase-skeleton.tsx components/lesson/phases/lazy-phases.tsx'
+    exit_code: 0
+    result: 0 errors and 1 lint warning for the generic component prop type in lazy-phases.tsx.
+  - path: apps/reading-advantage
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics.
+  - path: apps/reading-advantage full Jest suite
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest --runInBand --json --outputFile=/tmp/opencode/green-full-final.json'
+    exit_code: 1
+    result: 245 suites, 4 failed; 1762 tests, 26 failed. Every failure is in Task 2.2 tests: 20 bar cases, 3 boundary cases, S2, and 2 lesson-progress-bar static checks. Baseline failures are none.
+files_changed:
+  - apps/reading-advantage/components/lesson/phases/lazy-phases.tsx
+  - apps/reading-advantage/components/lesson/phases/phase-skeleton.tsx
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-1d312a3.log
+plan_updates: None. The orchestrator records plan evidence. Task 2.3 remains open until the orchestrator updates the plan.
+known_failures: Task 2.2 tests remain for Green Task 2.4: lb1-lesson-progress-bar.test.tsx (20), lb1-phase-load-boundary.test.tsx (3), lb-closure-scan.test.ts (S2), and lb1-static-imports.test.ts group lesson-progress-bar (2). These failures match the Red record.
+handoff: Task 2.1 now passes. Phase loaders use each phase module's default export; no .then adapter was needed. The PHASE_LOADERS object has keys 1 to 14; all 14 dynamic calls use PhaseSkeleton and ssr:false. Implementation commit 7dc0848c2 is the code head before this receipt commit. Final Green tree adds only this log. Immutable phase_base_sha is 4f76908ca06493437bd98459a3abca66758585bb. No Red test was changed. No other files were added.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
