@@ -1,0 +1,37 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 3
+phase_base_sha: d2e425e8d59145262d9e2909976d44c1ef9c597b
+role_base_sha: 7de255f62bbfa58d900f51a2503076c0b0866619
+head: 98249b953
+commits:
+  - 98249b953 feat(lazy): load the xp velocity chart lazily (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage/__tests__/lazy-bundles/ and __test__/broken-ux-behavior.test.tsx
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/broken-ux-behavior.test.tsx'
+    exit_code: 0
+    result: 10 suites passed, 122 tests passed, 0 failed (9 lazy-bundles suites with 119 tests, plus the one existing widget-mock suite with 3 tests).
+  - path: apps/reading-advantage full Jest suite
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest'
+    exit_code: 0
+    result: 247 suites (233 passed, 14 skipped), 0 failed; 1782 tests (1768 passed, 14 skipped), 0 failed.
+  - path: student-xp-velocity.tsx and student-xp-velocity-chart.tsx
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint components/dashboard/student-xp-velocity.tsx components/dashboard/student-xp-velocity-chart.tsx'
+    exit_code: 0
+    result: 0 errors, 2 warnings. Both existed before this change (unused Target import, useMemo missing dependency t). The new chart file has no warning.
+  - path: apps/reading-advantage
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics.
+files_changed:
+  - apps/reading-advantage/components/dashboard/student-xp-velocity-chart.tsx (new)
+  - apps/reading-advantage/components/dashboard/student-xp-velocity.tsx
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-7de255f.log (new)
+plan_updates: None. The orchestrator records plan evidence. Task 3.2 stays open until the orchestrator updates the plan.
+known_failures: None. Every Task 3.1 test passes. No Red test was changed.
+handoff: Task 3.2 passes. The new default export XpVelocityChart (props interface XpVelocityChartProps: data { period, value, label }[] and unitLabel string) holds the recharts JSX unchanged (same chart type, axes, colors, ResponsiveContainer height 200). The tooltip unit text comes from the unitLabel prop, which the widget sets to t("units.xpPerDay"). The widget has no static recharts import. It defines one module-level dynamic(() => import("./student-xp-velocity-chart"), { ssr: false, loading }) call. The loading function renders div data-testid="xp-chart-fallback" with style height 200 and a Skeleton with class "h-full w-full animate-pulse" (Skeleton from @/components/ui/skeleton). The Card, KPIs, chartData mapping, empty state, and low-signal note are unchanged. Only the widget and the new chart file changed. Behavior difference: the chart appears one chunk fetch later, after the fixed-height fallback, and it does not render on the server (ssr: false). Immutable phase_base_sha is d2e425e8d59145262d9e2909976d44c1ef9c597b. The implementation commit 98249b953 is the code head before this log commit.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
