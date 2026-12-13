@@ -49,8 +49,6 @@ This file tracks all major tracks for the project.
 
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
-
-- [~] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; started 2026-12-13; the TypeScript 7 card was archived 2026-12-08* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
 - [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
 - [ ] **Track: GCR containers-only cleanup (light card)** — *created 2026-11-30, QUEUED; starts after Reading P4.8 review deploy* *Link: [./tracks/gcr_containers_cleanup_20261130/](./tracks/gcr_containers_cleanup_20261130/)*
   *No whole-bucket deletion: the legacy GCR bucket holds about 55.7 GB of publicly served live content (PM 2026-11-30). Scoped `containers/images/` cleanup only, inside Daniel's existing approval (Task aEE4V3pDNXpXYlJfdmhjWA). No new approval needed; no spec or review gates.*
@@ -797,6 +795,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Vitest 5.1 upgrade (light card)** *(vitest_5_1_upgrade_20261129)* — *created 2026-11-29; archived 2026-12-13; done* *Link: [./archive/vitest_5_1_upgrade_20261129/](./archive/vitest_5_1_upgrade_20261129/)*
+  *card done 2026-12-13; vitest 4.1.8 to 5.1.2 in 44 workspaces (merge 92d4aae97 on master); gate: the full suite of 44 workspaces equals the baseline by failing test name (one Vitest 5 reporter fix in packages/types, one jest-dom type import fix in codecamp-advantage); www deployed a new revision 00286-gd7 with unchanged codes and no new errors; six gated candidates built with no traffic and not promoted; AGENTS.md: Red/Green inner loops use vitest --changed, gates run the full suite; no customer-facing change*
 
 - [x] **Track: Primary print kit look sync (light card)** *(primary_print_kit_look_sync_20261127)* — *created 2026-11-27; archived 2026-12-13; done* *Link: [./archive/primary_print_kit_look_sync_20261127/](./archive/primary_print_kit_look_sync_20261127/)*
   *card done 2026-12-13 (funded by the PM 2026-12-13 08:10); the Primary print kit carries the Workbooks chibi look: pin d9a83b24 (was c58fa54), chibi CSS with the badge fit (160dc453), the table of contents rules (d9a83b24), the keep container (714893dc) and 15 partials, look chosen from the series name, guard checks for partials and chibi CSS, 13 font files added; port commit 4b9a71739, pushed in 0700e1596 2026-12-13; Quest 6.2 lesson 5 equals the Workbooks print (HTML and PDF text), classic books equal at the pin for 70 of 70 print files; preface-loader not ported (CSS only); nonblocking findings in tech debt; the push built four no-traffic candidates, none promoted; no customer-facing change*
