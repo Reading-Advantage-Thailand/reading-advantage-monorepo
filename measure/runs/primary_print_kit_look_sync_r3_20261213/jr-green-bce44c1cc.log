@@ -1,0 +1,27 @@
+MEASURE_AGENT_RESULT
+status: pass
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+task: 1.2 Port
+phase_base_sha: 988d0ad18d057091ba2b68f8e8088331f75722e4
+role_base_sha: bce44c1cc8885d36629e364cc5c3b9b74940a129
+implementation_commit: 4432b443c334125bdfcb2d8b95287e238581c32d
+final_green_head: pending role log commit
+files_changed: packages/domain/src/primary-books/print/render.ts; packages/domain/src/primary-books/print/kit.generated.ts
+new_files: none in implementation commit
+plan_tasks_flipped: none; orchestrator owns plan.md and measure/tracks.md
+blocked_tasks: none
+red_commit_confirmation: a08f88b9c is inside 988d0ad18d057091ba2b68f8e8088331f75722e4..HEAD
+targeted_red_command: pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print
+targeted_red_before: exit 1; 4 files, 16 failed, 42 passed
+targeted_green_after: exit 0; 4 files passed, 58 tests passed
+domain_suite: exit 0; 203 files passed, 4 skipped; 2633 tests passed, 19 skipped
+domain_lint: exit 0; 0 errors, 38 existing warnings
+domain_types: exit 0
+primary_print_page_test: exit 0; 1 file passed, 8 tests passed
+primary_types: exit 0
+kit_sync: regenerated kit.generated.ts at 508a40e1f47e43bab2cda8c29310ae5488e0e3ec; five generated JSON/header source lines changed; 38 font files reported, no font-file diffs
+classic_golden: passed as part of the targeted print suite
+other_test_edits: none
+surprising_sync_output: none
+END_MEASURE_AGENT_RESULT
