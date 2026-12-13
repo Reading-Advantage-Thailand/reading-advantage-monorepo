@@ -484,8 +484,8 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 - [ ] **Track: Primary Parity Before the Cutover: quick fixes (existing track)** *Link: [./tracks/primary_parity_quick_fixes_20261011/](./tracks/primary_parity_quick_fixes_20261011/)*
   *Status: shelved, not done (PM 2026-11-27).*
 
-- [ ] **Track: Primary print kit look sync (light card)** — *created 2026-11-27* *Link: [./tracks/primary_print_kit_look_sync_20261127/](./tracks/primary_print_kit_look_sync_20261127/)*
-  *Status: shelved, not done (PM 2026-11-27).*
+- [~] **Track: Primary print kit look sync (light card)** — *created 2026-11-27* *Link: [./tracks/primary_print_kit_look_sync_20261127/](./tracks/primary_print_kit_look_sync_20261127/)*
+  *Funded by PM 2026-12-13 08:10 (outcome primary-levels-5-9-monorepo, rank 2): port the Workbooks chibi-quest print rules (160dc453, d9a83b24, 714893dc, fixture d83c57fe) into the print kit; Workbooks is read only.*
 
 - [ ] **Track: Lexical matcher and article profile job (light card)** — *created 2026-11-27* *Link: [./tracks/lexical_matcher_profile_job_20261127/](./tracks/lexical_matcher_profile_job_20261127/)*
   *Status: shelved, not done (PM 2026-11-27).*
