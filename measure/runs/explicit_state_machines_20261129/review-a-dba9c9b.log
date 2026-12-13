@@ -1,0 +1,100 @@
+# Measure Review A round 3 - explicit_state_machines_20261129 (Phase 2, task 3.1)
+
+Session: Review A · P3 T3.1 · explicit_state_machines · r3
+Route: claude-agent/opus#high (run_id 10899)
+Independence limit: Red used claude sonnet and Green used openai. Only the claude and openai families had quota. This reviewer is a claude model, but it wrote none of the code. Round 1 ran on kimi (run_id 10866).
+Phase: Phase 2: Fix the top 3 (Red/Green)
+phase_base_sha: b2e11225e
+role_base_sha: dba9c9b7ea6cd326384d223cf4fc7d538c2db090
+audited_head_sha: dba9c9b7ea6cd326384d223cf4fc7d538c2db090 (equals git rev-parse HEAD before and after)
+Re-review diff: 5cde75a94..dba9c9b7e without the print kit card and measure paths
+
+## Verdict
+
+Verdict: PASS. Blocker 0, Minor 4 (B-4 new; B-1, B-3, A-3 tech debt).
+B-2 is closed. The exact where tests, the two terminal-state tests and the PGlite stale-sign test catch M-P2-a, M-P2-b and M-P3-a. Round 4 changed only three test files. It changed no production file, no dependency and no Red test. 22 of 23 mutations fail named tests. The other mutation is equivalent. All suites, tsc and eslint pass.
+
+## Round 2 findings
+
+- B-2 [Blocker]: CLOSED. Exact where tests, terminal-state tests and the PGlite stale-sign test catch M-P2-a, M-P2-b and M-P3-a.
+- B-1 [Minor]: OPEN, kept as tech debt. Round 4 changed no production file.
+- B-3 [Minor]: OPEN, kept as tech debt. Round 4 changed no production file.
+- A-3 [Minor]: unchanged, recorded tech debt.
+
+## New findings
+
+- B-4 [Minor]: two fake-SQL tests in postgres-monthly-close-guard-review.test.ts:132-174 have the title "stale sign/lock against a locked close". The double returns zero rows for every call and holds no locked row. They prove only the zero-row branch (no event insert). The PGlite test at lines 176-259 proves the real locked-close guard. Optional rename; tech debt; no retry.
+
+## Scope
+
+- git diff --name-status 5cde75a94..dba9c9b7e (without primary-books and measure paths): A accounting-intake-guard-review.test.ts, A postgres-monthly-close-guard-review.test.ts, M assignment-completion-review.test.ts.
+- No production file, package.json or lockfile changed. No Red test changed.
+- The updated domain test adds a status parameter (default STORED.status) and one new test. No assertion is removed or weakened.
+- PGlite is in packages/backend/package.json:61 since ba18e090d, an ancestor of b2e11225e. No dependency was added.
+
+## Test reading
+
+- Intake: exact where "scope_company_id = ? and id = ? and status = 'pending'" and exact bound values for all five writers. The expected guard comes from red-tests.md:61 and :152.
+- Close: exact where "id = ? and scope_company_id = ? and status = ?" with values close id, company id and expected status, for sign (open) and lock (signed). The expected statuses come from red-tests.md:162.
+- Behavior: parsed stays parsed after markFailed; duplicate stays duplicate after markParsed (stateful double that applies the where guard).
+- PGlite: real update SQL on a locked row; result undefined, status locked, zero audit rows. Deterministic: fixed ids and instants, in-memory database closed in finally, 30 s testTimeout; 1.7 to 1.9 s per run.
+- Style: no console and no any in the added lines. ESLint exit 0.
+
+## Mutations (throwaway copy /tmp/opencode/state-review-a3)
+
+| id | machine | mutation | result |
+|---|---|---|---|
+| A3-P1-1 | P2-1 | CAS or status = COMPLETED | CAUGHT: binds only the observed non-null status |
+| A3-P1-2 | P2-1 | CAS status predicate dropped | CAUGHT: OWN-P1-1, OWN-P1-3, binds only..., R-5 |
+| A3-P1-3 | P2-1 | CAS eq changed to ne | CAUGHT: binds only..., R-5 |
+| A3-P1-4 | P2-1 | isNull changed to isNotNull | CAUGHT: OWN-P1-1, OWN-P1-3 |
+| A3-P1-5 | P2-1 | CAS binds literal IN_PROGRESS | CAUGHT: binds only..., R-5 |
+| A3-P2-1 | P2-2 | markDuplicate or status = parsed | CAUGHT: 'markDuplicate' has only the pending prior-state predicate |
+| A3-P2-2 | P2-2 | markFailed guard dropped | CAUGHT: G-1, exact markFailed test, keeps a parsed row parsed |
+| A3-P2-3 | P2-2 | markParsed status not equal parsed | CAUGHT: G-1, exact markParsed test, keeps a duplicate row duplicate |
+| A3-P2-4 | P2-2 | markYearFileParsed or status = failed | CAUGHT: exact markYearFileParsed test |
+| A3-P2-5 | P2-2 | markDuplicateOfIntakeDocument guard dropped | CAUGHT: G-1, exact test |
+| A3-P2-6 | P2-2 | markFailed status in (pending, parsed, duplicate) | CAUGHT: G-1, exact test, keeps a parsed row parsed |
+| A3-P2-7 | P2-2 | transition table allows parsed as source | CAUGHT: T-1 |
+| A3-P3-1 | P2-3 | saveWithAuditEvent status predicate dropped | CAUGHT: both exact guard tests, PGlite, R-3, OWN-P3-1/3/4 |
+| A3-P3-2 | P2-3 | = changed to not equal | CAUGHT: both exact guard tests, PGlite, R-3 |
+| A3-P3-3 | P2-3 | or status = signed | CAUGHT: both exact guard tests |
+| A3-P3-4 | P2-3 | sign and lock expected statuses swapped | CAUGHT: monthly-close.adversarial tests |
+| A3-P3-5 | P2-3 | event insert dropped | CAUGHT: R-2, R-3, R-5, OWN-P3-2 |
+| A3-P3-6 | P2-3 | outer connection for the insert inside begin | CAUGHT: R-2, OWN-P3-2 |
+| A3-P3-7 | P2-3 | outer connection for the update inside begin | CAUGHT: both exact guard tests, both stale fake tests, OWN-P3-1..3 |
+| A3-P3-8 | P2-3 | sign service check also accepts locked | EQUIVALENT: early return at monthly-close.ts:300-302 |
+| G4-M-P2-a | P2-2 | Green: markFailed or status = parsed | CAUGHT: exact markFailed test, keeps a parsed row parsed |
+| G4-M-P2-b | P2-2 | Green: markParsed or status = duplicate | CAUGHT: exact markParsed test, keeps a duplicate row duplicate |
+| G4-M-P3-a | P2-3 | Green: saveWithAuditEvent or status = locked | CAUGHT: both exact guard tests, PGlite |
+| G4-dupdoc | P2-2 | Green: markDuplicateOfIntakeDocument or status = failed | CAUGHT: exact test |
+
+Totals: 23 run (19 own, 4 Green re-runs); 22 caught; 1 equivalent. No survivor brings back an illegal state. After the runs, all five production files in the copy are byte-equal to HEAD.
+
+## Commands
+
+- git rev-parse HEAD : dba9c9b7ea6cd326384d223cf4fc7d538c2db090 (before and after)
+- heavy-run Red command (red-tests.md line 11): RED_RC=0; domain 12, backend 33, app 4 passed
+- heavy-run round 3 and round 4 files: R34_RC=0; domain 5, backend 17, app 8 passed
+- heavy-run packages/domain vitest src/__tests__/assignment: 47 passed
+- heavy-run packages/backend vitest src/modules/accounting: 22 files, 688 passed
+- heavy-run apps/accounting vitest run: 62 files, 590 passed
+- heavy-run tsc --noEmit: domain 0, backend 0, backend tsconfig.test.json 0, accounting 0
+- heavy-run eslint on the three round 4 test files: exit 0 in all three packages
+- heavy-run mut.py baseline: domain 47, backend 688, app 99 passed
+- heavy-run mut.py: 23 mutations, 22 caught, 1 equivalent
+- Skipped: backend company-identity integration tests (need Postgres). Green ran them with PostgreSQL: 1,202 passed.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: explicit_state_machines_20261129
+phase: Phase 2: Fix the top 3 (Red/Green)
+commits: none
+tests_run: heavy-run Red command exit 0 (49 passed); round 3 and round 4 tests 30 passed; domain assignment 47 passed; backend accounting 688 passed; accounting app 590 passed; tsc exit 0 in domain, backend, backend test config, accounting; eslint exit 0 on three test files; 23 mutations (22 caught, 1 equivalent). Backend company-identity Postgres integration tests skipped (Green ran them: 1,202 passed).
+files_changed: measure/runs/explicit_state_machines_20261129/review-a-dba9c9b.json, measure/runs/explicit_state_machines_20261129/review-a-dba9c9b.log
+plan_updates: none (audit only; task 3.1 stays [~] for the orchestrator)
+known_failures: none. Verdict pass with Blocker 0, Minor 4 (B-4 new test title issue; B-1, B-3, A-3 tech debt).
+handoff: B-2 closed. No retry needed. Record B-4 (optional rename of two stale fake tests), B-1, B-3 and A-3 as tech debt.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

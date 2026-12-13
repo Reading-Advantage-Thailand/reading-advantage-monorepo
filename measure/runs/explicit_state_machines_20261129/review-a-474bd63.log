@@ -1,0 +1,77 @@
+# Measure Review A — explicit_state_machines_20261129 (Phase 2, task 3.1, r2)
+
+Route: kimi-code-plan-cn/kimi-for-coding (run_id 10866)
+Phase: Phase 2: Fix the top 3 (Red/Green)
+phase_base_sha: b2e11225e
+role_base_sha: 474bd630fa35b884daa5673d7d20744b82f2d159
+audited_head_sha: 474bd630fa35b884daa5673d7d20744b82f2d159 (equals git rev-parse HEAD before and after)
+Audited diff: cf441cfbb..1d583c20c (8 files: 5 production files, 3 existing tests)
+
+## Verdict and counts
+
+Verdict: FAIL.
+Counts: Blocker 2, Major 1, Minor 4.
+Red tests: 49 passed, exit 0 (domain 12, backend 33, accounting app 4).
+Package tests: domain assignments 47 passed; backend accounting folder 671 passed (19 files); accounting app 582 passed (60 files); full domain suite 2603 passed and 19 skipped (201 files passed, 4 skipped).
+Types and lint: tsc --noEmit exit 0 in domain, backend, backend tsconfig.test.json, and accounting. Eslint exit 0 on all changed files (1 pre-existing CONTRACTOR_ID warning at monthly-close.adversarial.test.ts:46).
+Skipped: the 5 company-identity integration tests need a Postgres container and import none of the changed files.
+Mutations: 18 run in /tmp/opencode/state-review-a. 6 re-run Red mutations caught. 12 own mutations survived on test gaps. No survivor reintroduces an illegal state in the shipped code.
+Result JSON: measure/runs/explicit_state_machines_20261129/review-a-474bd63.json
+Log: measure/runs/explicit_state_machines_20261129/review-a-474bd63.log
+
+## Findings
+
+- A-1 [Blocker] packages/backend/src/modules/accounting/intake.ts:1069-1105: a pending-row resume under a second company actor marks an already-submitted document duplicate of its own submission. findByIdempotencyKey filters by the current actor and ignores existing.submissionId. Four roles can poll (permissions.ts:13-18). Probe: actor A commits submission S1 and crashes before markParsed; actor B retries and the row ends status=duplicate with submissionId=S1 and duplicateOfSubmissionId=S1.
+- A-2 [Blocker] packages/backend/src/modules/accounting/intake.ts:1087-1097: a pending-row resume skips the pass-2 duplicate scan and hardcodes limit: 500. It omits findByEvidenceByteSize, findPassTwoDuplicate, and resolveDuplicateScanCap(request) used by processFile (intake.ts:1261-1286). Probe: a resumed row with a pass-2-only byte match wrote a second submission and ended parsed instead of duplicate.
+- A-3 [Major] packages/backend/src/modules/accounting/intake.ts:1040 and :1643-1652: processYearFile calls replaySeenFile without request, so a stranded pending year-file row throws conflict on every history run and never recovers (probe reproduced). Also intake.ts:1721 and :1742 ignore zero-row results of markDuplicateOfIntakeDocument and markYearFileParsed.
+- A-4 [Minor] test gaps: 12 of 18 Review A mutations survived. P2-1: null-status CAS predicate (OWN-P1-1, OWN-P1-3), zero-row update (OWN-P1-2), zero-score submit (OWN-P1-4). P2-2: resume CAS loss on markParsed (OWN-P2-1), conflict from resume submission write (OWN-P2-2), extraction column in markParsed SQL (OWN-P2-3), scope in the resume fake (OWN-P2-4). P2-3: postgres-monthly-close-repository.state-machine.test.ts:240 uses expect.arrayContaining instead of per-column toEqual, so column swaps and omissions survive (OWN-P3-1 to OWN-P3-4).
+- A-5 [Minor] packages/backend/src/modules/accounting/intake.ts:1081 and :1122-1144: the prior-submission branch writes model when existing.extraction is null, even for a local-text read (probe reproduced). A transient non-conflict error from markParsed inside the try is caught and marks a row with a committed submission failed.
+- A-6 [Minor] packages/domain/src/assignments/mutations.ts:329-331 throws "Student not assigned to this assignment" on a lost compare-and-swap. Other writers bypass studentAssignmentTransition outside the P2-1 scope: apps/reading-advantage/server/controllers/lesson-controller.ts:173-178 (unconditional IN_PROGRESS) and :274-279 (COMPLETED without completed=true), packages/domain/src/primary-lesson-attempts/attempts.ts:148-150, apps/primary-advantage/server/models/assignmentModel.ts:441-446 and :467-476.
+- A-7 [Minor] packages/backend/src/modules/accounting/monthly-close.ts:264-272: openMonthlyClose still runs insert and recordAuditEvent(monthly-close-open) in two separate non-transactional calls, so a failure between them leaves an open close without an open event.
+
+## Existing test updates (13 of 13 kept)
+
+- packages/domain/src/__tests__/assignments.test.ts:331-335 (1 test): adds the status select mock; all assertions kept at exact strength.
+- packages/backend/src/modules/accounting/__tests__/monthly-close.test.ts:277-290 (5 tests): adds saveWithAuditEvent to the fake; no test body changed.
+- packages/backend/src/modules/accounting/__tests__/monthly-close.adversarial.test.ts (7 tests): save.mock.calls moves to saveWithAuditEvent.mock.calls with exact toEqual statuses, call counts, and zero-event checks; repositoryCalls counts the new method. None removed, skipped, or loosened.
+
+## Mutation table
+
+| Id | Origin | Machine | Mutation | Result | Failing test or gap |
+|----|--------|---------|----------|--------|---------------------|
+| RED-P1-m3 | red-tests m3 | P2-1 | Drop observed status from where | Caught | R-5 |
+| RED-P2-m6 | red-tests m6 | P2-2 | Resumed row skips byte compare | Caught | D-2, C-3 |
+| RED-P2-m3 | red-tests m3 | P2-2 | processFile markParsed result ignored | Caught | L-1 |
+| RED-P2-r1 | red-tests r1 | P2-2 | Drop pending guard from markDuplicate SQL | Caught | G-1 |
+| RED-P3-m9 | red-tests m9 | P2-3 | Adapter drops expectedStatus from where | Caught | R-3 (adapter) |
+| RED-P3-m5 | red-tests m5 | P2-3 | Drop signed-close recovery | Caught | S-4, S-6, C-3, adversarial stranded-signed |
+| OWN-P1-1 | Review A | P2-1 | Null status omits CAS predicate | Survived | A-4 |
+| OWN-P1-2 | Review A | P2-1 | Zero-row update returns fake success | Survived | A-4 |
+| OWN-P1-3 | Review A | P2-1 | Null status binds IN_PROGRESS instead of is null | Survived | A-4 |
+| OWN-P1-4 | Review A | P2-1 | Zero-score submit writes completed=false | Survived | A-4 |
+| OWN-P2-1 | Review A | P2-2 | Resume markParsed result ignored | Survived | A-4 |
+| OWN-P2-2 | Review A | P2-2 | Resume catch swallows submission conflict | Survived | A-4 |
+| OWN-P2-3 | Review A | P2-2 | markParsed SQL drops extraction column | Survived | A-4 |
+| OWN-P2-4 | Review A | P2-2 | Resume markDuplicate uses foreign scope | Survived | A-4 |
+| OWN-P3-1 | Review A | P2-3 | Swap signed_at and locked_at in saveWithAuditEvent | Survived | A-4 |
+| OWN-P3-2 | Review A | P2-3 | Swap actor_account_id and actor_role in event insert | Survived | A-4 |
+| OWN-P3-3 | Review A | P2-3 | Wipe report_evidence_reference in saveWithAuditEvent | Survived | A-4 |
+| OWN-P3-4 | Review A | P2-3 | Omit locked_at from saveWithAuditEvent | Survived | A-4 |
+
+## Role gate output (exit 1)
+
+FAIL: audit status must be pass, got 'fail'; A-1 [Blocker] review-a: a pending-row resume under a second company actor marks an already-submitted document duplicate of its own submission. packages/backend/src/modules/accounting/intake.ts:1069 looks up findByIdempotencyKey with submittedByAccountId set to the current actor and ignores existing.submissionId. Four roles can poll (packages/backend/src/modules/accounting/permissions.ts:13-18). When actor A commits submission S1 and crashes before markParsed, a retry by actor B misses S1, matches its bytes in findPassOneDuplicate, and calls markDuplicate at intake.ts:1099. Probe in /tmp/opencode/state-review-a proved the row ends status=duplicate, submissionId=S1 and duplicateOfSubmissionId=S1 instead of parsed.; A-2 [Blocker] review-a: a pending-row resume skips the pass-2 duplicate scan and hardcodes the pass-1 cap to 500. packages/backend/src/modules/accounting/intake.ts:1087-1097 runs only listRecentSubmissionEvidence(limit: 500) and findPassOneDuplicate. It omits findByEvidenceByteSize and findPassTwoDuplicate and ignores resolveDuplicateScanCap(request), which processFile uses at intake.ts:1261-1286. Probe in /tmp/opencode/state-review-a proved that a resumed pending row whose byte-equal parsed predecessor is visible only to pass 2 writes a second submission and ends parsed instead of duplicate.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: explicit_state_machines_20261129
+phase: Phase 2: Fix the top 3 (Red/Green)
+commits: none
+tests_run: heavy-run Red command exit 0 (49 passed); domain assignments 47 passed; backend accounting 671 passed; accounting app 582 passed; full domain 2603 passed, 19 skipped; tsc exit 0 in domain, backend, backend test config, accounting; eslint exit 0; 18 mutations (6 caught, 12 survived); 7 throwaway probes passed (PGlite rollback, year-file conflict loop, pass-2 omission, second-actor duplicate, extraction loss, zero-score submit, zero-row update).
+files_changed: measure/runs/explicit_state_machines_20261129/review-a-474bd63.json, measure/runs/explicit_state_machines_20261129/review-a-474bd63.log
+plan_updates: none (audit only; task 3.1 stays [~] for the orchestrator)
+known_failures: verdict fail with Blocker 2 (A-1 second-actor resume marks submitted row duplicate of itself at intake.ts:1069; A-2 resume skips pass-2 duplicate scan at intake.ts:1089), Major 1 (A-3 stranded pending year-file row rejects every history run with conflict), Minor 4 (A-4 to A-7). Role gate expected to report audit status fail and 1 incomplete phase task.
+handoff: Route A-1 to A-7 to Green with retry_recommendation retry_implementation. Result JSON: measure/runs/explicit_state_machines_20261129/review-a-474bd63.json. Log: measure/runs/explicit_state_machines_20261129/review-a-474bd63.log.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
