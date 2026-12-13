@@ -10,7 +10,9 @@ PM decision 2026-11-30 05:00 supersedes the earlier default. No whole-bucket del
 
 - [x] Inventory every kept image digest for every kept Cloud Run revision and job, plus Cloud Build config and deploy scripts. Write the inventory to evidence.
   - Evidence: commit `3260ec727`, `measure/tracks/gcr_containers_cleanup_20261130/evidence/inventory.md`: 25 services, 7 jobs, 123 kept revisions, 114 distinct digests, Artifact Registry only, no `gcr.io/<project>` reference. Gap for task 2: the two `reading-advantage` triggers name `web/cloudbuild.yaml`, which is not in the repository.
-- [~] List and verify exact unreferenced candidates only under `containers/images/`; skip ambiguous references and fail closed. Write the candidate list and reference checks to evidence.
-- [ ] Record before bytes for the scoped prefix and confirm no concurrent infrastructure change.
-- [ ] Delete only verified unreferenced `containers/images/` objects, only after the Reading P4.8 review deploy; never touch any other path.
+- [x] List and verify exact unreferenced candidates only under `containers/images/`; skip ambiguous references and fail closed. Write the candidate list and reference checks to evidence.
+  - Evidence: commit `bfa904ed2`, `evidence/candidates.md` and `evidence/candidates-objects.tsv`: 3338 objects, 344,903,621,039 bytes, all SAFE TO DELETE (no registry serves them, no consumer, no write since 2025-04-10, both disabled triggers read).
+- [x] Record before bytes for the scoped prefix and confirm no concurrent infrastructure change.
+  - Evidence: commit `bfa904ed2`, `evidence/before-bytes.md`: scoped prefix 344,903,621,039 bytes and 3,338 objects; whole bucket 400,783,437,162 bytes and 63,847 objects (2026-12-13 15:04Z); 6 deploys at 14:03Z to 14:15Z after push `41dc088cc`; no build running.
+- [~] Delete only verified unreferenced `containers/images/` objects, only after the Reading P4.8 review deploy; never touch any other path.
 - [ ] Record after bytes, write the evidence set, and close the card.
