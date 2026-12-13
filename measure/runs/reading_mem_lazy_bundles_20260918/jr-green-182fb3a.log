@@ -1,0 +1,40 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 2: Lazy lesson phases and games
+phase_base_sha: aae13f9d7954b25a05e63920fc6b628b4bc4457d
+role_base_sha: 182fb3aa839df0de6ebf2add016fba95ee3fedcb
+head: 23c6a20a63
+commits:
+  - 23c6a20a6 feat(lazy): lazy phase 10 games with a loading panel (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage/__tests__/lazy-bundles/
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles'
+    exit_code: 0
+    result: 8 suites passed, 110 tests passed, 0 failed.
+  - path: existing game and phase 10 tests (__test__/jest30-phase5-quarantine.test.ts, components/games/**/WizardZombieGame, RuneMatchGame, DragonFlightGame tests)
+    command: the full Jest suite below includes them; jest30-phase5-quarantine also ran alone
+    exit_code: 0
+    result: 4 tests passed in the quarantine suite. The three game test files pass inside the full suite.
+  - path: apps/reading-advantage full Jest suite
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest'
+    exit_code: 0
+    result: 246 suites (232 passed, 14 skipped), 0 failed; 1773 tests (1759 passed, 14 skipped), 0 failed.
+  - path: phase10-vocabulary-matching.tsx
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint components/lesson/phases/phase10-vocabulary-matching.tsx'
+    exit_code: 0
+    result: 0 errors, 5 warnings (4 no-explicit-any, 1 exhaustive-deps). All 5 existed before this change.
+  - path: apps/reading-advantage
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics.
+files_changed:
+  - apps/reading-advantage/components/lesson/phases/phase10-vocabulary-matching.tsx
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-182fb3a.log (new)
+plan_updates: None. The orchestrator records plan evidence. Task 2.6 remains open until the orchestrator updates the plan.
+known_failures: None. Every Task 2.5 test passes. No Red test was changed.
+handoff: Task 2.6 passes. The four static game imports are replaced by four dynamic() loaders (default import from next/dynamic) with { ssr: false, loading: () => <GameLoadingPanel /> }. Adapters use named exports: m.WizardZombieGame, m.RuneMatchGame, m.DragonFlightGame, and m.GameContainer (the last is the const MagicDefenseGame). Every export was named, so no default-export adapter was needed. GameLoadingPanel is defined at line 28 of the same file, with data-testid="game-loading", a bg-slate-950 panel, and an animate-spin child. The game branches, props, store, and handleGameComplete are unchanged. Only phase10-vocabulary-matching.tsx changed. Immutable phase_base_sha is aae13f9d7954b25a05e63920fc6b628b4bc4457d. The implementation commit 23c6a20a6 is the code head before this receipt commit.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
