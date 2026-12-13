@@ -23,10 +23,19 @@ Note: rule A-1 (keep step 4 with step 5) closes 13 lone boxes in 5 books and mov
   - Evidence: for Green: score_total, score_good = max(total-1,0), score_review = max(total-2,0) in render.ts for chibi only. Regenerate kit.generated.ts with the sync script at the new pin.
   - Evidence: not proved by unit tests: that the step 3 group stays on one page (task 2.1 comparison covers it). An absent comprehension_questions list is not pinned (an empty list pins /0).
   - Evidence: Red route claude-agent/sonnet#high. Files: red-tests.md, scope.md, the log measure/runs/primary_print_kit_look_sync_r3_20261213/mid-red-a08f88b.log.
-- [~] 1.2 Port: make the print kit carry B-4 and N11, regenerate kit.generated.ts with the sync script, all kit tests pass, the classic golden body is byte-identical. Evidence: commit SHA.
+- [x] 1.2 Port: make the print kit carry B-4 and N11, regenerate kit.generated.ts with the sync script, all kit tests pass, the classic golden body is byte-identical. Evidence: commit SHA. `4432b44`
+  - Evidence: Green command `pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print` exit 0, 4 files, 58 tests pass (before: exit 1, 16 failed, 42 passed).
+  - Evidence: The classic golden body test passes unchanged.
+  - Evidence: The full domain suite exit 0: 203 files passed, 4 skipped; 2633 tests passed, 19 skipped.
+  - Evidence: Domain lint exit 0 (0 errors, 38 warnings). Domain tsc exit 0.
+  - Evidence: The primary-advantage print page test passes (8 tests). The primary-advantage tsc exit 0.
+  - Evidence: The sync ran at the pin 508a40e1f47e43bab2cda8c29310ae5488e0e3ec: 5 generated lines changed in kit.generated.ts, 38 font files reported, no font-file diffs.
+  - Evidence: Files: packages/domain/src/primary-books/print/render.ts and kit.generated.ts. No test was edited.
+  - Evidence: Doctor fails on the V2 pin hash as expected. The pin is refreshed in the closeout handoff.
+  - Evidence: Green route openai/gpt-6-luna#high (Red claude-agent/sonnet#high). Log: measure/runs/primary_print_kit_look_sync_r3_20261213/jr-green-bce44c1cc.log.
 
 ## Phase 2: Compare and report
 
-- [ ] 2.1 Compare: print one Primary lesson with a score box with the kit and compare it with the Workbooks print at the pin; include a lesson with 4 questions and one with another count if one exists; record the comparison path under this task: measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/comparison.md. No push, no deploy. Evidence: the comparison path.
+- [~] 2.1 Compare: print one Primary lesson with a score box with the kit and compare it with the Workbooks print at the pin; include a lesson with 4 questions and one with another count if one exists; record the comparison path under this task: measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/comparison.md. No push, no deploy. Evidence: the comparison path.
 - [ ] 2.2 Classic print sweep: the same 8 lessons as in round 2 (Origins 1 l01 and l14, Origins 2 l01 and l11, Origins 3.1 l01 and l03, Quest 4 l01 and l09), kit against Workbooks at the new pin; record the result in measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/classic-sweep.md. A difference that is not allowed goes to Green. Evidence: the record path.
 - [ ] 2.3 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. Evidence: the port SHA.
