@@ -1,12 +1,12 @@
 MEASURE_AGENT_RESULT
 role: mid-red
-status: pass
+status: fail
 track: reading_mem_lazy_bundles_20260918
 phase: Phase 4: After measurement and review
 phase_base_sha: d67611c250e3336aeed0b0a31347d462678bf3d7
 role_base_sha: d67611c250e3336aeed0b0a31347d462678bf3d7
 baseline_sha: d67611c250e3336aeed0b0a31347d462678bf3d7
-head: 08b5fbad8ea5f782de5cf275be52639beab0cde5
+head: b000861a1d483c3a984d6db4dc558cb13c07a2fe
 commits:
   - ac5092860 docs(measure): start review remediation
   - 3a1a1399 test(lazy): add Red tests for review findings
@@ -65,6 +65,7 @@ files_changed:
   - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-d67611c.log
 plan_updates: Task 4.1 is [x] with commit ac50928; Red Task 4.1r is [x] with commits 3a1a139 and c799754; Green Task 4.1r is the only [~]; repeat review remains [ ].
 known_failures: Six named Jest cases fail on A-3 safety, stale A-5 resume updates, and A-6 Skip/Back overlap. check-types fails only on the intended unused @ts-expect-error. The A-2 integration test passes and its callback-removal mutation fails.
-handoff: Green should implement typed props for all 14 lazy phases; add and integrate validateFixtureSafety({ argv, env, demoUser, article }) before fixture writes; guard stale resume after the await; prevent Skip/Back overlap; remove the boundary console.error; fix the Phase 3 range in after.md and plan.md; add /* global process, console */ to measure-route-js.mjs. The A-6 test uses inert controls while Skip is pending.
+gate_output: INFO: no heavy-run wrapper found; running gate commands directly; FAIL: Mid Red changed non-test/non-Measure files; FAIL: - apps/reading-advantage/test-support/lazy-bundles/lazy-phase-props.typecheck.tsx. RED_TEST_COMMAND was set and the gate ran the Red command.
+handoff: Gate scope includes the deleted intermediate path `apps/reading-advantage/test-support/lazy-bundles/lazy-phase-props.typecheck.tsx` from commit 3a1a139, even after the type test moved under `__tests__`. Ask the orchestrator whether to authorize a history rewrite or accept the gate failure. Green should implement typed props for all 14 lazy phases; add and integrate validateFixtureSafety({ argv, env, demoUser, article }) before fixture writes; guard stale resume after the await; prevent Skip/Back overlap; remove the boundary console.error; fix the Phase 3 range in after.md and plan.md; add /* global process, console */ to measure-route-js.mjs. The A-6 test uses inert controls while Skip is pending.
 END_MEASURE_AGENT_RESULT
-RESULT: PASS
+RESULT: FAIL
