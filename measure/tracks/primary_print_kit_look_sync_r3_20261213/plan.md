@@ -46,6 +46,7 @@ Note: PM 2026-12-13 19:30: a third Workbooks commit belongs to round 3: f32514b1
   - Evidence: Files: packages/domain/src/primary-books/print/render.ts and kit.generated.ts. No test was edited.
   - Evidence: Doctor fails on the V2 pin hash as expected. The pin is refreshed in the closeout handoff.
   - Evidence: Green route openai/gpt-6-luna#high (Red claude-agent/sonnet#high). Log: measure/runs/primary_print_kit_look_sync_r3_20261213/jr-green-bce44c1cc.log.
+  - Evidence: Round 4 f32514b1 port commit: `4e2d3403b19c9439111134ee650d72b447f59bd1` (kit pin and score visibility flags).
 
 ## Phase 2: Compare and report [checkpoint: 06021af]
 
