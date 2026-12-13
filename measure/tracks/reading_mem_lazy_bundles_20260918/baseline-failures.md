@@ -41,3 +41,24 @@ pnpm --filter reading-advantage check-types > <scratch>/tsc.log 2>&1; echo "tsc-
 ## Result
 
 Both baselines are clean. Every failing suite, failing test, or diagnostic that a later gate finds is a new failure.
+
+## Phase 3 full suite (Task 3.5)
+
+Date: 2026-12-14. Code tree: `HEAD` `7705bf3c7` (last code commit `0e5eb60ee`). Commands as in `test-strategy.md` section 1, through `heavy-run.sh -c`. `next-env.d.ts` names `.next/bundle-phase2/types`, and that folder exists.
+
+- Run 1 of the Jest command: the wrapper stopped the job (`heavy-run: job stopped by the kernel OOM killer`, MemoryMax 6G). A wrapper stop is not a test result. The same command ran again with no change.
+- `jest-exit=0` (run 2, 2026-12-13T20:13:10Z to 20:13:31Z UTC, Jest time 15.98 s).
+- Suites: 249 total, 235 passed, 0 failed, 14 skipped. Tests: 1805 total, 1791 passed, 0 failed, 14 skipped. `success: true`.
+- Failing suite paths: none (`failed-suites.txt` has 0 lines). Failing test names: none (`failed-tests.txt` has 0 lines). This equals the baseline list (none).
+- `tsc-exit=0` (2026-12-13T20:13:38Z to 20:13:49Z UTC). `error TS` lines: 0. Diagnostic identities: none. This equals the baseline list (none).
+
+Difference against the baseline (237 suites, 1638 tests, 14 skipped):
+
+| Item | Baseline | Phase 3 | Difference |
+|---|---|---|---|
+| Suites | 237 | 249 | +12 |
+| Tests | 1638 | 1805 | +167 |
+| Skipped tests | 14 | 14 | 0 |
+| Failed suites, failed tests, diagnostics | 0 | 0 | 0 |
+
+The new tests are the measure script test (1 suite, 25 tests) and the 11 suites of `__tests__/lazy-bundles/` (142 tests, none skipped). Together they are 12 suites and 167 tests, so the difference has no other source. The edited popup test keeps its 2 tests. No baseline failure disappeared, because the baseline held none. No new failure exists. All new tests pass.
