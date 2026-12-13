@@ -51,7 +51,7 @@ catalog:
   "@types/node": ^20.19.25
   "@types/pg": ^8.15.6
   "@types/three": ^0.185.0
-  "@vitest/coverage-v8": ^4.1.8
+  "@vitest/coverage-v8": 5.1.2
   ai: ^5.0.201
   axios: ^1.7.7
   base64-js: ^1.5.1
@@ -118,7 +118,7 @@ overrides:
   next: 16.5.1
   react: 19.2.9
   react-dom: 19.2.9
-  vitest: 4.1.8
+  vitest: 5.1.2
   vite: 8.1.6
   typescript: 7.0.2
   "@reading-advantage/config>typescript": 5.9.3
