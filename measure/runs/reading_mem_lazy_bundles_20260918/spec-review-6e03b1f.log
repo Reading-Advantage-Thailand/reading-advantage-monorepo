@@ -1,0 +1,57 @@
+Spec Review · track · reading_mem_lazy_bundles · r3
+HEAD: 6e03b1fb884dd26151040a3037be66759d550ad0 (master)
+Reviewer: openai/gpt-6.3-astra#high. Run 10985.
+Verdict: fail. Three Blockers, six Majors and two Nits. retry_recommendation: escalate_human
+
+### What this track proposes
+Reading Advantage will load 14 lesson phases, four games and the XP chart on demand. The bar will prefetch phases and offer a reload after a render failure. The targets cut initial gzip bytes by 80,000 for lessons and 60,000 for each dashboard view. Separate tests will check the MUI and lodash changes.
+
+### How the current system works, per this spec
+The lesson bar imports all phases but renders one after a state request. Phase 10 imports four games before the student selects one. The dashboard and reports both load recharts through the XP widget. Next already rewrites the MUI and lodash imports.
+
+### Findings
+The JSON contains the complete findings, fixes and dispositions for all 34 earlier items.
+- F29 [Blocker] SR3-1 plan.md:39-65: Move S2 and the bar assertions to 2.2. Move S4 to 2.5. Rationale: Task 2.3 cannot pass checks that require Tasks 2.4 and 2.6.
+- F22 [Blocker] SR3-2 spec.md:128: Add optional update_score to each local callback type. Rationale: Both specified types produced TS2339 in the isolated check.
+- F1 [Blocker] SR3-3 spec.md:157, test-strategy.md:195-196: Require the exact phase heading and each game's ready state. Rationale: A heading and a downloaded chunk do not prove a successful render.
+- F10 [Major] SR3-4 spec.md:105-106, test-strategy.md:197-199: Install routes before navigation and verify an isolated abort. Rationale: Phase 2 lookahead can precede the block.
+- F18 [Major] SR3-5 spec.md:98-105, test-strategy.md:59,122: Test the optimistic skip separately and supply a rejecting raw mock. Rationale: Skip advances before saving, and m12 can fail for the wrong reason.
+- F6 [Major] SR3-6 spec.md:145-152, test-strategy.md:121,136,156: Use S5 for m11. Permit passing controls. Rationale: An unused import need not change the DOM.
+- F24 [Major] SR3-7 spec.md:165-167: Use one byte as the growth limit. Rationale: Two bytes with a known cause currently both pass and fail.
+- F25 [Major] SR3-8 plan.md:105-125: Write the runtime script before independent review. Close the card after cleanup. Rationale: The review and scope checks precede a new source file.
+- F30 [Major] SR3-9 plan.md:117-120, test-strategy.md:164-191: Bind both database URLs locally. Run step 10 from the app. Rationale: Migration prefers the direct URL, and the repository root lacks the planned script.
+- F31 [Nit] SR3-10 spec.md:144-155: Index the suites by AC. Rationale: The criteria omit the literal file names.
+- F17 [Nit] SR3-11 spec.md:65,110,167,176,179: Split the long sentences and paragraphs. Rationale: They exceed the ASD-STE100 limits.
+
+Round 1 closed: F2-F5, F8-F9, F11-F16. Partly closed: F1, F6, F7, F10, F17.
+Round 2 closed: SR2-3 to SR2-5, SR2-7 to SR2-9, SR2-11, SR2-14 to SR2-17. Partly closed: SR2-1, SR2-2, SR2-6, SR2-10, SR2-12, SR2-13.
+No CONTEST item. No item stayed wholly open. No risk acceptance.
+
+The two baseline tables matched all nine routes. Both marker tables matched. Both --assert-lazy runs failed as expected.
+The forward diff showed sentences -1 and vocabulary +1 gzip byte. The reverse diff inverted both signs. All raw differences were zero.
+The empty and missing inputs each exited 1 in ordinary, assertion and diff modes.
+The SQL fixture inserted five distinct words in PGlite. The shell denied the combined container command. No container remained.
+I did not reproduce the live login or lesson page. The script and final build do not exist yet.
+The isolated TypeScript probe found TS2339 twice. Both local intersections removed the error.
+The task scan found 28 numbered tasks, one active task, no completed numbered task and no missing task number.
+Facts changed: none.
+
+Gate command: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track reading_mem_lazy_bundles_20260918 --baseline 6e03b1fb884dd26151040a3037be66759d550ad0 --result-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-6e03b1f.json --log-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-6e03b1f.log
+
+Gate exit code: 1. Exact output:
+FAIL: audit status must be pass, got 'fail'; F29 [Blocker] SR3-1 plan.md:39-65 Tasks 2.1 to 2.6, test-strategy.md:130-136: Task 2.3 requires all Task 2.1 tests to pass before the bar and game edits. Fix: Move the bar assertions and S2 to 2.2. Move S4 to 2.5. Check those groups in 2.4 and 2.6 respectively. Rationale: Task 2.3 leaves the barrel import and four static game imports intact. Green cannot pass without doing later work before its Red tests.; F22 [Blocker] SR3-2 spec.md:128 FR-5, plan.md:90-95: Both prescribed callback types lack update_score. Fix: Use Sentence & { update_score?: boolean } and Vocabulary & { update_score?: boolean } locally. Keep the existing checks. Rationale: The predicates read item.update_score at manage-tab.tsx:115 and vocabulary/tab-manage.tsx:113. Both proposed types produced TS2339 in isolation. AC-4 forbids new diagnostics.; F1 [Blocker] SR3-3 spec.md:157 AC-7, test-strategy.md:193-196: R1 accepts any heading. R2 accepts either state of game-loading. Neither requires the requested content to render. Fix: Require the exact phase heading inside the phase area and a distinct ready element inside each game. Require the fallback to disappear. Fail on the boundary, a blank view or a timeout. Rationale: lesson-card.tsx:52-74 always renders headings. Prefetch can deliver the correct bytes even when the switch renders the wrong phase. A stalled game can also pass.
+
+MEASURE_AGENT_RESULT
+run_id: 10985
+role: spec-review
+status: complete
+track: reading_mem_lazy_bundles_20260918
+phase: track setup
+commits: none
+tests_run: Both baselines and both diff directions matched. Invalid inputs exited 1. PGlite inserted five words. The callback probes found two TS2339 errors. The shell denied the live fixture command. The role gate exited 1.
+files: measure/runs/reading_mem_lazy_bundles_20260918/spec-review-6e03b1f.json, measure/runs/reading_mem_lazy_bundles_20260918/spec-review-6e03b1f.log
+plan_updates: none
+known_failures: SR3-1 to SR3-3 block acceptance. Six Majors and two Nits remain.
+handoff: The orchestrator must escalate the Blockers and Majors before Red. See the log for the exact gate output.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

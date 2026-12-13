@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "reading_mem_lazy_bundles_20260918",
+  "track_id": "reading_mem_lazy_bundles_20260918",
+  "phase": "track setup",
+  "round": "r4",
+  "baseline_sha": "82ff77003f6a9dfa62de69b3c3d51379fa579c6d",
+  "audited_head_sha": "82ff77003f6a9dfa62de69b3c3d51379fa579c6d",
+  "route": "openai/gpt-6.3-astra#high",
+  "status": "fail",
+  "verdict": "fail",
+  "summary": "R4 starts the lesson twice. The second POST makes GET return phase 2, but Tasks 3.8 and 4.4 require phase 1. Remove the setup POST. The five Red groups have independent Green tasks. The callback types and both baseline tables passed the probes.",
+  "paraphrase": {
+    "proposes": "Reading Advantage will load 14 lesson phases, four games and the XP chart on demand. The bar will prefetch phases and offer a reload after a render failure. The targets cut initial JavaScript by 80,000 gzip bytes for lessons and 60,000 each for the dashboard and reports. Separate tests cover the MUI and lodash changes.",
+    "current_system": "The bar imports all phases but shows a skeleton until the saved phase arrives. Phase 10 imports four games before selection. Both dashboard views load recharts through the XP widget. Next already rewrites the MUI and lodash imports."
+  },
+  "blocking_findings": [
+    "F32 [Blocker] SR4-1 spec.md:182-186 AC-7, plan.md:103-106,123-125, test-strategy.md:263-267 R4: R4 sends a setup POST before Start sends another POST. Fix: Reset the lesson without a POST. Check GET = 1. Let Start send the first POST. Keep both phase 1 recovery checks. Rationale: lesson-progress-bar.tsx:229-237 sends the second POST. lesson-controller.ts:98-110 then activates phase 2. The controller probe returned 1 after setup and 2 after Start. R4 cannot pass as written."
+  ],
+  "nonblocking_findings": [
+    "F33 [Major] SR4-2 spec.md:182-185 AC-7, plan.md:103-105, test-strategy.md:229,246,268 R2 and R5: The image exists, but an overlay can intercept a normal Playwright click. Fix: Inside the phase area, click getByRole('heading', { level: 3, name: title, exact: true }). Rationale: phase10-vocabulary-matching.tsx:465-474 places an absolute overlay above the image. The heading at :494-496 shares the card handler at :463. This is a known risk: the track may proceed.",
+    "F17 [Nit] SR4-3 spec.md:65 Measurement method: The incomplete-input sentence still has 28 words. Fix: Write 'The script exits 1 for any of these errors:' and list the four errors separately. Rationale: The sentence exceeds the 25-word limit. This does not affect the measurement."
+  ],
+  "evidence": [
+    "SR3-1 closed. I compared plan.md:41-67 with actual imports, exports and selectors. I checked each group separately, including the shared suites. Task 2.3 can select only the Task 2.1 groups. The Task 2.2 cases stay Red until 2.4.",
+    "SR3-2 closed. I compared the scratch files under /tmp/opencode/lb-probe with the app files before compiling. The original copies matched. The variants changed only the lodash imports and expressions. TypeScript 7.0.2 returned orig 0, A 1, B 1, C 0, P0 0 and P1 0.",
+    "Variant A produced TS7006 at manage-tab.tsx:109 and vocabulary/tab-manage.tsx:107. B produced TS2339 at :114 and :112. C used Sentence and Vocabulary intersected with { update_score?: boolean }. C and both phase 4 variants had zero diagnostics. These were targeted compilations, not the full app gate.",
+    "SR3-3 closed for readiness. I matched all 14 English values and line numbers at test-strategy.md:226 against locales/en.ts:1312-1404. Each phase renders its own key inside an h1. The h1 lines in phase order are 47, 413, 341, 239, 365, 519, 37, 37, 32, 344, 32, 166, 29 and 271.",
+    "The scope excludes the unrelated headings in lesson-card.tsx:52,70 and the sidebar. Task 2.4 adds lesson-phase-area to lesson-progress-bar.tsx:617. Task 2.3 adds phase-skeleton. R1 requires the exact heading, a matching response and no fallback or boundary.",
+    "WizardZombieGame.tsx:355-366 shows Ready to Cast. RuneMatchGame.tsx:433-463 has no canvas in its loading branch. The ready container at :511 includes Stage and Layer at :621-622. DragonFlightGame.tsx:1013,1360 distinguishes Ready from Loading Assets. game/StartScreen.tsx:80-82 and locales/en.ts:934 supply the Defense Briefing h2.",
+    "R2 checks readiness outside the portal title, the marker and the absence of game-loading. Task 2.6 adds that fallback. The titles at phase10-vocabulary-matching.tsx:55,65,75,85 match the image names at :468. The shell denied the isolated Playwright click probe. SR4-2 rests on source and baseline CSS, not a live click.",
+    "SR3-4 closed for isolation. test-strategy.md:251-268 compares prerequisite and target files, installs routes before navigation, requires an abort and removes the route before reload. The new R4 setup introduces SR4-1. No other R3 or R5 step needs a later task.",
+    "I ran the actual getLessonStatus, postLessonStatus and putLessonPhaseStatus functions with an in-memory row and mocked Drizzle and NextResponse interfaces. GET returned 1 after reset, 1 after the setup POST and 2 after the Start POST. Without setup, GET returned 1 after Start. All 14 positionLesson(N) sequences returned N.",
+    "The page GET at lesson-progress-bar.tsx:88-102 never creates a row. The button at :648-654 calls startLesson. Its POST at :229-237 creates a row only if none exists. lesson-controller.ts:43-65,98-110,121-143 and :229-233 explain the probe. The route at app/api/v1/lesson/[userId]/route.ts:16-21 uses these handlers.",
+    "SR3-5 closed. spec.md:98-106 distinguishes save failures from optimistic skip. lesson-progress-bar.tsx:571-605 sends a separate activity request before updating the phase and sending the lesson PUT. test-strategy.md:43,61-64,123,127 gives m8 an independent pending promise and m12 a rejecting raw function. The cases cover early failure, both save outcomes and background calls.",
+    "SR3-6 closed. test-strategy.md:126,135-152,172-175 assigns m11 only to S5. The original game imports are not permanent assertions. S1, known edges, unchanged widget states, failed saves and the popup control may pass. The change assertions still fail.",
+    "SR3-7 closed. spec.md:207-213 sets one gzip byte as the only growth limit. plan.md:70-73 includes dashboard and reports at 2.8. The T-4 repeat at 4.2 reports noise and cannot raise the limit.",
+    "SR3-8 closed for order. Task 3.8 writes and runs the script before 4.1. Tasks 4.2 and 4.3 measure and check scope. Task 4.4 executes the script and verifies after.md. Manual verification precedes cleanup at 4.5 and closeout at 4.6. Corrections require fresh checks.",
+    "SR3-9 closed for environment and paths. test-strategy.md:189-214 binds both URLs locally, clears MIGRATION_CEILING_TAG, scopes the reset by user and article, and starts step 10 in the app. packages/db/scripts/migrate.ts:4-5,18-20 and scripts/seed/demo-seed-guard.ts:16-35 agree. The extra POST is a separate state error.",
+    "SR3-10 closed. spec.md:189-199 indexes the criteria. plan.md:59,67 names both existing regression files. Both exist. I found six TSX suites under __tests__/qa-lesson-page and 33 under components/games.",
+    "SR3-11 partly closed. FR-2, R-4, R-7 and the growth limit now use short paragraphs or lists. spec.md:65 still has the long sentence. See SR4-3.",
+    "Dependency check: I counted 29 numbered tasks in groups of 6, 9, 8 and 6. metadata.json agrees. Only 1.1 has [~]. Tasks 1.3 and 1.6 are setup. The existing script exports the five tested functions, readRootMain, both marker maps and wholeBuildChunks. The helper paths avoid Jest collection.",
+    "2.1 Red to 2.3 Green: lb1-loader-identity, lb1-lazy-phases, the phase rows of lb2-dynamic-options, the lazy-phases group of lb1-static-imports and S1/S3 of lb-closure-scan. The missing module, loaders, fallback and dynamic edges fail before 2.3. S1 already holds. phases/index.ts:2-15 re-exports 14 defaults. The 1.6 helpers and 2.3 module and skeleton suffice.",
+    "2.2 Red to 2.4 Green: lb1-lesson-progress-bar, lb1-phase-load-boundary, the bar group of lb1-static-imports and S2 of lb-closure-scan. The bar imports ./phases at :28. It lacks the area ID, prefetch and boundary. Task 2.3 leaves all these failures intact. Task 2.4 uses 2.3, adds the ID and boundary, and runs the lesson and audio regressions. No game change is necessary.",
+    "2.5 Red to 2.6 Green: lb2-phase10-games, game rows of lb2-dynamic-options, the phase10 group of lb1-static-imports and S4 plus known edges of lb-closure-scan. phase10-vocabulary-matching.tsx:24-27 imports four named exports. The portal at :246-316 renders them without a fallback. Task 2.6 supplies the dynamic imports and game-loading. The game and host regressions need no chart work.",
+    "3.1 Red to 3.2 Green: lb3-xp-velocity-chart, S5 of lb-closure-scan and the chart row of lb2-dynamic-options. student-xp-velocity.tsx:8-15,111-161 imports recharts directly. It has no dynamic chart or xp-chart-fallback. Task 3.2 adds both. The existing Skeleton supplies animate-pulse. The empty and loading controls use the existing widget shell. No hygiene edit is necessary.",
+    "3.3 Red to 3.4 Green: lb4-lb6-static-imports and lb5-lodash-parity fail on four MUI barrels, four lodash imports and missing native forms. The edited rating-popup-local-state stays a control. Task 3.4 replaces the four Rating imports, Stack and the three predicates. It removes the unused locale import. No later task contributes.",
+    "3.8 Green has no separate Red group. It retains the earlier groups and runs R1-R5 on the 3.6 build. Every new selector has an earlier owner. The fixture and script require no 4.x implementation. R4 alone has an impossible saved-state assertion. Task 4.4 repeats it on bundle-after.",
+    "Round 1 F1 and F10, round 2 SR2-1 and SR2-6: the runtime check now distinguishes the requested content and uses a disposable fixture. Fresh recovery remains blocked by SR4-1. Saved recovery uses GET and the verified positioning sequence. No CONTEST item was routed.",
+    "Round 1 F2-F5 remain addressed by spec.md:51-58,83,97,130 and plan.md:24-34,87-95. The initial timer and skeleton, built-in analyzer, external helpers and subpath mocks match the source. Round 2 SR2-3 keeps the popup control separate from the static failure.",
+    "Round 1 F6-F7, F12 and F14 and round 2 SR2-4, SR2-5, SR2-7 to SR2-9, SR2-15 and SR2-17 remain addressed. The strategy retains eleven new suites, twelve mutations, real loaders, separate rejection stubs, deferred reads, game fixtures and the real XP widget. RankingDialog.tsx:14 imports only a type. No extra game value importer appeared.",
+    "Round 1 F8-F9 and round 2 SR2-2 and SR2-10 remain addressed. Next dist/server/config.js:1036-1062 rewrites lodash and MUI. The plan claims no savings from hygiene. The switch, skeleton, chart props, game store and error handling have explicit owners. The TypeScript probes support the proposed callbacks.",
+    "Round 1 F11, F13, F15-F16 and round 2 SR2-11 to SR2-14 remain addressed. The script checks inputs, the plan moves it once, and each gate uses full labels. The strategy compares exit statuses, failing tests, suites and diagnostic identities. Scope uses the implementation start. Cleanup regenerates default types. Round 1 F17 and SR2-16 retain the corrected overview and build identities.",
+    "Both nine-row tables and marker sizes matched baseline.md:44-52,93-96. Build 1 gzip bytes in route order: 615730, 446409, 446409, 422002, 343436, 357145, 395958, 314723, 321271. Each build had 214 chunks and 8,414,070 raw bytes. Gzip totals were 2,547,428 and 2,547,426.",
+    "Forward diff means second minus first. Sentences changed by -1 gzip byte and vocabulary by +1. Reverse diff inverted both signs. Every other gzip delta and every raw delta was zero. A missing second folder exited 1. Both baseline --assert-lazy runs exited 1 as expected. All 18 markers shared one chunk and each had initial 1 and whole 1.",
+    "The lesson and dashboard marker chunks had 146,158 and 73,558 gzip bytes. Exclusive totals among these routes were 255,555 for lessons and 135,460 for the dashboard pair. The targets are measurable. These figures do not establish future savings.",
+    "The change addresses eager imports in Reading only. It adds no dependency, schema, deployment change or new hash. The assigned head matched master. No Reading app commit followed 73e8dfc68. No project code changed during this review. I did not run the future script, a full app build, a full Jest suite or a live database.",
+    "The graph queries returned no matches. I checked the import sites directly. Graph checkpoint: no-report-warranted. No utility defect was established. Unrelated worktrees and branches remain with their owners for merge or retirement. Facts changed: none."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status -sb; git worktree list; git branch -a",
+    "git diff --stat 6e03b1f..HEAD -- ':!**/spec-review.md'; git log --oneline 73e8dfc68..HEAD -- apps/reading-advantage; git diff --name-only c2c72ba26..HEAD -- ':!measure'",
+    "Read the standard, audit contract, result template, prior results and round 3 log. Compared the track documents with the project rules, framework, app and seed files. Used Python for the task count, heading checks and sentence lengths.",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage; s=../../measure/tracks/reading_mem_lazy_bundles_20260918/measure-route-js.mjs; for d in .next/bundle-baseline .next/bundle-baseline-2; do node \"$s\" \"$d\"; node \"$s\" \"$d\" --marker-chunks; node \"$s\" \"$d\" --assert-lazy; echo assert-exit=$?; done; node \"$s\" .next/bundle-baseline --diff .next/bundle-baseline-2; node \"$s\" .next/bundle-baseline-2 --diff .next/bundle-baseline; node \"$s\" .next/bundle-baseline --diff .next/no-r4-10990; echo bad-exit=$?; pnpm exec tsc --version'",
+    "Compared scratch copies with diff -u. /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage; for v in orig A B C P0 P1; do pnpm exec tsc --noEmit --incremental false --pretty false -p /tmp/opencode/lb-probe/$v/tsconfig.json; echo exit=$?; done'",
+    "heavy-run.sh -c: Node transpiled lesson-controller.ts in memory. A one-row Drizzle stub recorded real handler writes. The probe checked reset, POST, GET, POST, GET and each positionLesson(N) sequence.",
+    "heavy-run.sh -c: Node used wholeBuildChunks, routeChunks and gzipSync at level 9 for totals, marker grouping and exclusive bytes. The shell denied a separate isolated Playwright click probe.",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'build-graph callers ./graph.db LessonProgressBar --from-package=reading-advantage; build-graph callers ./graph.db XPVelocityWidget --from-package=reading-advantage'",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track reading_mem_lazy_bundles_20260918 --baseline 82ff77003f6a9dfa62de69b3c3d51379fa579c6d --result-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-82ff770.json --log-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-82ff770.log"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_lazy_bundles_20260918/spec-review-82ff770.json",
+    "measure/runs/reading_mem_lazy_bundles_20260918/spec-review-82ff770.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high"
+}

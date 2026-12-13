@@ -1,0 +1,59 @@
+Spec Review · track · reading_mem_lazy_bundles · r4
+HEAD: 82ff77003f6a9dfa62de69b3c3d51379fa579c6d (master)
+Reviewer: openai/gpt-6.3-astra#high. Run 10990.
+Verdict: fail. One Blocker, one Major and one Nit. retry_recommendation: escalate_human
+
+### What this track proposes
+Reading Advantage will load 14 lesson phases, four games and the XP chart on demand. The bar will prefetch phases and offer a reload after a render failure. The targets cut initial JavaScript by 80,000 gzip bytes for lessons and 60,000 each for the dashboard and reports. Separate tests cover the MUI and lodash changes.
+
+### How the current system works, per this spec
+The bar imports all phases but shows a skeleton until the saved phase arrives. Phase 10 imports four games before selection. Both dashboard views load recharts through the XP widget. Next already rewrites the MUI and lodash imports.
+
+### Findings
+- F32 [Blocker] SR4-1 spec.md:182-186 AC-7, plan.md:103-106,123-125, test-strategy.md:263-267 R4: R4 sends a setup POST before Start sends another POST. Fix: Reset the lesson without a POST. Check GET = 1. Let Start send the first POST. Keep both phase 1 recovery checks. Rationale: lesson-progress-bar.tsx:229-237 sends the second POST. lesson-controller.ts:98-110 then activates phase 2. The controller probe returned 1 after setup and 2 after Start. R4 cannot pass as written.
+- F33 [Major] SR4-2 spec.md:182-185 AC-7, plan.md:103-105, test-strategy.md:229,246,268 R2 and R5: The image exists, but an overlay can intercept a normal Playwright click. Fix: Inside the phase area, click getByRole('heading', { level: 3, name: title, exact: true }). Rationale: phase10-vocabulary-matching.tsx:465-474 places an absolute overlay above the image. The heading at :494-496 shares the card handler at :463. This is a known risk: the track may proceed.
+- F17 [Nit] SR4-3 spec.md:65 Measurement method: The incomplete-input sentence still has 28 words. Fix: Write 'The script exits 1 for any of these errors:' and list the four errors separately. Rationale: The sentence exceeds the 25-word limit. This does not affect the measurement.
+
+SR3-1 through SR3-10: The requested changes are present. R4 introduces a separate state error in the fresh recovery case of SR2-6.
+SR3-11: The paragraphs and growth limit changed. The incomplete-input sentence remains long.
+The JSON records the disposition of each earlier issue. No CONTEST item arrived.
+
+Task dependencies: 29 numbered tasks. Counts by phase: 6, 9, 8, 6.
+2.1 to 2.3: loader identity, phase fallbacks, phase options, module imports, S1 and S3. The module and dynamic edges are missing. S1 passes.
+2.2 to 2.4: actual bar, boundary, bar imports and S2. The barrel, missing prefetch, missing area ID and missing boundary remain through 2.3.
+2.5 to 2.6: game rendering, game options, phase 10 imports, S4 and known edges. The current four static imports give no game fallback.
+3.1 to 3.2: XP widget, chart options and S5. The widget imports recharts and lacks the chart fallback. Empty and loading controls may pass.
+3.3 to 3.4: MUI and lodash static checks, native parity and the existing popup control. The static source forms differ before Green.
+3.8: No new Red group. The 3.6 build and earlier selectors suffice. R4 fails independently of the lazy implementation. Task 4.4 repeats that case.
+
+Probes through heavy-run:
+The actual controller with a mock database returned GET phases 1, 1, 2 after reset, setup POST and Start POST.
+Without the setup POST, Start left GET at 1. All 14 positionLesson sequences returned the requested phase.
+The targeted TypeScript 7.0.2 checks returned zero diagnostics for orig, C, P0 and P1. A had two TS7006 errors. B had two TS2339 errors.
+All 14 phase titles and four ready selectors match the cited source. The shell denied the isolated Playwright click probe. No live click claim.
+Both nine-row tables and both marker tables matched. Both baseline --assert-lazy checks exited 1 as expected.
+Forward gzip differences: sentences -1, vocabulary +1. Reverse: sentences +1, vocabulary -1. All other differences were zero.
+The missing diff operand exited 1. The two builds each had 214 chunks and 8,414,070 raw bytes.
+No build, full Jest run, database container or live AC-7 run. Facts changed: none.
+
+Gate command: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track reading_mem_lazy_bundles_20260918 --baseline 82ff77003f6a9dfa62de69b3c3d51379fa579c6d --result-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-82ff770.json --log-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-82ff770.log
+
+Gate exit code: 1. Exact output:
+FAIL: audit status must be pass, got 'fail'; F32 [Blocker] SR4-1 spec.md:182-186 AC-7, plan.md:103-106,123-125, test-strategy.md:263-267 R4: R4 sends a setup POST before Start sends another POST. Fix: Reset the lesson without a POST. Check GET = 1. Let Start send the first POST. Keep both phase 1 recovery checks. Rationale: lesson-progress-bar.tsx:229-237 sends the second POST. lesson-controller.ts:98-110 then activates phase 2. The controller probe returned 1 after setup and 2 after Start. R4 cannot pass as written.
+
+Final HEAD: 82ff77003f6a9dfa62de69b3c3d51379fa579c6d (master)
+
+MEASURE_AGENT_RESULT
+run_id: 10990
+role: spec-review
+status: complete
+track: reading_mem_lazy_bundles_20260918
+phase: track setup
+commits: none
+tests_run: Both baselines, both diff directions and the callback probes matched. The controller probe disproved R4. The role gate exited 1.
+files: measure/runs/reading_mem_lazy_bundles_20260918/spec-review-82ff770.json, measure/runs/reading_mem_lazy_bundles_20260918/spec-review-82ff770.log
+plan_updates: none
+known_failures: SR4-1 blocks Tasks 3.8 and 4.4. SR4-2 and SR4-3 do not block.
+handoff: The orchestrator must escalate SR4-1. Remove the setup POST from R4. Let Start create the lesson.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

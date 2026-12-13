@@ -1,0 +1,56 @@
+Spec Review · track · reading_mem_lazy_bundles · r5
+HEAD: 1d5df037f1a863d6f4a81e372c64b5ce657ab3c7 (master)
+Reviewer: openai/gpt-6.3-astra#high. Run 10993.
+Verdict: pass. No Blocker. One Nit. retry_recommendation: none
+
+### What this track proposes
+Reading Advantage will load 14 lesson phases, four games and the XP chart on demand. The bar will prefetch phases and offer a reload after a failure.
+
+### How the current system works, per this spec
+The bar imports all phases before it reads the saved phase. Phase 10 imports all four games. The XP widget imports recharts for both dashboard views.
+
+### Findings
+- F34 [Nit] SR5-1 spec.md:267 Round 3 references: The section 13 reference points to R5. Fix: Change `:280` to `:294` for section 13 of test-strategy.md. Rationale: Line 280 now describes the game click. The task dependency check starts at line 294.
+
+SR4-1 closed. The reset at test-strategy.md:210,219 deletes only the student and article pair.
+packages/db/src/schema/stories.ts:147-154 defines lesson_records, user_id and article_id.
+The page writes an article activity, not a lesson row. The bar reads the phase on mount.
+The bar has no lookahead today. The proposed lookahead requests a chunk and sends no lesson POST.
+Start alone sends the lesson POST at lesson-progress-bar.tsx:229-237. Local phase 2 does not imply saved phase 2.
+
+The shell denied the PostgreSQL probe before execution. No container existed after that attempt.
+I read the controller and ran its handlers through heavy-run with NextRequest and an in-memory Drizzle stub.
+I traced the browser calls in source. I did not run a browser, migrations, seeds or the future runtime script.
+R3: One setup POST and K-1 PUTs. No context POST. Setup, mount, failure and reload GETs all returned K for K = 3 through 14.
+R4: No setup POST. Reset and mount GETs returned 1 with no row. The single Start POST returned 200.
+Phase 2 had status 0. The failure and reload GETs returned 1 with one row.
+Negative control: A second POST set phase 2 to status 1. GET returned 2.
+R5: One setup POST and nine PUTs. No context POST. Setup, mount and failure GETs all returned 10.
+
+SR4-2 closed. All four h3 titles match the script. The heading sits outside the image overlay and inside the card with the click handler.
+SR4-3 closed. spec.md:65-71 lists four separate errors.
+AC-7 and section 11 agree with Tasks 3.8 and 4.4 on both builds, the request sequences and the required results.
+The plan and metadata agree on 29 tasks. Task 1.1 alone has [~]. No task has [x].
+Facts changed: none.
+
+Gate command: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track reading_mem_lazy_bundles_20260918 --baseline 1d5df037f1a863d6f4a81e372c64b5ce657ab3c7 --result-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-1d5df03.json --log-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-1d5df03.log
+
+Gate exit code: 0. Exact output:
+PASS: spec-review gate passed
+
+Final HEAD: 1d5df037f1a863d6f4a81e372c64b5ce657ab3c7 (master)
+
+MEASURE_AGENT_RESULT
+run_id: 10993
+role: spec-review
+status: complete
+track: reading_mem_lazy_bundles_20260918
+phase: track setup
+commits: none
+tests_run: The handler probe passed with an in-memory database stub. The shell denied the PostgreSQL probe. Gate output: PASS: spec-review gate passed
+files: measure/runs/reading_mem_lazy_bundles_20260918/spec-review-1d5df03.json, measure/runs/reading_mem_lazy_bundles_20260918/spec-review-1d5df03.log
+plan_updates: none
+known_failures: SR5-1 is a nonblocking line reference.
+handoff: The orchestrator can proceed. Change the reference in spec.md:267 from :280 to :294.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,54 @@
+Spec Review · track · reading_mem_lazy_bundles · r2
+HEAD: 820459e0b50967fa6195b2266ae9dbff13fc73c2 (master)
+Reviewer: openai/gpt-6.3-astra#high. Run 10983. No CONTEST items.
+Verdict: fail. Two Blockers, thirteen Majors and two Nits. retry_recommendation: escalate_human
+
+### What this track proposes
+Reading Advantage will load 14 lesson phases, four games and the XP chart on demand. The bar will prefetch phases and offer a reload after a load failure. The targets are 80,000 fewer initial gzip bytes for lessons and 60,000 fewer for each dashboard view. Separate tests will check the MUI and lodash changes.
+
+### How the current system works, per this spec
+The bar imports all phases through a barrel but renders only the selected phase after a state request. Phase 10 imports all four games before a student selects one. The dashboard and reports share a widget that imports recharts. Next already rewrites the MUI and lodash imports.
+
+### Findings
+The JSON gives the full findings, fixes, source lines and evidence. The F numbers preserve the first review IDs. The SR2 numbers identify this review.
+- F1 [Blocker] SR2-1 spec.md:136, plan.md:110-118: Supply a complete local article and save five words. Keep the build through manual verification. Rationale: The account seed creates no article.
+- F18 [Blocker] SR2-2 spec.md:85-91, plan.md:50: Catch prefetch failures immediately without changing the saved destination. Rationale: A boundary cannot catch an ignored promise.
+- F5 [Major] SR2-3 plan.md:82, test-strategy.md:94: Require static Red, not a failing popup behavior test. Rationale: Both MUI paths resolve to identical Jest IDs.
+- F6 [Major] SR2-4 spec.md:127,155, test-strategy.md:40-42: Preserve the assertions in fallback mode and support named game exports. Rationale: The phase identity suite cannot replace game or chart assertions.
+- F7 [Major] SR2-5 spec.md:126, test-strategy.md:100,106-108: Check value imports and add the widget rule. Rationale: A type import already exists and m11 does not change the chart importer.
+- F10 [Major] SR2-6 spec.md:91,158, plan.md:113: Test the saved GET value in a fresh tab. Rationale: A new lesson can resume at phase 1 after the first POST.
+- F19 [Major] SR2-7 plan.md:32,43, test-strategy.md:27,99: Test rejection with React.lazy inside the bar. Rationale: The Jest entry keeps the fallback on rejection.
+- F20 [Major] SR2-8 plan.md:38-56, test-strategy.md:26,97,109: Split the Red work and control the prefetch promise separately. Rationale: The current cases omit transition order and can miss m8.
+- F21 [Major] SR2-9 plan.md:54, test-strategy.md:29: Supply vocabulary and activity responses. Rationale: Game stubs alone do not reveal the cards.
+- F22 [Major] SR2-10 spec.md:107, test-strategy.md:33: Use a default empty list for includes. Rationale: Optional chaining returns undefined instead of false.
+- F23 [Major] SR2-11 plan.md:21, measure-route-js.mjs:92,111,147: Reject incomplete inputs. Rationale: A missing manifest can pass --assert-lazy.
+- F24 [Major] SR2-12 spec.md:67-73,144-146, plan.md:64-66: Standardize the label, diff direction and growth rule. Rationale: The stated paths and interim gate differ.
+- F25 [Major] SR2-13 plan.md:101-114, test-strategy.md:116-122: Rebuild and repeat the checks after a review fix. Rationale: A stale build cannot verify the final code.
+- F26 [Major] SR2-14 spec.md:133, plan.md:16-18,91: Compare failure identities and retain command statuses. Rationale: Equal counts can hide a regression.
+- F27 [Major] SR2-15 spec.md:99,134, plan.md:74-79: Require a visible chart skeleton. Rationale: A blank box can have the expected ID.
+- F17 [Nit] SR2-16 spec.md:7,51, baseline.md:7: Shorten the board sentence and clarify the render and commit descriptions. Rationale: The sidebar remains visible.
+- F28 [Nit] SR2-17 plan.md:45,55, test-strategy.md:19-35: Say eleven rather than seven and extend the options suite. Rationale: Task 2.1 creates it.
+
+Round 1 dispositions: F1, F5, F6, F7, F10 and F17 partly closed. F2, F3, F4, F8, F9 and F11 to F16 closed. No item stayed wholly open.
+Checks: Both baseline tables and both marker tables match. All 18 markers show 1 initial and 1 whole. Both --assert-lazy calls correctly exited 1.
+Only sentences (-1) and vocabulary (+1) differ in gzip bytes. All raw deltas are zero. Keep both reduction targets.
+The RTL probe showed loading then loaded for both entries. Rejection left next/dynamic loading. The App Router entry showed the boundary.
+The host-proof seed creates a student on a migrated database. It does not prepare a lesson. No live login, build, app suite or server ran.
+Gate command: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track reading_mem_lazy_bundles_20260918 --baseline 820459e0b --result-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-820459e.json --log-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-820459e.log
+
+Gate exit code: 1. Exact output:
+FAIL: audit status must be pass, got 'fail'; F1 [Blocker] SR2-1 spec.md:136 AC-7, plan.md:110-118: The seed creates a student but no lesson. Task 4.5 deletes the build before the manual fallback. Fix: Specify a migrated local demo database, a complete article and five saved words. Require the walk before cleanup. Rationale: An account alone cannot open the games or verify real chunk loading.; F18 [Blocker] SR2-2 spec.md:85-91 FR-1, plan.md:50: The prefetch promise rejects, but the transition and background calls lack a rejection policy. Fix: Catch prefetch failures immediately at each call site. Preserve successful saves and let render failures reach the boundary. Rationale: A rejected await can leave the old phase visible after a save. A boundary cannot catch an ignored promise.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: reading_mem_lazy_bundles_20260918
+phase: track setup
+commits: none
+tests_run: Both baseline tables matched. Both --assert-lazy checks exited 1 as expected. RTL, Jest resolution and lodash probes completed. The role gate exited 1.
+files_changed: measure/runs/reading_mem_lazy_bundles_20260918/spec-review-820459e.json, measure/runs/reading_mem_lazy_bundles_20260918/spec-review-820459e.log
+plan_updates: none
+known_failures: F1 and F18 block acceptance. The JSON lists 13 Majors and 2 Nits.
+handoff: Escalate the remaining Blockers and Majors. Resolve the lesson fixture and prefetch rejection policy before Red.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "reading_mem_lazy_bundles_20260918",
+  "track_id": "reading_mem_lazy_bundles_20260918",
+  "phase": "track setup",
+  "round": "r5",
+  "baseline_sha": "1d5df037f1a863d6f4a81e372c64b5ce657ab3c7",
+  "audited_head_sha": "1d5df037f1a863d6f4a81e372c64b5ce657ab3c7",
+  "route": "openai/gpt-6.3-astra#high",
+  "status": "pass",
+  "verdict": "pass",
+  "summary": "SR4-1, SR4-2 and SR4-3 are closed. Start sends the only lesson POST in R4. GET returns phase 1 before and after Start. One line reference needs correction. No Blocker remains.",
+  "paraphrase": {
+    "proposes": "Reading Advantage will load 14 lesson phases, four games and the XP chart on demand. The bar will prefetch phases and offer a reload after a failure.",
+    "current_system": "The bar imports all phases before it reads the saved phase. Phase 10 imports all four games. The XP widget imports recharts for both dashboard views."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F34 [Nit] SR5-1 spec.md:267 Round 3 references: The section 13 reference points to R5. Fix: Change `:280` to `:294` for section 13 of test-strategy.md. Rationale: Line 280 now describes the game click. The task dependency check starts at line 294."
+  ],
+  "evidence": [
+    "HEAD matched the assigned commit on master. The diff changed only spec.md, plan.md and test-strategy.md. I checked the changed lines and the requested runtime references. No CONTEST item arrived.",
+    "SR4-1 closed. lesson-controller.ts:32-65 reads one student and article pair. GET writes nothing. It returns the first phase with status 1 or defaults to phase 1.",
+    "lesson-controller.ts:121-143,184-187 inserts phase 1 with status 2 and phases 2 to 14 with status 0. The first POST returns 200. Lines 98-118 set phase 2 to status 1 on a second POST. Lines 229-244 activate the next phase after each sequential PUT.",
+    "test-strategy.md:210,219-221 uses DELETE FROM lesson_records with both user_id and article_id. packages/db/src/schema/stories.ts:147-154 maps both columns to the student and article keys. The reset sends no lesson request.",
+    "The lesson page reads the article and classroom. article-service.ts:61-76 writes userActivity, not lessonRecords. classroom-service.ts:20-26 only reads membership. LessonCard, the timer and the introduction do not create a lesson row.",
+    "lesson-progress-bar.tsx:79-137 schedules GET after 100 ms. The Start button at :648-654 calls startLesson. Lines 207-250 send one POST and select phase 2 locally on success. The other saves use PUT. The route at app/api/v1/lesson/[userId]/route.ts:19-21 selects the three handlers.",
+    "The current bar has no lookahead. The proposed lookahead in spec.md:103-112 loads a chunk, not lesson data. Mount and resume use GET. A failed prefetch does not cancel a successful save.",
+    "R3, test-strategy.md:261-267: Delete the pair, send one setup POST and complete phases 1 through K-1 with PUT. GET returns K at setup and mount. The route aborts the target chunk. The boundary appears without a Start click. GET still returns K before and after removal of the route and reload. The context sends zero lesson POSTs.",
+    "R4, test-strategy.md:268-275: The reset and mount GETs return 1 with zero rows. The route blocks the phase 2 lookahead. Start sends the first POST. The bar selects phase 2 locally and the failed render shows the boundary. One row exists. GET returns 1 before and after removal of the route and reload. The context sends one lesson POST.",
+    "R5, test-strategy.md:276-282: One setup POST and nine ordered PUTs select phase 10. GET returns 10 at setup and mount. The card opens a portal and the route aborts the game chunk. The boundary appears without Start. The context sends zero lesson POSTs. The final GET returns 10.",
+    "The shell denied the PostgreSQL command before execution. A container check found no ra-lazy-r5-10993 container. I used source inspection and the real handlers with NextRequest and an in-memory Drizzle stub. I did not run migrations, seeds, a browser or the future script.",
+    "The handler probe returned R4 GET values 1, 1, 1, 1. Row counts were 0, 0, 1, 1. The first POST returned 200 with phase 2 status 0. A second control POST changed that status to 1 and GET to 2. R3 returned K four times for every K from 3 through 14. R5 returned 10 three times. Source inspection established the browser request counts.",
+    "SR4-2 closed. phase10-vocabulary-matching.tsx:55,65,75,85 supplies Wizard vs Zombie, Rune Match, Dragon Flight and Magic Defense. Each h3 at :494-496 renders game.title exactly. It sits outside the image overlay at :465-490. The card handler at :463 calls handlePlayGame at :239-243. The portal starts at :250. R2 and R5 use the scoped heading selector at test-strategy.md:231.",
+    "SR4-3 closed. spec.md:65-71 lists the four incomplete inputs separately and retains exit 1.",
+    "AC-7 at spec.md:188-193,205 agrees with plan.md:103-106,123-127 and test-strategy.md:177-185,219-221,243-282,319-323. Task 3.8 writes and runs the script on bundle-phase3. Task 4.4 runs it on bundle-after and records five results. Both require exit 0.",
+    "metadata.json estimates 29 tasks. The plan has 29 numbered tasks. Only Task 1.1 has [~]. The other 28 have [ ]. No numbered task has [x]. Unrelated branches and worktrees remain with their owners for merge or retirement. Facts changed: none."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status --short; git worktree list; git branch -a",
+    "git diff -U0 82ff77003..1d5df037f -- measure/tracks/reading_mem_lazy_bundles_20260918/{spec.md,plan.md,test-strategy.md,metadata.json}",
+    "Used rg and nl to check the requested references, route, controller, page, services, bar, headings and schema. Used awk to count numbered tasks by state.",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'build-graph callers ./graph.db lessonRecords --from-package=reading-advantage' returned no matches. I checked the source directly.",
+    "The shell denied the heavy-run.sh -c command for the disposable postgres:16 probe. The subsequent heavy-run.sh -c container check found no matching container.",
+    "heavy-run.sh -c: cd apps/reading-advantage && node -r tsx/cjs with an inline handler probe. It checked R4, the extra POST control, R3 for K = 3 to 14 and R5.",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track reading_mem_lazy_bundles_20260918 --baseline 1d5df037f1a863d6f4a81e372c64b5ce657ab3c7 --result-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-1d5df03.json --log-file measure/runs/reading_mem_lazy_bundles_20260918/spec-review-1d5df03.log"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_lazy_bundles_20260918/spec-review-1d5df03.json",
+    "measure/runs/reading_mem_lazy_bundles_20260918/spec-review-1d5df03.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}
