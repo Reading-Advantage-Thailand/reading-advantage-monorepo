@@ -22,8 +22,9 @@ jest.mock("next/navigation", () => ({
   useRouter: () => ({ push: jest.fn(), refresh: jest.fn() }),
 }));
 
-jest.mock("@mui/material", () => ({
-  Rating: ({ value, onChange, readOnly, precision }: {
+jest.mock("@mui/material/Rating", () => ({
+  __esModule: true,
+  default: ({ value, onChange, readOnly, precision }: {
     value: number | null;
     onChange?: (_event: unknown, value: number) => void;
     readOnly?: boolean;
@@ -36,7 +37,11 @@ jest.mock("@mui/material", () => ({
       onClick={() => onChange?.(null, 4)}
     />
   ),
-  Stack: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+}));
+
+jest.mock("@mui/material/Stack", () => ({
+  __esModule: true,
+  default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
 jest.mock("@/components/ui/use-toast", () => ({
