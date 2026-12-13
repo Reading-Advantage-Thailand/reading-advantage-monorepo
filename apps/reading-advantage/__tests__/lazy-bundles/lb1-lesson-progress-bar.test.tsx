@@ -1,9 +1,10 @@
 import React from "react";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { Article } from "@/components/models/article-model";
 
 const mockPrefetch = jest.fn<Promise<void>, [phase: number]>();
 const mockSetTimer = jest.fn();
+const mockCaptureSkip = jest.fn<(skip: () => Promise<void>) => void>();
 const mockTryPrefetch = jest.fn<Promise<boolean>, [phase: number]>((phase) =>
   mockPrefetch(phase).then(() => true, () => false),
 );
@@ -19,6 +20,7 @@ jest.mock("../../components/lesson/phases/lazy-phases", () => {
       article?: Article;
     }) => {
       React.useEffect(() => onCompleteChange?.(true), [onCompleteChange]);
+      if (skipPhase) mockCaptureSkip(skipPhase);
       return <div data-testid={`phase-${phase}`} data-user-id={userId} data-article-id={articleId ?? article?.id}>
         phase-{phase}{skipPhase && <button onClick={skipPhase}>skip</button>}
       </div>;
@@ -76,6 +78,7 @@ describe("LessonProgressBar phase prefetch contract", () => {
   beforeEach(() => {
     jest.useFakeTimers();
     mockSetTimer.mockClear();
+    mockCaptureSkip.mockClear();
     mockPrefetch.mockReset().mockImplementation(() => Promise.resolve());
     mockTryPrefetch.mockReset().mockImplementation((phase) => mockPrefetch(phase).then(() => true, () => false));
   });
@@ -506,6 +509,29 @@ describe("LessonProgressBar phase prefetch contract", () => {
     } finally {
       process.off("unhandledRejection", unhandled);
     }
+  });
+
+  it("clears the Skip transition lock after a rejected request", async () => {
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      if (!init?.method) return { ok: true, json: async () => ({ currentPhase: 13, elapsedTime: 0 }) };
+      if (String(url).includes("activitylog")) throw new Error("activity request failed");
+      return { ok: true, json: async () => ({}) };
+    }) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    let skip!: () => Promise<void>;
+    await waitFor(() => expect(mockCaptureSkip.mock.calls.length).toBeGreaterThan(0));
+    skip = mockCaptureSkip.mock.calls.at(-1)![0];
+    try {
+      await act(async () => { await skip(); });
+    } catch {
+      // The test catches the callback promise to isolate the transition lock.
+    }
+    await settleTimers(600);
+    expect(screen.getByTestId("phase-13")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "previousPhase" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "nextPhase" })).toBeEnabled();
   });
 
   it("starts the destination prefetch before the fade, separate from lookahead", async () => {
