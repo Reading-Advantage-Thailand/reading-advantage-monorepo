@@ -136,10 +136,10 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - Doubts: the runtime script rewrite was tested only by the pure-function test. The runtime run must pass `--db-url` explicitly.
 - [x] Task 4.1r (Review): Repeat the review on the corrected head — Evidence: Repeat review at 6a90c9507: side a fail (Blockers A2-1 to A2-5), side b pass (Majors B2-1 to B2-3); results review-a-6a90c95.json and review-a-duel-6a90c95.json; fresh builds met T-1 to T-3; remediation round 2 follows
 - [~] Task 4.1s (Red): Tests for the repeat review findings
-  - [x] Write targeted tests for the repeat review findings without production edits. Command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'`; exit 1; four suites, 14 failed, 77 passed. Evidence: `red-tests-4-1s.md`. The failures show URL guard gaps, the missing injected API, and the uncaught Skip request rejection.
-  - [x] Run targeted lint and type checks. Evidence: heavy-run ESLint exit 0 (0 errors, 22 `require()` warnings); `pnpm run check-types` exit 0.
-  - [ ] Reconcile the added assertions against every repeat-review finding. Record any uncovered finding.
-  - [ ] Temporary Green proof and mutation checks are not claimed in this test-writing round.
+  - [x] Write targeted tests for the repeat review findings without production edits. Command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'`; exit 1; four suites, 14 failed, 78 passed. Evidence: `red-tests-4-1s.md`. The failures show URL guard gaps, the missing injected API, and the uncaught Skip request rejection.
+  - [x] Run targeted lint and type checks. Evidence: heavy-run ESLint exit 0 (0 errors, 23 `require()` warnings); `pnpm run check-types` exit 0.
+  - [x] Reconcile the added assertions against the repeat-review findings. The Start-prefetch ordering test passes at the current head; the code already starts phase-2 prefetch before the POST. Evidence: `red-tests-4-1s.md`.
+  - The phase-14 transition reset has no visible control to assert. Mutation confirmation was not run in this test-writing round.
 - [ ] Task 4.1s (Green): Fix the repeat review findings
 - [ ] Task 4.1s (Review): Repeat the review on the corrected head
 - [ ] Task 4.2: After measurement
