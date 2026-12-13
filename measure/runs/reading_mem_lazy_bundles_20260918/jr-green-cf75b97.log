@@ -1,0 +1,37 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+phase_base_sha: 6a90c95078baecc8752abb1611f75297c8738f6c
+role_base_sha: cf75b97c622f719b60cf65668419bf32182b22ce
+head: 3792f00c2
+commits:
+  - 3792f00c2 fix(lazy): harden runtime check and Skip catch (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage targeted command (lazy-bundles, rating popup, scripts)
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts --runInBand --silent'
+    exit_code: 0
+    result: 19 suites passed, 251 tests passed, 0 failed (before the fix: 14 failed). Three clean runs.
+  - path: apps/reading-advantage full Jest suite
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest'
+    exit_code: 0
+    result: 252 suites (238 passed, 14 skipped), 0 failed; 1869 tests (1855 passed, 14 skipped), 0 failed.
+  - path: apps/reading-advantage check-types
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics.
+  - path: the two changed source files
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint scripts/lazy-bundles-runtime-check.mjs components/lesson/lesson-progress-bar.tsx'
+    exit_code: 0
+    result: 0 errors, 3 warnings (unused nextPhaseContent and responseData, all from before).
+files_changed:
+  - apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs
+  - apps/reading-advantage/components/lesson/lesson-progress-bar.tsx
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-cf75b97.log (new)
+plan_updates: None. The orchestrator records plan evidence.
+known_failures: None. No Red test was changed or weakened. The full runtime script was not run (the orchestrator runs it). The role gate was not run (the phase holds open tasks).
+handoff: A2-1 and B2-1 validateDatabaseTarget (new export, called by validateFixtureSafety) refuses a non-postgres protocol, any query key outside sslmode, application_name, connect_timeout, host, and hostaddr (user, dbname, port, options), more than one host or hostaddr key, and a socket or empty host. A2-2, B2-3 and B2-6 main({ argv, env, deps }) takes injected database.createClient, api (login, get, post, put, delete, dispose), browser.launch, and runCases; it does not run at import (the entry checks import.meta.url against process.argv[1]). main validates the target before the first client, then reads the user and article rows, validates, then logs in. Every client uses only the argv URL; deps.cfg is ignored. A2-4 and B2-4 a missing user or article returns 2 before login, writes, and DELETE. A2-5 and B2-2 no production change (the order controls pass). B2-5 and B2-8 test findings, no production change. B2-7 skipPhase has a catch with no new console call; the finally reset stays. Mutations (each restored): validation after connect (M1) caught by 12 safety tests; duplicate-host refusal removed (M2) by the duplicate host, hostaddr, and main target tests; main uses deps.cfg (M3) by uses only the validated argv database URL; Skip catch removed (M4) by clears the Skip transition lock after a rejected request and others; finally reset removed (M5) by clears the Skip transition lock and leaves phase 13 usable; unix socket accepted (M6) by refuses Unix socket host query; moving-key refusal removed (M7) by refuses username override. Behavior change: the runtime script main signature changed from main(cfg, options) to main({ argv, env, deps }); a query key such as user or dbname in --db-url is now refused; a rejected Skip request no longer reaches an unhandled rejection. Doubt: during M2, M4, and M7 some progress-bar tests also failed, though M2 touched only the script; clean reruns pass three times. Immutable phase_base_sha is 6a90c95078baecc8752abb1611f75297c8738f6c. Implementation commit 3792f00c2 is the code head before this log commit.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
