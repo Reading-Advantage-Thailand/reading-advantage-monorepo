@@ -1,0 +1,11 @@
+{
+  "track_id": "reading_mem_lazy_bundles_20260918",
+  "type": "chore",
+  "status": "in_progress",
+  "created_at": "2026-09-18T00:00:00Z",
+  "updated_at": "2026-12-13T00:00:00Z",
+  "description": "Lazy lesson bundles from the 2026-09-18 memory audit (item 5): next/dynamic for the 14 lesson phases and the four phase-10 games, lazy recharts on the student dashboard, MUI Rating subpath imports, lodash removal on student paths, and a recorded bundle baseline and after measurement.",
+  "estimated_tasks": 22,
+  "actual_tasks": null,
+  "deviation_notes": ""
+}

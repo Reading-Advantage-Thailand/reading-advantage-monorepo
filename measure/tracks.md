@@ -49,6 +49,10 @@ This file tracks all major tracks for the project.
   *Description: Board mirror of reading_standard_base_20261126 (branch reading/standard-base, unpushed). P1 to P4 accepted (P4 at 908a5a537). P5 cutover to the new database reading_advantage_v2: sign-in parity and the legacy transform are reviewed; the rehearsal passed on Cloud SQL; the pre-cutover fixes, the deploy plan and the night runbook are done; Phase P5 accepted (APP_SHA e2e3e618d); scope changed 2026-12-04: Google sign-in removed (P5.9), content-only cutover with the legacy DB as archive (P5.10); both reviewed; release image 494c8b636 built (digest ed322c27); cutover done 2026-12-05 23:28 ICT; track closed 2026-12-06 (closeout c2b55e421 on reading/standard-base); merge into master waits for the PM word. Release 2 live 2026-12-07 11:06 ICT on reading-advantage-web-00817-zup (build 3ed4089b, commit 3a13f6c18); Refresh-Demo-Acc enabled; rollback target reading-advantage-web-00815-hiy.*
 
 
+- [~] **Track: Memory — Lazy Lesson Bundles** *(reading_mem_lazy_bundles_20260918)* — *created 2026-09-18; started 2026-12-13 (PM board check)* *Link: [./tracks/reading_mem_lazy_bundles_20260918/](./tracks/reading_mem_lazy_bundles_20260918/)*
+  next/dynamic per lesson phase and the four phase-10 games; lazy recharts on the student dashboard; MUI Rating subpath imports and lodash removal on student paths; a recorded bundle baseline and after measurement (audit item 5). Phase 1 task 1.1 (baseline) in progress; apps/reading-advantage only.
+
+
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
 
@@ -411,10 +415,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 
 ### Queued (planned — spec on pickup)
 
-- [ ] **Track: Memory — Lazy Lesson Bundles** *(reading_mem_lazy_bundles_20260918 — planned)*
-  next/dynamic per lesson phase and the four phase-10 games; lazy recharts on
-  the dashboard; swap MUI Rating and lodash imports on student paths; add a
-  bundle analyzer baseline (audit item 5; C1, C5, C6, C17-C22).
 - [ ] **Track: Memory — i18n Namespace Split** *(reading_mem_i18n_namespaces_20260918 — planned)*
   Send each layout only the translation namespaces it uses instead of the full
   294 KB Thai catalogue, both apps; walk every student route afterwards
