@@ -85,6 +85,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import type { Dirent } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -149,31 +150,42 @@ const SOURCE_EXTENSIONS = [".ts", ".tsx"];
 /**
  * Recursively collects TypeScript source files under `dir`, skipping
  * vendor / build / cache / test directories. Returns absolute paths.
+ *
+ * The directory listing uses `withFileTypes`, so one `readdir` call per
+ * directory replaces one `statSync` call per entry. A symbolic link keeps
+ * the `statSync` fallback, so a linked source file is still scanned.
  */
 function collectAppSources(dir: string): string[] {
   const out: string[] = [];
-  let entries: string[];
+  let entries: Dirent[];
   try {
-    entries = readdirSync(dir);
+    entries = readdirSync(dir, { withFileTypes: true });
   } catch {
     return out;
   }
   for (const entry of entries) {
-    if (SCAN_SKIP_DIRS.has(entry)) continue;
-    const full = join(dir, entry);
-    let st;
-    try {
-      st = statSync(full);
-    } catch {
-      continue;
-    }
-    if (st.isDirectory()) {
+    if (SCAN_SKIP_DIRS.has(entry.name)) continue;
+    const full = join(dir, entry.name);
+    if (entry.isSymbolicLink()) {
+      let st;
+      try {
+        st = statSync(full);
+      } catch {
+        continue;
+      }
+      if (st.isDirectory()) {
+        out.push(...collectAppSources(full));
+        continue;
+      }
+      if (!st.isFile()) continue;
+    } else if (entry.isDirectory()) {
       out.push(...collectAppSources(full));
       continue;
+    } else if (!entry.isFile()) {
+      continue;
     }
-    if (!st.isFile()) continue;
-    if (TEST_FILE_SUFFIXES.some((s) => entry.endsWith(s))) continue;
-    if (!SOURCE_EXTENSIONS.some((s) => entry.endsWith(s))) continue;
+    if (TEST_FILE_SUFFIXES.some((s) => entry.name.endsWith(s))) continue;
+    if (!SOURCE_EXTENSIONS.some((s) => entry.name.endsWith(s))) continue;
     out.push(full);
   }
   return out;
@@ -260,6 +272,8 @@ describe("Phase 3 — Task 43: reading-advantage signup page is replaced with a 
 });
 
 describe("Phase 3 — Task 43: no apps/** source destructures `register` from useAuth()", () => {
+  // The scan walks the whole apps/** tree. It takes about 6 s on a cold CI
+  // disk, so the row carries its own timeout instead of the 5 s default.
   it("scans apps/** and reports zero auth-client register consumers", () => {
     const sources = collectAppSources(APPS_DIR);
     expect(
@@ -299,5 +313,5 @@ describe("Phase 3 — Task 43: no apps/** source destructures `register` from us
         `auth-client across apps" is satisfied iff this list is empty. ` +
         `Offenders: ${offenders.length === 0 ? "(none — green)" : offenders.join(", ")}`,
     ).toEqual([]);
-  });
+  }, 30000);
 });
