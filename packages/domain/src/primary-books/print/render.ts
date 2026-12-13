@@ -154,6 +154,7 @@ function prepareLessonData(print: PrintLesson, look: "classic" | "chibi-quest"):
       .map((part) => part.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"))
       .join(BLANK),
   }));
+  const scoreTotal = lesson.comprehension_questions?.length ?? 0;
   const inline: Record<string, Img[]> = {};
   for (const img of articleImages) if (img.position.startsWith("inline-para-")) (inline[img.position] ??= []).push(img);
   const ids = DEFAULT_SECTION_IDS;
@@ -172,6 +173,9 @@ function prepareLessonData(print: PrintLesson, look: "classic" | "chibi-quest"):
     images_writing_prompt: articleImages.filter((i) => i.position === "writing-prompt"),
     images_inline: inline,
     lesson_sections: ids.map((id, index) => ({ id, number: index + 1, partial: `primary/${id}` })),
+    score_total: look === "chibi-quest" ? scoreTotal : undefined,
+    score_good: look === "chibi-quest" ? Math.max(scoreTotal - 1, 0) : undefined,
+    score_review: look === "chibi-quest" ? Math.max(scoreTotal - 2, 0) : undefined,
     answer_key_mc: ids.includes("comprehension-check"),
     answer_key_vocab: ids.includes("vocabulary-practice"),
     answer_key_sentence: ids.includes("sentence-practice"),
