@@ -5,16 +5,17 @@
 Phase base, role base, and gate baseline: `d67611c250e3336aeed0b0a31347d462678bf3d7`.
 
 The plan marker commit is `ac5092860b5447d3fec9e10348f72cd59c8405e5`.
+The follow-up Red test commit is `c7997542332c17a4b2056f6ec77df40054d86d03`.
 The Red tests cover the review findings listed below. Production files match the marker commit after temporary proof work.
 
 The final Red command was:
 
 ```bash
-/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __tests__/scripts/lazy-bundles-runtime-safety.test.ts __test__/rating-popup-local-state.test.tsx --runInBand --silent'
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'
 ```
 
-It exited 1 with 13 suites: 6 failing tests and 150 passing tests.
-All 144 earlier lazy-bundle and rating-popup tests passed.
+It exited 1 with 15 suites: 6 failing tests and 152 passing tests.
+The type probe and phase-10 integration test passed.
 
 The expected failures were:
 
@@ -30,11 +31,18 @@ The expected failures were:
 The type check also fails for the intended reason:
 
 ```text
-test-support/lazy-bundles/lazy-phase-props.typecheck.tsx(13,1): error TS2578: Unused '@ts-expect-error' directive.
+`__tests__/lazy-bundles/lb2-lazy-phase-props.typecheck.test.tsx(13,1): error TS2578: Unused '@ts-expect-error' directive.`
 ```
 
 `LazyPhase10` currently accepts the missing required `onCompleteChange` prop through `ComponentType<any>`.
-The type test is outside Jest discovery and is included by `check-types`.
+The type test has a trivial Jest assertion and is included by `check-types`.
+
+The A-2 integration test is `lb2-phase10-completion.test.tsx`.
+It renders the real bar and phase 10, with only the game stubbed.
+The test passes when phase 10 calls the bar callback and Next saves phase 10.
+Removing `onCompleteChange={phaseCallbacks[9]}` at the bar failed the test.
+The failure showed that the phase-10 PUT did not occur.
+I restored the production file after this proof.
 
 ## Covered behavior and current passing evidence
 
@@ -98,7 +106,7 @@ The mutations used the temporary correct implementation as their baseline, excep
 | M4 — remove Start's awaited prefetch | `saves Start before awaiting its pending prefetch and then shows phase 2` | Caught |
 | M5 — remove Skip prefetch | `keeps the old phase inert during a pending phase-13 skip request` | Caught |
 | M18 — replace the spinner with an empty div | `Wizard vs Zombie shows its loading fallback first, then only its own stub and saves completion` | Caught |
-| M20 — remove the phase-10 callback from the bar | `check-types` | Caught: missing required `onCompleteChange` |
+| M20 — remove the phase-10 callback from the bar | `check-types` and `lb2-phase10-completion.test.tsx` | Caught: type error and missing phase-10 PUT |
 
 No listed mutation survived.
 I did not rerun R16 or M6-M17, M19, or M21-M24.
