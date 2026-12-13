@@ -9,7 +9,7 @@ Light card, created 2026-12-13. No spec. CI is red on master at `41dc088cc` (run
 ## Phase 1
 
 - [x] 1.1 Diagnose F1 to F3 and the earlier red runs. Evidence: `measure/tracks/ci_red_master_20261213/diagnosis.md`.
-- [ ] 1.2 Red then Green for F1: a failing test that reproduces `sql.begin is not a function` with the CI setup; the fix; the accounting suite green with the CI command.
+- [~] 1.2 Red then Green for F1: a failing test that reproduces `sql.begin is not a function` with the CI setup; the fix; the accounting suite green with the CI command.
 - [ ] 1.3 F2: move the pins in `shadcn-ratchet-typescript7.test.mjs` to the current pins. Read the test first and decide: read the pins from `package.json` or hold them.
 - [ ] 1.4 F3: decide if the timeout is flaky. Run the test 5 times locally through heavy-run, read its code (a 5000 ms default timeout with a heavy import?), then fix or record.
 - [ ] 1.5 Review A (one pass) and closeout, with a push after the CI of the fix is green.
