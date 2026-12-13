@@ -30,4 +30,5 @@ The archived print kit track is `primary_parity_print_lesson_20261011`.
   - Evidence: the look CSS is equal except the font-face src. The body class look-chibi-quest is in both. Each body holds one .chibi-step3-keep. Step 3 divs: 30 of 30. Whole body: 319 of 319.
   - Evidence: PDFs (Chrome A4 plain print) hold 15 pages each (kit 1745078 bytes, Workbooks 1745091 bytes). The text is equal on every page. Page images at 50 dpi: 13 of 15 are byte-equal. Pages 4 and 12 differ only in the QR box.
   - Not verified: a real browser print page, the other 13 lessons, and the pictures (the pictures use local /api/files URLs because l05.json has db.new.articleId and no db.legacy).
-- [b] 2.2 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. deferred:closeout Task 2.2
+- [~] 2.2 Classic print sweep: render two lessons each of Origins 1, Origins 2, Origins 3.1 and Quest 4 with the kit and with the Workbooks code at the pin (read only, scratch copy), compare the bodies and the classic print CSS block, record the result in measure/tracks/primary_print_kit_look_sync_20261127/print-check/classic-sweep.md. No code change; a difference that is not allowed goes to Green.
+- [b] 2.3 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. deferred:closeout Task 2.3
