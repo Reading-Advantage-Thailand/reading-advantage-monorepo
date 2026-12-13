@@ -36,7 +36,7 @@ Spec review: five rounds, final verdict PASS. Round 1 (run 10977, `claude-agent/
   - [x] Run the full suite. It must show no failing suite and no failing test that the baseline lists did not hold. Evidence: `jest-exit=0`: 238 suites (224 passed, 0 failed, 14 skipped), 1663 tests (1649 passed, 0 failed, 14 skipped). The baseline had 237 suites and 1638 tests, so the new suite adds 25 tests. Failing suites and tests: none, equal to `baseline-failures.md`. `tsc-exit=0`, 0 `error TS`. eslint exit 0 on the helpers and the measure test.
 - [x] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md). Evidence: Phase 1 changes no behavior: a characterization test of the measure script, test-support helpers, an analyzer snapshot and targets. There is nothing to verify by hand. Full Jest 238 suites and 1663 tests with 0 failing and check-types with 0 diagnostics at 89d4cb4d5.
 
-## Phase 2: Lazy lesson phases and games
+## Phase 2: Lazy lesson phases and games [checkpoint: bb59cbc]
 
 Each Red task writes one group of tests. Exactly one later Green task makes that group pass, and no earlier task does. The table in `test-strategy.md` section 13 lists each group, its failing assertion, and its Green task.
 
@@ -75,7 +75,7 @@ Each Red task writes one group of tests. Exactly one later Green task makes that
   - [x] Run `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-phase2`. Check the growth limit of the spec (1 gzip byte) on the six T-3 routes, on `dashboard`, and on `reports`. Append the numbers to `baseline.md` under `## Interim`. Evidence: all eight routes shrank (-991 to -1,987 gzip bytes); no growth. `baseline.md` section `## Interim`.
 - [x] Task 2.9: Mutation check for Phase 2 — `5dcebea`
   - [x] Apply m1, m2, m3, m4, m8, m9, m10, and m12 of `test-strategy.md` one at a time. Each must fail the named test. Revert each with an edit. Do not commit a mutation. Evidence: `measure/tracks/reading_mem_lazy_bundles_20260918/mutations-phase2.md`. 8 of 8 mutations caught (9 runs: m8 in two variants), 0 survived. Each file restored with `git checkout --`; no product file changed.
-- [ ] Task: Measure - User Manual Verification 'Phase 2: Lazy lesson phases and games' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 2: Lazy lesson phases and games' (Protocol in workflow.md). Evidence: Phase 2 measured at d81df667e: lesson route gzip 615,730 to 320,277 (-295,453, -48%), T-1 pass, no route grew, 18 markers initial 0, 8 of 8 mutations caught. A real look at the lazy phases and games needs the runtime script of Task 3.8 and the manual verification of Phase 4 (Task 4.4): covered there, not here.
 
 ## Phase 3: Dashboard recharts, MUI Rating, lodash
 
