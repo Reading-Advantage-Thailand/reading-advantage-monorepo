@@ -1,0 +1,47 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 3
+phase_base_sha: 78c731fbf3fac999fdcc092f10558f357354ffd4
+role_base_sha: 20fe4d60c8d63a8df9e5523059bfebdb8678c4a3
+head: 0e5eb60ee
+commits:
+  - 0e5eb60ee feat(lazy): use mui path imports and native arrays (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage __tests__/lazy-bundles and __test__/rating-popup-local-state.test.tsx
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx'
+    exit_code: 0
+    result: 12 suites passed, 144 tests passed, 0 failed.
+  - path: existing tests that reference the changed components
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/xp-authority __test__/component-dedup-part-b.test.ts __test__/structural-ux-a11y.test.tsx __test__/handle-article-scroll.test.tsx __test__/article-showcase-card-translate.test.tsx'
+    exit_code: 0
+    result: 32 suites passed (14 skipped before this change), 219 tests passed, 0 failed.
+  - path: apps/reading-advantage full Jest suite
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest'
+    exit_code: 0
+    result: 249 suites (235 passed, 14 skipped), 0 failed; 1805 tests (1791 passed, 14 skipped), 0 failed.
+  - path: the eight changed source files
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint <eight files>'
+    exit_code: 0
+    result: 0 errors, 38 warnings. All warnings existed before this change (unused vars, any, hook dependencies).
+  - path: apps/reading-advantage
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics (tsc exit 0).
+files_changed:
+  - apps/reading-advantage/components/lesson/practics/lesson-saq.tsx
+  - apps/reading-advantage/components/rating-popup.tsx
+  - apps/reading-advantage/components/article-showcase-card.tsx
+  - apps/reading-advantage/components/stories-showcase-card.tsx
+  - apps/reading-advantage/components/lesson/phases/phase4-vocabulary-collection.tsx
+  - apps/reading-advantage/components/manage-tab.tsx
+  - apps/reading-advantage/components/vocabulary/tab-manage.tsx
+  - apps/reading-advantage/locales/en.ts
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-20fe4d6.log (new)
+plan_updates: None. The orchestrator records plan evidence. Task 3.4 stays open until the orchestrator updates the plan.
+known_failures: None. Every Task 3.3 test passes. No Red test was changed.
+handoff: Task 3.4 passes. The four Rating importers use import Rating from "@mui/material/Rating", and rating-popup.tsx also uses import Stack from "@mui/material/Stack". No prop or markup changed. The phase 4 file uses (wordList ?? []).filter(...) and (data?.items ?? []).includes(...). manage-tab.tsx uses (data.sentences ?? []).filter((item: Sentence & { update_score?: boolean }) => ...) and tab-manage.tsx uses (data.vocabularies ?? []).filter((item: Vocabulary & { update_score?: boolean }) => ...). Both types are the local exported types in those files. The lodash imports are removed from the three files and from locales/en.ts. Predicates and order are unchanged. Behavior difference: none expected. Lodash includes on a string input did substring matching, but data.items is a string array, so no change. Immutable phase_base_sha is 78c731fbf3fac999fdcc092f10558f357354ffd4. The implementation commit 0e5eb60ee is the code head before this log commit.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
