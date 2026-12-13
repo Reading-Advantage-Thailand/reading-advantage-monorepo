@@ -14,11 +14,11 @@ Spec review: five rounds, final verdict PASS. Round 1 (run 10977, `claude-agent/
   - [x] If the build fails for a reason outside this track, record the exact error. Evidence: the build did not fail.
   - [x] Build the unchanged tree a second time with label `bundle-baseline-2` and record the noise floor. Evidence: `baseline.md` section `## Noise floor` (1 gzip byte per route, 0 raw bytes).
   - [x] Run the script twice on one build output and record the marker-chunk bytes it reproduces. Evidence: `baseline.md` sections `## Marker chunks` and `## Per-unit markers`.
-- [~] Task 1.2: Record the test and type baselines
-  - [ ] Record `git rev-parse HEAD` as the implementation start in `baseline.md` (`<start>` of AC-6).
-  - [ ] Run the full suite and the type check with the commands of `test-strategy.md` section 1. Keep each exit status. Run `check-types` while `.next/bundle-baseline-2` still exists.
-  - [ ] Write `measure/tracks/reading_mem_lazy_bundles_20260918/baseline-failures.md`: the two exit statuses, the failing suite paths, the failing test names, and the diagnostic identities.
-- [ ] Task 1.3: Test the measure script, then move it into the app
+- [x] Task 1.2: Record the test and type baselines (3495a50d6)
+  - [x] Record `git rev-parse HEAD` as the implementation start in `baseline.md` (`<start>` of AC-6). Evidence: `baseline.md` section `## Implementation start`, `32e097174`.
+  - [x] Run the full suite and the type check with the commands of `test-strategy.md` section 1. Keep each exit status. Run `check-types` while `.next/bundle-baseline-2` still exists. Evidence: `jest-exit=0` (237 suites: 223 passed, 0 failed, 14 skipped; 1638 tests: 1624 passed, 0 failed, 14 skipped); `tsc-exit=0` (0 `error TS` lines).
+  - [x] Write `measure/tracks/reading_mem_lazy_bundles_20260918/baseline-failures.md`: the two exit statuses, the failing suite paths, the failing test names, and the diagnostic identities. Evidence: `baseline-failures.md` (no failing suite, no failing test, no diagnostic).
+- [~] Task 1.3: Test the measure script, then move it into the app
   - [ ] Add `__tests__/scripts/measure-route-js.test.ts` while the script is still in the track folder (import it by path). Cover `entryChunks`, `routeChunks`, `lazyReport`, `markerChunks`, and `diffRows` on a fixture dist folder.
   - [ ] Add the negative fixtures: a missing manifest, a manifest without `entryJSFiles`, an empty `rootMainFiles`, and a missing chunk file each fail. `--assert-lazy` exits 1 when a marker is in the initial set.
   - [ ] Run `git mv measure/tracks/reading_mem_lazy_bundles_20260918/measure-route-js.mjs apps/reading-advantage/scripts/measure-route-js.mjs`. Change the import path in the test. Update the command in `baseline.md`.
