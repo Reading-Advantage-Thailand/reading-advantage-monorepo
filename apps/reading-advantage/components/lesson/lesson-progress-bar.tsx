@@ -11,21 +11,24 @@ import {
   ActivityStatus,
 } from "../models/user-activity-log-model";
 import {
-  Phase1Introduction,
-  Phase2VocabularyPreview,
-  Phase3FirstReading,
-  Phase4VocabularyCollection,
-  Phase5DeepReading,
-  Phase6SentenceCollection,
-  Phase7MultipleChoice,
-  Phase8ShortAnswer,
-  Phase9VocabularyFlashcards,
-  Phase10VocabularyMatching,
-  Phase11SentenceFlashcards,
-  Phase12SentenceActivities,
-  Phase13LanguageQuestions,
-  Phase14LessonSummary,
-} from "./phases";
+  LazyPhase1,
+  LazyPhase2,
+  LazyPhase3,
+  LazyPhase4,
+  LazyPhase5,
+  LazyPhase6,
+  LazyPhase7,
+  LazyPhase8,
+  LazyPhase9,
+  LazyPhase10,
+  LazyPhase11,
+  LazyPhase12,
+  LazyPhase13,
+  LazyPhase14,
+  tryPrefetchPhase,
+} from "./phases/lazy-phases";
+import { PhaseSkeleton } from "./phases/phase-skeleton";
+import { PhaseLoadBoundary } from "./phases/phase-load-boundary";
 
 interface LessonProgressBarProps {
   phases: string[];
@@ -97,6 +100,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
           const phaseNumber = parseInt(phase.currentPhase) || 1;
           const validPhase = Math.max(1, Math.min(phaseNumber, phases.length));
 
+          // Load the saved phase chunk before showing it. tryPrefetchPhase never rejects.
+          await tryPrefetchPhase(validPhase);
+
           // Update phase on initial load
           if (isMounted) {
             setCurrentPhase(validPhase);
@@ -135,6 +141,17 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
       clearTimeout(timeoutId);
     };
   }, [userId, articleId, setTimer, phases.length, initialLoadComplete]); // Add initialLoadComplete to dependencies
+
+  // Phase 1 is not in the first paint: start its chunk with the state fetch.
+  useEffect(() => {
+    void tryPrefetchPhase(1);
+  }, []);
+
+  // After a phase mounts, load the next phase chunk in the background.
+  useEffect(() => {
+    if (!initialLoadComplete) return;
+    void tryPrefetchPhase(currentPhase + 1);
+  }, [currentPhase, initialLoadComplete]);
 
   const LessonTimer = React.memo(() => {
     const { elapsedTime } = useTimer();
@@ -211,6 +228,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
 
       setIsTransitioning(true);
 
+      // Load the target chunk in parallel with the fade and the save request
+      const prefetch = tryPrefetchPhase(2);
+
       // Start fade out animation
       setFadeOut(true);
       setNextPhaseContent(2);
@@ -239,6 +259,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
       // Only update local state if API call succeeds
       if (response.ok) {
         const responseData = await response.json();
+
+        // Wait for the chunk, then show the phase whatever the prefetch result is
+        await prefetch;
 
         // Update to new phase
         setCurrentPhase(newPhase);
@@ -287,6 +310,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
     try {
       setIsTransitioning(true);
       const newPhase = Phase + 1;
+
+      // Load the target chunk in parallel with the fade and the save request
+      const prefetch = tryPrefetchPhase(newPhase);
 
       // Start fade out animation
       setFadeOut(true);
@@ -338,6 +364,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
       if (response.ok) {
         const responseData = await response.json();
 
+        // Wait for the chunk, then show the phase whatever the prefetch result is
+        await prefetch;
+
         // Update to new phase
         setCurrentPhase(newPhase);
 
@@ -379,6 +408,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
       setIsTransitioning(true);
       const newPhase = currentPhase - 1;
 
+      // Load the target chunk in parallel with the fade and the save request
+      const prefetch = tryPrefetchPhase(newPhase);
+
       // Start fade out animation
       setFadeOut(true);
       setNextPhaseContent(newPhase);
@@ -403,6 +435,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
       });
 
       if (response.ok) {
+        // Wait for the chunk, then show the phase whatever the prefetch result is
+        await prefetch;
+
         setCurrentPhase(newPhase);
         // Reset phase completion for the current phase since we're going back
         const updatedCompletion = [...phaseCompletion];
@@ -436,7 +471,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
     switch (phaseNum) {
       case 1:
         return (
-          <Phase1Introduction
+          <LazyPhase1
             article={article}
             articleId={articleId}
             userId={userId}
@@ -445,7 +480,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 2:
         return (
-          <Phase2VocabularyPreview
+          <LazyPhase2
             article={article}
             articleId={articleId}
             userId={userId}
@@ -454,7 +489,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 3:
         return (
-          <Phase3FirstReading
+          <LazyPhase3
             article={article}
             articleId={articleId}
             userId={userId}
@@ -464,7 +499,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 4:
         return (
-          <Phase4VocabularyCollection
+          <LazyPhase4
             article={article}
             articleId={articleId}
             userId={userId}
@@ -473,7 +508,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 5:
         return (
-          <Phase5DeepReading
+          <LazyPhase5
             article={article}
             articleId={articleId}
             userId={userId}
@@ -483,7 +518,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 6:
         return (
-          <Phase6SentenceCollection
+          <LazyPhase6
             article={article}
             articleId={articleId}
             userId={userId}
@@ -493,7 +528,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 7:
         return (
-          <Phase7MultipleChoice
+          <LazyPhase7
             article={article}
             articleId={articleId}
             userId={userId}
@@ -502,7 +537,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 8:
         return (
-          <Phase8ShortAnswer
+          <LazyPhase8
             article={article}
             articleId={articleId}
             userId={userId}
@@ -511,7 +546,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 9:
         return showVocabularyButton ? (
-          <Phase9VocabularyFlashcards
+          <LazyPhase9
             articleId={articleId}
             userId={userId}
             showVocabularyButton={showVocabularyButton}
@@ -521,7 +556,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         ) : null;
       case 10:
         return (
-          <Phase10VocabularyMatching
+          <LazyPhase10
             articleId={articleId}
             userId={userId}
             onCompleteChange={phaseCallbacks[9]}
@@ -529,7 +564,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 11:
         return (
-          <Phase11SentenceFlashcards
+          <LazyPhase11
             articleId={articleId}
             userId={userId}
             showSentenseButton={showSentenseButton}
@@ -539,7 +574,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 12:
         return (
-          <Phase12SentenceActivities
+          <LazyPhase12
             articleId={articleId}
             userId={userId}
             sentenceActivity={sentenceActivity}
@@ -549,7 +584,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 13:
         return (
-          <Phase13LanguageQuestions
+          <LazyPhase13
             article={article}
             onCompleteChange={phaseCallbacks[12]}
             skipPhase={() => skipPhase(currentPhase)}
@@ -557,7 +592,7 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
         );
       case 14:
         return (
-          <Phase14LessonSummary
+          <LazyPhase14
             articleId={articleId}
             userId={userId}
             elapsedTime={`${Math.floor(elapsedTime / 60)}m ${elapsedTime % 60}s`}
@@ -569,6 +604,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
   };
 
   const skipPhase = async (Phase: number) => {
+    // Background load: skip does not wait for the chunk
+    void tryPrefetchPhase(Phase + 1);
+
     if (Phase === 13) {
       await fetch(`/api/v1/users/${userId}/activitylog`, {
         method: "PUT",
@@ -614,18 +652,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
   return (
     <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
       {/* Main Content Area */}
-      <div className="xl:col-span-3">
+      <div className="xl:col-span-3" data-testid="lesson-phase-area">
         {phaseLoading && !fadeOut ? (
-          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
-            <div className="animate-pulse space-y-6">
-              <div className="h-8 bg-gray-200 dark:bg-gray-800 rounded-lg w-1/2"></div>
-              <div className="space-y-4">
-                <div className="h-4 bg-gray-200 dark:bg-gray-800 rounded w-full"></div>
-                <div className="h-4 bg-gray-200 dark:bg-gray-800 rounded w-3/4"></div>
-                <div className="h-4 bg-gray-200 dark:bg-gray-800 rounded w-1/2"></div>
-              </div>
-            </div>
-          </div>
+          <PhaseSkeleton />
         ) : (
           <div className="space-y-6">
             {/* Phase Content */}
@@ -636,7 +665,9 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
                   : "opacity-100 translate-y-0 scale-100"
               }`}
             >
-              {getPhaseComponent(currentPhase)}
+              <PhaseLoadBoundary key={currentPhase}>
+                {getPhaseComponent(currentPhase)}
+              </PhaseLoadBoundary>
             </div>
 
             {/* Navigation Buttons */}
