@@ -10,7 +10,6 @@ const dir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fixtureDir = join(dir, "__fixtures__");
 const printLesson = printLessonSchema.parse(JSON.parse(readFileSync(join(fixtureDir, "origins-3.2-5@08bb160.json"), "utf8")));
 const classicCssBeforePort = readFileSync(join(fixtureDir, "classic-css-pre-port.txt"), "utf8");
-const renderSource = readFileSync(join(dir, "render.ts"), "utf8");
 
 const squash = (text: string): string => text.replace(/\s+/g, " ").trim();
 const textWithoutStyles = (html: string): string => html.replace(/<style[\s\S]*?<\/style>/g, "");
@@ -58,17 +57,28 @@ function parseRules(css: string): Array<{ selectors: string[]; declarations: Map
 }
 
 describe("round 3 review remediation", () => {
-  // Workbooks 508a40e1 reads comprehension_questions.length directly, so an absent list throws.
-  // Workbooks f2018d52 later adds ?? [] and prints zero; this test pins the requested 508a40e1 behavior.
-  it("pins the 508a40e1 absent-list behavior and the score above six questions", () => {
+  it("prints zero chibi bands and the classic fixed box when questions are absent", () => {
     const absent = structuredClone(printLesson) as PrintLesson & { lesson: { comprehension_questions?: PrintLesson["lesson"]["comprehension_questions"] } };
     delete absent.lesson.comprehension_questions;
-    expect(() => renderPrintLesson({ printLesson: { ...absent, seriesName: "Quest 6.2" } })).toThrow(TypeError);
-    expect(() => renderPrintLesson({ printLesson: absent })).toThrow(TypeError);
+    const chibi = renderPrintLesson({ printLesson: { ...absent, seriesName: "Quest 6.2" } });
+    expect(squash(scoreBlock(chibi))).toContain(
+      "score-divider\">/ 0</span> </div> </div> <div class=\"performance-check\"> <div class=\"perf-option\"><span class=\"checkbox\"></span> Excellent (0/0)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Good (0/0)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Review needed (0 or less)",
+    );
+    const classic = renderPrintLesson({ printLesson: absent });
+    expect(squash(scoreBlock(classic))).toContain(
+      "score-divider\">/ 5</span> </div> </div> <div class=\"performance-check\"> <div class=\"perf-option\"><span class=\"checkbox\"></span> Excellent (5/5)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Good (4/5)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Review needed (3 or less)",
+    );
 
     const html = renderPrintLesson({ printLesson: { ...withQuestionCount(120), seriesName: "Quest 6.2" } });
     expect(squash(scoreBlock(html))).toContain(
       "score-divider\">/ 120</span> </div> </div> <div class=\"performance-check\"> <div class=\"perf-option\"><span class=\"checkbox\"></span> Excellent (120/120)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Good (119/120)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Review needed (118 or less)",
+    );
+  });
+
+  it("prints the exact uncapped total and bands for 121 questions", () => {
+    const html = renderPrintLesson({ printLesson: { ...withQuestionCount(121), seriesName: "Quest 6.2" } });
+    expect(squash(scoreBlock(html))).toContain(
+      "score-divider\">/ 121</span> </div> </div> <div class=\"performance-check\"> <div class=\"perf-option\"><span class=\"checkbox\"></span> Excellent (121/121)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Good (120/121)</div> <div class=\"perf-option\"><span class=\"checkbox\"></span> Review needed (119 or less)",
     );
   });
 
@@ -105,11 +115,4 @@ describe("round 3 review remediation", () => {
     }
   });
 
-  it("supplies score fields only for the chibi look", () => {
-    const fields = /\.\.\.\(look === "chibi-quest"\s*\?\s*\{([^}]*)\}\s*:\s*\{\}\)/s.exec(renderSource)?.[1] ?? "";
-    expect(fields).toContain("score_total: scoreTotal");
-    expect(fields).toContain("score_good: Math.max(scoreTotal - 1, 0)");
-    expect(fields).toContain("score_review: Math.max(scoreTotal - 2, 0)");
-    expect(renderSource).not.toMatch(/^\s+score_total:\s*scoreTotal,/m);
-  });
 });

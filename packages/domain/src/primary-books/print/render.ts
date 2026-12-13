@@ -154,7 +154,7 @@ function prepareLessonData(print: PrintLesson, look: "classic" | "chibi-quest"):
       .map((part) => part.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"))
       .join(BLANK),
   }));
-  const scoreTotal = lesson.comprehension_questions!.length;
+  const scoreTotal = lesson.comprehension_questions?.length ?? 0;
   const inline: Record<string, Img[]> = {};
   for (const img of articleImages) if (img.position.startsWith("inline-para-")) (inline[img.position] ??= []).push(img);
   const ids = DEFAULT_SECTION_IDS;
