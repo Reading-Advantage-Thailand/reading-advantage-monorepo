@@ -1,0 +1,131 @@
+# Measure Jr Green — ci_red_master_20261213
+
+Role: Green (P1 T1.2-1.4)
+Track: CI red on master (light card)
+Phase: Phase 1 — tasks 1.2, 1.3, 1.4
+phase_base_sha: b2e046748c41952c8800b9c7663e644db5dc8df1
+role_base_sha: b2e046748c41952c8800b9c7663e644db5dc8df1
+Plan marker commit: 2f0e91e9d (task 1.2 set to `[~]`)
+
+Implementation commits:
+
+- ea8cd6707 `fix(accounting): give the monthly close test double a begin (track_id: ci_red_master_20261213)`
+- 033b1c958 `fix(ci): ignore pins of other cards in the ratchet test (track_id: ci_red_master_20261213)`
+- 6267edfd9 `fix(api): raise the timeout of the signup removal scan (track_id: ci_red_master_20261213)`
+
+## Environment
+
+- `pnpm install --frozen-lockfile --offline` ran through heavy-run. It finished in 3.5 s from the local store, with no network access. The root `vitest` moved from 4.1.8 to the pinned 5.1.2 and the root `typescript` moved from 5.9.3 to the pinned 7.0.2.
+- `pnpm --filter @reading-advantage/backend run build` ran through heavy-run before every accounting test run. Every accounting result below comes from a freshly built `packages/backend/dist`. The dist holds `sql.begin` in `postgres-monthly-close-repository.js`.
+
+## F1 — the monthly close test double
+
+Red proof, with a fresh dist:
+
+    cd apps/accounting && npx vitest run app/api/monthly-close/monthly-close.adversarial.test.ts
+
+Result: 6 failed, 53 passed, exit 1. Every failure carries `TypeError: sql.begin is not a function` at `app/lib/monthly-close.ts:186:12`. The failing rows sit at lines 313, 345, 429, 449, 465, and 475.
+
+Fix: the SQL double in `apps/accounting/app/api/monthly-close/monthly-close.adversarial.test.ts` now carries a `begin(callback)` member. The member runs the callback with the same tagged-template statement handler, so the transaction reads and writes the same fake rows. No assertion changed, no test was skipped, and no production file changed.
+
+Green result for the same file: 59 passed, exit 0.
+
+### The other doubles
+
+The repository-wide grep covered `createAccountingRuntimeClient`, `createPostgresAccountingMonthlyCloseRepository`, and `saveWithAuditEvent`. Every double of the accounting runtime client and every SQL double of the monthly close adapter:
+
+| Double | File | Has `begin` | The real path reaches `begin` |
+| --- | --- | --- | --- |
+| Accounting runtime client | `apps/accounting/app/api/monthly-close/monthly-close.adversarial.test.ts` | no, before the fix | yes — the adapter runs `saveWithAuditEvent` in one transaction. Fixed here. |
+| Accounting runtime client | `apps/accounting/app/lib/__tests__/submissions.test.ts` | no — the double is `{}` | no. The domain function is doubled, so no write reaches the client. |
+| Accounting runtime client | `apps/accounting/app/filings/__tests__/filings-page.test.tsx` | no — the double is `{}` | no. The page never writes through the client. |
+| Monthly close SQL double | `packages/backend/src/modules/accounting/__tests__/postgres-monthly-close-repository.test.ts` | no | no. The file calls `save`, not `saveWithAuditEvent`. |
+| Monthly close SQL double | `packages/backend/src/modules/accounting/__tests__/postgres-monthly-close-repository.adversarial.test.ts` | no | no. The file calls `save`, not `saveWithAuditEvent`. |
+| Monthly close SQL double | `packages/backend/src/modules/accounting/__tests__/postgres-monthly-close-repository-review.test.ts` | yes | — |
+| Monthly close SQL double | `packages/backend/src/modules/accounting/__tests__/postgres-monthly-close-guard-review.test.ts` | yes | — |
+| Monthly close SQL double | `packages/backend/src/modules/accounting/__tests__/postgres-monthly-close-repository.state-machine.test.ts` | yes — a real PGlite client | — |
+| Submission SQL double | `packages/backend/src/modules/accounting/__tests__/postgres-submission-repository.test.ts` | yes | — |
+
+No other double needed a change. The two doubles without `begin` that the real path does reach are fixed. The submission repository calls `requireTransaction(sql).begin(...)`, and `requireTransaction` throws "Accounting submission writes require a transaction" when the member is missing.
+
+## F2 — the shadcn ratchet test
+
+The failing row compared the whole `overrides:` block of `pnpm-workspace.yaml` with the block at the base commit `f81a6f5cc`. The `next` pin moved from 16.4.6 to 16.5.1 and the test runner pin moved from 4.1.8 to 5.1.2. The other cards own those pins.
+
+Decision: the comparison drops the pin lines of the packages that other upgrade cards move: `drizzle-orm`, `next`, `react`, `react-dom`, `vitest`, `vite`, and `typescript`. The remaining lines are the ratchet's own exception set, and they stay byte-identical to the base commit. The row keeps the check that the block holds no `@typescript-eslint/typescript-estree>typescript` line. The code comment in the test explains why.
+
+The test holds no new version numbers. A changed exception-set value still fails the row.
+
+The second local row ("the root typescript is 7.0.2") failed only because the local install was stale. The offline install fixed the local root typescript to 7.0.2, and the row passes. It never failed in CI.
+
+The CI selector step runs `CI=true pnpm exec vitest run scripts/ci`. The result after the fix: 22 files, 269 passed, 1 skipped, exit 0.
+
+## F3 — the signup removal scan
+
+The row scans `apps/**` with a synchronous walk. It ran 5744 ms in CI against the 5000 ms default.
+
+Fix: the row carries a 30000 ms timeout as the third argument of `it()`. The scan now lists each directory with `readdirSync(dir, { withFileTypes: true })`, and a symbolic link keeps the `statSync` fallback, so a linked source file is still scanned. The old and the new collectors return the same 2733 files under `apps/`.
+
+The test file ran three times through heavy-run. Each run passed 4 tests.
+
+## Gates
+
+| Gate | Command | Result |
+| --- | --- | --- |
+| Accounting file (Red) | `cd apps/accounting && npx vitest run app/api/monthly-close/monthly-close.adversarial.test.ts` | 6 failed, 53 passed, exit 1 |
+| Accounting file (Green) | same command | 59 passed, exit 0 |
+| Accounting app suite | `cd apps/accounting && pnpm run test` | 62 files, 590 passed, exit 0, fresh dist |
+| Backend accounting folder | `cd packages/backend && npx vitest run src/modules/accounting` | 22 files, 688 passed, exit 0 |
+| CI selector tests | `CI=true pnpm exec vitest run scripts/ci` | 22 files, 269 passed, 1 skipped, exit 0 |
+| API test file | `cd packages/api && npx vitest run src/__tests__/auth-security-phase3-signup-removal.test.ts` | 4 passed, three runs, exit 0 |
+| Lint, accounting file | `cd apps/accounting && npx eslint app/api/monthly-close/monthly-close.adversarial.test.ts` | exit 0 |
+| Lint, API test file | `cd packages/api && npx eslint src/__tests__/auth-security-phase3-signup-removal.test.ts` | exit 0 |
+| Lint, CI selector file | `node --check scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs` | exit 0. No ESLint config covers `scripts/`. |
+| Types, accounting | `cd apps/accounting && npx tsc --noEmit` | exit 0 |
+| Types, API | `cd packages/api && npx tsc --noEmit` | exit 0 |
+| Doctor | `bash measure/doctor.sh` | exit 1 at the architecture step, see below |
+
+The doctor run stopped at the architecture check with "Analyzer input snapshot hash does not match current bytes". The three structural guard steps passed.
+
+The hash was measured against the manifest with the package's own overlay function:
+
+- At the clean base state, the hash matched the manifest `806edfed…`.
+- At my head state, the hash is `8b40da7b…`. My two changed test files sit inside the analyzer source path set, so their bytes move the hash.
+- In this shared tree, the base state also differs (`9cb45a24…`), because the other streams hold dirty files inside the same path set.
+
+CI runs `pnpm architecture:check --skip-input-snapshot-pin --policy v2`, so the input snapshot does not gate CI. The closeout role refreshes the V2 pin with `pnpm architecture:pin:refresh`. This role did not touch the pin or any architecture artifact.
+
+## Plan and registry
+
+This role changed the marker of task 1.2 from `[ ]` to `[~]` in `measure/tracks/ci_red_master_20261213/plan.md` and committed it. The orchestrator records the task evidence and the marker change to `[x]`. This role did not touch `measure/tracks.md` or any other plan.
+
+New files: none. Three files changed:
+
+- `apps/accounting/app/api/monthly-close/monthly-close.adversarial.test.ts`
+- `scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs`
+- `packages/api/src/__tests__/auth-security-phase3-signup-removal.test.ts`
+
+No production file changed. No `dist` file was committed.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: ci_red_master_20261213
+phase: Phase 1 — tasks 1.2, 1.3, 1.4
+phase_base_sha: b2e046748c41952c8800b9c7663e644db5dc8df1
+role_base_sha: b2e046748c41952c8800b9c7663e644db5dc8df1
+implementation_commit: ea8cd6707 (F1), 033b1c958 (F2), 6267edfd9 (F3)
+plan_evidence_commit: pending — the orchestrator owns the plan update.
+tasks_flipped: none — the orchestrator records task 1.2, 1.3, and 1.4. This role set task 1.2 to `[~]` in commit 2f0e91e9d.
+targeted_red: PASS — the accounting file exits 0 with 59 tests, with a freshly built `packages/backend/dist`.
+red_proof: 6 rows failed with `TypeError: sql.begin is not a function` at lines 313, 345, 429, 449, 465, 475 before the fix.
+package_tests: accounting app 590 passed; backend accounting folder 688 passed; CI selector 269 passed and 1 skipped; API file 4 passed in three runs.
+lint_types: ESLint on both changed TypeScript test files, `node --check` on the CI selector file, and `tsc --noEmit` for apps/accounting and packages/api all exited 0.
+doctor: exit 1 at the architecture step. The input snapshot hash moved with the two changed analyzer-input test files. CI skips the input snapshot pin. The closeout role refreshes the V2 pin.
+new_files: none.
+production_files_changed: none.
+other_doubles: five SQL doubles of the monthly close adapter and the accounting runtime client, of which only the adversarial app double reaches `begin`. The list is in the log above.
+unmet_red_tests: none.
+final_green_head: 6267edfd967a7e80a2ee97a9a3971ca0724a965f
+handoff: Review the three commits. The orchestrator records the task evidence in plan.md. The closeout role refreshes the V2 architecture pin. The F2 drop list follows the order of the task; the diagnosis named six pins and the order named seven.
+END_MEASURE_AGENT_RESULT
