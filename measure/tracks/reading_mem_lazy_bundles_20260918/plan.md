@@ -135,7 +135,11 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - Behavior change: Skip does nothing while a phase loads or a transition runs. `DATABASE_URL` no longer feeds the runtime script (`--db-url` is required). The script validates the demo rows before login.
   - Doubts: the runtime script rewrite was tested only by the pure-function test. The runtime run must pass `--db-url` explicitly.
 - [x] Task 4.1r (Review): Repeat the review on the corrected head — Evidence: Repeat review at 6a90c9507: side a fail (Blockers A2-1 to A2-5), side b pass (Majors B2-1 to B2-3); results review-a-6a90c95.json and review-a-duel-6a90c95.json; fresh builds met T-1 to T-3; remediation round 2 follows
-- [~] Task 4.1s (Red): Tests for the repeat review findings
+- [x] Task 4.1s (Red): Tests for the repeat review findings — `22598f8`
+  - [x] Red run: openai/gpt-6-luna#high, run_id 11070. Record: `measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1s.md`. Mid-red gate log: `measure/runs/reading_mem_lazy_bundles_20260918/mid-red-6a90c95.log`.
+  - [x] Final Red run: 19 suites, 14 failed and 237 passed of 251 tests. The 14 intended failures: seven `validateFixtureSafety` bypasses (duplicate host, mixed hostaddr, local first with remote last hostaddr, non-Postgres protocol, both Unix socket forms, username override); six `main` tests (rejected host, missing user, missing article, valid control reaches the reset, validated argv URL only, target checked before the client opens); one rejected Skip test.
+  - [x] Temporary implementation: 19 suites and 251 tests, all green. 26 mutations (M1 to M16 and N1 to N16 as derived, plus M-A and M-B) were all caught by named tests. One test added (Skip lock reset).
+  - [x] Lint exit 0, no errors. `check-types` exit 0. The mid-red gate passed with `--baseline 6a90c95`. The first gate attempt rejected a `red_kind` field in the log, and the field was removed.
   - [x] Write targeted tests for the repeat review findings without production edits. Command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'`; exit 1; four suites, 14 failed, 79 passed. Evidence: `red-tests-4-1s.md`. The failures show URL guard gaps, the missing injected API, and the uncaught Skip request rejection.
   - [x] Run targeted lint and type checks. Evidence: heavy-run ESLint exit 0 (0 errors, 23 `require()` warnings); `pnpm run check-types` exit 0.
   - [x] Reconcile the added assertions against the repeat-review findings. The Start-prefetch ordering test passes at the current head; the code already starts phase-2 prefetch before the POST. Evidence: `red-tests-4-1s.md`.
@@ -145,8 +149,15 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - [x] Verify the temporary implementation after the final test addition. The full target command passed 19 suites and 251 tests. Evidence: `red-tests-4-1s.md`; all temporary production changes were restored.
   - [x] Run the final Red command, lint, and type check. Evidence: `red-tests-4-1s.md`; Red exit 1 (19 suites, 14 failed, 237 passed); lint exit 0 (19 warnings, no errors); check-types exit 0.
   - [x] Run the mid-red role gate. Record its output in `measure/runs/reading_mem_lazy_bundles_20260918/mid-red-6a90c95.log`.
-- [ ] Task 4.1s (Green): Fix the repeat review findings
-- [ ] Task 4.1s (Review): Repeat the review on the corrected head
+- [x] Task 4.1s (Green): Fix the repeat review findings — `3792f00`
+  - [x] Green run: claude-agent/sonnet#high, run_id 11081. Log: `measure/runs/reading_mem_lazy_bundles_20260918/jr-green-cf75b97.log`.
+  - [x] Tests: targeted run 19 suites, 251 tests, 0 failed. Full suite: 252 suites (238 passed, 14 skipped), 1869 tests (1855 passed, 14 skipped), 0 failed. Lint exit 0, no errors. `check-types` exit 0.
+  - [x] `validateDatabaseTarget` (new export) refuses a non-postgres protocol, a query key outside sslmode/application_name/connect_timeout/host/hostaddr, more than one host or hostaddr key, an empty or non-local host, and a socket path.
+  - [x] `main({ argv, env, deps })` with `database.createClient`, `api`, `browser.launch`, and `runCases` does not run at import. It validates before the first client and uses only the validated argv URL (`deps.cfg` is ignored). A missing user or article returns 2 before login, write, or DELETE.
+  - [x] `skipPhase` has a catch with no console call. 7 own mutations were caught.
+  - Behavior change: the `main` signature changed. A `--db-url` query key such as user, dbname, port, or options is refused. A rejected Skip request no longer causes an unhandled rejection.
+  - Doubts: during three mutations many bar tests also failed (clean reruns pass; the cause is not found, maybe load or a leaked process-level handler). The query-key allowlist is strict: a key such as `ssl` is refused until the allowlist grows. The Green role gate did not run because Phase 4 holds open tasks (accepted deviation, as for Task 4.1r).
+- [~] Task 4.1s (Review): Repeat the review on the corrected head
 - [ ] Task 4.2: After measurement
   - [ ] Run the command of record on the final tree with label `bundle-after`. Run `--assert-lazy`, `--marker-chunks`, and `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after`.
   - [ ] Build the same tree again with label `bundle-after-2`. Run `node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. Record the result as T-4 (report only).
