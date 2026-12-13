@@ -1,0 +1,381 @@
+{
+  "seriesName": "Quest 6.2",
+  "seriesLevel": "A1+",
+  "lessonNumber": 5,
+  "packageKey": "q6-2/5",
+  "lesson": {
+    "lesson_number": "5",
+    "lesson_title": "Ben, Meet Me at Ten",
+    "level_name": "Level 6",
+    "cefr_level": "CEFR A1+",
+    "article_type": "functional: notes and messages about when and where to meet",
+    "genre": "Family & Friends",
+    "vocabulary": [
+      {
+        "word": "you're welcome",
+        "definition": "Words that you say after someone says thank you.",
+        "thai_definition": "ไม่เป็นไร, ยินดี"
+      },
+      {
+        "word": "by myself",
+        "definition": "Alone, with no help.",
+        "thai_definition": "ด้วยตัวเอง"
+      },
+      {
+        "word": "wifi",
+        "definition": "A way to use the internet without a wire.",
+        "thai_definition": "ไวไฟ"
+      },
+      {
+        "word": "meet",
+        "definition": "To come together with a person at a place.",
+        "thai_definition": "พบ, นัดเจอ"
+      },
+      {
+        "word": "borrow",
+        "definition": "To take a thing from a person for a short time.",
+        "thai_definition": "ยืม"
+      },
+      {
+        "word": "later",
+        "definition": "After this time.",
+        "thai_definition": "ทีหลัง, ภายหลัง"
+      },
+      {
+        "word": "minute",
+        "definition": "A short time. There are sixty in an hour.",
+        "thai_definition": "นาที"
+      },
+      {
+        "word": "bicycle",
+        "definition": "A thing with two wheels that you ride.",
+        "thai_definition": "จักรยาน"
+      },
+      {
+        "word": "entrance",
+        "definition": "The way in to a place.",
+        "thai_definition": "ทางเข้า"
+      },
+      {
+        "word": "early",
+        "definition": "Before the right time.",
+        "thai_definition": "เร็ว, ก่อนเวลา"
+      },
+      {
+        "word": "late",
+        "definition": "After the right time.",
+        "thai_definition": "สาย, ช้า"
+      },
+      {
+        "word": "send",
+        "definition": "To make a message or a thing go to a person.",
+        "thai_definition": "ส่ง"
+      }
+    ],
+    "article_url": "https://primary.reading-advantage.com/b/q6-2/5",
+    "article_images": [
+      {
+        "url": "/api/files?root=content&path=quest-6.2/media/l05/hero.jpg",
+        "caption": "Tom and Ben write notes.",
+        "image_prompt": "Three small notes in a row on a school desk. The first note says \"Ben, meet me at the bus station at ten o'clock. Tom.\" The second note says \"OK. I will bring the ball. Shall we go to the park?\" The third note says \"Meet at the library, not at the bus station. A quarter past ten.\" A boy's hand holds a pencil. Spell every word exactly.",
+        "position": "hero"
+      },
+      {
+        "url": "/api/files?root=content&path=quest-6.2/media/l05/inline-para-2.jpg",
+        "caption": "Tom passes a note.",
+        "image_prompt": "Tom passes a folded note under the desk to Ben, who sits next to him. Teacher Nick writes at the board with his back to them.",
+        "position": "inline-para-2"
+      },
+      {
+        "url": "/api/files?root=content&path=quest-6.2/media/l05/inline-para-3.jpg",
+        "caption": "Mom leaves a note.",
+        "image_prompt": "A note on a fridge door under a magnet says \"The wifi is down, so I can't send you a message. Please come home by half past twelve.\" Tom stands next to the fridge with his bike helmet. Spell every word exactly.",
+        "position": "inline-para-3"
+      }
+    ],
+    "article_paragraphs": [
+      {
+        "number": 1,
+        "text": "Tom and Ben want to ride their bicycles on Saturday. It is Friday, and they are in Teacher Nick's class. Teacher Nick writes on the board with his back to them. So Tom writes a note for Ben. The note says, \"Ben, meet me at the bus station at ten o'clock. Tom.\" Tom passes it under the desk to Ben. Ben answers on the back, \"OK. I will bring the ball. Shall we go to the park?\""
+      },
+      {
+        "number": 2,
+        "text": "Tom thinks for a minute, and then he writes a change. \"Meet at the library, not at the bus station. A quarter past ten.\" \"Wait at the entrance, and do not be late.\" Ben writes, \"I will be early. Could I borrow your water bottle?\" Tom writes, \"Yes, you can. Shall I bring some fruit?\" Ben writes, \"Yes, please. Thanks!\" Tom writes, \"You're welcome. See you on Saturday.\""
+      },
+      {
+        "number": 3,
+        "text": "On Saturday morning, Tom sees a note on the fridge. It is from Mom, and a magnet holds it. The note says, \"The wifi is down, so I can't send you a message. Please come home by half past twelve.\" Tom reads it and smiles, and he says, \"I can pack my bag by myself.\" He puts on his helmet and goes out."
+      },
+      {
+        "number": 4,
+        "text": "Ben waits at the entrance of the library. He is early, and Tom is not late. \"Shall we ride to the park first?\" asks Ben. \"Yes, and we will go home by half past twelve,\" says Tom. \"I will see you later,\" says Ben, and he laughs. Tom laughs too, because they are together. They ride away."
+      }
+    ],
+    "comprehension_questions": [
+      {
+        "number": 1,
+        "question": "What time does the first note say?",
+        "options": [
+          "ten o'clock",
+          "half past twelve",
+          "half past ten"
+        ]
+      },
+      {
+        "number": 2,
+        "question": "Where do the boys meet in the end?",
+        "options": [
+          "at the library",
+          "at the park",
+          "at the bus station"
+        ]
+      },
+      {
+        "number": 3,
+        "question": "What time is the new meeting?",
+        "options": [
+          "a quarter past ten",
+          "half past ten",
+          "half past twelve"
+        ]
+      },
+      {
+        "number": 4,
+        "question": "When does Mom want Tom home?",
+        "options": [
+          "by ten o'clock",
+          "by half past ten",
+          "by half past twelve"
+        ]
+      }
+    ],
+    "mc_answers": [
+      {
+        "number": 1,
+        "letter": "a",
+        "text": "ten o'clock"
+      },
+      {
+        "number": 2,
+        "letter": "a",
+        "text": "at the library"
+      },
+      {
+        "number": 3,
+        "letter": "a",
+        "text": "a quarter past ten"
+      },
+      {
+        "number": 4,
+        "letter": "c",
+        "text": "by half past twelve"
+      }
+    ],
+    "short_answer_question": "Where do Tom and Ben meet?",
+    "short_answer_hint": "They meet at the ___.",
+    "sentence_starters": [
+      "Meet me at ...",
+      "I will bring ...",
+      "Shall we ..."
+    ],
+    "vocab_match": [
+      {
+        "number": 1,
+        "word": "you're welcome",
+        "letter": "a",
+        "definition": "The way in to a place.",
+        "thai_definition": "ทางเข้า"
+      },
+      {
+        "number": 2,
+        "word": "by myself",
+        "letter": "b",
+        "definition": "Alone, with no help.",
+        "thai_definition": "ด้วยตัวเอง"
+      },
+      {
+        "number": 3,
+        "word": "wifi",
+        "letter": "c",
+        "definition": "To come together with a person at a place.",
+        "thai_definition": "พบ, นัดเจอ"
+      },
+      {
+        "number": 4,
+        "word": "meet",
+        "letter": "d",
+        "definition": "A short time. There are sixty in an hour.",
+        "thai_definition": "นาที"
+      },
+      {
+        "number": 5,
+        "word": "borrow",
+        "letter": "e",
+        "definition": "To take a thing from a person for a short time.",
+        "thai_definition": "ยืม"
+      },
+      {
+        "number": 6,
+        "word": "later",
+        "letter": "f",
+        "definition": "To make a message or a thing go to a person.",
+        "thai_definition": "ส่ง"
+      },
+      {
+        "number": 7,
+        "word": "minute",
+        "letter": "g",
+        "definition": "A thing with two wheels that you ride.",
+        "thai_definition": "จักรยาน"
+      },
+      {
+        "number": 8,
+        "word": "bicycle",
+        "letter": "h",
+        "definition": "Words that you say after someone says thank you.",
+        "thai_definition": "ไม่เป็นไร, ยินดี"
+      },
+      {
+        "number": 9,
+        "word": "entrance",
+        "letter": "i",
+        "definition": "A way to use the internet without a wire.",
+        "thai_definition": "ไวไฟ"
+      },
+      {
+        "number": 10,
+        "word": "early",
+        "letter": "j",
+        "definition": "Before the right time.",
+        "thai_definition": "เร็ว, ก่อนเวลา"
+      },
+      {
+        "number": 11,
+        "word": "late",
+        "letter": "k",
+        "definition": "After this time.",
+        "thai_definition": "ทีหลัง, ภายหลัง"
+      },
+      {
+        "number": 12,
+        "word": "send",
+        "letter": "l",
+        "definition": "After the right time.",
+        "thai_definition": "สาย, ช้า"
+      }
+    ],
+    "vocab_match_answer_string": "1. h, 2. b, 3. i, 4. c, 5. e, 6. k, 7. d, 8. g, 9. a, 10. j, 11. l, 12. f",
+    "vocab_fill": [
+      {
+        "number": 1,
+        "sentence": "Ben writes, \"I will be <span class=\"blank\"></span>.\""
+      },
+      {
+        "number": 2,
+        "sentence": "\"Could I <span class=\"blank\"></span> your water bottle?\""
+      },
+      {
+        "number": 3,
+        "sentence": "Tom writes, \"You're <span class=\"blank\"></span>.\""
+      },
+      {
+        "number": 4,
+        "sentence": "Mom says, \"The <span class=\"blank\"></span> is down.\""
+      }
+    ],
+    "vocab_word_bank": [
+      "bicycle",
+      "borrow",
+      "by myself",
+      "early",
+      "entrance",
+      "late",
+      "later",
+      "meet",
+      "minute",
+      "send",
+      "welcome",
+      "wifi",
+      "you're welcome"
+    ],
+    "vocab_fill_answer_string": "1. early, 2. borrow, 3. welcome, 4. wifi",
+    "sentence_order_questions": [
+      {
+        "words": [
+          "Tom",
+          "to",
+          "desk",
+          "Ben",
+          "passes",
+          "the",
+          "under",
+          "it"
+        ]
+      },
+      {
+        "words": [
+          "note",
+          "the",
+          "morning,",
+          "on",
+          "Tom",
+          "On",
+          "fridge",
+          "sees",
+          "a",
+          "Saturday"
+        ]
+      }
+    ],
+    "sentence_order_answers": [
+      {
+        "number": 1,
+        "sentence": "Tom passes it under the desk to Ben."
+      },
+      {
+        "number": 2,
+        "sentence": "On Saturday morning, Tom sees a note on the fridge."
+      }
+    ],
+    "sentence_completion_prompts": [
+      {
+        "number": 1,
+        "prompt": "Please meet me at ..."
+      },
+      {
+        "number": 2,
+        "prompt": "Shall we ..."
+      },
+      {
+        "number": 3,
+        "prompt": "I will bring ..."
+      }
+    ],
+    "writing_prompt": "Write a note to a friend. Say where and when to meet.",
+    "writing_sentence_frames": [
+      "Meet me at the ___.",
+      "At ___ o'clock.",
+      "I will bring ___."
+    ],
+    "writing_practice_url": "https://primary.reading-advantage.com/b/q6-2/5/writing",
+    "translation_paragraphs": [
+      {
+        "label": "Paragraph 1",
+        "text": "ทอมกับเบ็นอยากปั่นจักรยานกันวันเสาร์ วันนี้เป็นวันศุกร์ และพวกเขาอยู่ในห้องของครูนิค ครูนิคเขียนบนกระดานโดยหันหลังให้พวกเขา ทอมจึงเขียนโน้ตถึงเบ็น ในโน้ตเขียนว่า \"เบ็น มาเจอกันที่สถานีรถประจำทางตอนสิบโมง ทอม\" ทอมส่งโน้ตลอดใต้โต๊ะให้เบ็น เบ็นตอบที่ด้านหลังว่า \"ตกลง เดี๋ยวฉันเอาลูกบอลไป เราไปสวนสาธารณะกันไหม\""
+      },
+      {
+        "label": "Paragraph 2",
+        "text": "ทอมคิดอยู่ครู่หนึ่ง แล้วเขาก็เขียนแก้แผน \"มาเจอกันที่ห้องสมุด ไม่ใช่ที่สถานีรถประจำทาง สิบโมงสิบห้านาที\" \"รอที่ทางเข้า และอย่ามาสาย\" เบ็นเขียนว่า \"ฉันจะมาเร็ว ขอยืมขวดน้ำของนายได้ไหม\" ทอมเขียนว่า \"ได้สิ ให้ฉันเอาผลไม้มาด้วยไหม\" เบ็นเขียนว่า \"เอาสิ ขอบใจนะ!\" ทอมเขียนว่า \"ไม่เป็นไร แล้วเจอกันวันเสาร์\""
+      },
+      {
+        "label": "Paragraph 3",
+        "text": "เช้าวันเสาร์ ทอมเห็นโน้ตบนตู้เย็น มันมาจากแม่ และมีแม่เหล็กติดไว้ ในโน้ตเขียนว่า \"ไวไฟใช้ไม่ได้ แม่เลยส่งข้อความหาลูกไม่ได้ กรุณากลับบ้านภายในเที่ยงครึ่ง\" ทอมอ่านแล้วยิ้ม และพูดว่า \"ผมเก็บกระเป๋าเองได้\" เขาสวมหมวกกันน็อกแล้วออกจากบ้านไป"
+      },
+      {
+        "label": "Paragraph 4",
+        "text": "เบ็นรออยู่ที่ทางเข้าห้องสมุด เขามาเร็ว และทอมก็ไม่สาย \"เราปั่นไปสวนสาธารณะก่อนไหม\" เบ็นถาม \"ได้ แล้วเราจะกลับบ้านภายในเที่ยงครึ่ง\" ทอมพูด \"เดี๋ยวเจอกัน\" เบ็นพูดและหัวเราะ ทอมก็หัวเราะด้วย เพราะพวกเขาอยู่ด้วยกัน พวกเขาปั่นจักรยานออกไป"
+      }
+    ]
+  },
+  "workbooksCommit": "d9a83b24e981c754364b7fe919456b1e0abad243"
+}
