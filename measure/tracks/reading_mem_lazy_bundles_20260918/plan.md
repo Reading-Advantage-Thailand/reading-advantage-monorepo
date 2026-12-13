@@ -48,19 +48,18 @@ Each Red task writes one group of tests. Exactly one later Green task makes that
   - [x] Red command `pnpm --filter reading-advantage exec jest __tests__/lazy-bundles`: exit 1, 64 failed and 5 passing controls. Failures name missing `lazy-phases` or `phase-skeleton` (`Could not locate module`). Record: `measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-2-1.md`.
   - [x] Temporary correct implementation passed; 18 mutations each failed a named test, none survived. Mid-red gate: `PASS: mid-red gate passed`. Route: `claude-agent/sonnet#high`, run 10996. Log: `measure/runs/reading_mem_lazy_bundles_20260918/mid-red-de6e546.log`.
   - [x] Green requirements: `phase-skeleton.tsx` exports prop-free `PhaseSkeleton` with `data-testid="phase-skeleton"` and markup from `lesson-progress-bar.tsx:619-628`. `lazy-phases.tsx` exports a plain `PHASE_LOADERS` object for keys 1–14, exactly 14 `dynamic(PHASE_LOADERS[N], { loading: PhaseSkeleton, ssr: false })` calls using the default `dynamic` import, plus `prefetchPhase(n)` and never-rejecting `tryPrefetchPhase(n)`. Out-of-range loads nothing; safe prefetch returns true on success, false with one `console.error` on failure.
-- [~] Task 2.2 (Red): Tests for the bar and the boundary (LB-1, group 2)
-  - [ ] Add `lb1-lesson-progress-bar.test.tsx` with the cases of `test-strategy.md` section 2. The mock of `lazy-phases` holds each prefetch promise open until the test settles it, and it exports the raw `prefetchPhase` and the safe `tryPrefetchPhase`.
-  - [ ] Add `lb1-phase-load-boundary.test.tsx`: the boundary with a throwing child, the `onReload` call, and the bar with a rejecting `React.lazy` phase.
-  - [ ] Add the group `lesson-progress-bar` of `lb1-static-imports.test.ts` and the rule S2 of `lb-closure-scan.test.ts`.
-  - [ ] Confirm Red. Record the failing test names.
-- [ ] Task 2.3 (Green): Skeleton and lazy phase module
-  - [ ] Add `components/lesson/phases/phase-skeleton.tsx` (the markup of `lesson-progress-bar.tsx:619-628`, with `data-testid="phase-skeleton"`). Do not change the bar in this task.
-  - [ ] Add `components/lesson/phases/lazy-phases.tsx` with `PHASE_LOADERS`, `LazyPhase1` to `LazyPhase14`, `prefetchPhase`, and `tryPrefetchPhase`. Add JSDoc.
-  - [ ] Run the tests of Task 2.1 until Green.
-- [ ] Task 2.4 (Green): Bar and boundary
-  - [ ] Change `lesson-progress-bar.tsx`: use `LazyPhaseN` and `PhaseSkeleton`, add `data-testid="lesson-phase-area"` at `:617`, and follow the rejection policy of FR-1 items 5 to 8 (mount, resume, each transition, skip, lookahead).
-  - [ ] Add `components/lesson/phases/phase-load-boundary.tsx` with the `onReload` prop. Wrap the phase content of the bar.
-  - [ ] Run the tests of Task 2.2 until Green. Run `__tests__/qa-lesson-page/`, `__test__/audio-highlight-correctness.test.tsx`, and the existing lesson tests.
+- [x] Task 2.2 (Red): Tests for the bar and the boundary (LB-1, group 2) — `4050f0c`
+  - [x] Add `lb1-lesson-progress-bar.test.tsx` with the cases of `test-strategy.md` section 2. The mock of `lazy-phases` holds each prefetch promise open until the test settles it, and it exports the raw `prefetchPhase` and the safe `tryPrefetchPhase`. Evidence: `apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx`.
+  - [x] Add `lb1-phase-load-boundary.test.tsx`: the boundary with a throwing child, the `onReload` call, and the bar with a rejecting `React.lazy` phase. Evidence: `apps/reading-advantage/__tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx`.
+  - [x] Add the group `lesson-progress-bar` of `lb1-static-imports.test.ts` and the rule S2 of `lb-closure-scan.test.ts`. Evidence: both test files.
+  - [x] Red command (app Jest on `__tests__/lazy-bundles`) exited 1 with 90 failed and 9 passed at `1d312a3a1` (64 tests for Task 2.1; 26 for Task 2.2: 20 bar cases, 3 boundary cases, 2 static checks, S2). A temporary correct implementation passed 7 suites and 99 tests; 8 mutations each failed a named test. Two tests were corrected: skip request order, activity-log PUT, lesson PUT; the rejected-phase test uses a file-scope relative-path virtual mock. Record: `measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-2-2.md`. Route: `openai/gpt-6-luna#high`, run 10998. Log: `measure/runs/reading_mem_lazy_bundles_20260918/mid-red-4050f0c.log`. Mid-red gate: `PASS: mid-red gate passed`.
+- [x] Task 2.3 (Green): Skeleton and lazy phase module — `7dc0848`
+  - [x] Run Task 2.1 tests: loader identity 24/24, lazy phases 16/16, dynamic options 17/17, lazy-phases static group 7/7, closure S1 and S3. Evidence: `measure/runs/reading_mem_lazy_bundles_20260918/jr-green-1d312a3.log`; lint and check-types exited 0.
+  - [x] Green files: `phase-skeleton.tsx` and `lazy-phases.tsx`. Loaders use default exports without a `.then` adapter.
+- [x] Task 2.4 (Green): Bar and boundary — `c6bb0f3`
+  - [x] All 7 suites and 99 tests of `__tests__/lazy-bundles` pass. QA lesson page and audio-highlight tests: 18 suites, 128 tests pass. Full suite: 245 suites, 0 failed (1,762 tests: 1,748 passed, 14 skipped). Lint exited 0 (3 old warnings); check-types had 0 diagnostics. Evidence: `measure/runs/reading_mem_lazy_bundles_20260918/jr-green-ba31020.log`.
+  - [x] Green files: `lesson-progress-bar.tsx` and `phase-load-boundary.tsx`. `data-testid="lesson-phase-area"` is at line 655; `PhaseLoadBoundary key={currentPhase}` is at line 668. Request ordering and observed concerns are recorded in the Green log. Independent Green route: `claude-agent/sonnet#high`, run 11004; Red used OpenAI.
+- [~] Task 2.5 (Red): Tests for the games (LB-2, group 3)
 - [ ] Task 2.5 (Red): Tests for the games (LB-2, group 3)
   - [ ] Add `lb2-phase10-games.test.tsx`: real `next/dynamic`, four game stubs with distinct test ids, and `fetch` fixtures for five article words, an empty history, and a successful completion. After a click, `game-loading` shows first, then only the stub of that game. `handleGameComplete` fires through the stub `onComplete`.
   - [ ] Extend `lb2-dynamic-options.test.tsx` (created in Task 2.1) with the four games: `ssr: false` and a `loading` function that renders content.
