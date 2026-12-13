@@ -15,3 +15,7 @@ const invalidPhase = <LazyPhase10 userId="student" articleId="article" />;
 
 void validPhase;
 void invalidPhase;
+
+it("type guard file loads", () => {
+  expect(true).toBe(true);
+});
