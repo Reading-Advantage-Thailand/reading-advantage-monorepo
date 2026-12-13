@@ -95,3 +95,26 @@ The main tests fail because the current export does not accept the selected cont
 The Skip test fails on the uncaught rejection. No production files changed.
 The phase-14 lock reset has no visible control to assert because phase 14 renders no Back control.
 No temporary Green or mutation run is claimed in this test-writing round.
+
+## Part 2: proof attempt
+
+Route: `openai/gpt-6-luna#high`, run 11070. The base and role base are `6a90c95078baecc8752abb1611f75297c8738f6c`. The starting HEAD is `cb13997060c7237b5ac0be3eea64c2eb07b36b78`.
+
+The test for a mismatched `DATABASE_URL` was added. It passes at the current production code. The rejected-Skip test already checks that Back and Next become enabled after the failed request.
+
+A temporary implementation validated the URL before connecting, injected the database/API/browser dependencies, and caught Skip request failures. The full track command passed 19 suites and 250 tests. The production files were restored. `git status --short -- apps/reading-advantage` then showed only the new test edit.
+
+The Red command on restored production exited 1: four suites, 14 failed, and 79 passed (93 tests). The failures are the 13 existing URL/main tests and `leaves phase 13 usable after a rejected Skip request`. The new mismatched-`DATABASE_URL` assertion passes at HEAD.
+
+Targeted ESLint exited 0 with 23 warnings and no errors. `check-types` exited 0.
+
+### Mutation proof status
+
+The review artifacts describe mutation effects, but they do not contain the per-mutation Perl edits requested for replay. No mutation is claimed as run in Part 2.
+
+| Mutation IDs | Catching test |
+|---|---|
+| M1–M16 | NOT RUN; exact edit recipes are not present in the cited artifacts. |
+| N1–N16 | NOT RUN; exact edit recipes are not present in the cited artifacts. |
+
+The round-3 gate has not run. This record does not claim mutation completion or gate acceptance.
