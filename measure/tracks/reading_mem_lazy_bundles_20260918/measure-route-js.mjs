@@ -7,7 +7,10 @@
 //   --lazy           per-phase, per-game marker table for the lesson route (initial set and whole build)
 //   --assert-lazy    like --lazy; exit 1 when a lazy marker is in the lesson initial set or in no chunk
 //   --marker-chunks  size of every chunk of the whole build that holds a marker of MARKERS
-//   --diff <dist>    gzip bytes per route of <dist> minus <distDir> (build-to-build noise)
+//   --diff <dist>    gzip bytes per route of <dist> minus <distDir> (positive = <dist> is larger)
+// Incomplete input is an error, never an empty result: a missing manifest, a manifest without
+// entryJSFiles, an empty rootMainFiles list, and a referenced chunk file that cannot be read all
+// throw, and the command exits 1. All nine routes must be present.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { join } from "node:path";
@@ -77,6 +80,7 @@ export function entryChunks(manifestText) {
   for (const m of Object.values(ctx.__RSC_MANIFEST ?? {}))
     for (const list of Object.values(m.entryJSFiles ?? {}))
       for (const f of list ?? []) files.add(f);
+  if (files.size === 0) throw new Error("manifest holds no entryJSFiles");
   return [...files].map((f) => f.replace(/^\/?(_next\/)?/, ""));
 }
 
@@ -85,11 +89,12 @@ export function entryChunks(manifestText) {
  * @param dist Path of the build output folder.
  * @param route Route path under app/[locale]/(student)/.
  * @param rootMain Chunks of rootMainFiles from build-manifest.json.
- * @returns Chunk paths relative to the dist folder, or null when the route has no manifest.
+ * @returns Chunk paths relative to the dist folder.
+ * @throws When the route manifest is missing or holds no entryJSFiles.
  */
 export function routeChunks(dist, route, rootMain) {
   const file = join(dist, "server/app/[locale]/(student)", route, "page_client-reference-manifest.js");
-  if (!existsSync(file)) return null;
+  if (!existsSync(file)) throw new Error(`missing manifest for route ${route}`);
   return [...new Set([...rootMain, ...entryChunks(readFileSync(file, "utf8"))])];
 }
 
@@ -99,16 +104,16 @@ export function routeChunks(dist, route, rootMain) {
  * @param route Route path under app/[locale]/(student)/.
  * @param rootMain Chunks of rootMainFiles from build-manifest.json.
  * @returns Chunk count, raw bytes, gzip bytes, and marker hit counts.
+ * @throws When the manifest is missing or a listed chunk file cannot be read.
  */
 export function measureRoute(dist, route, rootMain) {
   const chunks = routeChunks(dist, route, rootMain);
-  if (!chunks) return { route, missing: true };
   let raw = 0;
   let gz = 0;
   const hits = Object.fromEntries(Object.keys(MARKERS).map((k) => [k, 0]));
   for (const c of chunks) {
     const p = join(dist, c);
-    if (!existsSync(p)) continue;
+    if (!existsSync(p)) throw new Error(`route ${route}: chunk file ${c} is missing`);
     const buf = readFileSync(p);
     raw += buf.length;
     gz += gzipSync(buf, { level: 9 }).length;
@@ -142,10 +147,15 @@ export function wholeBuildChunks(dist) {
  * @param dist Path of the build output folder.
  * @param rootMain Chunks of rootMainFiles from build-manifest.json.
  * @returns One row for each marker: name, initial chunk count, whole-build chunk count.
+ * @throws When the lesson manifest or a listed chunk is missing, or the build holds no chunk.
  */
 export function lazyReport(dist, rootMain) {
-  const initial = (routeChunks(dist, LESSON_ROUTE, rootMain) ?? []).map((c) => readFileSync(join(dist, c), "utf8"));
+  const initial = routeChunks(dist, LESSON_ROUTE, rootMain).map((c) => {
+    if (!existsSync(join(dist, c))) throw new Error(`lesson route: chunk file ${c} is missing`);
+    return readFileSync(join(dist, c), "utf8");
+  });
   const whole = wholeBuildChunks(dist).map((c) => c.buf.toString("utf8"));
+  if (whole.length === 0) throw new Error("build holds no chunk under static/chunks");
   const all = { ...PHASE_MARKERS, ...GAME_MARKERS };
   return Object.entries(all).map(([name, marker]) => ({
     name,
@@ -180,9 +190,14 @@ export function markerChunks(dist) {
  * Reads the root main chunks of a build.
  * @param dist Path of the build output folder.
  * @returns The rootMainFiles list of build-manifest.json.
+ * @throws When the file is missing or the list is missing or empty.
  */
 export function readRootMain(dist) {
-  return JSON.parse(readFileSync(join(dist, "build-manifest.json"), "utf8")).rootMainFiles ?? [];
+  const file = join(dist, "build-manifest.json");
+  if (!existsSync(file)) throw new Error(`missing ${file}`);
+  const list = JSON.parse(readFileSync(file, "utf8")).rootMainFiles;
+  if (!Array.isArray(list) || list.length === 0) throw new Error("build-manifest.json holds no rootMainFiles");
+  return list;
 }
 
 /**
@@ -194,9 +209,7 @@ export function readRootMain(dist) {
 export function diffRows(rowsA, rowsB) {
   return rowsA.map((a, i) => {
     const b = rowsB[i];
-    return a.missing || b.missing
-      ? { route: a.route, missing: true }
-      : { route: a.route, rawDiff: b.raw - a.raw, gzipDiff: b.gzip - a.gzip };
+    return { route: a.route, rawDiff: b.raw - a.raw, gzipDiff: b.gzip - a.gzip };
   });
 }
 
@@ -208,6 +221,19 @@ if (process.argv[1] && process.argv[1].endsWith("measure-route-js.mjs")) {
     );
     process.exit(2);
   }
+  try {
+    run(dist);
+  } catch (error) {
+    console.error(`measure failed: ${error.message}`);
+    process.exit(1);
+  }
+}
+
+/**
+ * Runs the command line modes on one build output folder.
+ * @param dist Path of the build output folder.
+ */
+function run(dist) {
   const rootMain = readRootMain(dist);
   const rows = ROUTES.map((r) => measureRoute(dist, r, rootMain));
   const flag = (f) => process.argv.includes(f);
@@ -227,16 +253,13 @@ if (process.argv[1] && process.argv[1].endsWith("measure-route-js.mjs")) {
     const other = process.argv[process.argv.indexOf("--diff") + 1];
     const otherRows = ROUTES.map((r) => measureRoute(other, r, readRootMain(other)));
     console.log("route | raw bytes diff | gzip bytes diff (other minus first)");
-    for (const d of diffRows(rows, otherRows))
-      console.log(d.missing ? `${d.route} | MISSING` : `${d.route} | ${d.rawDiff} | ${d.gzipDiff}`);
+    for (const d of diffRows(rows, otherRows)) console.log(`${d.route} | ${d.rawDiff} | ${d.gzipDiff}`);
   } else if (flag("--json")) console.log(JSON.stringify(rows, null, 2));
   else {
     console.log("route | chunks | raw bytes | gzip bytes | konva/muiRating/lodash/recharts chunk hits");
     for (const r of rows)
       console.log(
-        r.missing
-          ? `${r.route} | MISSING`
-          : `${r.route} | ${r.chunks} | ${r.raw} | ${r.gzip} | ${r.hits.konva}/${r.hits.muiRating}/${r.hits.lodash}/${r.hits.recharts}`,
+        `${r.route} | ${r.chunks} | ${r.raw} | ${r.gzip} | ${r.hits.konva}/${r.hits.muiRating}/${r.hits.lodash}/${r.hits.recharts}`,
       );
   }
 }

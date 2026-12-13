@@ -1,13 +1,14 @@
 # Baseline: Memory — Lazy Lesson Bundles
 
-Track ID: `reading_mem_lazy_bundles_20260918`. Task 1.1. Date: 2026-12-13. Revised after the spec review (noise floor, per-unit markers, marker-chunk numbers).
+Track ID: `reading_mem_lazy_bundles_20260918`. Task 1.1. Date: 2026-12-13. Revised after spec review round 1 (noise floor, per-unit markers, marker-chunk numbers) and round 2 (labels, incomplete-input checks, no fallback measure).
 
 ## Conditions
 
-- Code tree: the last commit that changed `apps/` or `packages/` is `3250a801f`. No code change in `apps/reading-advantage` since `73e8dfc68`. This is the commit of record for the code. Build 1 ran with `HEAD` at `c2c72ba26`. Build 2 ran with `HEAD` at `2457c9044`. The diff `c2c72ba26..2457c9044` outside `measure/` is empty, so both builds use one code tree.
+- Code tree: the last commit that changed `apps/` or `packages/` is `3250a801f`. `apps/reading-advantage` has had no change since `73e8dfc68`. Build 1 ran with `HEAD` at `c2c72ba26`. Build 2 ran with `HEAD` at `2457c9044`. The diff `c2c72ba26..2457c9044` outside `measure/` is empty. So both builds use one code tree, and `3250a801f` is the code commit of record.
 - The tree holds uncommitted files of other streams. None is under `apps/reading-advantage/`. The changed files under `packages/advantage-play-kit-3d` are not imported by this app.
 - Next.js 16.5.1 (Turbopack). `apps/reading-advantage/package.json` build script: `cross-env NODE_OPTIONS=--max-old-space-size=8192 next build`.
 - Bundle analyzer: no dependency is added. Task 1.4 runs `next analyze --output --snapshot baseline` (built into Next 16.5.1).
+- A failed build keeps its task open. The track has no fallback measure, because a count from the source cannot prove gzip savings.
 - Route table of `next build`: it lists each route with a type mark (`ƒ` dynamic, `○` static) and no size columns. The text `First Load JS` appears 0 times in the build log. This is the behavior of Next 16, not a failure of this build. So the numbers below come from the measure script.
 
 ## Command of record
@@ -61,6 +62,8 @@ Build 2 of the unchanged tree: label `bundle-baseline-2`, 2026-12-13, start 16:5
 cd apps/reading-advantage && node ../../measure/tracks/reading_mem_lazy_bundles_20260918/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-baseline-2
 ```
 
+The `--diff` value is the second folder minus the first. A positive number means that the second folder is larger.
+
 | Route | Raw bytes diff | Gzip bytes diff |
 |---|---|---|
 | `student/lesson/[articleId]` | 0 | 0 |
@@ -79,7 +82,7 @@ cd apps/reading-advantage && node ../../measure/tracks/reading_mem_lazy_bundles_
 
 ## Per-unit markers (lesson route, build 1)
 
-The script holds one marker string for each unit (`PHASE_MARKERS`, `GAME_MARKERS`). Command: `--lazy`. Result for each of the 18 markers (`phase1` to `phase14`, `wizardZombie`, `runeMatch`, `dragonFlight`, `magicDefense`): initial chunks 1, whole-build chunks 1. After the change, each marker must show initial 0 and whole 1 or more (`--assert-lazy` exits 0). Before the change `--assert-lazy` exits 1, so the check can fail.
+The script holds one marker string for each unit (`PHASE_MARKERS`, `GAME_MARKERS`). Command: `--lazy`. All 18 markers share one chunk in this build, so a marker proves that a unit left the initial set. It does not prove one chunk for each unit. Result for each of the 18 markers (`phase1` to `phase14`, `wizardZombie`, `runeMatch`, `dragonFlight`, `magicDefense`): initial chunks 1, whole-build chunks 1. After the change, each marker must show initial 0 and whole 1 or more (`--assert-lazy` exits 0). Before the change `--assert-lazy` exits 1, so the check can fail.
 
 ## Marker chunks (whole build, `static/chunks`)
 
