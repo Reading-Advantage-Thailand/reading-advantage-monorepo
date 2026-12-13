@@ -40,13 +40,15 @@ Spec review: five rounds, final verdict PASS. Round 1 (run 10977, `claude-agent/
 
 Each Red task writes one group of tests. Exactly one later Green task makes that group pass, and no earlier task does. The table in `test-strategy.md` section 13 lists each group, its failing assertion, and its Green task.
 
-- [~] Task 2.1 (Red): Tests for the lazy phase module (LB-1, group 1)
-  - [ ] Add `lb1-loader-identity.test.ts`: each loader of `PHASE_LOADERS` resolves to its own phase stub. `prefetchPhase(0)` and `prefetchPhase(15)` resolve and load nothing. `tryPrefetchPhase` resolves `false` for a rejected loader.
-  - [ ] Add `lb1-lazy-phases.test.tsx`: real `next/dynamic`, 14 phase stubs. Each `LazyPhaseN` shows `phase-skeleton` first, then `phase-N`.
-  - [ ] Add `lb2-dynamic-options.test.tsx` with the 14 phases: each `LazyPhaseN` has `ssr: false` and a `loading` function that renders content.
-  - [ ] Add the group `lazy-phases` of `lb1-static-imports.test.ts` and the rules S1 and S3 of `lb-closure-scan.test.ts` (`test-strategy.md` section 7).
-  - [ ] Read each new module inside the test bodies, so a missing module does not stop collection. Confirm Red. Record the failing test names.
-- [ ] Task 2.2 (Red): Tests for the bar and the boundary (LB-1, group 2)
+- [x] Task 2.1 (Red): Tests for the lazy phase module (LB-1, group 1) — `de6e546`
+  - [x] Add `lb1-loader-identity.test.ts`: loaders resolve to their own phase stubs; out-of-range prefetch loads nothing; rejected raw and safe prefetch behavior. Evidence: `apps/reading-advantage/__tests__/lazy-bundles/lb1-loader-identity.test.ts`.
+  - [x] Add `lb1-lazy-phases.test.tsx`: 14 real `next/dynamic` phase stubs show the skeleton, then their phase. Evidence: `apps/reading-advantage/__tests__/lazy-bundles/lb1-lazy-phases.test.tsx`.
+  - [x] Add `lb2-dynamic-options.test.tsx` for the 14 phases and their dynamic options. Evidence: `apps/reading-advantage/__tests__/lazy-bundles/lb2-dynamic-options.test.tsx`.
+  - [x] Add static-import group `lazy-phases` and closure rules S1/S3. Evidence: `lb1-static-imports.test.ts`, `lb-closure-scan.test.ts`.
+  - [x] Red command `pnpm --filter reading-advantage exec jest __tests__/lazy-bundles`: exit 1, 64 failed and 5 passing controls. Failures name missing `lazy-phases` or `phase-skeleton` (`Could not locate module`). Record: `measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-2-1.md`.
+  - [x] Temporary correct implementation passed; 18 mutations each failed a named test, none survived. Mid-red gate: `PASS: mid-red gate passed`. Route: `claude-agent/sonnet#high`, run 10996. Log: `measure/runs/reading_mem_lazy_bundles_20260918/mid-red-de6e546.log`.
+  - [x] Green requirements: `phase-skeleton.tsx` exports prop-free `PhaseSkeleton` with `data-testid="phase-skeleton"` and markup from `lesson-progress-bar.tsx:619-628`. `lazy-phases.tsx` exports a plain `PHASE_LOADERS` object for keys 1–14, exactly 14 `dynamic(PHASE_LOADERS[N], { loading: PhaseSkeleton, ssr: false })` calls using the default `dynamic` import, plus `prefetchPhase(n)` and never-rejecting `tryPrefetchPhase(n)`. Out-of-range loads nothing; safe prefetch returns true on success, false with one `console.error` on failure.
+- [~] Task 2.2 (Red): Tests for the bar and the boundary (LB-1, group 2)
   - [ ] Add `lb1-lesson-progress-bar.test.tsx` with the cases of `test-strategy.md` section 2. The mock of `lazy-phases` holds each prefetch promise open until the test settles it, and it exports the raw `prefetchPhase` and the safe `tryPrefetchPhase`.
   - [ ] Add `lb1-phase-load-boundary.test.tsx`: the boundary with a throwing child, the `onReload` call, and the bar with a rejecting `React.lazy` phase.
   - [ ] Add the group `lesson-progress-bar` of `lb1-static-imports.test.ts` and the rule S2 of `lb-closure-scan.test.ts`.
