@@ -4,7 +4,7 @@ import type { Article } from "@/components/models/article-model";
 
 const mockPrefetch = jest.fn<Promise<void>, [phase: number]>();
 const mockSetTimer = jest.fn();
-const mockCaptureSkip = jest.fn<(skip: () => Promise<void>) => void>();
+const mockCaptureSkip = jest.fn<void, [skip: () => void]>();
 const mockTryPrefetch = jest.fn<Promise<boolean>, [phase: number]>((phase) =>
   mockPrefetch(phase).then(() => true, () => false),
 );
@@ -520,11 +520,11 @@ describe("LessonProgressBar phase prefetch contract", () => {
     const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
     render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
     await settleTimers();
-    let skip!: () => Promise<void>;
     await waitFor(() => expect(mockCaptureSkip.mock.calls.length).toBeGreaterThan(0));
-    skip = mockCaptureSkip.mock.calls.at(-1)![0];
+    const skip = mockCaptureSkip.mock.calls.at(-1)?.[0];
+    expect(skip).toBeDefined();
     try {
-      await act(async () => { await skip(); });
+      await act(async () => { await skip?.(); });
     } catch {
       // The test catches the callback promise to isolate the transition lock.
     }
