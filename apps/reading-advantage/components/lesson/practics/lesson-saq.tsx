@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/dialog";
 import { Icons } from "@/components/icons";
 import TextareaAutosize from "react-textarea-autosize";
-import { Rating } from "@mui/material";
+import Rating from "@mui/material/Rating";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";

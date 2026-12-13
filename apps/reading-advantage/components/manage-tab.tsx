@@ -41,7 +41,6 @@ import dayjs_plugin_isSameOrBefore from "dayjs/plugin/isSameOrBefore";
 import dayjs_plugin_isSameOrAfter from "dayjs/plugin/isSameOrAfter";
 
 import { date_scheduler } from "ts-fsrs";
-import { filter } from "lodash";
 import { UserXpEarned } from "./models/user-activity-log-model";
 import { Badge } from "./ui/badge";
 
@@ -107,7 +106,7 @@ export default function ManageTab({ userId }: Props) {
       setSentences(data.sentences);
 
       // updateScore
-      const filterDataUpdateScore = filter(data.sentences, (item) => {
+      const filterDataUpdateScore = (data.sentences ?? []).filter((item: Sentence & { update_score?: boolean }) => {
         const dueDate = new Date(item.due);
         return (
           (item.state === 2 || item.state === 3) &&

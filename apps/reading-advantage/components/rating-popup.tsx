@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Rating, Stack } from "@mui/material";
+import Rating from "@mui/material/Rating";
+import Stack from "@mui/material/Stack";
 import { useScopedI18n } from "@/locales/client";
 import { toast } from "./ui/use-toast";
 import { Article, StoryChapter } from "./models/article-model";

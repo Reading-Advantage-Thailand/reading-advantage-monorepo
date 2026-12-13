@@ -22,7 +22,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { createEmptyCard, Card as FsrsCard } from "ts-fsrs";
-import { filter, includes } from "lodash";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 
 interface Phase4VocabularyCollectionProps {
@@ -173,8 +172,8 @@ const Phase4VocabularyCollection: React.FC<Phase4VocabularyCollectionProps> = ({
     try {
       setSaving(true);
       const card: FsrsCard = createEmptyCard();
-      const foundWordsList = filter(wordList, (vocab) =>
-        includes(data?.items, vocab?.vocabulary)
+      const foundWordsList = (wordList ?? []).filter((vocab) =>
+        (data?.items ?? []).includes(vocab?.vocabulary)
       );
 
       // Check if user will have at least 5 total saved words after this save

@@ -1,5 +1,4 @@
 import AssignmentPage from "@/app/[locale]/(teacher)/teacher/assignments/page";
-import { assign } from "lodash";
 import next from "next";
 
 export default {

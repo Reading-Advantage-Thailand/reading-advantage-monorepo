@@ -32,7 +32,6 @@ import { Input } from "@/components/ui/input";
 import { Header } from "@/components/header";
 
 import { date_scheduler } from "ts-fsrs";
-import { filter } from "lodash";
 import { UserXpEarned } from "../models/user-activity-log-model";
 
 export type Vocabulary = {
@@ -105,7 +104,7 @@ export default function VocabularyManageTab({ userId }: Props) {
 
       setVocabularies(vocabulariesWithFormattedData);
 
-      const filterDataUpdateScore = filter(data.vocabularies, (item) => {
+      const filterDataUpdateScore = (data.vocabularies ?? []).filter((item: Vocabulary & { update_score?: boolean }) => {
         const dueDate = new Date(item.due);
         return (
           (item.state === 2 || item.state === 3) &&

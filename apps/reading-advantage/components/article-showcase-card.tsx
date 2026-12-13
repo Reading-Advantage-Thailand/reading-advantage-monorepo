@@ -1,7 +1,7 @@
 import React from "react";
 import { Badge } from "./ui/badge";
 import Link from "next/link";
-import { Rating } from "@mui/material";
+import Rating from "@mui/material/Rating";
 import { ArticleShowcase } from "./models/article-model";
 import { useCurrentLocale, useScopedI18n } from "@/locales/client";
 import { usePathname } from "next/navigation";
