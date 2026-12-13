@@ -97,6 +97,19 @@ Command: `--marker-chunks`. Raw and gzip bytes (level 9, the script method). Chu
 
 An earlier version of this table used another gzip method and gave smaller numbers (for example 145,417 and 73,368). The script numbers above replace them. Build 2 gives the same numbers.
 
+## Bundle analyzer snapshot (Task 1.4)
+
+No dependency is added. `next analyze` is built into Next.js 16.5.1 (Turbopack only). Help check: `pnpm exec next analyze --help` lists `--output` (write the analysis files, start no server) and `--snapshot <name>`.
+
+```bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && export NEXT_DIST_DIR=.next/bundle-baseline && pnpm exec next analyze --output --snapshot baseline'
+```
+
+- Result: exit 0, 2026-12-13, "Analyze completed in 20.4s". It does not build the application.
+- Output folder: `apps/reading-advantage/.next/bundle-baseline/diagnostics/analyze` (git-ignored, about 180 MB). The snapshot is `.../diagnostics/analyze/history/snapshot-baseline`. The static report is `.../analyze/index.html`.
+- The command wrote only under `diagnostics/`. The script still gives the nine baseline rows on `.next/bundle-baseline` (gzip 615730, 446409, 446409, 422002, 343436, 357145, 395958, 314723, 321271).
+- `git status` shows no change in any `package.json`, in `pnpm-lock.yaml`, and in `next.config.ts`.
+
 ## Implementation start
 
 `<start>` of AC-6: `32e09717451a2a5c4f1b7734402f845163cb1844` (`git rev-parse HEAD` on 2026-12-13, before any code change of this track). The first measure commit after it holds only `measure/` files.
