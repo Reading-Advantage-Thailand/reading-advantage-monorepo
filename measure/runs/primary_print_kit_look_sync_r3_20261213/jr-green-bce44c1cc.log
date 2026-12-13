@@ -25,3 +25,40 @@ classic_golden: passed as part of the targeted print suite
 other_test_edits: none
 surprising_sync_output: none
 END_MEASURE_AGENT_RESULT
+
+## Round 2 remediation
+
+The 508a40e1 Workbooks source reads `lesson.comprehension_questions.length` directly. An absent list throws. Commit f2018d52 later adds `?.length ?? 0`. The new test pins the behavior at 508a40e1 and records this difference.
+
+Review finding A-1 is fixed by the absent-list and 120-question cases in `green-r3-remediation.test.ts`. Review finding A-2 is fixed by a classic CSS snapshot extracted from `git show 4432b443c^`. Review finding A-3 is fixed by checking all matching hero-row declarations in source order. Review finding A-4 is fixed by placing score fields in the chibi-only object spread.
+
+Review finding A-5 remains recorded. Changing only the page-test mock made two expectations fail because they require the old displayed pin. The mock stayed unchanged under the conditional instruction.
+
+The throwaway mutation run used `/tmp/opencode/print-r3-green-r2`. Each mutation failed its named test:
+
+| Mutation | Failing test |
+|---|---|
+| Q5 classic CSS B-4 leak | `keeps the classic print CSS equal to the pre-port kit CSS` |
+| Q6 absent list counts as 5 | `pins the 508a40e1 absent-list behavior and the score above six questions` |
+| Q11 absent list total is undefined | `pins the 508a40e1 absent-list behavior and the score above six questions` |
+| Q12 total capped at 99 | `pins the 508a40e1 absent-list behavior and the score above six questions` |
+| Q2 higher-specificity B-4 override | `has no later avoid declaration for either B-4 selector` |
+| Q13 classic score field is populated | `supplies score fields only for the chibi look` |
+
+Targeted print tests pass: 5 files and 62 tests. The full domain suite passes: 204 files, 4 skipped, 2637 tests passed, 19 skipped. Domain lint exits 0 with 38 warnings. Domain and Primary Advantage type checks exit 0. The Primary Advantage print page test passes: 1 file and 8 tests.
+
+Commits: test `a8883d17b398eb3ebff755e58204969c8dc49299`; fix `118bc0faddc58fed86b08afaa66ab71483c1e345`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+commits: a8883d17b398eb3ebff755e58204969c8dc49299, 118bc0faddc58fed86b08afaa66ab71483c1e345
+tests_run: targeted print 62 passed; domain 2637 passed and 19 skipped; print page 8 passed; domain lint and both type checks exit 0; Q5, Q6, Q11, Q12, Q2, and Q13 each fail their named test under mutation
+files_changed: packages/domain/src/primary-books/print/__tests__/green-r3-remediation.test.ts; packages/domain/src/primary-books/print/__fixtures__/classic-css-pre-port.txt; packages/domain/src/primary-books/print/render.ts
+plan_updates: none; orchestrator owns plan.md and measure/tracks.md
+known_failures: A-5 remains recorded because changing only its mock fails two assertions that expect the old pin; the mock was left unchanged as instructed
+handoff: Review A-1 through A-4 are fixed. A-5 is declined as a Nit per the conditional instruction. No role gate was run.
+dispositions: A-1=FIX; A-2=FIX; A-3=FIX; A-4=FIX; A-5=DECLINE
+END_MEASURE_AGENT_RESULT
