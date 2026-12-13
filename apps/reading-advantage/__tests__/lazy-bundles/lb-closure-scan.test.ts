@@ -8,6 +8,7 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { APP_ROOT, listEdges, type Edge } from "@/test-support/lazy-bundles/source-helpers";
+import { existsSync } from "node:fs";
 
 jest.setTimeout(120_000);
 
@@ -15,6 +16,9 @@ const PHASES_DIR = join(APP_ROOT, "components/lesson/phases");
 const BARREL = join(PHASES_DIR, "index.ts");
 const LAZY_PHASES = join(PHASES_DIR, "lazy-phases.tsx");
 const PHASE10 = join(PHASES_DIR, "phase10-vocabulary-matching.tsx");
+const XP_WIDGET = join(APP_ROOT, "components/dashboard/student-xp-velocity.tsx");
+const XP_DASHBOARD_CONTENT = join(APP_ROOT, "components/dashboard/student-dashboard-content.tsx");
+const XP_CHART = join(APP_ROOT, "components/dashboard/student-xp-velocity-chart.tsx");
 const GAME_FILES = [
   "components/games/vocabulary/wizard-vs-zombie/WizardZombieGame.tsx",
   "components/games/vocabulary/rune-match/RuneMatchGame.tsx",
@@ -164,5 +168,30 @@ describe("closure scan of app and components", () => {
     expect(dynamicToGames.map((edge) => `${rel(edge.from)} -> ${rel(edge.to)}`).sort()).toEqual(
       GAME_FILES.map((game) => `${rel(PHASE10)} -> ${rel(game)}`).sort(),
     );
+  });
+
+  it("S5: the XP chart module exists and only the widget imports it dynamically", () => {
+    expect(existsSync(XP_CHART)).toBe(true);
+    const chartEdges = edges.filter((edge) => edge.to === XP_CHART);
+    expect(chartEdges.filter((edge) => edge.kind === "value")).toEqual([]);
+    expect(chartEdges.filter((edge) => edge.kind === "dynamic").map((edge) => `${rel(edge.from)} -> ${rel(edge.to)}`)).toEqual([
+      `${rel(XP_WIDGET)} -> ${rel(XP_CHART)}`,
+    ]);
+  });
+
+  it("S5: the XP widget and dashboard content have no value edge to recharts", () => {
+    expect(existsSync(XP_WIDGET)).toBe(true);
+    expect(existsSync(XP_DASHBOARD_CONTENT)).toBe(true);
+    const widgetEdges = edges.filter((edge) => edge.from === XP_WIDGET);
+    const dashboardEdges = edges.filter((edge) => edge.from === XP_DASHBOARD_CONTENT);
+    expect(widgetEdges.length).toBeGreaterThan(0);
+    expect(dashboardEdges.length).toBeGreaterThan(0);
+    expect([...widgetEdges, ...dashboardEdges].filter((edge) => edge.kind === "value" && edge.specifier === "recharts")).toEqual([]);
+  });
+
+  it("control (known edge): a dashboard chart module has a value edge to recharts", () => {
+    const dashboardCharts = files.filter((file) => file.startsWith(join(APP_ROOT, "components/dashboard")));
+    expect(dashboardCharts.length).toBeGreaterThan(0);
+    expect(edges.filter((edge) => dashboardCharts.includes(edge.from) && edge.kind === "value" && edge.specifier === "recharts").length).toBeGreaterThan(0);
   });
 });

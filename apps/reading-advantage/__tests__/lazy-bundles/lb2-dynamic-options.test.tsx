@@ -110,3 +110,43 @@ describe("dynamic options of the four phase-10 games", () => {
     }
   });
 });
+
+describe("dynamic options of the XP velocity chart", () => {
+  let options: RecordedOptions[] = [];
+  let loadError: unknown = null;
+
+  beforeAll(async () => {
+    resetDynamic();
+    try {
+      const path = "@/components/dashboard/student-xp-velocity";
+      await import(path);
+      options = recordedOptions();
+    } catch (error) {
+      loadError = error;
+    }
+  });
+
+  it("student XP velocity widget records exactly one chart dynamic() call", () => {
+    if (loadError) throw loadError;
+    expect(options).toHaveLength(1);
+  });
+
+  it("the XP velocity chart dynamic() call has ssr: false", () => {
+    if (loadError) throw loadError;
+    expect(options).toHaveLength(1);
+    expect(options.map((option) => option.ssr)).toEqual([false]);
+  });
+
+  it("the XP velocity chart dynamic() call has a loading function that renders a 200 px fallback", () => {
+    if (loadError) throw loadError;
+    expect(options).toHaveLength(1);
+    const loading = options[0].loading;
+    expect(typeof loading).toBe("function");
+    const { container, unmount } = render(<>{(loading as () => ReactNode)()}</>);
+    const fallback = container.querySelector('[data-testid="xp-chart-fallback"]');
+    expect(fallback).not.toBeNull();
+    expect(fallback).toHaveStyle({ height: "200px" });
+    expect(fallback?.querySelector(".animate-pulse")).not.toBeNull();
+    unmount();
+  });
+});
