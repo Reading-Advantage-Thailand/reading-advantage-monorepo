@@ -1,0 +1,63 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+phase_base_sha: d67611c250e3336aeed0b0a31347d462678bf3d7
+role_base_sha: d67611c250e3336aeed0b0a31347d462678bf3d7
+baseline_sha: d67611c250e3336aeed0b0a31347d462678bf3d7
+head: 3a1a139957cbac593fa35228ecf16a7d7f45ab64
+commits:
+  - ac5092860 docs(measure): start review remediation
+  - 3a1a1399 test(lazy): add Red tests for review findings
+tests_run:
+  - path: apps/reading-advantage/__tests__/lazy-bundles/, apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts, apps/reading-advantage/__test__/rating-popup-local-state.test.tsx
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __tests__/scripts/lazy-bundles-runtime-safety.test.ts __test__/rating-popup-local-state.test.tsx --runInBand --silent'
+    exit_code: 1
+    result: 13 suites; 6 expected failures; 150 passed; all 144 earlier lazy-bundle and popup tests passed.
+    failing:
+      - lazy bundle runtime fixture safety rejects inherited DATABASE_URL and requires an explicit disposable local database
+      - lazy bundle runtime fixture safety requires the demo user and article before any fixture write
+      - lazy bundle runtime fixture safety validates the fixture before createFixture can write lesson rows
+      - LessonProgressBar phase prefetch contract does not update the timer after a pending resume prefetch resolves following unmount
+      - LessonProgressBar phase prefetch contract ignores a stale resume after the article changes and completes the restarted load
+      - LessonProgressBar phase prefetch contract keeps the old phase inert during a pending phase-13 skip request
+  - path: temporary correct implementation proof
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __tests__/scripts/lazy-bundles-runtime-safety.test.ts __test__/rating-popup-local-state.test.tsx --runInBand --silent'
+    exit_code: 0
+    result: 13 suites; 156 tests passed.
+  - path: temporary correct implementation proof
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage check-types'
+    exit_code: 0
+    result: no TypeScript diagnostics.
+  - path: final Red tree
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec eslint __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx __tests__/lazy-bundles/lb2-phase10-games.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts test-support/lazy-bundles/lazy-phase-props.typecheck.tsx'
+    exit_code: 0
+    result: 0 errors and 14 require-import warnings.
+  - path: final Red tree
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage check-types'
+    exit_code: 1
+    result: the expected unused @ts-expect-error at test-support/lazy-bundles/lazy-phase-props.typecheck.tsx:13 because LazyPhase10 currently has ComponentType<any>.
+  - path: out-of-phase lint finding B-7
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec eslint scripts/measure-route-js.mjs'
+    exit_code: 1
+    result: 20 no-undef errors: process at 216:5, 216:24, 217:16, 222:5, 228:5, 239:23, 247:7, 253:19, 253:32, 261:7; console at 219:5, 227:5, 242:5, 243:29, 246:7, 251:7, 255:5, 256:48, 257:30, 259:5.
+  - path: mutation checks on temporary implementation
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'for m in R3 R7 R12 R13 R14 R15 R17 R4b M1 M2 M3 M4 M5 M18; do python3 /tmp/opencode/lazy-red-remediation/mutate.py "$m"; done'
+    exit_code: 0
+    result: every listed mutation failed its named test; M20 removed the bar callback and failed check-types with missing required onCompleteChange.
+files_changed:
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb2-phase10-games.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb5-lodash-parity.test.ts
+  - apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
+  - apps/reading-advantage/test-support/lazy-bundles/lazy-phase-props.typecheck.tsx
+  - measure/tracks/reading_mem_lazy_bundles_20260918/plan.md
+  - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1r.md
+  - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-d67611c.log
+plan_updates: Task 4.1 and its review evidence are [x]; Red Task 4.1r is [x] with command and report evidence; Green Task 4.1r is [~] for the assigned handoff; repeat review remains [ ].
+known_failures: The six named Jest cases fail on missing A-3 safety behavior, stale A-5 resume updates, and the A-6 Skip/Back race. check-types fails only on the intended unused @ts-expect-error. A-2 lacks one integrated render of the real bar and real phase 10.
+handoff: Green should implement typed props for all 14 lazy phases and a real phase-10-through-bar completion test; add and integrate validateFixtureSafety({ argv, env, demoUser, article }) before fixture writes; guard stale resume after the await; prevent Skip/Back overlap; remove the boundary console.error; fix the Phase 3 range in after.md and plan.md; add /* global process, console */ to measure-route-js.mjs. The A-6 test uses inert controls while Skip is pending.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

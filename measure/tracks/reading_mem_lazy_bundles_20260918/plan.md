@@ -119,7 +119,7 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - [x] Temporary implementation command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __tests__/scripts/lazy-bundles-runtime-safety.test.ts __test__/rating-popup-local-state.test.tsx --runInBand --silent'`; 13 suites and 156 tests passed. `check-types` exited 0.
   - [x] Mutation checks: R3, R7, R12-R15, R17, R4b, M1-M5, and M18 failed their named checks; M20 failed `check-types`.
   - [x] Final lint: exit 0, zero errors and 14 `require()` warnings. Final `check-types`: exit 1 only because the expected `@ts-expect-error` is unused with current `ComponentType<any>`.
-- [ ] Task 4.1r (Green): Fix the review findings
+- [~] Task 4.1r (Green): Fix the review findings; handoff ready after the Red gate
 - [ ] Task 4.1r (Review): Repeat the review on the corrected head
 - [ ] Task 4.2: After measurement
   - [ ] Run the command of record on the final tree with label `bundle-after`. Run `--assert-lazy`, `--marker-chunks`, and `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after`.
