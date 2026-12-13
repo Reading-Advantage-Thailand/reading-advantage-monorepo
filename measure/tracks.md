@@ -49,7 +49,6 @@ This file tracks all major tracks for the project.
 
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
-- [~] **Track: Explicit state machines** — *created 2026-11-29; started 2026-12-13; the Vitest 5.1 card was archived 2026-12-13* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
 - [~] **Track: Primary print kit look sync, round 3 (light card)** *(primary_print_kit_look_sync_r3_20261213)* — *created 2026-12-13; follow-up of the archived round 2; ports Workbooks rule B-4 and N11 (pin 508a40e1)* *Link: [./tracks/primary_print_kit_look_sync_r3_20261213/](./tracks/primary_print_kit_look_sync_r3_20261213/)*
 - [ ] **Track: GCR containers-only cleanup (light card)** — *created 2026-11-30, QUEUED; starts after Reading P4.8 review deploy* *Link: [./tracks/gcr_containers_cleanup_20261130/](./tracks/gcr_containers_cleanup_20261130/)*
   *No whole-bucket deletion: the legacy GCR bucket holds about 55.7 GB of publicly served live content (PM 2026-11-30). Scoped `containers/images/` cleanup only, inside Daniel's existing approval (Task aEE4V3pDNXpXYlJfdmhjWA). No new approval needed; no spec or review gates.*
@@ -796,6 +795,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Explicit state machines** *(explicit_state_machines_20261129)* — *created 2026-11-29; archived 2026-12-13; done* *Link: [./archive/explicit_state_machines_20261129/](./archive/explicit_state_machines_20261129/)*
+  *card done 2026-12-13; the audit found 30 implicit state machines in 37 findings from two independent audits (report measure/reports/state-machines-20261213.md); the top 3 were fixed with Red/Green (assignment completion, accounting intake document status, monthly close sign and lock); 27 machines and 6 findings stay open in the tech-debt row; three Review A rounds; final acceptance PASS at a5fe5a7d0; no customer-facing change*
 
 - [x] **Track: Architecture V2 pin refresh (light card)** *(architecture_pin_refresh_20261213)* — *created 2026-12-13; archived 2026-12-13; done* *Link: [./archive/architecture_pin_refresh_20261213/](./archive/architecture_pin_refresh_20261213/)*
   *card done 2026-12-13; V2 analyzer pin refreshed after the Vitest 5.1.2 merge; doctor exit 0; mechanical; no customer-facing change*
