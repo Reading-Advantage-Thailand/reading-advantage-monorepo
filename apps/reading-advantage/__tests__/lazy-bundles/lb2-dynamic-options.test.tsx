@@ -9,6 +9,10 @@ import type { ComponentType, ReactNode } from "react";
 import { recordedOptions, resetDynamic, type RecordedOptions } from "@/test-support/lazy-bundles/mock-next-dynamic";
 
 jest.mock("next/dynamic", () => jest.requireActual("@/test-support/lazy-bundles/mock-next-dynamic"));
+jest.mock("@/components/games/vocabulary/wizard-vs-zombie/WizardZombieGame", () => ({ WizardZombieGame: () => null }));
+jest.mock("@/components/games/vocabulary/rune-match/RuneMatchGame", () => ({ RuneMatchGame: () => null }));
+jest.mock("@/components/games/vocabulary/dragon-flight/DragonFlightGame", () => ({ DragonFlightGame: () => null }));
+jest.mock("@/components/games/game/GameContainer", () => ({ GameContainer: () => null }));
 
 type AnyComponent = ComponentType<Record<string, unknown>>;
 
@@ -66,5 +70,43 @@ describe("dynamic options of the 14 lazy phases", () => {
     expect(container.firstElementChild).not.toBeNull();
     expect(container.querySelector('[data-testid="phase-skeleton"]')).not.toBeNull();
     expect(container.querySelector(".animate-pulse")).not.toBeNull();
+  });
+});
+
+describe("dynamic options of the four phase-10 games", () => {
+  let options: RecordedOptions[] = [];
+  let loadError: unknown = null;
+
+  beforeAll(async () => {
+    resetDynamic();
+    try {
+      const path = "@/components/lesson/phases/phase10-vocabulary-matching";
+      await import(path);
+      options = recordedOptions();
+    } catch (error) {
+      loadError = error;
+    }
+  });
+
+  it("phase 10 records exactly four game dynamic() calls", () => {
+    if (loadError) throw loadError;
+    expect(options).toHaveLength(4);
+  });
+
+  it("each game dynamic() call has ssr: false", () => {
+    if (loadError) throw loadError;
+    expect(options).toHaveLength(4);
+    expect(options.map((option) => option.ssr)).toEqual(Array(4).fill(false));
+  });
+
+  it("each game dynamic() call has a loading function that renders content", () => {
+    if (loadError) throw loadError;
+    expect(options).toHaveLength(4);
+    for (const option of options) {
+      expect(typeof option.loading).toBe("function");
+      const { container, unmount } = render(<>{(option.loading as () => ReactNode)()}</>);
+      expect(container.firstElementChild).not.toBeNull();
+      unmount();
+    }
   });
 });

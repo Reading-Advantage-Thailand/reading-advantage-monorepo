@@ -10,6 +10,13 @@ import { APP_ROOT, listEdges, matchImports, readSource, stripComments } from "@/
 const PHASES_DIR = join(APP_ROOT, "components/lesson/phases");
 const LAZY_PHASES = join(PHASES_DIR, "lazy-phases.tsx");
 const LESSON_PROGRESS_BAR = join(APP_ROOT, "components/lesson/lesson-progress-bar.tsx");
+const PHASE10 = join(PHASES_DIR, "phase10-vocabulary-matching.tsx");
+const GAME_FILES = [
+  "components/games/vocabulary/wizard-vs-zombie/WizardZombieGame.tsx",
+  "components/games/vocabulary/rune-match/RuneMatchGame.tsx",
+  "components/games/vocabulary/dragon-flight/DragonFlightGame.tsx",
+  "components/games/game/GameContainer.tsx",
+].map((file) => join(APP_ROOT, file));
 
 /** The 14 phase files in phase order. The names come from `spec.md` FR-1 and the folder `components/lesson/phases/`. */
 const PHASE_FILES = [
@@ -100,5 +107,19 @@ describe("group lesson-progress-bar", () => {
   it("lesson-progress-bar.tsx imports lazy-phases", () => {
     const imports = matchImports(readSource(LESSON_PROGRESS_BAR));
     expect(imports).toContainEqual({ specifier: "./phases/lazy-phases", kind: "value" });
+  });
+});
+
+describe("group phase10", () => {
+  it("phase10-vocabulary-matching.tsx exists and has a non-empty import list", () => {
+    expect(existsSync(PHASE10)).toBe(true);
+    expect(listEdges(PHASE10).length).toBeGreaterThan(0);
+  });
+
+  it("phase10-vocabulary-matching.tsx has no static import of the four game modules", () => {
+    expect(existsSync(PHASE10)).toBe(true);
+    const edges = listEdges(PHASE10);
+    expect(edges.length).toBeGreaterThan(0);
+    expect(edges.filter((edge) => edge.kind === "value" && GAME_FILES.includes(edge.to ?? ""))).toEqual([]);
   });
 });

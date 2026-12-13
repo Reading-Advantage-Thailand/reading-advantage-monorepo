@@ -14,6 +14,13 @@ jest.setTimeout(120_000);
 const PHASES_DIR = join(APP_ROOT, "components/lesson/phases");
 const BARREL = join(PHASES_DIR, "index.ts");
 const LAZY_PHASES = join(PHASES_DIR, "lazy-phases.tsx");
+const PHASE10 = join(PHASES_DIR, "phase10-vocabulary-matching.tsx");
+const GAME_FILES = [
+  "components/games/vocabulary/wizard-vs-zombie/WizardZombieGame.tsx",
+  "components/games/vocabulary/rune-match/RuneMatchGame.tsx",
+  "components/games/vocabulary/dragon-flight/DragonFlightGame.tsx",
+  "components/games/game/GameContainer.tsx",
+].map((f) => join(APP_ROOT, f));
 
 /** The 14 phase files in phase order. The names come from `spec.md` FR-1 and the folder `components/lesson/phases/`. */
 const PHASE_FILES = [
@@ -123,6 +130,12 @@ describe("closure scan of app and components", () => {
     expect(fromBarrel.map((e) => e.to).sort()).toEqual([...PHASE_FILES].sort());
   });
 
+  it("control (known edge): phase 10 has a value or dynamic edge to each game module", () => {
+    const fromPhase10 = edges.filter((edge) => edge.from === PHASE10 && GAME_FILES.includes(edge.to ?? ""));
+    expect(fromPhase10).toHaveLength(4);
+    expect(fromPhase10.map((edge) => edge.to).sort()).toEqual([...GAME_FILES].sort());
+  });
+
   it("S1: the only value edges to a phaseN- file come from phases/index.ts", () => {
     const toPhase = edges.filter((e) => e.kind === "value" && e.to !== null && PHASE_FILES.includes(e.to));
     expect(toPhase.length).toBe(14);
@@ -142,5 +155,14 @@ describe("closure scan of app and components", () => {
     const folderImports = edges.filter((edge) => edge.to === phaseFolder);
     expect(barrelEdges.map((edge) => rel(edge.from))).toEqual([]);
     expect(folderImports.map((edge) => rel(edge.from))).toEqual([]);
+  });
+
+  it("S4: only phase 10 has a dynamic edge to each game module, and no file has a value edge to a game", () => {
+    const valueToGames = edges.filter((edge) => edge.kind === "value" && edge.to !== null && GAME_FILES.includes(edge.to));
+    const dynamicToGames = edges.filter((edge) => edge.kind === "dynamic" && edge.to !== null && GAME_FILES.includes(edge.to));
+    expect(valueToGames).toEqual([]);
+    expect(dynamicToGames.map((edge) => `${rel(edge.from)} -> ${rel(edge.to)}`).sort()).toEqual(
+      GAME_FILES.map((game) => `${rel(PHASE10)} -> ${rel(game)}`).sort(),
+    );
   });
 });
