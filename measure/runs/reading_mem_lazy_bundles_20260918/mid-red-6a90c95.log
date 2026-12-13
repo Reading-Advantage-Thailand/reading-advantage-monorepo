@@ -43,3 +43,4 @@ known_failures: The eight named Jest tests fail as expected. No temporary Green 
 handoff: Complete the remaining test coverage and run temporary Green plus mutation proofs. Export the chosen main({ argv, env, deps }) contract and validate the effective driver settings before connecting. No unrelated dirty paths were staged.
 END_MEASURE_AGENT_RESULT
 RESULT: FAIL
+gate_output: INFO: no heavy-run wrapper found; running gate commands directly; PASS: mid-red gate passed.
