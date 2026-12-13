@@ -1,0 +1,23 @@
+# Mid Red log: Phase 2, task 2.1 (explicit_state_machines_20261129)
+
+Role: Measure Mid Red. Session: Red · P2 T2.1 · explicit_state_machines.
+Details (test table, mutation table, expected exports, existing tests to update): `measure/tracks/explicit_state_machines_20261129/red-tests.md`.
+
+Red command exit 1: domain 8 failed and 4 passed; backend 20 failed and 13 passed; app 1 failed and 3 passed. Total 29 failed, 20 controls pass.
+Lint exit 0 and tsc exit 0 in packages/domain, packages/backend, and apps/accounting.
+Simulated implementation: every new test passed (P2-1 12 of 12, P2-2 14 and 4, P2-3 19 of 19). 9 + 23 + 11 mutations each made at least one named test fail. Production files restored with git checkout; the commit holds tests and the note only.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: explicit_state_machines_20261129
+phase: Phase 2: Fix the top 3 (Red/Green)
+baseline_sha: b2e11225eaf6529b160086323ee215142d1c1526
+head_sha: 9559f9515cc825999d0cd4b7ccb9bec2154fcc26
+commits: 9559f9515cc825999d0cd4b7ccb9bec2154fcc26
+tests_run: Red command exit 1 (29 failed, 20 passed); eslint exit 0 on 5 files; tsc --noEmit exit 0 in packages/domain, packages/backend (also tsconfig.test.json), apps/accounting
+files_changed: packages/domain/src/__tests__/assignment-completion-state-machine.test.ts, packages/backend/src/modules/accounting/__tests__/intake-document-state-machine.test.ts, packages/backend/src/modules/accounting/__tests__/monthly-close.state-machine.test.ts, packages/backend/src/modules/accounting/__tests__/postgres-monthly-close-repository.state-machine.test.ts, apps/accounting/app/lib/__tests__/accounting-intake-document-repository.state-machine.test.ts, measure/tracks/explicit_state_machines_20261129/red-tests.md
+plan_updates: none (task 2.1 already [~]; tasks 2.2 and 2.3 stay open)
+known_failures: 29 tests fail by design. P2-1 (8): R-1 to R-8 (no status in the submit patch, no observed status in the where clause, unknown status accepted, studentAssignmentTransition missing). P2-2 (11): T-1 (accountingIntakeDocumentTransition missing), R-1, R-2, R-3, F-1, D-1 (a pending row is replayed, not resumed), L-1, L-2, L-3 (a lost guard is ignored), G-1 (5 writers without status = pending). P2-3 (10): S-1 to S-6 (a failed audit write leaves a signed or locked row without its event), adapter R-1 to R-5 (saveWithAuditEvent missing)
+handoff: Green (task 2.2) adds studentAssignmentTransition(from, {type:"submit", score, now}) to packages/domain/src/assignments/mutations.ts and uses it in submitAssignment (read the student row, write status+completed+score+completedAt, observed status in the where clause); accountingIntakeDocumentTransition(from, to) to packages/backend/src/modules/accounting/intake.ts (name must not match /^intake[A-Z]/), resume of a pending row on the same row, mark* undefined means conflict, and status = 'pending' in the where of the 5 writers in apps/accounting/app/lib/accounting-intake-document-repository.ts; saveWithAuditEvent(close, expectedStatus, event) on the monthly close port and the Postgres adapter (one sql.begin or one statement), used by sign and lock. Update the 13 existing tests that red-tests.md lists (assignments.test.ts 1, monthly-close.test.ts 5, monthly-close.adversarial.test.ts 7, plus the fake of each). Do not edit the tests of this commit.
+END_MEASURE_AGENT_RESULT
