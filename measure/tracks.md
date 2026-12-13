@@ -44,9 +44,6 @@ This file tracks all major tracks for the project.
 
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 
-- [~] **Track: Architecture V2 pin refresh (light card)** *(architecture_pin_refresh_20261213)* — *created 2026-12-13; PM board check; after the Vitest 5.1 merge* *Link: [./tracks/architecture_pin_refresh_20261213/](./tracks/architecture_pin_refresh_20261213/)*
-  *Description: Refresh the V2 analyzer input snapshot pin after the Vitest 5.1.2 merge; mechanical; the doctor must exit 0.*
-
 - [x] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Board mirror of reading_standard_base_20261126 (branch reading/standard-base, unpushed). P1 to P4 accepted (P4 at 908a5a537). P5 cutover to the new database reading_advantage_v2: sign-in parity and the legacy transform are reviewed; the rehearsal passed on Cloud SQL; the pre-cutover fixes, the deploy plan and the night runbook are done; Phase P5 accepted (APP_SHA e2e3e618d); scope changed 2026-12-04: Google sign-in removed (P5.9), content-only cutover with the legacy DB as archive (P5.10); both reviewed; release image 494c8b636 built (digest ed322c27); cutover done 2026-12-05 23:28 ICT; track closed 2026-12-06 (closeout c2b55e421 on reading/standard-base); merge into master waits for the PM word. Release 2 live 2026-12-07 11:06 ICT on reading-advantage-web-00817-zup (build 3ed4089b, commit 3a13f6c18); Refresh-Demo-Acc enabled; rollback target reading-advantage-web-00815-hiy.*
 
@@ -798,6 +795,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Architecture V2 pin refresh (light card)** *(architecture_pin_refresh_20261213)* — *created 2026-12-13; archived 2026-12-13; done* *Link: [./archive/architecture_pin_refresh_20261213/](./archive/architecture_pin_refresh_20261213/)*
+  *card done 2026-12-13; V2 analyzer pin refreshed after the Vitest 5.1.2 merge; doctor exit 0; mechanical; no customer-facing change*
 
 - [x] **Track: Vitest 5.1 upgrade (light card)** *(vitest_5_1_upgrade_20261129)* — *created 2026-11-29; archived 2026-12-13; done* *Link: [./archive/vitest_5_1_upgrade_20261129/](./archive/vitest_5_1_upgrade_20261129/)*
   *card done 2026-12-13; vitest 4.1.8 to 5.1.2 in 44 workspaces (merge 92d4aae97 on master); gate: the full suite of 44 workspaces equals the baseline by failing test name (one Vitest 5 reporter fix in packages/types, one jest-dom type import fix in codecamp-advantage); www deployed a new revision 00286-gd7 with unchanged codes and no new errors; six gated candidates built with no traffic and not promoted; AGENTS.md: Red/Green inner loops use vitest --changed, gates run the full suite; no customer-facing change*
