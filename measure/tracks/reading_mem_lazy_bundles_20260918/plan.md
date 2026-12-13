@@ -79,14 +79,14 @@ Each Red task writes one group of tests. Exactly one later Green task makes that
 
 ## Phase 3: Dashboard recharts, MUI Rating, lodash
 
-- [~] Task 3.1 (Red): Tests for LB-3
-  - [ ] Add `lb3-xp-velocity-chart.test.tsx`: the real `XPVelocityWidget` in three states (empty, loading, data) with the chart module stubbed. In the data state, `xp-chart-fallback` shows first with a height of 200 px and an `animate-pulse` element, and the chart stub shows after load. The empty and loading states may pass before Green.
-  - [ ] Extend `lb-closure-scan.test.ts` with rule S5. Extend `lb2-dynamic-options.test.tsx` with the chart: `ssr: false` and a `loading` function that renders content.
-  - [ ] Confirm Red. Record the failing test names.
-- [ ] Task 3.2 (Green): Split `student-xp-velocity-chart.tsx` out of `student-xp-velocity.tsx` and load it lazily
-  - [ ] `next/dynamic`, `ssr: false`, fallback with a `Skeleton` of 200 px. Props `data` and `unitLabel`. The `Card` stays in the widget. Add JSDoc.
-  - [ ] Run the tests of Task 3.1 until Green. The empty and loading branches of the widget keep their output.
-- [ ] Task 3.3 (Red): Tests for LB-4, LB-5, and LB-6
+- [x] Task 3.1 (Red): Tests for LB-3 — `c624011`
+  - [x] Add `lb3-xp-velocity-chart.test.tsx`: the real `XPVelocityWidget` in three states (empty, loading, data) with the chart module stubbed. In the data state, `xp-chart-fallback` shows first with a height of 200 px and an `animate-pulse` element, and the chart stub shows after load. The empty and loading states may pass before Green. Evidence: `apps/reading-advantage/__tests__/lazy-bundles/lb3-xp-velocity-chart.test.tsx`.
+  - [x] Extend `lb-closure-scan.test.ts` with rule S5. Extend `lb2-dynamic-options.test.tsx` with the chart: `ssr: false` and a `loading` function that renders content. Evidence: the S5 checks and chart option assertions are in those files.
+  - [x] Confirm Red. Record the failing test names. Evidence: `red-tests-3-1.md`; command exit 1, 9 suites, 119 tests, 6 failed and 113 passed; temporary split passed all 119; 5/5 mutations caught; mid-red gate passed.
+- [x] Task 3.2 (Green): Split `student-xp-velocity-chart.tsx` out of `student-xp-velocity.tsx` and load it lazily — `98249b9`
+  - [x] `next/dynamic`, `ssr: false`, fallback with a `Skeleton` of 200 px. Props `data` and `unitLabel`. The `Card` stays in the widget. Add JSDoc. Evidence: `components/dashboard/student-xp-velocity-chart.tsx` exports default `XpVelocityChart`; `student-xp-velocity.tsx` dynamically loads it with the fixed-height `xp-chart-fallback`.
+  - [x] Run the tests of Task 3.1 until Green. The empty and loading branches of the widget keep their output. Evidence: `jr-green-7de255f.log`; lazy-bundles 9 suites and 119 tests pass; full suite 247 suites, 1782 tests, 0 failed; lint and check-types exit 0.
+- [~] Task 3.3 (Red): Tests for LB-4, LB-5, and LB-6
   - [ ] Edit `__test__/rating-popup-local-state.test.tsx`: mock `@mui/material/Rating` and `@mui/material/Stack` with `__esModule: true` and `default`. Keep every assertion. The edited test is green before and after Task 3.4. It is not the Red test.
   - [ ] Add `lb4-lb6-static-imports.test.ts`: no bare `from "@mui/material"` in the four Rating files, `Stack` from the subpath, and no `from "lodash"` in the four lodash files. This test is the Red test for LB-4 and LB-6.
   - [ ] Add `lb5-lodash-parity.test.ts`: the three files use `(x ?? []).filter(`, phase 4 uses `(x ?? []).includes(`, and the native forms match lodash for `undefined`, `[]`, and a list.
