@@ -264,7 +264,7 @@ Three reviews ran. Round 1 of 2026-12-13 used `measure/runs/reading_mem_lazy_bun
 
 | Finding | Status | Where |
 |---|---|---|
-| SR3-1 / F29 (Blocker) | applied | plan:41-69 (Tasks 2.1 to 2.6 re-split so that each Red group has exactly one following Green task); strategy section 7 (rules S1 to S5 with their tasks, `:131-152`); strategy section 13 (task dependency check, `:280`); spec:174-179 (AC-2 b) |
+| SR3-1 / F29 (Blocker) | applied | plan:41-69 (Tasks 2.1 to 2.6 re-split so that each Red group has exactly one following Green task); strategy section 7 (rules S1 to S5 with their tasks, `:131-152`); strategy section 13 (task dependency check, `:294`); spec:174-179 (AC-2 b) |
 | SR3-2 / F22 (Blocker) | applied | spec:138-154 (FR-5 types `Sentence & { update_score?: boolean }` and `Vocabulary & { update_score?: boolean }`, with the type probe table: variants `orig` 0, `A` 2 TS7006, `B` 2 TS2339, `C` 0, phase 4 `P1` 0); plan:92-95 (Task 3.4) |
 | SR3-3 / F1 (Blocker) | applied | spec:188-194 (AC-7); strategy section 11 selector table (`:223`) and cases R1, R2 (`:243-252`); the new test id `lesson-phase-area` is added in plan:56-59 (Task 2.4) and asserted in plan:47-51 (Task 2.2) |
 | SR3-4 / F10 | applied | strategy section 11: isolation check (`:253`), route rule (`:257`), cases R3 to R5 (`:261-282`) |
