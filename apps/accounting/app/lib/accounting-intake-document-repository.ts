@@ -256,6 +256,7 @@ export function createAccountingIntakeDocumentRepository(input: {
             failure_reason = ${request.failureReason}
         where scope_company_id = ${request.scope.companyId}
           and id = ${request.id}
+          and status = 'pending'
         returning *
       `;
       const [row] = rows;
@@ -282,6 +283,7 @@ export function createAccountingIntakeDocumentRepository(input: {
             extraction = ${request.extraction}
         where scope_company_id = ${request.scope.companyId}
           and id = ${request.id}
+          and status = 'pending'
         returning *
       `;
       const [row] = rows;
@@ -306,6 +308,7 @@ export function createAccountingIntakeDocumentRepository(input: {
             failure_count = failure_count + 1
         where scope_company_id = ${request.scope.companyId}
           and id = ${request.id}
+          and status = 'pending'
         returning *
       `;
       const [row] = rows;
@@ -356,6 +359,7 @@ export function createAccountingIntakeDocumentRepository(input: {
             failure_reason = ${request.failureReason}
         where scope_company_id = ${request.scope.companyId}
           and id = ${request.id}
+          and status = 'pending'
         returning *
       `;
       const [row] = rows;
@@ -379,6 +383,7 @@ export function createAccountingIntakeDocumentRepository(input: {
             extraction = ${request.extraction}
         where scope_company_id = ${request.scope.companyId}
           and id = ${request.id}
+          and status = 'pending'
         returning *
       `;
       const [row] = rows;

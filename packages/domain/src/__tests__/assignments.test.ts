@@ -328,6 +328,11 @@ describe("submitAssignment", () => {
           where: vi.fn().mockReturnValue(queryResult([{ schoolId: "s1" }])),
         }),
       })
+      .mockReturnValueOnce({
+        from: vi.fn().mockReturnValue({
+          where: vi.fn().mockReturnValue(queryResult([{ status: "NOT_STARTED" }])),
+        }),
+      })
       .mockImplementation(() => originalSelect());
 
     const result = await submitAssignment({

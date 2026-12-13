@@ -274,6 +274,20 @@ function createFakeCloseRepository(
         return close;
       },
     ),
+    saveWithAuditEvent: vi.fn(
+      async (
+        close: AccountingMonthlyClose,
+        expectedStatus: string,
+        event: AccountingMonthlyCloseAuditEvent,
+      ): Promise<AccountingMonthlyClose | undefined> => {
+        const index = closes.findIndex((stored) => stored.id === close.id);
+        const current = index < 0 ? undefined : closes[index];
+        if (current === undefined || current.status !== expectedStatus) return undefined;
+        auditEvents.push(event);
+        closes[index] = close;
+        return close;
+      },
+    ),
     listByScope: vi.fn(
       async (scope: { readonly companyId: string }) =>
         closes.filter((close) => close.scopeCompanyId === scope.companyId),

@@ -1,12 +1,56 @@
-import { eq, and } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { assertCan, type UserContext, type Tenant } from "@reading-advantage/auth";
 import type { TenantDB } from "../db-contract.js";
+import {
+  assertLegalAssignmentTransition,
+  type AssignmentStatus,
+} from "@reading-advantage/types";
 import {
   assignments,
   studentAssignments,
   classrooms,
   classroomStudents,
 } from "@reading-advantage/db/schema";
+
+/**
+ * Builds the assignment completion patch for one submit event.
+ * @param from The stored assignment status.
+ * @param event The submit event, score, and event time.
+ * @returns The status and completion fields to persist.
+ * @throws When the stored status is not part of the assignment lifecycle.
+ */
+export function studentAssignmentTransition(
+  from: string | null,
+  event: { readonly type: "submit"; readonly score: number; readonly now: Date },
+): { status: "COMPLETED"; completed: true; score: number; completedAt: Date } {
+  const allowed = [
+    null,
+    "NOT_STARTED",
+    "CREATED",
+    "ASSIGNED",
+    "IN_PROGRESS",
+    "OVERDUE",
+    "COMPLETED",
+  ];
+  if (!allowed.includes(from)) {
+    throw new Error(`Unknown student assignment status: ${from}`);
+  }
+  if (from === "CREATED" || from === "NOT_STARTED" || from === null) {
+    assertLegalAssignmentTransition("CREATED", "IN_PROGRESS");
+    assertLegalAssignmentTransition("IN_PROGRESS", "COMPLETED");
+  } else if (from === "ASSIGNED") {
+    assertLegalAssignmentTransition("ASSIGNED", "IN_PROGRESS");
+    assertLegalAssignmentTransition("IN_PROGRESS", "COMPLETED");
+  } else {
+    assertLegalAssignmentTransition(from as AssignmentStatus, "COMPLETED");
+  }
+  return {
+    status: "COMPLETED",
+    completed: true,
+    score: event.score,
+    completedAt: event.now,
+  };
+}
 
 /**
  * Creates a new assignment for a classroom. Validates that the classroom belongs to the
@@ -247,18 +291,37 @@ export async function submitAssignment({
     throw new Error("Assignment not found");
   }
 
-  const [updated] = await rawDb
-    .update(studentAssignments)
-    .set({
-      completed: true,
-      score: input.score,
-      completedAt: new Date(),
-      updatedAt: new Date(),
-    })
+  const [current] = await rawDb
+    .select({ status: studentAssignments.status })
+    .from(studentAssignments)
     .where(
       and(
         eq(studentAssignments.assignmentId, input.assignmentId),
         eq(studentAssignments.studentId, user.id)
+      )
+    )
+    .limit(1);
+
+  if (!current) throw new Error("Student not assigned to this assignment");
+  const now = new Date();
+  const patch = studentAssignmentTransition(current.status, {
+    type: "submit",
+    score: input.score,
+    now,
+  });
+  const [updated] = await rawDb
+    .update(studentAssignments)
+    .set({
+      ...patch,
+      updatedAt: now,
+    })
+    .where(
+      and(
+        eq(studentAssignments.assignmentId, input.assignmentId),
+        eq(studentAssignments.studentId, user.id),
+        current.status === null
+          ? isNull(studentAssignments.status)
+          : eq(studentAssignments.status, current.status)
       )
     )
     .returning();

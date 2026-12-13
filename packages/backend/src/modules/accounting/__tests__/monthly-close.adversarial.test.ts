@@ -301,6 +301,24 @@ function createStrictRepository(options: FakeRepositoryOptions = {}) {
         return close;
       },
     ),
+    saveWithAuditEvent: vi.fn(
+      async (
+        close: AccountingMonthlyClose,
+        expectedStatus: string,
+        event: AccountingMonthlyCloseAuditEvent,
+      ) => {
+        await pause();
+        const index = closes.findIndex(
+          (stored) => stored.id === close.id && stored.scopeCompanyId === close.scopeCompanyId,
+        );
+        const current = index < 0 ? undefined : closes[index];
+        if (current === undefined || current.status !== expectedStatus) return undefined;
+        if (options.auditError !== undefined) throw options.auditError;
+        auditEvents.push(event);
+        closes[index] = close;
+        return close;
+      },
+    ),
     listByScope: vi.fn(async (scope: { readonly companyId: string }) => {
       await pause();
       return closes.filter((close) => close.scopeCompanyId === scope.companyId);
@@ -326,6 +344,7 @@ function repositoryCalls(
     repository.insert.mock.calls.length +
     repository.findById.mock.calls.length +
     repository.save.mock.calls.length +
+    repository.saveWithAuditEvent.mock.calls.length +
     repository.listByScope.mock.calls.length +
     repository.recordAuditEvent.mock.calls.length
   );
@@ -771,7 +790,7 @@ describe("signMonthlyClose, tenant and unknown close", () => {
 });
 
 describe("signMonthlyClose, the steps of one sign", () => {
-  it("saves twice with the expected statuses open then signed and writes the sign row then the lock row", async () => {
+  it("saves with audit events at expected statuses open then signed", async () => {
     const repository = createStrictRepository({ closes: [closeRow()] });
 
     const locked = await signMonthlyClose({
@@ -780,11 +799,11 @@ describe("signMonthlyClose, the steps of one sign", () => {
       closeId: CLOSE_ID,
     });
 
-    expect(repository.save.mock.calls.map((call) => call[1])).toEqual([
+    expect(repository.saveWithAuditEvent.mock.calls.map((call) => call[1])).toEqual([
       "open",
       "signed",
     ]);
-    expect(repository.save.mock.calls.map((call) => call[0].status)).toEqual([
+    expect(repository.saveWithAuditEvent.mock.calls.map((call) => call[0].status)).toEqual([
       "signed",
       "locked",
     ]);
@@ -834,7 +853,7 @@ describe("signMonthlyClose, the steps of one sign", () => {
 
     expect(result.status).toBe("locked");
     expect(result.signedByAccountId).toBe(CEO_ID);
-    expect(repository.save.mock.calls.map((call) => call[1])).toEqual(["signed"]);
+    expect(repository.saveWithAuditEvent.mock.calls.map((call) => call[1])).toEqual(["signed"]);
     expect(repository.auditEvents).toHaveLength(1);
     expect(repository.auditEvents[0]).toMatchObject({
       action: "monthly-close-lock",
@@ -850,8 +869,7 @@ describe("signMonthlyClose, the steps of one sign", () => {
       findCalls += 1;
       const found = await realFindById?.(input);
       if (findCalls === 2 && found !== undefined) {
-        // A peer moved the row between the sign save and the lock read: the
-        // lock read still sees `signed`, but the row is gone by the lock save.
+        // A peer moved the row between the sign step and the lock read.
         repository.closes[0] = lockedRow({ signedByAccountId: CEO_TWO_ID });
         return found;
       }
@@ -889,7 +907,7 @@ describe("signMonthlyClose, the steps of one sign", () => {
     );
 
     expect(error).toBe(failure);
-    expect(repository.save.mock.calls.map((call) => call[1])).toEqual(["open"]);
+    expect(repository.saveWithAuditEvent.mock.calls.map((call) => call[1])).toEqual(["open"]);
     expect(repository.auditEvents).toHaveLength(0);
   });
 });
@@ -1056,7 +1074,7 @@ describe("lockMonthlyClose, a hostile caller and a bad state", () => {
     );
 
     expect(error).toMatchObject({ reason: "conflict" });
-    expect(repository.save.mock.calls.map((call) => call[1])).toEqual(["signed"]);
+    expect(repository.saveWithAuditEvent.mock.calls.map((call) => call[1])).toEqual(["signed"]);
     expect(repository.auditEvents).toHaveLength(0);
   });
 });

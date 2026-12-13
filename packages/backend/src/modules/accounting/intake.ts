@@ -15,6 +15,7 @@ import {
   type AccountingIntakeDocument,
   type AccountingIntakeDocumentType,
   type AccountingIntakeHistorySource,
+  type AccountingIntakeStatus,
   type AccountingYearFileFacts,
   type AccountingYearFileFilingKind,
   type AccountingYearFileTypeKey,
@@ -36,6 +37,37 @@ export const ACCOUNTING_DUPLICATE_SCAN_CAP_DEFAULT = 500;
 
 /** Queue name of the intake poll lease (FR-6). */
 export const ACCOUNTING_INTAKE_QUEUE_NAME = "accounting-intake-poll";
+
+/**
+ * Validates one accounting intake document status change.
+ * @param from Current stored status.
+ * @param to Requested next status.
+ * @returns The accepted next status.
+ * @throws AccountingSubmissionError when the transition is not allowed.
+ */
+export function accountingIntakeDocumentTransition(
+  from: AccountingIntakeStatus,
+  to: AccountingIntakeStatus,
+): AccountingIntakeStatus {
+  if (from !== "pending" || !["parsed", "failed", "duplicate"].includes(to)) {
+    throw new AccountingSubmissionError("conflict");
+  }
+  return to;
+}
+
+/**
+ * Requires an intake update to win its pending-state compare-and-set.
+ * @param row The updated row.
+ * @returns The updated row.
+ * @throws AccountingSubmissionError when the row did not match.
+ */
+function requirePendingUpdate(
+  row: AccountingIntakeDocument | undefined,
+): AccountingIntakeDocument {
+  if (row === undefined) throw new AccountingSubmissionError("conflict");
+  accountingIntakeDocumentTransition("pending", row.status);
+  return row;
+}
 
 /** MIME type of a native Google Sheet. */
 const GOOGLE_SHEET_MIME_TYPE = "application/vnd.google-apps.spreadsheet";
@@ -997,11 +1029,122 @@ async function replaySeenFile(input: {
   readonly companyId: string;
   readonly file: AccountingDriveFile;
   readonly existing: AccountingIntakeDocument;
-}): Promise<"replayed"> {
+  readonly request?: AccountingIntakeDriveDocumentRequest;
+}): Promise<"parsed" | "duplicate" | "failed" | "replayed"> {
   const { source, evidenceStore, intakeRepository, scope, companyId, file } =
     input;
   const existing = input.existing;
   const body = await fetchDocumentBytes(source, file);
+  if (existing.status === "pending") {
+    const request = input.request;
+    if (request === undefined) throw new AccountingSubmissionError("conflict");
+    if (existing.evidenceReference === null) {
+      const reason =
+        file.byteSize !== undefined &&
+        file.byteSize > ACCOUNTING_INTAKE_SIZE_LIMIT_BYTES
+          ? "The file is above the intake size limit"
+          : "The file type is not an accepted intake type";
+      requirePendingUpdate(
+        await intakeRepository.markFailed({
+          scope,
+          id: existing.id,
+          failureReason: reason,
+        }),
+      );
+      return "failed";
+    }
+    const stored = await evidenceStore.put({
+      companyId,
+      contentType: intakeContentType(file.mimeType),
+      body,
+    });
+    const same = await evidenceStore.sameEvidenceBytes({
+      companyId,
+      leftEvidenceReference: stored.evidenceReference,
+      rightEvidenceReference: existing.evidenceReference,
+    });
+    if (!same) throw new AccountingSubmissionError("conflict");
+
+    const priorSubmission =
+      await request.submissionRepository.findByIdempotencyKey({
+        scope,
+        submittedByAccountId: request.actor.accountId,
+        idempotencyKey: file.id,
+      });
+    if (priorSubmission !== undefined) {
+      requirePendingUpdate(
+        await intakeRepository.markParsed({
+          scope,
+          id: existing.id,
+          submissionId: priorSubmission.id,
+          extraction:
+            existing.extraction === "local-text" ? "local-text" : "model",
+        }),
+      );
+      return "parsed";
+    }
+
+    const candidates = await intakeRepository.listRecentSubmissionEvidence({
+      scope,
+      limit: 500,
+    });
+    const duplicateSubmissionId = await findPassOneDuplicate({
+      evidenceStore,
+      companyId,
+      candidateEvidenceReference: stored.evidenceReference,
+      rows: candidates,
+    });
+    if (duplicateSubmissionId !== undefined) {
+      requirePendingUpdate(
+        await intakeRepository.markDuplicate({
+          scope,
+          id: existing.id,
+          duplicateOfSubmissionId: duplicateSubmissionId,
+          failureReason: "A content duplicate of an earlier submission",
+        }),
+      );
+      return "duplicate";
+    }
+    try {
+      const read = await readDocument({ request, companyId, file, body });
+      const submission = await submitAccountingSubmissionWithOutcome({
+        repository: request.submissionRepository,
+        actor: request.actor,
+        input: toSubmissionInput(read.draft, existing.evidenceReference),
+        idempotencyKey: file.id,
+        compareEvidence: async (compare) =>
+          evidenceStore.sameEvidenceBytes({
+            companyId,
+            leftEvidenceReference: compare.candidateEvidenceReference,
+            rightEvidenceReference: compare.storedEvidenceReference,
+          }),
+      });
+      requirePendingUpdate(
+        await intakeRepository.markParsed({
+          scope,
+          id: existing.id,
+          submissionId: submission.submission.id,
+          extraction: read.extraction,
+        }),
+      );
+      return "parsed";
+    } catch (error) {
+      if (
+        error instanceof AccountingSubmissionError &&
+        error.reason === "conflict"
+      ) {
+        throw error;
+      }
+      requirePendingUpdate(
+        await intakeRepository.markFailed({
+          scope,
+          id: existing.id,
+          failureReason: reviewFailureReason(error) ?? safeFailureReason(),
+        }),
+      );
+      return "failed";
+    }
+  }
   if (existing.evidenceReference === null) {
     await intakeRepository.bumpSighting({
       scope,
@@ -1053,6 +1196,7 @@ async function processFile(input: {
 
   if (existing !== undefined) {
     return replaySeenFile({
+      request,
       source: request.source,
       evidenceStore: request.evidenceStore,
       intakeRepository: request.intakeRepository,
@@ -1145,12 +1289,12 @@ async function processFile(input: {
       extraction: null,
     });
     const inserted = await request.intakeRepository.insert(row);
-    await request.intakeRepository.markDuplicate({
+    requirePendingUpdate(await request.intakeRepository.markDuplicate({
       scope,
       id: inserted.id,
       duplicateOfSubmissionId: duplicateSubmissionId,
       failureReason: "A content duplicate of an earlier submission",
-    });
+    }));
     return "duplicate";
   }
 
@@ -1191,12 +1335,12 @@ async function processFile(input: {
       extraction,
     });
     const inserted = await request.intakeRepository.insert(row);
-    await request.intakeRepository.markParsed({
+    requirePendingUpdate(await request.intakeRepository.markParsed({
       scope,
       id: inserted.id,
       submissionId: submission.submission.id,
       extraction,
-    });
+    }));
     return "parsed";
   } catch (error) {
     if (
@@ -1217,11 +1361,11 @@ async function processFile(input: {
       extraction: null,
     });
     const inserted = await request.intakeRepository.insert(row);
-    await request.intakeRepository.markFailed({
+    requirePendingUpdate(await request.intakeRepository.markFailed({
       scope,
       id: inserted.id,
       failureReason: reviewFailureReason(error) ?? safeFailureReason(),
-    });
+    }));
     return "failed";
   }
 }
@@ -1251,11 +1395,11 @@ async function failFile(input: {
     extraction: null,
   });
   const inserted = await input.request.intakeRepository.insert(row);
-  await input.request.intakeRepository.markFailed({
+  requirePendingUpdate(await input.request.intakeRepository.markFailed({
     scope: { companyId: input.request.actor.companyId },
     id: inserted.id,
     failureReason: input.failureReason,
-  });
+  }));
   return "failed";
 }
 

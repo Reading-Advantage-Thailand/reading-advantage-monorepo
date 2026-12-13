@@ -268,6 +268,40 @@ export function createPostgresAccountingMonthlyCloseRepository(input: {
       return toAccountingMonthlyClose(row);
     },
 
+    async saveWithAuditEvent(
+      close: AccountingMonthlyClose,
+      expectedStatus: string,
+      event: AccountingMonthlyCloseAuditEvent,
+    ): Promise<AccountingMonthlyClose | undefined> {
+      return sql.begin(async (transaction) => {
+        const rows = await transaction<AccountingMonthlyCloseRow[]>`
+          update accounting_monthly_closes
+          set status = ${close.status},
+            report_evidence_reference = ${close.reportEvidenceReference},
+            signed_by_account_id = ${close.signedByAccountId},
+            signed_by_role = ${close.signedByRole},
+            signed_at = ${close.signedAt},
+            locked_at = ${close.lockedAt}
+          where id = ${close.id}
+            and scope_company_id = ${close.scopeCompanyId}
+            and status = ${expectedStatus}
+          returning *
+        `;
+        const [row] = rows;
+        if (row === undefined) return undefined;
+        await transaction`
+          insert into accounting_monthly_close_audit_events (
+            id, close_id, action, actor_account_id, actor_role, reason, created_at
+          ) values (
+            ${event.id}, ${event.closeId}, ${event.action},
+            ${event.actorAccountId}, ${event.actorRole}, ${event.reason},
+            ${event.createdAt}
+          )
+        `;
+        return toAccountingMonthlyClose(row);
+      });
+    },
+
     async listByScope(
       scope: Readonly<FinanceOperationScope>,
     ): Promise<readonly AccountingMonthlyClose[]> {
