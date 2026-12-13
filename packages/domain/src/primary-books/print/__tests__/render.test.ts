@@ -85,7 +85,7 @@ describe("renderPrintLesson", () => {
   it("gives the template only fields that the print data or the render step supplies", () => {
     const derived: string[] = ["lesson_number", "series_name", "series_level", "series_tagline", "article_image_url", "article_images", "qr_code_url", "writing_qr_code_url", "images_hero", "images_vocabulary", "images_writing_prompt", "images_inline"];
     // Workbooks sets `header_strip` from a render option (cover insert); the app sets no option.
-    derived.push("header_strip");
+    derived.push("header_strip", "lesson_sections", "answer_key_mc", "answer_key_vocab", "answer_key_sentence", "answer_key_page", "look", "chibi_quest", "number", "crossword", "word_search");
     const supplied = new Set([...Object.keys(legacyWorkbookLessonSchema.shape), "writing_practice_url", ...Object.keys(printLesson.lesson), ...derived]);
     const used = new Set<string>();
     type Node = { type: string; path?: { original: string; data?: boolean; depth?: number; parts?: unknown[] }; params?: Node[]; hash?: { pairs: { value: Node }[] }; program?: { body: Node[] }; inverse?: { body: Node[] }; body?: Node[] };
@@ -112,6 +112,9 @@ describe("renderPrintLesson", () => {
       }
     };
     walk((Handlebars.parse(PRINT_KIT.template) as unknown as { body: Node[] }).body, false);
+    for (const partial of Object.values(PRINT_KIT.partials)) {
+      walk((Handlebars.parse(partial) as unknown as { body: Node[] }).body, false);
+    }
     expect(used.size).toBeGreaterThan(10);
     expect([...used].filter((name) => !supplied.has(name))).toEqual([]);
   });

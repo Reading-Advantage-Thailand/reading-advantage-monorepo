@@ -15,6 +15,20 @@ const A4_PAGE = "210mm 297mm";
 /** Thai glyph range of the Sarabun faces (Workbooks `THAI`). */
 const THAI = "U+0E01-0E5B, U+200C-200D, U+25CC";
 const BLANK = '<span class="blank"></span>';
+const DEFAULT_SECTION_IDS = [
+  "before-you-read", "key-vocabulary", "read-the-article", "collect-vocabulary", "deep-reading-notes",
+  "collect-sentences", "comprehension-check", "short-answer", "vocabulary-practice", "sentence-practice",
+  "writing-practice", "language-questions", "lesson-reflection",
+];
+const CHIBI_QUEST_SERIES = new Set([
+  "Quest 5", "Quest 6.1", "Quest 6.2", "Adventure 7.1", "Adventure 7.2", "Adventure 8.1",
+  "Adventure 8.2", "Adventure 8.3", "Adventure 9.1", "Adventure 9.2", "Adventure 9.3",
+]);
+const CHIBI_FONT_FACES: Array<[string, string, number, string?]> = [
+  ["Fredoka", "fredoka-latin-500-normal.woff2", 500], ["Fredoka", "fredoka-latin-600-normal.woff2", 600], ["Fredoka", "fredoka-latin-700-normal.woff2", 700],
+  ["Mitr", "mitr-thai-400-normal.woff2", 400, THAI], ["Mitr", "mitr-thai-500-normal.woff2", 500, THAI], ["Mitr", "mitr-thai-700-normal.woff2", 700, THAI],
+  ["Quicksand", "quicksand-latin-400-normal.woff2", 400], ["Quicksand", "quicksand-latin-500-normal.woff2", 500], ["Quicksand", "quicksand-latin-700-normal.woff2", 700],
+];
 
 type FontStyle = "normal" | "italic";
 /** One static print font face: family, weights and styles, and the file name pattern in `public/print-fonts/`. */
@@ -35,6 +49,13 @@ function fontFaceCss(): string {
       ([weight, style]) =>
         `@font-face { font-family: '${family}'; font-weight: ${weight}; font-style: ${style}; src: url(/print-fonts/${slug}-${subset}-${weight}-${style}.woff2) format('woff2');${range ? ` unicode-range: ${range};` : ""} }`,
     ),
+  ).join("\n");
+}
+
+/** The font face rules for the Chibi Quest look. */
+function chibiFontFaceCss(): string {
+  return CHIBI_FONT_FACES.map(([family, file, weight, range]) =>
+    `@font-face { font-family: '${family}'; font-weight: ${weight}; font-style: normal; src: url(/print-fonts/${file}) format('woff2');${range ? ` unicode-range: ${range};` : ""} }`,
   ).join("\n");
 }
 
@@ -107,7 +128,7 @@ type Lesson = PrintLesson["lesson"] & Record<string, unknown>;
  * @param print The print data of one lesson.
  * @returns The Handlebars context.
  */
-function prepareLessonData(print: PrintLesson): Record<string, unknown> {
+function prepareLessonData(print: PrintLesson, look: "classic" | "chibi-quest"): Record<string, unknown> {
   const lesson = print.lesson as Lesson;
   const legacy = Array.isArray(lesson.article_image_url) ? (lesson.article_image_url as unknown[]) : [];
   const articleImages: Img[] =
@@ -135,6 +156,7 @@ function prepareLessonData(print: PrintLesson): Record<string, unknown> {
   }));
   const inline: Record<string, Img[]> = {};
   for (const img of articleImages) if (img.position.startsWith("inline-para-")) (inline[img.position] ??= []).push(img);
+  const ids = DEFAULT_SECTION_IDS;
   return {
     ...lesson,
     lesson_number: `Lesson ${print.lessonNumber}`,
@@ -149,6 +171,13 @@ function prepareLessonData(print: PrintLesson): Record<string, unknown> {
     images_vocabulary: articleImages.filter((i) => i.position === "vocabulary"),
     images_writing_prompt: articleImages.filter((i) => i.position === "writing-prompt"),
     images_inline: inline,
+    lesson_sections: ids.map((id, index) => ({ id, number: index + 1, partial: `primary/${id}` })),
+    answer_key_mc: ids.includes("comprehension-check"),
+    answer_key_vocab: ids.includes("vocabulary-practice"),
+    answer_key_sentence: ids.includes("sentence-practice"),
+    answer_key_page: ids.some((id) => ["comprehension-check", "vocabulary-practice", "sentence-practice"].includes(id)),
+    look,
+    chibi_quest: look === "chibi-quest",
     ...(lesson.vocab_fill ? { vocab_fill: vocabFill } : {}),
   };
 }
@@ -158,7 +187,18 @@ hbs.registerHelper("icon", (name: string, options: Handlebars.HelperOptions) =>
   new hbs.SafeString(icon(name, options.hash?.filled === true)),
 );
 hbs.registerHelper("concat", (...args: unknown[]) => args.slice(0, -1).join(""));
+for (const [name, partial] of Object.entries(PRINT_KIT.partials)) hbs.registerPartial(name, partial);
 const compiled = hbs.compile(PRINT_KIT.template);
+
+/**
+ * Selects the print look from an explicit override or the series name.
+ * @param print The print data.
+ * @returns The selected print look.
+ */
+export function printLookOf(print: Pick<PrintLesson, "seriesName" | "look">): "classic" | "chibi-quest" {
+  if (print.look) return print.look;
+  return CHIBI_QUEST_SERIES.has(print.seriesName) ? "chibi-quest" : "classic";
+}
 
 /** The Workbooks commit of the print kit. The print page shows it as a small footer. */
 export const PRINT_KIT_COMMIT: string = PRINT_KIT.commit;
@@ -173,12 +213,17 @@ export const PRINT_KIT_COMMIT: string = PRINT_KIT.commit;
  */
 export function renderPrintLesson(input: RenderPrintLessonInput): string {
   const { printLesson, locale } = renderPrintLessonInputSchema.parse(input);
-  const theme = themeColors(printLesson.seriesName);
+  const look = printLookOf(printLesson);
+  const theme = look === "chibi-quest" ? PRINT_KIT.chibiTheme : themeColors(printLesson.seriesName);
   const css = PRINT_KIT.css
     .replaceAll(PRINT_THEME_TOKENS.primary, theme.primary)
     .replaceAll(PRINT_THEME_TOKENS.secondary, theme.secondary)
     .replaceAll(PRINT_THEME_TOKENS.gradient, theme.gradient);
-  const lessonHtml = `<div id="lesson-0" class="lesson-section">${compiled(prepareLessonData(printLesson))}</div>`;
+  const lessonHtml = `<div id="lesson-0" class="lesson-section">${compiled(prepareLessonData(printLesson, look))}</div>`;
+  const chibiStyle = look === "chibi-quest"
+    ? `  <style data-look="chibi-quest">\n${chibiFontFaceCss()}\n${PRINT_KIT.chibiCss}\n  </style>\n`
+    : "";
+  const bodyTag = look === "chibi-quest" ? '<body class="look-chibi-quest">' : "<body>";
   return renderPrintLessonOutputSchema.parse(`<!DOCTYPE html>
 <html lang="${locale}">
 <head>
@@ -190,8 +235,8 @@ ${fontFaceCss()}
   <style>
     ${css}
   </style>
-${PRINT_BRIDGE_SHIM}</head>
-<body>
+${chibiStyle}${PRINT_BRIDGE_SHIM}</head>
+${bodyTag}
   ${lessonHtml}
   
 </body>

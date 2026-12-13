@@ -21,6 +21,9 @@ const KIT_PATHSPEC = [
   PRINT_KIT_PATHS.icons,
   PRINT_KIT_PATHS.styles,
   PRINT_KIT_PATHS.utils,
+  PRINT_KIT_PATHS.chibiStyles,
+  PRINT_KIT_PATHS.partialsDir,
+  PRINT_KIT_PATHS.sharedPartialsDir,
   PRINT_KIT_PATHS.fontsDir,
 ];
 
@@ -60,6 +63,22 @@ export function renderKitCss(stylesSource: string): string {
 }
 
 /**
+ * Evaluates an exported Workbooks TypeScript value without loading runtime dependencies.
+ * @param source TypeScript source to evaluate.
+ * @param name Export name to read.
+ * @returns The exported value.
+ * @throws When the source does not export the requested value.
+ */
+function evaluateKitExport<T>(source: string, name: string): T {
+  const js = transformSync(source, { loader: "ts", format: "cjs", target: "es2022" }).code;
+  const mod: { exports: Record<string, unknown> } = { exports: {} };
+  new Function("exports", "require", "module", js)(mod.exports, () => ({}), mod);
+  const value = mod.exports[name];
+  if (value === undefined) throw new Error(`chibi-quest-styles.ts has no ${name}`);
+  return value as T;
+}
+
+/**
  * Reads the kit files at one Workbooks commit.
  * @param workbooks Path of the Workbooks repository (read only).
  * @param commit Commit id to read.
@@ -74,8 +93,20 @@ export function buildKit(workbooks: string, commit: string): { kit: PrintKit; fo
     .map((n) => n.trim().split("/").pop() ?? "")
     .filter((n) => PRINT_FONT_FILE.test(n));
   const fonts = new Map(names.map((n) => [n, gitBuffer(workbooks, ["show", `${full}:${PRINT_KIT_PATHS.fontsDir}${n}`])]));
+  const partials: Record<string, string> = {};
+  for (const [group, path] of [["primary", PRINT_KIT_PATHS.partialsDir], ["shared", PRINT_KIT_PATHS.sharedPartialsDir]] as const) {
+    const files = git(workbooks, ["ls-tree", "--name-only", full, path]).split("\n").map((file) => file.trim()).filter((file) => file.endsWith(".html"));
+    for (const entry of files) {
+      const file = entry.startsWith(path) ? entry.slice(path.length) : entry;
+      partials[`${group}/${file.slice(0, -".html".length)}`] = show(`${path}${file}`);
+    }
+  }
+  const chibiStyles = show(PRINT_KIT_PATHS.chibiStyles);
   const kit = printKitSchema.parse({
     template: show(PRINT_KIT_PATHS.template),
+    partials,
+    chibiCss: evaluateKitExport<() => string>(chibiStyles, "getChibiQuestStyles")(),
+    chibiTheme: evaluateKitExport<Record<string, string>>(chibiStyles, "CHIBI_QUEST_THEME"),
     iconsSource: show(PRINT_KIT_PATHS.icons),
     utilsSource: show(PRINT_KIT_PATHS.utils),
     css: renderKitCss(show(PRINT_KIT_PATHS.styles)),

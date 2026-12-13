@@ -19,7 +19,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/session", () => ({ currentUser: async () => mocks.user }));
 vi.mock("@reading-advantage/db", () => ({ db: {} }));
 vi.mock("@reading-advantage/domain/primary-books", () => ({ getPrintLesson: mocks.getPrintLesson }));
-vi.mock("@reading-advantage/domain/primary-books/print", () => ({ renderPrintLesson: mocks.renderPrintLesson, PRINT_KIT_COMMIT: "08bb160b8cfb4b95252546e6fd0e9ccc31fe3817" }));
+vi.mock("@reading-advantage/domain/primary-books/print", () => ({ renderPrintLesson: mocks.renderPrintLesson, PRINT_KIT_COMMIT: "d9a83b24e981c754364b7fe919456b1e0abad243" }));
 vi.mock("@/lib/observability/logger", () => ({ logger: { error: mocks.logError } }));
 vi.mock("../../page", () => ({ loadTeacherLesson: mocks.loadTeacherLesson }));
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("NOT_FOUND"); } }));
@@ -69,12 +69,12 @@ describe("print lesson page", () => {
   it("shows the kit commit and the data commit in a small footer", async () => {
     mocks.getPrintLesson.mockResolvedValue({ title: "The Big Storm", printLesson: { packageKey: "o3-2/5", workbooksCommit: "1234567890abcdef1234567890abcdef12345678" } });
     await renderPage();
-    expect(document.querySelector("[data-print-provenance]")).toHaveTextContent("Kit 08bb160 · Data 1234567");
+    expect(document.querySelector("[data-print-provenance]")).toHaveTextContent("Kit d9a83b2 · Data 1234567");
   });
 
   it("shows a dash when the data has no commit", async () => {
     await renderPage();
-    expect(document.querySelector("[data-print-provenance]")).toHaveTextContent("Kit 08bb160 · Data -");
+    expect(document.querySelector("[data-print-provenance]")).toHaveTextContent("Kit d9a83b2 · Data -");
   });
 
   it("shows no footer without print data", async () => {

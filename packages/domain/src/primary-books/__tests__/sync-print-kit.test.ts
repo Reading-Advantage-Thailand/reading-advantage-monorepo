@@ -10,6 +10,14 @@ export function getPrintStyles(theme: ThemeColors, opts: { pageSize?: string; co
   const { pageSize = '210mm 285mm', cover = true } = opts;
   return \`@page { size: \${pageSize}; margin: 20mm; } h1 { color: \${theme.primary}; border: 1px solid \${theme.secondary}; background: \${theme.gradient}; } \${cover ? '.cover{}' : ''}\`;
 }`;
+const CHIBI_STYLES = `export const CHIBI_QUEST_THEME = { primary: '#5c391a', secondary: '#a8781a', gradient: '#5c391a' };
+export function getChibiQuestStyles(): string { return ':root { --cq-wood-dark: #5c391a; }'; }`;
+const PARTIAL_NAMES = [
+  "primary/before-you-read", "primary/collect-sentences", "primary/collect-vocabulary", "primary/comprehension-check",
+  "primary/deep-reading-notes", "primary/key-vocabulary", "primary/language-questions", "primary/lesson-reflection",
+  "primary/read-the-article", "primary/sentence-practice", "primary/short-answer", "primary/vocabulary-practice",
+  "primary/writing-practice", "shared/crossword", "shared/word-search",
+];
 
 let root: string;
 let wb: string;
@@ -35,6 +43,8 @@ beforeEach(() => {
   put("dashboard/lib/document-wrapper/icons.ts", "/* ISC License */\nexport const x = 1;");
   put("dashboard/lib/document-wrapper/styles.ts", STYLES);
   put("dashboard/lib/document-wrapper/utils.ts", "export const y = 2;");
+  put("dashboard/lib/document-wrapper/chibi-quest-styles.ts", CHIBI_STYLES);
+  for (const name of PARTIAL_NAMES) put(`dashboard/templates/partials/${name}.html`, `<p>${name}</p>`);
   put("dashboard/assets/print-fonts/open-sans-latin-400-normal.woff2", "font");
   put("dashboard/assets/print-fonts/OFL-open-sans.txt", "OFL");
   put("dashboard/assets/print-fonts/README.md", "skip me");

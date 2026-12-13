@@ -10,6 +10,9 @@ export const PRINT_KIT_PATHS = {
   icons: "dashboard/lib/document-wrapper/icons.ts",
   styles: "dashboard/lib/document-wrapper/styles.ts",
   utils: "dashboard/lib/document-wrapper/utils.ts",
+  chibiStyles: "dashboard/lib/document-wrapper/chibi-quest-styles.ts",
+  partialsDir: "dashboard/templates/partials/primary/",
+  sharedPartialsDir: "dashboard/templates/partials/shared/",
   fontsDir: "dashboard/assets/print-fonts/",
 } as const;
 
@@ -24,6 +27,12 @@ export const PRINT_THEME_TOKENS = {
 export const printKitSchema = z.object({
   /** Handlebars source of the primary template. */
   template: z.string().min(1),
+  /** Handlebars partial sources, keyed by their group and section id. */
+  partials: z.record(z.string(), z.string().min(1)),
+  /** CSS for the Chibi Quest look. */
+  chibiCss: z.string().min(1),
+  /** Theme colors for the Chibi Quest look. */
+  chibiTheme: z.object({ primary: z.string(), secondary: z.string(), gradient: z.string() }),
   /** TypeScript source of the Lucide icon map (keeps its ISC header). */
   iconsSource: z.string().min(1),
   /** TypeScript source of the shared helpers (theme colors, HTML escape). */
@@ -65,6 +74,8 @@ export const printLessonSchema = z
     lesson: printWorkbookLessonSchema,
     /** The Workbooks commit of the export (the importer sets it from `--workbooks-commit`). */
     workbooksCommit: z.string().regex(/^[0-9a-f]{7,40}$/).optional(),
+    /** Optional explicit print look. */
+    look: z.enum(["classic", "chibi-quest"]).optional(),
   })
   .refine((value) => value.packageKey.endsWith(`/${value.lessonNumber}`), {
     message: "lessonNumber does not match packageKey",
