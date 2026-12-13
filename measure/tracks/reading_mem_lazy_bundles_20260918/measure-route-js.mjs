@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 // Prints the initial client JS size of chosen routes from a finished `next build`.
-// Usage: node measure-route-js.mjs <distDir> [--json]
+// Usage: node measure-route-js.mjs <distDir> [--json] [--lazy] [--assert-lazy] [--marker-chunks] [--diff <otherDistDir>]
 // Initial JS of a route = rootMainFiles of build-manifest.json + every file listed
 // in entryJSFiles of the route's page_client-reference-manifest.js (page, layouts,
 // error boundaries). Lazy chunks (next/dynamic after load) are not listed there.
-import { readFileSync, existsSync } from "node:fs";
+//   --lazy           per-phase, per-game marker table for the lesson route (initial set and whole build)
+//   --assert-lazy    like --lazy; exit 1 when a lazy marker is in the lesson initial set or in no chunk
+//   --marker-chunks  size of every chunk of the whole build that holds a marker of MARKERS
+//   --diff <dist>    gzip bytes per route of <dist> minus <distDir> (build-to-build noise)
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { join } from "node:path";
 import vm from "node:vm";
@@ -21,11 +25,40 @@ export const ROUTES = [
   "student/vocabulary",
 ];
 
+export const LESSON_ROUTE = "student/lesson/[articleId]";
+
 export const MARKERS = {
   konva: "Konva",
   muiRating: "MuiRating",
   lodash: "__lodash_hash_undefined__",
   recharts: "recharts-wrapper",
+};
+
+// One string for each lazy unit. The string is unique in the source of apps/reading-advantage
+// (checked 2026-12-13) and occurs in exactly one chunk of the baseline build. Phases 7, 8, 9,
+// and 11 are thin wrappers, so their marker comes from the component that the phase renders.
+export const PHASE_MARKERS = {
+  phase1: "p-4 bg-gray-100 dark:bg-gray-800 rounded-xl border-l-4 border-blue-500",
+  phase2: "Audio not available or error occurred",
+  phase3: "mt-2 text-xs text-green-600 dark:text-green-400",
+  phase4: "font-semibold text-indigo-800 dark:text-indigo-200 mb-3",
+  phase5: "Audio data loaded",
+  phase6: "Translation API call failed, continuing with empty translations",
+  phase7: "Failed to fetch quiz data:",
+  phase8: "h-12 w-12 text-red-500 mx-auto mb-4",
+  phase9: "Failed to fetch flashcards",
+  phase10: "Error initializing Phase 10:",
+  phase11: "Failed to save session progress",
+  phase12: "Missing translations detected, generating translations...",
+  phase13: "h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500",
+  phase14: "Needs Practice",
+};
+
+export const GAME_MARKERS = {
+  wizardZombie: "/games/vocabulary/wizard-vs-zombie/player_3x3_pose_sheet.png",
+  runeMatch: "/games/vocabulary/rune-match/runes/rune_base_3x2_pose_sheet.png",
+  dragonFlight: "/games/vocabulary/dragon-flight/gates-3x3-sheet-facing-up.png",
+  magicDefense: "magicDefense.defenseBriefing",
 };
 
 /**
@@ -48,6 +81,19 @@ export function entryChunks(manifestText) {
 }
 
 /**
+ * Lists the initial chunks of one route.
+ * @param dist Path of the build output folder.
+ * @param route Route path under app/[locale]/(student)/.
+ * @param rootMain Chunks of rootMainFiles from build-manifest.json.
+ * @returns Chunk paths relative to the dist folder, or null when the route has no manifest.
+ */
+export function routeChunks(dist, route, rootMain) {
+  const file = join(dist, "server/app/[locale]/(student)", route, "page_client-reference-manifest.js");
+  if (!existsSync(file)) return null;
+  return [...new Set([...rootMain, ...entryChunks(readFileSync(file, "utf8"))])];
+}
+
+/**
  * Measures one route.
  * @param dist Path of the build output folder.
  * @param route Route path under app/[locale]/(student)/.
@@ -55,9 +101,8 @@ export function entryChunks(manifestText) {
  * @returns Chunk count, raw bytes, gzip bytes, and marker hit counts.
  */
 export function measureRoute(dist, route, rootMain) {
-  const file = join(dist, "server/app/[locale]/(student)", route, "page_client-reference-manifest.js");
-  if (!existsSync(file)) return { route, missing: true };
-  const chunks = [...new Set([...rootMain, ...entryChunks(readFileSync(file, "utf8"))])];
+  const chunks = routeChunks(dist, route, rootMain);
+  if (!chunks) return { route, missing: true };
   let raw = 0;
   let gz = 0;
   const hits = Object.fromEntries(Object.keys(MARKERS).map((k) => [k, 0]));
@@ -73,16 +118,118 @@ export function measureRoute(dist, route, rootMain) {
   return { route, chunks: chunks.length, raw, gzip: gz, hits };
 }
 
+/**
+ * Reads every JS file under static/chunks of the build.
+ * @param dist Path of the build output folder.
+ * @returns One entry for each file: the path relative to the dist folder and the buffer.
+ */
+export function wholeBuildChunks(dist) {
+  const out = [];
+  const walk = (rel) => {
+    for (const e of readdirSync(join(dist, rel), { withFileTypes: true })) {
+      const r = join(rel, e.name);
+      if (e.isDirectory()) walk(r);
+      else if (e.name.endsWith(".js")) out.push({ path: r, buf: readFileSync(join(dist, r)) });
+    }
+  };
+  walk("static/chunks");
+  return out;
+}
+
+/**
+ * Counts, for each lazy marker, the chunks of the lesson initial set and of the whole build.
+ * A lazy unit is split correctly when its initial count is 0 and its whole-build count is 1 or more.
+ * @param dist Path of the build output folder.
+ * @param rootMain Chunks of rootMainFiles from build-manifest.json.
+ * @returns One row for each marker: name, initial chunk count, whole-build chunk count.
+ */
+export function lazyReport(dist, rootMain) {
+  const initial = (routeChunks(dist, LESSON_ROUTE, rootMain) ?? []).map((c) => readFileSync(join(dist, c), "utf8"));
+  const whole = wholeBuildChunks(dist).map((c) => c.buf.toString("utf8"));
+  const all = { ...PHASE_MARKERS, ...GAME_MARKERS };
+  return Object.entries(all).map(([name, marker]) => ({
+    name,
+    initial: initial.filter((t) => t.includes(marker)).length,
+    whole: whole.filter((t) => t.includes(marker)).length,
+  }));
+}
+
+/**
+ * Lists the chunks of the whole build that hold a marker of MARKERS.
+ * @param dist Path of the build output folder.
+ * @returns For each marker name, the raw and gzip bytes (level 9) of each holding chunk, largest first.
+ */
+export function markerChunks(dist) {
+  const chunks = wholeBuildChunks(dist).map((c) => ({
+    raw: c.buf.length,
+    gzip: gzipSync(c.buf, { level: 9 }).length,
+    text: c.buf.toString("utf8"),
+  }));
+  return Object.fromEntries(
+    Object.entries(MARKERS).map(([k, m]) => [
+      k,
+      chunks
+        .filter((c) => c.text.includes(m))
+        .map(({ raw, gzip }) => ({ raw, gzip }))
+        .sort((a, b) => b.raw - a.raw),
+    ]),
+  );
+}
+
+/**
+ * Reads the root main chunks of a build.
+ * @param dist Path of the build output folder.
+ * @returns The rootMainFiles list of build-manifest.json.
+ */
+export function readRootMain(dist) {
+  return JSON.parse(readFileSync(join(dist, "build-manifest.json"), "utf8")).rootMainFiles ?? [];
+}
+
+/**
+ * Computes the gzip difference of each route between two builds.
+ * @param rowsA Rows of the first build, from measureRoute.
+ * @param rowsB Rows of the second build, from measureRoute.
+ * @returns One row for each route: raw and gzip bytes of B minus A.
+ */
+export function diffRows(rowsA, rowsB) {
+  return rowsA.map((a, i) => {
+    const b = rowsB[i];
+    return a.missing || b.missing
+      ? { route: a.route, missing: true }
+      : { route: a.route, rawDiff: b.raw - a.raw, gzipDiff: b.gzip - a.gzip };
+  });
+}
+
 if (process.argv[1] && process.argv[1].endsWith("measure-route-js.mjs")) {
   const dist = process.argv[2];
   if (!dist) {
-    console.error("usage: node measure-route-js.mjs <distDir> [--json]");
+    console.error(
+      "usage: node measure-route-js.mjs <distDir> [--json] [--lazy] [--assert-lazy] [--marker-chunks] [--diff <otherDistDir>]",
+    );
     process.exit(2);
   }
-  const bm = JSON.parse(readFileSync(join(dist, "build-manifest.json"), "utf8"));
-  const rootMain = bm.rootMainFiles ?? [];
+  const rootMain = readRootMain(dist);
   const rows = ROUTES.map((r) => measureRoute(dist, r, rootMain));
-  if (process.argv.includes("--json")) console.log(JSON.stringify(rows, null, 2));
+  const flag = (f) => process.argv.includes(f);
+  if (flag("--lazy") || flag("--assert-lazy")) {
+    const report = lazyReport(dist, rootMain);
+    console.log("marker | lesson initial chunks | whole-build chunks");
+    for (const r of report) console.log(`${r.name} | ${r.initial} | ${r.whole}`);
+    const bad = report.filter((r) => r.initial > 0 || r.whole === 0);
+    if (flag("--assert-lazy") && bad.length) {
+      console.error(`lazy check failed: ${bad.map((r) => r.name).join(", ")}`);
+      process.exit(1);
+    }
+  } else if (flag("--marker-chunks")) {
+    for (const [k, list] of Object.entries(markerChunks(dist)))
+      console.log(`${k}: ${list.length} chunks | ${list.map((c) => `${c.raw}/${c.gzip}`).join(" ")}`);
+  } else if (flag("--diff")) {
+    const other = process.argv[process.argv.indexOf("--diff") + 1];
+    const otherRows = ROUTES.map((r) => measureRoute(other, r, readRootMain(other)));
+    console.log("route | raw bytes diff | gzip bytes diff (other minus first)");
+    for (const d of diffRows(rows, otherRows))
+      console.log(d.missing ? `${d.route} | MISSING` : `${d.route} | ${d.rawDiff} | ${d.gzipDiff}`);
+  } else if (flag("--json")) console.log(JSON.stringify(rows, null, 2));
   else {
     console.log("route | chunks | raw bytes | gzip bytes | konva/muiRating/lodash/recharts chunk hits");
     for (const r of rows)
