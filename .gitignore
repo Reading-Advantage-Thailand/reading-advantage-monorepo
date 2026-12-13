@@ -35,6 +35,7 @@ pnpm-debug.log*
 
 # Testing
 coverage
+.vitest
 .nyc_output
 
 # Misc

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -45,31 +46,36 @@ interface VitestJsonSummary {
 }
 
 function runPeerSuite(files: string[]): VitestJsonSummary {
-  const result = spawnSync(
-    process.execPath,
-    [VITEST_ENTRY, "run", "--reporter=json", ...files],
-    {
-      cwd: PACKAGE_ROOT,
-      encoding: "utf8",
-      env: { ...process.env, CI: "true" },
-    },
-  );
-  if (result.error || result.signal || result.status !== 0) {
-    throw new Error(
-      `Vitest failed with status ${result.status} and signal ${result.signal}. ` +
-        `error: ${result.error?.message ?? "none"}\n` +
-        `stdout:\n${result.stdout ?? ""}\nstderr:\n${result.stderr ?? ""}`,
+  // Vitest 5 writes the JSON reporter to a file, not to stdout.
+  const outputDir = mkdtempSync(resolve(tmpdir(), "types-guard-"));
+  const outputFile = resolve(outputDir, "result.json");
+  try {
+    const result = spawnSync(
+      process.execPath,
+      [
+        VITEST_ENTRY,
+        "run",
+        "--reporter=json",
+        `--outputFile.json=${outputFile}`,
+        ...files,
+      ],
+      {
+        cwd: PACKAGE_ROOT,
+        encoding: "utf8",
+        env: { ...process.env, CI: "true" },
+      },
     );
+    if (result.error || result.signal || result.status !== 0) {
+      throw new Error(
+        `Vitest failed with status ${result.status} and signal ${result.signal}. ` +
+          `error: ${result.error?.message ?? "none"}\n` +
+          `stdout:\n${result.stdout ?? ""}\nstderr:\n${result.stderr ?? ""}`,
+      );
+    }
+    return JSON.parse(readFileSync(outputFile, "utf8")) as VitestJsonSummary;
+  } finally {
+    rmSync(outputDir, { recursive: true, force: true });
   }
-  const output = result.stdout ?? "";
-  const jsonStart = output.indexOf("{");
-  if (jsonStart === -1) {
-    throw new Error(
-      `Vitest JSON reporter produced no JSON. stdout:\n${output}\nstderr:\n${result.stderr ?? ""}`,
-    );
-  }
-  const parsed = JSON.parse(output.slice(jsonStart)) as VitestJsonSummary;
-  return parsed;
 }
 
 describe("Wave 2 Phase 3 — @reading-advantage/types regression guard", () => {
