@@ -1,17 +1,18 @@
 # Baseline: Memory — Lazy Lesson Bundles
 
-Track ID: `reading_mem_lazy_bundles_20260918`. Task 1.1. Date: 2026-12-13.
+Track ID: `reading_mem_lazy_bundles_20260918`. Task 1.1. Date: 2026-12-13. Revised after the spec review (noise floor, per-unit markers, marker-chunk numbers).
 
 ## Conditions
 
-- Tree: `master` at `c2c72ba26`. No code change in `apps/reading-advantage` since `73e8dfc68`. The tree holds uncommitted files of other streams. None is under `apps/reading-advantage/`.
+- Code tree: the last commit that changed `apps/` or `packages/` is `3250a801f`. No code change in `apps/reading-advantage` since `73e8dfc68`. This is the commit of record for the code. Build 1 ran with `HEAD` at `c2c72ba26`. Build 2 ran with `HEAD` at `2457c9044`. The diff `c2c72ba26..2457c9044` outside `measure/` is empty, so both builds use one code tree.
+- The tree holds uncommitted files of other streams. None is under `apps/reading-advantage/`. The changed files under `packages/advantage-play-kit-3d` are not imported by this app.
 - Next.js 16.5.1 (Turbopack). `apps/reading-advantage/package.json` build script: `cross-env NODE_OPTIONS=--max-old-space-size=8192 next build`.
-- Bundle analyzer: `@next/bundle-analyzer` is not a dependency (no match in `apps/reading-advantage/package.json` or `pnpm-lock.yaml`). Task 1.4 adds it.
+- Bundle analyzer: no dependency is added. Task 1.4 runs `next analyze --output --snapshot baseline` (built into Next 16.5.1).
 - Route table of `next build`: it lists each route with a type mark (`ƒ` dynamic, `○` static) and no size columns. The text `First Load JS` appears 0 times in the build log. This is the behavior of Next 16, not a failure of this build. So the numbers below come from the measure script.
 
 ## Command of record
 
-Step 1 (build, 2026-12-13, start 16:36:38Z, end about 16:37:14Z, build exit 0, about 36 seconds including the heavy-run slot wait):
+Step 1 (build 1, 2026-12-13, start 16:36:38Z, end about 16:37:14Z, build exit 0, about 36 seconds including the heavy-run slot wait):
 
 ```bash
 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && export NEXT_DIST_DIR=.next/bundle-baseline && pnpm build'
@@ -19,15 +20,23 @@ Step 1 (build, 2026-12-13, start 16:36:38Z, end about 16:37:14Z, build exit 0, a
 
 The build log was written to a scratch file outside the repository. Output folder: `apps/reading-advantage/.next/bundle-baseline` (git-ignored, kept for the Task 1.3 reproduction check).
 
-Step 2 (measure):
+Plain form without the wrapper:
+
+```bash
+cd apps/reading-advantage && export NEXT_DIST_DIR=.next/bundle-baseline && pnpm build
+```
+
+Step 2 (measure, from the repository root; before Task 1.3 the script is in the track folder):
 
 ```bash
 cd apps/reading-advantage && node ../../measure/tracks/reading_mem_lazy_bundles_20260918/measure-route-js.mjs .next/bundle-baseline
 ```
 
+After Task 1.3 the script is `apps/reading-advantage/scripts/measure-route-js.mjs`, and the command is `node scripts/measure-route-js.mjs .next/bundle-baseline` from the app folder.
+
 ## Initial client JS per route
 
-Initial JS = `rootMainFiles` plus every `entryJSFiles` chunk of the route manifest (page, layouts, error boundaries). Bytes are exact file sizes; gzip uses level 9. Marker columns count chunks of the initial set that contain the marker string.
+Initial JS = `rootMainFiles` plus every `entryJSFiles` chunk of the route manifest (page, layouts, error boundaries). Bytes are exact file sizes; gzip uses level 9. Marker columns count chunks of the initial set that contain the marker string. Build 1 and build 2 give the same rows, except the 1-byte gzip differences in `## Noise floor`. The table shows build 1.
 
 | Route (`app/[locale]/(student)/...`) | Chunks | Raw bytes | Gzip bytes | Konva | MuiRating | lodash | recharts |
 |---|---|---|---|---|---|---|---|
@@ -43,23 +52,52 @@ Initial JS = `rootMainFiles` plus every `entryJSFiles` chunk of the route manife
 
 Route table lines of the build log for these routes (type mark only, no sizes): `ƒ /[locale]/student/dashboard`, `ƒ /[locale]/student/lesson/[articleId]`, `ƒ /[locale]/student/read`, `ƒ /[locale]/student/read/[articleId]`, `ƒ /[locale]/student/reports`, `ƒ /[locale]/student/sentences`, `ƒ /[locale]/student/stories`, `ƒ /[locale]/student/stories/[storyId]/[chapterNumber]`, `ƒ /[locale]/student/vocabulary`.
 
+## Noise floor
+
+Build 2 of the unchanged tree: label `bundle-baseline-2`, 2026-12-13, start 16:54:21Z, end 16:54:51Z, build exit 0, about 30 seconds.
+
+```bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && export NEXT_DIST_DIR=.next/bundle-baseline-2 && pnpm build'
+cd apps/reading-advantage && node ../../measure/tracks/reading_mem_lazy_bundles_20260918/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-baseline-2
+```
+
+| Route | Raw bytes diff | Gzip bytes diff |
+|---|---|---|
+| `student/lesson/[articleId]` | 0 | 0 |
+| `student/dashboard` | 0 | 0 |
+| `student/reports` | 0 | 0 |
+| `student/read/[articleId]` | 0 | 0 |
+| `student/read` | 0 | 0 |
+| `student/stories` | 0 | 0 |
+| `student/stories/[storyId]/[chapterNumber]` | 0 | 0 |
+| `student/sentences` | 0 | -1 |
+| `student/vocabulary` | 0 | +1 |
+
+- The whole build holds 214 chunks in `static/chunks`. All 214 have equal raw size in both builds. Total raw bytes: 8,414,070 in both. Three chunks have a different file name and a gzip size that differs by 1 or 2 bytes. Total gzip bytes: 2,547,428 and 2,547,426.
+- The noise floor is 0 raw bytes and 1 gzip byte per route. The script gave the same output on two runs over one build folder.
+- Targets T-3 and T-4 of `spec.md` use this floor.
+
+## Per-unit markers (lesson route, build 1)
+
+The script holds one marker string for each unit (`PHASE_MARKERS`, `GAME_MARKERS`). Command: `--lazy`. Result for each of the 18 markers (`phase1` to `phase14`, `wizardZombie`, `runeMatch`, `dragonFlight`, `magicDefense`): initial chunks 1, whole-build chunks 1. After the change, each marker must show initial 0 and whole 1 or more (`--assert-lazy` exits 0). Before the change `--assert-lazy` exits 1, so the check can fail.
+
 ## Marker chunks (whole build, `static/chunks`)
 
-| Chunk | Raw bytes | Gzip bytes | Markers |
-|---|---|---|---|
-| `3ubug7bcq7yv1.js` | 593,943 | 145,417 | `Konva`, `react-konva`, `MuiRating` |
-| `0gf2hr833b7h2.js` | 248,242 | 73,368 | `recharts-wrapper` |
-| `3oh_nflhjb94c.js` | 67,593 | 16,913 | `MuiRating` |
-| `431_bard-jl2z.js` | 77,373 | 27,100 | `MuiRating` |
-| `1tbkmf-14r4wb.js` | 48,323 | 16,556 | lodash |
-| `3kosavnr81swv.js` | 31,052 | 10,279 | lodash |
-| `2zk-saj9d1z6g.js` | 27,669 | 8,998 | lodash |
-| `0cm_5g4kuh4ej.js` | 14,904 | 4,705 | lodash |
+Command: `--marker-chunks`. Raw and gzip bytes (level 9, the script method). Chunk file names change with each build, so the table uses marker names.
+
+| Marker | Chunks | Raw / gzip bytes of each chunk, largest first |
+|---|---|---|
+| `Konva` | 1 | 593,943 / 146,158 (the same chunk also holds `react-konva` and `MuiRating`) |
+| `recharts-wrapper` | 1 | 248,242 / 73,558 |
+| `MuiRating` | 3 | 593,943 / 146,158; 77,373 / 27,181; 67,593 / 16,947 |
+| `__lodash_hash_undefined__` | 4 | 48,323 / 16,687; 31,052 / 10,343; 27,669 / 9,035; 14,904 / 4,718 |
+
+An earlier version of this table used another gzip method and gave smaller numbers (for example 145,417 and 73,368). The script numbers above replace them. Build 2 gives the same numbers.
 
 ## Notes
 
 - The numbers of `student/sentences` and `student/vocabulary` show no lodash marker in the initial set, because `components/tabs.tsx` and `components/vocabulary/tabs-vocabulary.tsx` already load those tabs with `next/dynamic`. The lodash swap still removes the lodash module from their lazy chunk.
-- A stale build from 2026-12-12 in `apps/reading-advantage/.next` gave a lesson route gzip of 612,943 and a dashboard gzip of 443,620 with the same script. It is not the baseline of record. Its source commit is unknown, so it does not show build-to-build stability.
+- A stale build from 2026-12-12 in `apps/reading-advantage/.next` gave a lesson route gzip of 612,943 and a dashboard gzip of 443,620 with the same script. Its source commit is unknown. It is not the baseline of record. It does not show the noise floor.
 - The numbers prove initial JS of the route entry only. They do not prove runtime heap. The audit target is memory, and the heap effect needs a browser check, which is outside this track.
 
 ## Facts changed (for the PM)
