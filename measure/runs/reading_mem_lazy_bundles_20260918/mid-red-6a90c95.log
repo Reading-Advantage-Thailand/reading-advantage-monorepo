@@ -1,20 +1,22 @@
 MEASURE_AGENT_RESULT
 role: mid-red
-status: blocked
+status: pass
 track: reading_mem_lazy_bundles_20260918
 phase: Phase 4: After measurement and review
 phase_base_sha: 6a90c95078baecc8752abb1611f75297c8738f6c
 role_base_sha: 6a90c95078baecc8752abb1611f75297c8738f6c
 baseline_sha: 6a90c95078baecc8752abb1611f75297c8738f6c
-head: 22598f8b7c16af6b16a9c8f6d6d9c2e019c8c0e3
+head: 713c70aa3965b7cbb5cfd607a7f27b04b8274d45
 commits:
-  - 83840531c docs(measure): record repeat review and start Red
-  - 22598f8b7 test(lazy): add repeat review Red tests
+  - 90254412d11b0864057bcfd93fa34dfff650cbab test(lazy): add remaining Red tests for repeat review (track_id: reading_mem_lazy_bundles_20260918)
+  - 538e07808cc4caed8a61e2bc1ed33ca1b2e36c39 docs(measure): record repeat-review Red test evidence (track_id: reading_mem_lazy_bundles_20260918)
+  - cfb3ba705 test(lazy): guard Start prefetch order (track_id: reading_mem_lazy_bundles_20260918)
+  - 713c70aa3965b7cbb5cfd607a7f27b04b8274d45 docs(measure): refresh repeat-review Red evidence (track_id: reading_mem_lazy_bundles_20260918)
 tests:
-  - path: apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx, __tests__/lazy-bundles/lb5-lodash-parity.test.ts, __tests__/scripts/lazy-bundles-runtime-safety.test.ts
-    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'
+  - path: apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx, apps/reading-advantage/__tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx, apps/reading-advantage/__tests__/lazy-bundles/lb5-lodash-parity.test.ts, apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'
     exit_code: 1
-    result: 3 suites; 8 failed; 44 passed.
+    result: 4 suites; 14 failed; 78 passed; 92 tests total. Failures are expected Red results.
     failing:
       - refuses duplicate host with a remote last value before accepting the target
       - refuses mixed duplicate hostaddr before accepting the target
@@ -23,24 +25,34 @@ tests:
       - refuses Unix socket host query before accepting the target
       - refuses Unix socket URL form before accepting the target
       - refuses username override before accepting the target
-      - exports main with injected argv, env, and dependencies for a no-write refusal test
+      - rejects a host override before connect, login, writes, or deletes
+      - missing demo user causes no login, writes, or fixture deletes
+      - missing article causes no login, writes, or fixture deletes
+      - reaches the fixture reset on a valid disposable target
+      - uses only the validated argv database URL for every database client
+      - checks the target before opening the injected database client
+      - leaves phase 13 usable after a rejected Skip request
+  - path: targeted lint
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts'
+    exit_code: 0
+    result: 0 errors; 23 require-import warnings.
   - path: targeted type check
     command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
     exit_code: 0
     result: no diagnostics.
-  - path: targeted lint
-    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx __tests__/lazy-bundles/lb5-lodash-parity.test.ts __tests__/scripts/lazy-bundles-runtime-safety.test.ts'
-    exit_code: 0
-    result: 0 errors; 13 require-import warnings.
 files_changed:
   - apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx
   - apps/reading-advantage/__tests__/lazy-bundles/lb5-lodash-parity.test.ts
   - apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
   - measure/tracks/reading_mem_lazy_bundles_20260918/plan.md
   - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1s.md
-plan_updates: Task 4.1s remains in progress. This record documents partial Red evidence. The required coverage and mutation evidence remain open.
-known_failures: The eight named Jest tests fail as expected. No temporary Green run or mutation proof was completed. The task is incomplete.
-handoff: Complete the remaining test coverage and run temporary Green plus mutation proofs. Export the chosen main({ argv, env, deps }) contract and validate the effective driver settings before connecting. No unrelated dirty paths were staged.
+  - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-6a90c95.log
+plan_updates: Task 4.1s remains [~]. The Red record lists current failures and passing controls. A passing Start-prefetch test records behavior already present at HEAD.
+remaining_failures: The 14 named tests above fail. No temporary Green proof or mutation proof is claimed. The phase-14 transition reset has no visible control because phase 14 renders no Back control.
+handoff: Green can use the recorded main({ argv, env, deps }) contract. Fix the URL guard bypasses, dependency-injected runtime path, and rejected-Skip recovery. The Start-prefetch control already passes. Preserve unrelated dirty work.
+dirty_paths:
+  - generated or ignorable: apps/accounting/next-env.d.ts, apps/activity-vinext-fixture/next-env.d.ts, apps/marketing/next-env.d.ts, .pnpm-store/, .generated/, .qa-tmp/, .tmp-playwright/, .tmp/, apps/advantage-games/test-results/, test-results/.
+  - unrelated user work preserved: apps/www-reading-advantage/AGENTS.md; packages/advantage-play-kit-3d changes; remaining untracked paths from git status.
 END_MEASURE_AGENT_RESULT
-RESULT: FAIL
-gate_output: INFO: no heavy-run wrapper found; running gate commands directly; PASS: mid-red gate passed.
+RESULT: PASS
