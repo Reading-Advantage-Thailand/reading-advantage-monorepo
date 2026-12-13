@@ -648,6 +648,8 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
           elapsedTime: elapsedTime,
         }),
       });
+    } catch {
+      // A rejected Skip request leaves Back and Next usable; the lesson stays where it is
     } finally {
       // Keep transition state for a bit longer to prevent rapid changes and fetching
       setTimeout(() => setIsTransitioning(false), 500);

@@ -12,6 +12,7 @@
 // R4 (failed phase chunk, fresh lesson), R5 (failed game chunk).
 // The script prints one line for each case and exits 1 when a case fails. It prints no credential.
 /* global console, process, setTimeout, URL */
+import { pathToFileURL } from "node:url";
 import { chromium, request as playwrightRequest } from "@playwright/test";
 import pg from "pg";
 import { GAME_MARKERS, PHASE_MARKERS, wholeBuildChunks } from "./measure-route-js.mjs";
@@ -98,25 +99,29 @@ export function parseArgs(argv, env = process.env) {
 const DEMO_USERNAME = "demo-student-a1";
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
+// Query keys that keep the target on the URL host. Any other key can move the host, port, user, or database.
+const SAFE_QUERY_KEYS = new Set(["sslmode", "application_name", "connect_timeout"]);
+const POSTGRES_PROTOCOLS = new Set(["postgres:", "postgresql:"]);
+
 /**
- * Tests whether a host name or a socket path is local.
- * @param host A host name, an IP address, or an absolute socket directory.
+ * Tests whether a host name is a local TCP host. A socket path is not local.
+ * @param host A host name or an IP address.
  * @returns True when the host is local.
  */
 function isLocalHost(host) {
-  return LOCAL_HOSTS.has(host) || host.startsWith("/");
+  return LOCAL_HOSTS.has(host);
 }
 
 /**
- * Refuses a run that could write outside the demo fixture. It runs before the first fixture write and reads no database.
- * @param input The raw command line words, the environment, the demo user row, and the article row.
+ * Refuses a database target that is not a disposable local TCP database. It reads no database.
+ * The installed pg parser lets a query key replace the URL host, so every key that can move the target is refused.
+ * @param input The raw command line words and the environment.
  * @param input.argv Command line words after the script path.
  * @param input.env Environment values.
- * @param input.demoUser The users row of the demo username, or null when it is missing.
- * @param input.article The articles row of the fixture article, or null when it is missing.
- * @throws When the database is not explicit, disposable and local, when the server is not local, or when the demo user or the article is missing.
+ * @returns The validated settings of parseArgs.
+ * @throws When the database is not explicit, disposable and local, or when the server is not local.
  */
-export function validateFixtureSafety({ argv, env, demoUser, article }) {
+export function validateDatabaseTarget({ argv, env }) {
   const cfg = parseArgs(argv, env);
   if (!cfg.dbUrl) {
     throw new Error("an explicit disposable local database is required: pass --db-url (an inherited DATABASE_URL is not used)");
@@ -132,13 +137,39 @@ export function validateFixtureSafety({ argv, env, demoUser, article }) {
   } catch {
     throw new Error("the database URL and the base URL must be valid URLs");
   }
-  const hosts = [db.hostname, db.searchParams.get("host"), db.searchParams.get("hostaddr")].filter(Boolean);
-  if (hosts.length === 0 || !hosts.every(isLocalHost)) {
-    throw new Error("the database must be a disposable local database (host localhost or 127.0.0.1)");
+  if (!POSTGRES_PROTOCOLS.has(db.protocol)) {
+    throw new Error("the database target must use the postgres protocol");
+  }
+  const keys = [...db.searchParams.keys()];
+  const moving = keys.filter((key) => !SAFE_QUERY_KEYS.has(key) && key !== "host" && key !== "hostaddr");
+  if (moving.length > 0) {
+    throw new Error(`the database target must stay on the URL host: remove the query key ${moving.join(", ")}`);
+  }
+  const overrides = keys.filter((key) => key === "host" || key === "hostaddr");
+  if (overrides.length > 1) {
+    throw new Error("the database target must name one local host: remove the duplicate or mixed host and hostaddr keys");
+  }
+  const hosts = [db.hostname, ...overrides.map((key) => db.searchParams.get(key))];
+  if (!hosts.every((host) => host && isLocalHost(host))) {
+    throw new Error("the database must be a disposable local TCP database (host localhost or 127.0.0.1)");
   }
   if (!isLocalHost(server.hostname)) {
     throw new Error("the runtime server must be local (host localhost or 127.0.0.1)");
   }
+  return cfg;
+}
+
+/**
+ * Refuses a run that could write outside the demo fixture. It runs before the first fixture write and reads no database.
+ * @param input The raw command line words, the environment, the demo user row, and the article row.
+ * @param input.argv Command line words after the script path.
+ * @param input.env Environment values.
+ * @param input.demoUser The users row of the demo username, or null when it is missing.
+ * @param input.article The articles row of the fixture article, or null when it is missing.
+ * @throws When the database is not explicit, disposable and local, when the server is not local, or when the demo user or the article is missing.
+ */
+export function validateFixtureSafety({ argv, env, demoUser, article }) {
+  const cfg = validateDatabaseTarget({ argv, env });
   if (!demoUser || demoUser.username !== DEMO_USERNAME) {
     throw new Error(`demo user ${DEMO_USERNAME} not found in the database`);
   }
@@ -178,12 +209,13 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Builds the object that holds the database client and the lesson API of one user and article.
- * @param cfg Settings with a database URL, a user id, and an article id.
- * @param api Playwright API request context with the login cookie.
+ * @param cfg Settings with the validated database URL, a user id, and an article id.
+ * @param api API client with the login cookie.
+ * @param database The database client factory.
  * @returns The fixture helpers and a close function.
  */
-async function createFixture(cfg, api) {
-  const db = new pg.Client({ connectionString: cfg.dbUrl });
+async function createFixture(cfg, api, database) {
+  const db = database.createClient({ connectionString: cfg.dbUrl });
   await db.connect();
   const path = `/api/v1/lesson/${cfg.user}?articleId=${cfg.article}`;
   const fixture = {
@@ -537,24 +569,84 @@ async function caseR5(env) {
 }
 
 /**
+ * Builds the API client of the runtime check. The Playwright request context opens at login.
+ * @param base The base URL of the runtime server.
+ * @returns The client with login, get, post, put, delete, and dispose.
+ */
+function createApiClient(base) {
+  let context;
+  return {
+    /** Logs in and returns the storage state with the login cookie. */
+    async login({ username, password }) {
+      context = await playwrightRequest.newContext({ baseURL: base });
+      const login = await context.post("/api/auth/login", { data: { username, password } });
+      if (!login.ok()) throw new Error(`login failed with status ${login.status()}`);
+      return context.storageState();
+    },
+    get: (path, options) => context.get(path, options),
+    post: (path, options) => context.post(path, options),
+    put: (path, options) => context.put(path, options),
+    delete: (path, options) => context.delete(path, options),
+    /** Closes the request context when it opened. */
+    dispose: async () => context?.dispose(),
+  };
+}
+
+/**
  * Runs the five cases and prints one line for each.
- * @param cfg Settings of parseArgs.
- * @param options The raw command line words and the environment for the safety check.
+ * @param env The run environment with the settings, the login state, the browser, and the fixture.
+ * @returns The number of failed cases.
+ */
+async function runAllCases(env) {
+  const chunks = wholeBuildChunks(env.cfg.dist).map((c) => ({ path: c.path, text: c.buf.toString("utf8") }));
+  const caseEnv = { ...env, chunks };
+  const cases = [
+    ["R1", caseR1],
+    ["R2", caseR2],
+    ["R3", caseR3],
+    ["R4", caseR4],
+    ["R5", caseR5],
+  ];
+  let failed = 0;
+  for (const [name, run] of cases) {
+    try {
+      console.log(`PASS ${name} ${await run(caseEnv)}`);
+    } catch (error) {
+      failed++;
+      console.log(`FAIL ${name} ${error.message}`);
+    }
+  }
+  return failed;
+}
+
+/**
+ * Runs the runtime check against the validated disposable database.
+ * The settings come only from argv and env. Every database client uses the validated --db-url.
+ * @param input The command line words, the environment, and the injected dependencies.
+ * @param input.argv Command line words after the script path.
+ * @param input.env Environment values.
+ * @param input.deps Optional replacements: database.createClient, api (login, get, post, put, delete, dispose), browser.launch, and runCases.
  * @returns The process exit code: 0 when every case passed, 1 otherwise, 2 for a setup error.
  */
-export async function main(cfg, { argv = [], env: processEnv = {} } = {}) {
-  if (!cfg.dbUrl) {
-    console.error("no database URL: pass --db-url (an inherited DATABASE_URL is not used)");
+export async function main({ argv = [], env = {}, deps = {} } = {}) {
+  let cfg;
+  try {
+    // Check the target before the first database connection.
+    cfg = validateDatabaseTarget({ argv, env });
+  } catch (error) {
+    console.error(`runtime check stopped: ${error.message}`);
     return 2;
   }
-  const chunks = wholeBuildChunks(cfg.dist).map((c) => ({ path: c.path, text: c.buf.toString("utf8") }));
-  const api = await playwrightRequest.newContext({ baseURL: cfg.base });
-  const browser = await chromium.launch();
+  const database = deps.database ?? { createClient: (options) => new pg.Client(options) };
+  const api = deps.api ?? createApiClient(cfg.base);
+  const browserLauncher = deps.browser ?? chromium;
+  const runCases = deps.runCases ?? runAllCases;
+  let browser;
   let fixture;
   let failed = 0;
   try {
-    // Read the demo user and the article, then validate them before the first write.
-    const probe = new pg.Client({ connectionString: cfg.dbUrl });
+    // Read the demo user and the article, then validate them before login and before the first write.
+    const probe = database.createClient({ connectionString: cfg.dbUrl });
     await probe.connect();
     let demoUser;
     let article;
@@ -566,44 +658,27 @@ export async function main(cfg, { argv = [], env: processEnv = {} } = {}) {
     } finally {
       await probe.end();
     }
-    validateFixtureSafety({ argv, env: processEnv, demoUser, article });
+    validateFixtureSafety({ argv, env, demoUser, article });
     cfg.article = article.id;
     cfg.user = demoUser.id;
-    const login = await api.post("/api/auth/login", { data: { username: cfg.username, password: cfg.password } });
-    if (!login.ok()) throw new Error(`login failed with status ${login.status()}`);
-    const state = await api.storageState();
+    const state = await api.login({ username: cfg.username, password: cfg.password });
+    browser = await browserLauncher.launch();
     console.log(`lazy-bundles runtime check: base ${cfg.base}, dist ${cfg.dist}, article ${cfg.article}, user ${cfg.user}`);
-    fixture = await createFixture(cfg, api);
-    const env = { cfg, state, browser, chunks, fixture };
-    const cases = [
-      ["R1", caseR1],
-      ["R2", caseR2],
-      ["R3", caseR3],
-      ["R4", caseR4],
-      ["R5", caseR5],
-    ];
-    for (const [name, run] of cases) {
-      try {
-        console.log(`PASS ${name} ${await run(env)}`);
-      } catch (error) {
-        failed++;
-        console.log(`FAIL ${name} ${error.message}`);
-      }
-    }
+    fixture = await createFixture(cfg, api, database);
+    failed = (await runCases({ cfg, state, browser, fixture })) ?? 0;
     await fixture.resetLesson();
   } catch (error) {
     console.error(`runtime check stopped: ${error.message}`);
     return 2;
   } finally {
     await fixture?.close();
-    await browser.close();
+    await browser?.close();
     await api.dispose();
   }
   console.log(failed === 0 ? "RESULT: 5 of 5 cases passed" : `RESULT: ${failed} of 5 cases failed`);
   return failed === 0 ? 0 : 1;
 }
 
-if (process.argv[1] && process.argv[1].endsWith("lazy-bundles-runtime-check.mjs")) {
-  const argv = process.argv.slice(2);
-  process.exit(await main(parseArgs(argv), { argv, env: process.env }));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exit(await main({ argv: process.argv.slice(2), env: process.env }));
 }
