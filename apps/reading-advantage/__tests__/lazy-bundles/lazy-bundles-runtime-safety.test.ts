@@ -5,7 +5,7 @@ const scriptPath = resolve(__dirname, "../../scripts/lazy-bundles-runtime-check.
 
 function runNodeCase(body: string): string {
   return execFileSync(process.execPath, ["--input-type=module", "-e", `
-    const { validateFixtureSafety, main } = await import(${JSON.stringify(scriptPath)});
+    const { validateFixtureSafety, validateDatabaseTarget, main } = await import(${JSON.stringify(scriptPath)});
     try {
       ${body}
       console.log("ACCEPTED");
@@ -16,15 +16,21 @@ function runNodeCase(body: string): string {
 }
 
 function runMainCase({
-  dbUrl = "postgres://u:p@localhost/ra_lazy_demo",
+  dbUrl = "postgresql://postgres:pw@localhost:5544/postgres",
   user = { id: "demo-id", username: "demo-student-a1" },
   article = { id: "article-id" },
   operationalDbUrl = dbUrl,
+  base = "http://localhost:3111",
+  username = "demo-student-a1",
+  failedCases = 0,
 }: {
   dbUrl?: string;
   user?: { id: string; username: string } | null;
   article?: { id: string } | null;
   operationalDbUrl?: string;
+  base?: string;
+  username?: string;
+  failedCases?: number;
 } = {}): { error?: string; result?: unknown; messages: string[]; events: string[]; connections: string[] } {
   const script = `
     const events = [];
@@ -34,7 +40,7 @@ function runMainCase({
     const originalError = console.error;
     console.log = (...args) => messages.push(args.join(" "));
     console.error = (...args) => messages.push(args.join(" "));
-    const input = ${JSON.stringify({ dbUrl, user, article, operationalDbUrl })};
+    const input = ${JSON.stringify({ dbUrl, user, article, operationalDbUrl, base, username, failedCases })};
     const database = {
       createClient({ connectionString }) {
         connections.push(connectionString);
@@ -72,11 +78,11 @@ function runMainCase({
       },
       browser: { async launch() { events.push("browser"); return { async close() {} }; } },
       cfg: { dbUrl: input.operationalDbUrl },
-      async runCases() {},
+      async runCases() { return input.failedCases; },
     };
     try {
       const result = await main({
-        argv: ["--base", "http://localhost:3111", "--db-url", input.dbUrl],
+        argv: ["--base", input.base, "--username", input.username, "--db-url", input.dbUrl],
         env: {},
         deps,
       });
@@ -138,7 +144,7 @@ describe("lazy bundle runtime fixture safety", () => {
 
   it("rejects a host override before connect, login, writes, or deletes", () => {
     const result = runMainCase({
-      dbUrl: "postgres://u:p@localhost/db?host=localhost&host=db.example.com",
+      dbUrl: "postgresql://postgres:pw@localhost:5544/postgres?host=localhost&host=db.example.com",
     });
     expect(result.events).toEqual([]);
     expect(result.connections).toEqual([]);
@@ -167,17 +173,17 @@ describe("lazy bundle runtime fixture safety", () => {
 
   it("uses only the validated argv database URL for every database client", () => {
     const result = runMainCase({
-      dbUrl: "postgres://u:p@localhost/ra_lazy_demo",
+      dbUrl: "postgresql://postgres:pw@localhost:5544/postgres",
       operationalDbUrl: "postgres://u:p@remote.example.com/other",
     });
     expect(result.error).toBeUndefined();
     expect(result.connections.length).toBeGreaterThan(0);
-    expect(result.connections.every((url) => url === "postgres://u:p@localhost/ra_lazy_demo")).toBe(true);
+    expect(result.connections.every((url) => url === "postgresql://postgres:pw@localhost:5544/postgres")).toBe(true);
   });
 
   it("checks the target before opening the injected database client", () => {
     const result = runMainCase({
-      dbUrl: "postgres://u:p@localhost/db?hostaddr=127.0.0.1&hostaddr=10.0.0.8",
+      dbUrl: "postgresql://postgres:pw@localhost:5544/postgres?hostaddr=127.0.0.1&hostaddr=10.0.0.8",
     });
     expect(result.events).not.toContain("connect");
     expect(result.events).not.toContain("login");
@@ -204,7 +210,7 @@ describe("lazy bundle runtime fixture safety", () => {
 
   it("rejects a DATABASE_URL that differs from the validated argv target", () => {
     const result = runNodeCase(`validateFixtureSafety({
-      argv: ${JSON.stringify(argvFor("postgres://user:pass@localhost/ra_lazy_demo"))},
+      argv: ${JSON.stringify(argvFor("postgresql://postgres:pw@localhost:5544/postgres"))},
       env: { DATABASE_URL: "postgres://user:pass@db.example.com/other" },
       demoUser: ${JSON.stringify(validUser)},
       article: ${JSON.stringify(validArticle)},
@@ -214,13 +220,60 @@ describe("lazy bundle runtime fixture safety", () => {
 
   it("requires the demo user and article before any fixture write", () => {
     const input = `{
-      argv: ["--base", "http://localhost:3111", "--db-url", "postgres://localhost/ra_lazy_demo"],
+      argv: ["--base", "http://localhost:3111", "--db-url", "postgresql://postgres:pw@localhost:5544/postgres"],
       env: {},
     }`;
     const missingUser = runNodeCase(`validateFixtureSafety({ ...${input}, demoUser: null, article: { id: "article-id" } })`);
     expect(missingUser).toMatch(/demo user/i);
     const missingArticle = runNodeCase(`validateFixtureSafety({ ...${input}, demoUser: { id: "demo-id", username: "demo-student-a1" }, article: null })`);
     expect(missingArticle).toMatch(/article/i);
+  });
+
+  it.each([
+    ["missing explicit port", "postgresql://postgres:pw@localhost/postgres"],
+    ["missing explicit database", "postgresql://postgres:pw@localhost:5544"],
+    ["default PostgreSQL port", "postgresql://postgres:pw@localhost:5432/postgres"],
+    ["non-disposable database name", "postgresql://postgres:pw@localhost:5544/ordinary_local"],
+  ])("refuses %s regardless of PG environment defaults", (_label, dbUrl) => {
+    const result = runNodeCase(`validateDatabaseTarget({
+      argv: ${JSON.stringify(argvFor(dbUrl))},
+      env: { PGPORT: "5544", PGDATABASE: "postgres" },
+    })`);
+    expect(result).not.toBe("ACCEPTED");
+  });
+
+  it("accepts the explicit postgres disposable fixture control", () => {
+    expect(runNodeCase(`validateDatabaseTarget({
+      argv: ${JSON.stringify(argvFor("postgresql://postgres:pw@localhost:5544/postgres"))},
+      env: { PGPORT: "5432", PGDATABASE: "prod" },
+    })`)).toBe("ACCEPTED");
+  });
+
+  it.each(["https://db.example.com:3111", "http://db.example.com:3111", "http://localhost:3111"])(
+    "validates --base host and scheme before creating a remote API client: %s",
+    (base) => {
+      const result = runMainCase({ base });
+      if (base.includes("db.example.com")) {
+        expect(result.result).toBe(2);
+        expect(result.events).toEqual([]);
+      } else {
+        expect(result.events).toContain("login");
+      }
+    },
+  );
+
+  it("refuses a wrong --username before login or any fixture write", () => {
+    const result = runMainCase({ username: "teacher" });
+    expect(result.result).toBe(2);
+    expect(result.events).not.toContain("login");
+    expect(result.events).not.toContain("delete");
+    expect(result.events.filter((event) => event.startsWith("api-write:"))).toEqual([]);
+  });
+
+  it("returns a non-zero result when an injected case fails", () => {
+    const result = runMainCase({ failedCases: 1 });
+    expect(result.result).toBe(1);
+    expect(result.error).toBeUndefined();
   });
 
 });
