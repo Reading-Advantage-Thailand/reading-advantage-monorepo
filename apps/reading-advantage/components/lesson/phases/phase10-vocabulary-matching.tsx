@@ -18,13 +18,53 @@ import {
   Trophy,
 } from "lucide-react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useGameStore, VocabularyItem } from "@/store/useGameStore";
 
-// Game Components - Imports
-import { WizardZombieGame } from "@/components/games/vocabulary/wizard-vs-zombie/WizardZombieGame";
-import { RuneMatchGame } from "@/components/games/vocabulary/rune-match/RuneMatchGame";
-import { DragonFlightGame } from "@/components/games/vocabulary/dragon-flight/DragonFlightGame";
-import { GameContainer as MagicDefenseGame } from "@/components/games/game/GameContainer";
+/**
+ * Panel that shows while a game bundle loads.
+ * @returns The loading panel with a spinner.
+ */
+function GameLoadingPanel() {
+  return (
+    <div
+      data-testid="game-loading"
+      className="w-full h-full flex items-center justify-center bg-slate-950"
+    >
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-700 border-t-slate-200" />
+    </div>
+  );
+}
+
+// Game Components - loaded on demand, each in its own bundle
+const WizardZombieGame = dynamic(
+  () =>
+    import("@/components/games/vocabulary/wizard-vs-zombie/WizardZombieGame").then(
+      (m) => m.WizardZombieGame,
+    ),
+  { ssr: false, loading: () => <GameLoadingPanel /> },
+);
+const RuneMatchGame = dynamic(
+  () =>
+    import("@/components/games/vocabulary/rune-match/RuneMatchGame").then(
+      (m) => m.RuneMatchGame,
+    ),
+  { ssr: false, loading: () => <GameLoadingPanel /> },
+);
+const DragonFlightGame = dynamic(
+  () =>
+    import("@/components/games/vocabulary/dragon-flight/DragonFlightGame").then(
+      (m) => m.DragonFlightGame,
+    ),
+  { ssr: false, loading: () => <GameLoadingPanel /> },
+);
+const MagicDefenseGame = dynamic(
+  () =>
+    import("@/components/games/game/GameContainer").then(
+      (m) => m.GameContainer,
+    ),
+  { ssr: false, loading: () => <GameLoadingPanel /> },
+);
 
 interface Phase10VocabularyMatchingProps {
   userId: string;
