@@ -31,6 +31,6 @@
     "@reading-advantage/db": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "7.0.2",
-    "vitest": "4.1.8"
+    "vitest": "5.1.2"
   }
 }

@@ -600,6 +600,8 @@ Avoid relying exclusively on Playwright or UI testing.
 - **Mocking**: Mock the DB layer with `vi.fn()` — no real Postgres for unit tests
 - **Mock DB helper**: `packages/domain/src/__tests__/mock-db.ts`
 - **CI gate**: `pnpm turbo run test` must exit 0
+- **Inner loops**: Red and Green inner loops run `vitest --changed <base>` (Vitest 5.1: runs only the tests that a change can affect); add `--since-last-run` for a re-run.
+- **Gates**: gates (role gates, phase acceptance, closeout) run the full suite, never `--changed`.
 
 ---
 

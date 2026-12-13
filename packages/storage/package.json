@@ -32,6 +32,6 @@
     "@types/node": "catalog:",
     "aws-sdk-client-mock": "^4.1.0",
     "typescript": "7.0.2",
-    "vitest": "4.1.8"
+    "vitest": "5.1.2"
   }
 }

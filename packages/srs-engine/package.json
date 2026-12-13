@@ -76,6 +76,6 @@
     "@reading-advantage/knowledge-space-core": "workspace:*",
     "@vitest/coverage-v8": "catalog:",
     "typescript": "7.0.2",
-    "vitest": "4.1.8"
+    "vitest": "5.1.2"
   }
 }
