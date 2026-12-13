@@ -60,8 +60,29 @@ The reports provide mutation descriptions, not reproducible mutation edit script
 
 ## Verification
 
-The changed test suites ran once through the required heavy runner. This run used the test revision before three assertion corrections. Jest exited 1 with 2 suites, 4 failed, and 90 passed (94 total). ESLint exited 0 with 20 `require()` warnings. `check-types` exited 0.
+The runtime safety test lives at `apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts`. There is one copy.
 
-The four failures included test-authoring defects. The safety probe did not import `validateDatabaseTarget`. The Back test asserted phase 4 rather than the destination phase. The Skip test started at phase 1, which has no Skip button. I corrected these assertions after the run.
+The final Red command ran through the required heavy runner. Jest exited 1. It ran 19 suites: 18 passed and 1 failed. It ran 266 tests: 262 passed and 4 failed.
 
-I did not rerun the changed tests. The final revision's expected Red failures and passing controls remain unverified. The run therefore does not prove the final test revision fails only for the requested product defects.
+The four expected failures are:
+
+| Finding | Failing test |
+|---|---|
+| A3-1 / B3-1 | `refuses missing explicit port regardless of PG environment defaults` |
+| A3-1 / B3-1 | `refuses missing explicit database regardless of PG environment defaults` |
+| A3-1 / B3-1 | `refuses default PostgreSQL port regardless of PG environment defaults` |
+| A3-1 / B3-1 | `refuses non-disposable database name regardless of PG environment defaults` |
+
+The B3-2 tests pass at HEAD. The tests for A3-2, A3-3, and A3-4 also pass at HEAD. They are guards for the named mutations. The next round must prove them with mutation runs.
+
+ESLint exited 0 with 20 `require()` warnings. `check-types` exited 0.
+
+## Temporary implementation proof
+
+I temporarily changed only `scripts/lazy-bundles-runtime-check.mjs`. The validator required an explicit port other than 5432 and a database named `postgres` or prefixed `ra-lazy-`. It rejected an invalid database target, a remote base, and a non-demo username before login or writes. The existing `main` returned 1 for a failed case.
+
+With this temporary implementation, the full targeted set passed: 19 suites and 266 tests. I restored the script with `git checkout -- apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs`. The runtime script and lesson progress bar have no production changes.
+
+Green notes: enforce the database rule before creating the database client. Reject remote `--base` before creating the API client. Reject a wrong username before writes. Keep the existing non-zero failure result. Do not change the bar for this Red task; its tests pass at HEAD and need mutation proof.
+
+The disposable database rule is exact: explicit port, port is not 5432, and database name equals `postgres` or begins `ra-lazy-`. The accepted control is `postgresql://postgres:pw@localhost:5544/postgres`. Missing port or database must fail even when `PGPORT` or `PGDATABASE` supplies a value.
