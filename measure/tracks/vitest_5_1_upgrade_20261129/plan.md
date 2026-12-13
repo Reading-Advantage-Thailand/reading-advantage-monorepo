@@ -11,7 +11,19 @@ Started 2026-12-13: typescript7_native_migration_20260710 is archived (2026-12-0
   - Lockfile resolves `vitest` to `4.1.8` only (44 importers); `@vitest/ui` to `4.1.9` (1 importer).
   - Latest 5.1.x is `5.1.2` (2026-11-25). Peers: `vite ^6.4 || ^7 || ^8` (repo has `8.1.6`), Node `^22.12 || ^24 || >=26` (repo CI and Docker use 22). No Vite or Node change needed; `@types/node` 20 gives a peer warning only.
   - Jest workspaces: `apps/advantage-games`, `apps/reading-advantage`, `packages/reading-advantage-scripts`.
-- [~] 1.2 Upgrade all vitest pins (and @vitest/* companions) to 5.1.x in one change; refresh the lockfile.
-- [ ] 1.3 Full suite on 5.1: every workspace with a vitest test script passes, or each failure matches the pre-upgrade failure set by name.
+- [x] 1.2 Upgrade all vitest pins (and @vitest/* companions) to 5.1.x in one change; refresh the lockfile. `ba18e090d`
+  - Evidence: branch `deps/vitest-5-1` (pushed, not merged), worktree `/home/daniebo/Desktop/rama-worktrees/vitest-5-1`. Upgrade commit `ba18e090d`; a test fix follows in `82b3f9182` (task 1.3).
+  - Pins changed to `5.1.2`: `pnpm-workspace.yaml` override `vitest` and catalog `@vitest/coverage-v8` (exact, no caret), 43 `package.json` files with `"vitest"`, `@vitest/ui` in `apps/science-advantage`. `packages/read-along` keeps `catalog:`. 45 files, +325 -408 lines; the lockfile is +279 -362.
+  - Only `package.json` files, `pnpm-workspace.yaml` and `pnpm-lock.yaml` changed. `pnpm install --no-frozen-lockfile` passed; the log shows one generic peer warning line (the `@types/node` 20 peer of Vitest 5 is the expected cause; `pnpm peers check` not run).
+  - Lockfile: no runtime (non-test) package moved. Moved or added: `@vitest/*` 5.1.2, `chai`, `tinybench`, `tinyexec`, `why-is-node-running`, `expect-type`, `ast-v8-to-istanbul`, `js-tokens` 10.0.2 (via ast-v8-to-istanbul), `flatted` 3.6.1 (via `@vitest/ui`). Dropped old duplicates: `@babel/helper-string-parser`, `es-module-lexer`, `obug`, `std-env`, `tinyrainbow`, `siginfo`, `stackback`, `@vitest/expect`, `@vitest/runner`, `@vitest/snapshot`.
+  - Not done (optional): `engines.node` of `services/session-service` and `services/worker` stays `>=20.12.0`.
+- [x] 1.3 Full suite on 5.1: every workspace with a vitest test script passes, or each failure matches the pre-upgrade failure set by name. `82b3f9182`
+  - Evidence: `measure/tracks/vitest_5_1_upgrade_20261129/suite-5.1.md`. 44 workspaces in both runs, none skipped; Science ran with a throwaway Postgres 16 container and `build-graph scan`.
+  - Baseline (4.1.8): 25575 tests, 9 failed in 5 workspaces (`storytime` 1, `www-reading-advantage` 2, `architecture-enforcement` 2, `db` 3 plus 2 suite failures, `game-cartridges-3d` 1). 5.1.2 first run: 10 failed.
+  - One real Vitest 5 fault: `packages/types` `wave2-types-regression-guard` read the JSON reporter from stdout (Vitest 5 writes a file). Fixed in `82b3f9182` (temp `--outputFile.json`; `.vitest` added to `.gitignore`). `packages/types` 318 of 318 pass.
+  - Two `apps/storytime` `make-accounts` failures (baseline: one, same file) come from my `.vitest-result.json` files that appear during the run (the tests check `git status`). The file passes alone on 4.1.8 and 5.1.2; `storytime` full test on 5.1: 2017 passed, 0 failed.
+  - The remaining failures equal the baseline by name (primary-page-images drift guard, 2 `architecture-enforcement`, `db` topology tests and the unbuilt `sales-knowledge` suites, Typing Duel port). One baseline failure (`storytime-page-images` SHA-256) passed on 5.1; its cause is not investigated. After the fix I re-ran only `types` and `storytime`.
+  - Coverage: `activity-runtime` `test:coverage` gives the same report on 4.1.8 and 5.1.2. clearMocks, parent-config timeout, `vi.hoisted`: no failure.
+  - Facts changed for the company: none.
 - [ ] 1.4 Add two lines to AGENTS.md: Red/Green inner loops use `vitest --changed <base>`; gates run the full suite.
 - [ ] 1.5 Commit, push, and record the commit on each task.
