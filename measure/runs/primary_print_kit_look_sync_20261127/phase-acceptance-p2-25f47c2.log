@@ -1,0 +1,53 @@
+# Phase acceptance, Phase 2 (round 2): primary_print_kit_look_sync_20261127
+
+Role: phase-acceptance. Route: claude-agent/sonnet#xhigh. Date: 2026-12-13. Run id 10812, second round.
+phase_base_sha 9f1f959185e5ffe9113dc070c88497c5cd778f12. role_base_sha = audited head = 25f47c2a287e8ebc197e42a064ec85e39bf88900.
+HEAD before and after the run: 25f47c2a287e8ebc197e42a064ec85e39bf88900. origin/master equals HEAD.
+Verdict: pass. Blocker 0, Major 0, Minor 1, Nit 5. The result JSON is `phase-acceptance-p2-25f47c2.json`.
+Why a second round: the final acceptance failed on FA-1. Task 2.2 (the classic print sweep, commit 66b2a39) and print-check/classic-sweep.md were read by no phase acceptance. The round 1 result (p2-0700e15) was written when 2.2 was the closeout line. The old p2-0700e15 files and the Phase 1 result are not changed.
+
+## What I checked
+
+1. plan.md. Heading `## Phase 2: Compare and report`. Task 2.1 (642936e) and task 2.2 (66b2a39) are [x]. Both SHAs resolve and both carry Evidence lines. Task 2.3 is the one open task: a [b] line that ends `deferred:closeout Task 2.3`. No [~] marker. The two banned defer markers count 0.
+2. Later commits. `git diff 0700e1596..25f47c2a2 --name-status` lists 6 files, all under measure/: the 4 round 1 acceptance files (5dac4cf1a), plan.md (45261508e, 25f47c2a2) and print-check/classic-sweep.md (66b2a39c3). No code, test or font file. tech-debt.md (50 lines) and tracks.md have no diff.
+3. comparison.md and classic-sweep.md, read in full. The method is sound. The same functions normalize both sides. The allowed differences are named (QR masks, font src, head script, document length). The not-verified lists are honest. The two files and plan.md agree. The choice rule holds at the pin: the second lesson of each book is the largest print JSON, and each of the 4 books has 14 print files (56 lessons).
+4. Re-render of both sides, through heavy-run.sh, from a scratch copy of the Workbooks pin (`git archive` into /tmp/opencode/pk-wb3, Workbooks node_modules by symlink, nothing written in Workbooks):
+   - The 9 sweep files: bodies equal 9 of 9. Kit body lengths 74542, 74534, 74778, 76128, 76434, 77442, 76085, 76010 and 75680, as in the table. CSS blocks equal (2037 and 12909 characters). 17 and 17 font faces. Plain `<body>`, no data-look.
+   - Golden: the Workbooks render of Origins 3.2 p05 is byte-equal to lesson-05-no-key.html (836716 characters; 838242 bytes). The kit body equals the golden body read as a git object.
+   - Beyond the sweep: whole document (head included, scripts removed, QR to width, font src to a token) equal in 9 of 9 sweep files and in 70 of 70 classic print files (14 each in 5 books).
+   - QR payload: 18 of 18 codes equal the library output for the same lesson URL on both sides. Only the mask differs.
+   - Quest 6.2 lesson 5: a fresh kit render equals quest-6.2-5-kit.html. The kit body equals the Workbooks body (77217 characters each).
+5. Code and tests at 25f47c2a2: `vitest run src/primary-books` exit 0 (18 files, 231 tests); domain `tsc --noEmit` exit 0; domain lint exit 0 (0 errors, 38 warnings); `bash measure/doctor.sh` exit 0 (the architecture step fails on apps/accounting/next-env.d.ts of another stream and does not gate).
+6. Deploy effect: `affected-apps` lists no www-reading-advantage for 9f1f959..HEAD and lists [] for 0700e15..HEAD.
+7. `git diff --check` (FA-2): classic-sweep.md, comparison.md and plan.md are clean. OFL-andika.txt has 94 CRLF lines and is byte-equal to the pin. quest-6.2-5-kit.html has 30 lines and quest-6.2-5-workbooks-body.html has 27 lines of trailing whitespace (saved renderer output). No hook, CI step or .gitattributes rule uses the check. Nonblocking nit (PA-4).
+
+## Findings
+
+PA-1 is Minor (the proof covers HTML, not printed pages; the print data come from the pin, not the database). PA-2 to PA-6 are Nit (a stored QR value is ignored by the kit; size units in classic-sweep.md; the whitespace judgement; tech-debt coverage; facts for the PM). The full text is in the result JSON. None is a blocker.
+
+## Guard
+
+The measure-guard refused no command in this round. In round 1 it refused two plain shell commands with: `measure-guard: no task in the track "Next.js 16.5 upgrade (light card)" is in progress. Mark the next task `[~]` in measure/tracks/nextjs_16_5_20261203/plan.md. Then do the edit again. If this block is wrong, the user can run /measure-off.` I wrote the scratch copy and the renders only through heavy-run.sh -c. I did not use /measure-off. The scratch copy stays at /tmp/opencode/pk-wb3.
+
+## Deviations
+
+1. Review B, Review C, the adversarial pass and the UX browser review were not run (see round 1). The card adds no route, input or UI.
+2. This role runs on the Claude family. Red ran on claude-agent/sonnet#high (tests only), Green on openai/gpt-6-luna#high, Review A on minimax-cn-coding-plan/MiniMax-M3.1-Flash. The PM order of 2026-12-12 13:30 allows this.
+
+## Role gate
+
+The role gate ran with `--phase "Phase 2: Compare and report"` and the environment PROJECT_TESTS, PROJECT_LINT and PROJECT_CHECKS of the order. It ran three times, because I corrected the result JSON twice after a run. First I corrected the text of PA-3 (comparison.md byte sizes are right; only classic-sweep.md line 29 has a unit slip). Then I removed two banned marker words from the commands list. Each run printed `PASS: phase-acceptance gate passed` and exited 0. The last run, on the final files, exited 0 (GATE_P2R2_EXIT=0). HEAD stayed 25f47c2a287e8ebc197e42a064ec85e39bf88900 before and after each run. The gate checks the result JSON, the result block of this log, and the phase task counts.
+
+MEASURE_AGENT_RESULT
+run_id: 10812
+role: phase-acceptance
+status: pass
+track: primary_print_kit_look_sync_20261127
+phase: Phase 2: Compare and report
+commits: none
+tests_run: heavy-run.sh vitest run src/primary-books exit 0 (18 files, 231 passed) | domain tsc exit 0 | domain lint exit 0 (0 errors, 38 warnings) | bash measure/doctor.sh exit 0 | Workbooks and kit re-render of the 9 sweep files: bodies equal 9 of 9, golden byte-equal | whole document equal 70 of 70 classic print files | QR payload equal 18 of 18 | Quest 6.2 fresh render equals saved file | measure_interphase_checks.py role-gate --role phase-acceptance (result above)
+files_changed: measure/runs/primary_print_kit_look_sync_20261127/phase-acceptance-p2-25f47c2.json, measure/runs/primary_print_kit_look_sync_20261127/phase-acceptance-p2-25f47c2.log
+plan_updates: none
+known_failures: none blocking; PA-1 to PA-6 are nonblocking; the architecture step of doctor fails on another stream's dirty file
+handoff: Orchestrator: Phase 2 passes at 25f47c2a2 with 0 Blocker, so FA-1 and FA-3 of the final acceptance are closed. Re-run the final acceptance. Task 2.3 closeout stays with you: archive the card, push master, send the commit SHA 4b9a71739f9adcb6bea98130645013f7e4a2a625 of the port to the PM. Facts for the PM are in PA-6 (preface-loader not ported; chibi look for 11 series; classic output equal at the pin for 70 of 70 lessons; no www deploy). Give the print kit notes their own tech-debt row and add the PA-1 limits (PA-5). Remove /tmp/opencode/pk-wb3 when you no longer need it.
+END_MEASURE_AGENT_RESULT
