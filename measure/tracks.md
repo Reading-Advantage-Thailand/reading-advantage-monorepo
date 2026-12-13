@@ -481,9 +481,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 - [ ] **Track: Primary Parity Before the Cutover: quick fixes (existing track)** *Link: [./tracks/primary_parity_quick_fixes_20261011/](./tracks/primary_parity_quick_fixes_20261011/)*
   *Status: shelved, not done (PM 2026-11-27).*
 
-- [~] **Track: Primary print kit look sync (light card)** — *created 2026-11-27* *Link: [./tracks/primary_print_kit_look_sync_20261127/](./tracks/primary_print_kit_look_sync_20261127/)*
-  *Funded by PM 2026-12-13 08:10 (outcome primary-levels-5-9-monorepo, rank 2): port the Workbooks chibi-quest print rules (160dc453, d9a83b24, 714893dc, fixture d83c57fe) into the print kit; Workbooks is read only.*
-
 - [ ] **Track: Lexical matcher and article profile job (light card)** — *created 2026-11-27* *Link: [./tracks/lexical_matcher_profile_job_20261127/](./tracks/lexical_matcher_profile_job_20261127/)*
   *Status: shelved, not done (PM 2026-11-27).*
 
@@ -800,6 +797,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Primary print kit look sync (light card)** *(primary_print_kit_look_sync_20261127)* — *created 2026-11-27; archived 2026-12-13; done* *Link: [./archive/primary_print_kit_look_sync_20261127/](./archive/primary_print_kit_look_sync_20261127/)*
+  *card done 2026-12-13 (funded by the PM 2026-12-13 08:10); the Primary print kit carries the Workbooks chibi look: pin d9a83b24 (was c58fa54), chibi CSS with the badge fit (160dc453), the table of contents rules (d9a83b24), the keep container (714893dc) and 15 partials, look chosen from the series name, guard checks for partials and chibi CSS, 13 font files added; port commit 4b9a71739, pushed in 0700e1596 2026-12-13; Quest 6.2 lesson 5 equals the Workbooks print (HTML and PDF text), classic books equal at the pin for 70 of 70 print files; preface-loader not ported (CSS only); nonblocking findings in tech debt; the push built four no-traffic candidates, none promoted; no customer-facing change*
 
 - [x] **Track: Next.js 16.5 upgrade (light card)** *(nextjs_16_5_20261203)* — *created 2026-12-03; archived 2026-12-13; done* *Link: [./archive/nextjs_16_5_20261203/](./archive/nextjs_16_5_20261203/)*
   *card done 2026-12-13; next 16.4.6 to 16.5.1 in 12 apps and packages/api on branch deps/nextjs-16-5 (merge 01761d91e on master); gates passed (13 apps types, lint, build; tests pass except one known www test); Review A passed; cold build of apps/reading-advantage: wall 69.72 s to 27.35 s, peak 6416 to 5308 MiB, CPU 174.5 to 148.9 s; www live 2026-12-12; the PM promoted marketing, accounting, storytime-app, accounts and primary-advantage-app on 2026-12-13 (rollback tags kept); codecamp-advantage skipped (pre-existing 500, own card); no migration, no customer-facing change*
