@@ -38,3 +38,10 @@ Reference for UI-level machines (PM 2026-11-29): the Vercel UI SDK definePrimiti
 ## Phase 3: Review
 
 - [~] 3.1 One review pass of the Phase 2 diff.
+  - Review A round 1 (kimi-code-plan-cn/kimi-for-coding, run_id 10866, head 474bd630f): verdict fail, 2 Blockers, 1 Major, 4 Minors. Result file: `measure/runs/explicit_state_machines_20261129/review-a-474bd63.json`; log: `measure/runs/explicit_state_machines_20261129/review-a-474bd63.log`.
+  - Green round 3 (openai/gpt-6-luna#high) fixed in 88adbc9a1 (log cb82399e3): A-1 and A-2 fixed with failing-first tests; A-3 reverted to the baseline replay behavior; A-4 12 test gaps closed (12 of 12 mutations caught); A-5 and A-6 fixed; A-7 contested (openMonthlyClose is outside the Red contract: tech debt).
+  - Checks after round 3: Red command 49 tests pass; new review tests 17 pass; backend suite 1,202 passed and 52 skipped with a throwaway PostgreSQL 16 container; accounting 583 passed; domain 2,607 passed and 19 skipped (the print kit Red file of another card was uncommitted then); lint and tsc pass.
+  - Tech debt to record at closeout: A-3 year-file retries still replay pending rows and the year-file mark calls ignore zero-row results.
+  - Tech debt to record at closeout: A-6 other writers bypass studentAssignmentTransition (`apps/reading-advantage/server/controllers/lesson-controller.ts:173-178` and `:274-279`, `packages/domain/src/primary-lesson-attempts/attempts.ts:148-150`, `apps/primary-advantage/server/models/assignmentModel.ts:441-446` and `:467-476`).
+  - Tech debt to record at closeout: A-7 openMonthlyClose writes the close row and its open event in two calls (`packages/backend/src/modules/accounting/monthly-close.ts:264-272`).
+  - Next: Review A round 2 on the new head.
