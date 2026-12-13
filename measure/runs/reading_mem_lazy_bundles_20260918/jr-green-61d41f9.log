@@ -1,0 +1,44 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+phase_base_sha: d67611c250e3336aeed0b0a31347d462678bf3d7
+role_base_sha: 61d41f90853b1234cea278d18e90367b766904c1
+head: 6184f8828
+commits:
+  - 6184f8828 fix(lazy): fix the review findings of the lazy bundles (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage Red command (before the fix)
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'
+    exit_code: 1
+    result: 15 suites, 2 failed; 158 tests, 6 failed (the expected Red).
+  - path: apps/reading-advantage Red command (after the fix)
+    command: same command
+    exit_code: 0
+    result: 15 suites passed, 158 tests passed, 0 failed.
+  - path: apps/reading-advantage full Jest suite
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest'
+    exit_code: 0
+    result: 252 suites (238 passed, 14 skipped), 0 failed; 1819 tests (1805 passed, 14 skipped), 0 failed.
+  - path: apps/reading-advantage check-types
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics. The @ts-expect-error of the type test is now used. The typed phases exposed no prop error in lesson-progress-bar.tsx.
+  - path: the five changed source files
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint <five files>'
+    exit_code: 0
+    result: 0 errors, 3 warnings (unused nextPhaseContent and responseData, all from before). scripts/measure-route-js.mjs has 0 errors.
+files_changed:
+  - apps/reading-advantage/components/lesson/lesson-progress-bar.tsx
+  - apps/reading-advantage/components/lesson/phases/lazy-phases.tsx
+  - apps/reading-advantage/components/lesson/phases/phase-load-boundary.tsx
+  - apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs
+  - apps/reading-advantage/scripts/measure-route-js.mjs
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-61d41f9.log (new)
+plan_updates: None. The orchestrator records plan evidence and fixes the doc ranges at after.md:143 and plan.md:102.
+known_failures: None. No Red test was changed or weakened. The runtime script was not run (the orchestrator runs it).
+handoff: A-2 lazy-phases.tsx derives the props of each LazyPhaseN from the default export of its loader through the PhaseProps helper type. A-5 and B-6 lesson-progress-bar.tsx returns after the resume await when isMounted is false. A-6 skipPhase returns when a phase loads or a transition runs, sets isTransitioning, and resets it 500 ms after the requests in a finally block. Back and Next stay disabled during a Skip. A-7 phase-load-boundary.tsx has no componentDidCatch. A-3 the runtime script exports validateFixtureSafety({ argv, env, demoUser, article }); it needs --db-url, rejects an inherited or different DATABASE_URL, requires local database and server hosts, and checks the demo user and the article. main reads both rows, validates, and only then logs in and creates the fixture. A-4 the game-loading panel already holds the spinner; no production change. B-7 measure-route-js.mjs has a global comment. A-1, B-1, B-2, B-3, B-4, B-5 are test findings that the Red tests cover; they pass without a production change. Behavior change: Skip is a no-op while a transition runs, and DATABASE_URL no longer feeds the runtime script. Immutable phase_base_sha is d67611c250e3336aeed0b0a31347d462678bf3d7. Implementation commit 6184f8828 is the code head before this log commit.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
