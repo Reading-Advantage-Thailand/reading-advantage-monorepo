@@ -84,3 +84,26 @@ My expected classic score block equals the Workbooks classic block digest of `ch
 | 4 | The N11 score box has a shorter text for fewer questions. A lesson with 1 or 2 questions prints "Review needed (0 or less)". | This is the Workbooks behaviour (the minimum is 0). The tests pin it. |
 | 5 | Between the two pins Workbooks added 8 print book keys. The monorepo catalogue has no Adventure book. | Not a kit change. No action in this card. |
 | 6 | Workbooks wrote the N11 tests against `renderMultipleLessons`. The kit renders one lesson. The expected values in the tests come from the Workbooks partial text and the Workbooks formula, not from the kit. | None. |
+
+## 8. Second Workbooks commit f2018d52
+
+Added 2026-12-13 (addendum Red round). The PM found that the card named one Workbooks commit and the Workbooks branch holds a second one.
+
+Commit `f2018d52d2e3be401807fa24cc23b959c4e85545` (2026-12-13T16:00:35+07:00), track `primary_v2_look_20261020`, phase S9 fix round 3. It is a child of `508a40e1` (12 Workbooks commits later). One file, one line:
+
+```
+dashboard/lib/template-renderer.ts, line 499
+- const scoreTotal = lesson.comprehension_questions.length;
++ const scoreTotal = lesson.comprehension_questions?.length ?? 0;
+```
+
+- **What it changes:** a lesson with no `comprehension_questions` list now gives the score total 0. Before, the read threw a TypeError. `score_good` and `score_review` are `Math.max(0 - 1, 0)` and `Math.max(0 - 2, 0)`, so both are 0. The chibi box prints "/ 0", "Excellent (0/0)", "Good (0/0)", "Review needed (0 or less)". The classic print stays at the fixed text.
+- **Kit path?** No. `dashboard/lib/template-renderer.ts` is not one of the 8 `PRINT_KIT_PATHS`. `git show --stat f2018d52` lists this one file. The kit sync pin stays at `508a40e1f47e43bab2cda8c29310ae5488e0e3ec`. The pin does not move.
+- **Where it lands in the kit:** `render.ts`, `prepareLessonData`, the line `const scoreTotal = lesson.comprehension_questions?.length ?? 0;`. The kit does not copy `template-renderer.ts`, so this is a hand port (see section 2).
+- **History in this card:**
+  - `4432b443c` (the port) already held `?.length ?? 0`.
+  - `118bc0fad` changed the line to `lesson.comprehension_questions!.length`. That is the `508a40e1` Workbooks code before `f2018d52`. An absent list threw a TypeError.
+  - `743bd3f21` restored `?.length ?? 0`. Its tests are in `green-r3-remediation.test.ts`, written after the fix.
+  - The card had no Red row for `f2018d52` that failed first. The Red row is `chibi-look-f2018d52.test.ts` (rows `R-f2018d52-1` to `R-f2018d52-6`). The proof is in `red-tests.md`, "Addendum: f2018d52".
+- **Port SHA rule:** the closeout sends one port SHA that holds both `508a40e1` (the pin and the B-4 and N11 text) and `f2018d52` (the `?? 0` read), and holds both in every later commit up to the closeout head. That commit is `743bd3f21`. `4432b443c` held both first, but `118bc0fad` removed the `f2018d52` read, so `4432b443c` is not a stable port SHA.
+- **Fact for the orchestrator:** Risk 2 in section 7 said that the tests do not pin the absent list. That was true at the first Red commit. The rows `R-f2018d52-1`, `-3`, `-5`, and `-6` now pin it.

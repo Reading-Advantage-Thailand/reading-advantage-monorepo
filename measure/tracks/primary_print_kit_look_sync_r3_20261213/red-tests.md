@@ -103,3 +103,73 @@ No new export, no new file, no schema change.
 - `kit.generated.ts`: regenerate with `pnpm --filter @reading-advantage/domain exec tsx scripts/sync-print-kit.ts --commit 508a40e1f47e43bab2cda8c29310ae5488e0e3ec` (repository root). Do not edit by hand.
 - Do not edit the tests of this commit.
 - Optional: the `PRINT_KIT_COMMIT` mock in `apps/primary-advantage/.../print/__tests__/page.test.tsx` holds the old sha. It is a mock value.
+
+## Addendum: f2018d52
+
+Added 2026-12-13 (addendum Red round, session "Red · P1 T1.1 · primary_print_kit_look_sync_r3 · r2"). `phase_base_sha` 988d0ad18d057091ba2b68f8e8088331f75722e4. `role_base_sha` dba9c9b7ea6cd326384d223cf4fc7d538c2db090.
+
+The PM ordered a Red row for the second Workbooks commit `f2018d52` (one line in `dashboard/lib/template-renderer.ts`). The scope note, section 8, holds the diff. `f2018d52` is not on a kit path. The pin stays at `508a40e1`.
+
+### The new test file
+
+`packages/domain/src/primary-books/print/__tests__/chibi-look-f2018d52.test.ts`. No existing test file changed. No production file changed. Expected values come from the Workbooks diff of `f2018d52`, the `508a40e1` partial (chibi branch), and the kit partial of `4432b443c^` (classic branch). None comes from a run of the code under test.
+
+| Row | What it pins |
+|-----|--------------|
+| R-f2018d52-1 | Chibi look, absent list: no throw, "/ 0", "Excellent (0/0)", "Good (0/0)", "Review needed (0 or less)", whole score block equal to the expected text. |
+| R-f2018d52-2 | The same for an empty list. |
+| R-f2018d52-3 | Classic look, absent list: no throw, score block equal to the classic fixed text ("/ 5", "5/5", "4/5", "3 or less"), no "/ 0". |
+| R-f2018d52-4 | The same for an empty list. |
+| R-f2018d52-5 | Explicit `look` equals the series name result for the absent list and the empty list, for both looks. |
+| R-f2018d52-6 | With the kit template replaced by `{{score_total}}\|{{score_good}}\|{{score_review}}`: the chibi look gives `0\|0\|0` (series name and explicit look). The classic look gives `\|\|` (the fields stay unset). Absent list and empty list. |
+
+### Proof that the row fails first
+
+Control at HEAD (`dba9c9b7e`, the fix is present). Command from the repository root:
+
+```
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print/__tests__/chibi-look-f2018d52.test.ts'
+```
+
+Outcome: exit 0, 1 file, 6 of 6 tests pass.
+
+Failing run at `118bc0fad`. I made a detached worktree with `git worktree add --detach /home/daniebo/Desktop/rama-worktrees/print-r3-red-f2018 118bc0fad`. I copied only the new test file in. I linked the `node_modules` of the main checkout (root and `packages/domain`) into the worktree. I ran the same test file with the vitest binary of the main checkout, with the working directory `<worktree>/packages/domain`, through `heavy-run.sh`.
+
+Outcome: 4 failed, 2 passed. Each failure has the same text:
+
+```
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ prepareLessonData src/primary-books/print/render.ts:157:54
+    const scoreTotal = lesson.comprehension_questions!.length;
+```
+
+- FAIL R-f2018d52-1 (chibi look, absent list)
+- FAIL R-f2018d52-3 (classic look, absent list)
+- FAIL R-f2018d52-5 (explicit look, absent list)
+- FAIL R-f2018d52-6 (score fields, absent list)
+- PASS R-f2018d52-2 and R-f2018d52-4 (empty list). The empty list never threw at `118bc0fad`. These two rows are controls that the empty list keeps total 0.
+
+The worktree was removed with `git worktree remove` (no `--force`) and `git worktree prune`. `git worktree list` has no entry for it.
+
+### Mutations at HEAD
+
+I put the `render.ts` of HEAD in the throwaway worktree and applied one change at a time. Each run used the same command. I restored the file after the last run. The main checkout was not touched.
+
+| # | Mutation | Failing rows |
+|---|----------|--------------|
+| m1 | absent list throws (`comprehension_questions!.length`) | R-f2018d52-1, 3, 5, 6 |
+| m2 | absent list counts as 5 (`?? 5`) | R-f2018d52-1, 5, 6 |
+| m3 | empty list counts as 5 (`\|\| 5`) | R-f2018d52-1, 2, 5, 6 |
+| m4 | classic look score fields set (the `look === "chibi-quest"` spread removed) | R-f2018d52-6 |
+| m5 | empty total shown as "/ 1" (`Math.max(length, 1)`) | R-f2018d52-1, 2, 5, 6 |
+
+m4 changes no printed text, because the classic branch of the partial ignores the three fields. Only row 6 (the replaced template) can see it. The older test `classic-score-context.test.ts` also fails for m4 by design.
+
+### Lint and types
+
+- `pnpm --filter @reading-advantage/domain exec eslint <the new file>`: exit 0.
+- `pnpm --filter @reading-advantage/domain exec tsc --noEmit`: exit 0.
+
+### The port SHA rule
+
+The closeout sends one port SHA that holds both `508a40e1` and `f2018d52`. `743bd3f21` is the first commit from which both stay held up to HEAD. `4432b443c` held both first, but `118bc0fad` removed the `f2018d52` read.
