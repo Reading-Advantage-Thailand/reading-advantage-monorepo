@@ -25,4 +25,15 @@ Light card, created 2026-12-13. No spec. CI is red on master at `41dc088cc` (run
   - Lint exit 0 on the two changed TypeScript test files. `tsc --noEmit` exit 0 for `apps/accounting` and `packages/api`. No production file changed.
   - Green route: `minimax-cn-coding-plan/MiniMax-M3.1-Flash` (run_id 10965). Log: `measure/runs/ci_red_master_20261213/jr-green-b2e046748.log`.
   - Doubts: `doctor` fails at the architecture step because two changed test files sit in the analyzer hashed paths. The V2 pin refresh is in the closeout. CI uses `--skip-input-snapshot-pin`. The F1 double does not simulate a rollback.
-- [~] 1.5 Review A (one pass) and closeout, with a push after the CI of the fix is green.
+- [x] 1.5 Review A (one pass). `d3c9964`
+  - Evidence: a duel on head `d3c99645fffde69c995193874ec5b870ee4c5356`. Side a: `openai/gpt-6.3-astra#high` (run_id 10971). Side b: `openai/gpt-6.2-sol#high` (run_id 10972). Result d-10971: tie, both pass, 0 Blockers. Result files: `measure/runs/ci_red_master_20261213/review-a-d3c9964.json` and `.log` (side a), `review-a-duel-d3c9964.json` and `.log` (side b).
+  - Checks the reviewers ran with a fresh `packages/backend` dist: accounting 590 passed; backend accounting folder 688 passed; CI selector step 269 passed and 1 skipped; `packages/api` 4 passed in each of three runs. All 5 F1 mutations failed as expected (removing `begin` reproduces the six CI failures). The affected type checks and lint passed. The CI architecture check passed against clean HEAD inputs.
+  - Minor A-1 (F2): `scripts/ci/__tests__/shadcn-ratchet-typescript7.test.mjs:141` drops the root typescript line. Line 187 checks the installation, not the YAML. A 5.8.3 override survived the comparison with 7.0.2 installed. CI rejects it at `scripts/ci/typescript-resolution.mjs:262`. Keep the root line or cite that gate in the comment.
+  - Minor A-2 (evidence): `jr-green-b2e046748.log` assigns PGlite to `postgres-monthly-close-repository.state-machine.test.ts`. The PGlite case is in `postgres-monthly-close-guard-review.test.ts:176-193`. Only one app double needed a fix.
+  - Minor A-3 (local check): the local architecture check fails in the shared checkout at `apps/accounting/next-env.d.ts:4` (an unrelated unstaged import of `.next/types/root-params.d.ts`; HEAD has none). The same CI check passed against clean HEAD inputs.
+  - Minor B-3: `monthly-close.adversarial.test.ts:54-55` has a begin double that returns the callback result directly. A synchronous throw would escape before a promise exists. An async begin would model it.
+  - Deviation: no phase acceptance role and no final acceptance role run for this test-only CI repair card. The CI run of the pushed commit is the acceptance.
+
+## Phase 2: Push and CI
+
+- [~] 2.1 Closeout: V2 pin refresh, push master (13 commits ahead), watch the CI of the pushed commit to green, archive the card, report the facts changed.
