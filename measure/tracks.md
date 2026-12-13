@@ -50,9 +50,6 @@ This file tracks all major tracks for the project.
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
-- [~] **Track: Next.js 16.5 upgrade (light card)** *(nextjs_16_5_20261203)* — *created 2026-12-03; started 2026-12-12; TypeScript 7 (archived 2026-12-08) and the Reading cutover (2026-12-05) are done* *Link: [./tracks/nextjs_16_5_20261203/](./tracks/nextjs_16_5_20261203/)*
-  *Description: Move next 16.4.6 to 16.5.x in every app and packages/api, the same way as the 16.4.6 rollout. The Reading cutover ships the build that the rehearsal used, Both start conditions are met.*
-
 - [ ] **Track: Vitest 5.1 upgrade (light card)** — *created 2026-11-29; starts after the TypeScript 7 card* *Link: [./tracks/vitest_5_1_upgrade_20261129/](./tracks/vitest_5_1_upgrade_20261129/)*
 - [ ] **Track: Explicit state machines** — *created 2026-11-29; starts after the In progress tracks and the Vitest card* *Link: [./tracks/explicit_state_machines_20261129/](./tracks/explicit_state_machines_20261129/)*
 - [ ] **Track: GCR containers-only cleanup (light card)** — *created 2026-11-30, QUEUED; starts after Reading P4.8 review deploy* *Link: [./tracks/gcr_containers_cleanup_20261130/](./tracks/gcr_containers_cleanup_20261130/)*
@@ -803,6 +800,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Next.js 16.5 upgrade (light card)** *(nextjs_16_5_20261203)* — *created 2026-12-03; archived 2026-12-13; done* *Link: [./archive/nextjs_16_5_20261203/](./archive/nextjs_16_5_20261203/)*
+  *card done 2026-12-13; next 16.4.6 to 16.5.1 in 12 apps and packages/api on branch deps/nextjs-16-5 (merge 01761d91e on master); gates passed (13 apps types, lint, build; tests pass except one known www test); Review A passed; cold build of apps/reading-advantage: wall 69.72 s to 27.35 s, peak 6416 to 5308 MiB, CPU 174.5 to 148.9 s; www live 2026-12-12; the PM promoted marketing, accounting, storytime-app, accounts and primary-advantage-app on 2026-12-13 (rollback tags kept); codecamp-advantage skipped (pre-existing 500, own card); no migration, no customer-facing change*
 
 - [x] **Track: Managed Service article link** *(www_managed_service_link_20261212)* — *created 2026-12-12; archived 2026-12-12; done* *Link: [./archive/www_managed_service_link_20261212/](./archive/www_managed_service_link_20261212/)*
   *card done 2026-12-12; the Managed Service article link now points to /services/managed-service in the English and Thai EP article product values and bold paths and in the Thai segments file (five path words in three files), so the call to action opens the Managed Service page with the label Managed Service; tests in the blog posts folder; finding G-3 (F-03) of the www UX review closed; nonblocking findings in tech debt, including the 404 tag chips (needs its own card); the Thai promo video is unchanged and still shows the old path text; no migration, no new string, no deploy*
