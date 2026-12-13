@@ -8,6 +8,7 @@ The port carries two Workbooks changes: rule B-4 (the tall step 3 group stays on
 Pin: the Workbooks commit 508a40e1 (the Green role resolves the full sha and checks that it holds the kit files; the kit sync pin of round 2 was d9a83b24e981c754364b7fe919456b1e0abad243).
 The Workbooks repository is read only. Never write there.
 Note: rule A-1 (keep step 4 with step 5) closes 13 lone boxes in 5 books and moves every page of 11 books. Workbooks does not run it. The strategy with the numbers is Workbooks `measure/runs/primary_v2_look_20261020/strategy-s9-f3.md` (5b34a772). This note is not a task.
+Note: PM 2026-12-13 18:20: the card ports two Workbooks commits: 508a40e1 (rules B-4 and N11) and f2018d52 (dashboard/lib/template-renderer.ts, 1 line: the score total reads a lesson with no questions as zero; not a kit path, so the kit sync pin stays at 508a40e1f47e43bab2cda8c29310ae5488e0e3ec; the line lands in render.ts); the closeout sends the PM one port SHA that holds both: 743bd3f21 (the first kit commit from which both stay held up to HEAD; 4432b443c held both but 118bc0fad removed the f2018d52 read, and 743bd3f21 restored it).
 
 ## Phase 1 [checkpoint: 4432b44]
 
@@ -23,6 +24,11 @@ Note: rule A-1 (keep step 4 with step 5) closes 13 lone boxes in 5 books and mov
   - Evidence: for Green: score_total, score_good = max(total-1,0), score_review = max(total-2,0) in render.ts for chibi only. Regenerate kit.generated.ts with the sync script at the new pin.
   - Evidence: not proved by unit tests: that the step 3 group stays on one page (task 2.1 comparison covers it). An absent comprehension_questions list is not pinned (an empty list pins /0).
   - Evidence: Red route claude-agent/sonnet#high. Files: red-tests.md, scope.md, the log measure/runs/primary_print_kit_look_sync_r3_20261213/mid-red-a08f88b.log.
+  - Evidence: Addendum Red row for f2018d52 (route claude-agent/sonnet#high, run_id 10902, commits 23da50324 and log 9abb01317, test file packages/domain/src/primary-books/print/__tests__/chibi-look-f2018d52.test.ts, rows R-f2018d52-1 to R-f2018d52-6, note in red-tests.md "Addendum: f2018d52").
+  - Evidence: At HEAD the six rows pass (the fix is present). At 118bc0fad (the crash `!.length`) four fail (R-f2018d52-1, 3, 5, 6) with TypeError: Cannot read properties of undefined (reading 'length') at render.ts:157. R-f2018d52-2 and 4 (empty list) pass as controls.
+  - Evidence: Five mutations each fail a named row: m1 absent list throws: rows 1, 3, 5, 6; m2 absent list counts as 5: 1, 5, 6; m3 empty list counts as 5: 1, 2, 5, 6; m4 classic score fields set: 6; m5 empty total shown as "/ 1": 1, 2, 5, 6.
+  - Evidence: lint and tsc exit 0. Expected values come from the f2018d52 diff, the 508a40e1 partial and the 4432b443c^ classic partial.
+  - Evidence: History: the behavior was already in the kit; 118bc0fad removed it by mistake (the orchestrator instruction was wrong) and 743bd3f21 restored it. Review A round 2 found it as A-6 and round 3 closed it.
 - [x] 1.2 Port: make the print kit carry B-4 and N11, regenerate kit.generated.ts with the sync script, all kit tests pass, the classic golden body is byte-identical. Evidence: commit SHA. `4432b44`
   - Evidence: Green command `pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print` exit 0, 4 files, 58 tests pass (before: exit 1, 16 failed, 42 passed).
   - Evidence: The classic golden body test passes unchanged.
@@ -54,4 +60,7 @@ Note: rule A-1 (keep step 4 with step 5) closes 13 lone boxes in 5 books and mov
 ## Phase 3: Review and closeout
 
 - [~] 3.1 One review pass of the Phase 1 and Phase 2 work (port diff 4432b443c against the Red tests and the spec).
+  - Evidence: Review A round 3 (claude-agent/opus#high, run_id 10900, head dba9c9b7e): pass, 0 new findings; A-6, A-7 and A-8 closed; classic output byte-identical in 170 of 170 documents; 24 of 24 chibi documents differ only in the chibi CSS block and the score box; 19 of 19 mutations caught; print tests 64 pass, domain suite 2640 pass and 19 skipped, print page tests 8 pass.
+  - Evidence: Independence limit: the reviewer is the same family as the Red author (only claude and openai had quota; Green is openai). The PM order for f2018d52 arrived after this review started, so a fresh Review A runs on the full range including the f2018d52 row.
+  - Evidence: Run files review-a-9dd8237, review-a-5cde75a and review-a-dba9c9b (json and log) in measure/runs/primary_print_kit_look_sync_r3_20261213/.
 - [ ] 3.2 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. Evidence: the port SHA.
