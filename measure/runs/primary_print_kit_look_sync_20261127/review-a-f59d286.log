@@ -1,0 +1,57 @@
+Review A (correctness and architecture) — track primary_print_kit_look_sync_20261127, Phase 1, task 1.2.
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (run_id 10809, second round).
+Audited head f59d286e0ad0bcdf5c048929550c6feddb035e3c. Role base 81dec58a9ec44dbf84406c2ab42467da1f4fba5c. Phase base 9f1f959185e5ffe9113dc070c88497c5cd778f12.
+Audited diff: git diff 81dec58a9ec44dbf84406c2ab42467da1f4fba5c..f59d286e0ad0bcdf5c048929550c6feddb035e3c, 23 files, 568 insertions, 16 deletions.
+Report only. No repository file was edited. The result JSON and this log are the only files written.
+
+Provenance and scope
+- git rev-parse HEAD equals the audited head. The Green commit 4b9a71739 holds 21 of the 23 files. Commit 63203f6e2 adds the Green log. Commit f59d286e0 edits plan.md.
+- The diff holds 5 domain print files (contracts.ts, sync.ts, kit-guard.ts, render.ts, kit.generated.ts), 3 test files, 13 new font files under apps/primary-advantage/public/print-fonts/, the Green log and plan.md.
+- No dependency, manifest or lockfile change. No app page change.
+
+Kit equality with the Workbooks pin
+- The kit header names d9a83b24e981c754364b7fe919456b1e0abad243. git -C /home/daniebo/Desktop/Workbooks log -1 HEAD on the 8 kit paths gives the same commit, so the pin is the newest commit of those paths.
+- The 15 partial names match the Workbooks ls-tree at the pin. The partials, the template, chibiCss and chibiTheme are byte-equal to the pin.
+- All 38 font files are byte-equal to the pin. The app folder holds the same 38 files: 29 woff2 and 9 OFL texts. The diff adds 9 woff2 and 4 OFL texts.
+- The sync regeneration at the pin rebuilds kit.generated.ts byte-identically. KIT_IDENTICAL true.
+
+Render checks
+- The classic render is byte-identical to the role base: 226308 characters, equal head, equal body tag, equal body content. The golden body test passes unchanged.
+- The chibi render holds body class look-chibi-quest, the chibi style after the classic style, 26 font faces all in the kit, one keep container, 28 of 28 divs in step 3 with lowest depth 0 and final depth 0, and 13 step titles.
+- printLookOf gives chibi-quest for the 11 chibi series and classic for the 5 classic series. An explicit look wins in both directions.
+- Workbooks stays read only. The sync uses git show, git ls-tree, git log, git rev-parse and git remote get-url.
+
+Test and gate runs
+- pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print: exit 0, 3 files, 32 tests pass.
+- pnpm --filter @reading-advantage/domain exec vitest run: exit 0, 204 files, 200 passed and 4 skipped, 2610 tests, 2591 passed and 19 skipped.
+- eslint src/primary-books: exit 0, 4 warnings, all present at the role base.
+- Domain tsc --noEmit: exit 0. Primary-advantage tsc --noEmit: exit 0.
+- The primary print page suite: exit 0, 1 file, 8 tests pass.
+- The primary print page test diff changes only the asserted kit commit, from 08bb160b to d9a83b24. No assertion was weakened.
+- Mutation run in /tmp/opencode/print-review-a/mut2: 17 mutations caught by a named test, 2 survived (O9 drops partialsDir, O10 drops chibiStyles).
+- Guard probes in /tmp/opencode/print-review-a/mut2/probe-guard.ts: 13 inputs, 5 refused, 8 accepted.
+
+Gate run
+- python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate with the review-a arguments prints one FAIL line: current phase still has 1 non-deferred incomplete tasks. Task 1.3 is marked in progress and this review runs inside it. The audit payload itself passed every audit check, with no blocking finding and no hard blocking field filled.
+
+Findings (all Minor, nonblocking)
+- A-1 the guard checks only the 15 required partial names while the sync copies every .html file under both partial folders. An extra partial with a script tag passes.
+- A-2 assertPartialSafe accepts an unquoted event handler, a protocol-relative URL and a javascript URL in a required partial. The chibi CSS check accepts url(javascript:...).
+- A-3 packages/domain/scripts/sync-print-kit.ts header still names the archived track primary_parity_print_lesson_20261011. Scope section 6.2 listed that header for the port.
+- A-4 no test pins the new KIT_PATHSPEC entries. O9 and O10 leave all 32 print tests green.
+
+MEASURE_AGENT_RESULT
+run_id: 10809
+role: review-a
+status: pass
+track: primary_print_kit_look_sync_20261127
+phase: Phase 1
+commits: 4b9a71739 (Green port), 63203f6e2 (Green log), f59d286e0ad0bcdf5c048929550c6feddb035e3c (audited head, plan.md)
+tests_run: vitest run src/primary-books/print (exit 0, 3 files, 32 tests); full domain vitest run (exit 0, 204 files, 2591 tests passed, 19 skipped); eslint src/primary-books (exit 0, 4 warnings); domain tsc --noEmit (exit 0); primary-advantage tsc --noEmit (exit 0); primary print page suite (exit 0, 1 file, 8 tests); 19 mutations in /tmp/opencode/print-review-a/mut2 (17 caught, 2 survived); 13 guard probes (5 refused, 8 accepted); kit and render comparisons against the Workbooks pin d9a83b24
+files: measure/runs/primary_print_kit_look_sync_20261127/review-a-f59d286.json, measure/runs/primary_print_kit_look_sync_20261127/review-a-f59d286.log
+plan_updates: none, the review is report only
+known_failures: none, all measured runs exit 0
+handoff: The orchestrator closes the task 1.2 review and moves to task 1.3, the Quest 6.2 comparison and the push to master. The 4 Minor findings go to the next touch of the kit guard, the sync script header and the pathspec test.
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

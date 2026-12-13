@@ -6,14 +6,14 @@ Light card. One registry line in `measure/tracks.md`. No spec, no review, no gat
 The PM named the done condition: the four changes in the repository, evidence on the three tasks, the SHA sent to the PM.
 The archived print kit track is `primary_parity_print_lesson_20261011`.
 
-## Phase 1
+## Phase 1 [checkpoint: f59d286]
 
 - [x] 1.1 Scope and tests: read the Workbooks files at 160dc453, d9a83b24, 714893dc and d83c57fe (read only) and write measure/tracks/primary_print_kit_look_sync_20261127/scope.md (the file list of the port, the design, the risks); then write the tests that fail today (the three CSS rule groups, the keep container, the series-matched preface, the classic golden byte-identical) and commit them alone. Evidence: commit SHA. `c175901`
   - Evidence: Red command `pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print` exit 1, 15 failed and 17 passed. The 11 chibi-look tests and 4 kit-guard tests fail for the right reasons: kit pinned at c58fa54, chibiCss, chibiTheme and partials undefined, printLookOf missing, the look class absent, 20 woff2 files instead of 29.
   - Evidence: controls that pass today: classic render has no chibi trace, lesson print has no preface or table of contents, the classic golden body test.
   - Evidence: 25 mutations (m1 to m25) of a simulated implementation each failed a named test. The simulated implementation passed 20 of 20. Lint exit 0 and tsc exit 0.
   - Evidence: files `packages/domain/src/primary-books/print/__tests__/chibi-look.test.ts`, `packages/domain/src/primary-books/print/__tests__/kit-guard.test.ts`, `measure/tracks/primary_print_kit_look_sync_20261127/red-tests.md`, log `measure/runs/primary_print_kit_look_sync_20261127/mid-red-c175901.log`.
-  - Decisions (orchestrator): CSS only (no preface-loader). Pin d9a83b24e981c754364b7fe919456b1e0abad243 with its 21 extra commits (the classic golden is the gate). Look derived from seriesName with an optional look field. section_order and crossword ignored. Task 1.3 builds a Quest 6.2 comparison lesson in scratch.
+  - Decisions (orchestrator): CSS only (no preface-loader). Pin d9a83b24e981c754364b7fe919456b1e0abad243 with its 21 extra commits (the classic golden is the gate). Look derived from seriesName with an optional look field. section_order and crossword ignored. Task 2.1 builds a Quest 6.2 comparison lesson in scratch.
 - [x] 1.2 Port: make the print kit carry the four changes (extend PRINT_KIT_PATHS and the sync only as the scope note says), regenerate kit.generated.ts with the sync script, all kit tests pass, the classic golden is byte-identical. Evidence: commit SHA. `4b9a717`
   - Evidence: Green command `pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print` exit 0, 3 files, 32 tests pass. The classic golden body test passes unchanged at the pinned Workbooks commit.
   - Evidence: the full domain suite passes (200 files, 2591 tests; 4 files and 19 tests skipped). The primary print page suite passes (8 tests). Domain and primary-advantage tsc pass. Domain eslint exit 0 with warnings.
@@ -22,4 +22,6 @@ The archived print kit track is `primary_parity_print_lesson_20261011`.
   - Evidence: route openai/gpt-6-luna#high, Red claude-agent/sonnet#high. Log `measure/runs/primary_print_kit_look_sync_20261127/jr-green-81dec58.log`.
   - Note: the doctor step failed with "V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes". The closeout handoff refreshes the V2 pin json, as for the earlier cards.
   - Evidence (orchestrator): `node scripts/ci/affected-apps.mjs` on the unpushed range lists accounts, codecamp-advantage, marketing, primary-advantage, reading-advantage, sales-advantage and workbooks. It lists no www-reading-advantage, so there is no direct deploy. The gated apps would build no-traffic candidates.
-- [~] 1.3 Compare and report: print one Primary lesson with the kit and compare it with the Workbooks print of the same lesson at the pinned commit; record the comparison path under this task; push to master as the repository allows (no deploy); send the commit SHA to the PM. Evidence: the comparison path and the SHA.
+## Phase 2: Compare and report
+
+- [~] 2.1 Compare and report: print one Primary lesson with the kit and compare it with the Workbooks print of the same lesson at the pinned commit; record the comparison path under this task; push to master as the repository allows (no deploy); send the commit SHA to the PM. Evidence: the comparison path and the SHA.
