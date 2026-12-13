@@ -63,3 +63,83 @@ unmet_red_tests: none.
 final_green_head: 1d583c20ca5297f282d5290648d6f1496bc98328
 handoff: Review the eight implementation files. The orchestrator must record task 2.2 evidence; task 2.3 remains open.
 END_MEASURE_AGENT_RESULT
+
+## Round 3 — Review A remediation
+
+Base: `474bd630fa35b884daa5673d7d20744b82f2d159`
+phase_base_sha: `b2e11225e`
+role_base_sha: `474bd630fa35b884daa5673d7d20744b82f2d159`
+Implementation commit: `88adbc9a1bb890992d237a254ad4c57f58bf1074`
+
+### Findings
+
+- A-1 FIX: resume now looks up the row's stored submission id in the company scope. It does not mark a row duplicate of its own submission.
+- A-2 FIX: resume uses the configured scan cap and runs both duplicate passes. It excludes the resumed row from pass two.
+- A-3 FIX: `cf441cfbb` had no pending-specific conflict branch. Its replay path compared bytes and bumped sightings. The new regression test passed at `cf441cfbb`, failed at `474bd630f`, and passes after this fix. Year-file retries keep the former replay behavior. The row remains pending. The prior zero-row handling in the two year-file mark calls remains unchanged.
+- A-4 FIX: the 12 new mutation tests below each failed under its matching mutant in `/tmp/opencode/state-green-r3`.
+- A-5 FIX: a null extraction marker is recovered from the local reader. A transient `markParsed` error now propagates and does not mark the submitted row failed.
+- A-6 FIX: a lost assignment compare-and-swap now reports `Assignment changed while submitting; retry the submission.` The new test asserts this exact message.
+- A-7 CONTEST: `openMonthlyClose` remains unchanged. The Red contract marks it as not covered (`red-tests.md:169`), and the request says not to change it.
+
+### Mutation checks
+
+| Mutation | New test | Result |
+|---|---|---|
+| OWN-P1-1 null status omits the CAS predicate | `OWN-P1-1 keeps an IS NULL compare-and-swap predicate for a null status` | Caught |
+| OWN-P1-2 zero-row update returns success | `OWN-P1-2 rejects when the compare-and-swap update returns no row` | Caught |
+| OWN-P1-3 null binds `IN_PROGRESS` | `OWN-P1-3 never substitutes IN_PROGRESS for a null observed status` | Caught |
+| OWN-P1-4 zero score writes `completed=false` | `OWN-P1-4 sets completed true for a zero-score submit` | Caught |
+| OWN-P2-1 ignored resume `markParsed` result | `OWN-P2-1 rejects when the resume compare-and-swap loses markParsed` | Caught |
+| OWN-P2-2 resume swallows submission conflict | `OWN-P2-2 propagates a conflict from the resume submission write` | Caught |
+| OWN-P2-3 `markParsed` omits extraction | `OWN-P2-3 stores the extraction marker in the markParsed set clause` | Caught |
+| OWN-P2-4 duplicate update uses foreign scope | `OWN-P2-4 marks a byte duplicate in the actor company scope` | Caught |
+| OWN-P3-1 swaps `signed_at` and `locked_at` | `OWN-P3-1 binds signed_at and locked_at to their exact values` | Caught |
+| OWN-P3-2 swaps actor id and role | `OWN-P3-2 binds actor account id and actor role to their own columns` | Caught |
+| OWN-P3-3 wipes report evidence reference | `OWN-P3-3 preserves the report evidence reference in the update values` | Caught |
+| OWN-P3-4 omits `locked_at` | `OWN-P3-4 writes locked_at with the exact null value when the close is signed` | Caught |
+
+### Gates
+
+- The A-1 and A-2 tests failed against `474bd630f`: A-1 produced `duplicate`; A-2 produced `parsed` instead of `duplicate`. Both pass with the fix.
+- The 49-test Red command passed: domain 12, backend 33, accounting app 4.
+- The additional review tests passed: domain 4, backend 12, accounting app 1.
+- Full backend passed with PostgreSQL 16: 1,202 passed, 52 skipped. The throwaway container stopped.
+- Full accounting app passed: 583 passed.
+- Full domain run hit two failures in the unrelated untracked `packages/domain/src/primary-books/print/__tests__/chibi-look-r3.test.ts`. I did not edit that file. The full domain run excluding that untracked file passed: 2,607 passed, 19 skipped.
+- Changed-file ESLint passed. Domain, backend, backend test-config, and accounting TypeScript checks passed.
+- All 12 mutation variants failed their named tests in the throwaway copy. The copy's production files were restored after each run.
+- `repo-graph update` refreshed the six changed TypeScript files.
+
+### Tech-debt handoff
+
+- A-3: year-file rows left pending still follow the original replay path and remain pending. The existing zero-row results from `markDuplicateOfIntakeDocument` and `markYearFileParsed` remain unchecked. These behaviors predate this change.
+- A-6: outside P2-1 scope, `apps/reading-advantage/server/controllers/lesson-controller.ts:173-178` writes `IN_PROGRESS` unconditionally and `:274-279` writes `COMPLETED` without `completed=true`. `packages/domain/src/primary-lesson-attempts/attempts.ts:148-150` and `apps/primary-advantage/server/models/assignmentModel.ts:441-446,467-476` also bypass `studentAssignmentTransition`.
+- A-7: `packages/backend/src/modules/accounting/monthly-close.ts:264-272` still inserts a close and its open event in separate calls.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: explicit_state_machines_20261129
+phase: Phase 2: Fix the top 3 (Red/Green)
+phase_base_sha: b2e11225e
+role_base_sha: 474bd630fa35b884daa5673d7d20744b82f2d159
+implementation_commit: 88adbc9a1bb890992d237a254ad4c57f58bf1074
+plan_evidence_commit: pending
+dispositions: A-1=FIX; A-2=FIX; A-3=FIX; A-4=FIX; A-5=FIX; A-6=FIX; A-7=CONTEST(red-tests.md:169 excludes openMonthlyClose, and the request says not to change it)
+targeted_red: PASS — 49 tests.
+review_tests: PASS — 17 new tests.
+package_tests: backend 1202 passed, 52 skipped with PostgreSQL 16; accounting 583 passed; domain full tracked suite excluding unrelated untracked chibi-look-r3.test.ts: 2607 passed, 19 skipped.
+domain_workspace_note: unrestricted full domain suite has 2 failures in the untracked chibi-look-r3.test.ts; that file was not edited.
+lint_types: changed-file ESLint and all requested TypeScript checks passed.
+mutations: 12 of 12 OWN-P1/P2/P3 mutants caught in /tmp/opencode/state-green-r3; test names are listed above.
+A-3_evidence: test passed against cf441cfbb, failed against 474bd630f, and passed after the fix. The baseline function byte-compared and bumped sightings for existing rows without a pending conflict branch.
+A-5: fixed both resume edge paths with tests.
+A-6: fixed the CAS message; other bypassing writers are listed in Tech-debt handoff.
+A-7: unchanged by request; openMonthlyClose remains a tech-debt item.
+new_files: four new tests: assignment-completion-review.test.ts; intake-resume-review.test.ts; postgres-monthly-close-repository-review.test.ts; accounting-intake-resume-review.test.ts.
+new_production_files: none.
+unmet_red_tests: none.
+role_gate: not run, as instructed.
+final_green_head: pending role-log commit.
+handoff: Review the Round 3 diff and its 12-test mutation table. The role log is a separate commit.
+END_MEASURE_AGENT_RESULT
