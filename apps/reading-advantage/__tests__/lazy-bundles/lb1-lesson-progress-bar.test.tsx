@@ -11,29 +11,22 @@ const mockTryPrefetch = jest.fn<Promise<boolean>, [phase: number]>((phase) =>
 jest.mock("../../components/lesson/phases/lazy-phases", () => {
   const phases: Record<string, React.ComponentType<Record<string, unknown>>> = {};
   for (let phase = 1; phase <= 14; phase += 1) {
-    const LazyPhaseStub = ({ onCompleteChange, skipPhase }: { onCompleteChange?: (done: boolean) => void; skipPhase?: () => void }) => {
+    const LazyPhaseStub = ({ onCompleteChange, skipPhase, userId, articleId }: {
+      onCompleteChange?: (done: boolean) => void;
+      skipPhase?: () => void;
+      userId?: string;
+      articleId?: string;
+      article?: Article;
+    }) => {
       React.useEffect(() => onCompleteChange?.(true), [onCompleteChange]);
-      return <div data-testid={`phase-${phase}`}>phase-{phase}{skipPhase && <button onClick={skipPhase}>skip</button>}</div>;
+      return <div data-testid={`phase-${phase}`} data-user-id={userId} data-article-id={articleId ?? article?.id}>
+        phase-{phase}{skipPhase && <button onClick={skipPhase}>skip</button>}
+      </div>;
     };
     phases[`LazyPhase${phase}`] = LazyPhaseStub;
   }
   return { ...phases, prefetchPhase: mockPrefetch, tryPrefetchPhase: mockTryPrefetch };
 }, { virtual: true });
-jest.mock("@/components/lesson/phases", () => {
-  const mockReact = require("react") as typeof React;
-  return Object.fromEntries(Array.from({ length: 14 }, (_, i) => {
-    const phase = i + 1;
-    const PhaseStub = ({ onCompleteChange, skipPhase }: { onCompleteChange?: (done: boolean) => void; skipPhase?: () => void }) => {
-      mockReact.useEffect(() => onCompleteChange?.(true), [onCompleteChange]);
-      return mockReact.createElement("div", { "data-testid": `phase-${phase}` },
-        `phase-${phase}`,
-        skipPhase && mockReact.createElement("button", { onClick: skipPhase }, "skip"),
-      );
-    };
-    return [`Phase${phase}${["Introduction", "VocabularyPreview", "FirstReading", "VocabularyCollection", "DeepReading", "SentenceCollection", "MultipleChoice", "ShortAnswer", "VocabularyFlashcards", "VocabularyMatching", "SentenceFlashcards", "SentenceActivities", "LanguageQuestions", "LessonSummary"][i]}`, PhaseStub];
-  }));
-});
-
 jest.mock("@/contexts/timer-context", () => ({
   useTimer: () => ({ elapsedTime: 0, startTimer: jest.fn(), stopTimer: jest.fn(), setTimer: mockSetTimer }),
 }));
@@ -308,6 +301,89 @@ describe("LessonProgressBar phase prefetch contract", () => {
     expect(screen.queryByTestId("phase-3")).not.toBeInTheDocument();
   });
 
+  it.each(Array.from({ length: 12 }, (_, index) => {
+    const phase = index + 2;
+    return [phase, phase < 14 ? phase + 1 : phase - 1] as const;
+  }))("passes phase identity and completion to phase %i, then saves its user and article IDs", async (phase, _target) => {
+    const calls: Array<[string, RequestInit | undefined]> = [];
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      calls.push([String(url), init]);
+      return init?.method
+        ? { ok: true, json: async () => ({}) }
+        : { ok: true, json: async () => ({ currentPhase: phase, elapsedTime: 0 }) };
+    }) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    const phaseNode = await screen.findByTestId(`phase-${phase}`);
+    if (phase !== 13) expect(phaseNode).toHaveAttribute("data-user-id", "user-1");
+    expect(phaseNode).toHaveAttribute("data-article-id", "article-1");
+    if (phase === 14) return;
+    fireEvent.click(screen.getByRole("button", { name: "nextPhase" }));
+    await settleTimers();
+    expect(calls.find(([url, init]) => url.includes("/api/v1/lesson/") && init?.method === "PUT")).toEqual([
+      "/api/v1/lesson/user-1?articleId=article-1",
+      expect.objectContaining({
+        method: "PUT",
+        body: JSON.stringify({ phase, status: 2, elapsedTime: 0 }),
+      }),
+    ]);
+  });
+
+  const rawFailureCases = (["start", "next", "back"] as const).flatMap((operation) =>
+    [true, false].flatMap((saveOk) =>
+      [true, false].map((rejectBeforeSave) => [operation, saveOk, rejectBeforeSave] as const),
+    ),
+  );
+  it.each(rawFailureCases)(
+    "%s recovers from raw chunk rejection (%s save, reject-before-save=%s)",
+    async (operation, saveOk, rejectBeforeSave) => {
+      const currentPhase = operation === "start" ? 1 : operation === "next" ? 2 : 4;
+      const targetPhase = operation === "start" ? 2 : operation === "next" ? 3 : 3;
+          const raw = deferred<void>();
+          const save = deferred<Response>();
+          const calls: Array<[string, RequestInit | undefined]> = [];
+          mockPrefetch.mockImplementation((phase) => phase === targetPhase ? raw.promise : Promise.resolve());
+          mockTryPrefetch.mockImplementation((phase) =>
+            mockPrefetch(phase).then(() => true, () => false),
+          );
+          global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+            calls.push([String(url), init]);
+            return init?.method
+              ? save.promise
+              : { ok: true, json: async () => ({ currentPhase, elapsedTime: 0 }) };
+          }) as unknown as typeof fetch;
+          const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+          const view = render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+          await settleTimers();
+          const unhandled: unknown[] = [];
+          const onUnhandled = (event: PromiseRejectionEvent) => unhandled.push(event.reason);
+          window.addEventListener("unhandledrejection", onUnhandled);
+          fireEvent.click(screen.getByRole("button", {
+            name: operation === "start" ? "startLesson" : operation === "next" ? "nextPhase" : "previousPhase",
+          }));
+          await settleTimers(250);
+          expect(calls.some(([, init]) => init?.method)).toBe(true);
+          if (rejectBeforeSave) {
+            await act(async () => raw.reject(new Error("phase chunk failed")));
+            await act(async () => save.resolve({ ok: saveOk, json: async () => ({}) } as Response));
+          } else {
+            await act(async () => save.resolve({ ok: saveOk, json: async () => ({}) } as Response));
+            await act(async () => raw.reject(new Error("phase chunk failed")));
+          }
+          await settleTimers(800);
+          const expectedPhase = saveOk ? targetPhase : currentPhase;
+          expect(screen.getByTestId(`phase-${expectedPhase}`)).toBeInTheDocument();
+          const control = operation === "start" && expectedPhase === 2
+            ? "nextPhase"
+            : operation === "start" ? "startLesson" : operation === "next" ? "nextPhase" : "previousPhase";
+          expect(screen.getByRole("button", { name: new RegExp(control) })).toBeEnabled();
+          window.removeEventListener("unhandledrejection", onUnhandled);
+          expect(unhandled).toEqual([]);
+          view.unmount();
+    },
+  );
+
   it("keeps the old phase inert during a pending phase-13 skip request", async () => {
     const activity = deferred<Response>();
     const calls: Array<[string, RequestInit | undefined]> = [];
@@ -331,6 +407,123 @@ describe("LessonProgressBar phase prefetch contract", () => {
     expect(calls.filter(([url, init]) => url.includes("/api/v1/lesson/") && init?.method === "PUT")).toHaveLength(0);
     expect(mockTryPrefetch).not.toHaveBeenCalledWith(12);
     expect(screen.getByTestId("phase-13")).toBeInTheDocument();
+  });
+
+  it("prevents Skip from racing a pending Back save", async () => {
+      const calls: Array<[string, RequestInit | undefined]> = [];
+      const backSave = deferred<Response>();
+      global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+        calls.push([String(url), init]);
+        if (init?.method === "PUT" && String(url).includes("/api/v1/lesson/")) return backSave.promise;
+        return !init?.method
+          ? { ok: true, json: async () => ({ currentPhase: 13, elapsedTime: 0 }) }
+          : { ok: true, json: async () => ({}) };
+      }) as unknown as typeof fetch;
+      const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+      render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+      await settleTimers();
+      const lessonPutCountBefore = calls.filter(([url, init]) => url.includes("/api/v1/lesson/") && init?.method === "PUT").length;
+      const prefetch14CountBefore = mockTryPrefetch.mock.calls.filter(([phase]) => phase === 14).length;
+      const clickSkip = () => fireEvent.click(screen.getByRole("button", { name: "skip" }));
+      const prefetchStart = mockTryPrefetch.mock.calls.length;
+      fireEvent.click(screen.getByRole("button", { name: "previousPhase" }));
+      clickSkip();
+      expect(calls.filter(([url]) => url.includes("activitylog"))).toHaveLength(0);
+      expect(mockTryPrefetch.mock.calls.slice(prefetchStart)).not.toContainEqual([14]);
+      await act(async () => backSave.resolve({ ok: true, json: async () => ({}) } as Response));
+      await settleTimers(800);
+      const lessonWrites = calls.filter(([url, init]) =>
+        url.includes("/api/v1/lesson/") && init?.method === "PUT",
+      ).slice(lessonPutCountBefore);
+      expect(lessonWrites).toHaveLength(1);
+      expect(JSON.parse(lessonWrites[0][1]?.body as string)).toEqual({ phase: 12, status: 1, elapsedTime: 0 });
+      expect(mockTryPrefetch.mock.calls.filter(([phase]) => phase === 14).length - prefetch14CountBefore).toBe(0);
+      expect(screen.getByTestId("phase-12")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "nextPhase" })).toBeEnabled();
+  });
+
+  it("sends one exact Skip payload for duplicate clicks", async () => {
+    const calls: Array<[string, RequestInit | undefined]> = [];
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      calls.push([String(url), init]);
+      return !init?.method
+        ? { ok: true, json: async () => ({ currentPhase: 13, elapsedTime: 7 }) }
+        : { ok: true, json: async () => ({}) };
+    }) as unknown as typeof fetch;
+    const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+    await settleTimers();
+    const skip = screen.getByRole("button", { name: "skip" });
+    const lessonPutCountBefore = calls.filter(([url, init]) => url.includes("/api/v1/lesson/") && init?.method === "PUT").length;
+    const prefetch14CountBefore = mockTryPrefetch.mock.calls.filter(([phase]) => phase === 14).length;
+    fireEvent.click(skip);
+    fireEvent.click(skip);
+    await settleTimers(800);
+    const activityCall = calls.filter(([url]) => url.includes("activitylog")).at(-1);
+    expect(activityCall?.[1]).toEqual(expect.objectContaining({
+      method: "PUT",
+      body: JSON.stringify({
+        articleId: "article-1",
+        activityType: "lesson_read",
+        activityStatus: "completed",
+        timeTaken: 0,
+        details: {
+          title: "Test article",
+          level: 1,
+          cefr_level: "A1",
+          type: "article",
+          genre: "fiction",
+          subgenre: "story",
+        },
+      }),
+    }));
+    const lessonWrites = calls.filter(([url, init]) => url.includes("/api/v1/lesson/") && init?.method === "PUT").slice(lessonPutCountBefore);
+    expect(lessonWrites).toHaveLength(1);
+    expect(lessonWrites[0][1]).toEqual(expect.objectContaining({
+      body: JSON.stringify({ phase: 13, status: 2, elapsedTime: 0 }),
+    }));
+    expect(mockTryPrefetch.mock.calls.filter(([phase]) => phase === 14).length - prefetch14CountBefore).toBe(1);
+    expect(screen.getByTestId("phase-14")).toBeInTheDocument();
+  });
+
+  it("leaves phase 13 usable after a rejected Skip request", async () => {
+    global.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      if (!init?.method) return { ok: true, json: async () => ({ currentPhase: 13, elapsedTime: 0 }) };
+      if (String(url).includes("activitylog")) throw new Error("activity request failed");
+      return { ok: true, json: async () => ({}) };
+    }) as unknown as typeof fetch;
+    const unhandled = jest.fn();
+    process.on("unhandledRejection", unhandled);
+    try {
+      const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+      render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={article} articleId="article-1" userId="user-1" />);
+      await settleTimers();
+      fireEvent.click(screen.getByRole("button", { name: "skip" }));
+      await settleTimers(800);
+      expect(screen.getByTestId("phase-13")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "previousPhase" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "nextPhase" })).toBeEnabled();
+    } finally {
+      process.off("unhandledRejection", unhandled);
+    }
+  });
+
+  it("starts the destination prefetch before the fade, separate from lookahead", async () => {
+    const phasesSeenAtPrefetch: string[] = [];
+    mockTryPrefetch.mockImplementation((phase) => {
+      if (phase === 3) {
+        phasesSeenAtPrefetch.push(screen.getByTestId("phase-2").parentElement?.className ?? "");
+      }
+      return Promise.resolve(true);
+    });
+    const { fetchMock } = mountBar(2);
+    await settleTimers();
+    phasesSeenAtPrefetch.length = 0;
+    fireEvent.click(screen.getByRole("button", { name: "nextPhase" }));
+    await settleTimers();
+    expect(fetchMock).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ method: "PUT" }));
+    expect(phasesSeenAtPrefetch.length).toBeGreaterThan(0);
+    expect(phasesSeenAtPrefetch[0]).not.toContain("opacity-0");
   });
 
   it("keeps the old phase when a start save fails", async () => {

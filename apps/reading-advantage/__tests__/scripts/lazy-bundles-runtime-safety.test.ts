@@ -1,5 +1,4 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const scriptPath = resolve(__dirname, "../../scripts/lazy-bundles-runtime-check.mjs");
@@ -14,6 +13,100 @@ function runNodeCase(body: string): string {
       console.log(error.message);
     }
   `], { encoding: "utf8" }).trim();
+}
+
+function runMainCase({
+  dbUrl = "postgres://u:p@localhost/ra_lazy_demo",
+  user = { id: "demo-id", username: "demo-student-a1" },
+  article = { id: "article-id" },
+  operationalDbUrl = dbUrl,
+}: {
+  dbUrl?: string;
+  user?: { id: string; username: string } | null;
+  article?: { id: string } | null;
+  operationalDbUrl?: string;
+} = {}): { error?: string; result?: unknown; messages: string[]; events: string[]; connections: string[] } {
+  const script = `
+    const events = [];
+    const connections = [];
+    const messages = [];
+    const originalLog = console.log;
+    const originalError = console.error;
+    console.log = (...args) => messages.push(args.join(" "));
+    console.error = (...args) => messages.push(args.join(" "));
+    const input = ${JSON.stringify({ dbUrl, user, article, operationalDbUrl })};
+    const database = {
+      createClient({ connectionString }) {
+        connections.push(connectionString);
+        events.push("client");
+        return {
+          async connect() { events.push("connect"); },
+          async query(sql) {
+            if (/SELECT id, username FROM users/.test(sql)) {
+              events.push("select-user");
+              return { rows: input.user ? [input.user] : [] };
+            }
+            if (/SELECT id FROM articles/.test(sql)) {
+              events.push("select-article");
+              return { rows: input.article ? [input.article] : [] };
+            }
+            if (/DELETE FROM lesson_records/.test(sql)) {
+              events.push("delete");
+              return { rows: [] };
+            }
+            if (/INSERT|UPDATE/.test(sql)) events.push("write");
+            return { rows: [] };
+          },
+          async end() { events.push("end"); },
+        };
+      },
+    };
+    const deps = {
+      database,
+      api: {
+        async login() { events.push("login"); return {}; },
+        async post(url) { events.push("api-write:POST:" + url); return { ok: true }; },
+        async put(url) { events.push("api-write:PUT:" + url); return { ok: true }; },
+        async delete(url) { events.push("api-write:DELETE:" + url); return { ok: true }; },
+        async dispose() {},
+      },
+      browser: { async launch() { events.push("browser"); return { async close() {} }; } },
+      cfg: { dbUrl: input.operationalDbUrl },
+      async runCases() {},
+    };
+    try {
+      const result = await main({
+        argv: ["--base", "http://localhost:3111", "--db-url", input.dbUrl],
+        env: {},
+        deps,
+      });
+      console.log = originalLog;
+      console.error = originalError;
+      originalLog("CASE_RESULT=" + JSON.stringify({ result, messages, events, connections }));
+    } catch (error) {
+      console.log = originalLog;
+      console.error = originalError;
+      originalLog("CASE_RESULT=" + JSON.stringify({
+        error: error instanceof Error ? error.message : String(error),
+        messages,
+        events,
+        connections,
+      }));
+    }
+  `;
+  const output = execFileSync(process.execPath, ["--input-type=module", "-e", `
+    const { main } = await import(${JSON.stringify(scriptPath)});
+    ${script}
+  `], { encoding: "utf8" });
+  const result = output.split("\n").find((line) => line.startsWith("CASE_RESULT="));
+  if (!result) throw new Error(`main probe returned no result: ${output}`);
+  return JSON.parse(result.slice("CASE_RESULT=".length)) as {
+    error?: string;
+    result?: unknown;
+    messages: string[];
+    events: string[];
+    connections: string[];
+  };
 }
 
 describe("lazy bundle runtime fixture safety", () => {
@@ -43,19 +136,53 @@ describe("lazy bundle runtime fixture safety", () => {
     })`)).not.toBe("ACCEPTED");
   });
 
-  it("exports main with injected argv, env, and dependencies for a no-write refusal test", async () => {
-    const outcome = runNodeCase(`const events = [];
-      const result = await main({
-        argv: ${JSON.stringify(argvFor("postgres://u:p@localhost/db?host=localhost&host=db.example.com"))},
-        env: {},
-        deps: {
-          database: { connect: async () => events.push("connect"), query: async () => events.push("query") },
-          api: { login: async () => events.push("login"), delete: async () => events.push("delete") },
-          browser: {},
-        },
-      });
-      console.log(JSON.stringify({ result, events }));`);
-    expect(outcome).toContain('{"result":{"exitCode":2},"events":[]}');
+  it("rejects a host override before connect, login, writes, or deletes", () => {
+    const result = runMainCase({
+      dbUrl: "postgres://u:p@localhost/db?host=localhost&host=db.example.com",
+    });
+    expect(result.events).toEqual([]);
+    expect(result.connections).toEqual([]);
+    expect([result.error, ...result.messages].join(" ")).toMatch(/host|local|target/i);
+  });
+
+  it.each([
+    ["missing demo user", { user: null, article: { id: "article-id" } }, /demo user/i],
+    ["missing article", { user: validUser, article: null }, /article/i],
+  ])("%s causes no login, writes, or fixture deletes", (_label, rows, errorPattern) => {
+    const result = runMainCase(rows);
+    expect(result.events).not.toContain("login");
+    expect(result.events).not.toContain("write");
+    expect(result.events).not.toContain("delete");
+    expect(result.events.filter((event) => event.startsWith("api-write:"))).toEqual([]);
+    expect([result.error, ...result.messages].join(" ")).toMatch(errorPattern);
+  });
+
+  it("reaches the fixture reset on a valid disposable target", () => {
+    const result = runMainCase();
+    expect(result.events).toContain("login");
+    expect(result.events).toContain("delete");
+    expect(result.error).toBeUndefined();
+    expect(result.result).not.toBe(2);
+  });
+
+  it("uses only the validated argv database URL for every database client", () => {
+    const result = runMainCase({
+      dbUrl: "postgres://u:p@localhost/ra_lazy_demo",
+      operationalDbUrl: "postgres://u:p@remote.example.com/other",
+    });
+    expect(result.error).toBeUndefined();
+    expect(result.connections.length).toBeGreaterThan(0);
+    expect(result.connections.every((url) => url === "postgres://u:p@localhost/ra_lazy_demo")).toBe(true);
+  });
+
+  it("checks the target before opening the injected database client", () => {
+    const result = runMainCase({
+      dbUrl: "postgres://u:p@localhost/db?hostaddr=127.0.0.1&hostaddr=10.0.0.8",
+    });
+    expect(result.events).not.toContain("connect");
+    expect(result.events).not.toContain("login");
+    expect(result.events).not.toContain("delete");
+    expect([result.error, ...result.messages].join(" ")).toMatch(/host|local|target/i);
   });
 
   it("rejects inherited DATABASE_URL and requires an explicit disposable local database", () => {
@@ -86,11 +213,4 @@ describe("lazy bundle runtime fixture safety", () => {
     expect(missingArticle).toMatch(/article/i);
   });
 
-  it("validates the fixture before createFixture can write lesson rows", () => {
-    const source = readFileSync(scriptPath, "utf8");
-    const validation = source.indexOf("validateFixtureSafety({");
-    const firstWrite = source.indexOf("createFixture(cfg, api)");
-    expect(validation).toBeGreaterThanOrEqual(0);
-    expect(firstWrite).toBeGreaterThan(validation);
-  });
 });
