@@ -1,6 +1,27 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 
+jest.mock("../../components/lesson/phases/lazy-phases", () => {
+  const mockReact = jest.requireActual<typeof import("react")>("react");
+  const BrokenPhase = mockReact.lazy(() => Promise.reject(new Error("phase chunk failed")));
+  const phases = Object.fromEntries(Array.from({ length: 13 }, (_, i) => [`LazyPhase${i + 2}`, () => null]));
+  return { LazyPhase1: BrokenPhase, ...phases, prefetchPhase: jest.fn(() => Promise.resolve()), tryPrefetchPhase: jest.fn(() => Promise.resolve(true)) };
+}, { virtual: true });
+jest.mock("@/contexts/timer-context", () => ({
+  useTimer: () => ({ elapsedTime: 0, startTimer: jest.fn(), stopTimer: jest.fn(), setTimer: jest.fn() }),
+}));
+jest.mock("@/locales/client", () => ({
+  useScopedI18n: () => (key: string) => key,
+  useCurrentLocale: () => "en",
+}));
+jest.mock("@/components/lesson/phases", () => {
+  const mockReact = jest.requireActual<typeof import("react")>("react");
+  return {
+    Phase1Introduction: mockReact.lazy(() => Promise.reject(new Error("phase chunk failed"))),
+    ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => [`Phase${i + 2}`, () => null])),
+  };
+});
+
 describe("PhaseLoadBoundary", () => {
   it("shows recovery content when a child throws", () => {
     const PhaseLoadBoundary = (require("@/components/lesson/phases/phase-load-boundary") as {
@@ -28,16 +49,8 @@ describe("PhaseLoadBoundary", () => {
   });
 
   it("catches a rejected React.lazy phase in the lesson bar", async () => {
-    jest.mock("@/components/lesson/phases/lazy-phases", () => {
-      const BrokenPhase = React.lazy(() => Promise.reject(new Error("phase chunk failed")));
-      return {
-        LazyPhase1: BrokenPhase,
-        ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => [`LazyPhase${i + 2}`, () => <div />])),
-        prefetchPhase: jest.fn(() => Promise.resolve()),
-        tryPrefetchPhase: jest.fn(() => Promise.resolve(true)),
-      };
-    }, { virtual: true });
     const Bar = (require("@/components/lesson/lesson-progress-bar") as { default: React.ComponentType<Record<string, unknown>> }).default;
+    global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({ currentPhase: 1, elapsedTime: 0 }) })) as unknown as typeof fetch;
     render(<Bar phases={Array.from({ length: 14 }, (_, i) => `Phase ${i + 1}`)} article={{} as never} articleId="a" userId="u" />);
     expect(await screen.findByText("Something went wrong")).toBeInTheDocument();
     expect(screen.queryByTestId("phase-1")).not.toBeInTheDocument();
