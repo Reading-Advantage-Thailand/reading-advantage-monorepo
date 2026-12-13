@@ -36,4 +36,11 @@ The archived print kit track is `primary_parity_print_lesson_20261011`.
   - Evidence: control: the Origins 3.2 lesson 5 Workbooks render is byte-equal to its golden `lesson-05-no-key.html`, and the kit body equals the golden body. Only Origins 3.2 has golden files at the pin.
   - Not verified: PDFs, the other 48 lessons, a real browser print page. The Workbooks node_modules is the head install.
   - Evidence: record `measure/tracks/primary_print_kit_look_sync_20261127/print-check/classic-sweep.md`.
-- [b] 2.3 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. deferred:closeout Task 2.3
+- [x] 2.3 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. `4b9a717`
+  - Evidence: the port SHA for the PM is 4b9a71739f9adcb6bea98130645013f7e4a2a625. The pushed head with the port is 0700e1596 (2026-12-13 10:24:51 ICT).
+  - Evidence: facts for the PM: preface-loader.ts is not ported (CSS only; a lesson print has no preface page).
+  - Evidence: the pin d9a83b24e981c754364b7fe919456b1e0abad243 brings 21 more Workbooks commits than the four named.
+  - Evidence: 11 chibi series print in the chibi look and the catalogue lists no book of Quest 5 or later.
+  - Evidence: classic output equals Workbooks at the pin for 70 of 70 print files (HTML, not printed pages).
+  - Evidence: the kit is not live: the push built four no-traffic candidates (accounts-00041-yij, primary-advantage-app-00172-kek, codecamp-advantage-00042-tuf, marketing-00047-gab) and the PM promotes them in a separate step.
+  - Evidence: no www deploy; no customer-facing change.
