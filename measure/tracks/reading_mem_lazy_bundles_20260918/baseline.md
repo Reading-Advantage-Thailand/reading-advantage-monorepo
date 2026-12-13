@@ -97,6 +97,10 @@ Command: `--marker-chunks`. Raw and gzip bytes (level 9, the script method). Chu
 
 An earlier version of this table used another gzip method and gave smaller numbers (for example 145,417 and 73,368). The script numbers above replace them. Build 2 gives the same numbers.
 
+## Implementation start
+
+`<start>` of AC-6: `32e09717451a2a5c4f1b7734402f845163cb1844` (`git rev-parse HEAD` on 2026-12-13, before any code change of this track). The first measure commit after it holds only `measure/` files.
+
 ## Notes
 
 - The numbers of `student/sentences` and `student/vocabulary` show no lodash marker in the initial set, because `components/tabs.tsx` and `components/vocabulary/tabs-vocabulary.tsx` already load those tabs with `next/dynamic`. The lodash swap still removes the lodash module from their lazy chunk.
