@@ -625,6 +625,19 @@ describe("LessonProgressBar phase prefetch contract", () => {
     await settleTimers(800);
   });
 
+  it("starts Start destination prefetch before the fade", async () => {
+    const calls: number[] = [];
+    mockTryPrefetch.mockImplementation((phase) => {
+      if (phase === 2) calls.push(phase);
+      return Promise.resolve(true);
+    });
+    mountBar(1);
+    await settleTimers();
+    calls.length = 0;
+    fireEvent.click(screen.getByRole("button", { name: "startLesson" }));
+    expect(calls).toEqual([2]);
+  });
+
   it("keeps the old phase when a start save fails", async () => {
     const pending = deferred<boolean>();
     mockTryPrefetch.mockImplementation((phase) => phase === 2 ? pending.promise : Promise.resolve(true));

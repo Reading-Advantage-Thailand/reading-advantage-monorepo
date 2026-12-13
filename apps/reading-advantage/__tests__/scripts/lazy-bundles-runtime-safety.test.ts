@@ -242,6 +242,13 @@ describe("lazy bundle runtime fixture safety", () => {
     expect(result).not.toBe("ACCEPTED");
   });
 
+  it("refuses a missing database name without environment defaults", () => {
+    expect(runNodeCase(`validateDatabaseTarget({
+      argv: ${JSON.stringify(argvFor("postgresql://postgres:pw@localhost:5544"))},
+      env: {},
+    })`)).not.toBe("ACCEPTED");
+  });
+
   it("accepts the explicit postgres disposable fixture control", () => {
     expect(runNodeCase(`validateDatabaseTarget({
       argv: ${JSON.stringify(argvFor("postgresql://postgres:pw@localhost:5544/postgres"))},
