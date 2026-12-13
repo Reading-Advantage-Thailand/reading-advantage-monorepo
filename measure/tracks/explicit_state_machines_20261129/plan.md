@@ -54,4 +54,11 @@ Reference for UI-level machines (PM 2026-11-29): the Vercel UI SDK definePrimiti
   - Tech debt to record at closeout: B-3 two resumes at the same time under two actors write two submissions (the first-time path has the same race; the poll lease serializes runs).
   - Tech debt to record at closeout: B-4 two fake-SQL tests are titled "against a locked close" but hold no locked row (the PGlite test proves the locked case).
 
-- [b] 3.2 Closeout: phase acceptance (Phase 2 and Phase 3), final acceptance, tech debt rows, V2 pin refresh, archive the card, push master together with the print kit round 3 card, report the facts changed. deferred:closeout Task 3.2
+- [x] 3.2 Closeout: phase acceptance (Phase 2 and Phase 3), final acceptance, tech debt rows, V2 pin refresh, archive the card, push master together with the print kit round 3 card, report the facts changed. Evidence below.
+  - Evidence: final acceptance PASS at a5fe5a7d0 (route claude-agent/sonnet#xhigh, run_id 10922): 0 Blockers, 2 Minors (FA-1 and FA-2), 8 Nits. Result files `measure/runs/explicit_state_machines_20261129/final-acceptance-a5fe5a7.json` and `measure/runs/explicit_state_machines_20261129/final-acceptance-a5fe5a7.log`.
+  - Evidence: phase acceptances at a5fe5a7d0 pass: `phase-acceptance-p1-a5fe5a7`, `phase-acceptance-p2-a5fe5a7` and `phase-acceptance-p3-a5fe5a7` (json and log) in `measure/runs/explicit_state_machines_20261129/`. Round 1 (at 66829b3) failed Phase 3 on a lost tech-debt row. The row was restored in a8bb04ecc.
+  - Evidence: the tech debt row of this card is in `measure/tech-debt.md` (76f0ca16e; the restored housekeeping row is a8bb04ecc). V2 pin refreshed in 66829b3a7.
+  - Evidence: what the card fixed: 3 of 30 machines. P2-1 student assignment completion (`studentAssignmentTransition` in `packages/domain/src/assignments/mutations.ts`). P2-2 accounting intake document status (`accountingIntakeDocumentTransition` and prior-state guards). P2-3 monthly close sign and lock (`saveWithAuditEvent` in one transaction).
+  - Evidence: open after the card: 27 machines and 6 findings (A-3, A-6, A-7, B-1, B-3, B-4), all in the tech-debt row. The report is `measure/reports/state-machines-20261213.md`.
+  - Evidence: independence limit: the reviewers and the acceptance roles shared a family with the Red author, because only claude and openai had quota.
+  - Evidence: facts changed: none that a customer sees.
