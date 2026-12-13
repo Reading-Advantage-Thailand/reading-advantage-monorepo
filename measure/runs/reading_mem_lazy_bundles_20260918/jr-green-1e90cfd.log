@@ -1,0 +1,38 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 3
+phase_base_sha: 78c731fbf3fac999fdcc092f10558f357354ffd4
+role_base_sha: 1e90cfd1fcf3b5373d11a0526a38f77ce67922f6
+head: 96b1d39b5
+commits:
+  - f647656c8 feat(lazy): add the lazy bundles runtime check (track_id: reading_mem_lazy_bundles_20260918)
+  - 96b1d39b5 docs(measure): record the runtime check of Phase 3 (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage scripts/lazy-bundles-runtime-check.mjs on .next/bundle-phase3 (run 2, final)
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash <scratchpad>/run-check.sh' (next start on port 3111, then node scripts/lazy-bundles-runtime-check.mjs --base http://localhost:3111 --dist .next/bundle-phase3)
+    exit_code: 0
+    result: R1 PASS (14 of 14 phases); R2 PASS (4 of 4 games); R3 PASS (K=3, aborts 4, browser POST 0, GET 3 and 3); R4 PASS (aborts 6, browser POST 1, GET 1 before Start, GET 1 and rows 1 after failure, GET 1 after reload); R5 PASS (wizardZombie, aborts 2, browser POST 0, GET 10). Run 1 exited 1 on R1 (script defect, fixed before commit).
+  - path: apps/reading-advantage scripts/lazy-bundles-runtime-check.mjs
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint scripts/lazy-bundles-runtime-check.mjs'
+    exit_code: 0
+    result: 0 errors, 0 warnings.
+  - path: apps/reading-advantage
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics (0 error TS lines). The .mjs script is outside the tsc include list.
+  - path: apps/reading-advantage full Jest suite
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest --json --outputFile=<scratchpad>/jest.json'
+    exit_code: 0
+    result: 249 suites (235 passed, 14 skipped), 0 failed; 1805 tests (1791 passed, 14 skipped), 0 failed. Equal to Task 3.5.
+files_changed:
+  - apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs (new)
+  - measure/tracks/reading_mem_lazy_bundles_20260918/runtime-check-phase3.md (new)
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-1e90cfd.log (new)
+plan_updates: None. The orchestrator records the plan evidence of Task 3.8. plan.md and tracks.md were not edited.
+known_failures: None. Run 1 of the script failed R1 because of a script defect (substring match of "Something went wrong" hit a toast "Something went wrong." of phases 2 and 4). The fix changed the script only. No product defect was found.
+handoff: Task 3.8 passes. The script is apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs (commit f647656c8). It uses chromium from @playwright/test, the markers and wholeBuildChunks from measure-route-js.mjs, and pg (already a dependency of the app) with --db-url or DATABASE_URL. It adds no dependency and no Jest test. Run 2 on bundle-phase3 exited 0 with five PASS lines (see runtime-check-phase3.md for the lines, the steps, and the limits). Task 4.1 should read the script. Points for the review: the boundary is matched as an h2 with the exact text; R3 uses K=3 (first phase that passes the isolation check) and R5 uses wizardZombie (first game that passes it); phases 2 and 4 show their own data-fetch toast in the throwaway environment (no GCS credential file); a failed chunk is simulated by a route abort. Deviations from the strategy text: pg instead of --psql; the server and the script run in one heavy-run job (heavy-run refuses a server alone); the container ran in the foreground inside a background heavy-run job. Cleanup is done: the server stopped in the exit trap, the container was stopped (--rm), ports 3111 and 5544 are free, no build folder was deleted. Task 4.4 needs the same fixture steps on bundle-after with a new container. Immutable phase_base_sha is 78c731fbf3fac999fdcc092f10558f357354ffd4. The final Green head before this log commit is 96b1d39b5.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
