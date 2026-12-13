@@ -11,6 +11,7 @@
 // Incomplete input is an error, never an empty result: a missing manifest, a manifest without
 // entryJSFiles, an empty rootMainFiles list, and a referenced chunk file that cannot be read all
 // throw, and the command exits 1. All nine routes must be present.
+/* global process, console */
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { join } from "node:path";

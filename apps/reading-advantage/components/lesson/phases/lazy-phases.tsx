@@ -1,8 +1,6 @@
 import dynamic from "next/dynamic";
-import type { ComponentType } from "react";
+import type { ComponentProps, ComponentType } from "react";
 import { PhaseSkeleton } from "./phase-skeleton";
-
-type LazyPhaseComponent = ComponentType<any>;
 
 /** Lazy import functions for each lesson phase. */
 export const PHASE_LOADERS = {
@@ -22,34 +20,39 @@ export const PHASE_LOADERS = {
   14: () => import("./phase14-lesson-summary"),
 } as const;
 
+/** Props of the default export of the phase module that loader `N` returns. */
+type PhaseProps<N extends keyof typeof PHASE_LOADERS> = ComponentProps<
+  Awaited<ReturnType<(typeof PHASE_LOADERS)[N]>>["default"]
+>;
+
 /** Lazy-loaded phase 1 component. */
-export const LazyPhase1: LazyPhaseComponent = dynamic(PHASE_LOADERS[1], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase1: ComponentType<PhaseProps<1>> = dynamic(PHASE_LOADERS[1], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 2 component. */
-export const LazyPhase2: LazyPhaseComponent = dynamic(PHASE_LOADERS[2], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase2: ComponentType<PhaseProps<2>> = dynamic(PHASE_LOADERS[2], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 3 component. */
-export const LazyPhase3: LazyPhaseComponent = dynamic(PHASE_LOADERS[3], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase3: ComponentType<PhaseProps<3>> = dynamic(PHASE_LOADERS[3], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 4 component. */
-export const LazyPhase4: LazyPhaseComponent = dynamic(PHASE_LOADERS[4], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase4: ComponentType<PhaseProps<4>> = dynamic(PHASE_LOADERS[4], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 5 component. */
-export const LazyPhase5: LazyPhaseComponent = dynamic(PHASE_LOADERS[5], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase5: ComponentType<PhaseProps<5>> = dynamic(PHASE_LOADERS[5], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 6 component. */
-export const LazyPhase6: LazyPhaseComponent = dynamic(PHASE_LOADERS[6], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase6: ComponentType<PhaseProps<6>> = dynamic(PHASE_LOADERS[6], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 7 component. */
-export const LazyPhase7: LazyPhaseComponent = dynamic(PHASE_LOADERS[7], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase7: ComponentType<PhaseProps<7>> = dynamic(PHASE_LOADERS[7], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 8 component. */
-export const LazyPhase8: LazyPhaseComponent = dynamic(PHASE_LOADERS[8], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase8: ComponentType<PhaseProps<8>> = dynamic(PHASE_LOADERS[8], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 9 component. */
-export const LazyPhase9: LazyPhaseComponent = dynamic(PHASE_LOADERS[9], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase9: ComponentType<PhaseProps<9>> = dynamic(PHASE_LOADERS[9], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 10 component. */
-export const LazyPhase10: LazyPhaseComponent = dynamic(PHASE_LOADERS[10], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase10: ComponentType<PhaseProps<10>> = dynamic(PHASE_LOADERS[10], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 11 component. */
-export const LazyPhase11: LazyPhaseComponent = dynamic(PHASE_LOADERS[11], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase11: ComponentType<PhaseProps<11>> = dynamic(PHASE_LOADERS[11], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 12 component. */
-export const LazyPhase12: LazyPhaseComponent = dynamic(PHASE_LOADERS[12], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase12: ComponentType<PhaseProps<12>> = dynamic(PHASE_LOADERS[12], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 13 component. */
-export const LazyPhase13: LazyPhaseComponent = dynamic(PHASE_LOADERS[13], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase13: ComponentType<PhaseProps<13>> = dynamic(PHASE_LOADERS[13], { loading: PhaseSkeleton, ssr: false });
 /** Lazy-loaded phase 14 component. */
-export const LazyPhase14: LazyPhaseComponent = dynamic(PHASE_LOADERS[14], { loading: PhaseSkeleton, ssr: false });
+export const LazyPhase14: ComponentType<PhaseProps<14>> = dynamic(PHASE_LOADERS[14], { loading: PhaseSkeleton, ssr: false });
 
 /**
  * Loads a phase module before the phase renders.

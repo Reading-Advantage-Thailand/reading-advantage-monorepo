@@ -35,14 +35,6 @@ export class PhaseLoadBoundary extends React.Component<
     return { hasError: true };
   }
 
-  /**
-   * Logs the error that the boundary caught.
-   * @param error The error that a child threw.
-   */
-  componentDidCatch(error: Error) {
-    console.error("Lesson phase failed to render:", error.message);
-  }
-
   /** Calls the `onReload` prop, or reloads the page when the prop is absent. */
   private handleReload = () => {
     if (this.props.onReload) {

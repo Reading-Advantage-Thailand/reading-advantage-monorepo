@@ -103,10 +103,11 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
           // Load the saved phase chunk before showing it. tryPrefetchPhase never rejects.
           await tryPrefetchPhase(validPhase);
 
+          // A stale resume must not update state after cleanup
+          if (!isMounted) return;
+
           // Update phase on initial load
-          if (isMounted) {
-            setCurrentPhase(validPhase);
-          }
+          setCurrentPhase(validPhase);
           setTimer(phase.elapsedTime || 0);
           setInitialLoadComplete(true);
         } else {
@@ -604,43 +605,53 @@ const LessonProgressBar: React.FC<LessonProgressBarProps> = ({
   };
 
   const skipPhase = async (Phase: number) => {
-    // Background load: skip does not wait for the chunk
-    void tryPrefetchPhase(Phase + 1);
+    // Keep navigation inert while a transition or a phase load is in flight
+    if (phaseLoading || isTransitioning) return;
 
-    if (Phase === 13) {
-      await fetch(`/api/v1/users/${userId}/activitylog`, {
+    setIsTransitioning(true);
+
+    try {
+      // Background load: skip does not wait for the chunk
+      void tryPrefetchPhase(Phase + 1);
+
+      if (Phase === 13) {
+        await fetch(`/api/v1/users/${userId}/activitylog`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            articleId: article.id,
+            activityType: ActivityType.LessonRead,
+            activityStatus: ActivityStatus.Completed,
+            timeTaken: elapsedTime,
+            details: {
+              title: article.title,
+              level: article.ra_level,
+              cefr_level: article.cefr_level,
+              type: article.type,
+              genre: article.genre,
+              subgenre: article.subgenre,
+            },
+          }),
+        });
+      }
+      setCurrentPhase(Phase + 1);
+
+      const url = classroomId
+        ? `/api/v1/lesson/${userId}?articleId=${articleId}&classroomId=${classroomId}`
+        : `/api/v1/lesson/${userId}?articleId=${articleId}`;
+
+      await fetch(url, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          articleId: article.id,
-          activityType: ActivityType.LessonRead,
-          activityStatus: ActivityStatus.Completed,
-          timeTaken: elapsedTime,
-          details: {
-            title: article.title,
-            level: article.ra_level,
-            cefr_level: article.cefr_level,
-            type: article.type,
-            genre: article.genre,
-            subgenre: article.subgenre,
-          },
+          phase: Phase,
+          status: 2,
+          elapsedTime: elapsedTime,
         }),
       });
+    } finally {
+      // Keep transition state for a bit longer to prevent rapid changes and fetching
+      setTimeout(() => setIsTransitioning(false), 500);
     }
-    setCurrentPhase(Phase + 1);
-
-    const url = classroomId
-      ? `/api/v1/lesson/${userId}?articleId=${articleId}&classroomId=${classroomId}`
-      : `/api/v1/lesson/${userId}?articleId=${articleId}`;
-
-    await fetch(url, {
-      method: "PUT",
-      body: JSON.stringify({
-        phase: Phase,
-        status: 2,
-        elapsedTime: elapsedTime,
-      }),
-    });
   };
 
   useEffect(() => {

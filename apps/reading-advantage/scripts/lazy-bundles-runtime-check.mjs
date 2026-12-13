@@ -4,9 +4,10 @@
 // Usage (from apps/reading-advantage):
 //   node scripts/lazy-bundles-runtime-check.mjs --base http://localhost:3111 --dist .next/<label>
 //     [--article <id>] [--user <id>] [--username demo-student-a1] [--password demo123]
-//     [--db-url <url>] [--locale en]
+//     --db-url <url> [--locale en]
+// --db-url is required and must name a disposable local database. An inherited DATABASE_URL is never used.
 // Environment fallbacks: LAZY_CHECK_BASE, LAZY_CHECK_DIST, LAZY_CHECK_ARTICLE, LAZY_CHECK_USER,
-// LAZY_CHECK_USERNAME, LAZY_CHECK_PASSWORD, DATABASE_URL (for --db-url).
+// LAZY_CHECK_USERNAME, LAZY_CHECK_PASSWORD.
 // Cases: R1 (14 phases), R2 (four games), R3 (failed phase chunk, saved lesson),
 // R4 (failed phase chunk, fresh lesson), R5 (failed game chunk).
 // The script prints one line for each case and exits 1 when a case fails. It prints no credential.
@@ -89,9 +90,64 @@ export function parseArgs(argv, env = process.env) {
     user: flag("user") ?? env.LAZY_CHECK_USER,
     username: flag("username") ?? env.LAZY_CHECK_USERNAME ?? "demo-student-a1",
     password: flag("password") ?? env.LAZY_CHECK_PASSWORD ?? "demo123",
-    dbUrl: flag("db-url") ?? env.DATABASE_URL,
+    dbUrl: flag("db-url"),
     locale: flag("locale") ?? "en",
   };
+}
+
+const DEMO_USERNAME = "demo-student-a1";
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/**
+ * Tests whether a host name or a socket path is local.
+ * @param host A host name, an IP address, or an absolute socket directory.
+ * @returns True when the host is local.
+ */
+function isLocalHost(host) {
+  return LOCAL_HOSTS.has(host) || host.startsWith("/");
+}
+
+/**
+ * Refuses a run that could write outside the demo fixture. It runs before the first fixture write and reads no database.
+ * @param input The raw command line words, the environment, the demo user row, and the article row.
+ * @param input.argv Command line words after the script path.
+ * @param input.env Environment values.
+ * @param input.demoUser The users row of the demo username, or null when it is missing.
+ * @param input.article The articles row of the fixture article, or null when it is missing.
+ * @throws When the database is not explicit, disposable and local, when the server is not local, or when the demo user or the article is missing.
+ */
+export function validateFixtureSafety({ argv, env, demoUser, article }) {
+  const cfg = parseArgs(argv, env);
+  if (!cfg.dbUrl) {
+    throw new Error("an explicit disposable local database is required: pass --db-url (an inherited DATABASE_URL is not used)");
+  }
+  if (env.DATABASE_URL && env.DATABASE_URL !== cfg.dbUrl) {
+    throw new Error("DATABASE_URL differs from --db-url: the server and the script must use the same disposable local database");
+  }
+  let db;
+  let server;
+  try {
+    db = new URL(cfg.dbUrl);
+    server = new URL(cfg.base);
+  } catch {
+    throw new Error("the database URL and the base URL must be valid URLs");
+  }
+  const hosts = [db.hostname, db.searchParams.get("host"), db.searchParams.get("hostaddr")].filter(Boolean);
+  if (hosts.length === 0 || !hosts.every(isLocalHost)) {
+    throw new Error("the database must be a disposable local database (host localhost or 127.0.0.1)");
+  }
+  if (!isLocalHost(server.hostname)) {
+    throw new Error("the runtime server must be local (host localhost or 127.0.0.1)");
+  }
+  if (!demoUser || demoUser.username !== DEMO_USERNAME) {
+    throw new Error(`demo user ${DEMO_USERNAME} not found in the database`);
+  }
+  if (cfg.username !== DEMO_USERNAME || (cfg.user && cfg.user !== demoUser.id)) {
+    throw new Error(`the fixture must use the demo user ${DEMO_USERNAME}`);
+  }
+  if (!article || !article.id || (cfg.article && cfg.article !== article.id)) {
+    throw new Error("the fixture article was not found in the database");
+  }
 }
 
 /**
@@ -483,11 +539,12 @@ async function caseR5(env) {
 /**
  * Runs the five cases and prints one line for each.
  * @param cfg Settings of parseArgs.
+ * @param options The raw command line words and the environment for the safety check.
  * @returns The process exit code: 0 when every case passed, 1 otherwise, 2 for a setup error.
  */
-export async function main(cfg) {
+export async function main(cfg, { argv = [], env: processEnv = {} } = {}) {
   if (!cfg.dbUrl) {
-    console.error("no database URL: pass --db-url or set DATABASE_URL");
+    console.error("no database URL: pass --db-url (an inherited DATABASE_URL is not used)");
     return 2;
   }
   const chunks = wholeBuildChunks(cfg.dist).map((c) => ({ path: c.path, text: c.buf.toString("utf8") }));
@@ -496,18 +553,25 @@ export async function main(cfg) {
   let fixture;
   let failed = 0;
   try {
-    const login = await api.post("/api/auth/login", { data: { username: cfg.username, password: cfg.password } });
-    if (!login.ok()) throw new Error(`login failed with status ${login.status()}`);
-    const state = await api.storageState();
+    // Read the demo user and the article, then validate them before the first write.
     const probe = new pg.Client({ connectionString: cfg.dbUrl });
     await probe.connect();
+    let demoUser;
+    let article;
     try {
-      cfg.article ??= (await probe.query("SELECT id FROM articles ORDER BY title, id LIMIT 1")).rows[0]?.id;
-      cfg.user ??= (await probe.query("SELECT id FROM users WHERE username = $1", [cfg.username])).rows[0]?.id;
+      demoUser = (await probe.query("SELECT id, username FROM users WHERE username = $1", [DEMO_USERNAME])).rows[0] ?? null;
+      article = cfg.article
+        ? (await probe.query("SELECT id FROM articles WHERE id = $1", [cfg.article])).rows[0] ?? null
+        : (await probe.query("SELECT id FROM articles ORDER BY title, id LIMIT 1")).rows[0] ?? null;
     } finally {
       await probe.end();
     }
-    if (!cfg.article || !cfg.user) throw new Error("article or user not found in the database");
+    validateFixtureSafety({ argv, env: processEnv, demoUser, article });
+    cfg.article = article.id;
+    cfg.user = demoUser.id;
+    const login = await api.post("/api/auth/login", { data: { username: cfg.username, password: cfg.password } });
+    if (!login.ok()) throw new Error(`login failed with status ${login.status()}`);
+    const state = await api.storageState();
     console.log(`lazy-bundles runtime check: base ${cfg.base}, dist ${cfg.dist}, article ${cfg.article}, user ${cfg.user}`);
     fixture = await createFixture(cfg, api);
     const env = { cfg, state, browser, chunks, fixture };
@@ -540,5 +604,6 @@ export async function main(cfg) {
 }
 
 if (process.argv[1] && process.argv[1].endsWith("lazy-bundles-runtime-check.mjs")) {
-  process.exit(await main(parseArgs(process.argv.slice(2))));
+  const argv = process.argv.slice(2);
+  process.exit(await main(parseArgs(argv), { argv, env: process.env }));
 }
