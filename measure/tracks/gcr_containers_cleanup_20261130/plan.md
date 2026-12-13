@@ -14,5 +14,11 @@ PM decision 2026-11-30 05:00 supersedes the earlier default. No whole-bucket del
   - Evidence: commit `bfa904ed2`, `evidence/candidates.md` and `evidence/candidates-objects.tsv`: 3338 objects, 344,903,621,039 bytes, all SAFE TO DELETE (no registry serves them, no consumer, no write since 2025-04-10, both disabled triggers read).
 - [x] Record before bytes for the scoped prefix and confirm no concurrent infrastructure change.
   - Evidence: commit `bfa904ed2`, `evidence/before-bytes.md`: scoped prefix 344,903,621,039 bytes and 3,338 objects; whole bucket 400,783,437,162 bytes and 63,847 objects (2026-12-13 15:04Z); 6 deploys at 14:03Z to 14:15Z after push `41dc088cc`; no build running.
-- [~] Delete only verified unreferenced `containers/images/` objects, only after the Reading P4.8 review deploy; never touch any other path.
-- [ ] Record after bytes, write the evidence set, and close the card.
+- [x] Delete only verified unreferenced `containers/images/` objects, only after the Reading P4.8 review deploy; never touch any other path.
+  - Evidence: commit `4e1546a75`, `evidence/after-bytes.md`: 3338 objects, 344903621039 bytes deleted (2026-12-13T15:26Z to 16:03Z, exit 0, no error line), 7-day soft delete. The prefix holds 0 live objects and 3338 soft-deleted objects. The bucket holds 60509 live objects and 55,879,816,123 bytes (the other prefixes, unchanged). A public `images/` sample returns HTTP 200.
+- [x] Record after bytes, write the evidence set, and close the card.
+  - Evidence: commit `4e1546a75`, `evidence/after-bytes.md` (preconditions, dry-run note, delete, after counts, recovery command, billing note).
+
+Note 2026-12-13: The saving of the 344.9 GB is computed after 2026-12-20, when the 7-day soft delete ends. Billed bytes of the bucket fall only after that date.
+
+Security note 2026-12-13: a config blob under `containers/images/` held a SERVICE_ACCOUNT_KEY value for project reading-advantage; the PM must decide the key rotation (not part of this card); objects stay recoverable until the soft delete ends.
