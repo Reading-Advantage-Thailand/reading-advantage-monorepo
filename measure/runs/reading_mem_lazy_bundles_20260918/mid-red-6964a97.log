@@ -1,0 +1,30 @@
+Role: Measure Mid Red subagent. Track: reading_mem_lazy_bundles_20260918. Phase: Phase 2: Lazy lesson phases and games.
+phase_base_sha: 4f76908ca06493437bd98459a3abca66758585bb
+role_base_sha: 4f76908ca06493437bd98459a3abca66758585bb
+HEAD: 6964a97ec57260f6e19a44742f9d8040bd5d7390
+Commits: plan markers 4f76908ca06493437bd98459a3abca66758585bb; tests and Red record 6964a97ec57260f6e19a44742f9d8040bd5d7390.
+Tests: targeted Jest command below; eslint exit 0 (six warnings); check-types exit 0.
+Files: `apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx`; `apps/reading-advantage/__tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx`; extended `lb1-static-imports.test.ts` and `lb-closure-scan.test.ts`; `measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-2-2.md`.
+Red command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles --runInBand'`; exit 1, 7 suites failed, 97 tests, 89 failed and 8 passed.
+Task 2.2 failures: bar missing test id; missing safe prefetch on mount/resume/lookahead and successful start; skip destination did not render before its delayed activity-log request settled; boundary module missing (two tests); rejected-React.lazy integration mock failed on missing lazy-phases path; S2 identifies bar-to-barrel edge; static tests identify bar-to-barrel and missing lazy-phases import. These are not all valid contract proofs: the skip case and integration mock require correction.
+Task 2.1 failures: skeleton test and 15 dynamic render/export cases (missing phase-skeleton/lazy-phases); 17 dynamic-options cases; 24 loader-identity cases; 6 lazy-phase static cases; S3 missing dynamic edges. These correspond to Task 2.1 missing files/edges.
+Passing controls: phase-file catalog; closure fixture; non-empty scan; known barrel edges; S1; failed-start behavior; no-direct-phase-file import.
+Mutation proof: not run. I did not simulate a correct temporary Green implementation or perform the eight requested mutations. No production file changed.
+Dirty work classification: generated/ignorable: apps/{accounting,activity-vinext-fixture,marketing}/next-env.d.ts; unrelated user work: apps/www-reading-advantage/AGENTS.md, packages/advantage-play-kit-3d/**, listed untracked files and directories. No unrelated dirty path was staged.
+Gate command: `env RED_TEST_COMMAND="/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles --runInBand'" python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role mid-red --track reading_mem_lazy_bundles_20260918 --phase "Phase 2: Lazy lesson phases and games" --baseline 4f76908ca06493437bd98459a3abca66758585bb --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --log-file measure/runs/reading_mem_lazy_bundles_20260918/mid-red-6964a97.log`\nGate output: `FAIL: missing END_MEASURE_AGENT_RESULT line: the result block must open with the whole line MEASURE_AGENT_RESULT and close with the whole line END_MEASURE_AGENT_RESULT`; `FAIL: expected block form: MEASURE_AGENT_RESULT, role: <role>, status: <status>, track: <track>, phase: <phase>, commits: <commits>, tests_run: <tests>, files_changed: <files>, plan_updates: <updates>, known_failures: <failures>, handoff: <handoff>, END_MEASURE_AGENT_RESULT`; exit 1. No gate-driven edits were made.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 2: Lazy lesson phases and games
+phase_base_sha: 4f76908ca06493437bd98459a3abca66758585bb
+role_base_sha: 4f76908ca06493437bd98459a3abca66758585bb
+baseline_sha: 4f76908ca06493437bd98459a3abca66758585bb
+head: 6964a97ec57260f6e19a44742f9d8040bd5d7390
+commits: 4f76908ca06493437bd98459a3abca66758585bb, 6964a97ec57260f6e19a44742f9d8040bd5d7390
+red_test_command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --filter reading-advantage exec jest __tests__/lazy-bundles --runInBand'
+red_test_exit: 1
+files: apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx, apps/reading-advantage/__tests__/lazy-bundles/lb1-phase-load-boundary.test.tsx, apps/reading-advantage/__tests__/lazy-bundles/lb1-static-imports.test.ts, apps/reading-advantage/__tests__/lazy-bundles/lb-closure-scan.test.ts, measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-2-2.md
+status: FAIL
+exact_remaining_failures: 89 Jest failures; Task 2.2 skip transition and React.lazy integration tests need correction; no simulated Green/mutation proof; gate pending.
+MEASURE_AGENT_RESULT
