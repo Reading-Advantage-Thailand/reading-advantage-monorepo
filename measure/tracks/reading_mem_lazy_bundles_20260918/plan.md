@@ -69,11 +69,11 @@ Each Red task writes one group of tests. Exactly one later Green task makes that
   - [x] Run the tests of Task 2.5 until Green. Run the existing game tests (`components/games/**/*.test.tsx`) and `__tests__/host-proof-game-client.test.tsx`. Evidence: `lazy-bundles` 8 suites, 110 tests, 0 failed. Full suite 246 suites (232 passed, 14 skipped), 1773 tests (1759 passed, 14 skipped), 0 failed. Lint exit 0 (5 old warnings: 4 `no-explicit-any`, 1 `exhaustive-deps`; none added). `check-types` exit 0. Route: `claude-agent/sonnet#high`, run 11011. Log: `measure/runs/reading_mem_lazy_bundles_20260918/jr-green-182fb3a.log`.
 - [x] Task 2.7: Check game assets
   - [x] Confirm by grep that no game reads an asset or opens an `Audio` or `AudioContext` at module scope (R-3). Record the result in the plan line. Evidence: `measure/tracks/reading_mem_lazy_bundles_20260918/game-assets.md`. No module-scope asset read, `Audio`, or `AudioContext` in the four games or their imports. All loads run in `useEffect` or an event callback. Each game starts its image loads one chunk fetch later (a chunk then image waterfall; Low, finding F-2.7-2 for the review task). No code change.
-- [~] Task 2.8: Phase 2 measurement against T-1
-  - [ ] Run the command of record with label `bundle-phase2`. Run `node scripts/measure-route-js.mjs .next/bundle-phase2 --assert-lazy`. It must exit 0.
-  - [ ] Check T-1: `Konva` and lodash counts are 0 in the lesson initial set, and the lesson gzip bytes fall by at least 80,000.
-  - [ ] Run `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-phase2`. Check the growth limit of the spec (1 gzip byte) on the six T-3 routes, on `dashboard`, and on `reports`. Append the numbers to `baseline.md` under `## Interim`.
-- [ ] Task 2.9: Mutation check for Phase 2
+- [x] Task 2.8: Phase 2 measurement against T-1
+  - [x] Run the command of record with label `bundle-phase2`. Run `node scripts/measure-route-js.mjs .next/bundle-phase2 --assert-lazy`. It must exit 0. Evidence: build exit 0 (about 33 s); `--assert-lazy` exit 0, all 18 markers initial 0 and whole 1. `after.md` section `## Phase 2`.
+  - [x] Check T-1: `Konva` and lodash counts are 0 in the lesson initial set, and the lesson gzip bytes fall by at least 80,000. Evidence: `Konva` 0, lodash 0; lesson gzip 615,730 to 320,277, down 295,453. T-1 PASS.
+  - [x] Run `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-phase2`. Check the growth limit of the spec (1 gzip byte) on the six T-3 routes, on `dashboard`, and on `reports`. Append the numbers to `baseline.md` under `## Interim`. Evidence: all eight routes shrank (-991 to -1,987 gzip bytes); no growth. `baseline.md` section `## Interim`.
+- [~] Task 2.9: Mutation check for Phase 2
   - [ ] Apply m1, m2, m3, m4, m8, m9, m10, and m12 of `test-strategy.md` one at a time. Each must fail the named test. Revert each with an edit. Do not commit a mutation.
 - [ ] Task: Measure - User Manual Verification 'Phase 2: Lazy lesson phases and games' (Protocol in workflow.md)
 

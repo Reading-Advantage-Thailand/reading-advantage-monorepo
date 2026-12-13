@@ -120,6 +120,26 @@ No dependency is added. `next analyze` is built into Next.js 16.5.1 (Turbopack o
 - A stale build from 2026-12-12 in `apps/reading-advantage/.next` gave a lesson route gzip of 612,943 and a dashboard gzip of 443,620 with the same script. Its source commit is unknown. It is not the baseline of record. It does not show the noise floor.
 - The numbers prove initial JS of the route entry only. They do not prove runtime heap. The audit target is memory, and the heap effect needs a browser check, which is outside this track.
 
+## Interim
+
+### Phase 2 (Task 2.8, label `bundle-phase2`, `HEAD` `2b343712b`)
+
+Gzip bytes diff (`--diff`, Phase 2 minus baseline). The full record is in `after.md`, section `## Phase 2`.
+
+| Route | Gzip bytes diff |
+|---|---|
+| `student/lesson/[articleId]` | -295,453 (T-1 needs at most -80,000: met) |
+| `student/dashboard` | -1,010 |
+| `student/reports` | -1,010 |
+| `student/read/[articleId]` | -1,987 |
+| `student/read` | -1,010 |
+| `student/stories` | -1,010 |
+| `student/stories/[storyId]/[chapterNumber]` | -991 |
+| `student/sentences` | -1,021 |
+| `student/vocabulary` | -1,023 |
+
+No route grew, so the growth limit of 1 gzip byte holds. `--assert-lazy` exits 0.
+
 ## Facts changed (for the PM)
 
 None.
