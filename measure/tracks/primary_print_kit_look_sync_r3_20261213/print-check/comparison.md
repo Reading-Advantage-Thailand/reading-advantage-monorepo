@@ -128,3 +128,5 @@ The scratch folder was removed after the check. The HTML and PDF files are not k
 - The pictures render from local files in the PDF. The bucket pictures of the chibi books do not exist yet.
 - The Workbooks `node_modules` is the head install, not the pin install.
 - Only the first page and the second QR page of each PDF were looked at as images. The other pages are proved equal by text and by byte equality of the page images.
+
+Note (2026-12-13): this record was made at the kit pin 508a40e1; the kit pin is now f32514b1b99f189c485403440a0f8e8c6d7c3d6e; Review A round 5 re-rendered all 154 chibi lessons (4 items each) and the 3- and 6-item variants: byte-identical to the 508a40e1 port, so this record still holds.

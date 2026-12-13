@@ -78,3 +78,5 @@ Every node command ran through `heavy-run.sh -c '<command>'` with `HEAVY_MEMORY_
 - The pictures keep the route stored in the print data. No picture file was loaded or compared.
 - Workbooks `node_modules` is the head install, not the pin install.
 - The answer key page (`answerKey: true`) was not compared. The sweep used `answerKey: false`.
+
+Note (2026-12-13): this record was made at the kit pin 508a40e1; the kit pin is now f32514b1b99f189c485403440a0f8e8c6d7c3d6e; Review A round 5 re-rendered all 154 chibi lessons (4 items each) and the 3- and 6-item variants: byte-identical to the 508a40e1 port, so this record still holds. Classic output is byte-identical in 210 of 210 documents at HEAD.

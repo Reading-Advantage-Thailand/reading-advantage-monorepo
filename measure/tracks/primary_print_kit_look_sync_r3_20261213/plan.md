@@ -65,10 +65,22 @@ Note: PM 2026-12-13 19:30: a third Workbooks commit belongs to round 3: f32514b1
   - Evidence: Not verified: PDFs, a real browser print page, the other 48 lessons, Origins 3.1 e12, pictures, the answer-key page. Workbooks node_modules is the head install.
   - Evidence: Record path measure/tracks/primary_print_kit_look_sync_r3_20261213/print-check/classic-sweep.md.
 
-## Phase 3: Review and closeout
+## Phase 3: Review and closeout [checkpoint: f2c7232]
 
-- [~] 3.1 One review pass of the Phase 1 and Phase 2 work (port diff 4432b443c against the Red tests and the spec).
+- [x] 3.1 One review pass of the Phase 1 and Phase 2 work (port diff 4432b443c against the Red tests and the spec). `f2c7232`
   - Evidence: Review A round 3 (claude-agent/opus#high, run_id 10900, head dba9c9b7e): pass, 0 new findings; A-6, A-7 and A-8 closed; classic output byte-identical in 170 of 170 documents; 24 of 24 chibi documents differ only in the chibi CSS block and the score box; 19 of 19 mutations caught; print tests 64 pass, domain suite 2640 pass and 19 skipped, print page tests 8 pass.
   - Evidence: Independence limit: the reviewer is the same family as the Red author (only claude and openai had quota; Green is openai). The PM order for f2018d52 arrived after this review started, so a fresh Review A runs on the full range including the f2018d52 row.
   - Evidence: Run files review-a-9dd8237, review-a-5cde75a and review-a-dba9c9b (json and log) in measure/runs/primary_print_kit_look_sync_r3_20261213/.
-- [ ] 3.2 Closeout: archive the card. Push master. Report the facts changed. Send the commit SHA of the port to the PM. Evidence: the port SHA.
+  - Evidence: Review A rounds 4 and 5 (claude-agent/opus#high, run_ids 10904 and 10912). Round 4 (head 66829b3a7): PASS, 0 Blockers, 1 Minor (A-9: a stale plan line, fixed in 26294e49a).
+  - Evidence: Round 5 (head f2c7232647642d510ec0491e2bc592b751481a5d) covers all three Workbooks commits 508a40e1, f2018d52 and f32514b1: PASS, 0 Blockers, 0 Majors, 3 Minors.
+  - Evidence: A-10: a test comment in chibi-look-f32514b1.test.ts line 11 says f32514b1 changes two files. It changes three. The third is a Workbooks test fixture that is not a kit path.
+  - Evidence: A-11: the plan lacked these lines (fixed by this record). A-12: comparison.md and classic-sweep.md still name the 508a40e1 pin (a note is added to both files).
+  - Evidence: The gate printed PASS: review-a gate passed. 38 of 38 mutations were caught. Classic output is byte-identical in 210 of 210 documents.
+  - Evidence: 84 of 84 chibi documents follow the f32514b1 rules: no box for 0 items or no list, no Good row for 1 item, unchanged for 2 or more.
+  - Evidence: kit.generated.ts and the 38 fonts are byte-identical to a fresh sync at f32514b1b99f189c485403440a0f8e8c6d7c3d6e, the only kit-path commit of 62 later Workbooks commits.
+  - Evidence: The records hold: 156 of 156 documents (all 154 real chibi lessons and the 3- and 6-item variants) are byte-identical to the 508a40e1 port.
+  - Evidence: Print tests 92 pass. Domain suite 2668 pass and 19 skipped. Print page tests 8 pass. tsc and lint pass.
+  - Evidence: Independence limit: Review A rounds 2 to 5 ran on claude-agent/opus#high because only claude and openai had quota (Red claude sonnet, Green openai; minimax was blocked by its provider on round 1). The reviewer wrote none of the code.
+  - Evidence: Port SHA for the PM: 4e2d3403b19c9439111134ee650d72b447f59bd1 (the Green commit that holds 508a40e1, f2018d52 and f32514b1; no later commit changes render.ts, kit.generated.ts or the fonts).
+  - Evidence: Result files review-a-9dd8237, review-a-5cde75a, review-a-dba9c9b, review-a-66829b3 and review-a-f2c7232 (json and log) in measure/runs/primary_print_kit_look_sync_r3_20261213/.
+- [b] 3.2 Closeout: phase acceptance (Phase 1, 2 and 3), final acceptance, archive the card, push master together with the state machine card, report the facts changed, send the PM one port SHA 4e2d3403b19c9439111134ee650d72b447f59bd1 that holds all three Workbooks commits (508a40e1, f2018d52, f32514b1). deferred:closeout Task 3.2
