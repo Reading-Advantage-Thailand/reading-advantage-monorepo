@@ -77,3 +77,16 @@ All belong to the Vitest chain. No runtime package moved.
 Live revisions stay as before: primary `00171-jec`, storytime `00057-gep`, accounting `00032-leh`, marketing `00045-map`, accounts `00040-zuk`.
 
 Facts changed for the company: none (test tooling; the www revision has the same runtime code).
+
+## Fix for the codecamp-advantage build (added 2026-12-13)
+
+- Fix commit `e3f6ec979` `fix(codecamp): import jest-dom from the vitest entry`: `apps/codecamp-advantage/jest-dom.d.ts` now holds `import "@testing-library/jest-dom/vitest";` (one line changed). The runtime setup `lib/__tests__/setup.ts` already uses `@testing-library/jest-dom/matchers` with `expect.extend`; it needed no change.
+- Pushed to master 2026-12-13 06:53:13 UTC (13:53:13 ICT). `affected-apps` on the push printed `["codecamp-advantage"]` (gated).
+- Checks in the fix worktree (all through heavy-run, `HEAVY_MEMORY_MAX=14G`):
+  - `pnpm install --frozen-lockfile` passed.
+  - `turbo run check-types --force`: 69 of 71 tasks passed. `codecamp-advantage` passes. Two tasks fail: `storytime` (4 errors TS2307, `.webp` and `.svg` modules not found) and `reading-advantage` (9 errors TS2307, `.jpg`, `.webp`, `.svg` modules not found). The cause is not Vitest: the worktree has no generated `next-env.d.ts` (the Next image module types), because no `next build` ran there before the check. CI runs the build first. No `toHaveTextContent`, jest-dom or vitest type error appears in any app or package. I did not run the same sweep on the commit before the merge.
+  - `turbo run build --filter=codecamp-advantage --force` (as the Dockerfile does, `NODE_ENV=production`, no secret): exit 0, 23 of 23 tasks passed.
+  - `pnpm --filter codecamp-advantage exec vitest run`: 1117 passed, 200 skipped, 0 failed (same counts as the baseline).
+- cd-apps run `49078922566`: success (12 min 37 s). Build and deploy `codecamp-advantage`: success.
+- Candidate: `codecamp-advantage-00043-xis`, tag `sso-candidate` (no traffic). Live stays `codecamp-advantage-00029-jir` at 100 percent (read-only check).
+- All six gated apps now have a candidate from the Vitest 5.1.2 merge (five in the table above, codecamp here).
