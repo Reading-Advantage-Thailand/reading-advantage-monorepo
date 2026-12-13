@@ -101,7 +101,7 @@ Each Red task writes one group of tests. Exactly one later Green task makes that
 - [ ] Task 3.7: Mutation check for Phase 3
   - [ ] Apply m5, m6, m7, and m11 of `test-strategy.md` one at a time. Each must fail the named test. Revert each with an edit.
 - [ ] Task 3.8 (Green): Write the runtime check script and run it once
-  - [ ] Write `scripts/lazy-bundles-runtime-check.mjs` with the cases R1 to R5, the isolation check, and the route rule of `test-strategy.md` section 11. It imports `chromium` from `@playwright/test`, and the markers and `wholeBuildChunks` from `scripts/measure-route-js.mjs`.
+  - [ ] Write `scripts/lazy-bundles-runtime-check.mjs` with the cases R1 to R5, the isolation check, the route rule, and the `POST` rule of `test-strategy.md` section 11. Follow the request sequence of each case. R4 sends no setup `POST`. It imports `chromium` from `@playwright/test`, and the markers and `wholeBuildChunks` from `scripts/measure-route-js.mjs`.
   - [ ] Run fixture steps 1 to 10 of section 11 on the build `bundle-phase3`. The script must exit 0. Fix the script until it does.
   - [ ] Stop the server by its shell id. Run `docker rm -f ra-lazy-demo-db`. Do not delete a build folder.
 - [ ] Task: Measure - User Manual Verification 'Phase 3: Dashboard recharts, MUI Rating, lodash' (Protocol in workflow.md)

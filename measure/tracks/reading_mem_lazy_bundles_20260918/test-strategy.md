@@ -216,7 +216,9 @@ Fixture steps. Run steps 1 to 9 from the repository root. `<label>` is `bundle-p
 Script rules.
 - Each case uses a new browser context with the saved login cookie, so the HTTP cache is empty.
 - A chunk is a response of a URL under `/_next/static/chunks/` with a `.js` file. The script reads its body.
-- `positionLesson(N)` runs the scoped reset (step 8) and then `POST`. Then it calls `PUT` with `{ phase: k, status: 2, elapsedTime: 0 }` for k from 1 to N-1, and checks that `GET` returns N. It never skips a phase, because `GET` returns the first phase with status 1.
+- `resetLesson()` runs the scoped `DELETE` of step 8. It sends no request to the lesson API. With no row, `GET` returns phase 1 without a write (`lesson-controller.ts:43-45`).
+- `positionLesson(N)` runs `resetLesson()`, then one setup `POST`. Then it calls `PUT` with `{ phase: k, status: 2, elapsedTime: 0 }` for k from 1 to N-1, and checks that `GET` returns N. It never skips a phase, because `GET` returns the first phase with status 1 (`lesson-controller.ts:50-54`).
+- The `POST` rule. A `POST` on a lesson with no row inserts it with phase 2 at status 0, so `GET` returns 1 (`lesson-controller.ts:121-143`). A `POST` on a lesson with a row sets phase 2 to status 1, so `GET` returns 2 (`lesson-controller.ts:98-110`). The Start button sends a `POST` (`lesson-progress-bar.tsx:229-237`). So a case that clicks Start must not run a setup `POST` first. The script counts the lesson `POST` requests of each context. A case fails with the text `unexpected POST count` when the count differs from the number that the case lists.
 
 Selectors. Each one exists in the code today, except the ones that Tasks 2.3, 2.4, and 2.6 add.
 
@@ -226,7 +228,7 @@ Selectors. Each one exists in the code today, except the ones that Tasks 2.3, 2.
 | Phase heading | a level 1 heading with the exact English title, inside the phase area | `locales/en.ts` keys `pages.student.lessonPage.phaseNTitle`: 1 `Introduction` (`:1312`), 2 `Preview Vocabulary` (`:1315`), 3 `First Reading with Audio` (`:1318`), 4 `Collect Vocabulary` (`:1321`), 5 `In-depth Reading` (`:1324`), 6 `Collect Sentences` (`:1326`), 7 `Multiple Choice Questions` (`:1329`), 8 `Short Answer Questions` (`:1331`), 9 `Vocabulary Practice - Flashcards` (`:1333`), 10 `Vocabulary Practice - Game Practice` (`:1336`), 11 `Sentence Practice - Flashcards` (`:1391`), 12 `Sentence Practice - Activity Selection` (`:1394`), 13 `Language Questions` (`:1397`), 14 `Lesson Summary` (`:1404`). Each phase renders its title as `<h1>{t("phaseNTitle")}</h1>`, for example `phase7-multiple-choice.tsx:37`. |
 | Outside the area (does not count) | `h1` "Lesson" and `h2` article title; `h3` "Progress" | `lesson-card.tsx:52,70`; `lesson-progress-bar.tsx:743` |
 | Loading fallback of a phase | `getByTestId("phase-skeleton")` | added by Task 2.3 (`phase-skeleton.tsx`) |
-| Game card | `getByRole("img", { name: <title> })` inside the phase area. The click reaches the card. | `phase10-vocabulary-matching.tsx:468` (`alt={game.title}`), `:463` (`onClick`); titles `Wizard vs Zombie` `:55`, `Rune Match` `:65`, `Dragon Flight` `:75`, `Magic Defense` `:85` |
+| Game card | `getByRole("heading", { level: 3, name: <title>, exact: true })` inside the phase area. The `h3` sits in the `CardContent` of the card. The click reaches the card handler. Do not click the image, because an absolute overlay sits above it. | `phase10-vocabulary-matching.tsx:494-495` (`<h3>{game.title}</h3>`), `:463` (`onClick` of the card), `:472-474` (the overlay above the image), `:468` (`alt`); titles `Wizard vs Zombie` `:55`, `Rune Match` `:65`, `Dragon Flight` `:75`, `Magic Defense` `:85` |
 | Game loading fallback | `getByTestId("game-loading")` | added by Task 2.6 |
 | Ready element, Wizard vs Zombie | the text `Ready to Cast` | `WizardZombieGame.tsx:366` |
 | Ready element, Rune Match | a `canvas` inside `getByTestId("rune-match-container")`. The loading branch has the same test id and no canvas. | `RuneMatchGame.tsx:437` (loading), `:511` (ready) |
@@ -238,12 +240,12 @@ The portal title of phase 10 (`phase10-vocabulary-matching.tsx:271`) shows the g
 
 Script cases. A case fails on the boundary, on a blank view, and on a timeout of 20 seconds. A failure names the case and the missing selector.
 
-- R1 (14 phases): for N from 1 to 14, run `positionLesson(N)`. Then open a new context and open the lesson page.
+- R1 (14 phases): for N from 1 to 14, run `positionLesson(N)` (one setup `POST`). Then open a new context and open the lesson page. The page sends no lesson `POST` (count 0 per context).
   - Pass when the heading of phase N is visible inside the phase area.
   - Pass only when `phase-skeleton` has count 0 and the boundary text is absent.
   - Pass only when a received chunk body holds `PHASE_MARKERS[phaseN]`.
   - Prefetched bytes do not pass the case alone. The heading must show.
-- R2 (four games): run `positionLesson(10)`. For each game, open a new context, open the page, and click the card of that game.
+- R2 (four games): run `positionLesson(10)` once (one setup `POST`). For each game, open a new context, open the page, and click the card heading of that game. The case sends no other lesson `POST` (count 0 per context).
   - Pass when the ready element of that game is visible.
   - Pass only when `game-loading` has count 0 and the boundary text is absent.
   - Pass only when a received chunk body holds the marker of that game.
@@ -256,16 +258,28 @@ Script cases. A case fails on the boundary, on a blank view, and on a timeout of
   - The route fetches each chunk request with `route.fetch()`. It aborts a response whose body holds the target marker, and it counts each abort. It passes other requests on.
   - A case with zero recorded aborts fails with `isolation failed: no request aborted`.
   - The case removes the route (`page.unroute`) before it clicks "Reload lesson".
-- R3 (saved lesson, failed load): pick the first phase K from 3 to 14 that passes the isolation check, with P = the phase before K.
-  - Run `positionLesson(K)`. Open a new context with the route for `PHASE_MARKERS[phaseK]`.
-  - Pass when `Something went wrong` and `Reload lesson` show and the old phase is not visible.
-  - Remove the route and click the button. Pass when the heading of phase K shows and `GET` returned K.
-- R4 (fresh lesson, failed load): run the scoped reset and then `POST`. `GET` returns 1. Check isolation with T = the chunks of phase 2 and P = the chunks of phase 1.
-  - Open a new context with the route for `PHASE_MARKERS[phase2]` from the start. The lookahead of phase 2 is aborted too. Pass when the heading of phase 1 shows.
-  - Click the start button of the bar (the button inside the `currentPhase === 1` block, `lesson-progress-bar.tsx:648-653`). The save request succeeds and the prefetch fails.
-  - Pass when the boundary shows and the heading of phase 1 is not visible. Remove the route.
-  - Check that `GET` returns 1, because a first `POST` leaves phase 2 at status 0. Click `Reload lesson`. Pass when the heading of phase 1 shows.
-- R5 (game failure): `positionLesson(10)`. Check isolation with T = the chunks of one game and P = the chunks of phase 10. Open a new context with the route for that game marker. Click the card. Pass when the boundary shows.
+- R3 (saved lesson, failed load). The page never clicks Start, so the setup `POST` is the only `POST`. Pick the first phase K from 3 to 14 that passes the isolation check, with P = the phase before K. Sequence:
+  1. `positionLesson(K)`: scoped `DELETE`, one `POST`, `PUT` for phases 1 to K-1. `GET` returns K.
+  2. Open a new context. Install the route for `PHASE_MARKERS[phaseK]`. Then open the lesson page.
+  3. The bar calls `GET` (K, no write) and prefetches the chunk of phase K. The route aborts that chunk request (abort count 1 or more). The prefetch result is `false`.
+  4. The bar sets phase K, and the lazy phase rejects. Pass when `Something went wrong` and `Reload lesson` show and the heading of phase K is not visible. The lesson `POST` count of the context is 0.
+  5. `GET` through the API returns K.
+  6. `page.unroute`. Click `Reload lesson`. `GET` returns K. Pass when the heading of phase K shows.
+- R4 (fresh lesson, failed load). The lesson has no row until Start sends the first `POST`. Check isolation with T = the chunks of phase 2 and P = the chunks of phase 1. Sequence:
+  1. `resetLesson()`: the scoped `DELETE` only. No setup `POST`. `GET` through the API returns 1, and the row count is 0.
+  2. Open a new context. Install the route for `PHASE_MARKERS[phase2]` before navigation. Open the lesson page.
+  3. The bar calls `GET` (1, no write). The prefetch of phase 1 passes. The lookahead prefetch of phase 2 is aborted (abort count 1 or more). Pass when the heading of phase 1 shows.
+  4. Click the start button of the bar (the button inside the `currentPhase === 1` block, `lesson-progress-bar.tsx:648-653`). `startLesson` starts the prefetch of phase 2 (aborted again) and sends the first `POST` (`lesson-progress-bar.tsx:229-237`). The controller inserts the row with phase 2 at status 0 and returns 200.
+  5. The bar sets phase 2, and the lazy phase rejects. Pass when the boundary shows and the heading of phase 1 is not visible. The lesson `POST` count of the context is exactly 1.
+  6. `GET` through the API returns 1, and the row count is 1.
+  7. `page.unroute`. Click `Reload lesson`. `GET` returns 1. Pass when the heading of phase 1 shows.
+- R5 (game failure). The page never clicks Start, so the setup `POST` is the only `POST`. Check isolation with T = the chunks of one game and P = the chunks of phase 10. Sequence:
+  1. `positionLesson(10)`: scoped `DELETE`, one `POST`, `PUT` for phases 1 to 9. `GET` returns 10.
+  2. Open a new context. Install the route for the game marker before navigation. Open the lesson page.
+  3. The bar calls `GET` (10, no write). The chunk of phase 10 loads, because T and P share no file. Pass when the heading of phase 10 shows.
+  4. Click the card heading of that game. The phase sets `activeGame`, the portal opens, and the game loader requests its chunk. The route aborts it (abort count 1 or more).
+  5. The game loader rejects during render. The portal is in the React tree of the phase. Pass when the boundary shows. The lesson `POST` count of the context is 0.
+  6. `GET` through the API returns 10.
 
 The script prints one line for each case and exits 0 only when every case passes. It exits 1 and names the case otherwise.
 

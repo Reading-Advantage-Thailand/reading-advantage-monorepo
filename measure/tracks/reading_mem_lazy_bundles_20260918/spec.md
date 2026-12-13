@@ -62,7 +62,13 @@ LB-4 to LB-6 are owner-requested hygiene. Next 16.5.1 already rewrites these imp
 - `next` is 16.5.1 (`node_modules/next/package.json`). Its `next build` route table has no "First Load JS" column. The text `First Load JS` appears 0 times in `node_modules/next/dist/build`. So the measure of record is a small script, not the route table.
 - The script is `measure-route-js.mjs`. Until Task 1.3 it lives in this track folder. Task 1.3 runs `git mv` to `apps/reading-advantage/scripts/measure-route-js.mjs`.
 - The script evaluates the manifest `.next/<label>/server/app/[locale]/(student)/<route>/page_client-reference-manifest.js` in an empty `vm` context. Production manifests build `entryJSFiles` with helper calls, so the text is not JSON. The script reads `rootMainFiles` of `build-manifest.json`. For each route it prints the chunk count, the raw bytes, the gzip bytes (level 9), and a marker hit count per chunk set. The script adds no dependency.
-- Incomplete input is an error. Each of these stops the script with exit 1: a missing manifest, a manifest without `entryJSFiles`, an empty `rootMainFiles` list, and a chunk file that cannot be read. All nine routes must be present. The script never prints an empty result for a missing input.
+- Incomplete input is an error. The script exits 1 for any of these errors:
+  - a missing manifest;
+  - a manifest without `entryJSFiles`;
+  - an empty `rootMainFiles` list;
+  - a chunk file that cannot be read.
+
+  All nine routes must be present. The script never prints an empty result for a missing input.
 - Route markers: `Konva`, `MuiRating`, `__lodash_hash_undefined__`, `recharts-wrapper`.
 - Per-unit markers: the script holds one unique string for each of the 14 phases and each of the four games (`PHASE_MARKERS`, `GAME_MARKERS`). Each string is unique in the app source and occurs in one chunk of the baseline build. Phases 7, 8, 9, and 11 are thin wrappers, so their marker comes from the component that the phase renders. All 18 markers sit in one chunk in the baseline build. So the markers prove that a unit left the initial set. They do not prove one chunk for each unit.
 - Script modes: `--lazy` prints, for each unit marker, the chunk count in the lesson initial set and in the whole build. `--assert-lazy` does the same and exits 1 when a marker is in the initial set or in no chunk. `--marker-chunks` prints the bytes of each chunk that holds a route marker. `--diff <dist>` prints the byte difference per route. The difference is `<dist>` minus the first folder, so a positive number means growth.
@@ -183,7 +189,7 @@ Task 1.1 writes `baseline.md` before any code change. Task 4.2 writes `after.md`
   - Task 3.8 writes `scripts/lazy-bundles-runtime-check.mjs` and runs it once on the build `bundle-phase3`.
   - Task 4.4 runs it again against `next start` of the after build, with the demo database of `test-strategy.md` section 11. Task 4.4 writes no code.
   - The script exits 0. Each of the 14 phases shows its own heading inside the phase area. Each of the four games shows its own ready element. In both cases the loading fallback is gone. The boundary and a blank view fail the check.
-  - The script proves the recovery of a failed chunk load, in a fresh lesson and in a saved lesson.
+  - The script proves the recovery of a failed chunk load in a saved lesson and in a fresh lesson. A fresh lesson has no progress row. The Start button sends the first `POST`, and `GET` then returns phase 1.
   - The Phase 4 manual verification adds a visual look under a throttled network. That look is not a gate.
 
 ### AC to test index
@@ -246,21 +252,29 @@ Set on 2026-12-13 from `baseline.md` (initial gzip JS bytes; baseline lesson 615
 
 Three reviews ran. Round 1 of 2026-12-13 used `measure/runs/reading_mem_lazy_bundles_20260918/spec-review-2457c90.json`, with finding ids F1 to F17. Round 2 used `spec-review-820459e.json`, with ids SR2-1 to SR2-17. Round 3 used `spec-review-6e03b1f.json`, with ids SR3-1 to SR3-11. The F numbers of round 1 stay, and F18 to F31 are new. File and line numbers below are for `spec.md`, `plan.md` (plan), and `test-strategy.md` (strategy) at the commit of this revision.
 
+### Round 4
+
+| Finding | Status | Where |
+|---|---|---|
+| SR4-1 / F32 (Blocker) | applied | strategy section 11: `resetLesson()` and the `POST` rule (`:219-222`), cases R3, R4, R5 with one request sequence per step (`:261-282`). R4 sends no setup `POST`: it deletes the row, checks `GET` = 1, and lets Start send the first `POST`. R3 and R5 click no Start, so each has one setup `POST` only. The script counts lesson `POST` requests per context. Also spec:188-194 (AC-7) and plan:104 (Task 3.8) |
+| SR4-2 / F33 | applied | strategy section 11 selector table, game card row: `getByRole("heading", { level: 3, name: <title>, exact: true })` (`phase10-vocabulary-matching.tsx:494-495` for the `h3`, `:463` for the card `onClick`, `:472-474` for the overlay above the image); used in R2 and R5 |
+| SR4-3 / F17 (Nit) | applied | spec:65-72 (the four errors listed separately) |
+
 ### Round 3
 
 | Finding | Status | Where |
 |---|---|---|
-| SR3-1 / F29 (Blocker) | applied | plan:41-69 (Tasks 2.1 to 2.6 re-split so that each Red group has exactly one following Green task); strategy section 7 (rules S1 to S5 with their tasks, `:131-152`); strategy section 13 (task dependency check, `:280`); spec:168-173 (AC-2 b) |
-| SR3-2 / F22 (Blocker) | applied | spec:132-148 (FR-5 types `Sentence & { update_score?: boolean }` and `Vocabulary & { update_score?: boolean }`, with the type probe table: variants `orig` 0, `A` 2 TS7006, `B` 2 TS2339, `C` 0, phase 4 `P1` 0); plan:92-95 (Task 3.4) |
-| SR3-3 / F1 (Blocker) | applied | spec:182-188 (AC-7); strategy section 11 selector table (`:221`) and cases R1, R2 (`:241-250`); the new test id `lesson-phase-area` is added in plan:56-59 (Task 2.4) and asserted in plan:47-51 (Task 2.2) |
-| SR3-4 / F10 | applied | strategy section 11: isolation check (`:251`), route rule (`:255`), cases R3 to R5 (`:259-272`) |
-| SR3-5 / F18 | applied | spec:98-105 (FR-1 item 6, unchanged-phase rule limited to start, next, back; skip rule); strategy section 3 (raw `prefetchPhase` and safe wrapper in the mock) and section 2 (bar cases, early rejection with a good and a failed save); strategy section 6 (m8, m12) |
+| SR3-1 / F29 (Blocker) | applied | plan:41-69 (Tasks 2.1 to 2.6 re-split so that each Red group has exactly one following Green task); strategy section 7 (rules S1 to S5 with their tasks, `:131-152`); strategy section 13 (task dependency check, `:280`); spec:174-179 (AC-2 b) |
+| SR3-2 / F22 (Blocker) | applied | spec:138-154 (FR-5 types `Sentence & { update_score?: boolean }` and `Vocabulary & { update_score?: boolean }`, with the type probe table: variants `orig` 0, `A` 2 TS7006, `B` 2 TS2339, `C` 0, phase 4 `P1` 0); plan:92-95 (Task 3.4) |
+| SR3-3 / F1 (Blocker) | applied | spec:188-194 (AC-7); strategy section 11 selector table (`:223`) and cases R1, R2 (`:243-252`); the new test id `lesson-phase-area` is added in plan:56-59 (Task 2.4) and asserted in plan:47-51 (Task 2.2) |
+| SR3-4 / F10 | applied | strategy section 11: isolation check (`:253`), route rule (`:257`), cases R3 to R5 (`:261-282`) |
+| SR3-5 / F18 | applied | spec:104-111 (FR-1 item 6, unchanged-phase rule limited to start, next, back; skip rule); strategy section 3 (raw `prefetchPhase` and safe wrapper in the mock) and section 2 (bar cases, early rejection with a good and a failed save); strategy section 6 (m8, m12) |
 | SR3-6 / F6 | applied | strategy section 6 (m11 caught by S5 alone); strategy section 7 (known edges, no assertion of the original game imports); strategy section 10 (Red rule with allowed passing cases) and section 13 (one failing assertion for each Red group) |
-| SR3-7 / F24 | applied | spec:207-213 (T-3, growth limit of one gzip byte, T-4 as a report only); plan:70-75 (Task 2.8 includes `dashboard` and `reports`); plan:115-122 (Task 4.2) |
-| SR3-8 / F25 | applied | plan:103-110 (Task 3.8 writes and runs the script before Task 4.1); plan:123-128 (Task 4.4 is execution only and ends with the check of `after.md`); plan:129-135 (Task 4.5 cleanup, Task 4.6 closeout after cleanup); spec:182 (AC-7) |
+| SR3-7 / F24 | applied | spec:213-219 (T-3, growth limit of one gzip byte, T-4 as a report only); plan:70-75 (Task 2.8 includes `dashboard` and `reports`); plan:115-122 (Task 4.2) |
+| SR3-8 / F25 | applied | plan:103-110 (Task 3.8 writes and runs the script before Task 4.1); plan:123-128 (Task 4.4 is execution only and ends with the check of `after.md`); plan:129-135 (Task 4.5 cleanup, Task 4.6 closeout after cleanup); spec:188 (AC-7) |
 | SR3-9 / F30 | applied | strategy section 11 steps 3, 8, 9, and 10 (`:189-214`): both database URLs bound, `MIGRATION_CEILING_TAG` cleared, step 10 run from `apps/reading-advantage`, scoped SQL for R1 and R4 |
-| SR3-10 / F31 (Nit) | applied | spec:189-199 (AC to test index); plan:56-59 (Task 2.4 names `__test__/audio-highlight-correctness.test.tsx`) and plan:65-68 (Task 2.6 names `__tests__/host-proof-game-client.test.tsx`) |
-| SR3-11 / F17 (Nit) | applied | spec:65 and spec:208 (list form), FR-2 split into three paragraphs (spec:112-120), R-4 and R-7 split into lists (spec:221-232). Paragraphs that no finding named were not rewritten. |
+| SR3-10 / F31 (Nit) | applied | spec:195-205 (AC to test index); plan:56-59 (Task 2.4 names `__test__/audio-highlight-correctness.test.tsx`) and plan:65-68 (Task 2.6 names `__tests__/host-proof-game-client.test.tsx`) |
+| SR3-11 / F17 (Nit) | applied | spec:65 and spec:214 (list form), FR-2 split into three paragraphs (spec:118-126), R-4 and R-7 split into lists (spec:227-238). Paragraphs that no finding named were not rewritten. |
 
 ### Rounds 1 and 2
 
