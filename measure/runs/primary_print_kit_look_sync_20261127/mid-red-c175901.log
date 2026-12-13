@@ -1,0 +1,67 @@
+# Mid-red log — primary_print_kit_look_sync_20261127, Phase 1, task 1.1 (tests)
+
+Role: Red · P1 T1.1. Date: 2026-12-13.
+phase_base_sha = role_base_sha = 9f1f959185e5ffe9113dc070c88497c5cd778f12.
+Red commit: c175901a5fe87515b7b692a9704361f1a1b84a66. The per-test table, the mutation table, and the simulated implementation are in
+`measure/tracks/primary_print_kit_look_sync_20261127/red-tests.md`.
+
+## Dirty paths before the work
+
+Unrelated user work, not touched and not staged: `apps/*/next-env.d.ts`, `apps/www-reading-advantage/AGENTS.md`,
+`packages/advantage-play-kit-3d/**`, and the untracked scratch paths of other streams.
+The kit paths (`kit.generated.ts`, `render.ts`, `contracts.ts`, `kit-guard.ts`) are clean in the commit.
+
+## Commands
+
+Red command (through heavy-run):
+`pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print`
+Result: exit code 1. Test files: 2 failed, 1 passed. Tests: 15 failed, 17 passed (32).
+
+Failing tests and reasons:
+- chibi-look: "kit is pinned at the Workbooks commit of the port" — the kit commit is c58fa54.
+- chibi-look: "kit carries the chibi CSS and the partials" — `PRINT_KIT_PATHS.chibiStyles` is undefined.
+- chibi-look: "print data carries an optional look" — the schema strips `look`.
+- chibi-look: "badge fit …", "table of contents …", "keep container CSS …" — `PRINT_KIT.chibiCss` is undefined.
+- chibi-look: "chibi render: one keep container, div balance in step 3" — keep tag count is 0.
+- chibi-look: "chibi render: look class, style order, fonts, theme" — the body tag is `<body>`.
+- chibi-look: "chibi render: app step names" — the titles are the classic ones.
+- chibi-look: "render: an explicit look wins over the series name" — the body tag is `<body>`.
+- chibi-look: "look selection: printLookOf …" — `printLookOf` is not exported.
+- kit-guard: "accepts the generated kit" — 20 woff2 files, expected 29.
+- kit-guard: "refuses a script tag, an event handler, or an external URL in a partial" — `PRINT_KIT.partials` is empty.
+- kit-guard: "refuses an external resource in the chibi CSS" — `PRINT_KIT.chibiCss` is undefined.
+- kit-guard: "refuses a kit with a missing partial" — `PRINT_KIT.partials` has no entry.
+
+Passing controls: "classic render: no chibi trace", "lesson print has no preface and no table of contents", the classic golden test
+("has a body equal to the Workbooks golden fixture (whitespace normalized)"), the other 11 old render tests, and the 3 old kit-guard tests.
+
+Lint (through heavy-run): `pnpm --filter @reading-advantage/domain exec eslint` on the two test files. Exit status 0.
+Typecheck (through heavy-run): `pnpm --filter @reading-advantage/domain exec tsc --noEmit`. Exit status 0.
+
+## Simulated implementation and mutations
+
+A temporary patch of `contracts.ts`, `kit-guard.ts`, `render.ts`, and `kit.generated.ts` (kit built at d9a83b24 with a scratch script)
+made the two new test files pass (20 of 20). The classic golden test passed at the new pin. The old "template fields" test failed
+(task 1.2 owns that edit). 25 mutations (m1 to m25) each made at least one named test fail; see `red-tests.md`.
+All four files were restored with `git checkout --` before the commit.
+
+## Corrections to the scope note
+
+- Scope note 3.4 says "Adventure 7.1 to 9.3". The Workbooks `CHIBI_QUEST_BOOKS` list holds 11 books and has no Adventure 7.3. The tests use the 11 names.
+- The numbers 15 partials, 29 woff2 files, and 26 faces are right.
+- The scope note file was not edited.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: primary_print_kit_look_sync_20261127
+phase: Phase 1
+baseline_sha: 9f1f959185e5ffe9113dc070c88497c5cd778f12
+head_sha: c175901a5fe87515b7b692a9704361f1a1b84a66
+commits: c175901a5fe87515b7b692a9704361f1a1b84a66
+tests_run: Red command exit 1 (15 failed, 17 passed); lint exit 0; tsc exit 0
+files_changed: packages/domain/src/primary-books/print/__tests__/chibi-look.test.ts, packages/domain/src/primary-books/print/__tests__/kit-guard.test.ts, measure/tracks/primary_print_kit_look_sync_20261127/red-tests.md
+plan_updates: none (task 1.1 already [~]; tasks 1.2 and 1.3 stay open)
+known_failures: 15 tests fail by design: chibi-look (11: pin, kit fields, look in the schema, 3 CSS rule groups, keep container, look class and fonts, step names, explicit look, printLookOf) and kit-guard (4: 29 woff2 files, partial guard, chibi CSS guard, missing partial)
+handoff: Green (task 1.2) extends PRINT_KIT_PATHS (chibiStyles, partialsDir, sharedPartialsDir), the kit schema (partials with 15 names, chibiCss, chibiTheme), sync.ts, kit-guard.ts (partials and chibiCss; messages hold missing plus the partial name, script, event handler, external URL, external), the print data schema (optional look classic or chibi-quest), and render.ts (register 15 partials, lesson_sections, chibi_quest, look, export printLookOf, body class look-chibi-quest, second style data-look chibi-quest after the classic style with 9 chibi faces then chibiCss, chibi theme). Pin d9a83b24e981c754364b7fe919456b1e0abad243. Sync command (cwd repo root): pnpm --filter @reading-advantage/domain exec tsx scripts/sync-print-kit.ts --commit d9a83b24e981c754364b7fe919456b1e0abad243. The chibi series list has 11 names (Quest 5, 6.1, 6.2; Adventure 7.1, 7.2, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3). Edit the old render.test.ts "template fields" test to walk the partials. Classic golden test must stay green. Do not edit the tests of this commit.
+END_MEASURE_AGENT_RESULT
