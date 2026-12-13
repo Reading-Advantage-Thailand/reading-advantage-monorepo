@@ -37,12 +37,15 @@ function rowsBuilder(rows: readonly unknown[]) {
   return builder;
 }
 
-function assignmentDb(updateRows: readonly unknown[] = [{ id: STORED.id }]): MockDb {
+function assignmentDb(
+  updateRows: readonly unknown[] = [{ id: STORED.id }],
+  status: string | null = STORED.status,
+): MockDb {
   const db = createMockDb({ updateReturning: [...updateRows] });
   const rows = new Map<unknown, readonly unknown[]>([
     [assignments, [{ classroomId: "classroom-review" }]],
     [classrooms, [{ schoolId: TENANT.schoolId }]],
-    [studentAssignments, [STORED]],
+    [studentAssignments, [{ ...STORED, status }]],
   ]);
   db.select = vi.fn().mockImplementation(() => ({
     from: vi.fn().mockImplementation((table: unknown) => ({
@@ -111,5 +114,21 @@ describe("P2-1 assignment completion review assertions", () => {
       completed: true,
       score: 0,
     });
+  });
+
+  it("binds only the observed non-null status in the assignment compare-and-swap", async () => {
+    const db = assignmentDb([{ id: STORED.id }], "NOT_STARTED");
+    await submit(db);
+
+    const rendered = new PgDialect().sqlToQuery(updateArgs(db).where);
+
+    expect(rendered.sql.replace(/\s+/gu, " ").trim()).toBe(
+      '("student_assignments"."assignment_id" = $1 and "student_assignments"."student_id" = $2 and "student_assignments"."status" = $3)',
+    );
+    expect(rendered.params).toEqual([
+      "assignment-review",
+      STUDENT.id,
+      "NOT_STARTED",
+    ]);
   });
 });
