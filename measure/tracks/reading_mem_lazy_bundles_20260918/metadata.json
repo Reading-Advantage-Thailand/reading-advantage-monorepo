@@ -7,5 +7,6 @@
   "description": "Lazy lesson bundles from the 2026-09-18 memory audit (item 5): next/dynamic for the 14 lesson phases and the four phase-10 games, lazy recharts on the student dashboard, MUI Rating subpath imports, lodash removal on student paths, and a recorded bundle baseline and after measurement.",
   "estimated_tasks": 29,
   "actual_tasks": null,
-  "deviation_notes": ""
+  "deviation_notes": "",
+  "escalation": "third round: the round 3 re-review found a defect in the lines that the remediation changed (validateDatabaseTarget accepts an ordinary local database) and kept routed findings A2-3 to A2-5 (cause class: an input class found one form at a time; the third round is bounded to the routed findings A3-1 to A3-4, B3-1 and B3-2 and the re-review is limited to them)"
 }
