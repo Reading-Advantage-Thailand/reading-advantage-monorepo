@@ -17,6 +17,10 @@ The final Red command was:
 It exited 1 with 15 suites: 6 failing tests and 152 passing tests.
 The type probe and phase-10 integration test passed.
 
+The mid-red gate used baseline `c7997542332c17a4b2056f6ec77df40054d86d03`.
+Commit `3a1a13995` touched a test-support path that `c79975423` deleted.
+The net diff from `d67611c25` contains only test and Measure files.
+
 The expected failures were:
 
 | Finding | Failing test | Failure evidence |
