@@ -1,0 +1,71 @@
+# Mid-red log (addendum 2 round r3), track primary_print_kit_look_sync_r3_20261213, Phase 1
+
+Session: Red · P1 T1.1 · primary_print_kit_look_sync_r3 · r3. Date: 2026-12-13. Route claude-agent/sonnet#high, run_id 10908.
+phase_base_sha: 988d0ad18d057091ba2b68f8e8088331f75722e4. role_base_sha: ee5c7ae3bf96beebe7045e65c91594d10c52a152. Red commit: e4782d7 (the full sha is in the result block).
+
+The PM ordered a Red row for the third Workbooks commit `f32514b1b99f189c485403440a0f8e8c6d7c3d6e` (task S9.F4, the score box for few items).
+The scope note (section 9) and `red-tests.md` ("Addendum 2: f32514b1") hold the diff, the rules, the rows, and the mutation table.
+
+## What f32514b1 changes
+
+- `templates/partials/primary/comprehension-check.html` (kit path): the score box and the rating strip sit in `{{#if score_show}}`; the "Good" row sits in `{{#if score_show_good}}`. 4 lines.
+- `lib/template-renderer.ts` (not a kit path, hand port in `render.ts`): `score_show: !chibiQuest || scoreTotal > 0` and `score_show_good: !chibiQuest || scoreTotal > 1`. 6 lines.
+- Chibi look: 0 items or no list print no box and no strip; 1 item prints `/ 1`, `Excellent (1/1)`, `Review needed (0 or less)` (no "Good"); 2 or more print what 508a40e1 printed.
+- Classic look: both flags are `true`. The classic output does not change.
+
+## Pin
+
+The pin moves from 508a40e1f47e43bab2cda8c29310ae5488e0e3ec to f32514b1b99f189c485403440a0f8e8c6d7c3d6e (2026-12-13T19:03:42+07:00).
+`f32514b1` is the only one of the 62 Workbooks commits after 508a40e1 that touches a kit path.
+
+## Classic output (evidence)
+
+- Workbooks throwaway copies at `ae8fd0bf` (the parent) and at `f32514b1`, 54 documents: all 46 classic documents (15 real lessons in `primary` and `secondary`, and a synthetic lesson with 0 to 6 items and no list) are byte-identical. The chibi look differs only for 0 items, no list, and 1 item.
+- The Workbooks digest file changes only 3 `*/chibi-quest` keys. The Workbooks tests `section-order-regression` and `chibi-quest-score-box` pass at `f32514b1` (48 tests).
+- Monorepo: with the simulated port, the classic golden test passes unchanged.
+- No real lesson has a few-item count (all 154 chibi lessons have 4 items).
+
+## Commands
+
+Red command (through heavy-run, repository root):
+`pnpm --filter @reading-advantage/domain exec vitest run src/primary-books/print`
+Result: exit code 1. Test files: 5 failed, 3 passed. Tests: 15 failed, 77 passed (92).
+
+Failing tests and reasons:
+- chibi-look-f32514b1 R-f32514b1-1 and chibi-look-r3 "kit is pinned at the Workbooks commit f32514b1" and chibi-look "kit is pinned at the Workbooks commit of the port": the kit commit is 508a40e1.
+- R-f32514b1-2: the partial holds no `score_show` block.
+- R-f32514b1-3 (0): the chibi look prints a box for 0 items (`score boxes: expected 1 to be 0`).
+- R-f32514b1-3 (1), -5, -6, -7: the label list has 3 rows for 1 item (Good (0/1) still prints), or the box prints for 0 items.
+- R-f32514b1-4, R-f2018d52-1, -2, -5, green-r3-remediation "prints no chibi score box ...": the chibi look prints a box for an absent or empty list.
+- R-f32514b1-12: the flags `score_show` and `score_show_good` read empty (`|` instead of `false|false`).
+
+Passing controls: R-f32514b1-3 (2, 3, 4, 5, 6), R-f32514b1-8, R-f32514b1-9 (7 classic counts), R-f32514b1-10, R-f32514b1-11, the rows R-f2018d52-3, -4, -6, the B-4 rows, the N11 rows for 2 to 6 items, the classic count rows, and the classic golden test.
+
+Lint (through heavy-run): `pnpm --filter @reading-advantage/domain exec eslint` on the 6 changed or new test files. Exit status 0.
+Typecheck (through heavy-run): `pnpm --filter @reading-advantage/domain exec tsc --noEmit`. Exit status 0.
+
+## Simulated implementation and mutations
+
+A temporary patch: `kit.generated.ts` from `sync-print-kit.ts --commit f32514b1b99f189c485403440a0f8e8c6d7c3d6e` (4 changed lines, no font diff) and 2 lines in `render.ts` (`score_show`, `score_show_good`, both looks). The print folder passed: 8 files, 92 of 92 tests. The classic golden test passed unchanged.
+26 mutations (m1 to m15 in `render.ts`, k1 to k11 in the kit) each made at least one named test fail. No survivor. The table is in `red-tests.md`.
+Both production files were restored with `git checkout --` before the commit. The Workbooks repository was only read (`git show`, `git log`, `git archive`).
+
+## Doubt (conflict with the order, default applied)
+
+The order said that the rows of f2018d52 and 508a40e1 must pass after the port. For the chibi look with 0 items and 1 item the Workbooks code at f32514b1 prints other text, so 5 old rows cannot pass: N11 chibi 0 and 1 (chibi-look-r3), R-f2018d52-1, -2, -5 (chibi part), and the absent-list test of green-r3-remediation.
+Default applied: this commit updates those rows to the f32514b1 text. They fail today and pass after the port. The list of edits is in `red-tests.md`. The PM can revert the edits with `git revert` of this commit if the order stands.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: primary_print_kit_look_sync_r3_20261213
+phase: Phase 1
+baseline_sha: 988d0ad18d057091ba2b68f8e8088331f75722e4
+head_sha: e4782d76766c40526d3bb46a24380e5f56828ac7
+commits: e4782d76766c40526d3bb46a24380e5f56828ac7
+tests_run: Red command exit 1 (15 failed, 77 passed, 92 tests); simulated port 92 of 92 pass; 26 mutations each fail a named test; classic output equal in 46 of 46 Workbooks documents; lint exit 0; tsc exit 0
+files_changed: packages/domain/src/primary-books/print/__tests__/chibi-look-f32514b1.test.ts (new), packages/domain/src/primary-books/print/__tests__/chibi-look.test.ts, packages/domain/src/primary-books/print/__tests__/chibi-look-r3.test.ts, packages/domain/src/primary-books/print/__tests__/chibi-look-f2018d52.test.ts, packages/domain/src/primary-books/print/__tests__/green-r3-remediation.test.ts, packages/domain/src/primary-books/print/__tests__/render.test.ts, measure/tracks/primary_print_kit_look_sync_r3_20261213/scope.md, measure/tracks/primary_print_kit_look_sync_r3_20261213/red-tests.md
+plan_updates: none (plan.md not edited by order)
+known_failures: 15 tests fail by design: R-f32514b1-1, -2, -3 (0), -3 (1), -4, -5, -6, -7, -12; chibi-look-r3 pin; chibi-look pin; R-f2018d52-1, -2, -5; green-r3-remediation absent-list test
+handoff: Green syncs the kit at f32514b1b99f189c485403440a0f8e8c6d7c3d6e (pnpm --filter @reading-advantage/domain exec tsx scripts/sync-print-kit.ts --commit f32514b1b99f189c485403440a0f8e8c6d7c3d6e, repository root; Workbooks is read only; 4 generated lines change) and adds 2 lines to render.ts prepareLessonData for BOTH looks: score_show = look !== "chibi-quest" || scoreTotal > 0, score_show_good = look !== "chibi-quest" || scoreTotal > 1 (scoreTotal keeps the f2018d52 read ?.length ?? 0). The classic look must read true for both. No new export, file, or schema change. The classic golden test must stay green. Do not edit the tests of this commit. The closeout port SHA must hold 508a40e1, f2018d52, and f32514b1.
+END_MEASURE_AGENT_RESULT
