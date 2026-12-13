@@ -8,8 +8,9 @@ PM decision 2026-11-30 05:00 supersedes the earlier default. No whole-bucket del
 
 ## Phase 1
 
-- [~] Inventory every kept image digest for every kept Cloud Run revision and job, plus Cloud Build config and deploy scripts. Write the inventory to evidence.
-- [ ] List and verify exact unreferenced candidates only under `containers/images/`; skip ambiguous references and fail closed. Write the candidate list and reference checks to evidence.
+- [x] Inventory every kept image digest for every kept Cloud Run revision and job, plus Cloud Build config and deploy scripts. Write the inventory to evidence.
+  - Evidence: commit `3260ec727`, `measure/tracks/gcr_containers_cleanup_20261130/evidence/inventory.md`: 25 services, 7 jobs, 123 kept revisions, 114 distinct digests, Artifact Registry only, no `gcr.io/<project>` reference. Gap for task 2: the two `reading-advantage` triggers name `web/cloudbuild.yaml`, which is not in the repository.
+- [~] List and verify exact unreferenced candidates only under `containers/images/`; skip ambiguous references and fail closed. Write the candidate list and reference checks to evidence.
 - [ ] Record before bytes for the scoped prefix and confirm no concurrent infrastructure change.
 - [ ] Delete only verified unreferenced `containers/images/` objects, only after the Reading P4.8 review deploy; never touch any other path.
 - [ ] Record after bytes, write the evidence set, and close the card.
