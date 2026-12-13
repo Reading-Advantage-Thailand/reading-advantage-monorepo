@@ -35,13 +35,23 @@ Reference for UI-level machines (PM 2026-11-29): the Vercel UI SDK definePrimiti
   - Evidence: doctor fails on the V2 pin hash as expected. The pin is refreshed in the closeout handoff.
   - Evidence: Green route openai/gpt-6-luna#high, Red claude-agent/sonnet#high. Log: `measure/runs/explicit_state_machines_20261129/jr-green-cf441cf.log`.
 
-## Phase 3: Review
+## Phase 3: Review [checkpoint: dba9c9b]
 
-- [~] 3.1 One review pass of the Phase 2 diff.
+- [x] 3.1 One review pass of the Phase 2 diff. `dba9c9b`
   - Review A round 1 (kimi-code-plan-cn/kimi-for-coding, run_id 10866, head 474bd630f): verdict fail, 2 Blockers, 1 Major, 4 Minors. Result file: `measure/runs/explicit_state_machines_20261129/review-a-474bd63.json`; log: `measure/runs/explicit_state_machines_20261129/review-a-474bd63.log`.
   - Green round 3 (openai/gpt-6-luna#high) fixed in 88adbc9a1 (log cb82399e3): A-1 and A-2 fixed with failing-first tests; A-3 reverted to the baseline replay behavior; A-4 12 test gaps closed (12 of 12 mutations caught); A-5 and A-6 fixed; A-7 contested (openMonthlyClose is outside the Red contract: tech debt).
   - Checks after round 3: Red command 49 tests pass; new review tests 17 pass; backend suite 1,202 passed and 52 skipped with a throwaway PostgreSQL 16 container; accounting 583 passed; domain 2,607 passed and 19 skipped (the print kit Red file of another card was uncommitted then); lint and tsc pass.
   - Tech debt to record at closeout: A-3 year-file retries still replay pending rows and the year-file mark calls ignore zero-row results.
   - Tech debt to record at closeout: A-6 other writers bypass studentAssignmentTransition (`apps/reading-advantage/server/controllers/lesson-controller.ts:173-178` and `:274-279`, `packages/domain/src/primary-lesson-attempts/attempts.ts:148-150`, `apps/primary-advantage/server/models/assignmentModel.ts:441-446` and `:467-476`).
   - Tech debt to record at closeout: A-7 openMonthlyClose writes the close row and its open event in two calls (`packages/backend/src/modules/accounting/monthly-close.ts:264-272`).
-  - Next: Review A round 2 on the new head.
+  - Review A round 2 (claude-agent/opus#high, run_id 10889, head 5cde75a94): fail, 1 Blocker B-2 (tests only: guard-widening mutations M-P2-a, M-P2-b, M-P3-a survived), 3 Minors. Result file: `measure/runs/explicit_state_machines_20261129/review-a-5cde75a.json`; log: `measure/runs/explicit_state_machines_20261129/review-a-5cde75a.log`.
+  - Green round 4 (openai/gpt-6-luna#high) fixed B-2 in b0cf3b3bf with tests only: exact where clause tests for the five intake writers and for saveWithAuditEvent, behavior tests, and an in-memory Postgres (PGlite, already a dependency) test of a stale sign against a locked close; 7 widening mutations caught.
+  - Review A round 3 (claude-agent/opus#high, run_id 10899, head dba9c9b7e): PASS, 0 Blockers, 4 Minors (B-1, B-3, A-3 and B-4: tests named "against a locked close" use a fake that holds no locked row). The gate printed PASS: review-a gate passed. Result file: `measure/runs/explicit_state_machines_20261129/review-a-dba9c9b.json`; log: `measure/runs/explicit_state_machines_20261129/review-a-dba9c9b.log`.
+  - Evidence: 23 reviewer mutations: 22 caught, 1 equivalent (signMonthlyClose returns a locked close early at monthly-close.ts:300-302).
+  - Evidence: checks at round 3: Red command exit 0 (49 tests), round 3 and 4 tests 30 pass, domain assignment tests 47, backend accounting folder 688, accounting app 590, tsc and eslint exit 0. The company-identity integration tests were skipped (they need Postgres); Green ran them: 1,202 passed.
+  - Evidence: independence limit: Review A rounds 2 and 3 ran on claude-agent/opus#high because only claude and openai had quota (Red claude sonnet, Green openai). The reviewer wrote none of the code.
+  - Tech debt to record at closeout: B-1 two crashes plus a change of the configured poll actor can mark a submitted row duplicate of its own submission (no money record duplicated).
+  - Tech debt to record at closeout: B-3 two resumes at the same time under two actors write two submissions (the first-time path has the same race; the poll lease serializes runs).
+  - Tech debt to record at closeout: B-4 two fake-SQL tests are titled "against a locked close" but hold no locked row (the PGlite test proves the locked case).
+
+- [b] 3.2 Closeout: phase acceptance (Phase 2 and Phase 3), final acceptance, tech debt rows, V2 pin refresh, archive the card, push master together with the print kit round 3 card, report the facts changed. deferred:closeout Task 3.2
