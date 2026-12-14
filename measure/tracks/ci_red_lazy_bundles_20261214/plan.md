@@ -31,4 +31,5 @@ Gates: Light card. No spec, no review, no phase gates.
   - The trap stopped the server and removed the container and `.next/bundle-fix`. Docker listed no matching container. `ss` showed no listeners on 3111 or 5544.
   - `next typegen` succeeded. `next-env.d.ts` imports `.next/types/` and contains no `bundle-fix`.
 - [~] 1.3 Push master and show CI green for the pushed sha
+  - Evidence: Three tests exceeded 5 s in CI run 49232606851 (5,336 to 5,714 ms). They took 2,966 to 3,419 ms in the last green run and 592 to 1,687 ms locally. Commit 3fbad3855 sets a 10 s timeout for these three tests.
 - [ ] 1.4 Close the card with evidence
