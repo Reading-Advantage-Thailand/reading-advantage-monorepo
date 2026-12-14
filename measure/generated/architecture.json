@@ -1,7 +1,7 @@
 {
   "schemaVersion": "measure.architecture.v1",
-  "generatedAt": "2026-12-14T12:59:09+07:00",
-  "sourceRevision": "a6eb2bb19200d7efd91993ef3000a23b283651a3",
+  "generatedAt": "2026-12-14T17:17:45+07:00",
+  "sourceRevision": "0efc7ae757c2fbee0e8761656012dc23bb5e54bd",
   "projectType": "typescript-monorepo",
   "workspaceRoots": {
     "apps": [
@@ -60,5 +60,5 @@
       "worker"
     ]
   },
-  "routeCount": 756
+  "routeCount": 757
 }
