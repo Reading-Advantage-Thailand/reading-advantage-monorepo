@@ -1,6 +1,6 @@
 # Plan — Chibi intro player (light card)
 
-Source: PM hand-off 2026-12-14 from advantage-pr card chibi_intro_scenes_20261211. Drive copy: https://drive.google.com/drive/folders/1HaAhFhI9hHrI0bGzlLEeyiuWkvtVQFQU. Ranked and funded by the PM (portfolio outcome chibi-intros, rank 3, 2026-12-14). Starts when reading_mem_lazy_bundles_20260918 closes; do not stop that track for it.
+Source: PM hand-off 2026-12-14 from advantage-pr card chibi_intro_scenes_20261211. Drive copy: https://drive.google.com/drive/folders/1HaAhFhI9hHrI0bGzlLEeyiuWkvtVQFQU. Ranked and funded by the PM (portfolio outcome chibi-intros, rank 3, 2026-12-14). Starts when the lazy lesson bundles track (archived 2026-12-14) closes; do not stop that track for it.
 
 Look: Daniel approved the Chibi Quest intro look (Go, Task ZFpjUEFUbmlLYWJiVzZuUA, 2026-12-14): the Quest files are final. The Chibi Sprouts look Task RkhFT3ZfdXIxMkxGM1U0WA is still open: build the Sprouts player with the current files; a change that Daniel names replaces only the media files.
 
