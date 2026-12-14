@@ -169,13 +169,18 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - `validateDatabaseTarget` now refuses a `--db-url` with no port or with port 5432. It also refuses a database name that is missing or is not `postgres` or `ra-lazy-*`. It never reads PGPORT or PGDATABASE. B3-2: no production change (the tests already passed at HEAD). 4 own mutations were caught.
   - Behavior change: such a `--db-url` is refused with exit 2.
   - Doubt: the runtime check database must use a port other than 5432 and have the name `postgres` or `ra-lazy-*`. The Green role gate did not run because Phase 4 holds open tasks (accepted deviation, as for Tasks 4.1r and 4.1s).
-- [~] Task 4.1t (Review): Scoped re-review of the routed findings and the changed lines (one gate-bearing reader)
+- [x] Task 4.1t (Review): Scoped re-review of the routed findings and the changed lines (one gate-bearing reader) — Evidence: Scoped re-review at 9a527d95d (openai/gpt-6.3-astra#high, run_id 11091): fail with one Blocker A4-1: the validator approves postgres for localhost:5544/p%6fstgres?application_name=lazy review but the installed pg driver selects the literal database p%6fstgres; both mock clients used the disallowed name and the reset reached DELETE (a defect in the lines that 4.1t changed: two parsers disagree on the effective database); A3-2, A3-3, A3-4, B3-1 and B3-2 closed; all 10 requested mutations (R3, R4, R16, R17, R20, R21 and four runtime-script ones) failed named tests; three Minor findings go to tech debt; fresh build, full Jest, repeats, check-types and lint passed; the shell denied the container start so R1 to R5 did not run; result review-a-9a527d9.json
   - Late finding A3-1: one-fix-round (the runtime check script deletes lesson rows on an ordinary local database: a defect in the changed lines of the safety validator; routed to Task 4.1t)
   - Late finding B3-1: one-fix-round (the same defect: no proof that the database is disposable; routed to Task 4.1t)
   - Late finding B3-2: one-fix-round (a remote --base and the exit code are untested: routed to Task 4.1t)
   - Late finding B3-3: tech-debt (the fading old phase still takes clicks, the Skip timer is not cleared on unmount, a click during the lock gets no feedback: the first two predate the track)
   - Late finding B3-4: tech-debt (an unhandledRejection listener with no check, a dead mock, no test for the probe client close: test hygiene)
   - Late finding B3-5: tech-debt (--base accepts ftp and https schemes: tooling)
+- [~] Task 4.1u (Red): Tests for A4-1 and a differential test of the validator against the pg parser
+- [ ] Task 4.1u (Green): Fix A4-1 with one validated representation for the validator and the clients
+- [ ] Task 4.1u (Review): Scoped re-review of A4-1 and the changed lines (one gate-bearing reader)
+  - Late finding A4-1: one-fix-round (a defect in the lines that 4.1t changed: the validator and the pg driver read different database names; the fix closes the input class with a differential test and one validated representation; PM default, not a wait)
+  - Late finding A4-2 to A4-4: tech-debt (see the round 3 row of measure/tech-debt.md)
 - [ ] Task 4.2: After measurement
   - [ ] Run the command of record on the final tree with label `bundle-after`. Run `--assert-lazy`, `--marker-chunks`, and `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after`.
   - [ ] Build the same tree again with label `bundle-after-2`. Run `node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. Record the result as T-4 (report only).
