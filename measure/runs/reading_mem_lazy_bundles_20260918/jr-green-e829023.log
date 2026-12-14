@@ -1,0 +1,35 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+phase_base_sha: 11da943c5dc568929d21dcb3ebaeb3ef62050582
+role_base_sha: e829023bef8945d2eece9cc3674c14f82f103418
+head: fd2d7fb4b
+  - fd2d7fb4b fix(lazy): one db config for the runtime check clients (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage targeted command (lazy-bundles, rating popup, scripts)
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts --runInBand --silent'
+    exit_code: 0
+    result: 19 suites passed, 319 tests passed, 0 failed (before the fix: 10 failed).
+  - path: apps/reading-advantage full Jest suite
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest --silent'
+    exit_code: 0
+    result: 252 suites (238 passed, 14 skipped), 0 failed; 1937 tests (1923 passed, 14 skipped), 0 failed.
+  - path: apps/reading-advantage check-types
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics.
+  - path: the changed source file
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint scripts/lazy-bundles-runtime-check.mjs'
+    exit_code: 0
+    result: 0 errors, 0 warnings.
+files_changed:
+  - apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-e829023.log (new)
+plan_updates: None. The orchestrator records plan evidence.
+known_failures: None. No Red test was changed or weakened. The full runtime script and the role gate were not run.
+handoff: A4-1 validateDatabaseTarget now refuses raw whitespace in --db-url (before the URL API strips it), refuses any percent sign in the database path, and compares host, port, database, and user with parse() of pg-connection-string (refuse on any difference). It returns cfg.databaseConfig (host, port, database, user, password, decoded; no connectionString). main and createFixture pass that one object to the probe client and the fixture client. The check runs before any client exists. pg-connection-string is imported without a package.json change: it is a dependency of pg and resolves from apps/reading-advantage (hoisted). Mutations: remove whitespace check caught by 2 differential rows (raw tab, raw space); clients receive the raw string caught by "uses only the validated argv database fields for every database client" and "passes only validated connection fields to clients for postgres control". Two mutations survive alone because three layers overlap: removing the percent check, and removing the pg comparison, each leave the other layer and the name rule active; removing the percent check together with the comparison, and removing the percent check with a decoded name, also survive (124 of 124 pass). No Red row has an ra-lazy-%41 path or a ?host=127.0.0.1 override with a localhost URL host, so the comparison has no own test. Behavior change: query parameters (application_name, sslmode, connect_timeout) are no longer passed to the clients; only the five fields are. A path with a percent sign or whitespace in the URL is now refused with exit 2. Implementation commit fd2d7fb4b is the code head before this log commit.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
