@@ -51,3 +51,20 @@ All commands ran through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-
 - `8fb253a83905b744572e14bd3bbe5ce61aa9bcf4` embeds the exact recorded gaps in the provider test.
 
 The unexpected amend of the Reading commit was recovered with forward commits. No Reading file was staged or committed by this role.
+
+## Retry 2
+
+Green added the route diagnostic at `416e5703e`. Review found that the Primary capture gave every route only the root boundary. The test now renders and records one real provider boundary per layout in each route chain, including messages, locale and time zone.
+
+| Command | Result |
+|---|---|
+| `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces` | Exit 0; 53 tests passed. |
+| `I18N_CAPTURE_DIR="$PWD/$T" pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/providers` | Exit 0; 26 tests passed. |
+| `node "$T/measure.mjs" --assert-groups --app primary` | Exit 0; exact groups and Primary T-1/T-2 checks passed. |
+| `node "$T/measure.mjs" --compare --app primary` | Exit 0; T-3 held for every locale. |
+| `pnpm --dir apps/primary-advantage check-types` | Exit 0. |
+| `pnpm --dir apps/primary-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx` | Exit 0. |
+
+The first capture retry failed because its root probe was omitted. The helper was corrected to render the root probe; the recorded capture command then passed. All commands ran through `heavy-run.sh`.
+
+The test fix is committed as `588a195ecc7ac4874dfda3a7bd4e7b501947710b`.

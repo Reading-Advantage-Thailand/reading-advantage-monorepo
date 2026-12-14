@@ -258,8 +258,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Keep the root render at line 56 and its time-zone assertion.
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Require exit zero.
   - Repeat Task 3.1. Require exit zero.
-- [x] Task 3.3: Red — Primary runtime coverage. 487fda824, a2a2e86b0, 8fb253a83
-  - Evidence: `red-tests-3-3.md`; the targeted Primary namespace command exited 1 only at `identifies the route and game branch`. The other Task 3.3 assertions passed at Red and are covered by Task 3.4 mutation rows where listed. `check-types` and eslint exited 0.
+- [x] Task 3.3: Red — Primary runtime coverage. 487fda824, a2a2e86b0, 8fb253a83, 588a195ecc7ac4874dfda3a7bd4e7b501947710b
+  - Evidence: `red-tests-3-3.md`; the targeted Primary namespace command exited 1 only at `identifies the route and game branch`. The other Task 3.3 assertions passed at Red and are covered by Task 3.4 mutation rows where listed. Retry 2 fixed the capture to record each route-chain boundary; namespace tests, capture, group assertion, comparison, check-types and eslint exited 0.
   - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 3.4.
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
