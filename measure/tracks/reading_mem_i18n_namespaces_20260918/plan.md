@@ -250,14 +250,15 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Expect the missing prop assertion to fail.
   - Run `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces`.
   - Show that implicit full inheritance fails exact selection. Include Vietnamese fallback and both game configurations.
-- [~] Task 3.2: Green — Primary map and providers.
+- [x] Task 3.2: Green — Primary map and providers. a7325bd3c
+  - Evidence: at `a7325bd3c`, `vitest run time-zone.test.ts` exit 0 (3 passed), `vitest run i18n-namespaces` exit 0 (43 passed), full Primary `vitest run` exit 0 (2943 passed), `check-types` exit 0, eslint exit 0 on the changed files (1 old warning). The two layout tests mock `LocaleProvider`. Evidence class: provider integrity and source guard (app tests).
   - Implement FR-1 through FR-3 in Primary. Connect the independent check to Vitest.
   - Select after the request overlay. Supply explicit messages to each server provider.
   - Extend the `next-intl/server` mock in `apps/primary-advantage/app/[locale]/__tests__/time-zone.test.ts:10` with `getMessages`.
   - Keep the root render at line 56 and its time-zone assertion.
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Require exit zero.
   - Repeat Task 3.1. Require exit zero.
-- [ ] Task 3.3: Red — Primary runtime coverage.
+- [~] Task 3.3: Red — Primary runtime coverage.
   - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 3.4.
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
