@@ -227,7 +227,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `node "$T/measure.mjs" --assert-groups --app reading` and `node "$T/measure.mjs" --compare --app reading` separately.
   - Require both commands to exit zero. Run each Reading mutation row separately.
   - Run `node "$T/mutations.mjs" --check reading`. Require exit zero.
-  - Evidence: at `38bd54152`, Task 2.1 command exit 0 (55 passed); capture exit 0; `measure.mjs --assert-groups --app reading` exit 0 and `--compare --app reading` exit 0 (T-1, T-2, T-3 hold; result in `after.md`); all 19 `mutations.mjs --run reading` rows exit 0 and `--check reading` exit 0 (`mutations-reading.json`); full Reading jest exit 0 (1948 passed, 14 skipped); `check-types` exit 0; eslint exit 0. Evidence class: provider integrity, source guard and mutation evidence (app tests); measurement of captured boundary objects.
+  - Evidence: at `38bd54152`, the combined Task 2.1 command `jest --runInBand i18n-namespaces components/providers` exit 0 (55 passed then; 57 passed at `538f90543`); the standalone `jest --runInBand i18n-namespaces` exit 0 (52 passed at `538f90543`); capture exit 0; `measure.mjs --assert-groups --app reading` exit 0 and `--compare --app reading` exit 0 (T-1, T-2, T-3 hold; result in `after.md`); all 19 `mutations.mjs --run reading` rows exit 0 and `--check reading` exit 0 (`mutations-reading.json`); full Reading jest exit 0 (1948 passed, 14 skipped); `check-types` exit 0; eslint exit 0. Evidence class: provider integrity, source guard and mutation evidence (app tests); measurement of captured boundary objects.
 - [x] Task: Measure - User Manual Verification 'Phase 2: Reading Advantage' (Protocol in workflow.md). b234571
   - Evidence: agent jsdom check, `phase2-verification.md` at b234571 (th and vi, `student/dashboard`, `student/read`, `student/lesson/[articleId]`: 0 differences, 0 empty labels, 0 raw keys, 0 errors).
   - Close this check with the agent’s jsdom comparison and its recorded results. Task 4.3 supplies browser evidence.
@@ -303,7 +303,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Build Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage build'`.
   - Start Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage start -H 127.0.0.1 -p 3111'`.
   - Create the local student account through `POST /api/auth/register` with an authorized administrator session.
-  - Complete the level test before the Reading cases. Verify Reading at `http://127.0.0.1:3111`.
+  - Visit `reading:level` before the level test is complete. Then complete the level test before the other Reading cases. Verify Reading at `http://127.0.0.1:3111`.
   - Stop the foreground server after the Reading walk.
   - Primary: use the tagged no-traffic URL after the PM-approved push. Use the existing QA student login.
   - Report the Primary revision name to the orchestrator. Do not promote the revision.
