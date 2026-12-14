@@ -119,12 +119,14 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 1: Baseline and strategy
 
-- [~] Task 1.1: Record the unchanged application baseline.
+- [x] Task 1.1: Record the unchanged application baseline. (ad0f1aa17)
+  - Evidence: `baseline.md` at `ad0f1aa17`. `START=9dfc80362e74e954e4a92ca7586f939ad086daa1`. Reading jest, Reading check-types, Primary vitest and Primary check-types each exited 0. The failure lists are empty.
   - Record `git rev-parse HEAD` as `START` in `baseline.md`.
   - Run `pnpm --dir apps/reading-advantage test --runInBand` and `pnpm --dir apps/reading-advantage check-types` separately.
   - Run `pnpm --dir apps/primary-advantage test` and `pnpm --dir apps/primary-advantage check-types` separately.
   - Record failures by file and diagnostic.
-- [~] Task 1.2: Green (tooling) — Build the independent source helper and characterization fixtures.
+- [x] Task 1.2: Green (tooling) — Build the independent source helper and characterization fixtures. (43048c621)
+  - Evidence: `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/scan` exit 0 and `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/scan` exit 0 at `43048c621`. Both `check-types` runs exit 0 with the new files. Evidence class: scanner characterization (artifact test, not app behavior). Primary uses `oxc-parser`; Reading uses `typescript5` with `resolveSpecifier` and `listValueEdges`. Reading Jest mapper unchanged.
   - Place each reusable scanner at `test-support/i18n-namespaces/scan.ts` in its app.
   - Add `__tests__/i18n-namespaces/scan.test.ts` in each app. Cover every FR-3 input class, including an unresolved fixture.
   - Use the parser row for each app. Reuse Reading’s static edge helpers without changing its Jest mapper.
@@ -136,7 +138,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Require both commands to pass. Export the classified rows as JSON only during explicit capture.
   - Create `$T/inventory.mjs` for a one-time comparison with filesystem routes and independent call-site discovery.
   - Keep all imports from track files out of app tests.
-- [~] Task 1.2b: Measure — Record the namespace inventory.
+- [x] Task 1.2b: Measure — Record the namespace inventory. (ffa61300e)
+  - Evidence: captures at `43048c621` with `I18N_CAPTURE_DIR` set, then unset. `node "$T/inventory.mjs" --check-parity` exit 0. `node "$T/inventory.mjs" --list --markdown` exit 0: call sites, route files and edges match the independent text search and the filesystem. `groups.json` and `inventory.md` at `ffa61300e`. Root consumers recorded: Reading `__test__/structural-ux-shell-part2.test.ts`, Primary `app/[locale]/__tests__/time-zone.test.ts`. Raw `scan-*.json` captures stay local and uncommitted.
   - Repeat the scan commands with `I18N_CAPTURE_DIR="$PWD/$T"` exported. Then unset it.
   - Run `node "$T/inventory.mjs" --check-parity`. Require identical normalized fixture results from both scanners.
   - Run `node "$T/inventory.mjs" --list`. Require exact coverage before writing `groups.json`.
