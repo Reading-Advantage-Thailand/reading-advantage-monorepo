@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 3: Primary Advantage",
+  "run_id": 11276,
+  "baseline_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "role_base_sha": "813020e2b7ef3adc4d7dd6888370b608f45dd532",
+  "recorded_head_sha": "36a97d916d616ac189b43e29c695d643df245097",
+  "status": "pass",
+  "test_command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces'",
+  "test_exit": 0,
+  "retry": 2,
+  "defect": "The capture wrote only the root provider boundary for every route. It now renders and records the actual boundary at each layout in the route chain, with messages, locale and time zone.",
+  "commands": [
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces",
+      "exit": 0,
+      "result": "53 tests passed."
+    },
+    {
+      "command": "I18N_CAPTURE_DIR=\"$PWD/$T\" pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/providers",
+      "exit": 0,
+      "result": "26 tests passed; capture refreshed."
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --assert-groups --app primary",
+      "exit": 0
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --compare --app primary",
+      "exit": 0,
+      "result": "T-3 held across locales."
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage check-types",
+      "exit": 0
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx",
+      "exit": 0
+    }
+  ],
+  "initial_capture_retry": {
+    "exit": 1,
+    "reason": "The root probe was omitted from the rendered root provider."
+  },
+  "gate": {
+    "status": "not_run",
+    "reason": "The orchestrator instructed this retry not to rerun the gate."
+  },
+  "commits": [
+    "588a195ecc7ac4874dfda3a7bd4e7b501947710b",
+    "36a97d916d616ac189b43e29c695d643df245097"
+  ],
+  "changed_files": [
+    "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-3.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ]
+}

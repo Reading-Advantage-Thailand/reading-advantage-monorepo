@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+baseline_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+role_base_sha: 813020e2b7ef3adc4d7dd6888370b608f45dd532
+head_sha: 36a97d916d616ac189b43e29c695d643df245097
+run_id: 11276
+commits: 588a195ecc7ac4874dfda3a7bd4e7b501947710b; 36a97d916d616ac189b43e29c695d643df245097
+tests_run: namespace Vitest exit 0 (53 passed); Primary provider capture exit 0 (26 passed); assert-groups exit 0; compare exit 0; check-types exit 0; eslint exit 0
+files_changed: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx; measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-3.md; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md
+known_failures: The first capture retry omitted the root probe and exited 1. The helper was corrected; the required capture rerun exited 0. The previous mid-red gate is not rerun in this retry.
+handoff: Task 3.3 retry evidence is recorded. Task 3.4 remains [~]. The prior gate failure and its concurrent Reading paths are documented in red-edf2822.log.
+END_MEASURE_AGENT_RESULT
