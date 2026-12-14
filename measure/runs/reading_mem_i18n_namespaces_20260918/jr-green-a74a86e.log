@@ -1,0 +1,19 @@
+jr-green run 11232, Phase 1 Tasks 1.1, 1.2 and 1.2b. Red model: none (tooling phase). Coder subagent: not used.
+phase_base_sha: 9dfc80362e74e954e4a92ca7586f939ad086daa1. HEAD at the gate: a74a86e2f1fe8e6553e5afc8bbef2cd7bdc4fadf.
+role-gate command: GREEN_TEST_COMMAND='pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/scan && pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/scan' python3 measure_interphase_checks.py role-gate --role jr-green --baseline 9dfc80362e74e954e4a92ca7586f939ad086daa1 --phase 'Phase 1: Baseline and strategy' --runner heavy-run.sh
+role-gate output: FAIL: current phase still has 3 non-deferred incomplete tasks
+The 3 open tasks are Task 1.3, Task 1.4 and the manual verification line. They belong to a later session. The gate reported no other failure and the GREEN_TEST_COMMAND passed.
+
+MEASURE_AGENT_RESULT
+run_id: 11232
+role: jr-green
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 1: Baseline and strategy
+commits: ad0f1aa17, 43048c621, ffa61300e, a74a86e2f
+tests_run: reading jest --runInBand i18n-namespaces/scan exit 0; primary vitest run i18n-namespaces/scan exit 0; reading check-types exit 0; primary check-types exit 0; capture runs of both scans exit 0; inventory.mjs --check-parity exit 0; inventory.mjs --list --markdown exit 0
+files_changed: apps/{reading,primary}-advantage/test-support/i18n-namespaces/scan.ts; apps/{reading,primary}-advantage/__tests__/i18n-namespaces/scan.test.ts; measure/tracks/reading_mem_i18n_namespaces_20260918/{baseline.md,inventory.mjs,inventory.md,groups.json,plan.md}
+plan_updates: Tasks 1.1, 1.2 and 1.2b are [x] with commit SHAs and evidence lines. Tasks 1.3, 1.4 and the manual verification line stay open for a later session.
+known_failures: none in the baseline. The role gate reports open Tasks 1.3, 1.4 and the manual verification line of this phase. Those tasks are outside this session.
+handoff: Red model none (tooling phase). phase_base_sha 9dfc80362e74e954e4a92ca7586f939ad086daa1. Tasks flipped to [x]: 1.1 (ad0f1aa17), 1.2 (43048c621), 1.2b (ffa61300e). No task flipped to [b]. New files: both test-support scan.ts, both scan.test.ts, inventory.mjs, baseline.md, inventory.md, groups.json. Raw scan-reading.json and scan-primary.json stay uncommitted. Student-chain exposure found only the named T-1 and T-2 exceptions. Reading root has no client group. Primary root holds Error, LocaleSwitcher, NotFound and Overall.
+END_MEASURE_AGENT_RESULT

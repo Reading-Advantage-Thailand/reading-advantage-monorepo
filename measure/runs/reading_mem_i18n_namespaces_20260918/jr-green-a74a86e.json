@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "run_id": 11232,
+  "role": "jr-green",
+  "status": "pass",
+  "summary": "Tasks 1.1, 1.2 and 1.2b of Phase 1 are complete. The role gate fails only because Tasks 1.3, 1.4 and the manual verification line are open.",
+  "phase_base_sha": "9dfc80362e74e954e4a92ca7586f939ad086daa1",
+  "head_at_gate": "a74a86e2f1fe8e6553e5afc8bbef2cd7bdc4fadf",
+  "red_model": "none (tooling phase)",
+  "commits": ["ad0f1aa17", "43048c621", "ffa61300e", "a74a86e2f"],
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "reading jest --runInBand i18n-namespaces/scan exit 0",
+    "primary vitest run i18n-namespaces/scan exit 0",
+    "reading check-types exit 0",
+    "primary check-types exit 0",
+    "inventory.mjs --check-parity exit 0",
+    "inventory.mjs --list --markdown exit 0",
+    "role-gate: FAIL: current phase still has 3 non-deferred incomplete tasks (Task 1.3, Task 1.4, manual verification)"
+  ],
+  "commands": [
+    "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/scan",
+    "pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/scan",
+    "node \"$T/inventory.mjs\" --check-parity",
+    "node \"$T/inventory.mjs\" --list --markdown"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/test-support/i18n-namespaces/scan.ts",
+    "apps/reading-advantage/__tests__/i18n-namespaces/scan.test.ts",
+    "apps/primary-advantage/test-support/i18n-namespaces/scan.ts",
+    "apps/primary-advantage/__tests__/i18n-namespaces/scan.test.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/baseline.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/groups.json",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium"
+}
