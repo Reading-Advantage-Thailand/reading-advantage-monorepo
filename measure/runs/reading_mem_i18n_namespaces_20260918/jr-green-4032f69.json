@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "run_id": 11264,
+  "role": "jr-green",
+  "status": "blocked",
+  "summary": "Task 3.2 production change is written and uncommitted. Three committed Red assertions contradict the spec, so the Task 3.1 command cannot pass.",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "head_at_gate": "4032f698d0b0dd005bb51dd65f7cb25815112932",
+  "red_model": "openai/gpt-6-luna#high",
+  "commits": [],
+  "blocking_findings": [
+    "source.test.ts:57 always fails without I18N_MUTATION=pathname",
+    "providers.test.tsx:23 mock of next-intl/server lacks getMessages (11 tests fail)",
+    "source.test.ts:96-105 requires no unresolved scan site, but the scanner flags the useMessages() call that FR-1 requires"
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "vitest run time-zone.test.ts exit 0 (3 passed)",
+    "vitest run i18n-namespaces exit 1 (13 failed, 30 passed)"
+  ],
+  "commands": [
+    "pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts",
+    "pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "mid-red",
+  "confidence": "high"
+}

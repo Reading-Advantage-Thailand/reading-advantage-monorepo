@@ -1,0 +1,29 @@
+jr-green run 11264, Phase 3 Task 3.2. Red model: openai/gpt-6-luna#high (Task 3.1 Red, run 11262). Coder subagent: not used. Route: claude-agent/sonnet#high.
+phase_base_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. role_base_sha: 4032f698d0b0dd005bb51dd65f7cb25815112932. HEAD: 4032f698d0b0dd005bb51dd65f7cb25815112932.
+The Green production change is written but NOT committed. The Task 3.1 command cannot reach exit 0 because three committed Red assertions contradict the spec. Task 3.2 stays [~]. No gate was run.
+
+Working tree, uncommitted (apps/primary-advantage/): i18n/namespaces.ts, components/providers/namespace-messages.tsx, components/providers/locale-provider.tsx, app/[locale]/layout.tsx, and the layouts (index), (student)/settings, (student)/student, [...not-found], admin, auth, system, teacher.
+The map entries come from groups.json (independent scan, inherited groups removed). TeacherStudents sits in the student entry only.
+
+Results with this change:
+- vitest run time-zone.test.ts: exit 0 (3 passed). The Red commit already had getMessages in the next-intl/server mock.
+- vitest run i18n-namespaces: exit 1. 13 failed, 30 passed. All 12 named Red assertions of the plan pass except 'selects by layout id, not by pathname'. The 13 failures come from 3 defects below.
+
+Red defects (committed tests, not edited):
+D1 __tests__/i18n-namespaces/source.test.ts:57, 'selects by layout id, not by pathname'. The line expect(fixture).toMatch(/usePathname/) holds only when I18N_MUTATION=pathname is set. mutateSource returns the plain string otherwise (test-support mutation-fixtures.ts:188-191). In a normal run the assertion always fails. With the mutation set, line 59 fails by design. The Reading twin test has no line 57. Fix: delete line 57 or guard it on the mutation.
+D2 __tests__/i18n-namespaces/providers.test.tsx:23. The next-intl/server mock lists only getRequestConfig and getTranslations. FR-2 requires the root layout to call getMessages() from next-intl/server. 12 tests then fail with: No "getMessages" export is defined on the "next-intl/server" mock. They are: 'resolves the implicit root messages from the real request result in {en,th,cn,tw,vi}', 'requires explicit root messages', 'renders a client context equal to the full control in {en,th,cn,tw,vi}' (11 here, plus the next defect). Fix: add getMessages to that mock. It can return the effective catalogue of the active locale (the test already builds it through requestConfig). Note that originalChain() also reads provider.props.messages, so the mock must resolve the locale of each call.
+D3 __tests__/i18n-namespaces/source.test.ts:96-105, 'rejects unknown scopes'. It requires no unresolved site in scanPrimaryApp().inventory(). The scanner (test-support scan.ts:1086-1088) classifies every useMessages() call as unresolved ('whole catalogue read through useMessages'). FR-1 requires the client wrapper to call useMessages() to merge missing siblings. The wrapper (namespace-messages.tsx:39) is the only call. Both cannot hold. Fix options for Mid Red: exempt the wrapper file in the scanner, or accept one named exception row in the test. Renaming the import (useMessages as x) would pass but hides the call from the scan, so Green did not do it.
+
+MEASURE_AGENT_RESULT
+run_id: 11264
+role: jr-green
+status: blocked
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: none
+tests_run: primary vitest run time-zone.test.ts exit 0 (3 passed); primary vitest run i18n-namespaces exit 1 (13 failed, 30 passed; all 13 from defects D1-D3); no full suite, no check-types, no gate
+files_changed: apps/primary-advantage/{i18n/namespaces.ts,components/providers/namespace-messages.tsx,components/providers/locale-provider.tsx,app/[locale]/layout.tsx,app/[locale]/{(index),(student)/settings,(student)/student,[...not-found],admin,auth,system,teacher}/layout.tsx} (uncommitted)
+plan_updates: none. Task 3.2 stays [~]. Task 3.3 stays [ ].
+known_failures: D1, D2, D3 (see above)
+handoff: Request a Mid Red retry for Task 3.1 with these fixes in the committed tests: D1 remove or guard source.test.ts:57; D2 add getMessages to the next-intl/server mock in providers.test.tsx:23; D3 resolve the useMessages scan row for namespace-messages.tsx (test or scanner exemption, spec FR-1 mandates the call). Then rerun Green 3.2: the uncommitted production change in the working tree is ready and needs only the three test fixes, the full Primary vitest, check-types, eslint and the gate. Facts changed: none. phase_base_sha d529e69cca55f2a39926f8dc65e9607a8f23e0ef. HEAD 4032f698d0b0dd005bb51dd65f7cb25815112932.
+END_MEASURE_AGENT_RESULT
