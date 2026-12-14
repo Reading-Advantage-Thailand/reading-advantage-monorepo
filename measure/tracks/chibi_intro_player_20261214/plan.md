@@ -35,7 +35,10 @@ Gates: Light card. No spec, no review, no phase gates.
   - Evidence: `875396701`. All 91 original tests passed. After `0b63715e2`, UI passed 70 tests, including the new regression test. Storytime passed 7 and Primary passed 15.
 - [x] 1.6 Measure: first paint is not blocked (before and after), file sizes within the caps — 875396701
   - Evidence: [browser-check.md](browser-check.md). Median FCP increased by at most 8 ms. All 24 runs transferred 0 video bytes before first paint. All 12 files met the size caps.
-- [~] 1.7 Push the card to origin/master: the www-reading-advantage rebuild is approved by the PM (2026-12-14 16:40); push, CI, www live check, candidate names
+- [x] 1.7 Push the card to origin/master after PM approval (2026-12-14 16:40). CI run 49257951153 passed after the selector fix. — a910129db
+  - CI run 49255790429 failed because the selector test omitted Storytime. Storytime now depends on UI and copies UI and utils in its Dockerfile. Commits ed58a3c4b and f04412af9 record and fix the failure.
+  - www-reading-advantage live check after the approved rebuild: CD run 49255790447 succeeded; revision www-reading-advantage-00287-jtz serves 100%; https://www.reading-advantage.com/en and /en/about answer 200 with 0 console errors, 0 page errors, 0 failed requests; the rollback tag www-rollback (00274-pp5) is intact; no rollback
+  - CD run 49255790394 built two candidates for the PM to promote: storytime-app-00061-lep (Storytime) and primary-advantage-app-00176-sit (Primary Advantage). Both receive 0% traffic.
   - Thai labels: ChibiIntro.label, skip, soundOn, soundOff, loading stay English placeholders until the owner checks the Thai drafts (a Google Task is opened by the orchestrator).
   - The CI timeout fix is already on origin/master (38a08194d).
   - What the push does to www-reading-advantage: a rebuild and redeploy of www from unchanged www code with the updated shared UI package.
@@ -43,3 +46,4 @@ Gates: Light card. No spec, no review, no phase gates.
   - Thai strings are English placeholders (keys ChibiIntro.label, skip, soundOn, soundOff, loading): the owner supplies Thai.
   - The Sprouts look Task is open: a change replaces only the media files.
   - Browser check limits: see browser-check.md (no authenticated app shell, no container serving, no real Safari or iOS).
+- [b] 1.8 Thai labels: the owner checks the 7 Thai drafts (doc https://docs.google.com/document/d/1aH7dTGut4KxzuIy-F7mPwZpHqUXLZrnKeqYufo2wYcU/edit); until then the apps keep the English text — deferred:thai Task aE5DUEpYSkFtM3BBNEhWSQ

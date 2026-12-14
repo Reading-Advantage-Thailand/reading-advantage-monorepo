@@ -30,8 +30,9 @@ Gates: Light card. No spec, no review, no phase gates.
 
   - The trap stopped the server and removed the container and `.next/bundle-fix`. Docker listed no matching container. `ss` showed no listeners on 3111 or 5544.
   - `next typegen` succeeded. `next-env.d.ts` imports `.next/types/` and contains no `bundle-fix`.
-- [ ] 1.3 Push master and show CI green for the pushed sha: pushed a910129db; CI run 49255790429 red: CI selector test (utils_rows=8 instead of 7)
+- [x] 1.3 Push master and show CI green. CI run 49257951153 passed at f04412af9. The selector test failed at a910129db because Storytime increased utils_rows to 8 (case A). Timeout fix run 49249809663 passed. — f04412af9
   - Evidence: Push held: HEAD would select www-reading-advantage (direct production deploy) because of packages/ui/src/; a deploy is the owner gate; the CI timeout fix (3 tests, 10 s) is committed locally in 591e86661, 3fbad3855, 5cc9d1bac; CI run 49232606851 is red on three timeouts (the repair push bd729c765)
   - Evidence: Three tests exceeded 5 s in CI run 49232606851 (5,336 to 5,714 ms). They took 2,966 to 3,419 ms in the last green run and 592 to 1,687 ms locally. Commit 3fbad3855 sets a 10 s timeout for these three tests.
-- [ ] 1.4 Close the card with evidence
-- [~] 1.5 Fix the CI selector test after the Storytime change
+- [x] 1.4 Close the card with evidence. Timeout fix run 49249809663 passed. Run 49257951153 passed after the selector fix for Storytime (case A, utils_rows=8) corrected the failure at a910129db. — f04412af9
+  - www-reading-advantage live check after the approved rebuild: CD run 49255790447 succeeded; revision www-reading-advantage-00287-jtz serves 100%; https://www.reading-advantage.com/en and /en/about answer 200 with 0 console errors, 0 page errors, 0 failed requests; the rollback tag www-rollback (00274-pp5) is intact; no rollback
+- [x] 1.5 Fix the CI selector test after the Storytime change. Repair card: ed58a3c4b; selector suite 269 passed, 1 skipped. — f04412af9
