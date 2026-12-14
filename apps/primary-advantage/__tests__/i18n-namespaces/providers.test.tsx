@@ -15,6 +15,7 @@ import { cloneElement, createElement, isValidElement, type ReactElement, type Re
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { NextIntlClientProvider, useLocale, useMessages, useTimeZone, useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { APP_ROOT, PRIMARY_SCAN_CONFIG, groupPaths, scanPrimaryApp } from "../../test-support/i18n-namespaces/scan";
 import { chainFaults, mutateConflictAddition, mutateDiagnostic, mutateGaps, mutateProps, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
 
@@ -42,6 +43,7 @@ vi.mock("@/i18n/navigation", () => ({
   usePathname: () => "/student/lesson/fixture",
 }));
 vi.mock("@/actions/flashcard", () => ({ getLessonOrderingWords: vi.fn(async () => []) }));
+vi.mock("@/actions/practice", () => ({ getFlashcardDeckId: vi.fn(async () => ({ success: false, error: "No deck" })) }));
 vi.mock("@/actions/user", () => ({ updateUserActivity: vi.fn(async () => undefined) }));
 vi.mock("@reading-advantage/auth-client", () => ({
   useAuth: () => ({ user: null, refresh: vi.fn(), logout: vi.fn(async () => undefined) }),
@@ -60,6 +62,7 @@ import { PreviewBanner } from "@/components/student/preview-banner";
 import { PreviewNotice } from "@/components/student/preview-notice";
 import { StudentViewProvider } from "@/components/student/student-view-provider";
 import { HelpPanel } from "@/components/help/help-panel";
+import WordsOrderingPage from "@/components/practice/order-words-page";
 import CEFREntry from "@/components/dashboard/user-level-indicator";
 import { OrderWordGame } from "@/components/lesson/games/lesson-sentence-order-word";
 import StudentError from "@/app/[locale]/(student)/error";
@@ -590,6 +593,45 @@ describe("Primary original providers", () => {
     }
   }, 300_000);
 
+  it("probes the inventory server getTranslations consumer after locale fallback", async () => {
+    const serverMessages: { current: Messages } = { current: {} };
+    vi.mocked(getTranslations).mockImplementation(async (arg) => {
+      const namespace = typeof arg === "string" ? arg : arg?.namespace ?? "";
+      return ((key: string) => {
+        const path = [namespace, key].filter(Boolean).join(".");
+        const value = readMessagePath(serverMessages.current, path);
+        return typeof value === "string" ? value : `missing:${path}`;
+      }) as never;
+    });
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      serverMessages.current = effective;
+      const result = await WordsOrderingPage();
+      const control = renderContext((await originalChain(locale)).provider, locale, effective);
+      expect(getTranslations).toHaveBeenCalledWith("SentencesPage.orderWordGame");
+      expect(JSON.stringify(result)).toContain(String(readMessagePath(effective, "SentencesPage.orderWordGame.title")));
+      expect(control.locale).toBe(locale);
+      expect(Object.keys(effective).length, `${locale} server control is empty after fallback`).toBeGreaterThan(0);
+    }
+  });
+
+  it("keeps the real consumer stable across a sibling route transition", async () => {
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const consumer = () => createElement(PreviewBanner, { exitHref: "/" });
+      const chain = ["root", "(student)/student"];
+      const view = render(await splitRouteTree(locale, chain, consumer));
+      const initial = view.container.textContent ?? "";
+      view.rerender(await splitRouteTree(locale, chain, consumer));
+      const transitioned = view.container.textContent ?? "";
+      view.unmount();
+      const control = renderContext((await originalChain(locale)).provider, locale, effective, consumer);
+      expect(initial, `${locale} sibling start has no consumer output`).not.toBe("");
+      expect(transitioned, `${locale} sibling transition changed consumer output`).toBe(control.renderedText);
+      expect(transitioned).toBe(initial);
+    }
+  });
+
   it("wires every layout id from the plan table", () => {
     for (const id of LAYOUT_IDS.slice(1)) {
       const layoutPath = join(LOCALE_DIR, id, "layout.tsx");
@@ -648,6 +690,29 @@ describe("Primary original providers", () => {
     }
   });
 });
+
+/** Builds the real root and nested providers for a route consumer. */
+async function splitRouteTree(locale: Locale, chain: string[], Consumer: () => ReactNode): Promise<ReactElement> {
+  REQUEST_STATE.locale = locale;
+  let children: ReactNode = <Consumer />;
+  for (const layout of chain.slice(1).reverse()) {
+    children = await LocaleProvider({ layout: layout as Exclude<(typeof LAYOUT_IDS)[number], "root">, children });
+  }
+  const rootTree = await RootLayout({ children: null, params: Promise.resolve({ locale }) });
+  const rootProvider = findElement(rootTree, NextIntlClientProvider);
+  if (!rootProvider) throw new Error(`root layout renders no provider for ${locale}`);
+  return cloneElement(rootProvider, { locale }, children);
+}
+
+/** Resolves a dotted path from a message catalogue. */
+function readMessagePath(messages: Messages, path: string): unknown {
+  let value: unknown = messages;
+  for (const key of path.split(".")) {
+    if (!value || typeof value !== "object" || !Object.prototype.hasOwnProperty.call(value, key)) return undefined;
+    value = (value as Messages)[key];
+  }
+  return value;
+}
 
 /** Checks whether a dotted path exists in a message tree. */
 function hasMessagePath(messages: Messages, path: string): boolean {
