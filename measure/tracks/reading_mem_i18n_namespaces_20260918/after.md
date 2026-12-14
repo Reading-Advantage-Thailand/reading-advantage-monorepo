@@ -30,7 +30,7 @@ This section holds the Primary result of Task 3.4. Task 4.1 repeats the measurem
 
 `node "$T/measure.mjs" --compare --app primary` (T-3):
 
-Candidate revision: `c6b70de3f20eff341c7ce963d6d6f459d07bc410`. Baseline revision: `ccfa94681245ede0a42817c52ee994fcf9430e7a`. Node `v24.19.0`. zlib `1.3.2.1-motley-3246f1b`.
+Candidate revision: `cd6552aa85347a507ad3e3afdd867d7cd125d259`. Baseline revision: `ccfa94681245ede0a42817c52ee994fcf9430e7a`. Node `v24.19.0`. zlib `1.3.2.1-motley-3246f1b`.
 
 ## primary
 
