@@ -259,8 +259,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Keep the root render at line 56 and its time-zone assertion.
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Require exit zero.
   - Repeat Task 3.1. Require exit zero.
-- [~] Task 3.3: Red — Primary runtime coverage. 487fda824, a2a2e86b0, 8fb253a83, 588a195ecc7ac4874dfda3a7bd4e7b501947710b
-  - Evidence: `red-tests-3-3.md`; review remediation is active for the recorded-gap fixture, production conflict guard and FR-4 consumer coverage. Initial Red and Retry 2 evidence remain recorded.
+- [x] Task 3.3: Red — Primary runtime coverage. 487fda824, a2a2e86b0, 8fb253a83, 588a195ecc7ac4874dfda3a7bd4e7b501947710b, 9ff69ba4a, cd6552aa8, 9426cbc04
+  - Evidence: `red-tests-3-3.md`. Review 3 remediations are committed in `9ff69ba4a`, `cd6552aa8` and `9426cbc04`. The server and sibling-transition probes pass for all locales, including Vietnamese after fallback. Neutralized-code runs fail for both probes. Namespace and time-zone suites pass. All 18 mutation runs pass individually; `mutations.mjs --check primary` exits 1 because Reading commits moved HEAD between mutation rows. See the exact revision mismatch in `red-tests-3-3.md`.
   - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 3.4.
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.

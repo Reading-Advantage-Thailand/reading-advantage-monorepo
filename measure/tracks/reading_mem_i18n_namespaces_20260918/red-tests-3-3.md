@@ -68,3 +68,42 @@ Green added the route diagnostic at `416e5703e`. Review found that the Primary c
 The first capture retry failed because its root probe was omitted. The helper was corrected to render the root probe; the recorded capture command then passed. All commands ran through `heavy-run.sh`.
 
 The test fix is committed as `588a195ecc7ac4874dfda3a7bd4e7b501947710b`.
+
+## Review 3 remediation
+
+The Phase 3 review findings are closed by three test commits:
+
+- `9ff69ba4a` corrects the Primary gap paths, calls the production merge wrapper, adds exact layout-entry checks, and removes vacuous positive checks.
+- `cd6552aa8` adds a real `getTranslations` consumer probe and a sibling-route transition probe.
+- `9426cbc04` binds the transition probe to discovered `student/home` and `student/sentences` route entries.
+
+Both new probes pass for `en`, `th`, `cn`, `tw`, and `vi`. The `vi` probes use the effective request catalogue after the English public fallback.
+
+| Breakage proof | Neutralized behavior | Result |
+|---|---|---|
+| Server `getTranslations` probe | `readMessagePath` returned `undefined` for every path. | Exit 1; the server consumer rendered `missing:` text instead of the expected title. |
+| Sibling-route transition probe | `splitRouteTree` returned the consumer without an intl provider. | Exit 1; next-intl reported `No intl context found`. |
+
+The helper changes were restored. The namespace suite then passed with 56 tests. The capture suite passed with 58 tests.
+
+| Command | Result |
+|---|---|
+| `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces` with `I18N_CAPTURE_DIR="$PWD/$T"` | Exit 0; 58 tests passed. |
+| `node "$T/measure.mjs" --assert-groups --app primary` | Exit 0; 660 cases checked. |
+| `node "$T/measure.mjs" --compare --app primary` | Exit 0; T-3 held in all five locales. Candidate was `cd6552aa85347a507ad3e3afdd867d7cd125d259`. |
+| All 18 `node "$T/mutations.mjs" --run primary <row>` commands | Exit 0 for every row. |
+| `node "$T/mutations.mjs" --check primary` | Exit 1; Reading committed changes during the batch, so row revisions differed. |
+| `pnpm --dir apps/primary-advantage exec vitest run` | Exit 0; 407 files and 2,959 tests passed at `538f905437449b7e7f5b2483c34d5bc34962d7f0`. |
+| `pnpm --filter primary-advantage check-types` | Exit 0. |
+| ESLint on the three owned test files | Exit 0. |
+| Final `vitest run i18n-namespaces` after the sibling-route refinement | Exit 0; 56 tests passed. |
+
+The final mutation rerun also ran all 18 rows in one shell. Its start revision was `9426cbc044ae1d8558ac3c438460ddc0136787ab`; its end revision was `8c47f187bb1b47f37d76053bd8e692708e629bc4`. The check failed because rows recorded different revisions:
+
+```text
+primary gap: row revision 9426cbc044ae1d8558ac3c438460ddc0136787ab differs from 8c47f187bb1b47f37d76053bd8e692708e629bc4
+primary map: row revision 93899722b18c1becd34ccf3497503b00bf747019 differs from 8c47f187bb1b47f37d76053bd8e692708e629bc4
+primary server: row revision 93899722b18c1becd34ccf3497503b00bf747019 differs from 8c47f187bb1b47f37d76053bd8e692708e629bc4
+```
+
+`mutations-primary.json` records all 18 individual mutation results. The aggregate revision check remains open because another session advanced the shared HEAD during both mutation batches.
