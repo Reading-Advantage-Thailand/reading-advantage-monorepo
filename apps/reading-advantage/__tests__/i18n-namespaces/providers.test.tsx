@@ -192,7 +192,7 @@ describe("Reading original providers", () => {
     const module = loadOptional("@/i18n/namespaces");
     const select = module?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
     const map = module?.layoutNamespaces as Record<string, readonly string[]> | undefined;
-    if (!select || !map) throw new Error("missing Reading namespace selector or layout map");
+    if (!select || !map) throw new Error("missing selection for root: selector and layout map exports are required");
     const { boundaries, provider } = await originalChain(locale);
     const expected = select(effective, map.root);
     expect(JSON.stringify(boundaries[0].messages)).toBe(JSON.stringify(expected));
@@ -217,10 +217,10 @@ describe("Reading original providers", () => {
     const module = loadOptional("@/i18n/namespaces");
     const select = module?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
     const map = module?.layoutNamespaces as Record<string, readonly string[]> | undefined;
-    if (!select || !map) throw new Error("missing Reading namespace selector or layout map");
     for (const locale of LOCALES) {
       const effective = await effectiveMessages(locale);
       for (const id of LAYOUT_IDS) {
+        if (!select || !map) throw new Error(`missing selection for ${id} in ${locale}: selector and layout map exports are required`);
         const [selected, complement] = partitionMessages(effective, map[id] ?? []);
         const changed = mutateTree("partition", selected, complement);
         expect(JSON.stringify(rebuildInCatalogueOrder(effective, changed, complement))).toBe(JSON.stringify(effective));
@@ -241,10 +241,10 @@ describe("Reading original providers", () => {
     const effective = await effectiveMessages(locale);
     const module = loadOptional("@/i18n/namespaces");
     const select = module?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
-    if (!select) throw new Error("missing Reading namespace selector");
     const inv = scanReadingApp().inventory();
     expect(routes.length).toBeGreaterThan(0);
     for (const route of routes) {
+      if (!select) throw new Error(`missing selection for route ${route.route} in ${locale}: selectMessages is not exported`);
       const required = [...new Set(route.chain.flatMap((id) => exactEntry(inv.layouts[id]?.entry ?? [], id)))];
       const expected = select(effective, required);
       const context = await renderSplitRoute(locale, route.chain);
