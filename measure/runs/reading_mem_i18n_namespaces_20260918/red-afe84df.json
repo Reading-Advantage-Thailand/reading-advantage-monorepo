@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "run_id": 11238,
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "work_head_sha": "afe84df22f9882c5d3819f503c01398aaaaa7c0b",
+  "status": "partial",
+  "retry": true,
+  "test_command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces",
+  "mid_red_gate": {
+    "exit": 1,
+    "expected_retry_failure": "RED_TEST_COMMAND failed (expected failure, exit 0): pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces",
+    "scope_failure": "Mid Red changed non-test/non-Measure files; the phase-base range includes Green's production changes.",
+    "scope_paths": [
+      "apps/reading-advantage/app/[locale]/(admin)/admin/layout.tsx",
+      "apps/reading-advantage/app/[locale]/(auth)/auth/layout.tsx",
+      "apps/reading-advantage/app/[locale]/(host-proof)/layout.tsx",
+      "apps/reading-advantage/app/[locale]/(index)/layout.tsx",
+      "apps/reading-advantage/app/[locale]/(student)/level/layout.tsx",
+      "apps/reading-advantage/app/[locale]/(student)/settings/layout.tsx",
+      "apps/reading-advantage/app/[locale]/(student)/student/layout.tsx",
+      "apps/reading-advantage/app/[locale]/(system)/system/layout.tsx",
+      "apps/reading-advantage/app/[locale]/(teacher)/teacher/layout.tsx",
+      "apps/reading-advantage/app/[locale]/layout.tsx",
+      "apps/reading-advantage/app/[locale]/role-selection/layout.tsx",
+      "apps/reading-advantage/components/providers/locale-provider.tsx",
+      "apps/reading-advantage/components/providers/namespace-messages.tsx",
+      "apps/reading-advantage/i18n/namespaces.ts"
+    ]
+  },
+  "green_tests": {
+    "targeted": {"exit": 0, "passed": 59},
+    "full_jest": {"exit": 0, "passed_suites": 242, "skipped_suites": 14, "passed_tests": 1952, "skipped_tests": 14},
+    "check_types": {"exit": 0},
+    "eslint_changed_tests": {"exit": 0}
+  },
+  "original_baseline_breakage": {
+    "baseline": "b7462b25d9ea88eab0366e744d07e64437b39533",
+    "exit": 1,
+    "failed_assertions": 24,
+    "passed_assertions": 31,
+    "worktree": "/tmp/opencode/red-2-1-orig",
+    "removed": true
+  },
+  "mutation_hooks": ["entry", "pathname", "dynamic", "full", "map", "methods", "partition", "root", "server", "staff", "unknown", "unscoped", "variable"],
+  "commits": [
+    "403dcd7b3917776638b6a597b650b28cb9af090c",
+    "c2eae4b88d83e0bd5e0db112a313dce52470589a",
+    "742fc319f3110a9621ce0cbfe9cffe4a99b07531",
+    "8c8ffca18cf687300f4205ce8ec1b4d97deaea3c",
+    "1caf895d1b7c745fcb48b325116d0bb291ad036b",
+    "881d58706c0097ee27386d641d3e43da1dee6744",
+    "dbf46ad36133ca3a6a265d1ed5299404a1ea458f",
+    "afe84df22f9882c5d3819f503c01398aaaaa7c0b"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-1.md"
+  ]
+}
