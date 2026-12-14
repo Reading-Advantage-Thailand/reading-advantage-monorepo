@@ -1,0 +1,20 @@
+jr-green run 11264, Phase 3 Task 3.4 and the Phase 3 manual verification line (rerun after Red retry 2). Red model: openai/gpt-6-luna#high (run 11276). Coder subagent: not used. Route: claude-agent/sonnet#high.
+phase_base_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. role_base_sha: 12ac7ea522f3ef3be20563f146498a12a05dc20d. HEAD at the gate: 55202e1db47db88e7e5ee78a63718b4e5c13371b. A Reading remediation commit (c6b70de3f, apps/reading-advantage only) landed during the run, so the mutation rows and the final measurement ran at c6b70de3f.
+Commits: 416e5703e (harness diagnostic, earlier run), b7461263b (after.md, mutations-primary.json, phase3-verification.md), 55202e1db (plan evidence).
+role-gate command: GREEN_TEST_COMMAND='pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces' python3 measure_interphase_checks.py role-gate --role jr-green --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 3: Primary Advantage' --baseline d529e69cca55f2a39926f8dc65e9607a8f23e0ef --runner heavy-run.sh
+role-gate output: PASS: jr-green gate passed
+Shared branch note: the working-tree plan.md holds one uncommitted edit of another session (the Task 2.3 SHA list). The plan commit 55202e1db holds only the Task 3.4 and manual-line edits (built from HEAD with a temporary index). That session's edit is still uncommitted.
+
+MEASURE_AGENT_RESULT
+run_id: 11264
+role: jr-green
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: 416e5703e, b7461263b, 55202e1db
+tests_run: vitest i18n-namespaces exit 0 (53 passed); time-zone.test.ts exit 0 (3 passed); capture exit 0 (26 passed); measure.mjs --assert-groups --app primary exit 0 (660 cases); measure.mjs --compare --app primary exit 0 (T-3 holds); 18 mutations.mjs --run primary rows exit 0, each failing only its named title; mutations.mjs --check primary exit 0 (18 rows at c6b70de3f); full primary vitest exit 0 (406 files, 2953 passed); check-types exit 0; eslint on the harness files exit 0; jsdom check th and vi for student/home, student/read, student/lesson/[id]: 0 differences, 0 empty labels, 0 raw keys, 0 errors
+files_changed: apps/primary-advantage/{test-support/i18n-namespaces/route-diagnostic.ts,vitest.i18n-route-diagnostic.ts,vitest.config.ts}; measure/tracks/reading_mem_i18n_namespaces_20260918/{after.md,mutations-primary.json,phase3-verification.md,plan.md}
+plan_updates: Task 3.4 [x] (416e5703e) with an evidence line. Phase 3 manual verification line [x] (b7461263b).
+known_failures: none
+handoff: Red model openai/gpt-6-luna#high. phase_base_sha d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Final Green HEAD before the run files commit: 55202e1db47db88e7e5ee78a63718b4e5c13371b. Tasks flipped to [x]: 3.4 (416e5703e), the Phase 3 manual line (b7461263b). No task flipped to [b]. New files: vitest.i18n-route-diagnostic.ts, test-support/i18n-namespaces/route-diagnostic.ts, phase3-verification.md. T-2 and T-3 hold for Primary. Facts changed: none.
+END_MEASURE_AGENT_RESULT

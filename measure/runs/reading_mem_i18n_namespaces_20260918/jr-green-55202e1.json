@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "run_id": 11264,
+  "role": "jr-green",
+  "status": "complete",
+  "summary": "Task 3.4 and the Phase 3 manual verification line are complete. The role gate passes.",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "head_at_gate": "55202e1db47db88e7e5ee78a63718b4e5c13371b",
+  "red_model": "openai/gpt-6-luna#high",
+  "commits": ["416e5703e", "b7461263b", "55202e1db"],
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "vitest run i18n-namespaces exit 0 (53 passed)",
+    "time-zone.test.ts exit 0",
+    "capture exit 0",
+    "measure.mjs --assert-groups --app primary exit 0",
+    "measure.mjs --compare --app primary exit 0",
+    "18 primary mutation rows exit 0",
+    "mutations.mjs --check primary exit 0",
+    "full primary vitest exit 0 (2953 passed)",
+    "check-types exit 0",
+    "eslint exit 0",
+    "jsdom check th and vi: 0 differences, 0 empty labels, 0 raw keys, 0 errors",
+    "role-gate: PASS: jr-green gate passed"
+  ],
+  "commands": [
+    "pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces",
+    "pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts",
+    "node measure.mjs --assert-groups --app primary",
+    "node measure.mjs --compare --app primary",
+    "node mutations.mjs --run primary <row>",
+    "node mutations.mjs --check primary",
+    "pnpm --dir apps/primary-advantage exec vitest run",
+    "pnpm --dir apps/primary-advantage check-types"
+  ],
+  "changed_files": [
+    "apps/primary-advantage/test-support/i18n-namespaces/route-diagnostic.ts",
+    "apps/primary-advantage/vitest.i18n-route-diagnostic.ts",
+    "apps/primary-advantage/vitest.config.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/after.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-primary.json",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/phase3-verification.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}
