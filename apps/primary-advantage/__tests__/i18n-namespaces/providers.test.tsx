@@ -109,6 +109,11 @@ vi.mock("@/actions/article", () => ({
 vi.mock("@/components/avatar/portrait-canvas", () => ({
   AvatarPortrait: ({ alt }: { alt: string }) => <div role="img" aria-label={alt} />,
 }));
+vi.mock("@/components/student-login/code-sign-in", () => ({ CodeSignIn: () => <div>class code form</div> }));
+vi.mock("@/components/student-login/password-sign-in", () => ({ PasswordSignIn: () => <div>password form</div> }));
+vi.mock("@/components/school/school-detail", () => ({ SchoolDetail: () => null }));
+vi.mock("@/components/school/create-school-card", () => ({ CreateSchoolCard: () => <div>create school card</div> }));
+vi.mock("@/components/school/school-form", () => ({ SchoolForm: () => null }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: vi.fn() }),
 }));
@@ -160,6 +165,8 @@ import StudentError from "@/app/[locale]/(student)/error";
 import NotFound from "@/app/[locale]/not-found";
 import RootLayout from "@/app/[locale]/layout";
 import StudentPageLayout from "@/app/[locale]/(student)/student/layout";
+import { StudentSignIn } from "@/components/student-login/student-sign-in";
+import SchoolProfileSettings from "@/components/school/school-profile-settings";
 
 const LOCALE_DIR = join(APP_ROOT, "app/[locale]");
 const LOCALES = ["en", "th", "cn", "tw", "vi"] as const;
@@ -1121,6 +1128,54 @@ describe("Primary original providers", () => {
       expect(splitErrors).toEqual(controlErrors);
     }
     APP_LAYOUT_STATE.user = null;
+  });
+
+  it("renders sign-in and school-profile consumer branches through their route chains", async () => {
+    const cases = [
+      {
+        route: "auth/signin",
+        consumer: () => createElement(StudentSignIn),
+        expected: "StudentSignIn.switch.usePassword",
+        transition: (container: HTMLElement) => {
+          const button = container.querySelector("button");
+          if (!button) throw new Error("StudentSignIn password switch is missing");
+          fireEvent.click(button);
+        },
+        after: "StudentSignIn.switch.useCode",
+      },
+      {
+        route: "settings/school-profile",
+        consumer: () => createElement(SchoolProfileSettings, { initialSchool: null }),
+        expected: "Settings.schoolProfile.title",
+        transition: () => undefined,
+        after: "Settings.schoolProfile.title",
+      },
+    ];
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      for (const scenario of cases) {
+        const route = routes.find((candidate) => candidate.route === scenario.route && candidate.kind === "page");
+        expect(route, `${scenario.route} route is missing`).toBeDefined();
+        const splitErrors: string[] = [];
+        const controlErrors: string[] = [];
+        const split = render(await splitRouteTree(locale, route!.chain, scenario.consumer, (error) => splitErrors.push(error)));
+        const control = render(cloneElement(provider, {
+          locale,
+          messages: effective,
+          onError: (error: { code: string; message: string }) => controlErrors.push(`${error.code}: ${error.message}`),
+        }, scenario.consumer()));
+        expect(split.container.textContent).toContain(String(readMessagePath(effective, scenario.expected)));
+        scenario.transition(split.container);
+        scenario.transition(control.container);
+        await waitFor(() => expect(split.container.textContent).toContain(String(readMessagePath(effective, scenario.after))));
+        await waitFor(() => expect(control.container.textContent).toContain(String(readMessagePath(effective, scenario.after))));
+        expect(split.container.textContent).toBe(control.container.textContent);
+        expect(splitErrors).toEqual(controlErrors);
+        control.unmount();
+        split.unmount();
+      }
+    }
   });
 
   it("renders a real server getTranslations consumer with the full locale catalogue", async () => {
