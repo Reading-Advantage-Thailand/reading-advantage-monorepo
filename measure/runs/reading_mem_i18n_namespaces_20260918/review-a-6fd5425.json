@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "fail",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 3: Primary Advantage",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "baseline_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "role_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "audited_head_sha": "6fd542546cdae680d10ef5a86032469421d2f200",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "fail",
+  "summary": "The Primary production code for FR-1 to FR-3 is correct. layoutNamespaces equals the independent scan for all 9 layout ids. Root layout selects explicit messages after the request overlay. All 8 nested layouts pass the right layout id and merge additions with locale and time zone. All 3098 scanned sites map to a route chain (0 uncovered). Targeted vitest gives 53 passed, source plus time-zone gives 11 passed, layout tests give 16 passed, and check-types exits 0. measure.mjs --revision c6b70de3f reproduces after.md T-2 (660 cases, 265 student chain) and T-3 exactly. The Phase 3 test guards have a Blocker and Major gaps. The recorded-gap fixture is the Reading gap list, not Primary's. The conflict test exercises only a test adapter, not production mergeMessages. FR-4 shared consumers, exceptional states, sibling transitions and preview mode have no committed tests. An exclusion test passes on an empty entry. Verdict fail under the rule that pass requires no Blocker or Major.",
+  "blocking_findings": [
+    "A3-1 [Blocker] review-a: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx:52-567,1031-1051 PRIMARY_RECORDED_GAPS is the exact Reading inventory gap list, not Primary's. Primary inventory.md:3373-3391 records SentencesPage.orderWordGame.backToMenu and SentencesPage.orderWordGame.playAgain for every locale. The test arrays match Reading's en/th/cn/tw/vi lists exactly (26, 26, 396, 28, 28 paths) and contain none of Primary's 2 paths. The gap hook mutateGaps also adds falseGap PublicSite (mutation-fixtures.ts:118-123), which is neither a recorded gap nor a probed path; its failure comes only from the false-gap list check at lines 1039-1040, not from probe parity at lines 1045-1049. Fix: put the exact Primary Locale gaps paths from inventory.md in the app fixture for all 5 locales; assert each is absent from the effective catalogue; probe them on student/lesson/[id] and student/sentences against the control; change one probed path in the split context for the gap hook, or add the false-gap check on a path that the probe loop reads."
+  ],
+  "nonblocking_findings": [
+    "A3-2 [Major] review-a: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx:873-877 rejects conflicting leaves calls only mergeAdapter from test-support/i18n-namespaces/mutation-fixtures.ts:133-152. No committed test imports production mergeMessages exported at components/providers/namespace-messages.tsx:17-31; the local mergeMessages at providers.test.tsx:753-763 is a separate reassembly helper. Every rendered chain has root entries Error, LocaleSwitcher, NotFound and Overall plus one child entry with disjoint top-level keys, so production recursive merge and its conflict throw at namespace-messages.tsx:27 never run. A production mergeMessages that overwrites conflicting leaves silently would pass the suite. Fix: import mergeMessages from @/components/providers/namespace-messages, assert it throws on a differing inherited leaf, assert it keeps sibling keys without changing inputs, and connect the conflict hook to the production call.",
+    "A3-3 [Major] review-a: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx has no committed FR-4 render of actual shared consumers, exceptional state components, sibling transitions or Primary preview mode. spec.md:157 and test-strategy.md:61,145 require actual shared and unscoped consumers, exceptional states, sibling transitions and preview mode with valid ICU arguments. The real-hook probes are synthetic components only: StudentGames raw at lines 967-1000 and RpgRewards root raw at lines 936-965. No test renders AppLayout, UserAccountNav, HelpPanel, PreviewBanner, ChibiIntroGate, error.tsx or not-found.tsx under the split chain, and no test covers StudentViewProvider preview mode from app/[locale]/(student)/student/layout.tsx:20-30. Fix: render those real consumers and preview, error and not-found branches under renderSplitRoute and a full control; compare text and onError lists; use inventory paths with valid ICU arguments.",
+    "A3-4 [Major] review-a: apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts:82-88 excludes admin groups passes on an empty student entry (A4). mapOrFail returns [] when layoutNamespaces[(student)/student] is [], and the three not.toContain checks then pass. test-strategy.md:241,249 requires each exclusion test to assert a non-empty selection first. The test also checks only Admin, AdminDashboard and PublicSite instead of the T-2 set Teacher*, teacher, Admin*, System* and Public* with the TeacherStudents exception. Fix: assert the student entry and chain union are non-empty and hold the scanned student groups, then assert none of the T-2 whole dot paths occur except TeacherStudents.",
+    "A3-5 [Nit] review-a: apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts:90-96 excludes server translations compares mutatePaths(server, client, server[0]) with client. With the hook off this compares client to itself and cannot fail on a production map that includes a server prefix. It checks only server[0] and only the student entry. Fix: assert every client entry does not contain any server-only prefix from the scan with expect(...).not.toContain, and keep the hook as mutation evidence.",
+    "A3-6 [Nit] review-a: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx:978-980 probes useTranslations(LessonCloze).raw(title). messages/en.json LessonCloze has no title key (keys start loading, common, start), so split and control both raise MISSING_MESSAGE and compare equal. The probe exercises no real LessonCloze translation and supplies no ICU arguments. Fix: use an inventory path with real values, for example LessonCloze.common.min or LessonCloze.start.stats.oneBlank with ICU arguments, assert defined text, and compare onError lists.",
+    "A3-7 [Nit] review-a: Several mutation hooks act on test copies, not the production input of their named assertion. source.test.ts:101-102 mutates synthetic unresolved rows; the production unresolved check at lines 103-111 is unaffected by the unknown hook. providers.test.tsx:932-933 merge hook changes only mergeAdapter while the real assertion at line 931 stays. providers.test.tsx:942,963 raw hook deletes from a copied splitMessages tree and the real comparison at line 962 ignores the copy. providers.test.tsx:1033 gap hook adds PublicSite outside the probe loop. Fix: apply each hook to the real scan rows, production merge result, rendered split context and probed path, or assert the production value directly beside the mutation check."
+  ],
+  "evidence": [
+    "git rev-parse HEAD at the start of the audit gives 6fd542546cdae680d10ef5a86032469421d2f200, equal to audited_head_sha. A parallel Reading remediation commit later moved HEAD to f812ec46d602115f0f6998bede81bee6df8c8b0e. git diff --name-only 6fd542546..HEAD -- apps/primary-advantage is empty, so the Primary tree equals audited_head_sha.",
+    "Scope: git diff --name-only d529e69cc..6fd542546 has no path outside apps/primary-advantage, apps/reading-advantage (Phase 2, ignored) and measure. No package.json, pnpm-lock.yaml, pnpm-workspace.yaml, Dockerfile, workflow, message catalogue or locale file changed. No Thai character appears in the Primary diff.",
+    "FR-1: apps/primary-advantage/i18n/namespaces.ts:4-13 defines 9 LayoutIds and lines 20-249 match the independent scan entry per layout in inventory.md:3213-3223. Student entry carries TeacherStudents (line 120) and no other Teacher*, teacher, Admin*, System* or Public* group. selectMessages lines 292-297 picks in catalogue key order and skips absent paths. mergeMessages namespace-messages.tsx:17-31 throws on a conflicting leaf and keeps siblings, locale and time zone. NamespaceMessages lines 38-47 passes merged messages with the parent locale and time zone.",
+    "FR-2: app/[locale]/layout.tsx:118 calls selectMessages(await getMessages(), layoutNamespaces.root) and line 128 passes explicit messages and timeZone Asia/Bangkok. locale-provider.tsx:18-21 selects nested additions from getMessages() after the overlay. All 8 nested layouts pass the matching layout id and keep guards before the provider: settings/student/admin/system/teacher assertLayoutRole, student currentUser, index getCurrentUser, auth and not-found no guard.",
+    "FR-1 to FR-3 wiring: a script over scan-primary.json checked all 3098 sites and 182 client files. Every client site prefix lies in the chain union of at least one of its routes (0 mismatches). Sampled consumers include UserAccountNav (Overall, AppShell, MainNav, StudentView), HelpPanel (Help), PreviewBanner (StudentView), ChibiIntroGate (ChibiIntro), game-host (ApkHost, StoryGames, RpgRewards), cloze and flashcard games, user-level-indicator (Reports.level, TeacherStudents) and LocaleSwitcher (LocaleSwitcher). No route shows a raw key or throws beyond the documented Primary gaps.",
+    "T-2 and T-3: node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --assert-groups --app primary --revision c6b70de3f20eff341c7ce963d6d6f459d07bc410 exits 0 with 660 cases and 265 in the student chain. --compare --app primary at the same revision exits 0 and prints the exact table in after.md:39-43 (en raw 6,534,701, th 12,126,784, cn 6,255,938, tw 6,252,991, vi 7,751,051; all gzip and raw changes negative).",
+    "Tests: heavy-run pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces exits 0 (3 files, 53 tests). vitest run time-zone.test.ts i18n-namespaces/source exits 0 (2 files, 11 tests). layout-role-guards plus [...not-found] layout tests exit 0 (2 files, 16 tests). root-viewport, layout-metadata and error-boundaries exit 0 (3 files, 18 tests). check-types exits 0.",
+    "Mutation records: mutations-primary.json has all 18 Primary hooks at revision c6b70de3f, the revision of after.md. primary code has no diff from c6b70de3f to 6fd542546. mutations.mjs --check primary fails now only because HEAD moved to f812ec46d; it names the revision difference for all 18 rows. No row records another failed test or a suite error.",
+    "Harness safety: vitest.config.ts:21 loads vitest.i18n-route-diagnostic.ts for every suite. vitest.i18n-route-diagnostic.ts:11 checks testPath includes /__tests__/i18n-namespaces/. Other suites run 3 time-zone, 16 layout and 18 root/metadata/error tests with no missing-message decoration. route-diagnostic.ts scans once per suite and only on MISSING_MESSAGE errors.",
+    "Track records: plan.md Phase 3 has 5 complete tasks with shas (phase_counts 5,5,0,0,5). red-tests-3-1.md and red-tests-3-3.md name real Red failures and commits. phase3-verification.md records a temporary uncommitted jsdom check for th and vi on 3 routes. after.md matches the capture numbers. inventory.mjs changes only walk fixture descriptions and Reading override notes, not the gate logic.",
+    "Anti-patterns: A4 is present in excludes admin groups (A3-4) and in the wrong gap fixture (A3-1). A5 claims match the command outcomes I re-ran; full Primary vitest (2953) was not re-run. A3 and A7 do not apply. No hash or manifest was added. No workflow or dependency changed."
+  ],
+  "commands": [
+    "git rev-parse HEAD : 6fd542546cdae680d10ef5a86032469421d2f200 at audit start; later f812ec46d602115f0f6998bede81bee6df8c8b0e; git diff --name-only 6fd542546..HEAD -- apps/primary-advantage : empty",
+    "git diff --name-only d529e69cc..6fd542546 | grep -Ev '^(apps/primary-advantage/|apps/reading-advantage/|measure/)' : no output; dependency and catalogue paths : no output; Thai grep in Primary diff : 0",
+    "heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces' : exit 0, 3 files, 53 tests passed",
+    "heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts i18n-namespaces/source' : exit 0, 2 files, 11 tests passed",
+    "heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/primary-advantage exec vitest run app/[locale]/__tests__/layout-role-guards.test.tsx app/[locale]/[...not-found]/__tests__/layout.test.tsx' : exit 0, 2 files, 16 tests passed",
+    "heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/primary-advantage exec vitest run app/[locale]/__tests__/root-viewport.test.ts app/[locale]/__tests__/layout-metadata.test.ts app/[locale]/__tests__/error-boundaries.test.tsx' : exit 0, 3 files, 18 tests passed",
+    "heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/primary-advantage check-types' : exit 0 (tsc --noEmit printed nothing)",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --assert-groups --app primary --revision c6b70de3f20eff341c7ce963d6d6f459d07bc410 : exit 0; 660 cases, 265 student chain",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --compare --app primary --revision c6b70de3f20eff341c7ce963d6d6f459d07bc410 : exit 0; table equals after.md",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/mutations.mjs --check primary : exit 1 only because checkout HEAD moved to f812ec46d; all 18 rows cite revision c6b70de3f",
+    "node script over scan-primary.json and providers.test.tsx gap fixture : PRIMARY_RECORDED_GAPS equals Reading gap arrays for all 5 locales and shares 0 paths with Primary gaps",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 3: Primary Advantage' --baseline d529e69cca55f2a39926f8dc65e9607a8f23e0ef --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-6fd5425.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-6fd5425.log : exit 1; FAIL: audit status must be pass, got 'fail'; A3-1 [Blocker] review-a: the recorded-gap fixture uses the Reading list"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-6fd5425.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-6fd5425.log"
+  ],
+  "test_strategy_violations": [
+    "FR-2 recorded locale gaps (A3-1): providers.test.tsx:52-567,1031-1051 uses the Reading gap list instead of Primary's inventory.md:3373-3391 paths and never probes them.",
+    "FR-1 conflict guard (A3-2): providers.test.tsx:873-877 tests mergeAdapter only and never production mergeMessages (namespace-messages.tsx:17-31).",
+    "FR-4 probes and consumers (A3-3): no committed render of actual shared consumers, exceptional state components, sibling transitions or Primary preview mode; probes lack ICU arguments.",
+    "A4 exclusion test (A3-4): source.test.ts:82-88 excludes admin groups passes on an empty student entry and omits most T-2 patterns."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "i18n/namespaces.ts:20-249 equals the scan entries, app/[locale]/layout.tsx:118-128 and locale-provider.tsx:18-21 select after the overlay, and 3098 sites have 0 route-chain gaps; production mergeMessages conflict rejection is correct but untested (A3-2)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "providers.test.tsx:52-567 uses Reading's gap list, 873-877 tests mergeAdapter not production mergeMessages, 967-1051 has no shared or preview consumer render, and source.test.ts:82-88 passes on an empty entry."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only d529e69cc..6fd542546 has no path outside Primary, measure and the ignored Reading Phase 2 tree, with no dependency, catalogue or Thai text change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "heavy-run vitest gives 53 passed plus 11, 16 and 18 tests and check-types exits 0; measure.mjs --revision c6b70de3f reproduces after.md T-2 and T-3; the gap fixture is stale Reading data (A3-1)."
+    }
+  ]
+}

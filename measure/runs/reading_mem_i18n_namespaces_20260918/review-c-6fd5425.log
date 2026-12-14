@@ -1,0 +1,41 @@
+Review C UX/API contract audit, run 11286, model deepseek-flash.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 3: Primary Advantage
+Phase base SHA: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+Audited HEAD: 6fd542546cdae680d10ef5a86032469421d2f200
+Current HEAD: f812ec46d602115f0f6998bede81bee6df8c8b0e (Reading remediation record only; apps/primary-advantage equals the audited tree)
+
+Result: FAIL. The Primary API contract and route message chains hold. The committed FR-4 probes are incomplete. The recorded-gap test uses Reading paths and never probes the real Primary gaps. The Primary walk matrix gives false expected redirects and wrong game ID sources for many rows.
+
+Findings:
+- C3-1 Blocker: committed Primary provider suite lacks FR-4 probes for each client use and branch and lacks real shared consumers, exceptional states, sibling transitions and preview mode.
+- C3-2 Major: PRIMARY_RECORDED_GAPS is copied from Reading and covers none of the Primary gaps (SentencesPage.orderWordGame.backToMenu and playAgain).
+- C3-3 Major: Primary walk-fixtures rows give false redirects (settings non-student, student staff preview, avatar/poses production 404, apk/sentence/vocabulary games, writing, reedy, stories catch-all, b/[...rest]) and wrong game ID sources.
+- C3-4 Nit: Primary LocaleProvider has no unknown-layout guard; Reading twin adds namespacesFor.
+- C3-5 Nit: Task 4.3 leaves all 11 Primary fixture IDs and the candidate URL and QA login inputs unrecorded.
+
+Checks:
+- heavy-run vitest run i18n-namespaces time-zone.test.ts layout-role-guards.test.tsx [...not-found]/layout.test.tsx: exit 0, 6 files, 72 tests passed.
+- heavy-run check-types: exit 0.
+- Route walk read all route folders and more than 15 routes across auth, (index), settings, student, admin, system, teacher, book-link, unauthorized, error and not-found pages in all five locales. No route chain lost a needed group and no raw key or throw appears from the split.
+- No messages or config file changed; no added Thai line in the phase diff.
+- API contract matches FR-1; NamespaceMessages matches the Reading twin byte for byte.
+- Gate: role-gate exited 1 with: FAIL: audit status must be pass, got 'fail'; C3-1 [Blocker] review-c: ... (full text in the JSON blocking finding). The gate did not refuse for the moved HEAD.
+
+Details and fixes are in measure/runs/reading_mem_i18n_namespaces_20260918/review-c-6fd5425.json.
+
+MEASURE_AGENT_RESULT
+run_id: 11286
+role: review-c
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: none
+tests_run: heavy-run vitest i18n-namespaces time-zone layout tests exit 0 (72 passed); heavy-run check-types exit 0
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-6fd5425.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-6fd5425.log
+plan_updates: none. This audit-only role changed no plan or production file.
+known_failures: C3-1 Blocker: FR-4 probes missing. C3-2 Major: gap fixture copied from Reading. C3-3 Major: Primary walk-fixtures redirects and ID sources wrong. C3-4 Nit: unknown layout id gives a raw TypeError. C3-5 Nit: Task 4.3 fixture and candidate inputs unrecorded.
+handoff: Verdict FAIL. Green fixes C3-1 and C3-2 (Primary provider suite and gap fixture). The walk-fixtures owner updates inventory.mjs and regenerates walk-fixtures.md for C3-3 and C3-5, then Task 4.3 can run. C3-4 mirrors the Reading unknown-layout guard. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-6fd5425.json. phase_base_sha d529e69cca55f2a39926f8dc65e9607a8f23e0ef. audited_head_sha 6fd542546cdae680d10ef5a86032469421d2f200. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

@@ -1,0 +1,37 @@
+Review A correctness and architecture audit. Run 11285. Track reading_mem_i18n_namespaces_20260918, Phase 3: Primary Advantage, round 1.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Audited head: 6fd542546cdae680d10ef5a86032469421d2f200.
+Checkout HEAD at audit start: 6fd542546cdae680d10ef5a86032469421d2f200. A parallel Reading remediation commit later moved HEAD to f812ec46d602115f0f6998bede81bee6df8c8b0e. Primary files at both commits are equal.
+
+Summary: The Primary production code for FR-1 to FR-3 is correct. The Phase 3 test guards have a Blocker and Major defects. Verdict fail.
+
+Checked:
+- layoutNamespaces equals the independent scan for all 9 layout ids. Student entry carries TeacherStudents only from the T-2 set.
+- selectMessages keeps catalogue key order and skips absent paths.
+- mergeMessages throws on a conflicting leaf and keeps siblings, locale and time zone.
+- Root layout passes explicit messages and time zone after the overlay. Nested layouts pass only additions.
+- All 8 nested layouts pass their mapped id and keep guards before the provider.
+- All 3098 scanned sites map to a route chain (0 uncovered). 182 client files hold sites.
+- after.md T-2 and T-3 numbers reproduce with measure.mjs --revision c6b70de3f.
+- heavy-run vitest i18n-namespaces: 53 passed. source plus time-zone: 11 passed. Layout tests: 16 passed. Root, metadata and error tests: 18 passed. check-types exits 0.
+- Scope is clean: only apps/primary-advantage, measure and the ignored Phase 2 Reading tree changed. No dependency, catalogue or Thai text change.
+
+Findings: A3-1 Blocker, A3-2 to A3-4 Major, A3-5 to A3-7 Nit. See the result JSON for file, line and fix.
+
+Role gate exact output (exit 1):
+FAIL: audit status must be pass, got 'fail'; A3-1 [Blocker] review-a: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx:52-567,1031-1051 PRIMARY_RECORDED_GAPS is the exact Reading inventory gap list, not Primary's. Primary inventory.md:3373-3391 records SentencesPage.orderWordGame.backToMenu and SentencesPage.orderWordGame.playAgain for every locale. The test arrays match Reading's en/th/cn/tw/vi lists exactly (26, 26, 396, 28, 28 paths) and contain none of Primary's 2 paths. The gap hook mutateGaps also adds falseGap PublicSite (mutation-fixtures.ts:118-123), which is neither a recorded gap nor a probed path; its failure comes only from the false-gap list check at lines 1039-1040, not from probe parity at lines 1045-1049. Fix: put the exact Primary Locale gaps paths from inventory.md in the app fixture for all 5 locales; assert each is absent from the effective catalogue; probe them on student/lesson/[id] and student/sentences against the control; change one probed path in the split context for the gap hook, or add the false-gap check on a path that the probe loop reads.
+
+MEASURE_AGENT_RESULT
+run_id: 11285
+role: review-a
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: none
+tests_run: heavy-run vitest i18n-namespaces 53 passed; time-zone plus source 11 passed; layout tests 16 passed; root, metadata, error tests 18 passed; check-types exit 0; measure.mjs --assert-groups and --compare exit 0 at c6b70de3f
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-6fd5425.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-6fd5425.log
+plan_updates: none
+known_failures: A3-1 Blocker wrong Primary gap fixture; A3-2 to A3-4 Major test gaps; result status is fail so the role gate refuses
+handoff: Verdict fail. Route A3-1 to A3-4 to Green for test fixes. Primary production code in apps/primary-advantage is correct. HEAD moved to f812ec46d by Reading remediation; Primary files equal audited head 6fd542546.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
