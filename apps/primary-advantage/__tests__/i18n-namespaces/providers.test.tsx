@@ -12,7 +12,7 @@ import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { cloneElement, createElement, isValidElement, type ReactElement, type ReactNode } from "react";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { NextIntlClientProvider, useLocale, useMessages, useTimeZone, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -78,6 +78,7 @@ import { PreviewNotice } from "@/components/student/preview-notice";
 import { StudentViewProvider } from "@/components/student/student-view-provider";
 import { ChibiIntroGate } from "@/components/student/chibi-intro-gate";
 import { HelpPanel } from "@/components/help/help-panel";
+import { UserAccountNav } from "@/components/nav/user-account-nav";
 import WordsOrderingPage from "@/components/practice/order-words-page";
 import CEFREntry from "@/components/dashboard/user-level-indicator";
 import { OrderWordGame } from "@/components/lesson/games/lesson-sentence-order-word";
@@ -781,6 +782,58 @@ describe("Primary original providers", () => {
     }
   });
 
+  it("renders translated UserAccountNav role branches after opening its menu", async () => {
+    const route = routes.find((candidate) => candidate.route === "student/home" && candidate.kind === "page");
+    expect(route).toBeDefined();
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      for (const role of ["STUDENT", "TEACHER", "ADMIN", "SYSTEM"] as const) {
+        const user = {
+          id: `fixture-${role.toLowerCase()}`,
+          username: `fixture-${role.toLowerCase()}`,
+          name: `Fixture ${role}`,
+          role,
+          schoolId: "fixture-school",
+          xp: 0,
+          level: 1,
+          cefrLevel: "B1",
+        } as never;
+        const consumer = () => createElement(UserAccountNav, { user });
+        const splitErrors: string[] = [];
+        const controlErrors: string[] = [];
+        const split = render(await splitRouteTree(locale, route!.chain, consumer, (error) => splitErrors.push(error)));
+        const splitTrigger = split.container.querySelector(`button[aria-label="${String(readMessagePath(effective, "AppShell.accountMenu"))}"]`);
+        expect(splitTrigger, `${locale} ${role} account menu trigger is missing`).not.toBeNull();
+        fireEvent.pointerDown(splitTrigger!, { button: 0, ctrlKey: false });
+        const splitMenus = document.body.querySelectorAll('[role="menu"]');
+        const splitText = splitMenus[splitMenus.length - 1]?.textContent ?? "";
+        const expectedPath = role === "STUDENT"
+          ? "MainNav.usernav.studentDashboard"
+          : role === "TEACHER"
+            ? "MainNav.usernav.teacherDashboard"
+            : role === "ADMIN"
+              ? "MainNav.usernav.adminDashboard"
+              : "MainNav.usernav.systemDashboard";
+        expect(splitText, `${locale} ${role} menu lacks its translated destination`).toContain(String(readMessagePath(effective, expectedPath)));
+
+        const control = render(cloneElement(provider, {
+          locale,
+          messages: effective,
+          onError: (error: { code: string; message: string }) => controlErrors.push(`${error.code}: ${error.message}`),
+        }, consumer()));
+        const controlTrigger = control.container.querySelector(`button[aria-label="${String(readMessagePath(effective, "AppShell.accountMenu"))}"]`);
+        expect(controlTrigger).not.toBeNull();
+        fireEvent.pointerDown(controlTrigger!, { button: 0, ctrlKey: false });
+        const controlMenus = document.body.querySelectorAll('[role="menu"]');
+        expect(controlMenus[controlMenus.length - 1]?.textContent ?? "").toBe(splitText);
+        expect(splitErrors).toEqual(controlErrors);
+        control.unmount();
+        split.unmount();
+      }
+    }
+  });
+
   it("renders a real server getTranslations consumer with the full locale catalogue", async () => {
     const inventory = scanPrimaryApp().inventory();
     for (const locale of LOCALES) {
@@ -881,7 +934,12 @@ describe("Primary original providers", () => {
 });
 
 /** Builds the real root and nested providers for a route consumer. */
-async function splitRouteTree(locale: Locale, chain: string[], Consumer: () => ReactNode): Promise<ReactElement> {
+async function splitRouteTree(
+  locale: Locale,
+  chain: string[],
+  Consumer: () => ReactNode,
+  onError?: (error: string) => void,
+): Promise<ReactElement> {
   REQUEST_STATE.locale = locale;
   let children: ReactNode = <Consumer />;
   for (const layout of chain.slice(1).reverse()) {
@@ -890,7 +948,10 @@ async function splitRouteTree(locale: Locale, chain: string[], Consumer: () => R
   const rootTree = await RootLayout({ children: null, params: Promise.resolve({ locale }) });
   const rootProvider = findElement(rootTree, NextIntlClientProvider);
   if (!rootProvider) throw new Error(`root layout renders no provider for ${locale}`);
-  return cloneElement(rootProvider, { locale }, children);
+  return cloneElement(rootProvider, {
+    locale,
+    onError: (error: { code: string; message: string }) => onError?.(`${error.code}: ${error.message}`),
+  }, children);
 }
 
 /** Resolves a dotted path from a message catalogue. */
