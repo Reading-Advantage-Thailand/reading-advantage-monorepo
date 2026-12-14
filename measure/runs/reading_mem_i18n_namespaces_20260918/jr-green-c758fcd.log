@@ -1,0 +1,21 @@
+jr-green run 11264, Phase 3 Task 3.2 (rerun after the Mid Red retry). Red model: openai/gpt-6-luna#high (run 11262). Coder subagent: not used. Route: claude-agent/sonnet#high.
+phase_base_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. role_base_sha: 179d7517912c30f082ff98fbb7f82e40183224e3. HEAD at the gate: c758fcd474c5fc460bf8cfc3d1476a41a12e4a4d.
+Commits: a7325bd3c (production change), c758fcd47 (plan evidence).
+role-gate command: GREEN_TEST_COMMAND='pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces' python3 measure_interphase_checks.py role-gate --role jr-green --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 3: Primary Advantage' --baseline d529e69cca55f2a39926f8dc65e9607a8f23e0ef --runner heavy-run.sh
+role-gate output: FAIL: current phase still has 3 non-deferred incomplete tasks
+The 3 open tasks are Task 3.3 (Red, [~]), Task 3.4 (Green) and the Phase 3 manual verification line. The gate reported no other failure.
+Deviation: the full Primary suite failed 9 tests in two existing layout tests (layout-role-guards.test.tsx, [...not-found]/layout.test.tsx). The async LocaleProvider cannot render in jsdom. Both tests now mock LocaleProvider as a passthrough. No Red test changed.
+
+MEASURE_AGENT_RESULT
+run_id: 11264
+role: jr-green
+status: partial
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: a7325bd3c, c758fcd47
+tests_run: time-zone.test.ts exit 0 (3 passed); i18n-namespaces exit 0 (43 passed); full primary suite exit 0 (406 files, 2943 passed); primary check-types exit 0; eslint on changed files exit 0 (1 old warning: LayoutProvider unused in app/[locale]/layout.tsx)
+files_changed: apps/primary-advantage/{i18n/namespaces.ts,components/providers/namespace-messages.tsx,components/providers/locale-provider.tsx,app/[locale]/layout.tsx,app/[locale]/{(index),(student)/settings,(student)/student,[...not-found],admin,auth,system,teacher}/layout.tsx,app/[locale]/__tests__/layout-role-guards.test.tsx,app/[locale]/[...not-found]/__tests__/layout.test.tsx}; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md
+plan_updates: Task 3.2 [x] (a7325bd3c) with an evidence line. Task 3.3 (Red) set to [~].
+known_failures: none. The role gate fails only because Tasks 3.3, 3.4 and the manual line are open.
+handoff: Red model openai/gpt-6-luna#high. phase_base_sha d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Final Green HEAD before the run files commit: c758fcd474c5fc460bf8cfc3d1476a41a12e4a4d. Tasks flipped to [x]: 3.2 (a7325bd3c). No task flipped to [b]. New files: i18n/namespaces.ts, components/providers/namespace-messages.tsx, components/providers/locale-provider.tsx. Changed: root and 8 nested layouts, two existing layout tests (LocaleProvider mock). Facts changed: none.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "run_id": 11264,
+  "role": "jr-green",
+  "status": "partial",
+  "summary": "Task 3.2 is complete. The role gate fails only because Tasks 3.3, 3.4 and the Phase 3 manual line are open.",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "head_at_gate": "c758fcd474c5fc460bf8cfc3d1476a41a12e4a4d",
+  "red_model": "openai/gpt-6-luna#high",
+  "commits": ["a7325bd3c", "c758fcd47"],
+  "blocking_findings": [],
+  "nonblocking_findings": ["Task 3.3, Task 3.4 and the Phase 3 manual verification line are open."],
+  "evidence": [
+    "time-zone.test.ts exit 0 (3 passed)",
+    "i18n-namespaces exit 0 (43 passed)",
+    "full primary suite exit 0 (2943 passed)",
+    "primary check-types exit 0",
+    "eslint on changed files exit 0",
+    "role-gate: FAIL: current phase still has 3 non-deferred incomplete tasks"
+  ],
+  "commands": [
+    "pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts",
+    "pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces",
+    "pnpm --dir apps/primary-advantage exec vitest run",
+    "pnpm --dir apps/primary-advantage check-types"
+  ],
+  "changed_files": [
+    "apps/primary-advantage/i18n/namespaces.ts",
+    "apps/primary-advantage/components/providers/namespace-messages.tsx",
+    "apps/primary-advantage/components/providers/locale-provider.tsx",
+    "apps/primary-advantage/app/[locale]/layout.tsx",
+    "apps/primary-advantage/app/[locale]/(index)/layout.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/settings/layout.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/layout.tsx",
+    "apps/primary-advantage/app/[locale]/[...not-found]/layout.tsx",
+    "apps/primary-advantage/app/[locale]/admin/layout.tsx",
+    "apps/primary-advantage/app/[locale]/auth/layout.tsx",
+    "apps/primary-advantage/app/[locale]/system/layout.tsx",
+    "apps/primary-advantage/app/[locale]/teacher/layout.tsx",
+    "apps/primary-advantage/app/[locale]/__tests__/layout-role-guards.test.tsx",
+    "apps/primary-advantage/app/[locale]/[...not-found]/__tests__/layout.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}
