@@ -92,7 +92,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 | 2.1 | Unknown calls | Silently skip an unresolved fixture | `node "$T/mutations.mjs" --run reading unknown` | `rejects unknown scopes` |
 | 2.1 | Reading unscoped | Drop the sign-in prefix from scan output | `node "$T/mutations.mjs" --run reading unscoped` | `finds sign-in keys` |
 | 2.1 | Variable scope | Ignore the class detail variable | `node "$T/mutations.mjs" --run reading variable` | `resolves variable scopes` |
-| 2.3 | Gap parity | Fill the cn lesson gap with English in the split context | `node "$T/mutations.mjs" --run reading gap` | `matches the control on recorded locale gaps` |
+| 2.3 | Gap parity | Fill one recorded reachable `cn` gap with English in the split context. Use an exact absent path from Reading’s `### Locale gaps` in `inventory.md`. | `node "$T/mutations.mjs" --run reading gap` | `matches the control on recorded locale gaps` |
 | 2.3 | Merge conflict | Overwrite a conflicting leaf silently | `node "$T/mutations.mjs" --run reading conflict` | `rejects conflicting leaves` |
 | 2.3 | Chain equality | Inject an extra leaf and independently change the time zone on a second copy | `node "$T/mutations.mjs" --run reading chain` | `matches the exact route subset` |
 | 2.3 | Control equality | Remove a full-control group | `node "$T/mutations.mjs" --run reading control` | `matches the full catalogue` |
@@ -190,6 +190,9 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 ## Phase 2: Reading Advantage
 
 - [ ] Task 2.1: Red — Reading selection and coverage.
+  - Replace `keeps the provider at the root layout in the original chain` in `providers.test.tsx`.
+  - Name its replacement `puts a provider in each nested layout of the plan table`.
+  - Require `nestedProviderLayouts(routes)` to equal the nested Reading layouts in the production file table.
   - Add `selects by layout id, not by pathname` to `source.test.ts`.
   - It fails when `i18n/namespaces.ts`, `namespace-messages.tsx` or `locale-provider.tsx` has a value edge to `usePathname`, `next/headers` or `headers()`.
   - Add `matches every layout entry exactly` to `source.test.ts`.
@@ -207,7 +210,9 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
   - Use every exact assertion title in mutation rows marked `2.3`. Connect each case to its named fixture hook.
-  - Add `matches the control on recorded locale gaps` to `providers.test.tsx`. Compare Reading `cn` lesson errors and fallback text under FR-4.
+  - Add `matches the control on recorded locale gaps` to `providers.test.tsx`.
+  - Compare the recorded reachable Reading `cn` gaps from `inventory.md` under FR-4.
+  - Use the exact absent paths for each locale from Reading’s `### Locale gaps` list in the app fixture.
   - Test FR-2 equality per entry, chain and full control in every locale.
   - Add FR-4 probes and shared component tests to the same suite.
   - Require the runtime guard to report the route and missing prefix when a fixture omits `pages`.
@@ -226,6 +231,9 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 ## Phase 3: Primary Advantage
 
 - [ ] Task 3.1: Red — Primary selection and coverage.
+  - Replace `keeps the provider at the root layout in the original chain` in `providers.test.tsx`.
+  - Name its replacement `puts a provider in each nested layout of the plan table`.
+  - Require `nestedProviderLayouts(routes)` to equal the nested Primary layouts in the production file table.
   - Add `selects by layout id, not by pathname` to `source.test.ts`.
   - It fails when `i18n/namespaces.ts`, `namespace-messages.tsx` or `locale-provider.tsx` has a value edge to `usePathname`, `next/headers` or `headers()`.
   - Add `matches every layout entry exactly` to `source.test.ts`.
@@ -248,8 +256,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
   - Add `matches the control on recorded locale gaps` to `providers.test.tsx`.
-  - If Primary has no gap after the overlay, first assert that `inventory.md` records none (A4).
-  - Use the app-local fixture from that inventory. Verify a nonempty scan against the effective catalogues before accepting an empty gap list.
+  - Compare the recorded Primary gaps from `inventory.md`.
+  - Use the exact absent paths after fallback for each locale from Primary’s `### Locale gaps` list in the app fixture.
   - Use every exact assertion title in mutation rows marked `3.3`. Connect each case to its named fixture hook.
   - Test FR-2 equality per entry, chain and full control in every locale, including Vietnamese after fallback.
   - Add FR-4 probes and transition tests to the same suite.

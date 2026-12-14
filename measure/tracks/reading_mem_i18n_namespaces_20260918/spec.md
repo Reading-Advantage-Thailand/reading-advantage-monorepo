@@ -27,7 +27,7 @@ At `55c76882d`, `rg -n 'LocaleProvider|NextIntlClientProvider|getMessages' apps/
 - Primary: `i18n/request.ts` imports `messages/{en,th,cn,tw,vi}.json`. `i18n/public-fallback.ts` overlays English public namespaces for `vi`.
   The root omits `messages`. `node_modules/next-intl/dist/esm/development/react-server/NextIntlClientProviderServer.js` calls `getMessages()` for `undefined`.
 
-Reading `cn` lacks `lesson` and `genreEngagement`. Primary `vi` lacks public groups before the overlay.
+Reading `cn` lacks `components.activeGoalsWidget.createFirst`. Primary `vi` lacks public groups before the overlay.
 Reading `locales/{en,th,tw,vi}.ts` import a page through `@/`. Use the app runners for real modules.
 The initial source survey used `rg -n '(use|get)(ScopedI18n|I18n|Translations)\(' apps/{reading,primary}-advantage -g '*.{ts,tsx}'`.
 Task 1.2b records the complete reference table in `inventory.md`. These examples define input classes, not an allowlist.
@@ -103,8 +103,9 @@ Apply these checks to every locale, including Vietnamese after the public overla
    Require exact equality, including values. Require the full control context to equal the entire effective catalogue.
 
 Record absent source paths per locale in `inventory.md`. A recorded gap does not fail the split.
-Reading `cn` lacks top-level `lesson` and `genreEngagement`.
-`components/lesson/lesson-vocabulary-collection.tsx:62` and `components/lesson/lesson-vocabulary-preview.tsx:54` request `lesson`.
+Use the exact absent paths in each app’s `### Locale gaps` list for reachable probes.
+Reading `cn` lacks `components.activeGoalsWidget.createFirst` on `student/dashboard` and `student/reports`.
+The inventory marks the vocabulary collection and preview `lesson` calls as unreachable.
 Retain required paths in the locale-independent map. Compare selected groups against paths present in the effective catalogue.
 Fail if selection drops any required path that exists there. Never insert a translation to fill a gap.
 
@@ -221,7 +222,7 @@ The plan and strategy sections 5 through 7 bind each title to its app command an
   Run the extra-leaf and time-zone faults separately under the same title. Require each fault to fail independently.
 - FR-2: Primary `time-zone.test.ts` checks `passes explicit root messages with the time zone` through the direct Red failure.
 - FR-4: Both `providers.test.tsx` suites check `matches the control on recorded locale gaps` (`gap`).
-  For Primary, verify the inventory against a nonempty effective scan before accepting zero gaps after fallback.
+  Compare the exact recorded gaps with a nonempty scan. Primary records absent paths in every locale after fallback.
   Keep the expected gap record in app fixtures. Never import track files into app tests.
 
 ## Acceptance criteria
