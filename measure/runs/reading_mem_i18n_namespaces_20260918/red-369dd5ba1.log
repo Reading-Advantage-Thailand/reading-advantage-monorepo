@@ -10,7 +10,7 @@ baseline_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
 role_base_sha: e44086875958622d00bcceecec6023c0ae973841
 resulting_head: 369dd5ba1247e0a52a3efbe5b0790c916cbeda27
 red_kind: gap_closing
-commits: 330f534c8c24fb5cf3f25e703020b6d89a7c4e36, 369dd5ba1247e0a52a3efbe5b0790c916cbeda27
+commits: 330f534c8d860543e7ff712abc6b11c5e916b8af, 369dd5ba1247e0a52a3efbe5b0790c916cbeda27
 tests: Primary i18n-namespaces 58 passed; changed-test eslint passed; Primary check-types passed. `selectMessages` neutralization failed both inventory probe titles, then was restored.
 files: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx, measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md, measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-3.md, measure/runs/reading_mem_i18n_namespaces_20260918/red-369dd5ba1.log
 gaps: inventory-derived client hook probes compare text and onError lists against route controls for all five locales
