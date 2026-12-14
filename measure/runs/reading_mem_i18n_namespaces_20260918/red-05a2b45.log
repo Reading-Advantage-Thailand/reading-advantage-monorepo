@@ -6,7 +6,7 @@ run_id: 11251
 status: pass
 baseline_sha: b7462b25d9ea88eab0366e744d07e64437b39533
 role_base_sha: 09b8ff04389a05a7a4d4c0d184e1fc9b4fd6e08a
-resulting_head_sha: 234778caac51635dcdc53db2c4d47d879f13a890
+resulting_head_sha: cd6552aa85347a507ad3e3afdd867d7cd125d259
 pinned_sha: 05a2b450f1f226e953be4fac289c5d99c65c3be5
 plan_sha: 04c793bbd30b86b9b2b8bc1935d87e86b39fe298
 commits: 66da080b0c6308dff846552c05de6ce9118f483f, 3d447a3417eb69d097bfabd468a39329345ae91f, c6b70de3f20eff341c7ce963d6d6f459d07bc410, f812ec46d602115f0f6998bede81bee6df8c8b0e, 05a2b450f1f226e953be4fac289c5d99c65c3be5, c15e60450d3f39148a18c95cbbf2621c39bbd00b, 7d37e20f2acfce94a67ced8ec6205ac2de2f5467, f5ec326b30e4020b6d6504203be1455305da6b75, 7bb2f012e182130efe5303957aaecb63fa2c951e, e44086875958622d00bcceecec6023c0ae973841, 4acf6a4681084a686072ff2fca04c84e25db09aa, 09e420ca2cd79404a869c9e57f7017412907c37b
@@ -14,5 +14,5 @@ tests: pinned Jest 4 suites/57 tests passed; capture 1 suite/22 tests passed; 47
 files: Reading namespace tests and mutation fixtures; track plan and Red report; Reading mutation evidence; this run log and JSON
 remaining_failures: none
 disclosures: The namespace-only test command count is 51, not 55; the combined targeted command passed 57. The plan count was not changed. Commit 66da080b0 contains an empty Primary file owned by the Primary session. The index still has an older staged version of source.test.ts; the working tree matches the pinned commit. Unrelated dirty paths were preserved.
-handoff: The pinned worktree was removed. The restricted proof showed no changes under apps/reading-advantage, packages, measure.mjs, mutations.mjs, or tooling.test.mjs. inventory.mjs is outside the mutation inputs: it builds the walk matrix only (Primary-only change in 6aaffabac). Main HEAD also includes Primary commit 9ff69ba4a from the parallel Phase 3 session.
+handoff: The pinned worktree was removed. The restricted proof showed no changes under apps/reading-advantage, packages, measure.mjs, mutations.mjs, or tooling.test.mjs. inventory.mjs is outside the mutation inputs: it builds the walk matrix only (Primary-only change in 6aaffabac). Main HEAD includes Primary commits 9ff69ba4a and cd6552aa8 from the parallel Phase 3 session.
 END_MEASURE_AGENT_RESULT
