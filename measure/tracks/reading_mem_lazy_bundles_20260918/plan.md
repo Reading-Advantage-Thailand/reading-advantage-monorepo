@@ -197,13 +197,24 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - Late finding A5-3: tech-debt (Minor)
   - Late finding A5-4: tech-debt (Minor)
   - Closed as failed review with an owner decision: the PM board check (2026-12-14) ordered: decide and continue; the decision is the structural fix in Task 4.1v
-- [~] Task 4.1v (Red): Tests for the fixed-target runtime check (no database URL)
+- [x] Task 4.1v (Red): Tests for the fixed-target runtime check (no database URL) — `e1fb7cc`
+  - Red run: openai/gpt-6-luna#high, run_id 11122. Record: `measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1v.md`. Log: `measure/runs/reading_mem_lazy_bundles_20260918/mid-red-09f9bbc.log`.
+  - Final Red run: 44 tests, 11 passed, 33 expected failures. The failures are the new fixed-target contract tests and the retained no-URL success checks. These checks fail against the old script, which still requires --db-url. They are classified as expected Red failures.
+  - The temporary implementation passed 19 suites and 282 tests. Mutations M-1 to M-10 each failed a named test. Lint and check-types passed.
+  - The mid-red gate passed with `--baseline 09f9bbc`. It skipped the unrelated commit bcb9ebf6d of the chibi card.
   - The script takes no --db-url, no DATABASE_URL and reads no PG* variable. It connects only to the fixed target localhost:5544 database postgres user postgres with the fixed throwaway password of the evidence steps. A --db-url argument, a DATABASE_URL or any PG* value in the environment is refused with exit 2 and causes no client event. --base accepts only http or https on localhost, 127.0.0.1 or [::1]. The old URL-parser tests (validateDatabaseTarget differential table) are replaced by tests for these rules. The clients receive the fixed config object. Tests also close A5-1 (no credential fallback from PGUSER or PGPASSWORD: the client config sets every field explicitly) and A5-2 (assert each client's effective fields).
   - Red evidence (2026-12-14): final targeted Jest exit 1, 44 tests (11 passed, 33 expected failures). Failures include the new URL/environment contract and retained no-URL checks; the old script requires --db-url. The temporary implementation passed 19 suites and 282 tests. M-1 through M-10 each failed a named test. ESLint and check-types passed. See [red-tests-4-1v.md](./red-tests-4-1v.md).
-- [ ] Task 4.1v (Green): Make the runtime check use one fixed disposable target
+- [x] Task 4.1v (Green): Make the runtime check use one fixed disposable target — `0012cd1`
+  - Green run: claude-agent/sonnet#high, run_id 11126. Log: `measure/runs/reading_mem_lazy_bundles_20260918/jr-green-4d6be29.log`.
+  - Tests: targeted run 19 suites, 282 tests, 0 failed. Full suite: 252 suites (238 passed, 14 skipped), 1900 tests (1886 passed, 14 skipped), 0 failed. Lint exit 0. `check-types` has no diagnostics.
+  - The script has a frozen `FIXTURE_TARGET` (localhost, 5544, postgres, postgres, password pw). `validateRunInput` refuses `--db-url` (both forms), any postgres URL argument, `DATABASE_URL`, `DIRECT_DATABASE_URL`, and nine PG* variables with exit 2 and no client event. Both clients get the five-field config. `--base` accepts only http or https on localhost, 127.0.0.1 or [::1].
+  - `validateDatabaseTarget`, `readDatabaseConfig`, and the `pg-connection-string` import are removed. This closes the debt item A4-5.
+  - Mutations: 4 own mutations were caught.
+  - Behavior change: the target is no longer configurable. A leftover `DATABASE_URL` or PG* value in the environment stops the run with exit 2.
+  - The Green role gate did not run because Phase 4 holds open tasks (accepted deviation, as for Tasks 4.1r to 4.1u).
   - Replace validateDatabaseTarget and readDatabaseConfig by a fixed target constant and a refusal of any URL input; keep main({ argv, env, deps }) with injected deps; no new dependency; the pg-connection-string import goes away.
   - Decision line: PM board check 2026-12-14: structural fix chosen over tech debt acceptance; reason: the URL parser class came back in four forms over four rounds; a fixed target has no URL class; this is the last bounded round for the script; any new finding about it goes to tech debt
-- [ ] Task 4.1v (Review): Scoped re-review of the fixed-target script (one gate-bearing reader)
+- [~] Task 4.1v (Review): Scoped re-review of the fixed-target script (one gate-bearing reader)
 - [ ] Task 4.2: After measurement
   - [ ] Run the command of record on the final tree with label `bundle-after`. Run `--assert-lazy`, `--marker-chunks`, and `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after`.
   - [ ] Build the same tree again with label `bundle-after-2`. Run `node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. Record the result as T-4 (report only).
