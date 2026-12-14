@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "status": "pass",
+  "track_id": "reading_mem_lazy_bundles_20260918",
+  "track": "reading_mem_lazy_bundles_20260918",
+  "phase": "Phase 3: Dashboard recharts, MUI Rating, lodash",
+  "phase_base_sha": "bb59cbcf08a79b6af493535a4552a1bf09f9d07c",
+  "baseline_sha": "bb59cbcf08a79b6af493535a4552a1bf09f9d07c",
+  "role_base_sha": "c36ad310746377b1af1170d23d1c6a1b1981ec0c",
+  "audited_head_sha": "c36ad310746377b1af1170d23d1c6a1b1981ec0c",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "verdict": "pass",
+  "summary": "Phase 3 meets FR-3 to FR-6, AC-4, T-2 and T-3. The final measurements hold. Targeted tests pass. Open findings concern Phase 4 test tooling, not Phase 3 product code.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "P3-1 [Minor] Green gates: Tasks 3.2, 3.4 and 3.8 have no mechanical jr-green role-gate result. Their logs record full Jest, type, lint and runtime success. Later reviews repeat the product checks. This process deviation does not hide a Phase 3 product failure.",
+    "P3-2 [Major] Runtime tooling: review-a-be69eff.json keeps A6-1 and A6-2 open. review-a-duel-be69eff.json keeps B6-1 open. The escalation decision routes them to tech debt. They concern the rewritten runtime script and its safety tests. They do not change the Phase 3 components or import swaps.",
+    "P3-3 [Minor] Review coverage: no separate review-b, review-c, adversarial-testing or ux-browser-review JSON exists in the run folder. Review A duels, mutation matrices and the Phase 4 browser record cover this narrow surface. Phase 3 changes no auth, data or API code. Record the role deviation without blocking the product result."
+  ],
+  "evidence": [
+    "HEAD matched c36ad310746377b1af1170d23d1c6a1b1981ec0c before and after verification. The phase base and e4eb907 checkpoint resolve. The acceptance audited the current master HEAD.",
+    "Every Phase 3 task SHA resolves: c624011cf, 98249b953, aaed7b899, 0e5eb60ee, 3720af42c, 725ad6b1e, c854f9440 and f647656c8. Each completed task has evidence in plan.md:82-108.",
+    "The exact Phase 3 diff has 30 paths and 1611 insertions. It changes only apps/reading-advantage and measure. It changes no auth, API, data, shared package, dependency or deployment file. git diff --check exited 0.",
+    "git log e4eb907..c36ad310 found no change to the Phase 3 dashboard, Rating, lodash or locale files. Later component remediation touched Phase 2 lesson behavior instead. The accepted Phase 3 product content stays intact.",
+    "student-xp-velocity.tsx:13-20 uses next/dynamic with ssr false and a 200 px Skeleton fallback. student-xp-velocity.tsx:112-116 keeps Card and CardContent. student-xp-velocity-chart.tsx:20-82 holds the default chart export, JSDoc, props, tooltip and ResponsiveContainer.",
+    "The exact Phase 3 diff changes four Rating imports and Stack to subpaths. It replaces lodash filter and includes with null-safe native arrays. It adds the required callback types and removes the unused locale import. Predicates and chart markup stay unchanged.",
+    "red-tests-3-1.md records 6 intended failures and 5 caught mutations. red-tests-3-3.md records 15 intended failures and 5 caught mutations. Both records include a passing temporary implementation and restored sources.",
+    "The acceptance targeted run passed 4 suites and 29 tests. baseline-failures.md:45-64 records full Jest exit 0 with 249 suites and 1805 tests. It records no new failing identity and type-check exit 0 with no diagnostic. This supports AC-4.",
+    "after.md:100-143 records dashboard and reports gzip 446,409 to 335,805. Both initial sets have recharts-wrapper count 0. Every Phase 3 route is below baseline. after.md:223-270 repeats the same T-2 values on the final build and passes T-3.",
+    "mutations-phase3.md:15-45 records 16 caught mutations and 0 survivors. The checks cover Rating, Stack, lodash imports, null-safe arrays, recharts edges and chart dynamic options.",
+    "runtime-check-phase3.md:45-64 records R1 to R5 with script exit 0 on bundle-phase3. after.md:337-373 records the hardened fixed-target script with R1 to R5 and exit 0 on the final build. The final run used no database URL.",
+    "jr-green-7de255f.log, jr-green-20fe4d6.log and jr-green-1e90cfd.log contain the Task 3.2, 3.4 and 3.8 command evidence. P3-1 records their missing mechanical gates. Later reviews and the acceptance targeted run add independent coverage.",
+    "Review A initially found shallow lodash parity coverage. lb5-lodash-parity.test.ts:30-44 now executes the product expression with distinct id and vocabulary values. Later reviews confirm that closure. The chart and import mutations also failed named tests in later review matrices.",
+    "The latest Review A findings name only lazy-bundles-runtime-check.mjs and its safety test. No latest finding names a Phase 3 product component. git diff be69eff..c36ad310 contains no app file, so those review results still cover the implementation at the audited HEAD.",
+    "P3-3 records the absent formal role artifacts. The Phase 4 manual browser record in after.md:393-474 covers lesson loading, not a new dashboard behavior claim. The dashboard render test and two measured builds cover the Phase 3 chart change.",
+    "A5 passed: the Phase 3 PASS claims match the recorded commands and the acceptance targeted run. A3, A4, A6 and A7 were not applicable. This phase changed no framework contract test, banned-term filter or tracks registry.",
+    "Acceptance ran no build and no full suite. It made no product, test, plan or registry edit. Unrelated dirty files stayed untouched."
+  ],
+  "commands": [
+    "git rev-parse HEAD: c36ad310746377b1af1170d23d1c6a1b1981ec0c before and after verification",
+    "git rev-parse bb59cbcf08a79b6af493535a4552a1bf09f9d07c e4eb90740a68f500f217211286f6d3dfba45840d c624011 98249b9 aaed7b8 0e5eb60 3720af4 725ad6b c854f94 f647656: all resolved",
+    "git diff --stat and --name-only bb59cbcf08a79b6af493535a4552a1bf09f9d07c..e4eb90740a68f500f217211286f6d3dfba45840d: 30 scoped paths; git diff --check: exit 0",
+    "git log e4eb90740a68f500f217211286f6d3dfba45840d..c36ad310746377b1af1170d23d1c6a1b1981ec0c -- <Phase 3 product paths>: no commits",
+    "git diff --name-only be69eff1f5efb1fe8d2da2b5a554ce1e72a5bf6f..c36ad310746377b1af1170d23d1c6a1b1981ec0c: no app path",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles/lb3-xp-velocity-chart.test.tsx __tests__/lazy-bundles/lb4-lb6-static-imports.test.ts __tests__/lazy-bundles/lb5-lodash-parity.test.ts __test__/rating-popup-local-state.test.tsx --runInBand --silent': exit 0; 4 suites and 29 tests passed",
+    "glob measure/runs/reading_mem_lazy_bundles_20260918/*adversarial* and *ux*: no files found",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role phase-acceptance --track reading_mem_lazy_bundles_20260918 --phase 'Phase 3: Dashboard recharts, MUI Rating, lodash' --baseline bb59cbcf08a79b6af493535a4552a1bf09f9d07c --result-file measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p3-c36ad31.json --log-file measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p3-c36ad31.log: PASS: phase-acceptance gate passed"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p3-c36ad31.json",
+    "measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p3-c36ad31.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "student-xp-velocity.tsx:13-20 and the exact Phase 3 diff implement the specified lazy chart and import swaps without changing predicates."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Both Red records show failing-first tests; mutations-phase3.md:17 reports 16 of 16 caught; the acceptance run passed 29 targeted tests."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only bb59cbcf..e4eb907 lists only the planned app and Measure paths."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "after.md:100-143 and :223-270 support every bundle claim, and each task SHA resolves to a commit."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 4, "evidence": "review-a-d67611c.json correctly failed real lesson and runtime-tool gaps; its chart and import checks match the source and measurements re-checked here."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": false, "score": 2, "evidence": "review-a-duel-d67611c.json passed the head but missed the A-2 completion-prop and A-3 unsafe-reset blockers recorded by the parallel reviewer."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 5, "evidence": "review-a-be69eff.json limits A6-1 and A6-2 to runtime tooling; git shows no Phase 3 product change after e4eb907."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "review-a-duel-be69eff.json proves B6-1 against the local runtime adapter; the finding does not affect the recorded run on port 3111 or Phase 3 product code."}
+  ]
+}

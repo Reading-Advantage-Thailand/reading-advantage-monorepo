@@ -1,0 +1,26 @@
+Review A · P4 T4.1s · reading_mem_lazy_bundles · r3 a
+Route: openai/gpt-6.3-astra#high (run_id 11068)
+I review Claude Green independently. OpenAI also wrote Red. This limits my independence for the tests.
+I did not read the parallel review. No CONTEST item was routed.
+Phase base: 89d4cb4d5dd4573829f429717fcdf02f4234d4d5
+Role base and audited HEAD: 6c603aad22497e31ead3d9b095c486813cda342c
+The fresh build met T-1, T-2, T-3 and the one-byte limit. All 18 markers passed --assert-lazy.
+The full Jest suite passed. The three lazy-bundles runs passed. I found no process listener leak.
+The Red replay reproduced all 14 failures. The Green target run passed 251 tests.
+Independent mutations: nine caught and eleven survived. See the JSON for each test name and edit.
+The scratch TypeScript 5 process exhausted its heap. The app compiler passed with the sibling fixtures.
+The mock reset reached an ordinary local database. I used no live database or server. The orchestrator owns R1 through R5.
+The review found four remaining blockers. The round limit applies. No third remediation has approval in metadata.json.
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run.sh: build, measure-route-js --assert-lazy, full Jest, targeted Jest, three repeat runs, check-types and ESLint passed. The Red replay failed as expected. Eleven mutations survived.
+files_changed: measure/runs/reading_mem_lazy_bundles_20260918/review-a-6c603aa.json, measure/runs/reading_mem_lazy_bundles_20260918/review-a-6c603aa.log
+plan_updates: none
+known_failures: A3-1 ordinary database reset; A3-2 invisible Back content; A3-3 wrong phase data; A3-4 blocking Skip. The last three describe test gaps.
+handoff: Apply the round limit before another Green run. Keep the runtime check off ordinary databases. See the JSON for fixes and evidence.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

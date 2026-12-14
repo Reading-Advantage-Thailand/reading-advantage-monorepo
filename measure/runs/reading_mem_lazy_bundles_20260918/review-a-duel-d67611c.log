@@ -1,0 +1,52 @@
+Review A duel (second reviewer, no gate) · P4 T4.1 · reading_mem_lazy_bundles · b
+Route: claude-agent/opus#high
+Track: reading_mem_lazy_bundles_20260918, task 4.1
+phase_base_sha = baseline_sha = 89d4cb4d5dd4573829f429717fcdf02f4234d4d5
+role_base_sha = audited_head_sha = d67611c250e3336aeed0b0a31347d462678bf3d7 (HEAD at start and at end)
+
+Independence
+- Independent half: the OpenAI-written tests (Reds 2.2, 2.5, 3.1, 3.3: lb1-lesson-progress-bar, lb1-phase-load-boundary, lb2-phase10-games, lb3-xp-velocity-chart, lb4-lb6-static-imports, lb5-lodash-parity, closure S2, S4, S5, the rating-popup mock edit) and Green 2.3.
+- Not independent: the Claude-written Red 2.1 tests (lb1-loader-identity, lb1-lazy-phases, lb2-dynamic-options, lb1-static-imports, closure S1 and S3) and Greens 2.4, 2.6, 3.2, 3.4, 3.8.
+- The other reviewer's result files were not read.
+
+Results
+- Scope: only apps/reading-advantage/ and measure/ changed. No package.json, lockfile, next.config.ts or Dockerfile change.
+- Request order of start, next, back and skip: unchanged. key={currentPhase} is on the boundary (lesson-progress-bar.tsx:668).
+- Rejection policy: 7 call sites, all tryPrefetchPhase. No awaited promise can reject.
+- Boundary: all 14 phases and the 4 games (portal children) are inside PhaseLoadBoundary. The App Router throw is proven only by the runtime script (R3, R5).
+- Fresh build bundle-review-b: exit 0. --assert-lazy exit 0. T-1, T-2, T-3 and the growth limit pass. Numbers equal after.md Phase 3 within 1 gzip byte.
+- +16 / +14 / +16 gzip against Phase 2: about 395 raw bytes moved between two shared chunks (net raw -5).
+- Remaining lodash chunk (253,779 raw): in no initial set; loaded only through a dynamic import on dashboard, reports and teacher student-progress.
+- Jest: 249 suites (235 passed, 14 skipped), 1805 tests (1791 passed, 14 skipped), 0 failed. check-types exit 0.
+- Lint on the changed paths: 0 errors in the phase range; 20 no-undef errors in scripts/measure-route-js.mjs from Phase 1 (B-7).
+- Own mutations: 18. Caught 10 (R1, R2, R4, R5, R6, R8, R9, R10, R11, R16). Survived 8 (R3, R7, R12, R13, R14, R15, R17, R4b). R7 is caught by the runtime script. No survivor makes a lazy phase fail to load or stay blank.
+
+Findings
+- B-1 Major: start and back prefetch order untested (AC-2 (e)). lb1-lesson-progress-bar.test.tsx:171-218.
+- B-2 Major: unhandled-rejection check is vacuous in Jest. lb1-lesson-progress-bar.test.tsx:155-169.
+- B-3 Major: lodash parity test tests a local copy. lb5-lodash-parity.test.ts:16-48.
+- B-4 Minor: boundary key untested. lesson-progress-bar.tsx:668.
+- B-5 Minor: mount prefetch of phase 1 test is vacuous. lb1-lesson-progress-bar.test.tsx:99-103.
+- B-6 Minor: no isMounted check after the new await. lesson-progress-bar.tsx:104-111.
+- B-7 Minor: 20 lint errors in scripts/measure-route-js.mjs:216-261 (outside the phase range).
+- B-8 Nit: dead mock and tautological length tests.
+
+Cleanup: worktree /tmp/opencode/lazy-review-b/wt removed without force, then pruned. .next/bundle-review-b stays.
+
+MEASURE_AGENT_RESULT
+status: pass
+role: review-a
+track_id: reading_mem_lazy_bundles_20260918
+phase: Phase 4
+task: 4.1
+phase_base_sha: 89d4cb4d5dd4573829f429717fcdf02f4234d4d5
+role_base_sha: d67611c250e3336aeed0b0a31347d462678bf3d7
+audited_head_sha: d67611c250e3336aeed0b0a31347d462678bf3d7
+verdict: pass
+blocking_findings: 0
+nonblocking_findings: 8 (Major B-1, B-2, B-3; Minor B-4, B-5, B-6, B-7; Nit B-8)
+result_path: measure/runs/reading_mem_lazy_bundles_20260918/review-a-duel-d67611c.json
+retry_recommendation: none
+handoff: Second reviewer, no gate. Recommend a test-only Green fix of B-1, B-2 and B-3 before Task 4.2; product code needs no change for a pass.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

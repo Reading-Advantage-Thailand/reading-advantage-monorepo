@@ -1,0 +1,59 @@
+{
+  "schema_version":1,"role":"phase-acceptance","status":"pass","track_id":"reading_mem_lazy_bundles_20260918","track":"reading_mem_lazy_bundles_20260918","phase":"Phase 1: Baseline and strategy",
+  "phase_base_sha":"73e8dfc682e034b4e01c466570697afe4bf08223","baseline_sha":"73e8dfc682e034b4e01c466570697afe4bf08223",
+  "role_base_sha":"73e8dfc682e034b4e01c466570697afe4bf08223","audited_head_sha":"c36ad310746377b1af1170d23d1c6a1b1981ec0c",
+  "route":"kimi-code-plan-cn/k3.1-pro#high","verdict":"pass",
+  "summary":"Phase 1 passes. All six tasks have resolving commits and evidence. The phase changed only measurement tooling, test helpers, and Measure files. The baseline records are consistent. The focused run passed 59 tests.",
+  "blocking_findings":[],
+  "nonblocking_findings":[],
+  "evidence":[
+    "HEAD matched c36ad310746377b1af1170d23d1c6a1b1981ec0c before and after the checks. The phase base and checkpoint 89d4cb4d5dd4573829f429717fcdf02f4234d4d5 resolve. The range contains 17 commits.",
+    "The exact diff contains 22 paths. The four app paths are the measure script, its test, and two test helpers. The other paths are under measure/. git diff --check exited 0.",
+    "The phase changed no product component, API, dependency, lockfile, next.config.ts, Dockerfile, or runtime configuration. It therefore changed no product behavior.",
+    "The Task 1.1 through 1.6 commits 6e03b1fb8, 3495a50d6, dd1745fe2, 17767ce40, bdd98c29f, and 015a1d3b8 resolve. Their stats match the planned artifacts. Checkpoint commit 89d4cb4d5 also resolves.",
+    "baseline.md:42-52 holds nine route rows. baseline.md:67-80 shows zero raw difference and at most one gzip byte per route. The total raw bytes stay equal. The recorded noise floor follows from those rows.",
+    "The target arithmetic is consistent. T-1 is 12.993 percent and T-2 is 13.441 percent. The marker chunks exceed the targets by 66,158 and 13,558 gzip bytes. The Phase 1 totals equal 1,638 baseline tests plus 25 new tests.",
+    "The baseline build commits have the same app and package tree. git log names 3250a801f116dac9ef0030da3b91218a6cd1e9b8 as their last app or package commit. Their diff outside measure/ is empty.",
+    "The five spec-review rounds form a remediation sequence. The final result spec-review-1d5df03.json passes with no Blocker. Its gate printed PASS: spec-review gate passed. Commit 7c7e80e3f fixed its only Nit.",
+    "The Phase 1 measure test contains 25 characterization cases. It checks route sums, marker reports, diffs, four incomplete-input failures, and both --assert-lazy failure modes. It does not claim live-build proof from fixtures.",
+    "The focused heavy-run command passed three suites and 59 tests. It covered the unchanged measure test and both Phase 1 helpers through their consumers. No test failed.",
+    "The helpers did not change after Phase 1. The measure script gained only a Node globals comment in 6184f8828. That comment closed track-review finding B-7. The measure test did not change after Phase 1.",
+    "The spike was deliberately throwaway. plan.md:35 and test-strategy.md:67 record all three results. Later track reviews passed the real next/dynamic suites, which supports the recorded test-method decision.",
+    "Track-level Review A covered Phase 1. review-a-d67611c.json:29 names both helpers, the measure script, and its test in the reviewed scope. That review also ran the full suite, fresh builds, and the measure script.",
+    "The later review rounds also exercised the measure script and full suite. Their remaining findings concern Phase 4 runtime tooling or later product code. No open track-review finding concerns a Phase 1 artifact.",
+    "Review B and Review C were not separate roles. Phase 1 added no security boundary, UX surface, or product API. Separate security and UX reviews are therefore not applicable to this phase.",
+    "Phase 1 had no Red or Green role tasks. Task 1.3 was a characterization test and Task 1.6 was a setup task. The checkpoint tree contains spec-review logs only. No missing Red or Green log blocks this phase.",
+    "The Phase 1 manual-verification line correctly records no manual behavior check. The phase added tooling and tests only. Later track UX review does not replace a Phase 1 behavior check because none exists.",
+    "A5 found no false Phase 1 pass claim. The 25-test and suite-count claims match the file and arithmetic. The focused command exited 0. A6 found no resolution claim in the new registry row. A3, A4, and A7 framework surfaces did not change.",
+    "The final track-review gate stayed failed at be69eff1f for Phase 4 findings. Plan lines 217 to 221 route those findings to tech debt under the recorded round limit. This does not change the Phase 1 verdict.",
+    "The phase-acceptance role gate exited 0. Its exact output was PASS: phase-acceptance gate passed.",
+    "I wrote only the supplied result JSON and log. I made no commit, push, plan edit, implementation edit, or test edit."
+  ],
+  "commands":[
+    "git rev-parse HEAD: c36ad310746377b1af1170d23d1c6a1b1981ec0c before and after the checks",
+    "git log --reverse 73e8dfc682e034b4e01c466570697afe4bf08223..89d4cb4d5dd4573829f429717fcdf02f4234d4d5: 17 commits; git diff --stat: 22 paths; git diff --check: 0",
+    "git diff --name-status 73e8dfc682e034b4e01c466570697afe4bf08223..89d4cb4d5dd4573829f429717fcdf02f4234d4d5: four tooling or test app paths and Measure paths only",
+    "git cat-file -t 6e03b1fb8 3495a50d6 dd1745fe2 17767ce40 bdd98c29f 015a1d3b8 89d4cb4d5: commit for each",
+    "git show 89d4cb4d5:apps/reading-advantage/__tests__/scripts/measure-route-js.test.ts and both Phase 1 helpers: source checked",
+    "git log -1 c2c72ba26 -- apps packages: 3250a801f116dac9ef0030da3b91218a6cd1e9b8; git diff c2c72ba26..2457c9044 -- ':!measure': no output",
+    "python3 arithmetic check: T1=12.993%; T2=13.441%; tests=1663; suites=238; passed_suites=224; target_chunk_margins=66158,13558",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/scripts/measure-route-js.test.ts __tests__/lazy-bundles/lb-closure-scan.test.ts __tests__/lazy-bundles/lb2-dynamic-options.test.tsx --runInBand --silent': exit 0; 3 suites and 59 tests passed",
+    "git log 89d4cb4d5..c36ad3107 -- apps/reading-advantage/scripts/measure-route-js.mjs: 6184f8828228a2435fdbe9e00b78ec58fbc3bdad only",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role phase-acceptance --track reading_mem_lazy_bundles_20260918 --phase 'Phase 1: Baseline and strategy' --baseline 73e8dfc682e034b4e01c466570697afe4bf08223 --result-file measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p1-c36ad31.json --log-file measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p1-c36ad31.log: exit 0; exact output: PASS: phase-acceptance gate passed"
+  ],
+  "changed_files":["measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p1-c36ad31.json","measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p1-c36ad31.log"],
+  "test_strategy_violations":[],"live_contract_violations":[],"prod_wiring_violations":[],"route_parity_violations":[],"retry_recommendation":"none","confidence":"high",
+  "ratings":[
+    {"axis":"correctness","score":5,"evidence":"The exact Phase 1 diff contains only measurement tooling, test helpers, and Measure files, and the baseline arithmetic is consistent."},
+    {"axis":"test_meaning","score":5,"evidence":"measure-route-js.test.ts checks four incomplete-input failures and two --assert-lazy failures; the focused run passed 59 tests."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-status 73e8dfc68..89d4cb4d5 lists only apps/reading-advantage tooling or tests and measure/."},
+    {"axis":"evidence_quality","score":4,"evidence":"Every task has a resolving commit and artifact evidence, but the original raw build and full-suite logs remain outside the repository."}
+  ],
+  "reviewer_ratings":[
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.3-astra#high","agreed":true,"score":4,"evidence":"review-a-be69eff.json:7-18 gives Phase 4 blockers and test mutations; its full-suite and measure-script checks also cover Phase 1 artifacts."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"review-a-duel-be69eff.json:16-24 gives a reproduced Phase 4 local-port finding and no Phase 1 blocker."},
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.3-astra#high","agreed":true,"score":4,"evidence":"review-a-2b883ad.json:7-14 gives reproduced Phase 4 database-target findings outside the Phase 1 surface."},
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.3-astra#high","agreed":true,"score":5,"evidence":"review-a-d67611c.json:29,39-45 explicitly scopes Phase 1 files and reproduces builds, tests, and measure-script behavior."},
+    {"reviewer_role":"adversarial","reviewer_route":"claude-agent/opus#high","agreed":true,"score":5,"evidence":"review-a-duel-d67611c.json:23,37-40 finds the Phase 1 lint defect as Minor and supports it with 20 ESLint errors; commit 6184f8828 fixes it."}
+  ]
+}

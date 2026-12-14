@@ -1,0 +1,54 @@
+Review A duel (second reviewer, no gate), Task 4.1r round 2.
+Session: Review A · P4 T4.1r · reading_mem_lazy_bundles · r2 b. Route: claude-agent/opus#high.
+HEAD 6a90c95078baecc8752abb1611f75297c8738f6c at the start and at the end. No commit landed.
+Range: phase_base 89d4cb4d5dd4573829f429717fcdf02f4234d4d5; Green diff 61d41f908..HEAD.
+
+Independence: the Red 4.1r tests (OpenAI, gpt-6-luna) are independent of this reviewer.
+The Green 4.1r fix 6184f8828 (Claude sonnet) is NOT independent of this reviewer.
+I did not read the other reviewer's files (review-a-6a90c95.*).
+
+Round 1 closure:
+- A-1, A-2, A-3 (Blockers): closed. A-3 has a residual bypass (B2-1, Major).
+- A-4, A-5, A-6, A-7, A-8: closed. A-6 has a test gap (B2-2).
+- B-1 to B-7: closed. B-3 and B-4 closures are weak (B2-5, B2-4).
+- B-8: open (B2-8, Nit).
+
+Gates (through heavy-run):
+- Fresh build .next/bundle-review-b2: route table printed, BUILD_ID present.
+- T-1 lesson -295,444 gzip. T-2 dashboard and reports -110,604 each, recharts 0.
+- T-3 six routes -1,003 to -1,999. The 1-byte growth limit holds on all nine routes.
+- --assert-lazy exit 0: 18 markers, lesson initial 0, whole build 1.
+- Jest: 252 suites (238 passed, 14 skipped), 1819 tests (1805 passed, 14 skipped), 0 failed.
+- check-types: 0 diagnostics. eslint: 0 errors, 19 warnings.
+
+validateFixtureSafety (node call, no database):
+- Refuses: no --db-url, remote host, ?host=remote, ?hostaddr=remote, 127.0.0.2, empty host, a different DATABASE_URL, a remote or 0.0.0.0 server, another user or username, a missing article.
+- Accepts: localhost, 127.0.0.1, [::1], a unix socket, ?user=override, an empty ?host=.
+- Accepts '?host=localhost&host=db.example.com'. pg then connects to db.example.com (B2-1).
+
+Mutations (my own, 16, worktree /tmp/opencode/lazy-review-b2/wt, 19 suites, control 201/201):
+- Caught 8: N1, N4, N5, N8, N9, N10, N11, N16.
+- Survived 8: N2, N3 (Skip guard and reset), N6, N7 (regex tests), N12 (phase-4 fixture), N13, N14, N15 (safety test).
+- No survivor makes a lazy phase or game fail to load or stay blank. No survivor is a Blocker.
+
+Findings: Blocker 0. Major 3 (B2-1 to B2-3). Minor 4 (B2-4 to B2-7). Nit 1 (B2-8).
+Details and fix text: review-a-duel-6a90c95.json.
+Cleanup: worktree removed without force and pruned. No container or server started.
+
+MEASURE_AGENT_RESULT
+status: pass
+role: review-a
+track_id: reading_mem_lazy_bundles_20260918
+phase: Phase 4
+phase_base_sha: 89d4cb4d5dd4573829f429717fcdf02f4234d4d5
+role_base_sha: 6a90c95078baecc8752abb1611f75297c8738f6c
+audited_head_sha: 6a90c95078baecc8752abb1611f75297c8738f6c
+route: claude-agent/opus#high
+verdict: pass
+blocking_findings: 0
+nonblocking_findings: B2-1 to B2-8 (Major 3, Minor 4, Nit 1)
+result_path: measure/runs/reading_mem_lazy_bundles_20260918/review-a-duel-6a90c95.json
+retry_recommendation: none
+handoff: No Blocker and no open round-1 Blocker. Recommend a script and test fix of B2-1 to B2-3 before Task 4.2.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

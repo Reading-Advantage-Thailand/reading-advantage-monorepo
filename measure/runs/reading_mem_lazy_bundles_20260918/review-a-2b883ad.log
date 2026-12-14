@@ -1,0 +1,36 @@
+Review A · P4 T4.1u · reading_mem_lazy_bundles
+Route: openai/gpt-6.3-astra#high. I review Claude Green independently. OpenAI also wrote Red. This limits my independence for Red.
+HEAD: 2b883ad7cc228a7b3bdedfe0e12185f31ac983fe. No product component changed since 6c603aad2.
+Phase base: 89d4cb4d5dd4573829f429717fcdf02f4234d4d5. Role base and audited HEAD match.
+A4-1 closed. await main({argv:["--db-url","postgresql://postgres:pw@localhost:5544/p%6fstgres?application_name=lazy review"],env:{},deps}) returned 2.
+runtime check stopped: the database URL must not hold whitespace
+events: [] clients: []
+The editor denied a scratch file. I ran the Node table in memory under /tmp/opencode/lazy-review-a5 through heavy-run.
+153 distinct URLs: 96 refusals before client creation, 57 acceptances. Both clients shared the same five-field object on each acceptance.
+No unmodified run targeted a remote host, port 5432 or a disallowed database. No actual connection or write occurred.
+A5-1: six inputs used PGUSER or PGPASSWORD. The raw pg password differed on one more input. The table exited 1.
+A5-2: two wrong-database mutations passed all 81 tests. The fixture-only mutation read ra-lazy-x but reset postgres.
+Removing the percent check and parser comparison selected ra-lazy-%41 instead of ra-lazy-A.
+The single guards overlap on p%6fstgres. They differ on ra-lazy-%2F, ?host=127.0.0.1 and ordinary_local.
+N1 probe port, N2 fixture database, N3 blank password and N4 changed user failed named tests. N5 fixture postgres survived.
+The JSON lists all inputs with differences, named failures and mutation results. I restored all scratch copies.
+The Red replay reproduced 10 failures and 71 passes. The duplicate-host case already passed before Green.
+Full Jest: 238 passed and 14 skipped of 252 suites. Tests: 1923 passed and 14 skipped of 1937. Zero failures.
+Targeted Jest: 19 suites and 319 tests passed. TypeScript and ESLint returned 0 without diagnostics.
+No fresh build. The prior build passed all 18 markers. The absent build failed as required.
+Container start for ra-lazy-review-a5-db on port 5550: permission.rejected: Permission denied: shell
+I did not retry. I skipped the server and R1 through R5.
+MEASURE_AGENT_RESULT
+run_id: 11098
+role: review-a
+status: complete
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run.sh: Full and targeted Jest, check-types and ESLint passed. Red reproduced ten failures. The 153-URL check failed. Two wrong-database mutations survived.
+files: measure/runs/reading_mem_lazy_bundles_20260918/review-a-2b883ad.json, measure/runs/reading_mem_lazy_bundles_20260918/review-a-2b883ad.log
+plan_updates: none
+known_failures: A5-1 environment credentials. A5-2 wrong-database mutations. The shell denied the container start. I skipped R1 through R5.
+handoff: The orchestrator must apply the round limit before routing A5-1 and A5-2 to Green. Send A5-3 and A5-4 to technical debt.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

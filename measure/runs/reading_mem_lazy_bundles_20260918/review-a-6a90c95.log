@@ -1,0 +1,21 @@
+Review A · P4 T4.1r · reading_mem_lazy_bundles · r2 a. Route: openai/gpt-6.3-astra#high (run_id 11068).
+I review the Claude Green fixes independently. OpenAI also wrote the Red tests. This limits independence for Red.
+HEAD 6a90c95078baecc8752abb1611f75297c8738f6c. Phase base 89d4cb4d5dd4573829f429717fcdf02f4234d4d5.
+The fresh build met T-1 to T-3. The lesson lost 295444 gzip bytes. Dashboard and reports each lost 110604.
+The database guard approved a different target than pg selected. The mock recorded attempted deletes. No real write occurred.
+The shell denied the container start: Permission denied: shell. R1 to R5 did not run. The inherited-only URL check exited 2.
+The result JSON records each closure decision and mutation. No parallel review file supplied evidence.
+MEASURE_AGENT_RESULT
+run_id: 11068
+role: review-a
+status: fail
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: Build, T-1 to T-3, --assert-lazy and check-types passed. Jest passed 1805 tests and skipped 14. ESLint reported 64 warnings and zero errors. Eight mutations failed and nine survived.
+files: measure/runs/reading_mem_lazy_bundles_20260918/review-a-6a90c95.json and measure/runs/reading_mem_lazy_bundles_20260918/review-a-6a90c95.log
+plan_updates: none
+known_failures: A2-1 through A2-5 block acceptance. The shell denied the runtime container start.
+handoff: Route the blockers to Green. Repeat review on the corrected head. Run R1 to R5 with an authorized disposable database.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

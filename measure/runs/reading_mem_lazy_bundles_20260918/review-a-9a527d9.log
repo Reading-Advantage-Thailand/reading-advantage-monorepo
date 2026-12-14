@@ -1,0 +1,31 @@
+Review A · P4 T4.1t · reading_mem_lazy_bundles
+Route: openai/gpt-6.3-astra#high (run_id 11091).
+I review the Claude Green fix independently. OpenAI also wrote Red. This limits my independence for the tests.
+Phase base: 89d4cb4d5dd4573829f429717fcdf02f4234d4d5
+Role base and audited HEAD: 9a527d95d25d5659fa4fc8d7ed3fa701bbf1e2f0
+The phase diff has 69 paths. The remediation changed two app tests and one script. Product code did not change.
+The Red replay failed the five expected database tests. HEAD passed all 268 target tests.
+R3, R4, R16, R17, R20 and R21 failed named tests. A3-2 through A3-4 close.
+Port 5432, missing database, PGPORT and ordinary_local each failed named tests. PGDATABASE, X11, X12 and wrong username also failed. B3-2 closes.
+A4-1 keeps A3-1 and B3-1 open. The name check and pg select different databases for an encoded name with raw whitespace.
+The mock reset reached p%6fstgres. No real database connection or write occurred.
+Full Jest: 238 passed and 14 skipped of 252 suites. Tests: 1872 passed and 14 skipped of 1886. No failures.
+Both repeat runs passed 193 tests. No boundary timeout. TypeScript reported no diagnostics. ESLint reported 20 test warnings and no errors.
+Fresh build: T-1, T-2, T-3, the one-byte limit and all 18 lazy markers passed.
+Container start for ra-lazy-review-a4-db on port 5549: permission.rejected: Permission denied: shell.
+I did not retry. I skipped the server and live R1 through R5. I did not use another build.
+The shell also denied an optional query-key mutation. I excluded it from the count.
+MEASURE_AGENT_RESULT
+run_id: 11091
+role: review-a
+status: complete
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run.sh: build, measurements, Jest, two repeats, check-types and ESLint passed. Red reproduced five failures. All 14 mutations failed named tests.
+files: measure/runs/reading_mem_lazy_bundles_20260918/review-a-9a527d9.json, measure/runs/reading_mem_lazy_bundles_20260918/review-a-9a527d9.log
+plan_updates: none
+known_failures: A4-1: pg selects a disallowed database after validation. The shell denied the container start. I skipped R1 through R5.
+handoff: The orchestrator must apply the round limit before routing A4-1 to Green. Route the three Minor findings to technical debt.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

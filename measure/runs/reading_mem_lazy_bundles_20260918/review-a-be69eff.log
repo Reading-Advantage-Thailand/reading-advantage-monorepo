@@ -1,0 +1,34 @@
+Review A · P4 T4.1v · reading_mem_lazy_bundles · a
+Route: openai/gpt-6.3-astra#high. I review Claude Green independently. OpenAI also wrote Red. This limits my independence for Red.
+HEAD: be69eff1f5efb1fe8d2da2b5a554ce1e72a5bf6f. No product component changed since 6c603aad2.
+Phase base: 89d4cb4d5dd4573829f429717fcdf02f4234d4d5. Role base and audited HEAD match.
+HEAD kept both pg clients on localhost:5544, database postgres, user postgres, password pw. I used real pg parameters and mocked I/O.
+A5-1 closed. The PGUSER, PGPASSWORD and empty credential rows passed. The target contains five primitive fields. The frozen object rejected mutation.
+A5-2 closed for the parser-only test. "passes the exact fixed target object to both database clients" checks both options on localhost.
+The Red replay reproduced 33 failures and 11 passes. Full Jest: 238 passed and 14 skipped of 252 suites. Tests: 1886 passed and 14 skipped of 1900.
+The scoped run passed 19 suites and 282 tests. Both scripts runs passed 5 suites and 87 tests. TypeScript and ESLint returned 0 without diagnostics.
+M1 DIRECT_DATABASE_URL and M2 PGOPTIONS failed the matching refusal rows. M3 HTTPS failed the 127.0.0.1 control. M4 string port failed the exact target test.
+M5 and M6 passed all 44 tests each. Only the mutants changed a target. No actual network request or database write occurred.
+A6-1: M5 used the base host for the fixture. The probe read localhost. The mock DELETE used 127.0.0.1.
+A6-2: M6 matched local prefixes. The mock login targeted http://localhost.evil.example:3111/api/auth/login and http://127.0.0.1.evil.example:3111/api/auth/login.
+M7 protocol removal, M8 case-sensitive URL detection and M9 ignored user overrides passed all 44 tests each. The JSON gives the counterexamples.
+The script checks nine PG names, not a prefix. PGAPPNAME and PGCONNECT_TIMEOUT changed ancillary parameters. No tested variable redirected pg.
+An equals-form user or article URL fell back to defaults. The wrong-username test stops at --db-url. Some cleanup failures skipped later cleanup.
+I restored all scratch scripts from HEAD and compared them with cmp. No production file changed.
+The prior build passed all 18 marker checks. The absent build failed with exit 1. I did not run a fresh build.
+Port 5544 was free. Container start for ra-lazy-review-a6-db: permission.rejected: Permission denied: shell
+I did not retry. I skipped migration, seed, server and R1 through R5. No container or server started.
+MEASURE_AGENT_RESULT
+run_id: 11130
+role: review-a
+status: complete
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run.sh: Full Jest, scoped Jest, scripts twice, check-types and ESLint passed. Red reproduced 33 failures. Four of nine mutations failed named tests.
+files: measure/runs/reading_mem_lazy_bundles_20260918/review-a-be69eff.json, measure/runs/reading_mem_lazy_bundles_20260918/review-a-be69eff.log
+plan_updates: none
+known_failures: A6-1 and A6-2: two target-changing mutations passed all 44 tests. The shell denied the container start. I skipped R1 through R5.
+handoff: The orchestrator must apply the final round limit. Record A6-1 through A6-8 as technical debt. Do not start another round.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

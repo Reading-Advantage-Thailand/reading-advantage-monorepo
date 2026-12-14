@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "reading_mem_lazy_bundles_20260918",
+  "track": "reading_mem_lazy_bundles_20260918",
+  "phase": "Phase 4",
+  "phase_base_sha": "89d4cb4d5dd4573829f429717fcdf02f4234d4d5",
+  "baseline_sha": "89d4cb4d5dd4573829f429717fcdf02f4234d4d5",
+  "role_base_sha": "d67611c250e3336aeed0b0a31347d462678bf3d7",
+  "audited_head_sha": "d67611c250e3336aeed0b0a31347d462678bf3d7",
+  "route": "claude-agent/opus#high",
+  "verdict": "pass",
+  "summary": "Verdict pass (second reviewer, no gate). Blocker 0, Major 3 (B-1, B-2, B-3), Minor 4 (B-4 to B-7), Nit 1 (B-8). The product code is correct: every prefetch call site uses tryPrefetchPhase, the request order of start, next, back and skip is unchanged, and all 14 phases and the 4 games render inside PhaseLoadBoundary. A fresh build (bundle-review-b) reproduces after.md Phase 3 within 1 gzip byte: T-1, T-2, T-3 and the growth limit pass, and --assert-lazy exits 0. Jest 249 suites and 1805 tests with 0 failed; check-types exit 0. My 18 mutations: 10 caught, 8 survived. No survivor makes a lazy phase fail to load or stay blank, so no survivor is a Blocker. The survivors show test gaps in the OpenAI-written tests: start and back prefetch order are not tested (AC-2 (e)), the unhandled-rejection check is vacuous, and the lodash parity test tests a local copy, not the product. I recommend a test-only fix of B-1 to B-3 before Task 4.2.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "B-1 (Major, test gap against AC-2 (e)): __tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx:171-218 proves the prefetch wait only for nextPhase. AC-2 (e) (spec.md:181) asks for the prefetch order of start and back too. Three mutations survive all 23 related suites: R13 (previousPhase without 'await prefetch', lesson-progress-bar.tsx:439), R14 (startLesson without 'await prefetch', :264), R17 (previousPhase prefetches newPhase + 2, :412). The effect is a PhaseSkeleton flash, not a broken phase. Fix: add two tests in the same file. Start: with a pending prefetch of phase 2 and a good POST, phase-1 stays until the prefetch settles, then phase-2 shows. Back: mount at saved phase 4, click previousPhase with a pending prefetch of phase 3; expect tryPrefetchPhase(3), phase-4 stays until the prefetch settles, then phase-3 shows.",
+    "B-2 (Major, vacuous assertion, A4): lb1-lesson-progress-bar.test.tsx:155-169 listens for 'unhandledrejection' on window. Jest with jsdom does not send a Node promise rejection to that window event, so 'expect(unhandled).toEqual([])' cannot fail. Proof: mutation R4b adds 'void prefetchPhase(currentPhase + 1)' (raw, unhandled) next to the safe call; the 16 track suites pass (187 of 187, exit 0). FR-1 item 6 forbids a raw call. The product is correct today (all 7 call sites at lesson-progress-bar.tsx:104, 147, 153, 232, 315, 412, 608 use tryPrefetchPhase). Fix: assert mockPrefetch.mock.calls.length equals mockTryPrefetch.mock.calls.length after the run, or listen with process.on('unhandledRejection'); and add a static check in lb1-static-imports.test.ts that lesson-progress-bar.tsx imports no 'prefetchPhase' name.",
+    "B-3 (Major, shallow test): __tests__/lazy-bundles/lb5-lodash-parity.test.ts:16-48 compares lodash with nativeFilter and nativeIncludes, which the test file defines itself. Only the regex at :22-28 touches product text. Mutation R12 ('!(data?.items ?? []).includes(...)' at phase4-vocabulary-collection.tsx:176, which saves the wrong words) survives all 23 related suites. The product lines are correct by reading: phase4-vocabulary-collection.tsx:175-177, manage-tab.tsx:109, tab-manage.tsx:107 keep each predicate. Fix: add a render test of Phase4VocabularyCollection that selects 2 of 3 words and asserts the save body holds exactly those 2, or move the expression into a small exported helper that the parity test imports.",
+    "B-4 (Minor, untested contract): the key of the boundary at components/lesson/lesson-progress-bar.tsx:668 ('<PhaseLoadBoundary key={currentPhase}>') has no test. Mutation R3 (key removed) survives. Without the key, a boundary that caught an error stays in its error view after the student goes back to a healthy phase. Fix: in lb1-phase-load-boundary.test.tsx, let phase 4 reject, then click previousPhase with a good PUT, and expect phase-3 and no 'Something went wrong'.",
+    "B-5 (Minor, vacuous test): lb1-lesson-progress-bar.test.tsx:99-103 'prefetches phase 1 at mount' uses mountBar() with saved phase 1, so the resume call tryPrefetchPhase(1) at lesson-progress-bar.tsx:104 also satisfies it. Mutation R15 (mount effect at :146-148 removed) survives. Fix: mount at saved phase 5 and assert tryPrefetchPhase(1) is called before the GET resolves.",
+    "B-6 (Minor, unmount guard): lesson-progress-bar.tsx:104 adds 'await tryPrefetchPhase(validPhase)'. After it, setTimer and setInitialLoadComplete at :110-111 run without the isMounted check. This pattern is older, but the await makes the window longer. Fix: add 'if (!isMounted) return;' directly after the await at :104.",
+    "B-7 (Minor, lint, outside the phase range): scripts/measure-route-js.mjs:216-261 gives 20 eslint errors 'process is not defined' and 'console is not defined' (no-undef). The file comes from dd1745fe2 (Phase 1, an ancestor of 89d4cb4d5). scripts/lazy-bundles-runtime-check.mjs gives 0 errors. Fix: add '/* global process, console */' at the top of the file or give scripts/**/*.mjs the node globals in eslint.config.",
+    "B-8 (Nit, test hygiene): lb1-phase-load-boundary.test.tsx:17-23 mocks '@/components/lesson/phases', which the bar no longer imports (dead mock). lb4-lb6-static-imports.test.ts:22-24 and :47-50 assert the length of constant arrays of the test itself (always true). 7 no-require-imports warnings in lb1-lesson-progress-bar.test.tsx and lb1-phase-load-boundary.test.tsx. Fix: remove the dead mock and the two length tests in a later test edit."
+  ],
+  "evidence": [
+    "git rev-parse HEAD gives d67611c250e3336aeed0b0a31347d462678bf3d7 at the start and at the end. No commit landed during the run.",
+    "Independence: this reviewer is claude-agent/opus. Independent half: the OpenAI-written tests (Red 2.2: lb1-lesson-progress-bar, lb1-phase-load-boundary, closure S2; Red 2.5: lb2-phase10-games, closure S4; Red 3.1: lb3-xp-velocity-chart, closure S5; Red 3.3: lb4-lb6-static-imports, lb5-lodash-parity, the rating-popup mock edit) and Green 2.3. Not independent: the Claude-written Red 2.1 tests (lb1-loader-identity, lb1-lazy-phases, lb2-dynamic-options, lb1-static-imports, closure S1 and S3) and Greens 2.4, 2.6, 3.2, 3.4, 3.8. B-1, B-2, B-3, B-5 and B-8 are in OpenAI-written tests. The other reviewer's result files were not read.",
+    "Scope: git diff --name-only 89d4cb4d5..HEAD lists files only under apps/reading-advantage/ and measure/. package.json, pnpm-lock.yaml, next.config.ts and Dockerfile have no change (NFR-1, NFR-3, NFR-4).",
+    "Check 1, request order: the diff of lesson-progress-bar.tsx adds only prefetch lines, the PhaseSkeleton call, the test id and the boundary wrap. startLesson sends POST (:249). nextPhase sends the activitylog PUT for phase 13 (:328), then the lesson PUT (:353). previousPhase sends the lesson PUT (:427). skipPhase sends the activitylog PUT for phase 13 (:611), calls setCurrentPhase(Phase + 1) (:630), then sends the lesson PUT (:636). This equals the base order. The fail branches of start, next and back are unchanged. key={currentPhase} is on the boundary (:668).",
+    "Check 2, rejection policy: the bar imports LazyPhase1 to LazyPhase14 and tryPrefetchPhase only (:13-29). Seven call sites use tryPrefetchPhase: resume await (:104), mount (:147), lookahead (:153), start (:232, awaited at :264 after response.ok), next (:315, :368), back (:412, :439), skip (:608, not awaited). tryPrefetchPhase catches, logs and returns false (lazy-phases.tsx:71-78), so no awaited promise rejects. When the save fails, the unawaited prefetch cannot reject. The result of a prefetch only orders the update; no stale value goes into state. Double clicks keep the older isTransitioning guard. After unmount, setState is a no-op in React; B-6 notes the unguarded setTimer.",
+    "Check 3, boundary: getPhaseComponent renders all 14 LazyPhaseN inside PhaseLoadBoundary (:668-670). The 4 games render inside Phase 10 through createPortal (phase10-vocabulary-matching.tsx:290-349). A portal child stays in the React tree of its parent, so a game load error reaches the same boundary. Jest uses the Pages Router next/dynamic, which does not throw (spec R-4). So only the runtime script proves the App Router throw: runtime-check-phase3.md:51 and :53 show R3 (phase 3) and R5 (wizardZombie) reach the boundary on bundle-phase3.",
+    "Check 4, fresh build: heavy-run 'NEXT_DIST_DIR=.next/bundle-review-b pnpm build' (Next.js 16.5.1, Turbopack) exit 0. measure-route-js.mjs .next/bundle-review-b: lesson 25 chunks, 1,054,979 raw, 320,293 gzip; dashboard and reports 26, 1,107,611, 335,805; read/[articleId] 420,004; read 342,418; stories 356,127; stories chapter 394,956; sentences 313,716; vocabulary 320,264. Konva, MuiRating on lesson, lodash and recharts hits match after.md:104-112.",
+    "Check 4, targets: --assert-lazy exit 0, 18 markers each lesson initial 0 and whole build 1 (T-1). --diff from bundle-baseline: lesson -295,437 (T-1 fall at least 80,000); dashboard and reports -110,604 each (T-2 at least 60,000; recharts 0 in their initial sets); read/[articleId] -1,998, read -1,018, stories -1,018, stories chapter -1,002, sentences -1,007, vocabulary -1,007 (T-3 and the growth limit of +1 byte hold). These equal after.md:118-126 within 1 gzip byte.",
+    "Check 4, Phase 2 to Phase 3 rise: --diff from bundle-phase2 gives lesson +16, sentences +14, vocabulary +16 gzip (raw -5 each). A chunk diff shows the cause: about 395 raw bytes of code moved between two shared chunks (32,091/12,028 to 32,483/12,176 and 36,289/11,923 to 35,892/11,791 raw/gzip), net raw -5 and net gzip +16. The third changed file has the same size. The spec sets no limit against Phase 2, and all routes are below the baseline.",
+    "Check 4, remaining lodash chunk: --marker-chunks gives 1 chunk with __lodash_hash_undefined__ (static/chunks/0y6f917nwyqrr.js, 253,779 raw / 84,313 gzip, no templateSettings, so not the full lodash build). No client reference manifest names it. Two loader stubs name it: 452wzt_vjwegf.js (initial on dashboard and reports) and 0ah-w67myz36r.js (teacher student-progress). In both, it loads only inside a dynamic import (module 540803); the dashboard has two dynamic imports, the XP chart and react-gauge-chart (user-level-indicator.tsx:13). So the chunk is lazy and is in no initial set of the nine routes.",
+    "Check 5, mutations: a detached worktree of HEAD under /tmp/opencode/lazy-review-b/wt, 23 related suites (__tests__/lazy-bundles, __tests__/scripts, and every test that names a changed file). Baseline 23 suites, 247 tests, 0 failed. Caught: R1 swap loaders 3 and 4 (lb1-loader-identity PHASE_LOADERS[3] and [4]; lb1-lazy-phases LazyPhase3 and LazyPhase4); R2 tryPrefetchPhase returns true on a rejection (lb1-loader-identity 'tryPrefetchPhase(7) resolves false and logs'); R4 raw prefetchPhase in the lookahead (lb1-lesson-progress-bar 'uses the safe wrapper for background lookahead', through toHaveBeenCalledWith(2) only); R5 ssr: false dropped on Dragon Flight (lb2-dynamic-options 'each game dynamic() call has ssr: false'); R6 skip awaits its PUT before the destination (lb1-lesson-progress-bar 'shows the phase destination before skip PUT settles'); R8 XP fallback height 120 (lb2-dynamic-options 200 px fallback; lb3 'shows the fixed-height chart fallback'); R9 Stack through require of the barrel (lb4-lb6 'rating-popup.tsx imports Stack from its MUI subpath'); R10 chart imported statically through a second file (lb-closure-scan S5 'only the widget imports it dynamically'); R11 PhaseSkeleton returns null (31 tests, lb2-dynamic-options and lb1-lazy-phases); R16 lookahead removed (lb1-lesson-progress-bar lookahead test).",
+    "Check 5, survivors: R3 boundary key removed (B-4); R7 default onReload made a no-op (jsdom cannot reload, spec R-7; runtime cases R3 and R4 click the button and require the phase heading after the reload, so the runtime script catches it); R12 phase 4 includes negated (B-3); R13 back without await (B-1); R14 start without await (B-1); R15 mount prefetch of phase 1 removed (B-5); R17 back prefetches the wrong phase (B-1); R4b raw unhandled prefetch next to the safe call survives the 16 track suites, 187 of 187 (B-2). No survivor makes a phase or game fail to load or stay blank: the dynamic fallback still shows and a failed load still reaches the boundary. So no survivor is a Blocker.",
+    "Check 6, OpenAI-written tests: lb2-phase10-games uses the real Jest next/dynamic with stub game modules, proves the fallback first, exactly one own stub (getAllByTestId equals [game]) and the completion POST: meaningful. lb3-xp-velocity-chart proves the empty, loading and data states, the 200 px fallback and the props text: meaningful. lb1-phase-load-boundary proves the text, the button and onReload, and a React.lazy rejection in the bar: meaningful, but not the key (B-4). lb1-lesson-progress-bar mocks lazy-phases, so the bar tests test call order and not the real loaders; the real loaders are covered by the Claude-written lb1-loader-identity and lb1-lazy-phases. Its gaps are B-1, B-2 and B-5. lb4-lb6-static-imports is a real source check with tautological length tests (B-8). lb5-lodash-parity is shallow (B-3).",
+    "Check 7, gates at HEAD in the main checkout: heavy-run 'pnpm --filter reading-advantage exec jest --silent': Test Suites 14 skipped, 235 passed, 235 of 249 total; Tests 14 skipped, 1791 passed, 1805 total; 0 failed. 'pnpm --filter reading-advantage check-types': tsc --noEmit, CHECKTYPES_EXIT=0. eslint on the 19 changed paths: 0 errors in files of the phase range, 56 warnings, and 20 errors in scripts/measure-route-js.mjs from dd1745fe2 (B-7).",
+    "Check 8, runtime script: R1 opens each of the 14 phases by resume and checks the level 1 heading in lesson-phase-area, phase-skeleton 0, no boundary, the marker chunk and 0 POST. R2 checks the ready element of each game. R3 and R4 abort the phase chunk, require the boundary and the 'Failed to prefetch lesson phase' log, then click the real reload and require the heading. R5 aborts one game chunk and requires the boundary. Limits: R1 reaches every phase by resume, never by start, next, back or skip, so the transition waits are only in Jest; R3 covers one phase and R5 one game; an abort stands for a failed chunk, not a 404 after a deploy; R5 does not test the reload; no case moves to a second phase after a boundary error (B-4).",
+    "Observation: spec FR-1 item 9 asks for English-only boundary text; the text 'Something went wrong' and 'Reload lesson' is hard-coded as the spec says.",
+    "Cleanup: git worktree remove /tmp/opencode/lazy-review-b/wt (without the force flag) and git worktree prune; git worktree list holds no lazy-review-b entry. The build folder apps/reading-advantage/.next/bundle-review-b stays for the orchestrator. Mutation JSON files stay under /tmp/opencode/lazy-review-b."
+  ],
+  "commands": [
+    "git rev-parse HEAD : d67611c250e3336aeed0b0a31347d462678bf3d7 (start and end)",
+    "git diff --name-only 89d4cb4d5..HEAD : only apps/reading-advantage/ and measure/ paths",
+    "heavy-run.sh -c 'cd apps/reading-advantage && NEXT_DIST_DIR=.next/bundle-review-b pnpm build' : exit 0, Next.js 16.5.1 Turbopack",
+    "heavy-run.sh -c 'node scripts/measure-route-js.mjs .next/bundle-review-b --assert-lazy' : EXIT=0, 18 markers initial 0, whole 1",
+    "heavy-run.sh -c 'node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-review-b' : lesson -295437, dashboard and reports -110604, other six -1002 to -1998",
+    "heavy-run.sh -c 'node scripts/measure-route-js.mjs .next/bundle-phase2 --diff .next/bundle-review-b' : lesson +16, sentences +14, vocabulary +16, others negative",
+    "heavy-run.sh -c 'node scripts/measure-route-js.mjs .next/bundle-review-b --marker-chunks' : konva 1, muiRating 3, lodash 1 (253779/84313), recharts 1",
+    "heavy-run.sh -c 'node --input-type=module -e <chunk diff of bundle-phase2 and bundle-review-b>' : two shared chunks moved about 395 raw bytes; lodash chunk 0y6f917nwyqrr.js named by no manifest, loaded by dynamic module 540803",
+    "heavy-run.sh -c 'pnpm --filter reading-advantage exec jest --silent' : 235 passed, 14 skipped of 249 suites; 1791 passed, 14 skipped of 1805 tests; 0 failed",
+    "heavy-run.sh -c 'pnpm --filter reading-advantage check-types' : CHECKTYPES_EXIT=0",
+    "heavy-run.sh -c 'pnpm exec eslint <19 changed paths>' : LINT_EXIT=1, 20 errors only in scripts/measure-route-js.mjs, 56 warnings",
+    "git worktree add --detach /tmp/opencode/lazy-review-b/wt d67611c25 ; heavy-run.sh -c 'node -e <mutation driver, R1 to R17, 23 suites each>' : baseline 247 of 247; 10 caught, 7 survived; git status CLEAN",
+    "heavy-run.sh -c 'node -e <R4b raw unhandled prefetch, jest __tests__/lazy-bundles __tests__/scripts rating-popup>' : EXIT 0, 16 suites, 187 of 187 passed; git status CLEAN",
+    "git worktree remove /tmp/opencode/lazy-review-b/wt ; git worktree prune : no lazy-review-b entry left"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_lazy_bundles_20260918/review-a-duel-d67611c.json",
+    "measure/runs/reading_mem_lazy_bundles_20260918/review-a-duel-d67611c.log"
+  ],
+  "test_strategy_violations": [
+    "AC-2 (e) (spec.md:181): the prefetch order of start and back has no test; see B-1.",
+    "AC-2 (e) rejection policy: the unhandled-rejection assertion in lb1-lesson-progress-bar.test.tsx:155-169 cannot fail in Jest; see B-2."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All 7 prefetch call sites use tryPrefetchPhase (lesson-progress-bar.tsx:104-608), the request order is unchanged, and bundle-review-b reproduces after.md Phase 3; B-6 is a small unmount gap at :110-111."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "10 of 18 own mutations are caught, but R13, R14, R17 (start and back waits), R4b (vacuous unhandled-rejection check) and R12 (lb5 tests a local copy) survive."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 89d4cb4d5..HEAD lists only apps/reading-advantage/ and measure/ paths, with no package.json, lockfile or next.config.ts change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "after.md Phase 3 numbers reproduce within 1 gzip byte on a fresh build, but after.md:148 and :159 left the +16 cause and the lodash chunk owner unchecked; this review names both."
+    }
+  ]
+}

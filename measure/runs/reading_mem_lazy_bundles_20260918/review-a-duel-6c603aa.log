@@ -1,0 +1,56 @@
+Review A, second reviewer (no gate), round 3, Task 4.1s. Route: claude-agent/opus#high.
+Session: Review A · P4 T4.1s · reading_mem_lazy_bundles · r3 b.
+Audited head: 6c603aad22497e31ead3d9b095c486813cda342c (HEAD at start and at end). Phase base: 89d4cb4d5dd4573829f429717fcdf02f4234d4d5.
+
+Independence: this reviewer is a Claude model. My view of the Red 4.1s tests (OpenAI gpt-6-luna) is independent.
+My view of the Green 4.1s fix 3792f00c2 (Claude sonnet) is NOT independent. A Claude reviewer can share its blind spots.
+I did not read the files of the other reviewer (review-a-6c603aa.*).
+
+Closure:
+- A2-1 closed for the host bypass and the cfg mismatch. The residual local non-disposable target is B3-1.
+- A2-2, A2-3, A2-4 and A2-5 closed (test lines in the JSON evidence).
+- B2-1, B2-2, B2-4, B2-5 and B2-6 closed.
+- B2-3 partly open (B3-2). B2-7 partly open (B3-3). B2-8 partly open (B3-4).
+
+Hostile input probe: 37 database URLs and 7 base URLs. No accepted URL reaches a non-local host.
+The check accepts any local port and database. pg fills a missing port from PGPORT and a missing database from PGDATABASE (B3-1).
+
+Flake check: 3 parallel runs (208 of 208) and 3 --runInBand runs (251 of 251) pass. The Green flake did not occur.
+The only process-level handler (lb1-lesson-progress-bar.test.tsx:499) is removed in a finally block. It does not leak, but it is vacuous.
+
+Mutations (own, 16): 10 caught, 6 survived.
+- Caught: X1, X2, X3, X4, X5, X6, X8, X9, X15 and X16.
+- Survived: X7 (equivalent mutant), X10 (out of scope, spec.md:38), X11 and X12 (B3-2), X13 and X14 (B3-4).
+- No survivor lets a lazy phase or a game break without notice at runtime.
+
+Build bundle-review-b3: lesson -295,441 gzip (T-1), dashboard and reports -110,604 (T-2).
+The other six routes are -1,001 to -1,997 (T-3 and the growth limit). --assert-lazy exits 0.
+Jest: 238 passed and 14 skipped of 252 suites; 1855 passed and 14 skipped of 1869 tests; 0 failed.
+check-types: 0 diagnostics. eslint: 0 errors.
+
+Findings: Blocker 0. Major 2 (B3-1, B3-2). Minor 2 (B3-3, B3-4). Nit 1 (B3-5).
+Details and fix text: review-a-duel-6c603aa.json.
+Cleanup: the worktree was removed without --force and pruned. No container or server was started. R1 to R5 were not run.
+
+MEASURE_AGENT_RESULT
+status: pass
+role: review-a
+track_id: reading_mem_lazy_bundles_20260918
+phase: Phase 4
+phase_base_sha: 89d4cb4d5dd4573829f429717fcdf02f4234d4d5
+role_base_sha: 6c603aad22497e31ead3d9b095c486813cda342c
+audited_head_sha: 6c603aad22497e31ead3d9b095c486813cda342c
+route: claude-agent/opus#high
+verdict: pass
+commits: none
+tests_run: full Jest 252 suites and 1869 tests with 0 failed; check-types 0 diagnostics; eslint 0 errors; lazy folder 6 runs stable; 16 own mutations (10 caught); fresh build T-1 to T-3 PASS, --assert-lazy exit 0
+files: measure/runs/reading_mem_lazy_bundles_20260918/review-a-duel-6c603aa.json, measure/runs/reading_mem_lazy_bundles_20260918/review-a-duel-6c603aa.log
+plan_updates: none
+known_failures: none
+blocking_findings: 0
+nonblocking_findings: B3-1 to B3-5 (Major 2, Minor 2, Nit 1)
+result_path: measure/runs/reading_mem_lazy_bundles_20260918/review-a-duel-6c603aa.json
+retry_recommendation: none
+handoff: No Blocker and no open earlier Blocker. I recommend a script and test fix of B3-1 and B3-2 before the runtime run of Task 4.4. Owner: orchestrator.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

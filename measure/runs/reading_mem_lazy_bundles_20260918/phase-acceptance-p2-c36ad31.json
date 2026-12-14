@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "status": "pass",
+  "track_id": "reading_mem_lazy_bundles_20260918",
+  "track": "reading_mem_lazy_bundles_20260918",
+  "phase": "Phase 2: Lazy lesson phases and games",
+  "phase_base_sha": "89d4cb4d5dd4573829f429717fcdf02f4234d4d5",
+  "baseline_sha": "89d4cb4d5dd4573829f429717fcdf02f4234d4d5",
+  "role_base_sha": "c36ad310746377b1af1170d23d1c6a1b1981ec0c",
+  "audited_head_sha": "c36ad310746377b1af1170d23d1c6a1b1981ec0c",
+  "route": "kimi-code-plan-cn/k3.1-pro#high",
+  "verdict": "pass",
+  "summary": "Phase 2 passes at c36ad31. Lazy phases and games meet FR-1 and FR-2. T-1 passes in the Phase 2 and final builds. Eight mutations were caught. Open findings concern test tooling. Green gate deviations and Slow 4G limits stay nonblocking.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "P2-1 [Minor] Tasks 2.3, 2.4, and 2.6 did not run a mechanical jr-green role gate. Their Green logs record targeted tests, full suites, lint, and types. Later reviews and remediation add coverage. This process deviation does not block Phase 2.",
+    "P2-2 [Minor] after.md:407-474 records Slow 4G limits. Every throttled case has a text-free phase area above one second. Rune Match and Dragon Flight exceed the 30-second ready window. The look is not a gate. Runtime R2 passes all four games.",
+    "P2-3 [Minor] review-a-be69eff.json and review-a-duel-be69eff.json keep A6-1, A6-2, and B6-1 open. They concern the runtime script and its safety tests. They do not touch Phase 2 product code. plan.md:217-221 routes them to tech debt."
+  ],
+  "evidence": [
+    "HEAD matched c36ad310746377b1af1170d23d1c6a1b1981ec0c before and after the review. The phase base and checkpoint resolve to the supplied full SHAs.",
+    "Tasks 2.1 to 2.9 name nine resolving commits: de6e5463b, 4050f0c91, 7dc0848c2, c6bb0f3b2, 350c17878, 23c6a20a6, 2b343712b, d81df667e, and 5dcebea62.",
+    "The exact Phase 2 diff has 28 files and 2,037 insertions. Its product scope is five lesson components and eight lazy-bundle test files. git diff --check passed.",
+    "AC-1 holds. baseline.md predates Phase 2 and records the command, commits, route bytes, and noise floor. The Phase 1 checkpoint is 89d4cb4d5.",
+    "FR-1 holds at lazy-phases.tsx:5-80. Fourteen loaders and dynamic exports share PhaseSkeleton. Safe prefetch contains rejection and logs one error.",
+    "lesson-progress-bar.tsx:82-155,225-468,607-683 keeps the switch, props, prefetch order, phase area, and keyed boundary. Later guards do not remove Phase 2 behavior.",
+    "phase-skeleton.tsx:5-17 keeps visible animate-pulse content. phase-load-boundary.tsx:24-60 shows the required error text and reload action.",
+    "FR-2 holds at phase10-vocabulary-matching.tsx:21-67. Four named-export loaders use ssr false and GameLoadingPanel. The panel has a dark background and spinner.",
+    "AC-2 has failing-first records for every Red group. Counts are 64 failures in Task 2.1, 90 in Task 2.2, and 9 in Task 2.5. Green logs then pass 99 and 110 tests.",
+    "mutations-phase2.md:14-35 records eight of eight mutations caught across nine runs. Zero survived. Each run names its failing test.",
+    "game-assets.md:14-33 finds no module-scope asset or audio read. The chunk-then-image waterfall remains a recorded low-risk limit.",
+    "Task 2.8 meets T-1. after.md:23-79 records lesson gzip 615,730 to 320,277. Konva and lodash counts are zero. All 18 markers pass. No route grew.",
+    "The final measurement supports T-1 at HEAD. after.md:223-270 records lesson gzip 320,289, down 295,441. Both marker counts stay zero. No route grew against baseline.",
+    "Later phases changed three Phase 2 product files. lazy-phases.tsx gained derived props. The bar gained stale-resume and Skip guards. The boundary lost duplicate logging.",
+    "phase10-vocabulary-matching.tsx and phase-skeleton.tsx did not change after bb59cbc. Added tests cover phase props, phase completion, navigation, and fallback content.",
+    "AC-4 remains evidenced at be69eff1f. Both latest reviews record 252 suites and 1,900 tests with zero failures. No app file changed between be69eff1f and HEAD.",
+    "The final runtime check passes R1 to R5 at after.md:360-373. It covers 14 phase headings, four game ready elements, and chunk-failure recovery.",
+    "Reviews ran from d67611c25 through be69eff1f. Later commits change Measure records and one accepted analyzer pin. Final product components stayed unchanged after 6c603aad2.",
+    "No separate Review B or C role artifact exists. Two independent review-a sides ran each round. Phase 2 changed React components, not auth, data, or API code.",
+    "A5 holds for Phase 2 plan claims. Green logs contain the stated passing commands and counts. Task 2.8 and Task 2.9 records support their PASS claims."
+  ],
+  "commands": [
+    "git rev-parse HEAD 89d4cb4d5dd4573829f429717fcdf02f4234d4d5^{commit} bb59cbcf08a79b6af493535a4552a1bf09f9d07c^{commit}: all matched the supplied values",
+    "git log --reverse 89d4cb4d5..bb59cbcf0: every Phase 2 task commit resolved in the checkpoint history",
+    "git diff --stat 89d4cb4d5..bb59cbcf0: 28 files, 2,037 insertions, 84 deletions; git diff --check: exit 0",
+    "git diff bb59cbcf0..HEAD -- <Phase 2 product and test files>: three product files changed; phase 10 and skeleton stayed unchanged",
+    "git diff --name-status be69eff1f..HEAD: Measure records and the accepted analyzer pin only; no app file changed",
+    "Acceptance ran no build or test suite, as ordered. It read the recorded Green, review, measurement, runtime, and mutation results.",
+    "python3 measure_interphase_checks.py role-gate --role phase-acceptance --phase \"Phase 2: Lazy lesson phases and games\": PASS: phase-acceptance gate passed"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p2-c36ad31.json",
+    "measure/runs/reading_mem_lazy_bundles_20260918/phase-acceptance-p2-c36ad31.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "lazy-phases.tsx:5-80 and phase10-vocabulary-matching.tsx:21-67 implement the spec; after.md:360-373 passes all runtime cases."},
+    {"axis": "test_meaning", "score": 5, "evidence": "red-tests-2-1.md, red-tests-2-2.md, and red-tests-2-5.md prove failing-first groups; mutations-phase2.md:16 records zero survivors."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact Phase 2 diff contains only the planned lesson components, lazy-bundle tests, and Measure records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Each acceptance claim has a file or command record, but acceptance did not rerun tests or builds under the parallel-reader limit."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 5, "evidence": "Round 1 A-1, A-2, and A-3 identified real gaps; later diffs and plan.md:123-136 record their remediation."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 1, "evidence": "The round 1 duel passed but missed the gate-bearing A-1, A-2, and A-3 findings recorded in review-a-d67611c.json."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 3, "evidence": "The latest tooling verdict is consistent with review-a-be69eff.json; acceptance re-checked scope, not its mutation matrix."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "B6-1 names only the runtime base guard; acceptance re-checked that no Phase 2 component is implicated."}
+  ]
+}

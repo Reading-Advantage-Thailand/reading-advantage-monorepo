@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "reading_mem_lazy_bundles_20260918",
+  "track": "reading_mem_lazy_bundles_20260918",
+  "phase": "Phase 4",
+  "phase_base_sha": "89d4cb4d5dd4573829f429717fcdf02f4234d4d5",
+  "baseline_sha": "89d4cb4d5dd4573829f429717fcdf02f4234d4d5",
+  "role_base_sha": "6a90c95078baecc8752abb1611f75297c8738f6c",
+  "audited_head_sha": "6a90c95078baecc8752abb1611f75297c8738f6c",
+  "route": "claude-agent/opus#high",
+  "verdict": "pass",
+  "summary": "Verdict pass (second reviewer, no gate). Blocker 0, Major 3 (B2-1 to B2-3), Minor 4 (B2-4 to B2-7), Nit 1 (B2-8). Round 1: the Blockers A-1, A-2 and A-3 are closed; A-4 to A-8 and B-1 to B-7 are closed; B-8 is open as a Nit. A fresh build (bundle-review-b2) meets T-1, T-2, T-3 and the 1-byte growth limit, and --assert-lazy exits 0. Jest 252 suites and 1819 tests with 0 failed; check-types 0 diagnostics; lint 0 errors. My 16 own mutations: 8 caught, 8 survived. No survivor makes a lazy phase or game fail to load or stay blank. The survivors show gaps: the new Skip guard and its reset have no test (N2, N3), and the runtime safety test leaves three refusal branches and the validation order untested (N13 to N15). The safety check also accepts a duplicated host query parameter that pg sends to a remote host (B2-1). I recommend a small script and test fix before Task 4.2.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "B2-1 (Major, safety bypass, residual of A-3): scripts/lazy-bundles-runtime-check.mjs:135 reads only the first 'host' query parameter (db.searchParams.get('host')). pg-connection-string 2.14.1 uses the last one. Node proof: 'postgres://u:p@localhost/postgres?host=localhost&host=db.example.com' is ACCEPTED, and parse() gives host 'db.example.com'. The probe and createFixture then connect to the remote host, and the DELETE at :207 runs there (scoped to the demo user and one article). A person must type the duplicate on purpose, so this is not a Blocker. Fix: parse the URL with the parser that pg uses (require('pg-connection-string').parse(cfg.dbUrl)) and check the parsed host, or refuse when db.searchParams.getAll('host').length or getAll('hostaddr').length is more than 1. Add the duplicate case to lazy-bundles-runtime-safety.test.ts.",
+    "B2-2 (Major, test gap on the new Skip guard, A-6): components/lesson/lesson-progress-bar.tsx:609 (the guard) and :651-654 (the 500 ms reset) have no test that fails without them. N2 (guard removed, setIsTransitioning kept) and N3 (finally does not reset isTransitioning) pass all 19 lazy suites, 201 of 201. The only Skip test, lb1-lesson-progress-bar.test.tsx:273-296, clicks Skip and then Back; Back is disabled by isTransitioning, so the guard is not needed for it to pass. Round 1 A-6 asked for both click orders. With N3, a student who skips to phase 14 has Back disabled for ever. Fix: add a test that clicks Back at phase 13 with a pending chunk, then calls the phase-13 skipPhase prop, and expects no activitylog PUT and no tryPrefetchPhase(14). Add a test that lets the Skip requests settle, advances 500 ms, and expects the previousPhase button enabled on phase 14.",
+    "B2-3 (Major, shallow safety test, A4): __tests__/scripts/lazy-bundles-runtime-safety.test.ts covers only the missing --db-url, a plain remote host, a missing user and a missing article. N13 (query 'host' and 'hostaddr' not checked), N14 (the DATABASE_URL compare removed) and N15 (main wraps validateFixtureSafety in try/catch and continues to createFixture) all pass. The order test at :48-54 compares two indexOf values of source text, so a swallowed throw still passes. Fix: add refusal cases for ?host=<remote>, ?hostaddr=<remote>, a duplicated host, DATABASE_URL different from --db-url, a non-local --base, --user different from the demo id, and --username other than demo-student-a1. Replace the indexOf test with a call of main() that injects a stub pg client and a stub api and asserts that no write and no login happen after a refusal; or assert that the validateFixtureSafety call is not inside a try block.",
+    "B2-4 (Minor, source-text tests, B-4 closure): lb1-phase-load-boundary.test.tsx:28-36 proves the boundary key and the reload by regex only. N6 (the real boundary has no key, and the keyed tag is kept in a JSX comment) and N7 ('if (Date.now() < 0) window.location.reload();') both pass. The runtime cases R3 and R4 still click the real reload, so N7 is covered outside Jest; N6 has no other test. Fix: replace the key regex with a render test: phase 4 rejects through the mocked LazyPhase4, the boundary shows, previousPhase with a good PUT shows phase-3 and no 'Something went wrong'.",
+    "B2-5 (Minor, fixture hides a wrong field, B-3 closure): lb5-lodash-parity.test.ts:30-44 now runs the product expression of phase4-vocabulary-collection.tsx:175-177, which closes B-3 for negation. But the fixture words have id equal to vocabulary ('a'/'a'), so N12 ('includes(vocab?.id)') passes. Fix: give the fixture words an id that differs from vocabulary, for example { id: 'w1', vocabulary: 'a' }.",
+    "B2-6 (Minor, order of checks): scripts/lazy-bundles-runtime-check.mjs:557-568 opens the pg probe connection before validateFixtureSafety checks the host, so credentials and two SELECT queries go to a host that the check later refuses. Also main() validates parseArgs(argv, env), not the cfg that it connects with (:545, :569); a caller that passes a different cfg is not checked. The CLI path passes the same values, so no write escapes today. Fix: split the check into a host check of cfg that runs before 'new pg.Client', and a row check after the reads; validate cfg itself, not a re-parse of argv.",
+    "B2-7 (Minor, older behavior that the chunk wait extends): lesson-progress-bar.tsx:673-681 keeps the old phase at opacity 0 without pointer-events-none during the fade and the chunk wait; only the buttons at :687 get pointer-events-none. The Skip guard at :609 now covers the phase-13 Skip button, but other phase controls stay clickable. Also skipPhase (:607-655) has no catch: a rejected activitylog fetch is an unhandled rejection and Skip then does nothing; and a Skip click in the 500 ms after arrival at phase 13 is dropped with no feedback. Fix: add 'pointer-events-none' with 'opacity-0' at :675, and add a catch in skipPhase that logs the error.",
+    "B2-8 (Nit, B-8 still open): lb1-phase-load-boundary.test.tsx:19-25 still mocks '@/components/lesson/phases', which the bar does not import. lb4-lb6-static-imports.test.ts:23 and :48 still assert the length of constant arrays of the test itself. The 'unhandledrejection' window listener in lb1-lesson-progress-bar.test.tsx:200-215 is still vacuous; the new call-count assertion there is the real check. lb2-lazy-phase-props.typecheck.test.tsx checks the required props of phase 10 only; the other 13 phases are checked only through the bar call sites. Fix: remove the dead mock, the two length tests and the listener in a later test edit."
+  ],
+  "evidence": [
+    "git rev-parse HEAD gives 6a90c95078baecc8752abb1611f75297c8738f6c at the start and at the end. No commit landed during the run. git status of apps/reading-advantage is clean at the end.",
+    "Independence: this reviewer is claude-agent/opus. Independent half: the Red 4.1r tests that OpenAI (gpt-6-luna) wrote (lb1-lesson-progress-bar, lb1-phase-load-boundary, lb2-lazy-phase-props.typecheck, lb2-phase10-completion, lb2-phase10-games, lb5-lodash-parity, scripts/lazy-bundles-runtime-safety). NOT independent: the Green 4.1r fix 6184f8828 that Claude (sonnet) wrote; a Claude reviewer can share its blind spots. B2-1, B2-6 and B2-7 are in Green code; B2-2 to B2-5 and B2-8 are in OpenAI-written tests. The other reviewer's files (review-a-6a90c95.*) were not read.",
+    "Round 1 closure, Blockers: A-1 closed: lb1-lesson-progress-bar.test.tsx:217-243 (Start), :245-271 (Back), :324-346 (Next with an early false prefetch) and :348-376 (Next with a held save) assert exact URLs, methods, bodies, the retained phase and the destination. A-2 closed: lazy-phases.tsx:23-55 types each LazyPhaseN as ComponentType<PhaseProps<N>>, derived from the default export of its loader; no any, no cast; lb2-lazy-phase-props.typecheck.test.tsx:13 uses @ts-expect-error and check-types gives 0 diagnostics; lb2-phase10-completion.test.tsx renders the real bar and the real phase 10 and expects the phase-10 PUT. A-3 closed for the paths of round 1: --db-url is required (:93, :121), an inherited DATABASE_URL is not used, a different DATABASE_URL is refused (:124), the rows are read and checked before login and createFixture (:557-576), and --user must equal the demo id; the residual duplicate-host bypass is B2-1.",
+    "Round 1 closure, others: A-4 closed (lb2-phase10-games.test.tsx:114-116 asserts bg-slate-950 and an animate-spin child). A-5 and B-6 closed (lesson-progress-bar.tsx:107 returns after the resume await; tests :122-158; my N4 caught). A-6 closed in product (:609 guard, :611 set, :651-654 reset); the test gap is B2-2. A-7 closed (componentDidCatch removed; React 19.2.9 still logs a caught error to the console by default, tryPrefetchPhase logs the chunk failure, and the boundary shows the English 'Something went wrong' and 'Reload lesson' at phase-load-boundary.tsx:51-56). A-8 closed (after.md:143 and plan.md:102 read -295,437 to -1,001). B-1 closed (Start and Back tests). B-2 closed by the call-count assertion at :215. B-3 closed for negation (B2-5 remains). B-4 closed by regex only (B2-4). B-5 closed (:102-108 mounts at phase 5 and checks call order). B-7 closed (measure-route-js.mjs:14 global comment; lint 0 errors). B-8 open (B2-8).",
+    "Green diff 61d41f908..HEAD: 5 app files (lesson-progress-bar.tsx, lazy-phases.tsx, phase-load-boundary.tsx, lazy-bundles-runtime-check.mjs, measure-route-js.mjs) and measure files. No package.json, lockfile, next.config.ts or Dockerfile change. Request order against d67611c25: startLesson POST, nextPhase activitylog PUT at 13 then lesson PUT, previousPhase lesson PUT, are unchanged; skipPhase keeps activitylog PUT, setCurrentPhase(Phase + 1), lesson PUT, now inside try/finally after the new guard.",
+    "Skip guard analysis: no deadlock beyond the older pattern (nextPhase also waits on its fetch inside the transition); the finally always resets isTransitioning after 500 ms, also on a thrown fetch; a setIsTransitioning after unmount is a no-op in React 19. A Skip click in the 500 ms after arrival at phase 13 is dropped with no feedback, and a rejected fetch is still unhandled (B2-7).",
+    "Fresh build: heavy-run 'cd apps/reading-advantage && NEXT_DIST_DIR=.next/bundle-review-b2 pnpm build' printed the full route table; BUILD_ID exists. measure-route-js.mjs .next/bundle-review-b2: lesson 25 chunks, 1,054,968 raw, 320,286 gzip, hits 0/0/0/0; dashboard and reports 26, 1,107,611, 335,805, recharts 0; read/[articleId] 420,003; read 342,418; stories 356,127; chapter 394,955; sentences 313,718; vocabulary 320,264.",
+    "Targets: --diff from bundle-baseline: lesson -295,444 (T-1, at least 80,000); dashboard and reports -110,604 each (T-2, at least 60,000); read/[articleId] -1,999, read -1,018, stories -1,018, chapter -1,003, sentences -1,005, vocabulary -1,007 (T-3 and the 1-byte growth limit hold). --assert-lazy: 18 markers with lesson initial 0 and whole build 1, exit 0. The lesson is 7 gzip bytes smaller than after.md Phase 3 (320,293) because of the Green change; the other routes are within 2 bytes.",
+    "validateFixtureSafety, node call with hostile inputs (no database). REFUSED: no --db-url with an inherited DATABASE_URL; 127.0.0.2; db.example.com; ?host=db.example.com; ?hostaddr=10.0.0.5; socket: scheme; postgres:///postgres; postgres:///postgres?host=db.example.com; LOCALHOST (upper case); DATABASE_URL different from --db-url; --base http://example.com, http://0.0.0.0:3111, http://localhost@evil.com; --user other; --username teacher; LAZY_CHECK_USER other; --article not found; demo user with another username; null article. ACCEPTED: localhost, 127.0.0.1, [::1], ?host=/var/run/postgresql (unix socket), empty ?host= (pg keeps localhost), ?user=prod_admin (pg user override, host stays local), env PGHOST remote (pg keeps the URL host), and ?host=localhost&host=db.example.com (pg host db.example.com: B2-1).",
+    "Mutations (my own, in a detached worktree /tmp/opencode/lazy-review-b2/wt, 19 suites: __tests__/lazy-bundles, __tests__/scripts, rating-popup-local-state; control 201 of 201). CAUGHT: N1 swap loaders 7 and 8 (lb1-loader-identity 'PHASE_LOADERS[7] resolves to the stub of its own phase file'; lb1-lazy-phases 'LazyPhase7 shows phase-skeleton first, then phase-7'); N4 resume guard moved after setCurrentPhase ('ignores a stale resume after the article changes and completes the restarted load'); N5 lookahead currentPhase + 2 ('uses the safe wrapper for background lookahead and contains its rejection'); N8 phase 9 without loading ('LazyPhase9 renders content while it loads'); N9 Rune Match loader loads Dragon Flight ('Rune Match shows its loading fallback first, then only its own stub and saves completion'; closure scan S4); N10 XP chart ssr: false dropped ('the XP velocity chart dynamic() call has ssr: false'); N11 Rating barrel import in lesson-saq.tsx ('lesson-saq.tsx exists and has no bare @mui/material import'); N16 Start sets the phase before it awaits the prefetch ('saves Start before awaiting its pending prefetch and then shows phase 2').",
+    "Mutations SURVIVED (201 of 201 pass each): N2 Skip guard removed (B2-2); N3 Skip finally does not reset isTransitioning (B2-2); N6 boundary key only in a JSX comment (B2-4); N7 reload behind a false condition (B2-4; runtime R3 and R4 cover it); N12 phase 4 includes(vocab?.id) (B2-5); N13 query hosts not checked (B2-3); N14 DATABASE_URL compare removed (B2-3); N15 main swallows the validation error (B2-3). Total: 16 mutations, 8 caught, 8 survived. No survivor makes a lazy phase or game fail to load or stay blank, so none is a Blocker.",
+    "Gates at HEAD in the main checkout: heavy-run 'pnpm exec jest --silent': Test Suites 14 skipped, 238 passed, 238 of 252 total; Tests 14 skipped, 1805 passed, 1819 total; 0 failed. 'pnpm run check-types': tsc --noEmit with no diagnostics. eslint on the 5 changed source files, __tests__/lazy-bundles and the safety test: 0 errors, 19 warnings.",
+    "Plan claims of Task 4.1r Green (plan.md:123-135) match the code, except 'requires a local host' at the A-3 line, which B2-1 qualifies. The runtime script was not run in this review (no database); the plan notes it must run with --db-url.",
+    "Cleanup: each mutation was restored with a perl rename of its backup (the shell rules deny git checkout and cp); git status of the worktree was clean; git worktree remove /tmp/opencode/lazy-review-b2/wt (no force) and git worktree prune; git worktree list holds no lazy-review-b2 entry. No container or server was started. The build folder apps/reading-advantage/.next/bundle-review-b2 stays for the orchestrator."
+  ],
+  "commands": [
+    "git rev-parse HEAD : 6a90c95078baecc8752abb1611f75297c8738f6c (start and end)",
+    "git diff 61d41f908..HEAD -- apps/reading-advantage : 5 app files",
+    "heavy-run.sh -c 'cd apps/reading-advantage && NEXT_DIST_DIR=.next/bundle-review-b2 pnpm build' : route table printed, BUILD_ID present",
+    "heavy-run.sh -c 'node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-review-b2' : lesson -295444, dashboard and reports -110604, other six -1003 to -1999",
+    "heavy-run.sh -c 'node scripts/measure-route-js.mjs .next/bundle-review-b2 --assert-lazy' : exit 0, 18 markers initial 0, whole 1",
+    "heavy-run.sh -c 'node scripts/measure-route-js.mjs .next/bundle-review-b2' : lesson 320286 gzip, dashboard and reports 335805, recharts 0",
+    "heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest --silent' : 238 passed, 14 skipped of 252 suites; 1805 passed, 14 skipped of 1819 tests; 0 failed",
+    "heavy-run.sh -c 'pnpm run check-types' : tsc --noEmit, no diagnostics",
+    "heavy-run.sh -c 'pnpm exec eslint <5 changed files, __tests__/lazy-bundles, safety test>' : 0 errors, 19 warnings",
+    "node --input-type=module -e <validateFixtureSafety with 27 hostile inputs, plus pg-connection-string parse> : see evidence",
+    "git worktree add --detach /tmp/opencode/lazy-review-b2/wt 6a90c9507 ; perl -0pi.mutbak + heavy-run jest (19 suites) for N0 to N16 : control 201/201; 8 caught, 8 survived",
+    "git worktree remove /tmp/opencode/lazy-review-b2/wt ; git worktree prune : no lazy-review-b2 entry left"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_lazy_bundles_20260918/review-a-duel-6a90c95.json",
+    "measure/runs/reading_mem_lazy_bundles_20260918/review-a-duel-6a90c95.log"
+  ],
+  "test_strategy_violations": [
+    "A-6 asked for both click orders of Skip and Back; only Skip then Back is tested, and the new guard and its reset survive N2 and N3; see B2-2.",
+    "The runtime safety test leaves the query-host, DATABASE_URL-compare and validation-order branches untested (N13 to N15 survive); see B2-3."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All round-1 Blockers are fixed and bundle-review-b2 meets T-1 to T-3, but validateFixtureSafety accepts '?host=localhost&host=db.example.com' (lazy-bundles-runtime-check.mjs:135)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "8 of 16 own mutations are caught; N2, N3 (Skip guard and reset), N6, N7 (regex tests), N12 and N13 to N15 (safety test) survive."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 61d41f908..HEAD changes only the 5 app files that the round-1 findings name, plus measure files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The Green log and plan.md:123-135 give commands and counts that I reproduced (252 suites, 1819 tests), but the plan line for A-3 claims a local-host requirement that B2-1 breaks."
+    }
+  ]
+}
