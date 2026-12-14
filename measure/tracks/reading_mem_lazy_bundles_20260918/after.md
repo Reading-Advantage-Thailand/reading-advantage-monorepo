@@ -333,3 +333,59 @@ Note: the four hash values that HEAD changed sit in the `packages/` config named
 ### Verdict
 
 AC-6: PASS with one accepted exception (the pin file). NFR-5: PASS, no matching added line under `apps/`. Task 4.3 is closed with this decision. Task 4.4 is started.
+
+## Runtime check (Task 4.4)
+
+Date: 2026-12-14. Label: `bundle-after`, the final build of Task 4.2. No build ran in this task. Script: `apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs`, the fixed-target version of Task 4.1v. Code tree: `HEAD` `b6c0e5433`. The fixed target is `localhost:5544`, database `postgres`, user `postgres`, password `pw`. No password other than `pw` appears in the commands below.
+
+### Steps and commands
+
+Every command ran through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'`. The `docker` command is `podman` with a docker-compatible front end. It prints a notice.
+
+| Step | Command (short form) | Result |
+|---|---|---|
+| 1 | `docker run --rm --name ra-lazy-demo-db -e POSTGRES_PASSWORD=pw -p 5544:5432 docker.io/library/postgres:16` | Foreground process in a background heavy-run job. No `-d` flag. |
+| 2 | `docker exec ra-lazy-demo-db pg_isready -U postgres` | Accepting connections after 1 s. |
+| 3 | `DATABASE_URL` and `DIRECT_DATABASE_URL` set to `postgresql://postgres:pw@localhost:5544/postgres`; `MIGRATION_CEILING_TAG` unset | Set in the shell of steps 4 to 6 and of the server. |
+| 4 | `pnpm --filter reading-advantage db:migrate` | exit 0. |
+| 5 | `SEED_SIZE=small pnpm --filter reading-advantage db:seed` | exit 0; 25 articles. |
+| 6 | `pnpm --filter reading-advantage db:seed:demo` | exit 0; `demo-student-a1` created. |
+| 7 | The `INSERT` of five saved words of section 11 through `docker exec -i ra-lazy-demo-db psql -U postgres -d postgres -v ON_ERROR_STOP=1` | `INSERT 0 5`. |
+| 8 | `psql -U postgres -d postgres` with `SELECT id FROM articles ORDER BY title, id LIMIT 1` and `SELECT id FROM users WHERE username = 'demo-student-a1'` | Article `08cbdca1-6dd4-403a-a4bf-7c9dc19e0acf`; user `99fdfe5f-3722-4eee-b958-1da8d4e65176`. |
+| 9 | `NEXT_DIST_DIR=.next/bundle-after PORT=3111 pnpm exec next start -p 3111` | Port 3111; both database URLs set for the server process only. |
+| 10 | `node scripts/lazy-bundles-runtime-check.mjs --base http://localhost:3111 --dist .next/bundle-after --article <ARTICLE> --user <USER> --username demo-student-a1 --password <demo-login>` | exit 0; no database environment. |
+
+Steps 9 and 10 ran in ONE heavy-run job. The server started with both database URLs set for the server process only. The script ran in a subshell with `env -u` for `DATABASE_URL`, `DIRECT_DATABASE_URL`, and all nine `PG*` variables. `MIGRATION_CEILING_TAG` stayed unset. The runner stopped the server in an exit trap. The script got no `--db-url` and no `--psql` argument: the fixed-target version takes neither.
+
+### Result
+
+```
+lazy-bundles runtime check: base http://localhost:3111, dist .next/bundle-after, article 08cbdca1-6dd4-403a-a4bf-7c9dc19e0acf, user 99fdfe5f-3722-4eee-b958-1da8d4e65176
+PASS R1 14 of 14 phases: heading visible, phase-skeleton 0, marker chunk received, browser POST 0 each
+PASS R2 4 of 4 games: ready element visible, game-loading 0, marker chunk received, browser POST 0 each
+PASS R3 K=3: aborts 4, boundary shown, browser POST 0, setup POST 1, GET 3 after failure, GET 3 and heading visible after reload
+PASS R4 aborts 4, browser POST 1, setup POST 0, GET 1 before Start, GET 1 and rows 1 after failure, GET 1 and phase 1 heading after reload
+PASS R5 game wizardZombie: aborts 2, boundary shown, browser POST 0, setup POST 1, GET 10
+RESULT: 5 of 5 cases passed
+script-exit=0
+```
+
+The script exited 0. No case failed. No fix was made. No product file and no script file changed.
+
+### Cleanup (done)
+
+`docker rm -f ra-lazy-demo-db` printed `ra-lazy-demo-db`. `docker ps -a --filter name=ra-lazy` printed no container (exit 0). Port 3111 was free. Port 5544 was free. `pgrep -x next-server` printed nothing. The exit trap stopped the server. No build folder was deleted: every `.next/bundle-*` folder remains.
+
+### Deviation
+
+The plan says to leave the database container and the server running for the manual verification. `heavy-run` cannot keep a server alive after its job ends: it reaps the process tree of the job. So the runner stops the server in an exit trap and removes the container at the end. The Phase 4 manual verification starts its own container and server.
+
+Two topology details follow the run of 2026-12-14 for Task 3.8. A container started with `docker run -d` died when its heavy-run call ended. So the container ran in the foreground inside a background heavy-run job. `heavy-run` refuses a server alone with exit 2. So `next start` and the script ran in one job. The fixed target replaces the configurable database URL. The container gets `POSTGRES_PASSWORD=pw` and no `POSTGRES_DB`, so its database is `postgres`. Step 7 uses `psql -U postgres -d postgres`.
+
+### Limits (what the script cannot show)
+
+- A failed chunk is a route abort in the browser. It is not a real network failure or a real stale deployment.
+- R3 covers phase 3 only (K=3). Other phases are not tested for a failed chunk.
+- R5 covers one game (`wizardZombie`), the first that passes the isolation check.
+- The look of the loading states under a throttled network stays with the Phase 4 manual verification.
+- The cases check headings and ready elements. They do not check the content of a phase.
