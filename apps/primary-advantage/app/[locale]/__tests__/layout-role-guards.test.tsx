@@ -34,6 +34,11 @@ vi.mock("@/components/shared/app-layout", () => ({
   ),
 }));
 
+// The provider reads the request catalogue on the server; the layout test checks the shell only.
+vi.mock("@/components/providers/locale-provider", () => ({
+  LocaleProvider: ({ children }: { children: React.ReactNode }) => children,
+}));
+
 import AdminLayout from "../admin/layout";
 import TeacherLayout from "../teacher/layout";
 import StudentLayout from "../(student)/student/layout";

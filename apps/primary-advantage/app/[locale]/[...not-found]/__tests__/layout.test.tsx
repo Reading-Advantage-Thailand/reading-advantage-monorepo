@@ -27,6 +27,11 @@ vi.mock("@/components/switchers/theme-switcher-toggle", () => ({
   ThemeToggle: () => <div data-testid="theme-toggle" />,
 }));
 
+// The provider reads the request catalogue on the server; the layout test checks the shell only.
+vi.mock("@/components/providers/locale-provider", () => ({
+  LocaleProvider: ({ children }: { children: React.ReactNode }) => children,
+}));
+
 import NotfoundPageLayout from "../layout";
 
 afterEach(cleanup);

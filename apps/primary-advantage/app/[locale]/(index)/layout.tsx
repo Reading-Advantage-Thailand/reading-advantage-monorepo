@@ -1,3 +1,4 @@
+import { LocaleProvider } from "@/components/providers/locale-provider";
 import { Footer } from "@/components/index/footer";
 import { PublicHeader } from "@/components/nav/public-header";
 import { UserAccountNav } from "@/components/nav/user-account-nav";
@@ -22,6 +23,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   const t = await getTranslations("PublicSite");
 
   return (
+    <LocaleProvider layout="(index)">
     <div className="cq-world cq cq-public flex min-h-screen flex-col">
       <SkipLink />
       <PublicHeader links={user ? [] : indexPageConfig.mainNav}>
@@ -40,5 +42,6 @@ export default async function Layout({ children }: { children: ReactNode }) {
       </main>
       <Footer />
     </div>
+    </LocaleProvider>
   );
 }

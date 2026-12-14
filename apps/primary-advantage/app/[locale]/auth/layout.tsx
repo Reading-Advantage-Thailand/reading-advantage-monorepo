@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Icons } from "@/components/icons";
 import { LocaleSwitcher } from "@/components/switchers/locale-switcher";
 import { Scene } from "@/components/rpg/scene";
+import { LocaleProvider } from "@/components/providers/locale-provider";
 
 /**
  * Layout of the sign-in screens: the gatehouse behind, the brand, the language menu, and the
@@ -19,6 +20,7 @@ export default async function AuthLayout({
 }) {
   const t = await getTranslations("PublicSite");
   return (
+    <LocaleProvider layout="auth">
     <Scene place="gatehouse" className="min-h-screen px-4 py-6">
       <div className="flex items-center justify-between gap-2">
         <Link href="/" className="cq-on-scene flex items-center gap-2">
@@ -33,5 +35,6 @@ export default async function AuthLayout({
       </div>
       <p className="cq-on-scene text-center text-sm">{t("tagline")}</p>
     </Scene>
+    </LocaleProvider>
   );
 }

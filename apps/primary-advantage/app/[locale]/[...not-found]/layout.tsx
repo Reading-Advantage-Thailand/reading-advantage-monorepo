@@ -1,3 +1,4 @@
+import { LocaleProvider } from "@/components/providers/locale-provider";
 import { PublicHeader } from "@/components/nav/public-header";
 import { UserAccountNav } from "@/components/nav/user-account-nav";
 import { LocaleSwitcher } from "@/components/switchers/locale-switcher";
@@ -16,6 +17,7 @@ export default async function NotfoundPageLayout({
 }) {
   const user = await getCurrentUser();
   return (
+    <LocaleProvider layout="[...not-found]">
     <div className="flex min-h-screen flex-col space-y-6">
       <PublicHeader>
         <LocaleSwitcher />
@@ -26,5 +28,6 @@ export default async function NotfoundPageLayout({
         <main className="flex w-full min-w-0 flex-col">{children}</main>
       </div>
     </div>
+    </LocaleProvider>
   );
 }

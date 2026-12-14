@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "@/styles/globals.css";
 import { NextIntlClientProvider, hasLocale, Locale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { layoutNamespaces, selectMessages } from "@/i18n/namespaces";
 import { SCHOOL_TIME_ZONE } from "@reading-advantage/domain/calendar-day";
 import { siteConfig } from "@/configs/site-config";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -114,6 +115,8 @@ export default async function RootLayout({
     notFound();
   }
 
+  const messages = selectMessages(await getMessages(), layoutNamespaces.root);
+
   return (
     <AuthProvider>
       <html
@@ -122,7 +125,7 @@ export default async function RootLayout({
         className={`${fontVariables} overscroll-none`}
       >
         <body className="bg-background min-h-screen font-sans antialiased [--header-height:calc(var(--spacing)*14)]">
-          <NextIntlClientProvider timeZone={SCHOOL_TIME_ZONE}>
+          <NextIntlClientProvider messages={messages} timeZone={SCHOOL_TIME_ZONE}>
             <ThemeProvider
               attribute="class"
               defaultTheme="system"

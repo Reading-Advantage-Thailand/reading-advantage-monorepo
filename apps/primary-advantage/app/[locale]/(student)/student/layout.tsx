@@ -1,3 +1,4 @@
+import { LocaleProvider } from "@/components/providers/locale-provider";
 import AppLayout, { BaseAppLayoutProps } from "@/components/shared/app-layout";
 import { PreviewBanner } from "@/components/student/preview-banner";
 import { ChibiIntroGate } from "@/components/student/chibi-intro-gate";
@@ -20,11 +21,13 @@ export default async function StudentPageLayout({
   const user = await currentUser();
   const mode = studentViewModeFor(user?.role) ?? "student";
   return (
-    <AppLayout area="student">
-      <StudentViewProvider mode={mode}>
-        {mode === "preview" ? <PreviewBanner exitHref={roleHomeFor(user?.role)} /> : null}
-        {mode === "student" ? <ChibiIntroGate>{children}</ChibiIntroGate> : children}
-      </StudentViewProvider>
-    </AppLayout>
+    <LocaleProvider layout="(student)/student">
+      <AppLayout area="student">
+        <StudentViewProvider mode={mode}>
+          {mode === "preview" ? <PreviewBanner exitHref={roleHomeFor(user?.role)} /> : null}
+          {mode === "student" ? <ChibiIntroGate>{children}</ChibiIntroGate> : children}
+        </StudentViewProvider>
+      </AppLayout>
+    </LocaleProvider>
   );
 }
