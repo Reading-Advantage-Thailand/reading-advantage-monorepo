@@ -107,3 +107,28 @@ primary server: row revision 93899722b18c1becd34ccf3497503b00bf747019 differs fr
 ```
 
 `mutations-primary.json` records all 18 individual mutation results. The aggregate revision check remains open because another session advanced the shared HEAD during both mutation batches.
+
+## Review round 3 remediation
+
+This gap-closing round adds inventory-derived probes and a server-consumer assertion. The new tests pass at the current production implementation.
+
+| Test | Coverage |
+|---|---|
+| `checks every client hook site and finite branch against each route control` | Compares finite scanner paths, translated text and `onError` lists against the full control for all five locales. |
+| `checks every inventory server getTranslations path against split and full controls` | Compares finite server translation paths and errors against a full-catalogue control for all five locales. |
+| `renders a real server getTranslations consumer with the full locale catalogue` | Renders the ordering page and checks its title, description and empty-deck message against the effective catalogue. |
+
+### Breakage proofs
+
+The working copy temporarily changed `selectMessages` to return `{}`. The original file was restored before the runs ended. `git diff --stat -- apps/primary-advantage` showed only test changes.
+
+| Test | First failure evidence |
+|---|---|
+| `checks every client hook site and finite branch against each route control` | `locale en, route /: hook text differs from control`; the split value was `Error.title` and the control value was `Something went wrong`. |
+| `checks every inventory server getTranslations path against split and full controls` | `en server app/[locale]/(index)/about/page.tsx:16:768 PublicAbout.meta.title differs from route control`; the split value was the key and the control value was `About us | Primary Advantage`. |
+
+The focused provider suite passed after restoring production code. The full namespace suite passed with 58 tests. ESLint and `check-types` passed before the final server-consumer assertion edit; rerun them before acceptance.
+
+### Remaining test gaps
+
+This task remains `[~]`. The inventory probes do not replace real consumer coverage for both game-host configurations, both `AppLayout` nav areas, `UserAccountNav` role branches, `ChibiIntroGate`, teacher `HelpPanel`, student `CEFREntry`, avatar and task branches, or the staff `StudentPageLayout` preview and `TeacherStudents` exception. These cases need route-chain controls and opened Radix menus where applicable.
