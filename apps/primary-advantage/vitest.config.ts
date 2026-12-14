@@ -17,6 +17,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
+    // Adds the route to missing-message errors in the i18n namespace suite only.
+    setupFiles: ["./vitest.i18n-route-diagnostic.ts"],
     include: ["lib/**/*.{test,spec}.{ts,tsx}", "**/__tests__/**/*.{test,spec}.{ts,tsx}"],
     // next-intl's ESM build imports `next/navigation`, `next/link`, and
     // `next/server` extensionless, which Node ESM cannot resolve in
