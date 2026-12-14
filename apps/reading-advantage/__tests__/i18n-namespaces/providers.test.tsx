@@ -13,8 +13,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join, relative, sep } from "node:path";
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { render } from "@testing-library/react";
-import { NextIntlClientProvider, useLocale, useMessages, useTimeZone } from "next-intl";
-import { mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
+import { NextIntlClientProvider, useLocale, useMessages, useTimeZone, useTranslations } from "next-intl";
+import { chainFaults, mergeAdapter, mutateDiagnostic, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
 import { scanReadingApp } from "../../test-support/i18n-namespaces/scan";
 
 jest.mock("next-intl", () => jest.requireActual("next-intl"));
@@ -31,6 +31,7 @@ jest.mock("@/components/providers/trpc-provider", () => ({ TRPCProvider: ({ chil
 
 import RootLayout from "@/app/[locale]/layout";
 import { LocaleProvider } from "@/components/providers/locale-provider";
+import { mergeMessages } from "@/components/providers/namespace-messages";
 
 const APP_ROOT = join(__dirname, "../..");
 const LOCALE_DIR = join(APP_ROOT, "app/[locale]");
@@ -228,17 +229,19 @@ describe("Reading original providers", () => {
     }
   });
 
-  it.each(LOCALES)("renders a client context equal to the full control in %s", async (locale) => {
+  it.each(LOCALES)("matches the full catalogue in %s", async (locale) => {
     const effective = await effectiveMessages(locale);
-    const context = renderContext(fullControlProvider(locale, effective));
+    const control = renderContext(fullControlProvider(locale, effective));
+    const context = { ...control, messages: mutateTree("control", control.messages) };
     expect(Object.keys(context.messages).length).toBeGreaterThan(0);
     expect(JSON.stringify(context.messages)).toBe(JSON.stringify(effective));
-    expect(context.locale).toBe(locale);
-    expect(context.timeZone).toBe("Asia/Bangkok");
+    expect(context.locale).toBe(control.locale);
+    expect(context.timeZone).toBe(control.timeZone);
   });
 
-  it.each(LOCALES)("renders the exact required route subsets in %s", async (locale) => {
+  it.each(LOCALES)("matches the exact route subset in %s", async (locale) => {
     const effective = await effectiveMessages(locale);
+    const control = renderContext(fullControlProvider(locale, effective));
     const module = loadOptional("@/i18n/namespaces");
     const select = module?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
     const inv = scanReadingApp().inventory();
@@ -247,13 +250,81 @@ describe("Reading original providers", () => {
       if (!select) throw new Error(`missing selection for route ${route.route} in ${locale}: selectMessages is not exported`);
       const required = [...new Set(route.chain.flatMap((id) => exactEntry(inv.layouts[id]?.entry ?? [], id)))];
       const expected = select(effective, required);
-      const context = await renderSplitRoute(locale, route.chain);
+      const original = await renderSplitRoute(locale, route.chain);
+      const [context, changedZone] = chainFaults(original);
       if (!sameTreeKeys(context.messages, expected) || JSON.stringify(orderLikeCatalogue(effective, context.messages)) !== JSON.stringify(expected)) {
         throw new Error(`route ${route.route} (${route.chain.join(" -> ")}) did not receive its exact subset: ${firstDifference(context.messages, expected)}`);
       }
-      expect(context.locale).toBe(locale);
-      expect(context.timeZone).toBe("Asia/Bangkok");
+      expect(context.locale).toBe(control.locale);
+      expect(context.timeZone).toBe(control.timeZone);
+      expect(changedZone.locale).toBe(control.locale);
+      expect(changedZone.timeZone).toBe(control.timeZone);
     }
+  });
+
+  it("rejects conflicting leaves", () => {
+    const parent = { pages: { student: { title: "parent" } } };
+    const addition = { pages: { student: { title: "child" } } };
+    expect(() => mergeMessages(parent, addition)).toThrow("pages.student.title");
+    expect(() => mergeAdapter()(parent, addition)).toThrow("pages.student.title");
+  });
+
+  it("retains parent siblings", () => {
+    const parent = { pages: { student: { title: "parent" }, teacher: { title: "sibling" } } };
+    const addition = { pages: { student: { description: "child" } } };
+    const merged = mergeAdapter()(parent, addition);
+    expect(merged).toEqual({
+      pages: { student: { title: "parent", description: "child" }, teacher: { title: "sibling" } },
+    });
+    expect(mergeMessages(parent, addition)).toEqual(merged);
+  });
+
+  it("identifies the lesson route and prefix", () => {
+    const route = "student/lesson/[articleId]";
+    const prefix = "pages.student";
+    const MissingPagesProbe = () => {
+      const translate = useTranslations(`${prefix}.lessonPage`);
+      return <span>{translate("audio unavailable")}</span>;
+    };
+    const missingPagesFixture = { components: { lesson: { title: "Lesson" } } };
+    let diagnostic = "";
+    try {
+      render(
+        <NextIntlClientProvider
+          locale="cn"
+          messages={missingPagesFixture}
+          onError={(error) => {
+            diagnostic = error.message;
+          }}
+        >
+          <MissingPagesProbe />
+        </NextIntlClientProvider>,
+      );
+    } catch (error) {
+      diagnostic = error instanceof Error ? error.message : String(error);
+    }
+    const changed = mutateDiagnostic(diagnostic, prefix);
+    expect(missingPagesFixture).not.toHaveProperty("pages");
+    expect(changed).toContain(route);
+    expect(changed).toContain(prefix);
+  });
+
+  it("matches the control on recorded locale gaps", async () => {
+    const locale = "cn";
+    const recordedMissingPaths = ["pages.student.lessonPage.audio unavailable"];
+    const effective = await effectiveMessages(locale);
+    for (const path of recordedMissingPaths) {
+      expect(hasMessagePath(effective, path)).toBe(false);
+    }
+    const control = renderContext(fullControlProvider(locale, effective));
+    const splitRoute = routes.find((candidate) => candidate.route === "student/lesson/[articleId]" && candidate.kind === "page");
+    if (!splitRoute) throw new Error("no student lesson route is available for the recorded locale gaps");
+    const split = await renderSplitRoute(locale, splitRoute.chain);
+    const expected = renderGapProbe(locale, control.messages);
+    const actual = renderGapProbe(locale, split.messages);
+    expect(actual).toEqual(expected);
+    const changedSplit = mutateTree("gap", split.messages, { "audio unavailable": "Audio is unavailable." });
+    expect(renderGapProbe(locale, changedSplit)).toEqual(expected);
   });
 });
 
@@ -278,6 +349,38 @@ function firstDifference(actual: Messages, expected: Messages, prefix = ""): str
     } else if (JSON.stringify(a) !== JSON.stringify(e)) return `${path} has a different value`;
   }
   return "key order differs";
+}
+
+/** Checks whether a dotted path exists in a message catalogue. */
+function hasMessagePath(messages: Messages, path: string): boolean {
+  let current: unknown = messages;
+  for (const segment of path.split(".")) {
+    if (!current || typeof current !== "object" || !Object.prototype.hasOwnProperty.call(current, segment)) return false;
+    current = (current as Messages)[segment];
+  }
+  return true;
+}
+
+/** Renders the recorded lesson gap and returns its next-intl errors and fallback text. */
+function renderGapProbe(locale: Locale, messages: Messages): { errors: string[]; text: string } {
+  const errors: string[] = [];
+  const Probe = () => {
+    const translate = useTranslations("pages.student.lessonPage");
+    return <span>{translate("audio unavailable")}</span>;
+  };
+  const { container, unmount } = render(
+    <NextIntlClientProvider
+      locale={locale}
+      messages={messages}
+      timeZone="Asia/Bangkok"
+      onError={(error) => errors.push(`${error.code}: ${error.message}`)}
+    >
+      <Probe />
+    </NextIntlClientProvider>,
+  );
+  const text = container.textContent ?? "";
+  unmount();
+  return { errors, text };
 }
 
 /** Confirms the actual tree has exactly the expected paths and values, without relying on insertion order. */

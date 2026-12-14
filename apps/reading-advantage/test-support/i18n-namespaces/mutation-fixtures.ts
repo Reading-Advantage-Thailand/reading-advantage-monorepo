@@ -19,7 +19,7 @@ export type ReadingHook = (typeof READING_HOOKS)[number];
 export interface ContextCopy {
   messages: Record<string, unknown>;
   locale: string;
-  timeZone: string;
+  timeZone: string | undefined;
 }
 
 /** A scan row of the shape that `normalizeSites` returns. */
@@ -97,8 +97,21 @@ export function mutateTree<T extends Record<string, unknown>>(hook: ReadingHook,
     case "control": // remove a full-control group
       delete copy[Object.keys(copy)[0] as string];
       return copy as T;
-    case "gap": // fill the cn lesson gap with English
-      if (other?.lesson !== undefined) copy.lesson = clone(other.lesson);
+    case "gap": // fill the recorded cn lesson gap with English
+      if (other) {
+        const pages = copy.pages as Record<string, unknown> | undefined;
+        const student = pages?.student as Record<string, unknown> | undefined;
+        const lessonPage = student?.lessonPage as Record<string, unknown> | undefined;
+        if (pages && student && lessonPage) {
+          copy.pages = {
+            ...pages,
+            student: {
+              ...student,
+              lessonPage: { ...lessonPage, ...clone(other) },
+            },
+          };
+        }
+      }
       return copy as T;
     default:
       throw new Error(`hook "${hook}" does not change a message tree`);
