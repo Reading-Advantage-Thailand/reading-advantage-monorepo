@@ -1,33 +1,47 @@
 # Red tests: Task 4.1u
 
-## Failing tests
+## Red result at HEAD without the temporary implementation
 
-The targeted Red command exited 1. The final suite ran 81 tests: 71 passed and 10 failed.
+The targeted command exited 1. It ran 81 tests: 71 passed and 10 failed.
 
-- `uses only the validated argv database fields for every database client`: clients receive a connection string rather than validated fields.
-- `refuses the p%6f database alias before creating any client`: the validator accepts the ambiguous path and creates clients.
-- The differential rows fail for the A4-1 URL, encoded database paths, and raw whitespace.
-- `passes only validated connection fields to clients for p%6f database path`: clients are created for a refused target.
-- `passes only validated connection fields to clients for postgres control`: clients receive the raw URL.
+The failing test names are:
 
-The parser differential table has 46 URL forms. It includes controls, encoded hosts, ports, database names, users, and query keys; duplicate keys; whitespace; plus signs; IPv6; host boundary cases; empty paths; Unicode; and malformed path forms.
+- `uses only the validated argv database fields for every database client`
+- `refuses the p%6f database alias before creating any client`
+- `keeps accepted target fields equal to pg parser for postgresql://postgres:pw@localhost:5544/%70ostgres`
+- `keeps accepted target fields equal to pg parser for postgresql://postgres:pw@localhost:5544/%72a-lazy-x`
+- `keeps accepted target fields equal to pg parser for postgresql://postgres:pw@localhost:5544/p%6fstgres`
+- `keeps accepted target fields equal to pg parser for postgresql://postgres:pw@localhost:5544/p%6fstgres?application_name=lazy review`
+- `keeps accepted target fields equal to pg parser for postgresql://postgres:pw@localhost:5544/` followed by a raw tab and `5544/postgres`
+- `keeps accepted target fields equal to pg parser for postgresql://postgres:pw@localhost:5544/postgres?application_name=lazy review`
+- `passes only validated connection fields to clients for p%6f database path`
+- `passes only validated connection fields to clients for postgres control`
+
+The differential table contains 46 URL forms. It covers control URLs, percent-encoded hosts, ports, database names, users, and query keys; duplicate keys; whitespace; plus signs; IPv6; host boundary cases; empty paths; Unicode; and malformed path forms.
 
 ## Rule for Green
 
-Reject raw whitespace in the URL and percent signs in the database path. Reject escapes that change the decoded host, port, user, or database. Use one validated representation for both the validator and database clients. Refuse invalid targets before calling `createClient`.
+Reject raw whitespace in the URL and percent signs in the database path. Reject escapes that change the decoded host, port, user, or database. Use one validated representation for the validator and both database clients. Refuse invalid targets before calling `createClient`.
 
 For every accepted URL, compare effective `host`, `port`, `database`, and `user` with the installed `pg-connection-string` parser. Require a local host, a non-default port, and `postgres` or a `ra-lazy-` database.
 
-## Lint and types
+## Temporary implementation
 
-ESLint on the test file exited 0 with no warnings. `check-types` exited 0 with no diagnostics.
+The first temporary run failed 2 of 318 tests because the test implementation placed `databaseConfig` at the argument-parser return, not the database-target validator. The client calls also retained their raw-URL options.
 
-## Temporary implementation and mutation proof
+I anchored the temporary field parsing inside `validateDatabaseTarget` and passed that config to both clients. The full scoped suite then passed 19 suites and 319 tests.
 
-The temporary edit used `pg-connection-string` to derive client fields and added whitespace and percent-path rejection. The track suite ran 19 suites and 318 tests. It passed 316 tests and failed 2. The failures were the client-field assertions. This is not a Green pass.
+## Mutation results
 
-The six mutations ran in one scripted loop. M-a exited 0 and survived. M-b failed the differential test on raw tabs and spaces. M-c failed the client-field assertions. M-d failed the encoded database rows. M-e failed the encoded duplicate-host test. M-f failed the zero-client refusal test.
+| Mutation | Failing named test |
+|---|---|
+| M-a: remove the percent-path rejection | `keeps accepted target fields equal to pg parser for .../%70ostgres`; also the `%72a-lazy-x` and `p%6fstgres` rows |
+| M-b: remove raw-whitespace rejection | the differential rows containing the raw tab and raw space |
+| M-c: pass the raw URL to clients | `uses only the validated argv database fields for every database client`; `passes only validated connection fields to clients for postgres control` |
+| M-d: decode the database path in the validator | the differential rows for `%70ostgres`, `%72a-lazy-x`, and `p%6fstgres` |
+| M-e: accept duplicate encoded host keys | `refuses a percent-encoded duplicate host key before creating any client` |
+| M-f: create clients before validation | differential rows for invalid URL forms, including missing and encoded fields |
 
-The M-a run preceded the standalone `p%6fstgres` differential row. That row now fails at the unchanged implementation. Replay M-a after Green.
+Each mutation exited 1 in one scripted loop. The temporary production edit was restored with `git checkout -- apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs`. Production status is clean.
 
-The temporary production edit was restored with `git checkout -- apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs`. The production file has no worktree change.
+ESLint and `check-types` both exited 0.
