@@ -16,6 +16,17 @@ import {
   scanFixture,
   scanReadingApp,
 } from "../../test-support/i18n-namespaces/scan";
+import {
+  READING_HOOKS,
+  activeMutation,
+  chainFaults,
+  mergeAdapter,
+  mutateDiagnostic,
+  mutatePaths,
+  mutateRows,
+  mutateSource,
+  mutateTree,
+} from "../../test-support/i18n-namespaces/mutation-fixtures";
 
 const SCOPED = `"use client";
 import { useScopedI18n } from "@/locales/client";
@@ -332,6 +343,53 @@ describe("i18n scanner: FR-3 input classes", () => {
     const messages = { pages: { student: { a: 1 }, admin: {} }, Overall: { time: "t" } };
     expect(groupPaths(messages, ["pages"])).toEqual(["Overall", "pages.admin", "pages.student"]);
     expect(missingPaths(["pages.student.a", "pages.student.b", "lesson.x"], messages)).toEqual(["lesson.x", "pages.student.b"]);
+  });
+});
+
+
+describe("mutation hooks", () => {
+  const env = {};
+  const rows = normalized(FIXTURES[0].files);
+
+  it("preserves every input when I18N_MUTATION is unset", () => {
+    const paths = ["pages.student", "components.menu"] as const;
+    const tree = { pages: { student: { a: "1" } }, lesson: { b: "2" } };
+    const context = { messages: tree, locale: "en", timeZone: "Asia/Bangkok" };
+    expect(rows.length).toBeGreaterThan(0);
+    expect(activeMutation(env)).toBeUndefined();
+    expect(activeMutation({ I18N_MUTATION: "" })).toBeUndefined();
+    expect(mutatePaths("entry", paths, undefined, env)).toBe(paths);
+    expect(mutateTree("control", tree, tree, env)).toBe(tree);
+    expect(mutateRows(rows, env)).toBe(rows);
+    expect(mutateSource(SCOPED, env)).toBe(SCOPED);
+    expect(mutateDiagnostic("route a, prefix pages.x", "pages.x", env)).toBe("route a, prefix pages.x");
+    expect(chainFaults(context, env)).toEqual([context, context]);
+    const merge = mergeAdapter(env);
+    expect(merge({ a: { b: "1" } }, { a: { c: "2" } })).toEqual({ a: { b: "1", c: "2" } });
+    expect(() => merge({ a: "1" }, { a: "2" })).toThrow(/conflicting leaf at a/);
+  });
+
+  it("rejects an unknown hook name and defines each name once", () => {
+    expect(() => activeMutation({ I18N_MUTATION: "nope" })).toThrow(/unknown I18N_MUTATION "nope"/);
+    expect(new Set(READING_HOOKS).size).toBe(READING_HOOKS.length);
+  });
+
+  it("changes a copy and leaves the input intact when a hook is active", () => {
+    const tree = { pages: { student: { a: "1" } }, lesson: { b: "2" } };
+    const before = JSON.stringify(tree);
+    const control = mutateTree("control", tree, undefined, { I18N_MUTATION: "control" });
+    expect(Object.keys(control)).toEqual(["lesson"]);
+    expect(JSON.stringify(tree)).toBe(before);
+    const paths = ["pages.student.a", "pages.admin"] as const;
+    expect(mutateSource(SCOPED, { I18N_MUTATION: "pathname" })).toContain("usePathname");
+    expect(mutatePaths("entry", paths, "pages.unused", { I18N_MUTATION: "entry" })).toEqual([...paths, "pages.unused"]);
+    expect(paths).toEqual(["pages.student.a", "pages.admin"]);
+    const [extra, zone] = chainFaults({ messages: tree, locale: "en", timeZone: "Asia/Bangkok" }, { I18N_MUTATION: "chain" });
+    expect(extra.messages).toHaveProperty("__fixtureExtra");
+    expect(zone.timeZone).toBe("UTC");
+    expect(JSON.stringify(tree)).toBe(before);
+    const silent = mergeAdapter({ I18N_MUTATION: "conflict" });
+    expect(silent({ a: "1" }, { a: "2" })).toEqual({ a: "2" });
   });
 });
 

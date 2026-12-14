@@ -1,0 +1,330 @@
+/**
+ * Tooling tests of track reading_mem_i18n_namespaces_20260918 (artifact tests, evidence class: tooling).
+ * Run: `node --test "$T/tooling.test.mjs"`.
+ *
+ * Each case runs a script of this folder on fixture JSON in a temporary folder. It checks the exit status and
+ * the named reason. These tests prove the measure tools reject stale, missing, duplicate and false evidence.
+ * They prove nothing about the apps.
+ */
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const T = dirname(fileURLToPath(import.meta.url));
+const REV = "a".repeat(40);
+const LOCALES = ["en", "th"];
+
+const run = (script, args, env = {}) => {
+  const r = spawnSync(process.execPath, [join(T, script), ...args], { encoding: "utf8", env: { ...process.env, ...env } });
+  return { code: r.status, out: r.stdout, err: r.stderr, text: `${r.stdout}\n${r.stderr}` };
+};
+const write = (dir, name, value) => writeFileSync(join(dir, name), typeof value === "string" ? value : JSON.stringify(value));
+
+/** A group that no layout needs. Its size makes the gzip saving of a split larger than the gzip overhead of a boundary. */
+const BIG = { text: Array.from({ length: 400 }, (_, i) => `word${(i * 7919) % 1009}`).join(" ") };
+
+/** Catalogues: Reading has a T-1 child, Primary has a T-2 group. */
+const CATALOGUE = {
+  reading: { pages: { a: { x: "1" }, s: { y: "2" }, teacher: { AssignmentPage: { t: "3" }, Other: { o: "4" } }, admin: { z: "5" }, big: BIG } },
+  primary: { Error: { e: "1" }, Reports: { r: { a: "2" } }, TeacherStudents: { t: "3" }, TeacherOther: { o: "4" }, Admin: { z: "5" }, Big: BIG },
+};
+const ENTRY = {
+  reading: { root: ["pages.a"], "(student)/student": ["pages.teacher", "pages.s"] },
+  primary: { root: ["Error"], "(student)/student": ["Reports.r", "TeacherStudents"] },
+};
+const ROUTES = {
+  reading: [{ file: "app/[locale]/(student)/student/read/page.tsx", route: "student/read", kind: "page", layout: "(student)/student" }],
+  primary: [{ file: "app/[locale]/(student)/student/home/page.tsx", route: "student/home", kind: "page", layout: "(student)/student" }],
+};
+
+const groupsDoc = () => {
+  const doc = { revision: REV };
+  for (const app of ["reading", "primary"]) {
+    doc[app] = { catalogueGroups: [], layouts: {} };
+    for (const [id, required] of Object.entries(ENTRY[app])) doc[app].layouts[id] = { chain: id === "root" ? [] : ["root"], required, chainRequired: required, forbidden: [], serverOnly: [], paths: {} };
+  }
+  return doc;
+};
+
+/** Builds a capture. `objects` are the boundary objects; `boundaries` map a layout to an object index. */
+const capture = (app, { revision = REV, objects = [CATALOGUE[app]], boundaries = [["root", 0]], rows } = {}) => {
+  const base = ROUTES[app].flatMap((r) => LOCALES.map((locale) => ({ locale, file: r.file, route: r.route, kind: r.kind, layout: r.layout, chain: ["root", r.layout], boundaries: boundaries.map(([layout, messages]) => ({ layout, messages })) })));
+  return { app, revision, layouts: ["root", "(student)/student"], locales: LOCALES, effective: { en: 0, th: 0 }, objects, rows: rows ?? base };
+};
+
+/** A temp folder with groups, scans and original captures. */
+function folder(overrides = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "i18n-tooling-"));
+  write(dir, "groups.json", groupsDoc());
+  for (const app of ["reading", "primary"]) {
+    write(dir, `scan-${app}.json`, { revision: REV, routes: ROUTES[app], sites: [] });
+    write(dir, `captured-${app}.json`, overrides[app] ?? capture(app));
+  }
+  return dir;
+}
+
+const measure = (dir, ...args) => run("measure.mjs", [...args, "--dir", dir, "--revision", REV]);
+
+describe("measure.mjs", () => {
+  it("writes the baseline and prints one report for a clean fixture", () => {
+    const dir = folder();
+    const a = measure(dir, "--baseline");
+    assert.equal(a.code, 0, a.text);
+    const first = readFileSync(join(dir, "baseline.json"), "utf8");
+    const b = measure(dir, "--baseline");
+    assert.equal(b.code, 0, b.text);
+    assert.equal(a.out, b.out, "two baseline runs print identical reports");
+    assert.equal(readFileSync(join(dir, "baseline.json"), "utf8"), first);
+    assert.match(a.out, /Catalogue sizes/);
+    assert.match(a.out, /required \(1\): `pages\.a`/);
+  });
+
+  it("rejects a stale capture revision", () => {
+    const dir = folder({ reading: capture("reading", { revision: "b".repeat(40) }) });
+    const r = measure(dir, "--baseline");
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /stale capture/);
+  });
+
+  it("rejects a missing route case", () => {
+    const dir = folder({ primary: capture("primary", { rows: capture("primary").rows.slice(1) }) });
+    const r = measure(dir, "--baseline");
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /missing case en\|app\/\[locale\]\/\(student\)\/student\/home\/page\.tsx/);
+  });
+
+  it("rejects a duplicate row", () => {
+    const rows = capture("reading").rows;
+    const dir = folder({ reading: capture("reading", { rows: [...rows, rows[0]] }) });
+    const r = measure(dir, "--baseline");
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /duplicate row/);
+  });
+
+  it("rejects an empty inventory", () => {
+    const dir = folder({ reading: capture("reading", { objects: [] }) });
+    const r = measure(dir, "--baseline");
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /empty inventory/);
+  });
+
+  it("passes the projected checks on a clean fixture and keeps T-1 and T-2", () => {
+    const dir = folder();
+    assert.equal(measure(dir, "--baseline").code, 0);
+    const g = measure(dir, "--assert-groups", "--projected");
+    assert.equal(g.code, 0, g.text);
+    assert.match(g.out, /exact groups/);
+    const c = measure(dir, "--compare", "--projected");
+    assert.equal(c.code, 0, c.text);
+    assert.match(c.out, /T-3 holds/);
+  });
+
+  it("passes the exact split boundaries and rejects a forbidden path in a student boundary", () => {
+    const clean = {
+      reading: capture("reading", { objects: [CATALOGUE.reading, { pages: { a: { x: "1" } } }, { pages: { s: { y: "2" }, teacher: { AssignmentPage: { t: "3" } } } }], boundaries: [["root", 1], ["(student)/student", 2]] }),
+      primary: capture("primary", { objects: [CATALOGUE.primary, { Error: { e: "1" } }, { Reports: { r: { a: "2" } }, TeacherStudents: { t: "3" } }], boundaries: [["root", 1], ["(student)/student", 2]] }),
+    };
+    const dir = folder(clean);
+    const ok = measure(dir, "--assert-groups");
+    assert.equal(ok.code, 0, ok.text);
+    for (const [app, extra] of [["reading", { pages: { s: { y: "2" }, teacher: { AssignmentPage: { t: "3" }, Other: { o: "4" } } } }], ["primary", { Reports: { r: { a: "2" } }, TeacherStudents: { t: "3" }, TeacherOther: { o: "4" } }]]) {
+      const bad = structuredClone(clean);
+      bad[app].objects[2] = extra;
+      const r = measure(folder(bad), "--assert-groups");
+      assert.notEqual(r.code, 0, `${app} accepted a forbidden sibling`);
+      assert.match(r.text, /forbidden path/);
+    }
+  });
+
+  it("fails the projected check when a student boundary lacks the named exception", () => {
+    const dir = folder();
+    const groups = groupsDoc();
+    groups.reading.layouts["(student)/student"].required = ["pages.s"];
+    write(dir, "groups.json", groups);
+    const r = measure(dir, "--assert-groups", "--projected");
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /named exception pages\.teacher\.AssignmentPage is absent/);
+  });
+
+  it("fails --compare when one route grows by one raw byte, and passes when nothing grows", () => {
+    const dir = folder();
+    assert.equal(measure(dir, "--baseline").code, 0);
+    const same = measure(dir, "--compare");
+    assert.equal(same.code, 0, same.text);
+    const grown = structuredClone(CATALOGUE.reading);
+    grown.pages.a.x = "11";
+    write(dir, "captured-reading.json", capture("reading", { objects: [grown] }));
+    const r = measure(dir, "--compare");
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /T-3 reading en\|.*grows \(raw \d+ -> \d+/);
+  });
+});
+
+/** A valid stored row for one table entry. */
+const goodRow = (e) => ({ case: e.hook, app: e.app, revision: REV, command: `I18N_MUTATION=${e.hook} cmd`, exit: 1, assertion: { title: e.title, status: "failed" }, otherFailed: [], suiteError: false, unmutated: { exit: 0, status: "passed" } });
+const table = (app) => JSON.parse(run("mutations.mjs", ["--list", app]).out);
+
+describe("mutations.mjs --check", () => {
+  const withRows = (app, edit) => {
+    const dir = mkdtempSync(join(tmpdir(), "i18n-mutations-"));
+    const rows = table(app).map(goodRow);
+    edit?.(rows);
+    write(dir, `mutations-${app}.json`, { app, rows });
+    return run("mutations.mjs", ["--check", app, "--dir", dir, "--revision", REV]);
+  };
+
+  it("lists the rows of each app from the plan table", () => {
+    assert.equal(table("reading").length, 19);
+    assert.equal(table("primary").length, 18);
+  });
+
+  it("passes when every row is valid", () => {
+    for (const app of ["reading", "primary"]) {
+      const r = withRows(app);
+      assert.equal(r.code, 0, r.text);
+    }
+  });
+
+  it("rejects a report where the named title passed", () => {
+    const r = withRows("reading", (rows) => { rows[0].assertion.status = "passed"; rows[0].exit = 0; });
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /has status passed, not failed/);
+  });
+
+  it("rejects a report where another title failed", () => {
+    const r = withRows("reading", (rows) => { rows[1].assertion = { title: "some other title", status: "failed" }; rows[1].otherFailed = ["some other title"]; });
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /differs from|unrelated failures/);
+  });
+
+  it("rejects a report with a suite-level error", () => {
+    const r = withRows("primary", (rows) => { rows[2].suiteError = true; });
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /suite failed to run/);
+  });
+
+  it("rejects a row at another revision", () => {
+    const r = withRows("reading", (rows) => { rows[3].revision = "c".repeat(40); });
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /row revision/);
+  });
+
+  it("rejects a missing row and a row whose unmutated run did not pass", () => {
+    const missing = withRows("reading", (rows) => { rows.pop(); });
+    assert.notEqual(missing.code, 0);
+    assert.match(missing.text, /missing row/);
+    const unmutated = withRows("primary", (rows) => { rows[0].unmutated = { exit: 1, status: "failed" }; });
+    assert.notEqual(unmutated.code, 0);
+    assert.match(unmutated.text, /unmutated run did not pass/);
+  });
+});
+
+describe("mutations.mjs --run", () => {
+  /** A stand-in for the app command. FAKE_MODE chooses what the mutated run reports. */
+  const RUNNER = `
+import { writeFileSync } from "node:fs";
+const [app, out, title] = process.argv.slice(2);
+const mode = process.env.FAKE_MODE ?? "ok";
+const named = "matches every layout entry exactly";
+const result = (t, status) => ({ title: t, status });
+let report;
+let code = 0;
+if (!title) {
+  report = { numRuntimeErrorTestSuites: 0, testResults: [{ status: mode === "normal-fails" ? "failed" : "passed", assertionResults: [result(named, mode === "normal-fails" ? "failed" : "passed"), result("another", "passed")] }] };
+  code = mode === "normal-fails" ? 1 : 0;
+} else if (process.env.I18N_MUTATION) {
+  const status = mode === "passed" ? "passed" : "failed";
+  const t = mode === "wrong-title" ? "another" : named;
+  report = { numRuntimeErrorTestSuites: mode === "suite-error" ? 1 : 0, testResults: mode === "suite-error" ? [{ status: "failed", assertionResults: [] }] : [{ status, assertionResults: [result(t, status)] }] };
+  code = mode === "passed" ? 0 : 1;
+} else {
+  report = { testResults: [{ status: "passed", assertionResults: [result(named, "passed")] }] };
+}
+writeFileSync(out, JSON.stringify(report));
+process.exit(code);
+`;
+  const go = (mode) => {
+    const dir = mkdtempSync(join(tmpdir(), "i18n-run-"));
+    write(dir, "runner.mjs", RUNNER);
+    const r = run("mutations.mjs", ["--run", "reading", "entry", "--dir", dir, "--revision", REV], { MUTATIONS_RUNNER: join(dir, "runner.mjs"), FAKE_MODE: mode });
+    return { ...r, dir };
+  };
+
+  it("records a valid row when the named title fails only under the hook", () => {
+    const r = go("ok");
+    assert.equal(r.code, 0, r.text);
+    const row = JSON.parse(readFileSync(join(r.dir, "mutations-reading.json"), "utf8")).rows[0];
+    assert.equal(row.case, "entry");
+    assert.deepEqual(row.assertion, { title: "matches every layout entry exactly", status: "failed" });
+    assert.equal(row.revision, REV);
+  });
+
+  it("refuses false evidence: the title passed, another title failed, a suite error, or the normal suite failed", () => {
+    for (const [mode, reason] of [["passed", /has status passed/], ["wrong-title", /no result for|differs from/], ["suite-error", /suite failed to run/], ["normal-fails", /normal suite did not pass/]]) {
+      const r = go(mode);
+      assert.notEqual(r.code, 0, `${mode} was accepted`);
+      assert.match(r.text, reason, mode);
+    }
+  });
+});
+
+describe("inventory.mjs --check-walk", () => {
+  const scans = { reading: { routes: [...ROUTES.reading, { file: "app/[locale]/(auth)/auth/signin/page.tsx", route: "auth/signin", kind: "page", layout: "(auth)/auth" }], sites: [] }, primary: { routes: [...ROUTES.primary, { file: "app/[locale]/unauthorized/page.tsx", route: "unauthorized", kind: "page", layout: "root" }, { file: "app/[locale]/b/[book]/[n]/page.tsx", route: "b/[book]/[n]", kind: "page", layout: "root" }], sites: [] } };
+  const setup = () => {
+    const dir = mkdtempSync(join(tmpdir(), "i18n-walk-"));
+    for (const app of ["reading", "primary"]) write(dir, `scan-${app}.json`, scans[app]);
+    const w = run("inventory.mjs", ["--write-walk", "--dir", dir]);
+    assert.equal(w.code, 0, w.text);
+    return dir;
+  };
+  const ids = (dir) => [...readFileSync(join(dir, "walk-fixtures.md"), "utf8").matchAll(/^\| `([a-z]+:[^`]+)` \|/gm)].map((m) => m[1]);
+  const walk = (dir, { sha = () => REV, outcome = () => "pass", skip = () => false } = {}) => {
+    const rows = ["| Case | Locale | Candidate | Revision URL | Fixture | Outcome |", "|---|---|---|---|---|---|"];
+    for (const id of ids(dir)) for (const l of ["en", "th", "cn", "tw", "vi"]) {
+      if (skip(id, l)) continue;
+      rows.push(`| \`${id}\` | ${l} | ${sha(id, l)} | https://pa-${REV.slice(0, 7)}---x.run.app | fixture-1 | ${outcome(id, l)} |`);
+    }
+    write(dir, "walk.md", `${rows.join("\n")}\n`);
+  };
+  const check = (dir, extra = []) => run("inventory.mjs", ["--check-walk", "--dir", dir, ...extra]);
+
+  it("generates a matrix with the FR-5 route set", () => {
+    const dir = setup();
+    assert.deepEqual(ids(dir), ["reading:[unknown]", "reading:auth/signin", "reading:student/read", "primary:[unknown]", "primary:b/[book]/[n]", "primary:student/home", "primary:unauthorized"]);
+    assert.doesNotMatch(readFileSync(join(dir, "walk-fixtures.md"), "utf8"), /password|secret/i);
+  });
+
+  it("fails an incomplete fixture matrix with a missing-case reason", () => {
+    const dir = setup();
+    walk(dir);
+    const full = readFileSync(join(dir, "walk-fixtures.md"), "utf8");
+    write(dir, "incomplete.md", full.split("\n").filter((l) => !l.startsWith("| `reading:student/read`")).join("\n"));
+    const r = check(dir, ["--fixtures", join(dir, "incomplete.md")]);
+    assert.notEqual(r.code, 0);
+    assert.match(r.text, /missing case reading:student\/read in the fixture matrix/);
+  });
+
+  it("passes a full matrix with a pass for each case and locale at one candidate", () => {
+    const dir = setup();
+    walk(dir);
+    const r = check(dir);
+    assert.equal(r.code, 0, r.text);
+  });
+
+  it("fails a revision mismatch, a missing locale, a failed case and an empty record", () => {
+    const dir = setup();
+    walk(dir, { sha: (id) => (id === "reading:student/read" ? "d".repeat(40) : REV) });
+    assert.match(check(dir).text, /more than one candidate SHA/);
+    walk(dir, { skip: (id, l) => id === "primary:student/home" && l === "vi" });
+    assert.match(check(dir).text, /walk\.md lacks primary:student\/home in vi/);
+    walk(dir, { outcome: (id, l) => (id === "reading:auth/signin" && l === "th" ? "fail" : "pass") });
+    assert.match(check(dir).text, /outcome "fail", not pass/);
+    write(dir, "walk.md", "");
+    assert.match(check(dir).text, /holds no case rows/);
+    assert.notEqual(check(dir).code, 0);
+  });
+});

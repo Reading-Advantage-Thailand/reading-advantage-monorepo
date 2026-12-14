@@ -94,6 +94,12 @@ const nextJestConfig = createJestConfig(config);
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
 export default async (): Promise<Config> => {
   const resolved = await nextJestConfig();
+  // next/jest ignores node_modules for the transform. The FR-4 provider tests render the real
+  // `NextIntlClientProvider`, and next-intl ships ESM only, so it and its ESM-only dependencies need the transform.
+  const ignore = "/node_modules/(?!.pnpm)(?!(";
+  const patterns = resolved.transformIgnorePatterns ?? [];
+  if (!patterns.some((p) => p.startsWith(ignore))) throw new Error("next/jest changed its transformIgnorePatterns shape");
+  resolved.transformIgnorePatterns = patterns.map((p) => (p.startsWith(ignore) ? p.replace(ignore, `${ignore}next-intl|use-intl|icu-minify|intl-messageformat|@formatjs/[^/]+|`) : p));
   const compilerOptions = readTsconfigOptions(resolve("tsconfig.json"));
   for (const entry of Object.values(resolved.transform ?? {})) {
     if (Array.isArray(entry) && typeof entry[1] === "object" && entry[1] !== null) {

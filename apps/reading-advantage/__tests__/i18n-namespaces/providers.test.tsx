@@ -1,0 +1,226 @@
+/**
+ * FR-4 provider harness for Reading (Task 1.3: the original providers and the full controls).
+ *
+ * The harness resolves the real async layout chain for each localized route and locale, awaits the real
+ * `LocaleProvider`, and renders the real `NextIntlClientProvider` in jsdom. The control is the full effective
+ * catalogue. Only the server request API is adapted: `getMessages` calls the real request config of `i18n.ts`.
+ * Catalogues, client hooks and the provider stay real. `next/font/*` keeps the `next/jest` mock.
+ * With `I18N_CAPTURE_DIR` set, the run also writes `captured-reading.json` for `$T/measure.mjs`.
+ * Without it, the run writes no file. Tasks 2.1 and 2.3 add the split-provider titles to this suite.
+ */
+import { execSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { render } from "@testing-library/react";
+import { NextIntlClientProvider, useLocale, useMessages, useTimeZone } from "next-intl";
+
+jest.mock("next-intl", () => jest.requireActual("next-intl"));
+jest.mock("next-intl/server", () => ({
+  getRequestConfig: (create: unknown) => create,
+  getMessages: async ({ locale }: { locale: string }) => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const config = require("@/i18n.ts").default as (p: { requestLocale: Promise<string> }) => Promise<{ messages: unknown }>;
+    return (await config({ requestLocale: Promise.resolve(locale) })).messages;
+  },
+}));
+jest.mock("@reading-advantage/auth-client", () => ({ AuthProvider: ({ children }: { children: ReactNode }) => children }));
+jest.mock("@/components/providers/trpc-provider", () => ({ TRPCProvider: ({ children }: { children: ReactNode }) => children }));
+
+import RootLayout from "@/app/[locale]/layout";
+import { LocaleProvider } from "@/components/providers/locale-provider";
+
+const APP_ROOT = join(__dirname, "../..");
+const LOCALE_DIR = join(APP_ROOT, "app/[locale]");
+const LOCALES = ["en", "th", "cn", "tw", "vi"] as const;
+type Locale = (typeof LOCALES)[number];
+type Messages = Record<string, unknown>;
+
+/** The layout ids of FR-1 for Reading. The harness rejects a layout that this list lacks. */
+const LAYOUT_IDS = [
+  "root", "(admin)/admin", "(auth)/auth", "(host-proof)", "(index)", "(student)/level", "(student)/settings",
+  "(student)/student", "(system)/system", "(teacher)/teacher", "role-selection",
+] as const;
+
+const ENTRY_NAMES = new Set(["page", "layout", "template", "default", "loading", "error", "not-found", "global-error"]);
+const SKIP_DIRS = new Set(["node_modules", "__tests__", "__test__", "__mocks__"]);
+
+interface RouteCase {
+  file: string;
+  route: string;
+  kind: string;
+  /** The layouts from the root down to the owning layout. */
+  chain: string[];
+}
+
+const toPosix = (p: string): string => p.split(sep).join("/");
+
+/**
+ * Lists the localized route entry files and the layout chain of each.
+ * @returns One case for each entry file under `app/[locale]`, sorted by file.
+ */
+function discoverRoutes(): RouteCase[] {
+  const files: string[] = [];
+  const visit = (dir: string): void => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, e.name);
+      if (e.isDirectory()) {
+        if (!SKIP_DIRS.has(e.name)) visit(full);
+      } else if (/\.[jt]sx?$/.test(e.name) && ENTRY_NAMES.has(e.name.replace(/\.[jt]sx?$/, ""))) files.push(full);
+    }
+  };
+  visit(LOCALE_DIR);
+  return files.sort().map((full) => {
+    const rel = toPosix(relative(LOCALE_DIR, full));
+    const segments = rel.split("/");
+    const base = segments.pop() as string;
+    const chain = ["root"];
+    for (let i = 1; i <= segments.length; i++) {
+      const dir = segments.slice(0, i).join("/");
+      if (["tsx", "jsx", "ts", "js"].some((ext) => existsSync(join(LOCALE_DIR, dir, `layout.${ext}`)))) chain.push(dir);
+    }
+    return {
+      file: `app/[locale]/${rel}`,
+      route: segments.filter((s) => !/^\(.*\)$/.test(s)).join("/") || "/",
+      kind: base.replace(/\.[jt]sx?$/, ""),
+      chain,
+    };
+  });
+}
+
+/** Finds the first element of a component type in an element tree that is not rendered. */
+function findElement(node: ReactNode, type: unknown): ReactElement<Record<string, unknown>> | undefined {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const found = findElement(child, type);
+      if (found) return found;
+    }
+    return undefined;
+  }
+  if (!isValidElement<{ children?: ReactNode }>(node)) return undefined;
+  if (node.type === type) return node as ReactElement<Record<string, unknown>>;
+  return findElement(node.props.children, type);
+}
+
+/** The effective catalogue of a locale: the real request config result. */
+async function effectiveMessages(locale: Locale): Promise<Messages> {
+  return (await import(`@/locales/${locale}`)).default as Messages;
+}
+
+interface Boundary {
+  layout: string;
+  messages: Messages;
+}
+
+/**
+ * Resolves the provider boundary of the original chain for one locale: the real root layout, the real
+ * `LocaleProvider`, and the `messages` prop before client merging.
+ * @param locale The route locale.
+ * @returns The boundary list and the resolved provider element.
+ */
+async function originalChain(locale: Locale): Promise<{ boundaries: Boundary[]; provider: ReactElement<Record<string, unknown>> }> {
+  const tree = await RootLayout({ children: null, params: Promise.resolve({ locale }) });
+  const localeProvider = findElement(tree, LocaleProvider);
+  if (!localeProvider) throw new Error(`root layout renders no LocaleProvider for ${locale}`);
+  const provider = (await LocaleProvider(localeProvider.props as unknown as Parameters<typeof LocaleProvider>[0])) as ReactElement<Record<string, unknown>>;
+  expect(provider.type).toBe(NextIntlClientProvider);
+  return { boundaries: [{ layout: "root", messages: provider.props.messages as Messages }], provider };
+}
+
+/** Layout files below the root that name a provider. The original chain has none. */
+function nestedProviderLayouts(routes: RouteCase[]): string[] {
+  const layouts = [...new Set(routes.flatMap((r) => r.chain))].filter((id) => id !== "root");
+  return layouts.filter((id) => {
+    const dir = join(LOCALE_DIR, id);
+    const file = ["tsx", "jsx", "ts", "js"].map((ext) => join(dir, `layout.${ext}`)).find((f) => existsSync(f));
+    return file !== undefined && /NextIntlClientProvider|LocaleProvider/.test(readFileSync(file, "utf8"));
+  });
+}
+
+interface ContextRead {
+  messages: Messages;
+  locale: string;
+  timeZone: string | undefined;
+}
+
+/** Renders a resolved provider element with a probe child and reads the client context. */
+function renderContext(provider: ReactElement<Record<string, unknown>>): ContextRead {
+  let read: ContextRead | undefined;
+  const Probe = () => {
+    read = { messages: useMessages() as Messages, locale: useLocale(), timeZone: useTimeZone() };
+    return null;
+  };
+  const { unmount } = render(cloneElement(provider, undefined, <Probe />));
+  unmount();
+  if (!read) throw new Error("the probe did not render");
+  return read;
+}
+
+const routes = discoverRoutes();
+
+describe("Reading original providers", () => {
+  it("lists every localized route entry with a layout chain of known layout ids", () => {
+    expect(routes.length).toBeGreaterThan(0);
+    expect(routes.some((r) => r.kind === "page")).toBe(true);
+    const used = new Set(routes.flatMap((r) => r.chain));
+    for (const id of used) expect(LAYOUT_IDS as readonly string[]).toContain(id);
+    expect([...used].sort()).toEqual([...LAYOUT_IDS].sort());
+    expect(new Set(routes.map((r) => r.file)).size).toBe(routes.length);
+  });
+
+  it("keeps the provider at the root layout in the original chain", () => {
+    expect(nestedProviderLayouts(routes)).toEqual([]);
+  });
+
+  it.each(LOCALES)("passes the full effective catalogue at the root boundary in %s", async (locale) => {
+    const effective = await effectiveMessages(locale);
+    expect(Object.keys(effective).length).toBeGreaterThan(0);
+    const { boundaries, provider } = await originalChain(locale);
+    expect(boundaries).toHaveLength(1);
+    expect(JSON.stringify(boundaries[0].messages)).toBe(JSON.stringify(effective));
+    expect(provider.props.locale).toBe(locale);
+    expect(provider.props.timeZone).toBe("Asia/Bangkok");
+  });
+
+  it.each(LOCALES)("renders a client context equal to the full control in %s", async (locale) => {
+    const effective = await effectiveMessages(locale);
+    const { provider } = await originalChain(locale);
+    const context = renderContext(provider);
+    expect(Object.keys(context.messages).length).toBeGreaterThan(0);
+    expect(JSON.stringify(context.messages)).toBe(JSON.stringify(effective));
+    expect(context.locale).toBe(locale);
+    expect(context.timeZone).toBe("Asia/Bangkok");
+  });
+});
+
+const CAPTURE_DIR = process.env.I18N_CAPTURE_DIR;
+
+if (CAPTURE_DIR) {
+  it("writes the Reading provider capture", async () => {
+    const objects: Messages[] = [];
+    const byJson = new Map<string, number>();
+    const intern = (value: Messages): number => {
+      const json = JSON.stringify(value);
+      let id = byJson.get(json);
+      if (id === undefined) {
+        id = objects.length;
+        objects.push(value);
+        byJson.set(json, id);
+      }
+      return id;
+    };
+    const effective: Record<string, number> = {};
+    const rows: { locale: string; file: string; route: string; kind: string; layout: string; chain: string[]; boundaries: { layout: string; messages: number }[] }[] = [];
+    for (const locale of LOCALES) {
+      effective[locale] = intern(await effectiveMessages(locale));
+      const { boundaries } = await originalChain(locale);
+      for (const r of routes) {
+        rows.push({ locale, file: r.file, route: r.route, kind: r.kind, layout: r.chain[r.chain.length - 1], chain: r.chain, boundaries: boundaries.map((b) => ({ layout: b.layout, messages: intern(b.messages) })) });
+      }
+    }
+    mkdirSync(CAPTURE_DIR, { recursive: true });
+    const revision = execSync("git rev-parse HEAD", { cwd: APP_ROOT }).toString().trim();
+    writeFileSync(join(CAPTURE_DIR, "captured-reading.json"), `${JSON.stringify({ app: "reading", revision, layouts: LAYOUT_IDS, locales: LOCALES, effective, objects, rows })}\n`);
+    expect(rows.length).toBe(routes.length * LOCALES.length);
+  }, 300_000);
+}
