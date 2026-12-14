@@ -227,7 +227,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `node "$T/measure.mjs" --assert-groups --app reading` and `node "$T/measure.mjs" --compare --app reading` separately.
   - Require both commands to exit zero. Run each Reading mutation row separately.
   - Run `node "$T/mutations.mjs" --check reading`. Require exit zero.
-- [x] Task: Measure - User Manual Verification 'Phase 2: Reading Advantage' (Protocol in workflow.md).
+- [x] Task: Measure - User Manual Verification 'Phase 2: Reading Advantage' (Protocol in workflow.md). (b234571)
   - Evidence: agent jsdom check, `phase2-verification.md` at b234571 (th and vi, `student/dashboard`, `student/read`, `student/lesson/[articleId]`: 0 differences, 0 empty labels, 0 raw keys, 0 errors).
   - Close this check with the agent’s jsdom comparison and its recorded results. Task 4.3 supplies browser evidence.
   - Inspect the `th` and `vi` jsdom outputs for `student/dashboard`, `student/read` and `student/lesson/[articleId]`.
