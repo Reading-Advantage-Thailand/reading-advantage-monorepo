@@ -14,6 +14,7 @@ import { join, relative, sep } from "node:path";
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { render } from "@testing-library/react";
 import { NextIntlClientProvider, useLocale, useMessages, useTimeZone } from "next-intl";
+import { mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
 
 jest.mock("next-intl", () => jest.requireActual("next-intl"));
 jest.mock("next-intl/server", () => ({
@@ -168,8 +169,12 @@ describe("Reading original providers", () => {
     expect(new Set(routes.map((r) => r.file)).size).toBe(routes.length);
   });
 
-  it("keeps the provider at the root layout in the original chain", () => {
-    expect(nestedProviderLayouts(routes)).toEqual([]);
+  it("puts a provider in each nested layout of the plan table", () => {
+    const expected = [
+      "(admin)/admin", "(auth)/auth", "(host-proof)", "(index)", "(student)/level", "(student)/settings",
+      "(student)/student", "(system)/system", "(teacher)/teacher", "role-selection",
+    ];
+    expect(nestedProviderLayouts(routes)).toEqual(expected);
   });
 
   it.each(LOCALES)("passes the full effective catalogue at the root boundary in %s", async (locale) => {
@@ -182,6 +187,28 @@ describe("Reading original providers", () => {
     expect(provider.props.timeZone).toBe("Asia/Bangkok");
   });
 
+  it("excludes other teacher paths", async () => {
+    const { boundaries } = await originalChain("en");
+    const effective = await effectiveMessages("en");
+    const student = mutateTree("full", boundaries[0].messages, effective);
+    const teacher = student.pages as Messages | undefined;
+    const teacherPaths = teacher?.teacher as Messages | undefined;
+    const siblings = Object.keys(teacherPaths ?? {}).filter((key) => key !== "AssignmentPage");
+    if (siblings.length) throw new Error(`the original provider still sends extra pages.teacher groups: ${siblings.join(", ")}`);
+    expect(Object.keys(student)).not.toEqual(expect.arrayContaining(["admin", "system", "systemLicense"]));
+  });
+
+  it("reconstructs the locale", async () => {
+    const effective = await effectiveMessages("th");
+    const { boundaries } = await originalChain("th");
+    // The selector does not exist yet, so this expected contract reports the missing behavior.
+    const selector = loadOptional("@/i18n/namespaces")?.selectMessages;
+    if (typeof selector !== "function") throw new Error("missing locale selection: selectMessages is not implemented");
+    const selected = (selector as (messages: Messages, paths: readonly string[]) => Messages)(effective, []);
+    expect(mutateTree("partition", selected, effective)).not.toEqual(effective);
+    expect(boundaries[0].messages).toEqual(effective);
+  });
+
   it.each(LOCALES)("renders a client context equal to the full control in %s", async (locale) => {
     const effective = await effectiveMessages(locale);
     const { provider } = await originalChain(locale);
@@ -192,6 +219,16 @@ describe("Reading original providers", () => {
     expect(context.timeZone).toBe("Asia/Bangkok");
   });
 });
+
+/** Loads an optional production module without converting its absence into collection failure. */
+function loadOptional(path: string): Record<string, unknown> | undefined {
+  const appRoot = join(__dirname, "../..");
+  const base = join(appRoot, path.replace(/^@\//, ""));
+  const file = [base, `${base}.ts`, `${base}.tsx`].find((candidate) => existsSync(candidate));
+  if (!file) return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require(file) as Record<string, unknown>;
+}
 
 const CAPTURE_DIR = process.env.I18N_CAPTURE_DIR;
 
