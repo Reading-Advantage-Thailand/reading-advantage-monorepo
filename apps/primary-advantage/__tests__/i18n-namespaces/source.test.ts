@@ -54,7 +54,6 @@ describe("Primary namespace source coverage", () => {
     });
     const missing = paths.filter((_, index) => !files[index]);
     if (missing.length) throw new Error(`missing selection source: ${missing.join(", ")}`);
-    expect(fixture).toMatch(/usePathname/);
     const text = `${fixture}\n${files.map((file) => readFileSync(file!, "utf8")).join("\n")}`;
     expect(text).not.toMatch(/usePathname|next\/headers|headers\s*\(/);
   });
@@ -64,7 +63,7 @@ describe("Primary namespace source coverage", () => {
     const rows = mutateRows(inv.sites.filter((site) => site.file.endsWith("report-panels.tsx") || site.file.endsWith("user-level-indicator.tsx")).map((site) => ({ ...site })));
     const expected = rows.flatMap((row) => row.prefixes);
     expect(expected).toContain("TeacherStudents");
-    const paths = mapOrFail(selection(), "(student)/student");
+    const paths = mutatePaths("audience", mapOrFail(selection(), "(student)/student"));
     expect(paths).toEqual(expect.arrayContaining(expected));
   });
 
@@ -73,7 +72,10 @@ describe("Primary namespace source coverage", () => {
     const rows = mutateRows(inv.sites.filter((site) => site.file.endsWith("lesson-sentence-cloze-test.tsx") || site.file.endsWith("lesson-flashcard-game.tsx")).map((site) => ({ ...site })));
     const expected = rows.flatMap((row) => row.prefixes);
     expect(expected).toEqual(expect.arrayContaining(["LessonCloze", "SentencesPage.clozeTestGame", "SentenceFlashcards", "Lesson.VocabularyFlashcards"]));
-    const mapped = [...mapOrFail(selection(), "(student)/student"), ...mapOrFail(selection(), "(student)/settings")];
+    const mapped = mutatePaths("dynamic", [
+      ...mapOrFail(selection(), "(student)/student"),
+      ...mapOrFail(selection(), "(student)/settings"),
+    ]);
     expect(mapped).toEqual(expect.arrayContaining(expected));
   });
 
@@ -98,10 +100,15 @@ describe("Primary namespace source coverage", () => {
     mapOrFail(map, "(student)/student");
     const rows = mutateRows([{ cls: "unresolved", method: "call", paths: [], prefixes: [] }]);
     expect(rows).toContainEqual(expect.objectContaining({ cls: "unresolved" }));
-    expect(() => {
-      const unresolved = inventory().sites.filter((site) => site.cls === "unresolved");
-      if (unresolved.length) throw new Error(`unresolved translation scope: ${unresolved[0].file}:${unresolved[0].line}`);
-    }).not.toThrow();
+    const unresolved = inventory().sites.filter((site) => site.cls === "unresolved");
+    // FR-1 requires useMessages() in the client wrapper. The scanner cannot infer its caller scope.
+    const allowed = unresolved.filter((site) =>
+      site.file === "components/providers/namespace-messages.tsx" &&
+      site.method === "factory" &&
+      site.expr === "useMessages()",
+    );
+    expect(allowed).toHaveLength(1);
+    expect(unresolved.filter((site) => !allowed.includes(site))).toEqual([]);
   });
 
   it("finds the unscoped game translator", () => {

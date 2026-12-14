@@ -2,11 +2,10 @@
 /**
  * FR-4 provider harness for Primary (Task 1.3: the original providers and the full controls).
  *
- * The harness resolves the real async layout chain for each localized route and locale and renders the real
- * `NextIntlClientProvider` in jsdom. The root provider has no `messages` prop in the original chain, so the
- * harness resolves the implicit prop from the real request result (`i18n/request.ts`, with the `vi` public
- * overlay). The control is the full effective catalogue. Catalogues, the fallback, client hooks and the
- * provider stay real. With `I18N_CAPTURE_DIR` set, the run also writes `captured-primary.json` for
+ * The harness resolves the real async root layout and renders its provider in jsdom. It compares explicit
+ * root selection with the full effective catalogue. The request config applies the `vi` public overlay.
+ * Catalogues, fallback, client hooks and provider stay real. With `I18N_CAPTURE_DIR` set, the run writes
+ * `captured-primary.json` for
  * `$T/measure.mjs`. Without it, the run writes no file. Tasks 3.1 and 3.3 add the split-provider titles.
  */
 import { execSync } from "node:child_process";
@@ -19,7 +18,16 @@ import { NextIntlClientProvider, useLocale, useMessages, useTimeZone } from "nex
 import { APP_ROOT, PRIMARY_SCAN_CONFIG, groupPaths, scanPrimaryApp } from "../../test-support/i18n-namespaces/scan";
 import { mutateProps, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
 
-vi.mock("next-intl/server", () => ({ getRequestConfig: (create: unknown) => create, getTranslations: vi.fn() }));
+const REQUEST_STATE = vi.hoisted(() => ({ locale: "en" }));
+
+vi.mock("next-intl/server", () => ({
+  getRequestConfig: (create: unknown) => create,
+  getTranslations: vi.fn(),
+  getMessages: async () => {
+    const { default: config } = await import("@/i18n/request") as { default: RequestConfigFn };
+    return (await config({ requestLocale: Promise.resolve(REQUEST_STATE.locale) })).messages;
+  },
+}));
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "--font-test", className: "font-test" }) }));
 vi.mock("next/font/google", () => {
   const font = () => ({ variable: "--font-test", className: "font-test" });
@@ -127,6 +135,7 @@ interface Boundary {
  * @returns The boundary list, the root provider element and whether its `messages` prop was implicit.
  */
 async function originalChain(locale: Locale): Promise<{ boundaries: Boundary[]; provider: ReactElement<Record<string, unknown>>; implicit: boolean }> {
+  REQUEST_STATE.locale = locale;
   const tree = await RootLayout({ children: null, params: Promise.resolve({ locale }) });
   const provider = findElement(tree, NextIntlClientProvider);
   if (!provider) throw new Error(`root layout renders no NextIntlClientProvider for ${locale}`);
@@ -135,7 +144,7 @@ async function originalChain(locale: Locale): Promise<{ boundaries: Boundary[]; 
   return { boundaries: [{ layout: "root", messages }], provider, implicit };
 }
 
-/** Layout files below the root that name a provider. The original chain has none. */
+/** Layout files below the root that name a provider. */
 function nestedProviderLayouts(routes: RouteCase[]): string[] {
   const layouts = [...new Set(routes.flatMap((r) => r.chain))].filter((id) => id !== "root");
   return layouts.filter((id) => {
@@ -226,12 +235,12 @@ describe("Primary original providers", () => {
     }
   });
 
-  it.each(LOCALES)("resolves the implicit root messages from the real request result in %s", async (locale) => {
+  it.each(LOCALES)("resolves explicit root messages from the real request result in %s", async (locale) => {
     const effective = await effectiveMessages(locale);
     const { boundaries, provider, implicit } = await originalChain(locale);
-    expect(implicit).toBe(true);
+    expect(implicit).toBe(false);
     expect(boundaries).toHaveLength(1);
-    expect(JSON.stringify(boundaries[0].messages)).toBe(JSON.stringify(effective));
+    expect(JSON.stringify(boundaries[0].messages)).toBe(JSON.stringify(selectRoot(effective)));
     expect(provider.props.timeZone).toBe("Asia/Bangkok");
   });
 
@@ -272,12 +281,14 @@ describe("Primary original providers", () => {
     }
   });
 
-  it.each(LOCALES)("renders a client context equal to the full control in %s", async (locale) => {
+  it.each(LOCALES)("renders the root selection with a full-catalogue control in %s", async (locale) => {
     const effective = await effectiveMessages(locale);
     const { boundaries, provider } = await originalChain(locale);
     const context = renderContext(provider, locale, boundaries[0].messages);
+    const fullControl = renderContext(provider, locale, effective);
     expect(Object.keys(context.messages).length).toBeGreaterThan(0);
-    expect(JSON.stringify(context.messages)).toBe(JSON.stringify(effective));
+    expect(JSON.stringify(context.messages)).toBe(JSON.stringify(selectRoot(effective)));
+    expect(JSON.stringify(fullControl.messages)).toBe(JSON.stringify(effective));
     expect(context.locale).toBe(locale);
     expect(context.timeZone).toBe("Asia/Bangkok");
   });
