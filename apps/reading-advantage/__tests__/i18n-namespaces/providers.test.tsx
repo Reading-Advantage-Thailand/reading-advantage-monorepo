@@ -389,7 +389,7 @@ describe("Reading original providers", () => {
           cefr_level: "A1",
           license_id: null,
         });
-        const shell = await AppLayout({ mainNavConfig: [], disableSidebar: true, disableLeaderboard: true, disableProgressBar: true });
+        const shell = await AppLayout({ mainNavConfig: [{ title: "home", href: "/" }], disableSidebar: true, disableLeaderboard: true, disableProgressBar: true });
         expect(await renderConsumer(locale, roleRoute.chain, shell)).toEqual(
           renderControlConsumer(locale, effective, shell),
         );
