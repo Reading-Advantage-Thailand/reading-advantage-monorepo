@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+run_id: 11168
+role: closeout
+status: blocked
+track: reading_mem_lazy_bundles_20260918
+phase: track closeout
+commits: chore(measure): archive reading_mem_lazy_bundles (track_id: reading_mem_lazy_bundles_20260918)
+tests_run: Doctor exit 0; Reading Jest exit 0; closeout and role gate failed.
+files: measure/archive/reading_mem_lazy_bundles_20260918/; measure/tracks.md; measure/runs/reading_mem_lazy_bundles_20260918/
+plan_updates: Task 4.6 records final acceptance and the archive. Two Phase 4 tasks cite c36ad31.
+known_failures: The checker matches the unchanged Chibi references. The generated check has no configuration.
+handoff: Orchestrator: authorize editing the Chibi references or correct the checker? Supply the generated freshness command or configure measure/gates.json.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

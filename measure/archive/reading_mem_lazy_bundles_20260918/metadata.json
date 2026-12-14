@@ -1,12 +1,13 @@
 {
   "track_id": "reading_mem_lazy_bundles_20260918",
   "type": "chore",
-  "status": "in_progress",
+  "status": "done",
   "created_at": "2026-09-18T00:00:00Z",
   "updated_at": "2026-12-14T00:00:00Z",
   "description": "Lazy lesson bundles from the 2026-09-18 memory audit (item 5): next/dynamic for the 14 lesson phases and the four phase-10 games, lazy recharts on the student dashboard, MUI Rating subpath imports, lodash removal on student paths, and a recorded bundle baseline and after measurement.",
   "estimated_tasks": 29,
   "actual_tasks": null,
   "deviation_notes": "",
-  "escalation": "fifth bounded round 4.1v by PM board decision of 2026-12-14: the runtime check script uses one fixed disposable target and no database URL, which removes the URL parser class found in four earlier forms; no further round after 4.1v; findings after it go to tech debt"
+  "escalation": "fifth bounded round 4.1v by PM board decision of 2026-12-14: the runtime check script uses one fixed disposable target and no database URL, which removes the URL parser class found in four earlier forms; no further round after 4.1v; findings after it go to tech debt",
+  "completed": "2026-12-14"
 }

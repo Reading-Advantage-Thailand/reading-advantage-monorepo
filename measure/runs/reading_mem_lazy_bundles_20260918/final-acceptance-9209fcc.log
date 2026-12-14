@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: fail
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: PROJECT_LINT exit 0 with 0 errors and 75 warnings; PROJECT_CHECKS exit 0 with no diagnostics; PROJECT_TESTS exit 0 with 238 passed and 14 skipped of 252 suites and 1886 passed and 14 skipped of 1900 tests; bash measure/doctor.sh exit 0; role gate exit 1 only for F-1
+files_changed: measure/runs/reading_mem_lazy_bundles_20260918/final-acceptance-9209fcc.json; measure/runs/reading_mem_lazy_bundles_20260918/final-acceptance-9209fcc.log
+plan_updates: none
+known_failures: F-1 Blocker A6 registry accuracy at measure/tracks.md:52-53; the note says Phase 1 Task 1.1 is in progress and omits the failed Review A tooling state
+handoff: Route F-1 to the owning build session. Update the registry to the current phase and Review A tooling state before another final-acceptance run. All project gates pass. The product has no open Blocker. Deviation: the skill asks for a family other than the phase acceptance family. Kimi did the four phase acceptances. The only other eligible family is metered deepseek and needs owner money approval. Kimi wrote none of the change. Red used openai. Green used claude and openai. The orchestrator independence rule is met.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
