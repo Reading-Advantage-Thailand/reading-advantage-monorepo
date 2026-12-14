@@ -588,9 +588,15 @@ async function compareSite(
     const template = message && typeof message === "object"
       ? (message as Messages)[key]
       : undefined;
-    const args: Record<string, string | number> = {};
-    for (const [, name] of String(template ?? "").matchAll(/\{([A-Za-z_]\w*)(?:,[^{}]*)?\}/g)) {
-      args[name] = name.toLowerCase().includes("count") || name.toLowerCase().includes("number") ? 2 : "fixture";
+    const args: Record<string, string | number | Date> = {};
+    for (const [, name, format] of String(template ?? "").matchAll(/\{\s*([A-Za-z_]\w*)\s*(?:,\s*(plural|selectordinal|number|date|time|select)\s*,)?/g)) {
+      args[name] = format === "plural" || format === "selectordinal" || format === "number"
+        ? 2
+        : format === "date" || format === "time"
+          ? new Date("2026-12-15T00:00:00.000Z")
+          : format === "select"
+            ? "other"
+            : "fixture";
     }
     const Probe = () => {
       const translate = useTranslations(scope);
