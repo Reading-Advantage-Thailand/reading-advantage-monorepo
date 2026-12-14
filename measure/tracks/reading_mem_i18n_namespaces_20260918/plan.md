@@ -119,13 +119,13 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 1: Baseline and strategy
 
-- [x] Task 1.1: Record the unchanged application baseline. (ad0f1aa17)
+- [x] Task 1.1: Record the unchanged application baseline. ad0f1aa17
   - Evidence: `baseline.md` at `ad0f1aa17`. `START=9dfc80362e74e954e4a92ca7586f939ad086daa1`. Reading jest, Reading check-types, Primary vitest and Primary check-types each exited 0. The failure lists are empty.
   - Record `git rev-parse HEAD` as `START` in `baseline.md`.
   - Run `pnpm --dir apps/reading-advantage test --runInBand` and `pnpm --dir apps/reading-advantage check-types` separately.
   - Run `pnpm --dir apps/primary-advantage test` and `pnpm --dir apps/primary-advantage check-types` separately.
   - Record failures by file and diagnostic.
-- [x] Task 1.2: Green (tooling) — Build the independent source helper and characterization fixtures. (43048c621)
+- [x] Task 1.2: Green (tooling) — Build the independent source helper and characterization fixtures. 43048c621
   - Evidence: `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/scan` exit 0 and `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/scan` exit 0 at `43048c621`. Both `check-types` runs exit 0 with the new files. Evidence class: scanner characterization (artifact test, not app behavior). Primary uses `oxc-parser`; Reading uses `typescript5` with `resolveSpecifier` and `listValueEdges`. Reading Jest mapper unchanged.
   - Place each reusable scanner at `test-support/i18n-namespaces/scan.ts` in its app.
   - Add `__tests__/i18n-namespaces/scan.test.ts` in each app. Cover every FR-3 input class, including an unresolved fixture.
@@ -138,7 +138,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Require both commands to pass. Export the classified rows as JSON only during explicit capture.
   - Create `$T/inventory.mjs` for a one-time comparison with filesystem routes and independent call-site discovery.
   - Keep all imports from track files out of app tests.
-- [x] Task 1.2b: Measure — Record the namespace inventory. (ffa61300e)
+- [x] Task 1.2b: Measure — Record the namespace inventory. ffa61300e
   - Evidence: captures at `43048c621` with `I18N_CAPTURE_DIR` set, then unset. `node "$T/inventory.mjs" --check-parity` exit 0. `node "$T/inventory.mjs" --list --markdown` exit 0: call sites, route files and edges match the independent text search and the filesystem. `groups.json` and `inventory.md` at `ffa61300e`. Root consumers recorded: Reading `__test__/structural-ux-shell-part2.test.ts`, Primary `app/[locale]/__tests__/time-zone.test.ts`. Raw `scan-*.json` captures stay local and uncommitted.
   - Repeat the scan commands with `I18N_CAPTURE_DIR="$PWD/$T"` exported. Then unset it.
   - Run `node "$T/inventory.mjs" --check-parity`. Require identical normalized fixture results from both scanners.
@@ -146,7 +146,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Record file:line, expression, finite alternatives, route, layout, server/client context and locale gaps in `inventory.md`.
   - Run `rg -l 'app/\[locale\]/layout|RootLayout' apps/{reading,primary}-advantage -g '*.test.*'`.
   - Record root consumers, including Reading `__test__/structural-ux-shell-part2.test.ts` and Primary `app/[locale]/__tests__/time-zone.test.ts`.
-- [x] Task 1.3: Green (tooling) — Prove capture and measurement before production edits. (ccfa94681)
+- [x] Task 1.3: Green (tooling) — Prove capture and measurement before production edits. ccfa94681
   - Evidence: `node --test "$T/tooling.test.mjs"` exit 0 (22 tests). Both scan suites exit 0. Both capture commands exit 0 twice. `measure.mjs --baseline` ran twice with byte-identical reports. `inventory.mjs --check-parity`, `--check-exceptions`, `measure.mjs --assert-groups --projected` and `--compare --projected` exit 0. Both full app suites and both `check-types` exit 0 with no failure. No additional T-1 or T-2 conflict exists, so the spec holds no new exception. Numbers, versions, commands and group lists are in `baseline.md` (`e49564c8a`). Evidence class: tooling and measurement (artifact tests); provider tests prove only the original chain. The Reading `jest.config.ts` now transforms `next-intl` and its ESM-only dependencies.
   - Add the FR-4 provider tests in each app. Start with original providers and full controls.
   - Create both `test-support/i18n-namespaces/mutation-fixtures.ts` files. Read `I18N_MUTATION` only in these helpers.
@@ -171,7 +171,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - For any additional verified conflict, add a narrow exception to the spec with its file and line.
   - Commit that amendment separately as documentation. Update the independent inventory. Repeat the projection and continue without escalation.
   - Reject unsupported additions. Resolve projected growth before Phase 2.
-- [x] Task 1.4: Measure — Hand off the walk fixtures. (0fa61d1ed)
+- [x] Task 1.4: Measure — Hand off the walk fixtures. 0fa61d1ed
   - Evidence: `walk-fixtures.md` at `0fa61d1ed`, generated by `node "$T/inventory.mjs" --write-walk` from the FR-5 route set of the scans (data sources, roles, expected redirects, visible label groups, fixture IDs, no credential). `node "$T/inventory.mjs" --check-walk --fixtures <matrix without one case>` exit 1 with `missing case reading:student/read/[articleId] in the fixture matrix`. The same failure and the full-matrix pass are cases of `tooling.test.mjs` (exit 0). The environment-specific IDs stay `to record before Task 4.3`. The fixture matrix and the provider findings go to the strategy role in the report; this role did not edit `test-strategy.md`.
   - Generate `walk-fixtures.md` from the FR-5 route set. Record data sources, roles, expected redirects and visible labels.
   - Reading: the agent starts the local database with `pnpm db:start`.
@@ -181,13 +181,13 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Complete environment-specific IDs before Task 4.3 visits each case. Keep credentials out of the record.
   - Give the fixture matrix and provider findings to the strategy role. Only that role edits `test-strategy.md`.
   - Test `node "$T/inventory.mjs" --check-walk` against an incomplete fixture. Require a missing-case failure.
-- [x] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md). (b7462b25d)
+- [x] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md). b7462b25d
   - Evidence: PM accepted 2026-12-14 on labels.mjs at e49564c8a; render walk in Task 4.3
   - `node "$T/labels.mjs"` checked catalogue paths only. See `baseline.md`, section “Phase 1 manual verification: agent portion”.
 
 ## Phase 2: Reading Advantage
 
-- [x] Task 2.1: Red — Reading selection and coverage. (46616fd7f, 403dcd7b3, c2eae4b88, 742fc319f, 8c8ffca18, 1caf895d1, 881d58706, dbf46ad36)
+- [x] Task 2.1: Red — Reading selection and coverage. 46616fd7f, 403dcd7b3, c2eae4b88, 742fc319f, 8c8ffca18, 1caf895d1, 881d58706, dbf46ad36
   - Replace `keeps the provider at the root layout in the original chain` in `providers.test.tsx`.
   - Name its replacement `puts a provider in each nested layout of the plan table`.
   - Require `nestedProviderLayouts(routes)` to equal the nested Reading layouts in the production file table.
@@ -201,12 +201,12 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Cover unscoped keys, scoped wrappers, indirect arguments, locale gaps and server-only calls.
   - Evidence: `red-tests-2-1.md`; exact command exited 1 with the named selection failures and extra provider groups.
   - Retry evidence: corrected tests pass on Green commit `841b12841`; they fail with named selection defects on baseline `b7462b25d`. See `red-tests-2-1.md`.
-- [x] Task 2.2: Green — Reading map and providers. (841b12841)
+- [x] Task 2.2: Green — Reading map and providers. 841b12841
   - Implement FR-1 through FR-3 in Reading. Connect the independent check to Jest.
   - Preserve the `getMessages({ locale })` contract. Update `components/providers/locale-provider.test.tsx` for explicit selection.
   - Repeat Task 2.1. Require exit zero.
   - Evidence: at `e7b006098`, `jest --runInBand i18n-namespaces components/providers` exit 0 (59 passed), full Reading `jest --runInBand` exit 0 (1952 passed, 14 skipped), `check-types` exit 0, eslint on the changed files exit 0 (1 old warning). Evidence class: provider integrity and source guard (app tests).
-- [x] Task 2.3: Red — Reading runtime coverage. (d2d3c16d4, 968386297)
+- [x] Task 2.3: Red — Reading runtime coverage. d2d3c16d4, 968386297
   - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 2.4.
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
@@ -227,7 +227,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `node "$T/measure.mjs" --assert-groups --app reading` and `node "$T/measure.mjs" --compare --app reading` separately.
   - Require both commands to exit zero. Run each Reading mutation row separately.
   - Run `node "$T/mutations.mjs" --check reading`. Require exit zero.
-- [x] Task: Measure - User Manual Verification 'Phase 2: Reading Advantage' (Protocol in workflow.md). (b234571)
+- [x] Task: Measure - User Manual Verification 'Phase 2: Reading Advantage' (Protocol in workflow.md). b234571
   - Evidence: agent jsdom check, `phase2-verification.md` at b234571 (th and vi, `student/dashboard`, `student/read`, `student/lesson/[articleId]`: 0 differences, 0 empty labels, 0 raw keys, 0 errors).
   - Close this check with the agent’s jsdom comparison and its recorded results. Task 4.3 supplies browser evidence.
   - Inspect the `th` and `vi` jsdom outputs for `student/dashboard`, `student/read` and `student/lesson/[articleId]`.
