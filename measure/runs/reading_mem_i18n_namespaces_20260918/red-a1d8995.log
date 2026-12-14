@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+baseline_sha: b7462b25d9ea88eab0366e744d07e64437b39533
+role_base_sha: 90f9ef268b05152b9b46a5e5d95f86f8fbecedd2
+head_sha: a1d8995ec7ae10107c2a64311152e88735660212
+run_id: 11251
+commits: 5c4561ff8e726871792d24da15695dfc76f9f05a (test fix); a1d8995ec7ae10107c2a64311152e88735660212 (retry evidence and plan)
+tests_run: target Jest exit 0 (55 passed); capture Jest exit 0 (21 passed); measure assert-groups exit 0; measure compare exit 0; chain and control mutations each recorded only their named title; check-types and eslint exit 0
+files_changed: apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx; measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md
+plan_updates: Task 2.3 remains [x], with retry test commit SHA; Task 2.4 remains [~]
+known_failures: The role-gate RED_TEST_COMMAND passes against Green's route-diagnostic implementation; this retry gate failure is expected. One initial measure command omitted T and failed with Cannot find module '/measure.mjs'; corrected commands passed.
+handoff: Continue Task 2.4. Keep the exact mutation titles and the full per-route provider-chain capture.
+gate: FAIL (expected for a Red retry on Green code): RED_TEST_COMMAND failed (expected failure, exit 0). Test Suites: 3 passed, 3 total; Tests: 51 passed, 51 total. No test failure output.
+END_MEASURE_AGENT_RESULT

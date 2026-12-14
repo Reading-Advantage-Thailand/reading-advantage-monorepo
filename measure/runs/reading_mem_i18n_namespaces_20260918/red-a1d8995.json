@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "run_id": 11251,
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "90f9ef268b05152b9b46a5e5d95f86f8fbecedd2",
+  "recorded_head_sha": "a1d8995ec7ae10107c2a64311152e88735660212",
+  "status": "fail",
+  "defects": {
+    "capture_chain": "Confirmed and fixed: capture previously wrote only root messages; it now records every real provider boundary in the route chain.",
+    "mutation_titles": "Confirmed and fixed: parameterized names had locale suffixes; each required exact title is now a single test looping over locales."
+  },
+  "commands": [
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers",
+      "exit": 0,
+      "result": "4 suites and 55 tests passed"
+    },
+    {
+      "command": "I18N_CAPTURE_DIR=\"$PWD/$T\" pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers",
+      "exit": 0,
+      "result": "1 suite and 21 tests passed; capture written"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --assert-groups --app reading",
+      "exit": 0,
+      "result": "475 cases and 165 student-chain cases checked"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --compare --app reading",
+      "exit": 0,
+      "result": "T-3 holds; no case grows in raw or gzip bytes"
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --run reading chain",
+      "exit": 0,
+      "result": "only matches the exact route subset failed under mutation; normal run passed"
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --run reading control",
+      "exit": 0,
+      "result": "only matches the full catalogue failed under mutation; normal run passed"
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage check-types",
+      "exit": 0
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx",
+      "exit": 0
+    }
+  ],
+  "gate": {
+    "exit": 1,
+    "output": [
+      "FAIL: RED_TEST_COMMAND failed (expected failure, exit 0): /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces'",
+      "FAIL:",
+      "Test Suites: 3 passed, 3 total",
+      "Tests: 51 passed, 51 total",
+      "Ran all test suites matching i18n-namespaces."
+    ],
+    "expected_retry_outcome": "The corrected test suite passes on Green's code, so the failing-first mid-red gate rejects this retry as expected."
+  },
+  "commits": [
+    "5c4561ff8e726871792d24da15695dfc76f9f05a",
+    "a1d8995ec7ae10107c2a64311152e88735660212"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ]
+}
