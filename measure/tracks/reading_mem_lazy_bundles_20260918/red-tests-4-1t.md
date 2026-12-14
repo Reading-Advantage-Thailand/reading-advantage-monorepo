@@ -86,3 +86,25 @@ With this temporary implementation, the full targeted set passed: 19 suites and 
 Green notes: enforce the database rule before creating the database client. Reject remote `--base` before creating the API client. Reject a wrong username before writes. Keep the existing non-zero failure result. Do not change the bar for this Red task; its tests pass at HEAD and need mutation proof.
 
 The disposable database rule is exact: explicit port, port is not 5432, and database name equals `postgres` or begins `ra-lazy-`. The accepted control is `postgresql://postgres:pw@localhost:5544/postgres`. Missing port or database must fail even when `PGPORT` or `PGDATABASE` supplies a value.
+
+## Mutation proof
+
+Each mutation ran through the target Jest command. Each mutation failed its named test. The runtime mutations used the temporary validator described above. The bar mutations used the unchanged production validator and bar.
+
+| Mutation | Derived breakage | Catching test |
+|---|---|---|
+| R3 | Give phase 13 the wrong article prop, based on the report’s wrong chat/article wiring. | `passes phase identity, content, and completion to phase 13, then saves its user and article IDs` |
+| R4 | Give phase 14 the user ID as its article ID, based on the report’s summary data mutation. | `passes phase identity, content, and completion to phase 14, then saves its user and article IDs` |
+| R16 | Delay Back target prefetch until after the fade begins. | `starts Back prefetch before fade and restores visible content after true`; `...after false`; `...after rejected` |
+| R17 | Delay Start target prefetch. | `starts Start destination prefetch before the fade`; `starts phase 2 prefetch before the new-lesson POST` |
+| R20 | Await the phase 14 chunk before Skip proceeds. | `does not wait for the phase-14 chunk before Skip destination and lesson save` |
+| R21 | Omit the successful Back fade reset. | `starts Back prefetch before fade and restores visible content after true`; `...after false` |
+| X11 | Return zero when `runCases` reports failure. | `returns a non-zero result when an injected case fails` |
+| X12 | Disable the local server check. | `validates --base host and scheme before creating a remote API client: http://db.example.com:3111`; same test with `https://db.example.com:3111` |
+| Wrong username | Remove the username refusal. | `refuses a wrong --username before login or any fixture write` |
+| Port 5432 | Permit the default PostgreSQL port. | `refuses default PostgreSQL port regardless of PG environment defaults` |
+| Missing database | Permit a URL with no database and no environment default. | `refuses a missing database name without environment defaults` |
+| PGPORT fallback | Permit a URL with no explicit port. | `refuses missing explicit port regardless of PG environment defaults` |
+| PGDATABASE fallback | Permit the environment database to fill an omitted path. | `refuses missing explicit database regardless of PG environment defaults` |
+
+The restored Red run exited 1: 19 suites (18 passed, 1 failed), 268 tests (263 passed, 5 failed). All five failures cover the disposable database rule. The mutation run ended with an empty app status after it restored both production files.
