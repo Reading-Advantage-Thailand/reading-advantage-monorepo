@@ -74,7 +74,10 @@ describe("Reading namespace source coverage", () => {
     const chain = ["root", "(student)/level", "(student)/settings", "(student)/student"] as const;
     const expected = [...new Set(chain.flatMap((id) => exactEntry(inv.layouts[id]?.entry ?? [], id)))].sort();
     const map = loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined;
-    const actual = [...new Set(chain.flatMap((id) => mapOrFail(map, id)))].sort();
+    const actual = [...new Set(chain.flatMap((id) => {
+      const paths = mapOrFail(map, id);
+      return id === "(student)/student" ? mutatePaths("map", paths) : paths;
+    }))].sort();
     expect(expected.length).toBeGreaterThan(0);
     expect(actual).toEqual(expected);
     expect(mapOrFail(map, "(student)/level")).toContain("components.levelTestChat");
