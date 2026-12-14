@@ -1,0 +1,23 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: partial
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3 Primary runtime coverage, review round 3 remediation
+route: openai/gpt-6-luna#high
+run_id: 11287
+phase_base_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+baseline_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+role_base_sha: e44086875958622d00bcceecec6023c0ae973841
+resulting_head: 369dd5ba1247e0a52a3efbe5b0790c916cbeda27
+red_kind: gap_closing
+commits: 330f534c8c24fb5cf3f25e703020b6d89a7c4e36, 369dd5ba1247e0a52a3efbe5b0790c916cbeda27
+tests: Primary i18n-namespaces 58 passed; changed-test eslint passed; Primary check-types passed. `selectMessages` neutralization failed both inventory probe titles, then was restored.
+files: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx, measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md, measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-3.md, measure/runs/reading_mem_i18n_namespaces_20260918/red-369dd5ba1.log
+gaps: inventory-derived client hook probes compare text and onError lists against route controls for all five locales
+gaps: inventory-derived finite server getTranslations probes compare text and onError lists against full controls for all five locales
+gaps: real WordsOrderingPage server consumer checks title, description and empty-deck copy against the effective catalogue
+breakage_proof: client inventory probes — `checks every client hook site and finite branch against each route control` failed after `selectMessages` returned `{}`; first difference was `Error.title` versus `Something went wrong`
+breakage_proof: server inventory probes — `checks every inventory server getTranslations path against split and full controls` failed after `selectMessages` returned `{}`; first difference was `PublicAbout.meta.title` versus `About us | Primary Advantage`
+remaining_failures: Task 3.3 remains [~]. Real consumer coverage remains incomplete for both game-host configurations, both AppLayout nav areas, UserAccountNav role branches, ChibiIntroGate, teacher HelpPanel, student CEFREntry, avatar and task branches, staff StudentPageLayout preview and TeacherStudents exception. Final capture, measurement, mutation check, full Primary suite and time-zone suite were not rerun.
+handoff: Continue Task 3.3 with the remaining real consumer and branch probes. Do not treat this partial gap-closing round as complete.
+END_MEASURE_AGENT_RESULT
