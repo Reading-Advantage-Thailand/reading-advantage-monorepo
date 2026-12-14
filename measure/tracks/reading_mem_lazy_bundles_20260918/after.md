@@ -389,3 +389,90 @@ Two topology details follow the run of 2026-12-14 for Task 3.8. A container star
 - R5 covers one game (`wizardZombie`), the first that passes the isolation check.
 - The look of the loading states under a throttled network stays with the Phase 4 manual verification.
 - The cases check headings and ready elements. They do not check the content of a phase.
+
+## Manual verification (Phase 4)
+
+Date: 2026-12-14. Build: `.next/bundle-after`. Code tree: `705e0d4dc`. This section records R-2, the look of the lesson while a chunk loads. The look is not a gate.
+
+### Method
+
+I followed steps 1 to 9 of `## Runtime check (Task 4.4)` exactly. One `heavy-run.sh -c` job held the container, the server and the walkthrough script. The container `ra-lazy-demo-db` ran in the foreground of a background job with `POSTGRES_PASSWORD=pw` on port 5544. The job ran migrate, the small seed, the demo seed and the five-word `INSERT` (`INSERT 0 5`). The article id was `70e6c21d-2da3-4759-855f-4cbc8ba373c3`. The user id was `e112ad22-e48b-4446-9ab5-50f572c3ce3a`. `next start` ran on `.next/bundle-after` at port 3111 with both database URLs set for the server process only. The script ran with those variables unset. An exit trap stopped the server and the container, and the job ended with `docker rm -f ra-lazy-demo-db`. I did not run `lazy-bundles-runtime-check.mjs`.
+
+The scratch script is `/tmp/opencode/lazy-manual/walk.mjs`. It is plain Node ESM. It resolves `chromium` from `@playwright/test` and `pg` from `apps/reading-advantage/package.json`. The script is not committed. Its SQL fixtures, logs, `results.json` and screenshots stay under `/tmp/opencode/lazy-manual/`.
+
+Each case logs in as `demo-student-a1` with password `demo123` through `/api/auth/login` and saves the login state. Each case uses a new browser context, so the HTTP cache is empty. Before each case, the script deletes the lesson rows and calls `positionLesson(N)` through the lesson API. It then opens a page and applies Slow 4G with a CDP session before navigation: `Network.enable`, then `Network.emulateNetworkConditions` with `offline: false`, `latency: 150`, `downloadThroughput: 204800` bytes per second and `uploadThroughput: 96000` bytes per second. One extra case omits the emulation.
+
+The script polls every 100 ms for up to 30 s. Each sample records whether `data-testid="phase-skeleton"` is present, whether the phase heading is visible, whether the phase area has no child text, and whether an exact `h2` "Something went wrong" is present in the area. A toast with a period does not count as the boundary. For a game, the script clicks the game card `h3` after the phase 10 heading, then records `data-testid="game-loading"` and the game ready element. Times are relative to the start of navigation. The longest empty interval is the longest continuous span with no child text in the phase area.
+
+### Phases, Slow 4G
+
+| Phase | Skeleton first seen (ms) | Heading first seen (ms) | Longest empty (ms) | Boundary |
+|---|---|---|---|---|
+| 1 | 1533 | 4669 | 2830 | no |
+| 2 | 1413 | 4749 | 3030 | no |
+| 3 | 1405 | 4752 | 3044 | no |
+| 4 | 1413 | 4955 | 3238 | no |
+| 5 | 1414 | 4737 | 3017 | no |
+| 6 | 1406 | 4936 | 3125 | no |
+| 7 | 1413 | 4736 | 3019 | no |
+| 8 | 1405 | 4947 | 3336 | no |
+| 9 | 1413 | 4838 | 3121 | no |
+| 10 | 1406 | 4843 | 3027 | no |
+| 11 | 1414 | 4838 | 3121 | no |
+| 12 | 1415 | 4933 | 3215 | no |
+| 13 | 1415 | 4745 | 3024 | no |
+| 14 | 1400 | 4960 | 3560 | no |
+
+### Games, Slow 4G
+
+The script positions phase 10 in each game case. The click follows the phase 10 heading.
+
+| Game | Skeleton first seen (ms) | Click (ms) | `game-loading` first seen (ms) | Ready first seen (ms) | Longest empty (ms) | Boundary |
+|---|---|---|---|---|---|---|
+| wizardZombie | 1413 | 4858 | 5904 | 28422 | 3036 | no |
+| runeMatch | 1414 | 4859 | 5904 | not seen in 30 s | 3037 | no |
+| dragonFlight | 1414 | 4875 | 5908 | not seen in 30 s | 3057 | no |
+| magicDefense | 1398 | 4868 | 5905 | 7264 | 3063 | no |
+
+### Unthrottled comparison
+
+Phase 3 without emulation: skeleton first seen at 129 ms, heading first seen at 674 ms, longest empty 225 ms, boundary no. The throttled phase 3 values are 1405 ms, 4752 ms and 3044 ms. Throttling delays the skeleton by 1276 ms, the heading by 4078 ms and the empty span by 2819 ms.
+
+### What the student sees while a chunk loads
+
+I opened four screenshots before writing this description: `phase-03-skeleton.png`, `phase-03-ready.png`, `game-magicDefense-loading.png` and `game-wizardZombie-ready.png`.
+
+In the throttled phase cases, the page chrome, the lesson card and the progress panel appear first. The phase area then holds grey bars and no text. The `phase-03-skeleton.png` image shows four grey bars in a white card. When the chunk arrives, the bars give way to the phase. The `phase-03-ready.png` image shows a green panel with the heading "First Reading with Audio" and audio controls.
+
+In the game cases, a click on a card opens a dark panel over the lesson. The `game-magicDefense-loading.png` image shows the panel with the title "Magic Defense" and a spinner in the middle. The `game-wizardZombie-ready.png` image shows the "Wizard vs Zombie" panel with rules and a "READY TO CAST" badge.
+
+Finding F-4-M1: every throttled case holds a phase area with no child text for more than 1000 ms. All 14 phases and all 4 games have such a gap. The longest is phase 14 at 3560 ms. The next longest are phase 8 at 3336 ms, phase 4 at 3238 ms and phase 12 at 3215 ms. The unthrottled case stays at 225 ms.
+
+Finding F-4-M2: `runeMatch` and `dragonFlight` do not show their ready elements within the 30 s window under Slow 4G. Both show `game-loading` at about 5900 ms. In the last samples of both cases, the phase area text is only "Previous PhaseNext Phase". The script does not sample the text of the game portal. This is a limit of the method.
+
+The exact `h2` boundary is absent in all 19 cases.
+
+### Screenshot paths
+
+Phases (28):
+
+`/tmp/opencode/lazy-manual/shots/phase-01-skeleton.png`, `phase-01-ready.png`, `phase-02-skeleton.png`, `phase-02-ready.png`, `phase-03-skeleton.png`, `phase-03-ready.png`, `phase-04-skeleton.png`, `phase-04-ready.png`, `phase-05-skeleton.png`, `phase-05-ready.png`, `phase-06-skeleton.png`, `phase-06-ready.png`, `phase-07-skeleton.png`, `phase-07-ready.png`, `phase-08-skeleton.png`, `phase-08-ready.png`, `phase-09-skeleton.png`, `phase-09-ready.png`, `phase-10-skeleton.png`, `phase-10-ready.png`, `phase-11-skeleton.png`, `phase-11-ready.png`, `phase-12-skeleton.png`, `phase-12-ready.png`, `phase-13-skeleton.png`, `phase-13-ready.png`, `phase-14-skeleton.png`, `phase-14-ready.png`. Every path starts with `/tmp/opencode/lazy-manual/shots/`.
+
+Games (10):
+
+`/tmp/opencode/lazy-manual/shots/game-wizardZombie-skeleton.png`, `game-wizardZombie-loading.png`, `game-wizardZombie-ready.png`, `game-runeMatch-skeleton.png`, `game-runeMatch-loading.png`, `game-dragonFlight-skeleton.png`, `game-dragonFlight-loading.png`, `game-magicDefense-skeleton.png`, `game-magicDefense-loading.png`, `game-magicDefense-ready.png`. Every path starts with `/tmp/opencode/lazy-manual/shots/`. No ready screenshot exists for `runeMatch` or `dragonFlight`.
+
+Unthrottled (2): `/tmp/opencode/lazy-manual/shots/phase-03-unthrottled-skeleton.png` and `/tmp/opencode/lazy-manual/shots/phase-03-unthrottled-ready.png`.
+
+### Limits
+
+- The browser is headless. Slow 4G is emulated with CDP values. No human eye checked the page. The look is not a gate.
+- The screenshots, the scratch script, the SQL files and the logs stay in `/tmp`. They are not part of the repository and are not committed.
+- The empty measure uses text. A skeleton bar with no text counts as empty. The game panel is a portal, and its text is not sampled.
+- The boundary check uses an exact `h2` match. A toast with a period does not count.
+- The ready window ends at 30 s. A longer window might show the two missing game ready elements.
+- The cases check loading states, headings and ready elements. They do not check phase content.
+
+### Facts changed (for the PM)
+
+None.
