@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "run_id": 11264,
+  "role": "jr-green",
+  "status": "partial",
+  "summary": "C3-3, C3-4 and C3-5 are fixed. The Red session has uncommitted test edits that currently fail check-types and 3 namespace tests.",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "head_at_gate": "622349f5f6cf342ee2ee622e5be030826f5e1665",
+  "commits": ["6aaffabac", "622349f5f"],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Against uncommitted Red edits: check-types exit 1 (providers.test.tsx:376, source.test.ts:112) and 3 namespace tests fail; 'excludes server translations' may need a production map change after the Red session commits"
+  ],
+  "evidence": [
+    "node --test tooling.test.mjs exit 0",
+    "inventory.mjs --check-walk on an incomplete matrix exit 1",
+    "full primary vitest exit 0 (2956 passed)",
+    "eslint exit 0",
+    "measure.mjs --assert-groups --app primary exit 0",
+    "measure.mjs --compare --app primary exit 0"
+  ],
+  "changed_files": [
+    "apps/primary-advantage/i18n/namespaces.ts",
+    "apps/primary-advantage/components/providers/locale-provider.tsx",
+    "apps/primary-advantage/components/providers/__tests__/locale-provider.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md"
+  ],
+  "retry_recommendation": "recheck after the Red session commits",
+  "confidence": "medium"
+}

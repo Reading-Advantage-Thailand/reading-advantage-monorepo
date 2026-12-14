@@ -1,0 +1,25 @@
+jr-green run 11264, Phase 3 review remediation (production and tooling findings C3-3, C3-4, C3-5). Route: claude-agent/sonnet#high. Coder subagent: not used. No role gate (remediation round).
+phase_base_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Audited head of the reviews: 6fd542546cdae680d10ef5a86032469421d2f200. HEAD after the production commit: 622349f5f6cf342ee2ee622e5be030826f5e1665.
+Commits: 6aaffabac (walk matrix tooling), 622349f5f (unknown layout id guard).
+
+Findings:
+C3-3 (Major) FIXED after verification against the code. Confirmed: /settings admits every role (lib/route-policies.ts, lib/layout-guard.ts); /student admits staff in preview mode (route-policies.ts, (student)/student/layout.tsx); avatar/poses calls notFound() in production; games/apk/[cartridgeId] uses the static registry through gameFor and redirects LEGACY_GAME_IDS; games/{sentences,vocabulary}/[gameId] 308-redirect only IDs of OLD_GAME_PATHS and call notFound() otherwise; read/[articleId]/writing always redirects; read/[articleId] redirects a legacy ID; reedy redirects a student without an avatar profile; stories/[[...path]] always redirects or returns 404; b/[book]/[n]/[...rest] always renders the unknown-address case. inventory.mjs now has PRIMARY_OVERRIDES, PRIMARY_CATALOG_SOURCES and a corrected default student redirect (Primary rows only; the 21 Reading rows are byte-identical). walk-fixtures.md is regenerated.
+C3-5 (Nit) FIXED in walk-fixtures.md only: a "Candidate inputs" table for Primary (revision name, revision URL, candidate SHA, QA student login, QA staff login), each with its source and no credential.
+C3-4 (Nit) FIXED: namespacesFor(layout) in apps/primary-advantage/i18n/namespaces.ts (JSDoc with @throws, rejects inherited keys), used by LocaleProvider; new test apps/primary-advantage/components/providers/__tests__/locale-provider.test.tsx (3 tests). The path components/providers/locale-provider.test.tsx would not be collected by vitest.config.ts (include: lib/** and **/__tests__/**), so the test sits in components/providers/__tests__/.
+
+Commands (heavy-run.sh): node --test tooling.test.mjs exit 0; inventory.mjs --write-walk exit 0; inventory.mjs --check-walk --fixtures <matrix without primary:student/home> exit 1 ('missing case primary:student/home in the fixture matrix'); vitest run components/providers exit 0 (3 passed); full primary vitest exit 0 (407 files, 2956 passed); eslint on the 3 changed files exit 0; vitest run time-zone.test.ts exit 0 (3 passed); measure.mjs --assert-groups --app primary exit 0; measure.mjs --compare --app primary exit 0.
+Caveat: while this run was open, the Red session edited __tests__/i18n-namespaces/{providers.test.tsx,source.test.ts} and test-support/i18n-namespaces/mutation-fixtures.ts in the working tree (uncommitted). Against those in-progress edits, check-types exited 1 (providers.test.tsx:376 TS2345; source.test.ts:112 TS2345) and vitest run i18n-namespaces had 3 failures (keeps English public labels; resolves raw rewards; excludes server translations: '(index) contains server-only prefix StudentView'). The last one may need a production map change after the Red session finishes. The full suite exit 0 and the 53-test namespace run exit 0 ran before those edits reached the working tree. I did not touch these files.
+
+MEASURE_AGENT_RESULT
+run_id: 11264
+role: jr-green
+status: partial
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: 6aaffabac, 622349f5f
+tests_run: see the Commands line above
+files_changed: apps/primary-advantage/{i18n/namespaces.ts,components/providers/locale-provider.tsx,components/providers/__tests__/locale-provider.test.tsx}; measure/tracks/reading_mem_i18n_namespaces_20260918/{inventory.mjs,walk-fixtures.md}
+plan_updates: none
+known_failures: check-types and 3 namespace tests fail against the uncommitted in-progress Red edits (see the caveat)
+handoff: Recheck vitest run i18n-namespaces, check-types and the capture after the Red session commits its test fixes. If 'excludes server translations' still reports StudentView in the (index) entry, the Primary map needs a production change: send it back to Green. Facts changed: none.
+END_MEASURE_AGENT_RESULT
