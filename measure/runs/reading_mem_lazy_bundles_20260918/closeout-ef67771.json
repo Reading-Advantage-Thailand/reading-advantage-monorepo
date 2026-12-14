@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "role": "closeout",
-  "status": "blocked",
+  "status": "fail",
   "track_id": "reading_mem_lazy_bundles_20260918",
   "track": "reading_mem_lazy_bundles_20260918",
   "phase": "track closeout",
