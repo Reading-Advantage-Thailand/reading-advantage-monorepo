@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": 11264,
+  "role": "jr-green",
+  "status": "complete",
+  "summary": "C3R-1R, C3R-2, A3R-2 and A3R-3 are fixed. C3R-1 and A3R-1 are test findings that stay with the Red session.",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "head_at_gate": "f37a16dd508c4edd9b768391f22db0cbe2205385",
+  "commits": ["5d081d1cf", "df59fab8a", "f37a16dd5"],
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "inventory.mjs --write-walk exit 0",
+    "node --test tooling.test.mjs exit 0",
+    "inventory.mjs --check-walk on an incomplete matrix exit 1",
+    "inventory.mjs --check-exceptions exit 0",
+    "measure.mjs --assert-groups --app primary --revision cd6552aa8 exit 0",
+    "measure.mjs --compare --app primary --revision cd6552aa8 exit 0, table identical to after.md"
+  ],
+  "changed_files": [
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/after.md"
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

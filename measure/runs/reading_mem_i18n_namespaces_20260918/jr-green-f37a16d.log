@@ -1,0 +1,26 @@
+jr-green run 11264, Phase 3 round 3 remediation (walk record and plan nits). Route: claude-agent/sonnet#high. Coder subagent: not used. No role gate (remediation round). No file under apps/ changed.
+phase_base_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Audited head of the reviews: d060733194cbad22a10d132885d620bb613c2d7a. HEAD after the last commit: f37a16dd508c4edd9b768391f22db0cbe2205385.
+Commits: 5d081d1cf (inventory.mjs, walk-fixtures.md and the 4 review-[ac]-d060733 files), df59fab8a (after.md), f37a16dd5 (plan.md).
+
+Findings:
+C3R-1R (Major) FIXED after verification. lib/book-link/open-book-link.ts:80-84 sends a student to /student/lesson/{articleId}?type=article (reading link) or /student/read/{articleId} (writing link), and an unpublished lesson shows the not-ready case; :89-94 sends a teacher or other staff with a class book to /teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}; no class gives no-class (teacher) or teacher-only (admin, system); another role gives wrong-account. app/[locale]/(student)/student/avatar/shop/page.tsx:41 redirects a student with no avatar profile to /student/avatar?from=me (staff get a preview hero, no redirect). Primary overrides for b/[book]/[n], b/[book]/[n]/writing and student/avatar/shop were added; walk-fixtures.md changed only those three rows and the QA staff line (4 lines); the Reading rows are byte-identical.
+C3R-2 (Nit) FIXED. plan.md Task 4.3 has a Primary pre-step line before the Primary case line: read the pa- revision name, URL and full SHA, resolve the QA student and staff login names (no credentials), complete the Candidate inputs table and the Primary fixture IDs, and require the SHA to equal git rev-parse HEAD. The QA staff row now says 'preview-mode cases and the unauthorized page case' (inventory.mjs, regenerated walk-fixtures.md). The finding's request to name the QA staff login is met by that table row.
+A3R-2 (Nit) FIXED. after.md named c6b70de3f, but the captured-primary.json that produced its table holds cd6552aa85347a507ad3e3afdd867d7cd125d259. measure.mjs --assert-groups --app primary --revision cd6552aa8... exit 0 and --compare --app primary --revision cd6552aa8... exit 0, and the compare table is identical to the after.md table. after.md now names cd6552aa8. Task 4.1 reruns both captures at one final HEAD.
+A3R-3 (Nit) FIXED. The plan.md Task 3.4 evidence says that all 18 rows exited 0 individually, that --check primary exited 0 at c6b70de3f, and that later commits moved HEAD so it exits 1 on a revision mismatch until Task 4.1 reruns the rows and --check at one HEAD.
+C3R-1 (Blocker, review-c) and A3R-1 (Blocker, review-a): test findings (providers.test.tsx probe loop). Not in my scope; no file under __tests__ was touched.
+
+Commands (heavy-run.sh, T set inside): inventory.mjs --write-walk exit 0; node --test tooling.test.mjs exit 0; inventory.mjs --check-walk --fixtures <matrix without primary:student/home> exit 1 (missing case primary:student/home in the fixture matrix); inventory.mjs --check-exceptions exit 0; measure.mjs --assert-groups --app primary --revision cd6552aa8 exit 0; measure.mjs --compare --app primary --revision cd6552aa8 exit 0.
+
+MEASURE_AGENT_RESULT
+run_id: 11264
+role: jr-green
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: 5d081d1cf, df59fab8a, f37a16dd5
+tests_run: see the Commands line above
+files_changed: measure/tracks/reading_mem_i18n_namespaces_20260918/{inventory.mjs,walk-fixtures.md,plan.md,after.md}; measure/runs/reading_mem_i18n_namespaces_20260918/review-{a,c}-d060733.{json,log}
+plan_updates: Task 4.3 pre-step added; Task 3.4 evidence line corrected. No task marker changed.
+known_failures: none in scope
+handoff: C3R-1 and A3R-1 (inventory-derived probe loop and missing real consumers in providers.test.tsx) stay with the Red session. Task 4.1 reruns captures, measure commands, mutation rows and --check at one HEAD. Facts changed: none.
+END_MEASURE_AGENT_RESULT
