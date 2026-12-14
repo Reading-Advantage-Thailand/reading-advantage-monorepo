@@ -219,12 +219,12 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - Late finding A6-2: tech-debt (test gap on a prefix check of the --base host; the script is correct at HEAD; the escalation key allows no round after 4.1v)
   - Late finding B6-1: tech-debt (--base may use a different local port: local only; the port of the server under test is an argument by design)
   - Late finding A6-3 to A6-8 and B6-2 to B6-6 (Minors): tech-debt (Minor)
-- [~] Task 4.2: After measurement
-  - [ ] Run the command of record on the final tree with label `bundle-after`. Run `--assert-lazy`, `--marker-chunks`, and `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after`.
-  - [ ] Build the same tree again with label `bundle-after-2`. Run `node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. Record the result as T-4 (report only).
-  - [ ] Write `after.md` with the command, the commits, the bytes per route, the delta against `baseline.md`, the second diff, and the informational chunk counts.
-  - [ ] State pass or fail against T-1 to T-3 and the growth limit. If a target fails, record the chunk-level cause in `after.md`. A failed build keeps this task open.
-- [ ] Task 4.3: Scope check
+- [x] Task 4.2: After measurement — `678a38cff`
+  - [x] Run the command of record on the final tree with label `bundle-after`. Run `--assert-lazy`, `--marker-chunks`, and `node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after`. — Evidence: build exit 0 (compiled in 26.5s). Final gzip bytes in route order: 320289, 335805, 335805, 420003, 342418, 356127, 394955, 313717, 320264. `--assert-lazy` exit 0 with all 18 markers at initial 0 and whole 1. Diff against baseline gzip: -295441, -110604, -110604, -1999, -1018, -1018, -1003, -1006, -1007. Chunk markers: Konva 1 (309097/93946), recharts 1 (248242/73558), MuiRating 3, lodash 1 (253779/84313).
+  - [x] Build the same tree again with label `bundle-after-2`. Run `node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. Record the result as T-4 (report only). — Evidence: build exit 0 (compiled in 28.1s). Second diff raw 0 on all nine routes; gzip 0, 0, 0, +1, 0, 0, +1, -1, 0. Within the 1-byte noise floor. Recorded as T-4, report only in `after.md`.
+  - [x] Write `after.md` with the command, the commits, the bytes per route, the delta against `baseline.md`, the second diff, and the informational chunk counts. — Evidence: `after.md` section `## Phase 4 (final, Task 4.2)` added 139 lines in commit `678a38cff`. The section holds the command, the 30-commit log `89d4cb4d5..HEAD`, `HEAD` `8707fe67665a744df0a9b964308c1b646c3040fc`, nine route rows, the delta, the second diff, and the marker counts.
+  - [x] State pass or fail against T-1 to T-3 and the growth limit. If a target fails, record the chunk-level cause in `after.md`. A failed build keeps this task open. — Evidence: all targets PASS. T-1: Konva 0 and lodash 0 in the lesson initial set, all 18 lazy markers initial 0 and whole 1, `--assert-lazy` exit 0, lesson fall 295441 bytes. T-2: recharts 0 on dashboard and reports, fall 110604 each. T-3: six routes -1018, -1999, -1018, -1003, -1006, -1007. Growth limit: no route grew against the baseline (range -295441 to -1003). No target failed, so no chunk-level cause is needed. Both builds exited 0.
+- [~] Task 4.3: Scope check
   - [ ] `git diff --stat <start>..HEAD` lists files only under `apps/reading-advantage/` and `measure/` (AC-6). No `package.json` and no lockfile appear.
   - [ ] `git diff <start>..HEAD` adds no line that matches `sha256|checksum|digest` (NFR-5).
 - [ ] Task 4.4: Runtime check (AC-7), execution only
