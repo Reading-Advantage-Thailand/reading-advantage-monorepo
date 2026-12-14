@@ -86,9 +86,13 @@ describe("Reading namespace source coverage", () => {
 
   it("finds raw and rich paths", () => {
     const actual = mapOrFail(loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined, "(student)/student");
+    const fixtureRows = [
+      { cls: "raw", method: "raw", paths: ["RpgRewards"], prefixes: ["RpgRewards"] },
+      { cls: "raw", method: "rich", paths: ["components.help.intro"], prefixes: ["components.help"] },
+    ];
+    const changedRows = mutateRows(fixtureRows);
+    expect(changedRows).toEqual(fixtureRows);
     const rows = inventory().sites.filter((s) => s.method === "raw" || s.method === "rich");
-    const changedRows = mutateRows(rows.map((row) => ({ ...row })), { I18N_MUTATION: "methods" });
-    expect(changedRows.length).toEqual(rows.length);
     const expected = [...new Set(rows.flatMap((r) => r.prefixes))];
     expect(actual).toEqual(expect.arrayContaining(expected));
   });
