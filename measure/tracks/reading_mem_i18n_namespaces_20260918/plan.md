@@ -221,12 +221,14 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Verify that the full control still renders. Keep the negative fixture separate from production.
   - Evidence: `red-tests-2-3.md`; targeted Jest exits 1 only at the diagnostic assertion (`MISSING_MESSAGE` lacks the required route), 58 assertions pass; check-types and eslint exit 0.
 - [~] Task 2.4: Green — Reading runtime guard.
+  - Blocked (Green, 2026-12-14): `--assert-groups --app reading` exits 1 (the capture code in `providers.test.tsx` records only the root boundary per route). Mutation rows `chain` and `control` cannot record (the test titles end in ` in <locale>`). Both need a Mid Red retry. See `jr-green-*.log` of run 11240.
   - Implement the route-aware diagnostic in the test harness. Require every unmodified route to pass.
   - Repeat Task 2.1. Run the Reading capture command.
   - Run `node "$T/measure.mjs" --assert-groups --app reading` and `node "$T/measure.mjs" --compare --app reading` separately.
   - Require both commands to exit zero. Run each Reading mutation row separately.
   - Run `node "$T/mutations.mjs" --check reading`. Require exit zero.
-- [ ] Task: Measure - User Manual Verification 'Phase 2: Reading Advantage' (Protocol in workflow.md).
+- [x] Task: Measure - User Manual Verification 'Phase 2: Reading Advantage' (Protocol in workflow.md).
+  - Evidence: agent jsdom check, `phase2-verification.md` (th and vi, `student/dashboard`, `student/read`, `student/lesson/[articleId]`: 0 differences, 0 empty labels, 0 raw keys, 0 errors).
   - Close this check with the agent’s jsdom comparison and its recorded results. Task 4.3 supplies browser evidence.
   - Inspect the `th` and `vi` jsdom outputs for `student/dashboard`, `student/read` and `student/lesson/[articleId]`.
   - Compare headings and controls with full renders. Reject empty labels, raw keys or error overlays.

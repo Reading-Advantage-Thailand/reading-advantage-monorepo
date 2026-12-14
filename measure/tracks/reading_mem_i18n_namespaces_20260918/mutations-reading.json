@@ -1,0 +1,294 @@
+{
+ "app": "reading",
+ "rows": [
+  {
+   "case": "conflict",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=conflict pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t rejects conflicting leaves --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "rejects conflicting leaves",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "dynamic",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=dynamic pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t covers both rating scopes --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "covers both rating scopes",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "entry",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=entry pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t matches every layout entry exactly --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "matches every layout entry exactly",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "full",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=full pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t excludes other teacher paths --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "excludes other teacher paths",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "gap",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=gap pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t matches the control on recorded locale gaps --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "matches the control on recorded locale gaps",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "map",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=map pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t covers student prefixes --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "covers student prefixes",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "merge",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=merge pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t retains parent siblings --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "retains parent siblings",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "methods",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=methods pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t finds raw and rich paths --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "finds raw and rich paths",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "partition",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=partition pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t reconstructs the locale --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "reconstructs the locale",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "pathname",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=pathname pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t selects by layout id, not by pathname --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "selects by layout id, not by pathname",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "probe",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=probe pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t identifies the lesson route and prefix --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "identifies the lesson route and prefix",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "root",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=root pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t keeps root needs exact --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "keeps root needs exact",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "server",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=server pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t excludes server translations --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "excludes server translations",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "staff",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=staff pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t keeps the staff assignment child --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "keeps the staff assignment child",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "unknown",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=unknown pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t rejects unknown scopes --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "rejects unknown scopes",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "unscoped",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=unscoped pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t finds sign-in keys --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "finds sign-in keys",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "variable",
+   "app": "reading",
+   "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
+   "command": "I18N_MUTATION=variable pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t resolves variable scopes --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "resolves variable scopes",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  }
+ ]
+}
