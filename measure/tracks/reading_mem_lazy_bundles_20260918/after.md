@@ -476,3 +476,47 @@ Unthrottled (2): `/tmp/opencode/lazy-manual/shots/phase-03-unthrottled-skeleton.
 ### Facts changed (for the PM)
 
 None.
+
+## Cleanup (Task 4.5)
+
+This task ran on 2026-12-14 after the manual verification. The server and the database container were already gone. This task deleted the track's own build outputs and refreshed the route types.
+
+### Folders deleted
+
+I listed the folders from `apps/reading-advantage/.next` with `ls -d bundle-*` and `du -sh bundle-*`. I then deleted 13 folders with `rm -rf`. Each folder sat directly under `.next`. I touched no other file or folder.
+
+| Folder | Size |
+|---|---|
+| bundle-after | 1.9G |
+| bundle-after-2 | 1.9G |
+| bundle-baseline | 2.1G |
+| bundle-baseline-2 | 1.9G |
+| bundle-phase2 | 1.9G |
+| bundle-phase3 | 1.9G |
+| bundle-review-a | 1.9G |
+| bundle-review-a2 | 1.9G |
+| bundle-review-a3 | 1.9G |
+| bundle-review-a4 | 1.9G |
+| bundle-review-b | 1.9G |
+| bundle-review-b2 | 1.9G |
+| bundle-review-b3 | 1.9G |
+
+A final `ls -d bundle-*` printed nothing.
+
+### Typegen
+
+I ran `pnpm exec next typegen` from `apps/reading-advantage` through `heavy-run.sh -c`, with `NEXT_DIST_DIR` unset. The tool printed "Generating route types..." and "✓ Types generated successfully". The exit code was 0.
+
+### Grep result
+
+`grep -n 'bundle-' apps/reading-advantage/next-env.d.ts` printed nothing and exited 1. The file now names `./.next/types/routes.d.ts` and `./.next/types/root-params.d.ts`.
+
+The file `apps/reading-advantage/next-env.d.ts` is untracked and ignored by `apps/reading-advantage/.gitignore:36`. I made no commit for it.
+
+### Ports and process checks
+
+`docker ps -a --filter name=ra-lazy` listed no container. `ss -ltn` showed no listener on port 3111 or port 5544. `pgrep -x next-server` matched no process and exited 1. I stopped no other process. No `next-server` of another stream ran.
+
+### Retained files
+
+screenshots, scratch script and logs of the manual verification stay in /tmp/opencode/lazy-manual (not deleted)
