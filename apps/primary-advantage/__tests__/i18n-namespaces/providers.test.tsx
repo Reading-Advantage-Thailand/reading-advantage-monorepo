@@ -25,9 +25,14 @@ const SERVER_PROBE = vi.hoisted(() => ({
   messages: {} as Record<string, unknown>,
   errors: [] as string[],
 }));
+const APP_LAYOUT_STATE = vi.hoisted(() => ({
+  locale: "en",
+  user: null as Record<string, unknown> | null,
+}));
 
 vi.mock("next-intl/server", () => ({
   getRequestConfig: (create: unknown) => create,
+  getLocale: async () => APP_LAYOUT_STATE.locale,
   getTranslations: vi.fn(async (arg?: string | { locale?: string; namespace?: string }) => {
     const { createTranslator } = await import("use-intl/core");
     const namespace = typeof arg === "string" ? arg : arg?.namespace;
@@ -43,6 +48,12 @@ vi.mock("next-intl/server", () => ({
     const { default: config } = await import("@/i18n/request") as { default: RequestConfigFn };
     return (await config({ requestLocale: Promise.resolve(REQUEST_STATE.locale) })).messages;
   },
+}));
+vi.mock("@/lib/session", () => ({
+  getCurrentUser: async () => APP_LAYOUT_STATE.user,
+}));
+vi.mock("@/server/utils/school-admin-rows", () => ({
+  withSchoolAdminRows: async (user: unknown) => user,
 }));
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "--font-test", className: "font-test" }) }));
 vi.mock("next/dynamic", () => ({ default: () => () => null }));
@@ -68,6 +79,7 @@ vi.mock("@/components/providers/query-provider", () => ({ default: ({ children }
 vi.mock("@/components/ui/sonner", () => ({ Toaster: () => null }));
 vi.mock("nuqs/adapters/next/app", () => ({ NuqsAdapter: ({ children }: { children: ReactNode }) => children }));
 vi.mock("@/hooks/use-layout", () => ({ LayoutProvider: ({ children }: { children: ReactNode }) => children }));
+vi.mock("@/components/rpg/hud", () => ({ StudentHud: () => null }));
 
 import requestConfig from "@/i18n/request";
 import { PUBLIC_NAMESPACES } from "@/i18n/public-fallback";
@@ -79,6 +91,7 @@ import { StudentViewProvider } from "@/components/student/student-view-provider"
 import { ChibiIntroGate } from "@/components/student/chibi-intro-gate";
 import { HelpPanel } from "@/components/help/help-panel";
 import { UserAccountNav } from "@/components/nav/user-account-nav";
+import AppLayout from "@/components/shared/app-layout";
 import WordsOrderingPage from "@/components/practice/order-words-page";
 import CEFREntry from "@/components/dashboard/user-level-indicator";
 import { OrderWordGame } from "@/components/lesson/games/lesson-sentence-order-word";
@@ -832,6 +845,48 @@ describe("Primary original providers", () => {
         split.unmount();
       }
     }
+  });
+
+  it("renders both AppLayout navigation areas through their route chains", async () => {
+    const routesByArea = [
+      { area: "student" as const, route: "student/home", role: "STUDENT" as const },
+      { area: "teacher" as const, route: "teacher/dashboard", role: "TEACHER" as const },
+    ];
+    for (const locale of LOCALES) {
+      APP_LAYOUT_STATE.locale = locale;
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      for (const item of routesByArea) {
+        const route = routes.find((candidate) => candidate.route === item.route && candidate.kind === "page");
+        expect(route, `${item.route} route is missing`).toBeDefined();
+        APP_LAYOUT_STATE.user = {
+          id: `fixture-${item.role.toLowerCase()}`,
+          username: `fixture-${item.role.toLowerCase()}`,
+          name: `Fixture ${item.role}`,
+          role: item.role,
+          schoolId: "fixture-school",
+          xp: 0,
+          level: 1,
+          cefrLevel: "B1",
+        };
+        const tree = await AppLayout({
+          children: <span>fixture page</span>,
+          area: item.area,
+        });
+        const consumer = () => tree;
+        const splitErrors: string[] = [];
+        const controlErrors: string[] = [];
+        const split = await renderSplitRoute(locale, route!.chain, consumer, (error) => splitErrors.push(error));
+        const control = renderContext(provider, locale, effective, consumer, (error) => controlErrors.push(error));
+        expect(split.renderedText, `${locale} ${item.area} AppLayout has no translated home tab`).toContain(
+          String(readMessagePath(effective, "AppShell.tabs.home")),
+        );
+        expect(split.renderedText).toContain("fixture page");
+        expect(split.renderedText).toBe(control.renderedText);
+        expect(splitErrors).toEqual(controlErrors);
+      }
+    }
+    APP_LAYOUT_STATE.user = null;
   });
 
   it("renders a real server getTranslations consumer with the full locale catalogue", async () => {
