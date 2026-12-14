@@ -76,6 +76,7 @@ import { mergeMessages as productionMergeMessages } from "@/components/providers
 import { PreviewBanner } from "@/components/student/preview-banner";
 import { PreviewNotice } from "@/components/student/preview-notice";
 import { StudentViewProvider } from "@/components/student/student-view-provider";
+import { ChibiIntroGate } from "@/components/student/chibi-intro-gate";
 import { HelpPanel } from "@/components/help/help-panel";
 import WordsOrderingPage from "@/components/practice/order-words-page";
 import CEFREntry from "@/components/dashboard/user-level-indicator";
@@ -755,6 +756,26 @@ describe("Primary original providers", () => {
       const description = String(readMessagePath(effective, "Reports.level.description.A1"));
       expect(split.renderedText).toContain(title);
       expect(split.renderedText).toContain(description);
+      expect(split.renderedText).toBe(control.renderedText);
+      expect(splitErrors).toEqual(controlErrors);
+    }
+  });
+
+  it("renders ChibiIntroGate through the student route chain", async () => {
+    const route = routes.find((candidate) => candidate.route === "student/home" && candidate.kind === "page");
+    expect(route).toBeDefined();
+    for (const locale of LOCALES) {
+      window.localStorage.clear();
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      const consumer = () => createElement(ChibiIntroGate, { children: <span>student content</span> });
+      const splitErrors: string[] = [];
+      const controlErrors: string[] = [];
+      const split = await renderSplitRoute(locale, route!.chain, consumer, (error) => splitErrors.push(error));
+      const control = renderContext(provider, locale, effective, consumer, (error) => controlErrors.push(error));
+      const label = String(readMessagePath(effective, "ChibiIntro.skip"));
+      expect(split.renderedText).toContain(label);
+      expect(split.renderedText).toContain("student content");
       expect(split.renderedText).toBe(control.renderedText);
       expect(splitErrors).toEqual(controlErrors);
     }
