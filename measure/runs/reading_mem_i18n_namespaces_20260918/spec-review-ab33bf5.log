@@ -1,0 +1,54 @@
+Spec Review · track · reading_mem_i18n_namespaces · r1
+HEAD: ab33bf5839a558a44c5cebcc2d39fb023360faab (master)
+Reviewer: claude-agent/sonnet#xhigh. Run 11223. Author model: openai/gpt-6.3-astra#low.
+Verdict: fail. 5 Blockers, 11 non-blocking findings. retry_recommendation: escalate_human
+
+### What this track proposes
+Both apps will send each layout only the translation namespaces that its client components use, not the full catalogue. A typed map per app and a server-side selector will give each provider an explicit messages object, and nested client wrappers will merge extra groups. A static source scan, a jsdom provider test with a full-catalogue control, a test-time payload measurement and a CI browser walk of every student route will show that no group is missing.
+
+### How the current system works, per this spec
+The Reading root layout wraps all routes in LocaleProvider, which calls getMessages({ locale }) and passes the whole catalogue (five top-level keys) to NextIntlClientProvider. The Primary root layout renders NextIntlClientProvider without a messages prop, so next-intl calls getMessages() and sends the whole effective catalogue, with an English overlay of the public groups for vi. Client components read groups through scoped and unscoped hooks, some with dynamic or conditional scopes, and server components read messages through the request config.
+
+### Findings
+- F1 [Blocker] SR1-1 spec.md:138 FR-1 and spec.md:176 T-1 (namespace = top-level key in Reading): The student layout needs four of the five Reading top-level keys, so the split removes almost nothing. Fix: define a Reading namespace as the first two path segments for pages and components. Rationale: A top-level split is a symptom fix.
+- F2 [Blocker] SR1-2 spec.md:176-178 T-1 to T-3 and AC-4: The targets accept any decrease, so they cannot fail in a meaningful way. Fix: use forbidden-group and allowed-group lists with a stable expected value.
+- F3 [Blocker] SR1-3 spec.md:161-166 FR-5, AC-5, AC-6 and plan.md:29-33 Task 1.4: The CI browser walk needs a workflow job that the allowed file set forbids, and no browser job exists for these apps (ci.yml:369-388 is www only).
+- F4 [Blocker] SR1-4 spec.md:170-174 Measurement and AC-4: measure.mjs cannot import the Reading catalogues in plain Node (locales/{en,th,tw,vi}.ts:1 import a page through an alias). Fix: a two-step design, a test writes captured JSON and measure.mjs reads it.
+- F5 [Blocker] SR1-5 spec.md:138-146 FR-1 and FR-2 and plan.md Tasks 2.2 and 3.2: The plan names no production file (map, selector, client merge wrapper, layouts). Fix: add a file table.
+- F6 [Major] SR1-6 spec.md:43-135: The 81-row byte table is a volatile count. I re-ran it: 0 mismatches today. Delete the tables, keep the command.
+- F7 [Major] SR1-7 plan.md Task 3.2: apps/primary-advantage/app/[locale]/__tests__/time-zone.test.ts:10,56 breaks when the root layout needs a selector. Name it in the task.
+- F8 [Major] SR1-8 spec.md:30-38 and FR-3: Dynamic sites listed one form at a time. Missing: class-detail-dashboard.tsx:51, lesson-sentence-cloze-test.tsx:453, game-host.tsx:87 raw call. Make inventory.md the reference table.
+- F9 [Major] SR1-9 spec.md:149 FR-3, AC-1, Task 1.2: The permanent source check must live in the app test, not in $T/inventory.mjs (archived at closeout).
+- F10 [Major] SR1-10 plan.md Tasks 1.2 to 1.4: No role tags. Task 1.4 writes test-strategy.md, which the strategy role owns.
+- F11 [Major] SR1-11 AC-2, AC-3, Tasks 2.4 and 3.4: The mutation work has no checking command and no mapping to each guard.
+- F12 [Major] SR1-12 manual verification lines: no content. Add locale, routes and what to look for.
+- F13 [Nit] SR1-13 AC-6: '**/package.json' misses the root package.json and pnpm-workspace.yaml.
+- F14 [Nit] SR1-14 spec.md:24-27: loose wording about the rg command and the i18n.ts dynamic import.
+- F15 [Nit] SR1-15 FR-5: sign-in and not-found are not named cases in the browser matrix.
+- F16 [Nit] SR1-16 FR-3 and FR-4: sentences over 25 words (ASD-STE100).
+
+Full finding text with Fix and Rationale: spec-review-ab33bf5.json (blocking_findings and nonblocking_findings).
+
+Verified against the code and found correct: the two provider mechanisms, next-intl 4.13.0 NextIntlClientProviderServer calls getMessages() for undefined messages, the Vietnamese public overlay, the lack of lesson and genreEngagement in Reading cn, the 81-row table, the student route lists (Reading 19 pages, Primary 27 pages), the T-1 and T-2 route names, the Red and Green pairs, the 17 task count, and the closeout line deferred:closeout.
+Checklist of the sibling-track faults found: volatile counts (F6), unmeasurable target (F2), class listed one form at a time (F8), unchecked claim about the code (F3), mutation set not checkable (F11). Not found: missing baseline command, record fix chain.
+Facts changed: none.
+
+Gate command: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track reading_mem_i18n_namespaces_20260918 --phase "track setup" --baseline ab33bf5839a558a44c5cebcc2d39fb023360faab --result-file measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-ab33bf5.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-ab33bf5.log
+
+Gate exit code: 1. The output starts with: FAIL: audit status must be pass, got 'fail'; F1 [Blocker] SR1-1 spec.md:138 FR-1 and spec.md:176 T-1 ... It then repeats the text of blocking_findings F1 to F5 from the result JSON. The gate fails by design: the verdict is fail because of the five Blockers.
+
+Final HEAD: ab33bf5839a558a44c5cebcc2d39fb023360faab (master)
+
+MEASURE_AGENT_RESULT
+run_id: 11223
+role: spec-review
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: track setup
+commits: none
+tests_run: none. Source inspection and two node -e inventory scripts only. The gate result follows in the final message.
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-ab33bf5.json, measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-ab33bf5.log
+plan_updates: none
+known_failures: Verdict fail. Blockers F1 to F5 (see the result JSON).
+handoff: Fix the Blockers F1 to F5, then re-review. Major findings: F6 volatile byte table in spec.md; F7 time-zone.test.ts breaks and is not named in Task 3.2; F8 dynamic sites listed one form at a time; F9 permanent home of the source check; F10 Phase 1 tasks without roles and a shared test-strategy.md; F11 mutation work not checkable; F12 manual verification lines without content. The strategy role cannot write a falsifiable strategy until F1, F2, F4 and F5 are fixed. No product decision is needed except F1 (granularity) and F3 (a workflow file is outside the allowed scope): the user may decide both.
+END_MEASURE_AGENT_RESULT
