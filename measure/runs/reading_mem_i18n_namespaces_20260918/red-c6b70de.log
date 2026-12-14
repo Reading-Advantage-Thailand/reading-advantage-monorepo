@@ -1,0 +1,25 @@
+Measure Phase 2 Review 2 remediation
+Track: reading_mem_i18n_namespaces_20260918
+Role: mid-red-remediation
+Run: 11251
+Phase base SHA: b7462b25d9ea88eab0366e744d07e64437b39533
+Role base SHA: 09b8ff04389a05a7a4d4c0d184e1fc9b4fd6e08a
+Test candidate HEAD: c6b70de3f20eff341c7ce963d6d6f459d07bc410
+HEAD observed after parallel Phase 3 commits: 55202e1db47db88e7e5ee78a63718b4e5c13371b
+Plan blob SHA: fbcb98199559d2c3ccd1da5de826904db87f86a1
+Status: pass
+
+Commits: 66da080b0c6308dff846552c05de6ce9118f483f, 3d447a3417eb69d097bfabd468a39329345ae91f, c6b70de3f20eff341c7ce963d6d6f459d07bc410
+Findings: A2-1, A2-2, A2-3, A2-4/C2-1, C2-2, and the listed minors are fixed.
+
+Evidence:
+- Focused Jest: 4 suites, 57 tests passed.
+- Provider capture: 1 suite, 22 tests passed; capture command exited 0.
+- Reading group assertion: 475 cases, 165 student-chain cases; exit 0.
+- Reading comparison: T-3 holds across all locales; exit 0.
+- All 19 Reading mutation rows failed only their named title; normal runs passed. The mutation check accepted all rows at the candidate SHA.
+- Full Reading Jest: 242 suites and 1,950 tests passed; 14 suites and 14 tests skipped; exit 0.
+- TypeScript check and ESLint: exit 0.
+
+Count note: the prior plan says 55 tests for the standalone namespace command. It ran 51 tests. The combined targeted command ran 57. The plan count remains unchanged.
+No production source changed. No Primary paths were staged or edited by this role. The mid-red gate was not run.

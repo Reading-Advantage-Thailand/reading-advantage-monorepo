@@ -65,3 +65,33 @@ Test commit: `5c4561ff8e726871792d24da15695dfc76f9f05a`.
 | `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx'` | Exit 0. |
 
 The first `measure.mjs` invocation omitted the shell-local `T` assignment and exited 1 with `Cannot find module '/measure.mjs'`. The two corrected invocations above exited 0.
+
+
+## Review 2 remediation
+
+Run `11251` covered the Phase 2 test findings. Commits `66da080b0c6308dff846552c05de6ce9118f483f`, `3d447a3417eb69d097bfabd468a39329345ae91f`, and `c6b70de3f20eff341c7ce963d6d6f459d07bc410` contain the Reading-only test corrections. No production source changed.
+
+| Finding | Disposition |
+|---|---|
+| A2-1 | Fixed the partition assertion. It selects the mapped side and reconstructs the locale against the independent complement. |
+| A2-2 | Fixed student selection checks. They require `pages.student` and `pages.teacher.AssignmentPage`, and reject the admin and system groups. |
+| A2-3 | Fixed production-scan coverage. It checks unresolved sites and maps client prefixes to chains, with the whole-catalogue wrapper handled explicitly. |
+| A2-4 / C2-1 | Fixed by rendering the real sign-in, locale-switcher, and rating consumers against split and full-control providers. |
+| C2-2 | Fixed locale-gap coverage. It reads reachable gaps from inventory and probes each exact path with a deep-merged mutation. |
+| Minors | Corrected scanner fixture API usage, rating path expectations, server/client comparisons, and the auth-client test mock. The added locale fixture uses English text. |
+
+| Command | Result |
+|---|---|
+| `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers` | Exit 0; 4 suites and 57 tests passed. |
+| `I18N_CAPTURE_DIR="$PWD/$T" pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers` | Exit 0; 1 suite and 22 tests passed. |
+| `node "$T/measure.mjs" --assert-groups --app reading` | Exit 0; 475 cases checked, including 165 student-chain cases. |
+| `node "$T/measure.mjs" --compare --app reading` | Exit 0; T-3 holds for each locale. |
+| `node "$T/mutations.mjs" --run reading <row>` for all 19 Reading rows | Exit 0 per row; each named title failed only under its mutation. |
+| `node "$T/mutations.mjs" --check reading` | Exit 0; 19 rows valid at candidate `c6b70de3f20eff341c7ce963d6d6f459d07bc410`. |
+| `pnpm --dir apps/reading-advantage exec jest --runInBand` | Exit 0; 242 suites and 1,950 tests passed; 14 suites and 14 tests skipped. |
+| `pnpm --dir apps/reading-advantage check-types` | Exit 0. |
+| `pnpm --dir apps/reading-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx __tests__/i18n-namespaces/source.test.ts components/providers/locale-provider.test.tsx` | Exit 0. |
+
+The combined `i18n-namespaces` command count differs from an earlier plan entry. It ran 51 tests, not 55. The combined `i18n-namespaces components/providers` command ran 57 tests. No plan count was changed for this discrepancy.
+
+The first full-suite run reported runtime environment guard messages for PostgreSQL variables, then completed with exit 0. No database was named or accessed.

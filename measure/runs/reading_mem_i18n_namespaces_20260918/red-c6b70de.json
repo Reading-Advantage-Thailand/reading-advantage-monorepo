@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "role": "mid-red-remediation",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "run_id": 11251,
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "09b8ff04389a05a7a4d4c0d184e1fc9b4fd6e08a",
+  "recorded_head_sha": "c6b70de3f20eff341c7ce963d6d6f459d07bc410",
+  "plan_sha": "fbcb98199559d2c3ccd1da5de826904db87f86a1",
+  "status": "pass",
+  "commits": [
+    "66da080b0c6308dff846552c05de6ce9118f483f",
+    "3d447a3417eb69d097bfabd468a39329345ae91f",
+    "c6b70de3f20eff341c7ce963d6d6f459d07bc410"
+  ],
+  "findings": {
+    "A2-1": "fixed",
+    "A2-2": "fixed",
+    "A2-3": "fixed",
+    "A2-4/C2-1": "fixed",
+    "C2-2": "fixed",
+    "minors": "fixed"
+  },
+  "commands": [
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers",
+      "exit": 0,
+      "result": "4 suites, 57 tests passed"
+    },
+    {
+      "command": "I18N_CAPTURE_DIR=\"$PWD/$T\" pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers",
+      "exit": 0,
+      "result": "1 suite, 22 tests passed; route-chain captures written"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --assert-groups --app reading",
+      "exit": 0,
+      "result": "475 cases checked; 165 student-chain cases checked; T-1 and T-2 hold"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --compare --app reading",
+      "exit": 0,
+      "result": "T-3 holds; no locale case grows in raw or gzip bytes"
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --run reading <each of 19 Reading rows>",
+      "exit": 0,
+      "result": "All 19 named tests failed only under their matching mutation; each unmutated run passed"
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --check reading",
+      "exit": 0,
+      "result": "19 rows valid at candidate c6b70de3f20eff341c7ce963d6d6f459d07bc410"
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand",
+      "exit": 0,
+      "result": "242 suites and 1,950 tests passed; 14 suites and 14 tests skipped"
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage check-types",
+      "exit": 0
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx __tests__/i18n-namespaces/source.test.ts components/providers/locale-provider.test.tsx",
+      "exit": 0
+    }
+  ],
+  "not_run": [
+    "Mid-red role gate was not run because this was review remediation, not a new Red round."
+  ],
+  "disclosures": [
+    "The previously recorded plan count for the standalone namespace test command is 55; the actual count was 51. The combined targeted command passed 57 tests. The plan count was not changed.",
+    "Commit 66da080b0 contains an empty Primary file from a separate session amend error. That session owns its forward removal. This role did not stage or edit Primary paths."
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "apps/reading-advantage/components/providers/locale-provider.test.tsx",
+    "apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-reading.json"
+  ],
+  "remaining_failures": [],
+  "observed_head_after_parallel_commits": "55202e1db47db88e7e5ee78a63718b4e5c13371b"
+}
