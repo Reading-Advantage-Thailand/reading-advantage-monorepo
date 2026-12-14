@@ -1,0 +1,49 @@
+Measure Mid Red remediation log
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 3 — Primary Advantage
+Role: Measure Mid Red
+Phase base: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+Role base: e44086875958622d00bcceecec6023c0ae973841
+Run head before this log: 6b72f971302c3a4aaa298823f471d2baa802bb08
+Red kind: gap_closing
+
+Commits:
+- 9ff69ba4a — Primary review findings: gap paths, merge wrapper, exact layout entries, positive assertions.
+- cd6552aa8 — server getTranslations and transition probes.
+- 9426cbc04 — bind transition probe to the discovered sibling routes.
+- 69805c378 — Primary mutation evidence.
+- 6b72f9713 — plan and Red report.
+
+Dirty-path classification at start:
+- Relevant: Primary namespace test files and mutations-primary.json.
+- Generated or ignorable: captured-primary.json and scanner captures.
+- Unrelated work preserved: Reading test/index changes, unrelated application sources, generated output, and other dirty paths.
+
+Evidence:
+- The first check-types run failed on the preview provider children prop. The test was corrected.
+- The first ESLint call used the wrong config root and exited 2. Package-local ESLint passed.
+- Primary namespace and time-zone suites passed: 57 tests.
+- Primary provider suite passed: 28 tests.
+- Sibling transition test passed after binding it to discovered sibling routes.
+- Neutralized getTranslations path lookup failed as expected. Exit 1.
+- Neutralized route provider failed as expected with `No intl context found`. Exit 1.
+- Restored provider tests passed: 56 namespace tests.
+- Capture namespace suite passed: 58 tests.
+- `measure.mjs --assert-groups --app primary` passed: 660 cases.
+- `measure.mjs --compare --app primary` passed. The candidate at comparison time was cd6552aa85347a507ad3e3afdd867d7cd125d259.
+- All 18 Primary mutation rows passed individually.
+- `mutations.mjs --check primary` failed because Reading commits advanced shared HEAD during the rows. The final batch started at 9426cbc044ae1d8558ac3c438460ddc0136787ab and ended at 8c47f187bb1b47f37d76053bd8e692708e629bc4. Rows recorded 9426cbc, 9389972 and 8c47f revisions.
+- Full Primary Vitest passed: 407 files, 2,959 tests, at 538f905437449b7e7f5b2483c34d5bc34962d7f0.
+- Check-types and ESLint passed after the test edits.
+
+Remaining failure:
+- The mutation consistency check needs a stable shared HEAD. It failed twice while another session committed Reading work. Individual mutation rows passed.
+
+Files changed by this role:
+- apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx
+- apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts
+- apps/primary-advantage/test-support/i18n-namespaces/mutation-fixtures.ts
+- measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-primary.json
+- measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md
+- measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-3.md

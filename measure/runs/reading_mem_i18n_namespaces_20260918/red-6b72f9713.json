@@ -1,0 +1,51 @@
+{
+  "role": "Measure Mid Red",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 3: Primary Advantage",
+  "red_kind": "gap_closing",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "role_base_sha": "e44086875958622d00bcceecec6023c0ae973841",
+  "run_head_before_receipts": "6b72f971302c3a4aaa298823f471d2baa802bb08",
+  "status": "partial",
+  "commits": [
+    "9ff69ba4a",
+    "cd6552aa8",
+    "9426cbc04",
+    "69805c378",
+    "6b72f9713"
+  ],
+  "gaps": [
+    "A3-1: exact Primary missing paths plus a gap mutation that changes a probed path",
+    "A3-2: conflict test exercises the production merge wrapper",
+    "A3-3/C3-1: server getTranslations and sibling-transition probes use real consumers across all locales after Vietnamese fallback",
+    "A3-4: non-empty positive assertions"
+  ],
+  "breakage_proof": [
+    {
+      "test": "probes the inventory server getTranslations consumer after locale fallback",
+      "neutralized_code": "readMessagePath returned undefined for every path",
+      "result": "exit 1; server consumer rendered missing text instead of the expected title"
+    },
+    {
+      "test": "keeps the real consumer stable across a sibling route transition",
+      "neutralized_code": "splitRouteTree returned the consumer without an intl provider",
+      "result": "exit 1; next-intl reported No intl context found"
+    }
+  ],
+  "tests": {
+    "initial_targeted_suites": "pass; namespace and time-zone suites, 57 tests",
+    "provider_suite": "pass; 28 tests",
+    "capture_namespace_suite": "pass; 58 tests",
+    "final_namespace_suite": "pass; 56 tests",
+    "mutation_rows": "pass; all 18 rows individually",
+    "mutation_check": "fail; row revisions differ because shared HEAD advanced during the batch",
+    "full_primary_vitest": "pass; 407 files, 2959 tests at 538f905437449b7e7f5b2483c34d5bc34962d7f0",
+    "assert_groups": "pass; 660 cases",
+    "compare": "pass; T-3 held in all five locales",
+    "check_types": "pass",
+    "eslint": "pass"
+  },
+  "remaining_failures": [
+    "node \"$T/mutations.mjs\" --check primary exited 1 because the Reading session advanced HEAD between mutation rows. The final batch started at 9426cbc044ae1d8558ac3c438460ddc0136787ab and ended at 8c47f187bb1b47f37d76053bd8e692708e629bc4."
+  ]
+}
