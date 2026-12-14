@@ -2,6 +2,23 @@
  "app": "reading",
  "rows": [
   {
+   "case": "chain",
+   "app": "reading",
+   "revision": "5c4561ff8e726871792d24da15695dfc76f9f05a",
+   "command": "I18N_MUTATION=chain pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t matches the exact route subset --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "matches the exact route subset",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
    "case": "conflict",
    "app": "reading",
    "revision": "f6133e6afdd047717b6b11526394a614f2c51a1b",
@@ -9,6 +26,23 @@
    "exit": 1,
    "assertion": {
     "title": "rejects conflicting leaves",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "control",
+   "app": "reading",
+   "revision": "5c4561ff8e726871792d24da15695dfc76f9f05a",
+   "command": "I18N_MUTATION=control pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces -t matches the full catalogue --json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "matches the full catalogue",
     "status": "failed"
    },
    "otherFailed": [],
