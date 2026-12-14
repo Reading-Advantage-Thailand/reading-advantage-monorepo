@@ -29,6 +29,9 @@ Gates: Light card. No spec, no review, no phase gates.
   - The frozen lockfile check and UI build passed. Targeted tests passed (69 UI, 7 Storytime, 15 Primary). The Storytime tests check both apps' media caps.
   - ESLint and all three type checks passed. Build policy: no local Next build (PM rule 11-10); the CI build of both apps is the check.
   - `th.json` uses English placeholders for `ChibiIntro.label`, `ChibiIntro.skip`, `ChibiIntro.soundOn`, `ChibiIntro.soundOff` and `ChibiIntro.loading`. Daniel supplies Thai.
-- [~] 1.4 Verify the player behavior in both apps in a browser (the shared component holds it: built in Task 1.2)
-- [ ] 1.5 Tests: first-launch versus later-launch choice, skip, sound default, reduced-motion poster, size caps of the files
-- [ ] 1.6 Measure: first paint is not blocked (before and after), file sizes within the caps
+- [x] 1.4 Verify the player behavior in both apps in a browser (the shared component holds it: built in Task 1.2)
+  - Evidence: `875396701`, [browser-check.md](browser-check.md). Chromium played both 14.016 s intros and both 3.008 s loops in the shared harness. Both apps require sessions.
+- [x] 1.5 Tests: first-launch versus later-launch choice, skip, sound default, reduced-motion poster, size caps of the files
+  - Evidence: `875396701`. All 91 original tests passed. After `0b63715e2`, UI passed 70 tests, including the new regression test. Storytime passed 7 and Primary passed 15.
+- [~] 1.6 Measure: first paint is not blocked (before and after), file sizes within the caps
+  - Evidence: `875396701`. All 24 runs transferred 0 video bytes before first paint. Maximum median FCP increase: 8 ms of 300 ms. All 12 files passed. The orchestrator closes this final task.
