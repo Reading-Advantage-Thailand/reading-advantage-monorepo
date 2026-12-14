@@ -325,7 +325,12 @@ function checkExceptions() {
 
 /** Reading catalog IDs come from the static game-cartridges catalog, not from the database (`lib/apk/legacy-game-redirect.ts`, `games/apk/[cartridgeId]/page.tsx`). */
 const READING_CATALOG_IDS = new Set(["cartridgeId", "gameId"]);
-const fixtureSource = (app, id) => app !== "reading" ? "QA data of the tagged candidate" : READING_CATALOG_IDS.has(id) ? "static catalog `@reading-advantage/game-cartridges` (`getCartridgeCatalogEntry`), recorded by the agent" : "local database, recorded by the agent";
+/** Primary game IDs come from static lists, not from QA data (`lib/games/catalog.ts`, `student/games/{apk,sentences,vocabulary}/.../page.tsx`). */
+const PRIMARY_CATALOG_SOURCES = {
+  cartridgeId: "static 3D registry `@reading-advantage/game-cartridges-3d` (`gameFor` in `lib/games/catalog.ts`; a legacy ID in `LEGACY_GAME_IDS` redirects), recorded by the agent",
+  gameId: "`OLD_GAME_PATHS` in `lib/games/catalog.ts`: `potion-rush` (`sentences`); `dragon-rider`, `enchanted-library`, `rpg-battle`, `rune-match` (`vocabulary`), recorded by the agent",
+};
+const fixtureSource = (app, id) => app === "primary" ? (PRIMARY_CATALOG_SOURCES[id] ?? "QA data of the tagged candidate") : READING_CATALOG_IDS.has(id) ? "static catalog `@reading-advantage/game-cartridges` (`getCartridgeCatalogEntry`), recorded by the agent" : "local database, recorded by the agent";
 
 /** Reading cases whose redirect or role differs from the generic student row (checked against `proxy.ts`, `not-found.tsx`, `level/page.tsx`, `legacy-game-redirect.ts`). */
 const LEVEL_NOTE = "a student with no level redirects to `/level`, so complete the level test first";
@@ -335,6 +340,24 @@ const READING_OVERRIDES = {
   "student/games/apk/[cartridgeId]": { redirect: `none for a catalog ID; an unknown ID calls \`notFound()\`, which redirects to \`/\`; ${LEVEL_NOTE}` },
   "student/games/sentence/[gameId]": { redirect: `\`/{locale}/student/games/apk/{id}\` for a catalog ID (\`redirectLegacyGameToApk\`); an unknown ID calls \`notFound()\`, which redirects to \`/\`; ${LEVEL_NOTE}` },
   "student/games/vocabulary/[gameId]": { redirect: `\`/{locale}/student/games/apk/{id}\` for a catalog ID (\`redirectLegacyGameToApk\`); an unknown ID calls \`notFound()\`, which redirects to \`/\`; ${LEVEL_NOTE}` },
+};
+
+/** Primary cases whose redirect differs from the generic student row (checked against `proxy.ts`, `lib/route-policies.ts`, `lib/layout-guard.ts`, `lib/games/catalog.ts` and the page files). */
+const PRIMARY_ROLE_NOTE = "Signed out redirects to `/{locale}/auth/signin`; teacher, admin and system roles are admitted and open the page in preview mode (`lib/route-policies.ts` `/student`, `(student)/student/layout.tsx`), so no role redirects to `/{locale}/unauthorized`.";
+const PRIMARY_STUDENT_REDIRECT = `none; ${PRIMARY_ROLE_NOTE[0].toLowerCase()}${PRIMARY_ROLE_NOTE.slice(1, -1)}`;
+const PRIMARY_SETTINGS_REDIRECT = "none; signed out redirects to `/{locale}/auth/signin`; every role is admitted (`lib/route-policies.ts` `/settings`), so no role redirects to `/{locale}/unauthorized`";
+const PRIMARY_OVERRIDES = {
+  "settings/school-profile": { redirect: PRIMARY_SETTINGS_REDIRECT },
+  "settings/user-profile": { redirect: PRIMARY_SETTINGS_REDIRECT },
+  "student/avatar/poses": { redirect: "`notFound()` when `NODE_ENV` is `production` (the candidate), so the not-found page renders at the same URL (`avatar/poses/page.tsx`); only a development server shows the poses. Record the case as not found" },
+  "student/games/apk/[cartridgeId]": { redirect: "none for a 3D game ID; a legacy ID (`wizard-vs-zombie`, `labyrinth-goblin-king`) redirects to `/{locale}/student/games/apk/{current id}`; an unknown ID calls `notFound()`. " + PRIMARY_ROLE_NOTE },
+  "student/games/sentences/[gameId]": { redirect: "308 to `/{locale}/student/games/apk/{gameId}` for `potion-rush` (`oldGameTarget`); an unknown ID calls `notFound()`. " + PRIMARY_ROLE_NOTE },
+  "student/games/vocabulary/[gameId]": { redirect: "308 to `/{locale}/student/games/apk/{gameId}` for `dragon-rider`, `enchanted-library`, `rpg-battle` and `rune-match` (`oldGameTarget`); an unknown ID calls `notFound()`. " + PRIMARY_ROLE_NOTE },
+  "student/read/[articleId]": { redirect: "none for a current article ID; a legacy article ID redirects to `/{locale}/student/read/{migrated id}` (`resolveLegacyArticleId`). " + PRIMARY_ROLE_NOTE },
+  "student/read/[articleId]/writing": { redirect: "always redirects to `/{locale}/student/read/{articleId}` (`writing/page.tsx`). " + PRIMARY_ROLE_NOTE },
+  "student/reedy": { redirect: "none for a student with an avatar profile; a student without one redirects to `/{locale}/student/avatar?from=reedy` (`reedy/page.tsx`); staff roles see the preview notice. " + PRIMARY_ROLE_NOTE },
+  "student/stories/[[...path]]": { redirect: "always redirects or returns 404 (`stories/[[...path]]/page.tsx`): no path to `/{locale}/student/read/stories`; a story ID to `/{locale}/student/read/stories/{storyId}[/{chapter}]` (a legacy ID is migrated); an unknown ID or a bad chapter calls `notFound()`. " + PRIMARY_ROLE_NOTE },
+  "b/[book]/[n]/[...rest]": { role: "any role", redirect: "none; always the unknown-address case page (`BookLinkCase`), no redirect for any role or for a signed-out visitor (`b/[book]/[n]/[...rest]/page.tsx`)" },
 };
 
 const BRACKET = /\[+(?:\.\.\.)?([^\[\]]+)\]+/g;
@@ -359,13 +382,13 @@ function walkRow(app, c, scan) {
   const url = c.kind === "unknown" ? "/{locale}/walk-unknown-path" : c.route === "/" ? "/{locale}" : `/{locale}/${c.route}`;
   const roles = { student: "student", signin: "signed out", unknown: "signed out", book: "student, then signed out", unauthorized: "student" };
   const redirects = {
-    student: app === "reading" ? (c.route.startsWith("student/") ? "none; a student with no level redirects to `/level`, so complete the level test first" : "none") : "none; signed out redirects to `/{locale}/auth/signin`; a non-student role redirects to `/{locale}/unauthorized`",
+    student: app === "reading" ? (c.route.startsWith("student/") ? "none; a student with no level redirects to `/level`, so complete the level test first" : "none") : PRIMARY_STUDENT_REDIRECT,
     signin: "none while signed out",
     unknown: "none; the not-found page renders at the same URL",
     book: "student: redirect into the lesson flow; signed out: the landing; other cases: a case page",
     unauthorized: "none",
   };
-  const override = app === "reading" ? READING_OVERRIDES[c.route] : undefined;
+  const override = app === "reading" ? READING_OVERRIDES[c.route] : PRIMARY_OVERRIDES[c.route];
   if (override?.role) roles[c.kind] = override.role;
   if (override?.redirect) redirects[c.kind] = override.redirect;
   const groups = [...new Set(scan.sites.filter((s) => (s.clientRoutes ?? []).includes(`${c.route} (page)`)).flatMap((s) => s.prefixes))].sort();
@@ -385,6 +408,12 @@ function writeWalk() {
     const params = [...new Set(cases.filter((c) => c.kind !== "unknown").flatMap((c) => [...c.route.matchAll(BRACKET)].map((m) => m[1])))].sort();
     out.push(`## ${app === "reading" ? "Reading Advantage" : "Primary Advantage"}`, "", `Data source: ${sources[app]}`, "", "### Fixture IDs", "", "| Fixture ID | Source | Value |", "|---|---|---|");
     for (const p of params) out.push(`| \`${p}\` | ${fixtureSource(app, p)} | _to record before Task 4.3_ |`);
+    if (app === "primary") out.push("", "### Candidate inputs", "", "Task 4.3 resolves these inputs before the first case. Record names and URLs only. Keep every credential out of this file.", "", "| Input | Source | Value |", "|---|---|---|",
+      "| Revision name | the Cloud Run revision that carries the `pa-<first 8 characters of the Cloud Build ID>` tag (`apps/primary-advantage/cloudbuild.yaml:60-61`), read from the deployment of the qualifying push | _to record before Task 4.3_ |",
+      "| Revision URL | the tagged URL of that revision (`https://pa-<id>---<service>-<hash>.a.run.app`) | _to record before Task 4.3_ |",
+      "| Candidate SHA | the commit of that Cloud Build run. It must equal `git rev-parse HEAD` of the tested checkout, and `walk.md` names it in full | _to record before Task 4.3_ |",
+      "| QA student login | an existing QA student account of the candidate database (`qa_browser_sweep_20260915` users). Record the login name only; the credential stays outside the repository | _to record before Task 4.3_ |",
+      "| QA staff login | one teacher login of the same school for the preview-mode and unauthorized cases. Record the login name only | _to record before Task 4.3_ |");
     out.push("", "### Cases", "", "| Case | Route | URL | Role | Fixture IDs | Expected redirect | Visible labels |", "|---|---|---|---|---|---|---|");
     for (const c of cases) out.push(walkRow(app, c, scan));
     out.push("");
