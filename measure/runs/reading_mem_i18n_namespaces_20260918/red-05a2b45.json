@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "role": "mid-red-remediation",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "run_id": 11251,
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "09b8ff04389a05a7a4d4c0d184e1fc9b4fd6e08a",
+  "pinned_sha": "05a2b450f1f226e953be4fac289c5d99c65c3be5",
+  "recorded_head_sha": "09e420ca2cd79404a869c9e57f7017412907c37b",
+  "plan_sha": "04c793bbd30b86b9b2b8bc1935d87e86b39fe298",
+  "status": "pass",
+  "commits": [
+    "66da080b0c6308dff846552c05de6ce9118f483f",
+    "3d447a3417eb69d097bfabd468a39329345ae91f",
+    "c6b70de3f20eff341c7ce963d6d6f459d07bc410",
+    "f812ec46d602115f0f6998bede81bee6df8c8b0e",
+    "05a2b450f1f226e953be4fac289c5d99c65c3be5",
+    "c15e60450d3f39148a18c95cbbf2621c39bbd00b",
+    "7d37e20f2acfce94a67ced8ec6205ac2de2f5467",
+    "f5ec326b30e4020b6d6504203be1455305da6b75",
+    "7bb2f012e182130efe5303957aaecb63fa2c951e",
+    "e44086875958622d00bcceecec6023c0ae973841",
+    "4acf6a4681084a686072ff2fca04c84e25db09aa",
+    "09e420ca2cd79404a869c9e57f7017412907c37b"
+  ],
+  "findings": {
+    "A2-1": "fixed",
+    "A2-2": "fixed",
+    "A2-3": "fixed",
+    "A2-4/C2-1": "fixed",
+    "C2-2": "fixed",
+    "minors": "fixed"
+  },
+  "commands": [
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers",
+      "exit": 0,
+      "result": "4 suites and 57 tests passed in the pinned worktree"
+    },
+    {
+      "command": "I18N_CAPTURE_DIR=\"$PWD/$T\" pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers",
+      "exit": 0,
+      "result": "1 suite and 22 tests passed; capture files were written"
+    },
+    {
+      "command": "I18N_CAPTURE_DIR=\"$PWD/$T\" pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/scan",
+      "exit": 0,
+      "result": "1 suite and 21 tests passed; scan files were written"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --assert-groups --app reading",
+      "exit": 0,
+      "result": "475 cases checked; 165 student-chain cases checked; T-1 and T-2 hold"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --compare --app reading",
+      "exit": 0,
+      "result": "T-3 holds; no locale case grows in raw or gzip bytes"
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --run reading <each of 19 Reading rows>",
+      "exit": 0,
+      "result": "All 19 titles failed only under the matching mutation and passed unmutated at pinned SHA 05a2b450f1f226e953be4fac289c5d99c65c3be5"
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --check reading",
+      "exit": 0,
+      "result": "19 rows valid at pinned SHA 05a2b450f1f226e953be4fac289c5d99c65c3be5"
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage check-types",
+      "exit": 0
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx __tests__/i18n-namespaces/source.test.ts components/providers/locale-provider.test.tsx",
+      "exit": 0
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand",
+      "exit": 0,
+      "result": "Earlier verification at c6b70de3f: 242 suites and 1,950 tests passed; 14 suites and 14 tests skipped"
+    },
+    {
+      "command": "git diff --stat 05a2b450f1f226e953be4fac289c5d99c65c3be5..HEAD -- apps/reading-advantage packages \"$T/measure.mjs\" \"$T/mutations.mjs\" \"$T/tooling.test.mjs\"",
+      "exit": 0,
+      "result": "No diff at HEAD e44086875958622d00bcceecec6023c0ae973841"
+    },
+    {
+      "command": "git diff --stat 05a2b450f1f226e953be4fac289c5d99c65c3be5..HEAD -- \"$T/inventory.mjs\"",
+      "exit": 0,
+      "result": "32 insertions and 3 deletions at proof HEAD e44086875958622d00bcceecec6023c0ae973841. inventory.mjs is outside the mutation inputs: it builds the walk matrix only (Primary-only change in 6aaffabac)."
+    },
+    {
+      "command": "git worktree remove --force /tmp/opencode/p2-rows-reading; git worktree prune",
+      "exit": 0,
+      "result": "Pinned worktree removed and pruned"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "command": "node \"$T/measure.mjs\" --assert-groups --app reading before scan capture",
+      "exit": 1,
+      "result": "Required scan-reading.json was missing. The scan capture then passed, and the corrected measurement passed."
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --check reading after split batches on shared HEAD",
+      "exit": 1,
+      "result": "Rows recorded different revisions while concurrent commits moved HEAD. All rows were rerun in the detached pinned worktree; the final check passed."
+    },
+    {
+      "command": "node \"$T/inventory.mjs\" --help",
+      "exit": 2,
+      "result": "The script has no --help option. This was an exploratory usage check."
+    }
+  ],
+  "disclosures": [
+    "The namespace-only test command count is 51, not 55. The combined targeted command passed 57 tests. The plan count was not changed.",
+    "Commit 66da080b0 contains an empty Primary file owned by the Primary session.",
+    "The shared index retains an older staged version of apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts. The working tree matches the pinned commit. The staged entry was left unchanged.",
+    "Other unrelated dirty paths were preserved."
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "apps/reading-advantage/components/providers/locale-provider.test.tsx",
+    "apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-reading.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/red-05a2b45.log",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/red-05a2b45.json"
+  ],
+  "remaining_failures": []
+}
