@@ -1,0 +1,35 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+phase_base_sha: 09f9bbc03b8f0d7e7f58f2be31c286d0845bf348
+role_base_sha: 4d6be29f6998c13ffd21a5870b7c336d66535530
+head: 0012cd1b7
+  - 0012cd1b7 fix(lazy): use a fixed target in the runtime check (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage targeted command (lazy-bundles, rating popup, scripts)
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts --runInBand --silent'
+    exit_code: 0
+    result: 19 suites passed, 282 tests passed, 0 failed (the safety test file has 44 tests; 33 failed before the fix).
+  - path: apps/reading-advantage full Jest suite
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest --silent'
+    exit_code: 0
+    result: 252 suites (238 passed, 14 skipped), 0 failed; 1900 tests (1886 passed, 14 skipped), 0 failed.
+  - path: apps/reading-advantage check-types
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: tsc --noEmit printed no diagnostics.
+  - path: the changed source file
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint scripts/lazy-bundles-runtime-check.mjs'
+    exit_code: 0
+    result: 0 errors, 0 warnings.
+files_changed:
+  - apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-4d6be29.log (new)
+plan_updates: None. The orchestrator records plan evidence.
+known_failures: None. No Red test was changed or weakened. The full runtime script and the role gate were not run.
+handoff: The script exports a frozen FIXTURE_TARGET (localhost, 5544, postgres, postgres, pw). Both clients get a copy of it ({ ...FIXTURE_TARGET }, five fields). validateRunInput refuses (exit 2, before any client) --db-url, --db-url=, any postgres or postgresql URL argument, and any truthy DATABASE_URL, DIRECT_DATABASE_URL, PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD, PGSERVICE, PGOPTIONS, PGSSLMODE, PGPASSFILE; the env message says "environment". --base must be http or https on localhost, 127.0.0.1 or [::1]. Removed validateDatabaseTarget, readDatabaseConfig, the pg-connection-string import, the dbUrl field and the URL constants. validateFixtureSafety stays (user and article checks, username check). Row checks before login and writes, and the failed-case exit code, are unchanged. Usage text updated. Mutations (each restored): M1 drop DATABASE_URL from the list: caught by "refuses ... DATABASE_URL"; M2 drop PGUSER: caught by "PGUSER" and "PGUSER empty"; M3 client gets a connection string: caught by "passes the exact fixed target object to both database clients"; M4 accept a remote base: caught by "validates --base http://remote.invalid:3111" and the https one. Behavior change versus HEAD: --db-url and all database environment variables are now refused; the target is no longer configurable; a PG* value in process.env stops the run with exit 2. The usage line and test-strategy.md still tell the runner to export DATABASE_URL for the server in other steps; the runner must unset those variables before the script. Commitlint capped the header at 100 characters, so the header was shortened.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
