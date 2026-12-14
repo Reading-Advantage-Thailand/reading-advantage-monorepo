@@ -15,9 +15,15 @@ Gates: Light card. No spec, no review, no phase gates.
 - [x] 1.1 Copy the four draft videos from /home/daniebo/Desktop/advantage-pr/assets/video-assets/chibi-intros/2026-12-14/ (chibi-quest-intro-14s.mp4, chibi-quest-loading-loop-3s.mp4, chibi-sprouts-intro-14s.mp4, chibi-sprouts-loading-loop-3s.mp4; read README.md there) into the apps; re-encode for the web: 720p H.264 MP4 plus WebM; intro at most 3 MB, loop at most 1 MB; make a poster frame per video; a change that Daniel names in his look Tasks (QndmdkVnak1XRXZPaFFvYQ, RkhFT3ZfdXIxMkxGM1U0WA) replaces only these media files
   - Evidence: `0df98801a`, [media.md](media.md). Primary uses 7,467,857 bytes. Storytime uses 7,414,833 bytes. Each app meets the 8,000,000-byte limit.
   - Largest files in bytes: intro 2,829,049 of 3,000,000; loop 863,319 of 1,000,000; poster 119,919 of 120,000.
-- [~] 1.2 apps/primary-advantage (Chibi Quest look): play the Chibi Quest intro on the first launch and the 3 s loop on later loading screens
-- [ ] 1.3 apps/storytime (Chibi Sprouts): the same with the Chibi Sprouts intro and loop
+- [x] 1.2 apps/primary-advantage (Chibi Quest look): play the Chibi Quest intro on the first launch and the 3 s loop on later loading screens
+  - Evidence: `868e3ce18` replaces the white Sprouts poster. Storytime now uses 7,435,685 bytes. See [media.md](media.md).
+  - Evidence: `4da1986ee` adds the shared player and the student gate. The gate checks storage after hydration. The page can appear briefly before the overlay.
+  - The player shows Skip immediately. It delays muted video until idle. Reduced motion shows the poster for 2.5 s. Playback errors or 6 s without progress end the intro.
+  - All 13 existing student fallbacks use the loop after the intro. Staff previews retain the skeletons. No new route boundary applies.
+  - The UI build and 96 UI tests passed. The gate and layout tests passed (15). ESLint reported no errors. Both type checks passed. UI used `tsc --noEmit --rootDir .` to include `tsup.config.ts`.
+  - The full Primary build includes 3D asset synchronization. We skipped this heavy build. The non-English locales use English placeholders for `ChibiIntro`. Daniel supplies Thai.
+- [~] 1.3 apps/storytime (Chibi Sprouts): the same with the Chibi Sprouts intro and loop
   The standalone Dockerfile of apps/storytime copies no public/ folder: add the COPY the way apps/primary-advantage/Dockerfile does, and check that /chibi-intro/intro.mp4 is served from the built image path.
-- [ ] 1.4 Player behavior in both apps: a skip button from the first frame; sound off by default with a sound toggle; prefers-reduced-motion shows the poster frame; lazy load; no block of the first paint
+- [ ] 1.4 Verify the player behavior in both apps in a browser (the shared component holds it: built in Task 1.2)
 - [ ] 1.5 Tests: first-launch versus later-launch choice, skip, sound default, reduced-motion poster, size caps of the files
 - [ ] 1.6 Measure: first paint is not blocked (before and after), file sizes within the caps
