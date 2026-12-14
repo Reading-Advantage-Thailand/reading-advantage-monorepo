@@ -181,11 +181,11 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Complete environment-specific IDs before Task 4.3 visits each case. Keep credentials out of the record.
   - Give the fixture matrix and provider findings to the strategy role. Only that role edits `test-strategy.md`.
   - Test `node "$T/inventory.mjs" --check-walk` against an incomplete fixture. Require a missing-case failure.
-- [ ] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md).
-  - Inspect `th` and `vi` control renders for Reading dashboard, Primary home and Primary read.
+- [b] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md) — deferred:walk Task 4.3
+  - The Task 4.3 walker inspects the `th` and `vi` control renders for Reading dashboard, Primary home and Primary read.
   - Compare the visible headings with the source labels. Record empty labels or raw keys in `baseline.md`.
   - Agent portion done at `e49564c8a`: `node "$T/labels.mjs"` resolved every exact path of the three routes in `th` and `vi` in the effective catalogue. It found no empty label, no raw key and no absent path (`baseline.md`, section "Phase 1 manual verification: agent portion"). It renders nothing.
-  - Open human step: a person inspects the rendered `th` and `vi` headings of Reading `student/dashboard`, Primary `student/home` and Primary `student/read`, and confirms the phase. The protocol needs a person (`measure/workflow.md` step 6). Do not mark this line done without that confirmation.
+  - The `labels.mjs` check in `baseline.md` provides interim evidence only. A person must confirm the renders under `measure/workflow.md` step 6.
 
 ## Phase 2: Reading Advantage
 
@@ -278,6 +278,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Require no new failures.
   - Run AC-2 and AC-3. Require exit zero.
 - [b] Task 4.3: Human verification for Reading and Primary — deferred:walk Task 4.3
+  - Inspect the `th` and `vi` control renders for Reading `student/dashboard`, Primary `student/home` and Primary `student/read`.
+  - Compare the visible headings with the source labels. Record the Phase 1 human result in `baseline.md`.
   - Reading (`deferred:walk Task 4.3`): use a human with a student login on the owner's machine.
   - Confirm the tested checkout with `git rev-parse HEAD`. Use the local database and student account from Task 1.4.
   - Build Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage build'`.
