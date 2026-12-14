@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": 11240,
+  "role": "jr-green",
+  "status": "blocked",
+  "summary": "Production code for Task 2.2 is committed and type-checks. 15 committed Red tests fail because they contradict the spec or cannot run. A Mid Red retry is requested.",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "head_at_gate": "841b12841d1a024e85a811bdc0eb3c4252599d34",
+  "red_model": "openai/gpt-6-luna#high",
+  "commits": ["841b12841"],
+  "blocking_findings": ["15 Red tests in apps/reading-advantage/__tests__/i18n-namespaces fail by test defect: see jr-green-841b128.log"],
+  "nonblocking_findings": [],
+  "evidence": [
+    "reading jest --runInBand i18n-namespaces components/providers exit 1 (15 failed, 34 passed)",
+    "reading jest --runInBand full exit 1 (only the 15 Red tests fail)",
+    "reading check-types exit 1 (4 errors, all in source.test.ts)"
+  ],
+  "commands": [
+    "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces",
+    "pnpm --dir apps/reading-advantage exec jest --runInBand",
+    "pnpm --dir apps/reading-advantage check-types"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/i18n/namespaces.ts",
+    "apps/reading-advantage/components/providers/namespace-messages.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.test.tsx",
+    "apps/reading-advantage/app/[locale]/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(admin)/admin/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(auth)/auth/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(host-proof)/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(index)/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/level/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/settings/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(system)/system/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(teacher)/teacher/layout.tsx",
+    "apps/reading-advantage/app/[locale]/role-selection/layout.tsx"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "mid-red retry for Task 2.1",
+  "confidence": "high"
+}

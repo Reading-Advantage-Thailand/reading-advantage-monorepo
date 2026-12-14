@@ -1,0 +1,31 @@
+jr-green run 11240, Phase 2 Task 2.2 (Reading map and providers). Red model: openai/gpt-6-luna#high (Task 2.1, run 11238). Coder subagent: not used.
+phase_base_sha: b7462b25d9ea88eab0366e744d07e64437b39533. role_base_sha: 4567bfb755dd2dbaa140fbb7d9d2ae671463f7f6. HEAD: 841b12841d1a024e85a811bdc0eb3c4252599d34.
+The production change is committed and type-checks. 15 committed Red tests fail because the tests contradict the spec or cannot run. This role did not edit them.
+
+Red test defects (file apps/reading-advantage/__tests__/i18n-namespaces/):
+1. source.test.ts:36 "matches every layout entry exactly" compares the (teacher)/teacher map entry with inv.layouts.teacher?.entry ?? []. The scan keys layouts by id "(teacher)/teacher". The key "teacher" is absent, so the expected value is always []. The correct entry has 30 paths.
+2. source.test.ts:64 "covers student prefixes" requires the (student)/student entry to hold the union of the entries of root, (student)/student, (student)/settings and (student)/level. That adds components.levelTestChat, which only (student)/level needs. FR-1 and FR-3 forbid unused groups in the student entry.
+3. source.test.ts:92 "rejects unknown scopes" calls mutateRows("unknown", [row]). The signature is mutateRows(rows, env). The first argument is a string, so the result is the string "unknown" and toContainEqual cannot pass. check-types also reports this line (TS2345).
+4. source.test.ts:111 "keeps root needs exact" calls inv(). The name inv is not defined in that scope (ReferenceError, TS2304).
+5. source.test.ts:54 and :70 have TS2345 type errors (SiteRow[] is not assignable to FixtureRow[]). check-types fails on these lines and on lines 92 and 111.
+6. providers.test.tsx "passes the full effective catalogue at the root boundary in %s" (5 locales), "renders a client context equal to the full control in %s" (5 locales) and "reconstructs the locale" (line 209) require the root provider to send the full catalogue. FR-2 and the plan table require the root entry to be [] and the root messages to be {}. The Task 1.3 root-full assertions needed replacement in Task 2.1.
+
+Tests run (all through heavy-run.sh):
+- jest --runInBand i18n-namespaces components/providers: exit 1, 15 failed, 34 passed (the 15 above).
+- jest --runInBand (full Reading suite): exit 1. 2 suites failed, 15 tests failed, 1927 passed, 14 skipped. Only the 15 Red tests fail.
+- check-types: exit 1. Only the 4 diagnostics in source.test.ts. No error in production files.
+- eslint on the changed files: 0 errors, 1 warning that existed before (unused indexPageConfig in the (index) layout).
+
+MEASURE_AGENT_RESULT
+run_id: 11240
+role: jr-green
+status: blocked
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: 841b12841
+tests_run: reading jest --runInBand i18n-namespaces components/providers exit 1 (15 failed, 34 passed); reading jest --runInBand full exit 1 (15 failed, all Red); reading check-types exit 1 (4 errors, all in source.test.ts); eslint changed files exit 0
+files_changed: apps/reading-advantage/i18n/namespaces.ts; components/providers/{namespace-messages.tsx,locale-provider.tsx,locale-provider.test.tsx}; app/[locale]/{layout.tsx,(admin)/admin,(auth)/auth,(host-proof),(index),(student)/level,(student)/settings,(student)/student,(system)/system,(teacher)/teacher,role-selection}/layout.tsx
+plan_updates: none. Task 2.2 stays [~]. Task 2.3 stays [ ].
+known_failures: 15 committed Red tests fail: source.test.ts "matches every layout entry exactly", "covers student prefixes", "rejects unknown scopes", "keeps root needs exact"; providers.test.tsx "passes the full effective catalogue at the root boundary" (5 locales), "renders a client context equal to the full control" (5 locales), "reconstructs the locale". check-types fails at source.test.ts lines 54, 70, 92, 111.
+handoff: Request a Mid Red retry for Task 2.1. Fix the 5 defects in this log (entry key, levelTestChat union, mutateRows call, undefined inv, root-full assertions) and the 4 type errors. Replace the root-full assertions with split assertions: root boundary equals selectMessages(effective, []) and the deepest nested context equals the route subset. Then rerun Green on this HEAD. The production code already follows the plan: layout map in i18n/namespaces.ts with the T-1 exception pages.teacher.AssignmentPage in the student entry; selectMessages keeps catalogue key order and skips absent paths; NamespaceMessages merges additions by path and throws on a conflicting leaf; LocaleProvider takes a layout id (default root); each nested layout wraps its shell after its guards with params.locale, never pathname or headers. phase_base_sha b7462b25d9ea88eab0366e744d07e64437b39533. Final Green HEAD 841b12841d1a024e85a811bdc0eb3c4252599d34. No task flipped to [x] or [b]. Facts changed: none.
+END_MEASURE_AGENT_RESULT
