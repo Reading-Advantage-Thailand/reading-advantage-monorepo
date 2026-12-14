@@ -1,0 +1,23 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+baseline_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+role_base_sha: 813020e2b7ef3adc4d7dd6888370b608f45dd532
+head_sha: edf2822088a449847ba5cd02437240e25543e104
+run_id: 11276
+commits: 487fda824a225cfc799014137a9b91874b211d61; 66da080b0c6308dff846552c05de6ce9118f483f (unexpected amend of Reading commit, recovered forward); a2a2e86b01637c74ca3672a73a82f0cc1ac7ee9b; 8fb253a83905b744572e14bd3bbe5ce61aa9bcf4; 76b9142e69e689d3dae76a88d785f1cf638a9a2f; edf2822088a449847ba5cd02437240e25543e104
+tests_run: targeted Vitest exit 1; only identifies the route and game branch failed; check-types exit 0; eslint exit 0
+files_changed: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx; apps/primary-advantage/test-support/i18n-namespaces/recorded-gaps.ts; measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-3.md; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md
+plan_updates: Task 3.3 [x] with test commit SHAs; Task 3.4 [~]
+known_failures: Expected diagnostic failure: only generic MISSING_MESSAGE appears, without route or branch. Gate failed only on changed non-test paths: apps/primary-advantage/test-support/i18n-namespaces/recorded-gaps.ts; apps/reading-advantage/components/providers/locale-provider.tsx; apps/reading-advantage/i18n/namespaces.ts; apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts.
+handoff: Continue Task 3.4. The role gate sees this role's test-support fixture path as non-test and also sees concurrent Reading changes. No Reading path was staged or committed by this role.
+gate_output:
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: Mid Red changed non-test/non-Measure files
+FAIL: - apps/primary-advantage/test-support/i18n-namespaces/recorded-gaps.ts
+FAIL: - apps/reading-advantage/components/providers/locale-provider.tsx
+FAIL: - apps/reading-advantage/i18n/namespaces.ts
+FAIL: - apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts
+END_MEASURE_AGENT_RESULT

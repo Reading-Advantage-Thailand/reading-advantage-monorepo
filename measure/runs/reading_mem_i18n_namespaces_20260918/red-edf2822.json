@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 3: Primary Advantage",
+  "run_id": 11276,
+  "baseline_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "role_base_sha": "813020e2b7ef3adc4d7dd6888370b608f45dd532",
+  "recorded_head_sha": "edf2822088a449847ba5cd02437240e25543e104",
+  "status": "fail",
+  "test_command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces'",
+  "test_exit": 1,
+  "expected_red_failures": [
+    {
+      "title": "identifies the route and game branch",
+      "first_failure": "expected 'MISSING_MESSAGE: MISSING_MESSAGE: Cou…' to contain 'student/lesson/[id]'",
+      "reason": "The generic next-intl missing-message error does not identify the route or SentenceFlashcards branch."
+    }
+  ],
+  "passing_at_red": [
+    "rejects conflicting leaves",
+    "matches the exact route subset",
+    "matches the full catalogue",
+    "keeps English public labels",
+    "renders inherited errors",
+    "matches the control on recorded locale gaps",
+    "resolves raw rewards",
+    "renders scoped and dynamic consumers in the route chain",
+    "wires every layout id from the plan table"
+  ],
+  "commands": [
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces",
+      "exit": 1,
+      "result": "Only identifies the route and game branch failed; 52 tests passed."
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage check-types",
+      "exit": 0
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx",
+      "exit": 0
+    }
+  ],
+  "gate": {
+    "exit": 1,
+    "output": [
+      "INFO: no heavy-run wrapper found; running gate commands directly",
+      "FAIL: Mid Red changed non-test/non-Measure files",
+      "FAIL: - apps/primary-advantage/test-support/i18n-namespaces/recorded-gaps.ts",
+      "FAIL: - apps/reading-advantage/components/providers/locale-provider.tsx",
+      "FAIL: - apps/reading-advantage/i18n/namespaces.ts",
+      "FAIL: - apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts"
+    ],
+    "reason": "The gate classifies the Primary test-support fixture as non-test. It also sees concurrent Reading remediation paths, which were not staged or committed by this role."
+  },
+  "commits": [
+    "487fda824a225cfc799014137a9b91874b211d61",
+    "66da080b0c6308dff846552c05de6ce9118f483f",
+    "a2a2e86b01637c74ca3672a73a82f0cc1ac7ee9b",
+    "8fb253a83905b744572e14bd3bbe5ce61aa9bcf4",
+    "76b9142e69e689d3dae76a88d785f1cf638a9a2f",
+    "edf2822088a449847ba5cd02437240e25543e104"
+  ],
+  "changed_files": [
+    "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/primary-advantage/test-support/i18n-namespaces/recorded-gaps.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-3.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ]
+}
