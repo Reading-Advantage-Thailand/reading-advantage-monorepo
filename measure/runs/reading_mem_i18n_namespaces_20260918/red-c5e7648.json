@@ -6,7 +6,7 @@
   "run_id": 11262,
   "baseline_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
   "role_base_sha": "100e92f4578bec429b386d0282a79b0b6243ad26",
-  "recorded_head_sha": "c5e7648aeda585d78fc839dd4fa57234cfa0dc1d",
+  "recorded_head_sha": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
   "status": "fail",
   "test_command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces'",
   "test_exit": 0,
@@ -25,12 +25,17 @@
     "unscoped: finds the unscoped game translator"
   ],
   "commits": [
+    "165b6e60b7ac51e8b959c4790bd8faafe0a28732",
     "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
-    "c5e7648aeda585d78fc839dd4fa57234cfa0dc1d"
+    "c5e7648aeda585d78fc839dd4fa57234cfa0dc1d",
+    "00ea36729841b014aec657830a7ab434619bf91b"
   ],
   "changed_files": [
     "apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts",
     "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-primary.json",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-1.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
     "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-1.md",
     "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
   ]

@@ -5,11 +5,11 @@ track: reading_mem_i18n_namespaces_20260918
 phase: Phase 3: Primary Advantage
 baseline_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
 role_base_sha: 100e92f4578bec429b386d0282a79b0b6243ad26
-head_sha: c5e7648aeda585d78fc839dd4fa57234cfa0dc1d
+head_sha: 00ea36729841b014aec657830a7ab434619bf91b
 run_id: 11262
-commits: 01020434655004bfb8ccf2b013d2bb02ba4cffd3 (retry test fix); c5e7648aeda585d78fc839dd4fa57234cfa0dc1d (retry evidence and plan)
+commits: 01020434655004bfb8ccf2b013d2bb02ba4cffd3 (retry test fix); c5e7648aeda585d78fc839dd4fa57234cfa0dc1d (retry evidence and plan); 00ea36729841b014aec657830a7ab434619bf91b (mutation proofs)
 tests_run: i18n-namespaces exit 0 (43 passed); time-zone.test.ts exit 0 (3 passed); check-types exit 0; eslint exit 0; all ten Task 3.1 primary mutation rows failed only their named title and passed normally
-files_changed: apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts; apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx; measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-1.md; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md; this retry log and JSON
+files_changed: apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts; apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx; measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-1.md; measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-primary.json; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md; this retry log and JSON
 plan_updates: Task 3.1 remains [x]; the plan line now records retry commit 01020434655004bfb8ccf2b013d2bb02ba4cffd3
 known_failures: no test failures remain against Green's working-tree changes; the expected-failure Red gate cannot pass because the corrected suite exits 0 on that tree
 handoff: Green production changes remain uncommitted and untouched. The original nested-provider and time-zone Red failures now pass with Green; the ten specified mutations independently reintroduce their named failures.
