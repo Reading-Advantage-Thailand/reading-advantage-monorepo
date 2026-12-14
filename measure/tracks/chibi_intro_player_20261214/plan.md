@@ -22,8 +22,13 @@ Gates: Light card. No spec, no review, no phase gates.
   - All 13 existing student fallbacks use the loop after the intro. Staff previews retain the skeletons. No new route boundary applies.
   - The UI build and 96 UI tests passed. The gate and layout tests passed (15). ESLint reported no errors. Both type checks passed. UI used `tsc --noEmit --rootDir .` to include `tsup.config.ts`.
   - The full Primary build includes 3D asset synchronization. We skipped this heavy build. The non-English locales use English placeholders for `ChibiIntro`. Daniel supplies Thai.
-- [~] 1.3 apps/storytime (Chibi Sprouts): the same with the Chibi Sprouts intro and loop
-  The standalone Dockerfile of apps/storytime copies no public/ folder: add the COPY the way apps/primary-advantage/Dockerfile does, and check that /chibi-intro/intro.mp4 is served from the built image path.
-- [ ] 1.4 Verify the player behavior in both apps in a browser (the shared component holds it: built in Task 1.2)
+- [x] 1.3 apps/storytime (Chibi Sprouts): the same with the Chibi Sprouts intro and loop
+  - Evidence: `52b57da4a`. Both apps use the shared gate in `packages/ui`. Storytime mounts it in `app/[locale]/st/layout.tsx` for family pages only.
+  - Storytime had no route fallback. `st/loading.tsx` adds a Suspense boundary. After the intro, navigation can show the loop while the server prepares the page.
+  - The lockfile adds three lines for the UI workspace link only. Docker copies UI and utils before pruning. The runner copies `public` to `/app/apps/storytime/public`.
+  - The frozen lockfile check and UI build passed. Targeted tests passed (69 UI, 7 Storytime, 15 Primary). The Storytime tests check both apps' media caps.
+  - ESLint and all three type checks passed. Build policy: no local Next build (PM rule 11-10); the CI build of both apps is the check.
+  - `th.json` uses English placeholders for `ChibiIntro.label`, `ChibiIntro.skip`, `ChibiIntro.soundOn`, `ChibiIntro.soundOff` and `ChibiIntro.loading`. Daniel supplies Thai.
+- [~] 1.4 Verify the player behavior in both apps in a browser (the shared component holds it: built in Task 1.2)
 - [ ] 1.5 Tests: first-launch versus later-launch choice, skip, sound default, reduced-motion poster, size caps of the files
 - [ ] 1.6 Measure: first paint is not blocked (before and after), file sizes within the caps
