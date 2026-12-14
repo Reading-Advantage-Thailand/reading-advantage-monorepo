@@ -1,0 +1,49 @@
+Role: strategy
+Run: 11229
+Route: claude-agent/opus#medium
+Track: reading_mem_i18n_namespaces_20260918
+Phase: track setup (strategy covers Phases 1 to 4)
+role_base_sha: e838f2e461cd75d2f4f028fc4c978f188aefde92 (git rev-parse HEAD matched at start)
+
+Inputs read: spec.md, plan.md, metadata.json, index.md, spec-review-0fc9dad.json (and the round 1 and 2 results),
+measure/archive/reading_mem_lazy_bundles_20260918/test-strategy.md, measure/anti-patterns.md,
+apps/reading-advantage/{package.json,jest.config.ts,i18n.ts,next.config.ts,locales/client.ts,locales/server.ts,
+components/providers/locale-provider.tsx,components/providers/locale-provider.test.tsx,
+test-support/lazy-bundles/source-helpers.ts}, apps/primary-advantage/{package.json,vitest.config.ts,
+app/[locale]/__tests__/time-zone.test.ts}, and the layout.tsx list of both apps.
+
+Commands run: git rev-parse, git status, ls, find, grep, sed, cat. No test, no build and no type check: the strategy role writes no code.
+
+File written: measure/tracks/reading_mem_i18n_namespaces_20260918/test-strategy.md
+Sections: 1 Rules; 2 Test files; 3 Fixtures, mocks and live behavior; 4 Evidence classes; 5 Phase 2 titles: Reading;
+6 Phase 3 titles: Primary; 7 Mutation plan; 8 Baseline commands; 9 Tooling tests; 10 Per phase (risk, Red, gates, anti-patterns);
+11 Red must be real; 12 Architecture guardrails and changed contracts; 13 Review applicability; 14 Coverage;
+15 Phase base SHA; 16 Known limits; 17 Gaps.
+
+Title check: every title in the plan mutation table appears in sections 5 to 7 with the same Red task, hook and command.
+The plan title `matches the control on recorded locale gaps` (Task 2.3) appears in section 5.
+
+Gaps (plan or spec changes for the orchestrator; this role did not edit spec.md or plan.md):
+1. Tasks 2.3 and 3.3 come after their Green tasks. Only the diagnostic titles can fail at Red.
+2. No mutation row for `matches the control on recorded locale gaps`. No Primary gap title.
+3. The time-zone assertion of Task 3.1 has no title.
+4. No test for FR-1 "Never infer the active route from a pathname".
+5. No test for FR-1 "Reject conflicting leaves".
+6. No title checks the exact entry of each non-student layout.
+7. No title checks that nested wrappers keep locale and time zone.
+
+phase_base_sha: the orchestrator captures git rev-parse HEAD directly after the strategy commit, before Task 1.1 is marked [~].
+
+MEASURE_AGENT_RESULT
+run_id: 11229
+role: strategy
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: track setup
+commits: the strategy commit (docs(measure): add i18n namespace split test strategy)
+tests_run: none (documentation role)
+files_changed: measure/tracks/reading_mem_i18n_namespaces_20260918/test-strategy.md, measure/runs/reading_mem_i18n_namespaces_20260918/strategy-e838f2e.log
+plan_updates: none
+known_failures: none
+handoff: Capture phase_base_sha directly after the strategy commit. Decide gaps 1 to 7 in section 17 of test-strategy.md before Task 2.1.
+END_MEASURE_AGENT_RESULT
