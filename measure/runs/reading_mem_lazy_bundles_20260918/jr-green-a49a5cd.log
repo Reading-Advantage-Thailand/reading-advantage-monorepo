@@ -1,0 +1,36 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: completed
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+phase_base_sha: 24ff855d5286c7ccf57bdfa0676d086ba74dc5a3
+role_base_sha: a49a5cd9c460c4f8f1975c6041513545e415ade9
+head: e3aea8029
+  - e3aea8029 fix(lazy): require a disposable db in runtime check (track_id: reading_mem_lazy_bundles_20260918)
+  -  fix(lazy): require an explicit disposable database in the runtime check (track_id: reading_mem_lazy_bundles_20260918)
+tests_run:
+  - path: apps/reading-advantage targeted command (lazy-bundles, rating popup, scripts)
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts --runInBand --silent'
+    exit_code: 0
+    result: 19 suites passed, 268 tests passed, 0 failed (before the fix: 5 failed).
+  - path: apps/reading-advantage full Jest suite
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest'
+    exit_code: 0
+    result: 252 suites (238 passed, 14 skipped), 0 failed; 1886 tests (1872 passed, 14 skipped), 0 failed. Two clean runs. One earlier run had 1 timeout in lb1-phase-load-boundary under machine load; the test is not touched.
+  - path: apps/reading-advantage check-types
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: No TypeScript diagnostics.
+  - path: the changed source file
+    command: heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint scripts/lazy-bundles-runtime-check.mjs'
+    exit_code: 0
+    result: 0 errors, 0 warnings.
+files_changed:
+  - apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs
+  - measure/runs/reading_mem_lazy_bundles_20260918/jr-green-a49a5cd.log (new)
+plan_updates: None. The orchestrator records plan evidence.
+known_failures: None. No Red test was changed or weakened. lesson-progress-bar.tsx is unchanged. The full runtime script and the role gate were not run.
+handoff: A3-1, B3-1 validateDatabaseTarget now requires an explicit port other than 5432 and a database name that is postgres or starts with ra-lazy-. It reads no PGPORT or PGDATABASE. The check runs after the local-host check, so a remote host keeps its local or disposable message. B3-2 needs no production change (the main entry already refuses a remote base, a wrong username, and returns 1 on a failed case; those Red tests pass at HEAD). Usage text in the script header names the new rule. Mutations (each restored): accept port 5432 caught by refuses default PostgreSQL port regardless of PG environment defaults; accept ordinary_local caught by refuses non-disposable database name, refuses missing explicit database, and refuses a missing database name without environment defaults (3 tests); fill the port from PGPORT caught by refuses missing explicit port regardless of PG environment defaults; accept a missing database caught by refuses missing explicit database regardless of PG environment defaults and refuses a missing database name without environment defaults. Behavior change: a --db-url with port 5432, no port, no database, or a database other than postgres or ra-lazy-* is now refused with exit 2. Doubt: the demo database of the strategy must now be named postgres or ra-lazy-* on a port other than 5432, or the orchestrator runtime run is refused. Implementation commit e3aea8029 is the code head before this log commit.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
