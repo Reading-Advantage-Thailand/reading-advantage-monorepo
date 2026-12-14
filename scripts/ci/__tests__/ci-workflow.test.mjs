@@ -96,6 +96,7 @@ const UTILS_ROWS = [
   "primary-advantage",
   "reading-advantage",
   "sales-advantage",
+  "storytime",
   "www-reading-advantage",
 ];
 
@@ -274,7 +275,7 @@ describe("CI: the affected-app plan of ci.yml", () => {
     compareRange(range, "CI-01c read-along", ["storytime"]);
   });
 
-  it("CI-01d a packages/utils change plans the 7 graph rows", () => {
+  it("CI-01d a packages/utils change plans the 8 graph rows", () => {
     const range = planRepo({
       write: { "packages/utils/src/index.ts": "export const utils = false;\n" },
     });

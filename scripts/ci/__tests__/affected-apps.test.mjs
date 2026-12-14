@@ -52,6 +52,7 @@ const UTILS_ROWS = [
   "primary-advantage",
   "reading-advantage",
   "sales-advantage",
+  "storytime",
   "www-reading-advantage",
 ];
 
@@ -338,14 +339,14 @@ describe("P1 premise guards", () => {
     );
   });
 
-  it("P-02 utils_rows=7", () => {
+  it("P-02 utils_rows=8", () => {
     const packages = workspaceGraph(workspaceFiles());
     const rows = dependentsOf("@reading-advantage/utils", packages).filter((name) =>
       ALL_ROWS.includes(name),
     );
     requirePremise(
-      rows.length === 7,
-      `utils_rows=${rows.length} instead of 7: ${rows.join(",")}`,
+      rows.length === 8,
+      `utils_rows=${rows.length} instead of 8: ${rows.join(",")}`,
     );
   });
 
@@ -524,13 +525,13 @@ describe("P1 group A: the acceptance checks of the spec", () => {
     );
   });
 
-  it("A3-02 a change of packages/utils returns the 7 rows of the graph", () => {
+  it("A3-02 a change of packages/utils returns the 8 rows of the graph", () => {
     const { dir, sha: base } = workspaceRepo();
     const packages = workspaceGraph(workspaceFiles());
     const rows = dependentsOf("@reading-advantage/utils", packages).filter((name) =>
       ALL_ROWS.includes(name),
     );
-    requirePremise(rows.length === 7, `utils_rows=${rows.length} instead of 7`);
+    requirePremise(rows.length === 8, `utils_rows=${rows.length} instead of 8`);
     const head = commitChanges(dir, {
       write: { "packages/utils/src/index.ts": "export const utils = false;\n" },
     });
