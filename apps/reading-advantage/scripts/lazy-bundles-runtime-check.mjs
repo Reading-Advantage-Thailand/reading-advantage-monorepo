@@ -4,9 +4,11 @@
 // Usage (from apps/reading-advantage):
 //   node scripts/lazy-bundles-runtime-check.mjs --base http://localhost:3111 --dist .next/<label>
 //     [--article <id>] [--user <id>] [--username demo-student-a1] [--password demo123] [--locale en]
-// The script takes no database URL. It connects only to the fixed throwaway container FIXTURE_TARGET:
-// localhost:5544, database postgres, user postgres, the fixed password of the runtime-check evidence steps
-// (docker run --rm --name ra-lazy-demo-db -e POSTGRES_PASSWORD=pw -p 5544:5432 docker.io/library/postgres:16).
+// The script takes no database URL. It reaches the fixed throwaway container FIXTURE_CONTAINER through
+// `docker exec -i <container> psql` (the docker command is podman with a docker front end). No database
+// driver runs in this app. The container is started by the evidence steps with POSTGRES_PASSWORD=pw and
+// no POSTGRES_DB, so psql uses the postgres database and the postgres role with trust auth inside the
+// container. The script passes no password and reads or sets no PG* variable.
 // It stops with exit 2 when it gets --db-url, a postgres URL argument, DATABASE_URL, DIRECT_DATABASE_URL, or any
 // non-empty PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD, PGSERVICE, PGOPTIONS, PGSSLMODE, or PGPASSFILE.
 // --base accepts only http or https on localhost, 127.0.0.1, or [::1].
@@ -16,9 +18,9 @@
 // R4 (failed phase chunk, fresh lesson), R5 (failed game chunk).
 // The script prints one line for each case and exits 1 when a case fails. It prints no credential.
 /* global console, process, setTimeout, URL */
+import { spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { chromium, request as playwrightRequest } from "@playwright/test";
-import pg from "pg";
 import { GAME_MARKERS, PHASE_MARKERS, wholeBuildChunks } from "./measure-route-js.mjs";
 
 const TIMEOUT_MS = 20_000;
@@ -125,6 +127,120 @@ export const FIXTURE_TARGET = Object.freeze({
   user: "postgres",
   password: "pw",
 });
+
+/** The fixed throwaway container in which the default client runs psql. It is not part of FIXTURE_TARGET. */
+export const FIXTURE_CONTAINER = "ra-lazy-demo-db";
+
+/**
+ * Builds the docker exec arguments and rewrites $n placeholders into psql variables.
+ * Values travel as `-v pn=<value>` arguments; psql quotes `:'pn'` into a SQL literal, so no value
+ * is ever concatenated into the SQL text. A SELECT is wrapped in json_agg so one unaligned line
+ * holds all rows as objects by column name; other statements return no rows.
+ * @param text SQL text with $n placeholders.
+ * @param params Ordered values for the placeholders.
+ * @returns The psql stdin SQL, the child arguments, and whether the statement returns rows.
+ */
+export function psqlInvocation(text, params = []) {
+  const select = /^\s*SELECT\b/i.test(text);
+  let sql = text.replace(/\$(\d+)/g, (match, digits) => {
+    const index = Number(digits) - 1;
+    if (index >= params.length) throw new Error(`no value for placeholder ${match}`);
+    return `:'p${digits}'`;
+  });
+  if (select) sql = `SELECT coalesce(json_agg(t), '[]') FROM (${sql}) t`;
+  const assignments = params.map((value, index) => [`p${index + 1}`, value]);
+  const args = [
+    "exec", "-i", FIXTURE_CONTAINER,
+    "psql", "-U", FIXTURE_TARGET.user, "-d", FIXTURE_TARGET.database,
+    "-v", "ON_ERROR_STOP=1", "-A", "-t",
+    ...assignments.flatMap(([name, value]) => ["-v", `${name}=${value}`]),
+  ];
+  return { sql, args, select };
+}
+
+/**
+ * Returns the first line of psql stderr for an error message.
+ * @param stderr The full stderr text.
+ * @returns The first non-empty line, or an empty string.
+ */
+function stderrHead(stderr) {
+  return String(stderr).trim().split("\n")[0] ?? "";
+}
+
+/**
+ * Runs docker exec and returns psql's output and exit status.
+ * The SQL goes to stdin because psql reads it with `-f -`.
+ * @param input The child arguments, SQL for stdin, and environment.
+ * @param input.args Arguments for docker.
+ * @param input.stdin SQL text sent to psql on stdin.
+ * @param input.env Environment for the child. It holds no PG* variable.
+ * @returns The stdout text, stderr text, and exit code.
+ */
+function spawnDocker({ args, stdin, env }) {
+  return new Promise((resolve, reject) => {
+    const child = spawn("docker", args, { env, stdio: ["pipe", "pipe", "pipe"] });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.setEncoding("utf8");
+    child.stderr.setEncoding("utf8");
+    child.stdout.on("data", (chunk) => { stdout += chunk; });
+    child.stderr.on("data", (chunk) => { stderr += chunk; });
+    child.on("error", reject);
+    child.on("close", (code) => resolve({ stdout, stderr, code }));
+    child.stdin.end(stdin);
+  });
+}
+
+/**
+ * Creates a database-shaped client that runs SQL through psql in the fixed container.
+ * connect and end are no-ops because each query is one docker exec call. The fixed target's host and
+ * port are unused: the exec route reaches the container directly, so only its user and database apply.
+ * @param options Optional run function and environment.
+ * @param options.run Runner that takes args, stdin, and env and resolves to output.
+ * @param options.env Environment for the child; PG* and database URL variables are removed.
+ * @returns The client with connect, query, and end.
+ */
+export function createPsqlClient({ run = spawnDocker, env = process.env } = {}) {
+  const childEnv = {};
+  for (const [key, value] of Object.entries(env)) {
+    if (key.startsWith("PG") || key === "DATABASE_URL" || key === "DIRECT_DATABASE_URL") continue;
+    childEnv[key] = value;
+  }
+  return {
+    /** No-op: psql opens one connection per query. */
+    async connect() {},
+    /**
+     * Runs one SQL statement through psql and returns its rows.
+     * @param text SQL text with $n placeholders.
+     * @param params Ordered values for the placeholders.
+     * @returns The rows as objects by column name.
+     * @throws When psql exits non-zero, with the head of stderr.
+     */
+    async query(text, params = []) {
+      const { sql, args, select } = psqlInvocation(text, params);
+      const { stdout, stderr, code } = await run({ args, stdin: `${sql}\n`, env: childEnv });
+      if (code !== 0) throw new Error(`psql exited ${code}: ${stderrHead(stderr)}`);
+      if (!select) return { rows: [] };
+      const body = stdout.trim();
+      return { rows: body === "" ? [] : JSON.parse(body) };
+    },
+    /** No-op: each query closed its own psql process. */
+    async end() {},
+  };
+}
+
+/**
+ * Creates the default database client used when no database dependency is injected.
+ * The config is accepted for contract parity; the exec route ignores host and port and reaches the
+ * fixed container, so no password or PG* variable is needed.
+ * @param config The fixed target config passed by main.
+ * @param options Optional run and env overrides for tests.
+ * @returns The psql client.
+ */
+export function createDefaultClient(config, options = {}) {
+  void config;
+  return createPsqlClient(options);
+}
 
 /**
  * Refuses any input that names a database or that could change the target. It reads no database.
@@ -633,7 +749,7 @@ export async function main({ argv = [], env = {}, deps = {} } = {}) {
     console.error(`runtime check stopped: ${error.message}`);
     return 2;
   }
-  const database = deps.database ?? { createClient: (options) => new pg.Client(options) };
+  const database = deps.database ?? { createClient: createDefaultClient };
   const api = deps.api ?? createApiClient(cfg.base);
   const browserLauncher = deps.browser ?? chromium;
   const runCases = deps.runCases ?? runAllCases;
