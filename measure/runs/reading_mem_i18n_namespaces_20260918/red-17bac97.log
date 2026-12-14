@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+baseline_sha: b7462b25d9ea88eab0366e744d07e64437b39533
+role_base_sha: b7462b25d9ea88eab0366e744d07e64437b39533
+head_sha: 17bac9743b779f698355267fef32dbf3a45be4b6
+run_id: 11238
+commits: 46616fd7f0cb7087216601d6f07758e379cd0122 (tests); 17bac9743b779f698355267fef32dbf3a45be4b6 (Red evidence and plan)
+tests_run: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces' — exit 1, expected named Red assertions
+files_changed: apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts; apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx; measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-1.md; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md
+plan_updates: Task 2.1 [x] with commit/evidence; Task 2.2 [~]
+known_failures: 14 expected assertions: matches every layout entry exactly (missing teacher map entry); selects by layout id, not by pathname (missing map/wrapper sources); covers both rating scopes, covers student prefixes, finds raw and rich paths, excludes server translations, keeps the staff assignment child, rejects unknown scopes, finds sign-in keys, resolves variable scopes, and keeps root needs exact (missing production map); puts a provider in each nested layout of the plan table (all nested providers absent); excludes other teacher paths (extra groups: studentProgressPage, dashboardPage, dashboard, classdetail, workbookGeneratorPage); reconstructs the locale (missing selectMessages)
+handoff: Green should implement the Reading map and nested providers. Preserve these named assertions and use the Red record for exact initial failures.
+gate: PASS: mid-red gate passed after setting RED_TEST_COMMAND to the exact strategy command; the gate reran it through the heavy-run wrapper.
+END_MEASURE_AGENT_RESULT

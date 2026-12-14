@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "run_id": 11238,
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "recorded_head_sha": "17bac9743b779f698355267fef32dbf3a45be4b6",
+  "status": "pass",
+  "test_command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces'",
+  "test_exit": 1,
+  "gate": "PASS: mid-red gate passed after setting RED_TEST_COMMAND to the exact strategy command and using the heavy-run wrapper",
+  "expected_red_failures": [
+    "matches every layout entry exactly",
+    "selects by layout id, not by pathname",
+    "covers both rating scopes",
+    "covers student prefixes",
+    "finds raw and rich paths",
+    "excludes server translations",
+    "keeps the staff assignment child",
+    "rejects unknown scopes",
+    "finds sign-in keys",
+    "resolves variable scopes",
+    "keeps root needs exact",
+    "puts a provider in each nested layout of the plan table",
+    "excludes other teacher paths",
+    "reconstructs the locale"
+  ],
+  "commits": [
+    "46616fd7f0cb7087216601d6f07758e379cd0122",
+    "17bac9743b779f698355267fef32dbf3a45be4b6"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-1.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ]
+}
