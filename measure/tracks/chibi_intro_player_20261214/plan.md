@@ -1,6 +1,10 @@
 # Plan — Chibi intro player (light card)
 
-Source: PM hand-off 2026-12-14 from advantage-pr card chibi_intro_scenes_20261211. Drive copy: https://drive.google.com/drive/folders/1HaAhFhI9hHrI0bGzlLEeyiuWkvtVQFQU. Planned: the PM ranks it in measure/portfolio.json; do not start before that.
+Source: PM hand-off 2026-12-14 from advantage-pr card chibi_intro_scenes_20261211. Drive copy: https://drive.google.com/drive/folders/1HaAhFhI9hHrI0bGzlLEeyiuWkvtVQFQU. Ranked and funded by the PM (portfolio outcome chibi-intros, rank 3, 2026-12-14). Starts when reading_mem_lazy_bundles_20260918 closes; do not stop that track for it.
+
+Look: Daniel approved the Chibi Quest intro look (Go, Task ZFpjUEFUbmlLYWJiVzZuUA, 2026-12-14): the Quest files are final. The Chibi Sprouts look Task RkhFT3ZfdXIxMkxGM1U0WA is still open: build the Sprouts player with the current files; a change that Daniel names replaces only the media files.
+
+Scope and caps: skip button from frame 1, sound off by default with a toggle, prefers-reduced-motion shows the poster frame, intro at most 3 MB, loop at most 1 MB, lazy load. Lightest gates that the risk allows. Deploy is a PM decision at closeout: tell the PM when it is ready. Done when: both apps play their intro on the first launch and the loop on loading screens, checked in a browser, card closed with evidence.
 
 Why: Chibi intro player: exciting loading scenes as intros to the Chibi Quest and Chibi Sprouts apps, like game cut scenes (Daniel, Task d3BrUnkteXFlei1iZE9CVQ, 2026-12-11).
 

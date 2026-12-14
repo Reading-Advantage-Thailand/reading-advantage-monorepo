@@ -51,11 +51,10 @@ This file tracks all major tracks for the project.
 
 - [~] **Track: Memory — Lazy Lesson Bundles** *(reading_mem_lazy_bundles_20260918)* — *created 2026-09-18; started 2026-12-13 (PM board check)* *Link: [./tracks/reading_mem_lazy_bundles_20260918/](./tracks/reading_mem_lazy_bundles_20260918/)*
   next/dynamic per lesson phase and the four phase-10 games; lazy recharts on the student dashboard; MUI Rating subpath imports and lodash removal on student paths; a recorded bundle baseline and after measurement (audit item 5). Phase 1 task 1.1 (baseline) in progress; apps/reading-advantage only.
+- [ ] **Track: Chibi intro player (light card)** *(chibi_intro_player_20261214 — funded, next after reading_mem_lazy_bundles_20260918)* — *created 2026-12-14; Chibi intro player: exciting loading scenes as intros to the Chibi Quest and Chibi Sprouts apps, like game cut scenes (Daniel, Task d3BrUnkteXFlei1iZE9CVQ, 2026-12-11). Source: PM hand-off 2026-12-14 from advantage-pr card chibi_intro_scenes_20261211. Drive copy: https://drive.google.com/drive/folders/1HaAhFhI9hHrI0bGzlLEeyiuWkvtVQFQU. Ranked and funded by the PM (portfolio outcome chibi-intros, rank 3, 2026-12-14). Starts when reading_mem_lazy_bundles_20260918 closes; do not stop that track for it.* *Link: [./tracks/chibi_intro_player_20261214/](./tracks/chibi_intro_player_20261214/)*
 
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
-
-- [ ] **Track: Chibi intro player (light card)** *(chibi_intro_player_20261214 — planned)* — *created 2026-12-14; Chibi intro player: exciting loading scenes as intros to the Chibi Quest and Chibi Sprouts apps, like game cut scenes (Daniel, Task d3BrUnkteXFlei1iZE9CVQ, 2026-12-11). Source: PM hand-off 2026-12-14 from advantage-pr card chibi_intro_scenes_20261211. Drive copy: https://drive.google.com/drive/folders/1HaAhFhI9hHrI0bGzlLEeyiuWkvtVQFQU. Planned: the PM ranks it in measure/portfolio.json; do not start before that.* *Link: [./tracks/chibi_intro_player_20261214/](./tracks/chibi_intro_player_20261214/)*
 
 
 
