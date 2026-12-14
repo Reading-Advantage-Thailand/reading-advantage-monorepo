@@ -14,7 +14,9 @@
   "cleanup": [],
   "commands": [
     "heavy-run.sh -c \"bash measure/doctor.sh\": exit 0. Non-gating MODULE_RESOLUTION_ERROR in apps/accounting/next-env.d.ts. No stale pin.",
-    "heavy-run.sh -c \"pnpm --filter reading-advantage exec jest --runInBand\": exit 0; 238 suites passed, 14 skipped; 1886 tests passed, 14 skipped."
+    "heavy-run.sh -c \"pnpm --filter reading-advantage exec jest --runInBand\": exit 0; 238 suites passed, 14 skipped; 1886 tests passed, 14 skipped.",
+    "GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' via heavy-run at a6eb2bb19: PASS: closeout checks passed",
+    "GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' role-gate --role closeout --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh at a6eb2bb19: PASS: closeout gate passed"
   ],
   "a9_hits": [
     "measure/runs/reading_mem_lazy_bundles_20260918/final-acceptance-9209fcc.json:31",
@@ -70,5 +72,8 @@
     "measure/tracks/reading_mem_lazy_bundles_20260918/spec.md:84",
     "measure/tracks/reading_mem_lazy_bundles_20260918/test-strategy.md:29"
   ],
-  "a9_fixes": []
+  "a9_fixes": [],
+  "archive_commit": "dae1aa5d0",
+  "registry_and_generated_commit": "1f6a5bf42",
+  "generated_freshness": "Both gates checked staged facts at a6eb2bb19. The generator records HEAD, so a later commit changes the revision."
 }

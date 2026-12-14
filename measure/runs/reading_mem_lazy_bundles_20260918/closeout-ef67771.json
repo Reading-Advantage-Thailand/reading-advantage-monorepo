@@ -1,19 +1,16 @@
 {
   "schema_version": 1,
   "role": "closeout",
-  "status": "fail",
+  "status": "pass",
   "track_id": "reading_mem_lazy_bundles_20260918",
   "track": "reading_mem_lazy_bundles_20260918",
   "phase": "track closeout",
   "baseline_sha": "ef677715d73544e2a8b3838204aa471f51a954f0",
   "role_base_sha": "ef677715d73544e2a8b3838204aa471f51a954f0",
   "audited_head_sha": "ef677715d73544e2a8b3838204aa471f51a954f0",
-  "verdict": "fail",
-  "summary": "The app suite passed. Two closeout checks remain blocked.",
-  "blocking_findings": [
-    "Chibi references the ID.",
-    "Missing GENERATED_CHECK_COMMAND."
-  ],
+  "verdict": "pass",
+  "summary": "PASS: closeout checks passed\nPASS: closeout gate passed",
+  "blocking_findings": [],
   "nonblocking_findings": [
     "Review A failed on tooling findings A6-1, A6-2 and B6-1. No separate adversarial role ran."
   ],
@@ -22,17 +19,22 @@
   ],
   "commands": [
     "heavy-run.sh -c \"bash measure/doctor.sh\": exit 0. Non-gating MODULE_RESOLUTION_ERROR in apps/accounting/next-env.d.ts. No stale pin.",
-    "heavy-run.sh -c \"pnpm --filter reading-advantage exec jest --runInBand\": exit 0; 238 suites passed, 14 skipped; 1886 tests passed, 14 skipped."
+    "heavy-run.sh -c \"pnpm --filter reading-advantage exec jest --runInBand\": exit 0; 238 suites passed, 14 skipped; 1886 tests passed, 14 skipped.",
+    "GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' via heavy-run at a6eb2bb19: PASS: closeout checks passed",
+    "GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' role-gate --role closeout --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh at a6eb2bb19: PASS: closeout gate passed"
   ],
   "changed_files": [
     "measure/archive/reading_mem_lazy_bundles_20260918",
     "measure/tracks.md",
-    "measure/runs/reading_mem_lazy_bundles_20260918"
+    "measure/runs/reading_mem_lazy_bundles_20260918",
+    "measure/tracks/chibi_intro_player_20261214/plan.md",
+    "measure/generated/architecture.json",
+    "measure/generated/routes.md"
   ],
   "test_strategy_violations": [],
   "live_contract_violations": [],
   "prod_wiring_violations": [],
   "route_parity_violations": [],
-  "retry_recommendation": "escalate_human",
+  "retry_recommendation": "none",
   "confidence": "high"
 }
