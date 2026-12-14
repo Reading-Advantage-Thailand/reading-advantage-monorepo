@@ -119,7 +119,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 1: Baseline and strategy
 
-- [ ] Task 1.1: Record the unchanged application baseline.
+- [~] Task 1.1: Record the unchanged application baseline.
   - Record `git rev-parse HEAD` as `START` in `baseline.md`.
   - Run `pnpm --dir apps/reading-advantage test --runInBand` and `pnpm --dir apps/reading-advantage check-types` separately.
   - Run `pnpm --dir apps/primary-advantage test` and `pnpm --dir apps/primary-advantage check-types` separately.
