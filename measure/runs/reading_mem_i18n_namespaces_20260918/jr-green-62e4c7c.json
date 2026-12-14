@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": 11240,
+  "role": "jr-green",
+  "status": "pass",
+  "summary": "Task 2.2 is complete. The corrected Red tests pass on the production commit. The role gate fails only because Tasks 2.3, 2.4 and the manual verification line of the phase are open.",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "head_at_gate": "62e4c7c0fbb9f7f4f3f8f9f5fe2c8747c14e2940",
+  "red_model": "openai/gpt-6-luna#high",
+  "commits": ["841b12841", "62e4c7c0f"],
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "reading jest --runInBand i18n-namespaces components/providers exit 0 (59 passed)",
+    "reading jest --runInBand full exit 0 (1952 passed, 14 skipped)",
+    "reading check-types exit 0",
+    "eslint changed production files exit 0"
+  ],
+  "commands": [
+    "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers",
+    "pnpm --dir apps/reading-advantage exec jest --runInBand",
+    "pnpm --dir apps/reading-advantage check-types"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/i18n/namespaces.ts",
+    "apps/reading-advantage/components/providers/namespace-messages.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.test.tsx",
+    "apps/reading-advantage/app/[locale]/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(admin)/admin/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(auth)/auth/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(host-proof)/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(index)/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/level/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/settings/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(system)/system/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(teacher)/teacher/layout.tsx",
+    "apps/reading-advantage/app/[locale]/role-selection/layout.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

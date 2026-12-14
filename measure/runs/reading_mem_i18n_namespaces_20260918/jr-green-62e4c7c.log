@@ -1,0 +1,23 @@
+jr-green run 11240 (rerun), Phase 2 Task 2.2 (Reading map and providers). Red model: openai/gpt-6-luna#high (Task 2.1, run 11238). Coder subagent: not used.
+phase_base_sha: b7462b25d9ea88eab0366e744d07e64437b39533. Rerun started at e7b006098c873f9264c03d1032e5d510bccb90bc. HEAD at the gate: 62e4c7c0fbb9f7f4f3f8f9f5fe2c8747c14e2940.
+The corrected Red tests pass on the production commit 841b12841. No production change was needed in this rerun.
+Tests, all through heavy-run.sh at e7b006098:
+- jest --runInBand i18n-namespaces components/providers: exit 0, 4 suites, 59 tests passed.
+- jest --runInBand (full Reading suite): exit 0, 242 suites passed, 14 skipped, 1952 tests passed.
+- check-types: exit 0.
+- eslint on the changed production files: exit 0, 0 errors, 1 warning that existed before (unused indexPageConfig in the (index) layout).
+Plan: Task 2.2 is [x] with 841b12841 and an evidence line. Task 2.3 is [~].
+
+MEASURE_AGENT_RESULT
+run_id: 11240
+role: jr-green
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: 841b12841, 62e4c7c0f
+tests_run: reading jest --runInBand i18n-namespaces components/providers exit 0 (59 passed); reading jest --runInBand full exit 0 (1952 passed, 14 skipped); reading check-types exit 0; eslint changed production files exit 0
+files_changed: apps/reading-advantage/i18n/namespaces.ts; components/providers/{namespace-messages.tsx,locale-provider.tsx,locale-provider.test.tsx}; app/[locale]/{layout.tsx,(admin)/admin,(auth)/auth,(host-proof),(index),(student)/level,(student)/settings,(student)/student,(system)/system,(teacher)/teacher,role-selection}/layout.tsx; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md
+plan_updates: Task 2.2 is [x] with 841b12841 and an evidence line. Task 2.3 (Red) is [~]. Task 2.4 and the manual verification line stay open.
+known_failures: none in the Reading suite. The role gate reports the open Tasks 2.3 and 2.4 and the manual verification line of this phase. Those tasks are outside this session.
+handoff: Red model openai/gpt-6-luna#high. phase_base_sha b7462b25d9ea88eab0366e744d07e64437b39533. Task flipped to [x]: 2.2 (841b12841). No task flipped to [b]. New files: apps/reading-advantage/i18n/namespaces.ts and apps/reading-advantage/components/providers/namespace-messages.tsx. The 11 locale layouts and locale-provider.tsx changed. Layout selection uses the layout id and params.locale, never a pathname or headers. Final Green HEAD at the gate 62e4c7c0fbb9f7f4f3f8f9f5fe2c8747c14e2940. Facts changed: none.
+END_MEASURE_AGENT_RESULT
