@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 3: Primary Advantage",
+  "run_id": 11262,
+  "baseline_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "role_base_sha": "100e92f4578bec429b386d0282a79b0b6243ad26",
+  "recorded_head_sha": "c5e7648aeda585d78fc839dd4fa57234cfa0dc1d",
+  "status": "fail",
+  "test_command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces'",
+  "test_exit": 0,
+  "gate": "FAIL: RED_TEST_COMMAND failed (expected failure, exit 0); expected on retry because Green's production changes are present",
+  "expected_red_failures": [],
+  "mutation_proofs": [
+    "entry: matches every layout entry exactly",
+    "pathname: selects by layout id, not by pathname",
+    "audience: keeps both report audiences",
+    "dynamic: covers both cloze scopes",
+    "full: requires explicit root messages",
+    "map: excludes admin groups",
+    "partition: reconstructs the locale",
+    "server: excludes server translations",
+    "unknown: rejects unknown scopes",
+    "unscoped: finds the unscoped game translator"
+  ],
+  "commits": [
+    "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+    "c5e7648aeda585d78fc839dd4fa57234cfa0dc1d"
+  ],
+  "changed_files": [
+    "apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-1.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ]
+}
