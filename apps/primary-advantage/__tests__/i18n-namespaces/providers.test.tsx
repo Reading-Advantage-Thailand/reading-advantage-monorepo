@@ -99,6 +99,15 @@ vi.mock("@reading-advantage/advantage-play-kit/presentation", () => ({
   RpgRewardDisclosure: ({ labels }: { labels: unknown }) => <output>reward disclosure {JSON.stringify(labels)}</output>,
   RpgUnlockNotice: ({ labels }: { labels: unknown }) => <output>unlock notice {JSON.stringify(labels)}</output>,
 }));
+vi.mock("@/actions/article", () => ({
+  getLessonSummaryData: async () => ({ data: { totalXp: 12, quizScores: { mcqScore: 2, saqScore: 1 } } }),
+}));
+vi.mock("@/components/avatar/portrait-canvas", () => ({
+  AvatarPortrait: ({ alt }: { alt: string }) => <div role="img" aria-label={alt} />,
+}));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
+}));
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "--font-test", className: "font-test" }) }));
 vi.mock("next/dynamic", () => ({ default: () => () => null }));
 vi.mock("next/font/google", () => {
@@ -137,6 +146,9 @@ import { HelpPanel } from "@/components/help/help-panel";
 import { UserAccountNav } from "@/components/nav/user-account-nav";
 import AppLayout from "@/components/shared/app-layout";
 import { GameHost } from "@/components/games/game-host";
+import { AvatarPicker } from "@/components/avatar/avatar-picker";
+import { AvatarShop } from "@/components/avatar/avatar-shop";
+import TaskLessonSummary from "@/components/lesson/task/task-lesson-summary";
 import WordsOrderingPage from "@/components/practice/order-words-page";
 import CEFREntry from "@/components/dashboard/user-level-indicator";
 import { OrderWordGame } from "@/components/lesson/games/lesson-sentence-order-word";
@@ -970,6 +982,92 @@ describe("Primary original providers", () => {
       expect(splitErrors).toEqual(controlErrors);
       control.unmount();
       split.unmount();
+    }
+  });
+
+  it("renders avatar and task preview branches through their route chains", async () => {
+    const cases = [
+      {
+        route: "student/avatar",
+        expected: "StudentView.notSaved",
+        create: () => createElement(AvatarPicker, {
+          initial: {
+            classId: "ranger",
+            tints: { skin: "tan", hair: "auburn", eyes: "green", cloth: "moss" },
+            catalogVersion: "1.0.0",
+            updatedAt: "2026-10-05T00:00:00.000Z",
+          } as never,
+        }),
+        interact: async () => undefined,
+      },
+      {
+        route: "student/avatar/shop",
+        expected: "StudentView.notSaved",
+        create: () => createElement(AvatarShop, {
+          items: Array.from({ length: 13 }, (_, index) => ({
+            id: `hat-${index}`,
+            slot: "head",
+            tier: 1,
+            levelRequired: 1,
+            price: 50,
+            twoHanded: false,
+            dyes: [],
+            owned: false,
+            ownedDyes: [],
+            unlocked: true,
+          })) as never,
+          gp: 150,
+          profile: {
+            classId: "knight",
+            tints: { skin: "fair", hair: "brown", eyes: "blue", cloth: "sky" },
+            catalogVersion: "1.0.0",
+            updatedAt: "2026-10-05T00:00:00.000Z",
+          } as never,
+          loadout: {},
+        }),
+        interact: async (container: HTMLElement) => {
+          const button = [...container.querySelectorAll("button")].find((item) => item.textContent?.includes("Hat 3"));
+          if (!button) throw new Error("AvatarShop has no Hat 3 option");
+          fireEvent.click(button);
+        },
+      },
+      {
+        route: "student/lesson/[id]",
+        expected: "Lesson.Summary.previewNote",
+        create: () => createElement(TaskLessonSummary, {
+          article: { id: "fixture-article", sentencsAndWordsForFlashcard: [] } as never,
+          timerSpent: 60,
+        }),
+        interact: async () => undefined,
+      },
+    ];
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      for (const scenario of cases) {
+        const route = routes.find((candidate) => candidate.route === scenario.route && candidate.kind === "page");
+        expect(route, `${scenario.route} route is missing`).toBeDefined();
+        const expected = String(readMessagePath(effective, scenario.expected));
+        const createPreviewConsumer = () => (
+          <StudentViewProvider mode="preview">{scenario.create()}</StudentViewProvider>
+        );
+        const splitErrors: string[] = [];
+        const controlErrors: string[] = [];
+        const split = render(await splitRouteTree(locale, route!.chain, createPreviewConsumer, (error) => splitErrors.push(error)));
+        await scenario.interact(split.container);
+        await waitFor(() => expect(split.container.textContent).toContain(expected));
+        const control = render(cloneElement(provider, {
+          locale,
+          messages: effective,
+          onError: (error: { code: string; message: string }) => controlErrors.push(`${error.code}: ${error.message}`),
+        }, createPreviewConsumer()));
+        await scenario.interact(control.container);
+        await waitFor(() => expect(control.container.textContent).toContain(expected));
+        expect(split.container.textContent).toBe(control.container.textContent);
+        expect(splitErrors).toEqual(controlErrors);
+        control.unmount();
+        split.unmount();
+      }
     }
   });
 
