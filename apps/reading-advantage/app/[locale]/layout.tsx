@@ -94,7 +94,7 @@ export default async function RootLayout({
         >
           <AuthProvider>
             <TRPCProvider>
-              <LocaleProvider locale={locale}>
+              <LocaleProvider locale={locale} layout="root">
                 <ThemeWrapper>{children}</ThemeWrapper>
               </LocaleProvider>
             </TRPCProvider>

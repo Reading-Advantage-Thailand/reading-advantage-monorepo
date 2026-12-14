@@ -2,16 +2,20 @@ import React from 'react'
 import { siteConfig } from '@/configs/site-config'
 import { Link } from '@/i18n/routing'
 import { Icons } from '@/components/icons'
+import { LocaleProvider } from '@/components/providers/locale-provider'
 
 type Props = {
     children: React.ReactNode,
+    params: Promise<{ locale: string }>,
 }
 
-export default function AuthLayout({
+export default async function AuthLayout({
     children,
+    params,
 }: Props) {
+    const { locale } = await params
     return (
-        <>
+        <LocaleProvider locale={locale} layout="(auth)/auth">
             <div className="container py-6 md:py-16">
                 <div
                     className="lg:border-solid lg:border lg:rounded-lg bg-slate-50 dark:bg-background" >
@@ -49,6 +53,6 @@ export default function AuthLayout({
                     </div>
                 </div >
             </div >
-        </>
+        </LocaleProvider>
     )
 }

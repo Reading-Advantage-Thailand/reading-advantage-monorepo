@@ -8,6 +8,7 @@ import { ReactNode } from "react";
 import { getCurrentUser } from "@/lib/session";
 import { UserAccountNav } from "@/components/user-account-nav";
 import { getScopedI18n, setStaticParamsLocale } from "@/locales/server";
+import { LocaleProvider } from "@/components/providers/locale-provider";
 
 export default async function Layout({
   children,
@@ -25,6 +26,7 @@ export default async function Layout({
     !!user && user.cefr_level === "" && user.level === 0 && user.xp === 0;
 
   return (
+    <LocaleProvider locale={locale} layout="(index)">
     <div className="bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]">
       <div className="flex min-h-screen flex-col bg-foreground/10 dark:bg-foreground/0">
         <header
@@ -56,5 +58,6 @@ export default async function Layout({
         <Footer />
       </div>
     </div>
+    </LocaleProvider>
   );
 }
