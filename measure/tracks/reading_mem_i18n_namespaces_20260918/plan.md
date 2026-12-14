@@ -146,7 +146,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Record file:line, expression, finite alternatives, route, layout, server/client context and locale gaps in `inventory.md`.
   - Run `rg -l 'app/\[locale\]/layout|RootLayout' apps/{reading,primary}-advantage -g '*.test.*'`.
   - Record root consumers, including Reading `__test__/structural-ux-shell-part2.test.ts` and Primary `app/[locale]/__tests__/time-zone.test.ts`.
-- [ ] Task 1.3: Green (tooling) — Prove capture and measurement before production edits.
+- [x] Task 1.3: Green (tooling) — Prove capture and measurement before production edits. (ccfa94681)
+  - Evidence: `node --test "$T/tooling.test.mjs"` exit 0 (22 tests). Both scan suites exit 0. Both capture commands exit 0 twice. `measure.mjs --baseline` ran twice with byte-identical reports. `inventory.mjs --check-parity`, `--check-exceptions`, `measure.mjs --assert-groups --projected` and `--compare --projected` exit 0. Both full app suites and both `check-types` exit 0 with no failure. No additional T-1 or T-2 conflict exists, so the spec holds no new exception. Numbers, versions, commands and group lists are in `baseline.md` (`e49564c8a`). Evidence class: tooling and measurement (artifact tests); provider tests prove only the original chain. The Reading `jest.config.ts` now transforms `next-intl` and its ESM-only dependencies.
   - Add the FR-4 provider tests in each app. Start with original providers and full controls.
   - Create both `test-support/i18n-namespaces/mutation-fixtures.ts` files. Read `I18N_MUTATION` only in these helpers.
   - Use FR-1 fixture shapes without importing production modules. Map hooks copy a `readonly string[]` of paths.
