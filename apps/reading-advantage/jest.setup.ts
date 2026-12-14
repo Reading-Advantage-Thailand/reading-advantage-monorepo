@@ -66,3 +66,5 @@ if (typeof Response === "undefined") {
     }
   };
 }
+
+import "./jest.i18n-route-diagnostic";

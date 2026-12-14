@@ -13,7 +13,7 @@ const createJestConfig = nextJest({
 const config: Config = {
   coverageProvider: "v8",
   // Add more setup options before each test is run
-  setupFilesAfterEnv: ["<rootDir>/jest.setup.ts", "<rootDir>/jest.signin-parity-env.ts", "<rootDir>/jest.i18n-route-diagnostic.ts"],
+  setupFilesAfterEnv: ["<rootDir>/jest.setup.ts", "<rootDir>/jest.signin-parity-env.ts"],
   testEnvironment: "jsdom",
   testPathIgnorePatterns: ["<rootDir>/tests/e2e/"],
   // The standalone build copies another app's manual next/server mock under
