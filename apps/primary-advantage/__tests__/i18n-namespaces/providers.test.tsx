@@ -20,10 +20,25 @@ import { APP_ROOT, PRIMARY_SCAN_CONFIG, groupPaths, scanPrimaryApp } from "../..
 import { chainFaults, mutateConflictAddition, mutateDiagnostic, mutateGaps, mutateProps, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
 
 const REQUEST_STATE = vi.hoisted(() => ({ locale: "en" }));
+const SERVER_PROBE = vi.hoisted(() => ({
+  locale: "en",
+  messages: {} as Record<string, unknown>,
+  errors: [] as string[],
+}));
 
 vi.mock("next-intl/server", () => ({
   getRequestConfig: (create: unknown) => create,
-  getTranslations: vi.fn(),
+  getTranslations: vi.fn(async (arg?: string | { locale?: string; namespace?: string }) => {
+    const { createTranslator } = await import("use-intl/core");
+    const namespace = typeof arg === "string" ? arg : arg?.namespace;
+    return createTranslator({
+      locale: (typeof arg === "string" ? SERVER_PROBE.locale : arg?.locale) ?? SERVER_PROBE.locale,
+      messages: SERVER_PROBE.messages as never,
+      namespace: namespace as never,
+      timeZone: "Asia/Bangkok",
+      onError: (error) => SERVER_PROBE.errors.push(`${error.code}: ${error.message}`),
+    });
+  }),
   getMessages: async () => {
     const { default: config } = await import("@/i18n/request") as { default: RequestConfigFn };
     return (await config({ requestLocale: Promise.resolve(REQUEST_STATE.locale) })).messages;
@@ -232,7 +247,12 @@ async function splitRouteBoundaries(locale: Locale, chain: string[]): Promise<Bo
 }
 
 /** Reads the contexts exposed by the deepest provider in a real layout chain. */
-async function renderSplitRoute(locale: Locale, chain: string[], Consumer?: () => ReactNode): Promise<ContextRead> {
+async function renderSplitRoute(
+  locale: Locale,
+  chain: string[],
+  Consumer?: () => ReactNode,
+  onError?: (error: string) => void,
+): Promise<ContextRead> {
   REQUEST_STATE.locale = locale;
   let read: ContextRead | undefined;
   const Probe = () => {
@@ -247,7 +267,10 @@ async function renderSplitRoute(locale: Locale, chain: string[], Consumer?: () =
   const rootTree = await RootLayout({ children: null, params: Promise.resolve({ locale }) });
   const rootProvider = findElement(rootTree, NextIntlClientProvider);
   if (!rootProvider) throw new Error(`root layout renders no provider for ${locale}`);
-  const { container, unmount } = render(cloneElement(rootProvider, { locale }, children));
+  const { container, unmount } = render(cloneElement(rootProvider, {
+    locale,
+    onError: (error: { code: string; message: string }) => onError?.(`${error.code}: ${error.message}`),
+  }, children));
   const renderedText = document.body.textContent ?? container.textContent ?? "";
   unmount();
   if (!read) throw new Error(`deepest provider did not render for ${locale}`);
@@ -255,13 +278,13 @@ async function renderSplitRoute(locale: Locale, chain: string[], Consumer?: () =
 }
 
 /** Renders the root provider with its resolved messages and a probe child, and reads the client context. */
-function renderContext(provider: ReactElement<Record<string, unknown>>, locale: Locale, messages: Messages, Consumer?: () => ReactNode): ContextRead {
+function renderContext(provider: ReactElement<Record<string, unknown>>, locale: Locale, messages: Messages, Consumer?: () => ReactNode, onError?: (error: string) => void): ContextRead {
   let read: ContextRead | undefined;
   const Probe = () => {
     read = { messages: useMessages() as Messages, locale: useLocale(), timeZone: useTimeZone() };
     return null;
   };
-  const { container, unmount } = render(cloneElement(provider, { locale, messages }, <><Probe />{Consumer ? <Consumer /> : null}</>));
+  const { container, unmount } = render(cloneElement(provider, { locale, messages, onError: (error: { code: string; message: string }) => onError?.(`${error.code}: ${error.message}`) }, <><Probe />{Consumer ? <Consumer /> : null}</>));
   const renderedText = document.body.textContent ?? container.textContent ?? "";
   unmount();
   if (!read) throw new Error("the probe did not render");
@@ -525,6 +548,109 @@ describe("Primary original providers", () => {
     }
   });
 
+  it("checks every client hook site and finite branch against each route control", async () => {
+    const inventory = scanPrimaryApp().inventory();
+    const clientSites = inventory.sites.filter((site) =>
+      site.cls !== "server" &&
+      site.cls !== "unresolved" &&
+      site.method !== "factory" &&
+      !site.unreachable &&
+      ((site.clientRoutes?.length ?? 0) > 0 ||
+        (site.clientLayouts?.length ?? 0) > 0 ||
+        routes.some((route) => route.file === site.file)),
+    );
+    const probeSites = clientSites.filter((site) => site.paths.length > 0);
+    expect(clientSites.length).toBeGreaterThan(0);
+    expect(probeSites.length, "every reachable client hook site needs finite probe paths").toBe(clientSites.length);
+
+    const byRoute = new Map<string, { route: RouteCase; probes: { site: typeof probeSites[number]; path: string }[] }>();
+    let branchCount = 0;
+    for (const site of probeSites) {
+      const directRoutes = routes.filter((candidate) => candidate.file === site.file);
+      const names = site.clientRoutes ?? [];
+      const resolvedRoutes = names.flatMap((name) => {
+        const match = /^(.*) \(([^)]+)\)$/.exec(name);
+        if (!match) throw new Error(`invalid inventory route ${name} for client site ${site.id}`);
+        const route = routes.find((candidate) => candidate.route === match[1] && candidate.kind === match[2]);
+        if (!route) throw new Error(`inventory route ${name} does not resolve for client site ${site.id}`);
+        return [route];
+      });
+      const siteRoutes = resolvedRoutes.length > 0 ? resolvedRoutes : directRoutes;
+      expect(siteRoutes.length, `client site ${site.id} has no inventory route`).toBeGreaterThan(0);
+      for (const route of siteRoutes) {
+        for (const path of site.paths) {
+          branchCount += 1;
+          const row = byRoute.get(route.file) ?? { route, probes: [] };
+          row.probes.push({ site, path });
+          byRoute.set(route.file, row);
+        }
+      }
+    }
+    expect(branchCount).toBeGreaterThan(0);
+
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      for (const { route, probes } of byRoute.values()) {
+        const splitErrors: string[] = [];
+        const controlErrors: string[] = [];
+        const splitValues: { site: string; path: string; text: string }[] = [];
+        const controlValues: { site: string; path: string; text: string }[] = [];
+        const makeConsumer = (target: typeof splitValues) => {
+          const ProbeConsumer = () => (
+            <>
+              {probes.map(({ site, path }) => (
+                <InventoryHookProbe
+                  key={`${site.id}:${path}`}
+                  site={site}
+                  path={path}
+                  messages={effective}
+                  target={target}
+                />
+              ))}
+            </>
+          );
+          ProbeConsumer.displayName = "InventoryProbeConsumer";
+          return ProbeConsumer;
+        };
+        const split = await renderSplitRoute(locale, route.chain, makeConsumer(splitValues), (error) => splitErrors.push(error));
+        renderContext(provider, locale, effective, makeConsumer(controlValues), (error) => controlErrors.push(error));
+        expect(splitValues, `locale ${locale}, route ${route.route}: hook text differs from control`).toEqual(controlValues);
+        expect(splitErrors, `locale ${locale}, route ${route.route}: hook errors differ from control`).toEqual(controlErrors);
+        expect((split.renderedText ?? "").length, `locale ${locale}, route ${route.route}: probe output is empty`).toBeGreaterThan(0);
+      }
+    }
+  }, 300_000);
+
+  it("checks every inventory server getTranslations path against split and full controls", async () => {
+    const inventory = scanPrimaryApp().inventory();
+    const selector = loadOptional("@/i18n/namespaces")?.selectMessages as
+      ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
+    if (!selector) throw new Error("selectMessages is unavailable for server probes");
+    const serverSites = inventory.sites.filter((site) =>
+      site.cls === "server" && site.factory === "get" && site.paths.length > 0 && !site.unreachable,
+    );
+    const probeSites = serverSites.filter((site) => site.paths.length > 0);
+    expect(serverSites.length).toBeGreaterThan(0);
+    expect(probeSites.length, "finite server paths must not be omitted").toBe(serverSites.length);
+
+    let branchCount = 0;
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      for (const site of probeSites) {
+      for (const path of site.paths) {
+        branchCount += 1;
+        const selected = selector(effective, site.prefixes);
+        const split = await runServerProbe(locale, selected, site, path, effective);
+        const control = await runServerProbe(locale, effective, site, path, effective);
+        expect(split.text, `${locale} server ${site.id} ${path} differs from route control`).toBe(control.text);
+        expect(split.errors, `${locale} server ${site.id} ${path} errors differ from route control`).toEqual(control.errors);
+      }
+      }
+    }
+    expect(branchCount).toBeGreaterThan(0);
+  }, 300_000);
+
   it("renders shared, exceptional, preview, and sibling consumers against the full control", async () => {
     const sentence = {
       id: "fixture-sentence",
@@ -579,13 +705,10 @@ describe("Primary original providers", () => {
       for (const scenario of cases) {
         const route = routes.find((candidate) => candidate.route === scenario.route && candidate.kind === "page");
         expect(route, `missing real consumer route ${scenario.route}`).toBeDefined();
-        const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
-        const split = await renderSplitRoute(locale, route!.chain, scenario.consumer);
-        const splitErrors = consoleError.mock.calls.map((args) => args.map(String).join(" ")).filter((message) => /MISSING_MESSAGE|MISSING_ERROR/.test(message));
-        consoleError.mockClear();
-        const control = renderContext(provider, locale, effective, scenario.consumer);
-        const controlErrors = consoleError.mock.calls.map((args) => args.map(String).join(" ")).filter((message) => /MISSING_MESSAGE|MISSING_ERROR/.test(message));
-        consoleError.mockRestore();
+        const splitErrors: string[] = [];
+        const controlErrors: string[] = [];
+        const split = await renderSplitRoute(locale, route!.chain, scenario.consumer, (error) => splitErrors.push(error));
+        const control = renderContext(provider, locale, effective, scenario.consumer, (error) => controlErrors.push(error));
         expect(split.renderedText, `${locale} ${scenario.route} rendered no consumer output`).not.toBe("");
         expect(split.renderedText, `${locale} ${scenario.route} split output differs`).toBe(control.renderedText);
         expect(splitErrors, `${locale} ${scenario.route} missing-message errors differ`).toEqual(controlErrors);
@@ -593,26 +716,23 @@ describe("Primary original providers", () => {
     }
   }, 300_000);
 
-  it("probes the inventory server getTranslations consumer after locale fallback", async () => {
-    const serverMessages: { current: Messages } = { current: {} };
-    vi.mocked(getTranslations).mockImplementation(async (arg) => {
-      const namespace = typeof arg === "string" ? arg : arg?.namespace ?? "";
-      return ((key: string) => {
-        const path = [namespace, key].filter(Boolean).join(".");
-        const value = readMessagePath(serverMessages.current, path);
-        return typeof value === "string" ? value : `missing:${path}`;
-      }) as never;
-    });
+  it("renders a real server getTranslations consumer with the full locale catalogue", async () => {
+    const inventory = scanPrimaryApp().inventory();
     for (const locale of LOCALES) {
       const effective = await effectiveMessages(locale);
-      serverMessages.current = effective;
-      const result = await WordsOrderingPage();
-      const control = renderContext((await originalChain(locale)).provider, locale, effective);
-      expect(getTranslations).toHaveBeenCalledWith("SentencesPage.orderWordGame");
-      expect(JSON.stringify(result)).toContain(String(readMessagePath(effective, "SentencesPage.orderWordGame.title")));
-      expect(control.locale).toBe(locale);
-      expect(Object.keys(effective).length, `${locale} server control is empty after fallback`).toBeGreaterThan(0);
+      const output = await runServerConsumer(locale, effective);
+      for (const path of [
+        "SentencesPage.orderWordGame.title",
+        "SentencesPage.orderWordGame.description",
+        "SentencesPage.orderWordGame.noDeck.message",
+      ]) {
+        const expected = readMessagePath(effective, path);
+        expect(typeof expected, `${locale} server catalogue lacks ${path}`).toBe("string");
+        expect(output, `${locale} server consumer omits ${path}`).toContain(expected as string);
+      }
+      expect(SERVER_PROBE.errors, `${locale} server consumer reports translation errors`).toEqual([]);
     }
+    expect(inventory.sites.some((site) => site.file.endsWith("order-words-page.tsx") && site.cls === "server")).toBe(true);
   });
 
   it("keeps the real consumer stable across a sibling route transition", async () => {
@@ -716,6 +836,135 @@ function readMessagePath(messages: Messages, path: string): unknown {
     value = (value as Messages)[key];
   }
   return value;
+}
+
+type InventoryProbeSite = {
+  id: string;
+  file: string;
+  line: number;
+  cls: string;
+  factory: string;
+  method: string;
+  origin: string;
+  paths: string[];
+  prefixes: string[];
+  clientRoutes?: string[];
+  clientLayouts?: string[];
+  unreachable: boolean;
+};
+
+type InventoryProbeValue = { site: string; path: string; text: string };
+
+/** Renders one scanner-derived hook path and records its value for split/control comparison. */
+function InventoryHookProbe({
+  site,
+  path,
+  messages,
+  target,
+}: {
+  site: InventoryProbeSite;
+  path: string;
+  messages: Messages;
+  target: InventoryProbeValue[];
+}) {
+  const parts = path.split(".");
+  const key = parts.pop()!;
+  const scope = site.origin === "unscoped" ? "" : parts.join(".");
+  const translate = useTranslations(site.origin === "unscoped" ? undefined : scope) as unknown as {
+    (key: string, values?: Record<string, unknown>): ReactNode;
+    raw(key: string): unknown;
+    rich(key: string, values?: Record<string, unknown>): ReactNode;
+    markup(key: string, values?: Record<string, unknown>): string;
+    has(key: string): boolean;
+  };
+  const args = icuArguments(messages, path);
+  const rawValue = site.method === "raw"
+    ? translate.raw(key)
+    : site.method === "has"
+      ? translate.has(key)
+      : site.method === "rich"
+        ? translate.rich(key, args)
+        : site.method === "markup"
+          ? translate.markup(key, args)
+          : translate(key, args);
+  const text = reactNodeText(rawValue);
+  target.push({ site: site.id, path, text });
+  return <span>{text}</span>;
+}
+
+/** Builds valid sample values for every named ICU argument in a catalogue message. */
+function icuArguments(messages: Messages, path: string): Record<string, unknown> {
+  const template = readMessagePath(messages, path);
+  const args: Record<string, unknown> = {};
+  for (const [, name, format] of String(typeof template === "string" ? template : "").matchAll(
+    /\{\s*([A-Za-z_]\w*)\s*(?:,\s*(plural|selectordinal|number|date|time|select)\s*,)?/g,
+  )) {
+    args[name] = format === "plural" || format === "selectordinal" || format === "number"
+      ? 2
+      : format === "date" || format === "time"
+        ? new Date("2026-12-15T00:00:00.000Z")
+        : format === "select"
+          ? "other"
+          : "fixture";
+  }
+  const tagNames = [...String(typeof template === "string" ? template : "").matchAll(/<([A-Za-z_]\w*)>/g)].map((match) => match[1]);
+  for (const tag of tagNames) args[tag] = (chunks: ReactNode) => <span>{chunks}</span>;
+  return args;
+}
+
+/** Converts translated rich nodes and raw values into stable text for the assertion. */
+function reactNodeText(value: unknown): string {
+  if (value === null || value === undefined || typeof value === "boolean") return String(value ?? "");
+  if (typeof value === "string" || typeof value === "number") return String(value);
+  if (Array.isArray(value)) return value.map(reactNodeText).join("");
+  if (isValidElement<{ children?: ReactNode }>(value)) return reactNodeText(value.props.children);
+  return JSON.stringify(value);
+}
+
+/** Runs the scanner-derived server call through the mocked next-intl request API. */
+async function runServerProbe(
+  locale: Locale,
+  messages: Messages,
+  site: InventoryProbeSite,
+  path: string,
+  catalogue: Messages,
+): Promise<{ text: string; errors: string[] }> {
+  SERVER_PROBE.locale = locale;
+  SERVER_PROBE.messages = messages;
+  SERVER_PROBE.errors.length = 0;
+  const parts = path.split(".");
+  const key = parts.pop()!;
+  const namespace = site.origin === "unscoped" ? undefined : parts.join(".");
+  const t = await getTranslations(namespace as never) as unknown as {
+    (key: string, values?: Record<string, unknown>): ReactNode;
+    raw(key: string): unknown;
+    rich(key: string, values?: Record<string, unknown>): ReactNode;
+    markup(key: string, values?: Record<string, unknown>): string;
+    has(key: string): boolean;
+  };
+  const args = icuArguments(catalogue, path);
+  const value = site.method === "raw"
+    ? t.raw(key)
+    : site.method === "has"
+      ? t.has(key)
+      : site.method === "rich"
+        ? t.rich(key, args)
+        : site.method === "markup"
+          ? t.markup(key, args)
+          : t(key, args);
+  return { text: reactNodeText(value), errors: [...SERVER_PROBE.errors] };
+}
+
+/** Runs the real ordering page with the full server catalogue and records its translations. */
+async function runServerConsumer(locale: Locale, messages: Messages): Promise<string> {
+  SERVER_PROBE.locale = locale;
+  SERVER_PROBE.messages = messages;
+  SERVER_PROBE.errors.length = 0;
+  const element = await WordsOrderingPage();
+  const { container, unmount } = render(element);
+  const text = container.textContent ?? "";
+  unmount();
+  return text;
 }
 
 /** Checks whether a dotted path exists in a message tree. */
