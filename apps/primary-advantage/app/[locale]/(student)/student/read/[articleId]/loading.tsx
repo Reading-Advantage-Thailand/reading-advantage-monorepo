@@ -1,3 +1,4 @@
+import { QuestLoading } from "@/components/student/chibi-intro-gate";
 import { ShimmerSkeleton } from "@reading-advantage/ui";
 
 /**
@@ -5,7 +6,7 @@ import { ShimmerSkeleton } from "@reading-advantage/ui";
  * question cards) as shimmer placeholders in the same layout as the page.
  * @returns The skeleton.
  */
-export default function ArticleLoading() {
+function ArticleLoadingSkeleton() {
   return (
     <div aria-busy="true" className="flex flex-col gap-4 xl:flex-row xl:items-start">
       <div className="bg-card flex min-w-0 flex-col gap-4 rounded-2xl border p-6 xl:basis-3/5">
@@ -25,4 +26,12 @@ export default function ArticleLoading() {
       </div>
     </div>
   );
+}
+
+/**
+ * Selects the loading scene for the current launch.
+ * @returns The route fallback.
+ */
+export default function ArticleLoading() {
+  return <QuestLoading><ArticleLoadingSkeleton /></QuestLoading>;
 }

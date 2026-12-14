@@ -1,10 +1,11 @@
+import { QuestLoading } from "@/components/student/chibi-intro-gate";
 import { ShimmerSkeleton } from "@reading-advantage/ui";
 
 /**
  * Loading state of the games catalog: the header and two groups of game cards.
  * @returns The shimmer skeleton.
  */
-export default function Loading() {
+function LoadingSkeleton() {
   return (
     <div aria-busy="true" className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
@@ -23,4 +24,12 @@ export default function Loading() {
       ))}
     </div>
   );
+}
+
+/**
+ * Selects the loading scene for the current launch.
+ * @returns The route fallback.
+ */
+export default function Loading() {
+  return <QuestLoading><LoadingSkeleton /></QuestLoading>;
 }

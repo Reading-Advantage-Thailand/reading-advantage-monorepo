@@ -1,5 +1,6 @@
 import AppLayout, { BaseAppLayoutProps } from "@/components/shared/app-layout";
 import { PreviewBanner } from "@/components/student/preview-banner";
+import { ChibiIntroGate } from "@/components/student/chibi-intro-gate";
 import { StudentViewProvider } from "@/components/student/student-view-provider";
 import { assertLayoutRole } from "@/lib/layout-guard";
 import { protectedRoutes } from "@/lib/route-policies";
@@ -22,7 +23,7 @@ export default async function StudentPageLayout({
     <AppLayout area="student">
       <StudentViewProvider mode={mode}>
         {mode === "preview" ? <PreviewBanner exitHref={roleHomeFor(user?.role)} /> : null}
-        {children}
+        {mode === "student" ? <ChibiIntroGate>{children}</ChibiIntroGate> : children}
       </StudentViewProvider>
     </AppLayout>
   );

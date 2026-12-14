@@ -1,3 +1,4 @@
+import { QuestLoading } from "@/components/student/chibi-intro-gate";
 import { ShimmerSkeleton } from "@reading-advantage/ui";
 
 /**
@@ -5,7 +6,7 @@ import { ShimmerSkeleton } from "@reading-advantage/ui";
  * covers as shimmer placeholders in the layout of the page.
  * @returns The skeleton.
  */
-export default function Loading() {
+function LoadingSkeleton() {
   return (
     <div aria-busy="true" className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
@@ -21,4 +22,12 @@ export default function Loading() {
       </div>
     </div>
   );
+}
+
+/**
+ * Selects the loading scene for the current launch.
+ * @returns The route fallback.
+ */
+export default function Loading() {
+  return <QuestLoading><LoadingSkeleton /></QuestLoading>;
 }

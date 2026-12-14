@@ -1,3 +1,4 @@
+export { transition, type IntroState, hasSeenIntro, markIntroSeen, introStorage } from "./intro";
 export { Button, buttonVariants, type ButtonProps } from "./components/Button";
 export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent } from "./components/Card";
 export {

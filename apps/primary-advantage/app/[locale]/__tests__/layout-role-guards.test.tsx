@@ -15,6 +15,9 @@ vi.mock("next-intl/server", () => ({
   getLocale: () => Promise.resolve("en"),
   getTranslations: () => Promise.resolve((key: string) => key),
 }));
+vi.mock("@/components/student/chibi-intro-gate", () => ({
+  ChibiIntroGate: ({ children }: { children: React.ReactNode }) => children,
+}));
 vi.mock("@/components/student/preview-banner", () => ({
   PreviewBanner: () => <div data-testid="preview-banner" />,
 }));
