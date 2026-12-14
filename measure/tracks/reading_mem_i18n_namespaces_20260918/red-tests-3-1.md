@@ -89,3 +89,5 @@ The ten Task 3.1 mutation rows each passed unmutated and failed only their named
 The earlier Red run also had `puts a provider in each nested layout of the plan table` and
 `passes explicit root messages with the time zone`. Both now pass with Green's working-tree changes.
 Neither title has a Task 3.1 mutation row. No production mutation or workspace stash was used.
+The runner's ten-row receipt is `mutations-primary.json`; every row records its named failure,
+zero unrelated failures, no suite error, and a passing unmutated test at retry test HEAD.

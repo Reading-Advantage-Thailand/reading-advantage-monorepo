@@ -1,0 +1,175 @@
+{
+ "app": "primary",
+ "rows": [
+  {
+   "case": "audience",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=audience pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t keeps both report audiences --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "keeps both report audiences",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "dynamic",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=dynamic pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t covers both cloze scopes --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "covers both cloze scopes",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "entry",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=entry pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t matches every layout entry exactly --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "matches every layout entry exactly",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "full",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=full pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t requires explicit root messages --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "requires explicit root messages",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "map",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=map pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t excludes admin groups --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "excludes admin groups",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "partition",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=partition pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t reconstructs the locale --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "reconstructs the locale",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "pathname",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=pathname pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t selects by layout id, not by pathname --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "selects by layout id, not by pathname",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "server",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=server pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t excludes server translations --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "excludes server translations",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "unknown",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=unknown pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t rejects unknown scopes --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "rejects unknown scopes",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  },
+  {
+   "case": "unscoped",
+   "app": "primary",
+   "revision": "01020434655004bfb8ccf2b013d2bb02ba4cffd3",
+   "command": "I18N_MUTATION=unscoped pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces -t finds the unscoped game translator --reporter=json --outputFile=<report>",
+   "exit": 1,
+   "assertion": {
+    "title": "finds the unscoped game translator",
+    "status": "failed"
+   },
+   "otherFailed": [],
+   "suiteError": false,
+   "unmutated": {
+    "exit": 0,
+    "status": "passed"
+   }
+  }
+ ]
+}
