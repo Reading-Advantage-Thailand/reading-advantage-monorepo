@@ -1,0 +1,16 @@
+Test Files  22 passed (22)
+Tests  269 passed | 1 skipped (270)
+MEASURE_AGENT_RESULT
+run_id: 11220
+role: closeout
+status: pass
+track: ci_red_lazy_bundles_20261214
+phase: track
+commits: chore(measure): archive ci_red_lazy_bundles (track_id: ci_red_lazy_bundles_20261214)
+tests_run: CI=true pnpm exec vitest run scripts/ci exited 0.
+files: measure/archive/ci_red_lazy_bundles_20261214/; measure/tracks.md; measure/runs/ci_red_lazy_bundles_20261214/; measure/generated/
+plan_updates: Added the PM facts. Task states did not change.
+known_failures: none
+handoff: The orchestrator owns the push.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

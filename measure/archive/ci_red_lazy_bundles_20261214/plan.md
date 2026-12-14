@@ -36,3 +36,5 @@ Gates: Light card. No spec, no review, no phase gates.
 - [x] 1.4 Close the card with evidence. Timeout fix run 49249809663 passed. Run 49257951153 passed after the selector fix for Storytime (case A, utils_rows=8) corrected the failure at a910129db. — f04412af9
   - www-reading-advantage live check after the approved rebuild: CD run 49255790447 succeeded; revision www-reading-advantage-00287-jtz serves 100%; https://www.reading-advantage.com/en and /en/about answer 200 with 0 console errors, 0 page errors, 0 failed requests; the rollback tag www-rollback (00274-pp5) is intact; no rollback
 - [x] 1.5 Fix the CI selector test after the Storytime change. Repair card: ed58a3c4b; selector suite 269 passed, 1 skipped. — f04412af9
+
+Facts changed (for the PM): none

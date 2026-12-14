@@ -1,0 +1,27 @@
+{
+  "track_id": "ci_red_lazy_bundles_20261214",
+  "pre_closeout_head": "c89281c40577c55353f597b463065c09e2727353",
+  "checkpoints": [
+    "341259966",
+    "bf404185a",
+    "f04412af9"
+  ],
+  "final_acceptance": "Light lane. No final acceptance or adversarial review.",
+  "retained": [
+    "measure/archive/ci_red_lazy_bundles_20261214",
+    "measure/runs/ci_red_lazy_bundles_20261214"
+  ],
+  "cleanup": [],
+  "commands": [
+    "CI=true pnpm exec vitest run scripts/ci",
+    "bash measure/generate.sh",
+    "measure_interphase_checks.py closeout --track ci_red_lazy_bundles_20261214",
+    "measure_interphase_checks.py role-gate --role closeout --phase track --track ci_red_lazy_bundles_20261214 --baseline c89281c40577c55353f597b463065c09e2727353"
+  ],
+  "test_summary": [
+    "Test Files  22 passed (22)",
+    "Tests  269 passed | 1 skipped (270)"
+  ],
+  "a9_hits": [],
+  "a9_fixes": []
+}
