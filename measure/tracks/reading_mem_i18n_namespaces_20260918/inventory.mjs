@@ -323,6 +323,20 @@ function checkExceptions() {
   console.log(["exceptions ok: only the named T-1 and T-2 exceptions are exposed", ...lines].join("\n"));
 }
 
+/** Reading catalog IDs come from the static game-cartridges catalog, not from the database (`lib/apk/legacy-game-redirect.ts`, `games/apk/[cartridgeId]/page.tsx`). */
+const READING_CATALOG_IDS = new Set(["cartridgeId", "gameId"]);
+const fixtureSource = (app, id) => app !== "reading" ? "QA data of the tagged candidate" : READING_CATALOG_IDS.has(id) ? "static catalog `@reading-advantage/game-cartridges` (`getCartridgeCatalogEntry`), recorded by the agent" : "local database, recorded by the agent";
+
+/** Reading cases whose redirect or role differs from the generic student row (checked against `proxy.ts`, `not-found.tsx`, `level/page.tsx`, `legacy-game-redirect.ts`). */
+const LEVEL_NOTE = "a student with no level redirects to `/level`, so complete the level test first";
+const READING_OVERRIDES = {
+  "[unknown]": { role: "signed out", redirect: "signed out: the proxy redirects to `/{locale}/auth/signin` (`proxy.ts` sends every non-public path there); a signed-in session reaches the not-found handler, which redirects to `/` (`app/[locale]/not-found.tsx`)" },
+  "level": { role: "student without a completed level test", redirect: "none while `level` or `xp` is 0 (the level test chat renders); a student with `level > 0` and `xp > 0` is redirected to `/{locale}/student/read` after 0.5 s by `SessionSyncRedirect`. Visit this case before the level test is complete" },
+  "student/games/apk/[cartridgeId]": { redirect: `none for a catalog ID; an unknown ID calls \`notFound()\`, which redirects to \`/\`; ${LEVEL_NOTE}` },
+  "student/games/sentence/[gameId]": { redirect: `\`/{locale}/student/games/apk/{id}\` for a catalog ID (\`redirectLegacyGameToApk\`); an unknown ID calls \`notFound()\`, which redirects to \`/\`; ${LEVEL_NOTE}` },
+  "student/games/vocabulary/[gameId]": { redirect: `\`/{locale}/student/games/apk/{id}\` for a catalog ID (\`redirectLegacyGameToApk\`); an unknown ID calls \`notFound()\`, which redirects to \`/\`; ${LEVEL_NOTE}` },
+};
+
 const BRACKET = /\[+(?:\.\.\.)?([^\[\]]+)\]+/g;
 const cellText = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
 
@@ -351,23 +365,26 @@ function walkRow(app, c, scan) {
     book: "student: redirect into the lesson flow; signed out: the landing; other cases: a case page",
     unauthorized: "none",
   };
+  const override = app === "reading" ? READING_OVERRIDES[c.route] : undefined;
+  if (override?.role) roles[c.kind] = override.role;
+  if (override?.redirect) redirects[c.kind] = override.redirect;
   const groups = [...new Set(scan.sites.filter((s) => (s.clientRoutes ?? []).includes(`${c.route} (page)`)).flatMap((s) => s.prefixes))].sort();
   const labels = `Headings and controls show text in the locale; none empty, no raw key, no error overlay${groups.length ? `. Groups on this route: ${groups.slice(0, 6).map((g) => `\`${g}\``).join(", ")}${groups.length > 6 ? ` +${groups.length - 6}` : ""}` : ""}`;
   return `| \`${c.id}\` | \`${c.route}\` | \`${url}\` | ${roles[c.kind]} | ${params.map((p) => `\`${p}\``).join(", ") || "none"} | ${cellText(redirects[c.kind])} | ${cellText(labels)} |`;
 }
 
 function writeWalk() {
-  const out = ["# Walk fixtures", "", "Task 1.4 hands this matrix to Task 4.3. Each case runs in every locale (`en`, `th`, `cn`, `tw`, `vi`). `walk.md` holds one row for each case and locale. The credentials of the walker stay out of this record.", "", "`node \"$T/inventory.mjs\" --write-walk` generates this file from the FR-5 route set of the scans. `node \"$T/inventory.mjs\" --check-walk` compares `walk.md` with it.", ""];
+  const out = ["# Walk fixtures", "", "Task 1.4 hands this matrix to Task 4.3. Each case runs in every locale (`en`, `th`, `cn`, `tw`, `vi`). `walk.md` holds one row for each case and locale. Keep credentials out of this record. The agent saves a screenshot per case and locale.", "", "`node \"$T/inventory.mjs\" --write-walk` generates this file from the FR-5 route set of the scans. `node \"$T/inventory.mjs\" --check-walk` compares `walk.md` with it.", ""];
   const sources = {
-    reading: "Local database. The walker starts it with `pnpm db:start`, connects Reading to it, and creates one student login for the administrator's school through `POST /api/auth/register`. The walker creates or selects content through the app and records the concrete ID. This track adds no seed script. The student needs a level (`level > 0`), or every `(student)/student` case redirects to `/level`.",
-    primary: "Tagged no-traffic candidate (`pa-` tag) after Daniel authorizes the qualifying push. The walker uses an existing student login and the IDs of the QA data of that candidate. Never build Primary locally.",
+    reading: "Local database. The agent starts it with `pnpm db:start` and connects Reading to it. The agent creates a student login for the administrator's school through `POST /api/auth/register`. The agent creates or selects content through the app and records the concrete ID. This track adds no seed script. The student needs a level (`level > 0`), or every `(student)/student` case redirects to `/level`.",
+    primary: "Tagged no-traffic candidate (`pa-` tag) after the PM-approved push. The agent uses an existing student login and the IDs of the QA data of that candidate. Never build Primary locally.",
   };
   for (const app of Object.keys(APPS)) {
     const scan = load(app);
     const cases = walkCases(app, scan);
     const params = [...new Set(cases.filter((c) => c.kind !== "unknown").flatMap((c) => [...c.route.matchAll(BRACKET)].map((m) => m[1])))].sort();
     out.push(`## ${app === "reading" ? "Reading Advantage" : "Primary Advantage"}`, "", `Data source: ${sources[app]}`, "", "### Fixture IDs", "", "| Fixture ID | Source | Value |", "|---|---|---|");
-    for (const p of params) out.push(`| \`${p}\` | ${app === "reading" ? "local database, recorded by the walker" : "QA data of the tagged candidate"} | _to record before Task 4.3_ |`);
+    for (const p of params) out.push(`| \`${p}\` | ${fixtureSource(app, p)} | _to record before Task 4.3_ |`);
     out.push("", "### Cases", "", "| Case | Route | URL | Role | Fixture IDs | Expected redirect | Visible labels |", "|---|---|---|---|---|---|---|");
     for (const c of cases) out.push(walkRow(app, c, scan));
     out.push("");
