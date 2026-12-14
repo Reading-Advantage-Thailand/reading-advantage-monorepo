@@ -1,0 +1,13 @@
+{
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "title": "Memory — i18n Namespace Split",
+  "type": "chore",
+  "lane": "standard",
+  "status": "in_progress",
+  "created_at": "2026-12-14T00:00:00Z",
+  "updated_at": "2026-12-14T00:00:00Z",
+  "description": "Reading and Primary send each layout only its required translation namespaces before the student route walk (audit item 2; C3, C4, S14).",
+  "estimated_tasks": 17,
+  "actual_tasks": null,
+  "deviation_notes": ""
+}

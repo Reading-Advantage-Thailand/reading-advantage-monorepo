@@ -42,6 +42,10 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
+- [~] **Track: Memory — i18n Namespace Split** *Link: [./tracks/reading_mem_i18n_namespaces_20260918/](./tracks/reading_mem_i18n_namespaces_20260918/)* — started 2026-12-14 (PM board check)
+  Reading and Primary send each layout only its required translation namespaces before the student route walk (audit item 2; C3, C4, S14).
+  Spec written; spec review next.
+
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 
 
@@ -412,10 +416,6 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 
 ### Queued (planned — spec on pickup)
 
-- [ ] **Track: Memory — i18n Namespace Split** *(reading_mem_i18n_namespaces_20260918 — planned)*
-  Send each layout only the translation namespaces it uses instead of the full
-  294 KB Thai catalogue, both apps; walk every student route afterwards
-  (audit item 2; C3, C4, S14).
 - [ ] **Track: Memory — Sprite Sheet Resize** *(reading_mem_sprites_20260918 — planned)*
   Resize the seven 1024×1024 game PNGs to drawn size, convert to WebP, and
   scale the fixed crop offsets (audit item 4; C2).
