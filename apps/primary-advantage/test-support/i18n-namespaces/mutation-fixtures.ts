@@ -28,7 +28,6 @@ export interface FixtureRow {
   method: string;
   paths: string[];
   prefixes: string[];
-  [key: string]: unknown;
 }
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -97,6 +96,9 @@ export function mutateTree<T extends Record<string, unknown>>(hook: PrimaryHook,
     case "control": // remove a full-control group
       delete copy[Object.keys(copy)[0] as string];
       return copy as T;
+    case "merge": // discard inherited Error from the real split context copy
+      delete copy.Error;
+      return copy as T;
     case "fallback": // skip the Vietnamese overlay: the public groups stay absent
       for (const key of Object.keys(other ?? {})) delete copy[key];
       return copy as T;
@@ -111,14 +113,34 @@ export function mutateTree<T extends Record<string, unknown>>(hook: PrimaryHook,
 /**
  * Applies the `gap` hook to a copy of the recorded gap record (`locale` to absent paths).
  * @param gaps The gap record of the app fixture.
- * @param falseGap A path that the effective Vietnamese catalogue holds. The hook records it as a gap.
+ * @param falseGap An effective path that a gap probe reads. The hook records it as a gap.
  * @param env The environment to read.
  * @returns The input when `gap` is inactive, else a copy with a false `vi` gap.
  */
-export function mutateGaps(gaps: Readonly<Record<string, readonly string[]>>, falseGap = "PublicSite", env?: Record<string, string | undefined>): Readonly<Record<string, readonly string[]>> {
+export function mutateGaps(gaps: Readonly<Record<string, readonly string[]>>, falseGap = "SentencesPage.orderWordGame.startScreen.title", env?: Record<string, string | undefined>): Readonly<Record<string, readonly string[]>> {
   if (activeMutation(env) !== "gap") return gaps;
   const copy = clone(gaps) as Record<string, string[]>;
   copy.vi = [...(copy.vi ?? []), falseGap];
+  return copy;
+}
+
+/**
+ * Makes the named conflict fixture non-conflicting so the production throw assertion detects it.
+ * @param parent The inherited messages.
+ * @param addition The child messages that normally contain a conflicting leaf.
+ * @param env The environment to read.
+ * @returns The child messages, or a copy whose inherited leaf matches the parent during mutation.
+ */
+export function mutateConflictAddition(
+  parent: Record<string, unknown>,
+  addition: Record<string, unknown>,
+  env?: Record<string, string | undefined>,
+): Record<string, unknown> {
+  if (activeMutation(env) !== "conflict") return addition;
+  const copy = clone(addition);
+  const parentPublic = parent.PublicSite as Record<string, unknown>;
+  const childPublic = copy.PublicSite as Record<string, unknown>;
+  childPublic.title = parentPublic.title;
   return copy;
 }
 

@@ -11,12 +11,12 @@
 import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
-import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { cloneElement, createElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { NextIntlClientProvider, useLocale, useMessages, useTimeZone, useTranslations } from "next-intl";
 import { APP_ROOT, PRIMARY_SCAN_CONFIG, groupPaths, scanPrimaryApp } from "../../test-support/i18n-namespaces/scan";
-import { chainFaults, mergeAdapter, mutateDiagnostic, mutateGaps, mutateProps, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
+import { chainFaults, mutateConflictAddition, mutateDiagnostic, mutateGaps, mutateProps, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
 
 const REQUEST_STATE = vi.hoisted(() => ({ locale: "en" }));
 
@@ -29,11 +29,23 @@ vi.mock("next-intl/server", () => ({
   },
 }));
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "--font-test", className: "font-test" }) }));
+vi.mock("next/dynamic", () => ({ default: () => () => null }));
 vi.mock("next/font/google", () => {
   const font = () => ({ variable: "--font-test", className: "font-test" });
   return { Cabin_Sketch: font, Inter: font, Noto_Sans_Thai: font, Quicksand: font };
 });
 vi.mock("@/components/providers/session-provider", () => ({ default: ({ children }: { children: ReactNode }) => children }));
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({ href, children, ...props }: { href: string; children: ReactNode; [key: string]: unknown }) =>
+    createElement("a", { href, ...props }, children),
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() }),
+  usePathname: () => "/student/lesson/fixture",
+}));
+vi.mock("@/actions/flashcard", () => ({ getLessonOrderingWords: vi.fn(async () => []) }));
+vi.mock("@/actions/user", () => ({ updateUserActivity: vi.fn(async () => undefined) }));
+vi.mock("@reading-advantage/auth-client", () => ({
+  useAuth: () => ({ user: null, refresh: vi.fn(), logout: vi.fn(async () => undefined) }),
+}));
 vi.mock("@/components/providers/theme-provider", () => ({ ThemeProvider: ({ children }: { children: ReactNode }) => children }));
 vi.mock("@/components/providers/query-provider", () => ({ default: ({ children }: { children: ReactNode }) => children }));
 vi.mock("@/components/ui/sonner", () => ({ Toaster: () => null }));
@@ -43,6 +55,15 @@ vi.mock("@/hooks/use-layout", () => ({ LayoutProvider: ({ children }: { children
 import requestConfig from "@/i18n/request";
 import { PUBLIC_NAMESPACES } from "@/i18n/public-fallback";
 import { LocaleProvider } from "@/components/providers/locale-provider";
+import { mergeMessages as productionMergeMessages } from "@/components/providers/namespace-messages";
+import { PreviewBanner } from "@/components/student/preview-banner";
+import { PreviewNotice } from "@/components/student/preview-notice";
+import { StudentViewProvider } from "@/components/student/student-view-provider";
+import { HelpPanel } from "@/components/help/help-panel";
+import CEFREntry from "@/components/dashboard/user-level-indicator";
+import { OrderWordGame } from "@/components/lesson/games/lesson-sentence-order-word";
+import StudentError from "@/app/[locale]/(student)/error";
+import NotFound from "@/app/[locale]/not-found";
 import RootLayout from "@/app/[locale]/layout";
 
 const LOCALE_DIR = join(APP_ROOT, "app/[locale]");
@@ -50,520 +71,11 @@ const LOCALES = ["en", "th", "cn", "tw", "vi"] as const;
 type Locale = (typeof LOCALES)[number];
 
 const PRIMARY_RECORDED_GAPS = {
-  "en": [
-    "components.activityCharts.daily.activity",
-    "components.activityCharts.daily.empty",
-    "components.activityCharts.engagement.empty",
-    "components.activityCharts.engagement.sessions",
-    "components.activityCharts.engagement.users",
-    "components.activityCharts.errors.unableToLoad",
-    "components.alertCenter.critical",
-    "components.assignmentNotificationDialog.days",
-    "pages.admin.dashboard.widgets.teacherEffectiveness.noData",
-    "pages.student.lessonPage.audio unavailable",
-    "pages.teacher.dashboardPage.classOverview.atRiskIndicator",
-    "pages.teacher.dashboardPage.classOverview.class",
-    "pages.teacher.dashboardPage.classOverview.classes",
-    "pages.teacher.dashboardPage.classOverview.of",
-    "pages.teacher.dashboardPage.classOverview.searchClasses",
-    "pages.teacher.dashboardPage.classOverview.sortByClassName",
-    "pages.teacher.dashboardPage.classOverview.tableName",
-    "pages.teacher.dashboardPage.kpis.active30d",
-    "pages.teacher.dashboardPage.kpis.assignmentsWithIncompleteWork",
-    "pages.teacher.dashboardPage.kpis.averageLevelTooltip",
-    "pages.teacher.dashboardPage.kpis.class",
-    "pages.teacher.dashboardPage.kpis.classes",
-    "pages.teacher.dashboardPage.kpis.managing",
-    "pages.teacher.dashboardPage.kpis.of",
-    "pages.teacher.dashboardPage.kpis.pendingAssignments",
-    "pages.teacher.dashboardPage.kpis.pendingAssignmentsTooltip"
-  ],
-  "th": [
-    "components.activityCharts.daily.activity",
-    "components.activityCharts.daily.empty",
-    "components.activityCharts.engagement.empty",
-    "components.activityCharts.engagement.sessions",
-    "components.activityCharts.engagement.users",
-    "components.activityCharts.errors.unableToLoad",
-    "components.alertCenter.critical",
-    "components.assignmentNotificationDialog.days",
-    "pages.admin.dashboard.widgets.teacherEffectiveness.noData",
-    "pages.student.lessonPage.audio unavailable",
-    "pages.teacher.dashboardPage.classOverview.atRiskIndicator",
-    "pages.teacher.dashboardPage.classOverview.class",
-    "pages.teacher.dashboardPage.classOverview.classes",
-    "pages.teacher.dashboardPage.classOverview.of",
-    "pages.teacher.dashboardPage.classOverview.searchClasses",
-    "pages.teacher.dashboardPage.classOverview.sortByClassName",
-    "pages.teacher.dashboardPage.classOverview.tableName",
-    "pages.teacher.dashboardPage.kpis.active30d",
-    "pages.teacher.dashboardPage.kpis.assignmentsWithIncompleteWork",
-    "pages.teacher.dashboardPage.kpis.averageLevelTooltip",
-    "pages.teacher.dashboardPage.kpis.class",
-    "pages.teacher.dashboardPage.kpis.classes",
-    "pages.teacher.dashboardPage.kpis.managing",
-    "pages.teacher.dashboardPage.kpis.of",
-    "pages.teacher.dashboardPage.kpis.pendingAssignments",
-    "pages.teacher.dashboardPage.kpis.pendingAssignmentsTooltip"
-  ],
-  "cn": [
-    "components.activeGoalsWidget.createFirst",
-    "components.activeGoalsWidget.daysLeft",
-    "components.activeGoalsWidget.description",
-    "components.activeGoalsWidget.dueToday",
-    "components.activeGoalsWidget.emptyDescription",
-    "components.activeGoalsWidget.highPriority",
-    "components.activeGoalsWidget.loading",
-    "components.activeGoalsWidget.onTrack",
-    "components.activeGoalsWidget.overdue",
-    "components.activeGoalsWidget.title",
-    "components.activityCharts",
-    "components.activityCharts.daily.activity",
-    "components.activityCharts.daily.description",
-    "components.activityCharts.daily.empty",
-    "components.activityCharts.daily.title",
-    "components.activityCharts.description",
-    "components.activityCharts.engagement.description",
-    "components.activityCharts.engagement.empty",
-    "components.activityCharts.engagement.sessions",
-    "components.activityCharts.engagement.title",
-    "components.activityCharts.engagement.users",
-    "components.activityCharts.errors.unableToLoad",
-    "components.activityCharts.events.activity",
-    "components.activityCharts.events.assignment",
-    "components.activityCharts.events.practice",
-    "components.activityCharts.events.reading",
-    "components.activityCharts.events.srsPractice",
-    "components.activityCharts.heatmap.description",
-    "components.activityCharts.heatmap.range.30d",
-    "components.activityCharts.heatmap.range.7d",
-    "components.activityCharts.heatmap.range.90d",
-    "components.activityCharts.heatmap.range.all",
-    "components.activityCharts.heatmap.title",
-    "components.activityCharts.legend.less",
-    "components.activityCharts.legend.more",
-    "components.activityCharts.time.daysAgo",
-    "components.activityCharts.time.hoursAgo",
-    "components.activityCharts.time.justNow",
-    "components.activityCharts.time.minutesAgo",
-    "components.activityCharts.timeline.allTypes",
-    "components.activityCharts.timeline.description",
-    "components.activityCharts.timeline.empty",
-    "components.activityCharts.timeline.filterByType",
-    "components.activityCharts.timeline.pagination.next",
-    "components.activityCharts.timeline.pagination.of",
-    "components.activityCharts.timeline.pagination.page",
-    "components.activityCharts.timeline.pagination.previous",
-    "components.activityCharts.timeline.pagination.showing",
-    "components.activityCharts.timeline.table.activity",
-    "components.activityCharts.timeline.table.description",
-    "components.activityCharts.timeline.table.time",
-    "components.activityCharts.timeline.table.type",
-    "components.activityCharts.timeline.table.user",
-    "components.activityCharts.timeline.title",
-    "components.activityCharts.title",
-    "components.activityCharts.types.achievement",
-    "components.activityCharts.types.assessment",
-    "components.activityCharts.types.practice",
-    "components.activityCharts.types.reading",
-    "components.activityTimeline",
-    "components.activityTimeline.clearFilters",
-    "components.activityTimeline.emptyDescription",
-    "components.activityTimeline.emptyTitle",
-    "components.activityTimeline.errorLoading",
-    "components.activityTimeline.labels.completed",
-    "components.activityTimeline.srEventSuffix",
-    "components.activityTimeline.srSummaryMid",
-    "components.activityTimeline.srSummaryStart",
-    "components.activityTimeline.srSummaryTo",
-    "components.activityTimeline.summary",
-    "components.activityTimeline.timeframe.30d",
-    "components.activityTimeline.timeframe.7d",
-    "components.activityTimeline.timeframe.90d",
-    "components.activityTimeline.title",
-    "components.adoptionWidget",
-    "components.adoptionWidget.description",
-    "components.adoptionWidget.empty",
-    "components.adoptionWidget.item.activeStudents",
-    "components.adoptionWidget.item.avgXp",
-    "components.adoptionWidget.summary.activeInTimeframe",
-    "components.adoptionWidget.summary.title",
-    "components.adoptionWidget.timeframe.30d",
-    "components.adoptionWidget.timeframe.7d",
-    "components.adoptionWidget.timeframe.90d",
-    "components.adoptionWidget.title",
-    "components.adoptionWidget.view.cefr",
-    "components.adoptionWidget.view.grade",
-    "components.aiInsights.actions.done",
-    "components.aiInsights.insights.description",
-    "components.aiInsights.insights.empty",
-    "components.aiInsights.insights.title",
-    "components.aiInsights.suggestions.actionItems",
-    "components.aiInsights.suggestions.description",
-    "components.aiInsights.suggestions.empty",
-    "components.aiInsights.suggestions.impact",
-    "components.aiInsights.suggestions.title",
-    "components.aiInsights.toast.actionError.description",
-    "components.aiInsights.toast.actionError.title",
-    "components.aiInsights.toast.actionRecorded.description",
-    "components.aiInsights.toast.actionRecorded.title",
-    "components.aiInsights.toast.dismiss.description",
-    "components.aiInsights.toast.dismiss.title",
-    "components.aiInsights.toast.dismissError.description",
-    "components.aiInsights.toast.dismissError.title",
-    "components.aiInsights.toast.refreshed.description",
-    "components.aiInsights.toast.refreshed.title",
-    "components.alertCenter.critical",
-    "components.article",
-    "components.article.appoveButton",
-    "components.article.deleteButton",
-    "components.article.printButton",
-    "components.articleCard.cefrLevel",
-    "components.articleCard.raLevel",
-    "components.articleContent.openvoicebutton",
-    "components.articleContent.saveToFlashcard",
-    "components.articleContent.translateButton.close",
-    "components.articleContent.translateButton.open",
-    "components.articleRecordsTable.next",
-    "components.articleRecordsTable.previous",
-    "components.articleRecordsTable.search",
-    "components.articleRecordsTable.select",
-    "components.assignmentNotificationDialog.days",
-    "components.audioButton.pause",
-    "components.audioButton.play",
-    "components.chatBot.errorFetchInitialQuestion",
-    "components.chatBot.errorFetchResponse",
-    "components.classAssignmentFunnel.needAttention",
-    "components.classAssignmentFunnel.needAttentionPlural",
-    "components.classAssignmentFunnel.notStarted",
-    "components.classGenreEngagement.labels.xp",
-    "components.classGenreEngagement.moreGenres",
-    "components.classRoster.actions",
-    "components.classRoster.addNewStudent.addStudent",
-    "components.classRoster.addNewStudent.description",
-    "components.classRoster.addNewStudent.email",
-    "components.classRoster.addNewStudent.placeholder",
-    "components.classRoster.addNewStudent.saveButton",
-    "components.classRoster.addNewStudent.title",
-    "components.classRoster.addNewStudent.toast.emailNotFound",
-    "components.classRoster.addNewStudent.toast.emailNotFoundDescription",
-    "components.classRoster.addNewStudent.toast.errorAddStudent",
-    "components.classRoster.addNewStudent.toast.errorAddStudentDescription",
-    "components.classRoster.addNewStudent.toast.studentAlreadyInClass",
-    "components.classRoster.addNewStudent.toast.studentAlreadyInClassDescription",
-    "components.classRoster.addNewStudent.toast.successAddStudent",
-    "components.classRoster.addNewStudent.toast.successAddStudentDescription",
-    "components.classRoster.addNewStudent.warning",
-    "components.classRoster.addStudentButton",
-    "components.classRoster.history",
-    "components.classRoster.lastActivity",
-    "components.classRoster.name",
-    "components.classRoster.noStudent",
-    "components.classRoster.search",
-    "components.classRoster.title",
-    "components.classVelocityTable.description",
-    "components.classVelocityTable.errorUnableToLoad",
-    "components.classVelocityTable.labels.articlesPerDay",
-    "components.classVelocityTable.labels.articlesPerMonth",
-    "components.classVelocityTable.labels.trend",
-    "components.classVelocityTable.noActivity",
-    "components.classVelocityTable.noActivityDetails",
-    "components.classVelocityTable.noData",
-    "components.classVelocityTable.stats.min",
-    "components.classVelocityTable.stats.totalArticles",
-    "components.classVelocityTable.stats.totalTime",
-    "components.classVelocityTable.stats.totalWords",
-    "components.classVelocityTable.title",
-    "components.classVelocityTable.trend.down",
-    "components.classVelocityTable.trend.stable",
-    "components.classVelocityTable.trend.up",
-    "components.exportWorkbookButton.buttonText",
-    "components.exportWorkbookButton.error",
-    "components.exportWorkbookButton.exporting",
-    "components.history.record.columns",
-    "components.history.record.search",
-    "components.history.record.status",
-    "components.history.record.title",
-    "components.history.record.updated_at",
-    "components.history.reminder.date",
-    "components.history.reminder.status",
-    "components.history.reminder.title",
-    "components.laq.cancelButton",
-    "components.laq.description",
-    "components.laq.descriptionFailure",
-    "components.laq.descriptionLoading",
-    "components.laq.descriptionSuccess",
-    "components.laq.elapsedTime",
-    "components.laq.feedbackButton",
-    "components.laq.feedbackModal.areaforimpovement",
-    "components.laq.feedbackModal.clarityandcoherence",
-    "components.laq.feedbackModal.complexityandstructure",
-    "components.laq.feedbackModal.contentanddevelopment",
-    "components.laq.feedbackModal.examplerevisions",
-    "components.laq.feedbackModal.examples",
-    "components.laq.feedbackModal.feedbackoverall",
-    "components.laq.feedbackModal.feedbackwritting",
-    "components.laq.feedbackModal.finalfeedback",
-    "components.laq.feedbackModal.getXP",
-    "components.laq.feedbackModal.grammar",
-    "components.laq.feedbackModal.nextStep",
-    "components.laq.feedbackModal.reviseResponse",
-    "components.laq.feedbackModal.score",
-    "components.laq.feedbackModal.strength",
-    "components.laq.feedbackModal.suggestions",
-    "components.laq.feedbackModal.vocabulary",
-    "components.laq.practiceButton",
-    "components.laq.submitButton",
-    "components.laq.successButton",
-    "components.laq.title",
-    "components.levelTestChat.congratulations",
-    "components.levelTestChat.congratulationsDescription",
-    "components.levelTestChat.description",
-    "components.levelTestChat.getStartedButton",
-    "components.levelTestChat.heading",
-    "components.levelTestChat.hint",
-    "components.levelTestChat.inputPlaceholder",
-    "components.levelTestChat.restartButton",
-    "components.levelTestChat.saving",
-    "components.levelTestChat.skipButton",
-    "components.levelTestChat.skipPrompt",
-    "components.levelTestChat.skipWarning",
-    "components.levelTestChat.skippedMessage",
-    "components.levelTestChat.toast.assessmentError",
-    "components.levelTestChat.toast.endingTestEarly",
-    "components.levelTestChat.toast.errorDescription",
-    "components.levelTestChat.toast.errorTitle",
-    "components.levelTestChat.toast.initError",
-    "components.levelTestChat.toast.sendError",
-    "components.levelTestChat.toast.skipError",
-    "components.levelTestChat.toast.successUpdate",
-    "components.levelTestChat.toast.successUpdateDescription",
-    "components.levelTestChat.toast.tooManySkips",
-    "components.levelTestChat.yourCefrLevel",
-    "components.levelTestChat.yourScore",
-    "components.mcq.description",
-    "components.mcq.descriptionFailure",
-    "components.mcq.descriptionLoading",
-    "components.mcq.descriptionSuccess",
-    "components.mcq.descriptionSuccess2",
-    "components.mcq.elapsedTime",
-    "components.mcq.nextQuestionButton",
-    "components.mcq.questionHeading",
-    "components.mcq.retakeButton",
-    "components.mcq.startButton",
-    "components.mcq.submitButton",
-    "components.mcq.title",
-    "components.menu",
-    "components.myClasses.actions",
-    "components.myClasses.archieve.archive",
-    "components.myClasses.archieve.cancel",
-    "components.myClasses.archieve.descriptionAfter",
-    "components.myClasses.archieve.descriptionBefore",
-    "components.myClasses.archieve.title",
-    "components.myClasses.archieve.toast.errorArchive",
-    "components.myClasses.archieve.toast.errorArchiveDescription",
-    "components.myClasses.archieve.toast.successArchive",
-    "components.myClasses.archieve.toast.successArchiveDescription",
-    "components.myClasses.classCode",
-    "components.myClasses.className",
-    "components.myClasses.createNewClass.button",
-    "components.myClasses.createNewClass.cancel",
-    "components.myClasses.createNewClass.classCode",
-    "components.myClasses.createNewClass.className",
-    "components.myClasses.createNewClass.create",
-    "components.myClasses.createNewClass.description",
-    "components.myClasses.createNewClass.grade",
-    "components.myClasses.createNewClass.selectGrade",
-    "components.myClasses.createNewClass.title",
-    "components.myClasses.createNewClass.toast.attention",
-    "components.myClasses.createNewClass.toast.attentionDescription",
-    "components.myClasses.createNewClass.toast.successCreate",
-    "components.myClasses.createNewClass.toast.successDescription",
-    "components.myClasses.delete.cancel",
-    "components.myClasses.delete.delete",
-    "components.myClasses.delete.descriptionAfter",
-    "components.myClasses.delete.descriptionBefore",
-    "components.myClasses.delete.title",
-    "components.myClasses.delete.toast.errorDelete",
-    "components.myClasses.delete.toast.errorDeleteDescription",
-    "components.myClasses.delete.toast.successDelete",
-    "components.myClasses.delete.toast.successDeleteDescription",
-    "components.myClasses.detail",
-    "components.myClasses.edit.className",
-    "components.myClasses.edit.description",
-    "components.myClasses.edit.grade",
-    "components.myClasses.edit.selectGrade",
-    "components.myClasses.edit.title",
-    "components.myClasses.edit.toast.attention",
-    "components.myClasses.edit.toast.attentionDescription",
-    "components.myClasses.edit.toast.successUpdate",
-    "components.myClasses.edit.toast.successUpdateDescription",
-    "components.myClasses.edit.update",
-    "components.myClasses.reports",
-    "components.myClasses.roster",
-    "components.myClasses.search",
-    "components.myClasses.studentCount",
-    "components.myClasses.title",
-    "components.myStudent.actions",
-    "components.myStudent.cancelReset",
-    "components.myStudent.email",
-    "components.myStudent.enroll",
-    "components.myStudent.name",
-    "components.myStudent.progress",
-    "components.myStudent.reset",
-    "components.myStudent.resetDescription",
-    "components.myStudent.resetProgress",
-    "components.myStudent.resetTitle",
-    "components.myStudent.searchName",
-    "components.myStudent.title",
-    "components.myStudent.unEnroll",
-    "components.passages.date",
-    "components.passages.fiction",
-    "components.passages.level",
-    "components.passages.nonfiction",
-    "components.passages.rating",
-    "components.passages.resetGenre",
-    "components.passages.resetSubGenre",
-    "components.passages.selectGenre",
-    "components.passages.selectSubGenre",
-    "components.passages.sortBy",
-    "components.passages.topic",
-    "components.passages.type",
-    "components.progressBarXp.congratulations",
-    "components.progressBarXp.level",
-    "components.progressBarXp.upLevel",
-    "components.progressBarXp.xp",
-    "components.questions.noQuestionBody",
-    "components.rate.toast.success",
-    "components.reports.actions",
-    "components.reports.average",
-    "components.reports.footer",
-    "components.reports.lastActivity",
-    "components.reports.level",
-    "components.reports.name",
-    "components.reports.search",
-    "components.reports.selectTimeRange",
-    "components.reports.studentXpDashboard",
-    "components.reports.studentXpDashboardDescription",
-    "components.reports.target",
-    "components.reports.timeRange",
-    "components.reports.timeRangeDropdown.Monthly",
-    "components.reports.timeRangeDropdown.allTime",
-    "components.reports.timeRangeDropdown.today",
-    "components.reports.timeRangeDropdown.weekly",
-    "components.reports.viewDetails",
-    "components.reports.xp",
-    "components.saq.description",
-    "components.saq.descriptionFailure",
-    "components.saq.descriptionLoading",
-    "components.saq.descriptionSuccess",
-    "components.saq.elapsedTime",
-    "components.saq.practiceButton",
-    "components.saq.question",
-    "components.saq.rateButton",
-    "components.saq.scorerate",
-    "components.saq.submitButton",
-    "components.saq.suggestedAnswer",
-    "components.saq.title",
-    "components.saq.wordCount",
-    "components.saq.yourAnswer",
-    "components.select.articleChoose",
-    "components.select.articleChooseDescription",
-    "components.select.back",
-    "components.sidebarNav",
-    "components.storyChapterContent.nextChapter",
-    "components.storyChapterContent.openvoicebutton",
-    "components.storyChapterContent.previousChapter",
-    "components.storyChapterContent.saveToFlashcard",
-    "components.storyChapterContent.translateButton.close",
-    "components.storyChapterContent.translateButton.open",
-    "components.wordList.closeButton",
-    "components.wordList.detail",
-    "components.wordList.matching.description",
-    "components.wordList.saveButton",
-    "components.wordList.tab.flashcard",
-    "components.wordList.tab.manage",
-    "components.wordList.tab.matching",
-    "components.wordList.title",
-    "pages.admin.dashboard.widgets.teacherEffectiveness.noData",
-    "pages.student.lessonPage.audio unavailable",
-    "pages.teacher.dashboardPage.classOverview.atRiskIndicator",
-    "pages.teacher.dashboardPage.classOverview.class",
-    "pages.teacher.dashboardPage.classOverview.classes",
-    "pages.teacher.dashboardPage.classOverview.of",
-    "pages.teacher.dashboardPage.classOverview.searchClasses",
-    "pages.teacher.dashboardPage.classOverview.sortByClassName",
-    "pages.teacher.dashboardPage.classOverview.tableName",
-    "pages.teacher.dashboardPage.kpis.active30d",
-    "pages.teacher.dashboardPage.kpis.assignmentsWithIncompleteWork",
-    "pages.teacher.dashboardPage.kpis.averageLevelTooltip",
-    "pages.teacher.dashboardPage.kpis.class",
-    "pages.teacher.dashboardPage.kpis.classes",
-    "pages.teacher.dashboardPage.kpis.managing",
-    "pages.teacher.dashboardPage.kpis.of",
-    "pages.teacher.dashboardPage.kpis.pendingAssignments",
-    "pages.teacher.dashboardPage.kpis.pendingAssignmentsTooltip"
-  ],
-  "tw": [
-    "components.activityCharts.daily.activity",
-    "components.activityCharts.daily.empty",
-    "components.activityCharts.engagement.empty",
-    "components.activityCharts.engagement.sessions",
-    "components.activityCharts.engagement.users",
-    "components.activityCharts.errors.unableToLoad",
-    "components.alertCenter.critical",
-    "components.assignmentNotificationDialog.days",
-    "components.questions.noQuestionBody",
-    "pages.admin.dashboard.widgets.teacherEffectiveness.noData",
-    "pages.student.lessonPage.audio unavailable",
-    "pages.teacher.dashboardPage.aiBrief.refreshInsights",
-    "pages.teacher.dashboardPage.classOverview.atRiskIndicator",
-    "pages.teacher.dashboardPage.classOverview.class",
-    "pages.teacher.dashboardPage.classOverview.classes",
-    "pages.teacher.dashboardPage.classOverview.of",
-    "pages.teacher.dashboardPage.classOverview.searchClasses",
-    "pages.teacher.dashboardPage.classOverview.sortByClassName",
-    "pages.teacher.dashboardPage.classOverview.tableName",
-    "pages.teacher.dashboardPage.kpis.active30d",
-    "pages.teacher.dashboardPage.kpis.assignmentsWithIncompleteWork",
-    "pages.teacher.dashboardPage.kpis.averageLevelTooltip",
-    "pages.teacher.dashboardPage.kpis.class",
-    "pages.teacher.dashboardPage.kpis.classes",
-    "pages.teacher.dashboardPage.kpis.managing",
-    "pages.teacher.dashboardPage.kpis.of",
-    "pages.teacher.dashboardPage.kpis.pendingAssignments",
-    "pages.teacher.dashboardPage.kpis.pendingAssignmentsTooltip"
-  ],
-  "vi": [
-    "components.activityCharts.daily.activity",
-    "components.activityCharts.daily.empty",
-    "components.activityCharts.engagement.empty",
-    "components.activityCharts.engagement.sessions",
-    "components.activityCharts.engagement.users",
-    "components.activityCharts.errors.unableToLoad",
-    "components.alertCenter.critical",
-    "components.assignmentNotificationDialog.days",
-    "components.questions.noQuestionBody",
-    "pages.admin.dashboard.widgets.teacherEffectiveness.noData",
-    "pages.student.lessonPage.audio unavailable",
-    "pages.teacher.dashboardPage.aiBrief.refreshInsights",
-    "pages.teacher.dashboardPage.classOverview.atRiskIndicator",
-    "pages.teacher.dashboardPage.classOverview.class",
-    "pages.teacher.dashboardPage.classOverview.classes",
-    "pages.teacher.dashboardPage.classOverview.of",
-    "pages.teacher.dashboardPage.classOverview.searchClasses",
-    "pages.teacher.dashboardPage.classOverview.sortByClassName",
-    "pages.teacher.dashboardPage.classOverview.tableName",
-    "pages.teacher.dashboardPage.kpis.active30d",
-    "pages.teacher.dashboardPage.kpis.assignmentsWithIncompleteWork",
-    "pages.teacher.dashboardPage.kpis.averageLevelTooltip",
-    "pages.teacher.dashboardPage.kpis.class",
-    "pages.teacher.dashboardPage.kpis.classes",
-    "pages.teacher.dashboardPage.kpis.managing",
-    "pages.teacher.dashboardPage.kpis.of",
-    "pages.teacher.dashboardPage.kpis.pendingAssignments",
-    "pages.teacher.dashboardPage.kpis.pendingAssignmentsTooltip"
-  ]
+  "en": ["SentencesPage.orderWordGame.backToMenu", "SentencesPage.orderWordGame.playAgain"],
+  "th": ["SentencesPage.orderWordGame.backToMenu", "SentencesPage.orderWordGame.playAgain"],
+  "cn": ["SentencesPage.orderWordGame.backToMenu", "SentencesPage.orderWordGame.playAgain"],
+  "tw": ["SentencesPage.orderWordGame.backToMenu", "SentencesPage.orderWordGame.playAgain"],
+  "vi": ["SentencesPage.orderWordGame.backToMenu", "SentencesPage.orderWordGame.playAgain"]
 } as const;
 
 type Messages = Record<string, unknown>;
@@ -678,6 +190,7 @@ interface ContextRead {
   messages: Messages;
   locale: string;
   timeZone: string | undefined;
+  renderedText?: string;
 }
 
 /** Captures one real messages boundary and its rendered provider context per route layout. */
@@ -717,6 +230,7 @@ async function splitRouteBoundaries(locale: Locale, chain: string[]): Promise<Bo
 
 /** Reads the contexts exposed by the deepest provider in a real layout chain. */
 async function renderSplitRoute(locale: Locale, chain: string[], Consumer?: () => ReactNode): Promise<ContextRead> {
+  REQUEST_STATE.locale = locale;
   let read: ContextRead | undefined;
   const Probe = () => {
     read = { messages: useMessages() as Messages, locale: useLocale(), timeZone: useTimeZone() };
@@ -730,23 +244,25 @@ async function renderSplitRoute(locale: Locale, chain: string[], Consumer?: () =
   const rootTree = await RootLayout({ children: null, params: Promise.resolve({ locale }) });
   const rootProvider = findElement(rootTree, NextIntlClientProvider);
   if (!rootProvider) throw new Error(`root layout renders no provider for ${locale}`);
-  const { unmount } = render(cloneElement(rootProvider, { locale }, children));
+  const { container, unmount } = render(cloneElement(rootProvider, { locale }, children));
+  const renderedText = document.body.textContent ?? container.textContent ?? "";
   unmount();
   if (!read) throw new Error(`deepest provider did not render for ${locale}`);
-  return read;
+  return { ...read, renderedText };
 }
 
 /** Renders the root provider with its resolved messages and a probe child, and reads the client context. */
-function renderContext(provider: ReactElement<Record<string, unknown>>, locale: Locale, messages: Messages): ContextRead {
+function renderContext(provider: ReactElement<Record<string, unknown>>, locale: Locale, messages: Messages, Consumer?: () => ReactNode): ContextRead {
   let read: ContextRead | undefined;
   const Probe = () => {
     read = { messages: useMessages() as Messages, locale: useLocale(), timeZone: useTimeZone() };
     return null;
   };
-  const { unmount } = render(cloneElement(provider, { locale, messages }, <Probe />));
+  const { container, unmount } = render(cloneElement(provider, { locale, messages }, <><Probe />{Consumer ? <Consumer /> : null}</>));
+  const renderedText = document.body.textContent ?? container.textContent ?? "";
   unmount();
   if (!read) throw new Error("the probe did not render");
-  return read;
+  return { ...read, renderedText };
 }
 
 /** Reassembles two selections in the key order of their original catalogue. */
@@ -871,9 +387,16 @@ describe("Primary original providers", () => {
   });
 
   it("rejects conflicting leaves", () => {
-    const parent = { PublicSite: { title: "parent" } };
-    const addition = { PublicSite: { title: "child" } };
-    expect(() => mergeAdapter()(parent, addition)).toThrow("PublicSite.title");
+    const parent = { PublicSite: { title: "parent", description: "parent sibling" } };
+    const addition = mutateConflictAddition(parent, { PublicSite: { title: "child", footer: "child sibling" } });
+    expect(() => productionMergeMessages(parent, addition as Parameters<typeof productionMergeMessages>[1])).toThrow("PublicSite.title");
+    expect(parent.PublicSite).toEqual({ title: "parent", description: "parent sibling" });
+    expect(addition.PublicSite).toEqual(expect.objectContaining({ footer: "child sibling" }));
+    const merged = productionMergeMessages(
+      { PublicSite: { title: "parent", description: "parent sibling" } },
+      { PublicSite: { footer: "child sibling" } },
+    );
+    expect(merged.PublicSite).toEqual({ title: "parent", description: "parent sibling", footer: "child sibling" });
   });
 
   it("matches the exact route subset", async () => {
@@ -921,16 +444,18 @@ describe("Primary original providers", () => {
       expect(effectiveVi[namespace]).toEqual((await sourceMessages("en"))[namespace]);
     }
     const changed = mutateTree("fallback", effectiveVi, Object.fromEntries(PUBLIC_NAMESPACES.map((name) => [name, effectiveVi[name]])));
-    for (const namespace of PUBLIC_NAMESPACES) expect(changed[namespace]).toEqual(effectiveVi[namespace]);
+    expect(changed).toEqual(effectiveVi);
   });
 
   it("renders inherited errors", async () => {
     const route = routes.find((candidate) => candidate.route === "student/home" && candidate.kind === "page");
     expect(route).toBeDefined();
     const actual = await renderSplitRoute("en", route!.chain);
+    const expectedError = (await effectiveMessages("en")).Error;
+    const merged = mutateTree("merge", actual.messages);
+    expect(Object.keys(actual.messages).length).toBeGreaterThan(0);
     expect(actual.messages.Error).toBeDefined();
-    const merged = mergeAdapter()(actual.messages, {});
-    expect(merged.Error).toEqual(actual.messages.Error);
+    expect(merged.Error).toEqual(expectedError);
   });
 
   it("resolves raw rewards", async () => {
@@ -952,15 +477,13 @@ describe("Primary original providers", () => {
         controlRaw = tRoot.raw("RpgRewards");
         return null;
       };
-      await renderSplitRoute(locale, route!.chain, SplitRawConsumer);
-      const { unmount } = render(
-        <NextIntlClientProvider locale={locale} messages={effective} timeZone="Asia/Bangkok">
-          <ControlRawConsumer />
-        </NextIntlClientProvider>,
+      const { unmount: splitUnmount } = render(
+        <NextIntlClientProvider locale={locale} messages={splitMessages} timeZone="Asia/Bangkok"><SplitRawConsumer /></NextIntlClientProvider>,
       );
-      unmount();
+      splitUnmount();
+      renderContext((await originalChain(locale)).provider, locale, effective, ControlRawConsumer);
       expect(splitRaw, `locale ${locale}: raw consumer differs from full control`).toEqual(controlRaw);
-      expect(splitMessages.RpgRewards, `locale ${locale}: mutation removed raw game rewards`).toBeDefined();
+      expect(split.messages.RpgRewards, `locale ${locale}: split raw game rewards are absent`).toBeDefined();
     }
   });
 
@@ -977,7 +500,7 @@ describe("Primary original providers", () => {
         const scoped = useTranslations("StudentGames");
         const dynamicScope = "LessonCloze";
         const dynamic = useTranslations(dynamicScope);
-        splitReads.push(scoped.raw("challengePanel"), dynamic.raw("title"));
+        splitReads.push(scoped.raw("challengePanel"), dynamic.raw("common.min"));
         return null;
       };
       await renderSplitRoute(locale, route!.chain, Consumer);
@@ -985,7 +508,7 @@ describe("Primary original providers", () => {
         const scoped = useTranslations("StudentGames");
         const dynamicScope = "LessonCloze";
         const dynamic = useTranslations(dynamicScope);
-        controlReads.push(scoped.raw("challengePanel"), dynamic.raw("title"));
+        controlReads.push(scoped.raw("challengePanel"), dynamic.raw("common.min"));
         return null;
       };
       const { unmount } = render(
@@ -998,6 +521,74 @@ describe("Primary original providers", () => {
       expect(splitReads).toEqual(controlReads);
     }
   });
+
+  it("renders shared, exceptional, preview, and sibling consumers against the full control", async () => {
+    const sentence = {
+      id: "fixture-sentence",
+      articleId: "fixture-article",
+      articleTitle: "Fixture",
+      sentence: "A short sentence.",
+      correctOrder: ["A", "short", "sentence."],
+      words: [{ id: "word-1", text: "A" }, { id: "word-2", text: "short" }, { id: "word-3", text: "sentence." }],
+      difficulty: "easy" as const,
+    };
+    const cases: { route: string; consumer: () => ReactNode }[] = [
+      { route: "student/home", consumer: () => createElement(PreviewBanner, { exitHref: "/" }) },
+      {
+        route: "student/reports",
+        consumer: () => createElement(PreviewNotice, { titleKey: "emptyTitle", lineKey: "emptyReports" }),
+      },
+      {
+        route: "student/reports",
+        consumer: () => createElement(CEFREntry, { currentLevel: "A1", audience: "teacher" }),
+      },
+      {
+        route: "student/lesson/[id]",
+        consumer: () => createElement(OrderWordGame, { source: "lesson", articleId: "fixture-article" }),
+      },
+      {
+        route: "student/sentences",
+        consumer: () => (
+          <StudentViewProvider mode="preview">
+            <OrderWordGame source="deck" deckId="fixture-deck" sentences={[sentence]} />
+          </StudentViewProvider>
+        ),
+      },
+      {
+        route: "student/home",
+        consumer: () => createElement(HelpPanel, {
+          open: true,
+          onOpenChange: () => undefined,
+          pathname: "/",
+          audience: "student",
+          record: false,
+        }),
+      },
+      {
+        route: "student/home",
+        consumer: () => createElement(StudentError, { error: new Error("fixture"), reset: () => undefined }),
+      },
+      { route: "/", consumer: () => createElement(NotFound, {}) },
+    ];
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      for (const scenario of cases) {
+        const route = routes.find((candidate) => candidate.route === scenario.route && candidate.kind === "page");
+        expect(route, `missing real consumer route ${scenario.route}`).toBeDefined();
+        const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+        const split = await renderSplitRoute(locale, route!.chain, scenario.consumer);
+        const splitErrors = consoleError.mock.calls.map((args) => args.map(String).join(" ")).filter((message) => /MISSING_MESSAGE|MISSING_ERROR/.test(message));
+        consoleError.mockClear();
+        const control = renderContext(provider, locale, effective, scenario.consumer);
+        const controlErrors = consoleError.mock.calls.map((args) => args.map(String).join(" ")).filter((message) => /MISSING_MESSAGE|MISSING_ERROR/.test(message));
+        consoleError.mockRestore();
+        expect(split.renderedText, `${locale} ${scenario.route} rendered no consumer output`).not.toBe("");
+        expect(split.renderedText, `${locale} ${scenario.route} split output differs`).toBe(control.renderedText);
+        expect(splitErrors, `${locale} ${scenario.route} missing-message errors differ`).toEqual(controlErrors);
+      }
+    }
+  }, 300_000);
 
   it("wires every layout id from the plan table", () => {
     for (const id of LAYOUT_IDS.slice(1)) {
@@ -1032,20 +623,27 @@ describe("Primary original providers", () => {
     const recorded = PRIMARY_RECORDED_GAPS;
     const effectiveGaps = mutateGaps(recorded);
     expect(Object.keys(recorded)).toEqual([...LOCALES]);
+    const routeNames = ["student/lesson/[id]", "student/sentences"];
     for (const locale of LOCALES) {
       const effective = await effectiveMessages(locale);
-      expect(recorded[locale].length, `locale ${locale} has no recorded gaps`).toBeGreaterThan(0);
-      for (const path of recorded[locale]) expect(hasMessagePath(effective, path), `${locale}: recorded gap ${path} is present`).toBe(false);
-      const falseGaps = effectiveGaps[locale].filter((path) => hasMessagePath(effective, path));
-      expect(falseGaps, `locale ${locale} contains a false recorded gap`).toEqual([]);
-      const route = routes.find((candidate) => candidate.route === "student/lesson/[id]" && candidate.kind === "page");
-      expect(route).toBeDefined();
       const control = renderContext((await originalChain(locale)).provider, locale, effective);
-      const split = await renderSplitRoute(locale, route!.chain);
-      for (const path of recorded[locale]) {
-        const controlProbe = renderGapProbe(locale, control.messages, path);
-        const splitProbe = renderGapProbe(locale, split.messages, path);
-        expect(splitProbe, `${locale}: gap probe ${path} differs from full control`).toEqual(controlProbe);
+      expect(recorded[locale]).toEqual([
+        "SentencesPage.orderWordGame.backToMenu",
+        "SentencesPage.orderWordGame.playAgain",
+      ]);
+      expect(effectiveGaps[locale].length).toBeGreaterThan(0);
+      for (const path of effectiveGaps[locale]) {
+        expect(hasMessagePath(effective, path), `${locale}: recorded gap ${path} is present`).toBe(false);
+      }
+      for (const routeName of routeNames) {
+        const route = routes.find((candidate) => candidate.route === routeName && candidate.kind === "page");
+        expect(route, `missing route ${routeName}`).toBeDefined();
+        const split = await renderSplitRoute(locale, route!.chain);
+        for (const path of effectiveGaps[locale]) {
+          const controlProbe = renderGapProbe(locale, control.messages, path);
+          const splitProbe = renderGapProbe(locale, split.messages, path);
+          expect(splitProbe, `${locale} ${routeName}: gap probe ${path} differs from full control`).toEqual(controlProbe);
+        }
       }
     }
   });

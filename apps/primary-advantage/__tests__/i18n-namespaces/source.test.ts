@@ -80,27 +80,38 @@ describe("Primary namespace source coverage", () => {
   });
 
   it("excludes admin groups", () => {
+    const inv = inventory();
     const map = selection();
     const student = mutatePaths("map", mapOrFail(map, "(student)/student"));
-    expect(student).not.toContain("Admin");
-    expect(student).not.toContain("AdminDashboard");
-    expect(student).not.toContain("PublicSite");
+    const expectedStudent = inv.layouts["(student)/student"]?.entry ?? [];
+    expect(expectedStudent.length).toBeGreaterThan(0);
+    expect(student.length).toBeGreaterThan(0);
+    expect(student).toEqual(expect.arrayContaining(expectedStudent));
+    expect(student).toContain("TeacherStudents");
+    const forbidden = student.filter((path) =>
+      /^(?:Teacher(?!Students)|teacher$|Admin|System|Public)/.test(path),
+    );
+    expect(forbidden).toEqual([]);
   });
 
   it("excludes server translations", () => {
     const inv = inventory();
     const server = [...new Set(inv.sites.filter((site) => site.cls === "server").flatMap((site) => site.prefixes))];
-    expect(server.length).toBeGreaterThan(0);
-    const client = mapOrFail(selection(), "(student)/student");
-    expect(mutatePaths("server", client, server[0])).toEqual(client);
+    const client = new Set(inv.sites.filter((site) => site.cls !== "server").flatMap((site) => site.prefixes));
+    const serverOnly = server.filter((prefix) => !client.has(prefix));
+    expect(serverOnly.length).toBeGreaterThan(0);
+    const map = selection();
+    expect(map).toBeDefined();
+    for (const id of LAYOUT_IDS) {
+      const paths = mutatePaths("server", mapOrFail(map, id), serverOnly[0]);
+      for (const prefix of serverOnly) expect(paths, `${id} contains server-only prefix ${prefix}`).not.toContain(prefix);
+    }
   });
 
   it("rejects unknown scopes", () => {
     const map = selection();
     mapOrFail(map, "(student)/student");
-    const rows = mutateRows([{ cls: "unresolved", method: "call", paths: [], prefixes: [] }]);
-    expect(rows).toContainEqual(expect.objectContaining({ cls: "unresolved" }));
-    const unresolved = inventory().sites.filter((site) => site.cls === "unresolved");
+    const unresolved = mutateRows(inventory().sites.filter((site) => site.cls === "unresolved"));
     // FR-1 requires useMessages() in the client wrapper. The scanner cannot infer its caller scope.
     const allowed = unresolved.filter((site) =>
       site.file === "components/providers/namespace-messages.tsx" &&
