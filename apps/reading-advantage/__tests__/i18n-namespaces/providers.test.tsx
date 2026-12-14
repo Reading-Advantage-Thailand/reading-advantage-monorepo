@@ -6,13 +6,13 @@
  * catalogue. Only the server request API is adapted: `getMessages` calls the real request config of `i18n.ts`.
  * Catalogues, client hooks and the provider stay real. `next/font/*` keeps the `next/jest` mock.
  * With `I18N_CAPTURE_DIR` set, the run also writes `captured-reading.json` for `$T/measure.mjs`.
- * Without it, the run writes no file. Tasks 2.1 and 2.3 add the split-provider titles to this suite.
+ * Without it, the run writes no file.
  */
 import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { NextIntlClientProvider, useLocale, useMessages, useTimeZone, useTranslations } from "next-intl";
 import { chainFaults, mergeAdapter, mutateDiagnostic, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
 import { scanReadingApp } from "../../test-support/i18n-namespaces/scan";
@@ -32,6 +32,9 @@ jest.mock("@/components/providers/trpc-provider", () => ({ TRPCProvider: ({ chil
 import RootLayout from "@/app/[locale]/layout";
 import { LocaleProvider } from "@/components/providers/locale-provider";
 import { mergeMessages } from "@/components/providers/namespace-messages";
+import { UserSignInForm } from "@/components/user-signin-form";
+import { LocaleSwitcher } from "@/components/switchers/locale-switcher";
+import RatingPopup from "@/components/rating-popup";
 
 const APP_ROOT = join(__dirname, "../..");
 const LOCALE_DIR = join(APP_ROOT, "app/[locale]");
@@ -159,6 +162,41 @@ function renderContext(provider: ReactElement<Record<string, unknown>>): Context
   return read;
 }
 
+/** Renders an actual inventory consumer below its route layouts and returns text and translation errors. */
+async function renderConsumer(locale: Locale, chain: string[], consumer: ReactNode): Promise<{ errors: string[]; text: string }> {
+  let children = consumer;
+  for (const id of chain.slice(1).reverse()) {
+    children = await LocaleProvider({ locale, layout: id as (typeof LAYOUT_IDS)[number], children }) as ReactNode;
+  }
+  const root = await LocaleProvider({ locale, layout: "root", children }) as ReactElement<Record<string, unknown>>;
+  const errors: string[] = [];
+  return renderConsumerTree(cloneElement(root, { onError: (error: Error) => errors.push(`${error.name}: ${error.message}`) }), consumer, errors);
+}
+
+/** Renders an actual inventory consumer below the full-catalogue control. */
+function renderControlConsumer(locale: Locale, messages: Messages, consumer: ReactNode): { errors: string[]; text: string } {
+  return renderConsumerTree(fullControlProvider(locale, messages), consumer);
+}
+
+/** Renders a provider element and captures visible text plus its error list. */
+function renderConsumerTree(
+  provider: ReactElement<Record<string, unknown>>,
+  consumer: ReactNode,
+  errors: string[] = [],
+): { errors: string[]; text: string } {
+  const { container, unmount } = render(cloneElement(provider, undefined, consumer));
+  if (isValidElement(consumer) && consumer.type === LocaleSwitcher) {
+    const trigger = container.querySelector("button");
+    if (trigger) fireEvent.click(trigger);
+  } else if (isValidElement(consumer) && consumer.type === RatingPopup) {
+    const heading = container.querySelector("h1");
+    if (heading) fireEvent.click(heading);
+  }
+  const result = { errors, text: document.body.textContent ?? "" };
+  unmount();
+  return result;
+}
+
 const routes = discoverRoutes();
 
 describe("Reading original providers", () => {
@@ -177,6 +215,13 @@ describe("Reading original providers", () => {
       "(student)/student", "(system)/system", "(teacher)/teacher", "role-selection",
     ];
     expect(nestedProviderLayouts(routes)).toEqual(expected);
+    for (const id of LAYOUT_IDS.filter((value) => value !== "root")) {
+      const file = ["tsx", "jsx", "ts", "js"].map((ext) => join(LOCALE_DIR, id, `layout.${ext}`)).find((path) => existsSync(path));
+      if (!file) throw new Error(`missing layout source for ${id}`);
+      expect(readFileSync(file, "utf8")).toContain(`layout="${id}"`);
+    }
+    const rootSource = readFileSync(join(LOCALE_DIR, "layout.tsx"), "utf8");
+    expect(rootSource).toContain('layout="root"');
   });
 
   it.each(LOCALES)("passes the full effective catalogue at the root boundary in %s", async (locale) => {
@@ -201,6 +246,40 @@ describe("Reading original providers", () => {
     expect(JSON.stringify(expected)).toBe(JSON.stringify({}));
   });
 
+  it("renders shared and unscoped consumers like the full control", async () => {
+    const authRoute = routes.find((route) => route.route === "auth/signin" && route.kind === "page");
+    const sharedRoute = routes.find((route) => route.route === "student/dashboard" && route.kind === "page");
+    if (!authRoute || !sharedRoute) throw new Error("missing sign-in or student dashboard route for consumer probes");
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      expect(await renderConsumer(locale, authRoute.chain, <UserSignInForm />)).toEqual(
+        renderControlConsumer(locale, effective, <UserSignInForm />),
+      );
+      expect(await renderConsumer(locale, sharedRoute.chain, <LocaleSwitcher />)).toEqual(
+        renderControlConsumer(locale, effective, <LocaleSwitcher />),
+      );
+      const fetchMock = jest.spyOn(globalThis, "fetch").mockResolvedValue({
+        json: async () => ({ activityLogs: [] }),
+      } as Response);
+      const targets = [
+        { articleId: "fixture-article", article: { title: "Fixture", ra_level: 1, cefr_level: "A1" } },
+        {
+          storyId: "fixture-story",
+          chapterId: "1",
+          story: { chapter: { title: "Fixture" }, ra_Level: 1, cefr_level: "A1", type: "fiction", genre: "story", subgenre: "short" },
+        },
+      ];
+      try {
+        for (const target of targets) {
+          const rating = <RatingPopup averageRating={4} userId="fixture-user" target={target as never} />;
+          expect(await renderConsumer(locale, sharedRoute.chain, rating)).toEqual(renderControlConsumer(locale, effective, rating));
+        }
+      } finally {
+        fetchMock.mockRestore();
+      }
+    }
+  });
+
   it("excludes other teacher paths", async () => {
     const route = routes.find((candidate) => candidate.chain.includes("(student)/student") && candidate.kind === "page");
     if (!route) throw new Error("no student route reaches the Reading student layout");
@@ -209,9 +288,14 @@ describe("Reading original providers", () => {
     const student = mutateTree("full", context.messages, effective);
     const teacher = student.pages as Messages | undefined;
     const teacherPaths = teacher?.teacher as Messages | undefined;
+    expect(Object.keys(student).length).toBeGreaterThan(0);
+    expect(student).toHaveProperty("pages.student");
+    expect(teacherPaths).toHaveProperty("AssignmentPage");
     const siblings = Object.keys(teacherPaths ?? {}).filter((key) => key !== "AssignmentPage");
     if (siblings.length) throw new Error(`the original provider still sends extra pages.teacher groups: ${siblings.join(", ")}`);
-    expect(Object.keys(student)).not.toEqual(expect.arrayContaining(["admin", "system", "systemLicense"]));
+    for (const forbidden of ["pages.admin", "pages.system", "pages.systemLicense"]) {
+      expect(student).not.toHaveProperty(forbidden);
+    }
   });
 
   it("reconstructs the locale", async () => {
@@ -222,7 +306,11 @@ describe("Reading original providers", () => {
       const effective = await effectiveMessages(locale);
       for (const id of LAYOUT_IDS) {
         if (!select || !map) throw new Error(`missing selection for ${id} in ${locale}: selector and layout map exports are required`);
-        const [selected, complement] = partitionMessages(effective, map[id] ?? []);
+        const paths = map[id] ?? [];
+        const expectedSelected = partitionMessages(effective, paths)[0];
+        const selected = select(effective, paths);
+        expect(JSON.stringify(selected)).toBe(JSON.stringify(expectedSelected));
+        const complement = partitionMessages(effective, paths)[1];
         const changed = mutateTree("partition", selected, complement);
         expect(JSON.stringify(rebuildInCatalogueOrder(effective, changed, complement))).toBe(JSON.stringify(effective));
       }
@@ -322,21 +410,26 @@ describe("Reading original providers", () => {
   });
 
   it("matches the control on recorded locale gaps", async () => {
-    const locale = "cn";
-    const recordedMissingPaths = ["pages.student.lessonPage.audio unavailable"];
-    const effective = await effectiveMessages(locale);
-    for (const path of recordedMissingPaths) {
-      expect(hasMessagePath(effective, path)).toBe(false);
+    const inv = scanReadingApp().inventory();
+    const checked = new Set<string>();
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const exactPaths = [...new Set(inv.sites.filter((site) => site.cls !== "server").flatMap((site) => site.paths))]
+        .filter((path) => !hasMessagePath(effective, path));
+      expect(exactPaths.length).toBeGreaterThan(0);
+      for (const path of exactPaths) {
+        const route = routes.find((candidate) => candidate.kind === "page" && routeNeedsPath(candidate.chain, path, inv.layouts));
+        if (!route) continue;
+        checked.add(`${locale}:${path}`);
+        const split = await renderSplitRoute(locale, route.chain);
+        const controlResult = renderGapProbe(locale, effective, path);
+        const nestedGap = path.split(".").reduceRight<Messages>((value, key) => ({ [key]: value }), `gap:${path}`);
+        const mutatedMessages = mutateTree("gap", split.messages, nestedGap);
+        const splitResult = renderGapProbe(locale, mutatedMessages, path);
+        expect(splitResult).toEqual(controlResult);
+      }
     }
-    const control = renderContext(fullControlProvider(locale, effective));
-    const splitRoute = routes.find((candidate) => candidate.route === "student/lesson/[articleId]" && candidate.kind === "page");
-    if (!splitRoute) throw new Error("no student lesson route is available for the recorded locale gaps");
-    const split = await renderSplitRoute(locale, splitRoute.chain);
-    const expected = renderGapProbe(locale, control.messages);
-    const actual = renderGapProbe(locale, split.messages);
-    expect(actual).toEqual(expected);
-    const changedSplit = mutateTree("gap", split.messages, { lesson: { "audio unavailable": "Audio is unavailable." } });
-    expect(changedSplit).toEqual(split.messages);
+    expect(checked.size).toBeGreaterThan(0);
   });
 });
 
@@ -374,11 +467,14 @@ function hasMessagePath(messages: Messages, path: string): boolean {
 }
 
 /** Renders the recorded lesson gap and returns its next-intl errors and fallback text. */
-function renderGapProbe(locale: Locale, messages: Messages): { errors: string[]; text: string } {
+function renderGapProbe(locale: Locale, messages: Messages, path: string): { errors: string[]; text: string } {
   const errors: string[] = [];
+  const segments = path.split(".");
+  const key = segments.pop() as string;
+  const scope = segments.join(".");
   const Probe = () => {
-    const translate = useTranslations("pages.student.lessonPage");
-    return <span>{translate("audio unavailable")}</span>;
+    const translate = useTranslations(scope);
+    return <span>{translate(key)}</span>;
   };
   const { container, unmount } = render(
     <NextIntlClientProvider
@@ -425,6 +521,12 @@ function orderLikeCatalogue(catalogue: Messages, selected: Messages): Messages {
 function exactEntry(paths: readonly string[], id: string): readonly string[] {
   if (id !== "(student)/student" || !paths.includes("pages.teacher")) return paths;
   return [...paths.filter((path) => path !== "pages.teacher"), "pages.teacher.AssignmentPage"].sort();
+}
+
+/** Reports whether a route chain supplies the required namespace for a scanned site path. */
+function routeNeedsPath(chain: string[], path: string, layouts: Record<string, { entry?: readonly string[] }>): boolean {
+  const required = chain.flatMap((id) => exactEntry(layouts[id]?.entry ?? [], id));
+  return required.some((prefix) => path === prefix || path.startsWith(`${prefix}.`));
 }
 
 /** Renders the actual root and nested provider components for one route. */

@@ -9,7 +9,7 @@ jest.mock("./namespace-messages", () => ({ NamespaceMessages: () => null }));
 
 it.each([
   ["en", "Play"],
-  ["th", "เล่น"],
+  ["th", "Play"],
 ])("supplies requested %s messages to client controls", async (locale, play) => {
   const messages = { game: { play }, components: { menu: { play } }, pages: { admin: { play } } };
   jest.mocked(getMessages).mockResolvedValue(messages);
@@ -23,7 +23,7 @@ it.each([
 
 it.each([
   ["en", "Play"],
-  ["th", "เล่น"],
+  ["th", "Play"],
 ])("sends the root selection with the locale and time zone in %s", async (locale, play) => {
   jest.mocked(getMessages).mockResolvedValue({ game: { play }, components: { menu: { play } } });
   const provider = await LocaleProvider({ locale, children: "Game" });

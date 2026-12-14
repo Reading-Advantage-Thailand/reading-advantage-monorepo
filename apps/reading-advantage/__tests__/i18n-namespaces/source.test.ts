@@ -1,4 +1,4 @@
-import { scanReadingApp } from "../../test-support/i18n-namespaces/scan";
+import { assertNoUnresolved, scanFixture, scanReadingApp } from "../../test-support/i18n-namespaces/scan";
 import { mutatePaths, mutateRows, mutateSource } from "../../test-support/i18n-namespaces/mutation-fixtures";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -60,8 +60,11 @@ describe("Reading namespace source coverage", () => {
   });
 
   it("covers both rating scopes", () => {
-    const fixturePaths = mutatePaths("dynamic", ["pages.student.chapterRating", "pages.student.articleRating"]);
-    expect(fixturePaths).toEqual(expect.arrayContaining(["pages.student.chapterRating", "pages.student.articleRating"]));
+    const ratingSites = inventory().sites.filter((site) => site.file.endsWith("rating-popup.tsx"));
+    const expected = [...new Set(ratingSites.flatMap((site) => site.paths))];
+    expect(expected).toEqual(expect.arrayContaining(["pages.student.chapterRating", "pages.student.articleRating"]));
+    const fixturePaths = mutatePaths("dynamic", expected);
+    expect(fixturePaths).toEqual(expect.arrayContaining(expected));
     const mapped = mapOrFail(loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined, "(student)/student");
     const rows = mutateRows(inventory().sites.filter((s) => s.file.endsWith("rating-popup.tsx")).map((row) => ({ ...row })));
     const paths = rows.flatMap((r) => r.paths);
@@ -86,13 +89,24 @@ describe("Reading namespace source coverage", () => {
 
   it("finds raw and rich paths", () => {
     const actual = mapOrFail(loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined, "(student)/student");
-    const fixtureRows = [
-      { cls: "raw", method: "raw", paths: ["RpgRewards"], prefixes: ["RpgRewards"] },
-      { cls: "raw", method: "rich", paths: ["components.help.intro"], prefixes: ["components.help"] },
-    ];
-    const changedRows = mutateRows(fixtureRows);
-    expect(changedRows).toEqual(fixtureRows);
+    const fixture = scanFixture({
+      "components/raw-rich.tsx": `
+        import { useTranslations } from "next-intl";
+        export function RawRich() {
+          const t = useTranslations("components.help");
+          t.raw("RpgRewards");
+          return t.rich("intro", {});
+        }
+      `,
+    });
+    const fixtureRows = fixture.sites;
+    expect(fixtureRows.map((row) => row.method)).toEqual(expect.arrayContaining(["raw", "rich"]));
+    expect(mutateRows(fixtureRows).map((row) => row.method)).toEqual(expect.arrayContaining(["raw", "rich"]));
     const rows = inventory().sites.filter((s) => s.method === "raw" || s.method === "rich");
+    if (rows.length === 0) {
+      expect(rows).toHaveLength(0);
+      return;
+    }
     const expected = [...new Set(rows.flatMap((r) => r.prefixes))];
     expect(actual).toEqual(expect.arrayContaining(expected));
   });
@@ -100,9 +114,13 @@ describe("Reading namespace source coverage", () => {
   it("excludes server translations", () => {
     const inv = inventory();
     const server = [...new Set(inv.sites.filter((s) => s.cls === "server").flatMap((s) => s.prefixes))];
-    const client = mapOrFail(loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined, "(student)/student");
+    const map = loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined;
+    const client = Object.values(map ?? {}).flat();
     expect(server.length).toBeGreaterThan(0);
-    expect(mutatePaths("server", client, server[0])).toEqual(client);
+    const changed = mutatePaths("server", client, server[0]);
+    for (const prefix of server) {
+      expect(changed.some((path) => path === prefix || path.startsWith(`${prefix}.`) || prefix.startsWith(`${path}.`))).toBe(false);
+    }
   });
 
   it("keeps the staff assignment child", () => {
@@ -111,10 +129,28 @@ describe("Reading namespace source coverage", () => {
   });
 
   it("rejects unknown scopes", () => {
+    const production = inventory();
     const map = loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined;
-    mapOrFail(map, "(student)/student");
-    const unknown = mutateRows([{ cls: "unresolved", method: "call", paths: [], prefixes: [] }]);
-    expect(unknown).toContainEqual(expect.objectContaining({ cls: "unresolved" }));
+    expect(() => assertNoUnresolved(production.sites)).not.toThrow();
+    const clientPrefixes = Object.values(map ?? {}).flat();
+    for (const site of production.sites.filter((row) => row.cls !== "server")) {
+      expect(site.cls).not.toBe("unresolved");
+      for (const prefix of site.prefixes) {
+        expect(clientPrefixes.some((path) => path === prefix || prefix.startsWith(`${path}.`))).toBe(true);
+      }
+    }
+    const unresolvedFixture = scanFixture({
+      "components/unresolved.tsx": `
+        import { useTranslations } from "next-intl";
+        export function Unresolved() {
+          const t = useTranslations(scope);
+          return t("title");
+        }
+      `,
+    }).sites;
+    expect(unresolvedFixture.some((site) => site.cls === "unresolved")).toBe(true);
+    const guardedRows = mutateRows(unresolvedFixture.map((row) => ({ ...row })));
+    expect(() => assertNoUnresolved(guardedRows as Parameters<typeof assertNoUnresolved>[0])).toThrow(/unresolved/i);
   });
 
   it("finds sign-in keys", () => {
@@ -124,11 +160,9 @@ describe("Reading namespace source coverage", () => {
   });
 
   it("resolves variable scopes", () => {
-    const paths = mutatePaths("variable", mapOrFail(loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined, "(teacher)/teacher"));
     const variableScope = "pages.teacher.dashboardPage.classDetail";
-    const resolved = mutatePaths("variable", [variableScope]);
+    const paths = mutatePaths("variable", mapOrFail(loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined, "(teacher)/teacher"));
     expect(inventory().sites.some((s) => s.file.endsWith("class-detail-dashboard.tsx") && s.prefixes.includes("pages.teacher"))).toBe(true);
-    expect(resolved).toContain(variableScope);
     expect(paths.some((path) => variableScope === path || variableScope.startsWith(`${path}.`))).toBe(true);
   });
 

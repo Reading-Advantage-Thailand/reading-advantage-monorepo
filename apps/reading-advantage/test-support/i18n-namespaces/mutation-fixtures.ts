@@ -97,8 +97,18 @@ export function mutateTree<T extends Record<string, unknown>>(hook: ReadingHook,
     case "control": // remove a full-control group
       delete copy[Object.keys(copy)[0] as string];
       return copy as T;
-    case "gap": // fill the cn lesson gap with English
-      if (other?.lesson !== undefined) copy.lesson = clone(other.lesson);
+    case "gap": // fill the exact missing path that the parity probe reads
+      if (other !== undefined) {
+        const merge = (target: Record<string, unknown>, source: Record<string, unknown>): void => {
+          for (const [key, value] of Object.entries(source)) {
+            const current = target[key];
+            if (current && value && typeof current === "object" && typeof value === "object") {
+              merge(current as Record<string, unknown>, value as Record<string, unknown>);
+            } else target[key] = clone(value);
+          }
+        };
+        merge(copy, other);
+      }
       return copy as T;
     default:
       throw new Error(`hook "${hook}" does not change a message tree`);
