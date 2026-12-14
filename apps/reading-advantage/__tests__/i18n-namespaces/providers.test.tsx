@@ -18,6 +18,10 @@ import { chainFaults, mergeAdapter, mutateDiagnostic, mutateTree } from "../../t
 import { scanReadingApp } from "../../test-support/i18n-namespaces/scan";
 
 jest.mock("next-intl", () => jest.requireActual("next-intl"));
+jest.mock("next/navigation", () => ({
+  ...jest.requireActual("next/navigation"),
+  useSearchParams: () => new URLSearchParams("error=session_error"),
+}));
 jest.mock("next-intl/server", () => ({
   getRequestConfig: (create: unknown) => create,
   getMessages: async ({ locale }: { locale: string }) => {
@@ -40,6 +44,7 @@ import { LocaleSwitcher } from "@/components/switchers/locale-switcher";
 import RatingPopup from "@/components/rating-popup";
 import AssignDialog from "@/components/teacher/assign-dialog";
 import { UserAccountNav } from "@/components/user-account-nav";
+import SignInErrorHandler from "@/components/signin-error-handler";
 
 const APP_ROOT = join(__dirname, "../..");
 const LOCALE_DIR = join(APP_ROOT, "app/[locale]");
@@ -336,12 +341,17 @@ describe("Reading original providers", () => {
   it("renders assignment and role navigation consumers against route controls", async () => {
     const readRoute = routes.find((route) => route.route === "student/read/[articleId]" && route.kind === "page");
     const studentRoute = routes.find((route) => route.route === "student/dashboard" && route.kind === "page");
-    if (!readRoute || !studentRoute) throw new Error("missing student read or dashboard route");
+    const authRoute = routes.find((route) => route.route === "auth/signin" && route.kind === "page");
+    if (!readRoute || !studentRoute || !authRoute) throw new Error("missing student read, dashboard, or sign-in route");
     for (const locale of LOCALES) {
       const effective = await effectiveMessages(locale);
       const assignment = <AssignDialog article={{} as never} articleId="fixture-article" userId="fixture-user" />;
       expect(await renderConsumer(locale, readRoute.chain, assignment)).toEqual(
         renderControlConsumer(locale, effective, assignment),
+      );
+      const exceptionalSignIn = <SignInErrorHandler />;
+      expect(await renderConsumer(locale, authRoute.chain, exceptionalSignIn)).toEqual(
+        renderControlConsumer(locale, effective, exceptionalSignIn),
       );
       for (const role of ["STUDENT", "TEACHER", "ADMIN"] as const) {
         const account = <UserAccountNav user={{ id: "fixture-user", name: "Fixture", role, email: "fixture@example.test", cefrLevel: "A1" }} />;
