@@ -2119,6 +2119,9 @@ importers:
       '@reading-advantage/storage':
         specifier: workspace:*
         version: link:../../packages/storage
+      '@reading-advantage/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       next:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.61.0)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)

@@ -26,6 +26,8 @@ FROM base AS pruner
 # Add one COPY line when the Storytime app gains a workspace dependency (Phase 2 adds read-along).
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json .pnpmfile.cjs ./
 COPY apps/storytime ./apps/storytime
+COPY packages/ui ./packages/ui
+COPY packages/utils ./packages/utils
 COPY packages/config ./packages/config
 COPY packages/read-along ./packages/read-along
 COPY packages/auth ./packages/auth
@@ -59,6 +61,7 @@ WORKDIR /app
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/apps/storytime/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/storytime/.next/static ./apps/storytime/.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/apps/storytime/public ./apps/storytime/public
 USER nextjs
 EXPOSE 8080
 CMD ["node", "apps/storytime/server.js"]
