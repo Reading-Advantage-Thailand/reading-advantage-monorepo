@@ -1,0 +1,11 @@
+{
+  "track_id": "chibi_intro_player_20261214",
+  "type": "feature",
+  "lane": "light",
+  "status": "planned",
+  "created_at": "2026-12-14T00:00:00Z",
+  "updated_at": "2026-12-14T00:00:00Z",
+  "description": "Chibi intro player: exciting loading scenes as intros to the Chibi Quest and Chibi Sprouts apps, like game cut scenes (Daniel, Task d3BrUnkteXFlei1iZE9CVQ, 2026-12-11).",
+  "estimated_tasks": 6,
+  "deviation_notes": "PM hand-off 2026-12-14 from advantage-pr card chibi_intro_scenes_20261211. Planned: the PM ranks it in measure/portfolio.json; do not start before that. No spec, review, or phase gates apply."
+}
