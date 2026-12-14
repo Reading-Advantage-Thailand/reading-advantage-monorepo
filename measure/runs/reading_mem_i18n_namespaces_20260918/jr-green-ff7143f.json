@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "run_id": 11236,
+  "role": "jr-green",
+  "status": "partial",
+  "summary": "Tasks 1.3 and 1.4 of Phase 1 are complete. The role gate fails only because the Phase 1 manual verification line needs a person.",
+  "phase_base_sha": "9dfc80362e74e954e4a92ca7586f939ad086daa1",
+  "head_at_gate": "ff7143f2122f51fe339e6affb0148cded21b8b3c",
+  "red_model": "none (tooling phase)",
+  "commits": [
+    "ccfa94681",
+    "e49564c8a",
+    "2fa23f6f2",
+    "0fa61d1ed",
+    "ff7143f21"
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Phase 1 manual verification line open: a person inspects the rendered th and vi pages."
+  ],
+  "evidence": [
+    "tooling.test.mjs exit 0 (22 tests)",
+    "reading jest i18n-namespaces/scan exit 0",
+    "primary vitest i18n-namespaces/scan exit 0",
+    "both capture commands exit 0 twice",
+    "measure.mjs --baseline twice: identical reports",
+    "inventory.mjs --check-parity exit 0",
+    "inventory.mjs --check-exceptions exit 0",
+    "measure.mjs --assert-groups --projected exit 0",
+    "measure.mjs --compare --projected exit 0",
+    "inventory.mjs --check-walk on an incomplete matrix exit 1 (missing case)",
+    "reading full jest exit 0",
+    "primary full vitest exit 0",
+    "both check-types exit 0",
+    "role-gate: FAIL: current phase still has 1 non-deferred incomplete tasks (manual verification)"
+  ],
+  "commands": [
+    "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/scan",
+    "pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/scan",
+    "node --test \"$T/tooling.test.mjs\"",
+    "node \"$T/measure.mjs\" --baseline",
+    "node \"$T/measure.mjs\" --assert-groups --projected",
+    "node \"$T/measure.mjs\" --compare --projected",
+    "node \"$T/inventory.mjs\" --check-walk"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/reading-advantage/__tests__/i18n-namespaces/scan.test.ts",
+    "apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts",
+    "apps/reading-advantage/jest.config.ts",
+    "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/primary-advantage/__tests__/i18n-namespaces/scan.test.ts",
+    "apps/primary-advantage/test-support/i18n-namespaces/mutation-fixtures.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/labels.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/baseline.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/baseline.json",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium"
+}
