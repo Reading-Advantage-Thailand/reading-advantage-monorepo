@@ -1,7 +1,11 @@
 import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
 const scriptPath = resolve(__dirname, "../../scripts/lazy-bundles-runtime-check.mjs");
+const pgParser = createRequire(__filename)("pg-connection-string") as {
+  parse: (url: string) => Record<string, unknown>;
+};
 
 function runNodeCase(body: string): string {
   return execFileSync(process.execPath, ["--input-type=module", "-e", `
@@ -31,10 +35,11 @@ function runMainCase({
   base?: string;
   username?: string;
   failedCases?: number;
-} = {}): { error?: string; result?: unknown; messages: string[]; events: string[]; connections: string[] } {
+} = {}): { error?: string; result?: unknown; messages: string[]; events: string[]; connections: string[]; clientOptions: unknown[] } {
   const script = `
     const events = [];
     const connections = [];
+    const clientOptions = [];
     const messages = [];
     const originalLog = console.log;
     const originalError = console.error;
@@ -42,8 +47,9 @@ function runMainCase({
     console.error = (...args) => messages.push(args.join(" "));
     const input = ${JSON.stringify({ dbUrl, user, article, operationalDbUrl, base, username, failedCases })};
     const database = {
-      createClient({ connectionString }) {
-        connections.push(connectionString);
+      createClient(options) {
+        connections.push(options.connectionString ?? "");
+        clientOptions.push(options);
         events.push("client");
         return {
           async connect() { events.push("connect"); },
@@ -88,7 +94,7 @@ function runMainCase({
       });
       console.log = originalLog;
       console.error = originalError;
-      originalLog("CASE_RESULT=" + JSON.stringify({ result, messages, events, connections }));
+      originalLog("CASE_RESULT=" + JSON.stringify({ result, messages, events, connections, clientOptions }));
     } catch (error) {
       console.log = originalLog;
       console.error = originalError;
@@ -97,6 +103,7 @@ function runMainCase({
         messages,
         events,
         connections,
+        clientOptions,
       }));
     }
   `;
@@ -112,6 +119,7 @@ function runMainCase({
     messages: string[];
     events: string[];
     connections: string[];
+    clientOptions: unknown[];
   };
 }
 
@@ -120,6 +128,55 @@ describe("lazy bundle runtime fixture safety", () => {
   const validArticle = { id: "article-id" };
   const argvFor = (dbUrl: string, extra: string[] = []) => [
     "--base", "http://localhost:3111", "--db-url", dbUrl, ...extra,
+  ];
+  const differentialUrls = [
+    "postgresql://postgres:pw@localhost:5544/postgres",
+    "postgresql://postgres:pw@localhost:5544/ra-lazy-x",
+    "postgresql://postgres:pw@%6cocalhost:5544/postgres",
+    "postgresql://postgres:pw@localhost:5%35%34%34/postgres",
+    "postgresql://postgres:pw@localhost:5544/p%6fstgres?application_name=lazy review",
+    "postgresql://%70ostgres:pw@localhost:5544/postgres",
+    "postgresql://postgres:pw@localhost:5544/postgres?application_name=lazy",
+    "postgresql://postgres:pw@localhost:5544/postgres?application%5fname=lazy",
+    "postgresql://postgres:pw@localhost:5544/postgres?host=localhost",
+    "postgresql://postgres:pw@localhost:5544/postgres?hostaddr=127.0.0.1",
+    "postgresql://postgres:pw@localhost:5544/postgres?host=db.example.com",
+    "postgresql://postgres:pw@localhost:5544/postgres?user=admin",
+    "postgresql://postgres:pw@localhost:5544/postgres?dbname=other",
+    "postgresql://postgres:pw@localhost:5544/postgres?port=5432",
+    "postgresql://postgres:pw@localhost:5544/postgres?options=-csearch_path%3Dpublic",
+    "postgresql://postgres:pw@localhost:5544/postgres?sslmode=disable",
+    "postgresql://postgres:pw@localhost:5544/postgres?application_name=one&application_name=two",
+    "postgresql://postgres:pw@localhost:5544/postgres?HOST=localhost",
+    "postgresql://postgres:pw@localhost:5544/postgres?Host=localhost",
+    "postgresql://user%40name:p%3A%40ss@localhost:5544/postgres",
+    "postgresql://postgres:pw@127.0.0.1:5544/postgres",
+    "postgresql://postgres:pw@[::1]:5544/postgres",
+    "postgresql://postgres:pw@localhost.:5544/postgres",
+    "postgresql://postgres:pw@localhost.evil.example:5544/postgres",
+    "postgresql://postgres:pw@localhost:5544//postgres",
+    "postgresql://postgres:pw@localhost:5544/",
+    "postgresql://postgres:pw@localhost:5544",
+    "postgresql://postgres:pw@localhost:5544/postgres?",
+    "postgresql://postgres:pw@localhost:5544/postgres?application_name",
+    "postgresql://postgres:pw@localhost:5544/postgres?application_name=a+b",
+    "postgresql://postgres:pw@localhost:5544/postgres?application_name=a%20b",
+    "postgresql://postgres:pw@localhost:5544/postgres?application_name=a%09b",
+    "postgresql://postgres:pw@localhost:5544/postgres?application_name=a&hostaddr=localhost",
+    "postgresql://postgres:pw@localhost:5544/postgres?host=localhost&hostaddr=127.0.0.1",
+    "postgresql://postgres:pw@localhost:5544/postgres%2F..%2Fother",
+    "postgresql://postgres:pw@localhost:5544/%70ostgres",
+    "postgresql://postgres:pw@localhost:5544/%72a-lazy-x",
+    "postgresql://postgres:pw@localhost:5544/p%6fstgres",
+    "postgresql://postgres:pw@localhost:5544/p%256fstgres",
+    "postgresql://postgres:pw@localhost:5544/पोस्टgres",
+    "postgresql://postgres:pw@localhost:5544/postgres raw",
+    "postgresql://postgres:pw@localhost:\t5544/postgres",
+    "postgresql://postgres:pw@localhost:5544/postgres?application_name=lazy review",
+    "postgresql://postgres:pw@localhost:5544/postgres?host=localhost&host=localhost",
+    "postgresql://postgres:pw@localhost:5544/postgres?hostaddr=localhost&hostaddr=127.0.0.1",
+    "postgresql://postgres:pw@localhost:5432/postgres",
+    "postgresql://postgres:pw@localhost:5544/ra-lazy-x?application_name=lazy",
   ];
 
   it.each([
@@ -171,14 +228,19 @@ describe("lazy bundle runtime fixture safety", () => {
     expect(result.result).not.toBe(2);
   });
 
-  it("uses only the validated argv database URL for every database client", () => {
+  it("uses only the validated argv database fields for every database client", () => {
     const result = runMainCase({
       dbUrl: "postgresql://postgres:pw@localhost:5544/postgres",
       operationalDbUrl: "postgres://u:p@remote.example.com/other",
     });
     expect(result.error).toBeUndefined();
-    expect(result.connections.length).toBeGreaterThan(0);
-    expect(result.connections.every((url) => url === "postgresql://postgres:pw@localhost:5544/postgres")).toBe(true);
+    expect(result.clientOptions.length).toBeGreaterThan(0);
+    expect(result.clientOptions.every((options) => {
+      const value = options as Record<string, unknown>;
+      return value.host === "localhost" && value.port === "5544" &&
+        value.database === "postgres" && value.user === "postgres" &&
+        value.password === "pw" && !("connectionString" in value);
+    })).toBe(true);
   });
 
   it("checks the target before opening the injected database client", () => {
@@ -254,6 +316,68 @@ describe("lazy bundle runtime fixture safety", () => {
       argv: ${JSON.stringify(argvFor("postgresql://postgres:pw@localhost:5544/postgres"))},
       env: { PGPORT: "5432", PGDATABASE: "prod" },
     })`)).toBe("ACCEPTED");
+  });
+
+  it("refuses the p%6f database alias before creating any client", () => {
+    const result = runMainCase({
+      dbUrl: "postgresql://postgres:pw@localhost:5544/p%6fstgres?application_name=lazy review",
+    });
+    expect(result.events).toEqual([]);
+    expect(result.clientOptions).toEqual([]);
+  });
+
+  it("refuses a percent-encoded duplicate host key before creating any client", () => {
+    const result = runMainCase({
+      dbUrl: "postgresql://postgres:pw@localhost:5544/postgres?%68ost=localhost&host=localhost",
+    });
+    expect(result.events).toEqual([]);
+    expect(result.clientOptions).toEqual([]);
+  });
+
+  it.each(differentialUrls)("keeps accepted target fields equal to pg parser for %s", (dbUrl) => {
+    const result = runMainCase({ dbUrl });
+    if (result.events.includes("client")) {
+      const actual = pgParser.parse(dbUrl);
+      const url = new URL(dbUrl);
+      const expected = {
+        host: decodeURIComponent(url.hostname).replace(/^\[|\]$/g, ""),
+        port: url.port || "5432",
+        database: decodeURIComponent(url.pathname.replace(/^\//, "")),
+        user: decodeURIComponent(url.username),
+      };
+      expect(dbUrl).not.toMatch(/\s/);
+      expect(url.pathname).not.toContain("%");
+      expect(actual).toMatchObject(expected);
+      expect(actual.database === "postgres" || String(actual.database).startsWith("ra-lazy-")).toBe(true);
+      expect(String(actual.port)).not.toBe("5432");
+      expect(["localhost", "127.0.0.1", "::1"]).toContain(String(actual.host));
+    } else {
+      expect(result.events).toEqual([]);
+      expect(result.clientOptions).toEqual([]);
+    }
+  });
+
+  it.each([
+    ["p%6f database path", "postgresql://postgres:pw@localhost:5544/p%6fstgres?application_name=lazy review", false],
+    ["postgres control", "postgresql://postgres:pw@localhost:5544/postgres", true],
+  ])("passes only validated connection fields to clients for %s", (_label, dbUrl, accepted) => {
+    const result = runMainCase({ dbUrl });
+    if (!accepted) {
+      expect(result.events).toEqual([]);
+      expect(result.clientOptions).toEqual([]);
+      return;
+    }
+    expect(result.clientOptions.length).toBeGreaterThan(0);
+    for (const value of result.clientOptions as Array<Record<string, unknown>>) {
+      expect(value).toMatchObject({
+        host: "localhost",
+        port: "5544",
+        database: "postgres",
+        user: "postgres",
+        password: "pw",
+      });
+      expect(value).not.toHaveProperty("connectionString");
+    }
   });
 
   it.each(["https://db.example.com:3111", "http://db.example.com:3111", "http://localhost:3111"])(

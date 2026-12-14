@@ -177,6 +177,8 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - Late finding B3-4: tech-debt (an unhandledRejection listener with no check, a dead mock, no test for the probe client close: test hygiene)
   - Late finding B3-5: tech-debt (--base accepts ftp and https schemes: tooling)
 - [~] Task 4.1u (Red): Tests for A4-1 and a differential test of the validator against the pg parser
+  - Targeted Red command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'` — exit 1; 81 tests (71 passed, 10 failed). See [red-tests-4-1u.md](./red-tests-4-1u.md).
+  - The temporary implementation run failed 2 of 318 tests. M-a survived the mutation loop. Both gaps remain recorded in `red-tests-4-1u.md`; replay M-a after Green.
 - [ ] Task 4.1u (Green): Fix A4-1 with one validated representation for the validator and the clients
 - [ ] Task 4.1u (Review): Scoped re-review of A4-1 and the changed lines (one gate-bearing reader)
   - Late finding A4-1: one-fix-round (a defect in the lines that 4.1t changed: the validator and the pg driver read different database names; the fix closes the input class with a differential test and one validated representation; PM default, not a wait)
