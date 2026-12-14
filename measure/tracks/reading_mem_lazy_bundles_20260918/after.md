@@ -301,3 +301,33 @@ The only change against Phase 3 is the gzip size of one `MuiRating` chunk (16,94
 ### Facts changed (for the PM)
 
 None.
+
+## Scope check (Task 4.3)
+
+Date: 2026-12-14. `<start>` = `git rev-parse c2c72ba26^` = `73e8dfc682e034b4e01c466570697afe4bf08223`. This is the parent of `c2c72ba26`, the commit that created this track on 2026-12-13. AC-6 defines `<start>` as the implementation start that Task 1.2 records. `baseline.md` records `32e09717451a2a5c4f1b7734402f845163cb1844` for that role. This section uses the sha named in the task brief. A cross-check with the `baseline.md` sha gives the same single file outside the two allowed paths.
+
+### AC-6: changed paths
+
+Command: `git diff --stat 73e8dfc682e034b4e01c466570697afe4bf08223..HEAD`
+
+Result: 95 files changed, 8550 insertions(+), 163 deletions(-). 94 files lie under `apps/reading-advantage/` and `measure/`. One file lies outside:
+
+| File | Change |
+|---|---|
+| `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json` | 8 lines, 4 insertions and 4 deletions |
+
+No `package.json` and no lockfile appear in the changed names. `git diff --name-only 73e8dfc682e034b4e01c466570697afe4bf08223..HEAD | grep -iE '(^|/)(package\.json|.*lock.*)$'` printed nothing and exited 1.
+
+Judgment: AC-6 fails as written. AC-6 says the diff lists files only under `apps/reading-advantage/` and `measure/`. The one file under `packages/` breaks that rule. Evidence: the HEAD commit `8707fe676` (`chore(measure): refresh the V2 analyzer pin (track_id: reading_mem_lazy_bundles_20260918)`) changed four hash values in that config. The fields are `analyzerInputSnapshotSha256`, two entries of `reportSha256s`, and `reviewSubjectSha256`. The commit carries this track's `track_id` suffix. It refreshes a measurement-review pin and does not change product code. The task brief orders "change nothing" for this finding. So no file is reverted or edited. The PM decides whether to accept this scope or to extend AC-6.
+
+### NFR-5: no new hash field
+
+Command: `git diff 73e8dfc682e034b4e01c466570697afe4bf08223..HEAD -- apps | grep -E '^\+' | grep -inE 'sha256|checksum|digest'`
+
+Result: no output, grep exit 1. No added line under `apps/` matches `sha256`, `checksum`, or `digest`. A cross-check with `git diff --unified=0 73e8dfc682e034b4e01c466570697afe4bf08223..HEAD -- apps | grep -inE 'sha256|checksum|digest'` also printed nothing (exit 1). The NFR-5 check as specified passes.
+
+Note: the four hash values that HEAD changed sit in the `packages/` config named above, outside the `apps/` scope of this command. They are existing fields of an existing config, and the commit only refreshed their values. This note supports the AC-6 judgment. It is not a second NFR-5 failure under the specified command.
+
+### Verdict
+
+AC-6: FAIL, one file under `packages/`. NFR-5: PASS, no matching added line under `apps/`. Task 4.3 stays open with this exact finding. Task 4.4 is not started.
