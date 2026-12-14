@@ -33,3 +33,10 @@ it.each([
   expect(provider.props.timeZone).toBe("Asia/Bangkok");
   expect(provider.props.children).toBe("Game");
 });
+
+it("rejects an unknown layout id with a clear error", async () => {
+  jest.mocked(getMessages).mockResolvedValue({});
+  await expect(LocaleProvider({ locale: "en", layout: "nope" as never, children: "Game" })).rejects.toThrow(
+    /^unknown layout id: nope; valid ids: root, .*role-selection$/,
+  );
+});

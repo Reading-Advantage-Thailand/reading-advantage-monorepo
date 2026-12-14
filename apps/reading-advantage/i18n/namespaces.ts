@@ -167,6 +167,19 @@ export const layoutNamespaces: Readonly<Record<LayoutId, readonly string[]>> = {
   "role-selection": [...SHELL],
 };
 
+/**
+ * Returns the message paths of one layout.
+ * @param layout The layout id. A caller that bypasses the type can pass any string.
+ * @returns The paths that the layout adds for its client components.
+ * @throws When the id is not a key of `layoutNamespaces`. The message names the id and the valid ids.
+ */
+export function namespacesFor(layout: string): readonly string[] {
+  if (!Object.prototype.hasOwnProperty.call(layoutNamespaces, layout)) {
+    throw new Error(`unknown layout id: ${layout}; valid ids: ${Object.keys(layoutNamespaces).join(", ")}`);
+  }
+  return layoutNamespaces[layout as LayoutId];
+}
+
 type Node = { whole: boolean; children: Map<string, Node> };
 
 const isObject = (value: unknown): value is AbstractIntlMessages =>
