@@ -41,4 +41,5 @@ The negative missing-`pages` fixture exists only inside the test.
 
 ## Test commit
 
-Commit `d2d3c16d4cec41d98cca85139024768ff96799b4` contains the Reading provider tests and their test-only mutation fixture update. It contains no production code.
+Commit `d2d3c16d4cec41d98cca85139024768ff96799b4` adds the Reading provider tests and mutation fixture cases.
+Commit `968386297150d4bca88e8fd8a16e975c8833194e` refines the assertion names and recorded evidence. Neither commit changes production code.
