@@ -76,9 +76,22 @@ it("uses the poster for 2.5 seconds with reduced motion", () => {
   advance(1);
   expect(props.onFinish).toHaveBeenCalledTimes(1);
 });
+it("keeps the poster through the first frame before scheduling idle playback", () => {
+  const idle = vi.fn();
+  vi.stubGlobal("requestIdleCallback", idle);
+  vi.stubGlobal("cancelIdleCallback", vi.fn());
+  const { unmount } = render(<ChibiIntro {...props} />);
+  advance(16);
+  expect(idle).not.toHaveBeenCalled();
+  expect(document.querySelector("video")).toBeNull();
+  advance(16);
+  expect(idle).toHaveBeenCalledTimes(1);
+  unmount();
+  expect(window.cancelIdleCallback).toHaveBeenCalledTimes(1);
+});
 it("starts muted, changes sound on click and resets the stall timer", () => {
   render(<ChibiIntro {...props} />);
-  advance(0);
+  advance(33);
   const video = document.querySelector("video")!;
   expect(video.muted).toBe(true);
   fireEvent.click(screen.getByText("Enable"));
@@ -93,12 +106,12 @@ it("starts muted, changes sound on click and resets the stall timer", () => {
 it("finishes when playback fails", async () => {
   vi.mocked(HTMLMediaElement.prototype.play).mockRejectedValue(Error());
   render(<ChibiIntro {...props} />);
-  await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+  await act(async () => { await vi.advanceTimersByTimeAsync(33); });
   expect(props.onFinish).toHaveBeenCalledTimes(1);
 });
 it("stops the muted loop when the preference changes", () => {
   render(<ChibiLoadingLoop {...props} />);
-  advance(0);
+  advance(33);
   expect(document.querySelector("video")).toMatchObject({ loop: true, muted: true });
   media.matches = true;
   act(() => { media.dispatchEvent(new Event("change")); });

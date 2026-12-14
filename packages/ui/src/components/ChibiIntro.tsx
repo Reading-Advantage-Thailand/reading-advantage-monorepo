@@ -28,13 +28,19 @@ function useIdleMotion() {
       }
       setMode("waiting");
       const ready = () => setMode("ready");
-      if (window.requestIdleCallback) {
-        const id = window.requestIdleCallback(ready, { timeout: 1000 });
-        cancel = () => window.cancelIdleCallback(id);
-      } else {
-        const id = window.setTimeout(ready, 0);
-        cancel = () => window.clearTimeout(id);
-      }
+      // Idle callbacks can run before the first paint. Give the poster a frame first.
+      let frame = window.requestAnimationFrame(() => {
+        frame = window.requestAnimationFrame(() => {
+          if (window.requestIdleCallback) {
+            const id = window.requestIdleCallback(ready, { timeout: 1000 });
+            cancel = () => window.cancelIdleCallback(id);
+          } else {
+            const id = window.setTimeout(ready, 0);
+            cancel = () => window.clearTimeout(id);
+          }
+        });
+      });
+      cancel = () => window.cancelAnimationFrame(frame);
     }
     schedule();
     query?.addEventListener?.("change", schedule);
