@@ -53,6 +53,34 @@ For the Reading student entry, refine `pages.teacher` to its explicitly permitte
 Build the parent object from those children only. Reject any sibling outside the exception list.
 
 Each app uses one typed layout map for `en`, `th`, `cn`, `tw` and `vi`.
+Each `i18n/namespaces.ts` defines its own `LayoutId` from the plan table.
+
+Reading:
+
+```ts
+type LayoutId = "root" | "(admin)/admin" | "(auth)/auth" | "(host-proof)" | "(index)"
+  | "(student)/level" | "(student)/settings" | "(student)/student"
+  | "(system)/system" | "(teacher)/teacher" | "role-selection";
+```
+
+Primary:
+
+```ts
+type LayoutId = "root" | "(index)" | "(student)/settings" | "(student)/student"
+  | "[...not-found]" | "admin" | "auth" | "system" | "teacher";
+```
+
+Both apps expose this contract independently. The selector preserves catalogue key order and skips absent source paths.
+
+```ts
+import type { AbstractIntlMessages } from "next-intl";
+export declare const layoutNamespaces: Readonly<Record<LayoutId, readonly string[]>>;
+export declare function selectMessages(
+  messages: AbstractIntlMessages,
+  paths: readonly string[],
+): AbstractIntlMessages;
+```
+
 The nearest layout owns its shell and descendants until another layout takes over.
 Include exceptional states and pages without deeper layouts. Assign shared clients to every context that renders them.
 Only root consumers and their uncovered descendants justify root groups. Remove inherited groups from child entries.
@@ -74,7 +102,11 @@ Apply these checks to every locale, including Vietnamese after the public overla
    Compare both trees in catalogue key order with `JSON.stringify`. Reject extra paths before ordering, including unknown keys.
    Require exact equality, including values. Require the full control context to equal the entire effective catalogue.
 
-Record absent source paths per locale. Block a required missing path instead of inventing a translation.
+Record absent source paths per locale in `inventory.md`. A recorded gap does not fail the split.
+Reading `cn` lacks top-level `lesson` and `genreEngagement`.
+`components/lesson/lesson-vocabulary-collection.tsx:62` and `components/lesson/lesson-vocabulary-preview.tsx:54` request `lesson`.
+Retain required paths in the locale-independent map. Compare selected groups against paths present in the effective catalogue.
+Fail if selection drops any required path that exists there. Never insert a translation to fill a gap.
 
 ### FR-3: Permanent source guards
 
@@ -122,7 +154,9 @@ Both apps own `__tests__/i18n-namespaces/providers.test.tsx`. Reading uses Jest 
 Resolve the async layout chain for each localized route and locale. Render its real provider tree in jsdom.
 Exercise inventory-derived hook probes with valid ICU arguments for each client use and finite branch.
 Include actual shared and unscoped consumers, exceptional states, sibling transitions and Primary preview mode.
-Compare results with a full effective catalogue control. Reject missing probes, translation errors, raw fallback keys, exceptions and output differences.
+Compare each probe with a full effective catalogue control. Reject missing probes and output differences.
+For each recorded gap, require identical errors in order, including codes, paths, messages and fallback text.
+Reject any new error, exception or raw key. A recorded source gap cannot excuse an omitted fallback that the effective catalogue supplies.
 Cover sign-in, not-found, Primary `b/[book]` descendants and `unauthorized` even outside the student group.
 
 Allow test doubles for `next/font/*`, `next/headers`, navigation, session, auth, subscriptions and external data access.
@@ -134,15 +168,22 @@ Write captures only when `I18N_CAPTURE_DIR` names an explicit output directory. 
 ### FR-5: Human walk
 
 The automated gate covers provider behavior, not browser rendering. No workflow changes or local Primary builds enter this track.
-`scripts/ci/apps.json` excludes Reading from gated deployment. A human with a student login verifies Reading on the owner's machine.
+`scripts/ci/apps.json` excludes Reading from gated deployment. The walker starts the local database with `pnpm db:start` on the owner's machine.
+The walker connects Reading to that database and uses an authorized local administrator session.
+The walker creates one student login through `POST /api/auth/register` for the administrator's school.
+`apps/reading-advantage/app/api/auth/register/route.ts` uses `packages/api/src/routes/auth/register.ts`. Self-service signup returns 410.
+The walker creates or selects local content through the app and records the actual article, story and lesson IDs.
+This track adds no seed script.
 Use the local production build and `next start` commands in Task 4.3. PM rule 11-10 forbids a local Primary build only.
 Primary uses its no-traffic candidate. A qualifying push to `master` triggers `.github/workflows/cd-apps.yml`.
+The walker uses an existing student login and IDs from that candidate's QA data. Record identifiers without credentials.
 Daniel controls that push. `apps/primary-advantage/cloudbuild.yaml:60-61` sets `--no-traffic` and the `pa-` tag.
 Task 4.3 assigns both walks to `deferred:walk Task 4.3`. Each app needs a matching revision and a valid student login.
 Enumerate `app/[locale]/(student)/**/page.tsx` for each app and locale. Include settings, level, dynamic and optional paths where present.
 Add `/{locale}/auth/signin` and an unknown localized URL as distinct cases. Include Primary book links and unauthorized cases.
 Use the fixture IDs, role, expected redirects and visible labels from `walk-fixtures.md`.
-Verify direct visits and available navigation links. Reject unexpected redirects, blank labels, raw keys, error overlays and translation errors.
+Verify direct visits and available navigation links. Reject unexpected redirects, blank labels, error overlays and new translation errors or raw keys.
+Apply FR-4 to recorded gaps.
 Record the candidate SHA, revision URL, route, locale, fixture and outcome in `walk.md`. Missing cases block closeout.
 
 ## Measurement and targets
@@ -176,10 +217,12 @@ Only exceptions in this specification with a source file and line qualify. Task 
 - AC-3. `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces` passes FR-2 through FR-4. `node "$T/mutations.mjs" --check primary` exits zero.
 - AC-4. `node "$T/measure.mjs" --assert-groups` exits zero only for exact allowed sets and no forbidden paths. `node "$T/measure.mjs" --compare` exits zero only for T-3.
 - AC-5. `node "$T/inventory.mjs" --check-walk` compares the human record with the fixture matrix. Require matching revisions and a pass for every case.
-- AC-6. `START` comes from `baseline.md`. Check only commits with the track suffix for application scope.
-  `git log --format=%H --grep='track_id: reading_mem_i18n_namespaces_20260918' "$START"..HEAD | git diff-tree --stdin --no-commit-id --name-only --no-renames -r`
-  Require nonempty output. Every path must start with `apps/reading-advantage/`, `apps/primary-advantage/` or `measure/`.
-  `git diff --exit-code "$START"..HEAD -- apps/reading-advantage/locales apps/primary-advantage/messages ':(glob)**/package.json' package.json pnpm-workspace.yaml pnpm-lock.yaml` exits zero.
+- AC-6. Set `START` from `baseline.md`. Use the same track paths for all checks.
+  `P=$(git log --format=%H --grep='track_id: reading_mem_i18n_namespaces_20260918' "$START"..HEAD | git diff-tree --stdin --no-commit-id --name-only --no-renames -r)`
+  - `test -n "$P"` must exit 0.
+  - `printf '%s\n' "$P" | grep -Ev '^(apps/reading-advantage/|apps/primary-advantage/|measure/)'` must exit 1 without output.
+  - `printf '%s\n' "$P" | grep -E '^(apps/reading-advantage/locales/|apps/primary-advantage/messages/|pnpm-lock\.yaml$|pnpm-workspace\.yaml$)|(^|/)package\.json$'` must exit 1 without output.
+
   Compare each app's full tests and type checks with Phase 1. Accept no new failure.
 
 ## Risks
@@ -234,3 +277,15 @@ Round 1: `claude-agent/sonnet#xhigh`, run 11223, FAIL at `ab33bf583`. See `measu
 | F20 | AC-6 filters the scope check by track commit. |
 | F21 | Task 1.3 owns the mutation hooks. The Red tasks own exact assertion names. |
 | F22 | FR-2 compares each entry, the actual merged route context and the full control. |
+
+### Round 3
+
+`claude-agent/sonnet#xhigh`, run 11226, PASS at `0fc9dadf5`. See `measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-0fc9dad.{json,log}`.
+
+| Finding | Revision |
+|---|---|
+| F20 | AC-6 applies all scope checks to the same track paths. |
+| F23 | FR-1 defines each layout union, map and selector. Task 1.3 uses plain fixtures. |
+| F24 | FR-2 and FR-4 require exact control parity for recorded gaps. |
+| F25 | FR-5 and Task 1.4 identify the accounts and data sources. |
+| F26 | Tasks 1.2 and 1.3 name the scan exports and tooling tests. |

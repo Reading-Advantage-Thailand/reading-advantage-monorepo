@@ -1,0 +1,52 @@
+Spec Review · track · reading_mem_i18n_namespaces · r3
+HEAD: 0fc9dadf540ca4fd1448b8c413b3744436be4f08 (master)
+Reviewer: claude-agent/sonnet#xhigh. Run 11226. Author model: openai/gpt-6.3-astra#low.
+Verdict: pass. 0 Blockers, 4 Majors (F20 kept, F23, F24, F25), 1 Nit (F26). retry_recommendation: none
+
+### What this track proposes
+Both apps will give each layout only the translation groups that its client components read, not the whole catalogue. Reading splits pages and components at the second path segment. Primary splits seven large groups at the second segment. A typed layout map and a server selector give each provider explicit messages, and nested client wrappers merge the inherited and added groups. Two named exceptions (pages.teacher.AssignmentPage and TeacherStudents) cover the staff branches that the student chain renders. Source-scan tests, jsdom provider renders with a full-catalogue control, mutation checks, byte measurements and a human walk show that no group is missing.
+
+### How the current system works, per this spec
+The Reading root layout wraps all routes in LocaleProvider, which passes the whole getMessages({ locale }) result to NextIntlClientProvider. The Primary root layout renders NextIntlClientProvider without a messages prop, so next-intl calls getMessages() and sends the whole effective catalogue, with an English overlay of five public groups for vi. Client components read groups through scoped, unscoped, variable-scope, configuration-scope and raw calls, and staff-only branches render inside the student routes. Server components read messages through the request config.
+
+### Round 2 dispositions (F17 to F22)
+- F17 fixed (Blocker closed): spec.md:93, :98-117, :163-170 and plan.md:147-153. Both exceptions match the code: assign-dialog.tsx:98 and user-level-indicator.tsx:54,91. Import walks over 311 (Reading) and 312 (Primary) reachable files found no other forbidden read.
+- F18 fixed: spec.md:134-146 and plan.md:233-242. Reading uses a local build and next start through heavy-run. Primary uses the gated no-traffic revision. Token deferred:walk. The data source is open (F25).
+- F19 fixed: spec.md:83-87 and plan.md:54-55,122. typescript5 5.9.3 createSourceFile and oxc-parser 0.148.0 parseSync both resolve and parse TSX. The Reading helpers resolveSpecifier and listValueEdges exist. The parity check is in Task 1.2b.
+- F20 partly fixed (kept, see below): the first AC-6 command works. The second command still fails on other sessions' commits.
+- F21 fixed: hook owner (plan.md:56-57,139-141), titles bound to Tasks 2.1, 2.3, 3.1, 3.3, and a row for each missing guard. The hook input shape is open (F23).
+- F22 fixed: spec.md:67-77 defines the per entry partition, the per route chain merge and the full control. The cn gap rule is open (F24).
+- Round 1 findings F1 to F16: none open.
+
+### Findings
+- F20 [Major] SR3-1 spec.md:179-183 AC-6: the second command (git diff --exit-code START..HEAD over locales, messages, the package.json glob, pnpm-lock.yaml and pnpm-workspace.yaml) lists changes by other sessions (ten commits in five days, for example the vitest 5.1.2 and next 16.5.1 upgrades). Fix: run all three checks on the track commit path list P with the filter and the exit codes in the JSON. Rationale: a target that fails on another session's commit hides a real breach.
+- F23 [Major] SR3-2 spec.md:55 FR-1 and plan.md:19,33,56-57,139-141: the layout map shape and the selectMessages signature are undefined, but Task 1.3 must write hooks for the map, full, merge, chain, control, fallback and partition rows before the map exists. Fix: define LayoutId, the map type and the selectMessages signature in FR-1, or move those hook cases to the Red tasks.
+- F24 [Major] SR3-3 spec.md:77, :125, :191: FR-2 says block a required missing path and FR-4 rejects translation errors and raw keys, but Reading cn lacks lesson and genreEngagement, and lesson is read at lesson-vocabulary-collection.tsx:62 and lesson-vocabulary-preview.tsx:54. The full control fails on cn today. Fix: a recorded gap is not a failure. The split render must equal the control, error for error. Add the assertion title 'matches the control on recorded locale gaps' to Task 2.3.
+- F25 [Major] SR3-4 spec.md:137-146 and plan.md:155,234-235: 'local demo environment' is undefined, there is no Reading seed script in packages/db/package.json, and the source of the concrete IDs and the student login is not named. Fix: name the data source for each walk in FR-5 and Task 1.4, and record it in walk-fixtures.md.
+- F26 [Nit] SR3-5 plan.md:127-128,131-133,143: the scan export file names and $T/tooling.test.mjs are not named. Fix: $T/scan-reading.json, $T/scan-primary.json, and a create line for tooling.test.mjs in Task 1.3.
+
+Full finding text with Fix and Rationale: spec-review-0fc9dad.json.
+
+Checks of the new claims: counted-branch table lines match in both apps; the exceptions, the parser APIs, the Task 4.3 commands, the Primary gated deploy, the locale gaps and the 18 task count match the code. Grep: no deferred:pm or deferred:spend, no volatile count, no local Primary build.
+Targets and ACs: each has a command and a stable expected value; AC-6 is exit-coded after the F20 fix.
+Facts changed: none.
+
+Gate command: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track reading_mem_i18n_namespaces_20260918 --phase "track setup" --baseline 0fc9dadf540ca4fd1448b8c413b3744436be4f08 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-0fc9dad.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-0fc9dad.log
+Gate output: see the final message.
+
+Final HEAD: 0fc9dadf540ca4fd1448b8c413b3744436be4f08 (master)
+
+MEASURE_AGENT_RESULT
+run_id: 11226
+role: spec-review
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: track setup
+commits: none
+tests_run: none. Source inspection, rg, sed, git and node import walks and parser smoke checks only.
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-0fc9dad.json, measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-0fc9dad.log
+plan_updates: none
+known_failures: none. Open Majors F20 (second AC-6 command), F23 (map shape), F24 (cn gap rule), F25 (walk data source). Nit F26.
+handoff: No Blocker. Fix F20, F23, F24 and F25 in spec.md and plan.md, then name the two files of F26. Under the standard these Majors go to Accepted Risks after this round if the user does not fix them. No product decision is needed except F25: the owner names the Reading walk database and student account.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

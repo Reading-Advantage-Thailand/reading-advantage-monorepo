@@ -2,7 +2,7 @@
 
 Track ID: `reading_mem_i18n_namespaces_20260918`. Type: chore. Lane: standard. See [spec.md](./spec.md).
 
-Spec review: round 2 failed at `99628e513`. See the response in `spec.md`. Author model: openai/gpt-6.3-astra#low
+Spec review: round 3 passed at `0fc9dadf5`. See the response in `spec.md`. Author model: openai/gpt-6.3-astra#low
 
 Use another model family for review. The strategy role writes `test-strategy.md` after review.
 Run commands from the repository root. Set `T=measure/tracks/reading_mem_i18n_namespaces_20260918`.
@@ -122,6 +122,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Use the parser row for each app. Reuse Reading’s static edge helpers without changing its Jest mapper.
   - Give both suites equivalent cases for every FR-3 class, including role and prop branches.
   - Export normalized fixture paths and classifications alongside scan results during capture.
+  - Write `$T/scan-reading.json` and `$T/scan-primary.json` for `inventory.mjs`.
   - Run `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/scan`.
   - Run `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/scan`.
   - Require both commands to pass. Export the classified rows as JSON only during explicit capture.
@@ -137,9 +138,14 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 - [ ] Task 1.3: Green (tooling) — Prove capture and measurement before production edits.
   - Add the FR-4 provider tests in each app. Start with original providers and full controls.
   - Create both `test-support/i18n-namespaces/mutation-fixtures.ts` files. Read `I18N_MUTATION` only in these helpers.
+  - Use FR-1 fixture shapes without importing production modules. Map hooks copy a `readonly string[]` of paths.
+  - Use plain message trees for full, merge, chain, control, fallback and partition hooks.
+  - Model the omitted Primary prop by removing `messages` from a copied props object.
+  - Connect these helpers to actual inputs in the assigned Red tasks.
   - Apply the matching table change to a fresh in-memory copy. Reject unknown names. Leave ordinary runs unchanged.
   - Import the helper only from tests. Prove an unset variable preserves the input in each `scan.test.ts`.
   - Create `$T/measure.mjs` and `$T/mutations.mjs`. Cover missing rows, stale revisions and false mutation evidence.
+  - Create `$T/tooling.test.mjs` for these checks.
   - Run `node --test "$T/tooling.test.mjs"`. Require exit zero.
   - Run both capture commands. Run `node "$T/measure.mjs" --baseline` twice on fresh captures.
   - Require identical reports. Record runtime versions, commands, source sizes, boundary totals and group lists in `baseline.md`.
@@ -152,7 +158,12 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Commit that amendment separately as documentation. Update the independent inventory. Repeat the projection and continue without escalation.
   - Reject unsupported additions. Resolve projected growth before Phase 2.
 - [ ] Task 1.4: Measure — Hand off the walk fixtures.
-  - Generate `walk-fixtures.md` from the FR-5 route set. Record concrete IDs, roles, expected redirects and visible labels.
+  - Generate `walk-fixtures.md` from the FR-5 route set. Record data sources, roles, expected redirects and visible labels.
+  - Reading: the walker starts the local database with `pnpm db:start`.
+  - The walker creates one student login through the app's authorized `POST /api/auth/register` path.
+  - The walker records concrete article, story and lesson IDs from that local database. Add no seed script.
+  - Primary: the walker uses an existing student login and concrete IDs from the tagged candidate.
+  - Complete environment-specific IDs before Task 4.3 visits each case. Keep credentials out of the record.
   - Give the fixture matrix and provider findings to the strategy role. Only that role edits `test-strategy.md`.
   - Test `node "$T/inventory.mjs" --check-walk` against an incomplete fixture. Require a missing-case failure.
 - [ ] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md).
@@ -173,6 +184,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Repeat Task 2.1. Require exit zero.
 - [ ] Task 2.3: Red — Reading runtime coverage.
   - Use every exact assertion title in mutation rows marked `2.3`. Connect each case to its named fixture hook.
+  - Add `matches the control on recorded locale gaps`. Compare Reading `cn` lesson errors and fallback text under FR-4.
   - Test FR-2 equality per entry, chain and full control in every locale.
   - Add FR-4 probes and shared component tests to the same suite.
   - Require the runtime guard to report the route and missing prefix when a fixture omits `pages`.
@@ -228,11 +240,13 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `node "$T/measure.mjs" --compare`. Record T-1 through T-3 and the candidate SHA in `after.md`.
   - Repeat all mutation rows on this candidate. Run both mutation checks.
 - [ ] Task 4.2: Verify scope and regressions.
-  - Run the AC-6 track filter and the dependency diff separately. Repeat Task 1.1 on both apps. Require no new failures.
+  - Compute `P` once with AC-6. Require exit 0 for the nonempty check.
+  - Require exit 1 without output from each AC-6 grep on `P`. Repeat Task 1.1 on both apps.
+  - Require no new failures.
   - Run AC-2 and AC-3. Require exit zero.
 - [b] Task 4.3: Human verification for Reading and Primary — deferred:walk Task 4.3
   - Reading (`deferred:walk Task 4.3`): use a human with a student login on the owner's machine.
-  - Confirm the tested checkout with `git rev-parse HEAD`. Use the local demo environment.
+  - Confirm the tested checkout with `git rev-parse HEAD`. Use the local database and student account from Task 1.4.
   - Build Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage build'`.
   - Start Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage start -H 127.0.0.1 -p 3111'`.
   - Verify `http://127.0.0.1:3111`. Stop the foreground server after the Reading walk.
@@ -244,5 +258,5 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Retain the reports, mutation results and candidate links. Repeat affected checks after remediation.
 - [ ] Task: Measure - User Manual Verification 'Phase 4: After measurement and review' (Protocol in workflow.md).
   - Review Task 4.3 for every route. Check `th` and `vi` sign-in, student read and not-found in both apps.
-  - Reject raw keys, empty labels, redirects to login after authentication and error overlays.
+  - Reject new raw keys, empty labels, redirects to login after authentication and error overlays.
 - [b] Task 4.5: Closeout — deferred:closeout Task 4.5
