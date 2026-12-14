@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": 11240,
+  "role": "jr-green",
+  "status": "pass",
+  "summary": "Findings C2-3 and C2-4 of the Phase 2 review are fixed. The role gate was not run in this remediation round.",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "head_at_gate": "880fee4a7fdba9728923dc61858f3d5a9aba109c",
+  "red_model": "openai/gpt-6-luna#high",
+  "commits": ["afe2483b1", "880fee4a7"],
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "tooling.test.mjs exit 0 (22 pass)",
+    "reading jest i18n-namespaces components/providers exit 0 (56 passed); full exit 0; check-types exit 0; eslint exit 0",
+    "capture, assert-groups and compare exit 0"
+  ],
+  "commands": [
+    "node --test $T/tooling.test.mjs",
+    "pnpm --dir apps/reading-advantage exec jest --runInBand",
+    "node $T/measure.mjs --assert-groups --app reading",
+    "node $T/measure.mjs --compare --app reading"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/i18n/namespaces.ts",
+    "apps/reading-advantage/components/providers/locale-provider.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

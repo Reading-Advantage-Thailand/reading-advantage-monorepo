@@ -1,0 +1,32 @@
+jr-green run 11240, Phase 2 remediation of findings C2-3 and C2-4 (review-c at d529e69). Red model of the phase: openai/gpt-6-luna#high. Coder subagent: not used. No role gate run (remediation round).
+phase_base_sha: b7462b25d9ea88eab0366e744d07e64437b39533. Started at 179d7517912c30f082ff98fbb7f82e40183224e3. HEAD: 880fee4a7fdba9728923dc61858f3d5a9aba109c.
+
+C2-3 (Major): fixed. Verified against the code:
+- proxy.ts:195-204 redirects a signed-out non-public path to /{locale}/auth/signin. app/[locale]/not-found.tsx redirects to /.
+- level/page.tsx:29 renders SessionSyncRedirect when level > 0 and xp > 0. components/session-sync-redirect.tsx sends the browser to /student/read after 0.5 s.
+- lib/apk/legacy-game-redirect.ts redirects a catalog id to /{locale}/student/games/apk/{id}, or calls notFound(). games/apk/[cartridgeId]/page.tsx reads the same static catalog.
+- cartridgeId and gameId come from @reading-advantage/game-cartridges, not from the database.
+inventory.mjs now has per-case overrides for Reading, a fixture-source helper, and the agent wording of the committed file. walk-fixtures.md was regenerated. Only the Reading rows for [unknown], level, apk, sentence and vocabulary, and the cartridgeId and gameId sources, changed. The Primary rows did not change.
+C2-4 (Nit): fixed. i18n/namespaces.ts exports namespacesFor, which throws "unknown layout id: <id>; valid ids: ..." (JSDoc @throws). LocaleProvider uses it. A test in components/providers/locale-provider.test.tsx covers it.
+
+Commands (heavy-run.sh), after the fixes:
+- node --test $T/tooling.test.mjs: exit 0 (22 pass). inventory.mjs --check-parity exit 0, --check-exceptions exit 0.
+- inventory.mjs --check-walk --fixtures <matrix without reading:student/read>: exit 1 ("missing case reading:student/read in the fixture matrix").
+- inventory.mjs --check-walk (default): exit 1 only because walk.md does not exist until Task 4.3 ("missing human record walk.md"). The full-matrix pass is a case of tooling.test.mjs.
+- jest --runInBand i18n-namespaces components/providers: exit 0 (56 passed). Full Reading jest: exit 0 (1949 passed, 14 skipped). check-types exit 0. eslint exit 0.
+- capture exit 0. measure.mjs --assert-groups --app reading exit 0. --compare --app reading exit 0.
+- mutations-reading.json stays at revision 38bd54152. Task 4.1 repeats every row on the final candidate.
+
+MEASURE_AGENT_RESULT
+run_id: 11240
+role: jr-green
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: afe2483b1, 880fee4a7
+tests_run: tooling.test.mjs exit 0 (22 pass); check-walk negative exit 1; reading jest i18n-namespaces components/providers exit 0 (56 passed); reading jest full exit 0 (1949 passed); reading check-types exit 0; eslint exit 0; capture exit 0; assert-groups exit 0; compare exit 0
+files_changed: apps/reading-advantage/i18n/namespaces.ts; components/providers/{locale-provider.tsx,locale-provider.test.tsx}; measure/tracks/reading_mem_i18n_namespaces_20260918/{inventory.mjs,walk-fixtures.md,plan.md}
+plan_updates: Task 2.2 line ends with 841b12841, afe2483b1.
+known_failures: none. check-walk with the default walk.md fails until Task 4.3 creates walk.md.
+handoff: C2-3 and C2-4 fixed. Tooling commit and production commit are separate. Reading walk rows for [unknown], level, apk, sentence and vocabulary changed; Primary rows are unchanged. Findings A2-1 to A2-4, C2-1 and C2-2 belong to the Red session. Facts changed: none. HEAD of the work 880fee4a7fdba9728923dc61858f3d5a9aba109c.
+END_MEASURE_AGENT_RESULT
