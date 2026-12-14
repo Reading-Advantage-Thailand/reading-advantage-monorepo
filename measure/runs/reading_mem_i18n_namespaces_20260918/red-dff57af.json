@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "role": "measure-mid-red",
+  "status": "pass",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2 Reading remediation, round 3",
+  "route": "openai/gpt-6-luna#high",
+  "run_id": "11251",
+  "round": 3,
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "538f905437449b7e7f5b2483c34d5bc34962d7f0",
+  "resulting_head": "dff57af940b46613b7c9660fa814ed5aab0f9d91",
+  "red_kind": "gap_closing",
+  "commits": [
+    "93899722b18c1becd34ccf3497503b00bf747019",
+    "8c47f187bb1b47f37d76053bd8e692708e629bc4",
+    "edb24a00090257cfdd534aebe18774b4cd64bcf1",
+    "7e9cf35fa67dc8040f6ff7917938252ae5e1fe00",
+    "dcaf583debb1d6da2204cca1db12ec45cab1dcb3",
+    "6ae5d0532d8288f1d38e00d0a74dd88f85d6f2b3",
+    "dff57af940b46613b7c9660fa814ed5aab0f9d91"
+  ],
+  "commands": [
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"checks every client hook site against its route control\"",
+      "exit_code": 1,
+      "test": "checks every client hook site against its route control",
+      "first_failure_line": "locale en, route system/dashboard (root -> (system)/system), site components/dashboard/activity-charts.tsx:236:6772, path components.activityCharts.events.activity: split differs from control",
+      "break": "Removed components.activityCharts from (system)/system.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"renders assignment and role navigation consumers against route controls\"",
+      "exit_code": 1,
+      "test": "renders assignment and role navigation consumers against route controls",
+      "first_failure_line": "expect(received).toEqual(expected) // deep equality",
+      "break": "Removed pages.teacher.AssignmentPage from (student)/student for AssignDialog.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"renders assignment and role navigation consumers against route controls\"",
+      "exit_code": 1,
+      "test": "renders assignment and role navigation consumers against route controls",
+      "first_failure_line": "expect(received).toEqual(expected) // deep equality",
+      "break": "Removed components.mainNav from (teacher)/teacher for AppLayout.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"renders assignment and role navigation consumers against route controls\"",
+      "exit_code": 1,
+      "test": "renders assignment and role navigation consumers against route controls",
+      "first_failure_line": "expect(received).toEqual(expected) // deep equality",
+      "break": "Removed components.userAccountNav from (student)/student.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"renders assignment and role navigation consumers against route controls\"",
+      "exit_code": 1,
+      "test": "renders assignment and role navigation consumers against route controls",
+      "first_failure_line": "expect(received).toEqual(expected) // deep equality",
+      "break": "Removed components.signInError from (auth)/auth.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"renders shared and unscoped consumers like the full control\"",
+      "exit_code": 1,
+      "test": "renders shared and unscoped consumers like the full control",
+      "first_failure_line": "expect(received).toEqual(expected) // deep equality",
+      "break": "Removed components.rate from (student)/student for RatingPopup.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"renders shared and unscoped consumers like the full control\"",
+      "exit_code": 1,
+      "test": "renders shared and unscoped consumers like the full control",
+      "first_failure_line": "expect(received).toEqual(expected) // deep equality",
+      "break": "Removed pages.signInForm from (auth)/auth for UserSignInForm.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"renders shared and unscoped consumers like the full control\"",
+      "exit_code": 1,
+      "test": "renders shared and unscoped consumers like the full control",
+      "first_failure_line": "expect(received).toEqual(expected) // deep equality",
+      "break": "Removed components.localeSwitcher from (student)/student.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"keeps sibling layout messages isolated across same-locale renders\"",
+      "exit_code": 1,
+      "test": "keeps sibling layout messages isolated across same-locale renders",
+      "first_failure_line": "expect(received).toEqual(expected) // deep equality",
+      "break": "Removed components.aiInsights from (teacher)/teacher.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/source --testNamePattern=\"excludes server translations\"",
+      "exit_code": 1,
+      "test": "excludes server translations",
+      "first_failure_line": "expect(received).not.toContain(expected) // indexOf",
+      "break": "Added pages.signInPage to (auth)/auth.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/source --testNamePattern=\"excludes server translations\"",
+      "exit_code": 1,
+      "test": "excludes server translations",
+      "first_failure_line": "expect(received).not.toContain(expected) // indexOf",
+      "break": "Added components.footer to (index).",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/source --testNamePattern=\"excludes server translations\"",
+      "exit_code": 1,
+      "test": "excludes server translations",
+      "first_failure_line": "expect(received).not.toContain(expected) // indexOf",
+      "break": "Added components.loginButton to (index).",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/source --testNamePattern=\"excludes server translations\"",
+      "exit_code": 1,
+      "test": "excludes server translations",
+      "first_failure_line": "expect(received).not.toContain(expected) // indexOf",
+      "break": "Added pages.settingsUserProfile to (student)/settings.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/source --testNamePattern=\"excludes server translations\"",
+      "exit_code": 1,
+      "test": "excludes server translations",
+      "first_failure_line": "expect(received).not.toContain(expected) // indexOf",
+      "break": "Added components.articleCard to (system)/system.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/source --testNamePattern=\"excludes server translations\"",
+      "exit_code": 1,
+      "test": "excludes server translations",
+      "first_failure_line": "expect(received).not.toContain(expected) // indexOf",
+      "break": "Added components.articleCard to (teacher)/teacher.",
+      "restored": true
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces",
+      "exit_code": 0,
+      "result": "3 suites; 55 tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage check-types",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx __tests__/i18n-namespaces/source.test.ts",
+      "exit_code": 0
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --check reading",
+      "revision": "dcaf583debb1d6da2204cca1db12ec45cab1dcb3",
+      "exit_code": 0,
+      "result": "19 rows valid at that revision; check predates the AppLayout test fix."
+    },
+    {
+      "command": "git diff --stat -- apps/reading-advantage packages",
+      "exit_code": 0,
+      "result": "No Reading production diff. Output listed five pre-existing unrelated packages/advantage-play-kit-3d source edits."
+    }
+  ],
+  "gaps": [
+    "AppLayout fixture used an empty navigation list, so deleting its namespace group did not fail the consumer test. The fixture now renders the translated home label.",
+    "The inventory loop, each named real consumer, the LocaleSwitcher pointer interaction, sibling transition, and every serverOnly prefix needed direct breakage proof."
+  ],
+  "files": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-reading.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/red-dff57af.log",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/red-dff57af.json"
+  ],
+  "remaining_failures": [
+    "Task 4.1 remains [~]. Its final-candidate mutation rerun is open.",
+    "The 19-row --check evidence is valid at dcaf583debb1d6da2204cca1db12ec45cab1dcb3, not at resulting_head."
+  ],
+  "handoff": "No mutation rows were added and mutations.mjs was not edited. Production source was restored after each proof."
+}

@@ -1,0 +1,33 @@
+MEASURE_AGENT_RESULT
+status: pass
+role: Measure Mid Red
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2 Reading remediation, round 3
+route: openai/gpt-6-luna#high, run_id 11251, round 3
+phase_base_sha: b7462b25d9ea88eab0366e744d07e64437b39533
+baseline_sha: b7462b25d9ea88eab0366e744d07e64437b39533
+role_base_sha: 538f905437449b7e7f5b2483c34d5bc34962d7f0
+resulting_head: dff57af940b46613b7c9660fa814ed5aab0f9d91
+red_kind: gap_closing
+commits: 93899722b18c1becd34ccf3497503b00bf747019, 8c47f187bb1b47f37d76053bd8e692708e629bc4, edb24a00090257cfdd534aebe18774b4cd64bcf1, 7e9cf35fa67dc8040f6ff7917938252ae5e1fe00, dcaf583debb1d6da2204cca1db12ec45cab1dcb3, 6ae5d0532d8288f1d38e00d0a74dd88f85d6f2b3, dff57af940b46613b7c9660fa814ed5aab0f9d91
+tests: 15 temporary breakage runs failed at named assertions and restored the production source; namespace Jest 55 passed; check-types and changed-test eslint passed
+gaps: AppLayout previously rendered no translated navigation item, so its namespace guard passed after a missing-group mutation; test now renders the home label. Inventory probe, six named consumer cases, LocaleSwitcher pointer interaction, sibling transition, and every serverOnly prefix received breakage proofs.
+breakage_proof: inventory loop — removed components.activityCharts from (system)/system; `checks every client hook site against its route control` failed with `locale en, route system/dashboard (root -> (system)/system), site components/dashboard/activity-charts.tsx:236:6772, path components.activityCharts.events.activity: split differs from control`; restored.
+breakage_proof: AssignDialog — removed pages.teacher.AssignmentPage from (student)/student; `renders assignment and role navigation consumers against route controls` failed at `expect(received).toEqual(expected) // deep equality`; restored.
+breakage_proof: AppLayout — removed components.mainNav from (teacher)/teacher; `renders assignment and role navigation consumers against route controls` failed at `expect(received).toEqual(expected) // deep equality`; restored.
+breakage_proof: UserAccountNav — removed components.userAccountNav from (student)/student; `renders assignment and role navigation consumers against route controls` failed at `expect(received).toEqual(expected) // deep equality`; restored.
+breakage_proof: SignInErrorHandler — removed components.signInError from (auth)/auth; `renders assignment and role navigation consumers against route controls` failed at `expect(received).toEqual(expected) // deep equality`; restored.
+breakage_proof: RatingPopup — removed components.rate from (student)/student; `renders shared and unscoped consumers like the full control` failed at `expect(received).toEqual(expected) // deep equality`; restored.
+breakage_proof: UserSignInForm — removed pages.signInForm from (auth)/auth; `renders shared and unscoped consumers like the full control` failed at `expect(received).toEqual(expected) // deep equality`; restored.
+breakage_proof: LocaleSwitcher pointer interaction — removed components.localeSwitcher from (student)/student; `renders shared and unscoped consumers like the full control` failed at `expect(received).toEqual(expected) // deep equality`; restored.
+breakage_proof: sibling transition — removed components.aiInsights from (teacher)/teacher; `keeps sibling layout messages isolated across same-locale renders` failed at `expect(received).toEqual(expected) // deep equality`; restored.
+breakage_proof: server exclusion (auth)/auth — added pages.signInPage; `excludes server translations` failed at `expect(received).not.toContain(expected) // indexOf`; restored.
+breakage_proof: server exclusion (index) — added components.footer and components.loginButton in separate runs; `excludes server translations` failed at `expect(received).not.toContain(expected) // indexOf` in each run; restored.
+breakage_proof: server exclusion (student)/settings — added pages.settingsUserProfile; `excludes server translations` failed at `expect(received).not.toContain(expected) // indexOf`; restored.
+breakage_proof: server exclusion (system)/system — added components.articleCard; `excludes server translations` failed at `expect(received).not.toContain(expected) // indexOf`; restored.
+breakage_proof: server exclusion (teacher)/teacher — added components.articleCard; `excludes server translations` failed at `expect(received).not.toContain(expected) // indexOf`; restored.
+tests: 19 mutation rows and --check passed at dcaf583debb1d6da2204cca1db12ec45cab1dcb3. This evidence predates the AppLayout test fix and report commits.
+files: apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx, measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md, measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md, measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-reading.json, measure/runs/reading_mem_i18n_namespaces_20260918/red-dff57af.log, measure/runs/reading_mem_i18n_namespaces_20260918/red-dff57af.json
+remaining_failures: Task 4.1 remains [~]. Its final-candidate mutation rerun is open; the prior --check was valid at dcaf583debb1d6da2204cca1db12ec45cab1dcb3, not at resulting_head.
+handoff: No mutation rows were added and mutations.mjs was not edited. The production diff for Reading was empty after restoration. The requested apps/reading-advantage plus packages diff listed five pre-existing unrelated packages/advantage-play-kit-3d edits, which were preserved.
+END_MEASURE_AGENT_RESULT
