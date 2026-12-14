@@ -3,10 +3,13 @@
 // Run it against `next start` of a build, with the demo database of the strategy.
 // Usage (from apps/reading-advantage):
 //   node scripts/lazy-bundles-runtime-check.mjs --base http://localhost:3111 --dist .next/<label>
-//     [--article <id>] [--user <id>] [--username demo-student-a1] [--password demo123]
-//     --db-url <url> [--locale en]
-// --db-url is required and must name a disposable local database: an explicit port other than 5432 and an
-// explicit database name that is postgres or starts with ra-lazy-. PGPORT, PGDATABASE, and DATABASE_URL never fill it.
+//     [--article <id>] [--user <id>] [--username demo-student-a1] [--password demo123] [--locale en]
+// The script takes no database URL. It connects only to the fixed throwaway container FIXTURE_TARGET:
+// localhost:5544, database postgres, user postgres, the fixed password of the runtime-check evidence steps
+// (docker run --rm --name ra-lazy-demo-db -e POSTGRES_PASSWORD=pw -p 5544:5432 docker.io/library/postgres:16).
+// It stops with exit 2 when it gets --db-url, a postgres URL argument, DATABASE_URL, DIRECT_DATABASE_URL, or any
+// non-empty PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD, PGSERVICE, PGOPTIONS, PGSSLMODE, or PGPASSFILE.
+// --base accepts only http or https on localhost, 127.0.0.1, or [::1].
 // Environment fallbacks: LAZY_CHECK_BASE, LAZY_CHECK_DIST, LAZY_CHECK_ARTICLE, LAZY_CHECK_USER,
 // LAZY_CHECK_USERNAME, LAZY_CHECK_PASSWORD.
 // Cases: R1 (14 phases), R2 (four games), R3 (failed phase chunk, saved lesson),
@@ -16,7 +19,6 @@
 import { pathToFileURL } from "node:url";
 import { chromium, request as playwrightRequest } from "@playwright/test";
 import pg from "pg";
-import { parse as parsePgConnectionString } from "pg-connection-string";
 import { GAME_MARKERS, PHASE_MARKERS, wholeBuildChunks } from "./measure-route-js.mjs";
 
 const TIMEOUT_MS = 20_000;
@@ -93,117 +95,64 @@ export function parseArgs(argv, env = process.env) {
     user: flag("user") ?? env.LAZY_CHECK_USER,
     username: flag("username") ?? env.LAZY_CHECK_USERNAME ?? "demo-student-a1",
     password: flag("password") ?? env.LAZY_CHECK_PASSWORD ?? "demo123",
-    dbUrl: flag("db-url"),
     locale: flag("locale") ?? "en",
   };
 }
 
 const DEMO_USERNAME = "demo-student-a1";
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+const BASE_PROTOCOLS = new Set(["http:", "https:"]);
+// Variables that name a database or change how a client connects. Any non-empty value stops the run.
+const DATABASE_ENV_NAMES = [
+  "DATABASE_URL",
+  "DIRECT_DATABASE_URL",
+  "PGHOST",
+  "PGPORT",
+  "PGDATABASE",
+  "PGUSER",
+  "PGPASSWORD",
+  "PGSERVICE",
+  "PGOPTIONS",
+  "PGSSLMODE",
+  "PGPASSFILE",
+];
 
-// Query keys that keep the target on the URL host. Any other key can move the host, port, user, or database.
-const SAFE_QUERY_KEYS = new Set(["sslmode", "application_name", "connect_timeout"]);
-const POSTGRES_PROTOCOLS = new Set(["postgres:", "postgresql:"]);
-const DEFAULT_POSTGRES_PORT = "5432";
-const DISPOSABLE_DB_PREFIX = "ra-lazy-";
+/** The one database target of the runtime check: the throwaway container of the evidence steps. */
+export const FIXTURE_TARGET = Object.freeze({
+  host: "localhost",
+  port: 5544,
+  database: "postgres",
+  user: "postgres",
+  password: "pw",
+});
 
 /**
- * Tests whether a host name is a local TCP host. A socket path is not local.
- * @param host A host name or an IP address.
- * @returns True when the host is local.
- */
-function isLocalHost(host) {
-  return LOCAL_HOSTS.has(host);
-}
-
-/**
- * Refuses a database target that is not a disposable local TCP database. It reads no database.
- * The installed pg parser lets a query key replace the URL host, so every key that can move the target is refused.
+ * Refuses any input that names a database or that could change the target. It reads no database.
  * @param input The raw command line words and the environment.
  * @param input.argv Command line words after the script path.
  * @param input.env Environment values.
- * @returns The validated settings of parseArgs.
- * @throws When the database is not explicit, disposable and local (explicit port other than 5432, database postgres or ra-lazy-*), or when the server is not local.
+ * @returns The settings of parseArgs.
+ * @throws When a database URL argument or a database environment variable is present, or when the server is not local http or https.
  */
-export function validateDatabaseTarget({ argv, env }) {
+function validateRunInput({ argv, env }) {
+  if (argv.some((word) => word === "--db-url" || word.startsWith("--db-url=") || /^postgres(ql)?:/i.test(word))) {
+    throw new Error("the script takes no database URL: it uses only the fixed disposable target");
+  }
+  const named = DATABASE_ENV_NAMES.filter((name) => env[name]);
+  if (named.length > 0) {
+    throw new Error(`the environment must not name a database: unset ${named.join(", ")}`);
+  }
   const cfg = parseArgs(argv, env);
-  if (!cfg.dbUrl) {
-    throw new Error("an explicit disposable local database is required: pass --db-url (an inherited DATABASE_URL is not used)");
-  }
-  if (/\s/.test(cfg.dbUrl)) {
-    throw new Error("the database URL must not hold whitespace");
-  }
-  if (env.DATABASE_URL && env.DATABASE_URL !== cfg.dbUrl) {
-    throw new Error("DATABASE_URL differs from --db-url: the server and the script must use the same disposable local database");
-  }
-  let db;
   let server;
   try {
-    db = new URL(cfg.dbUrl);
     server = new URL(cfg.base);
   } catch {
-    throw new Error("the database URL and the base URL must be valid URLs");
+    throw new Error("the base URL must be a valid URL");
   }
-  if (!POSTGRES_PROTOCOLS.has(db.protocol)) {
-    throw new Error("the database target must use the postgres protocol");
+  if (!BASE_PROTOCOLS.has(server.protocol) || !LOCAL_HOSTS.has(server.hostname)) {
+    throw new Error("the runtime server must be http or https on localhost, 127.0.0.1, or [::1]");
   }
-  const keys = [...db.searchParams.keys()];
-  const moving = keys.filter((key) => !SAFE_QUERY_KEYS.has(key) && key !== "host" && key !== "hostaddr");
-  if (moving.length > 0) {
-    throw new Error(`the database target must stay on the URL host: remove the query key ${moving.join(", ")}`);
-  }
-  const overrides = keys.filter((key) => key === "host" || key === "hostaddr");
-  if (overrides.length > 1) {
-    throw new Error("the database target must name one local host: remove the duplicate or mixed host and hostaddr keys");
-  }
-  const hosts = [db.hostname, ...overrides.map((key) => db.searchParams.get(key))];
-  if (!hosts.every((host) => host && isLocalHost(host))) {
-    throw new Error("the database must be a disposable local TCP database (host localhost or 127.0.0.1)");
-  }
-  if (!db.port || db.port === DEFAULT_POSTGRES_PORT) {
-    throw new Error(`the database URL must carry an explicit port other than ${DEFAULT_POSTGRES_PORT}`);
-  }
-  if (db.pathname.includes("%")) {
-    throw new Error("the database name must not hold a percent escape");
-  }
-  const dbName = db.pathname.replace(/^\//, "");
-  if (dbName !== "postgres" && !dbName.startsWith(DISPOSABLE_DB_PREFIX)) {
-    throw new Error(`the database URL must name an explicit database: postgres or a name that starts with ${DISPOSABLE_DB_PREFIX}`);
-  }
-  const databaseConfig = readDatabaseConfig(db, cfg.dbUrl);
-  if (!isLocalHost(server.hostname)) {
-    throw new Error("the runtime server must be local (host localhost or 127.0.0.1)");
-  }
-  return { ...cfg, databaseConfig };
-}
-
-/**
- * Builds the one database config that every client uses. The fields must equal the fields of the pg parser for the same URL.
- * @param db The parsed database URL.
- * @param dbUrl The raw database URL.
- * @returns The config with host, port, database, user, and password. It holds no connection string.
- * @throws When an escape of the URL is not valid, or when a field differs from the pg parser.
- */
-function readDatabaseConfig(db, dbUrl) {
-  let config;
-  try {
-    config = {
-      host: decodeURIComponent(db.hostname).replace(/^\[|\]$/g, ""),
-      port: db.port,
-      database: db.pathname.replace(/^\//, ""),
-      user: decodeURIComponent(db.username),
-      password: decodeURIComponent(db.password),
-    };
-  } catch {
-    throw new Error("the database URL holds an escape that is not valid");
-  }
-  const parsed = parsePgConnectionString(dbUrl);
-  for (const field of ["host", "port", "database", "user"]) {
-    if (String(parsed[field]) !== config[field]) {
-      throw new Error(`the database ${field} differs from the pg parser: refuse the target`);
-    }
-  }
-  return config;
+  return cfg;
 }
 
 /**
@@ -213,10 +162,10 @@ function readDatabaseConfig(db, dbUrl) {
  * @param input.env Environment values.
  * @param input.demoUser The users row of the demo username, or null when it is missing.
  * @param input.article The articles row of the fixture article, or null when it is missing.
- * @throws When the database is not explicit, disposable and local, when the server is not local, or when the demo user or the article is missing.
+ * @throws When the input names a database, when the server is not local, or when the demo user or the article is missing.
  */
 export function validateFixtureSafety({ argv, env, demoUser, article }) {
-  const cfg = validateDatabaseTarget({ argv, env });
+  const cfg = validateRunInput({ argv, env });
   if (!demoUser || demoUser.username !== DEMO_USERNAME) {
     throw new Error(`demo user ${DEMO_USERNAME} not found in the database`);
   }
@@ -256,13 +205,13 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Builds the object that holds the database client and the lesson API of one user and article.
- * @param cfg Settings with the validated database config, a user id, and an article id.
+ * @param cfg Settings with a user id and an article id.
  * @param api API client with the login cookie.
  * @param database The database client factory.
  * @returns The fixture helpers and a close function.
  */
 async function createFixture(cfg, api, database) {
-  const db = database.createClient(cfg.databaseConfig);
+  const db = database.createClient({ ...FIXTURE_TARGET });
   await db.connect();
   const path = `/api/v1/lesson/${cfg.user}?articleId=${cfg.article}`;
   const fixture = {
@@ -667,8 +616,8 @@ async function runAllCases(env) {
 }
 
 /**
- * Runs the runtime check against the validated disposable database.
- * The settings come only from argv and env. Every database client uses the validated --db-url.
+ * Runs the runtime check against the fixed disposable database.
+ * The settings come only from argv and env. Every database client gets a copy of FIXTURE_TARGET.
  * @param input The command line words, the environment, and the injected dependencies.
  * @param input.argv Command line words after the script path.
  * @param input.env Environment values.
@@ -678,8 +627,8 @@ async function runAllCases(env) {
 export async function main({ argv = [], env = {}, deps = {} } = {}) {
   let cfg;
   try {
-    // Check the target before the first database connection.
-    cfg = validateDatabaseTarget({ argv, env });
+    // Refuse database input and a remote server before the first database connection.
+    cfg = validateRunInput({ argv, env });
   } catch (error) {
     console.error(`runtime check stopped: ${error.message}`);
     return 2;
@@ -693,7 +642,7 @@ export async function main({ argv = [], env = {}, deps = {} } = {}) {
   let failed = 0;
   try {
     // Read the demo user and the article, then validate them before login and before the first write.
-    const probe = database.createClient(cfg.databaseConfig);
+    const probe = database.createClient({ ...FIXTURE_TARGET });
     await probe.connect();
     let demoUser;
     let article;
