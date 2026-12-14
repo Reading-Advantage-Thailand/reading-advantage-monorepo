@@ -120,7 +120,7 @@ describe("Reading namespace source coverage", () => {
     const paths = mutatePaths("variable", mapOrFail(loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined, "(teacher)/teacher"));
     const variableScope = "pages.teacher.dashboardPage.classDetail";
     const resolved = mutatePaths("variable", [variableScope]);
-    expect(inventory().sites.some((s) => s.file.endsWith("class-detail-dashboard.tsx") && s.prefixes.includes(variableScope))).toBe(true);
+    expect(inventory().sites.some((s) => s.file.endsWith("class-detail-dashboard.tsx") && s.prefixes.some((path) => path.startsWith(`${variableScope}.`)))).toBe(true);
     expect(resolved).toContain(variableScope);
     expect(paths.some((path) => variableScope === path || variableScope.startsWith(`${path}.`))).toBe(true);
   });
