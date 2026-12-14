@@ -323,7 +323,7 @@ function checkExceptions() {
   console.log(["exceptions ok: only the named T-1 and T-2 exceptions are exposed", ...lines].join("\n"));
 }
 
-const BRACKET = /\[(?:\.\.\.)?([^\]]+)\]/g;
+const BRACKET = /\[+(?:\.\.\.)?([^\[\]]+)\]+/g;
 const cellText = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
 
 /** The FR-5 route set of an app: student pages, sign-in, an unknown URL, and the Primary book links and unauthorized. */
@@ -341,7 +341,7 @@ function walkCases(app, scan) {
 }
 
 function walkRow(app, c, scan) {
-  const params = [...c.route.matchAll(BRACKET)].map((m) => m[1]).filter((n) => n !== "unknown");
+  const params = c.kind === "unknown" ? [] : [...c.route.matchAll(BRACKET)].map((m) => m[1]);
   const url = c.kind === "unknown" ? "/{locale}/walk-unknown-path" : c.route === "/" ? "/{locale}" : `/{locale}/${c.route}`;
   const roles = { student: "student", signin: "signed out", unknown: "signed out", book: "student, then signed out", unauthorized: "student" };
   const redirects = {
@@ -365,7 +365,7 @@ function writeWalk() {
   for (const app of Object.keys(APPS)) {
     const scan = load(app);
     const cases = walkCases(app, scan);
-    const params = [...new Set(cases.flatMap((c) => [...c.route.matchAll(BRACKET)].map((m) => m[1])))].sort();
+    const params = [...new Set(cases.filter((c) => c.kind !== "unknown").flatMap((c) => [...c.route.matchAll(BRACKET)].map((m) => m[1])))].sort();
     out.push(`## ${app === "reading" ? "Reading Advantage" : "Primary Advantage"}`, "", `Data source: ${sources[app]}`, "", "### Fixture IDs", "", "| Fixture ID | Source | Value |", "|---|---|---|");
     for (const p of params) out.push(`| \`${p}\` | ${app === "reading" ? "local database, recorded by the walker" : "QA data of the tagged candidate"} | _to record before Task 4.3_ |`);
     out.push("", "### Cases", "", "| Case | Route | URL | Role | Fixture IDs | Expected redirect | Visible labels |", "|---|---|---|---|---|---|---|");
