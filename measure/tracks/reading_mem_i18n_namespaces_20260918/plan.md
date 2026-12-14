@@ -274,7 +274,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Omit `SentenceFlashcards` in a test-only provider fixture. Require a diagnostic with the route and configuration branch.
   - Record the failed diagnostic assertion against a passing full control.
 - [x] Task 3.4: Green — Primary runtime guard. 416e5703e
-  - Evidence: at `c6b70de3f`, `vitest run i18n-namespaces` exit 0 (53 passed), `time-zone.test.ts` exit 0, Primary capture exit 0, `measure.mjs --assert-groups --app primary` exit 0 and `--compare --app primary` exit 0 (T-2 and T-3 hold, result in `after.md`), all 18 `mutations.mjs --run primary` rows exit 0 and `--check primary` exit 0 (`mutations-primary.json`), full Primary vitest exit 0 (2953 passed), `check-types` exit 0, eslint exit 0. Evidence class: provider integrity, source guard and mutation evidence (app tests); measurement of captured boundary objects. The harness diagnostic is `vitest.i18n-route-diagnostic.ts`.
+  - Evidence: at `c6b70de3f`, `vitest run i18n-namespaces` exit 0 (53 passed), `time-zone.test.ts` exit 0, Primary capture exit 0, `measure.mjs --assert-groups --app primary` exit 0 and `--compare --app primary` exit 0 (T-2 and T-3 hold, result in `after.md`), all 18 `mutations.mjs --run primary` rows exit 0 individually (`mutations-primary.json`); `--check primary` exited 0 at `c6b70de3f`, but later commits moved HEAD, so it now exits 1 on a revision mismatch and Task 4.1 reruns the rows and `--check` at one HEAD, full Primary vitest exit 0 (2953 passed), `check-types` exit 0, eslint exit 0. Evidence class: provider integrity, source guard and mutation evidence (app tests); measurement of captured boundary objects. The harness diagnostic is `vitest.i18n-route-diagnostic.ts`.
   - Implement the branch diagnostic in the test harness. Require successful output for every real route.
   - Repeat Task 3.1. Run the Primary capture command.
   - Run `node "$T/measure.mjs" --assert-groups --app primary` and `node "$T/measure.mjs" --compare --app primary` separately.
@@ -307,6 +307,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Create the local student account through `POST /api/auth/register` with an authorized administrator session.
   - Visit `reading:level` before the level test is complete. Then complete the level test before the other Reading cases. Verify Reading at `http://127.0.0.1:3111`.
   - Stop the foreground server after the Reading walk.
+  - Primary pre-step: before the first Primary case, read the `pa-` revision name, URL and full SHA from the deployment of the qualifying push. Resolve the QA student login and the QA staff login by name only. Complete the `Candidate inputs` table and the Primary fixture IDs of `walk-fixtures.md`. Require the SHA to equal `git rev-parse HEAD`.
   - Primary: use the tagged no-traffic URL after the PM-approved push. Use the existing QA student login.
   - Report the Primary revision name to the orchestrator. Do not promote the revision.
   - Match the deployment revision to the tested commit. Never build Primary locally.
