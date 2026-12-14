@@ -1,0 +1,42 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+phase_base_sha: 09f9bbc03b8f0d7e7f58f2be31c286d0845bf348
+role_base_sha: 09f9bbc03b8f0d7e7f58f2be31c286d0845bf348
+baseline_sha: 09f9bbc03b8f0d7e7f58f2be31c286d0845bf348
+head: 9c54856389452fed97f7345b25b00261c3c8a257
+commits:
+  - e1fb7cc4923e5300dfea2eb294f2424262ceacca test(lazy): add fixed-target Red runtime tests (track_id: reading_mem_lazy_bundles_20260918)
+  - 9c54856389452fed97f7345b25b00261c3c8a257 docs(measure): record fixed-target Red tests (track_id: reading_mem_lazy_bundles_20260918)
+  - log commit follows this record
+tests:
+  - path: apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --verbose'
+    exit_code: 1
+    result: 44 tests; 11 passed; 33 expected Red failures. The failures are new URL/environment contract tests and retained no-URL checks. Names and reasons are in red-tests-4-1v.md.
+  - path: temporary implementation; scoped suite
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts --runInBand --silent'
+    exit_code: 0
+    result: 19 suites passed; 282 tests passed.
+  - path: temporary implementation; mutations M-1 to M-10
+    result: all ten mutations exited 1 on their named test. The table is in red-tests-4-1v.md. No mutation survived.
+  - path: ESLint
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint __tests__/scripts/lazy-bundles-runtime-safety.test.ts'
+    exit_code: 0
+    result: no warnings.
+  - path: check-types
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm run check-types'
+    exit_code: 0
+    result: no diagnostics.
+files:
+  - apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
+  - measure/tracks/reading_mem_lazy_bundles_20260918/plan.md
+  - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1v.md
+  - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-09f9bbc.log
+remaining_failures: 33 expected Red failures: 23 refusal-table cases, fixed-target URL argument, missing demo user, missing article, row-order check, exact fixed-target clients check, three allowed local bases, failed-case exit check, and clean fixture reset. Green must make these pass. The role gate is still pending.
+production_status: apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs is restored and clean.
+handoff: Green: implement the frozen fixed target, refuse all URL arguments and listed database environment variables before clients, enforce the local HTTP(S) base, and keep row checks before login and writes. Do not reintroduce URL parsing.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
