@@ -6,10 +6,12 @@ phase: Phase 4: After measurement and review
 phase_base_sha: 11da943c5dc568929d21dcb3ebaeb3ef62050582
 role_base_sha: 11da943c5dc568929d21dcb3ebaeb3ef62050582
 baseline_sha: 11da943c5dc568929d21dcb3ebaeb3ef62050582
-head: 34e6bfaf2c1b15aac05f819c6755612616fd7984
+head: 2897b1d7c3f3256fb436419cf9380423d0170ce7
 commits:
   - 749e6dbec9e015ba44ddad70b5be79a9e00ae18b test(lazy): add A4-1 parser differential tests
   - 34e6bfaf2c1b15aac05f819c6755612616fd7984 docs(measure): record A4-1 Red results
+  - 2897b1d7c3f3256fb436419cf9380423d0170ce7 chore(measure): record mid-red A4-1 gate result
+  - log update follows this record
 tests:
   - path: apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
     command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'
@@ -35,9 +37,13 @@ files:
   - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1u.md
   - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-11da943.log
 production_status: "apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs restored; no production change."
+gate:
+  command: "RED_TEST_COMMAND='/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts\"' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role mid-red --track reading_mem_lazy_bundles_20260918 --phase 'Phase 4: After measurement and review' --baseline 11da943c5dc568929d21dcb3ebaeb3ef62050582 --log-file measure/runs/reading_mem_lazy_bundles_20260918/mid-red-11da943.log"
+  output:
+    - "INFO: no heavy-run wrapper found; running gate commands directly"
+    - "PASS: mid-red gate passed"
 remaining_failures:
   - "The temporary implementation suite has 2 client-field failures."
   - "M-a survived before the additional encoded database row; replay after Green."
-  - "The mid-red gate has not run."
 handoff: "Green: reject raw whitespace and percent escapes in the database path; compare accepted values with pg-connection-string; create clients only from validated fields; refuse before createClient. Preserve encoded database path rejection and the zero-client checks."
 END_MEASURE_AGENT_RESULT
