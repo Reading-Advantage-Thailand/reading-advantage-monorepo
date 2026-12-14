@@ -69,6 +69,10 @@ vi.mock("next-intl/server", () => ({
 }));
 vi.mock("@/lib/session", () => ({
   getCurrentUser: async () => APP_LAYOUT_STATE.user,
+  currentUser: async () => APP_LAYOUT_STATE.user,
+}));
+vi.mock("@/lib/layout-guard", () => ({
+  assertLayoutRole: async () => undefined,
 }));
 vi.mock("@/server/utils/school-admin-rows", () => ({
   withSchoolAdminRows: async (user: unknown) => user,
@@ -155,6 +159,7 @@ import { OrderWordGame } from "@/components/lesson/games/lesson-sentence-order-w
 import StudentError from "@/app/[locale]/(student)/error";
 import NotFound from "@/app/[locale]/not-found";
 import RootLayout from "@/app/[locale]/layout";
+import StudentPageLayout from "@/app/[locale]/(student)/student/layout";
 
 const LOCALE_DIR = join(APP_ROOT, "app/[locale]");
 const LOCALES = ["en", "th", "cn", "tw", "vi"] as const;
@@ -1069,6 +1074,53 @@ describe("Primary original providers", () => {
         split.unmount();
       }
     }
+  });
+
+  it("renders the staff StudentPageLayout preview with TeacherStudents through its route chain", async () => {
+    APP_LAYOUT_STATE.user = {
+      id: "fixture-teacher",
+      username: "fixture-teacher",
+      name: "Fixture Teacher",
+      role: "TEACHER",
+      schoolId: "fixture-school",
+      xp: 0,
+      level: 1,
+      cefrLevel: "B1",
+    };
+    for (const locale of LOCALES) {
+      REQUEST_STATE.locale = locale;
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      const renderStudentLayoutContent = async () => {
+        const layoutTree = await StudentPageLayout({
+          children: createElement(CEFREntry, { currentLevel: "A1", audience: "teacher" }),
+        });
+        const appElement = findElement(layoutTree, AppLayout);
+        expect(appElement, "StudentPageLayout does not render AppLayout").toBeDefined();
+        return AppLayout(appElement!.props as Parameters<typeof AppLayout>[0]);
+      };
+      const splitErrors: string[] = [];
+      const controlErrors: string[] = [];
+      const splitApp = await renderStudentLayoutContent();
+      const splitLayout = await LocaleProvider({ layout: "(student)/student", children: splitApp });
+      const split = render(cloneElement(provider, {
+        locale,
+        onError: (error: { code: string; message: string }) => splitErrors.push(`${error.code}: ${error.message}`),
+      }, splitLayout));
+      const splitText = split.container.textContent ?? "";
+      expect(splitText).toContain(String(readMessagePath(effective, "StudentView.bannerTitle")));
+      expect(splitText).toContain(String(readMessagePath(effective, "TeacherStudents.studentLevel")).replace("{level}", "A1"));
+      split.unmount();
+      const controlApp = await renderStudentLayoutContent();
+      const control = renderContext(provider, locale, effective, () => controlApp, (error) => controlErrors.push(error));
+      const banner = String(readMessagePath(effective, "StudentView.bannerTitle"));
+      const template = String(readMessagePath(effective, "TeacherStudents.studentLevel"));
+      expect(splitText).toContain(banner);
+      expect(splitText).toContain(template.replace("{level}", "A1"));
+      expect(splitText).toBe(control.renderedText);
+      expect(splitErrors).toEqual(controlErrors);
+    }
+    APP_LAYOUT_STATE.user = null;
   });
 
   it("renders a real server getTranslations consumer with the full locale catalogue", async () => {
