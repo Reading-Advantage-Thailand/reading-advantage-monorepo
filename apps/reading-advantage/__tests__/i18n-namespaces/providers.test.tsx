@@ -26,7 +26,10 @@ jest.mock("next-intl/server", () => ({
     return (await config({ requestLocale: Promise.resolve(locale) })).messages;
   },
 }));
-jest.mock("@reading-advantage/auth-client", () => ({ AuthProvider: ({ children }: { children: ReactNode }) => children }));
+jest.mock("@reading-advantage/auth-client", () => ({
+  AuthProvider: ({ children }: { children: ReactNode }) => children,
+  useAuth: () => ({ login: jest.fn(), isLoading: false }),
+}));
 jest.mock("@/components/providers/trpc-provider", () => ({ TRPCProvider: ({ children }: { children: ReactNode }) => children }));
 
 import RootLayout from "@/app/[locale]/layout";
@@ -170,12 +173,21 @@ async function renderConsumer(locale: Locale, chain: string[], consumer: ReactNo
   }
   const root = await LocaleProvider({ locale, layout: "root", children }) as ReactElement<Record<string, unknown>>;
   const errors: string[] = [];
-  return renderConsumerTree(cloneElement(root, { onError: (error: Error) => errors.push(`${error.name}: ${error.message}`) }), consumer, errors);
+  return renderConsumerTree(
+    cloneElement(root, { onError: (error: Error) => errors.push(`${error.name}: ${error.message}`) }),
+    consumer,
+    errors,
+    true,
+  );
 }
 
 /** Renders an actual inventory consumer below the full-catalogue control. */
 function renderControlConsumer(locale: Locale, messages: Messages, consumer: ReactNode): { errors: string[]; text: string } {
-  return renderConsumerTree(fullControlProvider(locale, messages), consumer);
+  const errors: string[] = [];
+  const provider = cloneElement(fullControlProvider(locale, messages), {
+    onError: (error: Error) => errors.push(`${error.name}: ${error.message}`),
+  });
+  return renderConsumerTree(provider, consumer, errors);
 }
 
 /** Renders a provider element and captures visible text plus its error list. */
@@ -183,8 +195,9 @@ function renderConsumerTree(
   provider: ReactElement<Record<string, unknown>>,
   consumer: ReactNode,
   errors: string[] = [],
+  keepTree = false,
 ): { errors: string[]; text: string } {
-  const { container, unmount } = render(cloneElement(provider, undefined, consumer));
+  const { container, unmount } = render(keepTree ? provider : cloneElement(provider, undefined, consumer));
   if (isValidElement(consumer) && consumer.type === LocaleSwitcher) {
     const trigger = container.querySelector("button");
     if (trigger) fireEvent.click(trigger);
@@ -258,9 +271,10 @@ describe("Reading original providers", () => {
       expect(await renderConsumer(locale, sharedRoute.chain, <LocaleSwitcher />)).toEqual(
         renderControlConsumer(locale, effective, <LocaleSwitcher />),
       );
-      const fetchMock = jest.spyOn(globalThis, "fetch").mockResolvedValue({
+      const originalFetch = globalThis.fetch;
+      globalThis.fetch = jest.fn().mockResolvedValue({
         json: async () => ({ activityLogs: [] }),
-      } as Response);
+      }) as unknown as typeof fetch;
       const targets = [
         { articleId: "fixture-article", article: { title: "Fixture", ra_level: 1, cefr_level: "A1" } },
         {
@@ -275,7 +289,7 @@ describe("Reading original providers", () => {
           expect(await renderConsumer(locale, sharedRoute.chain, rating)).toEqual(renderControlConsumer(locale, effective, rating));
         }
       } finally {
-        fetchMock.mockRestore();
+        globalThis.fetch = originalFetch;
       }
     }
   });

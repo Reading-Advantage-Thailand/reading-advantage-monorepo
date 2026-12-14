@@ -67,8 +67,8 @@ export function mutatePaths(hook: ReadingHook, paths: readonly string[], arg?: s
       return removeUnder(paths, "pages.student");
     case "staff": // remove `pages.teacher.AssignmentPage`
       return removeUnder(paths, "pages.teacher.AssignmentPage");
-    case "dynamic": // drop the chapter rating arm
-      return removeUnder(paths, "pages.student.chapterRating");
+    case "dynamic": // drop the chapter-rating scope from the actual rating consumer
+      return removeUnder(paths, "components.rateChapter");
     case "unscoped": // drop the sign-in prefix
       return removeUnder(paths, "pages.signInForm");
     case "variable": // ignore the class detail variable

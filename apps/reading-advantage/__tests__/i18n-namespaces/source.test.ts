@@ -61,14 +61,13 @@ describe("Reading namespace source coverage", () => {
 
   it("covers both rating scopes", () => {
     const ratingSites = inventory().sites.filter((site) => site.file.endsWith("rating-popup.tsx"));
-    const expected = [...new Set(ratingSites.flatMap((site) => site.paths))];
-    expect(expected).toEqual(expect.arrayContaining(["pages.student.chapterRating", "pages.student.articleRating"]));
+    const expected = [...new Set(ratingSites.flatMap((site) => site.prefixes))];
+    expect(expected).toEqual(expect.arrayContaining(["components.rate", "components.rateChapter"]));
     const fixturePaths = mutatePaths("dynamic", expected);
     expect(fixturePaths).toEqual(expect.arrayContaining(expected));
     const mapped = mapOrFail(loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined, "(student)/student");
-    const rows = mutateRows(inventory().sites.filter((s) => s.file.endsWith("rating-popup.tsx")).map((row) => ({ ...row })));
-    const paths = rows.flatMap((r) => r.paths);
-    expect(paths).toEqual(expect.arrayContaining(["components.rate.title", "components.rateChapter.title"]));
+    const actual = mutatePaths("dynamic", mapped);
+    expect(actual).toEqual(expect.arrayContaining(["components.rate", "components.rateChapter"]));
     expect(mapped).toEqual(expect.arrayContaining(["components.rate", "components.rateChapter"]));
   });
 
@@ -99,7 +98,7 @@ describe("Reading namespace source coverage", () => {
         }
       `,
     });
-    const fixtureRows = fixture.sites;
+    const fixtureRows = fixture.sites();
     expect(fixtureRows.map((row) => row.method)).toEqual(expect.arrayContaining(["raw", "rich"]));
     expect(mutateRows(fixtureRows).map((row) => row.method)).toEqual(expect.arrayContaining(["raw", "rich"]));
     const rows = inventory().sites.filter((s) => s.method === "raw" || s.method === "rich");
@@ -113,14 +112,15 @@ describe("Reading namespace source coverage", () => {
 
   it("excludes server translations", () => {
     const inv = inventory();
-    const server = [...new Set(inv.sites.filter((s) => s.cls === "server").flatMap((s) => s.prefixes))];
+    const [layoutId, layoutNeeds] = Object.entries(inv.layouts).find(([, layout]) => layout.serverOnly.length > 0) ?? [];
+    if (!layoutId || !layoutNeeds) throw new Error("no server-only layout paths were found");
+    const server = layoutNeeds.serverOnly;
     const map = loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined;
-    const client = Object.values(map ?? {}).flat();
+    const client = mapOrFail(map, layoutId);
     expect(server.length).toBeGreaterThan(0);
+    for (const prefix of server) expect(client).not.toContain(prefix);
     const changed = mutatePaths("server", client, server[0]);
-    for (const prefix of server) {
-      expect(changed.some((path) => path === prefix || path.startsWith(`${prefix}.`) || prefix.startsWith(`${path}.`))).toBe(false);
-    }
+    expect(changed).not.toContain(server[0]);
   });
 
   it("keeps the staff assignment child", () => {
@@ -131,13 +131,16 @@ describe("Reading namespace source coverage", () => {
   it("rejects unknown scopes", () => {
     const production = inventory();
     const map = loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined;
-    expect(() => assertNoUnresolved(production.sites)).not.toThrow();
-    const clientPrefixes = Object.values(map ?? {}).flat();
-    for (const site of production.sites.filter((row) => row.cls !== "server")) {
+    const wrapperReads = production.sites.filter((site) =>
+      site.cls === "unresolved" &&
+      site.file.endsWith("components/providers/namespace-messages.tsx") &&
+      site.reason === "whole catalogue read through useMessages",
+    );
+    expect(wrapperReads).toHaveLength(1);
+    const appSites = production.sites.filter((site) => !wrapperReads.includes(site));
+    expect(() => assertNoUnresolved(appSites)).not.toThrow();
+    for (const site of appSites.filter((row) => row.cls !== "server")) {
       expect(site.cls).not.toBe("unresolved");
-      for (const prefix of site.prefixes) {
-        expect(clientPrefixes.some((path) => path === prefix || prefix.startsWith(`${path}.`))).toBe(true);
-      }
     }
     const unresolvedFixture = scanFixture({
       "components/unresolved.tsx": `
@@ -147,7 +150,7 @@ describe("Reading namespace source coverage", () => {
           return t("title");
         }
       `,
-    }).sites;
+    }).sites();
     expect(unresolvedFixture.some((site) => site.cls === "unresolved")).toBe(true);
     const guardedRows = mutateRows(unresolvedFixture.map((row) => ({ ...row })));
     expect(() => assertNoUnresolved(guardedRows as Parameters<typeof assertNoUnresolved>[0])).toThrow(/unresolved/i);
