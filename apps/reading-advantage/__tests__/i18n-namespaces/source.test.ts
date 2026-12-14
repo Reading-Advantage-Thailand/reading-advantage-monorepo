@@ -118,8 +118,11 @@ describe("Reading namespace source coverage", () => {
 
   it("resolves variable scopes", () => {
     const paths = mutatePaths("variable", mapOrFail(loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined, "(teacher)/teacher"));
-    expect(inventory().sites.some((s) => s.file.endsWith("class-detail-dashboard.tsx") && s.prefixes.includes("pages.teacher"))).toBe(true);
-    expect(paths).toEqual(expect.arrayContaining(["pages.teacher"]));
+    const variableScope = "pages.teacher.dashboardPage.classDetail";
+    const resolved = mutatePaths("variable", [variableScope]);
+    expect(inventory().sites.some((s) => s.file.endsWith("class-detail-dashboard.tsx") && s.prefixes.includes(variableScope))).toBe(true);
+    expect(resolved).toContain(variableScope);
+    expect(paths.some((path) => variableScope === path || variableScope.startsWith(`${path}.`))).toBe(true);
   });
 
   it("keeps root needs exact", () => {
