@@ -546,6 +546,7 @@ describe("architecture analyzer reconciliation manifest v2 (expected Red)", () =
     }
   });
 
+  // Slow on a loaded CI runner: 3 s on a good run, 5.7 s on a loaded one (CI run 49232606851).
   it("rejects malformed ordering, paths, secrets, bindings, and hashes", async () => {
     const manifest = await readCandidateManifest();
     expect(
@@ -707,8 +708,9 @@ describe("architecture analyzer reconciliation manifest v2 (expected Red)", () =
       },
       prepared.repoRoot,
     );
-  });
+  }, 10_000);
 
+  // Slow on a loaded CI runner: 3 s on a good run, 5.7 s on a loaded one (CI run 49232606851).
   it("accepts candidate prefixes and accepted owner activation only", async () => {
     const manifest = await readCandidateManifest();
     expect(
@@ -1012,5 +1014,5 @@ describe("architecture analyzer reconciliation manifest v2 (expected Red)", () =
       wrongOwnerSubject.manifest,
       wrongOwnerSubject.repoRoot,
     );
-  });
+  }, 10_000);
 });

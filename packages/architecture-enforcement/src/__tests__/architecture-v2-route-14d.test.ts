@@ -582,6 +582,7 @@ describe("reviewed candidate writes (3aff7f243)", () => {
 });
 
 describe("post-state input snapshot pin (7ca865ae8)", () => {
+  // Slow on a loaded CI runner: 3 s on a good run, 5.7 s on a loaded one (CI run 49232606851).
   it("overlay_pins_snapshot_over_proposed_bytes", async () => {
     const validation = (await import(
       "../v2-manifest-validation.js"
@@ -608,7 +609,7 @@ describe("post-state input snapshot pin (7ca865ae8)", () => {
       changed === emptyFirst,
       "overlay with proposed bytes must move the pin",
     ).toBe(false);
-  });
+  }, 10_000);
 });
 
 describe("CI under policy v2 (220e5886d with c6e3e4462)", () => {
