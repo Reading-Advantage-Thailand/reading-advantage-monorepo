@@ -220,13 +220,13 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Record the failed diagnostic assertion before the guard exists. A generic next-intl error cannot satisfy it.
   - Verify that the full control still renders. Keep the negative fixture separate from production.
   - Evidence: `red-tests-2-3.md`; targeted Jest exits 1 only at the diagnostic assertion (`MISSING_MESSAGE` lacks the required route), 58 assertions pass; check-types and eslint exit 0.
-- [~] Task 2.4: Green — Reading runtime guard.
-  - Blocked (Green, 2026-12-14): `--assert-groups --app reading` exits 1 (the capture code in `providers.test.tsx` records only the root boundary per route). Mutation rows `chain` and `control` cannot record (the test titles end in ` in <locale>`). Both need a Mid Red retry. See `jr-green-*.log` of run 11240.
+- [x] Task 2.4: Green — Reading runtime guard. 29a729170, f6133e6af
   - Implement the route-aware diagnostic in the test harness. Require every unmodified route to pass.
   - Repeat Task 2.1. Run the Reading capture command.
   - Run `node "$T/measure.mjs" --assert-groups --app reading` and `node "$T/measure.mjs" --compare --app reading` separately.
   - Require both commands to exit zero. Run each Reading mutation row separately.
   - Run `node "$T/mutations.mjs" --check reading`. Require exit zero.
+  - Evidence: at `38bd54152`, Task 2.1 command exit 0 (55 passed); capture exit 0; `measure.mjs --assert-groups --app reading` exit 0 and `--compare --app reading` exit 0 (T-1, T-2, T-3 hold; result in `after.md`); all 19 `mutations.mjs --run reading` rows exit 0 and `--check reading` exit 0 (`mutations-reading.json`); full Reading jest exit 0 (1948 passed, 14 skipped); `check-types` exit 0; eslint exit 0. Evidence class: provider integrity, source guard and mutation evidence (app tests); measurement of captured boundary objects.
 - [x] Task: Measure - User Manual Verification 'Phase 2: Reading Advantage' (Protocol in workflow.md). b234571
   - Evidence: agent jsdom check, `phase2-verification.md` at b234571 (th and vi, `student/dashboard`, `student/read`, `student/lesson/[articleId]`: 0 differences, 0 empty labels, 0 raw keys, 0 errors).
   - Close this check with the agent’s jsdom comparison and its recorded results. Task 4.3 supplies browser evidence.
@@ -235,7 +235,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 3: Primary Advantage
 
-- [ ] Task 3.1: Red — Primary selection and coverage.
+- [~] Task 3.1: Red — Primary selection and coverage.
   - Replace `keeps the provider at the root layout in the original chain` in `providers.test.tsx`.
   - Name its replacement `puts a provider in each nested layout of the plan table`.
   - Require `nestedProviderLayouts(routes)` to equal the nested Primary layouts in the production file table.
