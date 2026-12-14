@@ -1,0 +1,31 @@
+jr-green run 11264, Phase 3 Task 3.4. Red model: openai/gpt-6-luna#high (Task 3.3 Red, run 11276). Coder subagent: not used. Route: claude-agent/sonnet#high.
+phase_base_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. role_base_sha: bef5357bd3bbb55889c8df9504efdc8989d0e014 (the HEAD named in the brief). HEAD after the harness commit: 416e5703e1bcad1e647ee8e4f5f797bb816b8bbf.
+Status: blocked by a TEST defect in the Primary capture. Task 3.4 stays [~]. No mutation row was run, and no plan, after.md or phase3-verification change was made.
+
+Done:
+- Commit 416e5703e adds the branch diagnostic to the test harness: apps/primary-advantage/test-support/i18n-namespaces/route-diagnostic.ts, apps/primary-advantage/vitest.i18n-route-diagnostic.ts, and the setupFiles line in apps/primary-advantage/vitest.config.ts. The setup file wraps NextIntlClientProvider (vi.doMock of next-intl) only when the test path contains /__tests__/i18n-namespaces/. The wrapper decorates the error that reaches the suite's own onError. It adds the route and the prefix to a MISSING_MESSAGE error. next-intl is external to Vitest, so a mock of use-intl/react (the Reading approach) would not apply.
+- vitest run i18n-namespaces: exit 0 (3 files, 53 passed), including 'identifies the route and game branch'.
+- vitest run time-zone.test.ts: exit 0 (3 passed).
+- full Primary vitest run: exit 0 (406 files, 2953 passed). check-types: exit 0. eslint on the three files: exit 0.
+- Capture command (I18N_CAPTURE_DIR set, vitest run i18n-namespaces/providers): exit 0 (26 passed).
+- node measure.mjs --compare --app primary: exit 0, but see the defect: it measured the root boundary only.
+- node measure.mjs --assert-groups --app primary: exit 1.
+
+TEST defect (not edited):
+File apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx, the capture test 'writes the Primary provider capture', lines 1089-1096 (the loop that builds rows). It takes boundaries from originalChain(locale), which holds one boundary (the root provider), and pushes the same one boundary to every route row. The split chain is not captured. The Reading capture uses splitRouteBoundaries(locale, r.chain) (Reading providers.test.tsx:645). Primary has the equivalent renderSplitRoute(locale, chain) (line 682), which returns only the final context, so a per-layout boundary helper is needed.
+assert-groups output (first lines): 'primary en student/avatar (app/[locale]/(student)/student/avatar/page.tsx): 1 boundaries for a chain of 2'; '...: the route union differs from the expected chain groups'; '...: the named exception TeacherStudents is absent'; '... 1460 more'. The failure is the same for every nested route and locale.
+Consequence: the --compare numbers are not valid evidence for T-3. They count only the root selection, not the nested additions. The Primary mutation rows, --check primary, after.md and the manual jsdom line must wait for the corrected capture.
+
+MEASURE_AGENT_RESULT
+run_id: 11264
+role: jr-green
+status: blocked
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: 416e5703e
+tests_run: vitest i18n-namespaces exit 0 (53 passed); time-zone.test.ts exit 0 (3 passed); full primary vitest exit 0 (2953 passed); check-types exit 0; eslint exit 0; capture exit 0 (26 passed); measure.mjs --compare --app primary exit 0 (invalid evidence, root boundary only); measure.mjs --assert-groups --app primary exit 1 (1 boundary for a chain of 2); mutations not run; role gate not run
+files_changed: apps/primary-advantage/{test-support/i18n-namespaces/route-diagnostic.ts,vitest.i18n-route-diagnostic.ts,vitest.config.ts}
+plan_updates: none. Task 3.4 stays [~].
+known_failures: capture records one boundary per route, not one per layout (providers.test.tsx:1089-1096)
+handoff: Request a Mid Red retry for Task 3.3: the capture test must record one boundary per layout of the chain (the root selection, then each nested addition, as Reading does with splitRouteBoundaries), so that measure.mjs --assert-groups --app primary and --compare --app primary measure the split providers. Then rerun Green 3.4 from the harness commit 416e5703e: it needs the capture, both measure commands, the mutation rows (p- rows of sections 6 and 7), --check primary, after.md, the jsdom manual check and the gate. Facts changed: none.
+END_MEASURE_AGENT_RESULT

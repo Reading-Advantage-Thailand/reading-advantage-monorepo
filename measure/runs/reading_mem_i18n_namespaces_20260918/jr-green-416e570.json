@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_id": 11264,
+  "role": "jr-green",
+  "status": "blocked",
+  "summary": "The route diagnostic harness is committed. The Primary capture test records one boundary per route, so assert-groups fails. This is a test defect.",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "head_at_gate": "416e5703e1bcad1e647ee8e4f5f797bb816b8bbf",
+  "red_model": "openai/gpt-6-luna#high",
+  "commits": ["416e5703e"],
+  "blocking_findings": [
+    "providers.test.tsx:1089-1096 capture records only the root boundary; measure.mjs --assert-groups --app primary reports '1 boundaries for a chain of 2'"
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "vitest run i18n-namespaces exit 0 (53 passed)",
+    "vitest run time-zone.test.ts exit 0 (3 passed)",
+    "full primary vitest exit 0 (2953 passed)",
+    "primary check-types exit 0",
+    "eslint exit 0",
+    "capture exit 0",
+    "measure.mjs --assert-groups --app primary exit 1",
+    "measure.mjs --compare --app primary exit 0 (root boundary only)"
+  ],
+  "commands": [
+    "pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces",
+    "pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts",
+    "pnpm --dir apps/primary-advantage exec vitest run",
+    "pnpm --dir apps/primary-advantage check-types",
+    "node measure.mjs --assert-groups --app primary",
+    "node measure.mjs --compare --app primary"
+  ],
+  "changed_files": [
+    "apps/primary-advantage/test-support/i18n-namespaces/route-diagnostic.ts",
+    "apps/primary-advantage/vitest.i18n-route-diagnostic.ts",
+    "apps/primary-advantage/vitest.config.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "mid-red",
+  "confidence": "high"
+}
