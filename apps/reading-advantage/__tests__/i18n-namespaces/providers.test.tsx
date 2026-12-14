@@ -35,8 +35,11 @@ jest.mock("@reading-advantage/auth-client", () => ({
   useAuth: () => ({ login: jest.fn(), isLoading: false }),
 }));
 jest.mock("@/components/providers/trpc-provider", () => ({ TRPCProvider: ({ children }: { children: ReactNode }) => children }));
+jest.mock("@/lib/auth-guard", () => ({ requireUser: jest.fn() }));
 
 import RootLayout from "@/app/[locale]/layout";
+import AppLayout from "@/components/shared/app-layout";
+import { requireUser } from "@/lib/auth-guard";
 import { LocaleProvider } from "@/components/providers/locale-provider";
 import { mergeMessages } from "@/components/providers/namespace-messages";
 import { UserSignInForm } from "@/components/user-signin-form";
@@ -221,6 +224,13 @@ function renderConsumerTree(
     const heading = container.querySelector("h1");
     if (heading) fireEvent.click(heading);
   }
+  for (const selector of ["#onborda-language button", "#onborda-usermanu button"]) {
+    const trigger = container.querySelector(selector);
+    if (trigger) {
+      fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" });
+      fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    }
+  }
   const result = { errors, text: document.body.textContent ?? "" };
   unmount();
   return result;
@@ -284,11 +294,11 @@ describe("Reading original providers", () => {
       expect(await renderConsumer(locale, authRoute.chain, <UserSignInForm />)).toEqual(
         renderControlConsumer(locale, effective, <UserSignInForm />),
       );
-      expect(await renderConsumer(locale, sharedRoute.chain, <LocaleSwitcher />)).toEqual(
-        renderControlConsumer(locale, effective, <LocaleSwitcher />),
-      );
       const localeMenu = await renderConsumer(locale, sharedRoute.chain, <LocaleSwitcher />);
+      const controlLocaleMenu = renderControlConsumer(locale, effective, <LocaleSwitcher />);
+      expect(localeMenu).toEqual(controlLocaleMenu);
       expect(localeMenu.text).toContain("English");
+      expect(controlLocaleMenu.text).toContain("English");
       const originalFetch = globalThis.fetch;
       globalThis.fetch = jest.fn().mockResolvedValue({
         json: async () => ({ activityLogs: [] }),
@@ -320,20 +330,27 @@ describe("Reading original providers", () => {
       const effective = await effectiveMessages(locale);
       for (const site of clientSites) {
         const routeNames = site.clientRoutes ?? [];
-        const route = routes.find((candidate) =>
-          routeNames.includes(`${candidate.route} (${candidate.kind})`) ||
-          routeNames.includes(`${candidate.route} (${candidate.kind}, layout)`),
-        );
-        if (!route) {
-          if (site.clientLayouts?.length) {
-            const layout = site.clientLayouts[0];
-            const layoutRoute = routes.find((candidate) => candidate.chain.includes(layout));
-            if (!layoutRoute) throw new Error(`no route for client site ${site.id} (${layout})`);
-            await compareSite(site, locale, layoutRoute, effective);
+        const siteRoutes = routeNames.map((name) => {
+          const match = name.match(/^(.*) \(([^)]+)\)$/);
+          if (!match) throw new Error(`invalid inventory route "${name}" for client site ${site.id}`);
+          const route = routes.find((candidate) =>
+            candidate.route === match[1] &&
+            candidate.kind === match[2] &&
+            (site.clientLayouts?.length === 0 || candidate.chain.some((layout) => site.clientLayouts?.includes(layout))),
+          );
+          if (!route) throw new Error(`no route for client site ${site.id} (${name})`);
+          return route;
+        });
+        if (siteRoutes.length === 0) {
+          for (const layout of site.clientLayouts ?? []) {
+            const route = routes.find((candidate) => candidate.chain.includes(layout));
+            if (!route) throw new Error(`no route for client site ${site.id} (${layout})`);
+            siteRoutes.push(route);
           }
-          continue;
         }
-        await compareSite(site, locale, route, effective);
+        const uniqueRoutes = [...new Map(siteRoutes.map((route) => [route.chain.join(" -> "), route])).values()];
+        if (uniqueRoutes.length === 0) throw new Error(`client site ${site.id} has no route or layout`);
+        for (const route of uniqueRoutes) await compareSite(site, locale, route, effective);
       }
     }
   });
@@ -350,13 +367,31 @@ describe("Reading original providers", () => {
         renderControlConsumer(locale, effective, assignment),
       );
       const exceptionalSignIn = <SignInErrorHandler />;
-      expect(await renderConsumer(locale, authRoute.chain, exceptionalSignIn)).toEqual(
-        renderControlConsumer(locale, effective, exceptionalSignIn),
-      );
+      const signInError = await renderConsumer(locale, authRoute.chain, exceptionalSignIn);
+      expect(signInError.text.length).toBeGreaterThan(0);
+      expect(signInError).toEqual(renderControlConsumer(locale, effective, exceptionalSignIn));
       for (const role of ["STUDENT", "TEACHER", "ADMIN"] as const) {
         const account = <UserAccountNav user={{ id: "fixture-user", name: "Fixture", role, email: "fixture@example.test", cefrLevel: "A1" }} />;
         expect(await renderConsumer(locale, studentRoute.chain, account)).toEqual(
           renderControlConsumer(locale, effective, account),
+        );
+        const roleRoute = role === "STUDENT" ? studentRoute : routes.find((route) =>
+          route.route === (role === "TEACHER" ? "teacher/dashboard" : "admin/dashboard") && route.kind === "page");
+        if (!roleRoute) throw new Error(`missing ${role.toLowerCase()} shell route`);
+        (requireUser as jest.Mock).mockResolvedValue({
+          id: "fixture-user",
+          role,
+          name: "Fixture",
+          display_name: "Fixture",
+          email: "fixture@example.test",
+          xp: 0,
+          level: 1,
+          cefr_level: "A1",
+          license_id: null,
+        });
+        const shell = await AppLayout({ mainNavConfig: [], disableSidebar: true, disableLeaderboard: true, disableProgressBar: true });
+        expect(await renderConsumer(locale, roleRoute.chain, shell)).toEqual(
+          renderControlConsumer(locale, effective, shell),
         );
       }
     }
@@ -565,7 +600,7 @@ async function compareSite(
     const split = await renderConsumer(locale, route.chain, probe);
     const control = renderControlConsumer(locale, effective, probe);
     if (JSON.stringify(split) !== JSON.stringify(control)) {
-      throw new Error(`locale ${locale}, route ${route.route}, site ${site.id}, path ${path}: split differs from control`);
+      throw new Error(`locale ${locale}, route ${route.route} (${route.chain.join(" -> ")}), site ${site.id}, path ${path}: split differs from control`);
     }
   }
 }
