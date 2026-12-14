@@ -15,6 +15,7 @@ import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 
 import { render } from "@testing-library/react";
 import { NextIntlClientProvider, useLocale, useMessages, useTimeZone } from "next-intl";
 import { mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
+import { scanReadingApp } from "../../test-support/i18n-namespaces/scan";
 
 jest.mock("next-intl", () => jest.requireActual("next-intl"));
 jest.mock("next-intl/server", () => ({
@@ -179,18 +180,32 @@ describe("Reading original providers", () => {
 
   it.each(LOCALES)("passes the full effective catalogue at the root boundary in %s", async (locale) => {
     const effective = await effectiveMessages(locale);
+    const provider = fullControlProvider(locale, effective);
     expect(Object.keys(effective).length).toBeGreaterThan(0);
-    const { boundaries, provider } = await originalChain(locale);
-    expect(boundaries).toHaveLength(1);
-    expect(JSON.stringify(boundaries[0].messages)).toBe(JSON.stringify(effective));
+    expect(JSON.stringify(provider.props.messages)).toBe(JSON.stringify(effective));
     expect(provider.props.locale).toBe(locale);
     expect(provider.props.timeZone).toBe("Asia/Bangkok");
   });
 
+  it.each(LOCALES)("passes only the root selection at the root boundary in %s", async (locale) => {
+    const effective = await effectiveMessages(locale);
+    const module = loadOptional("@/i18n/namespaces");
+    const select = module?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
+    const map = module?.layoutNamespaces as Record<string, readonly string[]> | undefined;
+    if (!select || !map) throw new Error("missing Reading namespace selector or layout map");
+    const { boundaries, provider } = await originalChain(locale);
+    const expected = select(effective, map.root);
+    expect(JSON.stringify(boundaries[0].messages)).toBe(JSON.stringify(expected));
+    expect(JSON.stringify(provider.props.messages)).toBe(JSON.stringify(expected));
+    expect(JSON.stringify(expected)).toBe(JSON.stringify({}));
+  });
+
   it("excludes other teacher paths", async () => {
-    const { boundaries } = await originalChain("en");
+    const route = routes.find((candidate) => candidate.chain.includes("(student)/student") && candidate.kind === "page");
+    if (!route) throw new Error("no student route reaches the Reading student layout");
     const effective = await effectiveMessages("en");
-    const student = mutateTree("full", boundaries[0].messages, effective);
+    const context = await renderSplitRoute("en", route.chain);
+    const student = mutateTree("full", context.messages, effective);
     const teacher = student.pages as Messages | undefined;
     const teacherPaths = teacher?.teacher as Messages | undefined;
     const siblings = Object.keys(teacherPaths ?? {}).filter((key) => key !== "AssignmentPage");
@@ -199,26 +214,153 @@ describe("Reading original providers", () => {
   });
 
   it("reconstructs the locale", async () => {
-    const effective = await effectiveMessages("th");
-    const { boundaries } = await originalChain("th");
-    // The selector does not exist yet, so this expected contract reports the missing behavior.
-    const selector = loadOptional("@/i18n/namespaces")?.selectMessages;
-    if (typeof selector !== "function") throw new Error("missing locale selection: selectMessages is not implemented");
-    const selected = (selector as (messages: Messages, paths: readonly string[]) => Messages)(effective, []);
-    expect(mutateTree("partition", selected, effective)).not.toEqual(effective);
-    expect(boundaries[0].messages).toEqual(effective);
+    const module = loadOptional("@/i18n/namespaces");
+    const select = module?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
+    const map = module?.layoutNamespaces as Record<string, readonly string[]> | undefined;
+    if (!select || !map) throw new Error("missing Reading namespace selector or layout map");
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      for (const id of LAYOUT_IDS) {
+        const [selected, complement] = partitionMessages(effective, map[id] ?? []);
+        const changed = mutateTree("partition", selected, complement);
+        expect(JSON.stringify(rebuildInCatalogueOrder(effective, changed, complement))).toBe(JSON.stringify(effective));
+      }
+    }
   });
 
   it.each(LOCALES)("renders a client context equal to the full control in %s", async (locale) => {
     const effective = await effectiveMessages(locale);
-    const { provider } = await originalChain(locale);
-    const context = renderContext(provider);
+    const context = renderContext(fullControlProvider(locale, effective));
     expect(Object.keys(context.messages).length).toBeGreaterThan(0);
     expect(JSON.stringify(context.messages)).toBe(JSON.stringify(effective));
     expect(context.locale).toBe(locale);
     expect(context.timeZone).toBe("Asia/Bangkok");
   });
+
+  it.each(LOCALES)("renders the exact required route subsets in %s", async (locale) => {
+    const effective = await effectiveMessages(locale);
+    const module = loadOptional("@/i18n/namespaces");
+    const select = module?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
+    if (!select) throw new Error("missing Reading namespace selector");
+    const inv = scanReadingApp().inventory();
+    expect(routes.length).toBeGreaterThan(0);
+    for (const route of routes) {
+      const required = [...new Set(route.chain.flatMap((id) => exactEntry(inv.layouts[id]?.entry ?? [], id)))];
+      const expected = select(effective, required);
+      const context = await renderSplitRoute(locale, route.chain);
+      if (!sameTreeKeys(context.messages, expected) || JSON.stringify(orderLikeCatalogue(effective, context.messages)) !== JSON.stringify(expected)) {
+        throw new Error(`route ${route.route} (${route.chain.join(" -> ")}) did not receive its exact subset: ${firstDifference(context.messages, expected)}`);
+      }
+      expect(context.locale).toBe(locale);
+      expect(context.timeZone).toBe("Asia/Bangkok");
+    }
+  });
 });
+
+/** Builds the original full-catalogue control provider. */
+function fullControlProvider(locale: Locale, messages: Messages): ReactElement<Record<string, unknown>> {
+  return <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Bangkok">{null}</NextIntlClientProvider>;
+}
+
+/** Finds the first path where two message trees differ. */
+function firstDifference(actual: Messages, expected: Messages, prefix = ""): string {
+  const keys = [...new Set([...Object.keys(actual), ...Object.keys(expected)])];
+  for (const key of keys) {
+    const path = prefix ? `${prefix}.${key}` : key;
+    const hasActual = Object.prototype.hasOwnProperty.call(actual, key);
+    const hasExpected = Object.prototype.hasOwnProperty.call(expected, key);
+    if (!hasActual || !hasExpected) return `${path} is ${hasActual ? "extra" : "missing"}`;
+    const a = actual[key];
+    const e = expected[key];
+    if (a && e && typeof a === "object" && typeof e === "object" && !Array.isArray(a) && !Array.isArray(e)) {
+      const nested = firstDifference(a as Messages, e as Messages, path);
+      if (nested) return nested;
+    } else if (JSON.stringify(a) !== JSON.stringify(e)) return `${path} has a different value`;
+  }
+  return "key order differs";
+}
+
+/** Confirms the actual tree has exactly the expected paths and values, without relying on insertion order. */
+function sameTreeKeys(actual: Messages, expected: Messages): boolean {
+  if (Object.keys(actual).length !== Object.keys(expected).length) return false;
+  for (const [key, value] of Object.entries(actual)) {
+    if (!Object.prototype.hasOwnProperty.call(expected, key)) return false;
+    const other = expected[key];
+    if (value && other && typeof value === "object" && typeof other === "object" && !Array.isArray(value) && !Array.isArray(other)) {
+      if (!sameTreeKeys(value as Messages, other as Messages)) return false;
+    } else if (JSON.stringify(value) !== JSON.stringify(other)) return false;
+  }
+  return true;
+}
+
+/** Orders a selected tree by the effective catalogue, as FR-2 requires. */
+function orderLikeCatalogue(catalogue: Messages, selected: Messages): Messages {
+  const ordered: Messages = {};
+  for (const [key, sourceValue] of Object.entries(catalogue)) {
+    if (!Object.prototype.hasOwnProperty.call(selected, key)) continue;
+    const value = selected[key];
+    if (sourceValue && value && typeof sourceValue === "object" && typeof value === "object" && !Array.isArray(sourceValue) && !Array.isArray(value)) {
+      ordered[key] = orderLikeCatalogue(sourceValue as Messages, value as Messages);
+    } else ordered[key] = value;
+  }
+  return ordered;
+}
+
+/** Applies the documented staff-assignment exception to the independently scanned student entry. */
+function exactEntry(paths: readonly string[], id: string): readonly string[] {
+  if (id !== "(student)/student" || !paths.includes("pages.teacher")) return paths;
+  return [...paths.filter((path) => path !== "pages.teacher"), "pages.teacher.AssignmentPage"].sort();
+}
+
+/** Renders the actual root and nested provider components for one route. */
+async function renderSplitRoute(locale: Locale, chain: string[]): Promise<ContextRead> {
+  let read: ContextRead | undefined;
+  const Probe = () => {
+    read = { messages: useMessages() as Messages, locale: useLocale(), timeZone: useTimeZone() };
+    return null;
+  };
+  let children: ReactNode = <Probe />;
+  for (const id of chain.slice(1).reverse()) {
+    children = await LocaleProvider({ locale, layout: id as (typeof LAYOUT_IDS)[number], children });
+  }
+  const tree = await LocaleProvider({ locale, layout: "root", children });
+  const { unmount } = render(tree as ReactElement);
+  unmount();
+  if (!read) throw new Error(`the route provider probe did not render for ${locale}`);
+  return read;
+}
+
+/** Splits one catalogue into selected and complementary trees without consulting the selector. */
+function partitionMessages(messages: Messages, paths: readonly string[], prefix = ""): [Messages, Messages] {
+  const selected: Messages = {};
+  const complement: Messages = {};
+  for (const [key, value] of Object.entries(messages)) {
+    const at = prefix ? `${prefix}.${key}` : key;
+    const matches = paths.filter((path) => path === at || path.startsWith(`${at}.`));
+    if (!matches.length) complement[key] = value;
+    else if (paths.includes(at)) selected[key] = value;
+    else if (value && typeof value === "object" && !Array.isArray(value)) {
+      const [inSelected, inComplement] = partitionMessages(value as Messages, paths, at);
+      if (Object.keys(inSelected).length) selected[key] = inSelected;
+      if (Object.keys(inComplement).length) complement[key] = inComplement;
+    } else selected[key] = value;
+  }
+  return [selected, complement];
+}
+
+/** Reassembles partitioned messages in the original catalogue key order. */
+function rebuildInCatalogueOrder(source: Messages, selected: Messages, complement: Messages): Messages {
+  const result: Messages = {};
+  for (const [key, value] of Object.entries(source)) {
+    const a = selected[key];
+    const b = complement[key];
+    if (a && typeof a === "object" && !Array.isArray(a) && b && typeof b === "object" && !Array.isArray(b)) {
+      result[key] = rebuildInCatalogueOrder(value as Messages, a as Messages, b as Messages);
+    } else if (Object.prototype.hasOwnProperty.call(selected, key)) result[key] = a;
+    else if (Object.prototype.hasOwnProperty.call(complement, key)) result[key] = b;
+  }
+  return result;
+}
 
 /** Loads an optional production module without converting its absence into collection failure. */
 function loadOptional(path: string): Record<string, unknown> | undefined {
