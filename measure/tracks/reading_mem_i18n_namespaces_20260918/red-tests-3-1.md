@@ -48,3 +48,44 @@ All commands ran through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-
 Commit `165b6e60b7ac51e8b959c4790bd8faafe0a28732` contains the Primary tests only.
 It changes `source.test.ts`, `providers.test.tsx`, and `time-zone.test.ts`.
 No production source or test-support file changed.
+
+## Retry
+
+Retry base: `100e92f4578bec429b386d0282a79b0b6243ad26`. The Green production changes remained uncommitted.
+The retry changed only `source.test.ts` and `providers.test.tsx`, in commit `01020434655004bfb8ccf2b013d2bb02ba4cffd3`.
+
+### Corrections verified against FR-1, FR-2, and the plan
+
+1. Removed the unconditional `usePathname` expectation. `mutateSource` now supplies that edge only for the `pathname` hook.
+2. Added a `getMessages()` mock backed by the real request config. Each root-layout call sets its locale first, so the Vietnamese public overlay remains in the test path. Root assertions compare the selected root with a separate full-catalogue control.
+3. Allowed exactly one unresolved scanner site: `useMessages()` in `components/providers/namespace-messages.tsx`. FR-1 requires this client-wrapper read. The test still rejects every other unresolved site.
+
+### Retry verification
+
+| Command | Result |
+|---|---|
+| `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces` | Exit 0; 43 tests passed. |
+| `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts` | Exit 0; 3 tests passed. |
+| `pnpm --dir apps/primary-advantage check-types` | Exit 0. |
+| ESLint on the three changed test files | Exit 0. |
+
+All four commands ran through `heavy-run.sh`.
+
+The ten Task 3.1 mutation rows each passed unmutated and failed only their named test under mutation at retry HEAD:
+
+| Hook | Required failing title |
+|---|---|
+| `entry` | `matches every layout entry exactly` |
+| `pathname` | `selects by layout id, not by pathname` |
+| `audience` | `keeps both report audiences` |
+| `dynamic` | `covers both cloze scopes` |
+| `full` | `requires explicit root messages` |
+| `map` | `excludes admin groups` |
+| `partition` | `reconstructs the locale` |
+| `server` | `excludes server translations` |
+| `unknown` | `rejects unknown scopes` |
+| `unscoped` | `finds the unscoped game translator` |
+
+The earlier Red run also had `puts a provider in each nested layout of the plan table` and
+`passes explicit root messages with the time zone`. Both now pass with Green's working-tree changes.
+Neither title has a Task 3.1 mutation row. No production mutation or workspace stash was used.

@@ -235,7 +235,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 3: Primary Advantage
 
-- [x] Task 3.1: Red — Primary selection and coverage. 165b6e60b
+- [x] Task 3.1: Red — Primary selection and coverage. 165b6e60b, 01020434655004bfb8ccf2b013d2bb02ba4cffd3
   - Evidence: `red-tests-3-1.md`; the targeted time-zone test exited 1 only at the missing explicit `messages` assertion. The namespace command exited 1 with 11 named missing-selection, nested-provider, full-inheritance and partition failures. `check-types` and eslint exited 0.
   - Replace `keeps the provider at the root layout in the original chain` in `providers.test.tsx`.
   - Name its replacement `puts a provider in each nested layout of the plan table`.
