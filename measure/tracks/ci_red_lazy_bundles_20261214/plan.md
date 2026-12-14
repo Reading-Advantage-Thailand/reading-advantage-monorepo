@@ -30,7 +30,7 @@ Gates: Light card. No spec, no review, no phase gates.
 
   - The trap stopped the server and removed the container and `.next/bundle-fix`. Docker listed no matching container. `ss` showed no listeners on 3111 or 5544.
   - `next typegen` succeeded. `next-env.d.ts` imports `.next/types/` and contains no `bundle-fix`.
-- [b] 1.3 Push master and show CI green for the pushed sha deferred:daniel Task 1.3
+- [~] 1.3 Push master and show CI green for the pushed sha: CI run 49249809663 green at 38a08194d; app check skipped (no app affected).
   - Evidence: Push held: HEAD would select www-reading-advantage (direct production deploy) because of packages/ui/src/; a deploy is the owner gate; the CI timeout fix (3 tests, 10 s) is committed locally in 591e86661, 3fbad3855, 5cc9d1bac; CI run 49232606851 is red on three timeouts (the repair push bd729c765)
   - Evidence: Three tests exceeded 5 s in CI run 49232606851 (5,336 to 5,714 ms). They took 2,966 to 3,419 ms in the last green run and 592 to 1,687 ms locally. Commit 3fbad3855 sets a 10 s timeout for these three tests.
 - [ ] 1.4 Close the card with evidence
