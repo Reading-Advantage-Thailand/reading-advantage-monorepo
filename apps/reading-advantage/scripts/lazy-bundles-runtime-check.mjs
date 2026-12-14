@@ -8,9 +8,9 @@
 // `docker exec -i <container> psql` (the docker command is podman with a docker front end). No database
 // driver runs in this app. The container is started by the evidence steps with POSTGRES_PASSWORD=pw and
 // no POSTGRES_DB, so psql uses the postgres database and the postgres role with trust auth inside the
-// container. The script passes no password and reads or sets no PG* variable.
-// It stops with exit 2 when it gets --db-url, a postgres URL argument, DATABASE_URL, DIRECT_DATABASE_URL, or any
-// non-empty PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD, PGSERVICE, PGOPTIONS, PGSSLMODE, or PGPASSFILE.
+// container. The script passes only PATH and HOME to docker.
+// It stops with exit 2 for --db-url, a postgres URL argument, or a non-empty database variable:
+// DATABASE_URL, DIRECT_DATABASE_URL, POSTGRES_PASSWORD, POSTGRES_USER, POSTGRES_DB, or any PG* name.
 // --base accepts only http or https on localhost, 127.0.0.1, or [::1].
 // Environment fallbacks: LAZY_CHECK_BASE, LAZY_CHECK_DIST, LAZY_CHECK_ARTICLE, LAZY_CHECK_USER,
 // LAZY_CHECK_USERNAME, LAZY_CHECK_PASSWORD.
@@ -108,15 +108,9 @@ const BASE_PROTOCOLS = new Set(["http:", "https:"]);
 const DATABASE_ENV_NAMES = [
   "DATABASE_URL",
   "DIRECT_DATABASE_URL",
-  "PGHOST",
-  "PGPORT",
-  "PGDATABASE",
-  "PGUSER",
-  "PGPASSWORD",
-  "PGSERVICE",
-  "PGOPTIONS",
-  "PGSSLMODE",
-  "PGPASSFILE",
+  "POSTGRES_PASSWORD",
+  "POSTGRES_USER",
+  "POSTGRES_DB",
 ];
 
 /** The one database target of the runtime check: the throwaway container of the evidence steps. */
@@ -169,7 +163,7 @@ function stderrHead(stderr) {
 
 /**
  * Runs docker exec and returns psql's output and exit status.
- * The SQL goes to stdin because psql reads it with `-f -`.
+ * The SQL goes to stdin.
  * @param input The child arguments, SQL for stdin, and environment.
  * @param input.args Arguments for docker.
  * @param input.stdin SQL text sent to psql on stdin.
@@ -202,9 +196,8 @@ function spawnDocker({ args, stdin, env }) {
  */
 export function createPsqlClient({ run = spawnDocker, env = process.env } = {}) {
   const childEnv = {};
-  for (const [key, value] of Object.entries(env)) {
-    if (key.startsWith("PG") || key === "DATABASE_URL" || key === "DIRECT_DATABASE_URL") continue;
-    childEnv[key] = value;
+  for (const key of ["PATH", "HOME"]) {
+    if (env[key] !== undefined) childEnv[key] = env[key];
   }
   return {
     /** No-op: psql opens one connection per query. */
@@ -254,7 +247,9 @@ function validateRunInput({ argv, env }) {
   if (argv.some((word) => word === "--db-url" || word.startsWith("--db-url=") || /^postgres(ql)?:/i.test(word))) {
     throw new Error("the script takes no database URL: it uses only the fixed disposable target");
   }
-  const named = DATABASE_ENV_NAMES.filter((name) => env[name]);
+  const named = Object.keys(env).filter((name) =>
+    env[name] && (name.startsWith("PG") || DATABASE_ENV_NAMES.includes(name)),
+  );
   if (named.length > 0) {
     throw new Error(`the environment must not name a database: unset ${named.join(", ")}`);
   }

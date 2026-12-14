@@ -47,6 +47,39 @@ function runModule(body: string, data?: unknown): ModuleResult {
 }
 
 describe("lazy bundles psql client", () => {
+  it("passes only PATH and HOME to docker", () => {
+    const result = runModule(`
+      let captured;
+      const run = async ({ env }) => {
+        captured = env;
+        return { stdout: "[]", code: 0 };
+      };
+      await mod.createPsqlClient({ run, env: DATA }).query("SELECT 1");
+      return { captured };
+    `, { PATH: "/bin", HOME: "/home/u", POSTGRES_PASSWORD: "secret", API_TOKEN: "token", PGSSLCERT: "cert", DOCKER_HOST: "remote" });
+    expect(result.captured).toEqual({ PATH: "/bin", HOME: "/home/u" });
+  });
+
+  it("refuses additional database variables before any client access", () => {
+    const names = [
+      "PGSSLCERT", "PGSERVICEFILE", "PGSSLKEY", "PGSSLROOTCERT", "PGSSLCRL",
+      "PGHOSTADDR", "PGAPPNAME", "PGCONNECT_TIMEOUT", "PGCLIENTENCODING",
+      "PGCHANNELBINDING", "PGTARGETSESSIONATTRS", "PGFUTURE",
+      "POSTGRES_PASSWORD", "POSTGRES_USER", "POSTGRES_DB",
+    ];
+    const result = runModule(`
+      const rows = [];
+      for (const name of DATA) {
+        const events = [];
+        const deps = new Proxy({}, { get(_, key) { events.push(key); throw Error(name); } });
+        const code = await mod.main({ argv: ["--base", "http://localhost:3111"], env: { [name]: "x" }, deps });
+        rows.push({ name, code, events });
+      }
+      return { rows };
+    `, names);
+    expect(result.rows).toEqual(names.map((name) => ({ name, code: 2, events: [] })));
+  });
+
   it("rewrites $n placeholders to psql variables and passes values as -v arguments", () => {
     const result = runModule(`
       const inv = mod.psqlInvocation("SELECT id FROM users WHERE id = $1 AND name = $2", ["u1", "o'brien; DROP TABLE users"]);
