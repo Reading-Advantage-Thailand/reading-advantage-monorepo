@@ -103,3 +103,59 @@ The shared `HEAD` moved while Phase 3 sessions committed. The mutation rows ran 
 The restricted proof command compared the pinned SHA with main `HEAD` for `apps/reading-advantage`, `packages`, `measure.mjs`, `mutations.mjs`, and `tooling.test.mjs`. It exited 0 and printed no diff. The separate inventory stat showed 32 insertions and 3 deletions. inventory.mjs is outside the mutation inputs: it builds the walk matrix only (Primary-only change in 6aaffabac).
 
 All 19 rows passed `mutations.mjs --run` and `mutations.mjs --check` exited 0 at the pinned SHA. The JSON evidence was copied from the worktree and committed at `c15e60450d3f39148a18c95cbbf2621c39bbd00b`. The worktree was removed, and `git worktree prune` exited 0.
+
+## Review round 3 remediation
+
+Run `11251`, round 3. `phase_base_sha` is `b7462b25d9ea88eab0366e744d07e64437b39533`.
+The role began at `538f905437449b7e7f5b2483c34d5bc34962d7f0`.
+Only Reading tests and Measure evidence changed. No production source changed.
+
+| Guard | Test coverage |
+|---|---|
+| `checks every client hook site against its route control` | Reads inventory. It probes every reachable client path, route chain, and locale. It derives ICU arguments and compares text and errors. |
+| `renders shared and unscoped consumers like the full control` | Renders `UserSignInForm`, `LocaleSwitcher`, and both `RatingPopup` targets through route providers. It opens the locale menu and checks `English` on both sides. |
+| `renders assignment and role navigation consumers against route controls` | Renders `AssignDialog`, the exceptional sign-in error state, `AppLayout`, and `UserAccountNav` for student, teacher, and admin roles. |
+| `keeps sibling layout messages isolated across same-locale renders` | Resolves the student chain before the teacher chain. It compares each result with its own route selection. |
+| `excludes server translations` | Iterates every layout with server-only prefixes. The assertion does not stop after the first layout. |
+
+No mutation rows were added. The plan table does not list the inventory, consumer, sibling, or LocaleSwitcher guards.
+The existing `server` row covers the all-layout server exclusion test.
+
+| Command | Result |
+|---|---|
+| Focused Jest: `i18n-namespaces components/providers` | Exit 0; 4 suites and 60 tests passed. |
+| Reading capture: `i18n-namespaces/providers` with `I18N_CAPTURE_DIR` | Exit 0; 25 tests passed. The capture keeps one boundary per layout. |
+| `measure.mjs --assert-groups --app reading` | Exit 0; 475 cases passed, including 165 student-chain cases. |
+| `measure.mjs --compare --app reading` | Exit 0; no route grew in raw or gzip bytes. |
+| Full Reading Jest | Exit 0; 242 suites and 1,953 tests passed; 14 suites and 14 tests skipped. |
+| Changed-test eslint | Exit 0. |
+| Reading `check-types` | Exit 0. |
+| Inventory probe with all route alternatives | Exit 0; reachable client hook paths matched route controls. |
+| All 19 Reading mutation rows and `--check reading` | Exit 0 at `dcaf583debb1d6da2204cca1db12ec45cab1dcb3`. |
+
+### Temporary breakage proofs
+
+Run `11251` authorized temporary production mutations in the main checkout. Each proof changed `apps/reading-advantage/i18n/namespaces.ts`, ran one focused Jest test, then copied the saved original file back. No production mutation was committed.
+
+| Guard or consumer | Temporary break | Focused command | Failing test and first failure line | Restored |
+|---|---|---|---|---|
+| Inventory-derived probe loop | Removed `components.activityCharts` from `(system)/system`. | `jest --runInBand i18n-namespaces/providers --testNamePattern="checks every client hook site against its route control"` | `checks every client hook site against its route control` — `locale en, route system/dashboard (root -> (system)/system), site components/dashboard/activity-charts.tsx:236:6772, path components.activityCharts.events.activity: split differs from control` | Yes |
+| `AssignDialog` | Removed `pages.teacher.AssignmentPage` from `(student)/student`. | `jest --runInBand i18n-namespaces/providers --testNamePattern="renders assignment and role navigation consumers against route controls"` | `renders assignment and role navigation consumers against route controls` — `expect(received).toEqual(expected) // deep equality` | Yes |
+| `AppLayout` | Removed `components.mainNav` from `(teacher)/teacher`. | `jest --runInBand i18n-namespaces/providers --testNamePattern="renders assignment and role navigation consumers against route controls"` | `renders assignment and role navigation consumers against route controls` — `expect(received).toEqual(expected) // deep equality` | Yes |
+| `UserAccountNav` | Removed `components.userAccountNav` from `(student)/student`. | `jest --runInBand i18n-namespaces/providers --testNamePattern="renders assignment and role navigation consumers against route controls"` | `renders assignment and role navigation consumers against route controls` — `expect(received).toEqual(expected) // deep equality` | Yes |
+| Sign-in error handler | Removed `components.signInError` from `(auth)/auth`. | `jest --runInBand i18n-namespaces/providers --testNamePattern="renders assignment and role navigation consumers against route controls"` | `renders assignment and role navigation consumers against route controls` — `expect(received).toEqual(expected) // deep equality` | Yes |
+| `RatingPopup` | Removed `components.rate` from `(student)/student`. | `jest --runInBand i18n-namespaces/providers --testNamePattern="renders shared and unscoped consumers like the full control"` | `renders shared and unscoped consumers like the full control` — `expect(received).toEqual(expected) // deep equality` | Yes |
+| `UserSignInForm` | Removed `pages.signInForm` from `(auth)/auth`. | `jest --runInBand i18n-namespaces/providers --testNamePattern="renders shared and unscoped consumers like the full control"` | `renders shared and unscoped consumers like the full control` — `expect(received).toEqual(expected) // deep equality` | Yes |
+| LocaleSwitcher pointer interaction | Removed `components.localeSwitcher` from `(student)/student`. | `jest --runInBand i18n-namespaces/providers --testNamePattern="renders shared and unscoped consumers like the full control"` | `renders shared and unscoped consumers like the full control` — `expect(received).toEqual(expected) // deep equality` | Yes |
+| Sibling transition | Removed `components.aiInsights` from `(teacher)/teacher`. | `jest --runInBand i18n-namespaces/providers --testNamePattern="keeps sibling layout messages isolated across same-locale renders"` | `keeps sibling layout messages isolated across same-locale renders` — `expect(received).toEqual(expected) // deep equality` | Yes |
+| Server-only exclusion: `(auth)/auth` | Added `pages.signInPage` to the client entry. | `jest --runInBand i18n-namespaces/source --testNamePattern="excludes server translations"` | `excludes server translations` — `expect(received).not.toContain(expected) // indexOf` | Yes |
+| Server-only exclusion: `(index)` | Added `components.footer` and `components.loginButton` in separate runs. | `jest --runInBand i18n-namespaces/source --testNamePattern="excludes server translations"` | `excludes server translations` — `expect(received).not.toContain(expected) // indexOf` for both runs. | Yes |
+| Server-only exclusion: `(student)/settings` | Added `pages.settingsUserProfile` to the client entry. | `jest --runInBand i18n-namespaces/source --testNamePattern="excludes server translations"` | `excludes server translations` — `expect(received).not.toContain(expected) // indexOf` | Yes |
+| Server-only exclusion: `(system)/system` | Added `components.articleCard` to the client entry. | `jest --runInBand i18n-namespaces/source --testNamePattern="excludes server translations"` | `excludes server translations` — `expect(received).not.toContain(expected) // indexOf` | Yes |
+| Server-only exclusion: `(teacher)/teacher` | Added `components.articleCard` to the client entry. | `jest --runInBand i18n-namespaces/source --testNamePattern="excludes server translations"` | `excludes server translations` — `expect(received).not.toContain(expected) // indexOf` | Yes |
+
+The first `AppLayout` mutation passed because its test supplied an empty navigation list. That list did not render a translated navigation label. The test now supplies the `home` label, and the same temporary break fails at the named assertion. Test fix commit: `6ae5d0532d8288f1d38e00d0a74dd88f85d6f2b3`.
+
+The listed commands ran through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c`. Every proof exited 1 at the named assertion. The source file was restored after every run. The namespace suite, Reading type check, and changed-test eslint passed after the test fix.
+
+The final production diff check was `git diff --stat -- apps/reading-advantage packages`. It showed no Reading production changes. It showed existing unrelated edits in five `packages/advantage-play-kit-3d/src/` files; those edits were preserved.

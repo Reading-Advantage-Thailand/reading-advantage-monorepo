@@ -206,7 +206,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Preserve the `getMessages({ locale })` contract. Update `components/providers/locale-provider.test.tsx` for explicit selection.
   - Repeat Task 2.1. Require exit zero.
   - Evidence: at `e7b006098`, `jest --runInBand i18n-namespaces components/providers` exit 0 (59 passed), full Reading `jest --runInBand` exit 0 (1952 passed, 14 skipped), `check-types` exit 0, eslint on the changed files exit 0 (1 old warning). Evidence class: provider integrity and source guard (app tests).
-- [x] Task 2.3: Red — Reading runtime coverage. d2d3c16d4, 968386297, 5c4561ff8, 66da080b0c6308dff846552c05de6ce9118f483f, 3d447a3417eb69d097bfabd468a39329345ae91f, c6b70de3f20eff341c7ce963d6d6f459d07bc410, c15e60450d3f39148a18c95cbbf2621c39bbd00b, 7bb2f012e182130efe5303957aaecb63fa2c951e, 4acf6a4681084a686072ff2fca04c84e25db09aa
+- [x] Task 2.3: Red — Reading runtime coverage. d2d3c16d4, 968386297, 5c4561ff8, 66da080b0c6308dff846552c05de6ce9118f483f, 3d447a3417eb69d097bfabd468a39329345ae91f, c6b70de3f20eff341c7ce963d6d6f459d07bc410, c15e60450d3f39148a18c95cbbf2621c39bbd00b, 7bb2f012e182130efe5303957aaecb63fa2c951e, 4acf6a4681084a686072ff2fca04c84e25db09aa, 93899722b18c1becd34ccf3497503b00bf747019, 8c47f187bb1b47f37d76053bd8e692708e629bc4, edb24a00090257cfdd534aebe18774b4cd64bcf1, 7e9cf35fa67dc8040f6ff7917938252ae5e1fe00, dcaf583debb1d6da2204cca1db12ec45cab1dcb3, 6ae5d0532d8288f1d38e00d0a74dd88f85d6f2b3
   - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 2.4.
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
@@ -221,6 +221,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Verify that the full control still renders. Keep the negative fixture separate from production.
   - Evidence: `red-tests-2-3.md`; targeted Jest exits 1 only at the diagnostic assertion (`MISSING_MESSAGE` lacks the required route), 58 assertions pass; check-types and eslint exit 0.
   - Review 2 evidence: focused Jest passed 4 suites and 57 tests; the 19 mutation rows and `--check` passed at pinned SHA `05a2b450f1f226e953be4fac289c5d99c65c3be5`. The restricted diff proof was empty. See the `Pinned mutation proof` section in `red-tests-2-3.md` and `mutations-reading.json` committed at `c15e60450d3f39148a18c95cbbf2621c39bbd00b`.
+  - Review round 3 remediation: the inventory probe, real consumer, sibling chain, LocaleSwitcher menu, and all-server-layout guards are committed at the SHAs above. Focused Jest passed 60 tests; the full suite passed 1,953 tests with 14 skipped; capture, `--assert-groups`, `--compare`, `check-types`, and changed-test eslint exited 0. Temporary breakage proofs and the AppLayout test fix are recorded in `red-tests-2-3.md`.
 - [x] Task 2.4: Green — Reading runtime guard. 29a729170, f6133e6af
   - Implement the route-aware diagnostic in the test harness. Require every unmodified route to pass.
   - Repeat Task 2.1. Run the Reading capture command.
