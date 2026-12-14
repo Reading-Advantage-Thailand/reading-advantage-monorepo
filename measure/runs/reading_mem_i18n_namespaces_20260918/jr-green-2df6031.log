@@ -1,0 +1,29 @@
+jr-green run 11240, Phase 2 remediation round 3 (walk record findings of review-c-538f905 and review-a-538f905). Coder subagent: not used. No role gate run.
+Started at 538f905437449b7e7f5b2483c34d5bc34962d7f0. Commits: 2df6031ff (inventory.mjs and walk-fixtures.md), 3d31aa5c7 (plan.md).
+
+C2R-2 (Major): fixed. Verified in proxy.ts: a signed-in USER goes to /role-selection (lines 105-122); a student who needs the level test goes to /level (lines 125-141); a student with a completed level goes to /student/read (lines 174-179); a teacher goes to /teacher/my-classes (lines 146-152); an admin goes to /admin/dashboard (lines 153-162); a SYSTEM user is redirected only from /, /auth and the empty path to /system/dashboard (lines 163-171), so an unknown path reaches not-found.tsx, which redirects to /. The unknown-URL row now lists these per-role redirects and the signed-out redirect to /{locale}/auth/signin (lines 195-205).
+C2R-3 (Major): fixed. level/page.tsx:23-29 renders SessionSyncRedirect when level > 0 and xp > 0, so reading:level must be visited before the level test is complete. plan.md Task 4.3 now says "Visit reading:level before the level test is complete. Then complete the level test before the other Reading cases." The level row of walk-fixtures.md says the same.
+C2R-4 (Nit): fixed. session-sync-redirect.tsx:12,17-19 sets window.location.href to "/student/read" without a locale. i18n/routing.ts has localePrefix "always", so the next-intl middleware redirects to /{locale}/student/read. The level row names this two-step redirect.
+A2-8 (Minor): fixed. At 538f90543, the combined command jest --runInBand i18n-namespaces components/providers passes 57 tests (4 suites). The standalone command jest --runInBand i18n-namespaces passes 52 tests (3 suites). plan.md Task 2.4 evidence names both commands and counts. The old 55 count was true for the combined command at 38bd54152 and stays marked as such.
+The git diff of walk-fixtures.md changed two Reading rows only (4 lines). The Primary rows and the Primary generator lines are unchanged.
+
+Commands (heavy-run.sh, T inside each command):
+- jest --runInBand i18n-namespaces: exit 0 (52 passed). jest --runInBand i18n-namespaces components/providers: exit 0 (57 passed).
+- node --test $T/tooling.test.mjs: exit 0 (22 pass).
+- inventory.mjs --check-walk --fixtures <matrix without reading:student/read>: exit 1 ("missing case reading:student/read in the fixture matrix").
+- inventory.mjs --check-exceptions: exit 0.
+- inventory.mjs --check-parity: exit 1, not caused by this change: "revision differs: reading 43048c621..., primary cd6552aa8...". The Phase 3 session regenerated the untracked scan-primary.json at revision cd6552aa8 (file time 2026-12-15 02:28). The check compares two local captures. This round changes only the walk generator and the walk rows. tooling.test.mjs, which has a parity case on fixtures, passes.
+
+MEASURE_AGENT_RESULT
+run_id: 11240
+role: jr-green
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: 2df6031ff, 3d31aa5c7
+tests_run: reading jest i18n-namespaces exit 0 (52 passed); reading jest i18n-namespaces components/providers exit 0 (57 passed); tooling.test.mjs exit 0 (22 pass); check-walk negative exit 1; check-exceptions exit 0; check-parity exit 1 (scan-primary.json capture revision differs; environmental)
+files_changed: measure/tracks/reading_mem_i18n_namespaces_20260918/{inventory.mjs,walk-fixtures.md,plan.md}
+plan_updates: Task 2.4 evidence names both Jest commands with their counts. Task 4.3 gives the level order of the matrix.
+known_failures: inventory.mjs --check-parity exits 1 while the local scan-primary.json holds a capture of another revision (Phase 3 session). Rerun both scan captures at one revision before the next parity check.
+handoff: C2R-2, C2R-3, C2R-4 and A2-8 fixed. The Red findings C2R-1, A2-4, A2-6 stay with the Red session. Facts changed: none.
+END_MEASURE_AGENT_RESULT
