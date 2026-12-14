@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "run_id": 11240,
+  "role": "jr-green",
+  "status": "pass",
+  "summary": "Task 2.4 is complete. All Reading checks pass at 38bd54152: targeted Jest, capture, assert-groups, compare, 19 mutation rows and the mutation check.",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "head_at_gate": "30eb3d7b8c791ccdc5c16ae4a9d7a7b57992090f",
+  "red_model": "openai/gpt-6-luna#high",
+  "commits": ["29a729170", "f6133e6af", "30eb3d7b8"],
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "reading jest --runInBand i18n-namespaces components/providers exit 0 (55 passed)",
+    "measure.mjs --assert-groups --app reading exit 0; --compare --app reading exit 0",
+    "mutations --run reading 19 rows exit 0; --check reading exit 0",
+    "reading jest full exit 0; check-types exit 0; eslint exit 0"
+  ],
+  "commands": [
+    "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers",
+    "node $T/measure.mjs --assert-groups --app reading",
+    "node $T/measure.mjs --compare --app reading",
+    "node $T/mutations.mjs --run reading <row>",
+    "node $T/mutations.mjs --check reading"
+  ],
+  "changed_files": [
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/after.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-reading.json"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}
