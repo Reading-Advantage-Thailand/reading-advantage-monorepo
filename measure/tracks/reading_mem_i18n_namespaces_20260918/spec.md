@@ -166,26 +166,28 @@ Adapt server request APIs to the real locale loaders. Never mock catalogues, fal
 Capture each messages prop before client merging. Resolve the original implicit Primary prop from the real request result.
 Write captures only when `I18N_CAPTURE_DIR` names an explicit output directory. Normal suites require no track folder.
 
-### FR-5: Human walk
+### FR-5: Agent browser walk
 
 The automated gate covers provider behavior, not browser rendering. No workflow changes or local Primary builds enter this track.
-`scripts/ci/apps.json` excludes Reading from gated deployment. The walker starts the local database with `pnpm db:start` on the owner's machine.
-The walker connects Reading to that database and uses an authorized local administrator session.
-The walker creates one student login through `POST /api/auth/register` for the administrator's school.
+`scripts/ci/apps.json` excludes Reading from gated deployment. The agent starts the local database with `pnpm db:start` on the owner's machine.
+The agent connects Reading to that database and uses an authorized local administrator session.
+The agent creates one student login through `POST /api/auth/register` for the administrator's school.
 `apps/reading-advantage/app/api/auth/register/route.ts` uses `packages/api/src/routes/auth/register.ts`. Self-service signup returns 410.
-The walker creates or selects local content through the app and records the actual article, story and lesson IDs.
+The agent creates or selects local content through the app and records the actual article, story and lesson IDs.
 This track adds no seed script.
 Use the local production build and `next start` commands in Task 4.3. PM rule 11-10 forbids a local Primary build only.
 Primary uses its no-traffic candidate. A qualifying push to `master` triggers `.github/workflows/cd-apps.yml`.
-The walker uses an existing student login and IDs from that candidate's QA data. Record identifiers without credentials.
-Daniel controls that push. `apps/primary-advantage/cloudbuild.yaml:60-61` sets `--no-traffic` and the `pa-` tag.
-Task 4.3 assigns both walks to `deferred:walk Task 4.3`. Each app needs a matching revision and a valid student login.
+The agent uses an existing student login and IDs from that candidate's QA data. Record identifiers without credentials.
+The PM approved the qualifying push for the tagged candidate. `apps/primary-advantage/cloudbuild.yaml:60-61` sets `--no-traffic` and the `pa-` tag.
+The agent uses agent-browser or Playwright for both apps. Each app needs a matching revision and a valid student login.
+The agent reports the Primary revision name to the orchestrator. This track does not promote the revision.
+Capture a screenshot per case and locale. Include the Phase 1 control inspection from Task 4.3.
 Enumerate `app/[locale]/(student)/**/page.tsx` for each app and locale. Include settings, level, dynamic and optional paths where present.
 Add `/{locale}/auth/signin` and an unknown localized URL as distinct cases. Include Primary book links and unauthorized cases.
 Use the fixture IDs, role, expected redirects and visible labels from `walk-fixtures.md`.
 Verify direct visits and available navigation links. Reject unexpected redirects, blank labels, error overlays and new translation errors or raw keys.
 Apply FR-4 to recorded gaps.
-Record the candidate SHA, revision URL, route, locale, fixture and outcome in `walk.md`. Missing cases block closeout.
+Record the candidate SHA, revision URL, route, locale, fixture, screenshot path and outcome in `walk.md`. Missing cases block closeout.
 
 ## Measurement and targets
 
@@ -231,7 +233,7 @@ The plan and strategy sections 5 through 7 bind each title to its app command an
 - AC-2. `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces` passes FR-2 through FR-4. `node "$T/mutations.mjs" --check reading` exits zero.
 - AC-3. `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces` passes FR-2 through FR-4. `node "$T/mutations.mjs" --check primary` exits zero.
 - AC-4. `node "$T/measure.mjs" --assert-groups` exits zero only for exact allowed sets and no forbidden paths. `node "$T/measure.mjs" --compare` exits zero only for T-3.
-- AC-5. `node "$T/inventory.mjs" --check-walk` compares the human record with the fixture matrix. Require matching revisions and a pass for every case.
+- AC-5. `node "$T/inventory.mjs" --check-walk` compares the agent’s browser record with the fixture matrix. Require matching revisions and a pass for every case.
 - AC-6. Set `START` from `baseline.md`. Use the same track paths for all checks.
   `P=$(git log --format=%H --grep='track_id: reading_mem_i18n_namespaces_20260918' "$START"..HEAD | git diff-tree --stdin --no-commit-id --name-only --no-renames -r)`
   - `test -n "$P"` must exit 0.

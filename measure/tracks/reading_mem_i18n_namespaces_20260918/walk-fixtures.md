@@ -1,22 +1,22 @@
 # Walk fixtures
 
-Task 1.4 hands this matrix to Task 4.3. Each case runs in every locale (`en`, `th`, `cn`, `tw`, `vi`). `walk.md` holds one row for each case and locale. The credentials of the walker stay out of this record.
+Task 1.4 hands this matrix to Task 4.3. Each case runs in every locale (`en`, `th`, `cn`, `tw`, `vi`). `walk.md` holds one row for each case and locale. Keep credentials out of this record. The agent saves a screenshot per case and locale.
 
 `node "$T/inventory.mjs" --write-walk` generates this file from the FR-5 route set of the scans. `node "$T/inventory.mjs" --check-walk` compares `walk.md` with it.
 
 ## Reading Advantage
 
-Data source: Local database. The walker starts it with `pnpm db:start`, connects Reading to it, and creates one student login for the administrator's school through `POST /api/auth/register`. The walker creates or selects content through the app and records the concrete ID. This track adds no seed script. The student needs a level (`level > 0`), or every `(student)/student` case redirects to `/level`.
+Data source: Local database. The agent starts it with `pnpm db:start` and connects Reading to it. The agent creates a student login for the administrator's school through `POST /api/auth/register`. The agent creates or selects content through the app and records the concrete ID. This track adds no seed script. The student needs a level (`level > 0`), or every `(student)/student` case redirects to `/level`.
 
 ### Fixture IDs
 
 | Fixture ID | Source | Value |
 |---|---|---|
-| `articleId` | local database, recorded by the walker | _to record before Task 4.3_ |
-| `cartridgeId` | local database, recorded by the walker | _to record before Task 4.3_ |
-| `chapterNumber` | local database, recorded by the walker | _to record before Task 4.3_ |
-| `gameId` | local database, recorded by the walker | _to record before Task 4.3_ |
-| `storyId` | local database, recorded by the walker | _to record before Task 4.3_ |
+| `articleId` | local database, recorded by the agent | _to record before Task 4.3_ |
+| `cartridgeId` | local database, recorded by the agent | _to record before Task 4.3_ |
+| `chapterNumber` | local database, recorded by the agent | _to record before Task 4.3_ |
+| `gameId` | local database, recorded by the agent | _to record before Task 4.3_ |
+| `storyId` | local database, recorded by the agent | _to record before Task 4.3_ |
 
 ### Cases
 
@@ -46,7 +46,7 @@ Data source: Local database. The walker starts it with `pnpm db:start`, connects
 
 ## Primary Advantage
 
-Data source: Tagged no-traffic candidate (`pa-` tag) after Daniel authorizes the qualifying push. The walker uses an existing student login and the IDs of the QA data of that candidate. Never build Primary locally.
+Data source: Tagged no-traffic candidate (`pa-` tag) after the PM-approved push. The agent uses an existing student login and the IDs of the QA data of that candidate. Never build Primary locally.
 
 ### Fixture IDs
 

@@ -24,7 +24,7 @@
 
   A failure identity is the file and the full test name (from the JSON report), or the file, the code and the message of an `error TS` line without line and column. A runner crash (exit not 0 with no failed test and no `error TS` line) is a failure, not an empty list.
 - Task 1.1 records the four exit statuses and the sorted failure identities in `baseline.md`. A later gate lists each identity that is absent from `baseline.md`. Any such identity is a new failure. A baseline failure that disappears is recorded, and it does not hide a new one.
-- No local Primary build (PM rule 2026-11-10). Primary `check-types` and `vitest run` are not builds and are allowed. The only build is the Reading build of Task 4.3, run by the human walker.
+- No local Primary build (PM rule 2026-11-10). Primary `check-types` and `vitest run` are not builds and are allowed. The only build is the Reading build of Task 4.3, run by the agent.
 - No dev server in a Red or Green loop. No push. No deploy. No change to workflows, Dockerfiles, catalogues, `package.json` files or the lockfile (AC-6).
 - `I18N_CAPTURE_DIR` is set only for the capture commands of the plan, then unset. `I18N_MUTATION` is set only by `mutations.mjs`. A normal suite run with both unset must not write a file under `$T`.
 - Red evidence. A Red failure is an assertion failure inside a named test: an `expect` diff, or a named diagnostic. A collection error, a mock factory error, a missing jsdom or a syntax error is a setup failure and is never Red evidence (plan, line 10).
@@ -59,7 +59,7 @@ Never mocked: the catalogues (`R/locales/*.ts`, `P/messages/*.json`), `P/i18n/pu
 - `R/components/providers/locale-provider.test.tsx` today asserts that `messages` equals the mocked `getMessages` value. Task 2.2 changes the mock fixture to hold one group inside the entry and one group outside it. The test then requires the outside group to be absent. The old pass-through fails this test.
 - The time-zone test mocks `getMessages` (Task 3.2). Its new assertion compares `messages` with `selectMessages(fixture, layoutNamespaces.root)` and requires a fixture group outside the root entry to be absent. A missing `messages` prop fails.
 - Probes. Each probe is a small client component in the test file that calls the real hook (`useTranslations`, `useScopedI18n`, `t.raw`, `t.rich`) with the path and valid ICU arguments from `inventory.md`. It renders the result as text. The same probe renders under the split chain and under the full control. The test compares both texts and both lists of `onError` calls.
-- Live behavior. jsdom proves the provider contexts, not browser rendering, hydration or network size. The human walk of Task 4.3 is the only live-behavior proof (FR-5). It runs on a Reading `next start` build and on the Primary no-traffic candidate.
+- Live behavior. jsdom proves the provider contexts, not browser rendering, hydration or network size. The agent browser walk of Task 4.3 is the only live-behavior proof (FR-5). It runs on a Reading `next start` build and on the Primary no-traffic candidate.
 
 ## 4. Evidence classes
 
@@ -71,7 +71,7 @@ Never mocked: the catalogues (`R/locales/*.ts`, `P/messages/*.json`), `P/i18n/pu
 | Mutation evidence (`mutations.mjs`) | Each named guard fails when its fixture is changed. | That no other defect exists. | all guards |
 | Measurement (`measure.mjs`) | Raw and gzip bytes of the captured boundary objects per route. | Real RSC payload size or memory use. | T-1 to T-3 |
 | Tooling tests (`tooling.test.mjs`) | The scripts reject stale, missing, duplicate and false evidence. | Anything about the apps. | AC-4, AC-5 |
-| Human walk (`walk.md`) | Visible labels, redirects and no raw keys on a real build. | Coverage of branches that the walker cannot reach. | FR-5, AC-5 |
+| Agent browser walk (`walk.md`) | Visible labels, redirects and no raw keys on a real build. | Coverage of branches that the agent cannot reach. | FR-5, AC-5 |
 
 The tooling tests and the inventory records are artifact tests. They prove the measure tools. Only `source.test.ts`, `providers.test.tsx`, the edited app tests and the walk prove app behavior. A pass note names its evidence class (A5).
 
@@ -253,8 +253,8 @@ These are artifact tests. They do not prove app behavior.
 - Risk: medium. No new code. Stale evidence is the main risk.
 - Commands: both AC-1 commands, both capture commands, `node "$T/measure.mjs" --assert-groups`, `node "$T/measure.mjs" --compare`, all mutation rows, both `--check` runs, the AC-6 pipeline once, Task 1.1 on both apps, AC-2 and AC-3.
 - Green gate: every command of Task 4.1 and Task 4.2 exits as the plan says, on one candidate SHA recorded in `after.md`.
-- Closeout gate: `node "$T/inventory.mjs" --check-walk` exits 0 after Task 4.3. Until then, closeout stays blocked by `deferred:walk Task 4.3`.
-- Anti-patterns: A4 (`--check-walk` rejects an empty `walk.md`), A6 and A11 (the board line for Task 4.3 stays `[b]` until the walk passes), A10 (regenerate generated facts after the board change), A13 (archive move removes the track folder).
+- Closeout gate: `node "$T/inventory.mjs" --check-walk` exits 0 after Task 4.3. The agent records results and screenshots for each case.
+- Anti-patterns: A4 (`--check-walk` rejects an empty `walk.md`), A6 and A11 (Task 4.3 needs passing agent evidence before completion), A10 (regenerate generated facts after the board change), A13 (archive move removes the track folder).
 
 ## 11. Red must be real
 
@@ -279,7 +279,7 @@ These are artifact tests. They do not prove app behavior.
 | Security review | No, with one check | No auth, data access or input path changes. The phase review confirms that guards still run before the provider and that no server-only message moves to a client entry. |
 | UX/API review | Yes, API only | The `layoutNamespaces`, `selectMessages` and `NamespaceMessages` contracts are new internal API. No visible text changes, so no UX review beyond the walk. |
 | Adversarial testing | Yes | The mutation rows are the adversarial tests. The reviewer also tries one unlisted dynamic scope against `rejects unknown scopes`. |
-| Browser review | Yes, Phase 4 only | Task 4.3, `deferred:walk Task 4.3`. jsdom does not replace it. |
+| Browser review | Yes, Phase 4 only | Task 4.3 uses agent-browser or Playwright. jsdom does not replace it. |
 
 ## 14. Coverage
 
@@ -310,7 +310,7 @@ Commit this strategy first. Directly after that commit, the orchestrator runs `g
 - jsdom renders the provider tree on the client side. It does not prove server-rendered HTML, hydration or the size of the RSC payload. The walk and `measure.mjs` cover parts of this, and neither measures memory.
 - The scan proves the sites that it can parse. A translator that reaches a component through a path the scanner does not model fails `rejects unknown scopes` only if the scanner sees the call. A call that it never sees is outside this proof. The walk is the last check.
 - The measurement counts the JSON of the captured boundary objects. It is not the transport size.
-- Redirects in the walk. A Reading student without a level (`level > 0`) is sent from each `(student)/student` route to `/level` (`walk-fixtures.md`). The walker completes the level test first. A redirect to `/level` in the walk is a fixture error, not a split failure. jsdom renders do not run this guard.
+- Redirects in the walk. A Reading student without a level (`level > 0`) is sent from each `(student)/student` route to `/level` (`walk-fixtures.md`). The agent completes the level test first. A redirect to `/level` in the walk is a fixture error, not a split failure. jsdom renders do not run this guard.
 - Unreachable sites. `inventory.md` classifies the `lesson` sites of `components/lesson/lesson-vocabulary-collection.tsx` and `lesson-vocabulary-preview.tsx` as `unreachable`. The spec names them as the `cn` gap example. No probe covers them, and no entry needs `lesson`. If a later change makes them reachable, `rejects unknown scopes` and the exact entry checks fail until the map holds `lesson`.
 
 ## 17. Gaps
