@@ -7,7 +7,7 @@
   "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
   "role_base_sha": "09b8ff04389a05a7a4d4c0d184e1fc9b4fd6e08a",
   "pinned_sha": "05a2b450f1f226e953be4fac289c5d99c65c3be5",
-  "recorded_head_sha": "cd6552aa85347a507ad3e3afdd867d7cd125d259",
+  "recorded_head_sha": "8a926a375c861761a760b84b632c6469b253d298",
   "plan_sha": "04c793bbd30b86b9b2b8bc1935d87e86b39fe298",
   "status": "pass",
   "commits": [
@@ -90,12 +90,12 @@
     {
       "command": "git diff --stat 05a2b450f1f226e953be4fac289c5d99c65c3be5..HEAD -- apps/reading-advantage packages \"$T/measure.mjs\" \"$T/mutations.mjs\" \"$T/tooling.test.mjs\"",
       "exit": 0,
-      "result": "No diff at HEAD cd6552aa85347a507ad3e3afdd867d7cd125d259"
+      "result": "No diff at HEAD 8a926a375c861761a760b84b632c6469b253d298"
     },
     {
       "command": "git diff --stat 05a2b450f1f226e953be4fac289c5d99c65c3be5..HEAD -- \"$T/inventory.mjs\"",
       "exit": 0,
-      "result": "32 insertions and 3 deletions at proof HEAD cd6552aa85347a507ad3e3afdd867d7cd125d259. inventory.mjs is outside the mutation inputs: it builds the walk matrix only (Primary-only change in 6aaffabac)."
+      "result": "32 insertions and 3 deletions at proof HEAD 8a926a375c861761a760b84b632c6469b253d298. inventory.mjs is outside the mutation inputs: it builds the walk matrix only (Primary-only change in 6aaffabac)."
     },
     {
       "command": "git worktree remove --force /tmp/opencode/p2-rows-reading; git worktree prune",
