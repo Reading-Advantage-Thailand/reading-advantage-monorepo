@@ -201,7 +201,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Cover unscoped keys, scoped wrappers, indirect arguments, locale gaps and server-only calls.
   - Evidence: `red-tests-2-1.md`; exact command exited 1 with the named selection failures and extra provider groups.
   - Retry evidence: corrected tests pass on Green commit `841b12841`; they fail with named selection defects on baseline `b7462b25d`. See `red-tests-2-1.md`.
-- [x] Task 2.2: Green — Reading map and providers. 841b12841
+- [x] Task 2.2: Green — Reading map and providers. 841b12841, afe2483b1
   - Implement FR-1 through FR-3 in Reading. Connect the independent check to Jest.
   - Preserve the `getMessages({ locale })` contract. Update `components/providers/locale-provider.test.tsx` for explicit selection.
   - Repeat Task 2.1. Require exit zero.
