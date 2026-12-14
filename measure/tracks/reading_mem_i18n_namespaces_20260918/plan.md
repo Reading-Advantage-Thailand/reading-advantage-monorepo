@@ -271,13 +271,15 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Add FR-4 probes and transition tests to the same suite.
   - Omit `SentenceFlashcards` in a test-only provider fixture. Require a diagnostic with the route and configuration branch.
   - Record the failed diagnostic assertion against a passing full control.
-- [~] Task 3.4: Green — Primary runtime guard.
+- [x] Task 3.4: Green — Primary runtime guard. 416e5703e
+  - Evidence: at `c6b70de3f`, `vitest run i18n-namespaces` exit 0 (53 passed), `time-zone.test.ts` exit 0, Primary capture exit 0, `measure.mjs --assert-groups --app primary` exit 0 and `--compare --app primary` exit 0 (T-2 and T-3 hold, result in `after.md`), all 18 `mutations.mjs --run primary` rows exit 0 and `--check primary` exit 0 (`mutations-primary.json`), full Primary vitest exit 0 (2953 passed), `check-types` exit 0, eslint exit 0. Evidence class: provider integrity, source guard and mutation evidence (app tests); measurement of captured boundary objects. The harness diagnostic is `vitest.i18n-route-diagnostic.ts`.
   - Implement the branch diagnostic in the test harness. Require successful output for every real route.
   - Repeat Task 3.1. Run the Primary capture command.
   - Run `node "$T/measure.mjs" --assert-groups --app primary` and `node "$T/measure.mjs" --compare --app primary` separately.
   - Require both commands to exit zero. Run each Primary mutation row separately.
   - Run `node "$T/mutations.mjs" --check primary`. Require exit zero.
-- [ ] Task: Measure - User Manual Verification 'Phase 3: Primary Advantage' (Protocol in workflow.md).
+- [x] Task: Measure - User Manual Verification 'Phase 3: Primary Advantage' (Protocol in workflow.md). b7461263b
+  - Evidence: agent jsdom check, `phase3-verification.md` at b7461263b (th and vi, `student/home`, `student/read`, `student/lesson/[id]`: 0 differences, 0 empty labels, 0 raw keys, 0 errors).
   - Close this check with the agent’s jsdom comparison and its recorded results. Task 4.3 supplies browser evidence.
   - Inspect the `th` and `vi` jsdom outputs for `student/home`, `student/read` and `student/lesson/[id]`.
   - Compare headings and controls with full renders. Reject empty labels, raw keys or error overlays.
