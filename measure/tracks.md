@@ -45,6 +45,9 @@ This file tracks all major tracks for the project.
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 
 
+- [~] **Track: CI red after the lazy bundles push (light card)** *(ci_red_lazy_bundles_20261214)* — *created 2026-12-14; active, red master; reason 2 fixed here, reason 1 in a later job* *Link: [./tracks/ci_red_lazy_bundles_20261214/](./tracks/ci_red_lazy_bundles_20261214/)*
+  *Cause: CI run 49224276271 at 0bbddbec1 failed: two DATABASE_BOUNDARY violations (pg import and client in the runtime check script) and the AI closeout test missing the tech-debt row audit_20260603_housekeeping_batch (a build session of the lazy bundles track moved it to the archive). The product code and the bundle targets are not affected. No deploy ran.*
+
 - [x] **Track: Reading Phase 1 (light card)** — *created 2026-11-27* *Link: [./tracks/reading_phase_1_20261127/](./tracks/reading_phase_1_20261127/)*
   *Description: Board mirror of reading_standard_base_20261126 (branch reading/standard-base, unpushed). P1 to P4 accepted (P4 at 908a5a537). P5 cutover to the new database reading_advantage_v2: sign-in parity and the legacy transform are reviewed; the rehearsal passed on Cloud SQL; the pre-cutover fixes, the deploy plan and the night runbook are done; Phase P5 accepted (APP_SHA e2e3e618d); scope changed 2026-12-04: Google sign-in removed (P5.9), content-only cutover with the legacy DB as archive (P5.10); both reviewed; release image 494c8b636 built (digest ed322c27); cutover done 2026-12-05 23:28 ICT; track closed 2026-12-06 (closeout c2b55e421 on reading/standard-base); merge into master waits for the PM word. Release 2 live 2026-12-07 11:06 ICT on reading-advantage-web-00817-zup (build 3ed4089b, commit 3a13f6c18); Refresh-Demo-Acc enabled; rollback target reading-advantage-web-00815-hiy.*
 
