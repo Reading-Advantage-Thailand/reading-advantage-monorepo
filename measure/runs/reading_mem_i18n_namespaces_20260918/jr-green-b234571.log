@@ -1,0 +1,35 @@
+jr-green run 11240, Phase 2 Task 2.4 (Reading runtime guard). Red model: openai/gpt-6-luna#high (Task 2.3, run 11251). Coder subagent: not used.
+phase_base_sha: b7462b25d9ea88eab0366e744d07e64437b39533. Started at 1a1a0ac59c2694131c22cc125935af8dbc1f5cd0. HEAD at the gate: b234571474f4e6ffd6f4aba9605a08cf657ba0c5.
+
+Implemented (test harness, commits 29a729170, f6133e6af):
+- test-support/i18n-namespaces/route-diagnostic.ts: withRouteDiagnostic adds the routes (from the independent scan) and the prefix to a MISSING_MESSAGE error.
+- jest.i18n-route-diagnostic.ts, loaded from jest.setup.ts: in __tests__/i18n-namespaces/ only, wraps IntlProvider so a test-supplied onError receives the decorated error. jest.config.ts is unchanged (the jest30-config contract test pins its setup list).
+"identifies the lesson route and prefix" now passes. No production file changed in this task.
+
+Commands (heavy-run.sh):
+- jest --runInBand i18n-namespaces components/providers: exit 0 (63 passed).
+- capture (I18N_CAPTURE_DIR set) jest --runInBand i18n-namespaces/providers: exit 0 (29 passed).
+- node $T/measure.mjs --assert-groups --app reading: exit 1. Every route row fails "1 boundaries for a chain of 2" and "the route union differs from the expected chain groups" (about 970 lines).
+- node $T/measure.mjs --compare --app reading: exit 0, but it compares only the root boundary (190 raw bytes per locale), so it does not prove T-3 for the nested boundaries.
+- mutations.mjs --run reading <row>: 17 of 19 rows exit 0 and failed only their named title: gap, conflict, entry, pathname, dynamic, full, map, methods, partition, root, server, staff, unknown, unscoped, variable, merge, probe. Rows chain and control exit 1: "the normal suite did not pass the title ... (title missing); no row recorded".
+- mutations.mjs --check reading: exit 1 ("reading chain: missing row", "reading control: missing row").
+- full Reading jest --runInBand: exit 0 (242 suites passed, 14 skipped; 1956 passed). check-types: exit 0. eslint on changed files: exit 0 (4 old warnings in jest.setup.ts).
+- Phase 2 jsdom check (th, vi; student/dashboard, student/read, student/lesson/[articleId]): 0 differences, 0 empty labels, 0 raw keys, 0 errors. See phase2-verification.md.
+
+Red test defects (apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx):
+1. Lines 478-508, the capture block: it writes only the root boundary (originalChain) for every route, so measure.mjs --assert-groups cannot pass. It must record one boundary for each layout of the chain, from the real nested providers (as renderSplitRoute does).
+2. it.each titles "matches the exact route subset in <locale>" and "matches the full catalogue in <locale>" do not equal the titles of the mutation table (rows chain and control). mutations.mjs needs exact titles.
+
+MEASURE_AGENT_RESULT
+run_id: 11240
+role: jr-green
+status: blocked
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: 29a729170, f6133e6af, b23457147
+tests_run: reading jest --runInBand i18n-namespaces components/providers exit 0 (63 passed); reading capture exit 0; measure.mjs --assert-groups --app reading exit 1; measure.mjs --compare --app reading exit 0 (root boundary only); mutations --run reading 17 of 19 rows exit 0 and chain, control exit 1; mutations --check reading exit 1; reading jest full exit 0; reading check-types exit 0; eslint exit 0
+files_changed: apps/reading-advantage/test-support/i18n-namespaces/route-diagnostic.ts; apps/reading-advantage/jest.i18n-route-diagnostic.ts; apps/reading-advantage/jest.setup.ts; measure/tracks/reading_mem_i18n_namespaces_20260918/{plan.md,phase2-verification.md,mutations-reading.json}
+plan_updates: Task 2.4 stays [~] with a Blocked line. The Phase 2 manual verification line is [x] with the jsdom evidence.
+known_failures: assert-groups exit 1 and the missing rows chain and control, both caused by the Red test defects above.
+handoff: Request a Mid Red retry for Task 2.3. Fix defect 1 (capture block records one boundary per chain layout from the real nested providers) and defect 2 (rename the two it.each titles to the exact titles "matches the exact route subset" and "matches the full catalogue", for example one it with a loop over locales). Then rerun Green for Task 2.4: capture, assert-groups, compare, rows chain and control, --check. phase_base_sha b7462b25d9ea88eab0366e744d07e64437b39533. Green HEAD at the gate b234571474f4e6ffd6f4aba9605a08cf657ba0c5. Plan flips: manual verification line [x] (phase2-verification.md); Task 2.4 stays [~]. No [b]. New files: route-diagnostic.ts, jest.i18n-route-diagnostic.ts, phase2-verification.md, mutations-reading.json. Facts changed: none.
+END_MEASURE_AGENT_RESULT

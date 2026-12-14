@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "run_id": 11240,
+  "role": "jr-green",
+  "status": "blocked",
+  "summary": "The route diagnostic is implemented and 17 of 19 mutation rows pass. assert-groups, the rows chain and control, and mutations --check fail because of two Red test defects.",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "head_at_gate": "b234571474f4e6ffd6f4aba9605a08cf657ba0c5",
+  "red_model": "openai/gpt-6-luna#high",
+  "commits": ["29a729170", "f6133e6af", "b23457147"],
+  "blocking_findings": [
+    "providers.test.tsx capture block (lines 478-508) records only the root boundary per route; measure.mjs --assert-groups exits 1",
+    "providers.test.tsx it.each titles end in ' in <locale>'; mutation rows chain and control cannot record"
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "reading jest --runInBand i18n-namespaces components/providers exit 0 (63 passed)",
+    "reading jest full exit 0; check-types exit 0; eslint exit 0",
+    "mutations --run reading: 17 of 19 rows pass, chain and control missing",
+    "measure.mjs --assert-groups --app reading exit 1; --compare exit 0 (root boundary only)"
+  ],
+  "commands": [
+    "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers",
+    "node $T/measure.mjs --assert-groups --app reading",
+    "node $T/measure.mjs --compare --app reading",
+    "node $T/mutations.mjs --run reading <row>",
+    "node $T/mutations.mjs --check reading"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/test-support/i18n-namespaces/route-diagnostic.ts",
+    "apps/reading-advantage/jest.i18n-route-diagnostic.ts",
+    "apps/reading-advantage/jest.setup.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/phase2-verification.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-reading.json"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "mid-red retry for Task 2.3",
+  "confidence": "high"
+}
