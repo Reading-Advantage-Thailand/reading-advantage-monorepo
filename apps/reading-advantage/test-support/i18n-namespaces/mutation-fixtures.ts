@@ -71,8 +71,8 @@ export function mutatePaths(hook: ReadingHook, paths: readonly string[], arg?: s
       return removeUnder(paths, "components.rateChapter");
     case "unscoped": // drop the sign-in prefix
       return removeUnder(paths, "pages.signInForm");
-    case "variable": // ignore the class detail variable
-      return removeUnder(paths, "pages.teacher.dashboardPage.classDetail");
+    case "variable": // omit the scanned class-detail namespace from its mapped teacher entry
+      return removeUnder(paths, "pages.teacher");
     default:
       throw new Error(`hook "${hook}" does not change a path list`);
   }

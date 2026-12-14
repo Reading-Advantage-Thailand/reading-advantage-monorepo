@@ -100,7 +100,8 @@ describe("Reading namespace source coverage", () => {
     });
     const fixtureRows = fixture.sites();
     expect(fixtureRows.map((row) => row.method)).toEqual(expect.arrayContaining(["raw", "rich"]));
-    expect(mutateRows(fixtureRows).map((row) => row.method)).toEqual(expect.arrayContaining(["raw", "rich"]));
+    const changedRows = mutateRows(fixtureRows as unknown as Parameters<typeof mutateRows>[0]);
+    expect(changedRows.map((row) => row.method)).toEqual(expect.arrayContaining(["raw", "rich"]));
     const rows = inventory().sites.filter((s) => s.method === "raw" || s.method === "rich");
     if (rows.length === 0) {
       expect(rows).toHaveLength(0);
@@ -130,7 +131,6 @@ describe("Reading namespace source coverage", () => {
 
   it("rejects unknown scopes", () => {
     const production = inventory();
-    const map = loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined;
     const wrapperReads = production.sites.filter((site) =>
       site.cls === "unresolved" &&
       site.file.endsWith("components/providers/namespace-messages.tsx") &&

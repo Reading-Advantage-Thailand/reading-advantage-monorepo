@@ -437,7 +437,10 @@ describe("Reading original providers", () => {
         checked.add(`${locale}:${path}`);
         const split = await renderSplitRoute(locale, route.chain);
         const controlResult = renderGapProbe(locale, effective, path);
-        const nestedGap = path.split(".").reduceRight<Messages>((value, key) => ({ [key]: value }), `gap:${path}`);
+        const nestedGap = path.split(".").reduceRight<unknown>(
+          (value, key) => ({ [key]: value }),
+          `gap:${path}`,
+        ) as Messages;
         const mutatedMessages = mutateTree("gap", split.messages, nestedGap);
         const splitResult = renderGapProbe(locale, mutatedMessages, path);
         expect(splitResult).toEqual(controlResult);
