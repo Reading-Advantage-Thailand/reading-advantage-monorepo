@@ -136,7 +136,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Require both commands to pass. Export the classified rows as JSON only during explicit capture.
   - Create `$T/inventory.mjs` for a one-time comparison with filesystem routes and independent call-site discovery.
   - Keep all imports from track files out of app tests.
-- [ ] Task 1.2b: Measure — Record the namespace inventory.
+- [~] Task 1.2b: Measure — Record the namespace inventory.
   - Repeat the scan commands with `I18N_CAPTURE_DIR="$PWD/$T"` exported. Then unset it.
   - Run `node "$T/inventory.mjs" --check-parity`. Require identical normalized fixture results from both scanners.
   - Run `node "$T/inventory.mjs" --list`. Require exact coverage before writing `groups.json`.
