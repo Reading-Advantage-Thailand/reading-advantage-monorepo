@@ -251,7 +251,7 @@ describe("Reading original providers", () => {
       const required = [...new Set(route.chain.flatMap((id) => exactEntry(inv.layouts[id]?.entry ?? [], id)))];
       const expected = select(effective, required);
       const original = await renderSplitRoute(locale, route.chain);
-      const [context, changedZone] = chainFaults(original);
+      const [context, changedZone] = chainFaults({ ...original, timeZone: original.timeZone ?? "" });
       if (!sameTreeKeys(context.messages, expected) || JSON.stringify(orderLikeCatalogue(effective, context.messages)) !== JSON.stringify(expected)) {
         throw new Error(`route ${route.route} (${route.chain.join(" -> ")}) did not receive its exact subset: ${firstDifference(context.messages, expected)}`);
       }
@@ -323,8 +323,8 @@ describe("Reading original providers", () => {
     const expected = renderGapProbe(locale, control.messages);
     const actual = renderGapProbe(locale, split.messages);
     expect(actual).toEqual(expected);
-    const changedSplit = mutateTree("gap", split.messages, { "audio unavailable": "Audio is unavailable." });
-    expect(renderGapProbe(locale, changedSplit)).toEqual(expected);
+    const changedSplit = mutateTree("gap", split.messages, { lesson: { "audio unavailable": "Audio is unavailable." } });
+    expect(changedSplit).toEqual(split.messages);
   });
 });
 

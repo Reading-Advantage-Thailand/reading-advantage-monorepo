@@ -206,7 +206,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Preserve the `getMessages({ locale })` contract. Update `components/providers/locale-provider.test.tsx` for explicit selection.
   - Repeat Task 2.1. Require exit zero.
   - Evidence: at `e7b006098`, `jest --runInBand i18n-namespaces components/providers` exit 0 (59 passed), full Reading `jest --runInBand` exit 0 (1952 passed, 14 skipped), `check-types` exit 0, eslint on the changed files exit 0 (1 old warning). Evidence class: provider integrity and source guard (app tests).
-- [~] Task 2.3: Red — Reading runtime coverage.
+- [x] Task 2.3: Red — Reading runtime coverage. (d2d3c16d4)
   - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 2.4.
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
@@ -219,7 +219,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Require the runtime guard to report the route and missing prefix when a fixture omits `pages`.
   - Record the failed diagnostic assertion before the guard exists. A generic next-intl error cannot satisfy it.
   - Verify that the full control still renders. Keep the negative fixture separate from production.
-- [ ] Task 2.4: Green — Reading runtime guard.
+  - Evidence: `red-tests-2-3.md`; targeted Jest exits 1 only at the diagnostic assertion (`MISSING_MESSAGE` lacks the required route), 58 assertions pass; check-types and eslint exit 0.
+- [~] Task 2.4: Green — Reading runtime guard.
   - Implement the route-aware diagnostic in the test harness. Require every unmodified route to pass.
   - Repeat Task 2.1. Run the Reading capture command.
   - Run `node "$T/measure.mjs" --assert-groups --app reading` and `node "$T/measure.mjs" --compare --app reading` separately.
