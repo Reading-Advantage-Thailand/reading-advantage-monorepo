@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "role": "mid-red",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "run_id": 11251,
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "35ec8769d02c2ef2106fce1d22700dfb85590d9c",
+  "recorded_head_sha": "90b965ee0a532df3e23d591c68ccdc9552a3f887",
+  "status": "fail",
+  "test_command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces'",
+  "test_exit": 1,
+  "expected_red_failures": [
+    {
+      "title": "identifies the lesson route and prefix",
+      "first_failure": "Expected substring: \"student/lesson/[articleId]\"; Received string: \"MISSING_MESSAGE: pages.student.lessonPage (cn)\""
+    }
+  ],
+  "passing_at_red": [
+    "rejects conflicting leaves",
+    "matches the exact route subset in <locale>",
+    "matches the full catalogue in <locale>",
+    "retains parent siblings",
+    "matches the control on recorded locale gaps"
+  ],
+  "verification": {
+    "check_types_exit": 0,
+    "eslint_exit": 0
+  },
+  "gate": {
+    "exit": 1,
+    "output": [
+      "FAIL: Mid Red changed non-test/non-Measure files",
+      "FAIL: - apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts"
+    ],
+    "detail": "The final baseline..HEAD diff has no change to this file. The role gate attributes it to an earlier track commit."
+  },
+  "commits": [
+    "d2d3c16d4cec41d98cca85139024768ff96799b4",
+    "968386297150d4bca88e8fd8a16e975c8833194e",
+    "90b965ee0a532df3e23d591c68ccdc9552a3f887"
+  ],
+  "changed_files": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ]
+}

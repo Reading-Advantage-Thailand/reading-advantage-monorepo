@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+baseline_sha: b7462b25d9ea88eab0366e744d07e64437b39533
+role_base_sha: 35ec8769d02c2ef2106fce1d22700dfb85590d9c
+head_sha: 90b965ee0a532df3e23d591c68ccdc9552a3f887
+run_id: 11251
+commits: d2d3c16d4cec41d98cca85139024768ff96799b4 (tests); 968386297150d4bca88e8fd8a16e975c8833194e (test refinement); 90b965ee0a532df3e23d591c68ccdc9552a3f887 (Red evidence and plan)
+tests_run: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces' — exit 1, only the expected route diagnostic assertion failed; check-types and eslint exited 0
+files_changed: apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx; measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md
+plan_updates: Task 2.3 [x] with commit/evidence; Task 2.4 [~]
+known_failures: identifies the lesson route and prefix — expected route student/lesson/[articleId] but received only MISSING_MESSAGE: pages.student.lessonPage (cn); 58 assertions passed, including the full control and route subset tests
+handoff: Green must add the route-aware diagnostic to the missing-pages fixture path. Keep the exact Reading locale-gap path and mutation hooks. Verify each passing-at-Red assertion with its named Task 2.4 mutation row.
+gate: FAIL: Mid Red changed non-test/non-Measure files; apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts. The role gate attributes the path to an earlier track commit, although the final baseline..HEAD diff has no change to that file.
+END_MEASURE_AGENT_RESULT
