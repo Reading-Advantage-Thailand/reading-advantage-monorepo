@@ -38,6 +38,8 @@ import { mergeMessages } from "@/components/providers/namespace-messages";
 import { UserSignInForm } from "@/components/user-signin-form";
 import { LocaleSwitcher } from "@/components/switchers/locale-switcher";
 import RatingPopup from "@/components/rating-popup";
+import AssignDialog from "@/components/teacher/assign-dialog";
+import { UserAccountNav } from "@/components/user-account-nav";
 
 const APP_ROOT = join(__dirname, "../..");
 const LOCALE_DIR = join(APP_ROOT, "app/[locale]");
@@ -204,6 +206,12 @@ function renderConsumerTree(
       fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" });
       fireEvent.keyDown(trigger, { key: "ArrowDown" });
     }
+  } else if (isValidElement(consumer) && consumer.type === UserAccountNav) {
+    const trigger = container.querySelector("button");
+    if (trigger) {
+      fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" });
+      fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    }
   } else if (isValidElement(consumer) && consumer.type === RatingPopup) {
     const heading = container.querySelector("h1");
     if (heading) fireEvent.click(heading);
@@ -323,6 +331,43 @@ describe("Reading original providers", () => {
         await compareSite(site, locale, route, effective);
       }
     }
+  });
+
+  it("renders assignment and role navigation consumers against route controls", async () => {
+    const readRoute = routes.find((route) => route.route === "student/read/[articleId]" && route.kind === "page");
+    const studentRoute = routes.find((route) => route.route === "student/dashboard" && route.kind === "page");
+    if (!readRoute || !studentRoute) throw new Error("missing student read or dashboard route");
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const assignment = <AssignDialog article={{} as never} articleId="fixture-article" userId="fixture-user" />;
+      expect(await renderConsumer(locale, readRoute.chain, assignment)).toEqual(
+        renderControlConsumer(locale, effective, assignment),
+      );
+      for (const role of ["STUDENT", "TEACHER", "ADMIN"] as const) {
+        const account = <UserAccountNav user={{ id: "fixture-user", name: "Fixture", role, email: "fixture@example.test", cefrLevel: "A1" }} />;
+        expect(await renderConsumer(locale, studentRoute.chain, account)).toEqual(
+          renderControlConsumer(locale, effective, account),
+        );
+      }
+    }
+  });
+
+  it("keeps sibling layout messages isolated across same-locale renders", async () => {
+    const studentRoute = routes.find((route) => route.route === "student/dashboard" && route.kind === "page");
+    const teacherRoute = routes.find((route) => route.route === "teacher/dashboard" && route.kind === "page");
+    if (!studentRoute || !teacherRoute) throw new Error("missing student or teacher sibling route");
+    const locale: Locale = "en";
+    const effective = await effectiveMessages(locale);
+    const student = await renderSplitRoute(locale, studentRoute.chain);
+    const teacher = await renderSplitRoute(locale, teacherRoute.chain);
+    const select = loadOptional("@/i18n/namespaces")?.selectMessages as
+      ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
+    const inventory = scanReadingApp().inventory();
+    if (!select) throw new Error("missing selectMessages for sibling control");
+    const controlFor = (chain: string[]) =>
+      select(effective, [...new Set(chain.flatMap((id) => exactEntry(inventory.layouts[id]?.entry ?? [], id)))]);
+    expect(student.messages).toEqual(controlFor(studentRoute.chain));
+    expect(teacher.messages).toEqual(controlFor(teacherRoute.chain));
   });
 
   it("excludes other teacher paths", async () => {
