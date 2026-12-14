@@ -97,6 +97,8 @@ Command for every row: `pnpm --dir apps/reading-advantage exec jest --runInBand 
 | `finds sign-in keys` | `source.test.ts` | `unscoped` | Scan finds `pages.signInForm.*` through `useI18n()` at `components/user-signin-form.tsx:16`. The `(auth)/auth` entry is `undefined`. | The sign-in prefix is in the entry that renders the form. |
 | `resolves variable scopes` | `source.test.ts` | `variable` | Scan resolves `scope` at `components/dashboard/class-detail-dashboard.tsx:51`. The `(teacher)/teacher` entry is `undefined`. | `pages.teacher.dashboardPage.classDetail` is in its entry. |
 
+Replaced Phase 1 case (Task 2.1). Task 1.3 added `keeps the provider at the root layout in the original chain` to `R/__tests__/i18n-namespaces/providers.test.tsx`. It asserts that `nestedProviderLayouts(routes)` is empty. Task 2.2 puts a provider in nested layouts, so this case fails for a correct reason. Task 2.1 replaces it. The replacement case requires `nestedProviderLayouts(routes)` to equal the nested Reading layouts of the plan table that hold a provider. It fails at Red with a diff against the empty list. Its proposed title is `puts a provider in each nested layout of the plan table` (gap 8). Task 2.1 does not delete the case without the replacement, and it does not mark it as skipped (A4).
+
 ### Task 2.3 Red
 
 | Title | File | Fixture hook | Red state (after Task 2.2, before Task 2.4) | Green state (after Task 2.4) |
@@ -106,7 +108,9 @@ Command for every row: `pnpm --dir apps/reading-advantage exec jest --runInBand 
 | `matches the full catalogue` | `providers.test.tsx` | `control` | May pass (guard case). | The control context equals the whole effective catalogue. |
 | `retains parent siblings` | `providers.test.tsx` | `merge` | May pass (guard case). Uses synthetic siblings, because the real root can be empty. | A child addition under `pages` keeps the parent siblings under `pages`. |
 | `identifies the lesson route and prefix` | `providers.test.tsx` | `probe` | Fails. A fixture that omits `pages` gives only the generic next-intl `MISSING_MESSAGE`. It names no route. | The harness diagnostic names the route `student/lesson/[articleId]` and the prefix. |
-| `matches the control on recorded locale gaps` | `providers.test.tsx` | `gap` | May pass (guard case). | For Reading `cn`, the `lesson` probes of `components/lesson/lesson-vocabulary-collection.tsx:62` and `lesson-vocabulary-preview.tsx:54` give the same errors in order (code, path, message) and the same fallback text as the control. |
+| `matches the control on recorded locale gaps` | `providers.test.tsx` | `gap` | May pass (guard case). | For each locale, the test reads the exact absent paths of the Reading `### Locale gaps` list in `inventory.md`. It does not hardcode them. For each recorded path on a reachable route, the probe gives the same errors in order (code, path, message) and the same fallback text as the control. |
+
+Gap parity uses the recorded exact paths, never a count. Reading `cn` lacks many `components.*` groups that the other locales hold, so its effective group set is smaller. A test that compares group counts between locales, or that expects one count in every locale, is wrong. The test first asserts that the recorded `cn` list is not empty and that each recorded path is absent from the effective `cn` catalogue (A4). Then it compares the probes. The `gap` hook (row r-gap) fills one recorded reachable `cn` path with its English value in the split context. The `lesson` sites of `components/lesson/lesson-vocabulary-collection.tsx:62` and `lesson-vocabulary-preview.tsx` are `unreachable` in `inventory.md`, so they are not probes (section 16, gap 9).
 
 ## 6. Phase 3 titles: Primary
 
@@ -128,6 +132,10 @@ Command for every row: `pnpm --dir apps/primary-advantage exec vitest run i18n-n
 | `finds the unscoped game translator` | `source.test.ts` | `unscoped` | Scan follows `tRoot.raw("RpgRewards")` in `components/games/game-host.tsx:87,234`. The map is `undefined`. | `RpgRewards` is in the entries that render the game host. |
 | `passes explicit root messages with the time zone` | `time-zone.test.ts` | none (direct Red failure) | `messages` is `undefined` on the `NextIntlClientProvider` element of line 56. | `messages` equals `selectMessages(fixture, layoutNamespaces.root)`. A fixture group outside the root entry is absent. `timeZone` stays `"Asia/Bangkok"`. |
 
+Replaced Phase 1 case (Task 3.1). `P/__tests__/i18n-namespaces/providers.test.tsx` holds `keeps the provider at the root layout in the original chain` from Task 1.3. Task 3.2 puts a provider in nested Primary layouts, so Task 3.1 replaces this case as in Reading (section 5). The replacement requires `nestedProviderLayouts(routes)` to equal the nested Primary layouts of the plan table that hold a provider. It fails at Red with a diff against the empty list. The proposed title is `puts a provider in each nested layout of the plan table` (gap 8).
+
+Primary gaps. `inventory.md` records exact absent Primary paths in every locale, before and after the overlay. So the Task 3.3 gap title has real input, and the "records none" branch of plan Task 3.3 does not apply (gap 9). The test reads that list as in Reading.
+
 ### Task 3.3 Red
 
 | Title | File | Fixture hook | Red state (after Task 3.2, before Task 3.4) | Green state (after Task 3.4) |
@@ -144,6 +152,8 @@ Command for every row: `pnpm --dir apps/primary-advantage exec vitest run i18n-n
 ## 7. Mutation plan
 
 Owner: Task 1.3 writes the `I18N_MUTATION` hooks in each `test-support/i18n-namespaces/mutation-fixtures.ts` and `$T/mutations.mjs`. Each Red task connects its rows to the real inputs. The hook reads `I18N_MUTATION` only in that helper. It changes a fresh in-memory copy: a `readonly string[]` for map hooks, a copied props object for the Primary root prop or a plain message tree for message changes. The plan defines the source, conflict, gap and context copies. It throws on an unknown name.
+
+Each hook copies its input with `JSON.parse(JSON.stringify(value))` (`test-support/i18n-namespaces/mutation-fixtures.ts:34` in both apps). The Reading Jest jsdom environment has no `structuredClone`. The JSON copy is safe because each input is a message tree, a path list or a plain props object. A hook that receives a function, a React element, a `Date` or an `undefined` value must not use this copy. A JSON copy drops these values without an error. A change of a hook to `structuredClone` fails in Reading Jest.
 
 The runner applies one row per call. It runs the AC-2 or AC-3 command with `-t "<title>"` and a JSON reporter (Jest `--json --outputFile`, Vitest `--reporter=json --outputFile`). A row passes only when the JSON shows the named title with status `failed`, no suite-level error, and the unmutated run of the same title passed first (A1, A3). A nonzero exit alone is not evidence.
 
@@ -257,6 +267,7 @@ These are artifact tests. They do not prove app behavior.
 
 - New contract in each app: `i18n/namespaces.ts` exports `LayoutId`, `layoutNamespaces` and `selectMessages` (FR-1). Reading keeps `i18n.ts` as the next-intl plugin config (`next.config.ts` `createNextIntlPlugin("./i18n.ts")`). The new `i18n/` folder sits next to it. No Reading file imports `@/i18n` today, so the folder does not change a resolution.
 - Primary has no `components/providers/locale-provider.tsx` today. Task 3.2 creates it.
+- Changed test contract (Phase 1). `apps/reading-advantage/jest.config.ts` now extends the `next/jest` `transformIgnorePatterns` with an ESM allowlist: `next-intl`, `use-intl`, `icu-minify`, `intl-messageformat` and `@formatjs/*`. The provider tests render the real `NextIntlClientProvider`, and next-intl ships ESM only. The config throws when `next/jest` changes the pattern shape. So a `next/jest` upgrade fails at config load and gives no silent pass. Every Reading Jest test now transforms these packages. A new failure in an unrelated Reading suite after Task 1.3 is checked against this change first.
 - Changed contracts: Reading `LocaleProvider` gains an entry argument. Primary root `NextIntlClientProvider` gains an explicit `messages` prop. Server code keeps full messages (`getTranslations`, `getMessages` on the server are unchanged).
 - Guards and redirects stay before provider rendering. A layout must not read a pathname to pick an entry (FR-1).
 - No business logic moves. No adapter is bypassed. No dependency is added (the scanners use `typescript5` and `oxc-parser`, which the apps already list).
@@ -287,6 +298,7 @@ These are artifact tests. They do not prove app behavior.
 | T-1 | `excludes other teacher paths`, `keeps the staff assignment child`, `measure.mjs --assert-groups --app reading` |
 | T-2 | `excludes admin groups`, `keeps both report audiences`, `measure.mjs --assert-groups --app primary` |
 | T-3 | `measure.mjs --compare` per app and at Task 4.1 |
+| Student chain scope | `measure.mjs --assert-groups` applies T-1 and T-2 to every route whose chain holds a layout id that starts with `(student)/` (`isStudentChain`, `measure.mjs:39`). These layouts are `(student)/student`, `(student)/level` and `(student)/settings` in Reading, and `(student)/student` and `(student)/settings` in Primary. The check also covers the root of these chains. The named exceptions apply only where the spec names them. |
 | R-1 to R-7 | R-1 FR-3 and FR-4 titles; R-2 dynamic rows; R-3 server rows; R-4 merge rows; R-5 partition, fallback and gap titles; R-6 the walk; R-7 stop for Daniel |
 
 ## 15. Phase base SHA
@@ -298,6 +310,8 @@ Commit this strategy first. Directly after that commit, the orchestrator runs `g
 - jsdom renders the provider tree on the client side. It does not prove server-rendered HTML, hydration or the size of the RSC payload. The walk and `measure.mjs` cover parts of this, and neither measures memory.
 - The scan proves the sites that it can parse. A translator that reaches a component through a path the scanner does not model fails `rejects unknown scopes` only if the scanner sees the call. A call that it never sees is outside this proof. The walk is the last check.
 - The measurement counts the JSON of the captured boundary objects. It is not the transport size.
+- Redirects in the walk. A Reading student without a level (`level > 0`) is sent from each `(student)/student` route to `/level` (`walk-fixtures.md`). The walker completes the level test first. A redirect to `/level` in the walk is a fixture error, not a split failure. jsdom renders do not run this guard.
+- Unreachable sites. `inventory.md` classifies the `lesson` sites of `components/lesson/lesson-vocabulary-collection.tsx` and `lesson-vocabulary-preview.tsx` as `unreachable`. The spec names them as the `cn` gap example. No probe covers them, and no entry needs `lesson`. If a later change makes them reachable, `rejects unknown scopes` and the exact entry checks fail until the map holds `lesson`.
 
 ## 17. Gaps
 
@@ -310,3 +324,8 @@ The orchestrator accepted item 1 and applied items 2 through 7. Sections 5 throu
 5. **No test for FR-1 "Reject conflicting leaves."** Fix text for Tasks 2.3 and 3.3: "Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw." Add a mutation row `conflict` that makes the merge overwrite silently.
 6. **No title checks the exact entry of each non-student layout.** `covers student prefixes` and the exclusion titles cover the student chain only. FR-3 requires no omission and no unused group in every entry. Fix text for Tasks 2.1 and 3.1: "Add `matches every layout entry exactly` to `source.test.ts`." Add a mutation row `entry` that adds an unused group to the `(teacher)/teacher` (Reading) or `teacher` (Primary) entry.
 7. **No title checks that nested wrappers keep locale and time zone.** FR-2 requires it. Fix text for Tasks 2.3 and 3.3: "In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control." No new row is needed if the `chain` hook also changes the time zone of a copy.
+
+Open after Phase 1 (from the provider findings at `21b722a70`):
+
+8. **The replaced Phase 1 case has no plan title.** Tasks 2.1 and 3.1 must replace `keeps the provider at the root layout in the original chain` (sections 5 and 6). The plan names no replacement. Fix text for plan Tasks 2.1 and 3.1: "Replace `keeps the provider at the root layout in the original chain` with `puts a provider in each nested layout of the plan table`. It requires `nestedProviderLayouts(routes)` to equal the nested layouts of the production file table."
+9. **The gap wording of the plan does not match the inventory.** Plan Task 2.3 and mutation row 2.3 name the Reading `cn` `lesson` gap. `inventory.md` classifies those `lesson` sites as `unreachable`, so no route probe reads them. Plan Task 3.3 expects that Primary can have no gap. `inventory.md` records Primary gaps in every locale. Fix text for plan Task 2.3: "Compare the recorded reachable Reading `cn` gaps from `inventory.md` under FR-4." Fix text for mutation row 2.3: "Fill one recorded reachable `cn` gap with English in the split context." Fix text for Task 3.3: replace the "If Primary has no gap" lines with "Compare the recorded Primary gaps from `inventory.md`." The titles stay the same.
