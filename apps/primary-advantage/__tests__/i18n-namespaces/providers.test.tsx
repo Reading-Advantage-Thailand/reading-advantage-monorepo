@@ -645,6 +645,8 @@ async function sourceMessages(locale: Locale): Promise<Messages> {
 interface Boundary {
   layout: string;
   messages: Messages;
+  locale: string;
+  timeZone: string | undefined;
 }
 
 /**
@@ -660,7 +662,7 @@ async function originalChain(locale: Locale): Promise<{ boundaries: Boundary[]; 
   if (!provider) throw new Error(`root layout renders no NextIntlClientProvider for ${locale}`);
   const implicit = provider.props.messages === undefined;
   const messages = implicit ? await effectiveMessages(locale) : (provider.props.messages as Messages);
-  return { boundaries: [{ layout: "root", messages }], provider, implicit };
+  return { boundaries: [{ layout: "root", messages, locale, timeZone: provider.props.timeZone as string | undefined }], provider, implicit };
 }
 
 /** Layout files below the root that name a provider. */
@@ -676,6 +678,41 @@ interface ContextRead {
   messages: Messages;
   locale: string;
   timeZone: string | undefined;
+}
+
+/** Captures one real messages boundary and its rendered provider context per route layout. */
+async function splitRouteBoundaries(locale: Locale, chain: string[]): Promise<Boundary[]> {
+  const contexts = new Map<string, ContextRead>();
+  const additions = new Map<string, Messages>();
+  const ContextProbe = ({ layout }: { layout: string }) => {
+    contexts.set(layout, { messages: useMessages() as Messages, locale: useLocale(), timeZone: useTimeZone() });
+    return null;
+  };
+  let children: ReactNode = <ContextProbe layout={chain[chain.length - 1]!} />;
+  for (const layout of chain.slice(1).reverse()) {
+    const element = await LocaleProvider({
+      layout: layout as Exclude<(typeof LAYOUT_IDS)[number], "root">,
+      children: <><ContextProbe layout={layout} />{children}</>,
+    }) as ReactElement<Record<string, unknown>>;
+    additions.set(layout, element.props.messages as Messages);
+    children = element;
+  }
+  REQUEST_STATE.locale = locale;
+  const rootTree = await RootLayout({
+    children: <><ContextProbe layout="root" />{children}</>,
+    params: Promise.resolve({ locale }),
+  });
+  const rootProvider = findElement(rootTree, NextIntlClientProvider);
+  if (!rootProvider) throw new Error(`root layout renders no provider for ${locale}`);
+  additions.set("root", rootProvider.props.messages as Messages);
+  const { unmount } = render(cloneElement(rootProvider, { locale }, <><ContextProbe layout="root" />{children}</>));
+  unmount();
+  return chain.map((layout) => {
+    const context = contexts.get(layout);
+    const messages = additions.get(layout);
+    if (!context || !messages) throw new Error(`missing captured provider boundary for ${locale} ${layout}`);
+    return { layout, messages, locale: context.locale, timeZone: context.timeZone };
+  });
 }
 
 /** Reads the contexts exposed by the deepest provider in a real layout chain. */
@@ -1092,8 +1129,9 @@ if (CAPTURE_DIR) {
     for (const locale of LOCALES) {
       effective[locale] = intern(await effectiveMessages(locale));
       source[locale] = intern(await sourceMessages(locale));
-      const { boundaries, implicit } = await originalChain(locale);
+      const { implicit } = await originalChain(locale);
       for (const r of routes) {
+        const boundaries = await splitRouteBoundaries(locale, r.chain);
         rows.push({ locale, file: r.file, route: r.route, kind: r.kind, layout: r.chain[r.chain.length - 1], chain: r.chain, implicit, boundaries: boundaries.map((b) => ({ layout: b.layout, messages: intern(b.messages) })) });
       }
     }
