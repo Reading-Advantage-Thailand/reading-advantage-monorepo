@@ -616,13 +616,17 @@ describe("Primary original providers", () => {
   });
 
   it("keeps the real consumer stable across a sibling route transition", async () => {
+    const sourceRoute = routes.find((candidate) => candidate.route === "student/home" && candidate.kind === "page");
+    const targetRoute = routes.find((candidate) => candidate.route === "student/sentences" && candidate.kind === "page");
+    expect(sourceRoute).toBeDefined();
+    expect(targetRoute).toBeDefined();
+    expect(sourceRoute!.chain).toEqual(targetRoute!.chain);
     for (const locale of LOCALES) {
       const effective = await effectiveMessages(locale);
       const consumer = () => createElement(PreviewBanner, { exitHref: "/" });
-      const chain = ["root", "(student)/student"];
-      const view = render(await splitRouteTree(locale, chain, consumer));
+      const view = render(await splitRouteTree(locale, sourceRoute!.chain, consumer));
       const initial = view.container.textContent ?? "";
-      view.rerender(await splitRouteTree(locale, chain, consumer));
+      view.rerender(await splitRouteTree(locale, targetRoute!.chain, consumer));
       const transitioned = view.container.textContent ?? "";
       view.unmount();
       const control = renderContext((await originalChain(locale)).provider, locale, effective, consumer);
