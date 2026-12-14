@@ -287,7 +287,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 4: After measurement and review
 
-- [ ] Task 4.1: Run final measurements.
+- [~] Task 4.1: Run final measurements.
+  - Started 2026-12-15 to open the guard for the bounded breakage proofs of the Phase 2 and Phase 3 review remediation; the final measurements follow after the reviews pass.
   - Run both AC-1 commands. Run both capture commands on the same candidate.
   - Run `node "$T/measure.mjs" --assert-groups`. Require no missing, extra or forbidden groups.
   - Run `node "$T/measure.mjs" --compare`. Record T-1 through T-3 and the candidate SHA in `after.md`.
