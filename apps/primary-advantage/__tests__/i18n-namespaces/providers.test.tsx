@@ -12,7 +12,7 @@ import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { cloneElement, createElement, isValidElement, type ReactElement, type ReactNode } from "react";
-import { fireEvent, render } from "@testing-library/react";
+import { fireEvent, render, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { NextIntlClientProvider, useLocale, useMessages, useTimeZone, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -28,6 +28,24 @@ const SERVER_PROBE = vi.hoisted(() => ({
 const APP_LAYOUT_STATE = vi.hoisted(() => ({
   locale: "en",
   user: null as Record<string, unknown> | null,
+}));
+const GAME_HOST_STATE = vi.hoisted(() => ({
+  game: {
+    id: "fixture-game",
+    icon: "fixture",
+    manifest: {},
+    load: async () => ({}),
+  },
+  rpg: {
+    state: { credit: 0, inventory: [] },
+    newlyUnlockedCosmetics: [{ id: "fixture-cosmetic" }],
+    pendingCosmeticId: null,
+    failureMessage: null,
+    retry: async () => undefined,
+    equip: async () => undefined,
+    beginSession: () => undefined,
+    refreshAfterSavedCompletion: async () => undefined,
+  },
 }));
 
 vi.mock("next-intl/server", () => ({
@@ -54,6 +72,32 @@ vi.mock("@/lib/session", () => ({
 }));
 vi.mock("@/server/utils/school-admin-rows", () => ({
   withSchoolAdminRows: async (user: unknown) => user,
+}));
+vi.mock("@/lib/games/catalog", () => ({
+  gameFor: () => GAME_HOST_STATE.game,
+  practiceLocaleOf: (locale: string) => locale,
+}));
+vi.mock("@/lib/games/answer-audio", () => ({
+  offersAnswerAudio: () => false,
+  answerAudioControllerOf: () => ({}),
+  fetchAnswerAudio: async () => null,
+}));
+vi.mock("@reading-advantage/game-cartridges-3d", () => ({
+  hostStrings: {},
+  missingItems: () => null,
+}));
+vi.mock("@reading-advantage/advantage-play-kit/react", () => ({
+  useStudentChallengeRun: () => ({ launch: null, failureMessage: null, retry: vi.fn() }),
+  useStudentRpg: () => GAME_HOST_STATE.rpg,
+}));
+vi.mock("@reading-advantage/advantage-play-kit-3d/react", () => ({
+  StoryGameHost: ({ onPhase }: { onPhase: (phase: "results") => void }) => (
+    <button type="button" onClick={() => onPhase("results")}>finish fixture game</button>
+  ),
+}));
+vi.mock("@reading-advantage/advantage-play-kit/presentation", () => ({
+  RpgRewardDisclosure: ({ labels }: { labels: unknown }) => <output>reward disclosure {JSON.stringify(labels)}</output>,
+  RpgUnlockNotice: ({ labels }: { labels: unknown }) => <output>unlock notice {JSON.stringify(labels)}</output>,
 }));
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "--font-test", className: "font-test" }) }));
 vi.mock("next/dynamic", () => ({ default: () => () => null }));
@@ -92,6 +136,7 @@ import { ChibiIntroGate } from "@/components/student/chibi-intro-gate";
 import { HelpPanel } from "@/components/help/help-panel";
 import { UserAccountNav } from "@/components/nav/user-account-nav";
 import AppLayout from "@/components/shared/app-layout";
+import { GameHost } from "@/components/games/game-host";
 import WordsOrderingPage from "@/components/practice/order-words-page";
 import CEFREntry from "@/components/dashboard/user-level-indicator";
 import { OrderWordGame } from "@/components/lesson/games/lesson-sentence-order-word";
@@ -887,6 +932,45 @@ describe("Primary original providers", () => {
       }
     }
     APP_LAYOUT_STATE.user = null;
+  });
+
+  it("renders both real GameHost reward configurations through the game route chain", async () => {
+    const route = routes.find((candidate) =>
+      candidate.route === "student/games/apk/[cartridgeId]" && candidate.kind === "page",
+    );
+    expect(route).toBeDefined();
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      const consumer = () => createElement(GameHost, {
+        gameId: "fixture-game",
+        locale,
+        ownerKey: "fixture-owner",
+        input: {} as never,
+        save: false,
+      });
+      const splitErrors: string[] = [];
+      const controlErrors: string[] = [];
+      const split = render(await splitRouteTree(locale, route!.chain, consumer, (error) => splitErrors.push(error)));
+      await waitFor(() => expect(split.container.textContent).toContain("reward disclosure"));
+      const splitRaw = split.container.textContent ?? "";
+      expect(splitRaw).toContain(JSON.stringify(readMessagePath(effective, "RpgRewards")));
+      fireEvent.click(split.container.querySelector("button")!);
+      await waitFor(() => expect(split.container.textContent).toContain("unlock notice"));
+
+      const control = render(cloneElement(provider, {
+        locale,
+        messages: effective,
+        onError: (error: { code: string; message: string }) => controlErrors.push(`${error.code}: ${error.message}`),
+      }, consumer()));
+      await waitFor(() => expect(control.container.textContent).toContain("reward disclosure"));
+      fireEvent.click(control.container.querySelector("button")!);
+      await waitFor(() => expect(control.container.textContent).toContain("unlock notice"));
+      expect(split.container.textContent).toBe(control.container.textContent);
+      expect(splitErrors).toEqual(controlErrors);
+      control.unmount();
+      split.unmount();
+    }
   });
 
   it("renders a real server getTranslations consumer with the full locale catalogue", async () => {
