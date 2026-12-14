@@ -1,0 +1,115 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { APP_ROOT, scanPrimaryApp } from "../../test-support/i18n-namespaces/scan";
+import { mutatePaths, mutateRows, mutateSource } from "../../test-support/i18n-namespaces/mutation-fixtures";
+
+type NamespaceMap = Readonly<Record<string, readonly string[]>>;
+
+const LAYOUT_IDS = [
+  "root", "(index)", "(student)/settings", "(student)/student", "[...not-found]", "admin", "auth", "system", "teacher",
+] as const;
+
+/** Loads a production module without turning an absent Green module into a collection error. */
+function loadOptional(path: string): Record<string, unknown> | undefined {
+  const base = join(APP_ROOT, path.replace(/^@\//, ""));
+  const file = [base, `${base}.ts`, `${base}.tsx`].find((candidate) => existsSync(candidate));
+  if (!file) return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require(file) as Record<string, unknown>;
+}
+
+/** Returns a map entry or describes the absent production selection. */
+function mapOrFail(map: NamespaceMap | undefined, id: string): readonly string[] {
+  if (!map) throw new Error(`missing selection for ${id}: i18n/namespaces.ts does not export layoutNamespaces`);
+  const paths = map[id];
+  if (!paths) throw new Error(`missing selection for ${id}: no layoutNamespaces entry`);
+  return paths;
+}
+
+const inventory = () => scanPrimaryApp().inventory();
+const selection = () => loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined;
+
+describe("Primary namespace source coverage", () => {
+  it("matches every layout entry exactly", () => {
+    const inv = inventory();
+    expect(Object.keys(inv.layouts).length).toBeGreaterThan(0);
+    const map = selection();
+    expect(Object.keys(map ?? {}).sort()).toEqual([...LAYOUT_IDS].sort());
+    for (const id of LAYOUT_IDS) {
+      const expected = [...(inv.layouts[id]?.entry ?? [])].sort();
+      expect(inv.layouts[id]).toBeDefined();
+      const paths = mapOrFail(map, id);
+      const actual = id === "teacher" ? mutatePaths("entry", paths, "PublicSite") : paths;
+      expect(actual).toEqual(expected);
+    }
+  });
+
+  it("selects by layout id, not by pathname", () => {
+    const fixture = mutateSource("export const layoutNamespaces = {};");
+    const paths = ["i18n/namespaces.ts", "components/providers/namespace-messages.tsx", "components/providers/locale-provider.tsx"];
+    const files = paths.map((path) => {
+      const base = join(APP_ROOT, path);
+      return [base, `${base}.ts`, `${base}.tsx`].find((candidate) => existsSync(candidate));
+    });
+    const missing = paths.filter((_, index) => !files[index]);
+    if (missing.length) throw new Error(`missing selection source: ${missing.join(", ")}`);
+    expect(fixture).toMatch(/usePathname/);
+    const text = `${fixture}\n${files.map((file) => readFileSync(file!, "utf8")).join("\n")}`;
+    expect(text).not.toMatch(/usePathname|next\/headers|headers\s*\(/);
+  });
+
+  it("keeps both report audiences", () => {
+    const inv = inventory();
+    const rows = mutateRows(inv.sites.filter((site) => site.file.endsWith("report-panels.tsx") || site.file.endsWith("user-level-indicator.tsx")).map((site) => ({ ...site })));
+    const expected = rows.flatMap((row) => row.prefixes);
+    expect(expected).toContain("TeacherStudents");
+    const paths = mapOrFail(selection(), "(student)/student");
+    expect(paths).toEqual(expect.arrayContaining(expected));
+  });
+
+  it("covers both cloze scopes", () => {
+    const inv = inventory();
+    const rows = mutateRows(inv.sites.filter((site) => site.file.endsWith("lesson-sentence-cloze-test.tsx") || site.file.endsWith("lesson-flashcard-game.tsx")).map((site) => ({ ...site })));
+    const expected = rows.flatMap((row) => row.prefixes);
+    expect(expected).toEqual(expect.arrayContaining(["LessonCloze", "SentencesPage.clozeTestGame", "SentenceFlashcards", "Lesson.VocabularyFlashcards"]));
+    const mapped = [...mapOrFail(selection(), "(student)/student"), ...mapOrFail(selection(), "(student)/settings")];
+    expect(mapped).toEqual(expect.arrayContaining(expected));
+  });
+
+  it("excludes admin groups", () => {
+    const map = selection();
+    const student = mutatePaths("map", mapOrFail(map, "(student)/student"));
+    expect(student).not.toContain("Admin");
+    expect(student).not.toContain("AdminDashboard");
+    expect(student).not.toContain("PublicSite");
+  });
+
+  it("excludes server translations", () => {
+    const inv = inventory();
+    const server = [...new Set(inv.sites.filter((site) => site.cls === "server").flatMap((site) => site.prefixes))];
+    expect(server.length).toBeGreaterThan(0);
+    const client = mapOrFail(selection(), "(student)/student");
+    expect(mutatePaths("server", client, server[0])).toEqual(client);
+  });
+
+  it("rejects unknown scopes", () => {
+    const map = selection();
+    mapOrFail(map, "(student)/student");
+    const rows = mutateRows([{ cls: "unresolved", method: "call", paths: [], prefixes: [] }]);
+    expect(rows).toContainEqual(expect.objectContaining({ cls: "unresolved" }));
+    expect(() => {
+      const unresolved = inventory().sites.filter((site) => site.cls === "unresolved");
+      if (unresolved.length) throw new Error(`unresolved translation scope: ${unresolved[0].file}:${unresolved[0].line}`);
+    }).not.toThrow();
+  });
+
+  it("finds the unscoped game translator", () => {
+    const inv = inventory();
+    const rows = inv.sites.filter((site) => site.file.endsWith("game-host.tsx") && site.method === "raw");
+    expect(rows.some((row) => row.prefixes.includes("RpgRewards"))).toBe(true);
+    const paths = mutatePaths("unscoped", mapOrFail(selection(), "(student)/student"));
+    expect(paths).toContain("RpgRewards");
+  });
+});
+

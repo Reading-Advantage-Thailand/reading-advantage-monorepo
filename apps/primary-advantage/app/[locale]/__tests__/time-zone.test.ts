@@ -6,8 +6,21 @@
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { NextIntlClientProvider } from "next-intl";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
-vi.mock("next-intl/server", () => ({ getRequestConfig: (create: unknown) => create }));
+const ROOT_MESSAGES = vi.hoisted(() => ({
+  Error: { title: "Error" },
+  LocaleSwitcher: { label: "Language" },
+  NotFound: { title: "Not found" },
+  Overall: { time: "Time" },
+  OutsideRootFixture: { title: "Outside root" },
+}));
+
+vi.mock("next-intl/server", () => ({
+  getRequestConfig: (create: unknown) => create,
+  getMessages: async () => ROOT_MESSAGES,
+}));
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "--font-test", className: "font-test" }) }));
 vi.mock("next/font/google", () => {
   const font = () => ({ variable: "--font-test", className: "font-test" });
@@ -22,6 +35,17 @@ vi.mock("@/hooks/use-layout", () => ({ LayoutProvider: () => null }));
 
 import requestConfig from "@/i18n/request";
 import RootLayout from "../layout";
+
+const APP_ROOT = process.cwd();
+
+/** Loads the namespace contract only when Green adds the production module. */
+function loadSelection(): { layoutNamespaces: Record<string, readonly string[]>; selectMessages: (messages: Record<string, unknown>, paths: readonly string[]) => Record<string, unknown> } | undefined {
+  const base = join(APP_ROOT, "i18n/namespaces");
+  const file = [base, `${base}.ts`, `${base}.tsx`].find((candidate) => existsSync(candidate));
+  if (!file) return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require(file) as ReturnType<typeof loadSelection>;
+}
 
 type RequestConfigFn = (params: { requestLocale: Promise<string | undefined> }) => Promise<{ locale: string; timeZone?: string }>;
 
@@ -55,5 +79,16 @@ describe("next-intl time zone", () => {
   it("gives the client provider the same time zone", async () => {
     const tree = await RootLayout({ children: null, params: Promise.resolve({ locale: "th" }) });
     expect(findElement(tree, NextIntlClientProvider)?.props.timeZone).toBe("Asia/Bangkok");
+  });
+
+  it("passes explicit root messages with the time zone", async () => {
+    const tree = await RootLayout({ children: null, params: Promise.resolve({ locale: "th" }) });
+    const provider = findElement(tree, NextIntlClientProvider);
+    expect(provider?.props.messages).toBeDefined();
+    const contract = loadSelection();
+    expect(contract).toBeDefined();
+    expect(provider?.props.messages).toEqual(contract?.selectMessages(ROOT_MESSAGES, contract.layoutNamespaces.root));
+    expect(provider?.props.messages).not.toHaveProperty("OutsideRootFixture");
+    expect(provider?.props.timeZone).toBe("Asia/Bangkok");
   });
 });

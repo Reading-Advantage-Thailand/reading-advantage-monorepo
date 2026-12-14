@@ -16,7 +16,8 @@ import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { NextIntlClientProvider, useLocale, useMessages, useTimeZone } from "next-intl";
-import { APP_ROOT } from "../../test-support/i18n-namespaces/scan";
+import { APP_ROOT, PRIMARY_SCAN_CONFIG, groupPaths, scanPrimaryApp } from "../../test-support/i18n-namespaces/scan";
+import { mutateProps, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
 
 vi.mock("next-intl/server", () => ({ getRequestConfig: (create: unknown) => create, getTranslations: vi.fn() }));
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "--font-test", className: "font-test" }) }));
@@ -162,6 +163,36 @@ function renderContext(provider: ReactElement<Record<string, unknown>>, locale: 
   return read;
 }
 
+/** Reassembles two selections in the key order of their original catalogue. */
+function mergeMessages(first: Messages, second: Messages, source: Messages): Messages {
+  const out: Messages = {};
+  for (const key of Object.keys(source)) {
+    const left = first[key];
+    const right = second[key];
+    if (left !== undefined && right !== undefined && typeof left === "object" && left !== null && typeof right === "object" && right !== null) {
+      out[key] = mergeMessages(left as Messages, right as Messages, source[key] as Messages);
+    } else out[key] = left === undefined ? right : left;
+  }
+  return out;
+}
+
+/** Loads a production module without making its absence a Vitest collection error. */
+function loadOptional(path: string): Record<string, unknown> | undefined {
+  const base = join(APP_ROOT, path.replace(/^@\//, ""));
+  const file = [base, `${base}.ts`, `${base}.tsx`].find((candidate) => existsSync(candidate));
+  if (!file) return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require(file) as Record<string, unknown>;
+}
+
+/** Selects the root messages from the production contract when Green provides it. */
+function selectRoot(messages: Messages): Messages {
+  const module = loadOptional("@/i18n/namespaces");
+  const map = module?.layoutNamespaces as Record<string, readonly string[]> | undefined;
+  const select = module?.selectMessages as ((source: Messages, paths: readonly string[]) => Messages) | undefined;
+  return select && map?.root ? select(messages, map.root) : messages;
+}
+
 const routes = discoverRoutes();
 
 describe("Primary original providers", () => {
@@ -174,8 +205,10 @@ describe("Primary original providers", () => {
     expect(new Set(routes.map((r) => r.file)).size).toBe(routes.length);
   });
 
-  it("keeps the provider at the root layout in the original chain", () => {
-    expect(nestedProviderLayouts(routes)).toEqual([]);
+  it("puts a provider in each nested layout of the plan table", () => {
+    expect(nestedProviderLayouts(routes).sort()).toEqual([
+      "(index)", "(student)/settings", "(student)/student", "[...not-found]", "admin", "auth", "system", "teacher",
+    ].sort());
   });
 
   it("applies the public overlay to vi only", async () => {
@@ -200,6 +233,43 @@ describe("Primary original providers", () => {
     expect(boundaries).toHaveLength(1);
     expect(JSON.stringify(boundaries[0].messages)).toBe(JSON.stringify(effective));
     expect(provider.props.timeZone).toBe("Asia/Bangkok");
+  });
+
+  it("requires explicit root messages", async () => {
+    const { boundaries, provider } = await originalChain("en");
+    const effective = await effectiveMessages("en");
+    const namespaceMap = loadOptional("@/i18n/namespaces")?.layoutNamespaces as Record<string, readonly string[]> | undefined;
+    const rootGroups = namespaceMap?.root ?? scanPrimaryApp().inventory().layouts.root.entry;
+    const extraGroups = groupPaths(boundaries[0].messages, PRIMARY_SCAN_CONFIG.twoSegment).filter((group) => !rootGroups.includes(group));
+    expect(extraGroups, `implicit full inheritance sends extra groups: ${extraGroups.join(", ")}`).toEqual([]);
+    const props = mutateProps(provider.props);
+    expect(props.messages).toBeDefined();
+    expect(props.messages).toEqual(selectRoot(effective));
+    const changed = mutateProps(provider.props);
+    expect(changed).toEqual(provider.props);
+  });
+
+  it("reconstructs the locale", async () => {
+    const namespaceModule = loadOptional("@/i18n/namespaces");
+    const map = namespaceModule?.layoutNamespaces as Record<string, readonly string[]> | undefined;
+    const select = namespaceModule?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
+    expect(typeof select).toBe("function");
+    for (const locale of LOCALES) {
+      const source = await sourceMessages(locale);
+      const effective = await effectiveMessages(locale);
+      for (const id of LAYOUT_IDS) {
+        const paths = map?.[id];
+        expect(paths).toBeDefined();
+        const sourcePart = select ? select(source, paths ?? []) : undefined;
+        const sourceRest = select ? select(source, groupPaths(source, PRIMARY_SCAN_CONFIG.twoSegment).filter((path) => !paths?.includes(path))) : undefined;
+        const selectedPart = select ? mutateTree("partition", select(effective, paths ?? [])) : undefined;
+        const effectiveRest = select ? select(effective, groupPaths(effective, PRIMARY_SCAN_CONFIG.twoSegment).filter((path) => !paths?.includes(path))) : undefined;
+        expect(JSON.stringify(sourcePart && sourceRest ? mergeMessages(sourcePart, sourceRest, source) : undefined)).toBe(JSON.stringify(source));
+        expect(JSON.stringify(selectedPart && effectiveRest ? mergeMessages(selectedPart, effectiveRest, effective) : undefined)).toBe(JSON.stringify(effective));
+      }
+      if (locale === "vi") expect(Object.keys(effective)).toEqual(expect.arrayContaining([...PUBLIC_NAMESPACES]));
+      expect(Object.keys(source).length).toBeGreaterThan(0);
+    }
   });
 
   it.each(LOCALES)("renders a client context equal to the full control in %s", async (locale) => {
