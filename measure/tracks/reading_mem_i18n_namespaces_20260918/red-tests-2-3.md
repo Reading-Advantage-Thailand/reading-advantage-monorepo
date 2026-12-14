@@ -86,8 +86,8 @@ Run `11251` covered the Phase 2 test findings. Commits `66da080b0c6308dff846552c
 | `I18N_CAPTURE_DIR="$PWD/$T" pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers` | Exit 0; 1 suite and 22 tests passed. |
 | `node "$T/measure.mjs" --assert-groups --app reading` | Exit 0; 475 cases checked, including 165 student-chain cases. |
 | `node "$T/measure.mjs" --compare --app reading` | Exit 0; T-3 holds for each locale. |
-| `node "$T/mutations.mjs" --run reading <row>` for all 19 Reading rows | Exit 0 per row; each named title failed only under its mutation. |
-| `node "$T/mutations.mjs" --check reading` | Exit 0; 19 rows valid at candidate `c6b70de3f20eff341c7ce963d6d6f459d07bc410`. |
+| `node "$T/mutations.mjs" --run reading <row>` for all 19 Reading rows | Exit 0 per row; each named title failed only under its mutation at pinned candidate `05a2b450f1f226e953be4fac289c5d99c65c3be5`. |
+| `node "$T/mutations.mjs" --check reading` | Exit 0; 19 rows valid at pinned candidate `05a2b450f1f226e953be4fac289c5d99c65c3be5`. |
 | `pnpm --dir apps/reading-advantage exec jest --runInBand` | Exit 0; 242 suites and 1,950 tests passed; 14 suites and 14 tests skipped. |
 | `pnpm --dir apps/reading-advantage check-types` | Exit 0. |
 | `pnpm --dir apps/reading-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx __tests__/i18n-namespaces/source.test.ts components/providers/locale-provider.test.tsx` | Exit 0. |
@@ -95,3 +95,11 @@ Run `11251` covered the Phase 2 test findings. Commits `66da080b0c6308dff846552c
 The combined `i18n-namespaces` command count differs from an earlier plan entry. It ran 51 tests, not 55. The combined `i18n-namespaces components/providers` command ran 57 tests. No plan count was changed for this discrepancy.
 
 The first full-suite run reported runtime environment guard messages for PostgreSQL variables, then completed with exit 0. No database was named or accessed.
+
+### Pinned mutation proof
+
+The shared `HEAD` moved while Phase 3 sessions committed. The mutation rows ran in a detached worktree pinned at `05a2b450f1f226e953be4fac289c5d99c65c3be5`. The worktree used symlinks to the main checkout's existing `node_modules` directories. Focused Jest passed there with 4 suites and 57 tests. The capture command passed with 1 suite and 22 tests. `measure.mjs --assert-groups --app reading` checked 475 cases, including 165 student-chain cases. `measure.mjs --compare --app reading` reported that T-3 holds for all locales.
+
+The restricted proof command compared the pinned SHA with main `HEAD` for `apps/reading-advantage`, `packages`, `measure.mjs`, `mutations.mjs`, and `tooling.test.mjs`. It exited 0 and printed no diff. The separate inventory stat showed 32 insertions and 3 deletions. inventory.mjs is outside the mutation inputs: it builds the walk matrix only (Primary-only change in 6aaffabac).
+
+All 19 rows passed `mutations.mjs --run` and `mutations.mjs --check` exited 0 at the pinned SHA. The JSON evidence was copied from the worktree and committed at `c15e60450d3f39148a18c95cbbf2621c39bbd00b`. The worktree was removed, and `git worktree prune` exited 0.
