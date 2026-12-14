@@ -5,7 +5,8 @@
 //   node scripts/lazy-bundles-runtime-check.mjs --base http://localhost:3111 --dist .next/<label>
 //     [--article <id>] [--user <id>] [--username demo-student-a1] [--password demo123]
 //     --db-url <url> [--locale en]
-// --db-url is required and must name a disposable local database. An inherited DATABASE_URL is never used.
+// --db-url is required and must name a disposable local database: an explicit port other than 5432 and an
+// explicit database name that is postgres or starts with ra-lazy-. PGPORT, PGDATABASE, and DATABASE_URL never fill it.
 // Environment fallbacks: LAZY_CHECK_BASE, LAZY_CHECK_DIST, LAZY_CHECK_ARTICLE, LAZY_CHECK_USER,
 // LAZY_CHECK_USERNAME, LAZY_CHECK_PASSWORD.
 // Cases: R1 (14 phases), R2 (four games), R3 (failed phase chunk, saved lesson),
@@ -102,6 +103,8 @@ const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 // Query keys that keep the target on the URL host. Any other key can move the host, port, user, or database.
 const SAFE_QUERY_KEYS = new Set(["sslmode", "application_name", "connect_timeout"]);
 const POSTGRES_PROTOCOLS = new Set(["postgres:", "postgresql:"]);
+const DEFAULT_POSTGRES_PORT = "5432";
+const DISPOSABLE_DB_PREFIX = "ra-lazy-";
 
 /**
  * Tests whether a host name is a local TCP host. A socket path is not local.
@@ -119,7 +122,7 @@ function isLocalHost(host) {
  * @param input.argv Command line words after the script path.
  * @param input.env Environment values.
  * @returns The validated settings of parseArgs.
- * @throws When the database is not explicit, disposable and local, or when the server is not local.
+ * @throws When the database is not explicit, disposable and local (explicit port other than 5432, database postgres or ra-lazy-*), or when the server is not local.
  */
 export function validateDatabaseTarget({ argv, env }) {
   const cfg = parseArgs(argv, env);
@@ -152,6 +155,18 @@ export function validateDatabaseTarget({ argv, env }) {
   const hosts = [db.hostname, ...overrides.map((key) => db.searchParams.get(key))];
   if (!hosts.every((host) => host && isLocalHost(host))) {
     throw new Error("the database must be a disposable local TCP database (host localhost or 127.0.0.1)");
+  }
+  if (!db.port || db.port === DEFAULT_POSTGRES_PORT) {
+    throw new Error(`the database URL must carry an explicit port other than ${DEFAULT_POSTGRES_PORT}`);
+  }
+  let dbName;
+  try {
+    dbName = decodeURIComponent(db.pathname.replace(/^\//, ""));
+  } catch {
+    throw new Error("the database name is not a valid URL path");
+  }
+  if (dbName !== "postgres" && !dbName.startsWith(DISPOSABLE_DB_PREFIX)) {
+    throw new Error(`the database URL must name an explicit database: postgres or a name that starts with ${DISPOSABLE_DB_PREFIX}`);
   }
   if (!isLocalHost(server.hostname)) {
     throw new Error("the runtime server must be local (host localhost or 127.0.0.1)");
