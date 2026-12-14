@@ -35,7 +35,8 @@ Gates: Light card. No spec, no review, no phase gates.
   - Evidence: `875396701`. All 91 original tests passed. After `0b63715e2`, UI passed 70 tests, including the new regression test. Storytime passed 7 and Primary passed 15.
 - [x] 1.6 Measure: first paint is not blocked (before and after), file sizes within the caps — 875396701
   - Evidence: [browser-check.md](browser-check.md). Median FCP increased by at most 8 ms. All 24 runs transferred 0 video bytes before first paint. All 12 files met the size caps.
-- [b] 1.7 Push held: needs OK for the www-reading-advantage redeploy (a rebuild of unchanged www code) — deferred:daniel Task 1.7
+- [~] 1.7 Push the card to origin/master: the www-reading-advantage rebuild is approved by the PM (2026-12-14 16:40); push, CI, www live check, candidate names
+  - Thai labels: ChibiIntro.label, skip, soundOn, soundOff, loading stay English placeholders until the owner checks the Thai drafts (a Google Task is opened by the orchestrator).
   - The CI timeout fix is already on origin/master (38a08194d).
   - What the push does to www-reading-advantage: a rebuild and redeploy of www from unchanged www code with the updated shared UI package.
   - After approval: push master (the main checkout is merged with origin/master at 174a9ee66), watch CI, close the card; the deploy of primary-advantage and storytime candidates is built without traffic and promoted by the PM.

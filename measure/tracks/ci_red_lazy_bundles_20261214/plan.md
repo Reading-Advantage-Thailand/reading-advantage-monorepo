@@ -10,7 +10,7 @@ Gates: Light card. No spec, no review, no phase gates.
 
 - [x] 1.1 Restore the tech-debt row audit_20260603_housekeeping_batch in measure/tech-debt.md; archive a row that no test needs. `341259966`
   - Evidence: the row came back verbatim from `measure/tech-debt-archive.md` (old line 21) into `measure/tech-debt.md` line 15. The 2026-05-14 `codecamp_curriculum, codecamp_advantage, codecamp_qa_prod_20260517` row moved verbatim to `measure/tech-debt-archive.md` line 23; no test reads it (grep for its date, its item, and its phrases finds only code comments and the pinned deployment-gate row of 2026-06-08, which stays). `tech-debt.md` stays at 50 lines. AI closeout test: 1 file, 11 passed. `bash measure/doctor.sh` exit 0; the three structural guards pass and the architecture step returns a boundary verdict. No V2 pin hash mismatch appeared.
-- [x] 1.2 Replace the pg import of apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs by psql through the container. `f4e657a8c`, `bf404185a`, V2 pin `4aa92708e`.
+- [x] 1.2 Replace the pg import of apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs by psql through the container. `f4e657a8c`, `bf404185a`, V2 pin `4aa92708e`. — bf404185a
   - Docker receives only PATH and HOME. The script refuses all non-empty PG* variables, both database URLs and POSTGRES_PASSWORD, POSTGRES_USER and POSTGRES_DB before client access.
   - Jest (scripts, lazy bundles and popup): 20 suites and 291 tests passed. ESLint and check-types reported no errors.
   - Full app: 239 suites and 1895 tests passed. Jest skipped 14 suites and 14 tests. No failures.
