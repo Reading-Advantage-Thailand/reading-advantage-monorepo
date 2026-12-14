@@ -229,36 +229,48 @@ describe("Reading original providers", () => {
     }
   });
 
-  it.each(LOCALES)("matches the full catalogue in %s", async (locale) => {
-    const effective = await effectiveMessages(locale);
-    const control = renderContext(fullControlProvider(locale, effective));
-    const context = { ...control, messages: mutateTree("control", control.messages) };
-    expect(Object.keys(context.messages).length).toBeGreaterThan(0);
-    expect(JSON.stringify(context.messages)).toBe(JSON.stringify(effective));
-    expect(context.locale).toBe(control.locale);
-    expect(context.timeZone).toBe(control.timeZone);
+  it("matches the full catalogue", async () => {
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const control = renderContext(fullControlProvider(locale, effective));
+      const context = { ...control, messages: mutateTree("control", control.messages) };
+      if (
+        Object.keys(context.messages).length === 0 ||
+        JSON.stringify(context.messages) !== JSON.stringify(effective) ||
+        context.locale !== control.locale ||
+        context.timeZone !== control.timeZone
+      ) {
+        throw new Error(`locale ${locale}: full control differs from the effective catalogue`);
+      }
+    }
   });
 
-  it.each(LOCALES)("matches the exact route subset in %s", async (locale) => {
-    const effective = await effectiveMessages(locale);
-    const control = renderContext(fullControlProvider(locale, effective));
-    const module = loadOptional("@/i18n/namespaces");
-    const select = module?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
-    const inv = scanReadingApp().inventory();
-    expect(routes.length).toBeGreaterThan(0);
-    for (const route of routes) {
-      if (!select) throw new Error(`missing selection for route ${route.route} in ${locale}: selectMessages is not exported`);
-      const required = [...new Set(route.chain.flatMap((id) => exactEntry(inv.layouts[id]?.entry ?? [], id)))];
-      const expected = select(effective, required);
-      const original = await renderSplitRoute(locale, route.chain);
-      const [context, changedZone] = chainFaults({ ...original, timeZone: original.timeZone ?? "" });
-      if (!sameTreeKeys(context.messages, expected) || JSON.stringify(orderLikeCatalogue(effective, context.messages)) !== JSON.stringify(expected)) {
-        throw new Error(`route ${route.route} (${route.chain.join(" -> ")}) did not receive its exact subset: ${firstDifference(context.messages, expected)}`);
+  it("matches the exact route subset", async () => {
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const control = renderContext(fullControlProvider(locale, effective));
+      const module = loadOptional("@/i18n/namespaces");
+      const select = module?.selectMessages as ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
+      const inv = scanReadingApp().inventory();
+      if (routes.length === 0) throw new Error("no Reading routes were discovered");
+      for (const route of routes) {
+        if (!select) throw new Error(`locale ${locale}, route ${route.route}: selectMessages is not exported`);
+        const required = [...new Set(route.chain.flatMap((id) => exactEntry(inv.layouts[id]?.entry ?? [], id)))];
+        const expected = select(effective, required);
+        const original = await renderSplitRoute(locale, route.chain);
+        const [context, changedZone] = chainFaults({ ...original, timeZone: original.timeZone ?? "" });
+        if (!sameTreeKeys(context.messages, expected) || JSON.stringify(orderLikeCatalogue(effective, context.messages)) !== JSON.stringify(expected)) {
+          throw new Error(`locale ${locale}, route ${route.route} (${route.chain.join(" -> ")}): ${firstDifference(context.messages, expected)}`);
+        }
+        if (
+          context.locale !== control.locale ||
+          context.timeZone !== control.timeZone ||
+          changedZone.locale !== control.locale ||
+          changedZone.timeZone !== control.timeZone
+        ) {
+          throw new Error(`locale ${locale}, route ${route.route}: provider locale or time zone differs from control`);
+        }
       }
-      expect(context.locale).toBe(control.locale);
-      expect(context.timeZone).toBe(control.timeZone);
-      expect(changedZone.locale).toBe(control.locale);
-      expect(changedZone.timeZone).toBe(control.timeZone);
     }
   });
 
@@ -433,6 +445,24 @@ async function renderSplitRoute(locale: Locale, chain: string[]): Promise<Contex
   return read;
 }
 
+/** Reads each transmitted messages prop from the real provider chain of one route. */
+async function splitRouteBoundaries(locale: Locale, chain: string[]): Promise<Boundary[]> {
+  const byLayout = new Map<string, Boundary>();
+  let children: ReactNode = null;
+  for (const id of chain.slice(1).reverse()) {
+    const element = (await LocaleProvider({ locale, layout: id as (typeof LAYOUT_IDS)[number], children })) as ReactElement<Record<string, unknown>>;
+    byLayout.set(id, { layout: id, messages: element.props.messages as Messages });
+    children = element;
+  }
+  const root = (await LocaleProvider({ locale, layout: "root", children })) as ReactElement<Record<string, unknown>>;
+  byLayout.set("root", { layout: "root", messages: root.props.messages as Messages });
+  return chain.map((id) => {
+    const boundary = byLayout.get(id);
+    if (!boundary) throw new Error(`missing provider boundary for ${id} on ${locale}`);
+    return boundary;
+  });
+}
+
 /** Splits one catalogue into selected and complementary trees without consulting the selector. */
 function partitionMessages(messages: Messages, paths: readonly string[], prefix = ""): [Messages, Messages] {
   const selected: Messages = {};
@@ -495,8 +525,8 @@ if (CAPTURE_DIR) {
     const rows: { locale: string; file: string; route: string; kind: string; layout: string; chain: string[]; boundaries: { layout: string; messages: number }[] }[] = [];
     for (const locale of LOCALES) {
       effective[locale] = intern(await effectiveMessages(locale));
-      const { boundaries } = await originalChain(locale);
       for (const r of routes) {
+        const boundaries = await splitRouteBoundaries(locale, r.chain);
         rows.push({ locale, file: r.file, route: r.route, kind: r.kind, layout: r.chain[r.chain.length - 1], chain: r.chain, boundaries: boundaries.map((b) => ({ layout: b.layout, messages: intern(b.messages) })) });
       }
     }
