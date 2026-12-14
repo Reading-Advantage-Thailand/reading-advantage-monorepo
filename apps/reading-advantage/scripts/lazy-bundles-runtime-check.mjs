@@ -16,6 +16,7 @@
 import { pathToFileURL } from "node:url";
 import { chromium, request as playwrightRequest } from "@playwright/test";
 import pg from "pg";
+import { parse as parsePgConnectionString } from "pg-connection-string";
 import { GAME_MARKERS, PHASE_MARKERS, wholeBuildChunks } from "./measure-route-js.mjs";
 
 const TIMEOUT_MS = 20_000;
@@ -129,6 +130,9 @@ export function validateDatabaseTarget({ argv, env }) {
   if (!cfg.dbUrl) {
     throw new Error("an explicit disposable local database is required: pass --db-url (an inherited DATABASE_URL is not used)");
   }
+  if (/\s/.test(cfg.dbUrl)) {
+    throw new Error("the database URL must not hold whitespace");
+  }
   if (env.DATABASE_URL && env.DATABASE_URL !== cfg.dbUrl) {
     throw new Error("DATABASE_URL differs from --db-url: the server and the script must use the same disposable local database");
   }
@@ -159,19 +163,47 @@ export function validateDatabaseTarget({ argv, env }) {
   if (!db.port || db.port === DEFAULT_POSTGRES_PORT) {
     throw new Error(`the database URL must carry an explicit port other than ${DEFAULT_POSTGRES_PORT}`);
   }
-  let dbName;
-  try {
-    dbName = decodeURIComponent(db.pathname.replace(/^\//, ""));
-  } catch {
-    throw new Error("the database name is not a valid URL path");
+  if (db.pathname.includes("%")) {
+    throw new Error("the database name must not hold a percent escape");
   }
+  const dbName = db.pathname.replace(/^\//, "");
   if (dbName !== "postgres" && !dbName.startsWith(DISPOSABLE_DB_PREFIX)) {
     throw new Error(`the database URL must name an explicit database: postgres or a name that starts with ${DISPOSABLE_DB_PREFIX}`);
   }
+  const databaseConfig = readDatabaseConfig(db, cfg.dbUrl);
   if (!isLocalHost(server.hostname)) {
     throw new Error("the runtime server must be local (host localhost or 127.0.0.1)");
   }
-  return cfg;
+  return { ...cfg, databaseConfig };
+}
+
+/**
+ * Builds the one database config that every client uses. The fields must equal the fields of the pg parser for the same URL.
+ * @param db The parsed database URL.
+ * @param dbUrl The raw database URL.
+ * @returns The config with host, port, database, user, and password. It holds no connection string.
+ * @throws When an escape of the URL is not valid, or when a field differs from the pg parser.
+ */
+function readDatabaseConfig(db, dbUrl) {
+  let config;
+  try {
+    config = {
+      host: decodeURIComponent(db.hostname).replace(/^\[|\]$/g, ""),
+      port: db.port,
+      database: db.pathname.replace(/^\//, ""),
+      user: decodeURIComponent(db.username),
+      password: decodeURIComponent(db.password),
+    };
+  } catch {
+    throw new Error("the database URL holds an escape that is not valid");
+  }
+  const parsed = parsePgConnectionString(dbUrl);
+  for (const field of ["host", "port", "database", "user"]) {
+    if (String(parsed[field]) !== config[field]) {
+      throw new Error(`the database ${field} differs from the pg parser: refuse the target`);
+    }
+  }
+  return config;
 }
 
 /**
@@ -224,13 +256,13 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Builds the object that holds the database client and the lesson API of one user and article.
- * @param cfg Settings with the validated database URL, a user id, and an article id.
+ * @param cfg Settings with the validated database config, a user id, and an article id.
  * @param api API client with the login cookie.
  * @param database The database client factory.
  * @returns The fixture helpers and a close function.
  */
 async function createFixture(cfg, api, database) {
-  const db = database.createClient({ connectionString: cfg.dbUrl });
+  const db = database.createClient(cfg.databaseConfig);
   await db.connect();
   const path = `/api/v1/lesson/${cfg.user}?articleId=${cfg.article}`;
   const fixture = {
@@ -661,7 +693,7 @@ export async function main({ argv = [], env = {}, deps = {} } = {}) {
   let failed = 0;
   try {
     // Read the demo user and the article, then validate them before login and before the first write.
-    const probe = database.createClient({ connectionString: cfg.dbUrl });
+    const probe = database.createClient(cfg.databaseConfig);
     await probe.connect();
     let demoUser;
     let article;
