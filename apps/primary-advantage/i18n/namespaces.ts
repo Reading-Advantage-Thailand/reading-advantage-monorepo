@@ -248,6 +248,19 @@ export const layoutNamespaces: Readonly<Record<LayoutId, readonly string[]>> = {
   ],
 };
 
+/**
+ * Looks up the message paths of one layout and rejects an id outside the plan table.
+ * @param layout The layout id that a provider names.
+ * @returns The paths that this layout selects.
+ * @throws When the id is not a key of the layout map. The message lists the valid ids.
+ */
+export function namespacesFor(layout: string): readonly string[] {
+  if (!Object.prototype.hasOwnProperty.call(layoutNamespaces, layout)) {
+    throw new Error(`unknown layout id: ${layout}; valid ids: ${Object.keys(layoutNamespaces).join(", ")}`);
+  }
+  return layoutNamespaces[layout as LayoutId];
+}
+
 type Node = { whole: boolean; children: Map<string, Node> };
 
 const isObject = (value: unknown): value is AbstractIntlMessages =>
