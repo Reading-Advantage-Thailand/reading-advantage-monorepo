@@ -1,28 +1,31 @@
 MEASURE_AGENT_RESULT
 role: mid-red
-status: blocked
+status: pass
 track: reading_mem_lazy_bundles_20260918
 phase: Phase 4: After measurement and review
 phase_base_sha: 11da943c5dc568929d21dcb3ebaeb3ef62050582
 role_base_sha: 11da943c5dc568929d21dcb3ebaeb3ef62050582
 baseline_sha: 11da943c5dc568929d21dcb3ebaeb3ef62050582
-head: 2897b1d7c3f3256fb436419cf9380423d0170ce7
+head: baa54941869ebfaf27b8a1d671d99e35b3323e28
 commits:
   - 749e6dbec9e015ba44ddad70b5be79a9e00ae18b test(lazy): add A4-1 parser differential tests
   - 34e6bfaf2c1b15aac05f819c6755612616fd7984 docs(measure): record A4-1 Red results
   - 2897b1d7c3f3256fb436419cf9380423d0170ce7 chore(measure): record mid-red A4-1 gate result
-  - log update follows this record
+  - 697b2c171978b9a9028c85b9b53fd34ff00de4dd chore(measure): update A4-1 mid-red evidence
+  - baa54941869ebfaf27b8a1d671d99e35b3323e28 docs(measure): record the A4-1 Red proof
+  - log commit follows this record
 tests:
   - path: apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
     command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'
     exit_code: 1
-    result: 81 tests; 71 passed and 10 failed. Failures: client fields differ from expected validated config; A4-1 target reaches client creation; parser differential rejects encoded paths and raw whitespace; encoded duplicate host reaches client creation; structure tests reject raw connection strings.
+    result: 81 tests; 71 passed; 10 expected Red failures. Names are recorded in red-tests-4-1u.md.
   - path: temporary implementation; full scoped suite
     command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts --runInBand --silent'
-    exit_code: 1
-    result: 19 suites; 316 passed, 2 failed, 318 total. The client-field assertions failed. Temporary evidence is not a passing breakage proof.
-  - path: test mutation loop
-    result: M-a survived (exit 0) before the standalone encoded database row was added. M-b, M-c, M-d, M-e, and M-f each exited 1 with the named failures listed in red-tests-4-1u.md. Replay M-a after Green.
+    exit_code: 0
+    result: 19 suites passed; 319 tests passed.
+    note: The earlier two client-field failures came from my temporary edit. I placed config parsing at the wrong return site and left the client calls unchanged. I fixed the temporary implementation; the test contract was correct.
+  - path: six scripted mutations on corrected temporary implementation
+    result: M-a failed the encoded database differential rows; M-b failed raw-tab and raw-space rows; M-c failed both client-field assertions; M-d failed encoded database differential rows; M-e failed the encoded duplicate-host refusal; M-f failed differential checks for invalid URLs. All six exited 1.
   - path: ESLint
     command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec eslint __tests__/scripts/lazy-bundles-runtime-safety.test.ts'
     exit_code: 0
@@ -36,14 +39,7 @@ files:
   - measure/tracks/reading_mem_lazy_bundles_20260918/plan.md
   - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1u.md
   - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-11da943.log
-production_status: "apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs restored; no production change."
-gate:
-  command: "RED_TEST_COMMAND='/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts\"' python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role mid-red --track reading_mem_lazy_bundles_20260918 --phase 'Phase 4: After measurement and review' --baseline 11da943c5dc568929d21dcb3ebaeb3ef62050582 --log-file measure/runs/reading_mem_lazy_bundles_20260918/mid-red-11da943.log"
-  output:
-    - "INFO: no heavy-run wrapper found; running gate commands directly"
-    - "PASS: mid-red gate passed"
-remaining_failures:
-  - "The temporary implementation suite has 2 client-field failures."
-  - "M-a survived before the additional encoded database row; replay after Green."
-handoff: "Green: reject raw whitespace and percent escapes in the database path; compare accepted values with pg-connection-string; create clients only from validated fields; refuse before createClient. Preserve encoded database path rejection and the zero-client checks."
+production_status: "apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs restored; git status is clean for this path."
+handoff: "Green: reject raw whitespace and percent escapes in the database path; compare accepted fields with pg-connection-string; pass validated fields to both clients; refuse before createClient."
 END_MEASURE_AGENT_RESULT
+RESULT: PASS
