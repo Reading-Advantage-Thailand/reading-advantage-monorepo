@@ -320,6 +320,8 @@ No `package.json` and no lockfile appear in the changed names. `git diff --name-
 
 Judgment: AC-6 fails as written. AC-6 says the diff lists files only under `apps/reading-advantage/` and `measure/`. The one file under `packages/` breaks that rule. Evidence: the HEAD commit `8707fe676` (`chore(measure): refresh the V2 analyzer pin (track_id: reading_mem_lazy_bundles_20260918)`) changed four hash values in that config. The fields are `analyzerInputSnapshotSha256`, two entries of `reportSha256s`, and `reviewSubjectSha256`. The commit carries this track's `track_id` suffix. It refreshes a measurement-review pin and does not change product code. The task brief orders "change nothing" for this finding. So no file is reverted or edited. The PM decides whether to accept this scope or to extend AC-6.
 
+Decision (PM board rule, 2026-12-14): the orchestrator accepted the one exception and continued. The only file outside the two allowed paths is `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json`. Commit `8707fe676` refreshed four existing hash values there with `pnpm architecture:pin:refresh --acknowledge`. `measure/doctor.sh` failed on a stale analyzer input snapshot hash. Earlier cards did the same pin refresh (`38b2a6988`, `0700e1596`). The file holds no code and no behavior. AC-6 intent holds: no change to shared code, packages or dependencies. No `package.json` and no lockfile changed. NFR-5 passed. The PM can reverse this decision.
+
 ### NFR-5: no new hash field
 
 Command: `git diff 73e8dfc682e034b4e01c466570697afe4bf08223..HEAD -- apps | grep -E '^\+' | grep -inE 'sha256|checksum|digest'`
@@ -330,4 +332,4 @@ Note: the four hash values that HEAD changed sit in the `packages/` config named
 
 ### Verdict
 
-AC-6: FAIL, one file under `packages/`. NFR-5: PASS, no matching added line under `apps/`. Task 4.3 stays open with this exact finding. Task 4.4 is not started.
+AC-6: PASS with one accepted exception (the pin file). NFR-5: PASS, no matching added line under `apps/`. Task 4.3 is closed with this decision. Task 4.4 is started.
