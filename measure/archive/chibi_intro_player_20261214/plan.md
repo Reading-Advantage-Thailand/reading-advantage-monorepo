@@ -47,3 +47,5 @@ Gates: Light card. No spec, no review, no phase gates.
   - The Sprouts look Task is open: a change replaces only the media files.
   - Browser check limits: see browser-check.md (no authenticated app shell, no container serving, no real Safari or iOS).
 - [b] 1.8 Thai labels: the owner checks the 7 Thai drafts (doc https://docs.google.com/document/d/1aH7dTGut4KxzuIy-F7mPwZpHqUXLZrnKeqYufo2wYcU/edit); until then the apps keep the English text — deferred:thai Task aE5DUEpYSkFtM3BBNEhWSQ
+
+Facts changed (for the PM): the Chibi Quest and Chibi Sprouts apps now carry an intro video on the first launch and a loop on loading screens (candidates primary-advantage-app-00176-sit and storytime-app-00061-lep built, 0% traffic, for the PM to promote); the Thai labels are English placeholders until the owner checks them (Google Task aE5DUEpYSkFtM3BBNEhWSQ)

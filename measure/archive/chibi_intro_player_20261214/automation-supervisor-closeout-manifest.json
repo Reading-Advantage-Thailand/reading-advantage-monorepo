@@ -1,0 +1,32 @@
+{
+  "track_id": "chibi_intro_player_20261214",
+  "pre_closeout_head": "5f34e3a812c76d576acbd11ea1dbd7c52ba1fd71",
+  "checkpoints": [
+    "0df98801a",
+    "4da1986ee",
+    "52b57da4a",
+    "875396701",
+    "a910129db"
+  ],
+  "final_acceptance": "Light lane. No final acceptance or adversarial review.",
+  "retained": [
+    "measure/archive/chibi_intro_player_20261214",
+    "measure/runs/chibi_intro_player_20261214"
+  ],
+  "cleanup": [],
+  "commands": [
+    "pnpm --filter @reading-advantage/ui test",
+    "bash measure/generate.sh",
+    "measure_interphase_checks.py closeout --track chibi_intro_player_20261214",
+    "measure_interphase_checks.py role-gate --role closeout --phase track --track chibi_intro_player_20261214 --baseline c89281c40577c55353f597b463065c09e2727353"
+  ],
+  "test_summary": [
+    "Test Files  10 passed (10)",
+    "Tests  97 passed (97)"
+  ],
+  "a9_hits": [
+    "measure/runs/reading_mem_lazy_bundles_20260918/closeout-ef67771.json:30",
+    "measure/runs/reading_mem_lazy_bundles_20260918/closeout-ef67771.log:27"
+  ],
+  "a9_fixes": []
+}

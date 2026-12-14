@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "status": "pass",
+  "track_id": "chibi_intro_player_20261214",
+  "track": "chibi_intro_player_20261214",
+  "phase": "track",
+  "baseline_sha": "c89281c40577c55353f597b463065c09e2727353",
+  "role_base_sha": "c89281c40577c55353f597b463065c09e2727353",
+  "audited_head_sha": "5f34e3a812c76d576acbd11ea1dbd7c52ba1fd71",
+  "verdict": "pass",
+  "summary": "The light card meets the archive requirements.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The owner checks Thai labels in Task aE5DUEpYSkFtM3BBNEhWSQ."
+  ],
+  "evidence": [
+    "measure/archive/chibi_intro_player_20261214/automation-supervisor-closeout-manifest.json"
+  ],
+  "commands": [
+    "pnpm --filter @reading-advantage/ui test",
+    "bash measure/generate.sh",
+    "measure_interphase_checks.py closeout --track chibi_intro_player_20261214",
+    "measure_interphase_checks.py role-gate --role closeout --phase track --track chibi_intro_player_20261214 --baseline c89281c40577c55353f597b463065c09e2727353"
+  ],
+  "changed_files": [
+    "measure/archive/chibi_intro_player_20261214",
+    "measure/tracks.md",
+    "measure/runs/chibi_intro_player_20261214",
+    "measure/generated"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}
