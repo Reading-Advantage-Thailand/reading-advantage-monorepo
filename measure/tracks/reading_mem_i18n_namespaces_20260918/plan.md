@@ -181,13 +181,13 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Complete environment-specific IDs before Task 4.3 visits each case. Keep credentials out of the record.
   - Give the fixture matrix and provider findings to the strategy role. Only that role edits `test-strategy.md`.
   - Test `node "$T/inventory.mjs" --check-walk` against an incomplete fixture. Require a missing-case failure.
-- [x] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md).
+- [x] Task: Measure - User Manual Verification 'Phase 1: Baseline and strategy' (Protocol in workflow.md). (b7462b25d)
   - Evidence: PM accepted 2026-12-14 on labels.mjs at e49564c8a; render walk in Task 4.3
   - `node "$T/labels.mjs"` checked catalogue paths only. See `baseline.md`, section “Phase 1 manual verification: agent portion”.
 
 ## Phase 2: Reading Advantage
 
-- [x] Task 2.1: Red — Reading selection and coverage. (46616fd7f; retry test commits: 403dcd7b3, c2eae4b88, 742fc319f, 8c8ffca18, 1caf895d1, 881d58706, dbf46ad36)
+- [x] Task 2.1: Red — Reading selection and coverage. (46616fd7f, 403dcd7b3, c2eae4b88, 742fc319f, 8c8ffca18, 1caf895d1, 881d58706, dbf46ad36)
   - Replace `keeps the provider at the root layout in the original chain` in `providers.test.tsx`.
   - Name its replacement `puts a provider in each nested layout of the plan table`.
   - Require `nestedProviderLayouts(routes)` to equal the nested Reading layouts in the production file table.
