@@ -357,6 +357,9 @@ const PRIMARY_OVERRIDES = {
   "student/read/[articleId]/writing": { redirect: "always redirects to `/{locale}/student/read/{articleId}` (`writing/page.tsx`). " + PRIMARY_ROLE_NOTE },
   "student/reedy": { redirect: "none for a student with an avatar profile; a student without one redirects to `/{locale}/student/avatar?from=reedy` (`reedy/page.tsx`); staff roles see the preview notice. " + PRIMARY_ROLE_NOTE },
   "student/stories/[[...path]]": { redirect: "always redirects or returns 404 (`stories/[[...path]]/page.tsx`): no path to `/{locale}/student/read/stories`; a story ID to `/{locale}/student/read/stories/{storyId}[/{chapter}]` (a legacy ID is migrated); an unknown ID or a bad chapter calls `notFound()`. " + PRIMARY_ROLE_NOTE },
+  "b/[book]/[n]": { redirect: "student: redirect to `/{locale}/student/lesson/{articleId}?type=article` (`lib/book-link/open-book-link.ts:80-84`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:89-94`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page" },
+  "b/[book]/[n]/writing": { redirect: "student: redirect to `/{locale}/student/read/{articleId}` (`lib/book-link/open-book-link.ts:80-84`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:89-94`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page" },
+  "student/avatar/shop": { redirect: "none for a student with an avatar profile; a student without one redirects to `/{locale}/student/avatar?from=me` (`avatar/shop/page.tsx:41`); staff roles open the shop in preview mode with the default hero and are not redirected. " + PRIMARY_ROLE_NOTE },
   "b/[book]/[n]/[...rest]": { role: "any role", redirect: "none; always the unknown-address case page (`BookLinkCase`), no redirect for any role or for a signed-out visitor (`b/[book]/[n]/[...rest]/page.tsx`)" },
 };
 
@@ -413,7 +416,7 @@ function writeWalk() {
       "| Revision URL | the tagged URL of that revision (`https://pa-<id>---<service>-<hash>.a.run.app`) | _to record before Task 4.3_ |",
       "| Candidate SHA | the commit of that Cloud Build run. It must equal `git rev-parse HEAD` of the tested checkout, and `walk.md` names it in full | _to record before Task 4.3_ |",
       "| QA student login | an existing QA student account of the candidate database (`qa_browser_sweep_20260915` users). Record the login name only; the credential stays outside the repository | _to record before Task 4.3_ |",
-      "| QA staff login | one teacher login of the same school for the preview-mode and unauthorized cases. Record the login name only | _to record before Task 4.3_ |");
+      "| QA staff login | one teacher login of the same school for the preview-mode cases and the unauthorized page case. Record the login name only | _to record before Task 4.3_ |");
     out.push("", "### Cases", "", "| Case | Route | URL | Role | Fixture IDs | Expected redirect | Visible labels |", "|---|---|---|---|---|---|---|");
     for (const c of cases) out.push(walkRow(app, c, scan));
     out.push("");

@@ -1,0 +1,47 @@
+Review C UX/API contract audit, run 11297, model deepseek-flash.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 3: Primary Advantage
+Phase base SHA: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+Audited HEAD: d060733194cbad22a10d132885d620bb613c2d7a
+Current HEAD: d060733194cbad22a10d132885d620bb613c2d7a (equals the audited head; tracked Primary tree equals HEAD)
+
+Result: FAIL. Round 1 C3-2, C3-3 main rows and C3-4 are fixed. The Primary API contract, route chains and twin parity hold. Round 1 C3-1 is only partly fixed: inventory-derived FR-4 probes and several real consumers are still missing. Two Primary walk rows still misstate redirects. Task 4.3 lacks a pre-step for candidate inputs.
+
+Findings:
+- C3R-1 Blocker: providers.test.tsx still has no runtime inventory-derived hook probe with valid ICU arguments for each client use and finite branch; it renders no UserAccountNav, StudentSignIn, GameHost (both game configurations) or SchoolProfileSettings, and compares filtered console errors instead of onError lists (providers.test.tsx:493-526, 528-594).
+- C3R-1R Major: walk-fixtures.md:85,87 give "redirect into the lesson flow" for b/[book]/[n]/writing, but the student goes to /student/read/{articleId} (open-book-link.ts:80-84); walk-fixtures.md:93 gives none for student/avatar/shop, but a student without an avatar profile redirects to /student/avatar?from=me (avatar/shop/page.tsx:41). inventory.mjs:349-360 needs overrides and regeneration.
+- C3R-2 Nit: walk-fixtures.md:67-77 adds Candidate inputs, but plan.md:308-311 Task 4.3 has no pre-step to resolve the pa- revision name/URL/SHA and fill the inputs and fixture IDs; it names only the QA student login and walk-fixtures.md:77 says unauthorized cases where no case redirects there.
+
+Round 1 dispositions:
+- C3-1 partly fixed (C3R-1).
+- C3-2 fixed: exact Primary gaps in providers.test.tsx:76-82; assertions at :668-695; false-gap hook rejected at :682.
+- C3-3 partly fixed: main rows fixed; two row errors remain (C3R-1R).
+- C3-4 fixed: namespacesFor at i18n/namespaces.ts:250-262, used at locale-provider.tsx:20, tested at components/providers/__tests__/locale-provider.test.tsx:21-31.
+- C3-5 partly fixed (C3R-2).
+
+Checks:
+- heavy-run vitest on i18n-namespaces, locale-provider, time-zone and both layout tests: exit 0, 7 files, 78 tests passed.
+- heavy-run check-types: exit 0.
+- Contract diff: a7325bd3c selection change plus 622349f5f namespacesFor guard; NamespaceMessages byte-identical to Reading, namespacesFor and selectMessages identical.
+- Route subset test passes for every route in en, th, cn, tw and vi after the vi overlay; 12 sampled route chains match their layout entries.
+- No message or config file changed; no added Thai line; server/client boundary unchanged.
+
+- Gate: role-gate exited 1 with: FAIL: audit status must be pass, got 'fail'; C3R-1 [Blocker] review-c: ...; C3R-1R [Major] review-c: ... (full text is in the JSON blocking findings). HEAD stayed at d060733194cbad22a10d132885d620bb613c2d7a and the gate did not refuse for a moved HEAD.
+
+Details and fixes are in measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d060733.json.
+
+MEASURE_AGENT_RESULT
+run_id: 11297
+role: review-c
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: none
+tests_run: heavy-run vitest i18n-namespaces locale-provider time-zone layout tests exit 0 (7 files, 78 passed); heavy-run check-types exit 0
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d060733.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d060733.log
+plan_updates: none. This audit-only role changed no plan or production file.
+known_failures: C3R-1 Blocker: FR-4 inventory-derived probes and named consumers missing. C3R-1R Major: two Primary walk-fixtures rows misstate redirects. C3R-2 Nit: plan Task 4.3 lacks the candidate-input pre-step.
+handoff: Verdict FAIL. Green fixes C3R-1 (inventory-derived FR-4 probes with ICU arguments, onError lists, and the missing real consumers) and regenerates walk-fixtures.md for C3R-1R; the plan owner adds the Task 4.3 pre-step for C3R-2. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d060733.json. phase_base_sha d529e69cca55f2a39926f8dc65e9607a8f23e0ef. audited_head_sha d060733194cbad22a10d132885d620bb613c2d7a. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

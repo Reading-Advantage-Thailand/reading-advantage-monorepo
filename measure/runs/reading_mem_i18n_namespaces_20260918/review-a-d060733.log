@@ -1,0 +1,42 @@
+Review A correctness and architecture audit. Run 11296. Track reading_mem_i18n_namespaces_20260918, Phase 3: Primary Advantage, round 2.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Audited head: d060733194cbad22a10d132885d620bb613c2d7a. Checkout HEAD equals audited head.
+
+Summary: Round 2 remediation fixes A3-1, A3-2, A3-4, A3-5, A3-6 and A3-7 with stronger committed tests. Production is unchanged since a7325bd3c plus the unknown-layout guard 622349f5f. The 18 mutation rows are valid and differ from HEAD only by files outside their inputs; three spot runs fail only the named title. T-2 and T-3 reproduce at the tracked capture revision cd6552aa8. Scope is clean and no Thai text is added. A3-3/C3-1 is only partly fixed: the suite adds real consumers, exceptional states, a sibling transition, preview mode and server and transition probes, but FR-4 still has no inventory-derived hook probes with valid ICU arguments for each client use and finite branch, and several branches and actual unscoped consumers are not rendered. Verdict fail because a Blocker remains.
+
+Checked:
+- A3-1 fixed at providers.test.tsx:76-82,676-693: the exact Primary gaps match inventory.md for five locales including vi after fallback, both routes probe against the control, and the gap hook adds a vi path that the absence check at 682 and the probe loop at 688 read.
+- A3-2 fixed at providers.test.tsx:392-403: the test calls production mergeMessages from namespace-messages.tsx:17-31 and the conflict hook makes the production throw assertion fail. Spot run conflict fails only this title at line 395.
+- A3-3/C3-1 partly fixed at providers.test.tsx:464-526,528-594,596-616,618-637: real consumers, StudentError, NotFound, preview mode, server getTranslations and sibling transition are added. Fixed-string probes, no ICU arguments, no probe onError comparison, synthetic raw consumer and missing branches remain (A3R-1). Spot run probe fails only identifies the route and game branch at line 665.
+- A3-4 fixed at source.test.ts:81-94 with non-empty positive checks and the full forbidden regex.
+- A3-5 fixed at source.test.ts:96-109 with a loop over all nine layouts and all server-only prefixes.
+- A3-6 and A3-7 fixed or improved: real paths StudentGames.challengePanel and LessonCloze.common.min exist in all locales; all 18 hooks connect to assertions.
+- No test was deleted and no assertion was weakened. numstat 6fd542546..d060733 for the three test files is +266/-556; 514 deletions are the old Reading gap arrays, replaced by the 7-line Primary fixture. The other 33 deleted lines are replaced old test logic. i18n-namespaces tests grew from 53 to 56.
+- Mutation rows: all 18 in mutations-primary.json have only the named title failed, no suite error and unmutated pass. Recorded revisions 9426cbc, 9389972 and 8c47f18 have empty git diff to HEAD for apps/primary-advantage, measure.mjs and mutations.mjs. mutations.mjs --check primary exits 1 with 18 revision mismatch lines only. Task 4.1 is the right place to rerun all rows at one HEAD. Spot full-suite runs for gap, conflict and probe each give 1 failed and 55 passed, only the named title fails at lines 682, 395 and 665.
+- Production meaning: FR-1 entries equal the scan, root layout selects messages after getMessages with timeZone Asia/Bangkok, LocaleProvider selects namespacesFor(layout) after getMessages, and the student entry holds TeacherStudents only from the T-2 forbidden set.
+- Measurement: measure.mjs at HEAD exits 1 with stale capture revision cd6552aa8 against checkout d060733. With --revision cd6552aa85347a507ad3e3afdd867d7cd125d259 both --assert-groups and --compare exit 0; 660 cases, 265 student chain, table equals after.md:39-43 (A3R-2).
+- Tests and types: heavy-run vitest i18n-namespaces exits 0 with 56 tests. time-zone, layout-role-guards, [...not-found] layout and locale-provider exit 0 with 22 tests. check-types exits 0.
+- Scope: only Primary, ignored Reading Phase 2 and measure paths changed; no dependency, catalogue, workflow or Thai text change.
+- Anti-patterns: A4 positive non-empty checks are present. Plan.md:276 still claims --check primary exit 0 (A3R-3). No hash or manifest added.
+
+Findings: A3R-1 Blocker. A3R-2 and A3R-3 Nit. See the result JSON for file, line and fix.
+
+Role gate exact output (exit 1):
+FAIL: audit status must be pass, got 'fail'; A3R-1 [Blocker] review-a: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx:464-526,596-616,655,758-775 still does not meet the FR-4 probe contract of spec.md:157 and test-strategy.md:61: exercise inventory-derived hook probes with valid ICU arguments for each client use and finite branch, render each probe under the split chain and the full control, and compare both texts and both onError lists. The suite added no scanPrimaryApp().inventory()-derived probe loop. The raw probe at 464-491 and the scoped and dynamic probes at 493-526 call useTranslations with fixed strings RpgRewards, StudentGames and LessonCloze and use .raw(), so they pass no ICU arguments and collect no onError lists. The raw probe renders a manual NextIntlClientProvider at 483-485, not the route chain, and uses a synthetic consumer rather than the real unscoped game-host.tsx:87,234 consumer. The server probe at 596-616 hardcodes SentencesPage.orderWordGame, mocks getTranslations to read the full effective catalogue, and compares no control error list. The real-consumer scenario at 528-594 renders eight fixed scenarios and now covers PreviewBanner, PreviewNotice, CEFREntry teacher audience, OrderWordGame lesson and deck sources, StudentViewProvider preview mode, HelpPanel student audience, StudentError and NotFound with text and filtered console errors in all locales. It still omits actual unscoped consumers, the AppLayout both-navigation-area branches at components/shared/app-layout.tsx:53,74,114, UserAccountNav role branches, ChibiIntroGate, HelpPanel teacher audience at components/help/help-panel.tsx:115,129,202, CEFREntry student audience, avatar and task branches, and the staff StudentPageLayout preview branch. Fix: derive probes and render cases from scanPrimaryApp().inventory() for each client site and finite branch, pass valid ICU arguments from inventory.md, render each probe and real consumer under renderSplitRoute and the full control, compare rendered text and onError arrays, and add the missing actual consumers and branches. Rationale: a missing group or ICU mismatch in other client consumers and branches can ship with no committed failing test.
+
+Note: HEAD moved to edb24a00090257cfdd534aebe18774b4cd64bcf1 during the audit by a Reading test commit. Only apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx changed; Primary files equal audited head d060733.
+
+MEASURE_AGENT_RESULT
+run_id: 11296
+role: review-a
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: none
+tests_run: heavy-run vitest i18n-namespaces 56 passed; time-zone, layout and locale-provider 22 passed; check-types exit 0; gap, conflict and probe mutation runs each 1 failed 55 passed only named title; mutations.mjs --check primary exit 1 revision mismatch only; measure.mjs --assert-groups and --compare exit 0 at cd6552aa8
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-d060733.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-d060733.log
+plan_updates: none
+known_failures: blocker A3R-1 FR-4 probes not inventory-derived with ICU arguments and missing branches; nit A3R-2 after.md candidate revision stale; nit A3R-3 plan Task 3.4 mutation check claim
+handoff: Verdict fail. Route A3R-1 to Green for inventory-derived FR-4 probes with ICU arguments, text and onError parity, actual unscoped consumers and missing branches. Primary production code is correct.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
