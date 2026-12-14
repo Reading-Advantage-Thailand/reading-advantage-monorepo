@@ -206,7 +206,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Preserve the `getMessages({ locale })` contract. Update `components/providers/locale-provider.test.tsx` for explicit selection.
   - Repeat Task 2.1. Require exit zero.
   - Evidence: at `e7b006098`, `jest --runInBand i18n-namespaces components/providers` exit 0 (59 passed), full Reading `jest --runInBand` exit 0 (1952 passed, 14 skipped), `check-types` exit 0, eslint on the changed files exit 0 (1 old warning). Evidence class: provider integrity and source guard (app tests).
-- [x] Task 2.3: Red — Reading runtime coverage. d2d3c16d4, 968386297, 5c4561ff8, 66da080b0c6308dff846552c05de6ce9118f483f, 3d447a3417eb69d097bfabd468a39329345ae91f, c6b70de3f20eff341c7ce963d6d6f459d07bc410
+- [x] Task 2.3: Red — Reading runtime coverage. d2d3c16d4, 968386297, 5c4561ff8, 66da080b0c6308dff846552c05de6ce9118f483f, 3d447a3417eb69d097bfabd468a39329345ae91f, c6b70de3f20eff341c7ce963d6d6f459d07bc410, c15e60450d3f39148a18c95cbbf2621c39bbd00b
   - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 2.4.
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
@@ -220,6 +220,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Record the failed diagnostic assertion before the guard exists. A generic next-intl error cannot satisfy it.
   - Verify that the full control still renders. Keep the negative fixture separate from production.
   - Evidence: `red-tests-2-3.md`; targeted Jest exits 1 only at the diagnostic assertion (`MISSING_MESSAGE` lacks the required route), 58 assertions pass; check-types and eslint exit 0.
+  - Review 2 evidence: focused Jest passed 4 suites and 57 tests; the 19 mutation rows and `--check` passed at pinned SHA `05a2b450f1f226e953be4fac289c5d99c65c3be5`. The restricted diff proof was empty. See the `Pinned mutation proof` section in `red-tests-2-3.md` and `mutations-reading.json` committed at `c15e60450d3f39148a18c95cbbf2621c39bbd00b`.
 - [x] Task 2.4: Green — Reading runtime guard. 29a729170, f6133e6af
   - Implement the route-aware diagnostic in the test harness. Require every unmodified route to pass.
   - Repeat Task 2.1. Run the Reading capture command.
