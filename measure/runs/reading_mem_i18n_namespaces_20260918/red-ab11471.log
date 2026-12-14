@@ -1,0 +1,17 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+baseline_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+role_base_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+head_sha: ab1147102fede2286fe2ba563971e79c365347a6
+run_id: 11262
+commits: 165b6e60b7ac51e8b959c4790bd8faafe0a28732 (tests); ab1147102fede2286fe2ba563971e79c365347a6 (Red evidence and plan)
+tests_run: time-zone Red through heavy-run exit 1 only at passes explicit root messages with the time zone; i18n-namespaces Red through heavy-run exit 1 with 11 named selection and provider failures; check-types and eslint through heavy-run exit 0
+files_changed: apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts; apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx; apps/primary-advantage/app/[locale]/__tests__/time-zone.test.ts; measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-1.md; measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md; this run log and JSON
+plan_updates: Task 3.1 [x] with test commit SHA and Red evidence; Task 3.2 [~]
+known_failures: 12 expected Red assertions: `matches every layout entry exactly`, `selects by layout id, not by pathname`, `keeps both report audiences`, `covers both cloze scopes`, `excludes admin groups`, `excludes server translations`, `rejects unknown scopes`, `finds the unscoped game translator`, `puts a provider in each nested layout of the plan table`, `requires explicit root messages`, `reconstructs the locale`, `passes explicit root messages with the time zone`; no setup failure
+handoff: Green should implement the Primary layout map, root selection, nested providers and explicit time-zone messages. Preserve the exact layout IDs, Vietnamese overlay, game configurations, and extra-group assertion.
+gate: PASS: mid-red gate passed
+END_MEASURE_AGENT_RESULT
