@@ -176,11 +176,19 @@ The order is fixed: review first, then the final measurement, scope check, and r
   - Late finding B3-3: tech-debt (the fading old phase still takes clicks, the Skip timer is not cleared on unmount, a click during the lock gets no feedback: the first two predate the track)
   - Late finding B3-4: tech-debt (an unhandledRejection listener with no check, a dead mock, no test for the probe client close: test hygiene)
   - Late finding B3-5: tech-debt (--base accepts ftp and https schemes: tooling)
-- [~] Task 4.1u (Red): Tests for A4-1 and a differential test of the validator against the pg parser
-  - Targeted Red command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'` — exit 1; 81 tests (71 passed, 10 failed). See [red-tests-4-1u.md](./red-tests-4-1u.md).
-  - The temporary implementation run failed 2 of 318 tests. M-a survived the mutation loop. Both gaps remain recorded in `red-tests-4-1u.md`; replay M-a after Green.
-- [ ] Task 4.1u (Green): Fix A4-1 with one validated representation for the validator and the clients
-- [ ] Task 4.1u (Review): Scoped re-review of A4-1 and the changed lines (one gate-bearing reader)
+- [x] Task 4.1u (Red): Tests for A4-1 and a differential test of the validator against the pg parser — `749e6db`
+  - Red run: openai/gpt-6-luna#high, run_id 11094. Record: `measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1u.md`. Log: `measure/runs/reading_mem_lazy_bundles_20260918/mid-red-11da943.log`.
+  - Targeted Red command: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/scripts/lazy-bundles-runtime-safety.test.ts --runInBand --silent'` — exit 1; 81 tests (71 passed, 10 intended failures). The failures cover the A4-1 refusal before client creation, the differential rejection of encoded database paths and raw whitespace, the encoded duplicate-host refusal, and the validated client fields.
+  - The first temporary implementation had two failures. They were its own mistake (the parsed config at the wrong return site). After the correction: 19 suites, 319 tests, all green.
+  - Six mutations M-a to M-f each failed a named test. Lint exit 0. `check-types` exit 0. The mid-red gate passed with `--baseline 11da943`.
+- [x] Task 4.1u (Green): Fix A4-1 with one validated representation for the validator and the clients — `fd2d7fb`
+  - Green run: claude-agent/sonnet#high, run_id 11096. Log: `measure/runs/reading_mem_lazy_bundles_20260918/jr-green-e829023.log`.
+  - Tests: targeted run 19 suites, 319 tests, 0 failed (before the fix, 10 failed). Full suite: 252 suites (238 passed, 14 skipped), 1937 tests (1923 passed, 14 skipped), 0 failed. Lint exit 0, no warnings. `check-types` exit 0.
+  - `validateDatabaseTarget` refuses raw whitespace and any percent sign in the database path. `readDatabaseConfig` builds `{host, port, database, user, password}` from the parsed URL. It compares host, port, database, and user with the `pg-connection-string` parse; a difference is a refusal. `cfg.databaseConfig` goes to both clients, never the raw string. All of this happens before any client exists. The control URL stays accepted.
+  - Behavior changes: a URL with whitespace or a percent sign in the path is refused with exit 2. The clients no longer get the query parameters (`application_name`, `sslmode`, `connect_timeout`).
+  - Mutations: removing the whitespace check, and raw-string clients, were each caught. Three mutations survived because the percent check, the name rule, and the pg comparison each cover the percent cases alone (redundant guards, not a gap).
+  - Doubts: `pg-connection-string` resolves by hoisting from `pg` and is not a declared dependency of the app (see the round 3 row of `measure/tech-debt.md`). The Green role gate did not run because Phase 4 holds open tasks (accepted deviation, as for Tasks 4.1r, 4.1s, and 4.1t).
+- [~] Task 4.1u (Review): Scoped re-review of A4-1 and the changed lines (one gate-bearing reader)
   - Late finding A4-1: one-fix-round (a defect in the lines that 4.1t changed: the validator and the pg driver read different database names; the fix closes the input class with a differential test and one validated representation; PM default, not a wait)
   - Late finding A4-2 to A4-4: tech-debt (see the round 3 row of measure/tech-debt.md)
 - [ ] Task 4.2: After measurement
