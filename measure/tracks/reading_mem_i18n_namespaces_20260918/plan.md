@@ -124,7 +124,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `pnpm --dir apps/reading-advantage test --runInBand` and `pnpm --dir apps/reading-advantage check-types` separately.
   - Run `pnpm --dir apps/primary-advantage test` and `pnpm --dir apps/primary-advantage check-types` separately.
   - Record failures by file and diagnostic.
-- [ ] Task 1.2: Green (tooling) — Build the independent source helper and characterization fixtures.
+- [~] Task 1.2: Green (tooling) — Build the independent source helper and characterization fixtures.
   - Place each reusable scanner at `test-support/i18n-namespaces/scan.ts` in its app.
   - Add `__tests__/i18n-namespaces/scan.test.ts` in each app. Cover every FR-3 input class, including an unresolved fixture.
   - Use the parser row for each app. Reuse Reading’s static edge helpers without changing its Jest mapper.
