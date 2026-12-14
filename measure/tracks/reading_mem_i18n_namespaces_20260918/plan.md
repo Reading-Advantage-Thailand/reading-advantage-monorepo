@@ -201,11 +201,12 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Cover unscoped keys, scoped wrappers, indirect arguments, locale gaps and server-only calls.
   - Evidence: `red-tests-2-1.md`; exact command exited 1 with the named selection failures and extra provider groups.
   - Retry evidence: corrected tests pass on Green commit `841b12841`; they fail with named selection defects on baseline `b7462b25d`. See `red-tests-2-1.md`.
-- [~] Task 2.2: Green — Reading map and providers.
+- [x] Task 2.2: Green — Reading map and providers. (841b12841)
   - Implement FR-1 through FR-3 in Reading. Connect the independent check to Jest.
   - Preserve the `getMessages({ locale })` contract. Update `components/providers/locale-provider.test.tsx` for explicit selection.
   - Repeat Task 2.1. Require exit zero.
-- [ ] Task 2.3: Red — Reading runtime coverage.
+  - Evidence: at `e7b006098`, `jest --runInBand i18n-namespaces components/providers` exit 0 (59 passed), full Reading `jest --runInBand` exit 0 (1952 passed, 14 skipped), `check-types` exit 0, eslint on the changed files exit 0 (1 old warning). Evidence class: provider integrity and source guard (app tests).
+- [~] Task 2.3: Red — Reading runtime coverage.
   - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 2.4.
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
   - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
