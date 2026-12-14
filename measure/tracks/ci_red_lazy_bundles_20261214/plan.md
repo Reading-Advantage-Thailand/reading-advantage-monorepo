@@ -8,7 +8,8 @@ Gates: Light card. No spec, no review, no phase gates.
 
 ## Phase 1
 
-- [~] 1.1 Restore the tech-debt row audit_20260603_housekeeping_batch in measure/tech-debt.md; archive a row that no test needs
-- [ ] 1.2 Replace the pg import of apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs by psql through the container (architecture policy DATABASE_BOUNDARY); keep the safety tests green
+- [x] 1.1 Restore the tech-debt row audit_20260603_housekeeping_batch in measure/tech-debt.md; archive a row that no test needs. `341259966`
+  - Evidence: the row came back verbatim from `measure/tech-debt-archive.md` (old line 21) into `measure/tech-debt.md` line 15. The 2026-05-14 `codecamp_curriculum, codecamp_advantage, codecamp_qa_prod_20260517` row moved verbatim to `measure/tech-debt-archive.md` line 23; no test reads it (grep for its date, its item, and its phrases finds only code comments and the pinned deployment-gate row of 2026-06-08, which stays). `tech-debt.md` stays at 50 lines. AI closeout test: 1 file, 11 passed. `bash measure/doctor.sh` exit 0; the three structural guards pass and the architecture step returns a boundary verdict. No V2 pin hash mismatch appeared.
+- [~] 1.2 Replace the pg import of apps/reading-advantage/scripts/lazy-bundles-runtime-check.mjs by psql through the container (architecture policy DATABASE_BOUNDARY); keep the safety tests green
 - [ ] 1.3 Push master and show CI green for the pushed sha
 - [ ] 1.4 Close the card with evidence
