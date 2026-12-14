@@ -1,0 +1,63 @@
+Spec Review · track · reading_mem_i18n_namespaces · r2
+HEAD: 99628e5130895b0c5b369cd45c0372366cfcd1c8 (master)
+Reviewer: claude-agent/sonnet#xhigh. Run 11225. Author model: openai/gpt-6.3-astra#low.
+Verdict: fail. 1 Blocker, 5 Majors. retry_recommendation: escalate_human
+
+### What this track proposes
+Both apps will give each layout only the translation groups that its client components read, not the whole catalogue. Reading splits pages and components at the second path segment. Primary splits seven large groups at the second segment. A typed map and a server selector will give each provider explicit messages, and nested client wrappers will merge inherited and added groups. Source-scan tests, jsdom provider renders with a full-catalogue control, captured payload sizes and a human walk on no-traffic revisions will show that no group is missing.
+
+### How the current system works, per this spec
+The Reading root layout wraps all routes in LocaleProvider, which passes the whole getMessages({ locale }) result to NextIntlClientProvider. The Primary root layout renders NextIntlClientProvider without a messages prop, so next-intl calls getMessages() and sends the whole effective catalogue, with an English overlay of five public groups for vi. Client components read groups through scoped, unscoped, variable-scope, configuration-scope and raw calls. Server components read messages through the request config.
+
+### Round 1 dispositions (F1 to F16)
+- F1 fixed: spec.md:48-50 FR-1 (two segments), plan.md:110-111 stop line. Depends on F17.
+- F2 partly fixed: spec.md:119-125 and :132 are structural, but T-1 and T-2 contradict code (F17).
+- F3 fixed in form: spec.md:99-106, plan.md:185 deferred:walk. The Reading no-traffic claim is false (F18).
+- F4 fixed: spec.md:84-95, :108-117. Two-step design, named test files, named doubles.
+- F5 fixed: plan.md:12-48. 11 Reading layouts and 9 Primary layouts match the code.
+- F6 fixed: byte tables deleted, no volatile count left.
+- F7 fixed: plan.md:150, :157-159. time-zone.test.ts lines 10 and 56 match.
+- F8 fixed: spec.md:35-42 table, spec.md:73 whole-app scan.
+- F9 fixed: spec.md:71-72, plan.md:87-94.
+- F10 fixed: roles in plan.md:87, :95, :101, :112.
+- F11 partly fixed: table and check command exist, but the test-side hook, assertion names and some guards have no owner (F21).
+- F12 fixed: the four manual lines name locales, routes and checks.
+- F13 fixed: spec.md:135.
+- F14 fixed: spec.md:24-26.
+- F15 fixed: spec.md:89, :103.
+- F16 fixed (Nit).
+
+### Findings
+- F17 [Blocker] SR2-1 spec.md:121-125 T-1 and T-2, plan.md:110-111 Task 1.3: the forbidden lists contradict code. Reading (student)/student/read/[articleId]/page.tsx:20,102-122 renders AssignDialog for staff, and assign-dialog.tsx:98 reads pages.teacher.AssignmentPage. Primary student/reports/page.tsx:10 renders ReportPanels, and user-level-indicator.tsx:54,91 read TeacherStudents.studentLevel. A static scan counts both, so AC-4 fails and Task 1.3 stops on its first run. Fix: add named exceptions with file and line to T-1 and T-2, and add a scan rule for role-gated and prop-gated branches (full text in the JSON).
+- F18 [Major] SR2-2 spec.md:99-106 FR-5, plan.md:185-188: scripts/ci/apps.json:107-115 sets Reading to mode excluded and cloudbuild-web.yaml has no --no-traffic, so no CI no-traffic candidate exists for Reading. Primary is correct (cloudbuild.yaml:60-61).
+- F19 [Major] SR2-3 plan.md:87-94 Task 1.2: the scanner parser is not named. Reading already has test-support/lazy-bundles/source-helpers.ts, and Reading Jest stubs oxc-parser.
+- F20 [Major] SR2-4 spec.md:134-136 AC-6: git diff START..HEAD lists other sessions' commits on master. Filter by the track commits.
+- F21 [Major] SR2-5 plan.md:59-78: no owner for the I18N_MUTATION test hook, assertion names not bound to the Red tasks, and guards without a row.
+- F22 [Major] SR2-6 spec.md:65-66 FR-2: the reconstruction rule is not defined per entry and per route chain.
+
+Full finding text with Fix and Rationale: spec-review-99628e5.json.
+
+Verified against the code and found correct: Reading and Primary layout lists, Primary error.tsx owners, the Vietnamese fallback (five public groups missing in vi.json, overlaid in i18n/request.ts), the reference-table lines, test runner includes, the 18-task count, and the board entry.
+Call sites sampled: 22 in Reading, 20 in Primary (list in the JSON evidence). Lists plausible except the two conflicts in F17. Proof falsifiable: yes (AC-4 --assert-groups and the Task 1.3 stop line), and the stop line will fire today.
+Targets and ACs: each has a command and an exit-code value. No volatile count in the documents. No local Primary build.
+Facts changed: none.
+
+Gate command: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track reading_mem_i18n_namespaces_20260918 --phase "track setup" --baseline 99628e5130895b0c5b369cd45c0372366cfcd1c8 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-99628e5.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-99628e5.log
+Gate output: see the final message.
+
+Final HEAD: 99628e5130895b0c5b369cd45c0372366cfcd1c8 (master)
+
+MEASURE_AGENT_RESULT
+run_id: 11225
+role: spec-review
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: track setup
+commits: none
+tests_run: none. Source inspection, rg, sed and two small node and python checks only.
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-99628e5.json, measure/runs/reading_mem_i18n_namespaces_20260918/spec-review-99628e5.log
+plan_updates: none
+known_failures: Verdict fail. Blocker F17 (T-1 and T-2 contradict code at assign-dialog.tsx:98 and user-level-indicator.tsx:54). Majors F18 to F22.
+handoff: Fix F17 first: name the exceptions pages.teacher.AssignmentPage and TeacherStudents with file and line, and add the scan rule for role-gated and prop-gated branches. Then fix F18 to F22 and run a third round only if the user asks. No product decision is needed except F18 (the Reading candidate source: a Daniel deploy gate or a local next start).
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

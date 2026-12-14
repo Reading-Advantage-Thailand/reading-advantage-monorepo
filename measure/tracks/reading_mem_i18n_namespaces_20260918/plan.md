@@ -2,7 +2,7 @@
 
 Track ID: `reading_mem_i18n_namespaces_20260918`. Type: chore. Lane: standard. See [spec.md](./spec.md).
 
-Spec review: round 1 failed at `ab33bf583`. See the response in `spec.md`. Author model: openai/gpt-6.3-astra#low
+Spec review: round 2 failed at `99628e513`. See the response in `spec.md`. Author model: openai/gpt-6.3-astra#low
 
 Use another model family for review. The strategy role writes `test-strategy.md` after review.
 Run commands from the repository root. Set `T=measure/tracks/reading_mem_i18n_namespaces_20260918`.
@@ -47,6 +47,15 @@ Primary `root` supplies `Error` for `app/[locale]/{(student),(index),auth,admin,
 The student entry supplies lesson and reading groups for `(student)/student/lesson/[id]/error.tsx`.
 The root also covers Primary `b/[book]` and `unauthorized` pages and Reading `[...not-found]/page.tsx`.
 
+## Test support files
+
+| App | File | Task and purpose |
+|---|---|---|
+| Reading | `test-support/i18n-namespaces/scan.ts` | 1.2: use `typescript5.createSourceFile`, `resolveSpecifier` and `listValueEdges` per FR-3. |
+| Primary | `test-support/i18n-namespaces/scan.ts` | 1.2: create the directory and use `oxc-parser` `parseSync`. |
+| Reading | `test-support/i18n-namespaces/mutation-fixtures.ts` | 1.3: apply Jest fixture mutations outside Jest test discovery. |
+| Primary | `test-support/i18n-namespaces/mutation-fixtures.ts` | 1.3: apply Vitest fixture mutations. |
+
 ## Capture commands
 
 Export `I18N_CAPTURE_DIR="$PWD/$T"` only during measurement. Run these commands separately at each measurement.
@@ -59,23 +68,46 @@ Unset `I18N_CAPTURE_DIR` afterwards. Keep raw captures local. Retain the report 
 ## Mutation checks
 
 Task 1.3 creates `mutations.mjs`. The runner applies one in-memory test fixture change per invocation.
-It runs the app command from AC-2 or AC-3 with `I18N_MUTATION` set to the named case.
+It runs only the app test command from AC-2 or AC-3 with `I18N_MUTATION` set to the named case.
+Append `-t` with the exact assertion title. Require a matching test result, not just a nonzero process exit.
 The normal suite must pass first. Each mutation must exit nonzero at the named assertion, not during setup.
 Record the app, revision, command, exit and assertion in `mutations-<app>.json`.
 `--check <app>` requires all applicable rows at the current candidate revision. Reject skipped cases and unrelated failures.
 
-| Guard | Fixture change | Command | Expected failing assertion |
-|---|---|---|---|
-| Reading map | Remove `pages.student` | `node "$T/mutations.mjs" --run reading map` | `covers student prefixes` |
-| Reading integrity | Swap Thai and English values | `node "$T/mutations.mjs" --run reading partition` | `reconstructs the locale` |
-| Reading unscoped | Drop the sign-in prefix from scan output | `node "$T/mutations.mjs" --run reading unscoped` | `finds sign-in keys` |
-| Reading merge | Replace inherited `pages` siblings | `node "$T/mutations.mjs" --run reading merge` | `retains parent siblings` |
-| Reading selection | Pass all groups | `node "$T/mutations.mjs" --run reading full` | `excludes pages.teacher` |
-| Primary dynamic | Remove the cloze alternative | `node "$T/mutations.mjs" --run primary dynamic` | `covers both cloze scopes` |
-| Primary raw | Omit `RpgRewards` | `node "$T/mutations.mjs" --run primary raw` | `resolves raw rewards` |
-| Primary fallback | Skip the Vietnamese overlay | `node "$T/mutations.mjs" --run primary fallback` | `keeps English public labels` |
-| Primary selection | Omit the explicit root prop | `node "$T/mutations.mjs" --run primary full` | `requires explicit root messages` |
-| Primary merge | Discard inherited `Error` | `node "$T/mutations.mjs" --run primary merge` | `renders inherited errors` |
+The Red column assigns the exact test title to its task. Use `source.test.ts` for scanner cases and `providers.test.tsx` for provider cases.
+Use synthetic siblings for the Reading merge case. The real Reading root can have an empty selection.
+
+| Red | Guard | Fixture change | Command | Expected failing assertion |
+|---|---|---|---|---|
+| 2.1 | Dynamic scope | Drop the chapter rating arm | `node "$T/mutations.mjs" --run reading dynamic` | `covers both rating scopes` |
+| 2.1 | Reading selection | Pass all groups | `node "$T/mutations.mjs" --run reading full` | `excludes other teacher paths` |
+| 2.1 | Reading map | Remove `pages.student` | `node "$T/mutations.mjs" --run reading map` | `covers student prefixes` |
+| 2.1 | Raw and rich | Remove raw and rich edges from a synthetic fixture | `node "$T/mutations.mjs" --run reading methods` | `finds raw and rich paths` |
+| 2.1 | Reading integrity | Swap Thai and English values | `node "$T/mutations.mjs" --run reading partition` | `reconstructs the locale` |
+| 2.1 | Root isolation | Add a child-only fixture to the root | `node "$T/mutations.mjs" --run reading root` | `keeps root needs exact` |
+| 2.1 | Server exclusion | Count a server-only fixture as a client | `node "$T/mutations.mjs" --run reading server` | `excludes server translations` |
+| 2.1 | Role branch | Remove `pages.teacher.AssignmentPage` | `node "$T/mutations.mjs" --run reading staff` | `keeps the staff assignment child` |
+| 2.1 | Unknown calls | Silently skip an unresolved fixture | `node "$T/mutations.mjs" --run reading unknown` | `rejects unknown scopes` |
+| 2.1 | Reading unscoped | Drop the sign-in prefix from scan output | `node "$T/mutations.mjs" --run reading unscoped` | `finds sign-in keys` |
+| 2.1 | Variable scope | Ignore the class detail variable | `node "$T/mutations.mjs" --run reading variable` | `resolves variable scopes` |
+| 2.3 | Chain equality | Inject an extra leaf into the merged context | `node "$T/mutations.mjs" --run reading chain` | `matches the exact route subset` |
+| 2.3 | Control equality | Remove a full-control group | `node "$T/mutations.mjs" --run reading control` | `matches the full catalogue` |
+| 2.3 | Reading merge | Replace inherited `pages` siblings | `node "$T/mutations.mjs" --run reading merge` | `retains parent siblings` |
+| 2.3 | Diagnostic | Suppress the missing lesson prefix in the diagnostic | `node "$T/mutations.mjs" --run reading probe` | `identifies the lesson route and prefix` |
+| 3.1 | Prop branch | Remove `TeacherStudents` | `node "$T/mutations.mjs" --run primary audience` | `keeps both report audiences` |
+| 3.1 | Primary dynamic | Remove the cloze alternative | `node "$T/mutations.mjs" --run primary dynamic` | `covers both cloze scopes` |
+| 3.1 | Primary selection | Omit the explicit root prop | `node "$T/mutations.mjs" --run primary full` | `requires explicit root messages` |
+| 3.1 | Student map | Add `Admin` to the student entry | `node "$T/mutations.mjs" --run primary map` | `excludes admin groups` |
+| 3.1 | Integrity | Replace a selected value before reconstruction | `node "$T/mutations.mjs" --run primary partition` | `reconstructs the locale` |
+| 3.1 | Server exclusion | Count server metadata as a client | `node "$T/mutations.mjs" --run primary server` | `excludes server translations` |
+| 3.1 | Unknown calls | Silently skip an unresolved fixture | `node "$T/mutations.mjs" --run primary unknown` | `rejects unknown scopes` |
+| 3.1 | Unscoped translator | Ignore the root translator in the game host | `node "$T/mutations.mjs" --run primary unscoped` | `finds the unscoped game translator` |
+| 3.3 | Chain equality | Inject an extra leaf into the merged context | `node "$T/mutations.mjs" --run primary chain` | `matches the exact route subset` |
+| 3.3 | Control equality | Remove a full-control group | `node "$T/mutations.mjs" --run primary control` | `matches the full catalogue` |
+| 3.3 | Primary fallback | Skip the Vietnamese overlay | `node "$T/mutations.mjs" --run primary fallback` | `keeps English public labels` |
+| 3.3 | Primary merge | Discard inherited `Error` | `node "$T/mutations.mjs" --run primary merge` | `renders inherited errors` |
+| 3.3 | Diagnostic | Suppress the missing flashcard branch in the diagnostic | `node "$T/mutations.mjs" --run primary probe` | `identifies the route and game branch` |
+| 3.3 | Primary raw | Omit `RpgRewards` | `node "$T/mutations.mjs" --run primary raw` | `resolves raw rewards` |
 
 ## Phase 1: Baseline and strategy
 
@@ -87,6 +119,9 @@ Record the app, revision, command, exit and assertion in `mutations-<app>.json`.
 - [ ] Task 1.2: Green (tooling) — Build the independent source helper and characterization fixtures.
   - Place each reusable scanner at `test-support/i18n-namespaces/scan.ts` in its app.
   - Add `__tests__/i18n-namespaces/scan.test.ts` in each app. Cover every FR-3 input class, including an unresolved fixture.
+  - Use the parser row for each app. Reuse Reading’s static edge helpers without changing its Jest mapper.
+  - Give both suites equivalent cases for every FR-3 class, including role and prop branches.
+  - Export normalized fixture paths and classifications alongside scan results during capture.
   - Run `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/scan`.
   - Run `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/scan`.
   - Require both commands to pass. Export the classified rows as JSON only during explicit capture.
@@ -94,12 +129,16 @@ Record the app, revision, command, exit and assertion in `mutations-<app>.json`.
   - Keep all imports from track files out of app tests.
 - [ ] Task 1.2b: Measure — Record the namespace inventory.
   - Repeat the scan commands with `I18N_CAPTURE_DIR="$PWD/$T"` exported. Then unset it.
+  - Run `node "$T/inventory.mjs" --check-parity`. Require identical normalized fixture results from both scanners.
   - Run `node "$T/inventory.mjs" --list`. Require exact coverage before writing `groups.json`.
   - Record file:line, expression, finite alternatives, route, layout, server/client context and locale gaps in `inventory.md`.
   - Run `rg -l 'app/\[locale\]/layout|RootLayout' apps/{reading,primary}-advantage -g '*.test.*'`.
   - Record root consumers, including Reading `__test__/structural-ux-shell-part2.test.ts` and Primary `app/[locale]/__tests__/time-zone.test.ts`.
 - [ ] Task 1.3: Green (tooling) — Prove capture and measurement before production edits.
   - Add the FR-4 provider tests in each app. Start with original providers and full controls.
+  - Create both `test-support/i18n-namespaces/mutation-fixtures.ts` files. Read `I18N_MUTATION` only in these helpers.
+  - Apply the matching table change to a fresh in-memory copy. Reject unknown names. Leave ordinary runs unchanged.
+  - Import the helper only from tests. Prove an unset variable preserves the input in each `scan.test.ts`.
   - Create `$T/measure.mjs` and `$T/mutations.mjs`. Cover missing rows, stale revisions and false mutation evidence.
   - Run `node --test "$T/tooling.test.mjs"`. Require exit zero.
   - Run both capture commands. Run `node "$T/measure.mjs" --baseline` twice on fresh captures.
@@ -107,8 +146,11 @@ Record the app, revision, command, exit and assertion in `mutations-<app>.json`.
   - Use the independent expected groups to simulate nested selection and sibling merging in test fixtures.
   - Run `node "$T/measure.mjs" --assert-groups --projected`. Require exact T-1 and T-2 exclusions in every locale.
   - Run `node "$T/measure.mjs" --compare --projected`. Require T-3 on the simulated boundary objects.
-  - Stop before Phase 2 if required content conflicts with an exclusion or the projected totals grow.
-  - Record the blocking route, namespace and source in `baseline.md`.
+  - Require `pages.teacher.AssignmentPage` in Reading’s student entry. Reject all other teacher siblings there.
+  - Require `TeacherStudents` in Primary’s student entry. Check each exception against the cited branch.
+  - For any additional verified conflict, add a narrow exception to the spec with its file and line.
+  - Commit that amendment separately as documentation. Update the independent inventory. Repeat the projection and continue without escalation.
+  - Reject unsupported additions. Resolve projected growth before Phase 2.
 - [ ] Task 1.4: Measure — Hand off the walk fixtures.
   - Generate `walk-fixtures.md` from the FR-5 route set. Record concrete IDs, roles, expected redirects and visible labels.
   - Give the fixture matrix and provider findings to the strategy role. Only that role edits `test-strategy.md`.
@@ -120,6 +162,7 @@ Record the app, revision, command, exit and assertion in `mutations-<app>.json`.
 ## Phase 2: Reading Advantage
 
 - [ ] Task 2.1: Red — Reading selection and coverage.
+  - Use every exact assertion title in mutation rows marked `2.1`. Connect each case to its named fixture hook.
   - Add `source.test.ts` under `apps/reading-advantage/__tests__/i18n-namespaces/`. Cover every Reading row from `inventory.md`.
   - Run `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces`.
   - Show that the current full provider fails exact selection for the student layout.
@@ -129,6 +172,8 @@ Record the app, revision, command, exit and assertion in `mutations-<app>.json`.
   - Preserve the `getMessages({ locale })` contract. Update `components/providers/locale-provider.test.tsx` for explicit selection.
   - Repeat Task 2.1. Require exit zero.
 - [ ] Task 2.3: Red — Reading runtime coverage.
+  - Use every exact assertion title in mutation rows marked `2.3`. Connect each case to its named fixture hook.
+  - Test FR-2 equality per entry, chain and full control in every locale.
   - Add FR-4 probes and shared component tests to the same suite.
   - Require the runtime guard to report the route and missing prefix when a fixture omits `pages`.
   - Record the failed diagnostic assertion before the guard exists. A generic next-intl error cannot satisfy it.
@@ -146,6 +191,7 @@ Record the app, revision, command, exit and assertion in `mutations-<app>.json`.
 ## Phase 3: Primary Advantage
 
 - [ ] Task 3.1: Red — Primary selection and coverage.
+  - Use every exact assertion title in mutation rows marked `3.1`. Connect each case to its named fixture hook.
   - Add `source.test.ts` under `apps/primary-advantage/__tests__/i18n-namespaces/`. Cover every Primary row from `inventory.md`.
   - Extend `apps/primary-advantage/app/[locale]/__tests__/time-zone.test.ts:10,56` to require explicit root messages.
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Expect the missing prop assertion to fail.
@@ -159,6 +205,8 @@ Record the app, revision, command, exit and assertion in `mutations-<app>.json`.
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Require exit zero.
   - Repeat Task 3.1. Require exit zero.
 - [ ] Task 3.3: Red — Primary runtime coverage.
+  - Use every exact assertion title in mutation rows marked `3.3`. Connect each case to its named fixture hook.
+  - Test FR-2 equality per entry, chain and full control in every locale, including Vietnamese after fallback.
   - Add FR-4 probes and transition tests to the same suite.
   - Omit `SentenceFlashcards` in a test-only provider fixture. Require a diagnostic with the route and configuration branch.
   - Record the failed diagnostic assertion against a passing full control.
@@ -180,10 +228,16 @@ Record the app, revision, command, exit and assertion in `mutations-<app>.json`.
   - Run `node "$T/measure.mjs" --compare`. Record T-1 through T-3 and the candidate SHA in `after.md`.
   - Repeat all mutation rows on this candidate. Run both mutation checks.
 - [ ] Task 4.2: Verify scope and regressions.
-  - Run both AC-6 diff commands. Repeat Task 1.1 on both apps. Require no new failures.
+  - Run the AC-6 track filter and the dependency diff separately. Repeat Task 1.1 on both apps. Require no new failures.
   - Run AC-2 and AC-3. Require exit zero.
-- [b] Task 4.3: Human verification on no-traffic candidates — deferred:walk Task 4.3
-  - Wait for CI deployment of the tested revision. Confirm the candidate SHA for each app.
+- [b] Task 4.3: Human verification for Reading and Primary — deferred:walk Task 4.3
+  - Reading (`deferred:walk Task 4.3`): use a human with a student login on the owner's machine.
+  - Confirm the tested checkout with `git rev-parse HEAD`. Use the local demo environment.
+  - Build Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage build'`.
+  - Start Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage start -H 127.0.0.1 -p 3111'`.
+  - Verify `http://127.0.0.1:3111`. Stop the foreground server after the Reading walk.
+  - Primary (`deferred:walk Task 4.3`): use the tagged no-traffic URL after Daniel authorizes the qualifying push.
+  - Match the deployment revision to the tested commit. Never build Primary locally.
   - Visit every case in `walk-fixtures.md` under FR-5. Record the outcomes in `walk.md`.
   - Run `node "$T/inventory.mjs" --check-walk`. Require exit zero before closeout.
 - [ ] Task 4.4: Review evidence and exclude temporary captures from the commit.
