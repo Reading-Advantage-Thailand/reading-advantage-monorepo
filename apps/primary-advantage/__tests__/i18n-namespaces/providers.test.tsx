@@ -14,9 +14,9 @@ import { join, relative, sep } from "node:path";
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { NextIntlClientProvider, useLocale, useMessages, useTimeZone } from "next-intl";
+import { NextIntlClientProvider, useLocale, useMessages, useTimeZone, useTranslations } from "next-intl";
 import { APP_ROOT, PRIMARY_SCAN_CONFIG, groupPaths, scanPrimaryApp } from "../../test-support/i18n-namespaces/scan";
-import { mutateProps, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
+import { chainFaults, mergeAdapter, mutateDiagnostic, mutateGaps, mutateProps, mutateTree } from "../../test-support/i18n-namespaces/mutation-fixtures";
 
 const REQUEST_STATE = vi.hoisted(() => ({ locale: "en" }));
 
@@ -42,7 +42,9 @@ vi.mock("@/hooks/use-layout", () => ({ LayoutProvider: ({ children }: { children
 
 import requestConfig from "@/i18n/request";
 import { PUBLIC_NAMESPACES } from "@/i18n/public-fallback";
+import { LocaleProvider } from "@/components/providers/locale-provider";
 import RootLayout from "@/app/[locale]/layout";
+import { PRIMARY_RECORDED_GAPS } from "../../test-support/i18n-namespaces/recorded-gaps";
 
 const LOCALE_DIR = join(APP_ROOT, "app/[locale]");
 const LOCALES = ["en", "th", "cn", "tw", "vi"] as const;
@@ -157,6 +159,27 @@ interface ContextRead {
   messages: Messages;
   locale: string;
   timeZone: string | undefined;
+}
+
+/** Reads the contexts exposed by the deepest provider in a real layout chain. */
+async function renderSplitRoute(locale: Locale, chain: string[], Consumer?: () => ReactNode): Promise<ContextRead> {
+  let read: ContextRead | undefined;
+  const Probe = () => {
+    read = { messages: useMessages() as Messages, locale: useLocale(), timeZone: useTimeZone() };
+    return Consumer ? <Consumer /> : null;
+  };
+  let children: ReactNode = <Probe />;
+  for (const layout of chain.slice(1).reverse()) {
+    children = await LocaleProvider({ layout: layout as Exclude<(typeof LAYOUT_IDS)[number], "root">, children });
+  }
+  REQUEST_STATE.locale = locale;
+  const rootTree = await RootLayout({ children: null, params: Promise.resolve({ locale }) });
+  const rootProvider = findElement(rootTree, NextIntlClientProvider);
+  if (!rootProvider) throw new Error(`root layout renders no provider for ${locale}`);
+  const { unmount } = render(cloneElement(rootProvider, { locale }, children));
+  unmount();
+  if (!read) throw new Error(`deepest provider did not render for ${locale}`);
+  return read;
 }
 
 /** Renders the root provider with its resolved messages and a probe child, and reads the client context. */
@@ -292,7 +315,243 @@ describe("Primary original providers", () => {
     expect(context.locale).toBe(locale);
     expect(context.timeZone).toBe("Asia/Bangkok");
   });
+
+  it("rejects conflicting leaves", () => {
+    const parent = { PublicSite: { title: "parent" } };
+    const addition = { PublicSite: { title: "child" } };
+    expect(() => mergeAdapter()(parent, addition)).toThrow("PublicSite.title");
+  });
+
+  it("matches the exact route subset", async () => {
+    const inventory = scanPrimaryApp().inventory();
+    expect(routes.length).toBeGreaterThan(0);
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const full = renderContext((await originalChain(locale)).provider, locale, effective);
+      for (const route of routes) {
+        const required = [...new Set(route.chain.flatMap((id) => inventory.layouts[id]?.entry ?? []))];
+        const selector = loadOptional("@/i18n/namespaces")?.selectMessages as
+          ((messages: Messages, paths: readonly string[]) => Messages) | undefined;
+        if (!selector) throw new Error(`locale ${locale}, route ${route.route}: selector is unavailable`);
+        const routeExpected = selector(effective, required);
+        const actual = await renderSplitRoute(locale, route.chain);
+        const [extraPath, changedZone] = chainFaults({ ...actual, timeZone: actual.timeZone ?? "" });
+        expect(Object.keys(routeExpected).length, `locale ${locale}, route ${route.route} has an empty expected selection`).toBeGreaterThan(0);
+        expect(sameTreeKeys(extraPath.messages, routeExpected), `locale ${locale}, route ${route.route} has an unexpected path`).toBe(true);
+        expect(JSON.stringify(orderLikeCatalogue(effective, extraPath.messages)), `locale ${locale}, route ${route.route} differs in values`).toBe(JSON.stringify(orderLikeCatalogue(effective, routeExpected)));
+        expect(actual.locale, `locale ${locale}, route ${route.route} differs from control`).toBe(full.locale);
+        expect(actual.timeZone, `locale ${locale}, route ${route.route} differs from control`).toBe(full.timeZone);
+        expect(changedZone.timeZone, `locale ${locale}, route ${route.route} time-zone mutation was not detected`).toBe(full.timeZone);
+      }
+    }
+  }, 300_000);
+
+  it("matches the full catalogue", async () => {
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      const control = renderContext(provider, locale, effective);
+      expect(Object.keys(control.messages).length, `locale ${locale} full control is empty`).toBeGreaterThan(0);
+      expect(JSON.stringify(mutateTree("control", control.messages))).toBe(JSON.stringify(effective));
+      expect(control.locale).toBe(locale);
+      expect(control.timeZone).toBe("Asia/Bangkok");
+    }
+  });
+
+  it("keeps English public labels", async () => {
+    const sourceVi = await sourceMessages("vi");
+    const effectiveVi = await effectiveMessages("vi");
+    expect(PUBLIC_NAMESPACES.length).toBeGreaterThan(0);
+    for (const namespace of PUBLIC_NAMESPACES) {
+      expect(sourceVi[namespace]).toBeUndefined();
+      expect(effectiveVi[namespace]).toEqual((await sourceMessages("en"))[namespace]);
+    }
+    const changed = mutateTree("fallback", effectiveVi, Object.fromEntries(PUBLIC_NAMESPACES.map((name) => [name, effectiveVi[name]])));
+    for (const namespace of PUBLIC_NAMESPACES) expect(changed[namespace]).toEqual(effectiveVi[namespace]);
+  });
+
+  it("renders inherited errors", async () => {
+    const route = routes.find((candidate) => candidate.route === "student/home" && candidate.kind === "page");
+    expect(route).toBeDefined();
+    const actual = await renderSplitRoute("en", route!.chain);
+    expect(actual.messages.Error).toBeDefined();
+    const merged = mergeAdapter()(actual.messages, {});
+    expect(merged.Error).toEqual(actual.messages.Error);
+  });
+
+  it("resolves raw rewards", async () => {
+    const route = routes.find((candidate) => candidate.route === "student/games/story" && candidate.kind === "page");
+    expect(route).toBeDefined();
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const split = await renderSplitRoute(locale, route!.chain);
+      const splitMessages = mutateTree("raw", split.messages);
+      let splitRaw: unknown;
+      let controlRaw: unknown;
+      const SplitRawConsumer = () => {
+        const tRoot = useTranslations();
+        splitRaw = tRoot.raw("RpgRewards");
+        return null;
+      };
+      const ControlRawConsumer = () => {
+        const tRoot = useTranslations();
+        controlRaw = tRoot.raw("RpgRewards");
+        return null;
+      };
+      await renderSplitRoute(locale, route!.chain, SplitRawConsumer);
+      const { unmount } = render(
+        <NextIntlClientProvider locale={locale} messages={effective} timeZone="Asia/Bangkok">
+          <ControlRawConsumer />
+        </NextIntlClientProvider>,
+      );
+      unmount();
+      expect(splitRaw, `locale ${locale}: raw consumer differs from full control`).toEqual(controlRaw);
+      expect(splitMessages.RpgRewards, `locale ${locale}: mutation removed raw game rewards`).toBeDefined();
+    }
+  });
+
+  it("renders scoped and dynamic consumers in the route chain", async () => {
+    const route = routes.find((candidate) => candidate.route === "student/lesson/[id]" && candidate.kind === "page");
+    expect(route).toBeDefined();
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const control = renderContext((await originalChain(locale)).provider, locale, effective);
+      const split = await renderSplitRoute(locale, route!.chain);
+      const splitReads: unknown[] = [];
+      const controlReads: unknown[] = [];
+      const Consumer = () => {
+        const scoped = useTranslations("StudentGames");
+        const dynamicScope = "LessonCloze";
+        const dynamic = useTranslations(dynamicScope);
+        splitReads.push(scoped.raw("challengePanel"), dynamic.raw("title"));
+        return null;
+      };
+      await renderSplitRoute(locale, route!.chain, Consumer);
+      const ControlConsumer = () => {
+        const scoped = useTranslations("StudentGames");
+        const dynamicScope = "LessonCloze";
+        const dynamic = useTranslations(dynamicScope);
+        controlReads.push(scoped.raw("challengePanel"), dynamic.raw("title"));
+        return null;
+      };
+      const { unmount } = render(
+        <NextIntlClientProvider locale={locale} messages={control.messages} timeZone={control.timeZone}>
+          <ControlConsumer />
+        </NextIntlClientProvider>,
+      );
+      unmount();
+      expect(split.messages.StudentGames).toEqual(control.messages.StudentGames);
+      expect(splitReads).toEqual(controlReads);
+    }
+  });
+
+  it("wires every layout id from the plan table", () => {
+    for (const id of LAYOUT_IDS.slice(1)) {
+      const layoutPath = join(LOCALE_DIR, id, "layout.tsx");
+      expect(existsSync(layoutPath), `layout file missing for ${id}`).toBe(true);
+      const source = readFileSync(layoutPath, "utf8");
+      expect(source, `layout does not pass expected id ${id}`).toContain(`layout="${id}"`);
+    }
+  });
+
+  it("identifies the route and game branch", () => {
+    const route = "student/lesson/[id]";
+    const branch = "SentenceFlashcards";
+    const missingMessages = { Lesson: { lesson: "Lesson" } };
+    let diagnostic = "";
+    try {
+      const MissingBranchProbe = () => {
+        const translate = useTranslations("SentenceFlashcards");
+        return <span>{translate("title")}</span>;
+      };
+      render(<NextIntlClientProvider locale="en" messages={missingMessages} onError={(error) => { diagnostic = `${error.code}: ${error.message}`; }}><MissingBranchProbe /></NextIntlClientProvider>);
+    } catch (error) {
+      diagnostic = error instanceof Error ? error.message : String(error);
+    }
+    const changed = mutateDiagnostic(diagnostic, branch);
+    expect(missingMessages).not.toHaveProperty(branch);
+    expect(changed).toContain(route);
+    expect(changed).toContain(branch);
+  });
+
+  it("matches the control on recorded locale gaps", async () => {
+    const recorded = PRIMARY_RECORDED_GAPS;
+    const effectiveGaps = mutateGaps(recorded);
+    expect(Object.keys(recorded)).toEqual([...LOCALES]);
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      expect(recorded[locale].length, `locale ${locale} has no recorded gaps`).toBeGreaterThan(0);
+      for (const path of recorded[locale]) expect(hasMessagePath(effective, path), `${locale}: recorded gap ${path} is present`).toBe(false);
+      const falseGaps = effectiveGaps[locale].filter((path) => hasMessagePath(effective, path));
+      expect(falseGaps, `locale ${locale} contains a false recorded gap`).toEqual([]);
+      const route = routes.find((candidate) => candidate.route === "student/lesson/[id]" && candidate.kind === "page");
+      expect(route).toBeDefined();
+      const control = renderContext((await originalChain(locale)).provider, locale, effective);
+      const split = await renderSplitRoute(locale, route!.chain);
+      for (const path of recorded[locale]) {
+        const controlProbe = renderGapProbe(locale, control.messages, path);
+        const splitProbe = renderGapProbe(locale, split.messages, path);
+        expect(splitProbe, `${locale}: gap probe ${path} differs from full control`).toEqual(controlProbe);
+      }
+    }
+  });
 });
+
+/** Checks whether a dotted path exists in a message tree. */
+function hasMessagePath(messages: Messages, path: string): boolean {
+  let value: unknown = messages;
+  for (const key of path.split(".")) {
+    if (!value || typeof value !== "object" || !Object.prototype.hasOwnProperty.call(value, key)) return false;
+    value = (value as Messages)[key];
+  }
+  return true;
+}
+
+/** Orders a selected tree by its source catalogue without changing values. */
+function orderLikeCatalogue(catalogue: Messages, selected: Messages): Messages {
+  const ordered: Messages = {};
+  for (const [key, sourceValue] of Object.entries(catalogue)) {
+    if (!Object.prototype.hasOwnProperty.call(selected, key)) continue;
+    const value = selected[key];
+    if (sourceValue && value && typeof sourceValue === "object" && typeof value === "object" && !Array.isArray(sourceValue) && !Array.isArray(value)) {
+      ordered[key] = orderLikeCatalogue(sourceValue as Messages, value as Messages);
+    } else ordered[key] = value;
+  }
+  return ordered;
+}
+
+/** Compares exact paths and values without depending on insertion order. */
+function sameTreeKeys(actual: Messages, expected: Messages): boolean {
+  if (Object.keys(actual).length !== Object.keys(expected).length) return false;
+  for (const [key, value] of Object.entries(actual)) {
+    if (!Object.prototype.hasOwnProperty.call(expected, key)) return false;
+    const other = expected[key];
+    if (value && other && typeof value === "object" && typeof other === "object" && !Array.isArray(value) && !Array.isArray(other)) {
+      if (!sameTreeKeys(value as Messages, other as Messages)) return false;
+    } else if (JSON.stringify(value) !== JSON.stringify(other)) return false;
+  }
+  return true;
+}
+
+/** Exercises one recorded missing translation against a real next-intl provider. */
+function renderGapProbe(locale: Locale, messages: Messages, path: string): { errors: string[]; text: string } {
+  const segments = path.split(".");
+  const namespace = segments.slice(0, -1).join(".");
+  const key = segments[segments.length - 1]!;
+  const errors: string[] = [];
+  const Probe = () => {
+    const translate = useTranslations(namespace);
+    return <span>{translate(key)}</span>;
+  };
+  const { container, unmount } = render(
+    <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Bangkok" onError={(error) => errors.push(`${error.code}: ${error.message}`)}>
+      <Probe />
+    </NextIntlClientProvider>,
+  );
+  const text = container.textContent ?? "";
+  unmount();
+  return { errors, text };
+}
 
 const CAPTURE_DIR = process.env.I18N_CAPTURE_DIR;
 
