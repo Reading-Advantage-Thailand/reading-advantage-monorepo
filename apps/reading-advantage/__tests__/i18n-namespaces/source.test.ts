@@ -113,15 +113,17 @@ describe("Reading namespace source coverage", () => {
 
   it("excludes server translations", () => {
     const inv = inventory();
-    const [layoutId, layoutNeeds] = Object.entries(inv.layouts).find(([, layout]) => layout.serverOnly.length > 0) ?? [];
-    if (!layoutId || !layoutNeeds) throw new Error("no server-only layout paths were found");
-    const server = layoutNeeds.serverOnly;
+    const layouts = Object.entries(inv.layouts).filter(([, layout]) => layout.serverOnly.length > 0);
+    expect(layouts.length).toBeGreaterThan(0);
     const map = loadOptional("@/i18n/namespaces")?.layoutNamespaces as NamespaceMap | undefined;
-    const client = mapOrFail(map, layoutId);
-    expect(server.length).toBeGreaterThan(0);
-    for (const prefix of server) expect(client).not.toContain(prefix);
-    const changed = mutatePaths("server", client, server[0]);
-    expect(changed).not.toContain(server[0]);
+    for (const [layoutId, layout] of layouts) {
+      const server = layout.serverOnly;
+      const client = mapOrFail(map, layoutId);
+      expect(server.length).toBeGreaterThan(0);
+      for (const prefix of server) expect(client).not.toContain(prefix);
+      const changed = mutatePaths("server", client, server[0]);
+      expect(changed).not.toContain(server[0]);
+    }
   });
 
   it("keeps the staff assignment child", () => {

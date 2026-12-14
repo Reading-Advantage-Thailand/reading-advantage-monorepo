@@ -200,7 +200,10 @@ function renderConsumerTree(
   const { container, unmount } = render(keepTree ? provider : cloneElement(provider, undefined, consumer));
   if (isValidElement(consumer) && consumer.type === LocaleSwitcher) {
     const trigger = container.querySelector("button");
-    if (trigger) fireEvent.click(trigger);
+    if (trigger) {
+      fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" });
+      fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    }
   } else if (isValidElement(consumer) && consumer.type === RatingPopup) {
     const heading = container.querySelector("h1");
     if (heading) fireEvent.click(heading);
@@ -271,6 +274,8 @@ describe("Reading original providers", () => {
       expect(await renderConsumer(locale, sharedRoute.chain, <LocaleSwitcher />)).toEqual(
         renderControlConsumer(locale, effective, <LocaleSwitcher />),
       );
+      const localeMenu = await renderConsumer(locale, sharedRoute.chain, <LocaleSwitcher />);
+      expect(localeMenu.text).toContain("English");
       const originalFetch = globalThis.fetch;
       globalThis.fetch = jest.fn().mockResolvedValue({
         json: async () => ({ activityLogs: [] }),
@@ -290,6 +295,32 @@ describe("Reading original providers", () => {
         }
       } finally {
         globalThis.fetch = originalFetch;
+      }
+    }
+  });
+
+  it("checks every client hook site against its route control", async () => {
+    const inventory = scanReadingApp().inventory();
+    const clientSites = inventory.sites.filter((site) => site.cls !== "server" && !site.unreachable);
+    expect(clientSites.length).toBeGreaterThan(0);
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      for (const site of clientSites) {
+        const routeNames = site.clientRoutes ?? [];
+        const route = routes.find((candidate) =>
+          routeNames.includes(`${candidate.route} (${candidate.kind})`) ||
+          routeNames.includes(`${candidate.route} (${candidate.kind}, layout)`),
+        );
+        if (!route) {
+          if (site.clientLayouts?.length) {
+            const layout = site.clientLayouts[0];
+            const layoutRoute = routes.find((candidate) => candidate.chain.includes(layout));
+            if (!layoutRoute) throw new Error(`no route for client site ${site.id} (${layout})`);
+            await compareSite(site, locale, layoutRoute, effective);
+          }
+          continue;
+        }
+        await compareSite(site, locale, route, effective);
       }
     }
   });
@@ -449,6 +480,40 @@ describe("Reading original providers", () => {
     expect(checked.size).toBeGreaterThan(0);
   });
 });
+
+/** Compares every catalogue path of one scanned client hook site with its route control. */
+async function compareSite(
+  site: { id: string; paths: string[] },
+  locale: Locale,
+  route: RouteCase,
+  effective: Messages,
+): Promise<void> {
+  for (const path of site.paths) {
+    const parts = path.split(".");
+    const key = parts.pop();
+    if (!key) throw new Error(`client hook site ${site.id} has an empty translation path`);
+    const scope = parts.join(".");
+    const message = parts.reduce<unknown>((value, part) =>
+      value && typeof value === "object" ? (value as Messages)[part] : undefined, effective);
+    const template = message && typeof message === "object"
+      ? (message as Messages)[key]
+      : undefined;
+    const args: Record<string, string | number> = {};
+    for (const [, name] of String(template ?? "").matchAll(/\{([A-Za-z_]\w*)(?:,[^{}]*)?\}/g)) {
+      args[name] = name.toLowerCase().includes("count") || name.toLowerCase().includes("number") ? 2 : "fixture";
+    }
+    const Probe = () => {
+      const translate = useTranslations(scope);
+      return <span>{translate(key, args)}</span>;
+    };
+    const probe = <Probe />;
+    const split = await renderConsumer(locale, route.chain, probe);
+    const control = renderControlConsumer(locale, effective, probe);
+    if (JSON.stringify(split) !== JSON.stringify(control)) {
+      throw new Error(`locale ${locale}, route ${route.route}, site ${site.id}, path ${path}: split differs from control`);
+    }
+  }
+}
 
 /** Builds the original full-catalogue control provider. */
 function fullControlProvider(locale: Locale, messages: Messages): ReactElement<Record<string, unknown>> {
