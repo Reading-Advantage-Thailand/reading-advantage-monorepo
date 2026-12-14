@@ -1,0 +1,57 @@
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: reading_mem_lazy_bundles_20260918
+phase: Phase 4: After measurement and review
+phase_base_sha: 24ff855d5286c7ccf57bdfa0676d086ba74dc5a3
+role_base_sha: 24ff855d5286c7ccf57bdfa0676d086ba74dc5a3
+baseline_sha: 24ff855d5286c7ccf57bdfa0676d086ba74dc5a3
+head: bf036f5b8b327ec524927a45d70a960aac56f570
+commits:
+  - c5926a7fd75876e182c18ac2cd44f976388707f6 test(lazy): close the round 3 mutation gaps
+  - bf036f5b8b327ec524927a45d70a960aac56f570 docs(measure): record the round 3 Red mutation table
+  - log commit follows this record
+
+tests:
+  - path: restored production; final Red command
+    command: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && pnpm exec jest __tests__/lazy-bundles __test__/rating-popup-local-state.test.tsx __tests__/scripts --runInBand --silent'
+    exit_code: 1
+    result: 19 suites (18 passed, 1 failed); 268 tests (263 passed, 5 failed).
+    failing:
+      - refuses missing explicit port regardless of PG environment defaults
+      - refuses missing explicit database regardless of PG environment defaults
+      - refuses default PostgreSQL port regardless of PG environment defaults
+      - refuses non-disposable database name regardless of PG environment defaults
+      - refuses a missing database name without environment defaults
+  - path: temporary runtime validator; mutation loop control and mutants
+    result: The temporary validator made the disposable URL, local base, and username checks. Each runtime mutation failed a named test. The loop restored the runtime script.
+  - path: bar mutations on current production
+    result: R3, R4, R16, R17, R20, and R21 each failed a named bar test. The loop restored the lesson progress bar.
+
+mutation_results:
+  R3: passes phase identity, content, and completion to phase 13, then saves its user and article IDs
+  R4: passes phase identity, content, and completion to phase 14, then saves its user and article IDs
+  R16: starts Back prefetch before fade and restores visible content after true; after false; after rejected
+  R17: starts Start destination prefetch before the fade; starts phase 2 prefetch before the new-lesson POST
+  R20: does not wait for the phase-14 chunk before Skip destination and lesson save
+  R21: starts Back prefetch before fade and restores visible content after true; after false
+  X11: returns a non-zero result when an injected case fails
+  X12: validates --base host and scheme before creating a remote API client for HTTP and HTTPS remote hosts
+  wrong_username: refuses a wrong --username before login or any fixture write
+  port_5432: refuses default PostgreSQL port regardless of PG environment defaults
+  missing_database: refuses a missing database name without environment defaults
+  PGPORT_fallback: refuses missing explicit port regardless of PG environment defaults
+  PGDATABASE_fallback: refuses missing explicit database regardless of PG environment defaults
+
+files_changed:
+  - apps/reading-advantage/__tests__/lazy-bundles/lb1-lesson-progress-bar.test.tsx
+  - apps/reading-advantage/__tests__/scripts/lazy-bundles-runtime-safety.test.ts
+  - measure/tracks/reading_mem_lazy_bundles_20260918/red-tests-4-1t.md
+  - measure/tracks/reading_mem_lazy_bundles_20260918/plan.md
+  - measure/runs/reading_mem_lazy_bundles_20260918/mid-red-24ff855.log
+plan_updates: red-tests-4-1t.md lists the final test failures, disposable URL rule, Green notes, and mutation results; Task 4.1t records the Red command and results.
+known_failures:
+  - The five database-target tests listed under the final Red run are expected Red failures.
+handoff: Green must enforce the disposable database rule before database client creation, reject remote bases and wrong usernames before external requests, and preserve non-zero failure exits. Keep the bar unchanged unless a mutation or review identifies a gap.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
