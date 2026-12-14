@@ -187,7 +187,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 2: Reading Advantage
 
-- [ ] Task 2.1: Red — Reading selection and coverage.
+- [x] Task 2.1: Red — Reading selection and coverage. (46616fd7f)
   - Replace `keeps the provider at the root layout in the original chain` in `providers.test.tsx`.
   - Name its replacement `puts a provider in each nested layout of the plan table`.
   - Require `nestedProviderLayouts(routes)` to equal the nested Reading layouts in the production file table.
@@ -199,7 +199,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces`.
   - Show that the current full provider fails exact selection for the student layout.
   - Cover unscoped keys, scoped wrappers, indirect arguments, locale gaps and server-only calls.
-- [ ] Task 2.2: Green — Reading map and providers.
+  - Evidence: `red-tests-2-1.md`; exact command exited 1 with the named selection failures and extra provider groups.
+- [~] Task 2.2: Green — Reading map and providers.
   - Implement FR-1 through FR-3 in Reading. Connect the independent check to Jest.
   - Preserve the `getMessages({ locale })` contract. Update `components/providers/locale-provider.test.tsx` for explicit selection.
   - Repeat Task 2.1. Require exit zero.
