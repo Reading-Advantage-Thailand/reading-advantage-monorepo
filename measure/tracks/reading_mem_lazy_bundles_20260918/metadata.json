@@ -8,5 +8,5 @@
   "estimated_tasks": 29,
   "actual_tasks": null,
   "deviation_notes": "",
-  "escalation": "fourth bounded round: the third round re-review found one defect in its changed lines (A4-1: the validator and the pg driver disagree on a percent-encoded database name); the cause class is an input class found one form at a time; the fix closes the class with a differential test and one validated representation; no further round without a new escalation"
+  "escalation": "fifth bounded round 4.1v by PM board decision of 2026-12-14: the runtime check script uses one fixed disposable target and no database URL, which removes the URL parser class found in four earlier forms; no further round after 4.1v; findings after it go to tech debt"
 }
