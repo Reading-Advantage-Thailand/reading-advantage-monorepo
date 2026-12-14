@@ -716,6 +716,30 @@ describe("Primary original providers", () => {
     }
   }, 300_000);
 
+  it("renders the teacher HelpPanel through the student route chain", async () => {
+    const route = routes.find((candidate) => candidate.route === "student/home" && candidate.kind === "page");
+    expect(route).toBeDefined();
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      const consumer = () => createElement(HelpPanel, {
+        open: true,
+        onOpenChange: () => undefined,
+        pathname: "/unmatched-help-route",
+        audience: "teacher",
+        record: false,
+      });
+      const splitErrors: string[] = [];
+      const controlErrors: string[] = [];
+      const split = await renderSplitRoute(locale, route!.chain, consumer, (error) => splitErrors.push(error));
+      const control = renderContext(provider, locale, effective, consumer, (error) => controlErrors.push(error));
+      const label = String(readMessagePath(effective, "Help.allVideos"));
+      expect(split.renderedText, `${locale} teacher HelpPanel renders no translated links`).toContain(label);
+      expect(split.renderedText).toBe(control.renderedText);
+      expect(splitErrors).toEqual(controlErrors);
+    }
+  });
+
   it("renders a real server getTranslations consumer with the full locale catalogue", async () => {
     const inventory = scanPrimaryApp().inventory();
     for (const locale of LOCALES) {
