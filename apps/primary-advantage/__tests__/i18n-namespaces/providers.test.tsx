@@ -740,6 +740,26 @@ describe("Primary original providers", () => {
     }
   });
 
+  it("renders the student CEFREntry audience through the reports route chain", async () => {
+    const route = routes.find((candidate) => candidate.route === "student/reports" && candidate.kind === "page");
+    expect(route).toBeDefined();
+    for (const locale of LOCALES) {
+      const effective = await effectiveMessages(locale);
+      const { provider } = await originalChain(locale);
+      const consumer = () => createElement(CEFREntry, { currentLevel: "A1", audience: "student" });
+      const splitErrors: string[] = [];
+      const controlErrors: string[] = [];
+      const split = await renderSplitRoute(locale, route!.chain, consumer, (error) => splitErrors.push(error));
+      const control = renderContext(provider, locale, effective, consumer, (error) => controlErrors.push(error));
+      const title = String(readMessagePath(effective, "Reports.level.yourlevel"));
+      const description = String(readMessagePath(effective, "Reports.level.description.A1"));
+      expect(split.renderedText).toContain(title);
+      expect(split.renderedText).toContain(description);
+      expect(split.renderedText).toBe(control.renderedText);
+      expect(splitErrors).toEqual(controlErrors);
+    }
+  });
+
   it("renders a real server getTranslations consumer with the full locale catalogue", async () => {
     const inventory = scanPrimaryApp().inventory();
     for (const locale of LOCALES) {
