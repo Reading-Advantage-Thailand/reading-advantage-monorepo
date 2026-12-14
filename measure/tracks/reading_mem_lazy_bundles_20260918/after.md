@@ -162,3 +162,142 @@ All 18 markers show lesson initial chunks 0 and whole-build chunks 1: `phase1` t
 ### Facts changed (for the PM)
 
 None.
+
+## Phase 4 (final, Task 4.2)
+
+Date: 2026-12-14. Code tree: `HEAD` `8707fe67665a744df0a9b964308c1b646c3040fc` (`8707fe676`). The product code under `apps/reading-advantage/components/` did not change since `6c603aad2` (`git log --oneline 6c603aad2..HEAD -- apps/reading-advantage/components` printed nothing). Build 1 (`bundle-after`) exited 0 and compiled successfully in 26.5s. Build 2 (`bundle-after-2`) exited 0 and compiled successfully in 28.1s. `git status --short measure` printed nothing before and after the builds. The dirty files of other streams stay outside `apps/reading-advantage/` and are not staged.
+
+### Command of record
+
+```bash
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && export NEXT_DIST_DIR=.next/bundle-after && pnpm build'
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-after
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-after --assert-lazy
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-baseline --diff .next/bundle-after
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-after --marker-chunks
+/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd apps/reading-advantage && export NEXT_DIST_DIR=.next/bundle-after-2 && pnpm build'
+cd apps/reading-advantage && node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2
+```
+
+The `--diff` value is the second folder minus the first. A negative number means that the final build is smaller than the baseline.
+
+### Commits
+
+`git log --oneline 89d4cb4d5..HEAD -- apps/reading-advantage`:
+
+```
+de6e5463b test(lazy): add Red tests for lazy phase modules
+6964a97ec test(lazy): failing lesson bar tests
+4050f0c91 test(lazy): fix Task 2.2 and prove mutations
+7dc0848c2 feat(lazy): add phase skeleton and lazy module
+c6bb0f3b2 feat(lazy): lazy phases and load boundary in the bar
+350c17878 test(lazy): add phase 10 Red tests
+23c6a20a6 feat(lazy): lazy phase 10 games with a loading panel
+c624011cf test(lazy): add failing tests for lazy XP chart
+98249b953 feat(lazy): load the xp velocity chart lazily
+aaed7b899 test(lazy): add failing import hygiene tests
+0e5eb60ee feat(lazy): use mui path imports and native arrays
+f647656c8 feat(lazy): add the lazy bundles runtime check
+3a1a13995 test(lazy): add Red tests for review findings
+c79975423 test(lazy): add phase 10 test and relocate type test
+6184f8828 fix(lazy): fix the review findings of the lazy bundles
+22598f8b7 test(lazy): add repeat review Red tests
+90254412d test(lazy): add remaining Red tests for repeat review
+cfb3ba705 test(lazy): guard Start prefetch order
+10a17768d test(lazy): close repeat-review mutation gaps
+40e11bccb test(lazy): close mutation gaps, batch A
+cf75b97c6 test(lazy): tighten Skip capture type
+3792f00c2 fix(lazy): harden runtime check and Skip catch
+ebca1c113 test(lazy): add Red tests for round 3 findings
+2cab85a24 test(lazy): correct the round 3 Red tests
+c5926a7fd test(lazy): close the round 3 mutation gaps
+e3aea8029 fix(lazy): require a disposable db in runtime check
+749e6dbec test(lazy): add A4-1 parser differential tests
+fd2d7fb4b fix(lazy): one db config for the runtime check clients
+e1fb7cc49 test(lazy): add fixed-target Red runtime tests
+0012cd1b7 fix(lazy): use a fixed target in the runtime check
+```
+
+`HEAD` sha: `8707fe67665a744df0a9b964308c1b646c3040fc`. The log above is in chronological order (oldest first).
+
+### Initial client JS per route
+
+| Route (`app/[locale]/(student)/...`) | Chunks | Raw bytes | Gzip bytes | Konva | MuiRating | lodash | recharts |
+|---|---|---|---|---|---|---|---|
+| `student/lesson/[articleId]` | 25 | 1,054,975 | 320,289 | 0 | 0 | 0 | 0 |
+| `student/dashboard` | 26 | 1,107,611 | 335,805 | 0 | 0 | 0 | 0 |
+| `student/reports` | 26 | 1,107,611 | 335,805 | 0 | 0 | 0 | 0 |
+| `student/read/[articleId]` | 30 | 1,367,889 | 420,003 | 0 | 2 | 0 | 0 |
+| `student/read` | 24 | 1,112,165 | 342,418 | 0 | 1 | 0 | 0 |
+| `student/stories` | 25 | 1,154,526 | 356,127 | 0 | 1 | 0 | 0 |
+| `student/stories/[storyId]/[chapterNumber]` | 30 | 1,282,368 | 394,955 | 0 | 2 | 0 | 0 |
+| `student/sentences` | 23 | 1,032,603 | 313,717 | 0 | 0 | 0 | 0 |
+| `student/vocabulary` | 24 | 1,050,453 | 320,264 | 0 | 0 | 0 | 0 |
+
+### Delta against `baseline.md` (gzip bytes)
+
+| Route | Baseline gzip | Phase 3 gzip | Final gzip | Difference (final minus baseline) | Final minus Phase 3 | Raw difference against baseline |
+|---|---|---|---|---|---|---|
+| `student/lesson/[articleId]` | 615,730 | 320,293 | 320,289 | -295,441 (-48.0%) | -4 | -1,037,918 |
+| `student/dashboard` | 446,409 | 335,805 | 335,805 | -110,604 (-24.8%) | 0 | -363,243 |
+| `student/reports` | 446,409 | 335,805 | 335,805 | -110,604 (-24.8%) | 0 | -363,243 |
+| `student/read/[articleId]` | 422,002 | 420,005 | 420,003 | -1,999 | -2 | -1,268 |
+| `student/read` | 343,436 | 342,418 | 342,418 | -1,018 | 0 | -1,143 |
+| `student/stories` | 357,145 | 356,127 | 356,127 | -1,018 | 0 | -1,143 |
+| `student/stories/[storyId]/[chapterNumber]` | 395,958 | 394,957 | 394,955 | -1,003 | -2 | -1,131 |
+| `student/sentences` | 314,723 | 313,716 | 313,717 | -1,006 | +1 | -1,127 |
+| `student/vocabulary` | 321,271 | 320,264 | 320,264 | -1,007 | 0 | -1,081 |
+
+The product code did not change since Phase 3. The final gzip values equal the Phase 3 values within a few bytes. The differences are -4, 0, 0, -2, 0, 0, -2, +1, and 0. The largest change is 4 gzip bytes on the lesson route. These differences are inside the 1-byte-per-route noise floor and come from gzip on shared chunk text. No chunk-level cause is needed, because no target fails.
+
+### Markers (`--assert-lazy`, exit 0)
+
+All 18 markers show lesson initial chunks 0 and whole-build chunks 1: `phase1` to `phase14`, `wizardZombie`, `runeMatch`, `dragonFlight`, and `magicDefense`. The dashboard and reports initial sets hold `recharts-wrapper` in 0 chunks (baseline 1). The lesson initial set holds `Konva` and `__lodash_hash_undefined__` in 0 chunks (baseline 1 for each).
+
+### Verdict
+
+| Target | Rule | Measured | Verdict |
+|---|---|---|---|
+| T-1, `Konva` count in the lesson initial set | 0 | 0 (baseline 1) | PASS |
+| T-1, `__lodash_hash_undefined__` count in the lesson initial set | 0 | 0 (baseline 1) | PASS |
+| T-1, 14 phase markers and 4 game markers | initial 0, whole 1 or more; `--assert-lazy` exits 0 | initial 0, whole 1 for all 18; exit 0 | PASS |
+| T-1, lesson gzip fall | at least 80,000 bytes | 295,441 bytes | PASS |
+| T-2, `recharts-wrapper` count in the initial set of `dashboard` and `reports` | 0 (baseline 1) | 0 and 0 | PASS |
+| T-2, gzip fall of `dashboard` and `reports` | at least 60,000 bytes each | 110,604 and 110,604 bytes | PASS |
+| T-3, `read`, `read/[articleId]`, `stories`, `stories/[storyId]/[chapterNumber]`, `sentences`, `vocabulary` | at most +1 gzip byte each against the baseline | -1,018, -1,999, -1,018, -1,003, -1,006, -1,007 | PASS |
+| Growth limit of one gzip byte, all nine routes against the baseline | at most +1 gzip byte | -295,441 to -1,003; none grew | PASS |
+
+Every target passes. No chunk-level cause is needed.
+
+### Second diff, T-4 (report only)
+
+`node scripts/measure-route-js.mjs .next/bundle-after --diff .next/bundle-after-2`. The value is `bundle-after-2` minus `bundle-after`.
+
+| Route | Raw bytes diff | Gzip bytes diff |
+|---|---|---|
+| `student/lesson/[articleId]` | 0 | 0 |
+| `student/dashboard` | 0 | 0 |
+| `student/reports` | 0 | 0 |
+| `student/read/[articleId]` | 0 | +1 |
+| `student/read` | 0 | 0 |
+| `student/stories` | 0 | 0 |
+| `student/stories/[storyId]/[chapterNumber]` | 0 | +1 |
+| `student/sentences` | 0 | -1 |
+| `student/vocabulary` | 0 | 0 |
+
+All raw diffs are 0. The gzip diffs are 0, +1, or -1, inside the 1-byte noise floor. Two builds of one tree differ by at most 1 gzip byte per route. T-4 has no pass or fail rule. This result is information for the PM and does not change the growth limit.
+
+### Informational chunk counts (whole build, `--marker-chunks`)
+
+| Marker | Chunks | Raw / gzip bytes of each chunk | Phase 3 | Baseline |
+|---|---|---|---|---|
+| `Konva` | 1 | 309,097 / 93,946 | 1 chunk, same sizes | 1 chunk, 593,943 / 146,158 |
+| `recharts-wrapper` | 1 | 248,242 / 73,558 | 1 chunk, same sizes | 1 chunk, same sizes |
+| `MuiRating` | 3 | 77,324 / 27,156; 67,593 / 16,943; 22,109 / 7,520 | 3 chunks (67,593 chunk was 16,945 gzip) | 3 chunks, 593,943 / 146,158; 77,373 / 27,181; 67,593 / 16,947 |
+| `__lodash_hash_undefined__` | 1 | 253,779 / 84,313 | 1 chunk, same sizes | 4 chunks |
+
+The only change against Phase 3 is the gzip size of one `MuiRating` chunk (16,945 to 16,943, a fall of 2 bytes). The lodash marker count stays at 1 chunk in the whole build (baseline 4). That chunk is in no initial set of the nine routes (lodash column 0 on every route). These counts have no pass or fail rule.
+
+### Facts changed (for the PM)
+
+None.
