@@ -12,7 +12,7 @@ Gates: Light card. No spec, no review, no phase gates.
 
 ## Phase 1
 
-- [ ] 1.1 Copy the four draft videos from /home/daniebo/Desktop/advantage-pr/assets/video-assets/chibi-intros/2026-12-14/ (chibi-quest-intro-14s.mp4, chibi-quest-loading-loop-3s.mp4, chibi-sprouts-intro-14s.mp4, chibi-sprouts-loading-loop-3s.mp4; read README.md there) into the apps; re-encode for the web: 720p H.264 MP4 plus WebM; intro at most 3 MB, loop at most 1 MB; make a poster frame per video; a change that Daniel names in his look Tasks (QndmdkVnak1XRXZPaFFvYQ, RkhFT3ZfdXIxMkxGM1U0WA) replaces only these media files
+- [~] 1.1 Copy the four draft videos from /home/daniebo/Desktop/advantage-pr/assets/video-assets/chibi-intros/2026-12-14/ (chibi-quest-intro-14s.mp4, chibi-quest-loading-loop-3s.mp4, chibi-sprouts-intro-14s.mp4, chibi-sprouts-loading-loop-3s.mp4; read README.md there) into the apps; re-encode for the web: 720p H.264 MP4 plus WebM; intro at most 3 MB, loop at most 1 MB; make a poster frame per video; a change that Daniel names in his look Tasks (QndmdkVnak1XRXZPaFFvYQ, RkhFT3ZfdXIxMkxGM1U0WA) replaces only these media files
 - [ ] 1.2 apps/primary-advantage (Chibi Quest look): play the Chibi Quest intro on the first launch and the 3 s loop on later loading screens
 - [ ] 1.3 apps/storytime (Chibi Sprouts): the same with the Chibi Sprouts intro and loop
 - [ ] 1.4 Player behavior in both apps: a skip button from the first frame; sound off by default with a sound toggle; prefers-reduced-motion shows the poster frame; lazy load; no block of the first paint
