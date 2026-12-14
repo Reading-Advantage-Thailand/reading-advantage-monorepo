@@ -235,7 +235,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 3: Primary Advantage
 
-- [~] Task 3.1: Red — Primary selection and coverage.
+- [x] Task 3.1: Red — Primary selection and coverage. 165b6e60b
+  - Evidence: `red-tests-3-1.md`; the targeted time-zone test exited 1 only at the missing explicit `messages` assertion. The namespace command exited 1 with 11 named missing-selection, nested-provider, full-inheritance and partition failures. `check-types` and eslint exited 0.
   - Replace `keeps the provider at the root layout in the original chain` in `providers.test.tsx`.
   - Name its replacement `puts a provider in each nested layout of the plan table`.
   - Require `nestedProviderLayouts(routes)` to equal the nested Primary layouts in the production file table.
@@ -249,7 +250,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Expect the missing prop assertion to fail.
   - Run `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces`.
   - Show that implicit full inheritance fails exact selection. Include Vietnamese fallback and both game configurations.
-- [ ] Task 3.2: Green — Primary map and providers.
+- [~] Task 3.2: Green — Primary map and providers.
   - Implement FR-1 through FR-3 in Primary. Connect the independent check to Vitest.
   - Select after the request overlay. Supply explicit messages to each server provider.
   - Extend the `next-intl/server` mock in `apps/primary-advantage/app/[locale]/__tests__/time-zone.test.ts:10` with `getMessages`.
