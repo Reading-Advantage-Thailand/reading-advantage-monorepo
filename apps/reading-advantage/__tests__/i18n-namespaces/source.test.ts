@@ -139,8 +139,15 @@ describe("Reading namespace source coverage", () => {
     expect(wrapperReads).toHaveLength(1);
     const appSites = production.sites.filter((site) => !wrapperReads.includes(site));
     expect(() => assertNoUnresolved(appSites)).not.toThrow();
-    for (const site of appSites.filter((row) => row.cls !== "server")) {
+    const clientSites = appSites.filter((site) => site.clientLayouts.length > 0);
+    expect(clientSites.length).toBeGreaterThan(0);
+    for (const site of clientSites) {
       expect(site.cls).not.toBe("unresolved");
+      for (const layoutId of site.clientLayouts) {
+        const layout = production.layouts[layoutId];
+        expect(layout).toBeDefined();
+        for (const prefix of site.prefixes) expect(layout.needs).toContain(prefix);
+      }
     }
     const unresolvedFixture = scanFixture({
       "components/unresolved.tsx": `
