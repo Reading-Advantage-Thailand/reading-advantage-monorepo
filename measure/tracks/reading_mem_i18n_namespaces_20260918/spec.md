@@ -210,6 +210,20 @@ Apply these extra exclusions to the entire student chain, including its root, fo
 Each `(student)/student` entry must carry its named exception. No exception permits unrelated siblings or additions to the root.
 Only exceptions in this specification with a source file and line qualify. Task 1.3 records additional verified conflicts before continuing.
 
+## Named guards
+
+The plan and strategy sections 5 through 7 bind each title to its app command and mutation hook.
+
+- FR-1 and FR-3: `source.test.ts` checks `selects by layout id, not by pathname` (`pathname`) and `matches every layout entry exactly` (`entry`).
+  Include every non-student layout. Reject value edges to `usePathname`, `next/headers` or `headers()` in the map and both provider files.
+- FR-1: `providers.test.tsx` checks `rejects conflicting leaves` (`conflict`). A different value at an inherited leaf must throw.
+- FR-2: `matches the exact route subset` (`chain`) compares the deepest `useLocale()` and `useTimeZone()` with the control in `providers.test.tsx`.
+  Run the extra-leaf and time-zone faults separately under the same title. Require each fault to fail independently.
+- FR-2: Primary `time-zone.test.ts` checks `passes explicit root messages with the time zone` through the direct Red failure.
+- FR-4: Both `providers.test.tsx` suites check `matches the control on recorded locale gaps` (`gap`).
+  For Primary, verify the inventory against a nonempty effective scan before accepting zero gaps after fallback.
+  Keep the expected gap record in app fixtures. Never import track files into app tests.
+
 ## Acceptance criteria
 
 - AC-1. `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/source` and `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/source` both exit zero.

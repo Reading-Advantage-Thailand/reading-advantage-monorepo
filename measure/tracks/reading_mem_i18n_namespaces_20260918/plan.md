@@ -79,6 +79,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 | Red | Guard | Fixture change | Command | Expected failing assertion |
 |---|---|---|---|---|
+| 2.1 | Layout coverage | Add an unused group to `(teacher)/teacher` | `node "$T/mutations.mjs" --run reading entry` | `matches every layout entry exactly` |
+| 2.1 | Layout selection | Add a `usePathname` edge to a fixture copy | `node "$T/mutations.mjs" --run reading pathname` | `selects by layout id, not by pathname` |
 | 2.1 | Dynamic scope | Drop the chapter rating arm | `node "$T/mutations.mjs" --run reading dynamic` | `covers both rating scopes` |
 | 2.1 | Reading selection | Pass all groups | `node "$T/mutations.mjs" --run reading full` | `excludes other teacher paths` |
 | 2.1 | Reading map | Remove `pages.student` | `node "$T/mutations.mjs" --run reading map` | `covers student prefixes` |
@@ -90,10 +92,14 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 | 2.1 | Unknown calls | Silently skip an unresolved fixture | `node "$T/mutations.mjs" --run reading unknown` | `rejects unknown scopes` |
 | 2.1 | Reading unscoped | Drop the sign-in prefix from scan output | `node "$T/mutations.mjs" --run reading unscoped` | `finds sign-in keys` |
 | 2.1 | Variable scope | Ignore the class detail variable | `node "$T/mutations.mjs" --run reading variable` | `resolves variable scopes` |
-| 2.3 | Chain equality | Inject an extra leaf into the merged context | `node "$T/mutations.mjs" --run reading chain` | `matches the exact route subset` |
+| 2.3 | Gap parity | Fill the cn lesson gap with English in the split context | `node "$T/mutations.mjs" --run reading gap` | `matches the control on recorded locale gaps` |
+| 2.3 | Merge conflict | Overwrite a conflicting leaf silently | `node "$T/mutations.mjs" --run reading conflict` | `rejects conflicting leaves` |
+| 2.3 | Chain equality | Inject an extra leaf and independently change the time zone on a second copy | `node "$T/mutations.mjs" --run reading chain` | `matches the exact route subset` |
 | 2.3 | Control equality | Remove a full-control group | `node "$T/mutations.mjs" --run reading control` | `matches the full catalogue` |
 | 2.3 | Reading merge | Replace inherited `pages` siblings | `node "$T/mutations.mjs" --run reading merge` | `retains parent siblings` |
 | 2.3 | Diagnostic | Suppress the missing lesson prefix in the diagnostic | `node "$T/mutations.mjs" --run reading probe` | `identifies the lesson route and prefix` |
+| 3.1 | Layout coverage | Add an unused group to `teacher` | `node "$T/mutations.mjs" --run primary entry` | `matches every layout entry exactly` |
+| 3.1 | Layout selection | Add a `usePathname` edge to a fixture copy | `node "$T/mutations.mjs" --run primary pathname` | `selects by layout id, not by pathname` |
 | 3.1 | Prop branch | Remove `TeacherStudents` | `node "$T/mutations.mjs" --run primary audience` | `keeps both report audiences` |
 | 3.1 | Primary dynamic | Remove the cloze alternative | `node "$T/mutations.mjs" --run primary dynamic` | `covers both cloze scopes` |
 | 3.1 | Primary selection | Omit the explicit root prop | `node "$T/mutations.mjs" --run primary full` | `requires explicit root messages` |
@@ -102,7 +108,9 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 | 3.1 | Server exclusion | Count server metadata as a client | `node "$T/mutations.mjs" --run primary server` | `excludes server translations` |
 | 3.1 | Unknown calls | Silently skip an unresolved fixture | `node "$T/mutations.mjs" --run primary unknown` | `rejects unknown scopes` |
 | 3.1 | Unscoped translator | Ignore the root translator in the game host | `node "$T/mutations.mjs" --run primary unscoped` | `finds the unscoped game translator` |
-| 3.3 | Chain equality | Inject an extra leaf into the merged context | `node "$T/mutations.mjs" --run primary chain` | `matches the exact route subset` |
+| 3.3 | Gap parity | Record a false gap for an effective Vietnamese public group | `node "$T/mutations.mjs" --run primary gap` | `matches the control on recorded locale gaps` |
+| 3.3 | Merge conflict | Overwrite a conflicting leaf silently | `node "$T/mutations.mjs" --run primary conflict` | `rejects conflicting leaves` |
+| 3.3 | Chain equality | Inject an extra leaf and independently change the time zone on a second copy | `node "$T/mutations.mjs" --run primary chain` | `matches the exact route subset` |
 | 3.3 | Control equality | Remove a full-control group | `node "$T/mutations.mjs" --run primary control` | `matches the full catalogue` |
 | 3.3 | Primary fallback | Skip the Vietnamese overlay | `node "$T/mutations.mjs" --run primary fallback` | `keeps English public labels` |
 | 3.3 | Primary merge | Discard inherited `Error` | `node "$T/mutations.mjs" --run primary merge` | `renders inherited errors` |
@@ -139,7 +147,9 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Add the FR-4 provider tests in each app. Start with original providers and full controls.
   - Create both `test-support/i18n-namespaces/mutation-fixtures.ts` files. Read `I18N_MUTATION` only in these helpers.
   - Use FR-1 fixture shapes without importing production modules. Map hooks copy a `readonly string[]` of paths.
-  - Use plain message trees for full, merge, chain, control, fallback and partition hooks.
+  - Use plain message trees for full, merge, control, fallback and partition hooks.
+  - Apply `pathname` to a source copy and `entry` to a copied path list. Use a test merge adapter for `conflict`.
+  - Apply `gap` to copied Reading messages or the Primary gap record. Use separate context copies for each `chain` fault.
   - Model the omitted Primary prop by removing `messages` from a copied props object.
   - Connect these helpers to actual inputs in the assigned Red tasks.
   - Apply the matching table change to a fresh in-memory copy. Reject unknown names. Leave ordinary runs unchanged.
@@ -173,6 +183,9 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 ## Phase 2: Reading Advantage
 
 - [ ] Task 2.1: Red — Reading selection and coverage.
+  - Add `selects by layout id, not by pathname` to `source.test.ts`.
+  - It fails when `i18n/namespaces.ts`, `namespace-messages.tsx` or `locale-provider.tsx` has a value edge to `usePathname`, `next/headers` or `headers()`.
+  - Add `matches every layout entry exactly` to `source.test.ts`.
   - Use every exact assertion title in mutation rows marked `2.1`. Connect each case to its named fixture hook.
   - Add `source.test.ts` under `apps/reading-advantage/__tests__/i18n-namespaces/`. Cover every Reading row from `inventory.md`.
   - Run `pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces`.
@@ -183,8 +196,11 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Preserve the `getMessages({ locale })` contract. Update `components/providers/locale-provider.test.tsx` for explicit selection.
   - Repeat Task 2.1. Require exit zero.
 - [ ] Task 2.3: Red — Reading runtime coverage.
+  - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 2.4.
+  - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
+  - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
   - Use every exact assertion title in mutation rows marked `2.3`. Connect each case to its named fixture hook.
-  - Add `matches the control on recorded locale gaps`. Compare Reading `cn` lesson errors and fallback text under FR-4.
+  - Add `matches the control on recorded locale gaps` to `providers.test.tsx`. Compare Reading `cn` lesson errors and fallback text under FR-4.
   - Test FR-2 equality per entry, chain and full control in every locale.
   - Add FR-4 probes and shared component tests to the same suite.
   - Require the runtime guard to report the route and missing prefix when a fixture omits `pages`.
@@ -203,8 +219,12 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 ## Phase 3: Primary Advantage
 
 - [ ] Task 3.1: Red — Primary selection and coverage.
+  - Add `selects by layout id, not by pathname` to `source.test.ts`.
+  - It fails when `i18n/namespaces.ts`, `namespace-messages.tsx` or `locale-provider.tsx` has a value edge to `usePathname`, `next/headers` or `headers()`.
+  - Add `matches every layout entry exactly` to `source.test.ts`.
   - Use every exact assertion title in mutation rows marked `3.1`. Connect each case to its named fixture hook.
   - Add `source.test.ts` under `apps/primary-advantage/__tests__/i18n-namespaces/`. Cover every Primary row from `inventory.md`.
+  - Add `passes explicit root messages with the time zone` to `time-zone.test.ts`.
   - Extend `apps/primary-advantage/app/[locale]/__tests__/time-zone.test.ts:10,56` to require explicit root messages.
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Expect the missing prop assertion to fail.
   - Run `pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces`.
@@ -217,6 +237,12 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Require exit zero.
   - Repeat Task 3.1. Require exit zero.
 - [ ] Task 3.3: Red — Primary runtime coverage.
+  - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 3.4.
+  - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
+  - In `matches the exact route subset`, also compare `useLocale()` and `useTimeZone()` of the deepest context with the control.
+  - Add `matches the control on recorded locale gaps` to `providers.test.tsx`.
+  - If Primary has no gap after the overlay, first assert that `inventory.md` records none (A4).
+  - Use the app-local fixture from that inventory. Verify a nonempty scan against the effective catalogues before accepting an empty gap list.
   - Use every exact assertion title in mutation rows marked `3.3`. Connect each case to its named fixture hook.
   - Test FR-2 equality per entry, chain and full control in every locale, including Vietnamese after fallback.
   - Add FR-4 probes and transition tests to the same suite.

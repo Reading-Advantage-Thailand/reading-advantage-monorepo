@@ -83,6 +83,8 @@ Command for every row: `pnpm --dir apps/reading-advantage exec jest --runInBand 
 
 | Title | File | Fixture hook | Red state (before Task 2.2) | Green state (after Task 2.2) |
 |---|---|---|---|---|
+| `matches every layout entry exactly` | `source.test.ts` | `entry` | Required module or entry absent. | Every layout entry equals the independent scan, including non-student entries. |
+| `selects by layout id, not by pathname` | `source.test.ts` | `pathname` | Required module or entry absent. | The map, selector and provider files exist. No value edge reaches `usePathname`, `next/headers` or `headers()`. |
 | `covers both rating scopes` | `source.test.ts` | `dynamic` | Scan finds both arms of `components/rating-popup.tsx:41`. `layoutNamespaces` is `undefined`, so `arrayContaining` fails. | Both prefixes are in the `(student)/student` entry. |
 | `excludes other teacher paths` | `providers.test.tsx` | `full` | The captured student chain holds the full `pages.teacher`. The diff lists the siblings of `AssignmentPage`. | The chain union holds `pages.teacher.AssignmentPage` and no other child of `pages.teacher`, and no `pages.admin`, `pages.system` or `pages.systemLicense`. |
 | `covers student prefixes` | `source.test.ts` | `map` | The map is `undefined`. `arrayContaining` fails. | Every scanned prefix of the student chain is in the chain union of the map. |
@@ -99,11 +101,12 @@ Command for every row: `pnpm --dir apps/reading-advantage exec jest --runInBand 
 
 | Title | File | Fixture hook | Red state (after Task 2.2, before Task 2.4) | Green state (after Task 2.4) |
 |---|---|---|---|---|
-| `matches the exact route subset` | `providers.test.tsx` | `chain` | May pass (guard case, section 11). | For each route and locale, the deepest client context equals the effective catalogue restricted to the chain union. An extra path fails before the ordering step. |
+| `rejects conflicting leaves` | `providers.test.tsx` | `conflict` | May pass (guard case). | A child value that differs from a parent leaf must throw. |
+| `matches the exact route subset` | `providers.test.tsx` | `chain` | May pass (guard case, section 11). | For each route and locale, the deepest client context equals the effective catalogue restricted to the chain union. An extra path fails before the ordering step. Compare `useLocale()` and `useTimeZone()` of the deepest context with the control. |
 | `matches the full catalogue` | `providers.test.tsx` | `control` | May pass (guard case). | The control context equals the whole effective catalogue. |
 | `retains parent siblings` | `providers.test.tsx` | `merge` | May pass (guard case). Uses synthetic siblings, because the real root can be empty. | A child addition under `pages` keeps the parent siblings under `pages`. |
 | `identifies the lesson route and prefix` | `providers.test.tsx` | `probe` | Fails. A fixture that omits `pages` gives only the generic next-intl `MISSING_MESSAGE`. It names no route. | The harness diagnostic names the route `student/lesson/[articleId]` and the prefix. |
-| `matches the control on recorded locale gaps` | `providers.test.tsx` | none (gap 2) | May pass (guard case). | For Reading `cn`, the `lesson` probes of `components/lesson/lesson-vocabulary-collection.tsx:62` and `lesson-vocabulary-preview.tsx:54` give the same errors in order (code, path, message) and the same fallback text as the control. |
+| `matches the control on recorded locale gaps` | `providers.test.tsx` | `gap` | May pass (guard case). | For Reading `cn`, the `lesson` probes of `components/lesson/lesson-vocabulary-collection.tsx:62` and `lesson-vocabulary-preview.tsx:54` give the same errors in order (code, path, message) and the same fallback text as the control. |
 
 ## 6. Phase 3 titles: Primary
 
@@ -113,6 +116,8 @@ Command for every row: `pnpm --dir apps/primary-advantage exec vitest run i18n-n
 
 | Title | File | Fixture hook | Red state (before Task 3.2) | Green state (after Task 3.2) |
 |---|---|---|---|---|
+| `matches every layout entry exactly` | `source.test.ts` | `entry` | Required module or entry absent. | Every layout entry equals the independent scan, including non-student entries. |
+| `selects by layout id, not by pathname` | `source.test.ts` | `pathname` | Required module or entry absent. | The map, selector and provider files exist. No value edge reaches `usePathname`, `next/headers` or `headers()`. |
 | `keeps both report audiences` | `source.test.ts` | `audience` | Scan finds `TeacherStudents` through `components/dashboard/report-panels.tsx:42` and `user-level-indicator.tsx:54,91`. The map is `undefined`. | `TeacherStudents` is in the `(student)/student` entry. |
 | `covers both cloze scopes` | `source.test.ts` | `dynamic` | Scan finds `LessonCloze` and `SentencesPage.clozeTestGame` (`lesson-sentence-cloze-test.tsx:453`). The map is `undefined`. | Both prefixes are in their entries. The flashcard pair of `lesson-flashcard-game.tsx:277` is in the same check. |
 | `requires explicit root messages` | `providers.test.tsx` | `full` | The root props have no `messages` key (implicit full inheritance). | The root props hold `messages`, equal to the root selection after the overlay. |
@@ -121,13 +126,15 @@ Command for every row: `pnpm --dir apps/primary-advantage exec vitest run i18n-n
 | `excludes server translations` | `source.test.ts` | `server` | The map is `undefined`. | No server-only prefix (for example the metadata calls of `student/read/page.tsx:49`) is in a client entry. |
 | `rejects unknown scopes` | `source.test.ts` | `unknown` | As in Reading. | As in Reading. |
 | `finds the unscoped game translator` | `source.test.ts` | `unscoped` | Scan follows `tRoot.raw("RpgRewards")` in `components/games/game-host.tsx:87,234`. The map is `undefined`. | `RpgRewards` is in the entries that render the game host. |
-| `passes explicit root messages with the time zone` | `time-zone.test.ts` | none (gap 3) | `messages` is `undefined` on the `NextIntlClientProvider` element of line 56. | `messages` equals `selectMessages(fixture, layoutNamespaces.root)`. A fixture group outside the root entry is absent. `timeZone` stays `"Asia/Bangkok"`. |
+| `passes explicit root messages with the time zone` | `time-zone.test.ts` | none (direct Red failure) | `messages` is `undefined` on the `NextIntlClientProvider` element of line 56. | `messages` equals `selectMessages(fixture, layoutNamespaces.root)`. A fixture group outside the root entry is absent. `timeZone` stays `"Asia/Bangkok"`. |
 
 ### Task 3.3 Red
 
 | Title | File | Fixture hook | Red state (after Task 3.2, before Task 3.4) | Green state (after Task 3.4) |
 |---|---|---|---|---|
-| `matches the exact route subset` | `providers.test.tsx` | `chain` | May pass (guard case). | As in Reading, also for `vi` after the overlay and in preview mode. |
+| `matches the control on recorded locale gaps` | `providers.test.tsx` | `gap` | May pass (guard case). | Check the recorded gaps against nonempty effective inputs. Assert the inventory records none if the overlay closes all gaps. Compare any remaining gaps with the control. |
+| `rejects conflicting leaves` | `providers.test.tsx` | `conflict` | May pass (guard case). | A child value that differs from a parent leaf must throw. |
+| `matches the exact route subset` | `providers.test.tsx` | `chain` | May pass (guard case). | Compare the subset, `useLocale()` and `useTimeZone()` with the control, including `vi` after fallback and preview mode. |
 | `matches the full catalogue` | `providers.test.tsx` | `control` | May pass (guard case). | As in Reading. |
 | `keeps English public labels` | `providers.test.tsx` | `fallback` | May pass (guard case). | For `vi`, the public groups in the split context hold the English overlay values. |
 | `renders inherited errors` | `providers.test.tsx` | `merge` | May pass (guard case). | The `Error` group of the root reaches `app/[locale]/(student)/error.tsx` and `student/lesson/[id]/error.tsx` through the child wrapper. |
@@ -136,12 +143,16 @@ Command for every row: `pnpm --dir apps/primary-advantage exec vitest run i18n-n
 
 ## 7. Mutation plan
 
-Owner: Task 1.3 writes the `I18N_MUTATION` hooks in each `test-support/i18n-namespaces/mutation-fixtures.ts` and `$T/mutations.mjs`. Each Red task connects its rows to the real inputs. The hook reads `I18N_MUTATION` only in that helper. It changes a fresh in-memory copy: a `readonly string[]` for map hooks, a plain message tree for the others, and a copied props object for the Primary root prop. It throws on an unknown name.
+Owner: Task 1.3 writes the `I18N_MUTATION` hooks in each `test-support/i18n-namespaces/mutation-fixtures.ts` and `$T/mutations.mjs`. Each Red task connects its rows to the real inputs. The hook reads `I18N_MUTATION` only in that helper. It changes a fresh in-memory copy: a `readonly string[]` for map hooks, a copied props object for the Primary root prop or a plain message tree for message changes. The plan defines the source, conflict, gap and context copies. It throws on an unknown name.
 
 The runner applies one row per call. It runs the AC-2 or AC-3 command with `-t "<title>"` and a JSON reporter (Jest `--json --outputFile`, Vitest `--reporter=json --outputFile`). A row passes only when the JSON shows the named title with status `failed`, no suite-level error, and the unmutated run of the same title passed first (A1, A3). A nonzero exit alone is not evidence.
 
 | ID | App | Hook | Change | Command | Test that must fail |
 |---|---|---|---|---|---|
+| r-gap | Reading | `gap` | Fill the cn lesson gap with English in the split context | `node "$T/mutations.mjs" --run reading gap` | `matches the control on recorded locale gaps` |
+| r-conflict | Reading | `conflict` | Overwrite a conflicting leaf silently | `node "$T/mutations.mjs" --run reading conflict` | `rejects conflicting leaves` |
+| r-entry | Reading | `entry` | Add an unused group to `(teacher)/teacher` | `node "$T/mutations.mjs" --run reading entry` | `matches every layout entry exactly` |
+| r-pathname | Reading | `pathname` | Add a `usePathname` edge to a fixture copy | `node "$T/mutations.mjs" --run reading pathname` | `selects by layout id, not by pathname` |
 | r-dynamic | Reading | `dynamic` | Drop the chapter rating arm | `node "$T/mutations.mjs" --run reading dynamic` | `covers both rating scopes` |
 | r-full | Reading | `full` | Pass all groups | `node "$T/mutations.mjs" --run reading full` | `excludes other teacher paths` |
 | r-map | Reading | `map` | Remove `pages.student` | `node "$T/mutations.mjs" --run reading map` | `covers student prefixes` |
@@ -153,10 +164,14 @@ The runner applies one row per call. It runs the AC-2 or AC-3 command with `-t "
 | r-unknown | Reading | `unknown` | Silently skip an unresolved fixture | `node "$T/mutations.mjs" --run reading unknown` | `rejects unknown scopes` |
 | r-unscoped | Reading | `unscoped` | Drop the sign-in prefix from scan output | `node "$T/mutations.mjs" --run reading unscoped` | `finds sign-in keys` |
 | r-variable | Reading | `variable` | Ignore the class detail variable | `node "$T/mutations.mjs" --run reading variable` | `resolves variable scopes` |
-| r-chain | Reading | `chain` | Inject an extra leaf into the merged context | `node "$T/mutations.mjs" --run reading chain` | `matches the exact route subset` |
+| r-chain | Reading | `chain` | Inject an extra leaf and independently change the time zone on a second copy | `node "$T/mutations.mjs" --run reading chain` | `matches the exact route subset` |
 | r-control | Reading | `control` | Remove a full-control group | `node "$T/mutations.mjs" --run reading control` | `matches the full catalogue` |
 | r-merge | Reading | `merge` | Replace inherited `pages` siblings | `node "$T/mutations.mjs" --run reading merge` | `retains parent siblings` |
 | r-probe | Reading | `probe` | Suppress the missing lesson prefix in the diagnostic | `node "$T/mutations.mjs" --run reading probe` | `identifies the lesson route and prefix` |
+| p-gap | Primary | `gap` | Record a false gap for an effective Vietnamese public group | `node "$T/mutations.mjs" --run primary gap` | `matches the control on recorded locale gaps` |
+| p-conflict | Primary | `conflict` | Overwrite a conflicting leaf silently | `node "$T/mutations.mjs" --run primary conflict` | `rejects conflicting leaves` |
+| p-entry | Primary | `entry` | Add an unused group to `teacher` | `node "$T/mutations.mjs" --run primary entry` | `matches every layout entry exactly` |
+| p-pathname | Primary | `pathname` | Add a `usePathname` edge to a fixture copy | `node "$T/mutations.mjs" --run primary pathname` | `selects by layout id, not by pathname` |
 | p-audience | Primary | `audience` | Remove `TeacherStudents` | `node "$T/mutations.mjs" --run primary audience` | `keeps both report audiences` |
 | p-dynamic | Primary | `dynamic` | Remove the cloze alternative | `node "$T/mutations.mjs" --run primary dynamic` | `covers both cloze scopes` |
 | p-full | Primary | `full` | Omit the explicit root prop | `node "$T/mutations.mjs" --run primary full` | `requires explicit root messages` |
@@ -165,7 +180,7 @@ The runner applies one row per call. It runs the AC-2 or AC-3 command with `-t "
 | p-server | Primary | `server` | Count server metadata as a client | `node "$T/mutations.mjs" --run primary server` | `excludes server translations` |
 | p-unknown | Primary | `unknown` | Silently skip an unresolved fixture | `node "$T/mutations.mjs" --run primary unknown` | `rejects unknown scopes` |
 | p-unscoped | Primary | `unscoped` | Ignore the root translator in the game host | `node "$T/mutations.mjs" --run primary unscoped` | `finds the unscoped game translator` |
-| p-chain | Primary | `chain` | Inject an extra leaf into the merged context | `node "$T/mutations.mjs" --run primary chain` | `matches the exact route subset` |
+| p-chain | Primary | `chain` | Inject an extra leaf and independently change the time zone on a second copy | `node "$T/mutations.mjs" --run primary chain` | `matches the exact route subset` |
 | p-control | Primary | `control` | Remove a full-control group | `node "$T/mutations.mjs" --run primary control` | `matches the full catalogue` |
 | p-fallback | Primary | `fallback` | Skip the Vietnamese overlay | `node "$T/mutations.mjs" --run primary fallback` | `keeps English public labels` |
 | p-merge | Primary | `merge` | Discard inherited `Error` | `node "$T/mutations.mjs" --run primary merge` | `renders inherited errors` |
@@ -234,7 +249,7 @@ These are artifact tests. They do not prove app behavior.
 ## 11. Red must be real
 
 - Each Red task records each failing title and its first diff line before its Green task.
-- A case that guards behavior that an earlier Green task already delivered may pass at Red. The allowed cases are: in Task 2.3, `matches the exact route subset`, `matches the full catalogue`, `retains parent siblings` and `matches the control on recorded locale gaps`; in Task 3.3, `matches the exact route subset`, `matches the full catalogue`, `keeps English public labels`, `renders inherited errors` and `resolves raw rewards`. Their failure evidence is their mutation row (section 7), run in Task 2.4 or Task 3.4.
+- In Tasks 2.3 and 3.3, only the diagnostic title must fail at Red. The other titles may pass at Red. Their mutation rows in Tasks 2.4 and 3.4 prove failure detection.
 - In Tasks 2.1 and 3.1, every title must fail at Red. The scanner half of a title can pass. The comparison half fails by a diff against `undefined` or against the current full provider.
 - Any other new case that passes at Red is wrong and gets fixed before Green.
 
@@ -259,8 +274,8 @@ These are artifact tests. They do not prove app behavior.
 
 | Target | Tests and commands |
 |---|---|
-| FR-1 | `covers student prefixes`, `keeps root needs exact`, `excludes other teacher paths`, `excludes admin groups`, `retains parent siblings`, `renders inherited errors`; gaps 4, 5 and 6 |
-| FR-2 | `reconstructs the locale` (both apps), `matches the exact route subset`, `matches the full catalogue`, `requires explicit root messages`, `passes explicit root messages with the time zone`, `keeps English public labels`, `matches the control on recorded locale gaps`; gap 2 |
+| FR-1 | `covers student prefixes`, `keeps root needs exact`, `excludes other teacher paths`, `excludes admin groups`, `retains parent siblings`, `renders inherited errors`, `selects by layout id, not by pathname`, `rejects conflicting leaves`, `matches every layout entry exactly` |
+| FR-2 | `reconstructs the locale` (both apps), `matches the exact route subset`, `matches the full catalogue`, `requires explicit root messages`, `passes explicit root messages with the time zone`, `keeps English public labels`, `matches the control on recorded locale gaps` |
 | FR-3 | both `scan.test.ts` files, every `source.test.ts` title, `--check-parity` |
 | FR-4 | every `providers.test.tsx` title, both diagnostic titles, the capture commands |
 | FR-5 | Task 4.3, `walk.md`, `inventory.mjs --check-walk` |
@@ -286,7 +301,7 @@ Commit this strategy first. Directly after that commit, the orchestrator runs `g
 
 ## 17. Gaps
 
-The strategy cannot close these without a plan or spec change. The orchestrator decides. This role edits neither file.
+The orchestrator accepted item 1 and applied items 2 through 7. Sections 5 through 7 specify the agreed titles and hooks.
 
 1. **Tasks 2.3 and 3.3 come after their Green tasks.** Tasks 2.2 and 3.2 already deliver the selection, so most 2.3 and 3.3 titles pass at Red. Fix text for plan Tasks 2.3 and 3.3: "Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 2.4 (3.4)."
 2. **No mutation row for `matches the control on recorded locale gaps`.** Fix text for the plan mutation table: `| 2.3 | Gap parity | Fill the cn lesson gap with English in the split context | node "$T/mutations.mjs" --run reading gap | matches the control on recorded locale gaps |`. Also add the same title to Task 3.3 for Primary. If Primary has no recorded gap after the overlay, the test first asserts that `inventory.md` records none (A4).
