@@ -439,6 +439,42 @@ function proofNamesPair(text, shas) {
   return pairs.some(([candidate, head]) => candidate !== head && shas.has(candidate) && shas.has(head));
 }
 
+/** An outcome that names committed jsdom tests in place of a browser result. Only an authenticated Primary row may use it. */
+const COVERED_PREFIX = "covered: jsdom ";
+let suiteTitles;
+
+/** Reads the static it(...) and test(...) titles of the Primary namespace suites (`--suites <folder>` replaces the default folder). */
+function primarySuiteTitles() {
+  if (suiteTitles) return suiteTitles;
+  const dir = process.argv.includes("--suites") ? process.argv[process.argv.indexOf("--suites") + 1] : join(REPO, APPS.primary, "__tests__/i18n-namespaces");
+  suiteTitles = new Set();
+  for (const name of ["providers.test.tsx", "source.test.ts"]) {
+    const file = join(dir, name);
+    if (!existsSync(file)) continue;
+    for (const m of readFileSync(file, "utf8").matchAll(/\b(?:it|test)(?:\.each\([^)]*\))?\(\s*(["'`])((?:\\.|(?!\1).)*)\1/g)) suiteTitles.add(m[2]);
+  }
+  return suiteTitles;
+}
+
+/**
+ * Checks one covered row: a Primary row, a matched signed-out redirect, and exact titles of the Primary suites.
+ * @param id The case id.
+ * @param locale The locale of the row.
+ * @param r The cells of the walk.md row.
+ * @returns The problems of this row. An empty list means the row is accepted.
+ */
+function coveredProblems(id, locale, r) {
+  const at = `walk.md ${id} in ${locale}`;
+  if (!id.startsWith("primary:")) return [`${at}: a covered outcome is allowed only for a Primary row`];
+  const out = [];
+  if (!/^(yes|matched)/i.test(r[10] ?? "")) out.push(`${at}: a covered row needs a matched signed-out redirect (Redirect match "${r[10] ?? ""}")`);
+  const titles = r[5].slice(COVERED_PREFIX.length).split(" + ").map((t) => t.trim());
+  if (!titles.length || titles.some((t) => !t)) out.push(`${at}: the covered outcome names no test title`);
+  const known = primarySuiteTitles();
+  for (const t of titles) if (t && !known.has(t)) out.push(`${at}: covered title "${t}" is not a test title of the Primary providers.test.tsx or source.test.ts`);
+  return out;
+}
+
 function checkWalk() {
   const fixtures = process.argv.includes("--fixtures") ? process.argv[process.argv.indexOf("--fixtures") + 1] : join(DIR, "walk-fixtures.md");
   const walkFile = join(DIR, "walk.md");
@@ -468,7 +504,8 @@ function checkWalk() {
       const r = seen.get(`${id}@${l}`)?.[0];
       if (!r) problems.push(`walk.md lacks ${id} in ${l}`);
       else {
-        if (r[5] !== "pass") problems.push(`walk.md ${id} in ${l}: outcome "${r[5]}", not pass`);
+        if (r[5].startsWith(COVERED_PREFIX)) problems.push(...coveredProblems(id, l, r));
+        else if (r[5] !== "pass") problems.push(`walk.md ${id} in ${l}: outcome "${r[5]}", not pass`);
         if (id.startsWith("primary:") && !/^https:\/\//.test(r[3])) problems.push(`walk.md ${id} in ${l}: no revision URL`);
         if (!r[4]) problems.push(`walk.md ${id} in ${l}: no fixture`);
       }

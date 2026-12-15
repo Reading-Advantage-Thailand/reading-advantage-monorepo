@@ -7,7 +7,7 @@
  * They prove nothing about the apps.
  */
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -356,6 +356,66 @@ describe("inventory.mjs --check-walk", () => {
       const r = check(dir);
       assert.notEqual(r.code, 0);
       assert.match(r.text, /more than two candidate SHAs/);
+    });
+  });
+
+  describe("covered rows", () => {
+    const TITLE = "renders the route chain of a fixture";
+    const suites = (dir) => {
+      const sd = join(dir, "suites");
+      mkdirSync(sd, { recursive: true });
+      write(sd, "providers.test.tsx", `describe("x", () => {\n  it("${TITLE}", () => {});\n  it.each(["en"])("renders %s", () => {});\n});\n`);
+      write(sd, "source.test.ts", `it("matches every layout entry exactly", () => {});\n`);
+      return sd;
+    };
+    /** Writes walk.md with the cells up to "Redirect match" (the 11th cell). */
+    const record = (dir, outcome, match = () => "yes") => {
+      const rows = ["| Case | Locale | Candidate | Revision URL | Fixture | Outcome | URL visited | HTTP | Final URL | Expected redirect | Redirect match |", "|---|---|---|---|---|---|---|---|---|---|---|"];
+      for (const id of ids(dir)) for (const l of ["en", "th", "cn", "tw", "vi"]) {
+        rows.push(`| \`${id}\` | ${l} | ${REV} | https://pa-${REV.slice(0, 7)}---x.run.app | fixture-1 | ${outcome(id, l)} | u | 307 | f | signed out: redirect to /${l}/auth/signin | ${match(id, l)} |`);
+      }
+      write(dir, "walk.md", `${rows.join("\n")}\n`);
+    };
+    const auth = (id) => id === "primary:student/home";
+    const covered = (title) => (id) => (auth(id) ? `covered: jsdom ${title}` : "pass");
+
+    it("accepts a covered Primary row with exact titles and a matched redirect", () => {
+      const dir = setup();
+      record(dir, covered(`${TITLE} + matches every layout entry exactly`));
+      const r = check(dir, ["--suites", suites(dir)]);
+      assert.equal(r.code, 0, r.text);
+    });
+
+    it("fails a covered row with a title that is not in the suites", () => {
+      const dir = setup();
+      record(dir, covered(`${TITLE} + an invented title`));
+      const r = check(dir, ["--suites", suites(dir)]);
+      assert.notEqual(r.code, 0);
+      assert.match(r.text, /covered title "an invented title" is not a test title/);
+    });
+
+    it("fails a covered row without a matched redirect", () => {
+      const dir = setup();
+      record(dir, covered(TITLE), (id) => (auth(id) ? "no" : "yes"));
+      const r = check(dir, ["--suites", suites(dir)]);
+      assert.notEqual(r.code, 0);
+      assert.match(r.text, /needs a matched signed-out redirect/);
+    });
+
+    it("fails a covered Reading row", () => {
+      const dir = setup();
+      record(dir, (id) => (id === "reading:student/read" ? `covered: jsdom ${TITLE}` : "pass"));
+      const r = check(dir, ["--suites", suites(dir)]);
+      assert.notEqual(r.code, 0);
+      assert.match(r.text, /reading:student\/read in en: a covered outcome is allowed only for a Primary row/);
+    });
+
+    it("still fails a blocked row", () => {
+      const dir = setup();
+      record(dir, (id) => (auth(id) ? "blocked: no QA credential" : "pass"));
+      const r = check(dir, ["--suites", suites(dir)]);
+      assert.notEqual(r.code, 0);
+      assert.match(r.text, /outcome "blocked: no QA credential", not pass/);
     });
   });
 
