@@ -301,9 +301,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Require exit 1 without output from each AC-6 grep on `P`. Repeat Task 1.1 on both apps.
   - Require no new failures.
   - Run AC-2 and AC-3. Require exit zero.
-- [~] Task 4.3: Agent browser verification for Reading and Primary.
-  - Evidence: Reading walk done at `4ab1503871d89499d9f3ec3df1151c82046d8859`: Playwright browser record in `walk.md`; Primary part remains open.
-  - Evidence: Primary signed-out walk done on candidate `primary-advantage-app-00178-ril`; authenticated Primary cases are covered by committed jsdom tests (Known limit in FR-5). Screenshots and route outcomes are in `walk.md`.
+- [x] Task 4.3: Agent browser verification for Reading and Primary. 554220157, a8dc963e2, c0b963834, 2d69589a5
+  - Evidence: check-walk exit 0; Reading 105 rows pass; Primary signed-out and covered rows; Known limit in spec FR-5
   - Use agent-browser or Playwright for both apps. Confirm the tested checkout with `git rev-parse HEAD`.
   - Start the Task 1.4 local database with `pnpm db:start`. Connect Reading to that database.
   - Build Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage build'`.
@@ -322,7 +321,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `node "$T/inventory.mjs" --check-walk`. Require exit zero before closeout.
 - [ ] Task 4.4: Review evidence and exclude temporary captures from the commit.
   - Retain the reports, mutation results and candidate links. Repeat affected checks after remediation.
-- [ ] Task: Measure - User Manual Verification 'Phase 4: After measurement and review' (Protocol in workflow.md).
+- [x] Task: Measure - User Manual Verification 'Phase 4: After measurement and review' (Protocol in workflow.md). 2d69589a5
+  - Evidence: agent browser record walk.md, th and vi rows of sign-in, student read and not-found in both apps; no new raw key, empty label, login redirect after authentication or error overlay
   - Close this check with the agent’s jsdom results, screenshots and passing browser record in `walk.md`.
   - Review Task 4.3 for every route. Check `th` and `vi` sign-in, student read and not-found in both apps.
   - Reject new raw keys, empty labels, redirects to login after authentication and error overlays.
