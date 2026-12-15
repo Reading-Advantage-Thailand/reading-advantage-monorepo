@@ -313,3 +313,20 @@ Both full suites ran alone through `heavy-run.sh` at `ccfa94681245ede0a42817c52e
 | Primary | `pnpm --dir apps/primary-advantage exec vitest run --reporter=json --outputFile=<scratch>/primary-vitest.json` | 0 | 2932 | None. `success: true`, no failed test, no failed suite. |
 
 Both lists stay empty, so Task 1.3 adds no failure against the baseline above.
+
+## Walk findings
+
+The Reading browser walk of Task 4.3 ran at `4ab1503871d89499d9f3ec3df1151c82046d8859` with Playwright from the repository. `walk.md` holds all 105 rows.
+
+Raw keys found in rendered text:
+
+- `cn` on `level`: `components.levelTestChat.heading`, `components.levelTestChat.description`, `components.levelTestChat.restartButton`, `components.levelTestChat.hint`. The `components.levelTestChat` group is listed as absent for `cn` in `inventory.md`.
+- `cn` on student pages: `components.progressBarXp.xp`, `components.progressBarXp.level`, `Components.SidebarNav.Read`, `Components.SidebarNav.Stories`, `Components.SidebarNav.Games`. The `components.progressBarXp` and `components.sidebarNav` groups are listed as absent for `cn` in `inventory.md`.
+- `en`, `th`, `cn`, `tw`, `vi` on `settings/user-profile`: `Components.SidebarNav.User`. The en full-catalogue control shows the same key.
+- `tw` and `vi` on `student/read/[articleId]`: `components.questions.noQuestionBody`. The exact path is listed as absent for `tw` and `vi` in `inventory.md`.
+
+Empty labels found in rendered controls:
+
+- Every case in all five locales shows icon-only controls without an accessible name. Counts are 2 for the shell, 3 on `level` and `student/read/[articleId]`, and 4 on `student/lesson/[articleId]`. The en full-catalogue control shows the same controls.
+
+Every raw key and empty label above is either recorded as a locale gap in `inventory.md` or present on the en full-catalogue control. No new raw key or empty label was found.
