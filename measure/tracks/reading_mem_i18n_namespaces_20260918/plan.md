@@ -288,6 +288,11 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 4: After measurement and review
 
+- Late finding: [Reading probes, redirects and merge](../../tech-debt.md#i18n-namespace-findings). Phase 2: A2R3-1, A2R3-2, C3R-1, C3R-2, N1.
+- Late finding: [Primary probes and records](../../tech-debt.md#i18n-namespace-findings). Phase 3: A3R3-1 through A3R3-4, C3R3-1, C3R3-2.
+- Late finding: [Walk evidence, Reading stories, Primary login and retention](../../tech-debt.md#i18n-namespace-findings). Phase 4: A4-5, A4-7, A4-8, A4R-1 through A4R-4.
+- Late finding: [Static limits, comments and mutation gaps](../../tech-debt.md#i18n-namespace-findings). Phase 4: A4R3-2, A5R-1, A6R-1, C4R6-1, F12, F13, F15.
+
 - [x] Task 4.1: Run final measurements. eed3b94ad, 5d5abc57b
   - Evidence: `after.md` records the exact groups, byte comparisons and mutation checks at `49bbdd65a`. Both apps passed.
   - Started 2026-12-15 to open the guard for the bounded breakage proofs of the Phase 2 and Phase 3 review remediation; the final measurements follow after the reviews pass.

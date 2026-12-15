@@ -42,7 +42,7 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
-- [~] **Track: Memory — i18n Namespace Split** *Link: [./tracks/reading_mem_i18n_namespaces_20260918/](./tracks/reading_mem_i18n_namespaces_20260918/)* — In progress: Phase 4 review round 5 after tooling fix; closeout (Task 4.5, owned by the closeout role) and final acceptance follow
+- [~] **Track: Memory — i18n Namespace Split** *Link: [./tracks/reading_mem_i18n_namespaces_20260918/](./tracks/reading_mem_i18n_namespaces_20260918/)* — In progress: Phase 4 accepted at 9bd11cf73; final acceptance and closeout (Task 4.5, owned by the closeout role) follow
   Reading and Primary send each layout only its required translation namespaces before the student route walk (audit item 2; C3, C4, S14).
   Spec written; spec review next.
 
