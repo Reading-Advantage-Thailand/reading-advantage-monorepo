@@ -314,3 +314,20 @@ exit 0
 $ pnpm --dir apps/reading-advantage check-types
 exit 0: No type errors on the pinned candidate with local copies of googleapis, googleapis-common and google-auth-library.
 ```
+
+## AC-6 rerun with the second V2 pin pair
+
+Commit `4ab1503871d89499d9f3ec3df1151c82046d8859` ("refresh the V2 pin from a clean checkout") changed the same pin path as `906e9da3e3c82b53572c2a01239f915c0a322226`, so the earlier AC-6 pass at `420d697c5` did not cover it. The AC-6 exception now lists both (full commit SHA, exact path) pairs. The awk filter checks each pair and nothing else.
+
+Rerun at HEAD `88889e435ad6d228a27dce2c8bd635d434b224a8` with `START=9dfc80362e74e954e4a92ca7586f939ad086daa1`, through `heavy-run.sh`:
+
+| Check | Exit | Output |
+|---|---|---|
+| `test -n "$P"` | 0 | `P` holds 353 lines |
+| scope grep (`grep -Ev '^(apps/reading-advantage/\|apps/primary-advantage/\|measure/)'`) | 1 | none |
+| catalogue and dependency grep | 1 | none |
+| negative control: add `fake/path/outside.ts` to `P` | 0 | prints `fake/path/outside.ts` |
+| probe: the pin path under another commit SHA | n/a | the filter prints the path |
+| probe: the pin file name in another directory under `4ab150387…` | n/a | the filter prints the path |
+| probe: the pin path under the short SHA `4ab150387` | n/a | the filter prints the path |
+| probe: the pin path under `4ab1503871d89499d9f3ec3df1151c82046d8859` | n/a | prints nothing (excepted) |
