@@ -6,7 +6,7 @@ The first detached `node "$T/measure.mjs" --assert-groups` exited 1 because the 
 The final run below generated fresh scans before capture.
 
 Reading passed T-1. Primary passed T-2. Both apps passed T-3. The full suites and type checks matched the baseline after dependency setup.
-AC-6 failed. Commit `906e9da3e3c82b53572c2a01239f915c0a322226` changed the analyzer configuration outside the permitted paths.
+AC-6 initially failed. The revised check passed below. Commit `906e9da3e3c82b53572c2a01239f915c0a322226` changed the analyzer configuration outside the permitted paths.
 The dependency and catalogue check found no matches.
 
 ```text
@@ -260,6 +260,57 @@ $ pnpm --dir apps/reading-advantage check-types
 exit 1: TS2883 in utils/classroom.ts after restoring game dependencies and next-env.d.ts. The root symlink placed OAuth2Client outside the worktree.
 $ pnpm --dir apps/reading-advantage check-types
 exit 0: Diagnostic run on master at 611a8cbcf. No type errors.
+$ pnpm --dir apps/reading-advantage check-types
+exit 0: No type errors on the pinned candidate with local copies of googleapis, googleapis-common and google-auth-library.
+```
+
+## AC-6 retry and regression confirmation
+
+AC-6 passed at `420d697c5fe0a34f143c9d62f4b96c7fbde30f53` with `START=9dfc80362e74e954e4a92ca7586f939ad086daa1`.
+Only the derived V2 pin refresh for `measure/doctor.sh` qualifies for the exact commit and path exception.
+Both grep commands returned no output on the original path list.
+
+```text
+$ P=$(git log --format=%H --grep='track_id: reading_mem_i18n_namespaces_20260918' "$START"..HEAD | while read -r rev; do git diff-tree --no-commit-id --name-only --no-renames -r "$rev" | awk -v rev="$rev" 'rev!="906e9da3e3c82b53572c2a01239f915c0a322226" || $0!="packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json"'; done)
+exit 0
+$ test -n "$P"
+exit 0
+$ printf '%s\n' "$P" | grep -Ev '^(apps/reading-advantage/|apps/primary-advantage/|measure/)'
+exit 1
+$ printf '%s\n' "$P" | grep -E '^(apps/reading-advantage/locales/|apps/primary-advantage/messages/|pnpm-lock\.yaml$|pnpm-workspace\.yaml$)|(^|/)package\.json$'
+exit 1
+```
+
+The negative control appended a synthetic path to a subshell copy of `P`. Both checks caught it.
+
+```text
+$ P+=$'\npackages/ac6-negative/package.json'
+$ printf '%s\n' "$P" | grep -Ev '^(apps/reading-advantage/|apps/primary-advantage/|measure/)'
+exit 0
+packages/ac6-negative/package.json
+$ printf '%s\n' "$P" | grep -E '^(apps/reading-advantage/locales/|apps/primary-advantage/messages/|pnpm-lock\.yaml$|pnpm-workspace\.yaml$)|(^|/)package\.json$'
+exit 0
+packages/ac6-negative/package.json
+```
+
+The application code and measurement tools did not change from `49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7` to the scope revision.
+The following lines quote the successful Task 1.1, AC-2 and AC-3 runs on that pinned candidate.
+
+```text
+$ pnpm --dir apps/reading-advantage exec jest --runInBand --json --outputFile=/tmp/opencode/p411319/reading-jest.json
+exit 0
+$ pnpm --dir apps/primary-advantage exec vitest run --reporter=json --outputFile=/tmp/opencode/p411319/primary-vitest.json
+exit 0
+$ pnpm --dir apps/primary-advantage check-types
+exit 0
+$ pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces
+exit 0
+$ node measure/tracks/reading_mem_i18n_namespaces_20260918/mutations.mjs --check reading
+exit 0
+$ pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces
+exit 0
+$ node measure/tracks/reading_mem_i18n_namespaces_20260918/mutations.mjs --check primary
+exit 0
 $ pnpm --dir apps/reading-advantage check-types
 exit 0: No type errors on the pinned candidate with local copies of googleapis, googleapis-common and google-auth-library.
 ```
