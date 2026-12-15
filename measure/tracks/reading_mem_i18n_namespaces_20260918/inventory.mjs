@@ -460,8 +460,11 @@ const loadTypeScript = () => createRequire(join(REPO, APPS.reading, "package.jso
  *     or a named function or const arrow whose symbol (resolved by scope, so a shadowing variable or parameter is
  *     another symbol) is called, or passed by name as an argument, from running code outside its own body.
  *     A self-call and a call from a function that does not run never count.
- *   - a callback of describe.skip, describe.todo, xdescribe, `.skip.each`, describe.skipIf(true) or
- *     describe.runIf(false) does not run. describe, describe.only, describe.each, forEach and map callbacks run.
+ *   - a callback of describe.skip, describe.todo, xdescribe, it.skip, test.skip, it.todo, test.todo, xit, xtest,
+ *     their `.skip.each` forms, skipIf(true) or runIf(false) does not run, and a named function passed directly
+ *     to such a call does not run either. The callback of a normal it() or test() runs only when the test runs, not
+ *     at module load, so a function called only inside it, and a nested it(), do not count.
+ *     describe, describe.only, describe.each, forEach and map callbacks run.
  *
  * Accepted static limits (Nits, not closed by this check):
  *   1. A block that never executes, such as `if (false) { it(...) }` or `false ? it(...) : null`, counts as running.
@@ -470,7 +473,6 @@ const loadTypeScript = () => createRequire(join(REPO, APPS.reading, "package.jso
  *   4. Dynamic dispatch (`obj[name]()`, `fn.call(...)`) is not followed, so such a test is rejected.
  *   5. A class method, a static method, a class property arrow and `new f()` are not followed, so a test in them is rejected
  *      even when the file calls them (a conservative rejection).
- *   6. An it() inside the callback of another it() counts when the outer one counts.
  * @param text The source text of the suite.
  * @param fileName The file name. A name that ends in `x` parses as TSX.
  * @returns The titles in source order.
@@ -501,8 +503,8 @@ export function suiteTitlesOf(text, fileName) {
     }
     return false;
   };
-  /** True for describe.skip, describe.todo, xdescribe, their `.each` forms, describe.skipIf(true) and describe.runIf(false). */
-  const isSkippedDescribe = (callee) => {
+  /** True for describe/suite/it/test with .skip or .todo (also `.each` forms), skipIf(true), runIf(false), and xdescribe, xsuite, xit, xtest. */
+  const isSkippedCall = (callee) => {
     const names = [];
     let x = callee;
     let skipIf = false;
@@ -515,8 +517,8 @@ export function suiteTitlesOf(text, fileName) {
       } else if (ts.isPropertyAccessExpression(x)) { names.push(x.name.text); x = x.expression; } else break;
     }
     if (!ts.isIdentifier(x)) return false;
-    if (x.text === "xdescribe" || x.text === "xsuite") return true;
-    return (x.text === "describe" || x.text === "suite") && (skipIf || names.includes("skip") || names.includes("todo"));
+    if (x.text === "xdescribe" || x.text === "xsuite" || x.text === "xit" || x.text === "xtest") return true;
+    return ["describe", "suite", "it", "test"].includes(x.text) && (skipIf || names.includes("skip") || names.includes("todo"));
   };
   /** The function-like node that a name declares in its own scope, or undefined (parameter, import, shadow of another kind). */
   const functionOf = (identifier) => {
@@ -553,7 +555,7 @@ export function suiteTitlesOf(text, fileName) {
         const fn = functionOf(callee);
         if (fn && !contains(fn, call)) add(fn); // a call from outside its own body
       }
-      if (isSkippedDescribe(call.expression)) continue;
+      if (isSkippedCall(call.expression) || isTestCallee(call.expression)) continue;
       for (const arg of call.arguments) {
         const a = strip(arg);
         if (isFunctionLike(a)) add(a); // callback argument
