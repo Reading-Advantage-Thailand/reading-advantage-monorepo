@@ -11,6 +11,7 @@ export {
   CLASS_QUEST_NAME, QUEST_TEMPLATES, questTemplate,
   type QuestCopy, type QuestGoal, type QuestGoalKind, type QuestTemplate,
 } from "./templates.js";
+export { PACK_QUEST_TEMPLATES } from "./pack-templates.js";
 export { QuestError, type QuestErrorCode } from "./errors.js";
 export {
   assignClassQuest, cancelClassQuest, committedDamage, daysLeft, getStudentQuestCard, getTeacherQuestCard,

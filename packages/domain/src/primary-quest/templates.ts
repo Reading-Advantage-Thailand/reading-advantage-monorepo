@@ -5,6 +5,7 @@
  * The list lives in code, not in the database; custom quests are a later track.
  */
 import { EXPECTED_DAMAGE_PER_STUDENT, type PowerUp } from "./rules.js";
+import { PACK_QUEST_TEMPLATES } from "./pack-templates.js";
 
 /** Copy in the two UI languages. */
 export interface QuestCopy {
@@ -95,10 +96,12 @@ export const QUEST_TEMPLATES: readonly QuestTemplate[] = [
 ];
 
 /**
- * Finds one quest template by id.
+ * Finds one quest template by id. It reads the shared list first and the pack lists second.
  * @param id The template id.
  * @returns The template, or undefined when no template has that id.
  */
 export function questTemplate(id: string): QuestTemplate | undefined {
-  return QUEST_TEMPLATES.find((template) => template.id === id);
+  const shared = QUEST_TEMPLATES.find((template) => template.id === id);
+  if (shared) return shared;
+  return [...PACK_QUEST_TEMPLATES.math, ...PACK_QUEST_TEMPLATES.zhongwen].find((template) => template.id === id);
 }
