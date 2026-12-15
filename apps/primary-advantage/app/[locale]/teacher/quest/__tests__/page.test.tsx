@@ -19,6 +19,8 @@ vi.mock("@reading-advantage/domain", () => ({
 }));
 vi.mock("@reading-advantage/domain/primary-quest", () => ({
   QUEST_TEMPLATES: [{ id: "quest-1", name: "Dragon", goals: [] }],
+  // The pack list that the page reads behind the preview flag (Task 3.7 mock; the flag gate is Task 3.10).
+  PACK_QUEST_TEMPLATES: { math: [], zhongwen: [] },
 }));
 vi.mock("@/components/quest/assign-quest-form", () => ({ AssignQuestForm: () => <div data-testid="quest-form" /> }));
 vi.mock("@/i18n/navigation", () => ({ Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={`/${mocks.locale}${href}`} {...rest}>{children}</a> }));

@@ -134,7 +134,7 @@ describe("student home in Preview mode (S3)", () => {
 
   it("leaves the student home as it was", async () => {
     mocks.user = { id: "s1", username: "ann", name: "Ann", role: "STUDENT", schoolId: "school-1", xp: 0, level: 1, cefrLevel: "A1" };
-    mocks.getStudentHome.mockResolvedValue({ xp: 5, level: 1, cefrLevel: "A1", streakDays: 1, todayLesson: null, continueReading: null });
+    mocks.getStudentHome.mockResolvedValue({ xp: 5, level: 1, cefrLevel: "A1", streakDays: 1, finishedLessons: 0, todayLesson: null, continueReading: null });
     renderWithMessages((await StudentHomePage()) as React.ReactElement, { locale: "en" });
     expect(mocks.getStudentHome).toHaveBeenCalled();
     expect(screen.queryByText(en.StudentView.emptyLesson)).not.toBeInTheDocument();

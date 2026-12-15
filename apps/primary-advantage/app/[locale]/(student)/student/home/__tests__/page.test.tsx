@@ -64,6 +64,7 @@ const fullHome = {
   level: 3,
   cefrLevel: "A2",
   streakDays: 4,
+  finishedLessons: 0,
   todayLesson: { assignmentId: "as-1", title: "Frogs in the pond", dueDate: new Date("2099-10-07T00:00:00Z"), started: false },
   continueReading: { articleId: A2, title: "The Moon", cefrLevel: "A1", raLevel: 2, lastReadAt: new Date("2026-10-04T09:00:00Z") },
 };
