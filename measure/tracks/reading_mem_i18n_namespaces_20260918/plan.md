@@ -288,18 +288,20 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
 
 ## Phase 4: After measurement and review
 
-- [~] Task 4.1: Run final measurements.
+- [x] Task 4.1: Run final measurements. eed3b94ad, 5d5abc57b
+  - Evidence: `after.md` records the exact groups, byte comparisons and mutation checks at `49bbdd65a`. Both apps passed.
   - Started 2026-12-15 to open the guard for the bounded breakage proofs of the Phase 2 and Phase 3 review remediation; the final measurements follow after the reviews pass.
   - Run both AC-1 commands. Run both capture commands on the same candidate.
   - Run `node "$T/measure.mjs" --assert-groups`. Require no missing, extra or forbidden groups.
   - Run `node "$T/measure.mjs" --compare`. Record T-1 through T-3 and the candidate SHA in `after.md`.
   - Repeat all mutation rows on this candidate. Run both mutation checks.
-- [ ] Task 4.2: Verify scope and regressions.
+- [b] Task 4.2: Verify scope and regressions. (deferred:repo-owner)
+  - Evidence: `after.md` at `eed3b94ad` records passing regression checks. AC-6 rejected the analyzer path from `906e9da3e`. The repository owner must resolve the scope conflict.
   - Compute `P` once with AC-6. Require exit 0 for the nonempty check.
   - Require exit 1 without output from each AC-6 grep on `P`. Repeat Task 1.1 on both apps.
   - Require no new failures.
   - Run AC-2 and AC-3. Require exit zero.
-- [ ] Task 4.3: Agent browser verification for Reading and Primary.
+- [~] Task 4.3: Agent browser verification for Reading and Primary.
   - Use agent-browser or Playwright for both apps. Confirm the tested checkout with `git rev-parse HEAD`.
   - Start the Task 1.4 local database with `pnpm db:start`. Connect Reading to that database.
   - Build Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage build'`.
