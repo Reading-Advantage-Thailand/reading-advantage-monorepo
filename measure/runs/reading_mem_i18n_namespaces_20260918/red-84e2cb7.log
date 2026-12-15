@@ -1,0 +1,27 @@
+Measure Mid Red — run 11287
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 3 — Primary Advantage
+Kind: gap_closing
+Phase base: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+Role base: e44086875958622d00bcceecec6023c0ae973841
+Candidate tested: ebe12ba42a8c7104d0f62d0974203bd00440154c
+
+Breakage proof: The task preview test passed its avatar scenarios. Removing only `Lesson.Summary` from the student entry then failed the task scenario at the expected preview-note assertion. It received raw `Lesson.Summary.*` keys. The original production file was restored. No production diff remained.
+
+Coverage: Inventory loop probed 2328/2328 reachable client hook sites and 5133/5133 finite client branches. The probes compared values and onError lists with full-catalogue controls in all five locales.
+
+Proof families: inventory-derived client probe; inventory-derived server probe; UserAccountNav roles; both AppLayout areas; GameHost reward consumer; avatar preview; task preview; staff StudentPageLayout preview; student sign-in and school-profile consumers.
+
+Final batch at candidate ebe12ba42a8c7104d0f62d0974203bd00440154c:
+- i18n-namespaces plus time-zone: exit 0, 70 tests.
+- Primary capture: exit 0, 40 tests.
+- assert-groups: exit 0, 660 cases, 265 student-chain cases.
+- compare: exit 0, no raw or gzip growth.
+- 18 Primary mutation rows: exit 0 each.
+- mutation check: exit 0, 18 valid rows at the candidate.
+- Full Primary Vitest: exit 0, 407 files and 2970 tests.
+- check-types: exit 0.
+- changed-test ESLint: exit 0.
+
+Commits: 51d29e0b0, 4051ef908, 004ce69ea, bff22e8b8, 409aa4178, feef332bb, ebe12ba42, 84e2cb7ae.
+The docs commit updates the Task 3.3 SHA list and records the proofs and candidate verification.

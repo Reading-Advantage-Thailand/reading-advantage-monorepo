@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "role": "measure-mid-red",
+  "status": "complete",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 3: Primary Advantage",
+  "run_id": "11287",
+  "round": 3,
+  "red_kind": "gap_closing",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "baseline_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "role_base_sha": "e44086875958622d00bcceecec6023c0ae973841",
+  "candidate_sha": "ebe12ba42a8c7104d0f62d0974203bd00440154c",
+  "pre_log_head": "84e2cb7aede116b543d017cf71d3b34a889f680a",
+  "commits": [
+    "51d29e0b0",
+    "4051ef908",
+    "004ce69ea",
+    "bff22e8b8",
+    "409aa4178",
+    "feef332bb",
+    "ebe12ba42",
+    "84e2cb7ae"
+  ],
+  "probe_counts": {
+    "client_sites": "2328/2328",
+    "client_branches": "5133/5133"
+  },
+  "breakage_proofs": [
+    {
+      "family": "inventory client probe",
+      "test": "checks every client hook site and finite branch against each route control",
+      "proof": "Replacing selectMessages with an empty object failed the probe text comparison."
+    },
+    {
+      "family": "inventory server probe",
+      "test": "checks every inventory server getTranslations path against split and full controls",
+      "proof": "Replacing selectMessages with an empty object failed the server text comparison."
+    },
+    {
+      "family": "UserAccountNav",
+      "test": "renders translated UserAccountNav role branches after opening its menu",
+      "proof": "Neutralization failed because the English student account menu trigger was missing."
+    },
+    {
+      "family": "AppLayout",
+      "test": "renders both AppLayout navigation areas through their route chains",
+      "proof": "Neutralization left the home-tab key untranslated."
+    },
+    {
+      "family": "GameHost",
+      "test": "renders both real GameHost reward configurations through the game route chain",
+      "proof": "Neutralization removed the selected RpgRewards messages."
+    },
+    {
+      "family": "avatar",
+      "test": "renders avatar and task preview branches through their route chains",
+      "proof": "Neutralization failed the avatar preview-note assertion."
+    },
+    {
+      "family": "task preview",
+      "test": "renders avatar and task preview branches through their route chains",
+      "proof": "Removing only the student Lesson.Summary group failed at Preview: nothing is saved.; raw Lesson.Summary keys remained."
+    },
+    {
+      "family": "staff preview",
+      "test": "renders the staff StudentPageLayout preview with TeacherStudents through its route chain",
+      "proof": "Neutralization left the Student preview banner title untranslated."
+    },
+    {
+      "family": "sign-in and school profile",
+      "test": "renders sign-in and school-profile consumer branches through their route chains",
+      "proof": "Neutralization failed the translated student sign-in switch assertion."
+    }
+  ],
+  "commands": [
+    {
+      "command": "vitest run i18n-namespaces time-zone.test.ts",
+      "exit_code": 0,
+      "result": "4 files; 70 tests passed"
+    },
+    {
+      "command": "I18N_CAPTURE_DIR=\"$PWD/$T\" vitest run i18n-namespaces/providers",
+      "exit_code": 0,
+      "result": "40 tests passed"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --assert-groups --app primary",
+      "exit_code": 0,
+      "result": "660 cases; 265 student-chain cases; exact groups and exclusions hold"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --compare --app primary",
+      "exit_code": 0,
+      "result": "No route grew in raw or gzip bytes."
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --run primary <row>",
+      "exit_code": 0,
+      "result": "All 18 rows passed at candidate ebe12ba42a8c7104d0f62d0974203bd00440154c."
+    },
+    {
+      "command": "node \"$T/mutations.mjs\" --check primary",
+      "exit_code": 0,
+      "result": "18 rows valid at candidate ebe12ba42a8c7104d0f62d0974203bd00440154c."
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run",
+      "exit_code": 0,
+      "result": "407 files; 2,970 tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage check-types",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx",
+      "exit_code": 0
+    },
+    {
+      "command": "Focused Task preview neutralized-selection proof",
+      "exit_code": 1,
+      "result": "Expected failure: Preview: nothing is saved.; received raw Lesson.Summary keys. Production source was restored."
+    }
+  ],
+  "files": [
+    "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-3.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-primary.json"
+  ],
+  "remaining_failures": [],
+  "handoff": "Phase 3 Red remediation and the Task 4.1 Primary verification batch completed. Browser verification and later track tasks remain outside this role."
+}
