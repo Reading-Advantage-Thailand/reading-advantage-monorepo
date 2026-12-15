@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "688d7c3a9dd2adc57145a5d4b4c6d468991c2a99",
+  "run_id": 11375,
+  "status": "pass",
+  "summary": "Rerun of the Phase 4 acceptance of reading_mem_i18n_namespaces_20260918 at audited HEAD 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99, phase base 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7, run in the main checkout. This rerun extends phase-acceptance-9bd11cf.json (PASS at 9bd11cf73) over the three commits that acceptance did not cover: 1559e0c2b, 499b5bc8e and 688d7c3a9. Verdict: pass. Route parity precondition holds: grep 'volcengine' over the track's result JSONs matches only the three prior phase-acceptance audit artifacts; no red-*.json or jr-green-*.json names this route's family, so it produced no Red or Green result. Every check of the first acceptance re-verified green at the new HEAD through heavy-run.sh: inventory.mjs --check-walk exit 0 (54 cases, 5 locales, one candidate); node --test tooling.test.mjs exit 0 (112 tests, 112 pass, 0 fail); the apps and packages diff 9bd11cf73..HEAD is empty, so the three product suites (AC-2 jest, AC-3 vitest, mutations.mjs, measure.mjs) were not rerun and the PASS evidence of the first acceptance applies unchanged; the apps and packages diff 49bbdd65a..HEAD excluding the V2 pin file stays empty; AC-6 recomputed with the exact spec formula at HEAD holds P of 410 entries (367 at 9bd11cf73 plus the 40 force-added run files and the three record files) with the nonempty check exit 0, both greps exit 1 without output, and the negative control prints the injected path from both greps; a supplementary history check shows the excluded pin path appears in the track's commit range only at the two spec exempt commits 906e9da3e and 4ab1503871. The three post-acceptance commits touch only measure/ record files: 499b5bc8e and 1559e0c2b force-add 20+20 run reports under measure/runs/reading_mem_i18n_namespaces_20260918; 688d7c3a9 adds one tech-debt row anchored i18n-namespace-findings (and removes one blank line after the title, keeping the file at exactly 50 lines), updates one measure/tracks.md status row to 'Phase 4 accepted at 9bd11cf73; final acceptance and closeout follow', and adds four 'Late finding' lines plus one blank line before Task 4.1 in plan.md under Phase 4 and nothing else. No task state changed: Task 4.5 stays '[b] Task 4.5: Closeout — deferred:closeout Task 4.5'. The tech-debt row is honest: it names the round result files and finding ids, its three fix claims each match reality ('Git now retains the reports' matches the two force-add commits; 'review-c-530851c.json confirms the book link citation fix' matches that file's summary; 'the later AC-6 result in after.md supersedes the earlier single exception' matches after.md:267-320), and it rightly omits C4-1 to C4-5 because review-c-530851c.json confirms all five round-1 Nits closed as fixes, not accepted debt. Retention holds: 140 run files tracked (100 plus the 40 force-added); the only ignored files are the two new acceptance results of this pair, final-acceptance-688d7c3.{json,log} and phase-acceptance-688d7c3.{json,log}, which stay untracked until closeout; the four captures captured-reading.json, captured-primary.json, scan-reading.json and scan-primary.json stay untracked and no capture is tracked. Because the three commits between the Phase 4 roles' audited HEAD (9bd11cf73) and this audited HEAD (688d7c3a9) touch only measure/ record files, the review-a-9bd11cf, review-c-9bd11cf and adversarial-9bd11cf73 PASS results bind unchanged. No Blocker or Major is open, so Phase 4 is accepted at 688d7c3a9; the two prior acceptance Nits on the unrecorded late findings (N-acc-1) and the stale tracks.md row (N-acc-3) are now resolved by 688d7c3a9, and the remaining Nits stay nonblocking.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N2-1 [Nit] phase-acceptance (carries N-acc-2 of phase-acceptance-9bd11cf.json): the re-review closure proofs still use the wording 'F<n> fixed' or 'confirmed fixed' instead of the re-review evidence form 'F<n> withdrawn: ...' (adversarial-9bd11cf73 for F14, adversarial-5f46345 for F8 to F10 and A4R3-1, review-a-4a10bfc for A4R4-1). The substance is complete: each omitted finding carries an evidence entry whose repro now exits 1. Record wording only.",
+    "N2-2 [Nit] phase-acceptance (carries N-acc-4 of phase-acceptance-9bd11cf.json): the untracked captures in the main checkout still hold revisions 965b566c5 (captured-reading.json) and ebe12ba42 (captured-primary.json), not the Task 4.1 candidate 49bbdd65a. after.md line 3 records that Task 4.1 ran its final battery in a detached worktree pinned at 49bbdd65a; the captures are Task 4.4's designed untracked temp files and the tracked mutation rows bind 49bbdd65a and pass there.",
+    "N2-3 [Nit] phase-acceptance (carries N-acc-5 of phase-acceptance-9bd11cf.json): the working tree still holds unrelated dirty tracked files of other sessions (apps/accounting/next-env.d.ts, apps/activity-vinext-fixture/next-env.d.ts, apps/marketing/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, five packages/advantage-play-kit-3d files) and untracked files of other cards. None touches the track or the phase diff; nothing is staged."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returns 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99 at run start, at the AC-6 rerun, and at the gate run; it equals the audited_head_sha of the brief. The phase base 49bbdd65a is an ancestor; nothing is staged; HEAD stayed frozen for the parallel retroactive Phase 1 acceptance.",
+    "Route parity precondition: grep -l 'volcengine' over measure/runs/reading_mem_i18n_namespaces_20260918/*.json matches only phase-acceptance-49bbdd6.json, phase-acceptance-d909394.json and phase-acceptance-9bd11cf.json (prior audit artifacts of this same route family); no red-*.json or jr-green-*.json matches. This route's family produced no Red or Green result, so the audit proceeds.",
+    "Post-acceptance commits audited: git log --stat 9bd11cf73..HEAD holds exactly three commits. 499b5bc8e and 1559e0c2b ('chore(measure): retain the phase 4 reports') add 20+20 files, all under measure/runs/reading_mem_i18n_namespaces_20260918 (40 force-added run reports in total). 688d7c3a9 ('docs(measure): record the late nits and debt') touches only measure/tech-debt.md (2 changed lines: one blank line removed after the title, one row added), measure/tracks.md (2 changed lines: one status row) and measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md (5 added lines). No apps, packages or other path appears.",
+    "plan.md late-finding lines: the 688d7c3a9 diff adds, after the '## Phase 4: After measurement and review' heading and before '- [x] Task 4.1', one blank line and four 'Late finding:' lines that cite ../../tech-debt.md#i18n-namespace-findings and list Phase 2 (A2R3-1, A2R3-2, C3R-1, C3R-2, N1), Phase 3 (A3R3-1 through A3R3-4, C3R3-1, C3R3-2), Phase 4 (A4-5, A4-7, A4-8, A4R-1 through A4R-4) and Phase 4 (A4R3-2, A5R-1, A6R-1, C4R6-1, F12, F13, F15). Nothing else changed in plan.md; the task checkbox lines are untouched.",
+    "Task state unchanged: plan.md:335 reads '- [b] Task 4.5: Closeout — deferred:closeout Task 4.5'. The gate counts only non-deferred incomplete tasks and the contracts' role order puts closeout (12) after final acceptance (11), so the open deferred Task 4.5 stays allowed at phase acceptance, as the first acceptance already judged.",
+    "tech-debt.md row: one new row dated 2026-12-15 for track reading_mem_i18n_namespaces_20260918 with anchor '<a id=\"i18n-namespace-findings\"></a>**Late findings and accepted limits**'. The file holds exactly 50 lines after the commit (wc -l), meeting its 'at or below 50 lines' header rule. The row names the result files review-a-44283ff.json, review-c-44283ff.json, adversarial-d909394a5.json, review-a-fc352b8.json, review-c-fc352b8.json, review-c-530851c.json, review-a-9eed5ed.json, review-a-530851c.json, walk.md, phase-acceptance-9bd11cf.json, review-a-4fe1ab7.json, adversarial-9bd11cf73.json, review-a-4a10bfc.json, review-a-9bd11cf.json and review-c-9bd11cf.json, and the finding ids.",
+    "tech-debt row honesty: 'Git now retains the reports' matches the two force-add commits (40 files verified by git log --stat); 'review-c-530851c.json confirms the book link citation fix' matches that file's summary ('the open-book-link.ts citations :66-72 and :77-91 match the code'); 'The later AC-6 result in after.md supersedes the earlier single exception' matches after.md:267-320 ('AC-6 passed at 420d697c5...' and 'AC-6 rerun with the second V2 pin pair ... The AC-6 exception now lists both (full commit SHA, exact path) pairs'). No fix is claimed that did not happen. C4-1 to C4-5 are absent from the row and from the plan late-finding lines because review-c-530851c.json (status pass) states 'All five round 1 Nits are closed' as fixes to walk-fixtures.md, inventory.mjs:527 and the open-book-link.ts citations; they are resolved findings, not accepted debt.",
+    "tracks.md status row (A6 check): the row now reads 'In progress: Phase 4 accepted at 9bd11cf73; final acceptance and closeout (Task 4.5, owned by the closeout role) follow'. The claim 'Phase 4 accepted at 9bd11cf73' matches phase-acceptance-9bd11cf.json (status pass, audited_head_sha 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5). The row makes no false resolution claim. This resolves N-acc-3 of the first acceptance (stale 'round 5' wording).",
+    "Re-verification at the audited HEAD through heavy-run.sh: 'node \"$T/inventory.mjs\" --check-walk' exits 0 and prints 'check-walk ok: 54 cases in 5 locales pass at one candidate'. 'node --test \"$T/tooling.test.mjs\"' exits 0 with tests 112, suites 7, pass 112, fail 0, cancelled 0, skipped 0.",
+    "Product suites not rerun, by the brief's rule: git diff --stat 9bd11cf73..HEAD -- apps packages is empty, so the AC-2 jest suite (3 suites, 55 Reading tests), the AC-3 vitest suite (3 files, 67 Primary tests), mutations.mjs and measure.mjs results recorded in phase-acceptance-9bd11cf.json at 9bd11cf73 apply unchanged at 688d7c3a9.",
+    "Scope: git diff --stat 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' is empty. Every file of the phase diff sits under measure/ or is the V2 pin; no package.json or lockfile path appears in the phase diff.",
+    "AC-6 at the audited HEAD with the exact spec formula (START=9dfc80362e74e954e4a92ca7586f939ad086daa1 from baseline.md:7, run through heavy-run.sh): P holds 410 entries (367 at 9bd11cf73 plus 40 run files, tech-debt.md, tracks.md and plan.md from the three new commits); 'test -n \"$P\"' exits 0; the scope grep 'grep -Ev ^(apps/reading-advantage/|apps/primary-advantage/|measure/)' exits 1 without output; the catalogue and dependency grep exits 1 without output. The negative control appends packages/ac6-negative/package.json and both greps then exit 0 and print that line.",
+    "AC-6 exclusion exactness: git log --format=%H over START..HEAD filtered by the track_id grep on the pin path lists exactly 4ab1503871d89499d9f3ec3df1151c82046d8859 and 906e9da3e3c82b53572c2a01239f915c0a322226, so the two (commit, path) exclusion pairs are the spec's pairs and no other commit's file is filtered.",
+    "Retention: git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 holds 140 tracked files (100 at the first acceptance plus the 40 force-added by 499b5bc8e and 1559e0c2b). git status --porcelain --ignored over the runs and tracks directories shows exactly four ignored files, final-acceptance-688d7c3.json/.log and phase-acceptance-688d7c3.json/.log: the two new acceptance results of this pair, which stay untracked until the closeout force-adds them. The four captures captured-reading.json, captured-primary.json, scan-reading.json and scan-primary.json stay untracked under measure/tracks/reading_mem_i18n_namespaces_20260918 and none is tracked (git ls-files | grep matches nothing).",
+    "Prerequisite results bind at the new HEAD: the three commits between the Phase 4 roles' audited HEAD (9bd11cf73) and this audited HEAD (688d7c3a9) touch only measure/ record files (force-added run reports, one tech-debt row, one tracks.md status row, four plan.md late-finding lines and one blank line), so review-a-9bd11cf.json, review-c-9bd11cf.json and adversarial-9bd11cf73.json (each PASS at 9bd11cf73 with routes deepseek/deepseek-flash#high) apply to 688d7c3a9 unchanged; no implementation or test content changed between the two HEADs, as the empty apps and packages diffs confirm.",
+    "A3/A5/A6/A7 spot checks on the new content: the three commits add no test or script, so no unlabeled digit parse exists (A3 clean); no 'PASS=' / 'FAIL=0' / 'all checks pass' phrasing exists in the new text, and its two checkable claims (reports retained; book link citation fix confirmed) match reality (A5 clean); the tracks.md row's claim matches the recorded acceptance (A6 clean); the AC-6 filters drop only the two spec-defined (commit, path) pairs, P still holds 410 entries, and the greps proved non-vacuous through the negative control (A7 clean).",
+    "Thai gate: the three new commits add no Thai characters (their diffs hold only English record text); the prior acceptance's Thai scan still covers the phase diff, whose added Thai sits only in walk.md rows and review JSONs quoting rendered pages.",
+    "The gate for this role was run after these artifacts were finalized; its exact output is in the commands list and the log."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99 (equal to the audited HEAD; unchanged across the run)",
+    "grep -l 'volcengine' measure/runs/reading_mem_i18n_namespaces_20260918/*.json -> only phase-acceptance-49bbdd6.json, phase-acceptance-d909394.json, phase-acceptance-9bd11cf.json; no Red or Green result of this route family",
+    "git log --stat 9bd11cf73..HEAD -> three commits: 1559e0c2b (20 run files), 499b5bc8e (20 run files), 688d7c3a9 (tech-debt.md 2 lines, tracks.md 2 lines, plan.md 5 added lines); all paths under measure/",
+    "git show 688d7c3a9 -> one tech-debt row with anchor i18n-namespace-findings plus one removed blank line after the title; one tracks.md status row; four 'Late finding:' lines plus one blank line before Task 4.1 under Phase 4; nothing else",
+    "grep -n 'Task 4.5' plan.md -> line 335 '- [b] Task 4.5: Closeout — deferred:closeout Task 4.5' (state unchanged)",
+    "wc -l measure/tech-debt.md -> 50 (at the limit, meets the header rule)",
+    "git diff --stat 9bd11cf73..HEAD -- apps packages -> empty (product suites not rerun)",
+    "git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' -> empty",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node \"$T/inventory.mjs\" --check-walk' -> exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node --test \"$T/tooling.test.mjs\"' -> exit 0, tests 112, suites 7, pass 112, fail 0",
+    "AC-6 exact spec formula at HEAD through heavy-run.sh (START=9dfc80362e74e954e4a92ca7586f939ad086daa1): HEAD_is 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99, P entries 410, nonempty exit 0, scope exit 1 no output, catalogue exit 1 no output, negative control prints packages/ac6-negative/package.json with both exits 0",
+    "git log --format=%H START..HEAD --grep track_id on packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json -> exactly 4ab1503871d89499d9f3ec3df1151c82046d8859 and 906e9da3e3c82b53572c2a01239f915c0a322226",
+    "git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 | wc -l -> 140; git status --porcelain --ignored over the track dirs -> four captures untracked, only final-acceptance-688d7c3.{json,log} and phase-acceptance-688d7c3.{json,log} ignored; no capture tracked",
+    "python3 -c json.load review-c-530851c.json -> status pass; summary confirms 'All five round 1 Nits are closed' and 'the open-book-link.ts citations :66-72 and :77-91 match the code'",
+    "grep -n 'AC-6' after.md -> line 267 'AC-6 retry and regression confirmation' and line 318 'AC-6 rerun with the second V2 pin pair' (the later result supersedes the earlier single exception)",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role phase-acceptance --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -> PASS: phase-acceptance gate passed (exact output)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The phase does what the spec says and stays correct at the new HEAD: check-walk passes 54 cases at one candidate, 112 tooling tests pass, AC-6 holds with the exact spec formula at 410 entries, and the apps and packages diffs since the first acceptance and since the phase base are empty."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The rerun battery has breakage evidence: the 112-test tooling suite includes the full ghost-title battery, the AC-6 greps proved non-vacuous through the negative control that prints the injected path, and the three post-acceptance commits were audited file by file with git log --stat and git show."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git log --stat 9bd11cf73..HEAD shows the three commits touch only measure/ record files: 40 force-added run reports, one tech-debt row at an exactly 50-line file, one tracks.md status row, four plan.md late-finding lines plus one blank line; no apps or packages path and no dependency change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a command result or a file:line: the AC-6 recomputation with the negative control, the retention counts (140 tracked, 4 ignored acceptance files, 4 untracked captures), the honesty checks of the tech-debt row against review-c-530851c.json and after.md:267-320, and the reruns through heavy-run.sh."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-9bd11cf.json PASS binds to 9bd11cf73; the three later commits touch only measure/ record files, so the verdict applies at 688d7c3a9; I re-ran the 112-test tooling suite and check-walk green at the new HEAD, and their A6R-1 Nit is now recorded in the tech-debt row's comment-accuracy bullet."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-9bd11cf.json PASS binds to 9bd11cf73 and applies unchanged; their C4R6-1 Nit is recorded in the tech-debt row's comment-accuracy bullet; the round-2 file review-c-530851c.json that closed C4-1 to C4-5 is now force-added and my check of its summary confirms the closure text the tech-debt row cites."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "adversarial-9bd11cf73.json PASS binds to 9bd11cf73 with F12, F13, F15 as Nits, all three now recorded in the tech-debt row; I re-ran their baseline (check-walk exit 0, 112 tests) and reproduced AC-6 with the exact spec formula at the new HEAD."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "review-c-9eed5ed.json (round 1) passed with C4-1 to C4-5 open and the live browser spot check recorded; the chain spans two heads, closed in round 2 by review-c-530851c.json, both files now tracked and both re-checked by me."
+    }
+  ]
+}

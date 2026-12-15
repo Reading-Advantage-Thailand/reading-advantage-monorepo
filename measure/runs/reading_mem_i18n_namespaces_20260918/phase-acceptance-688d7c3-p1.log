@@ -1,0 +1,37 @@
+# Phase acceptance log — Phase 1: Baseline and strategy (retroactive)
+
+Track reading_mem_i18n_namespaces_20260918. Run 11374. Route volcengine-agent-plan/glm-5.3-flash.
+Audited HEAD 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99 (confirmed equal to git rev-parse HEAD; frozen; nothing committed).
+Phase base 9dfc80362e74e954e4a92ca7586f939ad086daa1 (the plan's Task 1.1 START; the brief default ab33bf583^ differs only by measure-only commits).
+Phase 1 end b7462b25d (the Phase 2 acceptance's baseline_sha).
+
+Route condition: no volcengine route in any red-*.json or jr-green-*.json of this track; the route family did not produce Phase 1 Red or Green.
+
+Verification through heavy-run.sh at HEAD:
+- node --test tooling.test.mjs -> exit 0, tests 112, pass 112, fail 0
+- node inventory.mjs --check-walk -> exit 0, check-walk ok: 54 cases in 5 locales pass at one candidate
+- node measure.mjs --assert-groups --app reading --revision 965b566c5... -> exit 0 (475 cases, 165 student chain)
+- node measure.mjs --assert-groups --app primary --revision ebe12ba42... -> exit 0 (660 cases, 265 student chain)
+- node measure.mjs --compare --app reading|primary --revision ... -> exit 0, T-3 holds, tables byte-identical to baseline.md, Baseline revision ccfa94681
+
+Scope: phase apps/packages diff is test-support/tests/jest.config plus one 4-line analyzer pin refresh; diff outside apps/packages/measure empty; no dependency change; no added Thai line; tracks.md untouched.
+
+Roles: spec review pass at 0fc9dad (after two failed revision rounds); strategy complete (run_id 11229); Phase 1 Green jr-green-a74a86e (run 11232) and jr-green-ff7143f (run 11236), red_model none (tooling phase); no Phase 1 Red required; no Phase 1 review-a/b/c or adversarial result required per strategy section 13; Phase 1 tooling sat inside the Phase 2 acceptance's reviewed tree (baseline b7462b25d).
+
+One acceptance per phase: this artifact is the only phase-acceptance result for Phase 1; all four phases now hold exactly one passing result (closes FA-1).
+
+Gate (exact output): python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role phase-acceptance --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 1: Baseline and strategy' --baseline 9dfc80362e74e954e4a92ca7586f939ad086daa1 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3-p1.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3-p1.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -> 'PASS: phase-acceptance gate passed', GATE_EXIT=0, run twice (provisional artifact, then refined artifact); git rev-parse HEAD = 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99 before and after, no commit landed.
+
+MEASURE_AGENT_RESULT
+run_id: 11374
+role: phase-acceptance
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 1: Baseline and strategy
+commits: none (audit-only; HEAD frozen at 688d7c3a9)
+tests_run: heavy-run.sh: node --test tooling.test.mjs exit 0 (112 pass, 0 fail); node inventory.mjs --check-walk exit 0 (54 cases); node measure.mjs --assert-groups --app reading|primary --revision 965b566c5|ebe12ba42 exit 0 (T-1, T-2); node measure.mjs --compare --app reading|primary --revision ... exit 0 (T-3, tables equal to baseline.md)
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3-p1.json, measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3-p1.log
+plan_updates: none (plan.md already [x] for every Phase 1 task; no edit)
+known_failures: none (plain measure.mjs runs at HEAD exit 1 on the stale untracked capture pins, the fail-closed design already recorded as FA Nit N-2; at the capture revisions both exit 0)
+handoff: Phase 1 accepted retroactively at HEAD 688d7c3a9. Final acceptance can re-run at this HEAD; FA-1 is closed. No fix work routed.
+END_MEASURE_AGENT_RESULT

@@ -42,10 +42,6 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
-- [~] **Track: Memory — i18n Namespace Split** *Link: [./tracks/reading_mem_i18n_namespaces_20260918/](./tracks/reading_mem_i18n_namespaces_20260918/)* — In progress: Phase 4 accepted at 9bd11cf73; final acceptance and closeout (Task 4.5, owned by the closeout role) follow
-  Reading and Primary send each layout only its required translation namespaces before the student route walk (audit item 2; C3, C4, S14).
-  Spec written; spec review next.
-
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 
 
@@ -789,6 +785,10 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Memory — i18n Namespace Split** *(reading_mem_i18n_namespaces_20260918)* — *created 2026-12-14; archived 2026-12-15; done* *Link: [./archive/reading_mem_i18n_namespaces_20260918/](./archive/reading_mem_i18n_namespaces_20260918/)*
+  *Reading and Primary send each layout only its required translation namespaces before the student route walk (audit item 2; C3, C4, S14).*
+  Archived 2026-12-15: all four phases accepted; final acceptance passed at 688d7c3a9 (round 2, run 11376; round 1 failed on two coverage blockers, now closed, and stays as record); adversarial pass pass at 9bd11cf73 with 3 Nits; the Known limit and the late findings point to [measure/tech-debt.md#i18n-namespace-findings](./tech-debt.md#i18n-namespace-findings).
 
 - [x] **Track: Service account key rotation (light card)** *(sa_key_rotation_20261215)* — *created 2026-12-15; archived 2026-12-15; done* *Link: [./archive/sa_key_rotation_20261215/](./archive/sa_key_rotation_20261215/)*
   Archived 2026-12-15: the leaked GCR blob key 027dd975e3d283196884a850a6cc418823d26160 (database@) was already disabled and unreferenced by all 21 Cloud Run services and 5 jobs; no new key, secret version, or deploy was needed; doctor structural guards passed (architecture step blocked by pre-existing dirty-tree V2 input-snapshot pin mismatch).

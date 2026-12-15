@@ -1,0 +1,17 @@
+Phase 4: After measurement and review acceptance rerun, run 11375, model glm-5.3-flash (volcengine-agent-plan/glm-5.3-flash). Main checkout. Audited HEAD 688d7c3a9, phase base 49bbdd65a. This rerun extends phase-acceptance-9bd11cf.json (PASS at 9bd11cf73) over the three commits 1559e0c2b, 499b5bc8e and 688d7c3a9. Provisional artifact replaced by the final verdict in the same run.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none (gate-only role; wrote only measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3.{json,log})
+tests_run: heavy-run node "$T/inventory.mjs" --check-walk exit 0 (54 cases, 5 locales, one candidate); heavy-run node --test "$T/tooling.test.mjs" exit 0 (112 tests, 112 pass, 0 fail); product suites not rerun because git diff --stat 9bd11cf73..HEAD -- apps packages is empty (AC-2, AC-3, mutations.mjs and measure.mjs PASS evidence of the first acceptance applies unchanged); AC-6 exact spec formula at HEAD through heavy-run.sh: P holds 410 entries, nonempty exit 0, both greps exit 1 without output, negative control prints the injected path from both greps; git log on the pin path over the track range lists exactly the two spec exempt commits; role-gate --role phase-acceptance (own gate) -> PASS: phase-acceptance gate passed
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3.json, measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-688d7c3.log
+plan_updates: none (read-only audit)
+known_failures: none. No Blocker or Major. The three Nits stay nonblocking: N2-1 re-review closure wording ('fixed' instead of 'withdrawn: ...'), N2-2 capture revisions 965b566c5/ebe12ba42 differ from the candidate 49bbdd65a (after.md:3 records the detached worktree), N2-3 unrelated dirty files of other sessions in the working tree.
+handoff: Phase 4 accepted at 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99. Route parity holds: no Red or Green result of the volcengine-agent-plan family (only the three prior phase-acceptance artifacts name it). The three post-9bd11cf73 commits touch only measure/ record files: 499b5bc8e and 1559e0c2b force-add 20+20 run reports; 688d7c3a9 adds one tech-debt row (anchor i18n-namespace-findings, file held at exactly 50 lines), updates the tracks.md status row to 'Phase 4 accepted at 9bd11cf73; final acceptance and closeout follow', and adds four Late finding lines plus one blank line before Task 4.1 under Phase 4. No task state changed: Task 4.5 stays '[b] Task 4.5: Closeout — deferred:closeout Task 4.5' (plan.md:335). The tech-debt row is honest: its fix claims match the force-add commits, review-c-530851c.json and after.md:267-320; C4-1 to C4-5 are rightly absent (closed as fixes in round 2, review-c-530851c.json: 'All five round 1 Nits are closed'). Retention: 140 run files tracked; the only ignored files are the two new acceptance results of this pair, final-acceptance-688d7c3.{json,log} and phase-acceptance-688d7c3.{json,log}, ignored until closeout force-adds them; the four captures stay untracked and no capture is tracked. The review-a-9bd11cf, review-c-9bd11cf and adversarial-9bd11cf73 PASS results bind unchanged because the three commits between 9bd11cf73 and 688d7c3a9 touch only measure/ record files. N-acc-1 and N-acc-3 of the first acceptance are resolved by 688d7c3a9. Next: final acceptance over this result.
+run_id: 11375
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS

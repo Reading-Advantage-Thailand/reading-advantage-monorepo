@@ -1,0 +1,60 @@
+Final acceptance rerun log, track reading_mem_i18n_namespaces_20260918, audited HEAD 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99.
+Route: deepseek/deepseek-flash#high (run_id 11376). Result file: measure/runs/reading_mem_i18n_namespaces_20260918/final-acceptance-688d7c3-r2.json.
+Track base: 9dfc80362e74e954e4a92ca7586f939ad086daa1 (baseline.md:7). HEAD did not move during the run.
+
+Verdict: pass. 0 Blockers. 6 Nits (N-1 to N-6).
+
+1. Provenance and scope. git rev-parse HEAD = 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99, equal to audited_head_sha and role_base_sha. git diff --stat 688d7c3a9..HEAD is empty; git diff --stat 4ab150387..HEAD -- apps packages is empty; git diff --stat 49bbdd65a..HEAD -- apps packages excluding the V2 pin is empty. Round 1's full product gate runs therefore apply unchanged.
+
+2. Phase acceptance coverage. Plan phases: Phase 1: Baseline and strategy; Phase 2: Reading Advantage; Phase 3: Primary Advantage; Phase 4: After measurement and review. Results:
+- phase-acceptance-688d7c3-p1.json: Phase 1, pass, baseline 9dfc80362, audited 688d7c3a9 = HEAD (run 11374). Resolves FA-1.
+- phase-acceptance-d909394.json: Phase 2, pass, baseline b7462b25d, audited d909394a5.
+- phase-acceptance-49bbdd6.json: Phase 3, pass, baseline d529e69cc, audited 49bbdd65a.
+- phase-acceptance-9bd11cf.json: Phase 4, pass, baseline 49bbdd65a, audited 9bd11cf73 (run 11371).
+- phase-acceptance-688d7c3.json: Phase 4, pass, baseline 49bbdd65a, audited 688d7c3a9 = HEAD (run 11375). Resolves FA-2.
+For all five, baseline is an ancestor of its audited HEAD and the audited HEAD is an ancestor of HEAD. My audited HEAD equals HEAD. The latest phase-acceptance result audited HEAD equals HEAD. Path diff commands for both audited heads: git -c core.quotepath=off diff --no-renames -z --name-only 688d7c3a9..HEAD -> 0 NUL-delimited paths.
+Judgment on two Phase 4 results: the newer result explicitly extends the older one over the three later commits. The role contract's 'latest result' wording expects dated results to exist; the gate script enforces no duplicate count. I count the latest result as the binding Phase 4 acceptance and the older as superseded record. Not a blocker (N-1).
+
+3. Track scope. track-scope reading_mem_i18n_namespaces_20260918 9dfc80362..688d7c3a9 -> 182 IN SCOPE, 3 SKIPPED (sa_key_rotation_20261215), 209 PATH lines (full list in the result JSON evidence).
+
+4. Plan. 21 [x], 1 [b] Task 4.5 Closeout 'deferred:closeout Task 4.5' (allowed), 0 [~], 0 [ ]. All unique 7+ hex tokens on [x] task lines resolve to commits that are ancestors of HEAD.
+
+5. Acceptance criteria at HEAD through heavy-run.sh:
+- AC-1: Reading i18n-namespaces suite exit 0 (3 suites, 55 tests; source.test.ts included); Primary i18n-namespaces suite exit 0 (3 files, 67 tests; source.test.ts included). Round 1's AC-1-only runs: 11 and 8 tests.
+- AC-2: Reading i18n-namespaces exit 0 (55 tests); mutations --check reading --revision 49bbdd65a exit 0 ('19 rows valid').
+- AC-3: Primary i18n-namespaces exit 0 (67 tests); mutations --check primary --revision 49bbdd65a exit 0 ('18 rows valid').
+- AC-4: --assert-groups --app reading --revision 965b566c5 exit 0 (475 cases, 165 student chain, each (student)/student holds pages.teacher.AssignmentPage); --app primary --revision ebe12ba42 exit 0 (660 cases, 265 student chain, each holds TeacherStudents). --compare at both revisions exit 0: T-3 holds, no case grows; reading en 5,240,503 raw / 1,492,404 gzip; primary en 6,534,701 raw / 1,968,087 gzip, matching after.md.
+- AC-5: inventory.mjs --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'), with the FR-5 Known limit: Primary authenticated rows use 'covered: jsdom <exact test title>' because the candidate database lacks a QA login.
+- AC-6: P has 410 lines; test -n exit 0; scope grep exit 1 without output; catalogue grep exit 1 without output; negative control appends packages/ac6-negative/package.json and both greps exit 0 printing it. The V2 pin path is touched only by 4ab1503871d89499d9f3ec3df1151c82046d8859 and 906e9da3e3c82b53572c2a01239f915c0a322226 (the two named exception pairs).
+
+6. Gates and tooling:
+- node --test tooling.test.mjs exit 0 (112 tests, 7 suites, 112 pass, 0 fail).
+- bash measure/doctor.sh exit 0 (three structural guard steps pass; architecture step is a boundary verdict on unrelated dirty apps/accounting/next-env.d.ts and does not gate).
+- Round 1 full gates at the identical HEAD: Reading jest 1953 passed, 14 skipped; Primary vitest 407 files, 2970 tests; both check-types exit 0; both app lints exit 0 (0 errors).
+- No package.json, lockfile or workspace file changed in 49 apps/packages files; 0 added Thai lines in apps, packages or messages (55 in measure).
+
+7. Retention, debt, CI, anti-patterns:
+- git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 -> 140; track folder 25 tracked. Ignored new files: final-acceptance-688d7c3.{json,log}, phase-acceptance-688d7c3-p1.{json,log}, phase-acceptance-688d7c3.{json,log}, and this round's final-acceptance-688d7c3-r2.{json,log}. Four captures stay untracked.
+- measure/tech-debt.md 50 lines; line 50 has the i18n-namespace-findings anchor; plan.md lines 291-294 link it.
+- gh run view 49453682215: success, completed, headSha 4ab1503871d89499d9f3ec3df1151c82046d8859.
+- A5: no PASS=/FAIL=0/all checks pass text in plan.md; spot checks match. A6: tracks.md line 45 note does not overstate the adversarial state (pass with 3 Nits at 9bd11cf73). A9: no test in tests/*.sh references this track or an archived track path (only a synthetic fixture).
+
+8. Route parity and reviewers. No deepseek route appears in red-*.json or jr-green-*.json. Reviewers read: review-a-9bd11cf, review-c-9bd11cf, adversarial-9bd11cf73, all pass at 9bd11cf73 with 0 blocking (1, 1, 3 Nits) and route deepseek/deepseek-flash#high. Phase 2, Phase 3, Phase 1 and Phase 4 rerun results all pass with 0 blocking.
+
+Gate: the final-acceptance role gate command ran after this artifact was written with status pass. It used PROJECT_LINT='pnpm --dir apps/reading-advantage lint && pnpm --dir apps/primary-advantage lint', PROJECT_CHECKS='pnpm --dir apps/reading-advantage check-types && pnpm --dir apps/primary-advantage check-types', PROJECT_TESTS='pnpm --dir apps/reading-advantage exec jest --runInBand && pnpm --dir apps/primary-advantage exec vitest run', --phase 'final acceptance', --baseline 9dfc80362e74e954e4a92ca7586f939ad086daa1, the heavy-run runner, this result file and this log. Exact output:
+PASS: final-acceptance gate passed
+GATE_EXIT=0. HEAD was 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99 before and after the gate; no commit landed.
+
+MEASURE_AGENT_RESULT
+run_id: 11376
+role: final-acceptance
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: final acceptance
+commits: none (gate-only role; wrote only measure/runs/reading_mem_i18n_namespaces_20260918/final-acceptance-688d7c3-r2.json and final-acceptance-688d7c3-r2.log)
+tests_run: heavy-run inventory.mjs --check-walk exit 0 (54 cases, 5 locales); heavy-run node --test tooling.test.mjs exit 0 (112 tests, 112 pass); heavy-run Reading i18n-namespaces exit 0 (3 suites, 55 tests); heavy-run Primary i18n-namespaces exit 0 (3 files, 67 tests); heavy-run mutations --check at 49bbdd65a exit 0 (19 + 18 rows); heavy-run measure --assert-groups at pinned captures exit 0 (475 reading, 660 primary cases) and --compare exit 0 (T-3 holds); AC-6 P 410 lines, nonempty exit 0, both greps exit 1 no output, negative control prints, two V2 pin commits only; heavy-run bash measure/doctor.sh exit 0; round 1 full Reading jest (1953 passed), full Primary vitest (2970 tests), check-types and lints valid at identical HEAD with empty diffs; gh run view 49453682215 success at 4ab150387
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/final-acceptance-688d7c3-r2.json, measure/runs/reading_mem_i18n_namespaces_20260918/final-acceptance-688d7c3-r2.log
+plan_updates: none
+known_failures: none (6 Nits: N-1 two Phase 4 results with the latest superseding the older; N-2 mutation pin drift; N-3 capture pin drift; N-4 this result is ignored until closeout force-adds it; N-5 shared deepseek family with Phase 4 reviewers; N-6 unrelated dirty working tree)
+handoff: Orchestrator: route to measure-closeout for Task 4.5 and the archive move. All four phases hold passing phase-acceptance results covering HEAD; AC-1 to AC-6, configured gates, anti-pattern checks A5/A6/A9, retention, tech-debt anchor and CI are green. Force-add final-acceptance-688d7c3-r2.json and .log (and the round 11372 to 11375 results) because measure/runs/ is in .gitignore. Do not delete the older phase-acceptance-9bd11cf.json; it is superseded record.
+END_MEASURE_AGENT_RESULT
