@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "audited_head_sha": "44283ffc5305780123af91bfb31cea1bf2143c9c",
+  "audited_head_is_head": false,
+  "diff_range": "b7462b25d9ea88eab0366e744d07e64437b39533..44283ffc5305780123af91bfb31cea1bf2143c9c",
+  "phase_diff_range": "b7462b25d9ea88eab0366e744d07e64437b39533..44283ffc5305780123af91bfb31cea1bf2143c9c",
+  "contract_applicability": "applicable: the Phase 2 review covers the Reading message-selection API, the 11 layout entries, route message delivery, locale gaps and the Reading walk fixture contract after round 3 remediation.",
+  "status": "pass",
+  "summary": "Pass. Round 2 findings C2R-1 to C2R-4 are fixed. providers.test.tsx now renders seven real consumers, probes every reachable client inventory site with derived ICU arguments for every locale, renders the exceptional sign-in state and the student, teacher and admin shells, compares sibling chains, and opens LocaleSwitcher with pointerDown before asserting the translated 'English' item. walk-fixtures.md rows 25 and 27 match proxy.ts, level/page.tsx, session-sync-redirect.tsx and i18n/routing.ts, and plan.md Task 4.3 gives the same level-test order. The exported contract is stable and the production diff since d529e69cc is only the unknown-layout guard plus its test. No Thai wording was added. Two new documentation nits remain: a late unknown-game final redirect note and a system-role locale note.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C3R-1 [Nit] [LATE] review-c: walk-fixtures.md:32-34 and inventory.mjs:340-342 say an unknown game ID calls notFound(), which redirects to '/'. For the main signed-in student with a completed level, not-found.tsx:4 redirects to '/' and proxy.ts:179-184 then redirects to /{locale}/student/read, so the observed final URL differs. Fix: add that the proxy then redirects a signed-in student to /{locale}/student/read. Rationale: the row should name the observed final destination. This is a new finding in round 3 in unchanged fixture text, so the Late-finding stop rule sends it to measure/tech-debt.md.",
+    "C3R-2 [Nit] review-c: walk-fixtures.md:25 and inventory.mjs:338 say the proxy sends '/' to /{locale}/system/dashboard for SYSTEM. proxy.ts:82 uses localeConfig.defaultLocale (en, configs/locale-config.ts:8) on the unprefixed '/', so th, cn, tw and vi land on /en/system/dashboard. Fix: write /en/system/dashboard (the default locale) instead of /{locale}/system/dashboard. Rationale: the signed-in SYSTEM note is imprecise for four of the five locales."
+  ],
+  "evidence": [
+    "Provenance: audit started at HEAD 44283ffc5305780123af91bfb31cea1bf2143c9c. During the audit another session committed d909394a5 (Primary track files and run logs); git diff 44283ffc5..d909394a5 -- apps/reading-advantage is empty, so the audited Reading tree equals HEAD. audited_head_is_head is false because HEAD moved after the audit began.",
+    "C2R-1 fixed: providers.test.tsx:203-233 fires pointerDown and keyDown on the LocaleSwitcher trigger (components/switchers/locale-switcher.tsx:32-37 Radix trigger), opens the menu, and lines 297-301 assert the split and control texts both contain 'English' (components.localeSwitcher.en in locales/en.ts:2566 and locales/th.ts:2507). providers.test.tsx:325-356 loops scanReadingApp().inventory().sites for each locale and compareSite (575-612) probes every path with derived ICU arguments and compares text and errors. providers.test.tsx:288-323 and 358-398 render UserSignInForm, LocaleSwitcher, both RatingPopup targets, AssignDialog, SignInErrorHandler, UserAccountNav and AppLayout for STUDENT, TEACHER and ADMIN. Lines 400-416 compare student and teacher sibling chains; source.test.ts:114-126 iterates every layout with server-only paths. red-tests-2-3.md:140-155 records 14 temporary breakage proofs that each failed only the named test.",
+    "C2R-2 fixed: walk-fixtures.md:25 now lists the signed-out sign-in redirect and the per-role proxy redirects that match proxy.ts:117-122 (USER), 137-143 (level), 179-185 (student completed), 154-161 (teacher) and 162-170 (admin). Row 27 says SessionSyncRedirect sets window.location.href to /student/read after 0.5 s and the always-prefix middleware adds the locale (components/session-sync-redirect.tsx:12,19-21; i18n/routing.ts:8-10). Spot rows 26, 28, 30 and 33 match proxy.ts:195-205, 179-185 and lib/apk/legacy-game-redirect.ts. Row 25's SYSTEM /{locale} wording and the unknown-game '/' wording are C3R-1 and C3R-2.",
+    "C2R-3 fixed: plan.md:308 reads 'Visit reading:level before the level test is complete. Then complete the level test before the other Reading cases.' walk-fixtures.md:27 gives the same order. grep of plan.md for human or Daniel returns no walk wording; plan.md:300-320 keeps the local build and start commands, local database, POST /api/auth/register via an authorized administrator session and check-walk, all falsifiable for the local production server.",
+    "C2R-4 fixed: walk-fixtures.md:27 and inventory.mjs:339 name the two-step redirect: SessionSyncRedirect sets window.location.href to /student/read, then the next-intl middleware with localePrefix always redirects to /{locale}/student/read.",
+    "API contract stable: i18n/namespaces.ts:4 LayoutId, :34 layoutNamespaces with 11 ids, :176 namespacesFor with JSDoc and @throws, :224 selectMessages; components/providers/namespace-messages.tsx:17 mergeMessages and :38 NamespaceMessages; components/providers/locale-provider.tsx:8 layout?: LayoutId with default 'root' at line 21.",
+    "Production diff d529e69cc..44283ffc5 excluding __tests__, test-support and the jest files lists apps/reading-advantage/components/providers/locale-provider.test.tsx (test only: th sample to Play and a new unknown-layout test), components/providers/locale-provider.tsx (uses namespacesFor) and i18n/namespaces.ts (adds namespacesFor). Only the unknown-layout guard changed production behavior. No layout, route page, catalogue or package file changed.",
+    "Thai and visible text: git diff b7462b25d..44283ffc5 -- apps/reading-advantage measure/tracks/reading_mem_i18n_namespaces_20260918 has no added line with Thai characters. No catalogue file changed.",
+    "Tests: heavy-run pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers --reporter=dot exited 0 with 4 suites and 60 tests passed. node inventory.mjs --check-walk exited 1 with 'missing human record .../walk.md', which Task 4.3 creates; this is expected before Task 4.3.",
+    "Gate: measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.log exited 0 with: PASS: review-c gate passed. HEAD was d909394a5 when the gate ran and the gate did not refuse."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 538f90543..44283ffc5; git diff --stat 538f90543..44283ffc5",
+    "git diff d529e69cc..44283ffc5 --stat -- apps/reading-advantage ':!apps/reading-advantage/__tests__' ':!apps/reading-advantage/test-support' ':!apps/reading-advantage/jest.i18n-route-diagnostic.ts' ':!apps/reading-advantage/jest.setup.ts'; git diff d529e69cc..44283ffc5 -- <those paths>",
+    "git diff 538f90543..44283ffc5 -- measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "git diff 538f90543..44283ffc5 -- apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "git diff b7462b25d..44283ffc5 -- apps/reading-advantage measure/tracks/reading_mem_i18n_namespaces_20260918 | grep -P '^\\+.*[\\x{0E00}-\\x{0E7F}]' (no output)",
+    "grep -rn 'human\\|Daniel' measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md (no walk wording)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && T=measure/tracks/reading_mem_i18n_namespaces_20260918 && pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers --reporter=dot'",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs --check-walk",
+    "git diff 44283ffc5 --stat -- apps/reading-advantage; git log --oneline 44283ffc5..HEAD; git diff --stat 44283ffc5..HEAD -- apps/reading-advantage",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.log"
+  ],
+  "changed_files": [],
+  "files_audited": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "apps/reading-advantage/components/switchers/locale-switcher.tsx",
+    "apps/reading-advantage/components/session-sync-redirect.tsx",
+    "apps/reading-advantage/components/signin-error-handler.tsx",
+    "apps/reading-advantage/i18n/namespaces.ts",
+    "apps/reading-advantage/i18n/routing.ts",
+    "apps/reading-advantage/components/providers/namespace-messages.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.test.tsx",
+    "apps/reading-advantage/proxy.ts",
+    "apps/reading-advantage/app/[locale]/not-found.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/level/page.tsx",
+    "apps/reading-advantage/configs/locale-config.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The production diff since d529e69cc is only the unknown-layout guard in locale-provider.tsx:21-22 and namespaces.ts:176-181, and walk-fixtures.md:25,27 match proxy.ts:117-193 and level/page.tsx:23-29, with two Nit wording gaps at walk-fixtures.md:25,32-34 (C3R-1, C3R-2)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "providers.test.tsx:325-356 probes every reachable client inventory site per locale, :211-216 and :297-301 open LocaleSwitcher with pointerDown and assert 'English', and red-tests-2-3.md:140-155 records 14 breakage proofs that each failed the named test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff d529e69cc..44283ffc5 under Reading lists only locale-provider.tsx, namespaces.ts and the test locale-provider.test.tsx, and baseline..audited_head changes no catalogue, layout, route or package file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "heavy-run jest --runInBand i18n-namespaces components/providers exited 0 with 4 suites and 60 tests, and every claim cites file:line, except two small walk-fixture wording errors (C3R-1, C3R-2)."
+    }
+  ]
+}

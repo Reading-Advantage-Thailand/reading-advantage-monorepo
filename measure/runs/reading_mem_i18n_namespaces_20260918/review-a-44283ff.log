@@ -1,0 +1,32 @@
+Review A correctness and architecture audit. Run 11302. Track reading_mem_i18n_namespaces_20260918, Phase 2: Reading Advantage, round 3.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: b7462b25d9ea88eab0366e744d07e64437b39533. Audited head: 44283ffc5305780123af91bfb31cea1bf2143c9c. Checkout HEAD equaled audited head at audit start; another session moved HEAD to d909394a5 during the audit with no Reading change.
+
+Summary: The round 2 Blocker A2-4/C2-1 is fixed. providers.test.tsx adds an inventory-derived probe loop, real consumers, a pointer-opened LocaleSwitcher menu, the exceptional SignInErrorHandler state and a sibling render. Earlier assertions were strengthened, not weakened. Production meaning is unchanged since 538f90543. Three spot mutation rows fail only their named title. mutations.mjs --check reading fails only on the revision pin at dcaf583de. Two late nits remain. Verdict pass.
+
+Checked:
+- A2-4/C2-1 fixed: the loop reads scanReadingApp().inventory() at providers.test.tsx:326 and probes every path-bearing reachable client site and path alternative across five locales, with ICU arguments from the effective template and text plus errors compared against the full control.
+- Breakage proofs: red-tests-2-3.md:140-155 lists 15 temporary breaks across 14 table rows. I read each proof and verified three mutation rows: gap fails at providers.test.tsx:567, partition fails at providers.test.tsx:450, unknown fails at source.test.ts:165. No other test failed.
+- Earlier assertions: no assertion was weakened since d529e69cc; replaced checks are stronger.
+- Mutations: the 19 rows sit at dcaf583de. The only test diff to HEAD is the AppLayout home nav fixture fix in 6ae5d0532, which belongs to no row title.
+- Production and scope: Reading production is unchanged since 538f90543. No package, lockfile, config or catalogue file changed. No Thai line was added.
+- Tests: heavy-run jest i18n-namespaces plus locale-provider exits 0 with 60 tests.
+- Residuals: two late nits (A2R3-1 empty wrapper site path list; A2R3-2 group-level probes for dynamic-key objects).
+
+Role gate exact output (exit 0):
+PASS: review-a gate passed
+
+MEASURE_AGENT_RESULT
+run_id: 11302
+role: review-a
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: none
+tests_run: heavy-run jest i18n-namespaces plus locale-provider 60 passed; three spot mutation rows gap, partition and unknown each fail only the named title; mutations.mjs --check reading exit 1 only for the revision pin
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-44283ff.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-44283ff.log
+plan_updates: none
+known_failures: none blocking; late nits A2R3-1 and A2R3-2
+handoff: Verdict pass. Accept the round 3 Reading test remediation. Record the two late nits in the review record; no Green retry needed.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

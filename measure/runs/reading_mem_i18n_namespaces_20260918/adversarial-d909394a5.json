@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "status": "pass",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "audited_head_sha": "d909394a5f25f1d7515514aceedce11b9050b73b",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "pass",
+  "summary": "The Phase 2 Reading implementation holds against all seven requested attacks. An unlisted dynamic scope (template literal over an unknown function or a parameter) is classified unresolved and fails the unknown-scope assertion; A4 has a non-empty site check. Two in-memory mutations (I18N_MUTATION=entry and map) fail their named source tests without production edits. mergeMessages throws on a conflicting leaf at depth and on numeric and empty-string leaves, keeps numeric, empty-string and ICU plural leaves byte-identical, and does not mutate inputs. Routing locales select all layout entries without failure when paths are absent. namespacesFor throws the clear error for nope and for inherited ids (toString, constructor, hasOwnProperty, __proto__, valueOf). Reading cn keeps its top-level lesson and genreEngagement gaps as absent paths that selection skips, and the gap parity test passes. One extra probe found a hardening gap: mergeMessages and pick read inherited Object.prototype keys, so a child message key named toString throws a false conflict and a __proto__ key is not stored as an own key. No current catalogue uses such keys. This is a nonblocking Nit (N1), not a defect in delivered behavior. No production file changed and the temporary probe test was deleted.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] adversarial-testing: apps/reading-advantage/components/providers/namespace-messages.tsx:25-28 reads `out[key]` without an own-property check, so mergeMessages({}, { toString: \"child text\" }) throws `conflicting message leaf at toString` even though the parent holds no such key. A related assignment at apps/reading-advantage/i18n/namespaces.ts:209,212 would drop or prototype-set a message key named `__proto__`. Fix: test `Object.prototype.hasOwnProperty.call(out, key)` before comparing inherited, and copy keys with Object.defineProperty or a null-prototype object. Observable failure: the probe test expects no throw from mergeMessages({}, { toString: \"x\" }) and gets the conflict error. No locale file in apps/reading-advantage/locales or apps/primary-advantage/messages has a key named toString, constructor, hasOwnProperty, valueOf or __proto__, so no delivered catalogue triggers it."
+  ],
+  "evidence": [
+    "Provenance: HEAD at start and at finish is d909394a5f25f1d7515514aceedce11b9050b73b. git diff --stat 538f90543..HEAD -- apps/reading-advantage excluding __tests__ and test-support is empty, so Reading production code is unchanged since 538f90543. apps/primary-advantage is ignored (Phase 3).",
+    "Baseline focused run: heavy-run pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces --reporter=dot exited 0 with 3 suites and 55 tests passed.",
+    "Attack 1 (unlisted dynamic scope) held: a temporary Jest probe classified `useTranslations(`\\`${buildPrefix()}.lessonPage\\``)` and `useTranslations(scope)` as cls unresolved; assertNoUnresolved threw an unresolved-site error. A template literal over a finite local const resolved and passed (control). scan.ts:1280 classifies an unresolved getTranslations as server-only, by design.",
+    "Attack 2 (in-memory map mutation) held: with I18N_MUTATION=entry, 'matches every layout entry exactly' failed at source.test.ts:44 on the extra pages.__unusedFixture (entry-exit=1). With I18N_MUTATION=map, 'covers student prefixes' failed at source.test.ts:84 on the dropped pages.student (map-exit=1). No production file was edited; the hooks only change in-memory copies.",
+    "Attack 3 (conflicting leaf) held: mergeMessages({pages:{student:{title:'p'}}}, {pages:{student:{title:'c'}}}) threw 'pages.student.title'; nested numeric conflict threw 'a.b'.",
+    "Attack 4 (routing locale absent from a selection) held: for all 5 localeConfig.locales and all 11 layout entries, selectMessages returned an object without throwing; absent paths are skipped. The baseline run includes 'matches the control on recorded locale gaps' and passed.",
+    "Attack 5 (unknown and inherited layout ids) held: namespacesFor('nope') and namespacesFor('toString'|'constructor'|'hasOwnProperty'|'__proto__'|'valueOf') each threw `unknown layout id: <id>; valid ids: <all 11 ids>` via the own-property guard at i18n/namespaces.ts:178.",
+    "Attack 6 (numeric, empty-string and ICU plural leaves) held: mergeMessages kept {a:{zero:0,empty:'',nested:{n:12},other:7,empty2:'',plural:'{count, plural, one {# item} other {# items}}'},keep:'parent',added:{plural}} byte-identical, left both inputs unchanged, and threw on conflicting numeric and empty-string leaves.",
+    "Attack 6b (extra probe, prototype keys) found N1: mergeMessages({}, { toString: 'child text', hasOwnProperty: 'x' }) threw 'conflicting message leaf at toString', contradicting the documented @throws condition. Recorded as a nonblocking Nit; no catalogue key uses these names.",
+    "Attack 7 (Reading cn gaps) held: en has top-level lesson and genreEngagement; cn lacks both at top level (cn.ts:3457 and :3576 nest them under components). selectMessages(cn, ['lesson.definition','genreEngagement.genres']) returned {} without throwing; the (student)/student selection was non-empty; layoutNamespaces entries do not list the top-level groups. No catalogue file changed.",
+    "A4/A7/A5 checks: scan tests assert a non-empty site list before exclusions; source.test.ts rejects unknown scopes with assertNoUnresolved and a non-empty clientSites check; no markers-consistent or refutation filter script exists in this repo (not applicable); plan.md has no 'all checks pass' or 'PASS=N, FAIL=0' claim.",
+    "Cleanup: the temporary test apps/reading-advantage/__tests__/i18n-namespaces/adversarial-scratch.test.ts was deleted; git status --short apps/reading-advantage is empty at d909394a5."
+  ],
+  "commands": [
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && T=measure/tracks/reading_mem_i18n_namespaces_20260918 && pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces --reporter=dot' : exit 0, 3 suites, 55 tests passed",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/adversarial-scratch --reporter=verbose' : exit 1, 1 failed (A6b) and 8 passed; scratch file deleted after the run",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... I18N_MUTATION=entry pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/source -t \"matches every layout entry exactly\" --reporter=verbose; echo \"entry-exit=$?\"; I18N_MUTATION=map pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/source -t \"covers student prefixes\" --reporter=verbose; echo \"map-exit=$?\"' : entry-exit=1 at source.test.ts:44; map-exit=1 at source.test.ts:84",
+    "git diff --stat 538f90543..HEAD -- apps/reading-advantage ':!*__tests__*' ':!*test-support*' : empty",
+    "git status --short apps/reading-advantage : empty after cleanup"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-d909394a5.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-d909394a5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All seven requested attacks held at namespaces.ts:178, namespace-messages.tsx:22-30 and scan.ts:1280; N1 is a prototype-key hardening gap at namespace-messages.tsx:25-28 with no catalogue trigger."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Both in-memory mutations failed their named tests (source.test.ts:44 with I18N_MUTATION=entry; source.test.ts:84 with map) and the temporary probe proved unresolved scopes throw."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git status --short apps/reading-advantage is empty and git diff --stat 538f90543..HEAD for Reading production files is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each attack has a recorded command result or file:line; the baseline run exited 0 with 55 passed and the probe run recorded exact error text."
+    }
+  ]
+}

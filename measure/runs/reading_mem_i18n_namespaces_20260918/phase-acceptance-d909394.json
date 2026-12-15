@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "audited_head_sha": "d909394a5f25f1d7515514aceedce11b9050b73b",
+  "status": "pass",
+  "summary": "Acceptance audit of Phase 2 (Reading Advantage) of reading_mem_i18n_namespaces_20260918 at audited HEAD d909394a5f25f1d7515514aceedce11b9050b73b, phase base b7462b25d9ea88eab0366e744d07e64437b39533, run in the main checkout. Verdict: pass. Every Phase 2 task (2.1, 2.2, 2.3, 2.4) and the Phase 2 manual verification line is [x] in the committed plan, and all 28 SHAs named in those tasks exist as commits and are ancestors of the audited HEAD. Every applicable role of strategy section 13 holds a passing result: Review A round 3 PASS and Review C round 3 PASS at 44283ffc5 (both gate lines PASS in their logs; Review C's gate ran at d909394a5), Review B not applicable per the strategy (no auth, data or input path changes), adversarial testing PASS with its JSON bound to the audited HEAD d909394a5 itself, and UX browser review is Phase 4 only per the strategy with Task 4.3 present in the plan. Verified green at HEAD: the Phase 2 test command exits 0 with 4 suites and 60 tests. The measurement commands and the mutation check exit 1 at HEAD only on revision pins, judged as the pattern the plan itself records for Primary (plan line 277): the local untracked capture sits at 7e9cf35fa and the 19 mutation rows at one revision dcaf583de; at those pinned revisions assert-groups, compare and the mutation check all exit 0 (T-1, T-2, T-3 hold; comparison numbers identical to the committed after.md runs at 38bd54152), the only Reading change since the pins is one test-file line, and Task 4.1 reruns capture, rows and checks at one final head. Scope is clean: the phase diff outside apps/reading-advantage, apps/primary-advantage (Phase 3) and measure/ is empty; no dependency change; the only Thai text in the diff is a removed fixture line. No Blocker or Major is open, so the phase is accepted.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N-acc-1 [Nit] phase-acceptance: The revision pins at the audited HEAD are stale by design and fail closed. node measure.mjs --assert-groups --app reading and --compare --app reading exit 1 with 'reading: stale capture: revision 7e9cf35fa..., checkout d909394a5...' because captured-reading.json is an untracked local artifact last written at 7e9cf35fa (providers.test.tsx:814-815 stamps git rev-parse HEAD on every capture run), and mutations.mjs --check reading exits 1 with 'row revision dcaf583de... differs from d909394a5...' on all 19 rows. Judged not a blocker: (a) the capture is untracked and outside the audited head; (b) both tools pin revisions by design (fail-closed); (c) at the pinned revisions all three commands exit 0 (assert-groups: 475 cases, T-1 and T-2 hold in every locale; compare: T-3 holds, no case grows; mutation check: 'mutation check ok: 19 rows valid for reading at dcaf583de'); (d) git diff 7e9cf35fa..HEAD over apps/reading-advantage is one test file (providers.test.tsx, +10/-4, probe args and a nav fixture; the capture-writing code is unchanged), and dcaf583de..HEAD is one line of the same file; (e) the committed evidence records the passing runs (after.md at candidate 38bd54152, exit 0; the Task 2.4 mutation rows at 38bd54152 confirmed in the file as committed at 30eb3d7b8); and (f) Task 4.1 repeats the measurement on the final candidate and replaces after.md (after.md header; plan lines 224 and 277 record the same pattern for Primary). No action in this phase; Task 4.1 owns the rerun at one head.",
+    "N-acc-2 [Nit] phase-acceptance: The five late Nit findings of the phase (A2R3-1 and A2R3-2 from review-a round 3, C3R-1 and C3R-2 from review-c round 3, N1 from adversarial testing) are not recorded in measure/tech-debt.md; the file holds no entry for this track. Open follow-up for the closeout: record them there. N1 was spot-verified in code (namespace-messages.tsx:24-29 reads out[key] without an own-property check, so an addition key named toString hits the inherited function and throws 'conflicting message leaf at toString'). Not a blocker: all five are Nits on already-passing rounds, and the brief assigns the recording to the closeout.",
+    "N-acc-3 [Nit] phase-acceptance: The measure/tracks.md row for this track still reads 'Spec written; spec review next.' under the [~] header started 2026-12-14, while the track is mid Phase 3 with Phases 1 and 2 accepted. The row makes no false resolution claim (A6 clean), but the status line is stale. The PM board check owns the update; no action in this phase.",
+    "N-acc-4 [Nit] phase-acceptance: The adversarial result log adversarial-d909394a5.log does not record its own role-gate PASS line (unlike the review-a and review-c round 3 logs, which record 'PASS: review-a gate passed' and 'PASS: review-c gate passed'). The JSON carries the full identity binding (role measure-adversarial-testing, status pass, audited_head_sha d909394a5, retry_recommendation none), and this acceptance ran the adversarial role-gate mechanically with PROJECT_TESTS and the heavy-run runner to confirm it. Recording hygiene only; no action required."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returns d909394a5f25f1d7515514aceedce11b9050b73b, equal to the audited_head_sha of the brief, and the phase base b7462b25d9ea88eab0366e744d07e64437b39533 is an ancestor. The working tree holds only the Phase 3 Red session's uncommitted plan.md edit (Task 3.3 [x] to [~], Phase 3 content only) and untracked capture files (captured-reading.json, captured-primary.json, scan-reading.json, scan-primary.json); neither is part of the audited head and neither is judged.",
+    "Task SHAs: all 28 SHAs named in the Phase 2 tasks pass git cat-file -t = commit and git merge-base --is-ancestor HEAD: Task 2.1 (46616fd7f, 403dcd7b3, c2eae4b88, 742fc319f, 8c8ffca18, 1caf895d1, 881d58706, dbf46ad36), Task 2.2 (841b12841, afe2483b1), Task 2.3 (d2d3c16d4, 968386297, 5c4561ff8, 66da080b0, 3d447a341, c6b70de3f, c15e60450, 7bb2f012e, 4acf6a468, 93899722b, 8c47f187b, edb24a000, 7e9cf35fa, dcaf583de, 6ae5d0532), Task 2.4 (29a729170, f6133e6af), the manual line (b234571). The remediation commits cited by the brief (66da080b0, 05a2b450f, dcaf583de, 6ae5d0532, dff57af94, 44283ffc5; 65b3589d3, afe2483b1, 2df6031ff, 3d31aa5c7) and the evidence commits 38bd54152, 538f90543, 4567bfb75, d529e69cc are also ancestors.",
+    "Manual verification line: 'Task: Measure - User Manual Verification Phase 2: Reading Advantage' is [x] at b234571 with the agent jsdom evidence: phase2-verification.md at b234571 records th and vi over student/dashboard, student/read and student/lesson/[articleId] with 0 differences, 0 empty labels, 0 raw keys and 0 next-intl errors across all six rows; the plan closes the check on the agent comparison with browser evidence deferred to Task 4.3, so no Phase 2 line waits for a person.",
+    "Role coverage per strategy section 13: Security review 'No, with one check' (the phase review covers the guard-before-provider check); UX/API review yes (API only); Adversarial yes; Browser review 'Yes, Phase 4 only' with Task 4.3 named, and Task 4.3 exists in plan.md (line 302 area, referenced at 175/181/185/234/285). Review A round 3 (review-a-44283ff.json: role review-a, status pass, audited 44283ffc5, blocking [], retry none, log line 'PASS: review-a gate passed') and Review C round 3 (review-c-44283ff.json: status pass, audited 44283ffc5, log line 'PASS: review-c gate passed', its gate run at HEAD d909394a5) are the applicable review results; Review B has no result by strategy. Adversarial (adversarial-d909394a5.json: role measure-adversarial-testing, status pass, audited_head_sha d909394a5, seven attacks held, Nit N1, retry none) audits the exact audited HEAD.",
+    "Prerequisite applicability (test-only-commit rule): the four commits between the review head 44283ffc5 and the audited HEAD d909394a5 (5d081d1cf, df59fab8a, f37a16dd5, d909394a5) touch only files under measure/, so the implementation content the reviews audited is unchanged; the adversarial result audits d909394a5 directly. This acceptance records the exact HEAD it accepted (d909394a5) and the measure-only commits it allowed.",
+    "Red 2.1: red-tests-2-1.md records the initial Red run at 4567bfb75 failing with the named selection titles (line 46) and the retry: corrected tests in a temporary worktree at b7462b25d fail with named selection defects at the baseline and pass on Green 841b12841 (line 61) - the expected retry pattern (a corrected Red command passing on Green's code is why the retry mid-red gate fails; the first failing evidence at 4567bfb75 stands). Red 2.3: red-tests-2-3.md records the diagnostic-only Red failure, the pinned mutation proof at 05a2b450f, and the round 3 remediation with 60 focused tests passing; the Task 2.3 gate failure was attributed to a test-support path classifier and is recorded.",
+    "Green: jr-green-30eb3d7.json (run 11240) records Task 2.4 complete with all Reading checks passing at 38bd54152 (targeted Jest, capture, assert-groups, compare, 19 mutation rows, --check exit 0), head_at_gate 30eb3d7b8, committed at d529e69cc 'chore(measure): record Green run 11240 Task 2.4', which the brief's 'Green gate PASS at d529e69cc' names. The file as committed at 30eb3d7b8 holds 19 rows all at revision 38bd54152, so the plan's '--check reading exit 0' claim at 38bd54152 matches its recorded reality (A5 clean).",
+    "Phase 2 test command at the audited HEAD through heavy-run.sh: 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers' exits 0 with 4 suites and 60 tests passed, matching the Task 2.3 round 3 claim of 60 focused tests.",
+    "Measurement at the pinned capture revision through heavy-run.sh: 'node $T/measure.mjs --assert-groups --app reading --revision 7e9cf35fa...' exits 0 ('assert-groups ok: exact groups, no forbidden path, T-1 and T-2 hold in every locale; 475 cases checked; 165 in the student chain; each (student)/student case holds pages.teacher.AssignmentPage') and '--compare --app reading --revision 7e9cf35fa...' exits 0 with 'T-3 holds: no case grows in raw or gzip bytes' and a per-locale table whose numbers (for example en candidate raw 5,240,503, gzip 1,492,404) are identical to the committed after.md table recorded at candidate 38bd54152.",
+    "Mutation evidence: mutations-reading.json holds 19 rows all at revision dcaf583debb1d6da2204cca1db12ec45cab1dcb3; 'node $T/mutations.mjs --check reading' at HEAD exits 1 with 19 'row revision dcaf583de... differs from d909394a5...' lines (expected pin mismatch); 'node $T/mutations.mjs --check reading --revision dcaf583de...' exits 0 with 'mutation check ok: 19 rows valid for reading at dcaf583de...'. The row-revision history across commits (38bd54152: rows at 38bd54152 via 30eb3d7b8; c15e60450: rows at 05a2b450f pinned proof; dff57af94: rows at dcaf583de) shows each generation was recorded at one revision and checked there.",
+    "A5 (false-claim text): the plan's Phase 2 evidence claims were checked against committed reality. Task 2.4's '--check reading exit 0' at 38bd54152 is backed by the file state at 30eb3d7b8 (19 rows at 38bd54152). The 60-test focused count matches the HEAD re-run. Task 2.2's 59-passed count is recorded at its own commit (jr-green-62e4c7c.json evidence). No current-phase plan claim contradicts a re-run result.",
+    "Scope: 'git diff --stat b7462b25d..d909394a5 -- . :(exclude)apps/reading-advantage :(exclude)apps/primary-advantage :(exclude)measure' is empty, so every phase commit touches only the Reading app, the Primary app (Phase 3's own acceptance) or measure/. No package.json or lockfile path appears in the phase diff (no dependency change). The only Thai text in the phase diff is the removed fixture line [\"th\", \"...\"], replaced by a raw-key probe in a test; no added line carries Thai characters.",
+    "A6 (registry overstatement): the measure/tracks.md row for this track claims no resolution beyond the track link and a one-line summary; nothing in it is false. Its stale status line is N-acc-3.",
+    "A3/A4/A7 spot checks: no Phase 2 claim rests on an unlabeled digit parse; the Phase 2 plan section holds four [x] tasks plus one [x] manual line (no vacuous zero-marker pass applies); the measurement tools' exact-group assertions passed at the pinned revisions, so no banned-term filter dropped real hits in the verified runs."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> d909394a5f25f1d7515514aceedce11b9050b73b (equal to the audited HEAD)",
+    "for each of 28 task SHAs: git cat-file -t <sha> = commit and git merge-base --is-ancestor <sha> HEAD -> all OK",
+    "git diff --stat b7462b25d..d909394a5 -- . ':!apps/reading-advantage' ':!apps/primary-advantage' ':!measure' -> empty",
+    "git diff b7462b25d..d909394a5 | grep '^+' with a Thai-range match -> no added Thai line; one removed fixture line [\"th\", ...] in a test",
+    "git diff --stat b7462b25d..d909394a5 --stat | grep package/lockfile -> empty (no dependency change)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers' -> exit 0, 4 suites, 60 tests",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... node $T/measure.mjs --assert-groups --app reading' -> exit 1, 'reading: stale capture: revision 7e9cf35fa..., checkout d909394a5...' (N-acc-1)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... node $T/measure.mjs --assert-groups --app reading --revision 7e9cf35fa...' -> exit 0, T-1 and T-2 hold, 475 cases, 165 in the student chain",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... node $T/measure.mjs --compare --app reading --revision 7e9cf35fa...' -> exit 0, T-3 holds, table identical to after.md at 38bd54152",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... node $T/mutations.mjs --check reading' -> exit 1, 19 'row revision dcaf583de... differs from d909394a5...' lines (expected pin mismatch, N-acc-1)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... node $T/mutations.mjs --check reading --revision dcaf583de...' -> exit 0, 'mutation check ok: 19 rows valid for reading at dcaf583de...'",
+    "python3 measure_interphase_checks.py role-gate --role adversarial-testing ... (with PROJECT_TESTS and --runner heavy-run.sh) -> PASS (gate of the adversarial result confirmed mechanically)",
+    "python3 measure_interphase_checks.py role-gate --role phase-acceptance ... (the acceptance's own gate, run after this artifact was finalized)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-d909394.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-d909394.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The Phase 2 command exits 0 with 60 tests at the audited HEAD, T-1, T-2 and T-3 hold at the pinned capture, and the seven adversarial attacks held, so the split does what the spec says with the edges probed."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Each claim has failing-first evidence: Red 2.1's named failures at 4567bfb75, Red 2.3's diagnostic-only failure, and 19 mutation rows valid at one pinned revision ('mutation check ok: 19 rows valid for reading at dcaf583de...')."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The phase diff outside apps/reading-advantage, apps/primary-advantage and measure/ is empty; the only Reading change after the capture pin is one test-file line; no dependency change and no added Thai text."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim in this result carries a command result or a file:line, including the pinned-revision re-runs and the historical row states read from git show."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Their round 3 pass matches my re-checks: 60 focused tests pass at HEAD, no blocking findings remain, and their two LATE nits (A2R3-1, A2R3-2) are real but nonblocking test-scope observations."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Their round 3 pass holds and their gate ran at the audited HEAD d909394a5 ('PASS: review-c gate passed' in the log); their redirect nits C3R-1/C3R-2 cite proxy.ts lines and stay nonblocking."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Their result binds to the exact audited HEAD d909394a5 with seven attacks held; I verified their N1 claim in namespace-messages.tsx:24-29 and confirmed their role-gate passes with the required PROJECT_TESTS and runner."
+    }
+  ]
+}

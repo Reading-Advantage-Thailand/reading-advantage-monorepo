@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "fail",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "audited_head_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "fail",
+  "summary": "The Reading product code for FR-1 to FR-3 is correct. All 11 layouts pass the right layout id. layoutNamespaces equals the independent scan. Every scanned client path is covered by its chain. selectMessages keeps catalogue order and skips absent paths. mergeMessages rejects conflicting leaves and keeps siblings, locale and time zone. The root sends explicit messages and nested layouts send only additions. Catalogues and dependencies are unchanged. after.md T-1 and T-3 numbers reproduce exactly with measure.mjs --revision 38bd54152. Jest i18n-namespaces plus locale-provider gives 55 passed and check-types exits 0. The Phase 2 test guards have Major gaps. reconstructs the locale never calls selectMessages and is tautological. rejects unknown scopes never scans production. excludes other teacher paths passes on an empty selection. FR-4 probes and shared consumer tests required by plan Task 2.3 are absent from the committed suite. Verdict fail under the rule that pass requires no Blocker or Major.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A2-1 [Major] review-a: apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx:217-230 reconstructs the locale is tautological for the production selector. It checks only that selectMessages and layoutNamespaces exist at line 224. It then calls the local partitionMessages helper (lines 466-482) with map paths and reassembles; both operations ignore selectMessages. A selector that returns {} or drops pages would pass this test, and matches the exact route subset (lines 248-275) uses selectMessages for both expected at line 259 and actual context, so it misses the same selector defect. Only components/providers/locale-provider.test.tsx checks one simple (index) case. The r-partition hook swaps values in the local selected copy, not the production selection. Fix: compute selected = selectMessages(effective, map[id]), assert selected equals the independent partition side, compute the complement independently, reassemble selected plus complement in catalogue order and compare JSON.stringify with effective, and apply mutateTree(partition, selected, complement) to that production-selected tree.",
+    "A2-2 [Major] review-a: apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx:204-215 excludes other teacher paths passes on an empty or root-only student selection (A4). Line 212 treats an absent pages.teacher as zero siblings, and line 214 checks top-level keys for admin, system and systemLicense, but those paths live under pages and never occur at top level. The test does not assert pages.student or pages.teacher.AssignmentPage exists, and test-strategy.md:241 requires each exclusion test to assert the captured chain is non-empty first. Fix: assert the selected student context is non-empty and holds pages.student and pages.teacher.AssignmentPage, then assert pages.admin, pages.system and pages.systemLicense are absent from student.pages with whole dot paths.",
+    "A2-3 [Major] review-a: apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts:113-118 rejects unknown scopes never scans production. It calls mapOrFail, then mutateRows on one synthetic unresolved row and asserts that row keeps cls unresolved. It never calls scanReadingApp().inventory() or assertNoUnresolved (exported at test-support/i18n-namespaces/scan.ts:1600). A production unresolved or unbounded site has empty prefixes, so it adds nothing to any layout entry and matches every layout entry exactly still passes. The r-unknown hook filters the synthetic row input, not the scanner. Fix: import assertNoUnresolved, call it on inventory().sites, assert zero unresolved sites and that every client site prefix maps to a chain entry; keep a fixture case through scanFixture for the scanner path.",
+    "A2-4 [Major] review-a: apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx has no inventory-derived hook probes and no shared or unscoped consumer renders. The only probes are MissingPagesProbe (lines 294-322) and renderGapProbe (lines 376-396), both for pages.student.lessonPage. Plan Task 2.3 line 218 says add FR-4 probes and shared component tests to the same suite. test-strategy.md section 3 describes probes that call the real hooks with valid ICU arguments from inventory.md and compare output and onError lists with the full control. phase2-verification.md records a temporary uncommitted jest file for th and vi on 3 routes only. Fix: add committed probes that render the real shared consumers under the split chain and the full control, such as RatingPopup both branches, AssignDialog through student/read, AppLayout and UserAccountNav role branches, and UserSignInForm, and compare visible text and onError lists.",
+    "A2-5 [Minor] review-a: apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts:87-98 finds raw and rich paths is vacuous for production. Reading has no raw or rich production sites (scan-reading.json records method call for all 2398 sites), so expected at line 96 is empty and arrayContaining([]) at line 97 always passes. Line 94 only checks that mutateRows returns the hardcoded fixture rows unchanged; the r-methods hook fails that fixture assertion. Fix: run the raw/rich fixture through scanFixture to check scanner classification, and assert explicitly that Reading production has zero raw and rich sites or require rows.length greater than zero when such sites exist.",
+    "A2-6 [Minor] review-a: Several mutation rows and normal-run assertions exercise test fixtures or duplicated helper logic, not production behavior. source.test.ts:100-106 excludes server translations compares mutatePaths(server, client, server[0]) with client; with the hook off this returns client itself and asserts nothing, and only the first server prefix is exercised under the hook. source.test.ts:62-70 applies the dynamic hook to hardcoded fixturePaths, not the production rows or map. source.test.ts:126-133 applies the variable hook to a synthetic [variableScope] array, not the production map. providers.test.tsx:338-339 asserts a mutated copy equals split.messages; the r-gap hook fails on top-level lesson absence, not through the gap probe. providers.test.tsx:281 and 287 compare mergeMessages to the duplicated mergeAdapter; the conflict and merge hooks only alter mergeAdapter. Fix: apply each hook to real inventory/map/context inputs and assert production results directly, for example an explicit not-contains check for every server-only prefix and rendering changed split messages through renderGapProbe.",
+    "A2-7 [Minor] review-a: apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx:174-180 nestedProviderLayouts only regex-checks that each nested layout file contains LocaleProvider or NextIntlClientProvider. No committed test checks the layout id prop in the 10 nested layout files; renderSplitRoute (lines 431-446) builds provider chains from directory names, not from layout files. A wrong layout prop in a layout file would pass all app tests. All 11 layout files currently pass the correct id in the audited diff. Fix: assert each layout file passes its directory layout id to LocaleProvider and the root layout passes root.",
+    "A2-8 [Minor] review-a: measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md Task 2.4 evidence says the Task 2.1 command exited 0 with 55 passed. The Task 2.1 command pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces gives 3 suites and 51 tests. The 55 count includes components/providers/locale-provider.test.tsx (4 suites). Fix: state 51 passed for the Task 2.1 command or name the combined command.",
+    "A2-9 [Nit] review-a: apps/reading-advantage/components/providers/locale-provider.test.tsx adds a new Thai fixture value [\"th\", \"เล่น\"] in the new root-selection test. Spec non-goals say add no Thai or other wording, and R-7 says Daniel controls Thai wording. The value duplicates an existing fixture and changes no UI text. Fix: reuse a neutral placeholder in the new fixture table or share the existing table."
+  ],
+  "evidence": [
+    "git rev-parse HEAD at the start of the audit gives 179d7517912c30f082ff98fbb7f82e40183224e3; git diff d529e69cc..HEAD -- apps/reading-advantage is empty, so Reading at HEAD equals audited_head_sha d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Primary dirty files were ignored.",
+    "Scope: git diff --name-only b7462b25d..d529e69cc contains only apps/reading-advantage/ and measure/ paths. No package.json, pnpm-lock.yaml, pnpm-workspace.yaml, next.config, Dockerfile or locales/ file changed.",
+    "Correctness FR-1: i18n/namespaces.ts:4-15 defines the exact 11 LayoutId values and line 34 layoutNamespaces equals the independent scan entry per layout after the documented pages.teacher.AssignmentPage refinement. selectMessages (lines 191-216) walks catalogue entries in order, skips absent paths and returns {} for an empty list. namespace-messages.tsx:17-31 deep-merges siblings and throws on a differing inherited leaf at line 27. NamespaceMessages (lines 38-47) reads useMessages, useLocale and useTimeZone and passes merged messages with unchanged locale and time zone.",
+    "Correctness FR-2: components/providers/locale-provider.tsx:20-28 calls selectMessages(await getMessages({ locale }), layoutNamespaces[layout]) and returns NextIntlClientProvider with explicit messages and timeZone Asia/Bangkok for root, or NamespaceMessages with only the selected additions for nested layouts. Root layout app/[locale]/layout.tsx passes layout=root. All 10 nested layout diffs pass their matching layout id and keep guards before the provider (admin, system and teacher requireRole; student requireUser and subscription; role-selection redirect; index user load).",
+    "Correctness FR-2 coverage: a script compared every Reading scan site path against the chain union of the layout map; 0 of the 1987 client site paths are uncovered after applying the AssignmentPage exception. Unused translator variables in 10 grep-only files were checked manually and never call their translator. Unreachable hook files (28 files) were checked as legacy or test-only imports.",
+    "Correctness T-1 and T-3: node measure.mjs --assert-groups --app reading --revision 38bd54152 exits 0 (475 cases, 165 student-chain, exact groups in every locale). --compare exits 0 with raw and gzip totals identical to after.md: en 12,939,095 to 5,240,503 raw, th 24,496,795 to 9,991,170, cn 12,179,475 to 4,787,089, tw 12,190,210 to 4,902,690, vi 15,752,900 to 6,392,357, all gzip negative. Default revision HEAD gives stale capture because HEAD moved; --revision 38bd54152 is the capture revision committed in after.md.",
+    "Tests: heavy-run pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces exits 0 (3 suites, 51 tests). The same command plus components/providers/locale-provider.test.tsx exits 0 (4 suites, 55 tests). heavy-run pnpm --dir apps/reading-advantage check-types exits 0. No test failed.",
+    "Mutation records: mutations-reading.json holds 19 rows at revision 38bd54152; every row has named assertion failed, no otherFailed, no suiteError, unmutated passed. The rows prove failure for the hooks but some hooks act only on fixture copies; see A2-1 and A2-6.",
+    "Harness safety: jest.setup.ts:70 imports jest.i18n-route-diagnostic.ts. Its line 11 gates jest.doMock(use-intl/react) on testPath containing /__tests__/i18n-namespaces/, so other suites are not mocked; Jest has one module registry per test file. route-diagnostic.ts imports scanReadingApp once per test file and only runs that scan on a missing-message error. No leak seen.",
+    "Red and retry commits: 46616fd7f added the Red tests; 403dcd7b3 to dbf46ad36 fixed test defects after Green 841b12841; 5c4561ff8 to 29a729170 added runtime coverage and the diagnostic; 29a729170 and f6133e6af touched jest.config.ts and f6133e6af left no net change there. No production code changed after 841b12841. No Red assertion was weakened in the final files, but the final reconstructs the locale rewrite dropped the production selector call noted in A2-1.",
+    "Anti-patterns: A4 is present in excludes other teacher paths (A2-2) and finds raw and rich paths (A2-5). A5 is present in the plan Task 2.4 test count (A2-8). A1 and A3 do not apply. No hash or manifest was added. No workflow or dependency changed.",
+    "Manual verification: phase2-verification.md records zero differences for th and vi on student/dashboard, student/read and student/lesson/[articleId]. The note says the jest file was temporary and not committed, so it is not a suite guard (A2-4)."
+  ],
+  "commands": [
+    "git rev-parse HEAD : 179d7517912c30f082ff98fbb7f82e40183224e3; git diff d529e69cc..HEAD -- apps/reading-advantage : empty",
+    "git diff --stat b7462b25d9ea88eab0366e744d07e64437b39533..d529e69cca55f2a39926f8dc65e9607a8f23e0ef : 42 files, all under apps/reading-advantage and measure; git diff --name-only ... | grep -Ev '^(apps/reading-advantage/|measure/)' : no matches",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --assert-groups --app reading --revision 38bd54152dfa0044e34213172c8446aa7f537237 : exit 0; 475 cases, 165 student chain",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --compare --app reading --revision 38bd54152dfa0044e34213172c8446aa7f537237 : exit 0; table matches after.md",
+    "heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces' : exit 0, 3 suites, 51 tests passed",
+    "heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers/locale-provider.test.tsx' : exit 0, 4 suites, 55 tests passed",
+    "heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/reading-advantage check-types' : exit 0 (tsc --noEmit printed nothing)",
+    "python3 script over scan-reading.json and i18n/namespaces.ts : 0 uncovered client paths; 0 unresolved sites; all 11 map entries equal scan entries after the AssignmentPage exception",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-d529e69.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-d529e69.log : exit 1; FAIL: audit status must be pass, got 'fail'; no blocking_findings provided"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-d529e69.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-d529e69.log"
+  ],
+  "test_strategy_violations": [
+    "FR-2 partition guard: providers.test.tsx:217-230 reconstructs the locale never calls selectMessages and the assertion is tautological for the production selector.",
+    "FR-4 probes: providers.test.tsx has no inventory-derived hook probes or shared/unscoped consumer renders; plan Task 2.3 line 218 and test-strategy.md section 3 require them.",
+    "A4 anti-pattern: providers.test.tsx:204-215 excludes other teacher paths passes on an empty selection; test-strategy.md:241 requires a non-empty chain assertion first.",
+    "FR-3 unknown scopes: source.test.ts:113-118 does not scan production or call assertNoUnresolved on production sites."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "i18n/namespaces.ts:34-168 equals the scan entries, locale-provider.tsx:20-28 sends explicit root and selected additions, and all 11 layouts pass the right layout id; A2-7 notes wiring is not guarded by a test."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "reconstructs the locale (providers.test.tsx:217-230) never calls selectMessages, excludes other teacher paths (204-215) passes on an empty selection, rejects unknown scopes (source.test.ts:113-118) never scans production, and FR-4 probes are missing."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only b7462b25d..d529e69cc lists only apps/reading-advantage/ and measure/ paths with no dependency, lockfile, config or catalogue change; A2-9 notes one new Thai fixture value."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "measure.mjs --revision 38bd54152 reproduces after.md exactly and 55 tests plus check-types exit 0; plan Task 2.4 mislabels the Task 2.1 test count (A2-8) and the FR-4 probes exist only in the uncommitted phase2 check."
+    }
+  ]
+}

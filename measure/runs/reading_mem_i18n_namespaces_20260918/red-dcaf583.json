@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "measure-mid-red",
+  "status": "blocked",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2 Reading remediation, round 3",
+  "route": "openai/gpt-6-luna#high",
+  "run_id": "11251",
+  "round": 3,
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "538f905437449b7e7f5b2483c34d5bc34962d7f0",
+  "resulting_head": "dcaf583debb1d6da2204cca1db12ec45cab1dcb3",
+  "commits": [
+    "93899722b18c1becd34ccf3497503b00bf747019",
+    "8c47f187bb1b47f37d76053bd8e692708e629bc4",
+    "edb24a00090257cfdd534aebe18774b4cd64bcf1",
+    "7e9cf35fa67dc8040f6ff7917938252ae5e1fe00",
+    "dcaf583debb1d6da2204cca1db12ec45cab1dcb3"
+  ],
+  "commands": [
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers",
+      "exit_code": 0,
+      "result": "4 suites; 60 tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand",
+      "exit_code": 0,
+      "result": "242 suites and 1953 tests passed; 14 suites and 14 tests skipped"
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage check-types",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec eslint __tests__/i18n-namespaces/providers.test.tsx __tests__/i18n-namespaces/source.test.ts",
+      "exit_code": 0
+    },
+    {
+      "command": "I18N_CAPTURE_DIR=\"$PWD/$T\" pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers",
+      "exit_code": 0,
+      "result": "25 tests passed"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --assert-groups --app reading",
+      "exit_code": 0,
+      "result": "475 cases passed; 165 student-chain cases"
+    },
+    {
+      "command": "node \"$T/measure.mjs\" --compare --app reading",
+      "exit_code": 0,
+      "result": "No route grew in raw or gzip bytes"
+    },
+    {
+      "command": "pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces/providers --testNamePattern=\"checks every client hook site against its route control\"",
+      "exit_code": 0,
+      "result": "All reachable client hook paths matched their route controls"
+    },
+    {
+      "command": "Focused LocaleSwitcher assertion before the ArrowDown interaction was added",
+      "exit_code": 1,
+      "result": "Expected a translated item, received only Toggle Locale"
+    }
+  ],
+  "files": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md"
+  ],
+  "remaining_failures": [
+    "No uncommitted production breakage proofs were run. The heavy-run shell rejected the focused proof command with a no-task-in-progress guard error, even though measure_status reports Task 4.1 as [~].",
+    "No proof commit or final report commit exists."
+  ],
+  "handoff": "Run 11251: Exact question: Can I run the bounded, non-committed production mutations with Task 4.1 left [~], or should the guard be disabled for these focused proof runs? Options: (A) authorize the bounded mutations with the guard on, (B) authorize a guard-off run, (C) stop without proofs."
+}

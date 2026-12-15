@@ -1,0 +1,30 @@
+Adversarial pass log for Phase 2: Reading Advantage.
+Track reading_mem_i18n_namespaces_20260918. run_id 11304.
+HEAD at start and finish: d909394a5f25f1d7515514aceedce11b9050b73b.
+baseline_sha and phase_base_sha and role_base_sha: b7462b25d9ea88eab0366e744d07e64437b39533.
+Reading production diff since 538f90543 excluding tests and test-support is empty.
+
+Requested attacks:
+1. Unlisted dynamic scope: held. Template literal over unknown function and plain parameter scope are cls unresolved; assertNoUnresolved throws. Finite local const resolves (control).
+2. In-memory map mutation: held. I18N_MUTATION=entry failed 'matches every layout entry exactly' at source.test.ts:44. I18N_MUTATION=map failed 'covers student prefixes' at source.test.ts:84.
+3. Conflicting leaf: held. Real mergeMessages threw 'pages.student.title' and nested numeric 'a.b'.
+4. Routing locale absent from layout selection: held. All 5 locales x 11 layout entries select without throwing; absent paths skipped; gap parity test passes.
+5. Unknown and inherited layout id: held. namespacesFor threw the clear error for nope, toString, constructor, hasOwnProperty, __proto__, valueOf.
+6. Numeric, empty-string, ICU plural leaves: held. mergeMessages preserved bytes and did not mutate inputs.
+7. Reading cn gaps (top-level lesson, genreEngagement): held. cn lacks them at top level; selectMessages returns {} for absent paths without failure; map excludes them. Baseline jest i18n-namespaces: 3 suites, 55 tests passed.
+
+Extra probe 6b: mergeMessages({}, {toString:'x', hasOwnProperty:'x'}) threw 'conflicting message leaf at toString'. Nonblocking Nit N1 at namespace-messages.tsx:25-28 (own-property check missing); no catalogue key uses prototype names. Temporary probe file deleted; git status apps/reading-advantage is empty.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: pass
+run_id: 11304
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: none
+tests_run: heavy-run jest i18n-namespaces exit 0 (3 suites, 55 tests); temp probe exit 1 (1 failed, 8 passed, deleted); I18N_MUTATION=entry and map focused runs each exit 1 on the named test as expected
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-d909394a5.json, measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-d909394a5.log
+plan_updates: none
+known_failures: none
+handoff: Seven requested attacks held. Nonblocking Nit N1 notes prototype-key own-property hardening in namespace-messages.tsx:25-28. No production change; git status apps/reading-advantage is clean.
+END_MEASURE_AGENT_RESULT

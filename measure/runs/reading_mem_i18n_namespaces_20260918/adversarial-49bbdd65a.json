@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "status": "pass",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 3: Primary Advantage",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "baseline_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "role_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "audited_head_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "pass",
+  "summary": "The Phase 3 Primary implementation holds against all ten requested attacks. An unlisted useTranslations variable or template-literal scope is classified unresolved and assertNoUnresolved throws; the useMessages() exception admits only its one exact site. Seven I18N_MUTATION hooks (entry, map, audience, partition, fallback, unknown, conflict) each fail their named test. The real mergeMessages and NamespaceMessages render throw on a conflicting nested leaf. Selecting an overlayed vi public group after the overlay returns the English group, and the fallback hook fails 'keeps English public labels'. namespacesFor throws the clear error for nope and inherited keys. Numeric, empty-string and ICU plural leaves stay byte-identical and inputs stay unchanged. TeacherStudents is only in the student entry, and adding TeacherUi in memory to a student boundary makes measure.mjs --assert-groups fail with a forbidden path. Existing consumer, game, time-zone and gap tests pass. A root provider without an explicit time zone fails the exact time-zone assertion. The two order-word-game gaps stay recorded gaps. One observation: a getTranslations template-literal scope is classified server-only by the shared scanner core, the same as the accepted Phase 2 Reading behavior; it carries no client split risk. No production file changed and the temporary tests were deleted.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: HEAD at start and at finish is 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. git diff --stat fc352b82a..HEAD -- apps/primary-advantage is empty. git status --short apps/primary-advantage shows only two pre-existing untracked files (cloudbuild-backfill.yaml, scripts/seed-qa-users.ts); neither changed in this run.",
+    "Baseline focused run: heavy-run pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces --reporter=dot exited 0 with 3 files and 67 tests passed.",
+    "Attack 1 (unlisted dynamic scope) held for client sites: temporary test scanFixture classified useTranslations(scope) and useTranslations(`\\`${buildPrefix()}.Page\\``) as cls unresolved; assertNoUnresolved threw /unresolved translation site/. A getTranslations(`Lesson.${part()}`) fixture was classified cls server with reason 'server-only, prefix not needed: scope ... is not finite' (same shared scanner design accepted in Phase 2 Reading; no client split risk). The exception filter allows exactly one site (components/providers/namespace-messages.tsx, method factory, expr useMessages()); a second unresolved site in another file and a useTranslations(scope) in the same file both remain outside the allowed list, and a second useMessages() would fail the toHaveLength(1) check.",
+    "Attack 2 (in-memory entry mutations) held: I18N_MUTATION=entry failed 'matches every layout entry exactly' at source.test.ts:44; =map failed 'excludes admin groups' (expected ['Admin'] to equal []); =audience failed 'keeps both report audiences' at source.test.ts:67; =partition failed 'reconstructs the locale' (JSON.stringify mismatch); =fallback failed 'keeps English public labels'; =unknown failed 'rejects unknown scopes' (expected [] to have length 1); =conflict failed 'rejects conflicting leaves' (expected function to throw). Each run reported Test Files 1 failed with 1 failed on the named title.",
+    "Attack 3 (conflicting leaf) held: real mergeMessages({PublicSite:{title:'parent',description:'parent sibling'}},{PublicSite:{title:'child',footer:'child sibling'}}) threw 'conflicting message leaf at PublicSite.title' and left both inputs unchanged; render of NamespaceMessages under NextIntlClientProvider with the same conflict threw 'PublicSite.title'; a non-conflicting nested addition merged and kept parent siblings.",
+    "Attack 4 (Vietnamese overlay after selection) held: withPublicFallback(viSource, en) then selectMessages(effective, ['PublicSite']) returned {PublicSite: en.PublicSite} for every PUBLIC_NAMESPACES entry; selectMessages(viSource, ['PublicSite']) returned {} before the overlay. I18N_MUTATION=fallback failed 'keeps English public labels' (expected 70 keys to equal 75 keys).",
+    "Attack 5 (unknown and inherited layout ids) held: namespacesFor threw 'unknown layout id: <id>; valid ids: root, ...' for nope, toString, constructor, __proto__, hasOwnProperty and valueOf; namespacesFor('teacher') and namespacesFor('root') returned their entries.",
+    "Attack 6 (numeric, empty-string, ICU plural leaves) held: mergeMessages kept {count:0, empty:'', nested:{zero:0, blank:'', plural:'{count, plural, one {# item} other {# items}}'}} byte-identical via JSON.stringify, kept parent 'keep' sibling, did not mutate either input, and threw 'conflicting message leaf at count' and 'at empty' on conflict.",
+    "Attack 7 (TeacherStudents exception and T-2) held: layoutNamespaces['(student)/student'] holds TeacherStudents and no other Teacher* group; root and (student)/settings hold no TeacherStudents; the banned regex keeps TeacherStudents and rejects TeacherUi, TeacherAssignments, Teacher, teacher, Admin, System and PublicSite. A temporary copy of captured-primary.json with TeacherUi added in memory to a (student)/student boundary made measure.mjs --assert-groups --app primary --revision ebe12ba42a8c7104d0f62d0974203bd00440154c exit 1 with 'forbidden path TeacherUi.fixture' (baseline of the same command exited 0: 660 cases, 265 student chain).",
+    "Attack 8 (staff preview and game configurations) held: focused runs passed 'renders the staff StudentPageLayout preview with TeacherStudents through its route chain' (1 passed), 'renders both real GameHost reward configurations through the game route chain' (1 passed), 'covers both cloze scopes' (1 passed), and the baseline 67-test run includes the shared/exceptional/preview/sibling consumers test.",
+    "Attack 9 (time zone) held: time-zone.test.ts exited 0 with 3 passed. A temporary test rendered the real RootLayout provider (props.timeZone === 'Asia/Bangkok'), cloned the provider with timeZone undefined, and confirmed expect(props.timeZone).toBe('Asia/Bangkok') throws; layout.tsx:128 matches /timeZone={SCHOOL_TIME_ZONE}/ and SCHOOL_TIME_ZONE === 'Asia/Bangkok'.",
+    "Attack 10 (recorded gaps) held: 'matches the control on recorded locale gaps' passed in a focused run and in the baseline 67-test run; a temporary check confirmed SentencesPage.orderWordGame.backToMenu and .playAgain are absent in all five locales after the vi overlay while the sibling .title exists.",
+    "A4/A7/A5 checks: no markers-consistent or refutation filter script exists in the active measure tooling of this repo (only unrelated archived files matched), so A4 is not applicable as in Phase 2. The Teacher banned-group regex preserves TeacherStudents and rejects other banned groups (A7 proxy). plan.md has no 'all checks pass' or 'PASS=N, FAIL=0' claim.",
+    "Cleanup: the temporary tests apps/primary-advantage/__tests__/i18n-namespaces/adversarial-scratch.test.tsx and adversarial-tz.test.ts were deleted; git status --short apps/primary-advantage shows no change from this run."
+  ],
+  "commands": [
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && T=measure/tracks/reading_mem_i18n_namespaces_20260918 && pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces --reporter=dot' : exit 0, 3 files, 67 tests passed",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... pnpm --dir apps/primary-advantage exec vitest run adversarial-scratch adversarial-tz --reporter=verbose' : exit 0, 2 files, 15 tests passed; scratch files deleted after the run",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... for hook in entry map audience partition fallback unknown conflict; do I18N_MUTATION=$hook pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces/<file> -t \"<named title>\" ...; done' : each hook run reported Test Files 1 failed (1), Tests 1 failed | N skipped on its named title",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --assert-groups --app primary --revision ebe12ba42a8c7104d0f62d0974203bd00440154c : exit 0, 660 cases, 265 student chain; with a /tmp/opencode copy adding TeacherUi to a student boundary: exit 1, 'forbidden path TeacherUi.fixture'",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... pnpm --dir apps/primary-advantage exec vitest run app/[locale]/__tests__/time-zone.test.ts ...' : exit 0, 3 tests passed",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '... vitest run providers.test.tsx -t staff StudentPageLayout / -t GameHost reward; source.test.ts -t covers both cloze scopes; providers.test.tsx -t matches the control on recorded locale gaps' : each exit 0, 1 test passed | others skipped",
+    "git diff --stat fc352b82a..HEAD -- apps/primary-advantage : empty; git status --short apps/primary-advantage : only pre-existing untracked cloudbuild-backfill.yaml and scripts/seed-qa-users.ts"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-49bbdd65a.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-49bbdd65a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All ten attacks held: mergeMessages threw on conflict at namespace-messages.tsx:27, namespacesFor rejected inherited keys at namespaces.ts:258, selectMessages selected vi overlay groups after withPublicFallback, and layout.tsx:128 passes timeZone={SCHOOL_TIME_ZONE}."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Seven I18N_MUTATION hooks each failed their named test, the temporary probes proved unresolved scopes throw, and the T-2 temp capture run exited 1 with 'forbidden path TeacherUi.fixture'."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat fc352b82a..HEAD -- apps/primary-advantage is empty and the temporary test files were deleted; only the two pre-existing untracked Primary files remain."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each attack has a recorded heavy-run command result with exact test names or file:line proof, plus baseline 67-test and targeted consumer/time-zone/gap pass results."
+    }
+  ]
+}

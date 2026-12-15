@@ -1,0 +1,14 @@
+Phase 3: Primary Advantage acceptance, run 11316, model glm-5.3-flash (volcengine-agent-plan/glm-5.3-flash). Main checkout. Audited HEAD 49bbdd65a, phase base d529e69cc. Provisional artifact replaced by the final verdict in the same run.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: none (gate-only role; wrote only measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-49bbdd6.{json,log})
+tests_run: heavy-run pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces time-zone.test.ts exit 0 (4 suites, 70 tests); heavy-run node $T/measure.mjs --assert-groups --app primary --revision ebe12ba42 exit 0 (660 cases, 265 student chain, T-1 and T-2 hold); heavy-run node $T/measure.mjs --compare --app primary --revision ebe12ba42 exit 0 (T-3 holds, table byte-identical to after.md at cd6552aa8); heavy-run node $T/mutations.mjs --check primary exit 1 at HEAD on the 18 expected row-revision pins and exit 0 at the pinned revision ('mutation check ok: 18 rows valid for primary at ebe12ba42'); role-gate --role review-c re-run at HEAD -> 'PASS: review-c gate passed'; role-gate --role phase-acceptance (own gate) -> PASS
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-49bbdd6.json, measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-49bbdd6.log
+plan_updates: none (read-only audit)
+known_failures: none. The only failures observed are recorded expected patterns: the mutation-check revision pins (plan Task 3.4 records them; Task 4.1 reruns at one HEAD) and the historical mid-phase gate fails (jr-green-c758fcd on open later tasks; red-edf2822 classifier false alarm, judged and documented).
+handoff: Phase 3 (Primary Advantage) accepted at 49bbdd65a. All four Phase 3 tasks and the manual verification line are [x] with ancestor SHAs; every applicable role of strategy section 13 holds a passing result (Review A and C round 3 PASS, adversarial PASS at the exact HEAD, Review B N/A by strategy, browser review is Task 4.3 which names the Primary pre-step). The two commits after the review head fc352b82a are measure-only, so the review results apply. Scope clean: no file outside apps/primary-advantage, apps/reading-advantage (Phase 2) and measure/; no dependency change; no Thai text. Follow-ups for closeout (nonblocking): record the nine late Nits (A3R3-1..A3R3-4, C3R3-1, C3R3-2, A2R3-1, A2R3-2, C3R-1, C3R-2, N1) in measure/tech-debt.md, and refresh the stale 'Spec written; spec review next.' status line in measure/tracks.md (PM board check owns it). Next: Phase 4 Task 4.1 reruns capture, rows and --check at one final HEAD.
+END_MEASURE_AGENT_RESULT

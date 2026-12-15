@@ -1,0 +1,38 @@
+Review A correctness and architecture audit. Run 11311. Track reading_mem_i18n_namespaces_20260918, Phase 3: Primary Advantage, round 3.
+Reviewer route: kimi-code-plan-cn/kimi-for-coding.
+Phase base: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Audited head: fc352b82a885d9364d376cf49d389093e0cb5f6c. Checkout HEAD equaled audited head at audit start.
+
+Summary: Verdict pass. Blocker A3R-1 is fixed. The client probe loop derives from scanPrimaryApp().inventory() and compares rendered text and onError lists under the real route chain and the full control in all five locales with valid ICU arguments. Measured coverage is 2,328 probed client-reached hook sites (of 2,466 reachable hook sites; 138 server-rendered useTranslations sites in 20 files without 'use client' are filtered out) and 5,092 route-site-path branches. The server loop covers 593 reachable finite getTranslations sites (594 paths). All named real consumers render under their route chains, with Radix menus opened by pointer events. Assertions increased (providers.test.tsx expect count 20 at phase base, 85 at d060733, 148 at fc352b82a; namespace suite 56 to 67 tests). No test was weakened. Primary production is unchanged since d060733. Spot mutation runs gap, conflict and probe each fail only their named title. T-2 and T-3 reproduce at ebe12ba42. A3R-2 and A3R-3 are fixed. Scope is clean and no Thai text is added. Four round-3 findings (A3R3-1 to A3R3-4) are late Nits in test code and records; none hides a product wrong result, so they go to measure/tech-debt.md under the late-finding stop rule.
+
+Checked:
+- A3R-1 client probes fixed: providers.test.tsx:635-707 derives from scanPrimaryApp().inventory(). InventoryHookProbe (1329-1363) passes catalogue-derived ICU arguments (1366-1383) and handles call, raw, has, rich and markup. Lines 700-704 compare text and onError arrays between renderSplitRoute and the full control in en, th, cn, tw and vi.
+- A3R-1 server probes fixed: providers.test.tsx:709-736 loops 593 reachable finite getTranslations sites (594 paths) with ICU arguments and text plus error comparison. Lines 1181-1198 render the real WordsOrderingPage and assert three translated strings and empty SERVER_PROBE.errors.
+- A3R-1 real consumers fixed: providers.test.tsx:803-1198 renders teacher HelpPanel, student CEFREntry, ChibiIntroGate, UserAccountNav in four roles with fireEvent.pointerDown opening the Radix menu, AppLayout student and teacher areas, real unscoped GameHost reward panels, avatar and task previews, staff StudentPageLayout preview with TeacherStudents, StudentSignIn switch and SchoolProfileSettings, and sibling transition. All compare text and onError lists with the full control in five locales.
+- Breakage proofs: red-tests-3-3.md:86-96 gives plausible neutralization proofs tied to specific assertions. All 18 rows in mutations-primary.json failed only their named title with unmutated pass at ebe12ba42; Primary and runner diff ebe12ba42..fc352b82a is empty. Spot runs gap, conflict and probe via mutations.mjs --run primary <row> --dir <tmpdir> each exited 0 and failed only the named title.
+- A3R-2 withdrawn: after.md:33 records cd6552aa85347a507ad3e3afdd867d7cd125d259 and names Task 4.1 for the final recapture.
+- A3R-3 withdrawn: plan.md:277 names the revision mismatch and Task 4.1 rerun. mutations.mjs --check primary exits 1 with 18 revision mismatch lines only.
+- No weakening: expect( count in providers.test.tsx is 20 at d529e69cc, 85 at d060733 and 148 at fc352b82a. Namespace tests rose from 56 to 67. Replaced Phase 1 titles follow test-strategy.md:135. The consoleError spy became direct onError arrays.
+- Production and measurement: Primary production diff d060733..fc352b82a is empty. measure.mjs at checkout exits 1 on stale untracked capture ebe12ba42; with --revision ebe12ba42a8c7104d0f62d0974203bd00440154c both --assert-groups and --compare exit 0 (660 cases, 265 student chain, T-2 holds, table equals after.md:39-43).
+- Tests and types: heavy-run vitest i18n-namespaces exited 0 (3 files, 67 tests). heavy-run vitest time-zone, layout-role-guards, [...not-found] layout and locale-provider exited 0 (4 files, 22 tests). heavy-run check-types exited 0.
+- Scope and Thai text: no Thai character in added Primary lines; changes stay in Primary, ignored Reading Phase 2 and measure/. No dependency, catalogue, workflow or hash change.
+- HEAD note: HEAD moved during the audit to 506dc4e4d and 49bbdd65a (sa_key_rotation files, tracks.md and Task 3.3 checkbox in plan.md). Primary files are unchanged.
+
+Findings: no Blocker or Major. Late round-3 Nits A3R3-1 (client filter omits 138 server-rendered hook sites without an assertion; route lookup by route+kind; 5,133 vs 5,092 branch count), A3R3-2 (server probe selects site.prefixes), A3R3-3 (duplicate stale round 3 section in red-tests-3-3.md:131-154 and plan.md:264 reference), A3R3-4 (GameHost title says configurations for one prop set; document.body.textContent and act warning). Route all four to measure/tech-debt.md. See the result JSON for file, line and fix.
+
+Role gate exact output (exit 0):
+PASS: review-a gate passed
+
+MEASURE_AGENT_RESULT
+run_id: 11311
+role: review-a
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: none
+tests_run: heavy-run vitest i18n-namespaces 67 passed; time-zone, layout-role-guards, [...not-found] layout and locale-provider 22 passed; check-types exit 0; gap, conflict and probe mutation runs each exit 0 failing only named title; mutations.mjs --check primary exit 1 revision mismatch only; measure.mjs --assert-groups and --compare exit 0 at ebe12ba42
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-fc352b8.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-fc352b8.log
+plan_updates: none
+known_failures: none blocking; late round-3 Nits A3R3-1 to A3R3-4 routed to measure/tech-debt.md; mutations.mjs --check primary and measure.mjs exit 1 at moved HEAD pending Task 4.1 rerun at one HEAD
+handoff: Verdict pass. A3R-1, A3R-2 and A3R-3 are resolved. Route late Nits A3R3-1 to A3R3-4 to measure/tech-debt.md per the late-finding stop rule, then proceed to Task 4.1 final measurements at one HEAD.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "fail",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "audited_head_sha": "538f905437449b7e7f5b2483c34d5bc34962d7f0",
+  "audited_head_is_head": true,
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "fail",
+  "summary": "Round 2 check of the Reading remediation. Head 538f90543 equals HEAD. A2-1, A2-2, A2-3, A2-5, A2-7, A2-9, C2-2, C2-3 and C2-4 are fixed with committed tests. The tests are stronger than round 1 and no assertion was weakened. Production is unchanged in meaning except the unknown-layout guard in namespacesFor. The mutation pin at 05a2b450f is honest: Reading inputs are identical at HEAD, all 19 rows have only the named title failed, four spot runs fail only their named title, and mutations.mjs --check reading fails only on the revision mismatch. after.md T-1 and T-3 numbers reproduce. A2-4 and C2-1 (Blocker) are only partly fixed: the suite adds three real consumers and still lacks inventory-derived probes for each client use and finite branch, the AssignDialog/AppLayout/UserAccountNav branches, and exceptional-state or sibling-transition renders. A2-6 has a small residual and A2-8 is not fixed. Verdict fail because a Blocker remains.",
+  "blocking_findings": [
+    "A2-4/C2-1 [Blocker] review-a: FR-4 probe and branch coverage remains incomplete in apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx:262-295. The remediation renders three real consumers only: UserSignInForm at auth/signin, LocaleSwitcher and RatingPopup both targets under student/dashboard. The suite has no inventory-derived hook probe with valid ICU arguments for each client use and finite branch, no AssignDialog through student/read, no AppLayout or UserAccountNav role branches, and no exceptional-state or sibling-transition render from spec.md:156-157, test-strategy.md:61 and plan.md:218. The synthetic probes at providers.test.tsx:399-402 and 487-495 call useTranslations with fixed strings only. Fix: derive probes from scanReadingApp().inventory() for each client site and finite branch, render each under the split chain and the full control, and compare text and onError lists. Rationale: a missing group or ICU mismatch in the other client consumers can ship with no committed failing test."
+  ],
+  "nonblocking_findings": [
+    "A2-6 [Minor] review-a: apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts:114-125 checks only the first layout that has serverOnly paths (five layouts have serverOnly in the inventory). Lines 123-124 also test the hook on a mutated copy, not the production map. The other layouts are still guarded indirectly by matches every layout entry exactly. Fix: loop every layout with serverOnly paths and assert each prefix is absent from that layout entry.",
+    "A2-8 [Minor] review-a: measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md:230 still says the Task 2.1 command exited 0 with 55 passed. The combined command i18n-namespaces plus locale-provider.test.tsx passes 57 tests in the audited tree. red-tests-2-3.md:95 records the standalone count as 51 and states no plan count was changed. Fix: write the real standalone count or name the combined command."
+  ],
+  "evidence": [
+    "A2-1 fixed: providers.test.tsx:315-332 calls selectMessages at line 325, compares it with the independent partition selection at line 326, and reassembles the catalogue at line 329. The partition hook acts on the production-selected tree at line 328. Spot run I18N_MUTATION=partition fails reconstructs the locale at providers.test.tsx:329.",
+    "A2-2 fixed: providers.test.tsx:305-312 requires a non-empty student context with pages.student and pages.teacher.AssignmentPage, rejects any other pages.teacher child, and checks the whole dot paths pages.admin, pages.system and pages.systemLicense. Spot run I18N_MUTATION=full fails at line 309.",
+    "A2-3 fixed: source.test.ts:132-164 asserts exactly one whole-catalogue wrapper read, calls assertNoUnresolved on production appSites at line 141, requires clientSites length greater than zero at 142-143, and checks every client site prefix is in each client layout needs at 144-151. The unresolved fixture is at 152-161 and the unknown hook acts on the rows passed to assertNoUnresolved at 162-163. Spot run I18N_MUTATION=unknown fails at line 163.",
+    "A2-4/C2-1 partly fixed: providers.test.tsx:262-295 adds UserSignInForm, LocaleSwitcher and RatingPopup (article and story targets) under split and control with text and errors compared. The required inventory-derived probes for every client use and finite branch and the other named branches remain absent. See the blocking finding.",
+    "A2-5 fixed: source.test.ts:89-112 runs the raw and rich fixture through scanFixture at lines 91-102 and asserts the production rows explicitly at 105-109.",
+    "A2-6 mostly fixed: hooks now connect to production inputs at source.test.ts:43, 66-73, 81, 128, 167, 174 and 181, and providers.test.tsx:302, 328 and 338. Only the first serverOnly layout is checked at source.test.ts:114-125.",
+    "A2-7 fixed: providers.test.tsx:231-237 asserts each nested layout source contains layout=\"<id>\" and the root layout source contains layout=\"root\".",
+    "A2-8 not fixed: plan.md:230 still says 55 passed for the Task 2.1 command; red-tests-2-3.md:95 says no plan count was changed.",
+    "A2-9 fixed: git diff b7462b25d..538f90543 -- apps/reading-advantage has no added Thai character line (empty grep for U+0E00 to U+0E7F); locale-provider.test.tsx:12 and 26 use the English fixture value Play.",
+    "C2-2 fixed: providers.test.tsx:426-450 loops en, th, cn, tw, vi, derives the exact absent paths from the scan and the effective catalogue, asserts non-empty at line 433, deep-merges the gap at the exact probed path at 440-444, and compares split and control errors and text at line 446. The recorded inventory gap lists match scan-reading.json exactly: en 26, th 26, cn 396, tw 28, vi 28. Spot run I18N_MUTATION=gap fails at line 446 with the changed probed leaf gap:components.activityCharts.daily.activity.",
+    "C2-3 fixed: walk-fixtures.md:25, 27, 33-34, 57 and 60 record the proxy and not-found redirects, the level SessionSyncRedirect, the legacy game redirect to the apk route, and the cartridge catalog sources.",
+    "C2-4 fixed: i18n/namespaces.ts:170-181 adds namespacesFor with JSDoc and a clear unknown-layout error; locale-provider.tsx:4 and 22 use it and document @throws; locale-provider.test.tsx:37-42 tests the error.",
+    "Earlier assertions: git diff d529e69cc..538f90543 shows no weakening. reconstructs the locale now calls selectMessages; excludes other teacher paths replaced a top-level key check with whole dot paths and non-empty checks; the gap test replaced one hardcoded cn path with every locale and exact scan paths; the server test replaced a self-comparison with a production not-contains check; rating scopes use the map group names components.rate and components.rateChapter.",
+    "Production: git diff d529e69cc..538f90543 for production changes only locale-provider.tsx and i18n/namespaces.ts. selectMessages is unchanged. namespacesFor returns the same entry for every valid id and throws only for an unknown id. All 11 layouts still pass their matching layout id. No locale catalogue, package, lockfile or config file changed in b7462b25d..538f90543 for Reading.",
+    "Mutation pin: git diff --stat 05a2b450f..538f90543 -- apps/reading-advantage packages measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs measure/tracks/reading_mem_i18n_namespaces_20260918/mutations.mjs measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs prints nothing, exit 0, so the Reading mutation inputs at HEAD equal the pinned commit. mutations-reading.json has 19 rows at revision 05a2b450f; every row has assertion status failed, otherFailed empty, suiteError false and unmutated passed. Spot runs at HEAD with I18N_MUTATION=gap, partition, unknown and full each exit 1 and fail only the named title. node \"$T/mutations.mjs\" --check reading exits 1 with 19 lines 'reading <case>: row revision 05a2b450f... differs from 538f90543...' and no other defect, so the mismatch is only the pin.",
+    "Measurement: node \"$T/measure.mjs\" --assert-groups --app reading --revision c6b70de3f exits 0 (475 cases, 165 student chain, T-1 holds). node \"$T/measure.mjs\" --compare --app reading --revision c6b70de3f exits 0 and the table matches after.md exactly for en, th, cn, tw and vi raw and gzip. The untracked captured-reading.json holds revision c6b70de3f, not the 38bd54152 in the after.md header; the production tree differs only by the namespacesFor guard.",
+    "Tests and types: heavy-run jest --runInBand i18n-namespaces components/providers/locale-provider.test.tsx exits 0 with 4 suites and 57 tests passed. heavy-run check-types exits 0.",
+    "Scope: git diff --name-only b7462b25d..538f90543 lists only apps/reading-advantage, Phase 3 apps/primary-advantage and measure paths. No Reading package.json, lockfile, workspace file, locale catalogue, next config or jest config changed.",
+    "Role gate: measure_interphase_checks.py role-gate --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-538f905.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-538f905.log exits 1 with: FAIL: audit status must be pass, got 'fail'; A2-4/C2-1 [Blocker] review-a: FR-4 probe and branch coverage remains incomplete in apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx:262-295. The remediation renders three real consumers only: UserSignInForm at auth/signin, LocaleSwitcher and RatingPopup both targets under student/dashboard. The suite has no inventory-derived hook probe with valid ICU arguments for each client use and finite branch, no AssignDialog through student/read, no AppLayout or UserAccountNav role branches, and no exceptional-state or sibling-transition render from spec.md:156-157, test-strategy.md:61 and plan.md:218. The synthetic probes at providers.test.tsx:399-402 and 487-495 call useTranslations with fixed strings only. Fix: derive probes from scanReadingApp().inventory() for each client site and finite branch, render each under the split chain and the full control, and compare text and onError lists. Rationale: a missing group or ICU mismatch in the other client consumers can ship with no committed failing test.",
+    "Dirty tree warning: git status shows MM apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts. git diff --cached removes lines 142-151 of source.test.ts (the clientSites production mapping check), while the working tree restores them and equals HEAD. Tests ran against the HEAD content. Do not commit the index as it stands."
+  ],
+  "commands": [
+    "git rev-parse HEAD : 538f905437449b7e7f5b2483c34d5bc34962d7f0; git diff --stat 05a2b450f1f226e953be4fac289c5d99c65c3be5..538f905437449b7e7f5b2483c34d5bc34962d7f0 -- apps/reading-advantage packages : no output, exit 0",
+    "git diff b7462b25d9ea88eab0366e744d07e64437b39533..538f905437449b7e7f5b2483c34d5bc34962d7f0 --stat -- apps/reading-advantage : 21 files; git diff --name-only b7462b25d..538f90543 | grep -Ev '^(apps/reading-advantage/|measure/)' : only apps/primary-advantage paths",
+    "git diff b7462b25d..538f90543 -- apps/reading-advantage | grep -nP '^\\+.*[\\x{0E00}-\\x{0E7F}]' : no output, exit 0",
+    "heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers/locale-provider.test.tsx' : exit 0, 4 suites, 57 tests passed",
+    "heavy-run.sh -c 'I18N_MUTATION=gap|partition|unknown|full jest --runInBand i18n-namespaces -t <title>' : each exit 1, only the named title fails at providers.test.tsx:446, 329, source.test.ts:163 and providers.test.tsx:309",
+    "heavy-run.sh -c 'pnpm --dir apps/reading-advantage check-types' : exit 0",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/mutations.mjs --check reading : exit 1, 19 revision mismatch lines only",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --assert-groups --app reading --revision c6b70de3f20eff341c7ce963d6d6f459d07bc410 : exit 0; 475 cases, 165 student chain",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --compare --app reading --revision c6b70de3f20eff341c7ce963d6d6f459d07bc410 : exit 0; table matches after.md",
+    "python3 check of inventory.md exact gap lists against scan-reading.json gaps : en 26, th 26, cn 396, tw 28, vi 28, all equal",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-538f905.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-538f905.log : exit 1; FAIL: audit status must be pass, got 'fail'; A2-4/C2-1 [Blocker] review-a: ... (text quoted in evidence)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-538f905.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-538f905.log"
+  ],
+  "test_strategy_violations": [
+    "FR-4 probes and branch coverage: providers.test.tsx:262-295 covers three real consumers only; inventory-derived hook probes for each client use and finite branch, exceptional states and sibling transitions required by spec.md:156-157 and test-strategy.md:61 are absent (A2-4/C2-1).",
+    "FR-4 server exclusion: source.test.ts:114-125 exercises only the first serverOnly layout and the hook on a copy (A2-6 minor)."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "i18n/namespaces.ts:176-181 rejects unknown layout ids and locale-provider.tsx:22 keeps the same selection; tests pass 57 and check-types exits 0, but FR-4 consumer coverage is partial."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "providers.test.tsx:315-332 and 426-450 now compare selectMessages to the independent partition and probe every recorded gap, but providers.test.tsx:262-295 renders only three consumers and no inventory-derived probes for each client use and branch."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only b7462b25d..538f90543 lists only Reading, ignored Primary and measure paths; no catalogue, package, lockfile or config changed and no Thai line is added."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "The pin at 05a2b450f is honest, mutations.mjs --check fails only on revision mismatch, and measure.mjs reproduces after.md; plan.md:230 still claims 55 passed."
+    }
+  ]
+}

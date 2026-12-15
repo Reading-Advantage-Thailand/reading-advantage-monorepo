@@ -1,0 +1,31 @@
+Review A correctness and architecture audit. Run 11293. Track reading_mem_i18n_namespaces_20260918, Phase 2: Reading Advantage, round 2.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: b7462b25d9ea88eab0366e744d07e64437b39533. Audited head: 538f905437449b7e7f5b2483c34d5bc34962d7f0. Checkout HEAD equals audited head.
+
+Summary: Round 2 remediation fixes A2-1, A2-2, A2-3, A2-5, A2-7, A2-9, C2-2, C2-3 and C2-4 with stronger committed tests. Production is unchanged in meaning except the unknown-layout guard in namespacesFor. The 05a2b450f mutation pin is honest and all 19 rows pass with only the named title failed. after.md T-1 and T-3 numbers reproduce. A2-4 and C2-1 remain partly fixed: the suite adds three real consumers and still lacks inventory-derived probes for each client use and finite branch and the other named branches. A2-6 has a small residual and A2-8 is not fixed. Verdict fail because a Blocker remains.
+
+Checked:
+- Each round 1 finding opened in the final tests: A2-1 fixed at providers.test.tsx:315-332; A2-2 fixed at 305-312; A2-3 fixed at source.test.ts:132-164; A2-4/C2-1 partly fixed at providers.test.tsx:262-295; A2-5 fixed at source.test.ts:89-112; A2-6 mostly fixed; A2-7 fixed at providers.test.tsx:231-237; A2-8 not fixed at plan.md:230; A2-9 fixed; C2-2 fixed at providers.test.tsx:426-450; C2-3 fixed in walk-fixtures.md; C2-4 fixed in namespaces.ts:170-181.
+- No earlier assertion was weakened. The diff d529e69cc..538f90543 replaces loose checks with stronger ones.
+- Mutation pin: git diff 05a2b450f..538f90543 -- apps/reading-advantage packages prints nothing. All 19 rows have only the named title failed. Spot runs for gap, partition, unknown and full fail only the named title. mutations.mjs --check reading exits 1 with only the 19 revision mismatch lines.
+- after.md T-1 and T-3 numbers match measure.mjs at capture revision c6b70de3f.
+- Scope is clean for Reading. No Thai line was added.
+- Tests: heavy-run jest i18n-namespaces plus locale-provider exits 0 with 57 tests. check-types exits 0.
+- Dirty tree warning: the index holds a staged reversal of source.test.ts lines 142-151; the working tree equals HEAD and tests used HEAD content.
+
+Role gate exact output (exit 1):
+FAIL: audit status must be pass, got 'fail'; A2-4/C2-1 [Blocker] review-a: FR-4 probe and branch coverage remains incomplete in apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx:262-295. The remediation renders three real consumers only: UserSignInForm at auth/signin, LocaleSwitcher and RatingPopup both targets under student/dashboard. The suite has no inventory-derived hook probe with valid ICU arguments for each client use and finite branch, no AssignDialog through student/read, no AppLayout or UserAccountNav role branches, and no exceptional-state or sibling-transition render from spec.md:156-157, test-strategy.md:61 and plan.md:218. The synthetic probes at providers.test.tsx:399-402 and 487-495 call useTranslations with fixed strings only. Fix: derive probes from scanReadingApp().inventory() for each client site and finite branch, render each under the split chain and the full control, and compare text and onError lists. Rationale: a missing group or ICU mismatch in the other client consumers can ship with no committed failing test.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: none
+tests_run: heavy-run jest i18n-namespaces plus locale-provider 57 passed; check-types exit 0; measure.mjs --assert-groups and --compare exit 0 at c6b70de3f; mutations.mjs --check reading exit 1 only for pin revision; 4 spot mutation runs each fail only the named title
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-538f905.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-538f905.log
+plan_updates: none
+known_failures: blocker A2-4/C2-1 FR-4 probes and branches remain incomplete; minor A2-6 server exclusion first layout only; minor A2-8 plan count 55 still wrong
+handoff: Verdict fail. Route A2-4/C2-1 to Green for inventory-derived FR-4 probes and branch renders. The staged reversal of source.test.ts in the index must not be committed.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

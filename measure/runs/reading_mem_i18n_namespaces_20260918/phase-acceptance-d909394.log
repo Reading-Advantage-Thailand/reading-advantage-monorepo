@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: none
+tests_run: heavy-run jest --runInBand i18n-namespaces components/providers exit 0 (4 suites, 60 tests); measure.mjs --assert-groups --app reading exit 1 at HEAD on the stale untracked capture pin and exit 0 at its pinned revision 7e9cf35fa (T-1, T-2 hold); measure.mjs --compare --app reading exit 0 at the pinned revision (T-3 holds, table identical to after.md at 38bd54152); mutations.mjs --check reading exit 1 at HEAD on the expected row-revision pin (19 rows at dcaf583de) and exit 0 at that pinned revision ('mutation check ok: 19 rows valid for reading'); role-gate --role adversarial-testing PASS (run by this audit to confirm the adversarial result); the acceptance's own role-gate PASS
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-d909394.json, measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-d909394.log
+plan_updates: none
+known_failures: none
+handoff: Phase 2 accepted at the immutable HEAD d909394a5. All 28 task SHAs are ancestors; every applicable role of strategy section 13 holds a passing result (Review A round 3 and Review C round 3 PASS at 44283ffc5, allowed forward to d909394a5 because the four commits between touch only measure/; Review B N/A per strategy; adversarial PASS at d909394a5; browser review deferred to Phase 4 Task 4.3, which exists in the plan). The stale revision pins (capture at 7e9cf35fa, mutation rows at dcaf583de) are the documented fail-closed pattern: Task 4.1 reruns capture, rows and checks at one final head. Follow-up for the closeout: record the five late Nits (A2R3-1, A2R3-2, C3R-1, C3R-2, adversarial N1) in measure/tech-debt.md; they are not there yet.
+END_MEASURE_AGENT_RESULT

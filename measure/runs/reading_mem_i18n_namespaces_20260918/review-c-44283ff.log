@@ -1,0 +1,46 @@
+Review C UX/API contract audit, run 11303, model deepseek-flash, round 3.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 2: Reading Advantage
+Phase base SHA: b7462b25d9ea88eab0366e744d07e64437b39533
+Audited HEAD: 44283ffc5305780123af91bfb31cea1bf2143c9c (HEAD moved to d909394a5 during the audit; Reading tree unchanged)
+
+Result: PASS. Round 2 findings C2R-1 to C2R-4 are fixed. Two new documentation nits remain; C3R-1 is late.
+
+Round 2 findings:
+- C2R-1 Blocker: FIXED. providers.test.tsx:325-356 loops the scan inventory for each locale and compareSite probes every path with derived ICU arguments and compares text and errors. providers.test.tsx:211-216 opens LocaleSwitcher with pointerDown and keyDown; lines 297-301 assert 'English' on split and control. Consumers cover UserSignInForm, LocaleSwitcher, RatingPopup, AssignDialog, SignInErrorHandler, UserAccountNav and AppLayout roles. Sibling chain lines 400-416; source.test.ts:114-126 checks every layout with server-only paths. red-tests-2-3.md:140-155 lists 14 breakage proofs.
+- C2R-2 Major: FIXED. walk-fixtures.md:25 lists the signed-out redirect and per-role signed-in redirects that match proxy.ts:105-193 and not-found.tsx:4. Rows 26, 28, 30 and 33 match proxy.ts and legacy-game-redirect.ts.
+- C2R-3 Major: FIXED. plan.md:308 and walk-fixtures.md:27 both visit reading:level before level test completion, then complete the level test before other Reading cases.
+- C2R-4 Nit: FIXED. walk-fixtures.md:27 and inventory.mjs:339 name the two steps: window.location.href '/student/read', then middleware localePrefix always to /{locale}/student/read.
+
+New findings:
+- C3R-1 Nit [LATE] walk-fixtures.md:32-34 and inventory.mjs:340-342: unknown game ID notFound redirects '/', then proxy.ts:179-184 sends the signed-in student to /{locale}/student/read. Send to measure/tech-debt.md under the Late-finding stop rule.
+- C3R-2 Nit walk-fixtures.md:25 and inventory.mjs:338: '/' has no locale prefix, so proxy.ts:82 uses defaultLocale en; SYSTEM lands on /en/system/dashboard, not /{locale}/system/dashboard.
+
+Checks:
+- Audited HEAD 44283ffc5 equals the brief. HEAD moved to d909394a5 during the audit; git diff 44283ffc5..d909394a5 -- apps/reading-advantage is empty.
+- Production diff d529e69cc..44283ffc5 excluding __tests__, test-support and the jest files lists locale-provider.test.tsx (test only), locale-provider.tsx and i18n/namespaces.ts. Only the unknown-layout guard changed production behavior.
+- Exported contract stable: namespacesFor, selectMessages, NamespaceMessages, LocaleProvider layout prop with default 'root'. Layout map has 11 entries.
+- Task 4.3 order equals walk-fixtures.md:27. No human or Daniel wording remains in the Task 4.3 walk steps. Local database, POST /api/auth/register, build and start commands and check-walk are present.
+- No Thai line was added in baseline..44283ffc5 for Reading or the track. No catalogue changed.
+- heavy-run pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers --reporter=dot: exit 0, 4 suites, 60 tests passed.
+- node inventory.mjs --check-walk: exit 1, missing walk.md (Task 4.3 creates it).
+
+Gate: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.log exited 0 with: PASS: review-c gate passed. HEAD was d909394a5 when the gate ran and the gate did not refuse.
+
+Details and fixes are in measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.json.
+
+MEASURE_AGENT_RESULT
+run_id: 11303
+role: review-c
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: none
+tests_run: heavy-run jest --runInBand i18n-namespaces components/providers exit 0 (4 suites, 60 tests passed); node inventory.mjs --check-walk exit 1 (missing walk.md before Task 4.3)
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.log
+plan_updates: none. This audit-only role changed no plan, test or production file.
+known_failures: none blocking. C3R-1 Nit is LATE and goes to measure/tech-debt.md: walk-fixtures.md:32-34 unknown game ID final redirect. C3R-2 Nit: walk-fixtures.md:25 SYSTEM locale wording uses default locale en.
+handoff: Verdict PASS. Round 2 C2R-1 to C2R-4 are fixed. Route the two Nits to tech-debt; no Green fix is required. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-44283ff.json. phase_base_sha b7462b25d9ea88eab0366e744d07e64437b39533. audited_head_sha 44283ffc5305780123af91bfb31cea1bf2143c9c. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

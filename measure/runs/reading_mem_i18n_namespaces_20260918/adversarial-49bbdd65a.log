@@ -1,0 +1,37 @@
+Adversarial pass log for Phase 3: Primary Advantage.
+Track reading_mem_i18n_namespaces_20260918. run_id 11314.
+HEAD at start and finish: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.
+baseline_sha and phase_base_sha and role_base_sha: d529e69cca55f2a39926f8dc65e9607a8f23e0ef.
+git diff --stat fc352b82a..HEAD -- apps/primary-advantage is empty.
+base: heavy-run vitest run i18n-namespaces exit 0 (3 files, 67 tests).
+
+Requested attacks:
+1. Unlisted dynamic scope: held for client sites. useTranslations(variable) and useTranslations(template literal) are cls unresolved; assertNoUnresolved throws. getTranslations template literal is cls server-only with a reason (shared scanner design, same as Phase 2 Reading; no client split risk). The useMessages() exception admits only its exact one site; extra unresolved sites in another or the same file are outside the allowed filter.
+2. In-memory entry mutations: held. entry failed 'matches every layout entry exactly'; map failed 'excludes admin groups'; audience failed 'keeps both report audiences'; partition failed 'reconstructs the locale'; fallback failed 'keeps English public labels'; unknown failed 'rejects unknown scopes'; conflict failed 'rejects conflicting leaves'.
+3. Conflicting leaf: held. Real mergeMessages threw 'conflicting message leaf at PublicSite.title'; NamespaceMessages render threw the same; inputs unchanged.
+4. Vietnamese overlay after selection: held. Effective vi selected PUBLIC_NAMESPACES to the English groups; selecting from source vi returned {}; I18N_MUTATION=fallback failed the fallback test.
+5. Unknown and inherited layout ids: held. namespacesFor threw the clear error for nope, toString, constructor, __proto__, hasOwnProperty, valueOf.
+6. Numeric, empty-string, ICU plural leaves: held. mergeMessages kept bytes identical, inputs unchanged, and threw on numeric and empty-string conflicts.
+7. TeacherStudents exception and T-2: held. Student entry holds only TeacherStudents; root and settings hold none; adding TeacherUi to a student boundary in a /tmp copy made measure.mjs --assert-groups exit 1 with 'forbidden path TeacherUi.fixture'.
+8. Staff preview and game configurations: held. Staff StudentPageLayout preview, GameHost reward, cloze scopes and shared/exceptional consumer tests passed.
+9. Time zone: held. time-zone.test.ts passed; a cloned root provider without timeZone fails the exact assertion; layout.tsx:128 uses timeZone={SCHOOL_TIME_ZONE} and SCHOOL_TIME_ZONE is Asia/Bangkok.
+10. Recorded gaps: held. Gap test passed; backToMenu and playAgain remain absent in all five locales while sibling title exists.
+
+A4: no markers-consistent script in active measure tooling (not applicable).
+A7: Teacher banned-group regex preserves TeacherStudents and rejects other banned groups.
+A5: plan.md has no 'all checks pass' or PASS=N claim.
+Temporary tests adversarial-scratch.test.tsx and adversarial-tz.test.ts were deleted. git status apps/primary-advantage shows only the two pre-existing untracked files.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: pass
+run_id: 11314
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: none
+tests_run: heavy-run vitest i18n-namespaces exit 0 (3 files, 67 tests); temporary scratch tests exit 0 (2 files, 15 tests, deleted); 7 I18N_MUTATION hook runs each failed their named test; time-zone.test.ts exit 0 (3 tests); focused staff preview, GameHost reward, cloze and gap tests exit 0; baseline measure.mjs --assert-groups exit 0 and mutated copy exit 1 (forbidden path)
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-49bbdd65a.json, measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-49bbdd65a.log
+plan_updates: none
+known_failures: none
+handoff: Ten attacks held; no blocking or nonblocking finding. Note getTranslations template-literal scope is classified server-only (same as Phase 2 Reading). No production change. Temporary tests deleted; apps/primary-advantage git status unchanged from start.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,35 @@
+Review A correctness and architecture audit. Run 11273. Track reading_mem_i18n_namespaces_20260918, Phase 2: Reading Advantage, round 1.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: b7462b25d9ea88eab0366e744d07e64437b39533. Audited head: d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Checkout HEAD at audit: 179d7517912c30f082ff98fbb7f82e40183224e3; Reading files equal audited head.
+
+Summary: The Reading implementation of FR-1 to FR-3 is correct. The Phase 2 test guards have Major defects. Verdict fail under the rule that pass requires no Blocker or Major.
+
+Checked:
+- layoutNamespaces equals the independent scan for all 11 layouts after the pages.teacher.AssignmentPage exception.
+- selectMessages preserves catalogue key order and skips absent paths.
+- mergeMessages rejects conflicting leaves, keeps siblings and keeps locale and time zone.
+- The root provider passes explicit messages and nested layouts pass only additions.
+- All 11 layout files pass the correct layout id and keep guards before the provider.
+- Every scanned client path is covered by its chain. 0 uncovered paths, 0 unresolved sites.
+- after.md T-1 and T-3 numbers reproduce exactly with measure.mjs --revision 38bd54152.
+- Jest i18n-namespaces: 51 passed. With locale-provider test: 55 passed. check-types exits 0.
+- Scope is clean: only apps/reading-advantage and measure changed.
+
+Findings: A2-1 to A2-4 Major, A2-5 to A2-8 Minor, A2-9 Nit. See the result JSON for file, line and fix.
+
+Role gate exact output (exit 1):
+FAIL: audit status must be pass, got 'fail'; no blocking_findings provided
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: none
+tests_run: heavy-run jest i18n-namespaces 51 passed; jest i18n-namespaces plus locale-provider 55 passed; check-types exit 0; measure.mjs --assert-groups and --compare exit 0 at 38bd54152
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-d529e69.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-d529e69.log
+plan_updates: none
+known_failures: 4 Major test gaps (A2-1 to A2-4); result status is fail so the role gate refuses
+handoff: Verdict fail. Route to Green for test fixes at A2-1 to A2-4. Product code in apps/reading-advantage is correct.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

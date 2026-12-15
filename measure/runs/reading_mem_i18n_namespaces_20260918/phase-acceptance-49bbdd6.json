@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 3: Primary Advantage",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "baseline_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "status": "pass",
+  "summary": "Acceptance audit of Phase 3 (Primary Advantage) of reading_mem_i18n_namespaces_20260918 at audited HEAD 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7, phase base d529e69cca55f2a39926f8dc65e9607a8f23e0ef, run in the main checkout. Verdict: pass. Every Phase 3 task (3.1, 3.2, 3.3, 3.4) and the Phase 3 manual verification line is [x] in the committed plan (Task 3.3 was closed by 49bbdd65a itself), and all 19 SHAs named in those tasks exist as commits and are ancestors of the audited HEAD, as do the remediation commits 6aaffabac, 622349f5f, 5d081d1cf, df59fab8a, f37a16dd5 and the record commits 4032f698d, 6fd542546, fc352b82a. Every applicable role of strategy section 13 holds a passing result: Review A round 3 PASS and Review C round 3 PASS at fc352b82a (gate lines PASS; the Review C gate failed once because plan.md Task 3.3 was still [~], and this audit re-ran that gate at the current HEAD to a green 'PASS: review-c gate passed'), Review B not applicable per the strategy (no auth, data or input path changes; its one guard check is covered in the review evidence), adversarial testing PASS with its JSON bound to the exact audited HEAD 49bbdd65a (ten attacks held), and UX browser review is Phase 4 only per the strategy with Task 4.3 present in the plan and naming the Primary pre-step. Verified green at HEAD: the Phase 3 test command exits 0 with 4 suites and 70 tests (67 i18n-namespaces plus 3 time-zone). The measurement commands exit 0 at the pinned revision ebe12ba42 (assert-groups: 660 cases, 265 student chain, T-1 and T-2 hold; compare: T-3 holds with a table byte-identical to the committed after.md Primary section recorded at candidate cd6552aa8); the mutation check exits 1 at HEAD only on the 18 expected row-revision pins and exits 0 at that pinned revision ('mutation check ok: 18 rows valid for primary at ebe12ba42'), the pattern plan.md Task 3.4 itself records with Task 4.1 as the one-HEAD rerun owner. The recorded Red 3.3 gate failure (red-edf2822.log) is judged a gate-mechanics false alarm: the classifier read the role's test-support fixture path as non-test and saw concurrent Reading remediation paths that no Mid Red commit touched; the Red work completed and its retry gate passed (red-36a97d9, run 11276). Scope is clean: the phase diff outside apps/primary-advantage, apps/reading-advantage (Phase 2) and measure/ is empty; no dependency change; no added Thai text. No Blocker or Major is open, so the phase is accepted.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N-acc-1 [Nit] phase-acceptance: The revision pins at the audited HEAD are stale by design and fail closed. node measure.mjs --assert-groups --app primary and --compare --app primary exit 1 at HEAD on the stale untracked capture (captured-primary.json sits outside the audited head), and node mutations.mjs --check primary exits 1 with 18 'row revision ebe12ba42... differs from 49bbdd65a...' lines. Judged not a blocker: (a) the capture is untracked; (b) all three tools pin revisions by design (fail-closed); (c) at the pinned revision ebe12ba42 assert-groups and compare exit 0 (660 cases, 265 student chain; T-3 table byte-identical to after.md at cd6552aa8) and the mutation check exits 0 ('mutation check ok: 18 rows valid for primary at ebe12ba42...'); (d) plan.md Task 3.4 records exactly this drift and names Task 4.1 as the rerun owner at one final head. No action in this phase; Task 4.1 owns the rerun.",
+    "N-acc-2 [Nit] phase-acceptance: The nine late Nit findings of Phases 2 and 3 (A3R3-1, A3R3-2, A3R3-3, A3R3-4 and C3R3-1, C3R3-2 from the Phase 3 round 3 reviews; A2R3-1, A2R3-2, C3R-1, C3R-2 and N1 from Phase 2) are not recorded in measure/tech-debt.md; the file holds no entry for this track. Open follow-up for the closeout: record them there. Not a blocker: all are Nits on already-passing rounds, and the brief assigns the recording to the closeout.",
+    "N-acc-3 [Nit] phase-acceptance: The measure/tracks.md row for this track still reads 'Spec written; spec review next.' under the [~] header started 2026-12-14, while the track is mid Phase 4 with Phases 1, 2 and 3 accepted. The row makes no false resolution claim (A6 clean), but the status line is stale. The PM board check owns the update; no action in this phase.",
+    "N-acc-4 [Nit] phase-acceptance: The working tree holds unrelated uncommitted files from other cards (apps/accounting, apps/marketing, apps/www-reading-advantage, packages/advantage-play-kit-3d, .agents/skills/game-mapping) and untracked files apps/primary-advantage/cloudbuild-backfill.yaml, apps/primary-advantage/scripts/seed-qa-users.ts plus the untracked captures captured-primary.json, captured-reading.json, scan-primary.json, scan-reading.json in the track directory. None is part of the audited head, none is judged, and no tracked file of apps/primary-advantage or the track is dirty. No action in this phase."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returns 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7, equal to the audited_head_sha of the brief, and the phase base d529e69cca55f2a39926f8dc65e9607a8f23e0ef is an ancestor. The working tree holds no tracked change in apps/primary-advantage or the track directory (N-acc-4 lists the untracked files).",
+    "Task SHAs: all 19 SHAs named in the Phase 3 tasks pass git cat-file -t = commit and git merge-base --is-ancestor HEAD: Task 3.1 (165b6e60b, 01020434655004bfb8ccf2b013d2bb02ba4cffd3), Task 3.2 (a7325bd3c), Task 3.3 (487fda824, a2a2e86b0, 8fb253a83, 588a195ecc7ac4874dfda3a7bd4e7b501947710b, 9ff69ba4a, cd6552aa8, 9426cbc04, 51d29e0b0, 4051ef908, 004ce69ea, bff22e8b8, 409aa4178, feef332bb, ebe12ba42), Task 3.4 (416e5703e), the manual line (b7461263b). The remediation commits cited by the brief (6aaffabac, 622349f5f, 5d081d1cf, df59fab8a, f37a16dd5), the Red run commits 330f534c8, 369dd5ba1, 69805c378, 6b72f9713, and the record commits 4032f698d, 6fd542546, 55202e1db, fc352b82a are also ancestors.",
+    "Phase tasks: plan.md at HEAD marks Task 3.1, 3.2, 3.3, 3.4 and the manual verification line [x]; 49bbdd65a itself flips Task 3.3 from [~] to [x] (2-line plan.md diff), which is the fix the Review C gate needed.",
+    "Manual verification line: 'Task: Measure - User Manual Verification Phase 3: Primary Advantage' is [x] at b7461263b with the agent jsdom evidence phase3-verification.md: th and vi over student/home, student/read and student/lesson/[id], all six rows 0 differences, 0 empty labels, 0 raw keys and 0 next-intl errors; the plan closes the check on the agent comparison with browser evidence deferred to Task 4.3, so no Phase 3 line waits for a person.",
+    "Role coverage per strategy section 13: Security review 'No, with one check' (Review B has no result by strategy; the guard check is covered in the review evidence, for example proxy.ts:77-81 in review-c-fc352b8.json); UX/API review yes (API only) and Adversarial yes; Browser review 'Yes, Phase 4 only' with Task 4.3 named. Task 4.3 exists in plan.md (line 302) and carries the Primary pre-step ('Primary pre-step: before the first Primary case, read the pa- revision name, URL and full SHA... Require the SHA to equal git rev-parse HEAD'). Review A round 3 (review-a-fc352b8.json: status pass, audited fc352b82a, blocking [], log line 'PASS: review-a gate passed') and Review C round 3 (review-c-fc352b8.json: status pass, audited fc352b82a, blocking []) are the applicable review results. Adversarial (adversarial-49bbdd65a.json: role measure-adversarial-testing, status pass, audited_head_sha 49bbdd65a itself, ten attacks held, no blocking findings) audits the exact audited HEAD.",
+    "Review history: Review A round 1 FAIL at 6fd542546 (A3-1 Blocker, A3-2..A3-4 Major), round 2 FAIL at d060733 (A3R-1), round 3 PASS at fc352b82a. Review C round 1 FAIL at 6fd542546 (C3-1), round 2 FAIL at d060733 (C3R-1 Blocker, C3R-1R Major), round 3 PASS at fc352b82a; its role-gate failed once with 'FAIL: current phase still has 1 non-deferred incomplete tasks' because plan.md Task 3.3 was still [~], and this acceptance re-ran the same role-gate command at the current HEAD after 49bbdd65a closed Task 3.3: 'PASS: review-c gate passed'.",
+    "Prerequisite applicability (test-only-commit rule): the two commits between the review head fc352b82a and the audited HEAD 49bbdd65a (506dc4e4d, sa_key_rotation_20261215 card; 49bbdd65a, plan.md Task 3.3 close) touch only files under measure/, so the implementation content the reviews audited is unchanged; git diff fc352b82a..49bbdd65a -- ':!measure' is empty. This acceptance records the exact HEAD it accepted (49bbdd65a) and the measure-only commits it allowed.",
+    "Red 3.1: red-ab11471.json (run 11262, status pass, recorded head ab1147102, commits 165b6e60b + ab1147102) is the Task 3.1 gate PASS record committed at 4032f698d; its log line is 'gate: PASS: mid-red gate passed'. Green's record jr-green-4032f69.json (run 11264, status blocked at 4032f698d) names the three committed Red assertions that contradicted the spec (D1 source.test.ts:57, D2 next-intl/server mock lacked getMessages, D3 useMessages scan row); Red fixed them in 010204346 (red-c5e7648 status fail is the expected retry pattern: the corrected Red command exits 0 on Green's production tree). The brief's '3.1 Red 165b6e60b with retries 0102043/588a195e' matches these records (588a195ec sits in the plan's Task 3.3 line; it is a test commit, an ancestor, and judged under Task 3.3).",
+    "Red 3.3 gate FAIL judged: red-edf2822.log records 'The role gate sees this role's test-support fixture path as non-test and also sees concurrent Reading changes. No Reading path was staged or committed by this role.' The changed path apps/primary-advantage/test-support/i18n-namespaces/route-diagnostic.ts is a test-support file, so the classifier call is wrong, and the concurrent Reading paths belong to the interleaved Phase 2 remediation commits (66da080b0, 3d447a341, c6b70de3f, c15e60450) that Mid Red did not author. The Red work completed and re-gated: red-36a97d9.json (run 11276, retry 2, status pass), then the round 3 remediation run 11287 (red-369dd5ba1.log partial receipt at resulting_head 369dd5ba1; red-84e2cb7.json complete at candidate ebe12ba42 with commits 51d29e0b0..feef332bb), recorded by 84e2cb7ae and fc352b82a. Judged not a blocker.",
+    "Green: jr-green-c758fcd.json records Task 3.2 Green evidence at a7325bd3c (time-zone 3 passed, i18n-namespaces 43 passed at that point, full Primary 2943 passed, check-types and eslint clean); its gate fails only because Tasks 3.3, 3.4 and the manual line are open, which is the expected mid-phase state. jr-green-55202e1.json (run 11264) records Task 3.4 and the manual line complete with 'role-gate: PASS: jr-green gate passed', head_at_gate 55202e1db47db88e7e5ee78a63718b4e5c13371b, committed at 6fd542546 'chore(measure): record Green run 11264 Task 3.4', which the brief's 'Green gate PASS (jr-green-55202e1.json at 6fd542546)' names. Task 3.4's plan evidence honestly records the --check primary pin drift ('exited 0 at c6b70de3f, but later commits moved HEAD, so it now exits 1 on a revision mismatch and Task 4.1 reruns'), which matches this audit's observed reality (A5 clean).",
+    "Phase 3 test command at the audited HEAD through heavy-run.sh: 'pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces time-zone.test.ts' exits 0 with 4 suites and 70 tests, consistent with the recorded counts (67 i18n-namespaces tests per the adversarial baseline run plus 3 time-zone tests).",
+    "Measurement at the pinned revision through heavy-run.sh: 'node $T/measure.mjs --assert-groups --app primary --revision ebe12ba42a8c7104d0f62d0974203bd00440154c' exits 0 ('assert-groups ok: exact groups, no forbidden path, T-1 and T-2 hold in every locale; primary: 660 cases checked; 265 in the student chain; each (student)/student case holds TeacherStudents') and 'node $T/measure.mjs --compare --app primary --revision ebe12ba42...' exits 0 with 'T-3 holds: no case grows in raw or gzip bytes' and a per-locale table whose numbers (en candidate raw 6,534,701, gzip 1,968,087; th raw 12,126,784; cn 6,255,938; tw 6,252,991; vi 7,751,051) are byte-identical to the committed after.md Primary section recorded at candidate cd6552aa85347a507ad3e3afdd867d7cd125d259.",
+    "Mutation evidence: mutations-primary.json (in the track directory, 18 rows recorded by 69805c378) holds all rows at revision ebe12ba42a8c7104d0f62d0974203bd00440154c. 'node $T/mutations.mjs --check primary' at HEAD exits 1 with 18 'row revision ebe12ba42... differs from 49bbdd65a...' lines and no other defect (expected pin mismatch); 'node $T/mutations.mjs --check primary --revision ebe12ba42...' exits 0 with 'mutation check ok: 18 rows valid for primary at ebe12ba42...'.",
+    "A5 (false-claim text): the Phase 3 evidence claims were checked against committed reality. Task 3.4's '--check primary exit 0 at c6b70de3f / exit 1 now on revision mismatch' matches the observed exit 1 with pin-only lines. The focused-suite counts (58 at Task 3.3's commit, 67 at the adversarial run, 70 with time-zone at HEAD) are internally consistent. A grep of the Phase 3 plan section for 'PASS=', 'FAIL=0' and 'all checks pass' finds nothing.",
+    "A6 (registry overstatement): the measure/tracks.md row for this track claims no resolution beyond the track link and a one-line summary; nothing in it is false. Its stale status line is N-acc-3.",
+    "A3/A4/A7 spot checks: no Phase 3 claim rests on an unlabeled digit parse (A3 clean); no markers-consistency script exists in the active tooling and the Phase 3 section holds four [x] tasks plus one [x] manual line, so no vacuous zero-marker pass applies (A4, confirmed by the adversarial result's own A4 check); the exact-group assertion passed at the pinned revision and the adversarial TeacherUi forbidden-path attack held while TeacherStudents stayed preserved, so no banned-term filter dropped real hits (A7).",
+    "Scope: 'git diff --stat d529e69cc..49bbdd65a -- . :(exclude)apps/primary-advantage :(exclude)apps/reading-advantage :(exclude)measure' is empty, so every phase commit touches only the Primary app, the Reading app (Phase 2's acceptance) or measure/. No package.json or lockfile path appears in the phase diff (no dependency change). No added line in the phase diff carries Thai characters.",
+    "Late Nits: measure/tech-debt.md holds no entry for this track, so the nine late Nits (A3R3-1..A3R3-4, C3R3-1, C3R3-2, A2R3-1, A2R3-2, C3R-1, C3R-2, N1) remain open for the closeout (N-acc-2).",
+    "Tasks 4.1 and 4.2 of Phase 4 stay open by design; Task 4.1 is [~] as the measurement guard. They belong to the later phase and do not block Phase 3 acceptance."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 (equal to the audited HEAD)",
+    "for each of 19 plan SHAs plus 10 supporting commits: git cat-file -t <sha> = commit and git merge-base --is-ancestor <sha> HEAD -> all OK",
+    "git diff --stat d529e69cc..49bbdd65a -- . ':!apps/primary-advantage' ':!apps/reading-advantage' ':!measure' -> empty",
+    "git diff fc352b82a..49bbdd65a -- ':!measure' -> empty (the two commits after the review head are measure-only)",
+    "git diff d529e69cc..49bbdd65a --stat | grep package/lockfile -> empty (no dependency change)",
+    "git diff d529e69cc..49bbdd65a | grep '^+' with a Thai-range match -> no added Thai line",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces time-zone.test.ts' -> exit 0, 4 suites, 70 tests",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; node $T/measure.mjs --assert-groups --app primary --revision ebe12ba42a8c7104d0f62d0974203bd00440154c' -> exit 0, T-1 and T-2 hold, 660 cases, 265 student chain",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; node $T/measure.mjs --compare --app primary --revision ebe12ba42a8c7104d0f62d0974203bd00440154c' -> exit 0, T-3 holds, table byte-identical to after.md at cd6552aa8",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; node $T/mutations.mjs --check primary' -> exit 1, 18 'row revision ebe12ba42... differs from 49bbdd65a...' lines (expected pin mismatch, N-acc-1)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; node $T/mutations.mjs --check primary --revision ebe12ba42a8c7104d0f62d0974203bd00440154c' -> exit 0, 'mutation check ok: 18 rows valid for primary at ebe12ba42...'",
+    "python3 measure_interphase_checks.py role-gate --role review-c ... (review-c-fc352b8.json/log at the current HEAD) -> 'PASS: review-c gate passed' (the round 3 gate, re-run after 49bbdd65a closed Task 3.3)",
+    "python3 measure_interphase_checks.py role-gate --role phase-acceptance ... (the acceptance's own gate, run after this artifact was finalized)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-49bbdd6.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-49bbdd6.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The Phase 3 command exits 0 with 70 tests at the audited HEAD, T-1, T-2 and T-3 hold at the pinned revision ebe12ba42 with the compare table identical to after.md, and the ten adversarial attacks held, so the Primary split does what the spec says with the edges probed."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Each claim has failing-first evidence: Red 3.1's gate PASS record red-ab11471 (recorded at 4032f698d), Red 3.3's named defects and retry records, and 18 mutation rows valid at one pinned revision ('mutation check ok: 18 rows valid for primary at ebe12ba42...')."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The phase diff outside apps/primary-advantage, apps/reading-advantage and measure/ is empty; the two commits after the review head touch only measure/; no dependency change and no added Thai text."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim in this result carries a command result or a file:line, including the pinned-revision re-runs, the after.md table comparison and the re-run of the Review C role gate at the current HEAD."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Their round 3 pass matches my re-checks: 70 focused tests pass at HEAD, no blocking finding remains, the mutation spot runs and T-2/T-3 reproduce, and their four late Nits (A3R3-1..A3R3-4) are real but record-only or test-scope observations."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Their round 3 pass holds and I re-ran their role-gate at the current HEAD to 'PASS: review-c gate passed'; their C3R-1 verification of the real consumer renders matches the adversarial attacks 8 and 10."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Their result binds to the exact audited HEAD 49bbdd65a with ten attacks held; I confirmed their 67-test focused baseline against my 70-test run (67 plus the 3 time-zone tests) and their own A4/A5/A7 checks."
+    }
+  ]
+}

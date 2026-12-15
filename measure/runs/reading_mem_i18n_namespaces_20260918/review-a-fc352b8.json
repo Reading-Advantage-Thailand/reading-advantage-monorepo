@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 3: Primary Advantage",
+  "phase_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "baseline_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "role_base_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "audited_head_sha": "fc352b82a885d9364d376cf49d389093e0cb5f6c",
+  "audited_head_is_head": true,
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "verdict": "pass",
+  "summary": "Round 3 re-review of the Primary remediation at fc352b82a (HEAD at audit start). Blocker A3R-1 is fixed. The client probe loop derives from scanPrimaryApp().inventory() and compares rendered text and onError lists under the real route chain and the full control in all five locales with catalogue-derived ICU arguments. Measured coverage is 2,328 probed client-reached hook sites and 5,092 route-site-path branches (138 server-rendered useTranslations sites in 20 files without 'use client' are filtered out). The server loop covers 593 reachable finite getTranslations sites (594 paths). All named real consumers now render under their route chains, with Radix menus opened by pointer events. The three test files gained assertions (providers.test.tsx expect count 20 at phase base, 85 at d060733, 148 at fc352b82a; namespace suite 56 to 67 tests) and no test was weakened. Primary production code is unchanged since d060733. Spot mutation runs gap, conflict and probe each fail only their named title. T-2 and T-3 reproduce at ebe12ba42 (660 cases, 265 student-chain). A3R-2 and A3R-3 are fixed. Scope is clean and no Thai text is added. Four round-3 findings are late Nits in test code and records; none hides a product wrong result, so they go to measure/tech-debt.md under the late-finding stop rule. Verdict pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A3R3-1 [Nit] review-a: Late finding (round 3, route to measure/tech-debt.md). apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx:637-672 filters clientSites to sites with clientRoutes, clientLayouts or a route-entry file. The live scan holds 2,466 reachable hook sites (factory hook, not unresolved, not unreachable). The loop probes 2,328 of 2,466 and silently omits 138 useTranslations sites in 20 files without 'use client' (for example components/student/preview-banner.tsx, components/index/footer.tsx, components/quest/student-quest-card.tsx). Those 138 sites render only on the server with full request messages, so the omission does not hide a client split defect. The test has no assertion that records the excluded set. Also line 658 resolves clientRoutes by (route, kind) only: '/ (error)' maps app/[locale]/(student)/error.tsx probes to app/[locale]/(index)/error.tsx, and '/ (layout)' maps to app/[locale]/(index)/layout.tsx instead of app/[locale]/layout.tsx. Measured branches are 5,092 across 102 route files, not 5,133 as red-tests-3-3.md:84 claims. Fix: assert the excluded hook sites all lack client reach, resolve routes by file when site.file is a route entry, and correct the recorded counts.",
+    "A3R3-2 [Nit] review-a: Late finding (round 3, route to measure/tech-debt.md). apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx:727 builds the server split input as selector(effective, site.prefixes). site.prefixes comes from the same site's paths, so the server probe proves ICU and namespace parity for all 593 sites but cannot detect a missing layoutNamespaces entry on its own (source.test.ts:34-46 and measure.mjs cover layout entries). Fix: state this boundary in the test comment or compare against the owning layout's server needs from inventory.layouts.",
+    "A3R3-3 [Nit] review-a: Late finding (round 3, route to measure/tech-debt.md). measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-3-3.md has two '## Review round 3 remediation' sections at lines 82 and 131. Lines 150-154 still say 'rerun them before acceptance' and 'Remaining test gaps ... This task remains [~]', which contradicts lines 82-100 and the closed Task 3.3 in plan.md:263-264. plan.md:264 also still points to the remaining consumer branches in that stale section. Fix: Task 4.4 consolidates the round 3 record and removes the stale remaining-gaps text.",
+    "A3R3-4 [Nit] review-a: Late finding (round 3, route to measure/tech-debt.md). apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx:961 titles the GameHost test 'both real GameHost reward configurations' but renders one prop configuration (save: false) that shows the two reward panels. Lines 358 and 372 read document.body.textContent instead of container.textContent, and the TaskLessonSummary preview render logs React act(...) warnings. Fix: rename the title to name both reward panels, read container.textContent, and wrap the async summary update in act or waitFor."
+  ],
+  "evidence": [
+    "A3R-1 resolved (client probes): providers.test.tsx:635-707 derives probeSites from scanPrimaryApp().inventory(). A read-only in-memory esbuild run of scan.ts confirmed the live scan equals scan-primary.json (3,099 sites, 132 routes, 0 added or removed). Measured allClientHooks = 2,466, probeSites = 2,328, branchCount = 5,092 across 102 route files. InventoryHookProbe (1329-1363) calls useTranslations with scope and key from the site path, passes icuArguments (1366-1383: 2 for plural/number, Date for date/time, 'other' for select, 'fixture' for plain, span renderer for rich tags), and handles call, raw, has, rich and markup. Lines 700-704 render each route's probes through renderSplitRoute (real RootLayout plus nested LocaleProvider chain) and renderContext (full effective catalogue) and compare both text arrays and onError arrays in en, th, cn, tw and vi.",
+    "A3R-1 resolved (server probes): providers.test.tsx:709-736 loops all 593 reachable finite getTranslations sites (594 paths) in all five locales and compares text and error lists against the full control. runServerProbe (1395-1426) passes catalogue-derived ICU arguments. Lines 1181-1198 also render the real WordsOrderingPage and assert its three SentencesPage.orderWordGame strings and an empty SERVER_PROBE.errors list.",
+    "A3R-1 resolved (real consumers): providers.test.tsx:803-1198 renders the real HelpPanel teacher audience (803-825), CEFREntry student audience (827-845), ChibiIntroGate (847-865), UserAccountNav for STUDENT, TEACHER, ADMIN and SYSTEM with fireEvent.pointerDown opening the Radix menu and full menu text equality (867-917), AppLayout student and teacher areas (919-959), real unscoped GameHost with RpgRewardDisclosure and RpgUnlockNotice after a results click (961-998), AvatarPicker, AvatarShop with item click and TaskLessonSummary preview (1000-1084), real StudentPageLayout plus AppLayout staff preview with TeacherStudents (1086-1131), StudentSignIn code/password switch click and SchoolProfileSettings (1133-1179), and sibling route transition (1200-1219). Every case compares rendered text and onError lists with the full control in all five locales.",
+    "Breakage proofs: red-tests-3-3.md:86-96 lists nine plausible neutralization proofs tied to specific assertions (for example selectMessages={} fails client probe text at line 702, removing AppShell removes the account trigger at line 889, removing StudentView removes bannerTitle at line 1118, removing Lesson.Summary leaves raw Lesson.Summary keys at line 1070). All 18 rows in mutations-primary.json record assertion status failed, otherFailed empty, suiteError false and unmutated passed at ebe12ba42a8c7104d0f62d0974203bd00440154c. git diff ebe12ba42..fc352b82a for apps/primary-advantage, measure.mjs and mutations.mjs is empty.",
+    "Mutation spot runs: git status showed no tracked writes in apps/primary-advantage before running. Ran node \"$T/mutations.mjs\" --run primary <row> --dir <tmpdir> through heavy-run.sh so the tracked mutations-primary.json stayed untouched. gap exited 0 ('matches the control on recorded locale gaps' failed under hook, passed unmutated), conflict exited 0 ('rejects conflicting leaves'), and probe exited 0 ('identifies the route and game branch').",
+    "A3R-2 withdrawn: after.md:33 now records candidate revision cd6552aa85347a507ad3e3afdd867d7cd125d259, matching the capture recorded at cd6552aa8, and names Task 4.1 as the final recapture step.",
+    "A3R-3 withdrawn: plan.md:277 Task 3.4 now states that --check primary exited 0 at c6b70de3f and now exits 1 on revision mismatch because later commits moved HEAD, with Task 4.1 rerunning all rows and --check at one HEAD. Measured --check primary exits 1 with 18 row-revision mismatch lines (ebe12ba42 vs checkout) and no other defect.",
+    "Weakening check: git diff --numstat d529e69cc..fc352b82a is +1304/-23 for providers.test.tsx, +133/-0 for new source.test.ts and +32/-0 for locale-provider.test.tsx (prompt cited +190/-559 from an earlier round). expect( count in providers.test.tsx rose from 20 at d529e69cc to 85 at d060733 to 148 at fc352b82a; i18n-namespaces tests rose from 56 to 67. The three replaced Phase 1 titles follow test-strategy.md:135 (nested provider table, explicit root messages, root selection with full control). Since d060733 only the consoleError spy (replaced by direct onError arrays) and the hardcoded server probe (replaced by the inventory loop and real consumer test) were removed. No assertion was weakened.",
+    "Production meaning: git diff --stat d060733..fc352b82a for apps/primary-advantage outside __tests__ and test-support is empty; the only Primary change since d060733 is providers.test.tsx (+751/-32). i18n/namespaces.ts:20-249 matches the scanned layout entries, app/[locale]/layout.tsx:118-128 selects after getMessages with SCHOOL_TIME_ZONE, and locale-provider.tsx selects namespacesFor(layout).",
+    "Measurement: at checkout HEAD, measure.mjs --assert-groups --app primary and --compare --app primary exit 1 with 'primary: stale capture: revision ebe12ba42a8c7104d0f62d0974203bd00440154c, checkout <HEAD>' because captured-primary.json is untracked at ebe12ba42. With --revision ebe12ba42a8c7104d0f62d0974203bd00440154c both exit 0: 660 cases checked, 265 in the student chain, T-2 holds, and the T-3 table equals after.md:39-43 exactly.",
+    "Tests and types: heavy-run vitest run i18n-namespaces --reporter=verbose exited 0 with 3 files and 67 tests passed. heavy-run vitest run time-zone.test.ts, layout-role-guards.test.tsx, [...not-found]/layout.test.tsx and locale-provider.test.tsx exited 0 with 4 files and 22 tests passed. heavy-run pnpm --dir apps/primary-advantage check-types exited 0.",
+    "Scope and Thai text: git diff d529e69cc..fc352b82a -- apps/primary-advantage added lines contain no Thai character (U+0E00-U+0E7F grep empty). Changed paths since d529e69cc stay within apps/primary-advantage, apps/reading-advantage (Phase 2, ignored) and measure/. No package, lockfile, workflow, catalogue or hash manifest changed.",
+    "Anti-patterns: A4 positive non-empty checks are present in source.test.ts and providers.test.tsx; A3 uses structured inventory lengths rather than bare-digit matching; A5 stale Task 3.4 claim is fixed, with remaining stale prose in red-tests-3-3.md recorded as late Nit A3R3-3. HEAD moved during the audit from fc352b82a to 506dc4e4d and 49bbdd65a (sa_key_rotation files, tracks.md and the Task 3.3 checkbox in plan.md only); Primary files are unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD : fc352b82a885d9364d376cf49d389093e0cb5f6c at audit start (later 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 after measure-only commits)",
+    "git diff --stat d060733..fc352b82a -- apps/primary-advantage ':!apps/primary-advantage/__tests__' ':!apps/primary-advantage/test-support' : empty; full Primary diff since d060733 is providers.test.tsx +751/-32 only",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces --reporter=verbose' : exit 0, 3 files, 67 tests passed",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/primary-advantage check-types' : exit 0",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; cd /home/daniebo/Desktop/reading-advantage-monorepo && pnpm --dir apps/primary-advantage exec vitest run app/[locale]/__tests__/time-zone.test.ts app/[locale]/__tests__/layout-role-guards.test.tsx app/[locale]/[...not-found]/__tests__/layout.test.tsx components/providers/__tests__/locale-provider.test.tsx' : exit 0, 4 files, 22 tests passed",
+    "heavy-run.sh -c '...; for row in gap conflict probe; do node \"$T/mutations.mjs\" --run primary \"$row\" --dir \"$MD\"; done' : all three exit 0; each fails only its named title under the hook and passes unmutated",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/mutations.mjs --check primary : exit 1, 18 row-revision mismatch lines only (ebe12ba42 vs checkout)",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --assert-groups --app primary : exit 1 stale capture at checkout HEAD; with --revision ebe12ba42a8c7104d0f62d0974203bd00440154c exit 0, 660 cases, 265 student chain, T-2 holds",
+    "node measure/tracks/reading_mem_i18n_namespaces_20260918/measure.mjs --compare --app primary --revision ebe12ba42a8c7104d0f62d0974203bd00440154c : exit 0, table equals after.md:39-43, T-3 holds",
+    "In-memory esbuild + node scan of apps/primary-advantage/test-support/i18n-namespaces/scan.ts : 3,099 sites, 132 routes, 2,466 reachable hook sites, 2,328 probed, 5,092 branches",
+    "git diff d529e69cc..fc352b82a added-line Thai grep and out-of-scope path grep : both empty",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 3: Primary Advantage' --baseline d529e69cca55f2a39926f8dc65e9607a8f23e0ef --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-fc352b8.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-fc352b8.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh : exit 0, PASS: review-a gate passed"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-fc352b8.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-fc352b8.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Primary production is unchanged since d060733; i18n/namespaces.ts:20-249 matches the live scan, measure.mjs --revision ebe12ba42 passes 660 cases with T-2 and T-3, and 67 namespace tests, 22 layout tests and check-types exit 0."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "providers.test.tsx:635-736 and 803-1198 prove text and onError parity in five locales for inventory probes and real consumers with three verified mutation rows, with minor late gaps in server-probe selection (line 727) and unasserted exclusion of 138 server-rendered hook sites (lines 642-644)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat d060733..fc352b82a for apps/primary-advantage shows only providers.test.tsx (+751/-32), no Thai text is added, and no path outside Primary, Reading and measure/ changed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "heavy-run commands confirm 67 and 22 passing tests, check-types exit 0, three mutation rows and T-2/T-3 at ebe12ba42, while red-tests-3-3.md:84 overstates branches (5,133 vs 5,092 measured) and keeps a stale duplicate section at lines 131-154."
+    }
+  ]
+}
