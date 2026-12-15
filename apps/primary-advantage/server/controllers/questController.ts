@@ -1,7 +1,9 @@
 import { db } from "@reading-advantage/db";
 import type { UserContext } from "@reading-advantage/auth";
 import {
+  PACK_QUEST_TEMPLATES,
   QUEST_TEMPLATES,
+  QuestError,
   assignClassQuest,
   awardPowerUps,
   cancelClassQuest,
@@ -16,9 +18,28 @@ import {
   type SetQuestStatusInput,
 } from "@reading-advantage/domain/primary-quest";
 import { apkChallengeDependencies } from "@/lib/apk/challenge-dependencies";
+import { subjectSkinPackFromEnv } from "@/lib/rpg/subject-pack-flag";
 
-/** Assigns a quest template to a class for the week (FR-2). */
-export const assignQuest = (user: UserContext, input: AssignClassQuestInput) => assignClassQuest({ db, user }, input, apkChallengeDependencies.resolveGameCapability);
+/**
+ * Assigns a quest template to a class for the week (FR-2). A pack template id is accepted only
+ * when the preview flag names the pack of that template (D-18).
+ * @param user The signed-in teacher.
+ * @param input The quest input.
+ * @returns The assignment result.
+ * @throws {QuestError} TEMPLATE_NOT_FOUND when the flag does not name the pack of the template.
+ */
+export const assignQuest = async (user: UserContext, input: AssignClassQuestInput) => {
+  const pack = subjectSkinPackFromEnv(process.env);
+  const templateId = (input as { templateId?: unknown } | null | undefined)?.templateId;
+  if (typeof templateId === "string") {
+    for (const owner of ["math", "zhongwen"] as const) {
+      if (PACK_QUEST_TEMPLATES[owner].some((template) => template.id === templateId) && pack !== owner) {
+        throw new QuestError("TEMPLATE_NOT_FOUND", 404, `Unknown quest template: ${templateId}`);
+      }
+    }
+  }
+  return assignClassQuest({ db, user }, input, apkChallengeDependencies.resolveGameCapability);
+};
 
 /** Cancels an open quest before the battle (FR-2). */
 export const cancelQuest = (user: UserContext, questId: string) => cancelClassQuest({ db, user }, questId);

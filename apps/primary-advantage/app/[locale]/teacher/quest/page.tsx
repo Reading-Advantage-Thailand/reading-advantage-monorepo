@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { db } from "@reading-advantage/db";
 import { challenges, createTenantDB } from "@reading-advantage/domain";
-import { QUEST_TEMPLATES } from "@reading-advantage/domain/primary-quest";
+import { PACK_QUEST_TEMPLATES, QUEST_TEMPLATES } from "@reading-advantage/domain/primary-quest";
+import { subjectSkinPackFromEnv } from "@/lib/rpg/subject-pack-flag";
 import { Link } from "@/i18n/navigation";
 import { canOwnClassChallenges } from "@/lib/authorization";
 import { getCurrentUser } from "@/lib/session";
@@ -28,6 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * @returns The page.
  */
 export default async function AssignQuestPage({ searchParams }: { searchParams: Promise<{ classroomId?: string }> }) {
+  const pack = subjectSkinPackFromEnv(process.env);
   const [{ classroomId }, user, t, tc] = await Promise.all([searchParams, getCurrentUser(), getTranslations("Quest.assign"), getTranslations("TeacherClass")]);
   if (!user) notFound();
   const header = (
@@ -52,10 +54,11 @@ export default async function AssignQuestPage({ searchParams }: { searchParams: 
   }
   const tenant = { schoolId: user.schoolId };
   const { classes } = await challenges.listOwnedChallengeClasses({ db: createTenantDB(db, tenant), user, tenant, input: { limit: 50 } });
+  const templates = pack === "off" ? QUEST_TEMPLATES : [...QUEST_TEMPLATES, ...PACK_QUEST_TEMPLATES[pack]];
   return (
     <div className="flex flex-col gap-6">
       {header}
-      <AssignQuestForm templates={QUEST_TEMPLATES.map((template) => ({ ...template, goals: [...template.goals] }))} classes={classes} defaultClassId={classroomId} />
+      <AssignQuestForm templates={templates.map((template) => ({ ...template, goals: [...template.goals] }))} classes={classes} defaultClassId={classroomId} />
     </div>
   );
 }
