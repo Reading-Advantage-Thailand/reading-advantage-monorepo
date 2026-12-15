@@ -1,0 +1,271 @@
+{
+  "subject": "math",
+  "files": [
+    {
+      "path": "/rpg/subjects/math/carpenter-yard-landscape-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/carpenter-yard-landscape-day.webp",
+      "spec": "1920x1080",
+      "bytes": 246762
+    },
+    {
+      "path": "/rpg/subjects/math/carpenter-yard-landscape-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/carpenter-yard-landscape-night.webp",
+      "spec": "1920x1080",
+      "bytes": 238126
+    },
+    {
+      "path": "/rpg/subjects/math/carpenter-yard-portrait-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/carpenter-yard-portrait-day.webp",
+      "spec": "1080x1920",
+      "bytes": 245932
+    },
+    {
+      "path": "/rpg/subjects/math/carpenter-yard-portrait-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/carpenter-yard-portrait-night.webp",
+      "spec": "1080x1920",
+      "bytes": 247246
+    },
+    {
+      "path": "/rpg/subjects/math/clock-tower-landscape-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/clock-tower-landscape-day.webp",
+      "spec": "1920x1080",
+      "bytes": 248266
+    },
+    {
+      "path": "/rpg/subjects/math/clock-tower-landscape-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/clock-tower-landscape-night.webp",
+      "spec": "1920x1080",
+      "bytes": 231404
+    },
+    {
+      "path": "/rpg/subjects/math/clock-tower-portrait-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/clock-tower-portrait-day.webp",
+      "spec": "1080x1920",
+      "bytes": 245502
+    },
+    {
+      "path": "/rpg/subjects/math/clock-tower-portrait-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/clock-tower-portrait-night.webp",
+      "spec": "1080x1920",
+      "bytes": 245004
+    },
+    {
+      "path": "/rpg/subjects/math/counting-house-landscape-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/counting-house-landscape-day.webp",
+      "spec": "1920x1080",
+      "bytes": 233730
+    },
+    {
+      "path": "/rpg/subjects/math/counting-house-landscape-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/counting-house-landscape-night.webp",
+      "spec": "1920x1080",
+      "bytes": 236014
+    },
+    {
+      "path": "/rpg/subjects/math/counting-house-portrait-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/counting-house-portrait-day.webp",
+      "spec": "1080x1920",
+      "bytes": 240588
+    },
+    {
+      "path": "/rpg/subjects/math/counting-house-portrait-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/counting-house-portrait-night.webp",
+      "spec": "1080x1920",
+      "bytes": 237514
+    },
+    {
+      "path": "/rpg/subjects/math/items/abacus-shield.png",
+      "kind": "item",
+      "source": "items/abacus-shield.png",
+      "spec": "256x256",
+      "bytes": 75365
+    },
+    {
+      "path": "/rpg/subjects/math/items/balance-scale.png",
+      "kind": "item",
+      "source": "items/balance-scale.png",
+      "spec": "256x256",
+      "bytes": 53348
+    },
+    {
+      "path": "/rpg/subjects/math/items/bead-belt.png",
+      "kind": "item",
+      "source": "items/bead-belt.png",
+      "spec": "256x256",
+      "bytes": 59295
+    },
+    {
+      "path": "/rpg/subjects/math/items/builders-apron.png",
+      "kind": "item",
+      "source": "items/builders-apron.png",
+      "spec": "256x256",
+      "bytes": 57674
+    },
+    {
+      "path": "/rpg/subjects/math/items/carpenters-square.png",
+      "kind": "item",
+      "source": "items/carpenters-square.png",
+      "spec": "256x256",
+      "bytes": 40696
+    },
+    {
+      "path": "/rpg/subjects/math/items/drawing-compass.png",
+      "kind": "item",
+      "source": "items/drawing-compass.png",
+      "spec": "256x256",
+      "bytes": 27426
+    },
+    {
+      "path": "/rpg/subjects/math/items/folding-ruler.png",
+      "kind": "item",
+      "source": "items/folding-ruler.png",
+      "spec": "256x256",
+      "bytes": 35172
+    },
+    {
+      "path": "/rpg/subjects/math/items/paper-kite.png",
+      "kind": "item",
+      "source": "items/paper-kite.png",
+      "spec": "256x256",
+      "bytes": 37203
+    },
+    {
+      "path": "/rpg/subjects/math/items/sand-timer.png",
+      "kind": "item",
+      "source": "items/sand-timer.png",
+      "spec": "256x256",
+      "bytes": 58484
+    },
+    {
+      "path": "/rpg/subjects/math/items/tally-stick.png",
+      "kind": "item",
+      "source": "items/tally-stick.png",
+      "spec": "256x256",
+      "bytes": 23696
+    },
+    {
+      "path": "/rpg/subjects/math/market-square-landscape-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/market-square-landscape-day.webp",
+      "spec": "1920x1080",
+      "bytes": 242630
+    },
+    {
+      "path": "/rpg/subjects/math/market-square-landscape-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/market-square-landscape-night.webp",
+      "spec": "1920x1080",
+      "bytes": 244318
+    },
+    {
+      "path": "/rpg/subjects/math/market-square-portrait-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/market-square-portrait-day.webp",
+      "spec": "1080x1920",
+      "bytes": 241796
+    },
+    {
+      "path": "/rpg/subjects/math/market-square-portrait-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/market-square-portrait-night.webp",
+      "spec": "1080x1920",
+      "bytes": 246034
+    },
+    {
+      "path": "/rpg/subjects/math/tally-hall-landscape-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/tally-hall-landscape-day.webp",
+      "spec": "1920x1080",
+      "bytes": 248874
+    },
+    {
+      "path": "/rpg/subjects/math/tally-hall-landscape-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/tally-hall-landscape-night.webp",
+      "spec": "1920x1080",
+      "bytes": 242192
+    },
+    {
+      "path": "/rpg/subjects/math/tally-hall-portrait-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/tally-hall-portrait-day.webp",
+      "spec": "1080x1920",
+      "bytes": 228392
+    },
+    {
+      "path": "/rpg/subjects/math/tally-hall-portrait-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/tally-hall-portrait-night.webp",
+      "spec": "1080x1920",
+      "bytes": 242500
+    },
+    {
+      "path": "/rpg/subjects/math/tile-works-landscape-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/tile-works-landscape-day.webp",
+      "spec": "1920x1080",
+      "bytes": 229816
+    },
+    {
+      "path": "/rpg/subjects/math/tile-works-landscape-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/tile-works-landscape-night.webp",
+      "spec": "1920x1080",
+      "bytes": 231466
+    },
+    {
+      "path": "/rpg/subjects/math/tile-works-portrait-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/tile-works-portrait-day.webp",
+      "spec": "1080x1920",
+      "bytes": 246988
+    },
+    {
+      "path": "/rpg/subjects/math/tile-works-portrait-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/tile-works-portrait-night.webp",
+      "spec": "1080x1920",
+      "bytes": 228520
+    },
+    {
+      "path": "/rpg/subjects/math/weigh-pier-landscape-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/weigh-pier-landscape-day.webp",
+      "spec": "1920x1080",
+      "bytes": 236548
+    },
+    {
+      "path": "/rpg/subjects/math/weigh-pier-landscape-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/weigh-pier-landscape-night.webp",
+      "spec": "1920x1080",
+      "bytes": 230786
+    },
+    {
+      "path": "/rpg/subjects/math/weigh-pier-portrait-day.webp",
+      "kind": "backdrop",
+      "source": "backdrops/weigh-pier-portrait-day.webp",
+      "spec": "1080x1920",
+      "bytes": 228542
+    },
+    {
+      "path": "/rpg/subjects/math/weigh-pier-portrait-night.webp",
+      "kind": "backdrop",
+      "source": "backdrops/weigh-pier-portrait-night.webp",
+      "spec": "1080x1920",
+      "bytes": 230822
+    }
+  ]
+}
