@@ -1,139 +1,114 @@
 # Test strategy: Subject skin packs (Math, Zhongwen)
 
-> **Track:** `subject_skin_packs_20261215` · **Spec:** [spec.md](./spec.md) · **Plan:** [plan.md](./plan.md)
-> **Written:** 2026-12-15, at planning time. Feature track, classic spec. App: `apps/primary-advantage`.
-> **Light gates.** The card asks for the lightest set that covers the pack contract, the fallback and the flag.
-> **No hash, no checksum.** The track adds none. Git commit identity is the only provenance.
+> **Track:** `subject_skin_packs_20261215` · **Spec:** [spec.md](./spec.md) · **Plan:** [plan.md](./plan.md) · **App:** `apps/primary-advantage`
+> **Revision:** 2026-12-15, set after the spec review pass at `205f4ca94`. Feature track, classic spec, standard lane, lightest gates (PM card).
+> **No hash of our own.** The only sha256 is the compare with the sha256 column of the Forge `manifest.tsv`. Git commit identity is the provenance.
 
 ## 1. Rules
 
-- Run every build, server and long test through the heavy helper. A wrapper stop is not a test result.
-  The helper waits for a slot and then claims it:
+- Run every test, build, server and capture through `bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'`. Put an env value inside the `-c` string. Give the same wrapper to each role gate with `--runner`. A wrapper stop (exit 201 or 75) is not a test result: run the command again.
+- Inner loop: `pnpm --dir apps/primary-advantage exec vitest run <names>`. Full suite: `pnpm --dir apps/primary-advantage test`. Type check: `pnpm --dir apps/primary-advantage check-types`. Build the domain package first (`pnpm --dir packages/domain build`), then run `pnpm --dir packages/domain test`, because its exports point at `dist/`.
+- No deploy, no push, no traffic move, no new dependency, no ElvGames file. `package.json`, the lockfile and `public/rpg/skin.json` never change.
+- Every `.tsx` test starts with `// @vitest-environment jsdom`. The runner collects `lib/**` and `**/__tests__/**`. No test reads outside the repository. The real-art compare is a gate command (section 5.4).
+- Red evidence is a named test that fails on an assertion. A file collection error is not Red evidence. For a module that does not exist yet, Red loads it with `import()` through a variable specifier inside the test, so the missing module fails that named test. The Red log lists each failing test name.
+- Expected values come from the spec tables, written literally in the test. A test never imports its expected value from the data under test.
+- Every negative scan (no `cq-` class, no tone colour, no pack class, no Thai, no hash) ships with a positive control: the same scanner on known-bad input must report it. Every tree or file walk asserts a non-empty file set first (A4). Every count that a gate reads is a labeled integer (A3).
+- Track-folder reads (`baseline/*.html`, `art-files.md`, the track `*.md` files) go through one helper in `__tests__/subject-skins/render-pages.tsx`. It reads `measure/tracks/<id>`, else `measure/archive/<id>` (A9).
+- Detector commands use `rg -n` or `grep -E`, never `rg -nE` (A14). Every size budget is one number in bytes: 256000, 61440, 250000.
 
-  ```bash
-  node /home/daniebo/.local/share/pnpm/store/v11/links/@openchamber/web/2.10.0/5f31851e9061949e9802c10c880165ba38cda8e6ef97461529076cc47235ecf3/node_modules/@openchamber/web/build/bin/heavy.cjs wait "subject-skin-packs"
-  node /home/daniebo/.local/share/pnpm/store/v11/links/@openchamber/web/2.10.0/5f31851e9061949e9802c10c880165ba38cda8e6ef97461529076cc47235ecf3/node_modules/@openchamber/web/build/bin/heavy.cjs claim TICKET -- <command>
-  ```
+## 2. Roles, families and gate variables
 
-  The repo wrapper `bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'` runs the same lock.
-- The inner loop runs `pnpm --dir apps/primary-advantage exec vitest run <name>`. The gate runs the full
-  suite: `pnpm --dir apps/primary-advantage test`. The type check runs `pnpm --dir apps/primary-advantage check-types`.
-  The domain package runs `pnpm --dir packages/domain build` first and then `pnpm --dir packages/domain test`,
-  because the domain exports point at `dist/`.
-- No deploy, no push, no traffic move. No new dependency. No change to `package.json` or to the lockfile.
-- Every `.tsx` test file starts with `// @vitest-environment jsdom`. The app test runner collects
-  `lib/**` and `**/__tests__/**`.
-- A Red failure is a named assertion failure. A collection error and a setup error are not Red evidence.
-- Every size budget is stated in bytes. A budget of 256000 bytes is one number in the spec, the plan
-  and the test.
+- Red and Green use different families in every pass, Phase 1 included. Review A and Review B use different families. Acceptance never uses the family that wrote product code. The orchestrator records each family in the role log.
+- No `measure/gates.json` exists, so the orchestrator sets the variables. PROJECT_TESTS: `pnpm --dir packages/domain build && pnpm --dir packages/domain test && pnpm --dir apps/primary-advantage test`. PROJECT_CHECKS: `pnpm --dir apps/primary-advantage check-types && bash measure/doctor.sh`. PROJECT_LINT: `pnpm --dir apps/primary-advantage exec eslint components/subjects lib/rpg/subject-packs lib/rpg/subject-pack-flag.ts __tests__/subject-skins scripts/build-subject-packs.ts scripts/seed-subject-pack-captures.ts` (new files only; the repo lint has old errors). PROJECT_DEV_URL: the preview URL of section 6.
 
-## 2. The baseline comes first
+## 3. Phases
 
-Phase 1 records the reference for the flag-off identity test. The task writes three HTML files and
-one note into the track folder:
+### Phase 1: Baseline, harness, PM hand-off. Risk: low
+- **Red (T1.1, test and tooling):** one gap-closing round, `red_kind: gap_closing`. RED_TEST_COMMAND: `pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages` (it passes). `gaps:` the flag-off baseline did not exist. `breakage_proof:` flip one byte of a working-tree baseline file, see the test fail, restore it; feed the normaliser a `/rpg/subjects/` URL and a `subject-` class, and see both survive (A7).
+- **Green (other family; T1.2 is a document, no Red):** writes `pm-handoff.md` and closes T1.1 and T1.2 with shas. GREEN_TEST_COMMAND: the Red command, then `git diff --name-only <phase_base_sha>..HEAD -- apps packages` lists only files under `apps/primary-advantage/__tests__/subject-skins/`.
+- **Closeout gate:** `baseline.md` lists the failing test names of the full suite, copied from the run log. `git status --porcelain -- apps/primary-advantage` shows only `??` lines (files of other sessions). Each baseline file holds a `cq-` class, and `home.html` and `games.html` hold `cq-backdrop` (A4). `baseline.md` holds labeled lines `Manifest lines:`, `Manifest bytes:` and `Manifest entries:`, and the acceptance run compares them with `wc` (A3).
+- **Reviews:** A, B, C none (no product code). Adversarial none. Browser none. Phase acceptance: yes, mechanical.
+- **Anti-patterns:** A3, A4, A5 (the failing list is the run output, not a claim), A7, A9.
 
-| File | Content |
-| --- | --- |
-| `baseline.md` | The base sha, the manifest size and entry count, the consumer list, the test commands, the failing test names of the full suite, and the viewport sizes |
-| `baseline/home.html` | The student home markup before any change |
-| `baseline/lesson.html` | The lesson step markup before any change |
-| `baseline/games.html` | The games screen markup before any change |
+### Phase 2: Data, contract and loader. Risk: medium
+- **Red (T2.1 to T2.5, all test-first):** one Red commit. Command (also the Green gate): `pnpm --dir apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample`. Data asserts: seven Math entries, seven Zhongwen entries (six scenes; `shophouse-lane` fills `guild-hall` and `clearing`), 14 steps per pack, four shapes, eight fill and text pairs, 10 items per pack, five tones, every label a `[TH: ...]` slot. Path checks cover the shape `/rpg/subjects/<subject>/<scene>-(portrait|landscape)-(day|night).webp` only: the files arrive in T3.13, and T3.14 checks existence. The schema test rejects an unknown place, a tone colour outside the table, an unknown shape, a band with a fill and no text colour, and a missing field; both real packs parse. The sample test asserts that each pinyin is NFC and carries the mark of its tone (1 macron, 2 acute, 3 caron, 4 grave, neutral none).
+- **Green gate:** the five names exit 0 and `check-types` exits 0.
+- **Closeout gate:** `git diff --name-status <phase_base_sha>..HEAD -- apps packages` shows only `A` lines. Phase 2 changes no existing file, so the full suite does not rerun here.
+- **Reviews:** A yes and C yes, one round on one HEAD. C reads the new contract: `PackId`, the loader return, the flag values, `pack?: PackId | "off"`, labels as slots, the Zod schema as the one source of types. B no: no I/O, no auth, no tenant data. Adversarial none (one pass runs in Phase 3). Browser none. Phase acceptance yes.
+- **Anti-patterns:** A3 and A4 (exact list equality, never `>=`), A7 (a test never filters on a bare word), A5.
 
-The harness is `apps/primary-advantage/__tests__/subject-skins/render-pages.tsx`. It is not a test
-file. It holds the mock list and the HTML normaliser. The mock list names `currentUser`, the `db`
-client, the domain calls, `next-intl` and the router. The normaliser strips the values that change
-between two renders: the request identifiers, the dates and the hashed values. The test
-`__tests__/subject-skins/baseline-pages.test.tsx` records the three files when `RECORD_BASELINE=1`
-and compares them otherwise.
+### Phase 3: Components, art and fonts. Risk: high
+It changes shared lesson, scene, home and quest files, one domain query and one route gate. It runs as two Red and Green passes, then one review round.
+- **Pass 3A (T3.1 to T3.11).** Red command (also the Green gate): `pnpm --dir apps/primary-advantage exec vitest run pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity`. Red also runs `pnpm --dir packages/domain test` for `primary-home` and `pack-templates` and logs it. The Green gate adds the domain build and test and `check-types`. Falsifiers: section 5.
+- **Pass 3B (T3.12 to T3.15).** T3.13 (build script run on the real art), T3.15 (the fonts) and the T3.12 Thai scan run here, because the scan roots under `public/rpg/subjects/` exist only after T3.13. Red writes `thai-slot-scan skin-manifest build-subject-packs font-subset` first, and they fail on named assertions. Green writes the script, runs it, builds the tree and the two subsets. The Green gate adds the real-art compare (5.4) and a second script run: `git status --porcelain -- apps/primary-advantage/public/rpg/subjects` prints nothing.
+- **Font test (F38):** the test checks the two sizes (at most 256000 and 61440 bytes), the two OFL files, that every hanzi of the sample sentence sits in the codepoint list of `font-subset.md`, and that `font-subset.md` holds the labeled line `Missing pinyin letters: 0`. Green runs the cmap command once with `~/.cache/f5tts/.venv/bin/python` and records command and output. The Phase 3 acceptance runs it again. The full suite never needs the cache venv.
+- **Closeout gate (once, on the final HEAD):** the full suite (PROJECT_TESTS), `check-types`, `bash measure/doctor.sh`. The failing test names are a subset of the names in `baseline.md` (compare names, not counts). `git diff --stat <phase_base_sha>..HEAD -- apps/primary-advantage/public/rpg/skin.json apps/primary-advantage/components/lesson/task/task-collection.tsx` prints nothing (D-25). `pnpm --dir apps/primary-advantage seed:demo` exits 0 on the local database, so a missing `o2` book or database shows now, not in Phase 4. A failure here ends the role with `status: blocked` and the exact error.
+- **Reviews, one round (A, B, C parallel on one HEAD).** A: yes. B: yes, narrow: the T3.6 count query (student filter, school scope, no other student's rows), the quest route gate, the pack files as static public assets. C: yes, narrow: the `pack` prop contract (D-20), the scene `pack` prop and `data-place`, the home contract field, the class names. Adversarial: yes, once, on the reviewed HEAD: the fallback (a pack with no mapping, a mapping to an unknown place), flag-off identity (unset, `off`, empty, `Math`, `math ` with a space and `bogus` each read as `off`), and the sha256 paths (5.4). Browser: no (Phase 4). Phase acceptance yes.
+- **Anti-patterns:** A3 (labeled `rows compared` and `Missing pinyin letters: 0`, exact list equality), A4 (non-empty walks, empty manifest gives exit 1, a surface with no descendants fails), A5 (the gate output is the claim, never plan text), A7 (controls for the normaliser, the scan skip list and the CSS filter rule), A9 (the track-folder helper), A10 (`bash measure/generate.sh`, then `git status --porcelain -- measure/generated` prints nothing), A14 (detectors use `rg -n`).
 
-The identity test reads those files. It does not compare two builds of the same code, because a
-flag-unset run and a flag-off run would use the same code path.
+### Phase 4: Captures and closeout. Risk: medium (the seed script writes the local database)
+- **No Red role (deviation to record):** T4.1 to T4.5 are tooling, capture and document tasks. No new behavior needs a test. Green does them, and the commands below check each one.
+- **Green gate:** (a) `NODE_ENV=production pnpm --dir apps/primary-advantage exec tsx scripts/seed-subject-pack-captures.ts`, run inside the wrapper, exits non-zero with a refusal before it touches a database, and so does a `DATABASE_URL` with a remote host. `seed-demo.ts` runs `main()` on import, so the new script holds its own guard and must not import from it. (b) `diff <(ls ~/Desktop/handoff/subject-themes/captures | sort) <(printf '%s\n' {math,zhongwen}-{home,lesson,games}-{375,1280}.png zhongwen-sentence-tone-375.png | sort)` prints nothing (the names, not only the count 13). (c) `captures.md` holds the labeled lines `Manifest result number:` (the highest `result` of both manifests) and `Finished lessons shown:`.
+- **Closeout gate (T4.5):** the commands of the plan, plus `printf '%s\n' "$P" | grep -c 'public/rpg/skin.json'` prints 0 (it exits 1 with a count of 0), `git diff --numstat <base> -- docs/primary-rpg-skin.md` shows 0 deleted lines (additions only), `rg -n 'PASS=[0-9]+.*FAIL=0|all checks pass' measure/tracks/<id>/plan.md measure/tracks/<id>/after.md` prints nothing (A5), and the registry entry in `measure/tracks.md` says the packs sit behind the flag, off by default (A6). Closeout moves the track folder, so no test may hold a literal `measure/tracks/<id>` path (A9, A13).
+- **Reviews:** A, B, C none. Adversarial none. **Browser review: yes**, the twelve captures and the tone-mark crop (section 6). Phase acceptance yes, then final acceptance (full gates) and closeout.
+- **Anti-patterns:** A3 (names and labeled lines), A5, A6, A9, A13.
 
-## 3. The five test items
+## 4. Acceptance criteria, owner phase and falsifier
 
-| Item | File | What it proves | Command |
+| AC | Phase (task) | Check | Falsified when |
 | --- | --- | --- | --- |
-| The mapping loader and the fallback | `lib/rpg/__tests__/subject-pack-loader.test.ts` | A place with no pack mapping resolves to the shared place of the base skin. A place with a mapping resolves to the four pack files. | `pnpm --dir apps/primary-advantage exec vitest run subject-pack-loader` |
-| The flag-off identity | `__tests__/subject-skins/flag-off-identity.test.tsx` | With the flag off, the student home, the lesson step and the games screen render the markup of `baseline/home.html`, `baseline/lesson.html` and `baseline/games.html`, the markup holds no pack class and no `/rpg/subjects/` URL, the lesson rail renders the steps 1 to 14 with no band, and the teacher quest page gives the form the shared list alone. | `pnpm --dir apps/primary-advantage exec vitest run flag-off-identity` |
-| The script stack | `components/subjects/zhongwen/__tests__/script-stack.test.tsx` | The hanzi markup is identical before and after the pinyin toggle. A hidden layer keeps `visibility: hidden` and never takes `display: none`. | `pnpm --dir apps/primary-advantage exec vitest run script-stack` |
-| The Thai-slot scan | `__tests__/subject-skins/thai-slot-scan.test.ts` | The scanned files hold no Thai character, every slot has the form `[TH: ...]`, and the `th` copy of the Ink Blot template holds no character from U+0E00 to U+0E7F. | `pnpm --dir apps/primary-advantage exec vitest run thai-slot-scan` |
-| The capture list | `measure/tracks/subject_skin_packs_20261215/captures.md` | The twelve captures and the one sentence crop exist, with the widths and the routes. | `ls ~/Desktop/handoff/subject-themes/captures/` |
+| 1 | 2 (2.3) | `vitest run subject-pack-loader` | the loader returns nothing or a pack path for `shrine`, or an unknown place |
+| 2 | 2 (2.2) | `vitest run subject-pack-data` | one fill hex, one step family or one item id differs from the spec table |
+| 3 | 3A (3.2) | `vitest run work-surface` | a `cq-` class on a descendant, a `.cq-panel` ancestor, or an empty surface |
+| 4 | 3A (3.3) | `vitest run script-stack` | the hanzi markup changes on the toggle, or a hidden layer takes `display: none` |
+| 5, 18 | 3A (3.4, 3.9) | `vitest run word-card lesson-pack-tree` | a tone colour in the reading render, or a missing part of the card; control: the card shows it |
+| 6 | 1 record; 3A (3.11) | `vitest run flag-off-identity` | flag off differs from the baseline; control: flag on must differ |
+| 7 | 3B (3.12), 4 | `vitest run thai-slot-scan` | a Thai character, a malformed slot, a missing root |
+| 8, 10 | 3B (3.14) | `vitest run skin-manifest` | a file with no entry, an entry with no file, an ElvGames name, a boss file, a missing data path |
+| 9 | 3B (3.15) | `vitest run font-subset`, cmap record | a size over budget, no OFL file, a sentence hanzi outside the list, no `Missing pinyin letters: 0` |
+| 11, 12 | 4 (4.2, 4.3) | name diff, `captures.md`, browser review | a name differs, or the sentence, the marks or the unreviewed-text line is missing |
+| 13 | 3B and 4 (4.5) | `git diff --stat` on `skin.json`; the key scan in `skin-manifest` | `skin.json` changes, or a wave 2 name sits in it |
+| 14 | 4 (4.5) | doctor, full suite, path list | a new failing name, or a Dockerfile, cloudbuild or workflow path |
+| 15 | 3A (3.7, 3.10) | domain `pack-templates`, `vitest run teacher-quest-list questController.pack-flag` | the flag-off list holds `ink-blot-raid`, an id repeats, or the flag-off route accepts it |
+| 16 | 3A (3.6) | domain `primary-home`, `vitest run home-progress` | the count of an edge case is wrong, or a span count differs from the count |
+| 17 | 3A (3.1) | `vitest run pack-scene` | a missing class, a missing `loading="lazy"`, a missing or layered filter rule |
+| 19 | 3B (3.14), 4 (4.2) | the fixture cases of 5.4, the real-art compare | a byte change exits 0, or an empty manifest exits 0 |
 
-The schema test, the data test, the flag test, the scene test, the work-surface test, the word-card
-test, the step-band test, the home-progress test, the boss fallback test, the wiring test, the
-manifest test and the font test support the five items above. They are named in the plan.
+## 5. Checks that need more than one line
 
-## 4. The Thai-slot rule
+1. **Flag-off identity.** `baseline/home.html` is the student home. `baseline/lesson.html` is the lesson page with base step 3 open, the step both packs change. `baseline/games.html` is the games catalogue. The test renders each with `SUBJECT_SKIN_PACK` unset, `off`, empty and `bogus`. After normalising, each equals its baseline and holds no `subject-`, no `cq-backdrop--pack` and no `/rpg/subjects/`. The normaliser strips only request ids, dates and `useId` values. `LessonProgressBar` for steps 1 to 14 holds 14 segments and no band. The baseline files stay frozen: at each later closeout `git diff --stat <phase 1 closing commit>..HEAD -- measure/tracks/<id>/baseline/` prints nothing, and a full run leaves `git status --porcelain` empty for that folder (a `RECORD_BASELINE` leak guard).
+2. **Thai-slot scan.** Roots as FR-7. The list of "new test files" is explicit, and the test asserts that each file exists. The scan skips only `.woff2`, `.webp` and `.png`. A loose pattern finds every text that opens a slot, the strict FR-7 pattern validates each one, and the two counts must be equal. The test writes the Thai range U+0E00 to U+0E7F as an escape in its source, never as literal characters. Controls: a Thai character, a slot with no space after the colon, and an unclosed slot are all reported. This file holds no malformed slot and no Thai character, because the scan reads it.
+3. **Optional `pack` prop.** Six components render with no prop and with `pack="off"` and give equal markup. The existing tests in `components/lesson/__tests__/` stay unchanged and green. `pack="zhongwen"` through the two flashcard wrappers shows the word-card strip, so removing a pass-through fails a test. `check-types` proves that the existing call sites compile.
+4. **sha256 compare (D-13).** The script computes sha256 only to compare it with the column, and stores none. The build test works on a temp copy of the committed fixture art and writes its `manifest.tsv` there at run time, so no hash is committed. Cases: (a) `--check-sha256` exits 0 and prints `rows compared: <n>` equal to the row count; (b) one changed byte gives exit 1 and names the file; (c) a missing file, an empty manifest and a header-only manifest give exit 1 (A4); (d) a copy run on a mismatch copies nothing, and `--check-sha256` writes nothing (the folder listing is equal before and after); (e) a second run changes no file. Adversarial probes: `..` or an absolute path in `file`, uppercase hex, a CRLF manifest, trailing spaces, an absent manifest. The pack manifests and the track `*.md` hold no 64-hex string and no key named `sha`, `hash`, `checksum` or `digest`. Real art: `pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art` exits 0 at the Pass 3B gate and before each capture run. The log keeps its `rows compared` lines.
+5. **Backdrop markup and filter (D-11).** For one mapped place: two `<picture>` inside `.cq-backdrop` with the classes `subject-backdrop--day`, `subject-backdrop--night` and `cq-backdrop--pack`. Each has a `<source media="(min-width: 900px)">` with the landscape file and an `<img>` with the portrait file. The four paths equal the four loader files. The night `<img>` has `loading="lazy"`. `data-place` keeps the base place. Without a pack there is one `<picture>` and no pack class. The CSS test strips comments first. `subjects.css` holds no `@layer`, holds the `.dark` swap rule, and holds `filter: none` for `.cq-backdrop--pack img` and `.dark .cq-backdrop--pack img`. Each `filter` rule sits under `.cq-backdrop--pack` (control: an injected `.cq-backdrop img` rule is reported). The Phase 4 browser check records two values in `captures.md`: with the dark class set, the computed `filter` of the night `<img>` is `none`, and a flag-off page keeps the base dark filter.
+6. **Quest gate.** The list the form gets holds exactly `goblin-raid`, `bone-hall`, `dragons-hall`, `iron-golem` with the flag off and with `math`, and holds `ink-blot-raid` once with `zhongwen`. No pack boss art key sits in the shared set (it holds `dragon-fire`). The resolver finds `ink-blot-raid`. The route rejects it with the flag off and accepts it with `zhongwen`. The flag `math` is an adversarial probe (F39 a).
+7. **Home count.** The domain tests use the mock DB (`packages/domain/src/__tests__/mock-db.ts`). They assert the three edge cases and that the query filters hold the student id and the school id. The live proof is the seeded student: six spans and six signs.
+8. **Changed contracts.** The home contract gains a count (the preview model in `lib/student-view.ts` and the two home fixtures gain it). The scene gains an optional `pack`. The resolver `questTemplate(id)` reads two lists, and the ids are unique. The domain barrel changes, so build `dist/` before the app tests.
+9. **Architecture guardrails.** The wiring test asserts: the flag module is imported by server files only (no `"use client"` file names it, and the flag has no `NEXT_PUBLIC_` prefix); the pack stylesheet is imported by a pack component and not by `styles/globals.css`; pages pass the pack id and hold no pack logic. A grep test asserts that `pack-templates.ts` uses `import type` for `QuestTemplate`. The home count goes through the tenant-scoped DB with no new `unscoped()` call and no new table, so `tenant-coverage.test.ts` stays green. No file in `packages/` imports from `apps/`.
 
-Every new Thai string is a `[TH: ...]` slot. No agent writes real Thai wording. Daniel checks the
-Thai later. The card adds no key to `messages/*.json`.
+## 6. Capture environment (browser review, Phase 4)
 
-The scan reads these roots: `lib/rpg/subject-packs/`, `lib/rpg/subject-pack-flag.ts`,
-`components/subjects/`, `styles/subjects.css`, `packages/domain/src/primary-quest/pack-templates.ts`,
-the new test files, the text files under `public/rpg/subjects/`, and the `*.md` files of this track
-folder. The scan skips the `.woff2`, `.webp` and `.png` files.
+- Run a preview of the base app with the flag on, one server per subject, on a free port (not 3000). Prefer `pnpm --dir apps/primary-advantage build` then `start` (production CSS order); `next dev` is allowed only when the build fails outside this track, and `captures.md` records which one ran. Start each server inside the wrapper, with the env value inside the `-c` string.
+- Data: `pnpm --dir apps/primary-advantage seed:demo` (local database only; it refuses `NODE_ENV=production` and a remote host; it needs the `o2` book and one article in the database). Then `scripts/seed-subject-pack-captures.ts` adds six finished assignments to `ploy`. Class code `DEMO41`, students `ploy`, `beam`, `nam`, `ton`, `mint`, and the password constant `DEMO_PASSWORD` are in `seed-demo.ts`. Sign in on the student tab of `/<locale>/auth/signin`. The Staff Preview shows no finished lesson, so no capture uses it.
+- Screens: home, one lesson step, and the lesson vocabulary game at base step 10 (D-15), for each subject, at 375 px and 1280 px, with the heights in `captures.md`. The folder holds exactly the 13 names of Phase 4 (it was empty on 2026-12-15).
+- Per capture, `captures.md` records `data-place` and the basename of the backdrop `currentSrc`. The Zhongwen game shows `fresh-market`. The Math pack has no `arena` mapping, so the Math game shows the shared `arena` file: that capture is the live proof of the fallback.
+- The crop `zhongwen-sentence-tone-375.png` shows the sentence at 375 px. The reviewer checks each tone mark on its vowel, and `captures.md` names the sentence, the marks and the line "unreviewed fixture text; the Chinese-speaker review starts on 2027-02-01". The capture proves layout only.
+- Before each server start, run the real-art compare (5.4). `captures.md` cites the commit sha.
 
-The scan holds three rules. The scanned files hold no character from U+0E00 to U+0E7F. Every slot
-has the form `[TH: ...]`, checked by the regular expression `\[TH: [^\]]+\]`. A modified file keeps
-the Thai copy it already holds, and the `th` copy of the Ink Blot template holds no character from
-U+0E00 to U+0E7F.
+## 7. The phase base and the aggregate suite
 
-## 5. Review applicability
+- **`phase_base_sha`.** The strategy commit has a subject that starts with `docs(measure): set the skin packs test strategy`. After it lands, and before Phase 1 Red starts, the orchestrator runs `git rev-parse HEAD`, records the value as the Phase 1 `phase_base_sha`, and passes it to `baseline.md` (T1.1) and to the path list of T4.5. The base of Phase 2, 3 and 4 is HEAD after the closing commit of the phase before it. No sha is written in this file.
+- **Intentionally red.** Between the Red commit and the Green commit of a pass, the aggregate suite is red on purpose. No gate runs it there: the Red gate runs the named list, and the Green gate runs the same list and must exit 0. The first full-suite run of a phase is its closeout gate. A test that Red wrote must not stay red at closeout. Do not push a Red commit alone.
 
-| Review | Applies | Reason |
-| --- | --- | --- |
-| Review A, correctness | Yes | The pack contract and the fallback decide what a student sees. |
-| Review B, security | Yes, with a narrow scope | The scope is the Task 3.6 query and the roster. The query counts the finished lessons through an own-rows read. The reviewer checks the student filter, the school scope and that no other student's rows reach the count. The reviewer also checks the roster: the teacher quest list holds the Ink Blot template only behind the flag, and the pack files are static public assets. |
-| Review C, API and user flow | Yes, for the pack data contract | The loader, the pack schema and the flag are a new internal contract. |
-| Adversarial testing | Yes, narrow | The reviewer tries the fallback path and the flag-off path: a pack with a missing mapping, a pack with a mapping to an unknown place, an unset flag and an unknown flag value. |
-| Browser review | Yes, at Phase 4 | The twelve captures, taken with agent-browser or Playwright against a local preview of the base app with the flag on. The browser review is the only live proof of the pack. |
+## 8. Live proof and known limits
 
-## 6. The capture environment
+- **File and text tests (artifact):** `thai-slot-scan`, `skin-manifest`, `font-subset`, the `art-files.md` list, the `captures.md` labeled lines, the `docs/primary-rpg-skin.md` sections. They prove files and text, not behavior.
+- **Markup tests (jsdom):** script stack, word card, work surface, pack scene, wiring, flag-off identity. jsdom does no layout and reads no stylesheet, so size and position claims use inline styles or CSS text. The browser review is the only live proof of layout, the dark filter and the fallback.
+- The baseline holds three pages. The vocabulary game at step 10 has no baseline file, so its flag-off identity rests on the no-prop test (5.3) and the existing lesson tests.
+- The flag-off test proves markup and asset requests. The pack stylesheet reaches the route CSS through a static import, so the test does not claim that no stylesheet link exists. The Chinese-speaker review starts on 2027-02-01 and is no gate of this card.
 
-The base app runs on a local server with the flag on, one run per subject. The run uses the heavy
-helper.
+## 9. Spec review nits (F34 to F39)
 
-| Name | Value |
-| --- | --- |
-| The school | The demo school of `pnpm --dir apps/primary-advantage seed:demo` |
-| The account | The student `ploy` of the demo class with the code `DEMO41` |
-| The lesson | One article of the demo class book, named in `captures.md` |
-| The finished count | Six finished assignments for that student, written by `scripts/seed-subject-pack-captures.ts` |
-| The viewport | 375 px wide and 1280 px wide, each with its height in `captures.md` |
-
-The Staff Preview mode shows no finished lesson, so the bridge and the signs would show zero. The
-capture run uses the seeded account, never the preview mode.
-
-The capture names follow D-8 in the spec. The screens are the home, one lesson step and the lesson
-vocabulary game at base step 10, for each subject, at 375 px and at 1280 px. The game screen holds
-the `arena` place, and the Zhongwen pack replaces that place with `fresh-market`. The games
-catalogue and the games story page hold the same place. One Zhongwen sentence gets a crop at
-375 px, and `captures.md` names the sentence and each tone mark on its vowel.
-
-`captures.md` records the source of the data, the account, the lesson, the viewport sizes, the
-commands and the note of the disclosed limit of FR-4.
-
-## 7. Known limits
-
-- jsdom does no layout. The script-stack test reads the markup and the inline style, not a pixel
-  box. The crop capture at 375 px is the live proof that the tone marks stay on their vowels.
-- The flag-off identity test proves the server markup and the asset requests. The client bundle can
-  grow by the pack modules, because the script stack is a client component. A static import adds the
-  pack stylesheet to the route CSS, so the card proves the markup, not the stylesheet link. The
-  bundle grows, the student output does not.
-- The manifest parity test runs after the build script writes the pack tree. Before that, the test
-  has no file to walk.
-- The parity test skips the font folder, because the font files are app-owned and the build script
-  writes only the art.
-- The font files load through `@font-face` rules in `styles/subjects.css`. The stylesheet is
-  imported by a pack component.
-- The shared manifest holds no pack entry, and this card writes no key to it. The track path list
-  proves that `public/rpg/skin.json` never changes in the commits of the track.
-- The card takes the wave 1 and the wave 2 scenes of both themes. The pack tree of each subject
-  holds 38 art files, 28 backdrop files and 10 item files. The characters and the covers of the
-  handoff art stay out of the app.
-- The build script and every capture run compare each row of `manifest.tsv` with the sha256 of the
-  file on disk, and they stop when one differs. The card writes no hash field of its own, and the
-  pack manifest holds none.
-- The Chinese-speaker review of the sentence, the forms and the tone table starts on 2027-02-01. It
-  is not a gate of this card, and the crop capture shows the layout only.
+- **Applied here:** F34 (sections 5.5 and 6), F36 (5.4: both branches, and the compare covers the rows of the unused character and cover files), F37 (the header), F38 (Phase 3, font test), F39 c and d (Phase 3 and 4 closeout gates).
+- **For the plan author** (`spec.md` and `plan.md` text; this role does not edit them): F34 text for D-11, T3.1 and T4.2; F35 (a D-26 line, and "seven place entries, six scenes" in T2.2); F36 (a ninth PM question; the fixture cases in T3.14; the real-art command in T4.2); F37 (`spec.md` lines 34 and 35); F38 (AC-9 and T3.15 drop the vitest cmap read); F39 a, b and e (route rule, T3.7 and T3.10 share `page.tsx`, the D-17 gap).
+- **New:** AC-15 names `vitest run subject-pack-wiring`, but the quest-list tests live in `teacher-quest-list` and `questController.pack-flag`. T3.12 runs in Pass 3B. T4.1 needs the refusal command of Phase 4. `baseline/lesson.html` is base step 3 and `baseline/games.html` is the catalogue (section 5.1).
