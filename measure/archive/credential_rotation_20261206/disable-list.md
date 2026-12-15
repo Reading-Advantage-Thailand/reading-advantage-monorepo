@@ -21,7 +21,7 @@ with `<KEY_ID>` filled per row:
 | --- | --- | --- | --- | --- |
 | `tts-api@reading-advantage.iam.gserviceaccount.com` | `f6bf8ae0ee3dd8ab2f4714a0236f10f0e4c57453` | 2024-06-16 | proven unused; disabled 2026-12-08 10:09-10:11Z (`f6bf8ae0`) | auth-activity check above, empty |
 | `admin-google-classroom@reading-advantage.iam.gserviceaccount.com` | `0086052bf87c364984b0c51c2fc87501c58c6d27` | 2025-02-14 | proven unused; disabled 2026-12-08 10:09-10:11Z (`0086052b`) | auth-activity check above, empty |
-| `cloudsql-proxy@reading-advantage.iam.gserviceaccount.com` | `845259644e934944719d5a417de84ef7c5a55d59` | 2025-06-24 | in use by a person (found 2026-12-08); NOT disabled | Audit logs show `cloudsql.instances.connect` with it on 2026-11-02 (2 calls) and 2026-11-11 (3 calls) from `223.24.x.x` |
+| `cloudsql-proxy@reading-advantage.iam.gserviceaccount.com` | `845259644e934944719d5a417de84ef7c5a55d59` | 2025-06-24 | disabled 2026-12-15 17:31Z | Audit logs show `cloudsql.instances.connect` with it on 2026-11-02 (2 calls) and 2026-11-11 (3 calls) from `223.24.x.x` |
 | `cloudsql-proxy@reading-advantage.iam.gserviceaccount.com` | `2a0eff2e014b9495a4acf09dbee29180e6b92e3f` | 2026-05-26 | proven unused; disabled 2026-12-08 10:09-10:11Z (`2a0eff2e`) | auth-activity check above, empty |
 
 Disable commands (one per row, same order):
@@ -30,7 +30,7 @@ Disable commands (one per row, same order):
 
 `gcloud iam service-accounts keys disable 0086052bf87c364984b0c51c2fc87501c58c6d27 --iam-account=admin-google-classroom@reading-advantage.iam.gserviceaccount.com --project=reading-advantage`
 
-NOT RUN (2026-12-08): `gcloud iam service-accounts keys disable 845259644e934944719d5a417de84ef7c5a55d59 --iam-account=cloudsql-proxy@reading-advantage.iam.gserviceaccount.com --project=reading-advantage`
+RAN (2026-12-15 17:31Z, 00:31 ICT): `gcloud iam service-accounts keys disable 845259644e934944719d5a417de84ef7c5a55d59 --iam-account=cloudsql-proxy@reading-advantage.iam.gserviceaccount.com --project=reading-advantage` (disabled=True; not deleted)
 
 `gcloud iam service-accounts keys disable 2a0eff2e014b9495a4acf09dbee29180e6b92e3f --iam-account=cloudsql-proxy@reading-advantage.iam.gserviceaccount.com --project=reading-advantage`
 

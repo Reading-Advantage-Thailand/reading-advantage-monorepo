@@ -50,7 +50,6 @@ This file tracks all major tracks for the project.
 
 
 
-- [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
 - [~] **Track: Subject skin packs (Math, Zhongwen)** *(subject_skin_packs_20261215)* — *In progress: Phase 3 pass 3B Green done at e8b81d399 (Tasks 3.12 to 3.15 closed); the Phase 3 reviews A, B and C start when a model route outside the Claude and DeepSeek families is free (quota wait running since 2026-12-15); due 2027-01-22* *Link: [./tracks/subject_skin_packs_20261215/](./tracks/subject_skin_packs_20261215/)*
   *Add the Math and Zhongwen subject skin packs to the Chibi Quest skin as data and components, behind a preview flag in Primary Advantage.*
@@ -789,6 +788,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
 
 ## Archived Tracks
 
+- [x] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08, archived 2026-12-16; done* *Link: [./archive/cloudsql_proxy_key_20261208/](./archive/cloudsql_proxy_key_20261208/)*
+  *Description: The key `845259644e93` of `cloudsql-proxy@reading-advantage.iam.gserviceaccount.com` was disabled 2026-12-15 17:31Z (00:31 ICT). The key was not deleted. Nobody named an owner, so the dated default of 2026-12-16 passed. The last `cloudsql.instances.connect` with the key was 2026-11-11 15:16Z. Task 1.2 was not needed: if a person reports lost access, the PM gives that person their own IAM user with Cloud SQL Client. The card is closed and archived.*
+
 - [x] **Track: Memory — i18n Namespace Split** *(reading_mem_i18n_namespaces_20260918)* — *created 2026-12-14; archived 2026-12-15; done* *Link: [./archive/reading_mem_i18n_namespaces_20260918/](./archive/reading_mem_i18n_namespaces_20260918/)*
   *Reading and Primary send each layout only its required translation namespaces before the student route walk (audit item 2; C3, C4, S14).*
   Archived 2026-12-15: all four phases accepted; final acceptance passed at 688d7c3a9 (round 2, run 11376; round 1 failed on two coverage blockers, now closed, and stays as record); adversarial pass pass at 9bd11cf73 with 3 Nits; the Known limit and the late findings point to [measure/tech-debt.md#i18n-namespace-findings](./tech-debt.md#i18n-namespace-findings).
@@ -880,7 +882,7 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Description: Vertex text models moved to gemini-3.5-flash and gemini-3.5-flash-lite in the global location. PR #15 merge 84532adfa. Release 4 live on reading-advantage-web-00820-fen. The image repair is card vertex_images_20261208. Evidence: measure/tracks/reading_phase_1_20261127/release-4-commands.md Run record.*
 
 - [x] **Track: Credential rotation after an owner left** *(credential_rotation_20261206)* — *created 2026-12-06, archived 2026-12-08; done* *Link: [./archive/credential_rotation_20261206/](./archive/credential_rotation_20261206/)*
-  *Description: Keyless Vertex and ADC-only storage. Release 4 live on reading-advantage-web-00820-fen. Ten old keys disabled on 2026-12-08. Key 845259644e93 kept enabled and moved to card cloudsql_proxy_key_20261208. Evidence: measure/tracks/reading_phase_1_20261127/release-4-commands.md Run record.*
+  *Description: Keyless Vertex and ADC-only storage. Release 4 live on reading-advantage-web-00820-fen. Ten old keys disabled on 2026-12-08. Key 845259644e93 was disabled 2026-12-15 17:31Z, not deleted. The card cloudsql_proxy_key_20261208 is archived. Evidence: measure/tracks/reading_phase_1_20261127/release-4-commands.md Run record.*
 
 - [x] **Track: TypeScript 7 Native Compiler Migration** *(typescript7_native_migration_20260710)* — *created 2026-07-10, archived 2026-12-08; shipped, acceptance lineage exception* *Link: [./archive/typescript7_native_migration_20260710/](./archive/typescript7_native_migration_20260710/)*
   *Shipped to master by PR #11 and PR #12; closed with a recorded acceptance lineage exception (owner PM, 2026-12-08), not a passing final acceptance*
