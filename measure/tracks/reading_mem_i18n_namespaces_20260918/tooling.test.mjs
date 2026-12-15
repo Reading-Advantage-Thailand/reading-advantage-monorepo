@@ -438,6 +438,29 @@ describe("inventory.mjs --check-walk", () => {
       });
     }
 
+    for (const [name, providers, expectOk] of [
+      ["an it() in a function that nothing calls", `function neverCalled() { it("ghost", () => {}); }\n`, false],
+      ["an it() in an arrow function that nothing calls", `const neverRun = () => { it("ghost", () => {}); };\n`, false],
+      ["an it() in a nested function inside a function that nothing calls", `function outer() { function inner() { it("ghost", () => {}); } inner(); }\n`, false],
+      ["an it() in a named function that the file calls by name", `function register() { it("ghost", () => {}); }\nregister();\n`, true],
+      ["an it() in a const arrow that the file calls by name", `const register = () => { it("ghost", () => {}); };\nregister();\n`, true],
+      ["an it() in an IIFE", `(function () { it("ghost", () => {}); })();\n(() => { it("ghost", () => {}); })();\n`, true],
+      ["an it() in a describe callback", `describe("group", () => { it("ghost", () => {}); });\n`, true],
+      ["an it() in a forEach callback", `["a"].forEach(() => { it("ghost", () => {}); });\n`, true],
+      ["an it() in a loop with no function around it", `for (const x of [1]) { it("ghost", () => {}); }\nif (true) { test("ghost", () => {}); }\n`, true],
+    ]) {
+      it(`${expectOk ? "accepts" : "fails"} a covered title from ${name}`, () => {
+        const dir = setup();
+        record(dir, covered("ghost"));
+        const r = check(dir, ["--suites", suites(dir, providers)]);
+        if (expectOk) assert.equal(r.code, 0, r.text);
+        else {
+          assert.notEqual(r.code, 0);
+          assert.match(r.text, /covered title "ghost" is not a test title/);
+        }
+      });
+    }
+
     it("fails a redirect match that only starts with yes", () => {
       const dir = setup();
       record(dir, covered(TITLE), (id) => (auth(id) ? "yes but mismatched final URL" : "yes"));
@@ -493,6 +516,14 @@ describe("inventory.mjs --check-walk", () => {
       assert.match(empty.text, /reading:student\/read in th: no screenshot/);
       record(dir, (id, l) => (id === "primary:student/home" && l === "en" ? "-" : "/tmp/opencode/shot.png"));
       assert.match(check(dir).text, /primary:student\/home in en: no screenshot/);
+    });
+
+    it("fails the text jsdom as the screenshot of a pass row", () => {
+      const dir = setup();
+      record(dir, (id, l) => (id === "primary:student/home" && l === "en" ? "jsdom" : "/tmp/opencode/shot.png"));
+      const r = check(dir);
+      assert.notEqual(r.code, 0);
+      assert.match(r.text, /primary:student\/home in en: the screenshot "jsdom" is valid only for a covered row/);
     });
 
     it("accepts the text jsdom as the screenshot of a covered row", () => {

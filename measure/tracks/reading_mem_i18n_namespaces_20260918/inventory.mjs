@@ -454,6 +454,7 @@ const loadTypeScript = () => createRequire(join(REPO, APPS.reading, "package.jso
  * Lists the titles of the real it(...) and test(...) calls of one suite.
  * A title is the first string argument of a call to `it` or `test` (also `.only`, and `.each(table)(title, ...)`).
  * A comment, a string that merely holds code, `.skip`, `.todo` and any other modifier never count.
+ * A call inside a function counts only when every function around it runs: a callback argument, an IIFE, or a named function that the file calls by name.
  * @param text The source text of the suite.
  * @param fileName The file name. A name that ends in `x` parses as TSX.
  * @returns The titles in source order.
@@ -473,8 +474,30 @@ export function suiteTitlesOf(text, fileName) {
     }
     return false;
   };
+  // Names that the file calls as `name(...)`: a named function counts as run only when its name is called here.
+  const calledNames = new Set();
+  const collectCalls = (node) => {
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) calledNames.add(node.expression.text);
+    ts.forEachChild(node, collectCalls);
+  };
+  collectCalls(source);
+  const unwrap = (n) => { let x = n; while (x.parent && ts.isParenthesizedExpression(x.parent)) x = x.parent; return x; };
+  const isFunctionLike = (n) => ts.isFunctionDeclaration(n) || ts.isFunctionExpression(n) || ts.isArrowFunction(n) || ts.isMethodDeclaration(n);
+  /** A function runs when it is a callback argument, an IIFE, or a named function that the file calls by name. */
+  const runs = (fn) => {
+    const outer = unwrap(fn);
+    const parent = outer.parent;
+    if (parent && ts.isCallExpression(parent)) return parent.arguments.includes(outer) || parent.expression === outer;
+    const name = ts.isFunctionDeclaration(fn) ? fn.name?.text
+      : parent && ts.isVariableDeclaration(parent) && ts.isIdentifier(parent.name) ? parent.name.text : undefined;
+    return name !== undefined && calledNames.has(name);
+  };
+  const registers = (call) => {
+    for (let n = call.parent; n; n = n.parent) if (isFunctionLike(n) && !runs(n)) return false;
+    return true;
+  };
   const visit = (node) => {
-    if (ts.isCallExpression(node) && isTestCallee(node.expression)) {
+    if (ts.isCallExpression(node) && isTestCallee(node.expression) && registers(node)) {
       const first = node.arguments[0];
       if (first && (ts.isStringLiteral(first) || ts.isNoSubstitutionTemplateLiteral(first))) titles.push(first.text);
     }
@@ -561,6 +584,7 @@ function checkWalk() {
         if (!r[4]) problems.push(`walk.md ${id} in ${l}: no fixture`);
         const shot = r.header.findIndex((c) => /^screenshot$/i.test(c));
         if (shot >= 0 && (!r[shot] || r[shot] === "-")) problems.push(`walk.md ${id} in ${l}: no screenshot (a path, or the text "jsdom" for a covered row)`);
+        else if (shot >= 0 && /^jsdom$/i.test(r[shot]) && !r[5].startsWith(COVERED_PREFIX)) problems.push(`walk.md ${id} in ${l}: the screenshot "jsdom" is valid only for a covered row, not for outcome "${r[5]}"`);
       }
     }
   }
