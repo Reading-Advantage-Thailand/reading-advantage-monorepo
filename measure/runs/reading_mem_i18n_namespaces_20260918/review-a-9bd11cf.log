@@ -1,0 +1,42 @@
+Review A correctness and architecture audit. Run 11367. Track reading_mem_i18n_namespaces_20260918, Phase 4: After measurement and review, round 6.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. Audited head: 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5.
+Checkout HEAD equals audited_head_sha (git rev-parse HEAD returned 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5).
+
+Summary: Verdict PASS. No Blocker or Major. One new Nit A6R-1.
+The step diff 4a10bfc5e..HEAD lists three files: inventory.mjs (+83/-27), tooling.test.mjs (+19) and the one-line measure/tracks.md status row from d8017998c. The HEAD commit 9bd11cf73 itself changes only inventory.mjs and tooling.test.mjs.
+The new callee-root rule rejects every required ghost probe: beforeEach, beforeAll, afterEach, afterAll, it.concurrent callback, (it) callback, helper called only in a hook, named function passed to beforeEach, it.skip plus named function, nested it in it, transitive uncalled, shadowed name, describe.skip, and it.each callback. It accepts every required positive: it.only, it.concurrent title, it.fails title, chain from top level, hoisted call, describe.only and it.each title.
+Real suite patterns hold: helper called from a describe callback, it.each(table)(title, fn), describe.each, vi.mock and vi.hoisted factories, and test bodies calling helpers behave correctly.
+All 13 distinct covered titles of walk.md are direct it() calls inside the describe callback at providers.test.tsx:410. Each title is accepted individually (exit 0).
+Tooling tests pass 112 of 112 at exit 0. --check-walk exits 0 with 54 cases in 5 locales.
+F7 holds: pass row with jsdom screenshot exits 1; covered row with jsdom screenshot exits 0.
+AC-6 at HEAD: P has 367 lines; nonempty check exits 0; both greps exit 1 with no output; negative control prints.
+Retention stays 100 tracked run files and 25 tracked track files; four captures stay untracked; measure/tech-debt.md is unchanged.
+A6R-1 Nit: the JSDoc above suiteTitlesOf contradicts the new code in three places, and a modifier call with a string first argument counts that string as a title. This is a late round-6 Nit for Task 4.5 tech-debt.
+
+Checked:
+- Provenance and scope: HEAD equals 9bd11cf73. git show --stat HEAD lists only inventory.mjs and tooling.test.mjs. git diff --name-only 4a10bfc5e..HEAD lists also measure/tracks.md from d8017998c. The apps and packages diff from 49bbdd65a is empty except the AC-6 pin.
+- Rule code: unwrapAll at inventory.mjs:499-507; test, hook, suite roots and TITLE_MODIFIERS at inventory.mjs:511-515; inspect at inventory.mjs:523-543; suite and hook skip at inventory.mjs:582-587; title collection at inventory.mjs:595-601.
+- Own copies under /tmp/opencode/p4-review-a6/work: 16 negatives exit 1 with 'covered title "ghost" is not a test title'; 15 positives exit 0. Each of the 13 real covered titles exits 0 when set as the covered outcome. Extra probes show it['skip'] exits 1, it[name] exits 0 and it.each("ghost")("real", () => {}) exits 0.
+- Comment check: limit 6 at inventory.mjs:481-482 says it['skip'] is not read as a skip, but it exits 1. Limit 4 at inventory.mjs:478 says dynamic dispatch is rejected, but it[name] title exits 0. The summary at inventory.mjs:454-456 says other modifiers never count, while concurrent, fails and skipIf(false) titles now count. A6R-1 records this drift.
+- F7: f7_pass exit 1 with 'the screenshot "jsdom" is valid only for a covered row, not for outcome "pass"'; f7_covered exit 0.
+- AC-6: P=367 lines; test -n exit 0; scope grep exit 1; catalogue grep exit 1; negative control prints both paths and both greps exit 0.
+- Retention and closeout list: 100 tracked run files; 25 tracked track files; four captures untracked; tech-debt unchanged. The Task 4.5 closeout list stays the earlier list plus A4R3-2, A5R-1, F12, F13, accepted static limits 1 to 6, and A6R-1. This commit fixes F12(i) and closes F13(vii) for it.concurrent and it.fails titles. The tagged-template each title and the other F12 and F13 limits stand.
+- A3, A4, A5 and late check: the changed lines add no count assertion, no marker or deliverable check, and no all-checks-pass text. Phase 4 plan evidence matches the commands. The commit changes test tooling only. A6R-1 is the only new finding.
+
+Gate: python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-9bd11cf.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-9bd11cf.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh exited 0 with exact output 'PASS: review-a gate passed'.
+
+MEASURE_AGENT_RESULT
+run_id: 11367
+role: review-a
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run tooling.test.mjs exit 0 (112 pass, 0 fail); heavy-run inventory --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); own copies under /tmp/opencode/p4-review-a6: 16 negatives exit 1, 15 positives exit 0, 13 real covered titles exit 0 individually; F7 f7_pass exit 1, f7_covered exit 0; AC-6 at HEAD P=367 lines, nonempty exit 0, both greps exit 1, negative control prints
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-9bd11cf.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-9bd11cf.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none blocking. One late Nit A6R-1 for the closeout tech-debt list.
+handoff: Verdict PASS for Review A round 6. Commit 9bd11cf73 reads test and hook APIs by callee root and fixes the round-5 adversarial F14. HEAD equals audited_head_sha 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5. Route A6R-1 and the earlier closeout list (A4R3-2, A5R-1, F12, F13 and accepted static limits 1 to 6) to Task 4.5 tech-debt. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-9bd11cf.json. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

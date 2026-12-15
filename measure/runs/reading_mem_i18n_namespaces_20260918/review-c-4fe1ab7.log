@@ -1,0 +1,38 @@
+Review C UX/API contract audit, round 3, run 11358, model deepseek/deepseek-flash#high.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 4: After measurement and review (round 3)
+Phase base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Role base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Audited HEAD: 4fe1ab7e6c187a7242cb8f1213c7267ce9081815
+Current HEAD: 4fe1ab7e6c187a7242cb8f1213c7267ce9081815 (audited HEAD is current)
+
+Result: PASS. No Blocker, Major or late finding.
+
+Checks:
+- Fix range: git diff --stat 530851c42..HEAD lists only inventory.mjs (+25/-1) and tooling.test.mjs (+31) under measure/tracks/reading_mem_i18n_namespaces_20260918. Round 2 passed at 530851c42.
+- check-walk and tests: heavy-run.sh node inventory.mjs --check-walk exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. heavy-run.sh node --test tooling.test.mjs exited 0 with 56 tests, 56 pass, 0 fail. The 9 new covered-title cases and the jsdom-on-pass-row case pass.
+- Covered title rule: inventory.mjs:477-498 marks a function as run only when it is a callback argument, an IIFE, or a named function called by name, and registers a test call only when every enclosing function-like node runs. The skip, todo, comment, string and template rejections stay.
+- Checker messages: inventory.mjs:536 prints 'covered title "<title>" is not a test title of the Primary providers.test.tsx or source.test.ts' with the row id and locale. inventory.mjs:587 prints 'the screenshot "jsdom" is valid only for a covered row, not for outcome "<outcome>"' with the row id and locale.
+- Covered rows: 13 unique covered titles appear in walk.md. grep -n -F found each one in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200. All are two-space it(...) calls inside the describe('Primary original providers') callback at line 410, and none is inside an uncalled helper.
+- Exported contracts: git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' printed no output.
+- Thai and wording: added lines in 530851c42..HEAD contain no Thai character (grep exit 1). 'human' or 'Daniel' appears only at spec.md:258 R-7 ('Daniel controls Thai wording'), unchanged from round 2.
+- Live candidate: curl of /en/auth/signin returned HTTP 200 with the only h1 'Hello! Let's sign in' (HTML-escaped apostrophe), equal to walk.md:235. The route answers signed out.
+- Late check: the changed lines are test tooling only. No product file, value or behavior of the phase changes. No new finding.
+
+Gate: role-gate exited 0 with exact output: PASS: review-c gate passed
+
+MEASURE_AGENT_RESULT
+run_id: 11358
+role: review-c
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run inventory.mjs --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); heavy-run node --test tooling.test.mjs exit 0 (56 pass, 0 fail); grep -n -F of 13 covered titles in providers.test.tsx; curl GET of /en/auth/signin (HTTP 200, h1 Hello! Let's sign in)
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4fe1ab7.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4fe1ab7.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none. Adversarial F6 and F7 are fixed. No new finding.
+handoff: Verdict PASS for Review C round 3. Commit 4fe1ab7e6 fixes F6 and F7 in inventory.mjs and tooling.test.mjs. check-walk exits 0, 56 tests pass, all covered titles are real runnable tests, exported contracts are unchanged, no new Thai or 'human'/'Daniel' wording, and the candidate answers signed out. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4fe1ab7.json. audited_head_sha 4fe1ab7e6c187a7242cb8f1213c7267ce9081815. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

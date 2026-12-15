@@ -1,0 +1,38 @@
+Review C UX/API contract audit, round 4, run 11361, model deepseek/deepseek-flash#high.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 4: After measurement and review (round 4)
+Phase base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Role base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Audited HEAD: 5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76
+Current HEAD: 5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76 (audited HEAD is current)
+
+Result: PASS. No Blocker, Major or late finding.
+
+Checks:
+- Round diff: git diff --stat 4fe1ab7e6..HEAD lists only measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs and tooling.test.mjs, 2 files, 113 insertions and 29 deletions. Round 3 passed at 4fe1ab7e6.
+- check-walk and tests: heavy-run.sh node inventory.mjs --check-walk exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. heavy-run.sh node --test tooling.test.mjs exited 0: tests 76, pass 76, fail 0, skipped 0, todo 0.
+- Covered-title rule: inventory.mjs:478-573 uses one typescript program and a symbol checker. Running code is a least fixed point: top-level code runs; a function runs as a callback argument, an IIFE, or a called or passed name from running code outside its own body. describe.skip, describe.todo, xdescribe, describe.skip.each, describe.skipIf(true) and describe.runIf(false) callbacks do not run. Comment, string, template, skip, todo and describe-title rejections stay.
+- Nit list comment: inventory.mjs:457-476 states the rule and six accepted limits. Each matches the code at inventory.mjs:478-573: dead blocks, conditional or reassigned functions, callbacks of functions that never invoke them, dynamic dispatch, class and new expressions, and nested it() inside a running it().
+- Checker messages: inventory.mjs:601 prints 'walk.md <id> in <locale>: covered title "<title>" is not a test title of the Primary providers.test.tsx or source.test.ts'. tooling.test.mjs:403 and :437 assert it. The message names the row, locale, title and both suites, so it stays clear.
+- Covered rows: 13 unique covered titles appear in walk.md. grep -n -F found each one in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200. All are two-space it(...) calls inside the plain describe('Primary original providers') callback at line 410, which closes at line 1278. The file imports describe and it from vitest. None is in an uncalled helper or skipped group.
+- Exported contracts: git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' printed no output; name-only count is 0.
+- Thai and wording: added lines in 4fe1ab7e6..HEAD contain no Thai character (grep exit 1) and no 'human' or 'Daniel' text (grep -i exit 1). grep -i over walk.md, plan.md, spec.md, inventory.mjs and walk-fixtures.md matched only spec.md:258 R-7 ('Daniel controls Thai wording'), which is about Thai wording and not the walk.
+- Late check: commit 5f4634506 changes test tooling only. No product file, value or behavior of the phase changes. The changed lines hold no defect against the requested reachability rule. No new finding.
+
+Gate: role-gate exited 0 with exact output: PASS: review-c gate passed
+
+MEASURE_AGENT_RESULT
+run_id: 11361
+role: review-c
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run inventory.mjs --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); heavy-run node --test tooling.test.mjs exit 0 (tests 76, pass 76, fail 0); grep -n -F of 13 covered titles in providers.test.tsx
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-5f46345.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-5f46345.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none. No new finding. Late reachability change is test tooling only and passes all 76 cases.
+handoff: Verdict PASS for Review C round 4. Commit 5f4634506 makes the covered-title rule reachability-based in inventory.mjs and tooling.test.mjs. check-walk exits 0, 76 tests pass, all 13 covered titles are real it() calls inside the plain describe, exported contracts are unchanged, the round diff adds no Thai or 'human'/'Daniel' wording, and the Nit list matches the code. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-5f46345.json. audited_head_sha 5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

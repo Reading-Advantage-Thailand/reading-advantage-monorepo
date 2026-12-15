@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "4a10bfc5ec035d53bc9d1544d892eb7eea9276e8",
+  "audited_head_is_head": false,
+  "head_sha": "d8017998c4d9e88e7abcaf5bba6ebd608512db23",
+  "head_note": "HEAD is d8017998c, one measure/tracks.md status commit after the audited content head 4a10bfc5e. That commit changes only the track row in measure/tracks.md (1 line). The review judges the committed content at 4a10bfc5e plus that row.",
+  "diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..d8017998c4d9e88e7abcaf5bba6ebd608512db23",
+  "phase_diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..d8017998c4d9e88e7abcaf5bba6ebd608512db23",
+  "contract_applicability": "applicable: round 5 re-review of the API/UX contract, the walk record, the covered-title reachability rule, and the skipped/todo test callback rule in inventory.mjs and tooling.test.mjs.",
+  "status": "pass",
+  "summary": "Pass. Round 4 passed at 5f4634506. Commit 4a10bfc5e changes only inventory.mjs and tooling.test.mjs: it.skip, test.skip, it.todo, test.todo, xit, xtest, .skip.each, skipIf(true) and runIf(false) callbacks and named functions no longer count as running; a normal it()/test() callback no longer counts as running at load, so a nested it() fails. check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. node --test tooling.test.mjs passes 93 tests with 0 failures. The rejection message is unchanged and clear. All 13 covered titles exist by grep -n -F in providers.test.tsx inside the plain describe at line 410. HEAD d8017998c moves only the track row in measure/tracks.md; that row has no 'Waits for PM' and no deferred:pm. The apps and packages diff from 49bbdd65a is empty. The round diff adds no Thai wording and no 'human' or 'Daniel' wording. The Nit comment matches the code. No Blocker, Major or late finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned d8017998c4d9e88e7abcaf5bba6ebd608512db23. git rev-parse 4a10bfc5e returns 4a10bfc5ec035d53bc9d1544d892eb7eea9276e8, equal to audited_head_sha. git log --oneline 4a10bfc5e..HEAD lists only d8017998c 'docs(measure): refresh the track status row'. git show --stat d8017998c lists measure/tracks.md only, 1 insertion and 1 deletion. baseline_sha, phase_base_sha and role_base_sha are 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.",
+    "Round diff: git diff --stat 5f4634506..4a10bfc5e lists only measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs and tooling.test.mjs, 2 files changed, 27 insertions and 8 deletions. The inventory.mjs hunk adds 17 test callback cases to tooling.test.mjs.",
+    "check-walk and tooling tests: heavy-run.sh -c ran node \"$T/inventory.mjs\" --check-walk and exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. node --test \"$T/tooling.test.mjs\" exited 0: tests 93, suites 7, pass 93, fail 0, skipped 0, todo 0. The 17 new cases reject functions called only in it.skip, test.skip, it.todo, test.todo, xit, xtest, it.skip.each, test.skip.each, it.skipIf(true) and test.runIf(false) callbacks, a named function passed to it.skip, an it() inside it.skip, an it() nested inside a normal it(), and a function called only inside a normal it(). They accept a normal top-level it(), it.only, test.only, and a function called from describe.only.",
+    "Checker message: inventory.mjs:603 prints 'walk.md <id> in <locale>: covered title \"<title>\" is not a test title of the Primary providers.test.tsx or source.test.ts'. tooling.test.mjs asserts this message. It names the row, locale, title and both suites, so it stays clear.",
+    "Covered rows: walk.md holds 13 unique covered titles. grep -n -F found each one in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200. All are two-space it(...) calls inside the plain describe('Primary original providers', ...) callback at line 410. None is in an uncalled helper or a skipped group.",
+    "Reachability rule: inventory.mjs:506-522 isSkippedCall covers describe, suite, it and test with .skip or .todo, their .each forms, skipIf(true), runIf(false), xdescribe, xsuite, xit and xtest. inventory.mjs:558 skips callbacks and named arguments of skipped calls and of test calls. inventory.mjs:547-565 runs a least fixed point, so only test calls whose enclosing function-like nodes all run are collected at inventory.mjs:567-572.",
+    "Exported contracts: git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' printed no output; git diff --name-only of the same range printed 0 paths. App and package contracts are unchanged since the baseline.",
+    "Thai and wording: added lines in 5f4634506..HEAD contain no Thai character (grep for U+0E00..U+0E7F exit 1) and no 'human' or 'Daniel' text (grep -i exit 1). grep -i for 'human' or 'Daniel' over walk.md, plan.md, spec.md, inventory.mjs and walk-fixtures.md matched only spec.md:258 R-7 ('Daniel controls Thai wording'), which is about Thai wording and not the walk.",
+    "Track row: measure/tracks.md:45 reads 'In progress: Phase 4 review round 5 after tooling fix; closeout (Task 4.5, owned by the closeout role) and final acceptance follow'. grep -i for 'Waits for PM' or 'deferred:pm' on that row returned exit 1, so neither text is present.",
+    "Nit comment: inventory.mjs:453-476 documents the least fixed point and five accepted static limits: dead blocks, conditional or reassigned functions, callbacks of functions that never invoke them, dynamic dispatch, and class, method, constructor and new expressions. Each matches the code at inventory.mjs:480-574. One residual tooling edge is outside the stated rule: a modifier form such as it.skipIf(false), it.runIf(true) or it.concurrent is not a test callee or a skipped call, so its callback counts as running. This is test tooling only and changes no product file, value or route, so it is not a finding, as in round 4.",
+    "Late check: commit 4a10bfc5e changes only test tooling, inventory.mjs and tooling.test.mjs; d8017998c changes only the track row. No product file, route contract or delivered app value of the phase changes. All 93 tooling cases pass. No new finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD (d8017998c4d9e88e7abcaf5bba6ebd608512db23); git rev-parse 4a10bfc5e (4a10bfc5ec035d53bc9d1544d892eb7eea9276e8); git show --stat d8017998c (measure/tracks.md, 1 insertion, 1 deletion)",
+    "git diff --stat 5f4634506..4a10bfc5e (inventory.mjs, tooling.test.mjs; 2 files, 27 insertions, 8 deletions)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && T=measure/tracks/reading_mem_i18n_namespaces_20260918 && node \"$T/inventory.mjs\" --check-walk; echo CHECK_EXIT:$?; node --test \"$T/tooling.test.mjs\"; echo TEST_EXIT:$?' : check-walk exit 0; tests 93, suites 7, pass 93, fail 0; exit 0",
+    "node -e extraction of covered: jsdom titles from walk.md: 13 unique titles",
+    "grep -n -F of the 13 titles in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx: all 13 found at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133, 1200",
+    "grep -n 'describe(\\|describe\\.\\|^  it(\\|it\\.skip\\|xit\\|xtest\\|xdescribe\\|skipIf\\|runIf' providers.test.tsx: plain describe at 410; the 13 lines are two-space it() calls inside it",
+    "git diff --stat 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' (no output; name-only count 0)",
+    "git diff 5f4634506..HEAD | grep '^+' | grep Thai U+0E00..U+0E7F: exit 1, no Thai line; grep -i 'human|Daniel': exit 1",
+    "grep -n -i 'human\\|Daniel' walk.md plan.md spec.md inventory.mjs walk-fixtures.md: only spec.md:258 R-7",
+    "sed -n '45,48p' measure/tracks.md | grep -i 'Waits for PM\\|deferred:pm': exit 1",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4a10bfc.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4a10bfc.log : exit 0, 'PASS: review-c gate passed'"
+  ],
+  "changed_files": [],
+  "files_audited": [
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/spec.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks.md",
+    "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate', and isSkippedCall at inventory.mjs:506-522 plus the skip at inventory.mjs:558 enforce the skipped/todo and normal test callback rules."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "node --test tooling.test.mjs passes 93 tests, including the 17 new cases at tooling.test.mjs:462-478 that pair each skipped or todo callback form and nested it() with accepted normal it(), it.only, test.only and describe.only cases."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 5f4634506..4a10bfc5e lists only inventory.mjs and tooling.test.mjs, d8017998c changes only measure/tracks.md, and the apps and packages diff from 49bbdd65a is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim has a command result: check-walk exit 0, 93 tests pass, 13 titles at providers.test.tsx lines 512..1200, empty apps and packages diff, Thai and wording greps exit 1 except spec.md:258, tracks row grep exit 1, and the Nit comment at inventory.mjs:453-476 matches the code at inventory.mjs:480-574."
+    }
+  ]
+}

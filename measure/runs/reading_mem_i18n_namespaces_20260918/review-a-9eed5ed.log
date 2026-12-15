@@ -1,0 +1,36 @@
+Review A correctness and architecture audit. Run 11351. Track reading_mem_i18n_namespaces_20260918, Phase 4: After measurement and review, round 1.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. Audited head: 9eed5ed348d010f13f676ec9a82363b31726c2d7. Checkout HEAD equaled audited head at audit start.
+
+Summary: Verdict fail. Two Blockers. A4-1: AC-6 fails at HEAD because commit 4ab150387 also changed packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json, while spec AC-6 and plan Task 4.2 allow that path only in commit 906e9da3e. The recomputed P grep exits 0 and prints that path. A4-2: inventory.mjs --check-walk accepts a covered title that exists only in a comment or a string literal (A4 vacuous pass). A4-3 Major: the Redirect match check accepts any value starting with yes or matched. A4-4 Major: walk.md marks 15 Reading error-boundary rows pass and counts 0 visible error overlays. A4-5 to A4-8 Nits.
+
+Checked:
+- Measurements: measure.mjs --assert-groups and --compare for both apps exit 0 at the actual capture revisions 965b566c5 (reading) and ebe12ba42 (primary); tables equal after.md exactly. --revision 49bbdd65a exits 1 on the stale reading capture.
+- Mutations: reading gap, conflict, probe and primary gap, conflict, probe via --run with --dir /tmp/opencode/p4-review-a-11351 exited 0 each and failed only the named title. --check reading/primary exit 1 at HEAD only on 19/18 row revision lines; with --revision 49bbdd65a both exit 0.
+- Tooling: node --test tooling.test.mjs exit 0 (31 tests). node inventory.mjs --check-walk exit 0 (54 cases in 5 locales). Negative covered title exits 1.
+- Checker weakness: comment-only title and single-quoted-string title each pass check-walk (exit 0). it.skip, test.skip and it.todo are rejected. "yes but mismatched final URL" passes. Reversed two-SHA proof pair passes.
+- Walk: 270 rows (105 Reading, 165 Primary). Final URL vs Expected redirect: 0 mismatches. Blocking title=yes all rows. 15 Reading stories rows show the Something went wrong error boundary but are marked pass and counted as 0 error overlays.
+- Known limit: seed-qa-users.ts header confirms QA users are local only; spec.md:192 and AC-5 wording match the walk.
+- AC-6: 906e9da3e changes only the V2 pin file. 4ab150387 also changes only that file. AC-6 at HEAD: allowlist grep exit 0 printing the pin path; forbidden grep exit 1 with no output.
+- Retention: 100 run files tracked; four captures untracked; six 9eed5ed result files untracked/ignored under measure/runs.
+- Late Nits list confirmed for closeout tech-debt row; measure/tech-debt.md has no row yet.
+
+Findings: A4-1 Blocker, A4-2 Blocker, A4-3 Major, A4-4 Major, A4-5 to A4-8 Nit. See the result JSON for file, line and fix.
+
+Role gate exact output (exit 1):
+FAIL: audit status must be pass, got 'fail'; A4-1 [Blocker] review-a: AC-6 fails at HEAD 9eed5ed348d010f13f676ec9a82363b31726c2d7. spec.md:240 and plan.md:298 exclude packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json only in commit 906e9da3e3c82b53572c2a01239f915c0a322226. Commit 4ab1503871d89499d9f3ec3df1151c82046d8859 (chore(measure): refresh V2 pin) also changed that path. I recomputed P with the exact AC-6 pipeline over START=9dfc80362e74e954e4a92ca7586f939ad086daa1..HEAD: printf '%s\n' "$P" | grep -Ev '^(apps/reading-advantage/|apps/primary-advantage/|measure/)' exits 0 and prints packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json. Spec AC-6 requires exit 1 with no output. after.md:269 records the AC-6 pass at 420d697c5, before 4ab150387. Fix: amend spec AC-6 and plan Task 4.2 to permit commit 4ab150387 with the same V2 pin reason, or revert its pin change. Then rerun AC-6 at HEAD and update after.md and plan Task 4.2 evidence.; A4-2 [Blocker] review-a: inventory.mjs --check-walk accepts a covered test title that exists only in a comment or a string literal (A4 vacuous pass). primarySuiteTitles at inventory.mjs:447-457 matches it/test titles against raw file text at line 454. It strips no comments and no strings. In /tmp/opencode/p4-review-a-11351/commentneg2 I copied walk.md and made all covered rows name "only in a comment". The suites file held only `// it("only in a comment", () => {});`. node "$T/inventory.mjs" --check-walk --dir <copy> --suites <suites> exited 0 with "check-walk ok: 54 cases in 5 locales pass at one candidate". A single-quoted string holding it("...") also exited 0 at /tmp/opencode/p4-review-a-11351/stringneg2. it.skip, test.skip and it.todo titles were rejected. Fix: strip comments and string literals before the title match, or parse both suites with the app parser. Keep skipping it.skip, test.skip and it.todo. Add tooling.test.mjs cases for commented, string-only, template-literal, skipped and todo titles.
+
+MEASURE_AGENT_RESULT
+run_id: 11351
+role: review-a
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: tooling.test.mjs 31 passed; inventory --check-walk exit 0; measure --assert-groups and --compare exit 0 at capture revisions 965b566c5 and ebe12ba42; six mutation --run rows exit 0; --check reading/primary exit 0 at 49bbdd65a and exit 1 at HEAD on revision pins; jest i18n-namespaces/providers 24 passed
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-9eed5ed.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-9eed5ed.log
+plan_updates: none
+known_failures: A4-1 AC-6 fails at HEAD due to commit 4ab150387 touching the V2 pin outside the 906e9da3e exception; A4-2 inventory.mjs --check-walk accepts covered titles in comments or strings; A4-3 redirect-match prefix check; A4-4 walk.md hides 15 Reading error-boundary rows
+handoff: Verdict fail. Route A4-1 and A4-2 to Green. A4-1 needs a spec AC-6 and plan Task 4.2 amendment or a revert of the 4ab150387 pin, then a rerun at HEAD and updated after.md. A4-2 needs comment/string stripping or a parser in inventory.mjs primarySuiteTitles plus tooling tests. Fix A4-3 redirect match and A4-4 walk record too.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

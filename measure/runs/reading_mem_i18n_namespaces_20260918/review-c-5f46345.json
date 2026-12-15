@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76",
+  "audited_head_is_head": true,
+  "diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76",
+  "phase_diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76",
+  "contract_applicability": "applicable: round 4 re-review of the API/UX contract, the walk record, and the covered-title reachability rule in inventory.mjs and tooling.test.mjs.",
+  "status": "pass",
+  "summary": "Pass. Round 3 passed at 4fe1ab7e6. Since then one commit, 5f4634506, changes only inventory.mjs (+113/-29 net in the two-file stat) and tooling.test.mjs (+20) under measure/tracks/reading_mem_i18n_namespaces_20260918. suiteTitlesOf is now reachability-based: one typescript program resolves names by scope, top-level code and function bodies run, callbacks, IIFEs and called or passed named functions run, and describe.skip, describe.todo, xdescribe, describe.skip.each, describe.skipIf(true) and describe.runIf(false) callbacks do not run. check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. node --test tooling.test.mjs passes 76 tests with 0 failures. The error message for a rejected covered title is unchanged and clear, naming row, locale, title and both suites. All 13 covered titles in walk.md exist by grep -n -F in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx inside the plain describe at line 410, and none is in an uncalled helper or skipped group. Exported contracts of both apps are unchanged since 49bbdd65a. The round diff adds no Thai wording and no 'human' or 'Daniel' wording. The Nit list above suiteTitlesOf reads clearly and matches the code. No Blocker, Major or late finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76 at start, equal to audited_head_sha. baseline_sha, phase_base_sha and role_base_sha are 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.",
+    "Round diff: git diff --stat 4fe1ab7e6..HEAD lists only measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs and tooling.test.mjs, 2 files changed, 113 insertions and 29 deletions. git diff --name-only 4fe1ab7e6..HEAD names only these two paths.",
+    "Exported contracts: git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' printed no output; git diff --name-only of the same range printed 0 paths. App and package contracts are unchanged since the baseline.",
+    "check-walk and tooling tests: heavy-run.sh -c with node inventory.mjs --check-walk exited 0 and printed 'check-walk ok: 54 cases in 5 locales pass at one candidate'. node --test tooling.test.mjs exited 0: tests 76, suites 7, pass 76, fail 0, skipped 0, todo 0. The 20 new covered-title cases cover transitive uncalled chains, template literals, recursion, mutual recursion, shadowed variable and parameter, describe.skip, describe.todo, xdescribe, describe.skip.each, describe.skipIf(true), class method conservative rejection, and the positive called-chain, recursive-from-top-level, hoisted, passed-by-name, describe.only, describe.each and describe.skipIf(false) cases.",
+    "Checker message: inventory.mjs:601 prints 'walk.md <id> in <locale>: covered title \"<title>\" is not a test title of the Primary providers.test.tsx or source.test.ts'. tooling.test.mjs:403 and :437 assert this message. The message names the row, locale, title and both suites, so it stays clear for a rejected covered title.",
+    "Covered rows: walk.md holds 13 unique covered titles. grep -n -F found each one in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200. All are two-space it(...) calls inside the plain describe('Primary original providers', ...) callback at line 410, which closes at line 1278. The file imports describe and it from vitest at line 14 and wraps them in no skip or todo group.",
+    "Reachability rule: inventory.mjs:478-573 builds one typescript program over a virtual file, resolves symbols with the checker, adds a function to the running set only through a callback argument, an IIFE, or a called or passed name from running code outside its own body, suppresses skipped describe callbacks at inventory.mjs:516, and collects titles only from calls whose enclosing function-like nodes all run at inventory.mjs:567-572. Existing comment, string, template, skip, todo and describe-title rejections stay in place.",
+    "Nit list comment: inventory.mjs:457-476 documents the least-fixed-point rule and lists six accepted static limits: dead blocks, conditional or reassigned functions, callbacks of functions that never invoke them, dynamic dispatch, class and new expressions, and nested it() inside a running it(). Each matches the code at inventory.mjs:478-573. inventory.mjs:491 also states the method, constructor and accessor rejection that limit 5 names.",
+    "Thai and wording: added lines in 4fe1ab7e6..HEAD contain no Thai character (grep for U+0E00..U+0E7F exit 1) and no 'human' or 'Daniel' text (grep -i exit 1). grep -i for 'human' or 'Daniel' over walk.md, plan.md, spec.md, inventory.mjs and walk-fixtures.md matched only spec.md:258 R-7 ('Daniel controls Thai wording'), which is about Thai wording and not the walk, and the spec.md phase diff adds no such line.",
+    "Late check: commit 5f4634506 changes only test tooling, inventory.mjs and tooling.test.mjs. No product file, route contract or delivered app value of the phase changes. The changed lines have no defect against the requested reachability rule, and all 76 tooling cases pass. No new finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD (5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76); git diff --stat 4fe1ab7e6..HEAD (inventory.mjs, tooling.test.mjs; 2 files, 113 insertions, 29 deletions)",
+    "git diff --stat 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' (no output; name-only count 0)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && T=measure/tracks/reading_mem_i18n_namespaces_20260918 && node \"$T/inventory.mjs\" --check-walk; echo CHECK_EXIT:$?; node --test \"$T/tooling.test.mjs\"; echo TEST_EXIT:$?' : check-walk exit 0; tests 76 pass, 0 fail; exit 0",
+    "node extraction of covered: jsdom titles from walk.md: 13 unique titles",
+    "grep -n -F of the 13 titles in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx and source.test.ts: all 13 found at providers.test.tsx lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133, 1200",
+    "grep -n 'describe(\\|describe\\.\\|^  it(\\|xdescribe\\|it\\.skip\\|it\\.todo\\|function ' providers.test.tsx: plain describe at 410 closes at 1278; the 13 lines are inside it",
+    "git diff 4fe1ab7e6..HEAD -- measure/tracks/reading_mem_i18n_namespaces_20260918 | grep '^+' | grep Thai U+0E00..U+0E7F: exit 1, no Thai line; grep -i 'human|Daniel': exit 1",
+    "grep -n -i 'human\\|Daniel' walk.md plan.md spec.md inventory.mjs walk-fixtures.md: only spec.md:258 R-7",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-5f46345.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-5f46345.log : exit 0, 'PASS: review-c gate passed'"
+  ],
+  "changed_files": [],
+  "files_audited": [
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/spec.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate', and all 13 covered titles resolve to real it() calls inside the plain describe at providers.test.tsx:410..1278."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "node --test tooling.test.mjs passes 76 tests, including the 20 new reachability cases at tooling.test.mjs:445-478 that pair rejected uncalled, recursive, shadowed and skipped-describe cases with accepted called-chain, hoisted and describe callback cases."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 4fe1ab7e6..HEAD lists only inventory.mjs and tooling.test.mjs, and the apps and packages diff from 49bbdd65a is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each check has a command result: check-walk exit 0, 76 tests pass, 13 titles at providers.test.tsx lines 512..1200, Thai and wording greps exit 1 except spec.md:258, and the Nit comment lines 457-476 match the code lines 478-573."
+    }
+  ]
+}

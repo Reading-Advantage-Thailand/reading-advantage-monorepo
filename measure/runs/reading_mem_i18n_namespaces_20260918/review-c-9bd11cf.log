@@ -1,0 +1,40 @@
+Review C UX/API contract audit, round 6, run 11368, model deepseek/deepseek-flash#high.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 4: After measurement and review (round 6)
+Phase base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Role base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Audited HEAD: 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5 (current HEAD)
+
+Result: PASS. No Blocker, Major or late finding. One Nit.
+
+Checks:
+- Provenance: git rev-parse HEAD is 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5, equal to audited_head_sha.
+- Round diff: git diff --stat 4a10bfc5e..HEAD lists measure/tracks.md, inventory.mjs and tooling.test.mjs: 3 files, 76 insertions, 28 deletions. Review C passed round 5 at 4a10bfc5e.
+- check-walk and tests: heavy-run.sh node inventory.mjs --check-walk exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. heavy-run.sh node --test tooling.test.mjs exited 0: tests 112, suites 7, pass 112, fail 0, skipped 0, todo 0.
+- Covered rows and message: 13 unique covered titles split on ' + '. node and grep -n -F found each one in providers.test.tsx at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200. All are two-space it(...) calls inside the plain describe('Primary original providers') callback at line 410. The rejection message at inventory.mjs:632 stays clear.
+- Exported contracts: git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' printed no output (0 bytes).
+- Thai and wording: added lines in 4a10bfc5e..HEAD contain no Thai character (grep exit 1) and no 'human' or 'Daniel' text (grep exit 1). grep -i over walk.md, plan.md, spec.md, inventory.mjs and walk-fixtures.md matched only spec.md:258 R-7, which is about Thai wording.
+- Track row: measure/tracks.md:45 has no 'Waits for PM' and no deferred:pm (grep exit 1).
+- Nit comment: inventory.mjs:463-472 states the root rule and lists the sixth limit (aliases, computed skip access, tagged-template each, non-literal skipIf/runIf). Two phrases lag the code (C4R6-1).
+- Late check: 9bd11cf73 changes test tooling only; d8017998c changes the track row only. No product file or delivered value changes. No new finding.
+
+Nit:
+- C4R6-1 [Nit] Comment wording only. inventory.mjs:456 says 'any other modifier never count', but inventory.mjs:471-472 and 515 count it.only, it.concurrent, it.fails, it.skipIf(false) and it.runIf(true). inventory.mjs:481-482 lists it['skip'] as not read as a skip, but inventory.mjs:536 reads the string literal as a skip name and marks it skipped. Fix: write 'an unknown modifier' and 'a non-literal computed skip access (it[key])'.
+
+Gate: role-gate exited 0 with exact output: PASS: review-c gate passed
+
+MEASURE_AGENT_RESULT
+run_id: 11368
+role: review-c
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run inventory.mjs --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); heavy-run node --test tooling.test.mjs exit 0 (tests 112, pass 112, fail 0); node and grep -n -F of 13 covered titles in providers.test.tsx; empty apps and packages diff
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-9bd11cf.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-9bd11cf.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none. One documentation Nit (C4R6-1); no Blocker, Major or late finding.
+handoff: Verdict PASS for Review C round 6. Commit 9bd11cf73 adds the general callee-root rule in inventory.mjs and tooling.test.mjs. check-walk exits 0, 112 tests pass, the rejection message stays clear, all 13 covered titles are real it() calls inside the plain describe, exported contracts are unchanged, the track row has no PM wait or deferred:pm, the round diff adds no Thai or 'human'/'Daniel' wording, and the sixth limit is listed. One Nit C4R6-1 notes two stale comment phrases. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-9bd11cf.json. audited_head_sha 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

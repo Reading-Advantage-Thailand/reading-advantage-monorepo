@@ -1,0 +1,39 @@
+Review C UX/API contract audit, round 2, run 11355, model deepseek/deepseek-flash#high.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 4: After measurement and review (round 2)
+Phase base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Audited HEAD: 530851c4259687abb3ebfb0c7edbbb70230bd665
+Current HEAD: 530851c4259687abb3ebfb0c7edbbb70230bd665 (audited HEAD is current)
+
+Result: PASS. All five round 1 Nits are closed. No Blocker, Major or new Nit.
+
+Checks:
+- Fix range: git diff --stat 9eed5ed34..HEAD lists 7 files under measure/tracks/reading_mem_i18n_namespaces_20260918 only. apps and packages have no diff since 9eed5ed34.
+- C4-1: walk.md:1 title names Reading and Primary; walk.md:5 scope is Task 4.3 for both apps; walk.md:204-211 records exit 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. No stale failed output remains.
+- C4-2: signed-out Playwright GET of the candidate for /{en,th,vi,cn,tw}/walk-unknown-path returned HTTP 404 at the same URL with h1 '404' plus 'Page not found', 'ไม่พบหน้าเว็บ', 'Không tìm thấy trang', '页面未找到', '頁面未找到'; 0 raw keys, 0 empty labels, 0 overlay. walk.md:230,263,296,329,362 equal these. messages/cn.json and messages/tw.json NotFound.title equal the cn and tw titles.
+- C4-3: grep 'to record before Task 4.3' in walk-fixtures.md printed nothing. Reading IDs at walk-fixtures.md:15-19 equal walk.md rows. Primary rows mark synthetic values or 'not applicable: covered rows (no QA data in the candidate database; the signed-out probe used a synthetic placeholder)'; QA logins say no QA login exists.
+- C4-4: inventory.mjs:527 prints 'missing walk record'. 'human' and 'Daniel' appear only at spec.md:258 R-7 about Thai wording.
+- C4-5: open-book-link.ts:66-72 is the STUDENT branch (redirect :71) and :77-91 is the staff branch (redirect :85). walk-fixtures.md:85,87 and inventory.mjs PRIMARY_OVERRIDES cite those lines.
+- Error-boundary rows: stories route files and components/stories-select.tsx show no diff from b7462b25d to HEAD; (student)/student/layout.tsx changed only by LocaleProvider wrapping. NuqsAdapter is absent at 49bbdd65a and HEAD; stories-select.tsx:35 imports nuqs. stories/[storyId]/page.tsx:196 reads storyBible.characters and the placeholder story has no story_bible, so the server error surfaces as React #441; the placeholder chapter lacks audioUrl. All three causes show in the en control with 0 MISSING_MESSAGE. walk.md:145-172 lists 15 rows and counts 15. None is a message error or an i18n split cause.
+- check-walk and tests: heavy-run inventory.mjs --check-walk exit 0; heavy-run node --test tooling.test.mjs exit 0 with 46 tests pass, 0 fail.
+- AC-6: spec.md:240-244 lists both pin pairs (906e9da3e3c82b53572c2a01239f915c0a322226 and 4ab1503871d89499d9f3ec3df1151c82046d8859). The filter over track commits from baseline gave 358 lines; test -n exit 0; scope and catalogue greps exit 1 without output. Both commits change only the V2 pin file.
+- Thai and wording: added Thai in 9eed5ed34..HEAD appears only in two walk.md rows as quoted UI headings. No app, catalogue, spec or plan adds Thai.
+- Late check: nothing new. Exported contracts are unchanged; walk.md proof line order is candidate first, then tested HEAD.
+
+Gate: role-gate exited 0 with exact output: PASS: review-c gate passed
+
+MEASURE_AGENT_RESULT
+run_id: 11355
+role: review-c
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run inventory.mjs --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); heavy-run node --test tooling.test.mjs exit 0 (46 pass); signed-out Playwright GET of 5 unknown-path locales against the candidate (all 404, headings match walk.md); AC-6 filter check 358 lines with both greps exit 1
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-530851c.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-530851c.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none. All five round 1 Nits C4-1 to C4-5 are closed. No new finding.
+handoff: Verdict PASS for Review C round 2. C4-1..C4-5 are verified fixed against the code and the live candidate. The 15 Reading error-boundary rows are pre-existing or placeholder-data causes, not i18n split defects. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-530851c.json. Baseline/phase_base/role_base 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. audited_head_sha 530851c4259687abb3ebfb0c7edbbb70230bd665. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

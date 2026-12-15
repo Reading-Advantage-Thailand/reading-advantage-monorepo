@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5",
+  "audited_head_is_head": true,
+  "head_sha": "9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5",
+  "diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5",
+  "phase_diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5",
+  "contract_applicability": "applicable: round 6 re-review of the API/UX contract, the walk record, the root-based test and hook callee rule in inventory.mjs, and the track status row.",
+  "status": "pass",
+  "summary": "Pass. Round 5 passed at 4a10bfc5e. Commit 9bd11cf73 changes only inventory.mjs and tooling.test.mjs: a general callee-root rule treats callbacks of test and hook APIs as not running at load. Commit d8017998c changes only the track row in measure/tracks.md. check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. node --test tooling.test.mjs passes 112 tests with 0 failures. The rejection message stays clear. All 13 covered titles exist by grep in providers.test.tsx inside the plain describe at line 410. The apps and packages diff from 49bbdd65a is empty. The round diff adds no Thai wording and no 'human' or 'Daniel' wording. The track row has no 'Waits for PM' and no deferred:pm. One Nit records two stale comment phrases above suiteTitlesOf. No Blocker, Major or late finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C4R6-1 [Nit] review-c: the doc comment above suiteTitlesOf lags the new root rule in two places. inventory.mjs:456 says '.skip, .todo and any other modifier never count', but inventory.mjs:471-472 and TITLE_MODIFIERS at inventory.mjs:515 count it.only, it.concurrent, it.fails, it.skipIf(false) and it.runIf(true). inventory.mjs:481-482 lists a computed skip access (it['skip']) as not read as a skip, but inventory.mjs:536 reads a string-literal element access as a skip name and marks it skipped. Fix: say 'an unknown modifier' at line 456 and 'a non-literal computed skip access (it[key])' at line 481. This is a comment wording issue only; the code behavior is safe and the sixth limit is listed."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5, equal to audited_head_sha. baseline_sha, phase_base_sha and role_base_sha are 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.",
+    "Round diff: git diff --stat 4a10bfc5e..HEAD lists measure/tracks.md (2 lines), inventory.mjs and tooling.test.mjs; 3 files changed, 76 insertions and 28 deletions. git log --oneline -5 lists 9bd11cf73 and d8017998c above 4a10bfc5e.",
+    "check-walk: heavy-run.sh ran node \"$T/inventory.mjs\" --check-walk and exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'.",
+    "Tooling tests: heavy-run.sh ran node --test \"$T/tooling.test.mjs\" and exited 0: tests 112, suites 7, pass 112, fail 0, skipped 0, todo 0. The new cases include beforeEach, beforeAll, afterEach, afterAll, it.concurrent, it.fails, it.skipIf(false), it.runIf(true), (it), (0, it) and bench, with accepted concurrent, fails, skipIf(false), runIf(true), (it) and (0, it) titles.",
+    "Rejection message and rule: inventory.mjs:632 prints 'walk.md <id> in <locale>: covered title \"<title>\" is not a test title of the Primary providers.test.tsx or source.test.ts'. It names the row, locale, title and both suites, so it stays clear. inspect at inventory.mjs:523-544 reads the callee root through property chains, element access, calls on calls, parentheses, optional chains, non-null marks, type assertions and comma wrappers. The fixed point at inventory.mjs:587 skips arguments of test and hook calls and of skipped suite calls.",
+    "Covered rows: walk.md split on ' + ' holds 13 unique covered titles. grep -n -F and a node scan found each one in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200. All are two-space it(...) calls inside the plain describe('Primary original providers', ...) callback at line 410. The file has no it.skip, xit, xtest or skipped describe.",
+    "Exported contracts: git diff --stat 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' printed no output (0 bytes); name-only count is 0.",
+    "Thai and wording: added lines in 4a10bfc5e..HEAD contain no Thai character (grep exit 1) and no 'human' or 'Daniel' text (grep -i exit 1). grep -i over walk.md, plan.md, spec.md, inventory.mjs and walk-fixtures.md matched only spec.md:258 R-7 ('Daniel controls Thai wording'), which is about Thai wording and not the walk.",
+    "Track row: measure/tracks.md:45 reads 'In progress: Phase 4 review round 5 after tooling fix; closeout (Task 4.5, owned by the closeout role) and final acceptance follow'. grep -i for 'Waits for PM' or 'deferred:pm' on that row returned exit 1.",
+    "Nit comment: inventory.mjs:463-472 states the root rule and the sixth limit lists aliases, a computed skip access, a tagged-template each form and a non-literal skipIf or runIf condition. inventory.mjs:515 and 536 match the limit except the two stale examples in C4R6-1. The behavior stays conservative and this is test tooling only.",
+    "Late check: commit 9bd11cf73 changes only inventory.mjs and tooling.test.mjs; d8017998c changes only the track row. No product file, route contract or delivered app value of the phase changes. All 112 tooling cases pass. No new finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD (9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5); git log --oneline -5; git diff --stat 4a10bfc5e..HEAD (measure/tracks.md, inventory.mjs, tooling.test.mjs; 3 files, 76 insertions, 28 deletions)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && T=measure/tracks/reading_mem_i18n_namespaces_20260918 && node \"$T/inventory.mjs\" --check-walk; echo CHECK_EXIT:$?; node --test \"$T/tooling.test.mjs\"; echo TEST_EXIT:$?' : check-walk exit 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'; tests 112, suites 7, pass 112, fail 0; exit 0",
+    "node -e extraction of covered titles from walk.md split on ' + ': 13 unique titles",
+    "node -e and grep -n -F of the 13 titles in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx: all 13 found at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133, 1200",
+    "grep -n 'describe(\\|it.skip\\|xit\\|xtest' providers.test.tsx: plain describe at 410; no skipped form",
+    "git diff --stat 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' (no output; name-only count 0)",
+    "git diff 4a10bfc5e..HEAD | grep '^+' | grep Thai U+0E00..U+0E7F: exit 1, no Thai line; grep -i 'human|Daniel': exit 1",
+    "grep -n -i 'human\\|Daniel' walk.md plan.md spec.md inventory.mjs walk-fixtures.md: only spec.md:258 R-7",
+    "sed -n '45p' measure/tracks.md | grep -i 'Waits for PM\\|deferred:pm': exit 1",
+    "read inventory.mjs:440-614: comment at 453-482, inspect at 523-544, registersTitle at 546-549, fixed point at 574-594",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-9bd11cf.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-9bd11cf.log : exit 0, 'PASS: review-c gate passed'"
+  ],
+  "changed_files": [],
+  "files_audited": [
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/spec.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks.md",
+    "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate', and inspect at inventory.mjs:523-544 plus the skip at inventory.mjs:587 enforce the root-based test and hook rule."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "node --test tooling.test.mjs passes 112 tests, including the 19 new cases at tooling.test.mjs:479-497 that pair each hook, modifier, wrapper and bench callback form with counted title cases."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 4a10bfc5e..HEAD lists only inventory.mjs, tooling.test.mjs and the measure/tracks.md row, and the apps and packages diff from 49bbdd65a is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Each claim has a command result, but the doc comment at inventory.mjs:456 and 481-482 does not fully match the code at inventory.mjs:515 and 536 (C4R6-1)."
+    }
+  ]
+}

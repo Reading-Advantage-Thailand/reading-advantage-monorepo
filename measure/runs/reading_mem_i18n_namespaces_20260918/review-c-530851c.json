@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "530851c4259687abb3ebfb0c7edbbb70230bd665",
+  "audited_head_is_head": true,
+  "diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..530851c4259687abb3ebfb0c7edbbb70230bd665",
+  "phase_diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..530851c4259687abb3ebfb0c7edbbb70230bd665",
+  "contract_applicability": "applicable: round 2 review of the Phase 4 walk record, the API/UX contract, the Nit fix round and the error-boundary classification.",
+  "status": "pass",
+  "summary": "Pass. The Phase 4 fix commits changed 7 files under measure/tracks only. Node inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate' and node --test tooling.test.mjs passes 46 tests. All five round 1 Nits are closed: the header and check output describe both apps; the five primary:[unknown] rows match the live candidate; walk-fixtures.md holds the Reading values, synthetic Primary values and the unavailable QA logins; inventory.mjs:527 prints 'missing walk record'; and the open-book-link.ts citations :66-72 and :77-91 match the code. The live candidate answered signed out for primary:[unknown] in en, th, vi, cn and tw with 404 and h1 '404' plus the localized NotFound title, and each heading matches walk.md and the message catalogues. The 15 Reading error-boundary rows are classified as nuqs adapter missing on stories, a server render error masked as React #441 on stories/[storyId], and audioUrl on the placeholder chapter. The route and component files are unchanged since b7462b25d, NuqsAdapter is absent at the baseline and at HEAD, and the student layout changed only by LocaleProvider wrapping, so none is a message error or an i18n split cause. The two AC-6 pin pairs compute a clean P of 358 lines with scope and catalogue greps exit 1. Exported contracts are unchanged, the Phase 4 diff adds no new Thai wording, and no 'human' or 'Daniel' wording about the walk remains. No Blocker, Major or new Nit.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 530851c4259687abb3ebfb0c7edbbb70230bd665 at start. baseline_sha, phase_base_sha and role_base_sha are 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.",
+    "Fix range: git diff --stat 9eed5ed34..HEAD lists 7 files under measure/tracks/reading_mem_i18n_namespaces_20260918 only. git diff --stat 9eed5ed34..HEAD -- apps packages printed no output, so app, package and exported contracts are unchanged since the accepted Phases 2 and 3.",
+    "C4-1 closed: walk.md:1 title reads 'Browser walk: Memory — i18n Namespace Split (Reading and Primary)'. walk.md:5 says scope is Task 4.3 for both apps. walk.md:204-211 records exit 0 with output 'check-walk ok: 54 cases in 5 locales pass at one candidate'. No stale 'exited 1' or 'later session' text remains in walk.md.",
+    "C4-2 closed: signed-out Chromium via Playwright from the repository (heavy-run.sh node -e) visited https://pa-b5a2fa02---primary-advantage-app-kxpqzttnmq-as.a.run.app/{en,th,vi,cn,tw}/walk-unknown-path. Each returned HTTP 404 at the same URL with h1 '404' plus 'Page not found', 'ไม่พบหน้าเว็บ', 'Không tìm thấy trang', '页面未找到', '頁面未找到', and 0 raw keys, 0 empty labels, 0 error overlay. These equal walk.md:230,263,296,329,362. apps/primary-advantage/messages/cn.json NotFound.title is '页面未找到' and messages/tw.json NotFound.title is '頁面未找到'; en, th and vi also equal their catalogues.",
+    "C4-3 closed: grep for 'to record before Task 4.3' in walk-fixtures.md printed nothing. walk-fixtures.md:15-19 holds the Reading IDs that match walk.md rows (3cdce0ff-7232-4a3a-bd71-94ff1b24da9b, 63340285-c6f5-4378-99e0-d135bf947a92, 1, dragon-rider, potion-rush and rune-match). walk-fixtures.md:55-65 marks Primary values with the synthetic values used or 'not applicable: covered rows (no QA data in the candidate database; the signed-out probe used a synthetic placeholder)'. walk-fixtures.md:76-77 says no QA login exists in the candidate database.",
+    "C4-4 closed: inventory.mjs:527 prints 'missing walk record ${walkFile}'. grep for 'human' or 'Daniel' in walk.md, plan.md, spec.md, inventory.mjs and walk-fixtures.md found only spec.md:258 R-7 about Thai wording.",
+    "C4-5 closed: apps/primary-advantage/lib/book-link/open-book-link.ts:66-72 is the STUDENT branch (:67-70 unpublished case, :71 redirect). :77-91 is the staff branch (:85 classBook redirect, :86-89 no-class, :90-91 teacher-only). walk-fixtures.md:85,87 and inventory.mjs PRIMARY_OVERRIDES cite :66-72 and :77-91.",
+    "Error-boundary rows: git diff --stat b7462b25d..HEAD for app/[locale]/(student)/student/stories and components/stories-select.tsx printed no output. git diff b7462b25d..HEAD for (student)/student/layout.tsx shows only LocaleProvider wrapping. git grep NuqsAdapter at 49bbdd65a and HEAD found no match in apps/reading-advantage, while stories-select.tsx:35 imports nuqs. stories/[storyId]/page.tsx:196 reads storyResponse.storyBible.characters and the walk.md SQL inserts a story without story_bible, so the server render error surfaces as React #441. [chapterNumber] reads the placeholder chapter without audioUrl. All three causes show in the en row with 0 MISSING_MESSAGE, so none is a message error or an i18n split cause. walk.md:145-172 lists the 15 rows and counts 15.",
+    "check-walk and tooling: heavy-run.sh node inventory.mjs --check-walk exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. heavy-run.sh node --test tooling.test.mjs exited 0: 46 tests, 46 pass, 0 fail. tooling.test.mjs covers TS-parsed titles (comments, strings, templates, skip, todo, describe), exact redirect match, proof-line candidate-first order and the screenshot cell.",
+    "AC-6: spec.md:240-244 lists two (full SHA, exact path) pairs for 906e9da3e3c82b53572c2a01239f915c0a322226 and 4ab1503871d89499d9f3ec3df1151c82046d8859. The spec awk filter over track commits from baseline 9dfc80362 gave 358 path lines; test -n exited 0, the scope grep exited 1 without output and the catalogue grep exited 1 without output. git show --stat confirms both commits change only packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json.",
+    "Thai and wording: added lines in 9eed5ed34..HEAD hold Thai only in two walk.md rows (the th primary:[unknown] heading and the th chapter row), both quoted existing UI labels. No app, message catalogue, locales, spec or plan adds Thai wording.",
+    "Late check: the Phase 4 diff touches no app or package code. The proof line in walk.md names candidate f86f2f0a first and tested HEAD 4ab15038 second, and check-walk enforces that order. No new finding.",
+    "Gate: role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-530851c.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-530851c.log exited 0 with exact output: PASS: review-c gate passed"
+  ],
+  "commands": [
+    "git rev-parse HEAD (530851c4259687abb3ebfb0c7edbbb70230bd665)",
+    "git diff --stat 9eed5ed348d010f13f676ec9a82363b31726c2d7..HEAD -- apps packages (no output); git diff --stat 9eed5ed34..HEAD (7 files under the track folder)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && T=measure/tracks/reading_mem_i18n_namespaces_20260918 && node \"$T/inventory.mjs\" --check-walk; echo EXIT:$?; node --test \"$T/tooling.test.mjs\"; echo EXIT2:$?' : check-walk exit 0; tests exit 0, 46 pass",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && node -e <Playwright signed-out GET of /{en,th,vi,cn,tw}/walk-unknown-path>' : all 5 returned 404 at same URL with h1 404 and localized title, 0 raw keys, 0 empty labels, 0 overlay",
+    "curl -sS -m 30 https://pa-b5a2fa02---primary-advantage-app-kxpqzttnmq-as.a.run.app/{en,th,vi,cn,tw}/walk-unknown-path : HTTP 404 for all 5",
+    "python3 JSON parse of apps/primary-advantage/messages/{en,th,vi,cn,tw}.json NotFound.title : Page not found, ไม่พบหน้าเว็บ, Không tìm thấy trang, 页面未找到, 頁面未找到",
+    "grep -n 'to record before Task 4.3' walk-fixtures.md (no output); grep -n 'human\\|Daniel' walk.md plan.md spec.md inventory.mjs walk-fixtures.md (only spec.md:258 R-7)",
+    "git diff --stat b7462b25d..HEAD -- 'apps/reading-advantage/app/[locale]/(student)/student/stories' apps/reading-advantage/components/stories-select.tsx (no output); git grep NuqsAdapter 49bbdd65a83.. / HEAD -- apps/reading-advantage (no match); grep -n nuqs components/stories-select.tsx (:35)",
+    "nl -ba apps/primary-advantage/lib/book-link/open-book-link.ts :66-72 and :77-91 match the citations",
+    "AC-6 spec awk filter over git log track commits from baseline 9dfc80362 : 358 lines, test -n exit 0, scope grep exit 1 without output, catalogue grep exit 1 without output",
+    "git diff 9eed5ed34..HEAD -- measure/tracks/reading_mem_i18n_namespaces_20260918 | grep '^+' | grep Thai range : 2 lines, both quoted UI headings in walk.md",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-530851c.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-530851c.log : exit 0, 'PASS: review-c gate passed'"
+  ],
+  "changed_files": [],
+  "files_audited": [
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/spec.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/after.md",
+    "apps/primary-advantage/lib/book-link/open-book-link.ts",
+    "apps/primary-advantage/app/[locale]/not-found.tsx",
+    "apps/primary-advantage/messages/cn.json",
+    "apps/primary-advantage/messages/tw.json",
+    "apps/primary-advantage/messages/en.json",
+    "apps/primary-advantage/messages/th.json",
+    "apps/primary-advantage/messages/vi.json",
+    "apps/reading-advantage/components/stories-select.tsx",
+    "apps/reading-advantage/components/stories-summary.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/stories/page.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/stories/[storyId]/page.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/stories/[storyId]/[chapterNumber]/page.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/layout.tsx"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "inventory.mjs --check-walk exits 0 for 54 cases in 5 locales, and the live candidate 404 headings for all five locales match walk.md:230,263,296,329,362 and the message catalogues."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "node --test tooling.test.mjs passes 46 tests, including the TS title parser rejections, exact redirect match, proof-line order and screenshot cell."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 9eed5ed34..HEAD -- apps packages printed no output; the phase fix round changes only 7 files under measure/tracks."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each closed Nit has a file:line, grep or live browser result, and spec.md:240-244 AC-6 with the filter gives 358 lines with both greps exit 1."
+    }
+  ]
+}

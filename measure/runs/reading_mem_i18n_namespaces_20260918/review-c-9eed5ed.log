@@ -1,0 +1,38 @@
+Review C UX/API contract audit and Phase 4 browser review, run 11352, model deepseek/deepseek-flash#high.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 4: After measurement and review (round 1)
+Phase base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Audited HEAD: 9eed5ed348d010f13f676ec9a82363b31726c2d7
+Current HEAD: 9eed5ed348d010f13f676ec9a82363b31726c2d7 (audited HEAD is current)
+
+Result: PASS with five Nits. No Blocker or Major.
+
+Checks:
+- Walk matrix: 270 rows (Reading 21 x 5 = 105, Primary 33 x 5 = 165), all locales en, th, cn, tw, vi. heavy-run check-walk: exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'.
+- Expected redirects: 18+ picked rows match the code (proxy.ts, route-policies.ts, open-book-link.ts:63-91, avatar/shop/page.tsx:30,36,41, avatar/poses/page.tsx:15, not-found.tsx, games pages and catalog.ts:12-32, read and writing pages, reedy, stories/[[...path]], level/page.tsx and session-sync-redirect.tsx, Reading proxy and legacy-game-redirect.ts).
+- Covered titles: 13 distinct titles exist verbatim in providers.test.tsx (grep -n -F at lines 512,635,738,803,827,847,867,919,961,1000,1086,1133,1200) and render the named route chains. Four of six S-only rows are redirect-only or unknown-address; books/[classBookId] and student/games render real pages, covered by matches the exact route subset plus the client and server probe loops (providers.test.tsx:635-736).
+- Known limit: spec FR-5:192, AC-5:238, plan.md:314 and walk.md:244,423 use the same wording. 'human' remains only in inventory.mjs:487 'missing human record'; 'Daniel' only at spec.md:256 R-7 about Thai wording.
+- Browser spot check (Playwright from repository node_modules, Chromium, signed-out GET only; scratch /tmp/opencode/p4-browser-review/): candidate revision primary-advantage-app-00178-ril at https://pa-b5a2fa02---primary-advantage-app-kxpqzttnmq-as.a.run.app answered 200. /{en,th,vi}/auth/signin 200 same URL with localized headings; /{en,th,vi}/unauthorized 200 same URL heading Unauthorized; /{en,th,vi}/walk-unknown-path 404 same URL; /{en,th,vi}/student/home 307 to /{locale}/auth/signin?callbackUrl=... with sign-in heading. All 12: 0 raw keys, 0 empty labels, no MISSING_MESSAGE, no error overlay. Difference: walk.md says Headings 'none' for unknown rows, live page has h1 404 and localized title (C4-2).
+- Contract: git diff --stat 49bbdd65a83..9eed5ed34 -- apps packages excluding analyzer-reconciliation.v2.json is empty. LayoutId, layoutNamespaces, selectMessages, namespacesFor, NamespaceMessages and the LocaleProvider props exist unchanged in both apps.
+- Thai: added Thai lines only in walk.md (47, quoted existing UI labels) and two retained review records (1 each). No app, catalogue, locales, spec, plan, package or config line adds Thai.
+- Security: no layoutNamespaces entry intersects scan serverOnly for 11 Reading and 9 Primary layouts; source tests exclude server translations; providers.test.tsx probes every client site through route chains and every server getTranslations site. No late finding.
+
+Nonblocking findings: C4-1 (walk.md:1,5,183-230 stale Reading-only scope and failed check-walk output), C4-2 (walk.md:250,283,316,349,382 headings none versus live 404/title), C4-3 (walk-fixtures.md:15-19,55-77 unfilled fixture/QA inputs), C4-4 (inventory.mjs:487 'human' wording), C4-5 (walk-fixtures.md:85,87 stale open-book-link citations, carried C3R3-2).
+
+Gate: role-gate exited 0 with exact output: PASS: review-c gate passed
+
+MEASURE_AGENT_RESULT
+run_id: 11352
+role: review-c
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run inventory.mjs --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); live Playwright signed-out spot check 12 paths, all responses match walk.md except C4-2 headings; curl max-redirs 0 confirms 307 location for en/th/vi student/home
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-9eed5ed.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-9eed5ed.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none blocking; five Nits C4-1 to C4-5 in the result JSON. The adversarial role separately reports AC-6 fails on commit 4ab15038's V2 pin; this review did not re-run AC-6.
+handoff: Verdict PASS for Review C and the Phase 4 browser spot check. Candidate primary-advantage-app-00178-ril answers and matches the walk record for all 12 signed-out paths except the recorded headings for primary:[unknown]. Route C4-1 to C4-5 to Green or measure/tech-debt.md as Nits. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-9eed5ed.json. Baseline/phase_base/role_base 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. audited_head_sha 9eed5ed348d010f13f676ec9a82363b31726c2d7. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

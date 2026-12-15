@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "4fe1ab7e6c187a7242cb8f1213c7267ce9081815",
+  "audited_head_is_head": true,
+  "diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..4fe1ab7e6c187a7242cb8f1213c7267ce9081815",
+  "phase_diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..4fe1ab7e6c187a7242cb8f1213c7267ce9081815",
+  "contract_applicability": "applicable: round 3 re-review of the Phase 4 walk record, the API/UX contract, and the two checker fixes in commit 4fe1ab7e6.",
+  "status": "pass",
+  "summary": "Pass. Round 2 passed at 530851c42. Since then commit 4fe1ab7e6 changes only inventory.mjs (+26 lines) and tooling.test.mjs (+31 lines) under measure/tracks/reading_mem_i18n_namespaces_20260918. The covered-title rule now accepts an it() or test() call only when every enclosing function is a callback argument, an IIFE, or a named function called by name. check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate' and node --test tooling.test.mjs passes 56 tests with 0 failures. All 13 covered titles in walk.md exist by grep -n -F in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx inside the describe callback at line 410, and none is in an uncalled helper. The checker messages name the row, locale, title and outcome. Exported contracts of both apps are unchanged since 49bbdd65a. The round diff adds no Thai wording, and 'human' or 'Daniel' appears only at spec.md:258 R-7. The live candidate returns HTTP 200 at /en/auth/signin with h1 'Hello! Let's sign in'. No Blocker, Major or late finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 4fe1ab7e6c187a7242cb8f1213c7267ce9081815 at start, equal to audited_head_sha. baseline_sha, phase_base_sha and role_base_sha are 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.",
+    "Fix range: git diff --stat 530851c42..HEAD lists only measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs (+25/-1) and tooling.test.mjs (+31), 2 files, 56 insertions and 1 deletion.",
+    "Exported contracts: git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' printed no output, so app, package and exported contracts are unchanged since the baseline.",
+    "check-walk and tooling: heavy-run.sh node inventory.mjs --check-walk exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. heavy-run.sh node --test tooling.test.mjs exited 0: tests 56, pass 56, fail 0. New cases cover an it() in an uncalled function, uncalled arrow, nested uncalled function, called named function, called const arrow, IIFE, describe callback, forEach callback, loop with no function, and the jsdom screenshot rejection on a pass row.",
+    "Covered rows: 13 unique covered titles appear in walk.md rows. grep -n -F found each one in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200. All are it(...) calls at two-space indent inside the describe('Primary original providers') callback at line 410, and none is inside an uncalled helper. check-walk enforces this set through primarySuiteTitles.",
+    "Checker messages: inventory.mjs:536 prints 'covered title \"<title>\" is not a test title of the Primary providers.test.tsx or source.test.ts' with the row id and locale from line 528. inventory.mjs:587 prints 'the screenshot \"jsdom\" is valid only for a covered row, not for outcome \"<outcome>\"' with the row id and locale. Both messages are clear.",
+    "Covered-title rule: inventory.mjs:477-498 collects identifier call names, treats a function as run when it is a callback argument, an IIFE, or a named function called by name, and registers a test call only when every enclosing function-like node runs. It keeps the skip, todo, comment, string and template rejections.",
+    "Thai and wording: added lines in 530851c42..HEAD contain no Thai character (grep exit 1). grep for 'human' or 'Daniel' in walk.md, plan.md, spec.md, inventory.mjs and walk-fixtures.md matched only spec.md:258 R-7 ('Daniel controls Thai wording'), which is unchanged from round 2.",
+    "Live candidate: curl of https://pa-b5a2fa02---primary-advantage-app-kxpqzttnmq-as.a.run.app/en/auth/signin returned HTTP 200. The only h1 reads 'Hello! Let\\'s sign in' (HTML-escaped apostrophe), equal to walk.md:235 heading. This matches round 2 where the route answered signed out.",
+    "Late check: the only changed lines are the checker fix and its tests. A residual theoretical callback hole (for example a setTimeout callback) is tooling, not a product file that the plan lists for the phase, so it does not meet the wrong-result exception and is not a finding. No new finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD (4fe1ab7e6c187a7242cb8f1213c7267ce9081815); git diff --stat 530851c42..HEAD (2 files: inventory.mjs, tooling.test.mjs)",
+    "git diff --stat 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' (no output)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/reading-advantage-monorepo && T=measure/tracks/reading_mem_i18n_namespaces_20260918 && node \"$T/inventory.mjs\" --check-walk; echo CHECK_EXIT:$?; node --test \"$T/tooling.test.mjs\"; echo TEST_EXIT:$?' : check-walk exit 0; tests 56 pass, 0 fail, exit 0",
+    "node -e extraction of covered: jsdom titles from walk.md, then grep -rn -F each title in apps/primary-advantage/__tests__/i18n-namespaces/ : 13 unique titles, all at providers.test.tsx lines 512..1200 inside describe at line 410",
+    "grep -n 'describe(' and '^  it(' providers.test.tsx : describe at 410 closes at 1278; the 13 titles are inside it; source.test.ts has its own 8 titles at 34..125",
+    "git diff 530851c42..HEAD -- measure/tracks/reading_mem_i18n_namespaces_20260918 | grep '^+' | grep Thai range : exit 1, no Thai line",
+    "grep -n 'human\\|Daniel' walk.md plan.md spec.md inventory.mjs walk-fixtures.md : only spec.md:258 R-7",
+    "curl -sS -m 30 https://pa-b5a2fa02---primary-advantage-app-kxpqzttnmq-as.a.run.app/en/auth/signin : HTTP 200; grep h1 : Hello! Let's sign in",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4fe1ab7.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4fe1ab7.log : exit 0, 'PASS: review-c gate passed'"
+  ],
+  "changed_files": [],
+  "files_audited": [
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/spec.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/primary-advantage/__tests__/i18n-namespaces/source.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate', and the live candidate /en/auth/signin returns HTTP 200 with h1 'Hello! Let's sign in' matching walk.md:235."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "node --test tooling.test.mjs passes 56 tests, including the 9 new covered-title run cases and the jsdom-on-pass-row rejection at tooling.test.mjs:441-462 and :521-528."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 530851c42..HEAD shows only inventory.mjs and tooling.test.mjs under measure/tracks, and the apps and packages diff from 49bbdd65a is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each check has a grep, diff or test result: the 13 covered titles map to providers.test.tsx:512..1200, the Thai grep exits 1, and the wording grep matches only spec.md:258."
+    }
+  ]
+}

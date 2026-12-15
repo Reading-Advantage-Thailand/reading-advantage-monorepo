@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5",
+  "audited_head_is_head": true,
+  "diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5",
+  "phase_diff_range": "4a10bfc5ec035d53bc9d1544d892eb7eea9276e8..9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "pass",
+  "summary": "Round 6 correctness and architecture audit of commit 9bd11cf73. Verdict pass, no Blocker or Major. HEAD equals audited_head_sha 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5. The step diff 4a10bfc5e..HEAD holds inventory.mjs (+83/-27), tooling.test.mjs (+19) and the one-line measure/tracks.md status row from d8017998c; the HEAD commit itself changes only inventory.mjs and tooling.test.mjs. The new callee-root rule rejects every required ghost probe (beforeEach, afterAll, it.concurrent callback, (it) callback, helper called only in a hook, it.skip with a named function, nested it, transitive uncalled, shadowed name, describe.skip). It accepts every required positive (it.only, it.concurrent title, it.fails title, chain from top level, hoisted call, describe.only, it.each title). Real suite patterns hold: a helper called from a describe callback, it.each(table)(title, fn), describe.each, vi.mock and vi.hoisted factories, and test bodies calling helpers all behave correctly. All 13 distinct covered titles of walk.md are direct it() calls inside the describe callback at providers.test.tsx:410, and each is accepted individually (exit 0). Tooling tests pass 112 of 112 at exit 0 and --check-walk exits 0. F7 holds. AC-6 at HEAD: P has 367 lines, nonempty check exits 0, both greps exit 1 with no output, negative control prints. Retention stays 100 tracked run files and 25 tracked track files, with four captures untracked. One late Nit A6R-1: the JSDoc above suiteTitlesOf contradicts the new code in three places, and a modifier call with a string first argument now counts that string as a title.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A6R-1 [Nit] review-a: the comment above suiteTitlesOf at inventory.mjs:454-482 contradicts the new code at three points. Limit 6 at inventory.mjs:481-482 says a computed skip access it['skip'] is not read as a skip, but inspect at inventory.mjs:536 reads a string-literal element access, and my own copy it['skip'](\"ghost\") exits 1. Limit 4 at inventory.mjs:478 says dynamic dispatch obj[name]() is rejected, but my own copy it[name](\"ghost\") exits 0 because registersTitle at inventory.mjs:546-549 counts its title. The summary at inventory.mjs:454-456 says any modifier other than .only and .each never counts, while registersTitle now accepts concurrent, fails, skipIf(false), runIf(true) and the other TITLE_MODIFIERS at inventory.mjs:515. Also, a modifier call with a string first argument counts that string as a title: my own copy it.each(\"ghost\")(\"real\", () => {}) exits 0. The behavior is a conservative edge on a contrived form, not a wrong result for a plausible honest edit. Late round-6 Nit for the Task 4.5 closeout tech-debt list."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5, equal to audited_head_sha. phase_base_sha, baseline_sha and role_base_sha are 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. git diff --name-only 4a10bfc5e..HEAD lists measure/tracks.md, inventory.mjs and tooling.test.mjs. git show --stat 9bd11cf73 lists only inventory.mjs and tooling.test.mjs (2 files, 75 insertions, 27 deletions); d8017998c supplies the one-line measure/tracks.md status row. git diff --numstat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' is empty.",
+    "Baseline commands: heavy-run node --test tooling.test.mjs exits 0 with tests 112, pass 112, fail 0, skipped 0, todo 0. heavy-run node inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. The diff adds 19 cases to tooling.test.mjs:459-497.",
+    "Rule code: inventory.mjs:499-507 unwrapAll handles parentheses, non-null, type assertions, satisfies and comma wrappers. inventory.mjs:511-515 defines TEST_ROOTS (it, test, bench), HOOK_ROOTS (beforeEach, beforeAll, afterEach, afterAll), SUITE_ROOTS (describe, suite) and TITLE_MODIFIERS. inventory.mjs:523-543 inspect follows property access, element access, calls on calls, optional chains and x-prefixed names. inventory.mjs:582-587 skips callback and named-function arguments of test and hook roots and of skipped suite calls. inventory.mjs:595-601 collects titles only from running code.",
+    "Own probe copies under /tmp/opencode/p4-review-a6/work replace every covered row outcome with 'covered: jsdom ghost' and run inventory.mjs --check-walk. 16 required negatives each exit 1 with 'covered title \"ghost\" is not a test title': ghost in beforeEach, beforeAll, afterEach, afterAll, it.concurrent callback, (it) callback, helper called only in a hook, named function passed to beforeEach, it.skip plus named function, nested it in it, transitive uncalled, shadowed name, describe.skip, it.each callback, it[\"skip\"], and it[\"skip\"] helper callback. it.concurrent ghost title exits 0, as intended.",
+    "Own positive copies each exit 0: it.only title, it.concurrent title, it.fails title, chain from top level, hoisted call, describe.only, it.each table title, it.skipIf(false) title, it.runIf(true) title, describe.each callback, helper called from describe callback, beforeEach with a helper and a top-level title, vi.mock factory, vi.hoisted factory, and dynamic it[name] title (contrived). A test body that calls a helper defining a ghost it() exits 1. It.each tagged-template title exits 1 (recorded conservative limit F13).",
+    "Real titles: walk.md holds 13 distinct covered titles. grep -n 'it(' in providers.test.tsx shows all 13 are two-space it() calls inside the single describe('Primary original providers', ...) callback at providers.test.tsx:410 (lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133, 1200). For each title, an own copy sets every covered outcome to that title and runs --check-walk with the real suites; all 13 exit 0. source.test.ts holds none of the 13.",
+    "Comment check: inventory.mjs:454-482 describes the root rule, hook/test skip rule and suite rule in line with the code, except the three mismatches recorded in A6R-1. An own copy it[\"skip\"](\"ghost\") exits 1, so limit 6 is stale; an own copy it[name](\"ghost\") exits 0, so limit 4 is stale; an own copy it.each(\"ghost\")(\"real\", () => {}) exits 0, which shows a modifier call with a string argument counts as a title.",
+    "F7 recheck: an own copy sets primary:student/home en outcome to pass with screenshot jsdom and exits 1 with 'the screenshot \"jsdom\" is valid only for a covered row, not for outcome \"pass\"'. A copy sets that row to a covered title with screenshot jsdom and exits 0.",
+    "AC-6 recheck at HEAD with START=9dfc80362e74e954e4a92ca7586f939ad086daa1 and the exact spec formula: P has 367 lines; test -n \"$P\" exits 0; the scope grep exits 1 with no output; the catalogue and dependency grep exits 1 with no output. The negative control with fake/path/outside.ts and packages/ac6-negative/package.json prints those paths and both greps exit 0.",
+    "Retention and tech-debt: git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 gives 100 tracked files; git ls-files measure/tracks/reading_mem_i18n_namespaces_20260918 gives 25 tracked files; captured-reading.json, captured-primary.json, scan-reading.json and scan-primary.json are untracked. measure/tech-debt.md is unchanged since the phase base. The Task 4.5 closeout list stays the earlier list (A2R3-1, A2R3-2, C3R-1, C3R-2, N1, A3R3-1 to A3R3-4, C3R3-1, A4-5, A4-7, A4-8, A4R-1 to A4R-4, missing NuqsAdapter) plus A4R3-2, A5R-1, F12, F13 and accepted static limits 1 to 6, plus A6R-1. This commit fixes F12(i): it['skip'] and its helper callback now exit 1. It also closes F13(vii) for it.concurrent and it.fails titles, which now exit 0; the tagged-template each title still exits 1. F13's other conservative rejections and F12's alias, tagged-template each and non-literal skipIf/runIf limits stand.",
+    "A3/A4/A5 and late check: the changed lines add no numeric count assertion, no marker or deliverable check, and no PASS=N or all-checks-pass text. Phase 4 plan evidence still matches the commands. The HEAD commit changes test tooling only; no product file, route or delivered value changes. A6R-1 is the only new finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5; git diff --name-only 4a10bfc5e..HEAD -> measure/tracks.md, inventory.mjs, tooling.test.mjs; git show --stat 9bd11cf73 -> inventory.mjs and tooling.test.mjs only",
+    "git diff --numstat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' -> empty, exit 0",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node --test \"$T/tooling.test.mjs\"' -> exit 0, tests 112, pass 112, fail 0",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node \"$T/inventory.mjs\" --check-walk' -> exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'",
+    "python3 probe script under /tmp/opencode/p4-review-a6 -> 16 negatives exit 1 with 'is not a test title'; 15 positives exit 0; all 13 real covered titles individually exit 0; extra probes it.each string table, it.skipIf string condition and it[name] exit 0; it[\"skip\"], it.each tagged title, test-body helper and alias title probe exit 1",
+    "python3 f7 script -> f7_pass exit 1 with 'valid only for a covered row'; f7_covered exit 0",
+    "AC-6 at HEAD: P lines=367; NONEMPTY_EXIT=0; SCOPE_GREP_EXIT=1; CAT_GREP_EXIT=1; negative control prints both paths with NEG_SCOPE_EXIT=0 and NEG_CAT_EXIT=0",
+    "git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 | wc -l -> 100; git ls-files measure/tracks/reading_mem_i18n_namespaces_20260918 | wc -l -> 25; four captures untracked; measure/tech-debt.md unchanged",
+    "git diff 4a10bfc5e..HEAD -- inventory.mjs tooling.test.mjs | grep added lines for PASS=, FAIL=0, all checks pass, consistent, deliverable -> exit 1, no match"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-9bd11cf.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-9bd11cf.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All 16 negative copies exit 1 and all positive copies plus the 13 real covered titles exit 0, while a modifier call with a string argument still counts that string as a title (own copy it.each(\"ghost\")(...) exits 0)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "tooling.test.mjs adds 19 new rule cases and passes 112 of 112 at exit 0, and own copies prove each required negative and positive behavior; the string-argument modifier edge has no test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 4a10bfc5e..HEAD lists only inventory.mjs, tooling.test.mjs and the one-line measure/tracks.md row, and the apps/packages diff from 49bbdd65a is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim has a heavy-run command result, an own-copy exit code under /tmp/opencode/p4-review-a6, or a file:line in inventory.mjs and providers.test.tsx."
+    }
+  ]
+}

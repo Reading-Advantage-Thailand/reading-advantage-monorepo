@@ -1,0 +1,40 @@
+Review C UX/API contract audit, round 5, run 11365, model deepseek/deepseek-flash#high.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 4: After measurement and review (round 5)
+Phase base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Role base SHA: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7
+Audited HEAD: 4a10bfc5ec035d53bc9d1544d892eb7eea9276e8
+Current HEAD: d8017998c4d9e88e7abcaf5bba6ebd608512db23 (one measure/tracks.md status commit after the audited head)
+
+Result: PASS. No Blocker, Major or late finding.
+
+Checks:
+- Provenance: HEAD is d8017998c. Commit d8017998c changes only the track row in measure/tracks.md (1 line). The committed content judged is 4a10bfc5e plus that row.
+- Round diff: git diff --stat 5f4634506..4a10bfc5e lists only measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs and tooling.test.mjs, 2 files, 27 insertions and 8 deletions. Round 4 passed at 5f4634506.
+- check-walk and tests: heavy-run.sh node inventory.mjs --check-walk exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. heavy-run.sh node --test tooling.test.mjs exited 0: tests 93, suites 7, pass 93, fail 0, skipped 0, todo 0.
+- Covered-title rule: inventory.mjs:506-522 isSkippedCall covers describe, suite, it and test with .skip or .todo, their .each forms, skipIf(true), runIf(false), xdescribe, xsuite, xit and xtest. inventory.mjs:558 skips callbacks and named arguments of skipped calls and of test calls. A normal it()/test() callback no longer counts as running at load, so a nested it() fails.
+- Checker messages: inventory.mjs:603 prints 'walk.md <id> in <locale>: covered title "<title>" is not a test title of the Primary providers.test.tsx or source.test.ts'. tooling.test.mjs asserts it. The message names the row, locale, title and both suites, so it stays clear.
+- Covered rows: 13 unique covered titles appear in walk.md. grep -n -F found each one in apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200. All are two-space it(...) calls inside the plain describe('Primary original providers') callback at line 410. None is in an uncalled helper or a skipped group.
+- Exported contracts: git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' printed no output; name-only count is 0.
+- Thai and wording: added lines in 5f4634506..HEAD contain no Thai character (grep exit 1) and no 'human' or 'Daniel' text (grep -i exit 1). grep -i over walk.md, plan.md, spec.md, inventory.mjs and walk-fixtures.md matched only spec.md:258 R-7 ('Daniel controls Thai wording'), which is about Thai wording and not the walk.
+- Track row: measure/tracks.md:45 says 'In progress: Phase 4 review round 5 after tooling fix; closeout (Task 4.5, owned by the closeout role) and final acceptance follow'. It has no 'Waits for PM' and no deferred:pm (grep exit 1).
+- Nit comment: inventory.mjs:453-476 states the rule and five accepted limits. Each matches the code at inventory.mjs:480-574. One residual tooling edge stays outside the rule: modifier forms such as it.skipIf(false), it.runIf(true) or it.concurrent are not recognized as test callees or skipped calls, so their callback counts as running. This is test tooling only and changes no product file, value or route, so it is not a finding.
+- Late check: commit 4a10bfc5e changes test tooling only; d8017998c changes the track row only. No product file, value or behavior of the phase changes. New tests cover every listed skipped, todo and normal-test form. No new finding.
+
+Gate: role-gate exited 0 with exact output: PASS: review-c gate passed
+
+MEASURE_AGENT_RESULT
+run_id: 11365
+role: review-c
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run inventory.mjs --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); heavy-run node --test tooling.test.mjs exit 0 (tests 93, pass 93, fail 0); grep -n -F of 13 covered titles in providers.test.tsx; empty apps and packages diff
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4a10bfc.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4a10bfc.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none. No new finding. The round diff is test tooling only and passes all 93 cases.
+handoff: Verdict PASS for Review C round 5. Commit 4a10bfc5e makes skipped and todo test callbacks and normal it()/test() callbacks not count as running in inventory.mjs and tooling.test.mjs. check-walk exits 0, 93 tests pass, the rejection message stays clear, all 13 covered titles are real it() calls inside the plain describe, exported contracts are unchanged, the track row has no PM wait or deferred:pm, the round diff adds no Thai or 'human'/'Daniel' wording, and the Nit comment matches the code. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-4a10bfc.json. audited_head_sha 4a10bfc5ec035d53bc9d1544d892eb7eea9276e8. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,44 @@
+Review A correctness and architecture audit. Run 11360. Track reading_mem_i18n_namespaces_20260918, Phase 4: After measurement and review, round 4.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. Audited head: 5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76. Checkout HEAD equaled audited head at audit start.
+
+Summary: Verdict FAIL. One Blocker A4R4-1.
+Commit 5f4634506 changes only inventory.mjs (+93/-29) and tooling.test.mjs (+20).
+Tooling tests pass 76 of 76 at exit 0. --check-walk exits 0 with 54 cases in 5 locales. All 13 covered titles are accepted.
+The reachability fixpoint terminates. It handles hoisting, mutual recursion, scoped symbols, shadowing, const function expressions, IIFEs and describe.skip/todo.
+The eighth required negative fails: suiteTitlesOf treats an it.skip, test.skip or it.todo callback as running.
+A named function called only inside an it.skip callback lets its it("ghost") title pass, and check-walk exits 0.
+This defect is in the lines added by 5f4634506, so it is blocking and not late tech-debt.
+F7 passes: pass-row jsdom exits 1, covered-row jsdom exits 0.
+AC-6 at HEAD: P has 362 lines; nonempty check exits 0; both greps exit 1 with no output; negative control prints.
+Retention: 100 run files tracked, 25 track files tracked, four captures untracked, tech-debt.md unchanged.
+
+Blocker A4R4-1: suiteTitlesOf accepts a covered title from a named function called only inside an it.skip callback.
+inventory.mjs:505-520 isSkippedDescribe covers only describe skip forms. inventory.mjs:556-560 adds every function-like argument of other calls.
+Repro under /tmp/opencode/p4-review-a4 with real Primary suites and primary:student/home en set to `covered: jsdom ghost`:
+- it_skip_named_fn_callback: `function register() { it("ghost", () => {}); }\nit.skip("real", () => { register(); });` exits 0.
+- Also exit 0: test.skip callback, it.todo callback, it.skip with inner declaration, and it.skip("real", register).
+Fix: skip callback arguments of skipped or todo test calls (it.skip, test.skip, it.todo, test.todo, xit, xtest and .each forms), as isSkippedDescribe does for describe. Add tooling tests for these cases.
+
+Own copies under /tmp/opencode/p4-review-a4:
+Negatives: transitive_uncalled 1, recursive_only 1, shadowed_name 1, describe_skip 1, describe_todo 1, comment_only 1, mutual_recursion_no_outside 1, it_skip_named_fn_callback 0.
+Positives: pos_chain_called_top 0, pos_hoisted_call 0, pos_describe_only 0.
+Two scopes: inner title accepted exit 0, outer title rejected exit 1.
+F7: f7-pass exit 1, f7-covered exit 0.
+
+Gate: python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-5f46345.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-5f46345.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh exited 1 with exact output 'FAIL: audit status must be pass, got 'fail'; A4R4-1 [Blocker] review-a: inventory.mjs suiteTitlesOf treats a callback passed to it.skip, test.skip or it.todo as running, ...' (the full A4R4-1 text in the result JSON).
+
+MEASURE_AGENT_RESULT
+run_id: 11360
+role: review-a
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run tooling.test.mjs exit 0 (76 pass, 0 fail); heavy-run inventory --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); own copies under /tmp/opencode/p4-review-a4: negatives transitive_uncalled 1, recursive_only 1, shadowed_name 1, describe_skip 1, describe_todo 1, comment_only 1, mutual_recursion_no_outside 1, it_skip_named_fn_callback 0; positives pos_chain_called_top 0, pos_hoisted_call 0, pos_describe_only 0; extra probes it.skip/test.skip/it.todo callbacks all 0; F7 f7-pass 1, f7-covered 0; AC-6 at HEAD P=362 lines, nonempty exit 0, both greps exit 1, negative control prints
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-5f46345.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-5f46345.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: Blocker A4R4-1 (inventory.mjs suiteTitlesOf treats it.skip, test.skip and it.todo callbacks as running)
+handoff: Route Blocker A4R4-1 to Green. Extend skip detection in inventory.mjs to skipped and todo test callbacks, and add tooling.test.mjs cases for a named function called only inside an it.skip callback. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-5f46345.json. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

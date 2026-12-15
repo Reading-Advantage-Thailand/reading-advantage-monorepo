@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "fail",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76",
+  "audited_head_is_head": true,
+  "diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76",
+  "phase_diff_range": "4fe1ab7e6c187a7242cb8f1213c7267ce9081815..5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "fail",
+  "summary": "Round 4 correctness audit. Verdict fail: one Blocker. Commit 5f4634506 changes only inventory.mjs (+93/-29) and tooling.test.mjs (+20). Tooling tests pass 76 of 76 at exit 0. --check-walk exits 0 with 54 cases in 5 locales, and all 13 covered titles are accepted. The reachability fixpoint terminates, handles hoisting, mutual recursion, scoped symbols, shadowing, hoisted const function expressions and IIFEs, and rejects 7 of the 8 required negative copies. The eighth negative fails: suiteTitlesOf treats the callback of it.skip, test.skip and it.todo as running. A named function called only inside an it.skip callback lets its it(\"ghost\") title pass, and check-walk exits 0. This defect is in the lines added by 5f4634506 (isSkippedDescribe and callback reachability), so re-review scope applies. F7 passes on pass and covered rows. AC-6 exits as specified at HEAD with P at 362 lines. Retention and tech-debt are unchanged. No other Blocker or Major.",
+  "blocking_findings": [
+    "A4R4-1 [Blocker] review-a: inventory.mjs suiteTitlesOf treats a callback passed to it.skip, test.skip or it.todo as running, so a covered title from code that no normal test run registers passes AC-5. isSkippedDescribe at inventory.mjs:505-520 lists only describe.skip, describe.todo, xdescribe, xsuite, their .each forms, describe.skipIf(true) and describe.runIf(false). The callback loop at inventory.mjs:556-560 then adds every function-like argument of any other call in running code. Repro under /tmp/opencode/p4-review-a4: a copy of the track folder with the real Primary suites plus `function register() { it(\"ghost\", () => {}); }\\nit.skip(\"real\", () => { register(); });` and primary:student/home en set to `covered: jsdom ghost` exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. The variants test.skip, it.todo, it.skip with an inner declaration and a named function passed directly (it.skip(\"real\", register)) also exit 0. Vitest and Jest never invoke the callback of a skipped or todo test, so a covered row can name a title that is not a test title. The brief requires this negative to exit 1, and describe.skip is handled the same way. This is a defect in the lines changed by 5f4634506, so it is blocking and not late tech-debt. Fix: skip callback arguments of skipped/todo test calls (it.skip, test.skip, it.todo, test.todo, xit, xtest and their each forms), as isSkippedDescribe does for describe. Add tooling.test.mjs cases for a named function called only inside an it.skip callback and for an it() inside it.skip or it.todo."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76 at audit start, equal to audited_head_sha. phase_base_sha, baseline_sha and role_base_sha are 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. git diff --numstat 4fe1ab7e6..5f4634506 lists only measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs (+93/-29) and tooling.test.mjs (+20,0); 2 files changed, 113 insertions, 29 deletions.",
+    "Baseline tests: heavy-run node --test tooling.test.mjs exits 0 with tests 76, pass 76, fail 0. heavy-run node inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. All 13 distinct covered titles of walk.md are accepted.",
+    "Reachability code: inventory.mjs:478-572 builds a one-file ts.Program with a scope-aware checker. The loop at :545-563 is a least fixed point. Top-level calls have no function-like ancestor. A function runs when it is an IIFE, a resolved symbol called outside its own body, or a callback argument of running code. The skip guard at :556 prevents callback arguments of skipped describes from running. It terminates because running grows over a finite set of function-like nodes.",
+    "Fixpoint cases checked with own copies under /tmp/opencode/p4-review-a4 (real Primary suites plus a ghost it(), primary:student/home en set to covered: jsdom ghost): transitive_uncalled exit 1, recursive_only exit 1, shadowed_name exit 1, describe_skip exit 1, describe_todo exit 1, comment_only exit 1, mutual_recursion_no_outside exit 1, it_skip_named_fn_callback exit 0 (Blocker A4R4-1). Positives: pos_chain_called_top exit 0, pos_hoisted_call exit 0, pos_describe_only exit 0. Extra probes: x_mutual_recursion_called exit 0, x_iife exit 0, x_func_expr_const exit 0, x_param_shadow_called exit 1, x_describe_skip_each exit 1, x_describe_skipif_true exit 1, x_describe_runif_false exit 1, x_arrow_object_literal exit 1 (conservative rejection), x_callback_noninvoking exit 0, x_class_method_called exit 1, x_template_in_uncalled exit 1, x_it_skip_inner_it exit 0, x_it_skip_named_cb_direct exit 0, x_it_todo_callback exit 0, x_test_skip_callback exit 0, x_it_skip_inner_decl exit 0.",
+    "Two same-name functions in different scopes: suite `function a() { function register() { it(\"inner\", () => {}); } register(); } function register() { it(\"outer\", () => {}); } a();` accepts covered title inner (exit 0) and rejects outer (exit 1), so symbol resolution is scope-aware.",
+    "Real suites and Nit list: apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx has all 13 covered titles as it() calls at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200, inside the single describe callback at line 410. None sits in an if(false) block, a conditional function assignment or a callback never invoked; source.test.ts has none of the 13 titles. The JSDoc Nit list at inventory.mjs:466-473 matches the static limits, except that skipped test callbacks (it.skip, test.skip, it.todo) are statically known non-invocations like describe.skip and should not be in limit 3; A4R4-1 reports that as a Blocker. Object-literal property calls such as obj.register() are rejected conservatively (limit 4 class of property-access calls).",
+    "F7: own copies under /tmp/opencode/p4-review-a4. f7-pass (reading:auth/signin en screenshot cell changed to jsdom) exits 1 with 'the screenshot \"jsdom\" is valid only for a covered row, not for outcome \"pass\"'. f7-covered (primary:student/home en covered row screenshot cell changed to jsdom) exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'.",
+    "AC-6 recheck at HEAD with START=9dfc80362e74e954e4a92ca7586f939ad086daa1 from baseline.md, using the exact spec formula: P has 362 lines; nonempty check exits 0; scope grep exits 1 with no output; catalogue/dependency grep exits 1 with no output; the negative control with packages/ac6-negative/package.json appended prints that path and both greps exit 0. The two extra lines over round 3 are the two files of commit 5f4634506.",
+    "Retention and tech-debt: git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 gives 100 files; git ls-files measure/tracks/reading_mem_i18n_namespaces_20260918 gives 25 files; captured-reading.json, captured-primary.json, scan-reading.json and scan-primary.json remain untracked and not ignored. measure/tech-debt.md is unchanged and has no row for this track or NuqsAdapter. The closeout list stays the review-a-530851c.json list plus A4R3-2 (now accepted static limit 5) and the accepted static limits of suiteTitlesOf.",
+    "Scope and late check: git diff --stat 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' is empty. Phase 4 is round 4. A4R4-1 is a defect in the lines added by 5f4634506 (inventory.mjs:505-520 and :556-560), so the re-review scope rule reports it as blocking and it is not a new late finding. No other finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76",
+    "git diff --numstat 4fe1ab7e6..5f4634506 -> inventory.mjs +93/-29, tooling.test.mjs +20/0",
+    "git diff --stat 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' -> empty, exit 0",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node --test \"$T/tooling.test.mjs\"' -> exit 0, tests 76, pass 76, fail 0",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node \"$T/inventory.mjs\" --check-walk' -> exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'",
+    "heavy-run.sh -c 'python3 /tmp/opencode/p4-review-a4/run_cases.py' -> negatives transitive_uncalled 1, recursive_only 1, shadowed_name 1, describe_skip 1, describe_todo 1, comment_only 1, mutual_recursion_no_outside 1, it_skip_named_fn_callback 0; positives pos_chain_called_top 0, pos_hoisted_call 0, pos_describe_only 0",
+    "heavy-run.sh -c 'node \"$T/inventory.mjs\" --check-walk --dir ... --suites ...' for extra probes -> x_it_skip_inner_it 0, x_test_skip_callback 0, x_it_todo_callback 0, x_it_skip_inner_decl 0, x_arrow_object_literal 1, x_func_expr_const 0, twoscope inner 0 and outer 1",
+    "heavy-run.sh -c 'python3 /tmp/opencode/p4-review-a4/run_f7.py' -> f7-pass exit 1, f7-covered exit 0",
+    "AC-6 at HEAD: P lines=362; nonempty exit 0; scope grep exit 1 no output; catalogue grep exit 1 no output; negative control prints packages/ac6-negative/package.json and both greps exit 0",
+    "git ls-files measure/runs/... -> 100; git ls-files measure/tracks/... -> 25; four captures untracked; measure/tech-debt.md unchanged"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-5f46345.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-5f46345.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "inventory.mjs:505-520 and :556-560 accept a ghost it() from a named function called only inside an it.skip, test.skip or it.todo callback (own copies exit 0), while 7 of 8 required negatives and all 3 positives exit as required."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "tooling.test.mjs passes 76 of 76 and adds 20 cases (transitive, chain, template, recursive, mutual, shadowing local and parameter, skipped describes, class method, positives), but no case covers a skipped test callback."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --numstat 4fe1ab7e6..5f4634506 shows only inventory.mjs and tooling.test.mjs, and 49bbdd65a..HEAD has no app or package change outside the excepted AC-6 pin."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every finding and claim has a heavy-run command result, an exit code, or a file:line under /tmp/opencode/p4-review-a4 and the track folder."
+    }
+  ]
+}
