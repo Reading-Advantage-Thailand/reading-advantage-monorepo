@@ -45,7 +45,7 @@ describe("roleHomeFor", () => {
 
 describe("previewHomeModel", () => {
   it("gives the default hero numbers: zero XP and streak, level 1, no lesson, no story", () => {
-    expect(previewHomeModel()).toEqual({ xp: 0, level: 1, cefrLevel: null, streakDays: 0, todayLesson: null, continueReading: null });
+    expect(previewHomeModel()).toEqual({ xp: 0, level: 1, cefrLevel: null, streakDays: 0, finishedLessons: 0, todayLesson: null, continueReading: null });
   });
 });
 
