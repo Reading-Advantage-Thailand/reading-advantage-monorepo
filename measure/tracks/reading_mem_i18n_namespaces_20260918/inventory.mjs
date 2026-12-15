@@ -460,11 +460,16 @@ const loadTypeScript = () => createRequire(join(REPO, APPS.reading, "package.jso
  *     or a named function or const arrow whose symbol (resolved by scope, so a shadowing variable or parameter is
  *     another symbol) is called, or passed by name as an argument, from running code outside its own body.
  *     A self-call and a call from a function that does not run never count.
- *   - a callback of describe.skip, describe.todo, xdescribe, it.skip, test.skip, it.todo, test.todo, xit, xtest,
- *     their `.skip.each` forms, skipIf(true) or runIf(false) does not run, and a named function passed directly
- *     to such a call does not run either. The callback of a normal it() or test() runs only when the test runs, not
- *     at module load, so a function called only inside it, and a nested it(), do not count.
- *     describe, describe.only, describe.each, forEach and map callbacks run.
+ *   - the callee of a call is read by its ROOT identifier, through any property chain, modifier (only, concurrent,
+ *     fails, each, skipIf, runIf, extend), call on call (`it.each(t)(name, fn)`), parentheses, optional chain,
+ *     non-null mark, type assertion and comma wrapper (`(0, it)(...)`).
+ *     A function passed as an argument (a callback, or a named function passed directly) to a call whose root is a
+ *     test or hook API (it, test, bench, beforeEach, beforeAll, afterEach, afterAll, and their x-prefixed forms) does
+ *     not run at load: it runs after load, so a function called only inside it, and a nested it(), do not count.
+ *     Only the describe and suite families run their callbacks at load, unless skipped (skip, todo, xdescribe,
+ *     skipIf(true), runIf(false)). A callback passed to any other call (forEach, map, a helper) keeps this rule.
+ *   - a title counts when the it() or test() call is in running code and is not a skip, todo or x-prefixed form.
+ *     it.only, it.concurrent, it.fails, it.each(table)(title, fn), it.skipIf(false) and it.runIf(true) count.
  *
  * Accepted static limits (Nits, not closed by this check):
  *   1. A block that never executes, such as `if (false) { it(...) }` or `false ? it(...) : null`, counts as running.
@@ -473,6 +478,8 @@ const loadTypeScript = () => createRequire(join(REPO, APPS.reading, "package.jso
  *   4. Dynamic dispatch (`obj[name]()`, `fn.call(...)`) is not followed, so such a test is rejected.
  *   5. A class method, a static method, a class property arrow and `new f()` are not followed, so a test in them is rejected
  *      even when the file calls them (a conservative rejection).
+ *   6. An alias (`const s = it.skip; s(...)`), a computed skip access (`it['skip']`), a tagged-template each form and a
+ *      skipIf or runIf with a non-literal condition are not read as skips, so a callback passed to them counts.
  * @param text The source text of the suite.
  * @param fileName The file name. A name that ends in `x` parses as TSX.
  * @returns The titles in source order.
@@ -492,33 +499,53 @@ export function suiteTitlesOf(text, fileName) {
   const strip = (n) => { let x = n; while (ts.isParenthesizedExpression(x)) x = x.expression; return x; };
   // Methods, constructors and accessors are function-like but never run here (limit 5), so a test inside them is rejected.
   const isFunctionLike = (n) => ts.isFunctionDeclaration(n) || ts.isFunctionExpression(n) || ts.isArrowFunction(n) || ts.isMethodDeclaration(n) || ts.isConstructorDeclaration(n) || ts.isGetAccessorDeclaration(n) || ts.isSetAccessorDeclaration(n);
-  const isTestName = (n) => ts.isIdentifier(n) && (n.text === "it" || n.text === "test");
-  const isTestCallee = (callee) => {
-    if (isTestName(callee)) return true;
-    if (ts.isPropertyAccessExpression(callee)) return isTestName(callee.expression) && callee.name.text === "only";
-    // it.each(table)(title, fn) and it.only.each(table)(title, fn)
-    if (ts.isCallExpression(callee) && ts.isPropertyAccessExpression(callee.expression) && callee.expression.name.text === "each") {
-      const base = callee.expression.expression;
-      return isTestName(base) || (ts.isPropertyAccessExpression(base) && isTestName(base.expression) && base.name.text === "only");
+  /** Removes parentheses, non-null marks, type assertions and `(0, f)` comma wrappers around an expression. */
+  const unwrapAll = (n) => {
+    let x = n;
+    for (;;) {
+      if (ts.isParenthesizedExpression(x) || ts.isNonNullExpression(x) || ts.isAsExpression(x) || ts.isTypeAssertionExpression(x) || (ts.isSatisfiesExpression?.(x) ?? false)) x = x.expression;
+      else if (ts.isBinaryExpression(x) && x.operatorToken.kind === ts.SyntaxKind.CommaToken) x = x.right;
+      else return x;
     }
-    return false;
   };
-  /** True for describe/suite/it/test with .skip or .todo (also `.each` forms), skipIf(true), runIf(false), and xdescribe, xsuite, xit, xtest. */
-  const isSkippedCall = (callee) => {
+  const TEST_ROOTS = new Set(["it", "test", "bench"]);
+  const HOOK_ROOTS = new Set(["beforeEach", "beforeAll", "afterEach", "afterAll"]);
+  const SUITE_ROOTS = new Set(["describe", "suite"]);
+  /** Modifiers after which an it() or test() call still registers a test with its title. */
+  const TITLE_MODIFIERS = new Set(["only", "concurrent", "sequential", "fails", "each", "skipIf", "runIf", "extend", "shuffle", "for"]);
+  /**
+   * Reads the callee of a call: its root identifier, the property names on the way, and whether a skip form applies.
+   * The root is found through property access, element access, calls on calls (`it.each(t)(...)`), parentheses,
+   * optional chains, non-null marks, type assertions and comma wrappers.
+   * @param callee The callee expression of a call.
+   * @returns `kind` is "test", "hook", "suite" or "other"; `skipped` is true for skip, todo, x-prefixed, skipIf(true), runIf(false).
+   */
+  const inspect = (callee) => {
     const names = [];
-    let x = callee;
-    let skipIf = false;
+    let skipped = false;
+    let x = unwrapAll(callee);
     for (;;) {
       if (ts.isCallExpression(x)) {
-        const inner = x.expression;
-        if (ts.isPropertyAccessExpression(inner) && inner.name.text === "skipIf" && x.arguments[0]?.kind === ts.SyntaxKind.TrueKeyword) skipIf = true;
-        if (ts.isPropertyAccessExpression(inner) && inner.name.text === "runIf" && x.arguments[0]?.kind === ts.SyntaxKind.FalseKeyword) skipIf = true;
+        const inner = unwrapAll(x.expression);
+        if (ts.isPropertyAccessExpression(inner)) {
+          if (inner.name.text === "skipIf" && x.arguments[0]?.kind === ts.SyntaxKind.TrueKeyword) skipped = true;
+          if (inner.name.text === "runIf" && x.arguments[0]?.kind === ts.SyntaxKind.FalseKeyword) skipped = true;
+        }
         x = inner;
-      } else if (ts.isPropertyAccessExpression(x)) { names.push(x.name.text); x = x.expression; } else break;
+      } else if (ts.isPropertyAccessExpression(x)) { names.push(x.name.text); x = unwrapAll(x.expression); }
+      else if (ts.isElementAccessExpression(x)) { if (ts.isStringLiteralLike(x.argumentExpression)) names.push(x.argumentExpression.text); x = unwrapAll(x.expression); }
+      else break;
     }
-    if (!ts.isIdentifier(x)) return false;
-    if (x.text === "xdescribe" || x.text === "xsuite" || x.text === "xit" || x.text === "xtest") return true;
-    return ["describe", "suite", "it", "test"].includes(x.text) && (skipIf || names.includes("skip") || names.includes("todo"));
+    const root = ts.isIdentifier(x) ? x.text : undefined;
+    const prefixed = root !== undefined && /^x(it|test|bench|describe|suite)$/.test(root);
+    const base = prefixed ? root.slice(1) : root;
+    const kind = base === undefined ? "other" : TEST_ROOTS.has(base) ? "test" : HOOK_ROOTS.has(base) ? "hook" : SUITE_ROOTS.has(base) ? "suite" : "other";
+    return { root, base, names, kind, skipped: skipped || prefixed || names.includes("skip") || names.includes("todo") };
+  };
+  /** A call that registers a test with a title: it or test (not bench), not skipped, only known modifiers. */
+  const registersTitle = (call) => {
+    const info = inspect(call.expression);
+    return info.kind === "test" && info.base !== "bench" && !info.skipped && info.names.every((n) => TITLE_MODIFIERS.has(n));
   };
   /** The function-like node that a name declares in its own scope, or undefined (parameter, import, shadow of another kind). */
   const functionOf = (identifier) => {
@@ -555,7 +582,9 @@ export function suiteTitlesOf(text, fileName) {
         const fn = functionOf(callee);
         if (fn && !contains(fn, call)) add(fn); // a call from outside its own body
       }
-      if (isSkippedCall(call.expression) || isTestCallee(call.expression)) continue;
+      // A test or hook callback runs after load, and a skipped suite never runs: neither makes a function run at load.
+      const info = inspect(call.expression);
+      if (info.kind === "test" || info.kind === "hook" || (info.kind === "suite" && info.skipped)) continue;
       for (const arg of call.arguments) {
         const a = strip(arg);
         if (isFunctionLike(a)) add(a); // callback argument
@@ -566,7 +595,7 @@ export function suiteTitlesOf(text, fileName) {
 
   const titles = [];
   for (const call of calls) {
-    if (!isTestCallee(call.expression) || !inRunning(call)) continue;
+    if (!registersTitle(call) || !inRunning(call)) continue;
     const first = call.arguments[0];
     if (first && (ts.isStringLiteral(first) || ts.isNoSubstitutionTemplateLiteral(first))) titles.push(first.text);
   }
