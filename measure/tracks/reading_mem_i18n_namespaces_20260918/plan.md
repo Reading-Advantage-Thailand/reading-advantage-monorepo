@@ -295,13 +295,13 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `node "$T/measure.mjs" --assert-groups`. Require no missing, extra or forbidden groups.
   - Run `node "$T/measure.mjs" --compare`. Record T-1 through T-3 and the candidate SHA in `after.md`.
   - Repeat all mutation rows on this candidate. Run both mutation checks.
-- [~] Task 4.2: Verify scope and regressions. Exclude `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json` from `P` only in commits `906e9da3e` and `4ab150387` (each as a full commit SHA and exact path pair, see AC-6). 04190ab4f
+- [x] Task 4.2: Verify scope and regressions. Exclude `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json` from `P` only in commits `906e9da3e` and `4ab150387` (each as a full commit SHA and exact path pair, see AC-6). 04190ab4f, 88889e435, 353a41260
   - Evidence: `after.md` records the regression checks at `49bbdd65a` and the AC-6 rerun with both V2 pin pairs at `88889e435` (nonempty check exit 0; scope and catalogue greps exit 1 without output; negative control and probes print).
   - Compute `P` once with AC-6. Require exit 0 for the nonempty check.
   - Require exit 1 without output from each AC-6 grep on `P`. Repeat Task 1.1 on both apps.
   - Require no new failures.
   - Run AC-2 and AC-3. Require exit zero.
-- [x] Task 4.3: Agent browser verification for Reading and Primary. 554220157, a8dc963e2, c0b963834, 2d69589a5
+- [x] Task 4.3: Agent browser verification for Reading and Primary. 554220157, a8dc963e2, c0b963834, 2d69589a5, c25101a37, 85710ef6f
   - Evidence: check-walk exit 0; Reading 105 rows pass; Primary signed-out and covered rows; Known limit in spec FR-5
   - Use agent-browser or Playwright for both apps. Confirm the tested checkout with `git rev-parse HEAD`.
   - Start the Task 1.4 local database with `pnpm db:start`. Connect Reading to that database.
