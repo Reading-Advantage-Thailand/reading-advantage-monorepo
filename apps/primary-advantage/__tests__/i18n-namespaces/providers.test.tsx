@@ -851,7 +851,7 @@ describe("Primary original providers", () => {
       window.localStorage.clear();
       const effective = await effectiveMessages(locale);
       const { provider } = await originalChain(locale);
-      const consumer = () => createElement(ChibiIntroGate, { children: <span>student content</span> });
+      const consumer = () => createElement(ChibiIntroGate, null, <span>student content</span>);
       const splitErrors: string[] = [];
       const controlErrors: string[] = [];
       const split = await renderSplitRoute(locale, route!.chain, consumer, (error) => splitErrors.push(error));
