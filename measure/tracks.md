@@ -42,6 +42,9 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
+- [~] **Track: Service account key rotation (light card)** *(sa_key_rotation_20261215)* — started 2026-12-15 (PM decision), done by 2026-12-20 *Link: [./tracks/sa_key_rotation_20261215/](./tracks/sa_key_rotation_20261215/)*
+  Identify and rotate the leaked GCR config-blob service account key, then disable the old key.
+
 - [~] **Track: Memory — i18n Namespace Split** *Link: [./tracks/reading_mem_i18n_namespaces_20260918/](./tracks/reading_mem_i18n_namespaces_20260918/)* — started 2026-12-14 (PM board check)
   Reading and Primary send each layout only its required translation namespaces before the student route walk (audit item 2; C3, C4, S14).
   Spec written; spec review next.
