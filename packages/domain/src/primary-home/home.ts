@@ -74,17 +74,20 @@ export async function getStudentHome(params: { db: DB; user: UserContext; now?: 
       .from(userActivity)
       .where(and(eq(userActivity.userId, user.id), gte(userActivity.createdAt, streakStart))),
     // The count of finished lesson rows of the signed-in student in the school scope (FR-5).
-    own
-      .select({ finished: count() })
-      .from(studentAssignments)
-      .innerJoin(users, eq(users.id, studentAssignments.studentId))
-      .where(
-        and(
-          eq(studentAssignments.studentId, user.id),
-          eq(users.schoolId, user.schoolId ?? ""),
-          or(eq(studentAssignments.completed, true), eq(studentAssignments.status, "COMPLETED")),
-        ),
-      ),
+    // A student with no school has no school scope to count in: read 0 and never bind "" to the uuid column.
+    user.schoolId
+      ? own
+          .select({ finished: count() })
+          .from(studentAssignments)
+          .innerJoin(users, eq(users.id, studentAssignments.studentId))
+          .where(
+            and(
+              eq(studentAssignments.studentId, user.id),
+              eq(users.schoolId, user.schoolId),
+              or(eq(studentAssignments.completed, true), eq(studentAssignments.status, "COMPLETED")),
+            ),
+          )
+      : Promise.resolve([{ finished: 0 }]),
   ]);
 
   const profile = profileRows[0];
