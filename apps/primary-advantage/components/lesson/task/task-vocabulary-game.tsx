@@ -16,6 +16,7 @@ import { Scene } from "@/components/rpg/scene";
 import { gameFor, practiceLocaleOf } from "@/lib/games/catalog";
 import { LESSON_VOCABULARY_GAMES } from "@/lib/games/lesson-games";
 import { FlashcardType } from "@/types/enum";
+import type { PackId } from "@/lib/rpg/subject-packs/schema";
 
 type View = "pick" | "play" | "simple";
 type Notice = "inputFailed" | "noGames" | "loadFailed" | null;
@@ -28,9 +29,18 @@ interface LastRun { gameId: string; correct: number; total: number; xp?: number 
  * or a lesson with too few words for every game.
  * @param props.articleId The lesson article.
  * @param props.save False runs the games as a demo that saves nothing (rehearsal and preview).
+ * @param props.pack The subject pack id for the scene backdrop, or `off`. Optional.
  * @returns The step.
  */
-export default function TaskVocabularyGame({ articleId, save = true }: { articleId: string; save?: boolean }) {
+export default function TaskVocabularyGame({
+  articleId,
+  save = true,
+  pack,
+}: {
+  articleId: string;
+  save?: boolean;
+  pack?: PackId | "off";
+}) {
   const t = useTranslations("LessonGames");
   const locale = useLocale();
   const [input, setInput] = useState<PracticeInput | null>(null);
@@ -128,7 +138,7 @@ export default function TaskVocabularyGame({ articleId, save = true }: { article
   const noticeKey: Notice = notice ?? (!loading && !anyOpen ? "noGames" : null);
 
   return (
-    <Scene place="arena" contained className="mx-auto max-w-4xl">
+    <Scene place="arena" contained className="mx-auto max-w-4xl" pack={pack}>
       <div className="flex flex-wrap items-center gap-3">
         <Sign>{t("title")}</Sign>
       </div>

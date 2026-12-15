@@ -33,6 +33,8 @@ import {
 import { Article, AssignmentStudent, Classroom } from "@/types";
 import { saveArticleToFlashcard } from "@/actions/flashcard";
 import { usePreviewSave } from "@/components/student/student-view-provider";
+import { WorkSurface } from "@/components/subjects/math/work-surface";
+import type { PackId } from "@/lib/rpg/subject-packs/schema";
 import {
   getLessonProgressForTask,
   getLessonTaskFromProgress,
@@ -81,6 +83,8 @@ export interface LessonProgressBarProps {
    * book). Null or undefined: no lock.
    */
   maxUnlockedStep?: number | null;
+  /** The subject pack id, or `off`. Optional (D-20). */
+  pack?: PackId | "off";
 }
 
 export interface StandaloneLessonProps {
@@ -100,6 +104,7 @@ export default function LessonProgressBar({
   assignment,
   article: articleProp,
   maxUnlockedStep = null,
+  pack,
 }: LessonProgressBarProps) {
   const t = useTranslations("Lesson");
   const tReedy = useTranslations("Reedy");
@@ -413,13 +418,13 @@ export default function LessonProgressBar({
           <TaskCollection article={article as Article} kind="vocabulary" />
         );
       case 3:
-        return <TaskReading article={article as Article} enableTranslation={false} />;
+        return <TaskReading article={article as Article} enableTranslation={false} pack={pack} />;
       case 4:
         return (
           <TaskVocabularyCollection article={article as Article} />
         );
       case 5:
-        return <TaskReading article={article as Article} enableTranslation />;
+        return <TaskReading article={article as Article} enableTranslation pack={pack} />;
       case 6:
         return (
           <TaskCollection article={article as Article} kind="sentence" />
@@ -432,15 +437,16 @@ export default function LessonProgressBar({
         return (
           <TaskVocabularyFlashcards
             articleId={resolvedArticleId as string}
+            pack={pack}
           />
         );
       case 10:
         return (
-          <TaskVocabularyGame articleId={resolvedArticleId as string} save={!isPreview} />
+          <TaskVocabularyGame articleId={resolvedArticleId as string} save={!isPreview} pack={pack} />
         );
       case 11:
         return (
-          <TaskSentenceFlashcards articleId={resolvedArticleId as string} />
+          <TaskSentenceFlashcards articleId={resolvedArticleId as string} pack={pack} />
         );
       case 12:
         return (
@@ -557,6 +563,7 @@ export default function LessonProgressBar({
           steps={Array.from({ length: 14 }, (_, index) => getTaskDisplayName(index + 1))}
           current={currentTask}
           timer={currentTask >= 2 && currentTask < 14 ? <LessonTimer seconds={timer} /> : undefined}
+          pack={pack}
         />
       </div>
 
@@ -571,6 +578,7 @@ export default function LessonProgressBar({
           </div>
         ) : (
           <div className="space-y-6">
+            {currentTask === 3 && pack === "math" ? <WorkSurface /> : null}
             {/* Phase Content */}
             <div
               className={cn(
