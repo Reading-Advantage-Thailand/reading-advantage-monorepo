@@ -109,7 +109,7 @@ Every `.tsx` test file starts with `// @vitest-environment jsdom`.
   - Evidence: Red commit ed109d4b2; baseline files frozen; full Primary suite 408 files 2976 tests, 0 failing
 - [x] Task 1.2: Send the PM orchestrator the open items. Files: `measure/tracks/subject_skin_packs_20261215/pm-handoff.md`. Check: the file holds the Forge pack contract (the folder, the four file names of a place, the item format and size, the four boss files) and the nine lines of the section "Questions for the PM" in the spec, each with its default and what reverses it. Each item states what, why, done-when and the date needed, and the file records the date of the message. 0e69441a8
   - Evidence: pm-handoff.md
-- [x] Task: Measure - User Manual Verification 'Phase 1: Baseline, harness and the PM hand-off' (Protocol in workflow.md) 6fa313fbf
+- [~] Task: Measure - User Manual Verification 'Phase 1: Baseline, harness and the PM hand-off' (Protocol in workflow.md) 6fa313fbf
   - Evidence: agent record: baseline files frozen, pm-handoff.md with nine questions, Red ed109d4b2 and Green 0e69441a8 and bca92504b are ancestors of HEAD, baseline test 6 pass, full Primary suite 2976 pass 0 fail
 
 ## Phase 2: Data, contract and loader
