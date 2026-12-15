@@ -451,18 +451,45 @@ let suiteTitles;
 const loadTypeScript = () => createRequire(join(REPO, APPS.reading, "package.json"))("typescript5");
 
 /**
- * Lists the titles of the real it(...) and test(...) calls of one suite.
+ * Lists the titles of the real it(...) and test(...) calls that a module load registers.
  * A title is the first string argument of a call to `it` or `test` (also `.only`, and `.each(table)(title, ...)`).
  * A comment, a string that merely holds code, `.skip`, `.todo` and any other modifier never count.
- * A call inside a function counts only when every function around it runs: a callback argument, an IIFE, or a named function that the file calls by name.
+ * A call counts only when it sits in running code. Running code is found by a least fixed point:
+ *   - top-level statements run;
+ *   - a function runs when it is a callback argument of a call in running code, an IIFE in running code,
+ *     or a named function or const arrow whose symbol (resolved by scope, so a shadowing variable or parameter is
+ *     another symbol) is called, or passed by name as an argument, from running code outside its own body.
+ *     A self-call and a call from a function that does not run never count.
+ *   - a callback of describe.skip, describe.todo, xdescribe, `.skip.each`, describe.skipIf(true) or
+ *     describe.runIf(false) does not run. describe, describe.only, describe.each, forEach and map callbacks run.
+ *
+ * Accepted static limits (Nits, not closed by this check):
+ *   1. A block that never executes, such as `if (false) { it(...) }` or `false ? it(...) : null`, counts as running.
+ *   2. A function that is assigned conditionally, or reassigned before the call, counts as the declared function.
+ *   3. A callback passed to a function that never invokes it counts as running.
+ *   4. Dynamic dispatch (`obj[name]()`, `fn.call(...)`) is not followed, so such a test is rejected.
+ *   5. A class method, a static method, a class property arrow and `new f()` are not followed, so a test in them is rejected
+ *      even when the file calls them (a conservative rejection).
+ *   6. An it() inside the callback of another it() counts when the outer one counts.
  * @param text The source text of the suite.
  * @param fileName The file name. A name that ends in `x` parses as TSX.
  * @returns The titles in source order.
  */
 export function suiteTitlesOf(text, fileName) {
   const ts = loadTypeScript();
-  const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-  const titles = [];
+  const virtual = `/__suite__/${fileName}`;
+  const options = { noLib: true, noResolve: true, types: [], allowJs: true, jsx: ts.JsxEmit.Preserve, target: ts.ScriptTarget.Latest };
+  const host = ts.createCompilerHost(options);
+  const source = ts.createSourceFile(virtual, text, ts.ScriptTarget.Latest, true, fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  host.getSourceFile = (name) => (name === virtual ? source : undefined);
+  host.fileExists = (name) => name === virtual;
+  host.readFile = (name) => (name === virtual ? text : undefined);
+  const program = ts.createProgram({ rootNames: [virtual], options, host });
+  const checker = program.getTypeChecker();
+
+  const strip = (n) => { let x = n; while (ts.isParenthesizedExpression(x)) x = x.expression; return x; };
+  // Methods, constructors and accessors are function-like but never run here (limit 5), so a test inside them is rejected.
+  const isFunctionLike = (n) => ts.isFunctionDeclaration(n) || ts.isFunctionExpression(n) || ts.isArrowFunction(n) || ts.isMethodDeclaration(n) || ts.isConstructorDeclaration(n) || ts.isGetAccessorDeclaration(n) || ts.isSetAccessorDeclaration(n);
   const isTestName = (n) => ts.isIdentifier(n) && (n.text === "it" || n.text === "test");
   const isTestCallee = (callee) => {
     if (isTestName(callee)) return true;
@@ -474,36 +501,73 @@ export function suiteTitlesOf(text, fileName) {
     }
     return false;
   };
-  // Names that the file calls as `name(...)`: a named function counts as run only when its name is called here.
-  const calledNames = new Set();
-  const collectCalls = (node) => {
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) calledNames.add(node.expression.text);
-    ts.forEachChild(node, collectCalls);
+  /** True for describe.skip, describe.todo, xdescribe, their `.each` forms, describe.skipIf(true) and describe.runIf(false). */
+  const isSkippedDescribe = (callee) => {
+    const names = [];
+    let x = callee;
+    let skipIf = false;
+    for (;;) {
+      if (ts.isCallExpression(x)) {
+        const inner = x.expression;
+        if (ts.isPropertyAccessExpression(inner) && inner.name.text === "skipIf" && x.arguments[0]?.kind === ts.SyntaxKind.TrueKeyword) skipIf = true;
+        if (ts.isPropertyAccessExpression(inner) && inner.name.text === "runIf" && x.arguments[0]?.kind === ts.SyntaxKind.FalseKeyword) skipIf = true;
+        x = inner;
+      } else if (ts.isPropertyAccessExpression(x)) { names.push(x.name.text); x = x.expression; } else break;
+    }
+    if (!ts.isIdentifier(x)) return false;
+    if (x.text === "xdescribe" || x.text === "xsuite") return true;
+    return (x.text === "describe" || x.text === "suite") && (skipIf || names.includes("skip") || names.includes("todo"));
   };
-  collectCalls(source);
-  const unwrap = (n) => { let x = n; while (x.parent && ts.isParenthesizedExpression(x.parent)) x = x.parent; return x; };
-  const isFunctionLike = (n) => ts.isFunctionDeclaration(n) || ts.isFunctionExpression(n) || ts.isArrowFunction(n) || ts.isMethodDeclaration(n);
-  /** A function runs when it is a callback argument, an IIFE, or a named function that the file calls by name. */
-  const runs = (fn) => {
-    const outer = unwrap(fn);
-    const parent = outer.parent;
-    if (parent && ts.isCallExpression(parent)) return parent.arguments.includes(outer) || parent.expression === outer;
-    const name = ts.isFunctionDeclaration(fn) ? fn.name?.text
-      : parent && ts.isVariableDeclaration(parent) && ts.isIdentifier(parent.name) ? parent.name.text : undefined;
-    return name !== undefined && calledNames.has(name);
+  /** The function-like node that a name declares in its own scope, or undefined (parameter, import, shadow of another kind). */
+  const functionOf = (identifier) => {
+    const symbol = checker.getSymbolAtLocation(identifier);
+    const decl = symbol?.valueDeclaration ?? symbol?.declarations?.[0];
+    if (!decl) return undefined;
+    if (ts.isFunctionDeclaration(decl)) return decl;
+    if (ts.isVariableDeclaration(decl) && decl.initializer) {
+      const init = strip(decl.initializer);
+      if (isFunctionLike(init)) return init;
+    }
+    return undefined;
   };
-  const registers = (call) => {
-    for (let n = call.parent; n; n = n.parent) if (isFunctionLike(n) && !runs(n)) return false;
+
+  const calls = [];
+  const collect = (node) => { if (ts.isCallExpression(node)) calls.push(node); ts.forEachChild(node, collect); };
+  collect(source);
+
+  const running = new Set();
+  /** Every function-like ancestor of the node is already known to run. */
+  const inRunning = (node) => {
+    for (let n = node.parent; n; n = n.parent) if (isFunctionLike(n) && !running.has(n)) return false;
     return true;
   };
-  const visit = (node) => {
-    if (ts.isCallExpression(node) && isTestCallee(node.expression) && registers(node)) {
-      const first = node.arguments[0];
-      if (first && (ts.isStringLiteral(first) || ts.isNoSubstitutionTemplateLiteral(first))) titles.push(first.text);
+  const contains = (outer, inner) => inner.pos >= outer.pos && inner.end <= outer.end;
+  for (let changed = true; changed;) {
+    changed = false;
+    const add = (fn) => { if (fn && !running.has(fn)) { running.add(fn); changed = true; } };
+    for (const call of calls) {
+      if (!inRunning(call)) continue;
+      const callee = strip(call.expression);
+      if (isFunctionLike(callee)) add(callee); // IIFE
+      else if (ts.isIdentifier(callee)) {
+        const fn = functionOf(callee);
+        if (fn && !contains(fn, call)) add(fn); // a call from outside its own body
+      }
+      if (isSkippedDescribe(call.expression)) continue;
+      for (const arg of call.arguments) {
+        const a = strip(arg);
+        if (isFunctionLike(a)) add(a); // callback argument
+        else if (ts.isIdentifier(a)) { const fn = functionOf(a); if (fn && !contains(fn, call)) add(fn); } // named callback
+      }
     }
-    ts.forEachChild(node, visit);
-  };
-  visit(source);
+  }
+
+  const titles = [];
+  for (const call of calls) {
+    if (!isTestCallee(call.expression) || !inRunning(call)) continue;
+    const first = call.arguments[0];
+    if (first && (ts.isStringLiteral(first) || ts.isNoSubstitutionTemplateLiteral(first))) titles.push(first.text);
+  }
   return titles;
 }
 
