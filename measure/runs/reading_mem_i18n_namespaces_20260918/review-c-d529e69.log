@@ -1,0 +1,40 @@
+Review C UX/API contract audit, run 11274, model deepseek-flash.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 2: Reading Advantage
+Phase base SHA: b7462b25d9ea88eab0366e744d07e64437b39533
+Audited HEAD: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+Current HEAD: 179d7517912c30f082ff98fbb7f82e40183224e3
+The Reading tree at HEAD equals the audited tree. Later commits change only measure records and Primary Phase 3 files. Dirty Primary files from another session were ignored.
+
+Result: FAIL. The production API contract and route message chains hold. The committed FR-4 probes are missing. The recorded-gap test and its mutation are not real parity proof. The walk-fixtures matrix gives false expected redirects and fixture sources for four Reading cases.
+
+Findings:
+- C2-1 Blocker: FR-4 hook probes and real consumer checks are absent from providers.test.tsx.
+- C2-2 Major: recorded-gap test hardcodes one cn path and its gap mutation does not change the probed path.
+- C2-3 Major: walk-fixtures expected redirects and fixture sources are wrong for reading:[unknown], reading:level, and the sentence and vocabulary game cases.
+- C2-4 Nit: unknown layout id throws a raw TypeError.
+
+Checks:
+- heavy-run jest --runInBand i18n-namespaces components/providers: exit 0, 4 suites, 55 tests passed.
+- heavy-run check-types: exit 0.
+- Route walk read more than 15 routes and their client components under auth, index, role-selection, level, settings, student, admin, system and teacher. No route chain lost a needed group in en, th, cn, tw or vi. The recorded cn gaps remain.
+- No catalogue file is in the diff. No visible string changes.
+- Thai grep found one added line with Thai characters at components/providers/locale-provider.test.tsx:26. It repeats the base test value at line 12 and is not new wording.
+
+Details and fixes are in measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d529e69.json.
+
+MEASURE_AGENT_RESULT
+run_id: 11274
+role: review-c
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: none
+tests_run: heavy-run jest --runInBand i18n-namespaces components/providers exit 0 (55 passed); heavy-run check-types exit 0
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d529e69.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d529e69.log
+plan_updates: none. This audit-only role changed no plan or production file.
+known_failures: C2-1 Blocker: FR-4 hook probes missing. C2-2 Major: gap test and gap mutation are not real proof. C2-3 Major: walk-fixtures redirects and ID sources are wrong for four Reading cases. C2-4 Nit: unknown layout id gives a raw TypeError.
+handoff: Verdict FAIL. Green fixes C2-1 and C2-2 (Reading test suite and mutation fixture). The walk-fixtures owner updates inventory.mjs and regenerates walk-fixtures.md for C2-3, then Task 4.3 can run. C2-4 is a small API guard. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d529e69.json. phase_base_sha b7462b25d9ea88eab0366e744d07e64437b39533. audited_head_sha d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

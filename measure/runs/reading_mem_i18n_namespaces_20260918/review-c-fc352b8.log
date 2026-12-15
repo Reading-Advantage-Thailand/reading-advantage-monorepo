@@ -1,0 +1,43 @@
+Review C UX/API contract audit, run 11312, model kimi-code-plan-cn/kimi-for-coding.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 3: Primary Advantage (round 3)
+Phase base SHA: d529e69cca55f2a39926f8dc65e9607a8f23e0ef
+Audited HEAD: fc352b82a885d9364d376cf49d389093e0cb5f6c
+Current HEAD: 506dc4e4d037db692524b9f5d926d267ab7c22a7 (one commit of track sa_key_rotation_20261215 after the audited head; Primary and track trees are unchanged since fc352b82a)
+
+Result: PASS. All three round 2 findings are fixed and verified. Two new late Nits affect track records only and go to measure/tech-debt.md under the late-finding stop rule.
+
+Round 2 verification:
+- C3R-1 (Blocker) fixed: providers.test.tsx:635-736 probes every reachable finite client and server inventory site with valid ICU arguments and explicit onError lists in all 5 locales. Real consumer tests cover GameHost briefing and results reward panels, both AppLayout areas, UserAccountNav roles with the menu opened, ChibiIntroGate, teacher HelpPanel, student CEFREntry, avatar and task preview, staff StudentPageLayout preview, StudentSignIn and SchoolProfileSettings. red-tests-3-3.md:86-106 records 11 breakage proofs; mutations-primary.json holds all 18 rows at ebe12ba42.
+- C3R-1R (Major) fixed: walk-fixtures.md:85,87 match open-book-link.ts:63-91 for reading, writing, not-ready, signed-out landing, staff class-book redirect, no-class, teacher-only and wrong-account. walk-fixtures.md:93 matches avatar/shop/page.tsx:30,36,41 for the no-profile redirect and staff preview. Settings (:88-89), staff student preview (:90-114), unauthorized (:115) and legacy game redirects (:96-99) match the code.
+- C3R-2 (Nit) fixed: plan.md:310 adds a falsifiable Primary pre-step for the pa- revision name, URL and SHA (equal to HEAD), QA student and staff login names without credentials, and Candidate inputs and fixture IDs. It matches walk-fixtures.md:67-77. No 'human' or 'Daniel' wording remains in walk-fixtures.md or plan.md.
+
+Late findings (round 3, nonblocking):
+- C3R3-1 [Nit]: red-tests-3-3.md:82,131 repeat the round 3 heading and :152-154 keep a stale 'Remaining test gaps' section. Route to measure/tech-debt.md.
+- C3R3-2 [Nit]: walk-fixtures.md:85,87 and inventory.mjs:360-361 cite open-book-link.ts:80-84 and :89-94; the actual branches are :66-72 and :77-91. Destinations are right. Route to measure/tech-debt.md.
+
+Checks:
+- heavy-run vitest on i18n-namespaces, locale-provider, time-zone and both layout tests: exit 0, 7 files, 89 tests passed.
+- heavy-run check-types: exit 0. ESLint on the 3 owned test files: exit 0.
+- Production diff since d529e69cc: selection change plus namespacesFor and layout test mocks; unchanged since d060733.
+- 8 sampled routes match layout entries in en, th, cn, tw and vi after the vi overlay; the full route subset test passed.
+- No message or config file changed; no added Thai line; no visible text change.
+
+Gate: role-gate exited 1 with exact output: FAIL: current phase still has 1 non-deferred incomplete tasks
+Reason: plan.md still marks Phase 3 Task 3.3 as [~]. The gate did not refuse for a moved HEAD; HEAD stayed at 506dc4e4d037db692524b9f5d926d267ab7c22a7. audit-result exited 0 with: PASS: audit result is valid.
+
+MEASURE_AGENT_RESULT
+run_id: 11312
+role: review-c
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 3: Primary Advantage
+commits: none
+tests_run: heavy-run vitest i18n-namespaces locale-provider time-zone layout tests exit 0 (7 files, 89 passed); heavy-run check-types exit 0; heavy-run eslint exit 0
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-fc352b8.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-fc352b8.log
+plan_updates: none. This audit-only role changed no plan or production file.
+known_failures: none blocking. Late Nits C3R3-1 (stale red-tests-3-3.md:152-154) and C3R3-2 (off-by-9 line citations in walk-fixtures.md:85,87 and inventory.mjs:360-361) go to measure/tech-debt.md.
+handoff: Verdict PASS. C3R-1, C3R-1R and C3R-2 are fixed and verified. Record C3R3-1 and C3R3-2 in measure/tech-debt.md under the late-finding stop rule (no Green round). role-gate exited 1 with: FAIL: current phase still has 1 non-deferred incomplete tasks (plan.md Task 3.3 is still [~]). Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-fc352b8.json. phase_base_sha d529e69cca55f2a39926f8dc65e9607a8f23e0ef. audited_head_sha fc352b82a885d9364d376cf49d389093e0cb5f6c. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

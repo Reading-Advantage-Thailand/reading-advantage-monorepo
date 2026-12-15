@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "audited_head_sha": "d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "audited_head_is_head": false,
+  "diff_range": "b7462b25d9ea88eab0366e744d07e64437b39533..d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "phase_diff_range": "b7462b25d9ea88eab0366e744d07e64437b39533..d529e69cca55f2a39926f8dc65e9607a8f23e0ef",
+  "contract_applicability": "applicable: the diff adds the Reading message-selection contract (layoutNamespaces, selectMessages, NamespaceMessages, the layout prop) to 11 layouts and changes which messages reach every localized route. The API contract, route message delivery and the walk fixture contract are in scope.",
+  "status": "fail",
+  "summary": "Fail. The production API and route chains hold. layoutNamespaces, selectMessages and NamespaceMessages match FR-1. The 11 layouts deliver the scanned groups to every Reading route in all five locales. Strings stay byte-identical. Only one added Thai test line exists and it repeats the base test value. Tests pass (55) and check-types exits 0. Two FR-4 guard defects and one walk-fixture defect block the pass. The committed provider suite has no inventory-derived client hook probes and no real shared consumer or branch checks. The recorded-gap test covers one hardcoded path in cn only and its mutation hook does not change the path the probe reads. The walk-fixtures matrix gives wrong expected redirects for four Reading cases and names the wrong source for cartridgeId and gameId.",
+  "blocking_findings": [
+    "C2-1 [Blocker] review-c: The committed Reading provider suite omits the FR-4 hook probes and real consumer checks. apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx:165-345 renders only the synthetic Probe, MissingPagesProbe and renderGapProbe components. It compares message trees for the route subset, and no test renders a real client consumer (for example components/user-signin-form.tsx useI18n, components/rating-popup.tsx both arms, shared components) or inventory-derived probes with valid ICU arguments for each client use and finite branch. spec.md:152-159 FR-4 and test-strategy.md:61 require those probes, actual shared and unscoped consumers, exceptional states and sibling transitions, each rendered under the split chain and the full control with text and onError lists compared; plan Task 2.3 also orders them. AC-2 claims jest i18n-namespaces passes FR-2 through FR-4. Fix: add probes derived from inventory.md for every client site and finite branch, render them on the real chain for each route and locale, and compare their text and onError lists with the full control. Rationale: without committed probes a hook or ICU mismatch can ship without a failing test; the temporary phase2-verification.md file covered only three routes in two locales and was not committed."
+  ],
+  "nonblocking_findings": [
+    "C2-2 [Major] review-c: The recorded-gap parity test and its mutation are not real proof. apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx:324-340 hardcodes one locale (cn) and one path (pages.student.lessonPage.audio unavailable) and never reads the other recorded exact paths of the five locales in inventory.md. spec.md:159 and test-strategy.md:111 require every recorded gap in every locale with identical errors in order and fallback text. The gap hook at test-support/i18n-namespaces/mutation-fixtures.ts:100 adds a top-level lesson key that the probe (pages.student.lessonPage) never reads; the test passes normally and fails under the hook only because line 339 asserts that a separately mutated tree equals the original. Fix: keep the exact recorded gap list per locale in the app fixture, loop all five locales and all reachable recorded paths, render each under split and control and compare errors and text, and make the gap hook fill the exact recorded leaf in the tree that the second probe renders so the parity assertion is the one that fails. Rationale: the current test covers one cn path and the mutation proves only a synthetic self-assertion.",
+    "C2-3 [Major] review-c: The Reading walk matrix gives false expected redirects and fixture sources for four cases. walk-fixtures.md:25 reading:[unknown] has role signed out and expected redirect none; proxy.ts:195-204 redirects a signed-out non-public path to /{locale}/auth/signin, and not-found.tsx:4 redirects / instead of rendering at the same URL. walk-fixtures.md:27 reading:level expects none; level/page.tsx:29 renders SessionSyncRedirect when level and xp exist, which sets window.location.href=/student/read (components/session-sync-redirect.tsx:18), and the matrix preamble plus plan.md:300 require completing the level test before the Reading cases. walk-fixtures.md:33-34 sentence and vocabulary game routes expect none; lib/apk/legacy-game-redirect.ts:19-21 always redirects valid catalog IDs to /{locale}/student/games/apk/{id} or calls notFound(). walk-fixtures.md:16,18 says cartridgeId and gameId come from the local database; those pages read the static @reading-advantage/game-cartridges catalog (legacy-game-redirect.ts:19, games/apk/[cartridgeId]/page.tsx:4-5), so a database value yields not-found and a redirect home. Fix: update the inventory.mjs generator and regenerate walk-fixtures.md with the actual redirects, roles and states for these cases and name the catalog as the cartridgeId and gameId source; split the level case state or record its redirect; record the sign-in redirect or the required signed-in role for the unknown URL. Rationale: Task 4.3 will see redirects where the fixture says none, and AC-5 would either fail or be marked pass against false expectations.",
+    "C2-4 [Nit] review-c: An unknown layout id fails with a raw TypeError instead of a named error. components/providers/locale-provider.tsx:21 indexes layoutNamespaces[layout]; for a runtime value outside LayoutId this is undefined and i18n/namespaces.ts:178 throws TypeError: paths is not iterable. TypeScript prevents this for typed callers, but the prop contract is a public boundary. Fix: reject an unknown id in LocaleProvider or selectMessages with a clear error such as unknown layout id: <value>, and add a small test. Rationale: a clear error keeps the API contract stable when a caller bypasses the type."
+  ],
+  "evidence": [
+    "Provenance: audited_head_sha d529e69cca55f2a39926f8dc65e9607a8f23e0ef. Current HEAD is 179d7517912c30f082ff98fbb7f82e40183224e3, so audited_head_is_head is false. git diff --stat d529e69cc..HEAD -- apps/reading-advantage printed nothing: all Reading files at HEAD equal the audited tree. Later commits change only measure records and Primary Phase 3 files; the dirty worktree files are Primary and other paths, so this review ignored them. Reading tests run in the shared worktree still use the audited tree.",
+    "Diff scope: git diff b7462b25d..d529e69cc --stat -- apps/reading-advantage lists 20 files. Production files: i18n/namespaces.ts, components/providers/namespace-messages.tsx, components/providers/locale-provider.tsx, app/[locale]/layout.tsx and the 10 nested layouts. Test files and supports: __tests__/i18n-namespaces/{providers.test.tsx,source.test.ts}, components/providers/locale-provider.test.tsx, jest.setup.ts, jest.i18n-route-diagnostic.ts, test-support/i18n-namespaces/route-diagnostic.ts. No locale catalogue, package.json or lockfile is in the diff.",
+    "API contract, read with git show d529e69cc: i18n/namespaces.ts:3-15 LayoutId has the 11 FR-1 ids with JSDoc; :29-34 layoutNamespaces is Readonly<Record<LayoutId, readonly string[]> with JSDoc; :203-216 selectMessages(messages, paths) matches the FR-1 signature, has JSDoc without repeated types, preserves catalogue key order and skips absent paths. locale-provider.tsx:7-28 accepts layout?: LayoutId with default root, calls getMessages({locale}), passes the selection to NextIntlClientProvider at root with locale and timeZone Asia/Bangkok and to NamespaceMessages for nested layouts; it has JSDoc. namespace-messages.tsx:1 is a client module; :17-31 mergeMessages keeps parent siblings, does not mutate inputs and throws conflicting message leaf at <path>; :38-47 NamespaceMessages reads useMessages, useLocale and useTimeZone and renders NextIntlClientProvider with the merged messages and inherited locale and time zone; both exports have JSDoc.",
+    "Route walk (route folders listed with git ls-tree; client hooks read from git show at d529e69cc). auth/signin: layout entry components.signInError and pages.signInForm cover signin-error-handler.tsx:10 and user-signin-form.tsx:16; server getScopedI18n pages.signInPage stays on the server. auth/signup and forgot-password have no client hooks. (index) layout plus about, authors, contact, privacy-policy, terms and the landing page use server getScopedI18n or no hooks; the shell entry covers main-navbar.tsx:20-21, user-account-nav.tsx:31-32, locale-switcher.tsx:19 and theme-switcher-toggle.tsx:15. (host-proof) entry is empty and HostProofGameClient.tsx has no translation hook. role-selection uses ChangeRole and SessionSyncRedirect, which have no hooks, plus the covered shell. (admin)/admin: admin/dashboard SchoolDashboardContent uses pages.system.school.dashboard, license-selector pages.admin, kpi-card components.kpiCard, adoption-widget components.adoptionWidget, alert-center components.alertCenter, ai-insights components.aiInsights, teacher-effectiveness pages.admin..., compact-activity-heatmap pages.student..., all in the admin entry; admin/reports and reports/[classroomId] use components.reports and components.articleRecordsTable; management, article-creation and teacher-assignments have no uncovered client hooks. (system)/system: system-dashboard-client.tsx:112 uses pages.system.dashboard.systemClient and renders activity-charts (components.activityCharts), ai-insights, modernActiveUsers, modernLicenseUsage, metrics-cards (pages.teacher.dashboard.metricsCards), all in the system entry; license pages use pages.systemLicense; handle-passages uses components.articleRecordsTable and components.passages; schooldashboard uses shcools-dashboard, which has no hooks.",
+    "Route walk, student and teacher (at least 15 routes read). (student)/level: level-test-chat.tsx:55 components.levelTestChat and the shell groups are in the level entry. (student)/settings/user-profile: page components ChangeUsernameForm, UpdateUserLicenseForm, ResetDialog, GoogleClassroomButtonLink and ChangeRole have no translation hooks; SHELL covers AppLayout. (student)/student: dashboard StudentDashboardContent (pages.student.dashboard) and its child widgets use pages.student.* and components.{activeGoalsWidget,activityTimeline,compactHeatmap,progressBarXp,kpiCard,widgetShell}, all in the entry; read and stories use select.tsx (components.select, components.article, selectType.types), stories-select.tsx and article-showcase-card.tsx, all covered; read/[articleId] uses components.{wordList,laq,mcq,saq,rate,chatBot,article,exportWorkbookButton} and pages.student and pages.teacher.AssignmentPage via assign-dialog.tsx:98, all in the entry; lesson/[articleId] uses lesson-card.tsx and lesson buttons under pages.student and covered components; history uses ArticleRecordsTable (components.history.*, components.articleRecordsTable); assignments uses pages.student.assignmentPage and components.assignmentNotification; sentences uses components.tabs (pages.student.practicePage), components.flashcards and components.wordList; vocabulary uses components.wordList and components.flashcards; games uses StudentGamesCatalog pages.student.gamesPage; games/apk uses StudentCartridgeHost with no hooks; sentence and vocabulary game pages only redirect. teacher routes use components.{myStudent,myClasses,classRoster,articleRecordsTable,reports} and pages.teacher; class-detail-dashboard children use the components.class* groups and pages.teacher in the teacher entry. No route shows a raw key or throws from the split in en, th, cn, tw or vi; cn keeps only the recorded gaps.",
+    "Error and not-found routes: the seven route-group error.tsx files and the three nested student error.tsx files render RouteError or a hardcoded error view; components/shared/route-error.tsx has no translation hook. not-found.tsx calls redirect('/') and [...not-found]/page.tsx calls notFound(); neither renders localized text. They run under the root provider with messages {}, so no raw key appears. Reading has no client consumer outside a nested layout that needs a root group.",
+    "All five locales: the map is locale-independent; selectMessages preserves key order. The suite title reconstructs the locale loops en, th, cn, tw, vi over every layout entry and reassembles the catalogue with JSON.stringify equality. The title matches the exact route subset loops every discovered route and all five locales and compares the deepest context, locale and time zone with select(effective, chain union). Both titles pass in the 55-test run. No locale catalogue file is in the diff, so every visible string is byte-identical; the recorded cn missing groups come from the base catalogue, not this diff.",
+    "Thai gate: git diff b7462b25d..d529e69cc -- apps/reading-advantage added exactly one line with Thai characters: components/providers/locale-provider.test.tsx:26 [\"th\", \"เล่น\"]. The base test file already had the same value at line 12; the line is a duplicated test sample, not new wording or catalogue text.",
+    "Client/server boundary: namespace-messages.tsx starts with use client. LocaleProvider is a server module and passes only the plain selected messages tree and a ReactNode slot to it. The merged messages are computed with useMemo from the inherited useMessages value and the serialized prop. No date formatting or random value enters a provider; no DOM wrapper is added, so hydration and accessible markup are unchanged.",
+    "FR-4 probe evidence: the installed providers.test.tsx has 12 test titles (lines 165, 174, 191, 204, 217, 232, 248, 277, 284, 294, 324, 511). Only the synthetic Probe at line 152, MissingPagesProbe at line 297 and renderGapProbe at line 377 call a real hook. No test imports or renders a production client consumer. The gap test at line 324 hardcodes locale cn and one path at line 326. mutation-fixtures.ts:100 writes copy.lesson; providers.test.tsx:338 passes the tree to mutateTree with a lesson key that the pages.student.lessonPage probe does not read, then line 339 expects changedSplit to equal split.messages.",
+    "Walk fixture evidence: walk-fixtures.md has 21 Reading cases (19 student, level and settings pages, auth/signin and the unknown URL) for the 21 FR-5 Reading cases, so the case set is complete. Expected redirect facts fail for the four rows cited in C2-3: proxy.ts:195-204 sends signed-out unknown paths to /{locale}/auth/signin; level/page.tsx:29 and session-sync-redirect.tsx:12-18 redirect a completed-level student; legacy-game-redirect.ts:19-21 redirects valid sentence and vocabulary game IDs to the apk route; apk and legacy game ids come from the game-cartridges catalog in code, not the local database. plan.md:294-309 Task 4.3 states the build, start, account, level-test-first and check-walk steps, which are falsifiable once these expectations match the app.",
+    "Tests: heavy-run.sh pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers --reporter=dot exited 0 with 4 suites and 55 tests passed. heavy-run.sh pnpm --dir apps/reading-advantage check-types exited 0 (tsc --noEmit). This review did not run a browser, a Reading build or Primary checks; the UX browser role owns browser proof and Task 4.3 supplies walk evidence.",
+    "Gate: measure_interphase_checks.py role-gate --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d529e69.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d529e69.log exited 1 with: FAIL: audit status must be pass, got 'fail'; C2-1 [Blocker] review-c: ... (full text in the JSON blocking finding). HEAD had moved past the audited head, and the gate did not refuse for that reason."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline b7462b25d..d529e69cc; git diff --stat d529e69cc..HEAD -- apps/reading-advantage; git diff --stat d529e69cc -- apps/reading-advantage",
+    "git diff b7462b25d..d529e69cc --stat -- apps/reading-advantage; git diff b7462b25d..d529e69cc -- apps/reading-advantage/i18n/namespaces.ts components/providers/namespace-messages.tsx components/providers/locale-provider.tsx 'app/[locale]/layout.tsx' and the 10 nested layout files",
+    "git show d529e69cc:<path> for spec.md, plan.md, walk-fixtures.md, phase2-verification.md, inventory.md, test-strategy.md, red-tests-2-3.md, after.md, mutations-reading.json, the providers and source suites, the scanner and mutation fixtures, the routes and client components",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers --reporter=dot; echo jest-exit=$?'",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage check-types; echo tsc-exit=$?'",
+    "git diff b7462b25d..d529e69cc -- apps/reading-advantage grep added Thai characters: one line, components/providers/locale-provider.test.tsx:26",
+    "git grep useScopedI18n/useTranslations/useI18n across apps/reading-advantage and git show of each layout entry and component hook; git ls-tree route entries under app/[locale]",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d529e69.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-d529e69.log"
+  ],
+  "changed_files": [],
+  "files_audited": [
+    "apps/reading-advantage/i18n/namespaces.ts",
+    "apps/reading-advantage/components/providers/namespace-messages.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.test.tsx",
+    "apps/reading-advantage/app/[locale]/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(admin)/admin/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(auth)/auth/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(host-proof)/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(index)/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/level/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/settings/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(system)/system/layout.tsx",
+    "apps/reading-advantage/app/[locale]/(teacher)/teacher/layout.tsx",
+    "apps/reading-advantage/app/[locale]/role-selection/layout.tsx",
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts",
+    "apps/reading-advantage/test-support/i18n-namespaces/route-diagnostic.ts",
+    "apps/reading-advantage/jest.i18n-route-diagnostic.ts",
+    "apps/reading-advantage/app/[locale]/not-found.tsx",
+    "apps/reading-advantage/app/[locale]/[...not-found]/page.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/level/page.tsx",
+    "apps/reading-advantage/components/session-sync-redirect.tsx",
+    "apps/reading-advantage/lib/apk/legacy-game-redirect.ts",
+    "apps/reading-advantage/proxy.ts",
+    "apps/reading-advantage/components/shared/app-layout.tsx",
+    "apps/reading-advantage/components/shared/route-error.tsx",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/phase2-verification.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/spec.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/test-strategy.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.md"
+  ],
+  "test_strategy_violations": [
+    "FR-4 hook probes and actual consumer checks are absent from apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx; the suite compares message trees and renders only synthetic probes. See C2-1.",
+    "The recorded locale gap test hardcodes one cn path and its gap mutation hook does not fill the path that the probe reads; the mutation passes on a synthetic self-assertion. See C2-2."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The 11 layout entries cover every client hook found in the route walk in all five locales and the exported API matches FR-1, but FR-4 probes are absent from providers.test.tsx:165-345 (C2-1)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "The 55 tests pass but providers.test.tsx:324-340 hardcodes one gap path in cn and mutation-fixtures.ts:100 adds a lesson key the probe never reads (C2-2)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "git diff b7462b25d..d529e69cc --stat -- apps/reading-advantage lists 20 planned production/test files and no catalogue or package files; the new jest diagnostic file is test-only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Claims cite file:line and two heavy-run commands (55 tests passed, tsc exit 0), but phase2-verification.md relies on an uncommitted temporary jest file and the walk fixture gives wrong redirects (C2-3)."
+    }
+  ]
+}

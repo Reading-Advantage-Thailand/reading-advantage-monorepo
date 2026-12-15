@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 2: Reading Advantage",
+  "baseline_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "phase_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "role_base_sha": "b7462b25d9ea88eab0366e744d07e64437b39533",
+  "audited_head_sha": "538f905437449b7e7f5b2483c34d5bc34962d7f0",
+  "audited_head_is_head": true,
+  "diff_range": "b7462b25d9ea88eab0366e744d07e64437b39533..538f905437449b7e7f5b2483c34d5bc34962d7f0",
+  "phase_diff_range": "b7462b25d9ea88eab0366e744d07e64437b39533..538f905437449b7e7f5b2483c34d5bc34962d7f0",
+  "contract_applicability": "applicable: the Phase 2 review covers the Reading message-selection API, the 11 layout entries, route message delivery, locale gaps and the Reading walk fixture contract after round 2 remediation.",
+  "status": "fail",
+  "summary": "Fail. Round 1 C2-2 and C2-4 are fixed and verified. The gap test now checks all locales and exact absent paths, and the gap mutation fails the parity assertion. namespacesFor has JSDoc with @throws and a passing clear-error test. The production behavior is unchanged except the unknown-layout guard. routes and locales keep their message chains. No Thai line or visible text was added. Round 1 C2-1 is only partly fixed: the suite renders only three real consumers, the LocaleSwitcher check never opens the Radix menu, and inventory-derived probes for each client use and finite branch plus exceptional states and sibling transitions are still absent. The corrected walk matrix still gives a false signed-in redirect for reading:[unknown], and plan Task 4.3 orders the level test before the level case that must run before completion.",
+  "blocking_findings": [
+    "C2R-1 [Blocker] review-c: Round 1 C2-1 is only partly fixed. apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx:262-295 adds one test that renders only UserSignInForm, LocaleSwitcher and RatingPopup. The LocaleSwitcher check is vacuous: providers.test.tsx:201-203 fires a click on the trigger, but the Radix DropdownMenuTrigger in components/switchers/locale-switcher.tsx:32-55 opens on pointerdown or keydown only (node_modules/@radix-ui/react-dropdown-menu/dist/index.mjs:74-80), so the t(locale) menu items never render and both sides show only the hardcoded 'Toggle Locale' text. The suite still has no inventory-derived hook probes with valid ICU arguments for each client use and finite branch, no exceptional-state render such as components/signin-error-handler.tsx, and no sibling transition render beyond the synthetic merge test. spec.md:152-159 and test-strategy.md:61 require those probes and comparisons; AC-2 still claims full FR-4 coverage. Fix: derive probes from inventory.md for every client use and finite branch with valid ICU arguments, render the actual shared and unscoped consumers including the sign-in error handler and the shell nav controls under the split chain and full control for each route and locale, open LocaleSwitcher with pointerDown or keyDown before reading text, and compare text and onError lists. Rationale: the current test cannot fail when a group used by an unrendered consumer or finite branch is dropped."
+  ],
+  "nonblocking_findings": [
+    "C2R-2 [Major] review-c: walk-fixtures.md:25 and inventory.mjs:338 still give a false signed-in expected redirect for reading:[unknown]. The row says a signed-in session reaches not-found and redirects to '/'. proxy.ts:105-193 redirects a signed-in student with a completed level from an unknown path to /{locale}/student/read (lines 179-184), teachers to /teacher/my-classes (line 160), admins to /admin/dashboard (line 169) and USER to /role-selection; only SYSTEM reaches the not-found handler, which redirects '/' (app/[locale]/not-found.tsx:4). Fix: change the parenthetical to the signed-out sign-in redirect only, or list the per-role redirects from proxy.ts. Rationale: the fixture promises the wrong destination for the main student account when it visits an unknown URL signed in.",
+    "C2R-3 [Major] review-c: plan.md:306 says 'Complete the level test before the Reading cases', but walk-fixtures.md:27 says reading:level must be visited before the level test is complete because level/page.tsx:23-29 renders SessionSyncRedirect when level > 0 and xp > 0, which sends the browser to /student/read. The two Task 4.3 documents cannot both be followed; after completion the level case sees a redirect, not the level test chat. Fix: change plan.md:306 to 'Visit reading:level before the level test is complete. Then complete the level test before the other Reading cases.' Rationale: Task 4.3 needs one falsifiable order that matches the matrix and the page guard.",
+    "C2R-4 [Nit] review-c: walk-fixtures.md:27 and inventory.mjs:339 attribute the /{locale}/student/read destination to SessionSyncRedirect. components/session-sync-redirect.tsx:12,17-19 sets window.location.href to '/student/read' without a locale; next-intl middleware adds the locale prefix on the next request. Fix: state that SessionSyncRedirect navigates to /student/read and the middleware redirects to /{locale}/student/read. Rationale: the row should name the observed two-step redirect exactly."
+  ],
+  "evidence": [
+    "Provenance: audited_head_sha 538f905437449b7e7f5b2483c34d5bc34962d7f0 equals current HEAD. git diff 538f90543 05a2b450f1f226e953be4fac289c5d99c65c3be5 -- apps/reading-advantage is empty, so the Reading tree equals the pinned commit. The worktree Reading tree equals HEAD 538f905 (git diff HEAD -- apps/reading-advantage is empty); the staged/unstaged pair on source.test.ts cancels.",
+    "Production diff since d529e69cc: git diff d529e69cc..538f90543 -- apps/reading-advantage ':!apps/reading-advantage/__tests__' ':!apps/reading-advantage/test-support' lists components/providers/locale-provider.test.tsx (test data changed from Thai to Play and a new unknown-layout test), components/providers/locale-provider.tsx (uses namespacesFor) and i18n/namespaces.ts (adds namespacesFor with JSDoc and @throws). No layout file, route page, catalogue or package file changed.",
+    "API contract, final files: i18n/namespaces.ts:4-15 LayoutId, :34-168 layoutNamespaces, :170-181 namespacesFor(layout: string) with JSDoc @param/@returns/@throws and a clear Error message, :224-229 selectMessages; namespace-messages.tsx:17-31 mergeMessages and :38-47 NamespaceMessages; locale-provider.tsx:7-22 layout?: LayoutId with default 'root' and namespacesFor guard. locale-provider.test.tsx:37-41 asserts the clear unknown layout error. The 57-test run passed.",
+    "Round 1 C2-2 fixed: providers.test.tsx:426-450 loops all five locales, reads scanReadingApp().inventory() sites, finds exact absent paths, renders each reachable gap under the split route and the control, and compares errors and text. mutation-fixtures.ts:100-112 deep-merges the exact recorded leaf into the split messages. heavy-run mutation reading gap exited 0 and showed 'matches the control on recorded locale gaps' failed under the hook at line 446 and passed unmutated at revision 538f905 (normal suite 52 passed).",
+    "Round 1 C2-1 partly fixed: providers.test.tsx:262-295 renders UserSignInForm (line 268-270), LocaleSwitcher (271-273) and RatingPopup both arms (278-290) against split and full control with errors and text compared. providers.test.tsx:201-203 clicks the LocaleSwitcher button; locale-switcher.tsx:32-55 puts the translated items in DropdownMenuContent, which opens from Radix trigger onPointerDown/onKeyDown only, so the menu stays closed and no translation is rendered. No inventory-derived probes exist for the other client sites, finite branches, exceptional states or sibling transitions; grep of __tests__/i18n-namespaces shows only synthetic useTranslations probes in providers.test.tsx:396-424 and 487-508.",
+    "Route behavior and sample: layout files under app/[locale] are unchanged since d529e69cc. Sample chains: (auth)/auth/signin -> root -> (auth)/auth; (index) -> root -> (index); role-selection -> root -> role-selection; (student)/level -> root -> (student)/level; (student)/settings/user-profile -> root -> (student)/settings; (student)/student/dashboard, /read, /lesson/[articleId], /games/sentence/[gameId] and /games/vocabulary/[gameId] -> root -> (student)/student; (admin)/admin/dashboard -> root -> (admin)/admin; (system)/system/dashboard -> root -> (system)/system; (teacher)/teacher/dashboard and class-roster history -> root -> (teacher)/teacher; [...not-found] -> root. Layout entries match the inventory groups for these chains, and the providers suite 'matches the exact route subset' passes for every discovered route in en, th, cn, tw and vi.",
+    "Walk fixture Reading matrix: 21 Reading cases are present and the file says each case runs in en, th, cn, tw and vi. The four corrected facts are now right for the main role: reading:[unknown] signed out redirects to auth/signin (proxy.ts:195-204); reading:level redirects only after level > 0 and xp > 0 (level/page.tsx:23-29); sentence and vocabulary game cases redirect catalog IDs to /{locale}/student/games/apk/{id} and call notFound for unknown IDs (lib/apk/legacy-game-redirect.ts:19-21); cartridgeId and gameId sources name the static @reading-advantage/game-cartridges catalog (walk-fixtures.md:16,18,32-34). The signed-in clause in walk-fixtures.md:25 is still false, and the level/SessionSyncRedirect wording is imprecise (C2R-2, C2R-4).",
+    "Plan Task 4.3: plan.md:300-315 keeps the Reading local production commands (build, start -H 127.0.0.1 -p 3111), the local database, the authorized register call, the case visit and screenshot rule, and check-walk. plan.md:306 contradicts walk-fixtures.md:27 on the level test order (C2R-3).",
+    "Thai and visible text: git diff b7462b25d..538f905 -- apps/reading-advantage measure/tracks/reading_mem_i18n_namespaces_20260918 has no added line with Thai characters. No catalogue file is in the diff. The only changed test value is locale-provider.test.tsx:12,26 where the th sample changes from Thai text to 'Play'. No visible application text changed.",
+    "Tests: heavy-run pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers --reporter=dot exited 0 with 4 suites and 57 tests passed. heavy-run pnpm --dir apps/reading-advantage check-types exited 0 with no output. heavy-run node mutations.mjs --run reading gap passed the unmutated run and failed the named gap test under the hook. This review did not run a browser or the Reading build; Task 4.3 owns browser evidence.",
+    "Gate: measure_interphase_checks.py role-gate --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.log exited 1 with: FAIL: audit status must be pass, got 'fail'; C2R-1 [Blocker] review-c: ... (full finding text is in blocking_findings). HEAD remained at the audited head 538f905437449b7e7f5b2483c34d5bc34962d7f0 and the gate did not refuse for a moved HEAD."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff 538f90543 05a2b450f1f226e953be4fac289c5d99c65c3be5 --stat -- apps/reading-advantage; git diff HEAD --stat -- apps/reading-advantage",
+    "git diff d529e69cc..538f90543 --stat -- apps/reading-advantage ':!apps/reading-advantage/__tests__' ':!apps/reading-advantage/test-support'; git diff d529e69cc..538f90543 -- apps/reading-advantage/i18n/namespaces.ts apps/reading-advantage/components/providers/locale-provider.tsx",
+    "git diff b7462b25d..538f90543 --stat -- apps/reading-advantage; git diff b7462b25d..538f90543 --name-only | grep checks for allowed paths and forbidden catalogue/package paths",
+    "git diff b7462b25d..538f90543 -- apps/reading-advantage measure/tracks/reading_mem_i18n_namespaces_20260918 | grep -P '^\\+.*[\\x{0E00}-\\x{0E7F}]' (no output)",
+    "git diff d529e69cc..538f90543 --name-only -- 'apps/reading-advantage/app/[locale]' (no output)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces components/providers --reporter=dot'",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage check-types'",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node \"$T/mutations.mjs\" --run reading gap'",
+    "node -e route chain sample script over 13 Reading route entries; git show/read of proxy.ts, level/page.tsx, session-sync-redirect.tsx, not-found.tsx, legacy-game-redirect.ts, locale-switcher.tsx, rating-popup.tsx, user-signin-form.tsx, namespace-messages.tsx, providers.test.tsx, mutation-fixtures.ts, locale-provider.test.tsx, walk-fixtures.md, inventory.mjs, plan.md",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.log"
+  ],
+  "changed_files": [],
+  "files_audited": [
+    "apps/reading-advantage/__tests__/i18n-namespaces/providers.test.tsx",
+    "apps/reading-advantage/__tests__/i18n-namespaces/source.test.ts",
+    "apps/reading-advantage/test-support/i18n-namespaces/mutation-fixtures.ts",
+    "apps/reading-advantage/i18n/namespaces.ts",
+    "apps/reading-advantage/i18n/routing.ts",
+    "apps/reading-advantage/components/providers/namespace-messages.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.tsx",
+    "apps/reading-advantage/components/providers/locale-provider.test.tsx",
+    "apps/reading-advantage/components/user-signin-form.tsx",
+    "apps/reading-advantage/components/switchers/locale-switcher.tsx",
+    "apps/reading-advantage/components/rating-popup.tsx",
+    "apps/reading-advantage/components/session-sync-redirect.tsx",
+    "apps/reading-advantage/components/signin-error-handler.tsx",
+    "apps/reading-advantage/proxy.ts",
+    "apps/reading-advantage/app/[locale]/not-found.tsx",
+    "apps/reading-advantage/app/[locale]/[...not-found]/page.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/level/page.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/games/sentence/[gameId]/page.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/games/vocabulary/[gameId]/page.tsx",
+    "apps/reading-advantage/app/[locale]/(student)/student/games/apk/[cartridgeId]/page.tsx",
+    "apps/reading-advantage/lib/apk/legacy-game-redirect.ts",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/walk-fixtures.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/spec.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/test-strategy.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/red-tests-2-3.md"
+  ],
+  "test_strategy_violations": [
+    "FR-4 requires inventory-derived hook probes for each client use and finite branch plus actual shared and unscoped consumers, exceptional states and sibling transitions under the split chain and the full control. providers.test.tsx:262-295 covers only three consumers, and its LocaleSwitcher click at line 202 does not open the Radix menu, so that comparison sees no translated text. See C2R-1."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The production diff adds only the unknown-layout guard in locale-provider.tsx:22 and namespaces.ts:176-181, and the 11 layout entries still cover every sampled route chain, but the FR-4 probe coverage remains partial (C2R-1)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "The 57 tests pass and the gap mutation fails at providers.test.tsx:446, but providers.test.tsx:201-203 clicks a Radix trigger that opens only on pointerdown/keydown and renders no LocaleSwitcher text, and inventory-derived probes are absent (C2R-1)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "git diff d529e69cc..538f90543 lists only the unknown-layout guard plus its test under Reading production paths, and baseline..pinned has no catalogue or package file change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "The focused Jest run (57 passed), check-types (exit 0) and gap mutation run cite exact outputs, but walk-fixtures.md:25 keeps a false signed-in redirect and plan.md:306 contradicts the level fixture order (C2R-2, C2R-3)."
+    }
+  ]
+}

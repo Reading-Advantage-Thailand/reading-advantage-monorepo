@@ -1,0 +1,44 @@
+Review C UX/API contract audit, run 11294, model deepseek-flash, round 2.
+
+Track: reading_mem_i18n_namespaces_20260918
+Phase: Phase 2: Reading Advantage
+Phase base SHA: b7462b25d9ea88eab0366e744d07e64437b39533
+Audited HEAD: 538f905437449b7e7f5b2483c34d5bc34962d7f0 (current HEAD; Reading tree equals pinned 05a2b450f)
+
+Result: FAIL. Round 1 C2-2 and C2-4 are fixed. The production contract and route behavior hold. Round 1 C2-1 is only partly fixed. The walk matrix and Task 4.3 still hold two defects.
+
+Round 1 findings:
+- C2-1 Blocker: PARTLY FIXED. providers.test.tsx:262-295 renders UserSignInForm, LocaleSwitcher and RatingPopup. The LocaleSwitcher check is vacuous because the click at providers.test.tsx:202 does not open the Radix trigger (pointerdown or keydown only); its translated items never render. The suite still lacks inventory-derived hook probes for each client use and finite branch, exceptional states and sibling transitions. Kept as C2R-1 Blocker.
+- C2-2 Major: FIXED. providers.test.tsx:426-450 loops all five locales, derives exact absent paths from the scanner inventory, renders each reachable gap under split and control, and compares errors and text. The gap hook deep-merges the exact leaf. Mutation reading gap failed the named test at line 446 under the hook and passed unmutated at 538f905.
+- C2-3 Major: PARTLY FIXED. The four Reading cases now have the correct main redirects and catalog sources. walk-fixtures.md:25 still claims a signed-in session redirects to '/' via not-found; proxy.ts:105-193 redirects signed-in student, teacher, admin and USER by role, and only SYSTEM reaches not-found. plan.md:306 says complete the level test before the Reading cases, which contradicts walk-fixtures.md:27 (visit reading:level before completion). Kept as C2R-2 Major and C2R-3 Major, with C2R-4 Nit for the SessionSyncRedirect locale wording.
+- C2-4 Nit: FIXED. i18n/namespaces.ts:170-181 adds namespacesFor(layout: string) with JSDoc @throws and a clear Error message. locale-provider.tsx:22 uses it. locale-provider.test.tsx:37-41 tests the error message.
+
+Checks:
+- Audited HEAD equals current HEAD 538f905. Reading tree equals pinned 05a2b450f and worktree Reading equals HEAD.
+- Production diff since d529e69cc (excluding __tests__ and test-support): components/providers/locale-provider.test.tsx (test only), components/providers/locale-provider.tsx and i18n/namespaces.ts. Only the unknown-layout guard changed production behavior.
+- API contract: LayoutId, layoutNamespaces, namespacesFor, selectMessages, NamespaceMessages and LocaleProvider layout default 'root' are stable and documented.
+- Route sample of 13 entries matches layout entries; the exact route subset test passes for every discovered route in en, th, cn, tw, vi.
+- Walk matrix has 21 Reading cases for 5 locales. The corrected facts for unknown signed-out, level condition, game redirects and static game-cartridges sources are right. The signed-in unknown claim and the Task 4.3 level order are wrong.
+- No Thai line was added in baseline..538f905 for Reading or the track. No catalogue or package file changed. No visible text changed.
+- heavy-run jest --runInBand i18n-namespaces components/providers --reporter=dot: exit 0, 4 suites, 57 tests passed.
+- heavy-run check-types: exit 0.
+- heavy-run mutations.mjs --run reading gap: normal run passed (52 passed), mutated run failed only "matches the control on recorded locale gaps" at providers.test.tsx:446, revision 538f905.
+
+Gate: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 2: Reading Advantage' --baseline b7462b25d9ea88eab0366e744d07e64437b39533 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.log exited 1 with: FAIL: audit status must be pass, got 'fail'; C2R-1 [Blocker] review-c: ... (full finding text is in blocking_findings). HEAD stayed at 538f905437449b7e7f5b2483c34d5bc34962d7f0 and the gate did not refuse for a moved HEAD.
+
+Details and fixes are in measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.json.
+
+MEASURE_AGENT_RESULT
+run_id: 11294
+role: review-c
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 2: Reading Advantage
+commits: none
+tests_run: heavy-run jest --runInBand i18n-namespaces components/providers exit 0 (4 suites, 57 passed); heavy-run check-types exit 0; heavy-run mutations.mjs --run reading gap exit 0 at 538f905 (normal 52 passed; mutated failed only the gap parity title at line 446)
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.log
+plan_updates: none. This audit-only role changed no plan, test or production file.
+known_failures: C2R-1 Blocker: FR-4 consumer/probe coverage is partial and the LocaleSwitcher check renders no translated text. C2R-2 Major: walk-fixtures.md:25 gives a false signed-in redirect for reading:[unknown]. C2R-3 Major: plan.md:306 level-test order contradicts walk-fixtures.md:27. C2R-4 Nit: SessionSyncRedirect locale destination wording.
+handoff: Verdict FAIL. Green fixes C2R-1 in the Reading provider suite. The plan and walk fixture owner fixes C2R-2, C2R-3 and C2R-4 in plan.md, walk-fixtures.md and inventory.mjs. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-c-538f905.json. phase_base_sha b7462b25d9ea88eab0366e744d07e64437b39533. audited_head_sha 538f905437449b7e7f5b2483c34d5bc34962d7f0. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
