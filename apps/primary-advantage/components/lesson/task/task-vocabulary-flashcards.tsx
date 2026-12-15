@@ -6,11 +6,14 @@ import { FlashcardType } from "@/types/enum";
 import { Book } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { TaskHeader } from "./task-header";
+import type { PackId } from "@/lib/rpg/subject-packs/schema";
 
 export default function TaskVocabularyFlashcards({
   articleId,
+  pack,
 }: {
   articleId: string;
+  pack?: PackId | "off";
 }) {
   const t = useTranslations("Lesson.tasks");
 
@@ -19,7 +22,7 @@ export default function TaskVocabularyFlashcards({
       <TaskHeader icon={<Book />} title={t("vocabularyFlashcardsTitle")} subtitle={t("vocabularyFlashcardsDescription")} />
 
       {/* Vocabulary Flashcard Component */}
-      <LessonFlashcardGame articleId={articleId as string} cardKind={FlashcardType.VOCABULARY} />
+      <LessonFlashcardGame articleId={articleId as string} cardKind={FlashcardType.VOCABULARY} pack={pack} />
     </div>
   );
 }

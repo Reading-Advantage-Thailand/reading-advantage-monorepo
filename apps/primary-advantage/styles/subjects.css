@@ -10,3 +10,10 @@
 .subject-backdrop--night { display: none; }
 .dark .subject-backdrop--day { display: none; }
 .dark .subject-backdrop--night { display: block; }
+
+/* The five Mandarin tone colours (FR-5). The colour never carries a tone alone: the tone mark always shows. */
+.subject-tone-1 { color: #1d4ed8; }
+.subject-tone-2 { color: #92400e; }
+.subject-tone-3 { color: #115e59; }
+.subject-tone-4 { color: #86198f; }
+.subject-tone-neutral { color: #4b5563; }

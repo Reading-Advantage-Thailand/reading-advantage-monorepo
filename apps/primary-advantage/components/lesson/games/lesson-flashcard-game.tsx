@@ -45,6 +45,9 @@ import { QuizContext, QuizContextProvider } from "@/contexts/question-context";
 import { updateUserActivity } from "@/actions/user";
 import { useAuth } from "@reading-advantage/auth-client";
 import { formatTimePadded } from "@/lib/format-time";
+import { WordCard } from "@/components/subjects/zhongwen/word-card";
+import { ZHONGWEN_SAMPLE } from "@/lib/rpg/subject-packs/zhongwen-sample";
+import type { PackId } from "@/lib/rpg/subject-packs/schema";
 
 enum GameState {
   LOADING = "LOADING",
@@ -268,9 +271,11 @@ export const LESSON_FLASHCARD_CONFIGS: Record<
 function LessonFlashcardView({
   articleId,
   cardKind,
+  pack,
 }: {
   articleId: string;
   cardKind: FlashcardType;
+  pack?: PackId | "off";
 }) {
   const config = LESSON_FLASHCARD_CONFIGS[cardKind];
   const labels = config.labels;
@@ -635,6 +640,13 @@ function LessonFlashcardView({
   // Render playing state
   return (
     <div className="space-y-6">
+      {pack === "zhongwen" ? (
+        <div data-testid="word-card-strip" className="flex flex-wrap justify-center gap-2">
+          {ZHONGWEN_SAMPLE.syllables.map((syllable, index) => (
+            <WordCard key={`${syllable.hanzi}-${index}`} syllable={syllable} />
+          ))}
+        </div>
+      ) : null}
       {/* Progress Header */}
       <div className="cq-panel p-6">
         <div className="flex items-center justify-between">
@@ -851,20 +863,23 @@ export type LessonFlashcardKind = FlashcardType;
 
 /**
  * Renders the lesson sentence or vocabulary flashcard game.
- * @param articleId Article the cards belong to.
- * @param cardKind Whether to show sentence or vocabulary cards.
+ * @param props.articleId Article the cards belong to.
+ * @param props.cardKind Whether to show sentence or vocabulary cards.
+ * @param props.pack The subject pack id, or `off`. Optional.
  * @returns The lesson flashcard game.
  */
 export function LessonFlashcardGame({
   articleId,
   cardKind,
+  pack,
 }: {
   articleId: string;
   cardKind: FlashcardType;
+  pack?: PackId | "off";
 }) {
   return (
     <QuizContextProvider>
-      <LessonFlashcardView articleId={articleId} cardKind={cardKind} />
+      <LessonFlashcardView articleId={articleId} cardKind={cardKind} pack={pack} />
     </QuizContextProvider>
   );
 }
