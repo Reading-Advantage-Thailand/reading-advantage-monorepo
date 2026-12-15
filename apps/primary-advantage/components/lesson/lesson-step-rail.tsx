@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { CheckIcon, ChevronDownIcon, Timer } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSound } from "@/hooks/use-sound";
+import { StepBand } from "@/components/subjects/step-band";
+import type { PackId } from "@/lib/rpg/subject-packs/schema";
 
 /** Props for LessonStepRail. */
 export interface LessonStepRailProps {
@@ -14,16 +16,19 @@ export interface LessonStepRailProps {
   current: number;
   /** The lesson timer, when it runs (rendered once). */
   timer?: React.ReactNode;
+  /** The subject pack id for the band of the open step, or `off`. Optional. */
+  pack?: PackId | "off";
 }
 
 /**
  * Lesson progress rail. On phones and tablets it sits above the task: the open step, a
  * progress bar with one segment per step, and a 48 px toggle for the full step list. From
  * 1280 px it is the sidebar with the list always open. The current step has aria-current.
- * @param props The step names, the open step, and the timer.
+ * With a subject pack it mounts the band of the open step once.
+ * @param props The step names, the open step, the timer, and the optional pack.
  * @returns The rail.
  */
-export function LessonStepRail({ steps, current, timer }: LessonStepRailProps) {
+export function LessonStepRail({ steps, current, timer, pack }: LessonStepRailProps) {
   const t = useTranslations("Lesson");
   const [open, setOpen] = useState(false);
   const titleId = useId();
@@ -68,6 +73,8 @@ export function LessonStepRail({ steps, current, timer }: LessonStepRailProps) {
           <span key={step} data-state={index + 1 < current ? "done" : index + 1 === current ? "current" : "todo"} />
         ))}
       </div>
+
+      {pack && pack !== "off" ? <StepBand pack={pack} step={current} /> : null}
 
       <button
         type="button"
