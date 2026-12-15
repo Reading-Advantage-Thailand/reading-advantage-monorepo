@@ -46,6 +46,8 @@ Gates: Light card. No spec, no review, no phase gates.
   - Thai strings are English placeholders (keys ChibiIntro.label, skip, soundOn, soundOff, loading): the owner supplies Thai.
   - The Sprouts look Task is open: a change replaces only the media files.
   - Browser check limits: see browser-check.md (no authenticated app shell, no container serving, no real Safari or iOS).
-- [b] 1.8 Thai labels: the owner checks the 7 Thai drafts (doc https://docs.google.com/document/d/1aH7dTGut4KxzuIy-F7mPwZpHqUXLZrnKeqYufo2wYcU/edit); until then the apps keep the English text — deferred:thai Task aE5DUEpYSkFtM3BBNEhWSQ
+- [x] 1.8 Thai labels: the owner checks the 7 Thai drafts (doc https://docs.google.com/document/d/1aH7dTGut4KxzuIy-F7mPwZpHqUXLZrnKeqYufo2wYcU/edit); until then the apps keep the English text — 3204292d7
+  - Thai labels approved by Daniel, 2026-12-16. `3204292d7` replaces the English placeholders in `apps/primary-advantage/messages/th.json` and `apps/storytime/messages/th.json`.
+  - Gates: storytime i18n tests exit 0 (17 files, 215 tests). primary-advantage i18n tests exit 0 (27 files, 236 tests). storytime build exit 0. primary-advantage build refused by heavy-run deny list (exit 65, PM rule 11-10).
 
 Facts changed (for the PM): the Chibi Quest and Chibi Sprouts apps now carry an intro video on the first launch and a loop on loading screens (candidates primary-advantage-app-00176-sit and storytime-app-00061-lep built, 0% traffic, for the PM to promote); the Thai labels are English placeholders until the owner checks them (Google Task aE5DUEpYSkFtM3BBNEhWSQ)
