@@ -1,0 +1,41 @@
+Review A correctness and architecture audit. Run 11357. Track reading_mem_i18n_namespaces_20260918, Phase 4: After measurement and review, round 3.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. Audited head: 4fe1ab7e6c187a7242cb8f1213c7267ce9081815. Checkout HEAD equaled audited head at audit start.
+
+Summary: Verdict FAIL. One Blocker A4R3-1, one Nit A4R3-2.
+Commit 4fe1ab7e6 changes only inventory.mjs (+25/-1) and tooling.test.mjs (+31).
+Tooling tests pass 56 of 56 at exit 0. --check-walk exits 0 with 54 cases in 5 locales. All 13 covered titles of walk.md exist in providers.test.tsx inside the describe callback at line 410.
+F7 is fixed: my pass-row jsdom copy exits 1, my covered-row jsdom copy exits 0.
+AC-6 at HEAD: P has 360 lines; nonempty check exit 0; both greps exit 1 with no output; negative control prints the fake path under both greps.
+
+Blocker A4R3-1: suiteTitlesOf still accepts a covered title from an it() inside a function that never runs.
+inventory.mjs:479-483 collectCalls adds every identifier callee in the file, including calls inside uncalled functions and self-calls.
+inventory.mjs:487-494 runs returns calledNames.has(name) without checking that the call site runs or that the name resolves to the declared binding.
+My copies under /tmp/opencode/p4-review-a3 use a walk.md with primary:student/home en outcome 'covered: jsdom ghost' and exit 0 with 'check-walk ok' for three suites:
+- transitive_uncalled: function outer() { inner(); } function inner() { it("ghost", () => {}); }
+- recursive_only: function register() { it("ghost", () => {}); register(); }
+- shadowed_name: function register() { it("ghost", () => {}); } function other() { const register = () => {}; register(); }
+This is the same vacuous-pass class as F6. The lines are those added by 4fe1ab7e6, so re-review scope keeps it blocking, not late tech-debt.
+Edge copies that reject ghost: comment_string exit 1, class_method exit 1, method_same_name exit 1, async_arrow_uncalled exit 1.
+Async arrow called by name exits 0. Callback passed to a top-level calling function exits 0 (accepted by the stated callback rule).
+Nit A4R3-2: a class method call is rejected even when called (safe false rejection; MethodDeclaration is in isFunctionLike at inventory.mjs:485 but runs at :487-494 gives it no name).
+
+Gate: python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4fe1ab7.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4fe1ab7.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh exited 1 with exact output starting 'FAIL: audit status must be pass, got 'fail'; A4R3-1 [Blocker] review-a: inventory.mjs suiteTitlesOf still accepts a covered title from an it() or test() inside a function that never runs. ...' (the full A4R3-1 text). A failing review does not pass the gate.
+
+Retention: 100 run files tracked, 25 track files tracked, four captures untracked, tech-debt.md unchanged with no row for this track.
+Scope: no app or package change in 49bbdd65a..HEAD except the two excepted V2 pin commits.
+
+MEASURE_AGENT_RESULT
+run_id: 11357
+role: review-a
+status: fail
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run tooling.test.mjs exit 0 (56 pass, 0 fail); heavy-run inventory --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); 9 own edge copies under /tmp/opencode/p4-review-a3: comment_string exit 1, shadowed_name exit 0, transitive_uncalled exit 0, class_method exit 1, recursive_only exit 0, async_arrow_uncalled exit 1, async_arrow_called exit 0, method_same_name exit 1, callback_noninvoking exit 0; F7 copies: f7-pass exit 1, f7-covered exit 0; AC-6 at HEAD P=360 lines, nonempty exit 0, both greps exit 1, negative control prints
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4fe1ab7.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4fe1ab7.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: Blocker A4R3-1 (inventory.mjs suiteTitlesOf accepts covered titles from uncalled transitive, recursive-only and shadowed functions); Nit A4R3-2 (class method rejected)
+handoff: Route Blocker A4R3-1 to Green. Fix inventory.mjs:477-498 so a named function counts only through a call that runs from top-level or a running callback, and resolve shadowing; add tooling tests for transitive uncalled call, recursive-only function and shadowed name. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4fe1ab7.json. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

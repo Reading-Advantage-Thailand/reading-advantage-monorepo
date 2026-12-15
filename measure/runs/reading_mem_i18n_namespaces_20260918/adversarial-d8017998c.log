@@ -1,0 +1,51 @@
+Adversarial pass log for Phase 4: After measurement and review.
+Track reading_mem_i18n_namespaces_20260918. run_id 11366. Round 5.
+HEAD at start: d8017998c4d9e88e7abcaf5bba6ebd608512db23. Commit 4a10bfc5e..HEAD contains only d8017998c and it changes only measure/tracks.md.
+baseline_sha, phase_base_sha and role_base_sha: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.
+Route: deepseek/deepseek-flash#high.
+Temporary copies only under /tmp/opencode/p4-adv5/. No tracked file changed.
+
+Base: node measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs --check-walk exited 0 ("check-walk ok: 54 cases in 5 locales pass at one candidate"; Reading 105 pass; Primary 30 pass and 135 covered).
+Base: node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs exited 0 (93 tests passed, 0 failed).
+
+Earlier findings:
+A4R4-1 fixed: named function called only in it.skip/test.skip/it.todo/test.todo/xit/xtest/table each callback exits 1. it() inside it.skip, a normal it(), it.only or it.each callback exits 1. A function called only inside a normal it() callback exits 1.
+F6 and F7 stay fixed: uncalled-function repro exits 1; pass-row jsdom exits 1; covered-row jsdom exits 0.
+All 57 round 2 checks, round 3 function cases, round 4 reachability probes and review-a round 4 scenarios held on copies.
+Tooling mutations: copy baseline 93 of 93 pass. Ten mutations of the new lines each exit 1 with matching test failures. Earlier mutations each exit 1 except the redundant contains guard.
+
+New attacks (a) to (g) on 4a10bfc5e:
+(a) Accepted (exit 0): top-level it(); it() in describe; nested describe; for-of and for loops; forEach and map callbacks; it.each(table); test.each(table); it.only.each(table); describe.each with it(); helper called from describe or describe.each; beforeEach with arrow or named helper; beforeEach with helper inside describe; it.only; test.only; test.extend fixtures. it.each literal template title "ghost %s" accepted when named exactly. Rejected (exit 1, conservative, F13): it.concurrent, test.concurrent, it.concurrent.each, it.fails and test.fails titles.
+(b) Rejected (exit 1): it() inside a normal it(), it.only, it.each, a named function called only inside it(), a named function passed to it(), it() in a describe inside an it callback. ACCEPTED (exit 0, Blocker F14): it() or a helper called inside beforeEach, beforeAll, afterEach, afterAll; named function passed to beforeEach; it() inside it.concurrent, it.fails, it.skipIf(false), it.runIf(true), and (it)().
+(c) it["skip"] callbacks exit 0 (static limit F12). it.skip?.(), it?.skip, it.skip.call, it.skip title, xit and xtest titles exit 1. Alias const s = it.skip, destructured alias, computed alias and (it.skip) callee exit 0 (static limit F12).
+(d) it.skipIf(true) and it.runIf(false) exit 1. Non-literal skipIf, skipIf(false), runIf(true), skipIf(cond).each, test.skipIf(cond), describe.skipIf(cond) exit 0 (static limit F12).
+(e) xit/xtest table each and xdescribe callback or table each exit 1. Tagged-template xit.each, xtest.each and xdescribe.each exit 0 (static limit F12). xit.only, xit.concurrent and xdescribe.concurrent exit 1.
+(f) Performance: 5000 it() calls 0.28 seconds (exit 0); 200-deep chain 0.21 seconds (exit 0); 200-node cycle no entry 0.22 seconds (exit 1); cycle with entry 0.22 seconds (exit 0); both 0.33 seconds (exit 0). All under 30 seconds.
+(g) Real walk + real suites exit 0. Each of the 13 real covered titles passes alone; all 13 joined pass. Ghost appended to the real suite exits 1 for it() inside it(), describe inside it, helper called only from a test body, it.skip named callback, it() inside it.skip/it.todo/xit/describe.skip, and uncalled function. It exits 0 for it() inside beforeEach, afterAll, beforeAll, afterEach, computed it["skip"] callback, alias const s = it.skip, and xit.each tagged template.
+
+AC-6 at HEAD:
+Pin-touching commits in START..HEAD are 906e9da3e3c82b53572c2a01239f915c0a322226 and 4ab1503871d89499d9f3ec3df1151c82046d8859.
+P has 365 lines. test -n P exits 0. The scope grep exits 1 with no output. The catalogue and dependency grep exits 1 with no output.
+Negative control prints fake/path/outside.ts and packages/ac6-negative/package.json.
+The awk filter drops only the exact pin path at the two excepted full SHAs. The pin path at a third SHA, at short SHAs, in other directories, with a prefix, with a suffix and as a middle substring all print. App and measure paths print at an excepted commit. An empty line prints nothing.
+
+Retention and checks: tracked captures 0; capture files on disk 4, untracked; tracked track files 25; tracked runs files 100; .gitignore line 57 is measure/runs/. Secret-marker file counts are 0 for all three markers in tracked track and runs files. The apps/packages diff holds only the excepted AC-6 pin. Commit 4a10bfc5e lists only inventory.mjs and tooling.test.mjs; d8017998c lists only measure/tracks.md. No A4 markers script exists. No A7 banned-term filter exists; AC-6 filter probes preserve other hits. No A5 false claim exists.
+
+Findings: one Blocker F14 (hook callbacks and non-plain test callbacks count as running). Nits F12 (static limits) and F13 (conservative rejections).
+Verdict: fail. No tracked file changed. Temporary copies are under /tmp/opencode/p4-adv5/ only.
+Gate: env PROJECT_TESTS='node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs' role-gate exited 1 with: "FAIL: audit status must be pass, got 'fail'; F14 [Blocker] adversarial-testing: suiteTitlesOf treats hook callbacks and non-plain test callbacks as running, so a covered row naming a ghost it() passes AC-5. ...". The gate refuses the fail result as expected while Blocker F14 stays open.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: fail
+run_id: 11366
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: node inventory.mjs --check-walk exit 0 (54 cases in 5 locales); node --test tooling.test.mjs exit 0 (93 tests); 57 round 2 checks; round 3 checks; 110 round 4 probes; review-a round 4 scenarios; round 5 (a)-(g) probes including 13 end-to-end titles; 10 new-line mutations; AC-6 probes; retention counts 0
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-d8017998c.json, measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-d8017998c.log
+plan_updates: none
+known_failures: F14 Blocker (ghost it() inside hook callbacks and it.concurrent/it.fails/it.skipIf(false)/it.runIf(true)/(it)() callbacks exits 0); F12 and F13 Nits
+handoff: Verdict fail. Route Blocker F14 to Green. Fix: skip callback and named-function arguments of hooks (beforeEach, beforeAll, afterEach, afterAll) and recognize all it/test modifier forms in the test-call predicate; add tooling tests for hook callbacks and non-plain test callbacks. Temporary copies are under /tmp/opencode/p4-adv5/ only.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

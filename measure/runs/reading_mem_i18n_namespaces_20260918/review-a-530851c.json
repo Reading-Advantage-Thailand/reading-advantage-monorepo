@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "530851c4259687abb3ebfb0c7edbbb70230bd665",
+  "audited_head_is_head": true,
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "pass",
+  "summary": "Round 2 correctness and architecture audit of Phase 4 of reading_mem_i18n_namespaces_20260918 at 530851c4259687abb3ebfb0c7edbbb70230bd665 (HEAD at audit start, phase base and baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7). Verdict pass, no Blocker or Major. All round 1 Blockers and Majors are fixed and verified. AC-6 passes at HEAD with the two (full SHA, path) pairs: P has 358 lines, the nonempty check exits 0, both greps exit 1 with no output, the negative control prints the fake path, and the three filter probes print the pin path. inventory.mjs now parses it/test titles with typescript5 AST calls; my own negative copies for line comment, block comment, string, template literal, it.skip, test.skip, it.todo, describe, reversed proof line, mismatched redirect and empty screenshot cells all exit 1, and missing walk.md exits 1. tooling.test.mjs passes 46 tests and --check-walk exits 0 on the real record. Redirect match is an exact closed set and the proof line order is enforced. The 15 Reading error-boundary rows are now visible and classified: the nuqs adapter is absent at phase base b7462b25d and at HEAD, the chapter audioUrl error comes from the hand-inserted placeholder chapter with no timepoints, and all 15 rows show the same boundary in the en control; no MISSING_MESSAGE precedes the boundary in en, and the 3 cn rows also carry recorded cn gaps. Measurements reproduce at the capture revisions and match after.md. Round 1 Nits A4-5, A4-7 and A4-8 remain for closeout with the earlier late Nits; C4-1 to C4-5, A4-6 and C3R3-2 are fixed. The missing NuqsAdapter is a new tech-debt item. No LATE finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A4R-1 [Nit] review-a: Six round 1 role result files at 9eed5ed (review-a-9eed5ed, review-c-9eed5ed, adversarial-9eed5ed, .json and .log for each) remain untracked and ignored under measure/runs/reading_mem_i18n_namespaces_20260918 because .gitignore:57 ignores measure/runs/ and retention commits e0ec0fa9a and 70664b652 predate them. git ls-files holds 100 run files; git ls-files --others --ignored --exclude-standard lists those six plus the six files of the three current round roles. Fix: force-add the six 9eed5ed files with the retained results at Task 4.5 closeout.",
+    "A4R-2 [Nit] review-a: walk.md:123 counts 0 rows with a visible MISSING_MESSAGE or error overlay, while the 15 rows at walk.md:96-110 and :147 show 'error boundary shown (see Notes)' in the Missing message / error overlay column. walk.md:145 titles the list 'Rows with a recorded gap', but 12 of the 15 rows have no recorded gap (the en control and locales that repeat the en control); only the 3 cn rows carry the recorded cn gap. The next line walk.md:124 and :147 explain the 15 boundary rows, so the claim 'not message errors' holds. Fix: say 'MISSING_MESSAGE or Next.js dev error overlay' at :123, rename the :145 heading 'Rows with the error boundary shown', and keep the recorded cn gap note for the 3 cn rows.",
+    "A4R-3 [Nit] review-a: measure/tech-debt.md holds no row for reading_mem_i18n_namespaces_20260918 and no row for the pre-existing missing NuqsAdapter in apps/reading-advantage (components/stories-select.tsx:35,77-82 uses nuqs; git grep finds NuqsAdapter nowhere at b7462b25d or HEAD). Task 4.5 is [b] deferred:closeout. The remaining late Nits for the closeout row are A2R3-1, A2R3-2, C3R-1 (Phase 2), C3R-2 (Phase 2), N1, A3R3-1 to A3R3-4, C3R3-1, A4-5, A4-7 and A4-8; none is a Blocker. C4-1 to C4-5, A4-6 and C3R3-2 are fixed and need no row. Fix: in Task 4.5 add one tech-debt row that lists these items and the missing NuqsAdapter on the Reading stories page.",
+    "A4R-4 [Nit] review-a: after.md:269-271 still writes the earlier AC-6 pass at 420d697c5 as if only commit 906e9da3e qualifies and both greps returned no output, while after.md:320-333 later states that commit 4ab150387 also changed the pin and that the exception lists both pairs. Fix: mark the section at :267-316 as the superseded earlier pass, or update :270 to match the two-pair exception."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 530851c4259687abb3ebfb0c7edbbb70230bd665 at audit start, equal to audited_head_sha. phase_base_sha, baseline_sha and role_base_sha are 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' printed nothing (exit 0). The only app/package path changed in 49bbdd65a..HEAD is the V2 pin file in commits 906e9da3e and 4ab150387, both excepted by AC-6.",
+    "A4-1 fixed (AC-6): spec.md:239-246 lists both (full SHA, exact path) pairs and plan Task 4.2 (plan.md:298) names both short SHAs. At HEAD, P has 358 lines; test -n \"$P\" exits 0; the scope grep exits 1 with no output; the catalogue/dependency grep exits 1 with no output. The negative control appends packages/ac6-negative/package.json and both greps exit 0 printing it. Filter probes print the pin path under a third full SHA, under a different directory with rev 4ab150387..., and under short SHA 4ab150387; the pin path under 906e9da3e... or 4ab150387... prints nothing. git log for the pin path over START..HEAD names only 906e9da3e3c82b53572c2a01239f915c0a322226 and 4ab1503871d89499d9f3ec3df1151c82046d8859, and each commit changes only that file.",
+    "A4-2 fixed (suite title vacuous pass): inventory.mjs:461-485 implements suiteTitlesOf with typescript5.createSourceFile. It accepts only the first string or no-substitution template argument of a CallExpression to it/test, it.only, test.only, it.each(table)(...), test.each(table)(...), it.only.each and test.only.each. Comments, strings that hold code, templates with substitutions, it.skip, test.skip, it.todo, test.todo and describe are not CallExpressions to it/test and are rejected. My own negative copies under /tmp/opencode/p4-review-a2/ each exit 1 with 'covered title \"ghost\" is not a test title': line comment, block comment, single-quoted string, template literal, it.skip, test.skip, it.todo, describe. A missing walk.md exits 1 with 'missing walk record'. The real walk.md passes check-walk (exit 0, 54 cases in 5 locales).",
+    "A4-3 fixed: inventory.mjs:510 requires /^(yes|matched)$/i after trim for a covered row. My copy with \"yes but mismatched final URL\" exits 1 with 'needs a matched signed-out redirect'. A4 proof order: inventory.mjs:439-444 compares the proof line candidate first and tested HEAD second. My copy with the two SHAs reversed exits 1. F5 screenshot cell: inventory.mjs:562-563 rejects an empty or '-' Screenshot cell when the header carries the column; my empty screenshot copy for a pass row and for a covered row each exit 1 with 'no screenshot'. The real walk.md has Screenshot values on every row.",
+    "A4-4 fixed and classified: walk.md:96-110 writes 'error boundary shown (see Notes)' in the Missing message / error overlay column, lists the console error and a note per row, and walk.md:124, 147-167 count and explain all 15 rows. git grep NuqsAdapter over apps/reading-advantage returns nothing at b7462b25d and at HEAD; components/stories-select.tsx:35 imports useQueryState from nuqs and :77-82 calls it. apps/reading-advantage/components/stories-select.tsx and the stories pages have no commits from 9dfc8036 to HEAD. The chapter row note cites the audioUrl TypeError; components/stories-chapter-content.tsx:437 reads sentenceList[currentAudioIndex].audioUrl and :90-108 builds sentenceList from story.timepoints, while the hand-inserted chapter SQL at walk.md:196-197 gives the chapter no timepoints. The en control rows show the same three boundary causes with 0 MISSING_MESSAGE errors, and all 12 cn raw-key sets are recorded cn gaps (inventory.md:139-140 lists components.menu, components.progressBarXp, components.sidebarNav, components.mcq, components.saq, components.questions, components.select and the other listed groups). The claim 'not message errors' holds.",
+    "after.md consistency: after.md:3 and :50 name candidate 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. measure.mjs --assert-groups --app reading --revision 965b566c5 exits 0 (475 cases, 165 student chain, T-1 and T-2 hold); --compare --app reading at 965b566c5 exits 0 and its table equals after.md:54-60. --assert-groups --app primary --revision ebe12ba42 exits 0 (660 cases, 265 student chain); --compare --app primary at ebe12ba42 exits 0 and its table equals after.md:64-70. after.md records 19 reading mutation rows and 18 primary rows. The untracked captures hold those two revisions and match round 1. P at after.md's rerun HEAD 88889e435 is 353 lines, matching after.md:326.",
+    "Tooling and walk record: heavy-run node --test tooling.test.mjs exits 0 with 46 passed, 0 failed (15 more than round 1: commented, string, template, skipped, todo, describe titles, redirect prefix, reversed pair, empty screenshot, jsdom screenshot cases). heavy-run node inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. walk.md has all 5 Primary [unknown] heading rows fixed; walk-fixtures.md has Reading IDs, Primary fixture sources and Candidate inputs filled, and open-book-link citations at :66-72 and :77-91 in both walk-fixtures.md and inventory.mjs. inventory.mjs:527 now says 'missing walk record'. Primary rows at walk.md:241-242 still name only 'matches the exact route subset' (A4-5 remains).",
+    "Retention: git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 | wc -l is 100; git ls-files measure/tracks/reading_mem_i18n_namespaces_20260918 | wc -l is 25. Four captures under the track folder are untracked (captured-reading.json, captured-primary.json, scan-reading.json, scan-primary.json) and no track file is ignored. git ls-files --others --ignored --exclude-standard lists 12 files under measure/runs: the six 9eed5ed files and the six current round role files (adversarial, review-a, review-c), all ignored by .gitignore:57.",
+    "Late Nits and tech-debt: measure/tech-debt.md has no row for this track. Verified remaining late Nits: A2R3-1 and A2R3-2 (providers.test.tsx unresolved-site paths loop), C3R-1 (Phase 2 unknown game redirect), C3R-2 (Phase 2 SYSTEM '/' locale), N1 (namespace-messages.tsx:25-26 own-property check, still unfixed), A3R3-1 to A3R3-4, C3R3-1 (red-tests-3-3 duplicate round 3 section at lines 82 and 131), A4-5, A4-7 and A4-8. None is a Blocker. New tech-debt item: missing NuqsAdapter on the Reading stories page (pre-existing at b7462b25d and HEAD). No finding is LATE: this is round 2.",
+    "Scope and tests: the audited commits c25101a37, 88889e435, 353a41260, 85710ef6f and 530851c42 touch only measure/ track files (inventory.mjs, tooling.test.mjs, spec.md, plan.md, after.md, walk.md, walk-fixtures.md). No app or package file changed. No workflow, catalogue, package.json or lockfile changed. No Thai text added in this round (walk changes quote recorded browser headings/labels).",
+    "Gate: role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-530851c.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-530851c.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh exited 0 with exact output: PASS: review-a gate passed"
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 530851c4259687abb3ebfb0c7edbbb70230bd665",
+    "git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' -> empty, exit 0",
+    "heavy-run.sh -c 'node --test \"$T/tooling.test.mjs\"' -> exit 0, 46 tests passed, 0 failed",
+    "heavy-run.sh -c 'node \"$T/inventory.mjs\" --check-walk' -> exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'",
+    "heavy-run.sh -c 'python3 probe under /tmp/opencode/p4-review-a2' -> comment, blockcomment, string, template, skipped, todo, describe, reverse_proof, redirect_prefix, empty_shot_pass, empty_shot_covered, missing_walk, test_skip all exit 1 with their named reason",
+    "AC-6 at HEAD: P lines=358; test -n \"$P\" exit 0; scope grep exit 1 no output; catalogue/dependency grep exit 1 no output; negative control both greps exit 0 printing packages/ac6-negative/package.json; probes third SHA, other directory and short SHA print the path; excepted pairs print nothing",
+    "heavy-run.sh -c 'node measure.mjs --assert-groups/--compare --app reading --revision 965b566c5' and '--app primary --revision ebe12ba42' -> all exit 0; 475/165 and 660/265 cases; tables equal after.md",
+    "P at 88889e435 lines=353; P at 530851c42 lines=358",
+    "git grep NuqsAdapter b7462b25d -- apps/reading-advantage -> none; same at HEAD -> none; git grep useQueryState HEAD -- apps/reading-advantage -> components/stories-select.tsx:35,77 and components/handle-article.tsx:16",
+    "git ls-files measure/runs/... -> 100; git ls-files --others --ignored --exclude-standard measure/runs/... -> 12 files; git ls-files --others --exclude-standard measure/tracks/... -> 4 capture files",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-530851c.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-530851c.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -> exit 0, exact output 'PASS: review-a gate passed'"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-530851c.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-530851c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "AC-6 exits as specified at HEAD (P=358, scope grep exit 1, negative control caught), check-walk exits 0 with parse-based titles rejecting all 13 negative copies, and measure tables match after.md; four record Nits remain."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "tooling.test.mjs passes 46 tests, tooling.test.mjs:422-496 covers every negative title/redirect/screenshot case, and my own copies for comment, string, template, skip, todo, describe, reverse proof, redirect prefix, empty screenshot and missing walk all exit 1."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 49bbdd65a..HEAD -- apps packages excluding the AC-6 pin file is empty; the five remediation commits touch only measure/ track files and add no app, catalogue, workflow or dependency change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "after.md measurements reproduce (475 and 660 cases, tables identical), AC-6 rerun P=353 matches at 88889e435, and walk.md:96-110 plus :147-167 show the 15 boundary rows with causes; after.md:269-271 keeps a stale earlier AC-6 wording (A4R-4)."
+    }
+  ]
+}

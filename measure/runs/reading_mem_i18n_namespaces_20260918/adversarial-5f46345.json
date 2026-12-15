@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "status": "pass",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "pass",
+  "summary": "Round 4 provisional. Commit 5f4634506 fixes F8, F9, F10 and A4R3-1. Transitive calls, self and mutual recursion, skipped describe callbacks and shadowed names now exit 1. All 57 round 2 checks matched. New reachability attacks (a)-(m): plausible code held. Every accepted non-running title needs invalid TypeScript, contrived nested test registration or documented static limits. Performance is 0.30 seconds for 5000 titles and a 200-deep chain, with no hang on a 200 cycle. AC-6 and retention checks held. No tracked file changed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F12 [Nit] adversarial-testing: accepted static limits of the reachability rule in inventory.mjs:521-571. (i) Skipped test callbacks count as running: it.skip, test.skip, test.todo, xit, xtest, it.skip.each, test.skip.each and it.concurrent.skip accept a ghost it() in the callback or in a named function called only there. Vitest does not run these callbacks (runtime titles=[]). This needs nested test registration inside a test body, which valid suites do not do (limit 6). A cheap hardening would apply the skipped-callee rule to test skips too. (ii) A call in a computed property of a type literal or interface accepts the title, but TypeScript reports a semantic error (computed property name must be a literal type or unique symbol). (iii) An async generator called without .next() accepts the title (runtime titles=[]). (iv) A called function with a default parameter that calls a ghost helper accepts the title when the caller supplies the argument (outer(1)). (v) An instance class field initializer (class A { x = f(); }) accepts the title although only static fields and static blocks run at class definition. (vi) Dead control flow accepts the title: switch dead case, while(false), 0 ternary, env-guarded branch, code after top-level return, false && f(), true || f() and false && IIFE; limit 1 covers the same class. (vii) A function passed as a value to a call that never invokes it (outer(f) with empty body, Promise.resolve(f), use(f) with empty body) accepts the title; limit 3 covers it. (viii) describe.skipIf with a non-literal condition (Boolean(true), 1 === 1) accepts the title; only literal true and false are checked. (ix) describe[\"skip\"] accepts the title; computed element access is not parsed. (x) Two duplicate block-scoped function declarations accept the title in a script-mode file or inside a function, but TypeScript reports Duplicate function implementation."
+    ,
+    "F13 [Nit] adversarial-testing: conservative rejections of tests that do run, recorded so no reader mistakes them for passes. (i) (0, f)() and (0, arrow)() exit 1 (runtime titles=[\"ghost\"]); strip only removes parentheses. (ii) f!() exits 1 (runtime titles=[\"ghost\"]). (iii) a top-level getter read o.x exits 1 (runtime titles=[\"ghost\"]). (iv) calling an object literal arrow through o.run() exits 1 (runtime titles=[\"ghost\"]; method calls are not followed). (v) class decorator @f() exits 0 and runtime evaluates it at class definition, while decorator reference @f and method decorator @f() exit 1. (vi) new Promise(() => { it(...) }) exits 1 although the executor runs at load. (vii) it.fails and test.fails titles exit 1 although vitest registers them (runtime titles=[\"ghost\"]). (viii) an illegal duplicate import and function declaration of the same name exits 0; the module cannot load as valid ESM."
+  ],
+  "evidence": [
+    "Provenance: HEAD at start was 5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76 (expected). All temporary copies live under /tmp/opencode/p4-adv4/. No tracked file changed: final git status --short matched the start state. The result JSON and log sit under measure/runs/, which .gitignore line 57 ignores.",
+    "Baseline: in the main checkout `node inventory.mjs --check-walk` exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. `node --test tooling.test.mjs` exited 0 with 76 tests passed and 0 failed. The copy baseline also exited 0.",
+    "Round 3 findings confirmed fixed: F8 (transitive c1, uncalled sibling c2, chain c3, template call inside uncalled outer l2), F9 (conditional recursion e1, self recursion e2, mutual recursion e3), F10 (describe.skip, describe.todo, xdescribe, describe.skip.each, describe.skipIf(true)), and A4R3-1 (transitive, recursive-only, shadowed const and shadowed parameter) each exit 1 with 'covered title \"ghost\" is not a test title'. F6 repro exits 1. F7 pass-row jsdom exits 1 with the pass-row message. All 57 round 2 scenario checks and 6 extra round 3 probes matched.",
+    "Round 4 reachability attacks (a)-(m): (a) same name in different scopes held for inner shadow called (a1), uncalled outer (a2), top-level call with dead inner ghost (a4), const arrow shadows (a5, a6), uncalled outer inner ghost (a7), catch parameter (a8), for-of binding (a9), class name (a10), defined-above local (a11) and called outer shadow (a13), each exit 1. (b) a const function expression called only from a never-called object literal arrow or method exits 1; (c) typeof f, ReturnType<typeof f>, generic type, declare type query, type predicate and type assertion exit 1, while runtime typeof f() exits 0; (d) f?.(), (f)?.(), f<string>() and f?.() inside an uncalled function behave correctly; (e) default parameter calls in uncalled function, arrow and object method exit 1; (f) unread getter, unwritten setter, class getter/setter, async generator declaration/expression and generator declaration exit 1; (g) skipped test callback probes exit 0 (F12); (h) export default f() and IIFE exit 0, export default f reference and uncalled export arrow exit 1, class decorator @f() exit 0; (i) imported binding calls with nested local ghost names i1, i2, i4, i5 and i6 exit 1; (j) value references in uncalled call, array, uncalled return, void, export list and shorthand property exit 1; (k) dead controls exit 0 (F12); (l) describe.skipIf(true), runIf(false), their .each forms, concurrent.skipIf(true), concurrent.skip, xdescribe.concurrent and describe.todo.each exit 1, while skipIf(false) and runIf(true) exit 0, and xit/xtest/it.skip.each/test.skip.each/it.concurrent.skip callbacks exit 0 (F12); it.fails and test.fails titles exit 1 (F13).",
+    "Runtime truth (node runtime_truth4.mjs, mocks register titles like vitest): titles=[] for g1-g7 skipped callbacks, l1/l2/l8/l9 skipIf forms, f8 async generator called without next, e5 supplied default argument, n1 instance field, o1/o2 false short circuits, o5 describe['skip'], k1 switch dead case, j4/j9 ignored callbacks, a1/a3 a3d shadow cases. titles=[\"ghost\"] for f9 getter read, b3 called object arrow, d2 comma call, d6 non-null call, e4 default with no argument, n2 static field, o4 Promise executor, l15 it.fails.",
+    "TypeScript diagnostics on the contrived accept cases: c4 and c5 report 'A computed property name in a type literal/interface must refer to an expression whose type is a literal type or a unique symbol type'. a3 and a3d report 'Duplicate function implementation'.",
+    "Performance attack (m): 5000 it() calls took 0.29 seconds and exited 0; a 200-deep chain with a top-level entry took 0.21 seconds and exited 0; a 200-node cycle with no entry took 0.21 seconds and exited 1; the same cycle with an entry took 0.21 seconds and exited 0; 5000 it() calls plus the 200-deep chain took 0.30 seconds and exited 0. Every run finished under 30 seconds and no cycle hung.",
+    "Tooling test mutations (copies under /tmp/opencode/p4-adv4): baseline copy exit 0 with 76 passed. Mutations each exited 1 with the matching reachability tests failing: inRunning always true (12 failures), isSkippedDescribe disabled (12), skipIf disabled (5), skipIf true/false swapped (7), functionOf symbol lookup removed (12), named callback argument disabled (5), IIFE disabled (5), jsdom pass rule disabled (5). One mutation removed the redundant contains() guard and the suite still exited 0 because the least fixed point already stops self-calls.",
+    "AC-6 at HEAD: the only commits touching the pin path are 906e9da3e3c82b53572c2a01239f915c0a322226 and 4ab1503871d89499d9f3ec3df1151c82046d8859. P has 362 lines; test -n P exits 0; the scope grep exits 1 with no output; the catalogue and dependency grep exits 1 with no output. Negative control appends fake/path/outside.ts and packages/ac6-negative/package.json: both greps exit 0 and print those paths. The awk filter drops only the exact pin path at the two excepted full SHAs. The pin path at a third SHA deadbeef..., at short SHAs 4ab150387 and 906e9da3e, in packages/other/, with a prefix, with a suffix and as a middle substring all print. App and measure paths print at an excepted commit; an empty line prints nothing.",
+    "Retention and checks: tracked captures in the track folder 0; capture files on disk 4, all untracked; tracked track files 25; tracked runs files 100; .gitignore line 57 is measure/runs/. Secret-marker file counts in tracked track files and tracked runs files are 0 for private_key, PEM BEGIN marker and PRIVATE KEY. git diff --stat 49bbdd65a..HEAD -- apps packages shows only packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (4 insertions, 4 deletions). Commit 5f4634506 lists only inventory.mjs and tooling.test.mjs; diff 4fe1ab7e6..HEAD is +113/-29 in those two files. Walk outcomes: Reading 105 pass; Primary 30 pass and 135 covered. plan.md and after.md hold no all-checks-pass or PASS=N, FAIL=0 line; Task 4.3 'check-walk exit 0; Reading 105 rows pass' matches the command. No markers-consistent script exists in the track (A4 not applicable). No banned-term filter exists; the AC-6 awk path filter preserves other-commit, other-directory, short-SHA, prefix, suffix and middle-substring hits (A7 held).",
+    "Gate: role-gate exited 0 with 'PASS: adversarial-testing gate passed'. PROJECT_TESTS ran node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs and reported no failure."
+  ],
+  "commands": [
+    "heavy-run -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node \"$T/inventory.mjs\" --check-walk' : exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'",
+    "heavy-run -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node --test \"$T/tooling.test.mjs\"' : exit 0, tests 76 pass 76 fail 0",
+    "heavy-run -c 'cd /tmp/opencode/p4-adv4 && python3 probe_round2.py' : ALL_MATCH, 57 scenario checks",
+    "heavy-run -c 'cd /tmp/opencode/p4-adv4 && python3 probe_repro3.py' : F6 repro exit 1; F7 pass-row jsdom exit 1",
+    "heavy-run -c 'cd /tmp/opencode/p4-adv4 && python3 probe_fn.py; python3 probe_fn_extra.py' : F8/F9/F10 cases reject; round 3 static limits and conservative rejections recorded",
+    "heavy-run -c 'cd /tmp/opencode/p4-adv4 && python3 probe4.py' : 110 new reachability probes; results recorded per case",
+    "heavy-run -c 'cd /tmp/opencode/p4-adv4 && python3 probe5.py' : scope follow-ups, class fields, short-circuit, dynamic skip, and performance timings",
+    "heavy-run -c 'cd /tmp/opencode/p4-adv4 && node diag_type.mjs && node runtime_truth4.mjs' : TS diagnostics and runtime title lists",
+    "heavy-run -c 'cd /tmp/opencode/p4-adv4 && python3 probe_mut4.py' : copy baseline exit 0; nine mutations each exit 1 except the redundant contains guard",
+    "heavy-run -c 'bash /tmp/opencode/p4-adv4/probe_ac6.sh' : P lines=362; both greps exit 1; negative control prints; all filter probes as recorded",
+    "heavy-run -c 'bash /tmp/opencode/p4-adv4/ret4.sh; python3 /tmp/opencode/p4-adv4/probe_extra3.py' : retention counts 0; walk counts 105/165; no A4/A5/A7 hits",
+    "env PROJECT_TESTS='node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs' python3 measure_interphase_checks.py role-gate ... : exit 0, 'PASS: adversarial-testing gate passed'"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-5f46345.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-5f46345.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "inventory.mjs:521-571 least fixed point rejects transitive, recursive, skipped-describe and shadowed-name ghost titles; accepted non-running titles need invalid TypeScript, nested registration in a skipped test or documented static limits (F12)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "tooling.test.mjs:441-470 spawns the real check-walk and mutations to inRunning, isSkippedDescribe, skipIf, functionOf, named callbacks and IIFE each fail matching tests, though skipped test callbacks have no test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 4fe1ab7e6..HEAD lists only inventory.mjs and tooling.test.mjs; git diff 49bbdd65a..HEAD -- apps packages holds only the excepted AC-6 pin."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every probe has a heavy-run command, exit code and message under /tmp/opencode/p4-adv4, plus runtime title lists, TS diagnostics and AC-6 probe output."
+    }
+  ]
+}

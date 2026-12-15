@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5",
+  "run_id": 11371,
+  "status": "pass",
+  "summary": "Acceptance audit of Phase 4 (After measurement and review) of reading_mem_i18n_namespaces_20260918 at audited HEAD 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5, phase base 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7, run in the main checkout. Verdict: pass. Route parity precondition holds: no Red or Green result JSON names the volcengine-agent-plan family (the family appears only in the two prior phase-acceptance audit artifacts; the Red results that record a route use openai/gpt-6-luna#high). Tasks 4.1, 4.2, 4.3 and 4.4 and the manual verification line are [x] in plan.md with all 18 cited SHAs existing as commits and ancestors of the audited HEAD; Task 4.5 stays [b] deferred:closeout, which the gate and the contracts allow: the gate counts only non-deferred incomplete tasks, and the contracts' role order puts closeout (12) after final acceptance (11). All three Phase 4 roles PASS bound to the exact audited HEAD after six rounds (review-a-9bd11cf, review-c-9bd11cf, adversarial-9bd11cf73; routes deepseek/deepseek-flash#high); every earlier Phase 4 Blocker and Major (A4-1, A4-2, A4R3-1, A4R4-1, F1 to F10, F14) is closed with a fix repro or a withdrawal record in the round JSONs. The strategy's browser review requirement is met by Task 4.3's committed Playwright walk (105 Reading rows with a local production build and local database; 30 public Primary rows pass with all 135 protected signed-out redirects matched, and the 135 authenticated rows carry covered: jsdom exact committed test titles under the spec FR-5 Known limit and AC-5) plus Review C's live signed-out spot checks of candidate primary-advantage-app-00178-ril in rounds 1 and 2; the contracts require no separate measure-ux-browser-review result file because strategy section 13 routes this track's browser review through Task 4.3 and the orchestrator skill runs that role only when applicable. Verified green at HEAD through heavy-run.sh: inventory.mjs --check-walk exit 0 (54 cases, 5 locales, one candidate); node --test tooling.test.mjs exit 0 (112 tests, 112 pass); AC-2 exit 0 (3 suites, 55 Reading tests) and AC-3 exit 0 (3 files, 67 Primary tests); the apps and packages diff 49bbdd65a..HEAD excluding the V2 pin file is empty; AC-6 recomputed with the exact spec formula gives P of 367 lines with the nonempty check exit 0, both greps exit 1 without output, and the negative control prints the injected path from both greps; mutations.mjs --check exits 1 at HEAD only on the 19 plus 18 expected row-revision pins to 49bbdd65a and exits 0 at that candidate (19 rows valid for reading, 18 rows valid for primary); measure.mjs --assert-groups exits 0 at the revisions the current captures hold (primary 660 cases, 265 student chain; reading 475 cases, 165 student chain) and --compare exits 0 with both tables byte-identical to after.md and T-3 holding. The revision pin drift to HEAD is the pattern after.md records: Task 4.1 ran its final battery in a detached worktree pinned at 49bbdd65a and the four captures stay untracked by Task 4.4. The Thai characters in the phase diff sit only in walk.md rows and review JSONs quoting rendered pages or findings; no product file carries added Thai. No Blocker or Major is open, so the phase is accepted; the late Nits stay fully recorded in the round result files for Task 4.5 to write into measure/tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N-acc-1 [Nit] phase-acceptance: measure/tech-debt.md holds no row for this track and plan.md holds no 'Late finding' record lines, so the stop-rule recording of the late Nits (A2R3-1, A2R3-2, C3R-1, C3R-2, N1, A3R3-1 to A3R3-4, C3R3-1, C3R3-2, C4-1 to C4-5, A4-5, A4-7, A4-8, A4R-1 to A4R-4, A4R3-2, A5R-1, A6R-1, C4R6-1, F12, F13, F15, the six accepted static limits of the reachability rule and the pre-existing missing NuqsAdapter on the Reading stories page) is not yet in the tech-debt file. Each finding is fully recorded in its round result JSON under measure/runs/, and Review A round 1's A4-8 confirms the Phase 2 and Phase 3 list for the closeout. Task 4.5 (closeout, open) owns the recording. Not a blocker: every late finding is a Nit on tooling, test or record items, none hides a wrong result in delivered work, and the Phase 3 acceptance judged the identical state a Nit (N-acc-2 there).",
+    "N-acc-2 [Nit] phase-acceptance: the re-review closure proofs use the wording 'F<n> fixed' or 'confirmed fixed' instead of the re-review evidence form 'F<n> withdrawn: ...' (adversarial-9bd11cf73 for F14, adversarial-5f46345 for F8 to F10 and A4R3-1, review-a-4a10bfc for A4R4-1). The substance is complete: each omitted finding carries an evidence entry whose repro now exits 1. Record wording only.",
+    "N-acc-3 [Nit] phase-acceptance: the measure/tracks.md row says 'Phase 4 review round 5 after tooling fix' while the phase closed in round 6 at 9bd11cf73 and final acceptance now runs. The row makes no false resolution claim (A6 clean); the PM board check owns the refresh.",
+    "N-acc-4 [Nit] phase-acceptance: the untracked captures in the main checkout hold revisions 965b566c5 (captured-reading.json) and ebe12ba42 (captured-primary.json), not the Task 4.1 candidate 49bbdd65a. Judged not a blocker: after.md line 3 records that Task 4.1 ran the final battery in a detached worktree pinned at 49bbdd65a; the captures are Task 4.4's designed untracked temp files; the tracked mutation rows bind 49bbdd65a and pass the check there; my reruns reproduce the after.md tables byte-identically.",
+    "N-acc-5 [Nit] phase-acceptance: the working tree holds unrelated dirty tracked files of other sessions (apps/accounting/next-env.d.ts, apps/activity-vinext-fixture/next-env.d.ts, apps/marketing/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, five packages/advantage-play-kit-3d files) and untracked files of other cards (graph.db-journal, t/, .tmp/ and more). None touches the track or the phase diff; no action in this phase."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returns 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5, equal to the audited_head_sha of the brief; the phase base 49bbdd65a is an ancestor; the working tree holds no tracked change under measure/tracks/reading_mem_i18n_namespaces_20260918/ and only the four designed untracked captures there.",
+    "Task SHAs: all 18 SHAs named in the Phase 4 tasks and the brief (eed3b94ad, 5d5abc57b, 04190ab4f, 88889e435, 353a41260, 554220157, a8dc963e2, c0b963834, 2d69589a5, c25101a37, 85710ef6f, e0ec0fa9a, 906e9da3e, 4ab150387, d8017998c, 4fe1ab7e6, 5f4634506, 4a10bfc5e) resolve to commits and are ancestors of HEAD.",
+    "Phase tasks: plan.md marks Tasks 4.1, 4.2, 4.3, 4.4 and the manual verification line [x]; Task 4.5 is '[b] Task 4.5: Closeout — deferred:closeout Task 4.5'. The gate's phase check counts only non-deferred incomplete tasks, and the contracts' role order puts closeout (12) after final acceptance (11), so the gate and the contracts allow Task 4.5 to stay open at phase acceptance; the strategy's Phase 4 closeout gate evidence (check-walk exit 0) is already recorded in walk.md:204-210.",
+    "Route parity precondition: grep 'volcengine' over measure/runs/reading_mem_i18n_namespaces_20260918/*.json matches only phase-acceptance-49bbdd6.json and phase-acceptance-d909394.json (prior audit artifacts of this same route family); no red-*.json or jr-green-*.json matches; the Red results that record a route use openai/gpt-6-luna#high. This route's family produced no Red or Green result, so the audit proceeds.",
+    "Round chain and closure: round 1 at 9eed5ed34 (review-a FAIL with A4-1/A4-2 Blocker and A4-3/A4-4 Major; review-c PASS; adversarial FAIL with F1/F2 Blocker and F3 Major), fixes c25101a37 and 530851c42, round 2 at 530851c42 (review-a PASS, review-c PASS, adversarial FAIL F6), fix 4fe1ab7e6, round 3 at 4fe1ab7e6 (review-a FAIL A4R3-1, adversarial FAIL F8/F9/F10), fix 5f4634506, round 4 at 5f4634506 (review-a FAIL A4R4-1, adversarial PASS), fix 4a10bfc5e, round 5 at 4a10bfc5e (review-a PASS), adversarial FAIL F14 at d8017998c, fix 9bd11cf73, round 6: all three roles PASS at 9bd11cf73. Every closure has a record: adversarial-530851c42 withdraws F1 to F5 with evidence; adversarial-4fe1ab7 withdraws F6/F7; adversarial-5f46345 confirms F8/F9/F10 and A4R3-1 fixed with each repro exiting 1; review-a-4a10bfc marks A4R4-1 fixed and withdrawn; adversarial-9bd11cf73 proves F14 fixed over hook and non-plain test callbacks.",
+    "Role results at the audited head: review-a-9bd11cf.json, review-c-9bd11cf.json and adversarial-9bd11cf73.json each carry role, track, phase, baseline_sha 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7, audited_head_sha 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5, status pass, zero blocking findings and Nit-only nonblocking lists (A6R-1; C4R6-1; F12, F13, F15); routes deepseek/deepseek-flash#high, so no volcengine reviewer took part.",
+    "Review B is not applicable per strategy section 13 ('Security review: No, with one check'); its one guard check (guards run before the provider, no server-only message moves to a client entry) is covered by the review evidence and by the walk's 135/135 matched signed-out redirect rows.",
+    "Browser review judgment: strategy section 13 says 'Browser review: Yes, Phase 4 only. Task 4.3 uses agent-browser or Playwright. jsdom does not replace it.' Task 4.3's committed walk.md holds a real Playwright walk: Reading 105 rows at tested HEAD 4ab1503871 with a local production build and a local throwaway database (105/105 redirect matches; the 24 raw-key rows, 90 empty-label rows and 15 error-boundary rows are each traced to the en control, a recorded inventory gap, or shell icon-only controls; the Defects section concludes no split defect), and Primary 165 signed-out rows at candidate f86f2f0ae96ab28923a4ec5e97e2dc81ad55b582 with 30 public rows passing in the browser and 135 protected rows 'covered: jsdom <exact committed test titles>' with 135/135 signed-out redirects matched, sanctioned by spec.md:192 (FR-5 Known limit) and spec.md:238 (AC-5). Review C round 1 (review-c-9eed5ed.json) ran a live signed-out Playwright spot check of candidate primary-advantage-app-00178-ril and round 2 (review-c-530851c.json) verified the C4-1 closure. The contracts define a ux-browser-review gate for when that role runs and SKILL.md lists measure-ux-browser-review 'when applicable'; strategy section 13 routes this track's browser review through Task 4.3, so the contracts require no separate measure-ux-browser-review result file. This acceptance records the judgment and fabricates nothing.",
+    "Walk candidate identity: walk.md:218 records the restricted source comparison between the deployed candidate f86f2f0ae and the tested HEAD 4ab1503871 as empty, and my own check confirms git diff 4ab1503871..HEAD -- apps packages is empty, so the walked code equals the audited HEAD code exactly.",
+    "AC-6 recomputation at HEAD with the exact spec formula (START=9dfc80362e74e954e4a92ca7586f939ad086daa1 from baseline.md:7): P holds 367 lines, test -n exits 0, the scope grep exits 1 without output, the catalogue and dependency grep exits 1 without output; the negative control appends packages/ac6-negative/package.json and both greps then exit 0 and print it. The line count matches the adversarial round 6 evidence (P 367 lines).",
+    "Measurement re-runs at the revisions the current captures hold: assert-groups exits 0 (primary at ebe12ba42: 660 cases, 265 student chain, each (student)/student case holds TeacherStudents; reading at 965b566c5: 475 cases, 165 student chain, each holds pages.teacher.AssignmentPage), matching after.md:42-43. compare exits 0 for both apps with T-3 holding and both tables byte-identical to after.md (primary en raw 6,534,701 gzip 1,968,087; reading en raw 5,240,503 gzip 1,492,404, smallest saving 42,326). The revision pin drift to HEAD is the pattern after.md:3 records: Task 4.1 ran its final battery in a detached worktree pinned at the candidate 49bbdd65a.",
+    "Mutation evidence: mutations.mjs --check exits 1 at HEAD only on the 19 reading and 18 primary row-revision pins to 49bbdd65a and no other defect; at --revision 49bbdd65a both exit 0 ('mutation check ok: 19 rows valid for reading at 49bbdd65a...', 'mutation check ok: 18 rows valid for primary at 49bbdd65a...'), matching after.md:200-205 and the tracked mutations-reading.json and mutations-primary.json.",
+    "Tooling: node --test tooling.test.mjs exits 0 with 112 tests, 112 pass, 0 fail, including the ghost-title battery (hook callbacks, non-plain test callbacks, skipped forms, reachability attacks) that the six review rounds drove.",
+    "Focused suites: AC-2 Reading jest i18n-namespaces exit 0 (3 suites, 55 tests) and AC-3 Primary vitest i18n-namespaces exit 0 (3 files, 67 tests), matching after.md:245-255.",
+    "Scope: git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' is empty; every file of the phase diff sits under measure/ or is the V2 pin; no package.json or lockfile path appears in the diff (no dependency change).",
+    "Thai gate: the added Thai characters in the phase diff sit only in walk.md rows (48 lines quoting the rendered th page headings) and the retained review-a-d529e69 and review-c-d529e69 JSONs (a finding quote); no apps or packages file carries added Thai, so no new Thai wording entered the product.",
+    "A3/A5/A6/A7 spot checks: no Phase 4 claim rests on an unlabeled digit parse (A3 clean); every exit claim in plan Tasks 4.1 to 4.3 ('nonempty check exit 0; scope and catalogue greps exit 1 without output; negative control and probes print', 'check-walk exit 0', 'Reading 105 rows pass') matched my own rerun, and no 'PASS=' / 'FAIL=0' / 'all checks pass' phrasing exists in the phase section (A5 clean); the tracks.md row claims only 'In progress' with no false resolution (A6 clean; the stale round count is N-acc-3); the AC-6 greps and the exact-group assertion each proved non-vacuous through the negative control (A7 clean).",
+    "Retention (Task 4.4): git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 holds 100 tracked files (the reports retained by forced add); measure/tracks/reading_mem_i18n_namespaces_20260918 holds 25; git status shows exactly captured-reading.json, captured-primary.json, scan-reading.json and scan-primary.json untracked under the track, and no capture file is tracked.",
+    "Walk record honesty: the Reading summary (walk.md:117-127) reports 24 raw-key rows, 90 empty-label rows, 24 MISSING_MESSAGE console rows and 15 boundary rows; the Control comparison (:131), Recorded locale gaps (:135), Shared missing keys (:139), Empty-label controls (:143) and Defects (:167) sections trace each to the en control, a recorded inventory gap or shell icon-only controls and conclude 'No split defect'; the manual line's reject list is about new conditions, and none of the recorded conditions is new. The final Summary (walk.md:396) belongs to the Primary section (30 public plus 135 covered rows = 165 rows) and its 'Raw keys, empty labels, missing messages and error overlays: none' line matches the Primary rows, all of which record 0 and none.",
+    "The gate for this role was run after these artifacts were finalized; its exact output is in the commands list and the log."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5 (equal to the audited HEAD)",
+    "for each of 18 task and fix SHAs: git cat-file -t <sha> = commit and git merge-base --is-ancestor <sha> HEAD -> all OK",
+    "git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' -> empty; the full phase diff touches only measure/ paths and the V2 pin",
+    "git diff 4ab1503871..HEAD -- apps packages -> empty (the walk's tested code equals the audited HEAD code)",
+    "Thai scan over the phase diff -> added Thai lines only in walk.md (48 rows quoting rendered pages) and the retained review-a-d529e69/review-c-d529e69 JSONs (finding quotes); no apps or packages file",
+    "grep package/lockfile over the phase diff -> empty (no dependency change)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node \"$T/inventory.mjs\" --check-walk' -> exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; node --test \"$T/tooling.test.mjs\"' -> exit 0, tests 112, pass 112, fail 0",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces' -> exit 0, 3 suites, 55 tests (AC-2)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces' -> exit 0, 3 files, 67 tests (AC-3)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; node \"$T/mutations.mjs\" --check reading; node \"$T/mutations.mjs\" --check primary' -> exit 1 at HEAD with only the 19 and 18 row-revision pin lines to 49bbdd65a",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; node \"$T/mutations.mjs\" --check reading --revision 49bbdd65a...; node \"$T/mutations.mjs\" --check primary --revision 49bbdd65a...' -> exit 0, '19 rows valid for reading' and '18 rows valid for primary' at the candidate",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; node \"$T/measure.mjs\" --assert-groups --app primary --revision ebe12ba42...' -> exit 0 (660 cases, 265 student chain); '--app reading --revision 965b566c5...' -> exit 0 (475 cases, 165 student chain)",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'T=...; node \"$T/measure.mjs\" --compare --app primary --revision ebe12ba42...' -> exit 0, T-3 holds, table byte-identical to after.md; '--app reading --revision 965b566c5...' -> exit 0, T-3 holds, table byte-identical to after.md",
+    "AC-6 exact spec formula at HEAD (START=9dfc80362e74e954e4a92ca7586f939ad086daa1): P = 367 lines, test -n exit 0, scope grep exit 1 no output, catalogue grep exit 1 no output; negative control appends packages/ac6-negative/package.json and both greps exit 0 and print it",
+    "grep 'volcengine' over measure/runs/reading_mem_i18n_namespaces_20260918/*.json -> only the two prior phase-acceptance artifacts; no Red or Green result of this route family",
+    "git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 | wc -l -> 100; measure/tracks/... -> 25; git status under the track -> only the four untracked captures",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role phase-acceptance --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-9bd11cf.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-9bd11cf.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -> exact output recorded in the log"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-9bd11cf.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/phase-acceptance-9bd11cf.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The phase does what the spec says: check-walk passes 54 cases at one candidate, AC-2 and AC-3 pass 55 and 67 tests at HEAD, the group assertions hold with after.md's counts, T-3 holds with byte-identical tables, and AC-6 is clean at HEAD with a working negative control."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Each claim has failing-first or breakage evidence: 112 tooling tests including the full ghost-title battery, 19 plus 18 mutation rows valid at the candidate 49bbdd65a, and every earlier blocker (A4-1, A4-2, A4R3-1, A4R4-1, F1 to F10, F14) closed by a repro that now exits 1."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 49bbdd65a..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' is empty; every phase commit touches only measure/ or the V2 pin; no dependency change and no added Thai wording."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim in this result carries a command result or a file:line, including the AC-6 recomputation with the negative control, the byte-identical table comparison against after.md, and the reruns through heavy-run.sh."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Their round 6 pass matches my re-checks: 112 tooling tests pass at HEAD, their A6R-1 Nit on the suiteTitlesOf comment is real, and their earlier blockers A4-1/A4-2/A4R3-1/A4R4-1 each hold a fix repro in the round chain."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Their round 6 pass holds and their C4R6-1 Nit on the same doc comment is real; their round 1 live browser spot check of primary-advantage-app-00178-ril and round 2 C4-1 closure verification cover the strategy's browser review together with Task 4.3's walk."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Their round 6 pass binds to the exact audited HEAD with 47 false-accept probes exiting 1 and 33 real patterns exiting 0; I re-ran their baseline (check-walk exit 0, 112 tests) and reproduced their AC-6 P line count of 367 exactly."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "deepseek/deepseek-flash#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Their round 1 result at 9eed5ed34 (review-c-9eed5ed.json) passed with the live browser spot check recorded in its evidence, but its C4-1 to C4-5 Nits were only closed in round 2 (review-c-530851c.json), so the evidence chain spans two heads; I verified both."
+    }
+  ]
+}

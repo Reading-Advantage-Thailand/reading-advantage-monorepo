@@ -1,0 +1,59 @@
+Adversarial pass log for Phase 4: After measurement and review.
+Track reading_mem_i18n_namespaces_20260918. run_id 11359. Round 3.
+HEAD at start: 4fe1ab7e6c187a7242cb8f1213c7267ce9081815.
+baseline_sha, phase_base_sha and role_base_sha: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.
+Route: deepseek/deepseek-flash#high.
+Temporary copies only under /tmp/opencode/p4-adv3/. No tracked file changed.
+
+Base: node measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs --check-walk exited 0 ("check-walk ok: 54 cases in 5 locales pass at one candidate"; Reading 105 rows pass; Primary 30 pass and 135 covered).
+Base: node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs exited 0 (56 tests passed, 0 failed).
+
+Round 2 findings:
+F6 fixed and withdrawn: the uncalled-function repro and every uncalled form now exit 1 with "covered title ... is not a test title". The tooling mutation that disables registers() fails three named uncalled-function tests.
+F7 fixed and withdrawn: a pass row with Screenshot "jsdom" or "JSdom" exits 1 with 'the screenshot "jsdom" is valid only for a covered row, not for outcome "pass"'. A covered row with jsdom exits 0. Empty, space and dash cells still exit 1. The tooling mutation that disables the rule fails the named test.
+
+Round 2 attacks re-run:
+All 57 scenario checks matched. Title sources: comment, block comment, JSDoc, strings, template substitution, describe, it.skip, test.skip, it.todo, xit, concatenation, another file, prefix and substring exit 1. it.only, test.only, it.each(table) and test.each(table) exit 0; it.each tagged template exits 1.
+Redirect cell: yes, " Matched ", YES and "yes " exit 0; no, "yes but mismatched", empty and matchedness exit 1.
+Proof line: candidate first and HEAD second exits 0. Reversed, same SHA twice, short SHA, extra text and wrong pairs exit 1. Trailing period and one of two correct lines exit 0. Short SHA in rows exits 1. One SHA on all rows exits 0. Three SHAs exit 1. Duplicate row and missing locale exit 1. A covered Reading row exits 1.
+
+New function-ancestor attacks (a) to (l):
+Held: (a) a call only in a comment or a string does not count (exit 1). (b) obj.f() and obj["f"]() do not count; a real f() exits 0. (d1) an it() in an uncalled class method exits 1. (f) a call before the declaration exits 0. (k) async arrow, void-wrapped function, void-wrapped async arrow, async function and void-wrapped arrow IIFEs exit 0. (l1) a call inside a template expression exits 0. (h1) a callback to a called function that invokes it exits 0. (h3, h4, h5, h7) a callback inside an uncalled outer, in an array, in an uncalled forEach and a named callback passed only to an uncalled function exit 1.
+Broken: (c) transitive dead caller exits 0 (c1, c2, c3). (e) recursive-only function exits 0 (e1, e2, e3). (j) describe.skip, describe.todo, xdescribe and describe.skip.each callbacks exit 0 (j1, j2, j3, j5, j6). (l2) a template call inside an uncalled outer exits 0.
+Static limitations (Nits): (i1, i2) if(false) and false ternary exit 0. (h2) a callback to a called function that ignores it exits 0. (h6) a parameter name marks a top-level callback variable as called. (g2, g3) reassignment before a call exits 0. (g4, g5) shadowing exits 0. (x1) an it() inside another it() callback exits 0.
+Conservative rejections (not defects): class methods, static methods and class property arrows called by the file (d2-d4), new f() (x2), and a named callback passed by reference to a called invoker (h8) exit 1.
+Node simulation of module load gives titles=[] for c, e, g1, g4, h2, h6, i, j and l2, and titles=["ghost"] for f1, h1, k1, k2, l1 and d2.
+
+AC-6 at HEAD:
+The only commits touching the pin path in START..HEAD are 906e9da3e... and 4ab150387.... P has 360 lines. test -n P exits 0. The scope grep exits 1 with no output. The catalogue and dependency grep exits 1 with no output.
+Negative control prints both added paths. The awk filter drops only the exact pin path at the two excepted full SHAs. Third-SHA, short-SHA, other-directory, prefix, suffix and middle-substring probes all print. App path, measure path and empty line print nothing at an excepted commit.
+
+Attack F (tooling tests):
+Held. The unmodified copy ran node --test tooling.test.mjs with exit 0. Six mutations each exited 1 with the matching test failing: it.skip, redirect regex, proof-line order, empty/dash screenshot, registers() rule, pass-row jsdom rule.
+
+Attack G (retention):
+Held for this track. Tracked captures 0; untracked capture files 4. Secret-marker occurrence counts in the track folder and the track runs folder: private_key 0, PEM BEGIN 0, PRIVATE KEY 0. The new runs files are ignored by .gitignore line 57.
+
+A4: no markers-consistent script exists in this track (not applicable).
+A7: no banned-term filter script exists; the AC-6 awk path filter preserves other-commit, other-directory, short-SHA and substring hits.
+A5: plan.md and after.md hold no "all checks pass", "all tests pass" or "PASS=N, FAIL=0" line. Plan Task 4.3 "check-walk exit 0; Reading 105 rows pass" matches the command (Reading 105 pass). git diff --stat 4ab150387..HEAD -- apps packages is empty. Fix commit 4fe1ab7e6 lists only inventory.mjs and tooling.test.mjs.
+
+Findings: F8 Blocker, F9 Blocker, F10 Blocker, F11 Nit. F6 and F7 withdrawn.
+Verdict: fail. No production or test file changed.
+Gate: role-gate exited 1 with "FAIL: audit status must be pass, got 'fail'" and the F8, F9 and F10 text. PROJECT_TESTS reported no failure.
+Handoff: route F8, F9 and F10 to Green with the fix texts in blocking_findings. The run count and candidate unchanged. Static limits are listed under F11 as Nits. Temporary copies are under /tmp/opencode/p4-adv3/ only.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: fail
+run_id: 11359
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: node inventory.mjs --check-walk exit 0 (54 cases in 5 locales); node --test tooling.test.mjs exit 0 (56 tests); 57 round 2 scenario checks; 48 function-ancestor probes plus 6 extra probes; runtime title simulation; AC-6 probes; 6 tooling mutations in copies (each exit 1); retention counts 0
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-4fe1ab7.json, measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-4fe1ab7.log
+plan_updates: none
+known_failures: F8 suiteTitlesOf accepts a covered title from an it() called only by an uncalled function (transitive); F9 accepts a title in a recursive-only function; F10 accepts a title in a describe.skip or describe.todo callback; F11 static limits (Nit); F6 and F7 were fixed by commit 4fe1ab7e6
+handoff: Verdict fail. Route F8, F9 and F10 to Green with the fix texts in blocking_findings (reachability fixed point, ignore self-calls, skip describe.skip/todo callbacks; add tooling tests for each). F11 is a Nit. Temporary copies are under /tmp/opencode/p4-adv3/ only; no tracked file changed.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

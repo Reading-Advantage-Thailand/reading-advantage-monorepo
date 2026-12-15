@@ -1,0 +1,35 @@
+Review A correctness and architecture audit. Run 11354. Track reading_mem_i18n_namespaces_20260918, Phase 4: After measurement and review, round 2.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. Audited head: 530851c4259687abb3ebfb0c7edbbb70230bd665. Checkout HEAD equaled audited head at audit start.
+
+Summary: Verdict pass. No Blocker and no Major. All round 1 Blockers and Majors are fixed and verified. A4-1: AC-6 passes at HEAD with both (full SHA, path) pairs. A4-2: inventory.mjs parses it/test titles with the typescript5 AST; all comment, string, template, skip, todo and describe negatives fail. A4-3: redirect match is an exact closed set. A4-4: the 15 Reading error-boundary rows are visible and classified as pre-existing or placeholder-data causes, not message errors. A4R-1 to A4R-4 are Nits.
+
+Checked:
+- Provenance: HEAD 530851c4259687abb3ebfb0c7edbbb70230bd665. git diff --stat 49bbdd65a..HEAD -- apps packages excluding analyzer-reconciliation.v2.json is empty. Commits 906e9da3e and 4ab150387 each change only that V2 pin file.
+- A4-1 AC-6: P at HEAD has 358 lines; test -n "$P" exit 0; scope grep exit 1 with no output; catalogue/dependency grep exit 1 with no output; negative control prints fake path in both greps; probes with a third SHA, another directory and short SHA print the pin path; both excepted pairs print nothing. P at 88889e435 has 353 lines, matching after.md.
+- A4-2 titles: inventory.mjs:461-485 suiteTitlesOf accepts only CallExpression it/test first string or no-substitution template arguments. Own negative copies under /tmp/opencode/p4-review-a2 for line comment, block comment, single-quoted string, template literal, it.skip, test.skip, it.todo, describe exit 1. Missing walk.md exits 1. Real walk.md exits 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate').
+- Tooling: heavy-run node --test tooling.test.mjs exit 0, 46 passed, 0 failed.
+- A4-3/F4/F5: redirect prefix copy exits 1; reversed proof line exits 1; empty screenshot on pass and covered rows exits 1; proof order and exact set are enforced at inventory.mjs:439-444 and :510, :562-563.
+- A4-4 walk: walk.md:96-110 show 'error boundary shown (see Notes)' with console error and causes; walk.md:124, 147-167 count and explain all 15 rows. NuqsAdapter exists nowhere in apps/reading-advantage at b7462b25d or HEAD; components/stories-select.tsx:35,77-82 uses nuqs; stories route and component files are unchanged since start. Chapter audioUrl error at stories-chapter-content.tsx:437 comes from an empty sentenceList built from story.timepoints; the hand-inserted chapter at walk.md:196-197 has no timepoints. The en control shows the same boundary with 0 MISSING_MESSAGE; the 3 cn rows carry recorded cn gaps. 'Not message errors' holds.
+- after.md: CAND 49bbdd65a; measure --assert-groups and --compare exit 0 at capture revisions 965b566c5 (reading, 475 cases, 165 chain) and ebe12ba42 (primary, 660 cases, 265 chain); both tables equal after.md; 19 reading and 18 primary mutation rows recorded.
+- Retention: 100 run files tracked; 4 track captures untracked and no track file ignored; 12 ignored result files under measure/runs (six 9eed5ed files and six current round role files).
+- Late Nits: remaining for Task 4.5 closeout are A2R3-1, A2R3-2, C3R-1 (P2), C3R-2 (P2), N1, A3R3-1 to A3R3-4, C3R3-1, A4-5, A4-7 and A4-8; C4-1 to C4-5, A4-6 and C3R3-2 are fixed; none is a Blocker. New tech-debt item: missing NuqsAdapter on the Reading stories page. Nothing is LATE (round 2).
+
+Findings: no Blocker or Major. Nits A4R-1 (six 9eed5ed result files still untracked/ignored), A4R-2 (walk.md error overlay/recorded gap wording), A4R-3 (tech-debt closeout row list and NuqsAdapter), A4R-4 (after.md old AC-6 section wording). See result JSON.
+
+Gate: role-gate exited 0 with exact output: PASS: review-a gate passed
+
+MEASURE_AGENT_RESULT
+run_id: 11354
+role: review-a
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: tooling.test.mjs 46 passed, 0 failed; inventory --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); 13 own negative walk copies exit 1; AC-6 at HEAD P=358 lines, nonempty exit 0, two greps exit 1, negative control and probes print; measure --assert-groups and --compare exit 0 at 965b566c5 and ebe12ba42
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-530851c.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-530851c.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none blocking. Four Nits A4R-1 to A4R-4 in the result JSON; Task 4.5 closeout remains deferred.
+handoff: Verdict PASS for Review A round 2. All round 1 findings are fixed or verified as remaining Nits for Task 4.5 closeout. Route the closeout tech-debt row to include the remaining late Nits (A2R3-1, A2R3-2, C3R-1 P2, C3R-2 P2, N1, A3R3-1 to A3R3-4, C3R3-1, A4-5, A4-7, A4-8) and the new missing NuqsAdapter item; force-add the six 9eed5ed result files. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-530851c.json. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

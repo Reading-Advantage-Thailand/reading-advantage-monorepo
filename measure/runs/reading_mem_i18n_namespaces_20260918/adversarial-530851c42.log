@@ -1,0 +1,45 @@
+Adversarial pass log for Phase 4: After measurement and review.
+Track reading_mem_i18n_namespaces_20260918. run_id 11356. Round 2.
+HEAD at start: 530851c4259687abb3ebfb0c7edbbb70230bd665.
+baseline_sha, phase_base_sha and role_base_sha: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.
+Route: deepseek/deepseek-flash#high.
+Temporary copies only under /tmp/opencode/p4-adv2/. No tracked file changed.
+
+Base: node measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs --check-walk exited 0 ("check-walk ok: 54 cases in 5 locales pass at one candidate"; 105 Reading rows, 165 Primary rows).
+Base: node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs exited 0 (46 tests passed, 0 failed).
+
+Round 1 fixes:
+F1 fixed and withdrawn: comments, JSDoc, single/double-quoted strings, template with substitution, describe title, it.skip, test.skip, it.todo, xit, concatenated title and a title in another suite file each exit 1 with "covered title ... is not a test title".
+F2 fixed and withdrawn: spec AC-6 names both V2 pin pairs (906e9da3e... and 4ab150387...). At HEAD, P has 358 lines; test -n P exits 0; scope grep exits 1 with no output; catalogue grep exits 1 with no output.
+F3 fixed and withdrawn: redirect cell rejects "no", "yes but mismatched", "matchedness" and empty; accepts yes, " Matched ", YES and "yes ".
+F4 fixed and withdrawn: proof line checks candidate (Primary rows SHA) first and HEAD (Reading rows SHA) second; reversed exits 1.
+F5 fixed and withdrawn: empty, space and dash Screenshot cells exit 1; a path and covered-row jsdom exit 0.
+
+New attack A (covered-title checker): held for line comment, block comment, JSDoc, single-quoted string that is not an it arg, double-quoted string in an array, template literal with substitution, describe, it.skip, test.skip, it.todo, xit, concatenated title, title in another file. it.only, test.only, it.each([...])("name %s") and test.each([...])("name %s") are accepted (it.each tagged template exits 1). A row literal "gh\u006fst" exits 1; a suite it("gh\u006fst") with row "ghost" exits 0 because the parser decodes to the runtime title. BROKEN for a title in a nested function not called: `function neverCalled() { it("ghost", () => {}); }` is accepted and check-walk exits 0. Finding F6.
+New attack B (proof line): held. Candidate first and HEAD second exit 0. Reversed, same SHA twice with two row SHAs, short SHA in the line, extra text after the line exit 1. A trailing period exits 0 (regex allows it). Two proof lines exit 0 when one names the exact pair; exit 1 when neither does. A short SHA in rows exits 1 ("is not a full SHA"); one SHA on all rows exits 0 without a proof line.
+New attack C (redirect cell): held as F3.
+New attack D (screenshot cell): held for "-", " " and empty (exit 1); path and covered-row jsdom exit 0; header without a Screenshot column exits 0 on pass rows. Observation: jsdom on a pass row exits 0. Finding F7 (Nit).
+New attack E (AC-6): held. Negative control with fake/path/outside.ts and packages/ac6-negative/package.json: scope grep exits 0 and prints both; catalogue grep exits 0 and prints the package.json path. Awk filter: the two exact excepted pairs print nothing; third SHA, short SHAs of excepted commits, other directory, prefix path, suffix path and middle-substring path all print; app path, measure path and empty line print nothing at an excepted commit.
+New attack F (tooling tests): held. Unmodified copy exits 0 (46 pass). Breaking it.skip rejection, redirect regex, proof-line order and screenshot rule each made exactly the matching tooling test fail (1 fail each).
+New attack G (retention): held. Tracked captures 0; untracked captures 4. Tracked secret-marker counts: private_key 0, PEM BEGIN 0, PRIVATE KEY 0. measure/runs is ignored by .gitignore line 57.
+
+A4: no markers-consistent script exists (not applicable). A7: no banned-term filter script exists; the AC-6 awk path filter preserves hits (attack E). A5: plan.md and after.md hold no "all checks pass" or "PASS=N, FAIL=0" claim; plan Task 4.3 "check-walk exit 0; Reading 105 rows pass" matches the command (105 Reading rows pass); AC-6 greps exit 1 with no output at HEAD. git diff --stat 4ab150387..HEAD -- apps packages is empty.
+
+Findings: F6 Blocker; F7 Nit. F1 to F5 withdrawn.
+Verdict: fail. No production or test file changed.
+Gate: role-gate exited 1 only with "FAIL: audit status must be pass, got 'fail'" plus the F6 text. PROJECT_TESTS reported no failure.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: fail
+run_id: 11356
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: node inventory.mjs --check-walk exit 0 (54 cases in 5 locales); node --test tooling.test.mjs exit 0 (46 tests); 52 check-walk scenario checks plus 7 info probes; AC-6 probes; 4 tooling mutations in copies (each exit 1); retention counts 0
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-530851c42.json, measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-530851c42.log
+plan_updates: none
+known_failures: F6 inventory.mjs suiteTitlesOf accepts an it() title inside an uncalled nested function, so a covered row names no committed test; F7 check-walk accepts jsdom as the screenshot of a pass row (Nit); F1 to F5 were fixed by commit c25101a37 and the AC-6 commits
+handoff: Verdict fail. Route F6 to Green with the fix text in blocking_findings (skip calls inside function bodies unless the function is a describe callback; add tooling tests for an uncalled nested function). F7 is a Nit. Temporary copies are under /tmp/opencode/p4-adv2/ only; no tracked file changed.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

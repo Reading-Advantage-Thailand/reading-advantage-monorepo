@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "status": "fail",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "4fe1ab7e6c187a7242cb8f1213c7267ce9081815",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "fail",
+  "summary": "Round 3 fixes for F6 and F7 hold: an it() inside an uncalled function now fails, and jsdom on a pass row now fails. Every round 2 attack held, and AC-6, the tooling mutations and the retention checks held. Three new defects in the function-ancestor rule of inventory.mjs: suiteTitlesOf accepts a covered title from an it() called only by an uncalled function (transitive), from an it() in a recursive-only function, and from an it() in a describe.skip or describe.todo callback. In each case a covered row names a test that a normal vitest run would not run, and check-walk exits 0. Static limits (if(false), callback body analysis, shadowing, reassignment) are Nits. The gate fails on the blocking findings. No tracked file changed.",
+  "blocking_findings": [
+    "F8 [Blocker] adversarial-testing: inventory.mjs suiteTitlesOf accepts a covered title from an it() inside a function that is called only from another function that never runs (transitive reachability), and from an it() called inside a template literal inside an uncalled function. collectCalls collects identifier calls from the whole file, so runs(f) is true when any unreachable function names f. Repro: in a copy of the track folder with copies of the real Primary suites, write providers.test.tsx as `function outer() { f(); }\\nfunction f() { it(\"ghost\", () => {}); }\\n` (also `function outer() { it(\"ghost\", () => {}); }\\nfunction user() { outer(); }\\n`, `function a() { b(); }\\nfunction b() { c(); }\\nfunction c() { it(\"ghost\", () => {}); }\\n`, and `function outer() { const s = \\`${f()}\\`; }\\nfunction f() { it(\"ghost\", () => {}); }\\n`), set primary:student/home en outcome to `covered: jsdom ghost`, and run `node inventory.mjs --check-walk --dir <copy> --suites <copy>/suites`; it exits 0 with `check-walk ok: 54 cases in 5 locales pass at one candidate`. A normal module load registers no test (node simulation prints titles=[]). Fix: make runs a least fixed point: a named function runs only when a call site of its name is in a run context (module top level, a callback argument, an IIFE, or a function already known to run); do not count calls from functions that do not run. Add tooling.test.mjs cases for the transitive caller, the chain and the template call in an uncalled function.",
+    "F9 [Blocker] adversarial-testing: inventory.mjs suiteTitlesOf accepts a covered title from an it() inside a recursive-only function that is never called from outside. collectCalls adds the function name from its own recursive call, so runs(f) is true. Repro: in a copy, write providers.test.tsx as `function f(n) { if (n > 0) f(n - 1); it(\"ghost\", () => {}); }\\n` (also `function f() { f(); it(\"ghost\", () => {}); }\\n` and mutual `function a() { b(); }\\nfunction b() { a(); it(\"ghost\", () => {}); }\\n`), set primary:student/home en outcome to `covered: jsdom ghost`, and run `node inventory.mjs --check-walk --dir <copy> --suites <copy>/suites`; it exits 0 with `check-walk ok`. A normal module load registers no test (node simulation prints titles=[]). Fix: when deciding whether a named function runs, ignore call sites inside that same function (the F8 fixed point also handles this). Add tooling.test.mjs cases for self-recursion and mutual recursion.",
+    "F10 [Blocker] adversarial-testing: inventory.mjs suiteTitlesOf accepts a covered title from an it() inside a describe.skip, describe.todo, xdescribe or describe.skip.each callback. runs treats every callback argument as run, although vitest skips these tests. Repro: in a copy, write providers.test.tsx as `describe.skip(\"group\", () => { it(\"ghost\", () => {}); });\\n` (also `describe.todo(\"group\", () => { it(\"ghost\", () => {}); });\\n`, `xdescribe(\"group\", () => { it(\"ghost\", () => {}); });\\n` and `describe.skip.each([1])(\"group %s\", () => { it(\"ghost\", () => {}); });\\n`), set primary:student/home en outcome to `covered: jsdom ghost`, and run `node inventory.mjs --check-walk --dir <copy> --suites <copy>/suites`; it exits 0 with `check-walk ok`. These tests do not run in vitest. Fix: in runs, return false when the callback argument's call is describe.skip, describe.todo, xdescribe or the .each form of a skipped describe; keep normal describe callbacks accepted. Add tooling.test.mjs cases for describe.skip and describe.todo."
+  ],
+  "nonblocking_findings": [
+    "F11 [Nit] adversarial-testing: accepted static limitations of the same rule. These accept a non-running title but need control-flow, interprocedural or scope analysis to close: (i) `if (false) { it(\"ghost\", () => {}); }` and `false ? it(\"ghost\", () => {}) : null;`; (h2) a callback passed to a called function that ignores it (`function register(cb) { void cb; }\\nregister(() => { it(\"ghost\", () => {}); });`); (h6) a parameter named cb in an arrow marks a top-level `const cb = () => { it(\"ghost\", () => {}); }` as called; (g2-g5) reassignment before a call (`let f = () => { it(\"ghost\", () => {}); }; f = null; f();`), reassignment to an empty function, and shadowing by a local const or a parameter; (x1) an it() inside the callback of another it(). These are Nits, not Blockers. The opposite direction also holds (conservative rejections of tests that do run): an it() in a class method, static method or class property arrow that the file calls (d2-d4), `new f()` (x2), and a named callback passed by reference to a called invoker (h8). None of the static limitations changes the F8-F10 verdict."
+  ],
+  "evidence": [
+    "Provenance: HEAD at start was 4fe1ab7e6c187a7242cb8f1213c7267ce9081815 (expected). All temporary copies live under /tmp/opencode/p4-adv3/. No tracked file changed: final git status --short matched the start state. The result JSON and log sit under measure/runs/, which .gitignore line 57 ignores.",
+    "Baseline: in the main checkout `node inventory.mjs --check-walk` exited 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate' (105 Reading rows all pass; 165 Primary rows: 30 pass and 135 covered). `node --test tooling.test.mjs` exited 0 with 56 tests passed, 0 failed. The copy baseline with the real walk.md and real Primary suites also exited 0.",
+    "F6 withdrawn: the round 2 uncalled-function repro (real walk.md and real suites plus `function neverCalled() { it(\"ghost\", () => {}); }`, covered row primary:student/home en = covered: jsdom ghost) now exits 1 with 'covered title \"ghost\" is not a test title of the Primary providers.test.tsx or source.test.ts'. Every uncalled function form exits 1: function, arrow, nested function, it() in a function called only in a comment, block comment or string. A named function called by name, an IIFE, a describe callback and a forEach callback exit 0. A suite title with a Unicode escape still decodes to the runtime title; a row with the literal escape exits 1.",
+    "F7 withdrawn: a normalized pass row with Screenshot 'jsdom' exits 1 with 'walk.md primary:student/home in en: the screenshot \"jsdom\" is valid only for a covered row, not for outcome \"pass\"'; 'JSdom' also exits 1. A covered row with 'jsdom' exits 0. Empty, space and dash screenshot cells still exit 1. A header without a Screenshot column still exits 0 on pass rows.",
+    "Round 2 attacks re-run: all 57 scenario checks matched. Titles: comment, block comment, JSDoc, strings, template with substitution, describe title, it.skip, test.skip, it.todo, xit, concatenation, another file, prefix and substring each exit 1. it.only, test.only, it.each(table) and test.each(table) exit 0; it.each tagged template exits 1. Redirect cell: yes, ' Matched ', YES and 'yes ' exit 0; no, 'yes but mismatched', empty and matchedness exit 1 on a covered row. Proof line: candidate first and HEAD second exits 0; reversed, same SHA twice, short SHA, extra text and wrong pairs exit 1; trailing period and one of two lines correct exit 0; short SHA in rows exits 1; one SHA on all rows exits 0; three SHAs exit 1. Duplicate row and missing locale exit 1. A covered Reading row exits 1.",
+    "New function-ancestor attacks (a)-(l): held for (a) function called only in a comment or a string exits 1; (b) obj.f() and obj[\"f\"]() do not count, a real f() exits 0; (d1) an it() in an uncalled class method exits 1; (f) hoisted call before the declaration exits 0; (k) async arrow IIFE, void-wrapped function IIFE, void-wrapped async arrow IIFE, async function IIFE and void-wrapped arrow IIFE all exit 0; (l1) a call inside a template expression exits 0; (h1) a callback passed to a called function that invokes it exits 0; (h3, h4, h5, h7) callbacks inside an uncalled outer, in an array, in an uncalled forEach and a named callback passed only to an uncalled function exit 1. Broken for (c) transitive dead caller exits 0, (e) recursive-only exits 0, (j) describe.skip, describe.todo, xdescribe and describe.skip.each exit 0. Also exits 0: (g2, g3) reassignment then call, (g4, g5) shadowing, (h2) ignored callback, (h6) parameter name collision, (i1, i2) if(false) and false ternary, (l2) template call inside uncalled outer, (x1) it() inside another it() callback. Node simulation of module load gives titles=[] for the c, e, g1, g4, h2, h6, i, j, l2 snippets and titles=[\"ghost\"] for f1, h1, k1, k2, l1 and d2.",
+    "AC-6 at HEAD: the two commits touching the pin path in START..HEAD are 906e9da3e3c82b53572c2a01239f915c0a322226 and 4ab1503871d89499d9f3ec3df1151c82046d8859. P has 360 lines; test -n P exits 0; the scope grep exits 1 with no output; the catalogue and dependency grep exits 1 with no output. Negative control with fake/path/outside.ts and packages/ac6-negative/package.json: scope grep exits 0 and prints both; catalogue grep exits 0 and prints the package.json path. Awk filter probes: the exact pin path at 906e9da3e... and 4ab150387... prints nothing; the pin path at a third SHA deadbeef..., at short SHAs 4ab150387 and 906e9da3e, in another directory packages/other/analyzer-reconciliation.v2.json, with a prefix, with a suffix and as a middle substring all print; an app path, a measure path and an empty line print nothing at an excepted commit.",
+    "Attack F (tooling tests catch a broken rule): held. In copies under /tmp/opencode/p4-adv3/repo, the unmodified copy ran node --test tooling.test.mjs with exit 0. Six mutations to inventory.mjs each exited 1 with exactly the matching test failing: it.skip rejection (1 test), exact redirect regex (1 test), proof-line order (1 test), empty/dash screenshot rule (1 test), registers() function-ancestor rule (3 uncalled-function tests), pass-row jsdom rule (1 test).",
+    "Attack G (retention): held for this track. git ls-files for captured-reading.json, captured-primary.json, scan-reading.json and scan-primary.json in the track folder returns 0; the four files are untracked. In the track folder and measure/runs/reading_mem_i18n_namespaces_20260918, tracked-file secret-marker occurrence counts are private_key 0, PEM BEGIN marker 0 and PRIVATE KEY 0. The new runs files are ignored by .gitignore line 57.",
+    "A4: no markers-consistent script exists in this track's tooling (search of track scripts returns 0 files), so A4 is not applicable. A7: no banned-term filter script exists; the closest filter is the AC-6 awk path filter, and the probes show it preserves other-commit, other-directory, short-SHA and substring hits. A5: plan.md and after.md hold no 'all checks pass', 'all tests pass' or 'PASS=N, FAIL=0' line; plan Task 4.3 'check-walk exit 0; Reading 105 rows pass' matches the command (Reading outcomes: 105 pass).",
+    "Scope: git show --stat 4fe1ab7e6 lists only inventory.mjs and tooling.test.mjs. git diff --stat 4ab1503871d89499d9f3ec3df1151c82046d8859..HEAD -- apps packages is empty. Production files and app tests are unchanged since the accepted Phases 2 and 3.",
+    "Gate: role-gate exited 1 with \"FAIL: audit status must be pass, got 'fail'\" and the F8, F9 and F10 text. PROJECT_TESTS reported no failure."
+  ],
+  "commands": [
+    "heavy-run -c 'node measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs --check-walk' : exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'",
+    "heavy-run -c 'node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs' : exit 0, tests 56 pass 0 fail",
+    "heavy-run -c 'python3 /tmp/opencode/p4-adv3/probe_round2.py' : 57 scenario checks, ALL_MATCH; baseline real and normalized exit 0; every round 2 title, redirect, proof-line, SHA and screenshot check matched",
+    "heavy-run -c 'python3 /tmp/opencode/p4-adv3/probe_repro3.py' : F6 repro exit 1; F7 pass-row repro exit 1 with the pass-row jsdom message; jsdom on a covered real row exit 0",
+    "heavy-run -c 'python3 /tmp/opencode/p4-adv3/probe_fn.py' : 48 function-ancestor probes; held a, b, f, k, l1, h1/h3/h4/h5, d1; DIFF (check-walk exit 0) for c1-c3, e1-e3, g2-g5, h2, h6, i1-i2, j1-j3, l2, x1; conservative reject for d2-d4 and x2",
+    "heavy-run -c 'python3 /tmp/opencode/p4-adv3/probe_fn_extra.py' : h7 reject, h8 reject, h9 accept, j5/j6 accept, z1 accept",
+    "heavy-run -c 'node /tmp/opencode/p4-adv3/runtime_truth.mjs' : titles=[] for c, e, g1, g4, h2, h6, i, j; titles=['ghost'] for f1, h1, k1, k2, l1, d2",
+    "heavy-run -c 'bash /tmp/opencode/p4-adv3/probe_ac6.sh' : P lines=360; nonempty_exit=0; grep1_exit=1 output=[]; grep2_exit=1 output=[]; negative control prints both paths; excepted pairs print []; third SHA, short SHAs, other directory and substring probes print",
+    "heavy-run -c 'python3 /tmp/opencode/p4-adv3/probe_mut3.py' : baseline copy exit 0; m1_skip, m2_redir, m3_proof, m4_shot, m5_func, m6_jsdom_pass each exit 1 with the matching test names",
+    "heavy-run -c 'git ls-files captures; ls captures; git grep marker counts; git show --name-only 4fe1ab7e6; git diff --stat 4ab150387..HEAD -- apps packages' : tracked captures 0; capture files 4; scoped secret-marker counts 0/0/0; fix commit lists inventory.mjs and tooling.test.mjs; apps/packages diff empty",
+    "heavy-run -c 'python3 /tmp/opencode/p4-adv3/probe_extra3.py' : reading 105 pass; primary 30 pass, 135 covered; no A5 claim lines; no A4 markers script; no A7 banned-term filter",
+    "env PROJECT_TESTS='node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs' python3 measure_interphase_checks.py role-gate --role adversarial --result-file .../adversarial-4fe1ab7.json --log-file .../adversarial-4fe1ab7.log : exit 1 with \"FAIL: audit status must be pass, got 'fail'\" and the F8, F9 and F10 text; PROJECT_TESTS reported no failure"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-4fe1ab7.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-4fe1ab7.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "inventory.mjs:462 suiteTitlesOf rejects uncalled functions, comments, strings, skips, todos and method names, but runs() at inventory.mjs:487 accepts it(\"ghost\") called only by an uncalled function, in a recursive-only function and in a describe.skip callback (F8-F10)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "tooling.test.mjs passed 56 tests and mutations m5_func and m6_jsdom_pass each failed exactly the new targeted tests, but no tooling test covers transitive calls, self-recursion or describe.skip."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat 4fe1ab7e6 lists only inventory.mjs and tooling.test.mjs, and git diff --stat 4ab150387..HEAD -- apps packages is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every finding has a heavy-run command, a probe label and the exact check-walk exit status under /tmp/opencode/p4-adv3/, plus the runtime title simulation."
+    }
+  ]
+}

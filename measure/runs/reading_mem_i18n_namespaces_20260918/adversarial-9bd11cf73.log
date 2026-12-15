@@ -1,0 +1,47 @@
+Adversarial pass log for Phase 4: After measurement and review.
+Track reading_mem_i18n_namespaces_20260918. run_id 11369. Round 6, final tooling round.
+HEAD at start: 9bd11cf73effa4b55866b5cd29d20f1f02fdf0f5. Commit 9bd11cf73 changes only inventory.mjs and tooling.test.mjs (19 new tooling tests).
+baseline_sha, phase_base_sha and role_base_sha: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.
+Route: deepseek/deepseek-flash#high.
+Temporary copies only under /tmp/opencode/p4-adv6/. No tracked file changed.
+
+Base in the main checkout: node inventory.mjs --check-walk exited 0 ("check-walk ok: 54 cases in 5 locales pass at one candidate"). node --test tooling.test.mjs exited 0 (112 tests, 112 pass, 0 fail). The copy baseline also exited 0 with 112 tests.
+
+F14 fixed: hooks (beforeEach, beforeAll, afterEach, afterAll) and non-plain test callbacks (it.concurrent, it.fails, it.skipIf(false), it.runIf(true), (it)(), (0, it)()) now reject a ghost it(). Earlier defects stay fixed: probe_round2 ALL_MATCH (57 checks); F6 repro exit 1; F7 pass row exit 1 and covered row exit 0; review-a 20 scenarios held; transitive, recursive, shadowed, it.skip, test.skip, it.todo, xit, xtest, describe.skip and describe.todo cases hold.
+
+Round 6 probes (a) to (f):
+(a) All 33 real patterns exit 0: top-level it; describe and nested describe; loops and forEach; it.each(table); test.each(table); it.only.each; describe.each table and tagged template; helpers called from describe; it.only; it.concurrent, test.concurrent, it.concurrent.each, it.fails, test.fails, it.sequential, it.skipIf(false), it.runIf(true) titles; describe.skipIf(false) and describe.runIf(true); test.extend fixtures with test, describe and test.only; vi.mock and vi.hoisted; beforeEach with helpers plus it. Real patterns appended to the real suite keep the real walk exit 0.
+(b) All false-accept probes exit 1 except recorded F12 limits: ghost it() in hooks, test callbacks, helper functions used only in a test body or hook, it.concurrent, it.fails, it.skipIf(false), it.runIf(true), (it)(), (0, it)(), it.each and nested describe in a test callback; type-only computed property type literal, interface and as-assertion exit 0 (F12); property value typeof it() exits 1; default parameter in an uncalled function or arrow exits 1; default parameter in a called function with an argument passed exits 0 (F12).
+(c) All 21 skipped describe-family forms exit 1: describe.skipIf(true), runIf(false), xdescribe, describe.todo, skip.each, skipIf(true).each, runIf(false).each, todo.each, suite and xsuite variants, concurrent.skip, named helper inside, computed and wrapped skip forms.
+(d) All wrapping forms behave as expected. Wrapped it/test titles exit 0: parentheses, double parentheses, optional call, non-null, as assertion, comma wrapper, it.each and test.each call-on-call. Ghost callbacks exit 1 for every wrapped it/test/beforeEach form, including call-on-call, beforeEach.call, named helper, and all four hooks.
+(e) Performance: 5000 it() calls 0.29 seconds; 200-deep chain 0.21 seconds; 200-node cycle no entry 0.20 seconds (exit 1); cycle with entry 0.21 seconds; 5000 it() calls plus cycle 0.29 seconds. All under 30 seconds.
+(f) End to end: real walk and real suites exit 0. Each of the 13 real covered titles passes alone and all 13 joined pass. Appending each of 45 FAIL patterns as a ghost to the real providers.test.tsx exits 1 when the row names ghost. Five accepted limits exit 0: alias const s = it.skip, xit.each tagged template, type-only computed property, supplied default argument, and describe.skipIf with a non-literal condition.
+
+Tooling mutations: copy baseline 112 of 112 pass. 11 mutations exit 1 with matching failed tests (hook skip, test skip, skipped-suite skip, HOOK_ROOTS, parenthesis unwrap, comma unwrap, concurrent/fails modifiers, xit prefix, skip name, skipIf literal, inspect unary unwrap). 7 mutations leave all 112 tests passing (as-assertion unwrap, non-null unwrap, element-access branch, bench exclusion, modifier whitelist, runIf(false) detection, no-substitution template title) (Nit F15).
+
+AC-6 at HEAD:
+Pin-touching commits in START..HEAD are 906e9da3e3c82b53572c2a01239f915c0a322226 and 4ab1503871d89499d9f3ec3df1151c82046d8859.
+P has 367 lines. test -n P exits 0. The scope grep exits 1 with no output. The catalogue and dependency grep exits 1 with no output.
+Negative control prints fake/path/outside.ts and packages/ac6-negative/package.json.
+The awk filter drops only the exact pin path at the two excepted full SHAs. The pin path at a third SHA, at short SHAs, in other directories, with a prefix, with a suffix, as a middle substring, at an app path and at a measure path all print. An empty line prints nothing.
+
+Retention and checks: tracked captures 0; capture files on disk 4, untracked; tracked track files 25; tracked runs files 100; .gitignore line 57 is measure/runs/. Secret-marker file counts are 0 for all three markers in tracked track and runs files. The apps/packages diff holds only the excepted AC-6 pin. Commit 9bd11cf73 lists only inventory.mjs and tooling.test.mjs. No A4 markers script exists. No A7 banned-term filter exists; AC-6 filter probes preserve other hits. No A5 false claim exists. Walk outcomes: Reading 105 pass; Primary 30 pass and 135 covered.
+
+Findings: no Blocker. Nits F12 (contrived static limits), F13 (conservative rejections) and F15 (mutation test gaps).
+Verdict: pass. Final git status --short has 34 lines, the same as the start state. Temporary copies are under /tmp/opencode/p4-adv6/ only.
+Gate: env PROJECT_TESTS='node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs' python3 measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role adversarial --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --result-file measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-9bd11cf73.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-9bd11cf73.log exited 0 with: "PASS: adversarial-testing gate passed".
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: pass
+run_id: 11369
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: node inventory.mjs --check-walk exit 0 (54 cases in 5 locales); node --test tooling.test.mjs exit 0 (112 tests); 57 round 2 checks; F6/F7 repros; review-a 20 scenarios; 33 real pattern probes; 47 false-accept probes; 21 skipped describe probes; 42 wrapping probes; 5 performance runs under 0.30 s; 13 end-to-end titles and 45 FAIL patterns; 18 tooling mutations; AC-6 probes; retention counts 0
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-9bd11cf73.json, measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-9bd11cf73.log
+plan_updates: none
+known_failures: none blocking; Nits F12, F13 and F15
+handoff: Verdict pass. F14 is fixed. No Blocker. Nits F12 (contrived static limits), F13 (conservative rejections) and F15 (7 mutation survivors in tooling.test.mjs) are listed for the record. Phase 4 tooling may proceed.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "4a10bfc5ec035d53bc9d1544d892eb7eea9276e8",
+  "audited_head_is_head": false,
+  "diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..4a10bfc5ec035d53bc9d1544d892eb7eea9276e8",
+  "phase_diff_range": "4fe1ab7e6c187a7242cb8f1213c7267ce9081815..4a10bfc5ec035d53bc9d1544d892eb7eea9276e8",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "pass",
+  "summary": "Round 5 correctness and architecture audit of the re-review on remediation commit 4a10bfc5e. Verdict pass, no Blocker or Major. HEAD moved from audited head 4a10bfc5e to d8017998c by one status-line change in measure/tracks.md only, so I judge the committed content at 4a10bfc5e. Commit 4a10bfc5e changes only inventory.mjs (+10/-8) and tooling.test.mjs (+17). A4R4-1 is fixed: isSkippedCall covers describe/suite/it/test with .skip or .todo (also .each forms), skipIf(true), runIf(false), xdescribe, xsuite, xit and xtest, and the callback of a normal it() or test() no longer counts as running. Tooling tests pass 93 of 93 at exit 0. --check-walk exits 0 with 54 cases in 5 locales, and all 13 covered titles are accepted. Each of the 13 titles is a direct it() in the describe callback at providers.test.tsx:410. All 19 own negative copies exit 1 with 'is not a test title'; all 14 positive copies exit 0. Real suite patterns hold: helper called from describe callback, helper called from top level, it.each(table)(title, fn), describe.each, forEach callback, beforeEach helper and IIFE all exit 0. The JSDoc matches behavior with minor under-listing (A5R-1 Nit). F7 holds. AC-6 at HEAD: P has 365 lines; nonempty check exits 0; both greps exit 1 with no output; negative control prints. Retention: 100 tracked run files, 25 tracked track files, four captures untracked, tech-debt unchanged.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A5R-1 [Nit] review-a: the JSDoc above suiteTitlesOf at inventory.mjs:479-484 under-lists skipped call forms. The code skips xsuite, suite.skip, suite.todo, .todo.each and skipIf/runIf on it/test as well, while the comment names only xdescribe, .skip.each and describe.skipIf/runIf forms. The listed behavior is correct; the true behavior is a superset. Late round-5 Nit for the Task 4.5 closeout tech-debt list."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned d8017998c4d9e88e7abcaf5bba6ebd608512db23 at audit start. audited_head_sha is 4a10bfc5ec035d53bc9d1544d892eb7eea9276e8. git show --stat d8017998c lists only measure/tracks.md (+1/-1 status line), and git diff 4a10bfc5e..HEAD lists only measure/tracks.md. So I judged the committed content at 4a10bfc5e. git diff --numstat 5f4634506..4a10bfc5e lists only inventory.mjs (+10/-8) and tooling.test.mjs (+17/-0). git log 5f4634506..4a10bfc5e holds only 4a10bfc5e.",
+    "Baseline tests: heavy-run node --test tooling.test.mjs exits 0 with tests 93, pass 93, fail 0. heavy-run node inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. The diff adds 17 covered-row cases to tooling.test.mjs:459-476, including it.skip, test.skip, it.todo, test.todo, xit, xtest, .skip.each forms, named function passed to it.skip, skipIf(true), runIf(false), nested it in it, function only inside it, and positives.",
+    "Fix code: inventory.mjs:506-523 isSkippedCall handles describe, suite, it and test with .skip or .todo (also .each forms), skipIf(true), runIf(false), xdescribe, xsuite, xit and xtest. inventory.mjs:558 skips callback arguments of skipped calls and of normal it()/test() calls. The least fixed point at :545-566 terminates. The 5 accepted static limits in the JSDoc at :466-474 match limit 5 and the code. Limit 6 (nested it inside it) is removed.",
+    "Own copies under /tmp/opencode/p4-review-a5/cases use a copy of the track folder with the real scan captures, the real walk.md with primary:student/home en set to 'covered: jsdom ghost', and copies of the real Primary suites plus a probe appended to providers.test.tsx. Negatives each exit 1 with 'covered title \"ghost\" is not a test title': it.skip callback with named fn, test.skip, it.todo, test.todo, xit, xtest, nested it in it, function called only inside it, named function passed directly to it.skip, named function passed directly to a normal it, describe.skip, describe.todo, xdescribe, it.skip.each, it.skipIf(true), test.runIf(false), transitive uncalled, shadowed local name, shadowed parameter. Positives each exit 0: it.only, test.only, chain from top level, hoisted call, describe.only, describe callback, helper called from describe callback, helper called from top level, it.each(table)(title, fn), describe.each, forEach callback, IIFE, beforeEach callback calling helper, describe.each callback calling helper.",
+    "Real suites: the 13 distinct covered titles of walk.md are all direct it(...) calls inside the single describe('Primary original providers', ...) callback at apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx:410 (it calls at lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133, 1200). source.test.ts holds none of the 13. The describe call is top-level and runs, so its callback runs and each it() title is collected. An own copy with the real suites and each title individually as the covered outcome exits 0 for all 13 titles. No helper in the real suites registers tests through it(), and no test uses it.concurrent or it.fails.",
+    "Modifier question: it.only and test.only count (own copies exit 0). it.concurrent and it.fails titles do not count (own copies exit 1); isTestCallee is unchanged by this commit and its JSDoc at inventory.mjs:459 says any other modifier never counts. F13(vii) of the adversarial round already records this conservative rejection for it.fails.",
+    "JSDoc match: the behavior described at inventory.mjs:479-484 (skipped call callbacks and named arguments do not run; normal it()/test() callback does not run at load; describe, describe.only, describe.each, forEach and map callbacks run) matches the code. A5R-1 notes the under-listed extra skipped forms.",
+    "F7 recheck: own copies under /tmp/opencode/p4-review-a5/cases/f7_pass set the primary:student/home en row to outcome pass and screenshot jsdom; check-walk exits 1 with 'the screenshot \"jsdom\" is valid only for a covered row, not for outcome \"pass\"'. Copy f7_covered sets a covered title and screenshot jsdom; check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'.",
+    "AC-6 recheck at HEAD with START=9dfc80362e74e954e4a92ca7586f939ad086daa1 from baseline.md, using the exact spec formula: P has 365 lines (round 4 had 362, plus 2 files of 4a10bfc5e and measure/tracks.md of d8017998c); test -n \"$P\" exits 0; the scope grep exits 1 with no output; the catalogue/dependency grep exits 1 with no output; the negative control appends packages/ac6-negative/package.json and prints that path with both greps exiting 0.",
+    "Retention and tech-debt: git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 gives 100 files before this round's result files; git ls-files measure/tracks/reading_mem_i18n_namespaces_20260918 gives 25 files; captured-reading.json, captured-primary.json, scan-reading.json and scan-primary.json are untracked. measure/tech-debt.md is unchanged since the phase base and holds no row for this track or NuqsAdapter. The Task 4.5 closeout list stays the earlier list (A2R3-1, A2R3-2, C3R-1, C3R-2, N1, A3R3-1 to A3R3-4, C3R3-1, A4-5, A4-7, A4-8, A4R-1 to A4R-4, missing NuqsAdapter) plus A4R3-2, F12 (F12(i) skipped test callbacks are fixed by 4a10bfc5e; remaining F12 items stand), F13, the accepted static limits 1 to 5 of suiteTitlesOf, and A5R-1. The six 9eed5ed result files are still untracked.",
+    "Scope and late check: git diff --stat 49bbdd65a..4a10bfc5e -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' is empty. Phase 4 round 5 is a re-review of the A4R4-1 fix; A4R4-1 is fixed and withdrawn. A5R-1 is a new late round-5 Nit for tech-debt. No other finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> d8017998c4d9e88e7abcaf5bba6ebd608512db23; git show --stat d8017998c -> measure/tracks.md only; git diff --name-only 4a10bfc5e..HEAD -> measure/tracks.md only",
+    "git diff --numstat 5f4634506..4a10bfc5e -> inventory.mjs 10/8, tooling.test.mjs 17/0",
+    "git diff --stat 49bbdd65a..4a10bfc5e -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' -> empty, exit 0",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node --test \"$T/tooling.test.mjs\"' -> exit 0, tests 93, pass 93, fail 0",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node \"$T/inventory.mjs\" --check-walk' -> exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'",
+    "heavy-run.sh -c 'cd ... && python3 /tmp/opencode/p4-review-a5/run.py' -> 19 negatives exit 1 with 'is not a test title'; 14 positives exit 0; 13 real-title copies exit 0; probe_it_concurrent 1, probe_it_fails 1",
+    "heavy-run.sh -c 'cd ... && python3 /tmp/opencode/p4-review-a5/f7.py' -> f7_pass exit 1, f7_covered exit 0",
+    "AC-6 at HEAD: P lines=365; nonempty_exit=0; scope_grep_exit=1; cat_grep_exit=1; negative control prints packages/ac6-negative/package.json with neg_scope_exit=0 and neg_cat_exit=0",
+    "git ls-files measure/runs/reading_mem_i18n_namespaces_20260918 | wc -l -> 100; git ls-files measure/tracks/reading_mem_i18n_namespaces_20260918 | wc -l -> 25; four captures untracked; measure/tech-debt.md unchanged"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4a10bfc.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4a10bfc.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "inventory.mjs:506-566 rejects all 19 own negative copies and accepts 14 positive copies including real it.each, describe.each and helper-in-describe patterns; it.concurrent and it.fails titles stay rejected as conservative limits."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "tooling.test.mjs adds 17 covered-row cases and passes 93 of 93 at exit 0, and my own copies prove the skip, nested and helper rules with exit 0 and exit 1."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --numstat 5f4634506..4a10bfc5e lists only inventory.mjs and tooling.test.mjs, and the apps/packages diff from 49bbdd65a to 4a10bfc5e is empty except the AC-6 pin."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim has a heavy-run command, exit code, or file:line from inventory.mjs, tooling.test.mjs, providers.test.tsx and /tmp/opencode/p4-review-a5 copies."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+Review A correctness and architecture audit. Run 11364. Track reading_mem_i18n_namespaces_20260918, Phase 4: After measurement and review, round 5.
+Reviewer route: deepseek/deepseek-flash#high.
+Phase base: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. Audited head: 4a10bfc5ec035d53bc9d1544d892eb7eea9276e8.
+Checkout HEAD was d8017998c4d9e88e7abcaf5bba6ebd608512db23. Its only difference from the audited head is one status line in measure/tracks.md. I judged the committed content at 4a10bfc5e.
+
+Summary: Verdict PASS. No Blocker or Major. One Nit A5R-1.
+Commit 4a10bfc5e fixes A4R4-1. It changes only inventory.mjs (+10/-8) and tooling.test.mjs (+17).
+Tooling tests pass 93 of 93 at exit 0. --check-walk exits 0 with 54 cases in 5 locales.
+isSkippedCall covers describe, suite, it and test with .skip or .todo (also .each forms), skipIf(true), runIf(false), xdescribe, xsuite, xit and xtest.
+The callback of a normal it() or test() no longer counts as running, so a nested it() and a function called only inside an it() fail.
+All 13 distinct covered titles are direct it() calls in the describe callback at providers.test.tsx:410, and each is accepted (own copies exit 0).
+Own negative copies (19) all exit 1 with 'is not a test title'. Own positive copies (14) all exit 0.
+it.only and test.only count. it.concurrent and it.fails titles do not count; this is unchanged from before and matches the JSDoc 'any other modifier never count'.
+F7 holds: pass-row jsdom exits 1, covered-row jsdom exits 0.
+AC-6 at HEAD: P has 365 lines; nonempty check exits 0; both greps exit 1 with no output; negative control prints packages/ac6-negative/package.json.
+Retention: 100 tracked run files, 25 tracked track files, four captures untracked, tech-debt.md unchanged.
+
+Checked:
+- Provenance: git show --stat d8017998c lists only measure/tracks.md. git diff 4a10bfc5e..HEAD lists only measure/tracks.md. git diff --numstat 5f4634506..4a10bfc5e lists only inventory.mjs (10/8) and tooling.test.mjs (17/0).
+- A4R4-1 fixed: isSkippedCall at inventory.mjs:506-523; the skip at inventory.mjs:558 guards skipped calls and normal it()/test() calls. The JSDoc limit 6 is removed. Accepted static limits 1 to 5 match the code.
+- Own copies under /tmp/opencode/p4-review-a5/cases:
+  Negatives exit 1: it.skip+named fn, test.skip, it.todo, test.todo, xit, xtest, nested it in it, function only inside it, named fn direct to it.skip, named fn direct to normal it, describe.skip, describe.todo, xdescribe, it.skip.each, it.skipIf(true), test.runIf(false), transitive uncalled, shadowed local, shadowed parameter.
+  Positives exit 0: it.only, test.only, chain from top, hoisted call, describe.only, describe callback, helper from describe callback, helper from top, it.each(table)(title, fn), describe.each, forEach callback, IIFE, beforeEach callback helper, describe.each callback helper.
+  Probes exit 1: it.concurrent, it.fails.
+- Real suites: all 13 covered titles are at providers.test.tsx lines 512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133, 1200, inside describe at line 410. source.test.ts has none. No real helper registers tests through it().
+- Nit comment: matches behavior; A5R-1 notes that the JSDoc under-lists xsuite, suite.skip/todo, .todo.each and skipIf/runIf on it/test.
+- F7: f7_pass exit 1 with 'valid only for a covered row'; f7_covered exit 0.
+- AC-6: P=365 lines; test -n exit 0; scope grep exit 1; catalogue grep exit 1; negative control prints and both greps exit 0.
+- Retention and closeout list: 100 tracked run files; 25 track files; four captures untracked; tech-debt unchanged. Closeout list is the earlier list plus A4R3-2, F12 (F12(i) fixed), F13, accepted static limits 1 to 5, and A5R-1. The six 9eed5ed files remain untracked (A4R-1).
+- Scope: apps/packages diff from 49bbdd65a to 4a10bfc5e is empty except the AC-6 pin. A5R-1 is a late round-5 Nit for tech-debt. No other finding.
+
+Gate: python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4a10bfc.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4a10bfc.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh exited 0 with exact output 'PASS: review-a gate passed'.
+
+MEASURE_AGENT_RESULT
+run_id: 11364
+role: review-a
+status: pass
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: heavy-run tooling.test.mjs exit 0 (93 pass, 0 fail); heavy-run inventory --check-walk exit 0 ('check-walk ok: 54 cases in 5 locales pass at one candidate'); own copies under /tmp/opencode/p4-review-a5: 19 negatives exit 1, 14 positives exit 0, 13 real-title copies exit 0, it.concurrent and it.fails exit 1; F7 f7_pass exit 1, f7_covered exit 0; AC-6 at HEAD P=365 lines, nonempty exit 0, both greps exit 1, negative control prints
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4a10bfc.json; measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4a10bfc.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none blocking. One late Nit A5R-1 for the closeout tech-debt list.
+handoff: Verdict PASS for Review A round 5. A4R4-1 is fixed and withdrawn. HEAD d8017998c differs from audited head 4a10bfc5e only by a measure/tracks.md status line. Route A5R-1 and the earlier closeout list (including A4R3-2, F12, F13 and accepted static limits 1 to 5) to Task 4.5 tech-debt. Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4a10bfc.json. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

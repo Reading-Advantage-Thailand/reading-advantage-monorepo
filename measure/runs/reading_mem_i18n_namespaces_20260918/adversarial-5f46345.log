@@ -1,0 +1,55 @@
+Adversarial pass log for Phase 4: After measurement and review.
+Track reading_mem_i18n_namespaces_20260918. run_id 11363. Round 4.
+HEAD at start: 5f4634506a9a592ba17c6c9b3f3fa76bdb04ff76.
+baseline_sha, phase_base_sha and role_base_sha: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.
+Route: deepseek/deepseek-flash#high.
+Temporary copies only under /tmp/opencode/p4-adv4/. No tracked file changed.
+
+Base: node measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs --check-walk exited 0 ("check-walk ok: 54 cases in 5 locales pass at one candidate"; Reading 105 rows pass; Primary 30 pass and 135 covered).
+Base: node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs exited 0 (76 tests passed, 0 failed).
+
+Round 3 findings:
+F8 fixed: transitive calls, chains and a template call inside an uncalled function exit 1.
+F9 fixed: conditional, self and mutual recursion-only functions exit 1.
+F10 fixed: describe.skip, describe.todo, xdescribe, describe.skip.each and describe.skipIf(true) callbacks exit 1.
+A4R3-1 fixed: shadowed const and shadowed parameter cases exit 1.
+F6 and F7 stayed fixed: the uncalled-function repro exits 1; a pass row with jsdom exits 1.
+All 57 round 2 scenario checks and 6 extra round 3 probes matched.
+
+New reachability attacks (a) to (m):
+Held: same-name functions in different scopes (inner shadow, uncalled outer, catch parameter, for-of binding, class name, local arrow). Singleton function expression called only from a never-called object arrow or method. typeof, ReturnType, generic type, declare query, type predicate and type assertion. Optional call f?.(), (f)?.(), f<string>() and optional call in an uncalled function. Default parameter in an uncalled function, arrow or method. Unread getter, unwritten setter, class accessors, async generator and generator declarations never called. Export default f() call, IIFE, reference and uncalled arrow. Imported binding calls with nested local ghost names. Value references in uncalled calls, arrays, returns, void, export list and shorthand properties. describe.skipIf(true), runIf(false), .each variants, concurrent.skipIf(true), concurrent.skip, xdescribe.concurrent, describe.todo.each, skipIf(false) and runIf(true).
+Accepted non-running titles (Nits): skipped test callbacks for it.skip, test.skip, test.todo, xit, xtest, it.skip.each, test.skip.each and it.concurrent.skip accept a ghost it() (runtime titles=[]); computed property in a type literal or interface (TypeScript semantic error); async generator called without .next(); supplied default argument; instance class field initializer; dead control flow (switch dead case, while false, 0 ternary, env branch, code after top-level return, false && f(), true || f(), false && IIFE); value passed to a call that never invokes it; describe.skipIf with a non-literal condition; describe["skip"]; duplicate block-scoped function declarations (TypeScript duplicate function error).
+Conservative rejections (Nits): (0, f)(), (0, arrow)(), f!(), top-level getter read o.x, called object literal arrow o.run(), decorator reference @f and method decorator @f(), new Promise executor, it.fails and test.fails titles, and the illegal duplicate import plus function declaration.
+
+Performance: 5000 it() calls 0.29 seconds (exit 0); 200-deep chain with entry 0.21 seconds (exit 0); 200 cycle without entry 0.21 seconds (exit 1); 200 cycle with entry 0.21 seconds (exit 0); 5000 it() calls plus 200-deep chain 0.30 seconds (exit 0). No cycle hung.
+
+Tooling test mutations: copy baseline exited 0 with 76 tests. Mutations that always run, disable skipped describes, disable skipIf, swap skipIf true/false, remove symbol lookup, disable named callback arguments, disable IIFEs and disable the jsdom pass rule each exited 1 with matching failures. A mutation that removed the redundant contains() guard exited 0.
+
+AC-6 at HEAD:
+Pin-touching commits in START..HEAD are 906e9da3e3c82b53572c2a01239f915c0a322226 and 4ab1503871d89499d9f3ec3df1151c82046d8859.
+P has 362 lines. test -n P exits 0. The scope grep exits 1 with no output. The catalogue and dependency grep exits 1 with no output.
+Negative control prints fake/path/outside.ts and packages/ac6-negative/package.json.
+The awk filter drops only the exact pin path at the two excepted full SHAs. The pin path at a third SHA, at short SHAs, in other directories, with a prefix, with a suffix and as a middle substring all print. App and measure paths print at an excepted commit. An empty line prints nothing.
+
+Retention and checks: tracked captures 0; capture files on disk 4, untracked; tracked track files 25; tracked runs files 100; .gitignore line 57 is measure/runs/. Secret-marker file counts are 0 for all three markers in tracked track and runs files. The apps/packages diff holds only the excepted AC-6 pin. Commit 5f4634506 lists only inventory.mjs and tooling.test.mjs. No A4 markers script exists. No A7 banned-term filter exists; AC-6 filter probes preserve other hits. No A5 false claim exists.
+No markers-consistent check exists in this track (A4 not applicable).
+
+Findings: no Blocker. F12 Nit (static limits), F13 Nit (conservative rejections).
+Verdict: pass. No production or test file changed.
+Gate: role-gate exited 0 with "PASS: adversarial-testing gate passed". PROJECT_TESTS ran node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs and reported no failure.
+Handoff: accept Phase 4. Nits are recorded for later hardening; no Green fix is required. Temporary copies are under /tmp/opencode/p4-adv4/ only.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: pass
+run_id: 11363
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: node inventory.mjs --check-walk exit 0 (54 cases in 5 locales); node --test tooling.test.mjs exit 0 (76 tests); 57 round 2 scenario checks; 6 extra round 3 probes; 110 round 4 reachability probes; 12 perf runs; 9 tooling mutations in copies; AC-6 probes; retention counts 0
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-5f46345.json, measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-5f46345.log
+plan_updates: none
+known_failures: F12 and F13 Nits only (static limits and conservative rejections); F6, F7, F8, F9, F10 and A4R3-1 fixed by commits 4fe1ab7e6 and 5f4634506
+handoff: Verdict pass. Accept Phase 4. Nits are listed in F12 and F13; no Green fix is required. Temporary copies are under /tmp/opencode/p4-adv4/ only; no tracked file changed.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

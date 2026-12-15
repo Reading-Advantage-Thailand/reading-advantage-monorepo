@@ -1,0 +1,43 @@
+Adversarial pass log for Phase 4: After measurement and review.
+Track reading_mem_i18n_namespaces_20260918. run_id 11353.
+HEAD at start: 9eed5ed348d010f13f676ec9a82363b31726c2d7.
+baseline_sha, phase_base_sha and role_base_sha: 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7.
+Route: deepseek/deepseek-flash#high.
+Temporary copies only under /tmp/opencode/p4-adv/. No tracked file changed.
+
+Base: node measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs --check-walk exited 0 ("check-walk ok: 54 cases in 5 locales pass at one candidate").
+Base: node --test measure/tracks/reading_mem_i18n_namespaces_20260918/tooling.test.mjs exited 0 (31 tests passed).
+
+Requested attacks:
+1. Covered title from a skipped, commented or string-only test: held for it.skip, test.skip and it.todo (exit 1, "is not a test title"). BROKEN for a line comment, block comment, single-quoted string, double-quoted string and template literal (each exit 0, "check-walk ok"). Finding F1.
+2. Covered row for a Reading case: held (exit 1, "a covered outcome is allowed only for a Primary row").
+3. Covered row with an unmatched redirect: held for "no" (exit 1, "needs a matched signed-out redirect"). Observation: "yes but mismatched final URL" exited 0. Finding F3.
+4. Prefix and substring titles: held (each exit 1, "is not a test title").
+5. SHAs: held for two SHAs without the proof line (exit 1), a proof line naming a different pair (exit 1), and three SHAs (exit 1, "more than two candidate SHAs"). Observation: reversed proof-line order exited 0. Finding F4.
+6. Duplicate row (exit 1, "duplicate walk rows for primary:unauthorized@en"), missing locale (exit 1, "walk.md lacks primary:[unknown] in th"): held. Observation: empty Screenshot cell exited 0. Finding F5.
+7. AC-6: P at HEAD has 350 lines. grep1 exits 0 and prints packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json; grep2 exits 1 with no output. Negative control with packages/ac6-negative/package.json added to a copy of P: grep1 exits 0 and prints the pin path and the fake path; grep2 exits 0 and prints the fake path. Exception filter: other directory packages/other/analyzer-reconciliation.v2.json at rev 906e9da3e is reported; real pin path at rev 906e9da3e is removed; real pin path at rev deadbeef is reported. Commits touching the pin path in START..HEAD are 4ab15038 and 906e9da3e. Spec exception names only 906e9da3e, so real AC-6 fails at HEAD (grep1 exit 0 with output). Finding F2. The filter itself held.
+8. tooling.test.mjs can fail: a /tmp copy of inventory.mjs with the covered title membership check disabled made node --test tooling.test.mjs exit 1 (30 pass, 1 fail at "fails a covered row with a title that is not in the suites"). No tooling test covers skipped, commented or string-only titles (supports F1).
+9. Retention: git ls-files shows 0 of the four captures (captured-reading.json, captured-primary.json, scan-reading.json, scan-primary.json; all untracked). Counts in measure/runs/reading_mem_i18n_namespaces_20260918: private_key 0, PEM BEGIN marker 0, PRIVATE KEY substring 0.
+
+A4: no markers-consistent script exists in this track's Phase 4 tooling (not applicable).
+A7: AC-6 filter keeps other-directory and other-commit pin paths and removes only the exact path at commit 906e9da3e.
+A5: plan Task 4.3 check-walk claim verified exit 0. Plan Task 4.2 and after.md say AC-6 passed at 49bbdd65a/420d697c, but AC-6 fails at HEAD 9eed5ed (F2).
+
+Findings: F1 Blocker, F2 Blocker, F3 Major, F4 Nit, F5 Nit.
+Verdict: fail. No production or test file changed.
+Gate: role-gate exited 1 only with "FAIL: audit status must be pass, got 'fail'" plus the F1 and F2 text. PROJECT_TESTS reported no failure.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: fail
+run_id: 11353
+track: reading_mem_i18n_namespaces_20260918
+phase: Phase 4: After measurement and review
+commits: none
+tests_run: node inventory.mjs --check-walk exit 0 (54 cases in 5 locales); node --test tooling.test.mjs exit 0 (31 tests); 18 walk-attack scenarios run in /tmp copies (attack1 comments/strings accepted, skips/todos rejected; attacks 2,4,5,6 held; attack3 "no" held, "yes but mismatched" accepted; attack7 AC-6 grep1 exits 0 with pin path from 4ab15038, negative control and exception probes held; attack8 mutated tooling.test exit 1; attack9 retention counts 0)
+files_changed: measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-9eed5ed.json, measure/runs/reading_mem_i18n_namespaces_20260918/adversarial-9eed5ed.log
+plan_updates: none
+known_failures: F1 inventory.mjs --check-walk accepts covered titles inside comments or string literals; F2 AC-6 fails at HEAD 9eed5ed because commit 4ab15038 changed the pin path outside the exception named by spec AC-6; F3 redirect-match check accepts a value starting with "yes" (nonblocking); F4 reversed proof-line order accepted (nonblocking); F5 empty Screenshot cell accepted (nonblocking)
+handoff: Verdict fail. Route F1 to Green with the fix text in blocking_findings (strip comments/strings or parse suites before title matching; add tooling tests). F2 needs a spec/plan decision: name commit 4ab15038 as a permitted V2 pin refresh or revert it, then rerun AC-6 at HEAD and update after.md/plan Task 4.2. Temporary copies are under /tmp/opencode/p4-adv/ only; no tracked file changed.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

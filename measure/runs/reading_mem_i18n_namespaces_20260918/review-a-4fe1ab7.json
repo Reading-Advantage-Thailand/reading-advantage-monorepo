@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "fail",
+  "track_id": "reading_mem_i18n_namespaces_20260918",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "Phase 4: After measurement and review",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "baseline_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "audited_head_sha": "4fe1ab7e6c187a7242cb8f1213c7267ce9081815",
+  "audited_head_is_head": true,
+  "diff_range": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..4fe1ab7e6c187a7242cb8f1213c7267ce9081815",
+  "phase_diff_range": "530851c4259687abb3ebfb0c7edbbb70230bd665..4fe1ab7e6c187a7242cb8f1213c7267ce9081815",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "fail",
+  "summary": "Round 3 correctness audit. Verdict fail: one Blocker. Commit 4fe1ab7e6 changes only inventory.mjs (+25/-1) and tooling.test.mjs (+31). Tooling tests pass 56 of 56 at exit 0, --check-walk exits 0 with 54 cases in 5 locales, all 13 covered titles exist in providers.test.tsx inside the describe callback, F7 is fixed, and AC-6 exits as specified at HEAD (P has 360 lines, nonempty check exit 0, both greps exit 1 with no output, negative control prints). The F6 fix is incomplete. suiteTitlesOf still accepts a covered title from an it() inside a function that never runs when the function is called only from another uncalled function, only by a recursive self-call, or when a different binding shadows its name. My copies for those three cases exit 0 with ghost accepted. This defect is in the lines added by 4fe1ab7e6, so re-review scope applies and it is not a late tech-debt finding. The class-method case is rejected (safe), the async arrow behaves correctly, and a callback argument of an executing call is accepted by design. No other Blocker or Major.",
+  "blocking_findings": [
+    "A4R3-1 [Blocker] review-a: inventory.mjs suiteTitlesOf still accepts a covered title from an it() or test() inside a function that never runs. collectCalls at inventory.mjs:479-483 adds every identifier callee in the file, including calls inside uncalled functions and self-calls. runs at inventory.mjs:487-494 returns calledNames.has(name) without checking that the call site itself runs or that the name resolves to that declared binding. Repro under /tmp/opencode/p4-review-a3: copies of walk.md, walk-fixtures.md and both scans with primary:student/home en outcome set to 'covered: jsdom ghost' exit 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate' for three suites: transitive_uncalled ('function outer() { inner(); } function inner() { it(\"ghost\", () => {}); }'), recursive_only ('function register() { it(\"ghost\", () => {}); register(); }'), and shadowed_name ('function register() { it(\"ghost\", () => {}); } function other() { const register = () => {}; register(); }'). A missing test title passes AC-5, the same F6 vacuous-pass class. This is a defect in the lines added by 4fe1ab7e6, so the re-review scope rule keeps it blocking. Rationale: the check must reject a title that no module-load execution registers. Fix: compute reachable functions by least-fixpoint from top-level statements in inventory.mjs:477-498, or drop the named-function branch so only callbacks and IIFEs count; at minimum make collectCalls ignore call sites whose enclosing functions are uncalled, ignore self-calls, and resolve shadowed bindings; add tooling.test.mjs cases for transitive, recursive-only and shadowed cases."
+  ],
+  "nonblocking_findings": [
+    "A4R3-2 [Nit] review-a: suiteTitlesOf rejects an it() inside a class method even when the method is called. My class_method copy ('class Suite { register() { it(\"ghost\", () => {}); } } new Suite().register();') exits 1 with 'covered title \"ghost\" is not a test title'. isFunctionLike at inventory.mjs:485 includes MethodDeclaration, but runs at :487-494 derives a name only for FunctionDeclaration and VariableDeclaration, so the method never counts as called. This is safe (no false accept) and no real suite uses this form, but it is a false rejection. Rationale: the docstring at inventory.mjs:457 claims every enclosing function must run; a called method does run. Fix: resolve the MethodDeclaration name and accept a call to that name, or state the class-method limit in the JSDoc and add a tooling test that records the rejection."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 4fe1ab7e6c187a7242cb8f1213c7267ce9081815 at audit start, equal to audited_head_sha. phase_base_sha, baseline_sha and role_base_sha are 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7. git diff --stat 530851c42..HEAD lists only measure/tracks/reading_mem_i18n_namespaces_20260918/inventory.mjs (+25/-1) and tooling.test.mjs (+31), 2 files changed, 56 insertions, 1 deletion.",
+    "F6 implementation: inventory.mjs:477-498 adds collectCalls, unwrap, isFunctionLike, runs and registers. registers loops over call.parent ancestors and requires runs for every FunctionDeclaration, FunctionExpression, ArrowFunction and MethodDeclaration. A call passes when the enclosing function is a CallExpression argument or expression, or when its name appears in calledNames.",
+    "F6 edge results (heavy-run python runner invoking node inventory.mjs --check-walk --dir /tmp/opencode/p4-review-a3/fix --suites /tmp/opencode/p4-review-a3/suites/<case>): comment_string exit 1 (ghost rejected); async_arrow_uncalled exit 1; method_same_name exit 1; class_method exit 1; shadowed_name exit 0 (ghost accepted); transitive_uncalled exit 0 (ghost accepted); recursive_only exit 0 (ghost accepted); async_arrow_called exit 0 (ghost accepted); callback_noninvoking ('function store(cb) {} store(() => { it(\"ghost\", () => {}); });') exit 0 (callback argument of a call, accepted by the stated rule). The three exit-0 cases in the middle are the Blocker A4R3-1.",
+    "Real record and suites: heavy-run node --test tooling.test.mjs exits 0 with tests 56, pass 56, fail 0. heavy-run node inventory.mjs --check-walk exits 0 with 'check-walk ok: 54 cases in 5 locales pass at one candidate'. All 13 distinct covered titles in walk.md exist as it() calls at providers.test.tsx:512, 635, 738, 803, 827, 847, 867, 919, 961, 1000, 1086, 1133 and 1200, inside the describe callback at line 410. No title is inside an uncalled helper.",
+    "New tooling tests: tooling.test.mjs:441-462 adds nine cases (uncalled function, uncalled arrow, nested uncalled, called named function, called const arrow, IIFE, describe callback, forEach callback, top-level loop/if). tooling.test.mjs:521-542 adds the jsdom pass-row rejection and covered-row acceptance. The tests are meaningful: each expectOk=false case fails if suiteTitlesOf accepts ghost, and each expectOk=true case fails if it rejects ghost. They miss the transitive, recursive-only and shadowed cases of A4R3-1.",
+    "F7 fixed: check-walk at inventory.mjs:585-587 rejects a jsdom screenshot when the outcome does not start with 'covered: jsdom '. My own copies under /tmp/opencode/p4-review-a3: f7-pass (reading:student/read en screenshot jsdom, outcome pass) exits 1 with 'the screenshot \"jsdom\" is valid only for a covered row, not for outcome \"pass\"'; f7-covered (primary:student/home en screenshot jsdom, covered outcome) exits 0 with 'check-walk ok'.",
+    "AC-6 recheck at HEAD: P has 360 lines; test -n \"$P\" exits 0; scope grep exits 1 with no output; catalogue/dependency grep exits 1 with no output; the negative control with packages/ac6-negative/package.json appended prints that path and both greps exit 0. The only files changed since 530851c42 are measure/ track files (inventory.mjs and tooling.test.mjs), so both greps stay empty.",
+    "Retention and tech-debt: 100 run files remain tracked and 25 track files remain tracked. The four captures (captured-reading.json, captured-primary.json, scan-reading.json, scan-primary.json) remain untracked and not ignored. measure/tech-debt.md is unchanged from round 2 and still has no row for this track and no NuqsAdapter row. git diff --stat 49bbdd65a..HEAD -- apps packages excluding analyzer-reconciliation.v2.json is empty.",
+    "Late check: the phase is round 3. A4R3-1 is a defect in the lines that remediation commit 4fe1ab7e6 added (inventory.mjs:479-483 and :493), so the re-review scope rule reports it as blocking and it is not a new late finding sent to tech-debt. A4R3-2 is a nonblocking Nit. No other finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 4fe1ab7e6c187a7242cb8f1213c7267ce9081815",
+    "git diff --stat 530851c42..HEAD -> inventory.mjs (+25/-1), tooling.test.mjs (+31); 2 files changed, 56 insertions(+), 1 deletion(-)",
+    "git diff --stat 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7..HEAD -- apps packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' -> empty, exit 0",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node --test \"$T/tooling.test.mjs\"' -> exit 0, tests 56, pass 56, fail 0",
+    "heavy-run.sh -c 'T=measure/tracks/reading_mem_i18n_namespaces_20260918; node \"$T/inventory.mjs\" --check-walk' -> exit 0, 'check-walk ok: 54 cases in 5 locales pass at one candidate'",
+    "heavy-run.sh -c 'python3 /tmp/opencode/p4-review-a3/run_cases.py' -> 9 own edge cases: comment_string exit 1, shadowed_name exit 0, transitive_uncalled exit 0, class_method exit 1, recursive_only exit 0, async_arrow_uncalled exit 1, async_arrow_called exit 0, method_same_name exit 1, callback_noninvoking exit 0",
+    "heavy-run.sh -c 'python3 /tmp/opencode/p4-review-a3/run_f7.py' -> f7-pass exit 1 (jsdom screenshot on pass row rejected), f7-covered exit 0 (jsdom screenshot on covered row accepted)",
+    "AC-6 at HEAD: P lines=360; test -n \"$P\" exit 0; scope grep exit 1 no output; catalogue grep exit 1 no output; negative control both greps exit 0 printing packages/ac6-negative/package.json",
+    "git ls-files measure/runs/... -> 100; git ls-files measure/tracks/... -> 25; four track captures untracked; measure/tech-debt.md unchanged and holds no row for this track",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-a --track reading_mem_i18n_namespaces_20260918 --phase 'Phase 4: After measurement and review' --baseline 49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7 --result-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4fe1ab7.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4fe1ab7.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -> exit 1, exact output starts 'FAIL: audit status must be pass, got 'fail'; A4R3-1 [Blocker] review-a: ...' (a failing audit cannot pass the review-a gate)"
+  ],
+  "changed_files": [
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4fe1ab7.json",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/review-a-4fe1ab7.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "inventory.mjs:479-494 still accepts a ghost it() title from an uncalled transitive, recursive-only or shadowed-name function (three own copies exit 0), while F7 and AC-6 pass at HEAD."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "tooling.test.mjs:441-462 and :521-542 add real failing-capable cases and pass 56 of 56, but they do not cover the transitive, recursive-only or shadowed-name paths that still accept ghost."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 530851c42..HEAD shows only inventory.mjs and tooling.test.mjs, and 49bbdd65a..HEAD has no app or package change outside the excepted AC-6 pin."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every claim has a command result (heavy-run 56/56, check-walk exit 0, 9 edge-copy exit codes, AC-6 P=360) and file:line, though the new JSDoc at inventory.mjs:457 claims more than the code enforces."
+    }
+  ]
+}
