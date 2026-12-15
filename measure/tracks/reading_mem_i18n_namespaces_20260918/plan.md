@@ -319,7 +319,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Compare visible headings with source labels. Record each result and screenshot path in `walk.md`.
   - Record any empty labels or raw keys in `baseline.md`.
   - Run `node "$T/inventory.mjs" --check-walk`. Require exit zero before closeout.
-- [ ] Task 4.4: Review evidence and exclude temporary captures from the commit.
+- [x] Task 4.4: Review evidence and exclude temporary captures from the commit. e0ec0fa9a
+  - Evidence: reports retained by forced add; temporary captures stay untracked
   - Retain the reports, mutation results and candidate links. Repeat affected checks after remediation.
 - [x] Task: Measure - User Manual Verification 'Phase 4: After measurement and review' (Protocol in workflow.md). 2d69589a5
   - Evidence: agent browser record walk.md, th and vi rows of sign-in, student read and not-found in both apps; no new raw key, empty label, login redirect after authentication or error overlay
