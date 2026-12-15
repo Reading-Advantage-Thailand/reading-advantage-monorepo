@@ -315,6 +315,50 @@ describe("inventory.mjs --check-walk", () => {
     assert.equal(r.code, 0, r.text);
   });
 
+  describe("candidate SHAs", () => {
+    const CAND = "c".repeat(40);
+    const THIRD = "e".repeat(40);
+    const proof = (candidate, head) => `Candidate code identity: ${candidate} equals ${head} in apps and packages except packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (git diff --stat empty)`;
+    const twoShas = (id) => (id.startsWith("primary:") ? CAND : REV);
+    const withLine = (dir, line) => write(dir, "walk.md", `${readFileSync(join(dir, "walk.md"), "utf8")}\n${line}\n`);
+
+    it("passes one SHA without a proof line", () => {
+      const dir = setup();
+      walk(dir);
+      assert.equal(check(dir).code, 0, check(dir).text);
+    });
+
+    it("passes two SHAs when one proof line names the candidate and the tested HEAD", () => {
+      const dir = setup();
+      walk(dir, { sha: twoShas });
+      withLine(dir, proof(CAND, REV));
+      const r = check(dir);
+      assert.equal(r.code, 0, r.text);
+    });
+
+    it("fails two SHAs without a proof line, and with a proof line for another pair", () => {
+      const dir = setup();
+      walk(dir, { sha: twoShas });
+      const none = check(dir);
+      assert.notEqual(none.code, 0);
+      assert.match(none.text, /more than one candidate SHA/);
+      assert.match(none.text, /Candidate code identity/);
+      withLine(dir, proof(CAND, THIRD));
+      const other = check(dir);
+      assert.notEqual(other.code, 0);
+      assert.match(other.text, /more than one candidate SHA/);
+    });
+
+    it("fails three SHAs even with a proof line", () => {
+      const dir = setup();
+      walk(dir, { sha: (id) => (id.startsWith("primary:") ? CAND : id === "reading:student/read" ? THIRD : REV) });
+      withLine(dir, proof(CAND, REV));
+      const r = check(dir);
+      assert.notEqual(r.code, 0);
+      assert.match(r.text, /more than two candidate SHAs/);
+    });
+  });
+
   it("fails a revision mismatch, a missing locale, a failed case and an empty record", () => {
     const dir = setup();
     walk(dir, { sha: (id) => (id === "reading:student/read" ? "d".repeat(40) : REV) });

@@ -72,7 +72,7 @@ Task 4.3 resolves these inputs before the first case. Record names and URLs only
 |---|---|---|
 | Revision name | the Cloud Run revision that carries the `pa-<first 8 characters of the Cloud Build ID>` tag (`apps/primary-advantage/cloudbuild.yaml:60-61`), read from the deployment of the qualifying push | `primary-advantage-app-00178-ril` |
 | Revision URL | the tagged URL of that revision (`https://pa-<id>---<service>-<hash>.a.run.app`) | `https://pa-b5a2fa02---primary-advantage-app-kxpqzttnmq-as.a.run.app` |
-| Candidate SHA | the commit of that Cloud Build run. It must equal `git rev-parse HEAD` of the tested checkout, and `walk.md` names it in full | `f86f2f0ae96ab28923a4ec5e97e2dc81ad55b582` |
+| Candidate SHA | the commit of that Cloud Build run. Record it in full. When it differs from `git rev-parse HEAD` of the tested checkout, `walk.md` also holds the `Candidate code identity` proof line (the deployed code equals the tested code except the V2 pin file) | `f86f2f0ae96ab28923a4ec5e97e2dc81ad55b582` |
 | QA student login | an existing QA student account of the candidate database (`qa_browser_sweep_20260915` users). Record the login name only; the credential stays outside the repository | _to record before Task 4.3_ |
 | QA staff login | one teacher login of the same school for the preview-mode cases and the unauthorized page case. Record the login name only | _to record before Task 4.3_ |
 

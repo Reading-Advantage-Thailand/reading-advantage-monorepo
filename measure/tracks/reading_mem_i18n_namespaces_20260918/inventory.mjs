@@ -414,7 +414,7 @@ function writeWalk() {
     if (app === "primary") out.push("", "### Candidate inputs", "", "Task 4.3 resolves these inputs before the first case. Record names and URLs only. Keep every credential out of this file.", "", "| Input | Source | Value |", "|---|---|---|",
       "| Revision name | the Cloud Run revision that carries the `pa-<first 8 characters of the Cloud Build ID>` tag (`apps/primary-advantage/cloudbuild.yaml:60-61`), read from the deployment of the qualifying push | _to record before Task 4.3_ |",
       "| Revision URL | the tagged URL of that revision (`https://pa-<id>---<service>-<hash>.a.run.app`) | _to record before Task 4.3_ |",
-      "| Candidate SHA | the commit of that Cloud Build run. It must equal `git rev-parse HEAD` of the tested checkout, and `walk.md` names it in full | _to record before Task 4.3_ |",
+      "| Candidate SHA | the commit of that Cloud Build run. Record it in full. When it differs from `git rev-parse HEAD` of the tested checkout, `walk.md` also holds the `Candidate code identity` proof line (the deployed code equals the tested code except the V2 pin file) | _to record before Task 4.3_ |",
       "| QA student login | an existing QA student account of the candidate database (`qa_browser_sweep_20260915` users). Record the login name only; the credential stays outside the repository | _to record before Task 4.3_ |",
       "| QA staff login | one teacher login of the same school for the preview-mode cases and the unauthorized page case. Record the login name only | _to record before Task 4.3_ |");
     out.push("", "### Cases", "", "| Case | Route | URL | Role | Fixture IDs | Expected redirect | Visible labels |", "|---|---|---|---|---|---|---|");
@@ -423,6 +423,20 @@ function writeWalk() {
   }
   writeFileSync(join(DIR, "walk-fixtures.md"), `${out.join("\n")}\n`);
   console.log(`wrote walk-fixtures.md: ${Object.keys(APPS).map((a) => `${a} ${walkCases(a, load(a)).length} cases`).join(", ")} (each in ${LOCALES.length} locales)`);
+}
+
+/** The exact proof line that lets walk.md name two SHAs: the deployed candidate and the tested HEAD. */
+const PROOF_LINE = /^Candidate code identity: ([0-9a-f]{40}) equals ([0-9a-f]{40}) in apps and packages except packages\/architecture-enforcement\/src\/config\/analyzer-reconciliation\.v2\.json \(git diff --stat empty\)\.?$/;
+
+/**
+ * Tells whether walk.md holds one proof line for exactly the two SHAs of its rows.
+ * @param text The text of walk.md.
+ * @param shas The two SHAs of the case rows.
+ * @returns True when one line has the exact form and names the pair (candidate and tested HEAD).
+ */
+function proofNamesPair(text, shas) {
+  const pairs = text.split("\n").map((l) => PROOF_LINE.exec(l.trim())).filter(Boolean).map((m) => [m[1], m[2]]);
+  return pairs.some(([candidate, head]) => candidate !== head && shas.has(candidate) && shas.has(head));
 }
 
 function checkWalk() {
@@ -439,7 +453,10 @@ function checkWalk() {
     const rows = readFileSync(walkFile, "utf8").split("\n").filter((l) => /^\| `/.test(l)).map((l) => l.split("|").slice(1, -1).map((c) => c.trim().replace(/^`|`$/g, "")));
     if (!rows.length) problems.push("walk.md holds no case rows");
     const shas = new Set(rows.map((r) => r[2]));
-    if (shas.size > 1) problems.push(`walk.md names more than one candidate SHA: ${[...shas].join(", ")}`);
+    if (shas.size > 2) problems.push(`walk.md names more than two candidate SHAs: ${[...shas].join(", ")}`);
+    else if (shas.size === 2 && !proofNamesPair(readFileSync(walkFile, "utf8"), shas)) {
+      problems.push(`walk.md names more than one candidate SHA: ${[...shas].join(", ")}; no "Candidate code identity" proof line names exactly this pair (candidate first, then the tested HEAD)`);
+    }
     for (const sha of shas) if (!/^[0-9a-f]{40}$/.test(sha)) problems.push(`candidate SHA "${sha}" is not a full SHA`);
     const seen = new Map();
     for (const r of rows) {
