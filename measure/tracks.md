@@ -52,7 +52,7 @@ This file tracks all major tracks for the project.
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
-- [ ] **Track: Subject skin packs (Math, Zhongwen)** *(subject_skin_packs_20261215)* — *Queued: starts when the Forge wave 1 art is in ~/Desktop/handoff/subject-themes/art/; the folder holds no file at 2026-12-15; due 2027-01-22* *Link: [./tracks/subject_skin_packs_20261215/](./tracks/subject_skin_packs_20261215/)*
+- [ ] **Track: Subject skin packs (Math, Zhongwen)** *(subject_skin_packs_20261215)* — *Started 2026-12-15: the Forge wave 1 art arrived in ~/Desktop/handoff/subject-themes/art/ that day (110 files: 95 art files (44 Math, 51 Zhongwen), 12 manifest files, 2 check tables and the README); the card starts now and builds its own pack tree from that art; due 2027-01-22* *Link: [./tracks/subject_skin_packs_20261215/](./tracks/subject_skin_packs_20261215/)*
   *Add the Math and Zhongwen subject skin packs to the Chibi Quest skin as data and components, behind a preview flag in Primary Advantage.*
 
 
