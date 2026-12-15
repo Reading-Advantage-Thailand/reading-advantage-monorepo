@@ -52,7 +52,7 @@ This file tracks all major tracks for the project.
 
 - [ ] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08; waiting for the owner's team; 1.1 done (audit log read, one laptop proxy on Thai mobile networks); dated default: the PM disables the key on 2026-12-16 if nobody is named; then 1.2 to 1.4. Dated wait: task 1.1c on 2026-12-16 (no owner named by then: the key is disabled, never deleted).* *Link: [./tracks/cloudsql_proxy_key_20261208/](./tracks/cloudsql_proxy_key_20261208/)*
 
-- [~] **Track: Subject skin packs (Math, Zhongwen)** *(subject_skin_packs_20261215)* — *In progress: Phase 3 pass 3B; Red done at 893cd310f; Green starts when a model route outside the Red family is free (quota window); due 2027-01-22* *Link: [./tracks/subject_skin_packs_20261215/](./tracks/subject_skin_packs_20261215/)*
+- [~] **Track: Subject skin packs (Math, Zhongwen)** *(subject_skin_packs_20261215)* — *In progress: Phase 3 pass 3B Green done at e8b81d399 (Tasks 3.12 to 3.15 closed); the Phase 3 reviews A, B and C start when a model route outside the Claude and DeepSeek families is free (quota wait running since 2026-12-15); due 2027-01-22* *Link: [./tracks/subject_skin_packs_20261215/](./tracks/subject_skin_packs_20261215/)*
   *Add the Math and Zhongwen subject skin packs to the Chibi Quest skin as data and components, behind a preview flag in Primary Advantage.*
 
 
