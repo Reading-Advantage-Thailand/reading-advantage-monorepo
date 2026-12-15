@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "run_id": 11319,
+  "role": "jr-green",
+  "status": "partial",
+  "summary": "Task 4.2 passed. The phase remains open.",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "420d697c5fe0a34f143c9d62f4b96c7fbde30f53",
+  "head_at_gate": "faa01efa8921fdfe8945a1c63251619154be94b1",
+  "commits": [
+    "04190ab4f",
+    "faa01efa8"
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "AC-6 passed, including the negative control.",
+    "after.md quotes the successful regression commands.",
+    "The role gate exited 1 for open phase tasks."
+  ],
+  "changed_files": [
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/after.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ],
+  "retry_recommendation": "Repeat the gate after manual verification.",
+  "confidence": "high"
+}
