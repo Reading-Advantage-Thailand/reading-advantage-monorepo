@@ -11,6 +11,46 @@
 .dark .subject-backdrop--day { display: none; }
 .dark .subject-backdrop--night { display: block; }
 
+/* The two Zhongwen font subsets (FR-4, D-7). The browser fetches a face only when a character in its range shows.
+   The hanzi face takes the CJK ranges and the Latin face takes the Latin and pinyin ranges. */
+@font-face {
+  font-family: "Subject Noto Sans SC";
+  src: url("/rpg/subjects/zhongwen/fonts/noto-sans-sc-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Subject Noto Sans";
+  src: url("/rpg/subjects/zhongwen/fonts/noto-sans-latin-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0100-017F, U+01CD-01DC, U+0261, U+0300-0304, U+030C;
+}
+
+/* The script stack and the word card use the two faces, then the app chain (Fredoka, Mitr, Noto Sans Thai).
+   The Zhongwen columns are cream, so their text colour is fixed and never follows the dark class. */
+.subject-script, .subject-word-tile { font-family: "Subject Noto Sans", "Subject Noto Sans SC", var(--cq-font, ui-sans-serif, system-ui, sans-serif); color: #1c1917; }
+
+/* The word card sits on its own cream tile, so the tone colours keep their contrast on every backdrop (4.5:1 or more). */
+.subject-word-tile { background-color: #fffbeb; }
+
+/* The four step-family band shapes (FR-2): circle, triangle, square and hexagon. */
+.subject-band--circle, .subject-band--triangle, .subject-band--square, .subject-band--hexagon { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; font-weight: 700; line-height: 1; }
+.subject-band--circle { border-radius: 50%; }
+.subject-band--triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); align-items: flex-end; padding-bottom: 0.3rem; }
+.subject-band--square { border-radius: 4px; }
+.subject-band--hexagon { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+
+/* The Math work surface is cream, so its text is dark, and the selected tick shows (FR-3). */
+.subject-work-surface { color: #1c1917; }
+.subject-tick--selected { font-weight: 700; color: #7c2d12; background-color: #fed7aa; border-radius: 0.25rem; }
+
+/* The Zhongwen painted signs sit on a cream sign over the home backdrop (D-21). */
+.subject-painted-sign { background-color: #fffbeb; color: #1c1917; font-weight: 700; }
+
 /* The five Mandarin tone colours (FR-5). The colour never carries a tone alone: the tone mark always shows. */
 .subject-tone-1 { color: #1d4ed8; }
 .subject-tone-2 { color: #92400e; }

@@ -15,13 +15,14 @@ const SELECTED_VALUE = 7;
 export function WorkSurface({ className }: { className?: string }) {
   return (
     <div className={cn("subject-work-surface rounded-lg p-4", className)} style={{ backgroundColor: "#fff7ed" }}>
-      <div data-testid="number-line" className="flex items-end justify-between gap-1">
+      <div data-testid="number-line" role="group" aria-label="Number line from 0 to 10" className="flex items-end justify-between gap-1">
         {TICKS.map((tick) => (
           <span
             key={tick}
             data-tick={String(tick)}
             data-selected={tick === SELECTED_VALUE ? "true" : undefined}
-            className="flex min-w-4 flex-col items-center text-sm"
+            aria-current={tick === SELECTED_VALUE ? "true" : undefined}
+            className={cn("flex min-w-4 flex-col items-center text-sm", tick === SELECTED_VALUE && "subject-tick--selected")}
           >
             <span className="block h-4 w-px bg-current" aria-hidden="true" />
             {tick}

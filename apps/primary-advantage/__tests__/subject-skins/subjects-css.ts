@@ -58,6 +58,28 @@ export function parseCssRules(css: string): CssRule[] {
   return rules;
 }
 
+/** One `@font-face` block: its declaration text. */
+export type FontFace = { body: string };
+
+/**
+ * Lists the `@font-face` blocks of a CSS text (comments already removed). `parseCssRules` skips them.
+ * @param css The CSS text without comments.
+ * @returns The font-face blocks in source order.
+ */
+export function parseFontFaces(css: string): FontFace[] {
+  return [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((match) => ({ body: match[1] }));
+}
+
+/**
+ * Finds the first rule whose selector list holds the given selector.
+ * @param css The CSS text without comments.
+ * @param selector One selector of the list.
+ * @returns The rule, or undefined.
+ */
+export function findRuleWithSelector(css: string, selector: string): CssRule | undefined {
+  return parseCssRules(css).find((rule) => rule.selectors.some((entry) => entry.replace(/\s+/g, " ") === selector));
+}
+
 /** The only class that a pack selector may name besides the pack container and `subject-` classes. */
 const DARK_CLASS = "dark";
 /** The pack container class. */
