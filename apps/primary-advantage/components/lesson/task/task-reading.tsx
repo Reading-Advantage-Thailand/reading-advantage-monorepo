@@ -16,21 +16,28 @@ import { useReadAlongPlayerSkin } from "@/hooks/use-player-skin";
 import { HIGHLIGHT_CLASSES } from "@/lib/audio-highlight";
 import { useLocale, useTranslations } from "next-intl";
 import { toTranslationLanguage } from "@/lib/translation-language";
+import { ScriptStack } from "@/components/subjects/zhongwen/script-stack";
+import type { PackId } from "@/lib/rpg/subject-packs/schema";
 import { TaskHeader } from "./task-header";
 
 /**
  * Shared first/deep reading task with optional translation overlay.
  * It uses the same read-along as the article page: the shared hook, passage, and player.
+ * With the Zhongwen pack it mounts the script stack in a plain cream column; the English
+ * passage and its tap-to-seek stay in the old panel.
  * @param article Article shown in the reader.
  * @param enableTranslation Whether the translation overlay is available.
+ * @param pack The subject pack id, or `off`. Optional.
  * @returns The reading task.
  */
 export function TaskReading({
   article,
   enableTranslation,
+  pack,
 }: {
   article: Article;
   enableTranslation: boolean;
+  pack?: PackId | "off";
 }) {
   const t = useTranslations("Lesson.Reading");
   const tComponents = useTranslations("Components");
@@ -95,6 +102,12 @@ export function TaskReading({
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <TaskHeader icon={<Book />} title={enableTranslation ? t("deepTitle") : t("firstTitle")} subtitle={t("subtitle")} />
+
+      {pack === "zhongwen" ? (
+        <div data-testid="script-column" style={{ backgroundColor: "#fffbeb" }} className="rounded-lg p-4">
+          <ScriptStack />
+        </div>
+      ) : null}
 
       <audio ref={audioRef} src={getAudioUrl(article.audioUrl || "")} />
 
