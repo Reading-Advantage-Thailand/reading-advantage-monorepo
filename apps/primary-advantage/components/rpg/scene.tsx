@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Place } from "@/lib/rpg/places";
 import type { PackId } from "@/lib/rpg/subject-packs/schema";
 import { resolvePlaceBackdrop } from "@/lib/rpg/subject-packs/loader";
 import { cn } from "@/lib/utils";
