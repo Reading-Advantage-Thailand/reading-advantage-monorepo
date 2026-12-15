@@ -260,7 +260,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Keep the root render at line 56 and its time-zone assertion.
   - Run `pnpm --dir apps/primary-advantage exec vitest run time-zone.test.ts`. Require exit zero.
   - Repeat Task 3.1. Require exit zero.
-- [~] Task 3.3: Red — Primary runtime coverage. 487fda824, a2a2e86b0, 8fb253a83, 588a195ecc7ac4874dfda3a7bd4e7b501947710b, 9ff69ba4a, cd6552aa8, 9426cbc04, 51d29e0b0, 4051ef908, 004ce69ea, bff22e8b8, 409aa4178, feef332bb, ebe12ba42
+- [x] Task 3.3: Red — Primary runtime coverage. 487fda824, a2a2e86b0, 8fb253a83, 588a195ecc7ac4874dfda3a7bd4e7b501947710b, 9ff69ba4a, cd6552aa8, 9426cbc04, 51d29e0b0, 4051ef908, 004ce69ea, bff22e8b8, 409aa4178, feef332bb, ebe12ba42
   - Evidence: `red-tests-3-3.md`. Commit `330f534c8` adds inventory-derived client/server probes and a full-catalogue server consumer assertion. `vitest run i18n-namespaces` passed 58 tests; eslint and check-types passed. Replacing `selectMessages` with `{}` failed both probe titles at value comparisons. The remaining named consumer branches are listed in the report.
   - Only the diagnostic title must fail at Red. The other titles of this task may pass at Red. Their failure evidence is their mutation row in Task 3.4.
   - Add `rejects conflicting leaves` to `providers.test.tsx`. A child addition with a different value at a parent leaf must throw.
