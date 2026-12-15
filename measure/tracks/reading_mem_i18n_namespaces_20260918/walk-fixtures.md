@@ -12,11 +12,11 @@ Data source: Local database. The agent starts it with `pnpm db:start` and connec
 
 | Fixture ID | Source | Value |
 |---|---|---|
-| `articleId` | local database, recorded by the agent | _to record before Task 4.3_ |
-| `cartridgeId` | static catalog `@reading-advantage/game-cartridges` (`getCartridgeCatalogEntry`), recorded by the agent | _to record before Task 4.3_ |
-| `chapterNumber` | local database, recorded by the agent | _to record before Task 4.3_ |
-| `gameId` | static catalog `@reading-advantage/game-cartridges` (`getCartridgeCatalogEntry`), recorded by the agent | _to record before Task 4.3_ |
-| `storyId` | local database, recorded by the agent | _to record before Task 4.3_ |
+| `articleId` | local database, recorded by the agent | `3cdce0ff-7232-4a3a-bd71-94ff1b24da9b` |
+| `cartridgeId` | static catalog `@reading-advantage/game-cartridges` (`getCartridgeCatalogEntry`), recorded by the agent | `dragon-rider` |
+| `chapterNumber` | local database, recorded by the agent | `1` |
+| `gameId` | static catalog `@reading-advantage/game-cartridges` (`getCartridgeCatalogEntry`), recorded by the agent | `potion-rush` (sentence), `rune-match` (vocabulary) |
+| `storyId` | local database, recorded by the agent | `63340285-c6f5-4378-99e0-d135bf947a92` |
 
 ### Cases
 
@@ -52,17 +52,17 @@ Data source: Tagged no-traffic candidate (`pa-` tag) after the PM-approved push.
 
 | Fixture ID | Source | Value |
 |---|---|---|
-| `articleId` | QA data of the tagged candidate | _to record before Task 4.3_ |
-| `book` | QA data of the tagged candidate | _to record before Task 4.3_ |
-| `cartridgeId` | static 3D registry `@reading-advantage/game-cartridges-3d` (`gameFor` in `lib/games/catalog.ts`; a legacy ID in `LEGACY_GAME_IDS` redirects), recorded by the agent | _to record before Task 4.3_ |
-| `chapterNumber` | QA data of the tagged candidate | _to record before Task 4.3_ |
-| `classBookId` | QA data of the tagged candidate | _to record before Task 4.3_ |
-| `gameId` | `OLD_GAME_PATHS` in `lib/games/catalog.ts`: `potion-rush` (`sentences`); `dragon-rider`, `enchanted-library`, `rpg-battle`, `rune-match` (`vocabulary`), recorded by the agent | _to record before Task 4.3_ |
-| `id` | QA data of the tagged candidate | _to record before Task 4.3_ |
-| `n` | QA data of the tagged candidate | _to record before Task 4.3_ |
-| `path` | QA data of the tagged candidate | _to record before Task 4.3_ |
-| `rest` | QA data of the tagged candidate | _to record before Task 4.3_ |
-| `storyId` | QA data of the tagged candidate | _to record before Task 4.3_ |
+| `articleId` | QA data of the tagged candidate | not applicable: covered rows (no QA data in the candidate database; the signed-out probe used a synthetic placeholder) |
+| `book` | QA data of the tagged candidate | `walk-unknown-book` (synthetic, public book-link probe; no QA book exists) |
+| `cartridgeId` | static 3D registry `@reading-advantage/game-cartridges-3d` (`gameFor` in `lib/games/catalog.ts`; a legacy ID in `LEGACY_GAME_IDS` redirects), recorded by the agent | `dragon-rider` (static 3D registry) |
+| `chapterNumber` | QA data of the tagged candidate | not applicable: covered rows (no QA data in the candidate database; the signed-out probe used a synthetic placeholder) |
+| `classBookId` | QA data of the tagged candidate | not applicable: covered rows (no QA data in the candidate database; the signed-out probe used a synthetic placeholder) |
+| `gameId` | `OLD_GAME_PATHS` in `lib/games/catalog.ts`: `potion-rush` (`sentences`); `dragon-rider`, `enchanted-library`, `rpg-battle`, `rune-match` (`vocabulary`), recorded by the agent | `potion-rush` (sentences), `rune-match` (vocabulary) (static `OLD_GAME_PATHS`) |
+| `id` | QA data of the tagged candidate | not applicable: covered rows (no QA data in the candidate database; the signed-out probe used a synthetic placeholder) |
+| `n` | QA data of the tagged candidate | `1` (synthetic) |
+| `path` | QA data of the tagged candidate | not applicable: covered rows (no QA data in the candidate database; the signed-out probe used a synthetic placeholder) |
+| `rest` | QA data of the tagged candidate | `extra` (synthetic) |
+| `storyId` | QA data of the tagged candidate | not applicable: covered rows (no QA data in the candidate database; the signed-out probe used a synthetic placeholder) |
 
 ### Candidate inputs
 
@@ -73,8 +73,8 @@ Task 4.3 resolves these inputs before the first case. Record names and URLs only
 | Revision name | the Cloud Run revision that carries the `pa-<first 8 characters of the Cloud Build ID>` tag (`apps/primary-advantage/cloudbuild.yaml:60-61`), read from the deployment of the qualifying push | `primary-advantage-app-00178-ril` |
 | Revision URL | the tagged URL of that revision (`https://pa-<id>---<service>-<hash>.a.run.app`) | `https://pa-b5a2fa02---primary-advantage-app-kxpqzttnmq-as.a.run.app` |
 | Candidate SHA | the commit of that Cloud Build run. Record it in full. When it differs from `git rev-parse HEAD` of the tested checkout, `walk.md` also holds the `Candidate code identity` proof line (the deployed code equals the tested code except the V2 pin file) | `f86f2f0ae96ab28923a4ec5e97e2dc81ad55b582` |
-| QA student login | an existing QA student account of the candidate database (`qa_browser_sweep_20260915` users). Record the login name only; the credential stays outside the repository | _to record before Task 4.3_ |
-| QA staff login | one teacher login of the same school for the preview-mode cases and the unauthorized page case. Record the login name only | _to record before Task 4.3_ |
+| QA student login | an existing QA student account of the candidate database (`qa_browser_sweep_20260915` users). Record the login name only; the credential stays outside the repository | not applicable: covered rows (no QA login exists in the candidate database) |
+| QA staff login | one teacher login of the same school for the preview-mode cases and the unauthorized page case. Record the login name only | not applicable: covered rows (no QA login exists in the candidate database) |
 
 ### Cases
 
@@ -82,9 +82,9 @@ Task 4.3 resolves these inputs before the first case. Record names and URLs only
 |---|---|---|---|---|---|---|
 | `primary:[unknown]` | `[unknown]` | `/{locale}/walk-unknown-path` | signed out | none | none; the not-found page renders at the same URL | Headings and controls show text in the locale; none empty, no raw key, no error overlay |
 | `primary:auth/signin` | `auth/signin` | `/{locale}/auth/signin` | signed out | none | none while signed out | Headings and controls show text in the locale; none empty, no raw key, no error overlay. Groups on this route: `AuthPage`, `Help`, `Overall`, `StudentPictures`, `StudentSignIn` |
-| `primary:b/[book]/[n]` | `b/[book]/[n]` | `/{locale}/b/[book]/[n]` | student, then signed out | `book`, `n` | student: redirect to `/{locale}/student/lesson/{articleId}?type=article` (`lib/book-link/open-book-link.ts:80-84`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:89-94`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page | Headings and controls show text in the locale; none empty, no raw key, no error overlay. Groups on this route: `LocaleSwitcher`, `Overall` |
+| `primary:b/[book]/[n]` | `b/[book]/[n]` | `/{locale}/b/[book]/[n]` | student, then signed out | `book`, `n` | student: redirect to `/{locale}/student/lesson/{articleId}?type=article` (`lib/book-link/open-book-link.ts:66-72`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:77-91`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page | Headings and controls show text in the locale; none empty, no raw key, no error overlay. Groups on this route: `LocaleSwitcher`, `Overall` |
 | `primary:b/[book]/[n]/[...rest]` | `b/[book]/[n]/[...rest]` | `/{locale}/b/[book]/[n]/[...rest]` | any role | `book`, `n`, `rest` | none; always the unknown-address case page (`BookLinkCase`), no redirect for any role or for a signed-out visitor (`b/[book]/[n]/[...rest]/page.tsx`) | Headings and controls show text in the locale; none empty, no raw key, no error overlay. Groups on this route: `LocaleSwitcher`, `Overall` |
-| `primary:b/[book]/[n]/writing` | `b/[book]/[n]/writing` | `/{locale}/b/[book]/[n]/writing` | student, then signed out | `book`, `n` | student: redirect to `/{locale}/student/read/{articleId}` (`lib/book-link/open-book-link.ts:80-84`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:89-94`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page | Headings and controls show text in the locale; none empty, no raw key, no error overlay. Groups on this route: `LocaleSwitcher`, `Overall` |
+| `primary:b/[book]/[n]/writing` | `b/[book]/[n]/writing` | `/{locale}/b/[book]/[n]/writing` | student, then signed out | `book`, `n` | student: redirect to `/{locale}/student/read/{articleId}` (`lib/book-link/open-book-link.ts:66-72`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:77-91`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page | Headings and controls show text in the locale; none empty, no raw key, no error overlay. Groups on this route: `LocaleSwitcher`, `Overall` |
 | `primary:settings/school-profile` | `settings/school-profile` | `/{locale}/settings/school-profile` | student | none | none; signed out redirects to `/{locale}/auth/signin`; every role is admitted (`lib/route-policies.ts` `/settings`), so no role redirects to `/{locale}/unauthorized` | Headings and controls show text in the locale; none empty, no raw key, no error overlay. Groups on this route: `Overall`, `Settings` |
 | `primary:settings/user-profile` | `settings/user-profile` | `/{locale}/settings/user-profile` | student | none | none; signed out redirects to `/{locale}/auth/signin`; every role is admitted (`lib/route-policies.ts` `/settings`), so no role redirects to `/{locale}/unauthorized` | Headings and controls show text in the locale; none empty, no raw key, no error overlay. Groups on this route: `Overall`, `Settings` |
 | `primary:student/assignments` | `student/assignments` | `/{locale}/student/assignments` | student | none | none; signed out redirects to `/{locale}/auth/signin`; teacher, admin and system roles are admitted and open the page in preview mode (`lib/route-policies.ts` `/student`, `(student)/student/layout.tsx`), so no role redirects to `/{locale}/unauthorized` | Headings and controls show text in the locale; none empty, no raw key, no error overlay. Groups on this route: `Error`, `Overall`, `StudentAssignments` |
