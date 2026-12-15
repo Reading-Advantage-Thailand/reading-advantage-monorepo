@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "run_id": 11319,
+  "role": "jr-green",
+  "status": "blocked",
+  "summary": "AC-6 rejected the analyzer path from 906e9da3e.",
+  "phase_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "role_base_sha": "49bbdd65a83bcee81ee95e53a1452cf8cebd4bf7",
+  "head_at_gate": "664713813afabc6a6fe12f41f772971af11b25d3",
+  "commits": [
+    "5d5abc57b",
+    "eed3b94ad",
+    "664713813"
+  ],
+  "blocking_findings": [
+    "AC-6 scope conflict"
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "after.md: AC-1 through AC-4 passed; AC-6 scope grep exited 0.",
+    "jr-green role gate exited 1 for open tasks."
+  ],
+  "changed_files": [
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/after.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-reading.json",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/mutations-primary.json",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/plan.md"
+  ],
+  "retry_recommendation": "Resolve AC-6 through a remediation track.",
+  "confidence": "high"
+}
