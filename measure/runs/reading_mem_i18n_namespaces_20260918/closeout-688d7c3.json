@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "reading_mem_i18n_namespaces_20260918",
+  "phase": "track closeout",
+  "baseline_sha": "688d7c3a9dd2adc57145a5d4b4c6d468991c2a99",
+  "audited_head_sha": "688d7c3a9dd2adc57145a5d4b4c6d468991c2a99",
+  "closeout_commit": "800285e8c",
+  "status": "pass",
+  "summary": "Closeout ran after final acceptance passed at 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99 (final-acceptance-688d7c3-r2.json, run 11376; the pre-closeout HEAD equals audited_head_sha). The track moved from measure/tracks/ to measure/archive/ with commit 800285e8c, which also closed metadata (status done, completed 2026-12-15), moved the row in measure/tracks.md to the top of Archived Tracks, added two lessons bullets, and force-added the 8 ignored run result files. Task 4.5 is [x] with the archive commit SHA in the plan. The four temporary captures moved out of the track folder to /tmp/opencode/reading_mem_i18n_namespaces_20260918-captures/ and were not committed. A9 hits are 87 files and 321 lines, all in track documents and run evidence; zero hits in tests, scripts, apps, or packages. A5 and A6 pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The four temporary captures stay untracked and now sit at /tmp/opencode/reading_mem_i18n_namespaces_20260918-captures/ (captured-primary.json, captured-reading.json, scan-primary.json, scan-reading.json). They are not deleted and not committed.",
+    "measure/generate.sh refreshed measure/generated to source revision 800285e8c before the next commit; the generated files bind to that HEAD by design."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD was 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99 before closeout; final-acceptance-688d7c3-r2.json has status pass and audited_head_sha 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99. Round 1 final-acceptance-688d7c3.json failed on FA-1 and FA-2, both closed, and stays as record.",
+    "Plan before archive: 21 [x] tasks with commit SHA evidence, 0 [~], 0 [ ], 1 [b] Task 4.5 deferred:closeout. After the closeout record edit the archived plan has 22 [x], 0 [b], and Task 4.5 ends with the bare archive commit SHA 800285e8c.",
+    "Archive: commit 800285e8c renamed the 25 tracked track files from measure/tracks/reading_mem_i18n_namespaces_20260918/ to measure/archive/reading_mem_i18n_namespaces_20260918/ and removed the active directory.",
+    "Registry: measure/tracks.md active row removed; [x] row at the top of Archived Tracks carries the exact metadata description and a note: all four phases accepted; final acceptance passed at 688d7c3a9; adversarial pass pass at 9bd11cf73 with 3 Nits; Known limit and late findings link to measure/tech-debt.md#i18n-namespace-findings.",
+    "Metadata: measure/archive/reading_mem_i18n_namespaces_20260918/metadata.json has status done, completed 2026-12-15, updated_at 2026-12-15T00:00:00Z.",
+    "Retention: the 8 ignored JSON/log files (final-acceptance-688d7c3, final-acceptance-688d7c3-r2, phase-acceptance-688d7c3-p1, phase-acceptance-688d7c3, each .json and .log) were force-added one path at a time in commit 800285e8c. Secret scan: PEM 0, private_key field 0, token keyword in prose only, entropy matches are file paths and one START=<hex> fact; no secret.",
+    "Cleanup: git mv of the folder would have carried the four untracked captures, so only tracked files were moved with git mv. The four captures were moved to /tmp/opencode/reading_mem_i18n_namespaces_20260918-captures/ and were not deleted.",
+    "A9: git grep -c of fixed path measure/tracks/reading_mem_i18n_namespaces_20260918/ at HEAD 688d7c3a9 finds 87 files and 321 lines, all under measure/runs/reading_mem_i18n_namespaces_20260918/ (86 files) and measure/tracks/reading_mem_i18n_namespaces_20260918/after.md (50 lines). Zero hits in tests, scripts, apps, or packages. Listed in the manifest.",
+    "A5: plan text has no false-claim claim; final acceptance reran the checks at HEAD. A6: the registry note states the real accepted state and the adversarial pass with 3 Nits. Tech debt row at measure/tech-debt.md line 50 carries anchor i18n-namespace-findings; plan links ../../tech-debt.md#i18n-namespace-findings resolve from archive path.",
+    "Lessons: measure/lessons-learned.md has 50 lines after two short bullets were added."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99",
+    "git ls-files --others --ignored --exclude-standard measure/runs/reading_mem_i18n_namespaces_20260918 -> 8 files",
+    "git add -f one path at a time for the 8 run result files -> rc 0 each",
+    "git mv 25 tracked track files to measure/archive/reading_mem_i18n_namespaces_20260918 -> commit 800285e8c",
+    "bash measure/generate.sh -> source revision 800285e8c",
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role closeout --track reading_mem_i18n_namespaces_20260918 --phase 'track closeout' --baseline 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --result-file measure/runs/reading_mem_i18n_namespaces_20260918/closeout-688d7c3.json --log-file measure/runs/reading_mem_i18n_namespaces_20260918/closeout-688d7c3.log -> PASS: closeout gate passed, exit 0",
+    "env GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track reading_mem_i18n_namespaces_20260918 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -> PASS: closeout checks passed, exit 0",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage exec jest --runInBand i18n-namespaces' -> exit 0, 3 suites passed, 55 tests passed",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/primary-advantage exec vitest run i18n-namespaces' -> exit 0, 3 files passed, 67 tests passed",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'bash measure/doctor.sh' -> exit 0 (three structural guard steps pass; architecture boundary verdict on unrelated apps/accounting/next-env.d.ts does not gate)"
+  ],
+  "changed_files": [
+    "measure/archive/reading_mem_i18n_namespaces_20260918/ (moved; metadata.json, plan.md, automation-supervisor-closeout-manifest.json)",
+    "measure/tracks.md",
+    "measure/lessons-learned.md",
+    "measure/tracks/reading_mem_i18n_namespaces_20260918/ (removed tracked files; four captures moved out)",
+    "measure/runs/reading_mem_i18n_namespaces_20260918/ (8 force-added results plus closeout-688d7c3.json and .log)",
+    "measure/generated/architecture.json",
+    "measure/generated/routes.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}

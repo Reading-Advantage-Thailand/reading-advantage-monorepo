@@ -1,0 +1,30 @@
+Closeout log for track reading_mem_i18n_namespaces_20260918.
+
+Verdict: PASS. Final acceptance passed at 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99 (run 11376, final-acceptance-688d7c3-r2.json). The pre-closeout HEAD equaled audited_head_sha. Archive commit: 800285e8c7e38abf115fd73c3eeae1919e0bce84.
+
+Checks and exit status:
+1. Provenance: final-acceptance-688d7c3-r2.json status pass, audited_head_sha 688d7c3a9dd2adc57145a5d4b4c6d468991c2a99. Round 1 final-acceptance-688d7c3.json failed on FA-1 and FA-2 and stays as record.
+2. Plan: pre-archive was 21 [x], 0 [~], 0 [ ], 1 [b] deferred:closeout Task 4.5. Archived plan is 22 [x], 0 [b]; Task 4.5 ends with archive commit SHA 800285e8c.
+3. Archive: commit 800285e8c moved the 25 tracked files to measure/archive/reading_mem_i18n_namespaces_20260918/ and removed the active directory.
+4. Registry: active row removed; [x] row at top of Archived Tracks with the exact metadata description and the status note (all four phases accepted; final acceptance at 688d7c3a9; adversarial pass pass at 9bd11cf73 with 3 Nits; Known limit and late findings link to measure/tech-debt.md#i18n-namespace-findings).
+5. Metadata: status done, completed 2026-12-15, updated_at 2026-12-15T00:00:00Z.
+6. Retention: 8 ignored run result files force-added one path at a time in 800285e8c. Secret scan: PEM 0, private_key field 0, token keyword in prose only, entropy matches are paths and one START fact; no secret.
+7. Cleanup: four untracked captures moved to /tmp/opencode/reading_mem_i18n_namespaces_20260918-captures/ and not deleted or committed. Only tracked files moved with git mv.
+8. A9: 87 files and 321 lines hit the fixed old path, all in track documents and measure/runs evidence; zero in tests, scripts, apps, packages. Listed in the manifest.
+9. Lessons: measure/lessons-learned.md holds 50 lines after two short bullets. Tech debt row exists at measure/tech-debt.md#i18n-namespace-findings; unchanged.
+
+Result JSON: measure/runs/reading_mem_i18n_namespaces_20260918/closeout-688d7c3.json
+Manifest: measure/archive/reading_mem_i18n_namespaces_20260918/automation-supervisor-closeout-manifest.json
+
+MEASURE_AGENT_RESULT
+role: closeout
+status: complete
+track: reading_mem_i18n_namespaces_20260918
+phase: track closeout
+commits: 800285e8c (archive commit; generated facts and closeout record follow in the next commit); final acceptance head 688d7c3a9
+tests_run: closeout gate and status checks; scoped Reading and Primary i18n-namespaces test suites through heavy-run.sh; bash measure/doctor.sh through heavy-run.sh
+files_changed: measure/archive/reading_mem_i18n_namespaces_20260918/ (moved; metadata.json, plan.md, manifest), measure/tracks.md, measure/lessons-learned.md, measure/runs/reading_mem_i18n_namespaces_20260918/ (8 force-added results and closeout record), measure/generated/architecture.json, measure/generated/routes.md
+plan_updates: Task 4.5 [x] with archive commit SHA 800285e8c; archived plan has 22 [x], 0 [~], 0 [ ], 0 [b]
+known_failures: none
+handoff: Final acceptance passed at 688d7c3a9; track archived in 800285e8c; the four temporary captures are at /tmp/opencode/reading_mem_i18n_namespaces_20260918-captures/. Facts changed: none.
+END_MEASURE_AGENT_RESULT

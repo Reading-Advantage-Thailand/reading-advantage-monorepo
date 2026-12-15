@@ -332,4 +332,4 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Close this check with the agent’s jsdom results, screenshots and passing browser record in `walk.md`.
   - Review Task 4.3 for every route. Check `th` and `vi` sign-in, student read and not-found in both apps.
   - Reject new raw keys, empty labels, redirects to login after authentication and error overlays.
-- [b] Task 4.5: Closeout — deferred:closeout Task 4.5
+- [x] Task 4.5: Closeout — final acceptance passed at 688d7c3a9; archived in 800285e8c. 800285e8c
