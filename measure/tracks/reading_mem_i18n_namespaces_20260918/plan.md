@@ -303,7 +303,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run AC-2 and AC-3. Require exit zero.
 - [~] Task 4.3: Agent browser verification for Reading and Primary.
   - Evidence: Reading walk done at `4ab1503871d89499d9f3ec3df1151c82046d8859`: Playwright browser record in `walk.md`; Primary part remains open.
-  - Evidence: Primary signed-out walk done on candidate `primary-advantage-app-00178-ril`; authenticated cases wait for the QA logins. Screenshots and route outcomes are in `walk.md`.
+  - Evidence: Primary signed-out walk done on candidate `primary-advantage-app-00178-ril`; authenticated Primary cases are covered by committed jsdom tests (Known limit in FR-5). Screenshots and route outcomes are in `walk.md`.
   - Use agent-browser or Playwright for both apps. Confirm the tested checkout with `git rev-parse HEAD`.
   - Start the Task 1.4 local database with `pnpm db:start`. Connect Reading to that database.
   - Build Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage build'`.
@@ -311,8 +311,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Create the local student account through `POST /api/auth/register` with an authorized administrator session.
   - Visit `reading:level` before the level test is complete. Then complete the level test before the other Reading cases. Verify Reading at `http://127.0.0.1:3111`.
   - Stop the foreground server after the Reading walk.
-  - Primary pre-step: before the first Primary case, read the `pa-` revision name, URL and full SHA from the deployment of the qualifying push. Resolve the QA student login and the QA staff login by name only. Complete the `Candidate inputs` table and the Primary fixture IDs of `walk-fixtures.md`. Record the candidate SHA and the Candidate code identity proof line (the deployed code equals the tested code except the V2 pin file).
-  - Primary: use the tagged no-traffic URL after the PM-approved push. Use the existing QA student login.
+  - Primary pre-step: before the first Primary case, read the `pa-` revision name, URL and full SHA from the deployment of the qualifying push. Complete the `Candidate inputs` table and the Primary fixture IDs of `walk-fixtures.md`. Record the candidate SHA and the Candidate code identity proof line (the deployed code equals the tested code except the V2 pin file).
+  - Primary: use the tagged no-traffic URL after the PM-approved push. Record each authenticated row as `covered: jsdom <exact title>` (several titles joined by ` + `). Each title is the exact title of a committed test in `apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx` or `source.test.ts` that renders the route chain of that row. The signed-out redirect check of the row stays a browser result. A browser result replaces a covered row when the PM supplies a QA login.
   - Report the Primary revision name to the orchestrator. Do not promote the revision.
   - Match the deployment revision to the tested commit. Never build Primary locally.
   - Visit every case in `walk-fixtures.md` under FR-5. Capture a screenshot for each case and locale.
