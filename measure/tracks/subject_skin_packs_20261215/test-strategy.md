@@ -74,9 +74,9 @@ the new test files, the text files under `public/rpg/subjects/`, and the `*.md` 
 folder. The scan skips the `.woff2`, `.webp` and `.png` files.
 
 The scan holds three rules. The scanned files hold no character from U+0E00 to U+0E7F. Every slot
-has the form `[TH: ...]`, checked by the regular expression `\[TH: [^\]]+\]`. The `th` copy of the
-Ink Blot template holds no character from U+0E00 to U+0E7F. A modified file keeps the Thai copy it
-already holds.
+has the form `[TH: ...]`, checked by the regular expression `\[TH: [^\]]+\]`. A modified file keeps
+the Thai copy it already holds, and the `th` copy of the Ink Blot template holds no character from
+U+0E00 to U+0E7F.
 
 ## 5. Review applicability
 
@@ -127,8 +127,13 @@ commands and the note of the disclosed limit of FR-4.
   writes only the art.
 - The font files load through `@font-face` rules in `styles/subjects.css`. The stylesheet is
   imported by a pack component.
-- The manifest budget is 600 lines and 20102 bytes of growth, measured against the numbers in
-  `baseline.md`. The shared manifest holds no pack entry, so the budget is a ceiling for the next
-  skin sync, not a target of this card.
+- The shared manifest holds no pack entry, and this card writes no key to it. The track path list
+  proves that `public/rpg/skin.json` never changes in the commits of the track.
+- The card takes the wave 1 and the wave 2 scenes of both themes. The pack tree of each subject
+  holds 38 art files, 28 backdrop files and 10 item files. The characters and the covers of the
+  handoff art stay out of the app.
+- The build script and every capture run compare each row of `manifest.tsv` with the sha256 of the
+  file on disk, and they stop when one differs. The card writes no hash field of its own, and the
+  pack manifest holds none.
 - The Chinese-speaker review of the sentence, the forms and the tone table starts on 2027-02-01. It
   is not a gate of this card, and the crop capture shows the layout only.
