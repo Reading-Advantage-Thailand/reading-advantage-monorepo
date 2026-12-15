@@ -116,6 +116,10 @@ function readManifest(from: string, subject: string, errors: string[]): Manifest
     errors.push(`${manifestFile}: manifest.tsv is missing`);
     return [];
   }
+  if (symlinkBelow(from, manifestFile) !== null) {
+    errors.push(`${manifestFile}: the manifest path holds a symbolic link`);
+    return [];
+  }
   const lines = fs
     .readFileSync(manifestFile, "utf8")
     .split("\n")
@@ -150,12 +154,50 @@ function readManifest(from: string, subject: string, errors: string[]): Manifest
 }
 
 /**
- * Compares the sha256 of every row with the file on disk.
+ * Finds the first symbolic link on the path from a root down to a target. Only existing path
+ * parts are checked; a missing part ends the walk.
+ * @param root The root folder, which may itself be reached through a link.
+ * @param target A path under the root.
+ * @returns The first link found, or null.
+ */
+function symlinkBelow(root: string, target: string): string | null {
+  let current = root;
+  for (const segment of path.relative(root, target).split(path.sep)) {
+    current = path.join(current, segment);
+    let stat: fs.Stats;
+    try {
+      stat = fs.lstatSync(current);
+    } catch {
+      return null;
+    }
+    if (stat.isSymbolicLink()) return current;
+  }
+  return null;
+}
+
+/**
+ * Says whether the real path of a target sits under the real path of a root.
+ * @param root The root folder.
+ * @param target An existing path.
+ * @returns True when the target stays inside the root.
+ */
+function isInsideRoot(root: string, target: string): boolean {
+  const realRoot = fs.realpathSync(root);
+  const realTarget = fs.realpathSync(target);
+  return realTarget.startsWith(realRoot + path.sep);
+}
+
+/**
+ * Compares the sha256 of every row with the file on disk. A link on the source path fails the row,
+ * and so does a real path outside the art folder. The bytes that match are kept, so the copy writes
+ * the bytes that the compare hashed and never reads the file a second time.
  * @param from The art folder.
  * @param rows The manifest rows.
  * @param errors The failure lines, appended in place.
+ * @returns The verified bytes, keyed by `<subject>/<file>`.
  */
-function compareRows(from: string, rows: ManifestRow[], errors: string[]): void {
+function compareRows(from: string, rows: ManifestRow[], errors: string[]): Map<string, Buffer> {
+  const verified = new Map<string, Buffer>();
   for (const row of rows) {
     const label = `${row.subject}/${row.file}`;
     if (isUnsafePath(row.file)) {
@@ -167,14 +209,28 @@ function compareRows(from: string, rows: ManifestRow[], errors: string[]): void 
       continue;
     }
     const full = path.join(from, row.subject, row.file);
-    if (!fs.existsSync(full) || !fs.statSync(full).isFile()) {
+    if (symlinkBelow(from, full) !== null) {
+      errors.push(`${label}: the source path holds a symbolic link`);
+      continue;
+    }
+    if (!fs.existsSync(full) || !fs.lstatSync(full).isFile()) {
       errors.push(`${label}: file is missing`);
       continue;
     }
-    const digest = createHash("sha256").update(fs.readFileSync(full)).digest("hex");
+    if (!isInsideRoot(from, full)) {
+      errors.push(`${label}: the source file resolves outside the art folder`);
+      continue;
+    }
+    const bytes = fs.readFileSync(full);
+    const digest = createHash("sha256").update(bytes).digest("hex");
     if (digest !== row.sha256) errors.push(`${label}: sha256 differs from the manifest`);
+    else verified.set(label, bytes);
   }
+  return verified;
 }
+
+/** One planned write: the target path and the bytes. */
+type PlannedWrite = { target: string; bytes: Buffer };
 
 /**
  * Writes a file only when the target is missing or its bytes differ.
@@ -188,12 +244,16 @@ function writeIfChanged(target: string, bytes: Buffer): void {
 }
 
 /**
- * Copies the backdrop and item rows of one subject and writes its pack manifest.
+ * Plans the writes of one subject: the backdrop and item rows and the pack manifest. The bytes come
+ * from the compare, not from a second read of the source.
  * @param options The parsed options.
  * @param subject The subject id.
  * @param rows The manifest rows of the subject.
+ * @param verified The bytes that matched their sha256, keyed by `<subject>/<file>`.
+ * @returns The writes, in order.
  */
-function copySubject(options: Options, subject: string, rows: ManifestRow[]): void {
+function planSubject(options: Options, subject: string, rows: ManifestRow[], verified: Map<string, Buffer>): PlannedWrite[] {
+  const writes: PlannedWrite[] = [];
   const entries: PackEntry[] = [];
   for (const row of rows) {
     const backdrop = /^backdrops\/([^/]+\.webp)$/.exec(row.file);
@@ -201,8 +261,9 @@ function copySubject(options: Options, subject: string, rows: ManifestRow[]): vo
     if (!backdrop && !item) continue;
     const name = (backdrop ?? item)?.[1] ?? "";
     const relative = backdrop ? name : `items/${name}`;
-    const bytes = fs.readFileSync(path.join(options.from, subject, row.file));
-    writeIfChanged(path.join(options.to, subject, relative), bytes);
+    const bytes = verified.get(`${subject}/${row.file}`);
+    if (!bytes) throw new Error(`${subject}/${row.file}: verified bytes are missing`);
+    writes.push({ target: path.join(options.to, subject, relative), bytes });
     entries.push({
       path: `/rpg/subjects/${subject}/${relative}`,
       kind: backdrop ? "backdrop" : "item",
@@ -213,7 +274,23 @@ function copySubject(options: Options, subject: string, rows: ManifestRow[]): vo
   }
   entries.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   const manifest = `${JSON.stringify({ subject, files: entries }, null, 2)}\n`;
-  writeIfChanged(path.join(options.to, subject, "pack-manifest.json"), Buffer.from(manifest, "utf8"));
+  writes.push({ target: path.join(options.to, subject, "pack-manifest.json"), bytes: Buffer.from(manifest, "utf8") });
+  return writes;
+}
+
+/**
+ * Finds the writes whose target path runs through a symbolic link under the destination folder.
+ * @param to The destination folder.
+ * @param writes The planned writes.
+ * @returns One failure line for each target that runs through a link.
+ */
+function destinationLinkErrors(to: string, writes: PlannedWrite[]): string[] {
+  const errors: string[] = [];
+  for (const write of writes) {
+    const link = symlinkBelow(to, write.target);
+    if (link !== null) errors.push(`${path.relative(to, write.target)}: the destination path holds a symbolic link (${path.relative(to, link)})`);
+  }
+  return errors;
 }
 
 /**
@@ -229,14 +306,20 @@ function main(): number {
     bySubject.set(subject, readManifest(options.from, subject, errors));
   }
   const allRows = [...bySubject.values()].flat();
-  compareRows(options.from, allRows, errors);
+  const verified = compareRows(options.from, allRows, errors);
   if (errors.length > 0) {
     for (const line of errors) console.error(`error: ${line}`);
     return 1;
   }
   console.log(`rows compared: ${allRows.length}`);
   if (options.checkOnly) return 0;
-  for (const subject of SUBJECTS) copySubject(options, subject, bySubject.get(subject) ?? []);
+  const writes = SUBJECTS.flatMap((subject) => planSubject(options, subject, bySubject.get(subject) ?? [], verified));
+  const linkErrors = destinationLinkErrors(options.to, writes);
+  if (linkErrors.length > 0) {
+    for (const line of linkErrors) console.error(`error: ${line}`);
+    return 1;
+  }
+  for (const write of writes) writeIfChanged(write.target, write.bytes);
   return 0;
 }
 
