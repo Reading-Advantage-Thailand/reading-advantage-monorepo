@@ -1,0 +1,12 @@
+/* Subject skin packs (Math, Zhongwen), the pack stylesheet (track subject_skin_packs_20261215).
+   Every rule sits under the pack container class .cq-backdrop--pack or a subject- class.
+   The only other class a rule may name is the dark class .dark. The file holds no @layer block,
+   so its rules beat the layered rules of rpg.css. */
+
+/* The pack backdrops carry their own night file, so the base dark filter does not apply. */
+.cq-backdrop--pack img, .dark .cq-backdrop--pack img { filter: none; }
+
+/* Day shows by default and night hides; the dark class swaps the two pictures. */
+.subject-backdrop--night { display: none; }
+.dark .subject-backdrop--day { display: none; }
+.dark .subject-backdrop--night { display: block; }

@@ -60,11 +60,18 @@ export const RELIC_ART = { shield: ART.shield, "sharp-blade": ART.sharpBlade, "r
 export const slotArt = (slot: string): string => `/rpg/kit/icons/slot-${slot}.webp`;
 
 /**
+ * Maps a pack boss art key that has no file of its own to the shared boss art key (D-19).
+ * @param artKey The boss art key of a quest template.
+ * @returns The shared boss art key to draw.
+ */
+const bossArtKey = (artKey: string): string => (artKey === "ink-blot" ? "goblin-king" : artKey);
+
+/**
  * The front view of a boss by its Forge art key.
- * @param artKey The roster name (goblin-king, lich, dragon-fire, iron-golem).
+ * @param artKey The roster name (goblin-king, lich, dragon-fire, iron-golem), or `ink-blot`.
  * @returns The WebP path.
  */
-export const bossArt = (artKey: string): string => `/rpg/kit/boss/${artKey}-front.webp`;
+export const bossArt = (artKey: string): string => `/rpg/kit/boss/${bossArtKey(artKey)}-front.webp`;
 
 /**
  * The Forge view of a catalog piece (the Forge build writes `/rpg/items/<id>.webp`); the item
@@ -108,4 +115,4 @@ export type BossClip = "idle" | "hit" | "death";
  * @param clip The clip.
  * @returns The path under the public root.
  */
-export const bossStrip = (artKey: string, clip: BossClip): string => `/rpg/kit/boss/${artKey}-${clip}-strip.png`;
+export const bossStrip = (artKey: string, clip: BossClip): string => `/rpg/kit/boss/${bossArtKey(artKey)}-${clip}-strip.png`;
