@@ -237,6 +237,8 @@ Candidate revision: primary-advantage-app-00178-ril. Candidate SHA: f86f2f0ae96a
 
 Restricted source comparison: git diff --stat f86f2f0ae96ab28923a4ec5e97e2dc81ad55b582..4ab1503871d89499d9f3ec3df1151c82046d8859 -- apps/primary-advantage packages ':!packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json' produced no output. The deployed application code matches the tested checkout; only the V2 pin file and Measure files differ.
 
+Candidate code identity: f86f2f0ae96ab28923a4ec5e97e2dc81ad55b582 equals 4ab1503871d89499d9f3ec3df1151c82046d8859 in apps and packages except packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json (git diff --stat empty)
+
 The signed-out walk visited every matrix route in every locale. It used synthetic route placeholders only where authentication redirects before fixture lookup. The public book-link probes used an intentionally unknown book. Candidate QA fixture IDs remain unavailable.
 
 Authenticated Primary cases are blocked until the PM names the QA logins and the credential source (asked 2026-12-15).

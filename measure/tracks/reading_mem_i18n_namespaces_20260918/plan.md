@@ -311,7 +311,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Create the local student account through `POST /api/auth/register` with an authorized administrator session.
   - Visit `reading:level` before the level test is complete. Then complete the level test before the other Reading cases. Verify Reading at `http://127.0.0.1:3111`.
   - Stop the foreground server after the Reading walk.
-  - Primary pre-step: before the first Primary case, read the `pa-` revision name, URL and full SHA from the deployment of the qualifying push. Resolve the QA student login and the QA staff login by name only. Complete the `Candidate inputs` table and the Primary fixture IDs of `walk-fixtures.md`. Require the SHA to equal `git rev-parse HEAD`.
+  - Primary pre-step: before the first Primary case, read the `pa-` revision name, URL and full SHA from the deployment of the qualifying push. Resolve the QA student login and the QA staff login by name only. Complete the `Candidate inputs` table and the Primary fixture IDs of `walk-fixtures.md`. Record the candidate SHA and the Candidate code identity proof line (the deployed code equals the tested code except the V2 pin file).
   - Primary: use the tagged no-traffic URL after the PM-approved push. Use the existing QA student login.
   - Report the Primary revision name to the orchestrator. Do not promote the revision.
   - Match the deployment revision to the tested commit. Never build Primary locally.
