@@ -124,7 +124,7 @@ export function isPreviewResult(result: unknown): result is PreviewActionResult 
  * @returns The same shape that `getStudentHome` returns for a student.
  */
 export function previewHomeModel(): StudentHome {
-  return { xp: 0, level: 1, cefrLevel: null, streakDays: 0, todayLesson: null, continueReading: null };
+  return { xp: 0, level: 1, cefrLevel: null, streakDays: 0, finishedLessons: 0, todayLesson: null, continueReading: null };
 }
 
 /**

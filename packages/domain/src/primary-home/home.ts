@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, inArray, isNull, ne, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import type { DB } from "@reading-advantage/db";
 import { articleActivityLogs, articles, assignments, studentAssignments, userActivity, users } from "@reading-advantage/db/schema";
 import { assertCan, type UserContext } from "@reading-advantage/auth";
@@ -19,9 +19,9 @@ const ACTIVITY_DAY = bangkokDay(userActivity.createdAt);
 
 /**
  * Reads the Primary student home for the signed-in student: XP and level, the activity
- * streak, the next open assignment, and the last opened article that is not finished
- * (an article is finished when its multiple-choice, short-answer, and long-answer
- * questions are all done).
+ * streak, the count of finished lessons, the next open assignment, and the last opened
+ * article that is not finished (an article is finished when its multiple-choice,
+ * short-answer, and long-answer questions are all done).
  * @param params.db Database client.
  * @param params.user The signed-in student.
  * @param params.now Current time. Tests replace it.
@@ -38,7 +38,7 @@ export async function getStudentHome(params: { db: DB; user: UserContext; now?: 
   const streakStart = new Date(now);
   streakStart.setDate(streakStart.getDate() - STREAK_WINDOW_DAYS);
 
-  const [profileRows, lessonRows, readRows, activityRows] = await Promise.all([
+  const [profileRows, lessonRows, readRows, activityRows, finishedLessonRows] = await Promise.all([
     own
       .select({ xp: users.xp, level: users.level, cefrLevel: users.cefrLevel })
       .from(users)
@@ -73,6 +73,18 @@ export async function getStudentHome(params: { db: DB; user: UserContext; now?: 
       .selectDistinct({ day: ACTIVITY_DAY })
       .from(userActivity)
       .where(and(eq(userActivity.userId, user.id), gte(userActivity.createdAt, streakStart))),
+    // The count of finished lesson rows of the signed-in student in the school scope (FR-5).
+    own
+      .select({ finished: count() })
+      .from(studentAssignments)
+      .innerJoin(users, eq(users.id, studentAssignments.studentId))
+      .where(
+        and(
+          eq(studentAssignments.studentId, user.id),
+          eq(users.schoolId, user.schoolId ?? ""),
+          or(eq(studentAssignments.completed, true), eq(studentAssignments.status, "COMPLETED")),
+        ),
+      ),
   ]);
 
   const profile = profileRows[0];
@@ -82,6 +94,7 @@ export async function getStudentHome(params: { db: DB; user: UserContext; now?: 
     level: profile?.level ?? user.level,
     cefrLevel: profile?.cefrLevel ?? user.cefrLevel ?? null,
     streakDays: countStreakFromDays(activityRows.map((row) => row.day), now),
+    finishedLessons: Number(finishedLessonRows[0]?.finished ?? 0),
     todayLesson: lesson
       ? { assignmentId: lesson.assignmentId, title: lesson.title, dueDate: lesson.dueDate, started: lesson.status === "IN_PROGRESS" }
       : null,

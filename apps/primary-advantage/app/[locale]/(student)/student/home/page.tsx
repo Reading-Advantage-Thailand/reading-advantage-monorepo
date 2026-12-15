@@ -26,6 +26,9 @@ import { awardPowerUps, getStudentQuestCard } from "@reading-advantage/domain/pr
 import { StudentQuestCard } from "@/components/quest/student-quest-card";
 import { AvatarNudge } from "@/components/avatar/avatar-nudge";
 import { getSchoolLeaderboardController } from "@/server/controllers/schoolController";
+import { subjectSkinPackFromEnv } from "@/lib/rpg/subject-pack-flag";
+import { BridgeProgress } from "@/components/subjects/math/bridge-progress";
+import { PaintedSigns } from "@/components/subjects/zhongwen/painted-signs";
 
 /** The Reedy limits of this process (FR-9). */
 const voiceConfig = voiceConfigFromEnv(process.env);
@@ -134,6 +137,7 @@ async function loadQuestCard(user: User) {
  * @returns The home page.
  */
 export default async function StudentHomePage() {
+  const pack = subjectSkinPackFromEnv(process.env);
   const user = await currentUser();
   if (!user) return redirect({ href: "/auth/signin", locale: await getLocale() });
 
@@ -161,11 +165,14 @@ export default async function StudentHomePage() {
   const profile = avatar && avatar !== "none" ? avatar.profile : null;
 
   return (
-    <Scene place="guild-hall">
+    <Scene place="guild-hall" pack={pack}>
       <header className="flex flex-col gap-1">
         <h1 className="cq-on-scene text-2xl font-bold md:text-3xl">{preview ? tPreview("homeHeroTitle") : t("greeting", { name: user.name ?? user.username })}</h1>
         <p className="cq-on-scene text-sm opacity-90">{preview ? tPreview("homeHeroLine") : t("subtitle")}</p>
       </header>
+
+      {pack === "math" ? <BridgeProgress finished={home.finishedLessons} /> : null}
+      {pack === "zhongwen" ? <PaintedSigns finished={home.finishedLessons} /> : null}
 
       <InstallNotice />
 

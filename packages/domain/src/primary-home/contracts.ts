@@ -28,6 +28,8 @@ export const studentHomeOutput = z.object({
   cefrLevel: z.string().nullable(),
   /** Consecutive days with any activity, ending today or yesterday (see countStreakDays). */
   streakDays: z.number().int().nonnegative(),
+  /** The count of finished lesson assignments of the signed-in student (FR-5). No maximum. */
+  finishedLessons: z.number().int().nonnegative(),
   todayLesson: studentHomeLessonSchema.nullable(),
   continueReading: studentHomeReadingSchema.nullable(),
 });
