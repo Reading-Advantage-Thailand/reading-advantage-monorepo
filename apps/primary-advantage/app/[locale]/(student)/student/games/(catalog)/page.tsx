@@ -10,6 +10,7 @@ import { getTranslations } from "next-intl/server";
 
 import { getCurrentUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import { subjectSkinPackFromEnv } from "@/lib/rpg/subject-pack-flag";
 
 /** The catalog groups, by the practice input of each game. */
 const GROUPS = [
@@ -39,6 +40,7 @@ export async function generateMetadata({
  */
 export default async function PrimaryStudentGamesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const pack = subjectSkinPackFromEnv(process.env);
   const t = await getTranslations({ locale, namespace: "StudentGames" });
   const tGames = await getTranslations({ locale, namespace: "LessonGames" });
   const tRoot = await getTranslations({ locale });
@@ -50,7 +52,7 @@ export default async function PrimaryStudentGamesPage({ params }: { params: Prom
 
   // The games are banners on the arena wall (docs/primary-rpg-skin.md §4).
   return (
-    <Scene place="arena" className="gap-8">
+    <Scene place="arena" className="gap-8" pack={pack}>
       <header className="cq-on-scene flex flex-col gap-1">
         <h1 className="text-2xl font-bold md:text-3xl">{t("title")}</h1>
         <p>{t("description")}</p>

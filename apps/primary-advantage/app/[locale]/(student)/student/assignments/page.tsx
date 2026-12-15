@@ -9,6 +9,7 @@ import { AssignmentListSkeleton } from "@/components/student/assignment-list-ske
 import { getStudentAssignments } from "@/server/models/assignmentModel";
 import { Banner } from "@/components/rpg/chrome";
 import { Scene } from "@/components/rpg/scene";
+import { subjectSkinPackFromEnv } from "@/lib/rpg/subject-pack-flag";
 
 /**
  * Page title for the student assignments.
@@ -102,6 +103,7 @@ async function AssignmentsData() {
  * @returns The assignments page.
  */
 export default async function AssignmentsPage() {
+  const pack = subjectSkinPackFromEnv(process.env);
   const user = await currentUser();
 
   if (!user) {
@@ -110,7 +112,7 @@ export default async function AssignmentsPage() {
   const t = await getTranslations("StudentAssignments");
   // The notices on the guild hall board (docs/primary-rpg-skin.md §4).
   return (
-    <Scene place="guild-hall">
+    <Scene place="guild-hall" pack={pack}>
       <Banner>
         <h1 className="m-0 text-[length:inherit] font-bold">{t("title")}</h1>
       </Banner>

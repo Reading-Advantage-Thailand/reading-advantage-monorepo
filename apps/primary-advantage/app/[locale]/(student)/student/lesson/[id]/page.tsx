@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { db, assignments, eq } from "@reading-advantage/db";
 import { getStudentClassBooks } from "@reading-advantage/domain/primary-books";
 import { Scene } from "@/components/rpg/scene";
+import { subjectSkinPackFromEnv } from "@/lib/rpg/subject-pack-flag";
 
 export async function generateMetadata({
   params,
@@ -55,6 +56,7 @@ export default async function LessonPage({
 }) {
   const { locale, id } = await params;
   const search = await searchParams;
+  const pack = subjectSkinPackFromEnv(process.env);
   const user = await currentUser();
   if (!user) return redirect({ href: "/auth/signin", locale });
 
@@ -64,8 +66,8 @@ export default async function LessonPage({
   // If type is explicitly 'article', use standalone lesson
   if (lessonType === "article") {
     return (
-      <Scene place="clearing">
-        <LessonCard source="article" articleId={id} maxUnlockedStep={await maxUnlockedStepFor(user, id)} />
+      <Scene place="clearing" pack={pack}>
+        <LessonCard source="article" articleId={id} maxUnlockedStep={await maxUnlockedStepFor(user, id)} pack={pack} />
       </Scene>
     );
   }
@@ -83,8 +85,8 @@ export default async function LessonPage({
   const maxUnlockedStep = await maxUnlockedStepFor(user, assignment?.articleId ?? id);
   // The lesson path is the clearing (docs/primary-rpg-skin.md §4).
   return (
-    <Scene place="clearing">
-      {assignment ? <LessonCard source="assignment" id={id} maxUnlockedStep={maxUnlockedStep} /> : <LessonCard source="article" articleId={id} maxUnlockedStep={maxUnlockedStep} />}
+    <Scene place="clearing" pack={pack}>
+      {assignment ? <LessonCard source="assignment" id={id} maxUnlockedStep={maxUnlockedStep} pack={pack} /> : <LessonCard source="article" articleId={id} maxUnlockedStep={maxUnlockedStep} pack={pack} />}
     </Scene>
   );
 }

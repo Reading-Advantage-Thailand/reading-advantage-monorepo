@@ -11,6 +11,7 @@ import { Sign } from "@/components/rpg/chrome";
 import { isStudentWriter } from "@/lib/student-view";
 import { PreviewNotice } from "@/components/student/preview-notice";
 import { Scene } from "@/components/rpg/scene";
+import { subjectSkinPackFromEnv } from "@/lib/rpg/subject-pack-flag";
 
 /** The Reedy limits of this process. */
 const voiceConfig = voiceConfigFromEnv(process.env);
@@ -31,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * @returns The page.
  */
 export default async function ReedyPage({ searchParams }: { searchParams: Promise<{ articleId?: string }> }) {
+  const pack = subjectSkinPackFromEnv(process.env);
   const session = await getCurrentSession();
   const locale = await getLocale();
   if (!session) return redirect({ href: "/auth/signin", locale });
@@ -39,7 +41,7 @@ export default async function ReedyPage({ searchParams }: { searchParams: Promis
     // Preview mode (staff): Reedy costs voice minutes, so only a student talks to Reedy.
     const tReedy = await getTranslations("Reedy");
     return (
-      <Scene place="clearing">
+      <Scene place="clearing" pack={pack}>
         <header className="cq-on-scene flex flex-col gap-1">
           <h1 className="flex items-center gap-2 text-2xl font-bold md:text-3xl">
             {tReedy("title")}
@@ -61,7 +63,7 @@ export default async function ReedyPage({ searchParams }: { searchParams: Promis
   const data = entitlement ?? { remainingSeconds: 0, budgetSeconds: voiceConfig.monthBudgetSeconds, blockedBy: "DISABLED" as const };
   // The campfire talk in the clearing (docs/primary-rpg-skin.md §4).
   return (
-    <Scene place="clearing">
+    <Scene place="clearing" pack={pack}>
       <header className="cq-on-scene flex flex-col gap-1">
         <h1 className="flex items-center gap-2 text-2xl font-bold md:text-3xl">
           {t("title")}
