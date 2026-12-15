@@ -14,6 +14,7 @@
  * Exit 0 means every check passed. Any other exit means a listed failure.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -357,8 +358,8 @@ const PRIMARY_OVERRIDES = {
   "student/read/[articleId]/writing": { redirect: "always redirects to `/{locale}/student/read/{articleId}` (`writing/page.tsx`). " + PRIMARY_ROLE_NOTE },
   "student/reedy": { redirect: "none for a student with an avatar profile; a student without one redirects to `/{locale}/student/avatar?from=reedy` (`reedy/page.tsx`); staff roles see the preview notice. " + PRIMARY_ROLE_NOTE },
   "student/stories/[[...path]]": { redirect: "always redirects or returns 404 (`stories/[[...path]]/page.tsx`): no path to `/{locale}/student/read/stories`; a story ID to `/{locale}/student/read/stories/{storyId}[/{chapter}]` (a legacy ID is migrated); an unknown ID or a bad chapter calls `notFound()`. " + PRIMARY_ROLE_NOTE },
-  "b/[book]/[n]": { redirect: "student: redirect to `/{locale}/student/lesson/{articleId}?type=article` (`lib/book-link/open-book-link.ts:80-84`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:89-94`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page" },
-  "b/[book]/[n]/writing": { redirect: "student: redirect to `/{locale}/student/read/{articleId}` (`lib/book-link/open-book-link.ts:80-84`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:89-94`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page" },
+  "b/[book]/[n]": { redirect: "student: redirect to `/{locale}/student/lesson/{articleId}?type=article` (`lib/book-link/open-book-link.ts:66-72`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:77-91`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page" },
+  "b/[book]/[n]/writing": { redirect: "student: redirect to `/{locale}/student/read/{articleId}` (`lib/book-link/open-book-link.ts:66-72`; an unpublished lesson shows the `not-ready` case page); signed out: the landing page with a sign-in link; teacher or other staff with a class book of the school: redirect to `/{locale}/teacher/class-roster/{classroomId}/books/{classBookId}/lessons/{n}` (`:77-91`); teacher without one: the `no-class` case page; admin or system without one: the `teacher-only` case page; any other role: the `wrong-account` case page; an unknown book or lesson: a case page" },
   "student/avatar/shop": { redirect: "none for a student with an avatar profile; a student without one redirects to `/{locale}/student/avatar?from=me` (`avatar/shop/page.tsx:41`); staff roles open the shop in preview mode with the default hero and are not redirected. " + PRIMARY_ROLE_NOTE },
   "b/[book]/[n]/[...rest]": { role: "any role", redirect: "none; always the unknown-address case page (`BookLinkCase`), no redirect for any role or for a signed-out visitor (`b/[book]/[n]/[...rest]/page.tsx`)" },
 };
@@ -429,29 +430,68 @@ function writeWalk() {
 const PROOF_LINE = /^Candidate code identity: ([0-9a-f]{40}) equals ([0-9a-f]{40}) in apps and packages except packages\/architecture-enforcement\/src\/config\/analyzer-reconciliation\.v2\.json \(git diff --stat empty\)\.?$/;
 
 /**
- * Tells whether walk.md holds one proof line for exactly the two SHAs of its rows.
+ * Tells whether walk.md holds one proof line that names the candidate first and the tested HEAD second.
  * @param text The text of walk.md.
- * @param shas The two SHAs of the case rows.
- * @returns True when one line has the exact form and names the pair (candidate and tested HEAD).
+ * @param candidate The SHA of the Primary rows (the deployed candidate).
+ * @param head The SHA of the Reading rows (the tested HEAD).
+ * @returns True when a line has the exact form with this pair in this order.
  */
-function proofNamesPair(text, shas) {
-  const pairs = text.split("\n").map((l) => PROOF_LINE.exec(l.trim())).filter(Boolean).map((m) => [m[1], m[2]]);
-  return pairs.some(([candidate, head]) => candidate !== head && shas.has(candidate) && shas.has(head));
+function proofNamesPair(text, candidate, head) {
+  return candidate !== head && text.split("\n").some((l) => {
+    const m = PROOF_LINE.exec(l.trim());
+    return m !== null && m[1] === candidate && m[2] === head;
+  });
 }
 
 /** An outcome that names committed jsdom tests in place of a browser result. Only an authenticated Primary row may use it. */
 const COVERED_PREFIX = "covered: jsdom ";
 let suiteTitles;
 
-/** Reads the static it(...) and test(...) titles of the Primary namespace suites (`--suites <folder>` replaces the default folder). */
+/** The TypeScript 5 parser that Reading resolves (`typescript5`). The scan of the suites needs a real syntax tree. */
+const loadTypeScript = () => createRequire(join(REPO, APPS.reading, "package.json"))("typescript5");
+
+/**
+ * Lists the titles of the real it(...) and test(...) calls of one suite.
+ * A title is the first string argument of a call to `it` or `test` (also `.only`, and `.each(table)(title, ...)`).
+ * A comment, a string that merely holds code, `.skip`, `.todo` and any other modifier never count.
+ * @param text The source text of the suite.
+ * @param fileName The file name. A name that ends in `x` parses as TSX.
+ * @returns The titles in source order.
+ */
+export function suiteTitlesOf(text, fileName) {
+  const ts = loadTypeScript();
+  const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, fileName.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const titles = [];
+  const isTestName = (n) => ts.isIdentifier(n) && (n.text === "it" || n.text === "test");
+  const isTestCallee = (callee) => {
+    if (isTestName(callee)) return true;
+    if (ts.isPropertyAccessExpression(callee)) return isTestName(callee.expression) && callee.name.text === "only";
+    // it.each(table)(title, fn) and it.only.each(table)(title, fn)
+    if (ts.isCallExpression(callee) && ts.isPropertyAccessExpression(callee.expression) && callee.expression.name.text === "each") {
+      const base = callee.expression.expression;
+      return isTestName(base) || (ts.isPropertyAccessExpression(base) && isTestName(base.expression) && base.name.text === "only");
+    }
+    return false;
+  };
+  const visit = (node) => {
+    if (ts.isCallExpression(node) && isTestCallee(node.expression)) {
+      const first = node.arguments[0];
+      if (first && (ts.isStringLiteral(first) || ts.isNoSubstitutionTemplateLiteral(first))) titles.push(first.text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return titles;
+}
+
+/** Reads the real test titles of the Primary namespace suites (`--suites <folder>` replaces the default folder). */
 function primarySuiteTitles() {
   if (suiteTitles) return suiteTitles;
   const dir = process.argv.includes("--suites") ? process.argv[process.argv.indexOf("--suites") + 1] : join(REPO, APPS.primary, "__tests__/i18n-namespaces");
   suiteTitles = new Set();
   for (const name of ["providers.test.tsx", "source.test.ts"]) {
     const file = join(dir, name);
-    if (!existsSync(file)) continue;
-    for (const m of readFileSync(file, "utf8").matchAll(/\b(?:it|test)(?:\.each\([^)]*\))?\(\s*(["'`])((?:\\.|(?!\1).)*)\1/g)) suiteTitles.add(m[2]);
+    if (existsSync(file)) for (const t of suiteTitlesOf(readFileSync(file, "utf8"), name)) suiteTitles.add(t);
   }
   return suiteTitles;
 }
@@ -467,7 +507,7 @@ function coveredProblems(id, locale, r) {
   const at = `walk.md ${id} in ${locale}`;
   if (!id.startsWith("primary:")) return [`${at}: a covered outcome is allowed only for a Primary row`];
   const out = [];
-  if (!/^(yes|matched)/i.test(r[10] ?? "")) out.push(`${at}: a covered row needs a matched signed-out redirect (Redirect match "${r[10] ?? ""}")`);
+  if (!/^(yes|matched)$/i.test((r[10] ?? "").trim())) out.push(`${at}: a covered row needs a matched signed-out redirect (Redirect match "${r[10] ?? ""}")`);
   const titles = r[5].slice(COVERED_PREFIX.length).split(" + ").map((t) => t.trim());
   if (!titles.length || titles.some((t) => !t)) out.push(`${at}: the covered outcome names no test title`);
   const known = primarySuiteTitles();
@@ -484,13 +524,24 @@ function checkWalk() {
   const have = new Set([...matrix.matchAll(/^\| `([a-z]+:[^`]+)` \|/gm)].map((m) => m[1]));
   for (const id of expected) if (!have.has(id)) problems.push(`missing case ${id} in the fixture matrix`);
   for (const id of have) if (!expected.includes(id)) problems.push(`case ${id} is not in the FR-5 route set`);
-  if (!existsSync(walkFile)) problems.push(`missing human record ${walkFile}`);
+  if (!existsSync(walkFile)) problems.push(`missing walk record ${walkFile}`);
   else {
-    const rows = readFileSync(walkFile, "utf8").split("\n").filter((l) => /^\| `/.test(l)).map((l) => l.split("|").slice(1, -1).map((c) => c.trim().replace(/^`|`$/g, "")));
+    const walkText = readFileSync(walkFile, "utf8");
+    const cellsOf = (l) => l.split("|").slice(1, -1).map((c) => c.trim().replace(/^`|`$/g, ""));
+    let header = [];
+    const rows = [];
+    for (const l of walkText.split("\n")) {
+      if (/^\| Case \|/.test(l)) header = cellsOf(l);
+      else if (/^\| `/.test(l)) rows.push(Object.assign(cellsOf(l), { header }));
+    }
     if (!rows.length) problems.push("walk.md holds no case rows");
     const shas = new Set(rows.map((r) => r[2]));
     if (shas.size > 2) problems.push(`walk.md names more than two candidate SHAs: ${[...shas].join(", ")}`);
-    else if (shas.size === 2 && !proofNamesPair(readFileSync(walkFile, "utf8"), shas)) {
+    else if (shas.size === 2 && !(() => {
+      const of = (app) => new Set(rows.filter((r) => r[0].startsWith(`${app}:`)).map((r) => r[2]));
+      const [p, rd] = [of("primary"), of("reading")];
+      return p.size === 1 && rd.size === 1 && proofNamesPair(walkText, [...p][0], [...rd][0]);
+    })()) {
       problems.push(`walk.md names more than one candidate SHA: ${[...shas].join(", ")}; no "Candidate code identity" proof line names exactly this pair (candidate first, then the tested HEAD)`);
     }
     for (const sha of shas) if (!/^[0-9a-f]{40}$/.test(sha)) problems.push(`candidate SHA "${sha}" is not a full SHA`);
@@ -508,6 +559,8 @@ function checkWalk() {
         else if (r[5] !== "pass") problems.push(`walk.md ${id} in ${l}: outcome "${r[5]}", not pass`);
         if (id.startsWith("primary:") && !/^https:\/\//.test(r[3])) problems.push(`walk.md ${id} in ${l}: no revision URL`);
         if (!r[4]) problems.push(`walk.md ${id} in ${l}: no fixture`);
+        const shot = r.header.findIndex((c) => /^screenshot$/i.test(c));
+        if (shot >= 0 && (!r[shot] || r[shot] === "-")) problems.push(`walk.md ${id} in ${l}: no screenshot (a path, or the text "jsdom" for a covered row)`);
       }
     }
   }

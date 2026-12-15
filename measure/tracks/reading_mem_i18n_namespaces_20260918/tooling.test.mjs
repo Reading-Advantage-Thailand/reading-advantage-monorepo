@@ -349,6 +349,15 @@ describe("inventory.mjs --check-walk", () => {
       assert.match(other.text, /more than one candidate SHA/);
     });
 
+    it("fails two SHAs when the proof line names the pair in the reverse order", () => {
+      const dir = setup();
+      walk(dir, { sha: twoShas });
+      withLine(dir, proof(REV, CAND));
+      const r = check(dir);
+      assert.notEqual(r.code, 0);
+      assert.match(r.text, /more than one candidate SHA/);
+    });
+
     it("fails three SHAs even with a proof line", () => {
       const dir = setup();
       walk(dir, { sha: (id) => (id.startsWith("primary:") ? CAND : id === "reading:student/read" ? THIRD : REV) });
@@ -361,10 +370,10 @@ describe("inventory.mjs --check-walk", () => {
 
   describe("covered rows", () => {
     const TITLE = "renders the route chain of a fixture";
-    const suites = (dir) => {
+    const suites = (dir, providers = `describe("x", () => {\n  it("${TITLE}", () => {});\n  it.each(["en"])("renders %s", () => {});\n});\n`) => {
       const sd = join(dir, "suites");
       mkdirSync(sd, { recursive: true });
-      write(sd, "providers.test.tsx", `describe("x", () => {\n  it("${TITLE}", () => {});\n  it.each(["en"])("renders %s", () => {});\n});\n`);
+      write(sd, "providers.test.tsx", providers);
       write(sd, "source.test.ts", `it("matches every layout entry exactly", () => {});\n`);
       return sd;
     };
@@ -402,6 +411,48 @@ describe("inventory.mjs --check-walk", () => {
       assert.match(r.text, /needs a matched signed-out redirect/);
     });
 
+    it("accepts a real it(...) title and a title with an escaped quote", () => {
+      const dir = setup();
+      record(dir, covered("a title with \" a quote + a single 'quoted' title"));
+      const sd = suites(dir, `it("a title with \\" a quote", () => {});\nit('a single \\'quoted\\' title', () => {});\n`);
+      const r = check(dir, ["--suites", sd]);
+      assert.equal(r.code, 0, r.text);
+    });
+
+    for (const [name, providers] of [
+      ["a line comment", `// it("ghost", () => {});\n`],
+      ["a block comment", `/* it("ghost", () => {}); */\n`],
+      ["a single-quoted string", `const x = 'it("ghost", () => {})';\n`],
+      ["a double-quoted string", `const x = "it('ghost', () => {})";\n`],
+      ["a template literal", "const x = `it(\"ghost\", () => {})`;\n"],
+      ["an it.skip call", `it.skip("ghost", () => {});\n`],
+      ["an it.todo call", `it.todo("ghost");\n`],
+      ["a describe title", `describe("ghost", () => {});\n`],
+    ]) {
+      it(`fails a covered title that appears only in ${name}`, () => {
+        const dir = setup();
+        record(dir, covered("ghost"));
+        const r = check(dir, ["--suites", suites(dir, providers)]);
+        assert.notEqual(r.code, 0);
+        assert.match(r.text, /covered title "ghost" is not a test title/);
+      });
+    }
+
+    it("fails a redirect match that only starts with yes", () => {
+      const dir = setup();
+      record(dir, covered(TITLE), (id) => (auth(id) ? "yes but mismatched final URL" : "yes"));
+      const r = check(dir, ["--suites", suites(dir)]);
+      assert.notEqual(r.code, 0);
+      assert.match(r.text, /needs a matched signed-out redirect/);
+    });
+
+    it("accepts the redirect match in another case and with spaces", () => {
+      const dir = setup();
+      record(dir, covered(TITLE), (id) => (auth(id) ? " Matched " : "yes"));
+      const r = check(dir, ["--suites", suites(dir)]);
+      assert.equal(r.code, 0, r.text);
+    });
+
     it("fails a covered Reading row", () => {
       const dir = setup();
       record(dir, (id) => (id === "reading:student/read" ? `covered: jsdom ${TITLE}` : "pass"));
@@ -416,6 +467,47 @@ describe("inventory.mjs --check-walk", () => {
       const r = check(dir, ["--suites", suites(dir)]);
       assert.notEqual(r.code, 0);
       assert.match(r.text, /outcome "blocked: no QA credential", not pass/);
+    });
+  });
+
+  describe("screenshots", () => {
+    const record = (dir, shot) => {
+      const rows = ["| Case | Locale | Candidate | Revision URL | Fixture | Outcome | Screenshot |", "|---|---|---|---|---|---|---|"];
+      for (const id of ids(dir)) for (const l of ["en", "th", "cn", "tw", "vi"]) {
+        rows.push(`| \`${id}\` | ${l} | ${REV} | https://pa-${REV.slice(0, 7)}---x.run.app | fixture-1 | pass | ${shot(id, l)} |`);
+      }
+      write(dir, "walk.md", `${rows.join("\n")}\n`);
+    };
+
+    it("passes when every row has a screenshot path", () => {
+      const dir = setup();
+      record(dir, () => "/tmp/opencode/shot.png");
+      assert.equal(check(dir).code, 0, check(dir).text);
+    });
+
+    it("fails a pass row with an empty or dash screenshot cell when the column exists", () => {
+      const dir = setup();
+      record(dir, (id, l) => (id === "reading:student/read" && l === "th" ? "" : "/tmp/opencode/shot.png"));
+      const empty = check(dir);
+      assert.notEqual(empty.code, 0);
+      assert.match(empty.text, /reading:student\/read in th: no screenshot/);
+      record(dir, (id, l) => (id === "primary:student/home" && l === "en" ? "-" : "/tmp/opencode/shot.png"));
+      assert.match(check(dir).text, /primary:student\/home in en: no screenshot/);
+    });
+
+    it("accepts the text jsdom as the screenshot of a covered row", () => {
+      const dir = setup();
+      const sd = join(dir, "suites");
+      mkdirSync(sd, { recursive: true });
+      write(sd, "providers.test.tsx", `it("a real title", () => {});\n`);
+      const rows = ["| Case | Locale | Candidate | Revision URL | Fixture | Outcome | URL | HTTP | Final | Expected | Redirect match | Screenshot |", "|---|---|---|---|---|---|---|---|---|---|---|---|"];
+      for (const id of ids(dir)) for (const l of ["en", "th", "cn", "tw", "vi"]) {
+        const covered = id === "primary:student/home";
+        rows.push(`| \`${id}\` | ${l} | ${REV} | https://pa-${REV.slice(0, 7)}---x.run.app | fixture-1 | ${covered ? "covered: jsdom a real title" : "pass"} | u | 307 | f | e | yes | ${covered ? "jsdom" : "/tmp/opencode/shot.png"} |`);
+      }
+      write(dir, "walk.md", `${rows.join("\n")}\n`);
+      const r = check(dir, ["--suites", sd]);
+      assert.equal(r.code, 0, r.text);
     });
   });
 
