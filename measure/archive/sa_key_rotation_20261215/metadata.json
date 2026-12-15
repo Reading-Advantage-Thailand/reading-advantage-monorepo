@@ -1,0 +1,12 @@
+{
+  "track_id": "sa_key_rotation_20261215",
+  "type": "chore",
+  "lane": "light",
+  "status": "done",
+  "created_at": "2026-12-15T00:00:00Z",
+  "updated_at": "2026-12-15T00:00:00Z",
+  "description": "Identify the service account key leaked in a deleted GCR config blob, rotate it if still active, and disable the old key.",
+  "estimated_tasks": 5,
+  "deviation_notes": "Light card. No spec, no review, no phase gates. Deploy and traffic move approved by the PM (decision 2026-12-15 07:45). Closed under Case 2 and Case 3b: the leaked key 027dd975e3d283196884a850a6cc418823d26160 was already disabled and unreferenced, so no new key, secret version, revision, or traffic move was needed. No key or secret version was deleted.",
+  "completed": "2026-12-15"
+}

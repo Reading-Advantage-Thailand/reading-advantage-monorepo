@@ -42,9 +42,6 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
-- [~] **Track: Service account key rotation (light card)** *(sa_key_rotation_20261215)* — started 2026-12-15 (PM decision), done by 2026-12-20 *Link: [./tracks/sa_key_rotation_20261215/](./tracks/sa_key_rotation_20261215/)*
-  Identify and rotate the leaked GCR config-blob service account key, then disable the old key.
-
 - [~] **Track: Memory — i18n Namespace Split** *Link: [./tracks/reading_mem_i18n_namespaces_20260918/](./tracks/reading_mem_i18n_namespaces_20260918/)* — started 2026-12-14 (PM board check)
   Reading and Primary send each layout only its required translation namespaces before the student route walk (audit item 2; C3, C4, S14).
   Spec written; spec review next.
@@ -792,6 +789,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Service account key rotation (light card)** *(sa_key_rotation_20261215)* — *created 2026-12-15; archived 2026-12-15; done* *Link: [./archive/sa_key_rotation_20261215/](./archive/sa_key_rotation_20261215/)*
+  Archived 2026-12-15: the leaked GCR blob key 027dd975e3d283196884a850a6cc418823d26160 (database@) was already disabled and unreferenced by all 21 Cloud Run services and 5 jobs; no new key, secret version, or deploy was needed; doctor structural guards passed (architecture step blocked by pre-existing dirty-tree V2 input-snapshot pin mismatch).
 
 - [x] **Track: Chibi intro player (light card)** *(chibi_intro_player_20261214)* — *created 2026-12-14; archived 2026-12-14; done* *Link: [./archive/chibi_intro_player_20261214/](./archive/chibi_intro_player_20261214/)*
   *Chibi intro player: exciting loading scenes as intros to the Chibi Quest and Chibi Sprouts apps, like game cut scenes (Daniel, Task d3BrUnkteXFlei1iZE9CVQ, 2026-12-11).*
