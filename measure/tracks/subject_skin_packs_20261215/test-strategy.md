@@ -60,7 +60,7 @@ It changes shared lesson, scene, home and quest files, one domain query and one 
 | 1 | 2 (2.3) | `vitest run subject-pack-loader` | the loader returns nothing or a pack path for `shrine`, or an unknown place |
 | 2 | 2 (2.2) | `vitest run subject-pack-data` | one fill hex, one step family or one item id differs from the spec table |
 | 3 | 3A (3.2) | `vitest run work-surface` | a `cq-` class on a descendant, a `.cq-panel` ancestor, or an empty surface |
-| 4 | 3A (3.3) | `vitest run script-stack` | the hanzi markup changes on the toggle, or a hidden layer takes `display: none` |
+| 4 | 3A (3.3) | `vitest run script-stack` | the hanzi markup changes on the toggle, a hidden layer takes `display: none`, or a tap shows no pinyin and no gloss slot |
 | 5, 18 | 3A (3.4, 3.9) | `vitest run word-card lesson-pack-tree` | a tone colour in the reading render, or a missing part of the card; control: the card shows it |
 | 6 | 1 record; 3A (3.11) | `vitest run flag-off-identity` | flag off differs from the baseline; control: flag on must differ |
 | 7 | 3B (3.12), 4 | `vitest run thai-slot-scan` | a Thai character, a malformed slot, a missing root |
@@ -85,6 +85,7 @@ It changes shared lesson, scene, home and quest files, one domain query and one 
 7. **Home count.** The domain tests use the mock DB (`packages/domain/src/__tests__/mock-db.ts`). They assert the three edge cases and that the query filters hold the student id and the school id. The live proof is the seeded student: six spans and six signs.
 8. **Changed contracts.** The home contract gains a count (the preview model in `lib/student-view.ts` and the two home fixtures gain it). The scene gains an optional `pack`. The resolver `questTemplate(id)` reads two lists, and the ids are unique. The domain barrel changes, so build `dist/` before the app tests.
 9. **Architecture guardrails.** The wiring test asserts: the flag module is imported by server files only (no `"use client"` file names it, and the flag has no `NEXT_PUBLIC_` prefix); the pack stylesheet is imported by a pack component and not by `styles/globals.css`; pages pass the pack id and hold no pack logic. A grep test asserts that `pack-templates.ts` uses `import type` for `QuestTemplate`. The home count goes through the tenant-scoped DB with no new `unscoped()` call and no new table, so `tenant-coverage.test.ts` stays green. No file in `packages/` imports from `apps/`.
+10. **Tap on a hanzi.** The script-stack test taps one hanzi of the fixture sentence. The test asserts that the tapped syllable shows its pinyin and its gloss slot in place, that the hanzi box keeps its markup, and that no audio element appears. Control: a tap on another syllable moves the selection.
 
 ## 6. Capture environment (browser review, Phase 4)
 

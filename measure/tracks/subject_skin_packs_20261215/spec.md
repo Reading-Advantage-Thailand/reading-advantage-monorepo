@@ -86,7 +86,7 @@ default. Each default below is a choice, not an owner decision, and the owner ma
 | D-20 | The pack id reaches the client components as an optional prop: `pack?: PackId \| "off"` on `LessonCard`, `LessonProgressBar`, `LessonStepRail`, `TaskReading`, `TaskVocabularyGame` and `LessonFlashcardGame`. The prop reaches the flashcard game through `components/lesson/task/task-vocabulary-flashcards.tsx` and `components/lesson/task/task-sentence-flashcards.tsx`. The card holds no pack context file. | One prop shape keeps the flag in one place, the page, and the tree explicit. The prop is optional, so the existing tests that render these components with no pack stay green. |
 | D-21 | The painted signs carry no headword in this card. Each sign shows the lesson number only. | The headword is a Chinese lesson word, and the base lesson reads English. The Chinese lesson content belongs to the Zhongwen program. |
 | D-22 | The ten pack items of each pack are display data. The pack tree holds the files and the pack data names their paths. No screen shows them, and the child cannot wear them, until the Forge-owned avatar catalog gains them. | The theme says a child earns an item in Math and wears it in every subject. The avatar catalog is Forge-owned, so the card cannot add the entries. |
-| D-23 | The card builds the presentational script stack, the pinyin toggle and the tap on a hanzi. The Zhongwen program keeps the tone audio, the injection of the Chinese lesson content and the Chinese data. | The two tracks would otherwise build the same component. The ownership change goes to the PM in Task 1.2. |
+| D-23 | The card builds the presentational script stack, the pinyin toggle and the tap on a hanzi. A tap selects that syllable and shows its pinyin and its gloss slot in place. The tap moves no hanzi box and plays no audio. The Zhongwen program keeps the tone audio, the injection of the Chinese lesson content and the Chinese data, and its Phase 3 task mounts the script stack. | The two tracks would otherwise build the same component. The ownership change goes to the PM in Task 1.2. The PM answer of 2026-12-15 18:35 confirms the split. |
 | D-24 | Behind the zhongwen pack, the flashcard game shows a strip of the fixture word cards above the deck. The deck of the database keeps its English words and holds no tone colour. | The database holds no Chinese word, so a tone colour on a database card would colour an English word. The fixture carries the tone data. |
 | D-25 | The Key Vocabulary step, base step 2, keeps the plain list of `components/lesson/task/task-collection.tsx` and takes no tone colour in this card. Its colour waits for the Chinese data of the Zhongwen program. | The step reads the English word list of the lesson. A tone colour needs the Chinese words, and the program owns them. |
 | D-26 | The wave 2 mappings are data only in this card. The four Math wave 2 places and the three Zhongwen wave 2 places hold a mapping and no screen. The pages of archive, library, inn and observatory keep the base backdrop. Wiring them reverses this decision, and the library pages that pass `dim` then need a rule that keeps the blur. | The card wires ten scene sites, and none of them holds one of those four places. A mapping with no consumer needs one recorded sentence. |
@@ -197,7 +197,8 @@ cream, and its cream token is `#fffbeb`. A stroke-order player on a writing grid
 
 The script stack has a fixed order: pinyin above, hanzi in the middle, the Thai gloss below. The
 hanzi never moves when a layer hides. The pinyin toggle hides the pinyin layer and never shifts the
-hanzi baseline. A tap on a hanzi shows the Thai gloss below the line. There is no gloss toggle.
+hanzi baseline. A tap on a hanzi selects that syllable and shows its pinyin and its gloss slot in
+place. The tap moves no hanzi box and plays no audio. There is no gloss toggle.
 
 The sizes are the minimums of the theme file: hanzi 32 px in the reading column, hanzi 96 px on a
 word card, and pinyin 20 px. The renderer contract of the font probe stays: the cells sit side by
@@ -354,7 +355,7 @@ Each criterion is falsifiable with a command or an observable.
 | AC-1 | The loader falls back to the shared place of the base skin when a pack has no mapping for that place. | `pnpm --dir apps/primary-advantage exec vitest run subject-pack-loader` exits 0, and the test covers a pack without a mapping for `shrine`. |
 | AC-2 | Both packs hold the four band shapes, the eight fill and text pairs, and a family for every base step of the table in FR-2. | `pnpm --dir apps/primary-advantage exec vitest run subject-pack-data` exits 0, and the test asserts the family or the absence of a family for each of the fourteen base steps of each pack, the eight fill and text pairs, the four shapes, the ten item ids of each pack and the five tone colours. |
 | AC-3 | The Math work surface renders outside the skin chrome, inside base step 3, and no skin decoration enters it. | `pnpm --dir apps/primary-advantage exec vitest run work-surface` exits 0, and the test asserts that no descendant of the surface has a `cq-` class, that the surface renders in base step 3, and that the lesson holds fourteen steps. |
-| AC-4 | The hanzi box never moves when the pinyin layer hides, and a tap on a hanzi shows the gloss below the line. | `pnpm --dir apps/primary-advantage exec vitest run script-stack` exits 0, and the test compares the hanzi markup before and after the pinyin toggle. |
+| AC-4 | The hanzi box never moves when the pinyin layer hides, and a tap on a hanzi selects that syllable and shows its pinyin and its gloss slot in place, with no audio. | `pnpm --dir apps/primary-advantage exec vitest run script-stack` exits 0, and the test compares the hanzi markup before and after the pinyin toggle, and asserts that a tap shows the pinyin and the gloss slot of the tapped syllable while the hanzi box keeps its markup. |
 | AC-5 | The tone colour appears on the word card only, and never on other text. | `pnpm --dir apps/primary-advantage exec vitest run word-card` exits 0, and the test asserts that a reading text render holds no tone colour. |
 | AC-6 | With the flag off, the student pages hold the markup of the Phase 1 baseline, the markup holds no pack class and no `/rpg/subjects/` URL, the teacher quest page gives the form the same template list, and the lesson rail renders the fourteen steps with no band. | `pnpm --dir apps/primary-advantage exec vitest run flag-off-identity` exits 0, and the test compares the render with `measure/tracks/subject_skin_packs_20261215/baseline/home.html`, `baseline/lesson.html` and `baseline/games.html`, renders `LessonProgressBar` for the steps 1 to 14, and reads the template list of the teacher quest page. |
 | AC-7 | The scanned files hold no Thai character, and the `th` copy of the Ink Blot template holds no character from U+0E00 to U+0E7F. | `pnpm --dir apps/primary-advantage exec vitest run thai-slot-scan` exits 0. |
@@ -415,9 +416,9 @@ Math program track keeps its 12-step constant, and this card shows the band of t
 without changing that constant.
 
 The Zhongwen program track holds a task in its Phase 3: "Script layer in the Primary lesson player —
-pinyin toggle, tone audio per sentence, Thai gloss on tap". This card builds the presentational
-stack, the pinyin toggle and the tap on a hanzi (D-23). The program task keeps the tone audio, the
-injection of the Chinese lesson content and the Chinese data.
+pinyin toggle, tone audio per sentence, Thai gloss on tap". That task now mounts the script stack,
+which this card builds (D-23). The program task keeps the tone audio, the injection of the Chinese
+lesson content and the Chinese data.
 
 Both program tracks keep their content work, their graph work and their captures. Task 1.2 sends the
 ownership change to the PM orchestrator with what, why, done-when and the date needed.

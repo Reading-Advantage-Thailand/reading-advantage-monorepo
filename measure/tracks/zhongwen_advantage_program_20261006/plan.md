@@ -43,7 +43,7 @@
 
 ## Phase 3: Script layer and FSRS
 
-- [ ] Task: Script layer in the Primary lesson player — pinyin toggle, tone audio per sentence, Thai gloss on tap; component tests.
+- [ ] Task: Mount the script stack in the Primary lesson player — built in subject_skin_packs_20261215 (components/subjects/zhongwen/); this track keeps the tone audio per sentence, the content injection and the Chinese data; component tests.
 - [ ] Task: Character writing item with stroke order inside Vocabulary Practice; tests.
 - [ ] Task: Character and vocabulary cards in the FSRS flashcard flow; tests.
 - [ ] Task: Evidence policy `zhongwen-evidence.v1` as data on the Primary pattern (`packages/domain/src/primary-mastery/evidence-policy.ts`, `primary-evidence.v1`): one row per surface (comprehension item, character writing, flashcard, game, tone listening) with confidence, teacher-led confidence, hint step-down, skip rules, and `countsTowardMastered`; pure rating function; tests from the Primary fixtures.
