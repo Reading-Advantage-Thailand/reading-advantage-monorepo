@@ -79,6 +79,26 @@ The Phase 3 review findings are closed by three test commits:
 
 Both new probes pass for `en`, `th`, `cn`, `tw`, and `vi`. The `vi` probes use the effective request catalogue after the English public fallback.
 
+## Review round 3 remediation
+
+This gap-closing round adds inventory probes and real consumer checks. The inventory loop probes 2,328 of 2,328 reachable client sites and 5,133 of 5,133 finite client branches. It compares rendered values and `onError` lists with full-catalogue controls in all five locales.
+
+| Guard family | Breakage proof |
+|---|---|
+| Inventory client probe | Neutralizing `selectMessages` made `checks every client hook site and finite branch against each route control` fail on the text comparison. |
+| Inventory server probe | Neutralizing `selectMessages` made `checks every inventory server getTranslations path against split and full controls` fail on the server text comparison. |
+| UserAccountNav | Neutralization failed `renders translated UserAccountNav role branches after opening its menu`: the English student account trigger was missing. |
+| AppLayout | Neutralization failed `renders both AppLayout navigation areas through their route chains`: the expected home label was absent and the raw key remained. |
+| GameHost | Neutralization failed `renders both real GameHost reward configurations through the game route chain`: the selected `RpgRewards` group was missing. |
+| Avatar | Neutralization failed `renders avatar and task preview branches through their route chains` at the avatar preview-note assertion. |
+| Task preview | Removing only `Lesson.Summary` from the student entry failed the same test at `Preview: nothing is saved.`; raw `Lesson.Summary.*` keys remained. |
+| Staff preview | Neutralization failed `renders the staff StudentPageLayout preview with TeacherStudents through its route chain`: the translated banner title was absent. |
+| Student sign-in and school profile | Neutralization failed `renders sign-in and school-profile consumer branches through their route chains` at the translated student sign-in switch assertion. |
+
+Every temporary production change was restored. The post-restore Primary diff contained no production changes.
+
+At candidate `ebe12ba42a8c7104d0f62d0974203bd00440154c`, `vitest run i18n-namespaces time-zone.test.ts` passed 70 tests. Capture passed 40 tests. Group checks passed 660 cases, including 265 student-chain cases. `--compare` found no raw or gzip growth. All 18 Primary mutation rows and `--check primary` passed. The full Primary suite passed 2,970 tests. Type checking and changed-test ESLint passed. Each command exited 0.
+
 | Breakage proof | Neutralized behavior | Result |
 |---|---|---|
 | Server `getTranslations` probe | `readMessagePath` returned `undefined` for every path. | Exit 1; the server consumer rendered `missing:` text instead of the expected title. |
