@@ -295,8 +295,8 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run `node "$T/measure.mjs" --assert-groups`. Require no missing, extra or forbidden groups.
   - Run `node "$T/measure.mjs" --compare`. Record T-1 through T-3 and the candidate SHA in `after.md`.
   - Repeat all mutation rows on this candidate. Run both mutation checks.
-- [ ] Task 4.2: Verify scope and regressions. Exclude `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json` from `P` only in commit `906e9da3e`.
-  - Evidence: `after.md` at `eed3b94ad` records passing regression checks. AC-6 rejected the analyzer path from `906e9da3e` before the exception.
+- [x] Task 4.2: Verify scope and regressions. Exclude `packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json` from `P` only in commit `906e9da3e`. 04190ab4f
+  - Evidence: `after.md` records the passing AC-6 retry, the negative control and the successful regression checks at `49bbdd65a`.
   - Compute `P` once with AC-6. Require exit 0 for the nonempty check.
   - Require exit 1 without output from each AC-6 grep on `P`. Repeat Task 1.1 on both apps.
   - Require no new failures.
