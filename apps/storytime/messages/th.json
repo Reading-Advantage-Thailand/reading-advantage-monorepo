@@ -1,10 +1,10 @@
 {
   "ChibiIntro": {
     "label": "Chibi Sprouts",
-    "skip": "Skip",
-    "soundOn": "Turn sound on",
-    "soundOff": "Turn sound off",
-    "loading": "Loading Chibi Sprouts"
+    "skip": "ข้าม",
+    "soundOn": "เปิดเสียง",
+    "soundOff": "ปิดเสียง",
+    "loading": "กำลังโหลด Chibi Sprouts"
   },
   "tileReadalong": "อ่านตาม",
   "tileDecodable": "อ่านคำ",
