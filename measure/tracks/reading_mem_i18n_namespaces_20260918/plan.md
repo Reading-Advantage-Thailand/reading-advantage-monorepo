@@ -303,6 +303,7 @@ Use synthetic siblings for the Reading merge case. The real Reading root can hav
   - Run AC-2 and AC-3. Require exit zero.
 - [~] Task 4.3: Agent browser verification for Reading and Primary.
   - Evidence: Reading walk done at `4ab1503871d89499d9f3ec3df1151c82046d8859`: Playwright browser record in `walk.md`; Primary part remains open.
+  - Evidence: Primary signed-out walk done on candidate `primary-advantage-app-00178-ril`; authenticated cases wait for the QA logins. Screenshots and route outcomes are in `walk.md`.
   - Use agent-browser or Playwright for both apps. Confirm the tested checkout with `git rev-parse HEAD`.
   - Start the Task 1.4 local database with `pnpm db:start`. Connect Reading to that database.
   - Build Reading with `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/reading-advantage build'`.
