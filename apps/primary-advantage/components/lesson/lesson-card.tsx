@@ -13,6 +13,7 @@ import { getArticleForLesson } from "@/server/models/lessonModel";
 import { QuizContextProvider } from "@/contexts/question-context";
 import { getTranslations } from "next-intl/server";
 import { Article } from "@/types";
+import type { PackId } from "@/lib/rpg/subject-packs/schema";
 
 /**
  * Data source for the lesson card.
@@ -22,10 +23,11 @@ export type LessonCardSource = "assignment" | "article";
 /**
  * Renders the lesson header (the article title is the page heading) and the task sequence for
  * an assignment or article. A lesson without an article shows a not-found state.
- * @param source Whether the lesson runs from an assignment or a standalone article.
- * @param id Assignment id for assignment lessons.
- * @param articleId Article id for article lessons.
- * @param maxUnlockedStep The last step the class has opened (workbook-first lock).
+ * @param props.source Whether the lesson runs from an assignment or a standalone article.
+ * @param props.id Assignment id for assignment lessons.
+ * @param props.articleId Article id for article lessons.
+ * @param props.maxUnlockedStep The last step the class has opened (workbook-first lock).
+ * @param props.pack The subject pack id, or `off`. Optional (D-20).
  * @returns The lesson card.
  */
 export default async function LessonCard({
@@ -33,12 +35,15 @@ export default async function LessonCard({
   id,
   articleId,
   maxUnlockedStep = null,
+  pack,
 }: {
   source: LessonCardSource;
   id?: string;
   articleId?: string;
   /** The last app step a teacher-led class has opened; null for no lock. */
   maxUnlockedStep?: number | null;
+  /** The subject pack id, or `off`. Optional. */
+  pack?: PackId | "off";
 }) {
   const t = await getTranslations("Lesson");
   const assignment =
@@ -90,6 +95,7 @@ export default async function LessonCard({
           assignment={assignment as unknown as LessonAssignmentProps}
           article={standaloneArticle as unknown as Article}
           maxUnlockedStep={maxUnlockedStep}
+          pack={pack}
         />
       </QuizContextProvider>
     </div>
