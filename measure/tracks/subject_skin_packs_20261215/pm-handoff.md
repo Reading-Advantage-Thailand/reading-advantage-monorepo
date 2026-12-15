@@ -72,6 +72,19 @@ under its name. Before the card copies the art, and before every capture run, it
 
 Each item gives what, why, done-when and the date needed. The default is the choice the card acts on
 now. The reversal is what changes the default. An item marked `answered 2026-12-15` needs no new answer.
+Every item holds a PM answer, so no question is open.
+
+| # | Question | Answer |
+| --- | --- | --- |
+| B1 | The shared quest list and the `dragon-fire` boss | answered 2026-12-15 18:35 |
+| B2 | The pack items have no home in the app | answered 2026-12-15 18:35 |
+| B3 | The painted signs have no Chinese word | answered 2026-12-15 18:35 |
+| B4 | The script stack belongs to one track | answered 2026-12-15 18:35 |
+| B5 | The pack stylesheet and the route CSS | answered 2026-12-15 18:35 |
+| B6 | The Ink Blot has no boss file yet | answered 2026-12-15 16:40 |
+| B7 | The reviewed sentence has no Chinese-speaker review | answered 2026-12-15 16:40 |
+| B8 | The pack tree is built by the card, not by Forge | answered 2026-12-15 18:35 |
+| B9 | The sha256 compare covers every manifest row | answered 2026-12-15 16:40 |
 
 ### B0. Answers the PM gave on 2026-12-15 at 16:40
 
@@ -81,7 +94,7 @@ now. The reversal is what changes the default. An item marked `answered 2026-12-
 - The decisions of findings F24 (the day and night backdrop markup, D-11) and F25 (the tone colour on the word card, D-24 and D-25) are accepted.
 - Forge re-makes the Lin sheets and the covers under the same names, so the card re-reads the manifest sha256 before the captures.
 
-### B1. The shared quest list and the `dragon-fire` boss
+### B1. The shared quest list and the `dragon-fire` boss: answered 2026-12-15
 
 - What: the shared quest list keeps the `dragon-fire` boss in `dragons-hall`. Does the shared roster change?
 - Why: the Ink Blot template must not collide with a shared boss art key.
@@ -89,8 +102,9 @@ now. The reversal is what changes the default. An item marked `answered 2026-12-
 - Reversal: a change of the shared roster.
 - Done-when: the PM confirms the roster, or names a change.
 - Needed by: 2026-12-18. Task 3.7 writes the Ink Blot template.
+- Answer, 2026-12-15 18:35: the pack list adds a new boss key only. The four shared ids `goblin-raid`, `bone-hall`, `dragons-hall` and `iron-golem` stay, and the `dragon-fire` boss stays. Done-when: the pack template test holds no shared boss art key. No date needed from the PM.
 
-### B2. The pack items have no home in the app
+### B2. The pack items have no home in the app: answered 2026-12-15
 
 - What: the app has no place where a child wears a pack item.
 - Why: the Forge-owned avatar catalog holds the wear logic, and the card cannot add entries to it.
@@ -98,8 +112,9 @@ now. The reversal is what changes the default. An item marked `answered 2026-12-
 - Reversal: a Forge avatar catalog release that lists the items.
 - Done-when: the PM confirms the default, or names the catalog release date.
 - Needed by: 2026-12-22. Task 2.2 writes the item data.
+- Answer, 2026-12-15 18:35: the ten items of each pack are display data in the pack tree. No screen shows them in this card, and the wear logic stays out of the card. No task of the card renders a pack item, and the card changes no `ItemIcon` art. Done-when: the pack data test holds the ten item ids of each pack. No date needed from the PM.
 
-### B3. The painted signs have no Chinese word
+### B3. The painted signs have no Chinese word: answered 2026-12-15
 
 - What: the painted signs of the Zhongwen home carry no headword.
 - Why: the headword is a Chinese lesson word, and the base lesson reads English. The Zhongwen program owns the Chinese lesson content.
@@ -107,8 +122,9 @@ now. The reversal is what changes the default. An item marked `answered 2026-12-
 - Reversal: the Chinese lesson content of the Zhongwen program.
 - Done-when: the PM confirms the default, or names the date of the Chinese content.
 - Needed by: 2026-12-22. Task 3.6 builds the signs.
+- Answer, 2026-12-15 18:35: each painted sign shows the lesson number only. The headwords come later with the Chinese lesson content of the Zhongwen program. Done-when: the home progress test asserts that a sign holds no headword. No date needed from the PM.
 
-### B4. The script stack belongs to one track
+### B4. The script stack belongs to one track: answered 2026-12-15
 
 - What: the Zhongwen program holds a Phase 3 task "Script layer in the Primary lesson player". This card builds the same presentational stack.
 - Why: two tracks must not build one component twice.
@@ -116,8 +132,9 @@ now. The reversal is what changes the default. An item marked `answered 2026-12-
 - Reversal: a PM move of the task.
 - Done-when: the PM confirms the split, and the Zhongwen program track records it.
 - Needed by: 2026-12-18. Task 3.3 builds the stack.
+- Answer, 2026-12-15 18:35: this card builds the script stack, the pinyin toggle and the tap on a hanzi. A tap selects that syllable and shows its pinyin and its gloss slot in place. The tap moves no hanzi box and plays no audio. The Zhongwen program keeps the tone audio, the content injection and the Chinese data, and its Phase 3 task mounts the script stack. Done-when: the script stack sits in `components/subjects/zhongwen/` and the script-stack test asserts the tap. No date needed from the PM.
 
-### B5. The pack stylesheet and the route CSS
+### B5. The pack stylesheet and the route CSS: answered 2026-12-15
 
 - What: the pack stylesheet reaches the route CSS through the module graph.
 - Why: a static import adds a stylesheet link even with the flag off. A global import would change every page.
@@ -125,6 +142,7 @@ now. The reversal is what changes the default. An item marked `answered 2026-12-
 - Reversal: a global import in `styles/globals.css`.
 - Done-when: the PM confirms the wording of the claim.
 - Needed by: 2026-12-18. Task 3.2 starts the stylesheet.
+- Answer, 2026-12-15 18:35: a static import of the pack stylesheet. Every rule of `styles/subjects.css` sits under the pack container class `cq-backdrop--pack` or a `subject-` class. A page with the flag off then renders the same. The only other class a rule may name is the dark class `dark`. Done-when: the CSS scope test reports an injected bare selector. No date needed from the PM.
 
 ### B6. The Ink Blot has no boss file yet: answered 2026-12-15
 
@@ -142,7 +160,7 @@ now. The reversal is what changes the default. An item marked `answered 2026-12-
 - Reversal: a PM gate on the card.
 - Answer, 2026-12-15 16:40: the Chinese review is not a gate. Done-when: the capture note names the sentence and marks it unreviewed. No date needed from the PM.
 
-### B8. The pack tree is built by the card, not by Forge
+### B8. The pack tree is built by the card, not by Forge: answered 2026-12-15
 
 - What: `scripts/build-subject-packs.ts` writes `public/rpg/subjects/`, because the art is raw art and not a Forge `skin.json` build.
 - Why: the Forge sync has nothing to copy, and the design authority `docs/primary-rpg-skin.md` (section "Assets") says the Forge session owns the reproducible build of `public/rpg/`.
@@ -150,6 +168,7 @@ now. The reversal is what changes the default. An item marked `answered 2026-12-
 - Reversal: a Forge build of `public/rpg/subjects/`.
 - Done-when: the PM confirms the carve-out, or asks Forge to build the tree.
 - Needed by: 2027-01-08. Task 4.4 writes the design authority section.
+- Answer, 2026-12-15 18:35: the card writes `public/rpg/subjects/` with `scripts/build-subject-packs.ts`, and `docs/primary-rpg-skin.md` gains the carve-out section. The Forge sync copies the files that the shared manifest lists and removes the files that the old shared manifest listed. It leaves `public/rpg/subjects/` unchanged as long as the shared manifest holds no `subjects/` key. The repo-side test asserts that key rule. Owner action: the PM tells Forge, so the shared manifest keeps no `subjects/` key. Done-when: the pack manifest test asserts that no key of the shared manifest starts with `subjects/`. No date needed from the PM.
 
 ### B9. The sha256 compare covers every manifest row: answered 2026-12-15
 
@@ -173,4 +192,7 @@ now. The reversal is what changes the default. An item marked `answered 2026-12-
 
 - The Forge pack contract is now written down in part A, with the four Ink Blot boss files named.
 - Five PM answers of 2026-12-15 16:40 are recorded in B0.
-- Items B6, B7 and B9 are answered. Items B1 to B5 and B8 are open, each with a default and a needed-by date.
+- Items B6, B7 and B9 are answered. Items B1 to B5 and B8 were open until the PM answers of 2026-12-15 18:35.
+- The PM answers of 2026-12-15 18:35 answer items B1 to B5 and B8. The answers sit in B1 to B5 and B8, in the defaults D-13, D-14, D-18, D-21, D-22 and D-23 of the spec, in the affected tasks of the plan, and in the two added lines of the test strategy.
+- No question is open. The table at the head of part B shows the answer date of every item.
+- The owner action of B8 sits with the PM: the PM tells Forge, so the shared manifest keeps no `subjects/` key.
