@@ -51,8 +51,8 @@ This file tracks all major tracks for the project.
 
 
 
-- [~] **Track: Subject skin packs (Math, Zhongwen)** *(subject_skin_packs_20261215)* — *In progress: Phase 3 pass 3B Green done at e8b81d399 (Tasks 3.12 to 3.15 closed); the Phase 3 reviews A, B and C start when a model route outside the Claude and DeepSeek families is free (quota wait running since 2026-12-15); due 2027-01-22* *Link: [./tracks/subject_skin_packs_20261215/](./tracks/subject_skin_packs_20261215/)*
-  *Add the Math and Zhongwen subject skin packs to the Chibi Quest skin as data and components, behind a preview flag in Primary Advantage.*
+- [~] **Track: Subject skin packs (Math, Zhongwen)** *(subject_skin_packs_20261215)* — *In progress: Phase 3 accepted (Reviews A, B and C and the adversarial pass passed; phase acceptance run 11592 passed at 475e5f245); Phase 4 (captures and closeout) is next; due 2027-01-22* *Link: [./tracks/subject_skin_packs_20261215/](./tracks/subject_skin_packs_20261215/)*
+  *Add the Math and Zhongwen subject skin packs to the Chibi Quest skin as data and components, behind a preview flag in Primary Advantage. The packs sit behind the flag, off by default.*
 
 
 

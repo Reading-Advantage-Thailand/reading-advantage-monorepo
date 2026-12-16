@@ -177,7 +177,8 @@ Every `.tsx` test file starts with `// @vitest-environment jsdom`.
 - Late finding ADV-3: tech-debt (the shipped Thai scan reads an allow-list of four files)
 - Late finding ADV-4: tech-debt (the shipped ElvGames matcher misses the <slug>-source-<hash>.png import naming convention)
 - Late finding ADV-5: tech-debt (stale boss-art and manifest-result text: plan Task 3.13, plan Task 4.2, spec line 58; the handoff art holds all four boss files and the highest manifest result is 9)
-- [ ] Task: Measure - User Manual Verification 'Phase 3: Components, art and fonts' (Protocol in workflow.md)
+- [x] Task: Measure - User Manual Verification 'Phase 3: Components, art and fonts' (Protocol in workflow.md)
+  - Evidence: agent record (acceptance run 11592, `measure/runs/subject_skin_packs_20261215/phase-accept-p3-475e5f2.json`). The pack tree holds 38 art files per subject plus its `pack-manifest.json` and no boss file. The two font subsets are 25620 and 19044 bytes with both OFL texts. The real-art compare prints `rows compared: 99` and exits 0. The committed tests pass at the audited HEAD: full Primary suite 436 files 3391 tests, domain build and test 209 files 2696 tests, Pass 3A list 12 files 270 tests, Pass 3B list 7 files 61 tests, check-types exit 0. Reviews A, B and C and the adversarial pass are pass records at 43a542460; the only later commits are the adversarial test commit 93189cc9c and the docs-only 475e5f245.
 
 ## Phase 4: Captures and closeout
 
