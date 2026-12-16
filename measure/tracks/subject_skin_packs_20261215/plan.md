@@ -171,6 +171,12 @@ Every `.tsx` test file starts with `// @vitest-environment jsdom`.
 - [x] Task: Remediate review round r4. Findings A-F3 and B-F4 of the round 2 reviews at `01ea6a93d`. 9d7a779a3
   - A-F3 and B-F4 (9d7a779a3): `git rm --cached apps/primary-advantage/scripts/seed-qa-users.ts` removes the out-of-scope QA seed script from the index. The file stays on disk and its content did not change. The guarded seed is `packages/db/src/seed/primary-qa-seed.ts`. No test, script or import of this track references the file.
   - Evidence: `git ls-files apps/primary-advantage/scripts/seed-qa-users.ts` prints nothing; the file exists on disk; 20 Phase 3 app test files via heavy-run exit 0, 362 tests passed; `pnpm --dir apps/primary-advantage check-types` via heavy-run exit 0.
+- [x] Task: Adversarial pass (run 11570, minimax-cn-coding-plan/MiniMax-M3.1-Flash). Evidence: commit 93189cc9c; measure/runs/subject_skin_packs_20261215/adversarial-43a5424.json status pass; role-gate PASS.
+- Late finding ADV-1: tech-debt (duplicate manifest row writes a repeated pack path; no runtime consumer)
+- Late finding ADV-2: tech-debt (empty pixels column writes an empty spec; no runtime consumer)
+- Late finding ADV-3: tech-debt (the shipped Thai scan reads an allow-list of four files)
+- Late finding ADV-4: tech-debt (the shipped ElvGames matcher misses the <slug>-source-<hash>.png import naming convention)
+- Late finding ADV-5: tech-debt (stale boss-art and manifest-result text: plan Task 3.13, plan Task 4.2, spec line 58; the handoff art holds all four boss files and the highest manifest result is 9)
 - [ ] Task: Measure - User Manual Verification 'Phase 3: Components, art and fonts' (Protocol in workflow.md)
 
 ## Phase 4: Captures and closeout
