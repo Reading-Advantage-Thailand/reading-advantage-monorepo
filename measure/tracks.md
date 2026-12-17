@@ -66,6 +66,9 @@ This file tracks all major tracks for the project.
 - [x] **Track: Sales Advantage Structural Alignment** *Link: [./tracks/sales_structural_alignment_20260919/](./tracks/sales_structural_alignment_20260919/)*
   Align shared authentication helpers, locale handling, keyboard access, announcements, and administrator navigation. **Implemented 2026-09-20 (5/6 tasks, 35 scoped tests green, tsc and eslint clean). Task 1 (shared `packages/auth` helper move) deferred — needs a dedicated cross-app track, registered in tech-debt; Task 6 recorded as tech-debt (App Router layout constraint); owner manual verification PASSED 2026-09-22.**
 
+- [~] **Track: WWW Reel Posts (light card)** — *created 2026-12-17* *Link: [./tracks/www_reel_posts_20261217/](./tracks/www_reel_posts_20261217/)*
+  *Description: Standing PM item (PR HQ, Daniel, 2026-12-17): each weekday, one short EN and TH post per daily product reel on the www blog, with the reel's YouTube embed. The PM sends the source of each post. Thai text is checked by Daniel after posting. Done when the first reel post is live in EN and TH with the embed.*
+
 ## Current Focus (owner-confirmed 2026-08-10)
 
 Multiple programs are in flight. Use this portfolio order when selecting work:

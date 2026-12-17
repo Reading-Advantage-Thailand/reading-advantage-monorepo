@@ -1,0 +1,11 @@
+{
+  "track_id": "www_reel_posts_20261217",
+  "type": "chore",
+  "lane": "light",
+  "status": "in-progress",
+  "created_at": "2026-12-17T00:00:00Z",
+  "updated_at": "2026-12-17T00:00:00Z",
+  "description": "Each weekday, publish one short EN and TH www blog post per daily product reel, with the reel's YouTube embed.",
+  "estimated_tasks": 2,
+  "deviation_notes": "Light card. No spec, no review, no phase gates."
+}
