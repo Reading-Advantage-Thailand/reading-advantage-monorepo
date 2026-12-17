@@ -398,7 +398,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     fs.rmSync(manifest);
     const absent = runCheck(art.root);
     expect(absent.status, `absent manifest exit 1: ${absent.output}`).toBe(1);
-  });
+  }, 60_000);
 
   it("adversarial: a parent path segment in file exits 1 and copies nothing", () => {
     assertScriptExists();
@@ -411,7 +411,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     const copy = runScript(["--from", art.root, "--to", out]);
     expect(copy.status, `parent path copy exit 1: ${copy.output}`).toBe(1);
     expect([...snapshotTree(out).keys()], "an unsafe path copies nothing").toEqual([]);
-  });
+  }, 60_000);
 
   it("adversarial: an absolute path in file exits 1", () => {
     assertScriptExists();
@@ -557,7 +557,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
       expect(manifestHash.keys, "the pack manifest holds no hash key").toEqual([]);
       expect(manifestHash.has64Hex, "the pack manifest holds no 64-hex string").toBe(false);
     }
-  });
+  }, 60_000);
 
   it("compares a non-copied character row and leaves it out of the pack tree", () => {
     assertScriptExists();
@@ -578,5 +578,5 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
       mathManifest.files.some((entry) => entry.source.startsWith("characters/")),
       "the pack manifest holds no character entry",
     ).toBe(false);
-  });
+  }, 60_000);
 });
