@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "fail",
+  "run_id": 11547,
+  "track_id": "subject_skin_packs_20261215",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "baseline_sha": "01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c",
+  "role_base_sha": "01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c",
+  "audited_head_sha": "01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c",
+  "audited_head_is_head": true,
+  "diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c",
+  "phase_diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "verdict": "fail",
+  "summary": "Round 2 correctness and architecture re-review of Phase 3 at HEAD 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c. Verdict fail with one Blocker in the remediation diff. Both round 1 findings are fixed: A-F1 band shapes at styles/subjects.css:41-45 and A-F2 Noto font loading at styles/subjects.css:16-35. F3: remediation commit e6d342be6 also committed apps/primary-advantage/scripts/seed-qa-users.ts:1-75, an unrelated, unplanned QA seed script that runs main() on import with no production or remote-host guard and inserts a SYSTEM user with a hardcoded password. All test gates pass on the audited HEAD: 19 Phase 3 and r3 app files (356 tests), domain build and test (2696 passed, 19 skipped), the full Primary suite (432 files, 3366 tests), check-types, eslint, and the real-art compare (rows compared: 99). measure/doctor.sh exits 1 only on the known, accepted stale V2 analyzer input pin (N-acc-3 of phase-acceptance-e17f382.json).",
+  "blocking_findings": [
+    "F3 [Blocker] review-a: Remediation commit e6d342be6 committed apps/primary-advantage/scripts/seed-qa-users.ts:1-75, an unrelated, unplanned script of qa_browser_sweep_20260915 that earlier tracks kept untracked (measure/archive/primary_storytime_removal_20261107/test-strategy.md:42). The script runs main() on import (line 75) with no NODE_ENV=production or remote-host guard, and inserts a SYSTEM user (lines 18-29) and credential accounts with the hardcoded password QaTest!2026x (line 11) into any DATABASE_URL. It duplicates the guarded, idempotent packages/db/src/seed/primary-qa-seed.ts:23-34, and plan.md does not list it. Rationale: Re-review scope covers defects in the lines that the remediation changed, and e6d342be6 added this file. An unguarded privileged seed script is both a safety defect and pattern drift outside the Phase 3 plan. Fix: untrack apps/primary-advantage/scripts/seed-qa-users.ts (git rm --cached) and commit the removal while keeping the other session's working-tree file on disk."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c, equal to role_base_sha and audited_head_sha. phase_base_sha is 978f60ca972057131716e0a0fcee7b07eaa13f6b. git diff e2f0f2809..01ea6a93d changes only the Chibi Thai labels of apps/primary-advantage/messages/th.json, apps/storytime/messages/th.json and measure/archive/chibi_intro_player_20261214/plan.md, so Phase 3 production code equals e2f0f2809.",
+    "A-F1 verified fixed (FIX, not contested): components/subjects/step-band.tsx:26 emits subject-band--<shape> for circle, triangle, square and hexagon. styles/subjects.css:41 gives all four a 2.25rem box and inline-flex centering. Lines 42-45 give four distinct shapes: 50% radius circle, 3-point clip-path triangle, 4px-radius square and 6-point clip-path hexagon. __tests__/subject-skins/subject-css-r3.test.ts:114-146 asserts every rule, the four distinct declarations and the exact vertex counts.",
+    "A-F2 verified fixed (FIX, not contested): styles/subjects.css:16-31 declares @font-face for Subject Noto Sans SC (noto-sans-sc-subset.woff2) and Subject Noto Sans (noto-sans-latin-subset.woff2) with font-display swap and disjoint unicode-range values. Line 35 applies both faces to .subject-script and .subject-word-tile, used by script-stack.tsx:41 and word-card.tsx:13. components/rpg/scene.tsx:6 imports the stylesheet, and both student home (home/page.tsx:168) and lesson pages render Scene. Every codepoint in font-subset.md:35-37 (98 hanzi in U+4E00..U+9F3B and the 25 pinyin letters, ASCII, U+0261, U+0300-0304, U+030C) sits inside the declared unicode-range values. subject-css-r3.test.ts:72-112 proves the wiring.",
+    "No CONTEST dispositions: green-r3-a915291.log:32 records 'dispositions: none', so no round 1 finding requires a CONTEST withdrawal or keep.",
+    "Remediation guards verified: d87665e49 guards a null user.schoolId at packages/domain/src/primary-home/home.ts:78-90 and returns 0 without binding an empty string to the uuid column (covered by primary-home-no-school.test.ts). e6d342be6 adds symlink rejection, realpath containment, verified-buffer copying and pre-write destination checks in scripts/build-subject-packs.ts:119-122,163-230,287-322 (covered by build-subject-packs-symlinks.test.ts). 8c807126f covers the STUDENT role refusal behind the quest flag gate in questController.pack-flag-role.test.ts. a91529193 makes each hanzi a button (script-stack.tsx:61-68), sets a 44px toggle (line 48), adds progressbar names and values (bridge-progress.tsx:22-30, painted-signs.tsx:23-30) and marks tick 7 visibly (work-surface.tsx:18-25, subjects.css:49).",
+    "Test meaning: subject-css-r3.test.ts holds 23 tests and subject-a11y-r3.test.tsx holds 15 tests (38 total, matching plan.md:169). They assert rule bodies, distinct shapes, WCAG contrast with a failing dark-backdrop control (lines 169-172), keyboard selection, and A4 non-empty checks (subject-a11y-r3.test.tsx:38, primary-home-no-school.test.ts:67). green-r3-a915291.log:34-36 records 39 failing-first assertions across the new r3 tests before the fixes.",
+    "Scope and guardrails: the track path list of 978f60ca9..01ea6a93d matches plan.md except for apps/primary-advantage/scripts/seed-qa-users.ts (F3). grep -E found no Dockerfile, cloudbuild file, workflow file, package.json, pnpm-lock.yaml, public/rpg/skin.json or task-collection.tsx change. The Phase 3 remediation adds no Thai character (THAI_GREP_EXIT=1). git status after the audit shows only the pre-existing dirty files of other sessions.",
+    "A3, A4 and A5 checks: count assertions parse labeled integers (rows compared, Missing pinyin letters). New r3 tests check non-empty sets before looping. plan.md:165-170 matches the actual test exits reproduced in this audit, and holds no PASS=N/FAIL=0 or all-checks-pass claim.",
+    "Doctor known issue: bash measure/doctor.sh exits 1 with 'Analyzer input snapshot hash does not match current bytes' after the four structural guard steps PASS. phase-acceptance-e17f382.json:19 (N-acc-3) already accepted this stale V2 pin because every phase adds tracked files; the orchestrator refreshes the pin once before the push."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c (equals audited_head_sha)",
+    "git show d87665e49 e6d342be6 8c807126f a91529193 && git diff e2f0f2809..01ea6a93d -> verified all remediation diffs, the accidental seed-qa-users.ts addition in e6d342be6, and the Chibi-only merge diff",
+    "heavy-run.sh -c 'pnpm --dir apps/primary-advantage exec vitest run subject-css-r3 subject-a11y-r3 pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset' -> exit 0, 19 files passed, 356 tests passed",
+    "heavy-run.sh -c 'pnpm --dir packages/domain build && pnpm --dir packages/domain test' -> exit 0, 209 files passed (4 skipped), 2696 tests passed (19 skipped)",
+    "heavy-run.sh -c 'pnpm --dir apps/primary-advantage check-types && pnpm --dir apps/primary-advantage exec eslint components/subjects lib/rpg/subject-packs lib/rpg/subject-pack-flag.ts __tests__/subject-skins scripts/build-subject-packs.ts && pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art' -> exit 0; tsc clean; eslint clean; rows compared: 99",
+    "heavy-run.sh -c 'pnpm --dir apps/primary-advantage test' -> exit 0, 432 files passed, 3366 tests passed",
+    "heavy-run.sh -c 'bash measure/doctor.sh' -> exit 1; four guard steps PASS; architecture step fails on the accepted stale V2 analyzer input pin (N-acc-3)",
+    "git log --format=%H --grep='track_id: subject_skin_packs_20261215' 978f60ca9..01ea6a93d | git diff-tree ... | grep -E 'Dockerfile|cloudbuild|...' -> exit 1 (no matches); git diff 25eb200ba..01ea6a93d | grep -P Thai range -> exit 1 (no Thai added)"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/review-a-01ea6a9.json",
+    "measure/runs/subject_skin_packs_20261215/review-a-01ea6a9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "A-F1 (subjects.css:41-45) and A-F2 (subjects.css:16-35) are fixed and the Phase 3 behavior matches the spec, but remediation commit e6d342be6 introduced the unguarded privileged seed script apps/primary-advantage/scripts/seed-qa-users.ts:11-75."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 38 r3 CSS and a11y tests assert rule bodies, distinct shapes, contrast controls and keyboard behavior, and all 356 Phase 3 app tests plus 2696 domain tests pass, but no guard caught the unrelated script staged in e6d342be6."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 2,
+      "evidence": "The Phase 3 files match plan.md, except that remediation commit e6d342be6 also committed the unrelated, unplanned script apps/primary-advantage/scripts/seed-qa-users.ts from qa_browser_sweep_20260915."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every plan claim was reproduced by command on 01ea6a93d: 356 app tests, 2696 domain tests, 3366 full-suite tests, rows compared: 99, check-types and eslint, with file:line proof for both fixes and F3."
+    }
+  ]
+}

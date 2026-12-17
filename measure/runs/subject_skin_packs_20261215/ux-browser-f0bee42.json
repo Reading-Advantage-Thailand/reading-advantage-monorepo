@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "measure-ux-browser-review",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 4: Captures and closeout",
+  "run_id": 11749,
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "phase_base_sha": "0550677c74fee4c5d68731649dfd1fd8dd381c29",
+  "baseline_sha": "0550677c74fee4c5d68731649dfd1fd8dd381c29",
+  "role_base_sha": "f0bee420d62a424ee1df31b83206af8587fe12ee",
+  "audited_head_sha": "f0bee420d62a424ee1df31b83206af8587fe12ee",
+  "current_head_sha": "f0bee420d62a424ee1df31b83206af8587fe12ee",
+  "status": "pass",
+  "summary": "UX browser review of Phase 4 (Captures and closeout) at audited HEAD f0bee420d62a424ee1df31b83206af8587fe12ee, run_id 11749. Verdict: pass with three nonblocking findings. This audit read all thirteen PNG captures in ~/Desktop/handoff/subject-themes/captures/ against spec.md FR-1 to FR-8, AC-11, AC-12, AC-19 and docs/primary-rpg-skin.md section 7. Every tone mark in zhongwen-sentence-tone-375.png sits on its vowel. Both packs show the right four step-band shapes and colours, the flat Math work surface, the six numbered Zhongwen signs and the shared arena fallback on the Math game. No screen is unusable, no Thai character appears in new copy, and no ElvGames asset enters the pack tree. Three nonblocking findings record a 375 px script-stack wrap with an inflated hidden gloss row (UX-1), low subtitle contrast over the bright Zhongwen backdrops (UX-2) and unstyled white Math bridge spans (UX-3).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "UX-1 [Major] apps/primary-advantage/components/subjects/zhongwen/script-stack.tsx:19-26,52,69-71 (captures zhongwen-sentence-tone-375.png, zhongwen-lesson-375.png, zhongwen-lesson-1280.png): at 375 px the six fixed 48 px cells with 8 px gaps need 328 px inside the 311 px inner width of the 343 px script column, so fàn / 饭 wraps alone onto a second row and splits the word 米饭 across lines, short of the FR-4 rule that cells sit side by side and a word never splits across lines. The hidden per-syllable gloss ([TH: gloss of the word ...], visibility: hidden) also wraps into about six lines inside the 48 px cell and inflates every row to about 190 px, which leaves a 150 px blank gap inside the 520 px tall crop and a large empty cream area at 1280 px; a tapped gloss stays squeezed into a 48 px strip. Fix: keep the gloss layer on one non-wrapping line (white-space: nowrap on [data-layer=\"gloss\"] with a fixed single-line height so the hidden layer reserves no wrapped lines), let the six cells fit one row at 375 px (for example flex: 1 1 0 with min-width: 0 and a 4 px gap at phone width, keeping the 32 px hanzi and 20 px pinyin minimums), and wrap each multi-syllable word (喜欢, 米饭) in a nowrap group so no word splits across lines; then retake the 375 px crop and lesson captures.",
+    "UX-2 [Major] apps/primary-advantage/components/lesson/task/task-vocabulary-game.tsx:145 and apps/primary-advantage/app/[locale]/(student)/student/home/page.tsx:171 over pack backdrops (captures zhongwen-games-375.png, zhongwen-games-1280.png, zhongwen-home-1280.png): .cq-on-scene renders #fff4dc text with a soft shadow, which the base skin designed for dark scenes. On the shared dark arena of math-games-375.png and math-games-1280.png the subtitle 'Play with the words of this lesson.' has a median backdrop contrast of 17.82:1 and 16.81:1. On the bright fresh-market backdrop of zhongwen-games-375.png and zhongwen-games-1280.png the same text crosses light sky and roof pixels and measures 1.60:1 to 2.63:1 (median 2.58:1 at 375 px, 2.63:1 at 1280 px), below WCAG AA 4.5:1; 'Ready to read today?' on zhongwen-home-1280.png measures a 2.01:1 median over the bright shophouse wall. Fix: under pack scenes (or on the affected headers), place normal-weight .cq-on-scene subtitles on a dark scrim pill such as rounded-md bg-black/55 px-2 py-1 (the pattern of components/student/preview-banner.tsx:23) or add a stronger scrim behind the header, then re-measure contrast on zhongwen-games and zhongwen-home at both widths.",
+    "UX-3 [Nit] apps/primary-advantage/components/subjects/math/bridge-progress.tsx:30-34 (captures math-home-375.png, math-home-1280.png): the six finished-lesson spans render as plain 8 px tall bg-current white bars (h-2) floating over the market-square painting, with no .subject-bridge-span rule in styles/subjects.css and no visible caption (only aria-label and aria-valuetext). Sighted students see six white dashes rather than a growing bridge and get no visible count. Fix: add a .subject-bridge-span wood plank style in styles/subjects.css (warm wood fill such as #b45309 with a #78350f border and h-3 height) and a visible caption such as '6 of 14 lessons finished' beside the bridge."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned f0bee420d62a424ee1df31b83206af8587fe12ee at the start and after all checks, equal to role_base_sha and audited_head_sha. Phase diff 0550677c74fee4c5d68731649dfd1fd8dd381c29..f0bee420d62a424ee1df31b83206af8587fe12ee touches only docs/primary-rpg-skin.md (125 additions, 0 deletions), measure/generated files and track markdown; no product code changed after the Phase 3 acceptance.",
+    "Capture set (AC-11): ~/Desktop/handoff/subject-themes/captures/ holds exactly the 13 required PNGs: {math,zhongwen}-{home,lesson,games}-{375,1280}.png plus zhongwen-sentence-tone-375.png. This audit opened and visually inspected every one of the 13 images with the read tool.",
+    "Tone-mark rule (FR-4, AC-12): in zhongwen-sentence-tone-375.png every precomposed mark sits squarely on its vowel: wǒ (caron on o, U+01D2), xǐ (caron on i, U+01D0), huan (neutral, no mark), chī (macron on i, U+012B), mǐ (caron on i, U+01D0) and fàn (grave on a, U+00E0). Pinyin sits above hanzi, the sentence gloss sits below in ink colour, and captures.md names the sentence and the FR-4 limit (unreviewed fixture text; Chinese-speaker review starts 2027-02-01).",
+    "Step bands (FR-2): step 3 shows the triangle band in light blue (Math Learn #dbeafe/#1e3a8a) and mint (Zhongwen Read #99f6e4/#134e4a); step 10 shows the square band in light teal (Math Do #ccfbf1/#134e4a) and amber (Zhongwen Do #fde68a/#78350f). A nearest-neighbour zoom of the 375 px triangle confirmed the number 3 sits fully inside the clip-path with no clipping. Both lesson and game rails show 14 segments with the current step highlighted.",
+    "Math work surface (FR-3): math-lesson-375.png and math-lesson-1280.png show a flat #fff7ed cream box outside every cq-panel, holding only the 0 to 10 number line with tick 7 highlighted (#7c2d12 on #fed7aa). No texture, sprite, guide or band enters the box, and all eleven ticks fit at 375 px.",
+    "Scene mappings and fallback (FR-1, D-15): Math home shows market-square, Math lesson shows carpenter-yard, Zhongwen home and lesson show shophouse-lane, and Zhongwen games show fresh-market. Math games keep data-place=\"arena\" with no pack class and render the shared dark arena-p.webp at 375 px and arena-d.webp at 1280 px, proving the FR-1 fallback live.",
+    "Home progress (FR-5, D-21): both home captures show 6 finished lessons for ploy. Zhongwen shows six cream signs numbered 1 to 6 with no headword. Math renders six spans for the count of 6 (see UX-3 for their visual styling).",
+    "Dark filter and flag-off identity (FR-6, test-strategy 5.5): the recorded Playwright outputs of the capture run (/tmp/opencode/capture-math.json, capture-zhongwen.json, capture-dark-off.json) confirm that under the dark class both packs swap to the night picture (day display none, night display block) with computed filter 'none' at both widths, while the flag-off home serves one guild-hall-p.webp or guild-hall-d.webp image with no cq-backdrop--pack class and keeps the base filter 'brightness(0.55) saturate(0.85)'.",
+    "Copy, Thai slots and art (FR-7, FR-8): every new label in the captures is English or a [TH: ...] slot (zhongwen-sample.ts holds only [TH: ...] glosses), and no unapproved Thai character appears. All pack backdrops are the handoff painterly scenes; the four game thumbnails on step 10 are pre-existing base Chibi Quest skin assets, and no ElvGames asset enters the pack tree (99 manifest rows compared in after.md and captures.md).",
+    "Keyboard and accessibility semantics: markup and the committed subject-a11y-r3 contract give the Pinyin toggle a real button with aria-pressed and a 44 px target, each hanzi a real button selectable by keyboard, both home progress indicators role=\"progressbar\" with name, min 0, max 14, now 6 and valuetext '6 lessons finished', and the number line a labelled group with aria-current on tick 7. Loading, empty and error states of the lesson shell are unchanged base components.",
+    "Live preview: optional per the brief and not started (a new background server start was denied by role shell permission). The audit used the thirteen rendered captures as primary evidence, pixel-sampled the PNGs with PIL, and cross-checked the recorded Playwright DOM and computed-style outputs of the capture run. A provisional JSON and log were written first and refined into these final artifacts."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> f0bee420d62a424ee1df31b83206af8587fe12ee (start and end; frozen)",
+    "git diff --stat and git diff 0550677c74fee4c5d68731649dfd1fd8dd381c29..f0bee420d62a424ee1df31b83206af8587fe12ee -> docs/primary-rpg-skin.md (+125/-0), measure/generated/* and track markdown only",
+    "read tool on all 13 PNGs in /home/daniebo/Desktop/handoff/subject-themes/captures/ plus nearest-neighbour zooms of the 375 px triangle band and Math bridge spans",
+    "python3 with PIL on the 13 PNGs -> measured #fff4dc subtitle backdrop contrast: zhongwen-games-375 median 2.58:1 (min 1.60:1), zhongwen-games-1280 median 2.63:1 (min 1.60:1), math-games-375 median 17.82:1, math-games-1280 median 16.81:1, zhongwen-home-1280 subtitle median 2.01:1",
+    "read of capture-math.json, capture-zhongwen.json and capture-dark-off.json in /tmp/opencode -> verified currentSrc basenames, data-place, pack class, image counts and dark computed filters",
+    "python3 measure_interphase_checks.py audit-result and role-gate on ux-browser-f0bee42.json and ux-browser-f0bee42.log -> recorded in gate_output"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/ux-browser-f0bee42.json",
+    "measure/runs/subject_skin_packs_20261215/ux-browser-f0bee42.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "gate_output": "PASS: audit result is valid (exit 0); PASS: ux-browser-review gate passed (exit 0, run with PROJECT_DEV_URL=http://127.0.0.1:3212)",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/math-home-375.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/math-home-1280.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/math-lesson-375.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/math-lesson-1280.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/math-games-375.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/math-games-1280.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/zhongwen-home-375.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/zhongwen-home-1280.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/zhongwen-lesson-375.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/zhongwen-lesson-1280.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/zhongwen-games-375.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/zhongwen-games-1280.png",
+      "/home/daniebo/Desktop/handoff/subject-themes/captures/zhongwen-sentence-tone-375.png"
+    ],
+    "accessibility_snapshots": [
+      "ScriptStack (script-stack.tsx:42-76): button 'Pinyin' [aria-pressed=true, 44x44 px]; six button '我'..'饭' hanzi controls; hidden gloss layers use visibility:hidden; sentence gloss text '[TH: gloss of the sentence 我喜欢吃米饭]'.",
+      "Home progress (bridge-progress.tsx:22-35, painted-signs.tsx:23-38): progressbar 'Lessons finished' [aria-valuemin=0, aria-valuemax=14, aria-valuenow=6, aria-valuetext='6 lessons finished']; Zhongwen signs expose text 1..6 only (D-21).",
+      "WorkSurface (work-surface.tsx:17-31): group 'Number line from 0 to 10' with ticks 0..10; tick 7 [aria-current=true, class subject-tick--selected].",
+      "Lesson rail and bands (lesson-progress-bar.tsx:560-568, step-band.tsx:21-30): 14 named step entries with current step 3 'First Reading' or step 10 'Vocabulary Matching' and timer; step band span is decorative beside the text step label."
+    ],
+    "interactions": [
+      "Pinyin toggle (verified in script-stack.tsx:58 and script-stack.test.tsx): flips aria-pressed and visibility of the pinyin layer without changing hanzi markup or shifting the hanzi baseline.",
+      "Hanzi tap/keyboard selection (verified in script-stack.tsx:61-71 and script-stack.test.tsx): sets data-selected on the tapped cell, reveals its pinyin and gloss slot in place, moves no hanzi box and plays no audio.",
+      "Pack backdrop dark swap (recorded in capture-math.json and capture-zhongwen.json): adding .dark hides .subject-backdrop--day, shows .subject-backdrop--night and computes filter 'none' at 375 px and 1280 px; flag-off home keeps one base image and filter 'brightness(0.55) saturate(0.85)'.",
+      "Math arena fallback (verified in math-games-375.png, math-games-1280.png and capture-math.json): data-place='arena' has no pack mapping, renders one base picture (arena-p.webp / arena-d.webp) with no cq-backdrop--pack class."
+    ]
+  },
+  "browser_driver": "Primary evidence: 13 Playwright 1.61.0 headless Chromium PNG captures from the Phase 4 capture run (0550677c7, same product code as f0bee420d); reviewed directly with the image reader and PIL 12 pixel sampling; capture-run DOM and computed-style JSON records cross-checked in /tmp/opencode."
+}

@@ -1,0 +1,49 @@
+Strategy role log. run_id 11420. Route claude-agent/sonnet#xhigh. Baseline HEAD at start: 205f4ca94b45bdb03b6ce42e15c04cfbc76786d1.
+Strategy commit: 5f2d4c77290018a17b4b345c9f0ea3b409bbe624 (docs(measure): set the skin packs test strategy (track_id: subject_skin_packs_20261215)).
+
+What I did
+- I read the contract, the measure skill, spec.md, plan.md, the old test-strategy.md, metadata.json and spec-review-205f4ca.json.
+- I checked the facts: seed:demo, class code DEMO41, the student ploy (all in apps/primary-advantage/scripts/seed-demo.ts), the student sign-in tab, the empty captures folder, the vitest include globs, the heavy-run wrapper, and the absence of measure/gates.json.
+- I rewrote test-strategy.md (114 lines) and committed it by pathspec. I did not edit spec.md, plan.md or product source.
+- The new file holds no Thai character, one valid slot, and no 64-hex string. The loose and strict slot counts agree in every *.md file of the track folder.
+
+Decisions in the strategy
+- Phase 1 is one gap-closing Red (red_kind gap_closing) plus a Green that writes pm-handoff.md. Phase 2 is test-first and adds no existing file. Phase 3 has two Red and Green passes (3A tasks 3.1 to 3.11, 3B tasks 3.12 to 3.15) and one review round. Phase 4 has no Red role (recorded deviation).
+- Review A once in Phase 2 and Phase 3. Review C once in Phase 2 and Phase 3, narrow. Review B once, Phase 3 only: the count query, the quest route gate, the static pack files. Adversarial once, Phase 3: fallback, flag-off identity, sha256 compare paths. Browser review once, Phase 4: the 12 captures and the crop.
+- Risk: Phase 1 low, Phase 2 medium, Phase 3 high, Phase 4 medium.
+- Every negative scan has a positive control. Every file walk asserts a non-empty set. The baseline files are frozen after Phase 1 by a git diff check. Tests that read the track folder use an archive-safe helper (A9).
+- The sha256 compare uses the Forge column only. The build test writes its manifest.tsv at run time into a temp copy, so no hash is committed.
+
+Spec review nits F34 to F39
+- Applied in test-strategy.md: F34 (no @layer assert, two selectors, computed filter in captures.md), F36 (both branches of AC-19 tested), F37 (header wording), F38 (font test reads sizes, OFL files, the codepoint list and a labeled cmap line; the cmap command runs once and is recorded), F39 c (read-only check on task-collection.tsx) and F39 d (skin.json count command).
+- For the plan author (spec.md and plan.md text, not edited by this role):
+  - F34: add to D-11 "styles/subjects.css holds no @layer block; the filter rule has two selectors: .cq-backdrop--pack img, .dark .cq-backdrop--pack img". Add to Task 3.1 that the test asserts no @layer. Add to Task 4.2 the computed filter record.
+  - F35: add D-26 (wave 2 mappings are data only; archive, library, inn and observatory pages stay unwired). Write "the seven place entries of the Zhongwen pack, six scenes" in Task 2.2.
+  - F36: add to Task 3.14 the fixture cases (exit 0 on the fixture, exit 1 after one changed byte). Add to Task 4.2 the command with --check-sha256 on the real art folder. Add a ninth line to "Questions for the PM" about the 19 unused rows (the default is: the compare covers every row).
+  - F37: replace spec.md lines 34 and 35 with "The card stores no hash. The build script computes sha256 only to compare it with the sha256 column of the Forge manifest, an external contract."
+  - F38: AC-9 and Task 3.15 drop the vitest read of the cmap with fontTools.ttLib; the vitest test checks sizes and OFL files; the cmap command runs once and its output goes in font-subset.md.
+  - F39 a: D-18 and FR-5 say "unless the flag names the pack of that template". F39 b: Task 3.7 keeps the domain files and the test mock; Task 3.10 owns teacher/quest/page.tsx and its test. F39 c: Task 3.4 lists task-collection.tsx as read only, or drops it. F39 d: add the skin.json count command to Task 4.5. F39 e: add a D-17 line or renumber.
+- New items found by the strategy role (not in the review):
+  1. AC-15 names "vitest run subject-pack-wiring", but the quest-list tests are teacher-quest-list and questController.pack-flag. The named command does not test the template list.
+  2. Task 3.12 (Thai scan) needs the roots under public/rpg/subjects/, which exist only after Task 3.13. The strategy runs its Red in Pass 3B. The plan order can stay.
+  3. Task 4.1: seed-demo.ts runs main() on import, so the new script must hold its own production and host guard. The strategy checks it with a refusal command.
+  4. Task 1.1: baseline/lesson.html is the lesson page at base step 3, and baseline/games.html is the games catalogue. The harness holds a helper that reads measure/tracks/<id>, else measure/archive/<id>.
+  5. Plan line 7 names the heavy.cjs helper. The strategy and the PM brief use heavy-run.sh -c. Both take the same lock. Align the wording.
+
+Capture environment checks
+- seed:demo exists (package.json script, scripts/seed-demo.ts). Class code DEMO41, students ploy, beam, nam, ton, mint, and the password constant DEMO_PASSWORD are in that file. It refuses NODE_ENV=production and a remote host. It needs the o2 book and one article in the local database. I did not run it: the strategy puts that run at the Phase 3 closeout so a missing precondition shows before Phase 4.
+- The captures folder exists and is empty (checked 2026-12-15).
+- Real-art compare: the strategy requires it at the Pass 3B gate and before every capture run.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: subject_skin_packs_20261215
+phase: track setup
+commits: 5f2d4c772
+tests_run: no product test (strategy role); python3 measure_interphase_checks.py role-gate --role strategy --track subject_skin_packs_20261215 --phase "track setup" --baseline 205f4ca94b45bdb03b6ce42e15c04cfbc76786d1 --log-file measure/runs/subject_skin_packs_20261215/strategy-205f4ca.log: PASS, exit 0 ("PASS: strategy gate passed")
+files_changed: measure/tracks/subject_skin_packs_20261215/test-strategy.md
+plan_updates: none (spec.md and plan.md not edited; nits for the plan author are listed in this log)
+known_failures: none
+handoff: Capture phase_base_sha for Phase 1 with git rev-parse HEAD after commit 5f2d4c772 and before Phase 1 Red starts. Phase 1 Red is red_kind gap_closing, and the gate needs gaps and breakage_proof lines. Phase 3 runs as two Red and Green passes (3A, 3B) and one review round. Set RED_TEST_COMMAND and GREEN_TEST_COMMAND per phase from test-strategy.md sections 3; set PROJECT_TESTS, PROJECT_CHECKS, PROJECT_LINT and PROJECT_DEV_URL from section 2 (no measure/gates.json exists). Route the plan author list in this log to the spec and plan owner. Facts changed: none. run_id 11420.
+END_MEASURE_AGENT_RESULT

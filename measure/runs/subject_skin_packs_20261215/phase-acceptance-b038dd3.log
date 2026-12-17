@@ -1,0 +1,38 @@
+# Phase Acceptance log - subject_skin_packs_20261215 - Phase 1
+
+run_id: 11423
+route: volcengine-agent-plan/glm-5.3-flash
+role: phase-acceptance
+track: subject_skin_packs_20261215
+phase: Phase 1: Baseline, harness and the PM hand-off
+phase_base_sha: f6cf019d5bd169bded3e2fba6ce3d37392a5f71f
+role_base_sha: f6cf019d5bd169bded3e2fba6ce3d37392a5f71f
+baseline_sha: f6cf019d5bd169bded3e2fba6ce3d37392a5f71f
+audited_head_sha: b038dd3ae3535a86087c5be748902818a0399cbb
+
+Mechanical checks and results (all commands one at a time, tests through heavy-run.sh, no redirection, HEAD frozen):
+
+1. Plan tasks: Task 1.1 [x] ed109d4b2, Task 1.2 [x] 0e69441a8, manual verification line [x] 6fa313fbf. git merge-base --is-ancestor exits 0 for ed109d4b2, 0e69441a8, 6fa313fbf, bca92504b, f6cf019d, 5f2d4c772, 205f4ca94. The last commit b038dd3ae restores the manual line to [x] after 76eb4574b reopened it for the pin refresh.
+2. Roles: Red red-ed109d4b2.json (mid-red, run 11421, deepseek/deepseek-flash#high) is red_kind gap_closing with gaps and breakage_proof, status pass, log RESULT: PASS. Green jr-green-6fa313fbf.json (run 11422, claude-agent/sonnet#high, red_model deepseek/deepseek-flash#high; families differ) is partial only on the then-open manual verification task. The jr-green role gate rerun at this HEAD printed 'PASS: jr-green gate passed'. Strategy gate passed at 5f2d4c772 ('PASS: strategy gate passed'). Spec review passed (spec-review-205f4ca.json, no Blocker). Strategy section 3 Phase 1: reviews A/B/C none, adversarial none, browser none - none required.
+3. Closeout gate: baseline.md records the failing test names of the full suite as 'none (0 failed)' with the run output 408 files, 2976 tests, copied from the Red log line 25. git status --porcelain -- apps/primary-advantage shows only two '??' lines (cloudbuild-backfill.yaml, scripts/seed-qa-users.ts; other sessions). Each baseline file holds cq- classes; home.html and games.html hold cq-backdrop (lesson.html too). A3 compare: 'Manifest lines: 2960' = wc -l 2960; 'Manifest bytes: 66898' = wc -c 66898; 'Manifest entries: 244' = len(files) 244. Baseline files frozen (git log f6cf019d..HEAD on them lists only ed109d4b2).
+4. Test at HEAD through heavy-run: 'pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages' exits 0, 1 file, 6 tests. git diff --name-only f6cf019d..HEAD -- apps packages lists only the two subject-skins test files plus packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json. The pin refresh commit 66aed2acb changes four derived hash values only: derived gate state, not product code, judged allowed (same class as the i18n card's pin refresh pairs). Nothing after ed109d4b2 touched the two test files. Thai grep over the nine phase-diff files exits 1 (no Thai added). No hash of our own: baseline.md holds no sha256 and no 64-hex string; pm-handoff.md names only the Forge manifest sha256 column compare and holds no 64-hex string.
+5. pm-handoff.md: Forge pack contract in Part A (A1 folders, A2 four place files with sizes and the 250000-byte cap, A3 item format PNG 256x256 alpha, A4 the four Ink Blot boss files, A5 the re-make rule). Nine questions B1 to B9 with default, reversal, done-when and date needed. B6, B7 and B9 marked answered 2026-12-15 with only the PM's 16:40 answers (B0 records the same five answers); B1 to B5 and B8 stay open. Message date recorded.
+6. Doctor: bash measure/doctor.sh via heavy-run exits 0. The three structural guard steps PASS and they gate the exit code. The architecture step prints a boundary verdict ('step 4 exits 1 ... does not gate this exit code') with one parse error at apps/accounting/next-env.d.ts:4:1; that file is dirty (' M') and belongs to another session, not this track.
+7. Registry: measure/tracks.md line 55 is '[~]' for this track with no 'Waits for PM' and no deferred:pm (A6 clean; its 'In progress: Phase 1' wording is N-acc-2 in the JSON).
+
+Verdict: pass. No Blocker, no Major. Two Nits recorded in the JSON (N-acc-1: the Green gate rerun had no committed record, so this acceptance reran it to PASS; N-acc-2: the registry row wording is due its routine update).
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+run_id: 11423
+track: subject_skin_packs_20261215
+phase: Phase 1: Baseline, harness and the PM hand-off
+commits: none (gate-only role; HEAD frozen at b038dd3ae)
+tests_run: heavy-run 'pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages' exit 0 (1 file, 6 tests); heavy-run 'bash measure/doctor.sh' exit 0 (three guard steps PASS; architecture step is a boundary verdict with one parse error at the other session's dirty apps/accounting/next-env.d.ts); jr-green role gate rerun at HEAD printed 'PASS: jr-green gate passed'
+files_changed: measure/runs/subject_skin_packs_20261215/phase-acceptance-b038dd3.json; measure/runs/subject_skin_packs_20261215/phase-acceptance-b038dd3.log
+plan_updates: none (audit-only role)
+known_failures: none
+handoff: Phase 1 accepted at HEAD b038dd3ae3535a86087c5be748902818a0399cbb against phase base f6cf019d5bd169bded3e2fba6ce3d37392a5f71f. Test-only-and-pin commits allowed after the role results: 66aed2acb (pin refresh, derived gate state) plus the measure-only plan commits 80fe3d87b, 76eb4574b, b038dd3ae. Phase 2 next: Task 2.1 writes the pack contract (schema.ts and its test), per the measure guard note. Nits for the orchestrator: record the jr-green gate rerun outcome, and update the measure/tracks.md row when the phase closes. No push ran.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

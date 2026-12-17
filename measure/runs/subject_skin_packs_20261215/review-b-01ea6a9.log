@@ -1,0 +1,46 @@
+Review B security, authorization, validation and data audit, round 2 re-review, run 11546, route kimi-code-plan-cn/kimi-for-coding.
+
+Track: subject_skin_packs_20261215
+Phase: Phase 3: Components, art and fonts (round 2 re-review)
+Phase base SHA: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Role base SHA: 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c
+Audited HEAD: 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c (confirmed current HEAD via git rev-parse HEAD)
+Security applicability: applicable
+
+Result: FAIL on the audited HEAD. Round 1 findings B-F1, B-F2 and B-F3 are fixed. One new Blocker (F4) sits in the remediation lines of e6d342be6. No CONTEST items were routed to this re-review.
+
+Withdrawn round 1 findings:
+- B-F1 withdrawn: packages/domain/src/primary-home/home.ts:78-90 guards the finished-lessons count on user.schoolId and returns [{ finished: 0 }] otherwise, so "" is never bound to the uuid users.school_id. packages/domain/src/__tests__/primary-home-no-school.test.ts:54-81 proves finishedLessons 0, no empty-string SQL param, no users.school_id filter for schoolId null, and a school-scoped control.
+- B-F2 withdrawn: apps/primary-advantage/scripts/build-subject-packs.ts:119-122 rejects a symlinked manifest.tsv; symlinkBelow (163-176) and isInsideRoot (184-188) reject source links and out-of-root paths (212-223); compareRows keeps the verified Buffer (199-230) and planSubject writes that exact Buffer (264-266); destinationLinkErrors (287-294) checks all targets before any writeIfChanged call (316-322). build-subject-packs-symlinks.test.ts:98-166 proves zero writes on link failures.
+- B-F3 withdrawn: apps/primary-advantage/server/controllers/__tests__/questController.pack-flag-role.test.ts:41-59 runs the real assignClassQuest (season.ts:211-215 -> class-books.ts:63) with flag zhongwen and role STUDENT, asserting AuthError FORBIDDEN, no insert, and flag-on/flag-off controls.
+
+New blocking finding:
+- F4 [Blocker] review-b: Remediation commit e6d342be6 added apps/primary-advantage/scripts/seed-qa-users.ts:1-75, an unplanned script from track qa_browser_sweep_20260915. The script calls main() unconditionally at line 74 with no NODE_ENV=production check and no DATABASE_URL host check. It inserts two schools, a SYSTEM actor and role accounts with the hardcoded password "QaTest!2026x" (lines 11-42) and prints that password (line 65). Unlike seed-demo.ts:76-82 and packages/db/src/seed/primary-qa-seed.ts:23-34, it has no local-database guard. Running it against a production DATABASE_URL plants publicly known privileged credentials. measure/archive/primary_storytime_removal_20261107/test-strategy.md:42 names this file as another session's untracked file that no role stages. The guarded seed already exists at packages/db/src/seed/primary-qa-seed.ts (wired as pnpm --dir packages/db seed:primary-qa). Fix: remove apps/primary-advantage/scripts/seed-qa-users.ts from this track and leave other sessions' untracked files untouched. Rationale: the remediation lines introduce an out-of-scope script with hardcoded privileged credentials and no production guard, creating an unauthorized-access and data-integrity risk.
+
+Checks that passed:
+- Provenance and scope: HEAD is 01ea6a93d. Its production diff from e2f0f2809 is only messages/th.json from the Chibi track. d87665e49, 8c807126f and a91529193 touch only planned files. skin.json, task-collection.tsx, package.json, lockfiles and deploy files are unchanged.
+- Tenant scoping and quest gate: home.ts:35-37 keeps its one own-rows unscoped handle with student_id and school_id filters and no new unscoped call. questController.ts:31-42 rejects pack templates with 404 unless the flag names the owning pack. teacher/quest/page.tsx:47-57 checks canOwnClassChallenges.
+- Validation and assets: subjectSkinPackFromEnv returns math, zhongwen or off only. resolvePlaceBackdrop validates the base place and uses static pack mappings. a91529193 changes presentational markup and CSS only. 0 Thai characters in Phase 3 code directories; no git symlinks; no secrets in Phase 3 files. A2 not applicable; A6 satisfied (measure/tracks.md:54 claims no resolved security state).
+
+Commands and results:
+- heavy-run.sh 'pnpm --dir packages/domain build && pnpm --dir packages/domain test' -> exit 0, 209 files passed | 4 skipped, 2696 tests passed | 19 skipped.
+- heavy-run.sh 'pnpm --dir apps/primary-advantage exec vitest run subject-css-r3 subject-a11y-r3 pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset' -> exit 0, 19 files passed, 356 tests passed.
+- heavy-run.sh 'pnpm --dir apps/primary-advantage check-types && pnpm --dir apps/primary-advantage exec eslint <Phase 3 paths> && pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art' -> exit 0, rows compared: 99.
+
+MEASURE_AGENT_RESULT
+run_id: 11546
+role: review-b
+status: fail
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+phase_base_sha: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+role_base_sha: 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c
+audited_head_sha: 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c
+commits: none
+tests_run: heavy-run domain build + full test exit 0 (209 files passed, 2696 tests passed); heavy-run 19 Phase 3 app vitest files exit 0 (356 tests passed); heavy-run primary-advantage check-types exit 0; heavy-run eslint on Phase 3 paths exit 0; heavy-run real-art --check-sha256 exit 0 (rows compared: 99)
+files: measure/runs/subject_skin_packs_20261215/review-b-01ea6a9.json; measure/runs/subject_skin_packs_20261215/review-b-01ea6a9.log
+plan_updates: none (audit-only role; no production, test, plan or registry file changed)
+known_failures: F4 [Blocker] apps/primary-advantage/scripts/seed-qa-users.ts:1-75 was swept into remediation commit e6d342be6; it is out of scope for Phase 3 and creates SYSTEM/ADMIN accounts with a hardcoded password without a production or remote-host guard
+handoff: Route F4 to Green: remove the unplanned apps/primary-advantage/scripts/seed-qa-users.ts from this track (the guarded canonical seed already exists at packages/db/src/seed/primary-qa-seed.ts) and leave other sessions' untracked files untouched. B-F1, B-F2 and B-F3 are verified fixed with file:line proof; tenant scoping, quest flag and role gates, validation and static assets hold. Result JSON: measure/runs/subject_skin_packs_20261215/review-b-01ea6a9.json. audited_head_sha 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

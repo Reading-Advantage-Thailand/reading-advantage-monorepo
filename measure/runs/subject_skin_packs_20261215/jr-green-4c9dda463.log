@@ -1,0 +1,55 @@
+Measure Jr Green log (run_id 11425)
+
+Track: subject_skin_packs_20261215
+Phase: Phase 2: Data, contract and loader
+Role: jr-green
+Route: claude-agent/sonnet#high
+Red model: deepseek/deepseek-flash#high
+Coder model: none
+Phase base: 92b16a40e122030231ebee661bf4328e1c709ab3
+Role base: 01a5bbda316f0fc43a71f6d263242bac71cfa3d3
+Head before work: 01a5bbda316f0fc43a71f6d263242bac71cfa3d3
+Head after work: 4c9dda4637d7da6bece9df251aa7be5df7b07644
+
+Work done:
+- Confirmed git rev-parse HEAD was 01a5bbda3 (the Red commit) at the start. The Red commit sits inside 92b16a40e..HEAD.
+- Read the Red log "Contract for Green" and the five Red tests. No Red test changed.
+- Wrote eight production files, all new (apps/primary-advantage/):
+  - lib/rpg/subject-packs/schema.ts (Task 2.1): Zod contract; Pack, Band and PackId are inferred from it. The tone entry checks the colour of its own tone in the tone table.
+  - lib/rpg/subject-packs/step-bands.ts, tones.ts, math.ts, zhongwen.ts (Task 2.2).
+  - lib/rpg/subject-packs/loader.ts (Task 2.3): resolvePlaceBackdrop, base fallback, throws on an unknown place.
+  - lib/rpg/subject-pack-flag.ts (Task 2.4): SUBJECT_SKIN_PACK, exact "math" or "zhongwen", else "off". No public env prefix in the source, comments included.
+  - lib/rpg/subject-packs/zhongwen-sample.ts (Task 2.5): the sentence 我喜欢吃米饭 (wǒ xǐ huan chī mǐ fàn). Source: the skill nodes of zhongwen-yct1-2-knowledge-space.json. No probe sentence file exists. The header says "unreviewed fixture text". Every gloss is a [TH: gloss of the word ...] slot that names the word and holds no English translation text.
+- Every label of both packs is a full [TH: ...] slot. No Thai character in any file.
+- The Zhongwen pack holds seven place entries from six scenes. The Math wave 2 places and the Zhongwen wave 2 places hold a mapping and no page (D-26). No file under app/ or components/ changed.
+- No coder was used. No existing file changed. No push ran.
+
+Verification (every command through heavy-run.sh):
+- pnpm --dir apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample: exit 0, Test Files 5 passed (5), Tests 34 passed (34).
+- pnpm --dir apps/primary-advantage check-types: exit 0.
+- pnpm --dir apps/primary-advantage exec eslint lib/rpg/subject-packs lib/rpg/subject-pack-flag.ts: exit 0, no output.
+- git diff --name-status 92b16a40e..HEAD -- apps packages: 13 lines, all A (five Red tests and eight production files). No other status letter.
+
+Commits:
+- afddf594d feat(rpg): add the subject pack contract (schema.ts, step-bands.ts, tones.ts)
+- 30c946653 feat(rpg): add the Math and Zhongwen pack data
+- 628c04ff9 feat(rpg): add the pack backdrop loader with fallback
+- 2c47bed0e feat(rpg): add the subject pack preview flag
+- 49cb4c796 feat(rpg): add the Zhongwen sample sentence fixture
+- 4c9dda463 docs(measure): close Phase 2 tasks 2.1 to 2.5 (plan.md)
+
+Plan: Tasks 2.1 to 2.5 are [x] with the bare last sha on the title line and one evidence line each. The Phase 2 User Manual Verification line stays [ ]. Task 3.1 stays [ ].
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 2: Data, contract and loader
+commits: afddf594d, 30c946653, 628c04ff9, 2c47bed0e, 49cb4c796, 4c9dda463
+tests_run: pnpm --dir apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample via heavy-run exit 0 (5 files, 34 tests passed); pnpm --dir apps/primary-advantage check-types exit 0; eslint on lib/rpg/subject-packs and lib/rpg/subject-pack-flag.ts exit 0; git diff --name-status 92b16a40e..HEAD -- apps packages shows only A lines
+files_changed: apps/primary-advantage/lib/rpg/subject-packs/{schema,step-bands,tones,math,zhongwen,loader,zhongwen-sample}.ts; apps/primary-advantage/lib/rpg/subject-pack-flag.ts; measure/tracks/subject_skin_packs_20261215/plan.md
+plan_updates: Tasks 2.1 to 2.5 are [x] with the bare last sha and an evidence line each; the Phase 2 User Manual Verification line stays [ ]; Task 3.1 stays [ ]
+known_failures: none in the tests or the type check. The role gate may print "current phase still has 1 non-deferred incomplete tasks" for the open Phase 2 User Manual Verification line; the orchestrator closes that line.
+handoff: Phase 2 Green is done. Files to scope the audit: the eight new production files listed above. Phase 2 changes no existing file. The sample sentence is unreviewed fixture text from the knowledge-space skill nodes, and every gloss is a [TH: ...] slot. The tone schema is stricter than the Red contract: it requires the colour of the tone itself, not any of the five colours. phase_base_sha 92b16a40e122030231ebee661bf4328e1c709ab3; Green HEAD 4c9dda4637d7da6bece9df251aa7be5df7b07644. No push ran.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

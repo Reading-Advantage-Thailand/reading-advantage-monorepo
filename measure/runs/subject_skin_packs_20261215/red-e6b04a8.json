@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "role": "mid-red",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts (Pass 3A, Tasks 3.1 to 3.11)",
+  "run_id": 11431,
+  "route": "claude-agent/sonnet#high",
+  "baseline_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "role_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "head_sha": "e6b04a8425e7ca376e80fb77d1d7b1d78794bd24",
+  "commits": [
+    "e2de804f3",
+    "e6b04a842"
+  ],
+  "red_rule": "failing-first. No red_kind line.",
+  "tests": [
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity",
+      "wrapper": "heavy-run.sh -c",
+      "exit_code": 1,
+      "summary": "11 of 11 files failed, 160 tests failed, 107 passed (flag-off guards and controls). Every failure is an assertion; no collection error."
+    },
+    {
+      "command": "pnpm --dir packages/domain build",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --dir packages/domain test",
+      "exit_code": 1,
+      "summary": "2 files failed (primary-home, pack-templates), 24 tests failed, 206 files pass."
+    }
+  ],
+  "production_files_changed": [],
+  "failing_names_file": "measure/runs/subject_skin_packs_20261215/red-e6b04a8.log",
+  "plan_updates": "One Red evidence line under Task 3.11. Task 3.1 stays the only [~]. No task is [x].",
+  "handoff": "See CONTRACT FOR GREEN in the log."
+}

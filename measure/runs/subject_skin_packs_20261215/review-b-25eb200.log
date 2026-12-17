@@ -1,0 +1,47 @@
+Review B security, authorization, validation and data audit, round 1, run 11500, route kimi-code-plan-cn/kimi-for-coding.
+
+Track: subject_skin_packs_20261215
+Phase: Phase 3: Components, art and fonts (round 1)
+Phase base SHA: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Role base SHA: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Audited HEAD: 25eb200ba3dde34d1541365c0db5c8112a25a339 (confirmed current HEAD via git rev-parse HEAD)
+Security applicability: applicable
+
+Result: FAIL on the audited content. One Blocker (F1), one Major (F2), one Nit (F3).
+
+Findings:
+- F1 [Blocker] packages/domain/src/primary-home/home.ts:84: the new finished-lesson count binds eq(users.schoolId, user.schoolId ?? ""). users.school_id is a nullable uuid (packages/db/src/schema/users.ts:37) and UserContext.schoolId is string | null (packages/auth/src/tenant.ts:14). A signed-in STUDENT with schoolId null passes assertLayoutRole, isStudentWriter, assertCan and unscoped(). StudentHomePage expects school-less students (page.tsx:53 returns null on !user.schoolId; page.tsx:67-130 catch loader errors), leaving getStudentHome (page.tsx:147) unguarded. PgDialect rendered "users"."school_id" = $2 with params ["s1","",true,"COMPLETED"] and typings ["none","uuid","none","none"]. PostgreSQL rejects "" as a uuid (22P02), so /student/home returns 500 even with SUBJECT_SKIN_PACK off (violates FR-6 and AC-6). Fix: return finishedLessons 0 when user.schoolId is missing (matching page.tsx:53) or throw AuthError FORBIDDEN (matching season.ts:116), never bind "" to a uuid column, and add a domain test for schoolId null.
+- F2 [Major] apps/primary-advantage/scripts/build-subject-packs.ts:101-104,169-175,184-188,204-205: compareRows and writeIfChanged follow symlinks in both --from and --to without lstatSync or realpathSync containment, so a symlink in an untrusted handoff tree bypasses isUnsafePath, and a symlink under --to writes outside the owned tree. copySubject also re-reads files after the sha256 compare without re-verifying, leaving a TOCTOU window. Fix: reject source symlinks or enforce realpathSync containment under --from and --to, copy the exact Buffer that was hashed, and add symlink fixture tests.
+- F3 [Nit] apps/primary-advantage/server/controllers/__tests__/questController.pack-flag.test.ts:27-82: assignQuest is tested only as a TEACHER with a mocked assignClassQuest. Add a STUDENT case with flag zhongwen against the real assignClassQuest to prove managedClass refuses with FORBIDDEN and writes nothing.
+
+Checks that passed:
+- Provenance and scope: HEAD is 25eb200ba. Production and test code last changed in 77aa0f42c; later commits are measure/ docs only. All apps/ and packages/ paths match the Phase 3 plan table. skin.json, task-collection.tsx, migrations, dependencies and deploy files are untouched.
+- Tenant and student scoping: studentAssignments is REFERENTIAL (tenant-registry.ts:422). getStudentHome reuses its one pre-existing unscoped own-rows handle (home.ts:35-37) and filters student_id = user.id plus users.school_id = user.schoolId. It cannot read another student's or another school's rows.
+- Quest authorization and flag gate: POST /api/v1/quest requires a session. assignQuest rejects pack template ids with 404 TEMPLATE_NOT_FOUND unless the flag names the owning pack. assignClassQuest validates the strict Zod input and enforces school and teacher/admin ownership via managedClass. The teacher page checks canOwnClassChallenges before appending PACK_QUEST_TEMPLATES[pack].
+- Validation and scene paths: pack ids come only from subjectSkinPackFromEnv (exact math or zhongwen, else off). resolvePlaceBackdrop checks PLACES.includes(place) and static kebab-case pack mappings. No path or URL is built from unvalidated input.
+- Build script: rejects empty, absolute and .. paths; copies only backdrops/*.webp and items/*.png; uses only node:crypto, node:fs, node:path and node:url (no network, shell or eval); row errors print only subject and the manifest file value. Real-art --check-sha256 exited 0 with rows compared: 99.
+- Static assets, fonts and prose: 0 Thai characters in the diff; no secrets; no symlinks in git; OFL 1.1 texts present beside both subsets; no ElvGames names; no hash fields in pack manifests. A2 not applicable (no publish gate); A6 satisfied (measure/tracks.md:54 claims no resolved security state).
+
+Commands and results:
+- heavy-run.sh 'pnpm --dir packages/domain build && pnpm --dir packages/domain test' -> exit 0, 208 files passed | 4 skipped, 2693 tests passed | 19 skipped.
+- heavy-run.sh 'pnpm --dir apps/primary-advantage exec vitest run pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset' -> exit 0, 15 files passed, 309 tests passed.
+- heavy-run.sh 'pnpm --dir apps/primary-advantage check-types' -> exit 0.
+- heavy-run.sh 'pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art' -> exit 0, rows compared: 99.
+- tsx PgDialect probe of getStudentHome with schoolId null -> COUNT_SQL params ["s1","",true,"COMPLETED"], typings ["none","uuid","none","none"].
+- audit-result --role review-b -> PASS: audit result is valid (exit 0).
+- role-gate --role review-b --baseline 978f60ca9 -> exit 1: FAIL: audit status must be pass, got 'fail' (F1 [Blocker]); FAIL: current phase still has 1 non-deferred incomplete tasks (plan.md:165, open Phase 3 User Manual Verification).
+
+MEASURE_AGENT_RESULT
+run_id: 11500
+role: review-b
+status: fail
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+commits: none
+tests_run: heavy-run domain build + full test exit 0 (208 files passed, 2693 tests passed); heavy-run 15 Phase 3 app vitest files exit 0 (309 tests passed); heavy-run primary-advantage check-types exit 0; heavy-run real-art --check-sha256 exit 0 (rows compared: 99); PgDialect probe confirmed empty-string uuid binding for schoolId null
+files_changed: measure/runs/subject_skin_packs_20261215/review-b-25eb200.json; measure/runs/subject_skin_packs_20261215/review-b-25eb200.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: F1 [Blocker] home.ts:84 binds "" to nullable uuid users.school_id when schoolId is null, causing a 500 on /student/home even with the flag off; F2 [Major] build-subject-packs.ts follows source/destination symlinks and re-reads files after the sha256 compare; F3 [Nit] questController.pack-flag.test.ts lacks a non-teacher role case for flag zhongwen
+handoff: Route F1 (and F2, F3) to Green. F1 fix: guard missing user.schoolId in getStudentHome before the finished-lessons query (return 0 like loadLeaderboard at student/home/page.tsx:53, or throw AuthError FORBIDDEN like season.ts:116), never bind "" to a uuid column, and add a schoolId-null domain test. F2 fix: reject source symlinks or enforce realpathSync containment under --from and --to, copy the verified Buffer, and add symlink fixture tests. Tenant scoping, quest flag gate, Zod validation, default-off flag, assets and OFL fonts otherwise hold. Result JSON: measure/runs/subject_skin_packs_20261215/review-b-25eb200.json. audited_head_sha 25eb200ba3dde34d1541365c0db5c8112a25a339. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

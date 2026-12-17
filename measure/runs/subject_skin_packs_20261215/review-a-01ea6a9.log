@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 11547
+role: review-a
+status: fail
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+commits: none (audit of 978f60ca9..01ea6a93d at HEAD 01ea6a93d)
+tests_run: heavy-run vitest 19 Phase 3 and r3 app files (356 passed); heavy-run packages/domain build and test (2696 passed, 19 skipped); heavy-run apps/primary-advantage full test (432 files, 3366 passed); heavy-run check-types (exit 0); heavy-run eslint (exit 0); heavy-run build-subject-packs --check-sha256 (exit 0, rows compared: 99); heavy-run bash measure/doctor.sh (exit 1 on accepted stale V2 analyzer pin N-acc-3, 4 guard steps PASS)
+files: measure/runs/subject_skin_packs_20261215/review-a-01ea6a9.json, measure/runs/subject_skin_packs_20261215/review-a-01ea6a9.log
+plan_updates: none (audit-only)
+known_failures: F3 [Blocker] review-a: remediation commit e6d342be6 committed the unrelated, unguarded script apps/primary-advantage/scripts/seed-qa-users.ts:1-75; measure/doctor.sh exits 1 on the known V2 analyzer pin (N-acc-3)
+handoff: Route F3 to Green (retry_implementation): untrack apps/primary-advantage/scripts/seed-qa-users.ts with git rm --cached while keeping the other session's file on disk. A-F1 (subjects.css:41-45) and A-F2 (subjects.css:16-35) are verified fixed.
+END_MEASURE_AGENT_RESULT

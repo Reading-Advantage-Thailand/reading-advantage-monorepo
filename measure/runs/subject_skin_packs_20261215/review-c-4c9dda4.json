@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "status": "pass",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 2: Data, contract and loader",
+  "baseline_sha": "92b16a40e122030231ebee661bf4328e1c709ab3",
+  "phase_base_sha": "92b16a40e122030231ebee661bf4328e1c709ab3",
+  "role_base_sha": "92b16a40e122030231ebee661bf4328e1c709ab3",
+  "audited_head_sha": "4c9dda4637d7da6bece9df251aa7be5df7b07644",
+  "audited_head_is_head": true,
+  "head_sha": "4c9dda4637d7da6bece9df251aa7be5df7b07644",
+  "diff_range": "92b16a40e122030231ebee661bf4328e1c709ab3..4c9dda4637d7da6bece9df251aa7be5df7b07644",
+  "phase_diff_range": "92b16a40e122030231ebee661bf4328e1c709ab3..4c9dda4637d7da6bece9df251aa7be5df7b07644",
+  "contract_applicability": "applicable: Phase 2 delivers the contract that Phase 3 imports: PackId and the pack types, the loader union, the flag type, the band and tone tables, and the sample sentence fixture.",
+  "route": "deepseek/deepseek-flash#high",
+  "summary": "Pass. The audited HEAD is 4c9dda463 and it changes only plan.md. The apps and packages diff from 92b16a40e lists 13 A lines of the planned Phase 2 files and no change to an existing file. loader.ts exports ResolvedBackdrop as a discriminated union on kind at loader.ts:21-23, and resolvePlaceBackdrop keeps the base place and requested pack. PACK_FLAG_VALUES at subject-pack-flag.ts:4-7 makes PackFlag the same union as PackId | \"off\" in D-20, so no converter is needed. No client module imports the flag in Phase 2, and the source holds no NEXT_PUBLIC_ prefix. The data matches the spec tables: seven Math places, seven Zhongwen places from six scenes, the ten item ids of each pack, Math bands See/Learn/Do/Tell and Zhongwen bands Meet/Read/Do/Tell with the FR-2 steps and colours, progress bridge and painted-signs, five tone colours, workSurface work-surface and null, and TH-slot labels. No Phase 2 file holds a Thai character or a hash key. Every export has JSDoc with no types. Phase 3 needs no missing export, so no late finding. The five-name vitest passes 34 tests and check-types exits 0. Four test-quality Nits and one flag hardening Nit; no Blocker or Major. The role-gate exited 1 only because plan.md:128 still holds the open user manual verification task of Phase 2; the audited content passes.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "C2-1 [Nit] review-c: subject-pack-data.test.ts:262-279 (\"every place scene forms the four pack backdrop paths\") builds the path string inside the test from pack.id and scene, then asserts it matches a regex that the built string always satisfies. The loop proves only that scene names are kebab-case; it reads no product path builder. Fix: call resolvePlaceBackdrop for each of the seven places of each pack and assert the four returned files, or rename the test to state that it checks kebab scene names only. Rationale: the test name claims a path contract it does not read, and the loader test covers only two scenes.",
+    "C2-2 [Nit] review-c: subject-pack-data.test.ts:404-412 (\"the pack ids, titles and work surface keys match the contract\") asserts only title.length > 0 and a non-empty string for Math workSurface. It does not check \"Tally Town\" (spec.md:8), \"Shophouse Lane\" (spec.md:9) or the workSurface key \"work-surface\" (math.ts:42). Fix: assert MATH_PACK.title === \"Tally Town\", ZHONGWEN_PACK.title === \"Shophouse Lane\", and MATH_PACK.workSurface === \"work-surface\". Rationale: a placeholder title or workSurface value passes the test named for the contract.",
+    "C2-3 [Nit] review-c: subject-pack-schema.test.ts lists two contract claims in its header that no case exercises: a label value that is not a [TH: ...] slot (line 15) and a band that misses key, name or steps (line 11; only text is deleted, at lines 141-149). Fix: add safeParse cases for labels: { x: \"plain text\" } and for a band with name or steps removed. Rationale: the schema could drop the thaiSlot regex or a required band field and the test stays green.",
+    "C2-4 [Nit] review-c: the tone literal union 1 | 2 | 3 | 4 | \"neutral\" is written three times: tones.ts:2-5 defines Tone, zhongwen-sample.ts:18 spells the union inline, and schema.ts:24 spells the five literals in z.union. Fix: zhongwen-sample.ts imports type Tone from ./tones and writes tone: Tone; schema.ts derives its tone union from TONE_NUMBERS or names tones.ts in a comment as the source. Rationale: the three copies can drift; no Phase 3 consumer breaks today because the unions are structurally equal.",
+    "C2-5 [Nit] review-c: subject-pack-flag.ts:1-19 reads process.env and the contract says the flag module is imported by server files only (test-strategy.md:87), but the module has no build-time guard against a client import. Fix: add import \"server-only\"; at subject-pack-flag.ts:1; vitest.config.ts:9 already aliases server-only for tests, and lib/primary-evidence-queue.ts:1 uses the same pattern. Rationale: optional hardening; the Phase 3 wiring test also checks this rule by source scan."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 4c9dda4637d7da6bece9df251aa7be5df7b07644, equal to audited_head_sha. baseline_sha, phase_base_sha and role_base_sha are 92b16a40e122030231ebee661bf4328e1c709ab3.",
+    "Audited content: git log 92b16a40e..HEAD lists 7 commits, all with track_id subject_skin_packs_20261215. git show --stat 4c9dda463 lists measure/tracks/subject_skin_packs_20261215/plan.md only, so the audited HEAD commit changes no product file.",
+    "Path check: git diff --name-status 92b16a40e122030231ebee661bf4328e1c709ab3..HEAD -- apps packages prints 13 A lines (5 tests under lib/rpg/__tests__, subject-pack-flag.ts and 7 files under lib/rpg/subject-packs) and no M, D or R line. The full diff adds M measure/tracks/subject_skin_packs_20261215/plan.md.",
+    "Tests: heavy-run.sh ran pnpm --dir apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample and exited 0: Test Files 5 passed (5), Tests 34 passed (34).",
+    "Types: heavy-run.sh ran pnpm --dir apps/primary-advantage check-types and exited 0 with no tsc error line.",
+    "Loader union: loader.ts:21-23 defines ResolvedBackdrop as { kind: \"pack\"; place: Place; pack: PackId; scene: string; files: PackBackdropFiles } | { kind: \"base\"; place: Place; pack: PackId | \"off\"; files: BaseBackdropFiles }. There is one discriminant kind and no parallel boolean. loader.ts:35-54 returns the four files under /rpg/subjects/<pack>/<scene>-..., keeps place and pack, and falls back to backdropFiles(place). subject-pack-loader.test.ts:70-138 asserts full objects for mapped, unmapped, arena, off and unknown place.",
+    "Flag and D-20: subject-pack-flag.ts:4-7 makes PACK_FLAG_VALUES [\"off\", ...PACK_ID_VALUES] and PackFlag = union of it, equal to PackId | \"off\" in spec.md:86. A PackFlag value assigns to pack?: PackId | \"off\" and to resolvePlaceBackdrop's pack parameter with no converter. The module has no use client directive, no NEXT_PUBLIC_ text (subject-pack-flag.test.ts:86-94) and no client importer in Phase 2 (grep for subject-pack in apps/primary-advantage lists only the module and its tests). test-strategy.md:87 assigns the server-only import scan to the Phase 3 wiring test.",
+    "Exports and types: schema.ts exports PACK_ID_VALUES, PackId, bandSchema, packSchema, Band and Pack; Band[shape] comes from BAND_SHAPES via z.enum and Band steps from the schema, so check-types proves step-bands.ts and tones.ts are the shared sources for BandShape and Tone. math.ts and zhongwen.ts hold only data; no pack type is restated there. loader.ts exports PackBackdropFiles, BaseBackdropFiles, ResolvedBackdrop and resolvePlaceBackdrop. The only repeated type text is the tone union in C2-4.",
+    "Spec data match: math.ts:24-32 matches spec.md:121-124 (market-square, carpenter-yard, counting-house, tile-works, weigh-pier, clock-tower, tally-hall); zhongwen.ts:26-34 matches spec.md:124-126 (shophouse-lane over guild-hall and clearing, sign-shop, fresh-market, river-pier, tea-house, breakfast-shop). math.ts:4-15 and zhongwen.ts:4-16 match the ten item ids of spec.md:131-137 with /rpg/subjects/<pack>/items/<id>.png. Bands at math.ts:35-38 (see, learn, do, tell) and zhongwen.ts:37-40 (meet, read, do, tell) match the FR-2 table at spec.md:148-176 for steps, shapes, fill and text. progress at math.ts:40 and zhongwen.ts:42 matches bridge and painted-signs with total 14. tones at math.ts:41 and zhongwen.ts:43 match the five colours of spec.md:239-245. workSurface at math.ts:42 (\"work-surface\") and zhongwen.ts:44 (null) matches spec.md:107.",
+    "Thai and hash scan: grep -rn -P '[\\x{0E00}-\\x{0E7F}]' over the 8 product files and 5 test files exited 1 with no output. grep -rn -i -E 'sha256|hash|checksum|digest' over the same 13 files exited 1 with no output.",
+    "JSDoc: every export in the 8 product files has a JSDoc comment with no brace types: schema.ts:6,9,32,44,64,67; loader.ts:6,14,17,28; math.ts:17; zhongwen.ts:18; step-bands.ts:1,4; tones.ts:1,4,7; zhongwen-sample.ts:14,22,25; subject-pack-flag.ts:3,6,9.",
+    "Late check: the Phase 3 imports all exist. Task 3.1 uses resolvePlaceBackdrop and ResolvedBackdrop plus PackId; Task 3.2 and 3.9 use PackId or PackId | \"off\" and MATH_PACK.workSurface; Task 3.3 and 3.4 use SampleSyllable, ZhongwenSample, ZHONGWEN_SAMPLE, Tone and TONE_COLORS; Task 3.5 uses Band and MATH_PACK.bands or ZHONGWEN_PACK.bands; Task 3.6 uses progress and labels; Task 3.8 uses subjectSkinPackFromEnv, PackFlag and resolvePlaceBackdrop; Task 3.10 uses PackFlag; Task 3.14 walks MATH_PACK and ZHONGWEN_PACK places and items through the loader; Task 3.15 reads the hanzi of ZHONGWEN_SAMPLE. No Phase 3 task needs an export that Phase 2 lacks.",
+    "Role gate: measure_interphase_checks.py role-gate exited 1 with the exact line 'FAIL: current phase still has 1 non-deferred incomplete tasks'. The only open task is plan.md:128, the user manual verification of Phase 2, which is the orchestrator/user step after this review round and not a product or contract defect."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 4c9dda4637d7da6bece9df251aa7be5df7b07644; git log 92b16a40e..HEAD -> 7 commits with track_id subject_skin_packs_20261215",
+    "git diff --name-status 92b16a40e122030231ebee661bf4328e1c709ab3..HEAD -- apps packages -> 13 A lines only; full diff adds M measure/tracks/subject_skin_packs_20261215/plan.md",
+    "git show --stat 4c9dda463 -> measure/tracks/subject_skin_packs_20261215/plan.md only (10 insertions, 5 deletions)",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir /home/daniebo/Desktop/reading-advantage-monorepo/apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample' -> exit 0, 5 files passed, 34 tests passed",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir /home/daniebo/Desktop/reading-advantage-monorepo/apps/primary-advantage check-types' -> exit 0, no tsc error",
+    "grep -rn -P '[\\x{0E00}-\\x{0E7F}]' over the 13 Phase 2 files -> exit 1, no match",
+    "grep -rn -i -E 'sha256|hash|checksum|digest' over the 13 Phase 2 files -> exit 1, no match",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track subject_skin_packs_20261215 --phase 'Phase 2: Data, contract and loader' --baseline 92b16a40e122030231ebee661bf4328e1c709ab3 --result-file measure/runs/subject_skin_packs_20261215/review-c-4c9dda4.json --log-file measure/runs/subject_skin_packs_20261215/review-c-4c9dda4.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -> exit 1, 'FAIL: current phase still has 1 non-deferred incomplete tasks'"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/review-c-4c9dda4.json",
+    "measure/runs/subject_skin_packs_20261215/review-c-4c9dda4.log"
+  ],
+  "files_audited": [
+    "apps/primary-advantage/lib/rpg/subject-packs/schema.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/loader.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/math.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/zhongwen.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/step-bands.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/tones.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/zhongwen-sample.ts",
+    "apps/primary-advantage/lib/rpg/subject-pack-flag.ts",
+    "apps/primary-advantage/lib/rpg/places.ts",
+    "apps/primary-advantage/lib/rpg/__tests__/subject-pack-schema.test.ts",
+    "apps/primary-advantage/lib/rpg/__tests__/subject-pack-data.test.ts",
+    "apps/primary-advantage/lib/rpg/__tests__/subject-pack-loader.test.ts",
+    "apps/primary-advantage/lib/rpg/__tests__/subject-pack-flag.test.ts",
+    "apps/primary-advantage/lib/rpg/__tests__/zhongwen-sample.test.ts",
+    "apps/primary-advantage/lib/__tests__/client-bundle-safety.test.ts",
+    "measure/tracks/subject_skin_packs_20261215/spec.md",
+    "measure/tracks/subject_skin_packs_20261215/plan.md",
+    "measure/tracks/subject_skin_packs_20261215/test-strategy.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "loader.ts:21-23 exports ResolvedBackdrop as a kind-discriminated union, subject-pack-flag.ts:4-7 makes PackFlag equal PackId | \"off\", and all pack values match the FR-1/FR-2/FR-5 tables; vitest passes 34 tests and check-types exits 0."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 34 tests assert the contract and reject the five named schema faults, subject-pack-loader.test.ts:70-138 checks full resolved objects, but subject-pack-data.test.ts:262-279 is self-referential and subject-pack-data.test.ts:404-412 asserts only non-empty title and workSurface (C2-1, C2-2, C2-3)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 92b16a40e..HEAD -- apps packages lists 13 A lines matching the Phase 2 plan files and no existing file change; the closing commit 4c9dda463 changes only plan.md."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim cites a file:line or a command result: heavy-run vitest exit 0 with 34 tests, heavy-run check-types exit 0, Thai and hash greps exit 1, and role-gate exit 1 quoted exactly."
+    }
+  ]
+}

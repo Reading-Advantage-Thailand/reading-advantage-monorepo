@@ -1,0 +1,106 @@
+Measure Phase Acceptance log (run_id 11756)
+
+Track: subject_skin_packs_20261215
+Phase: Phase 4: Captures and closeout (phase id P4)
+Role: phase-acceptance
+Route: volcengine-agent-plan/glm-5.3-flash
+Audited HEAD: 647566082c5f88fcf8e571835b2cddadb4220ccf (git rev-parse HEAD matched the brief at the start and stayed frozen for every check)
+Phase base sha: 0550677c74fee4c5d68731649dfd1fd8dd381c29
+Role base sha: 647566082c5f88fcf8e571835b2cddadb4220ccf
+
+RESULT (provisional artifacts were written first and refined in place)
+
+Verdict: FAIL, one blocker (F1). Every other Phase 4 gate was rerun live at the audited
+HEAD through heavy-run and holds.
+
+Blocking finding:
+- F1 [Blocker] phase-acceptance: A9/A13 closeout-gate violation. apps/primary-advantage/__tests__/subject-skins/spec-table-cross-check.test.ts:28
+  holds the literal track path measure/tracks/subject_skin_packs_20261215/spec.md (also the
+  line 7 comment) and reads it with fs.readFileSync instead of resolveTrackDir from
+  __tests__/subject-skins/render-pages.tsx:36 (reads measure/tracks/<id> else
+  measure/archive/<id>). test-strategy.md line 16 requires the track *.md reads to go
+  through that helper; line 52 (the Phase 4 closeout gate) requires that no test holds a
+  literal measure/tracks/<id> path, because closeout moves the track folder. After the
+  archive move this test fails with ENOENT and the full suite goes red at closeout. The
+  file landed in the adversarial test commit 93189cc9c (allowed by the Phase 3 acceptance
+  as test-only); no static guard catches it (anti-patterns.md A13: no static guard yet).
+  Owner: Green. Fix: read the spec through resolveTrackDir and update the line 7 comment;
+  then rerun this acceptance at the new HEAD.
+
+Nonblocking findings:
+- N-acc-7 [Nit]: after.md line 75 says 'Tests resolve the track folder through
+  resolveTrackDir ... not a literal archived path', inaccurate for the file F1 names;
+  correct it in the same Green change.
+- N-acc-8 [Nit]: the measure/tracks.md row (lines 54-55) understates progress ('Phase 4
+  is next'); no false resolution claim, so A6 is clean; routine PM board update.
+
+Gates rerun live through heavy-run (all at the audited HEAD):
+- NODE_ENV=production seed refusal: exit 1, 'Error: the capture seed refuses
+  NODE_ENV=production' (before the dynamic database import, seed-subject-pack-captures.ts:44/:170/:69).
+- Remote-host DATABASE_URL seed refusal: exit 1, 'Error: the capture seed refuses the
+  database host "db.example.com"; only a local host is allowed'.
+- Real-art compare --check-sha256 --from ~/Desktop/handoff/subject-themes/art: exit 0,
+  'rows compared: 99'.
+- pnpm --dir packages/domain build: exit 0. pnpm --dir packages/domain test: exit 0,
+  209 files passed (4 skipped), 2696 tests passed (19 skipped), 193.06 s.
+- pnpm --dir apps/primary-advantage test: exit 0, 436 files passed, 3391 tests passed,
+  zero failures, 730.37 s. The first attempt was SIGTERMed at this audit's own 600 s
+  ceiling under load 18-24 (no verdict); the rerun passed, so no result rests on it.
+- pnpm --dir apps/primary-advantage check-types: exit 0.
+- bash measure/doctor.sh: exit 1 with four PASS guard lines (A12/A13 guards 6,
+  anti-pattern catalog A1-A15, task markers of 70 plans, deferred:review-execution) and
+  one failure cause only, the known stale V2 analyzer pin (N-acc-3), identical to the
+  after.md record; the orchestrator refreshes the pin once at closeout in a clean worktree.
+
+Static gate checks (rerun or verified by this acceptance):
+- Phase diff 0550677c7..647566082: 7 files, all docs and measure records; no product or
+  test file changed inside Phase 4; Task 4.1 landed at 7a9bc0f0a (ancestor of the baseline).
+- The only commit after f0bee420d is the docs-only 647566082 (tech-debt.md +1 row,
+  plan.md +4 lines routing UX-1/UX-2/UX-3), so the prerequisite results apply unchanged.
+- Prerequisite 1: Green run 11736 (green-p4-0550677.log) status pass at f0bee420d; its
+  four commits ccff86ce8, 9bfee1e77, 51511a07f, f0bee420d are the phase commits.
+- Prerequisite 2: UX browser review run 11749 (ux-browser-f0bee42.json) status pass with
+  UX-1 [Major], UX-2 [Major], UX-3 [Nit], all routed to tech-debt and plan.md by 647566082.
+- Green gate (b): capture-name diff exits 0 with no output; the folder holds exactly the
+  13 required names (A3: names, not only the count).
+- Green gate (c): captures.md holds 'Manifest result number: 9' (line 40) and
+  'Finished lessons shown: 6' (line 21).
+- docs/primary-rpg-skin.md numstat vs 0550677c7 and vs f6cf019d5: 125 additions, 0
+  deleted lines (Task 4.4).
+- Track path list (base f6cf019d5): 231 paths; forbidden grep (Dockerfile, cloudbuild,
+  .github/workflows) exits 1 with no output; public/rpg/skin.json count 0 (AC-14, D-25).
+- D-25 and AC-13: task-collection.tsx and public/rpg/skin.json have empty diffs since
+  978f60ca9; the committed pack tree has no working-tree drift.
+- Baseline freeze: empty diff and empty porcelain for the baseline folder since b038dd3ae;
+  baseline.md records failing names 'none (0 failed)' and the rerun suite agrees.
+- A5 scan over plan.md and after.md: exit 1, no output; every cross-checked number matches.
+- A6: the registry description line says the packs sit behind the flag, off by default;
+  lib/rpg/subject-pack-flag.ts returns 'off' for unset or unknown values (N-acc-8 notes
+  the stale progress wording, which understates and claims nothing).
+- A9/A13: VIOLATED by F1 (the only literal track path in any test, found by repo-wide grep).
+
+Working-tree note: the checkout holds uncommitted files of other sessions
+(packages/advantage-play-kit-3d/src/**, apps/*/next-env.d.ts, apps/www-reading-advantage/
+AGENTS.md, untracked scratch files). The Green role's own log recorded the same unrelated
+dirty paths at its start and classified them as unrelated; the audited content is the
+committed HEAD, and every heavy rerun executed against the same tree class Green used.
+This role edited nothing outside measure/runs/ and committed nothing.
+
+Plan updates: the Phase 4 'User Manual Verification' task stays [ ] this round because
+the acceptance failed on F1; the rerun after the Green fix closes it with its own
+evidence, as Phase 3 did. No plan edit was made by this role.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+run_id: 11756
+status: fail
+track: subject_skin_packs_20261215
+phase: Phase 4: Captures and closeout (phase id P4)
+baseline_sha: 0550677c74fee4c5d68731649dfd1fd8dd381c29
+commits: 647566082 (audited HEAD, docs-only), f0bee420d, 51511a07f, 9bfee1e77, ccff86ce8 (phase commits), 7a9bc0f0a (Task 4.1, ancestor of the baseline)
+tests_run: heavy-run refusals PROD exit 1 / REMOTE exit 1 with exact refusal texts; heavy-run real-art compare exit 0 'rows compared: 99'; heavy-run domain build+test exit 0 (209 files, 2696 passed, 19 skipped); heavy-run primary suite exit 0 (436 files, 3391 passed, first attempt SIGTERMed at the audit's own ceiling, rerun clean); heavy-run check-types exit 0; heavy-run doctor exit 1 only on the known N-acc-3 analyzer pin with four PASS guard lines; capture-name diff exit 0 (13 names); path-list forbidden grep exit 1 no output; skin.json count 0 over 231 paths; docs numstat 125/0; task-collection.tsx and skin.json empty diffs since 978f60ca9; baseline folder frozen; A5 scan exit 1 no output; A9/A13 grep finds the F1 literal path in exactly one test file
+files: measure/runs/subject_skin_packs_20261215/phase-accept-p4-6475660.json, measure/runs/subject_skin_packs_20261215/phase-accept-p4-6475660.log (provisional writes refined in place)
+plan_updates: the Phase 4 'User Manual Verification' task stays [ ] this round (acceptance failed on F1; the rerun closes it with its own evidence); no plan edit made by this role
+known_failures: bash measure/doctor.sh exits 1 only on the known stale V2 analyzer pin (N-acc-3), refreshed by the orchestrator once at closeout in a clean worktree
+handoff: F1 routes to Green (route the spec.md read of spec-table-cross-check.test.ts through resolveTrackDir from render-pages.tsx and correct the after.md line 75 claim in the same change; verify with the full Primary suite); the acceptance reruns at the resulting new HEAD and closes the Phase 4 manual-verification task there, then the closeout archive move can proceed without breaking the suite
+END_MEASURE_AGENT_RESULT

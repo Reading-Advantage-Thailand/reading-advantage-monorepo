@@ -3,11 +3,12 @@
   "title": "Subject skin packs (Math, Zhongwen)",
   "type": "feature",
   "lane": "standard",
-  "status": "new",
+  "status": "done",
   "created_at": "2026-12-15T00:00:00Z",
-  "updated_at": "2026-12-15T00:00:00Z",
+  "updated_at": "2026-12-17T00:00:00Z",
   "description": "Add the Math and Zhongwen subject skin packs to the Chibi Quest skin as data and components, behind a preview flag in Primary Advantage.",
   "estimated_tasks": 27,
   "actual_tasks": null,
-  "deviation_notes": ""
+  "deviation_notes": "Closeout 2026-12-17: archived after final acceptance passed at 13353505f (run 11791; the final-acceptance role gate re-ran PASS at 0bd0e65f7, the V2 pin refresh commit). The packs ship behind SUBJECT_SKIN_PACK, default off, with no traffic move.",
+  "completed": "2026-12-17"
 }

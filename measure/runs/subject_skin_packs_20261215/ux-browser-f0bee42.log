@@ -1,0 +1,15 @@
+UX browser review result for Phase 4: Captures and closeout (run_id 11749). Audited HEAD f0bee420d62a424ee1df31b83206af8587fe12ee; phase base 0550677c74fee4c5d68731649dfd1fd8dd381c29. Inspected all thirteen capture PNGs in ~/Desktop/handoff/subject-themes/captures/ against spec.md FR-1 to FR-8, AC-11, AC-12, AC-19 and docs/primary-rpg-skin.md section 7. Verdict: pass with three nonblocking findings (UX-1 Major, UX-2 Major, UX-3 Nit). The full evidence and concrete fixes sit in ux-browser-f0bee42.json beside this log.
+
+MEASURE_AGENT_RESULT
+run_id: 11749
+role: measure-ux-browser-review
+status: pass
+track: subject_skin_packs_20261215
+phase: Phase 4: Captures and closeout
+commits: none by this role (audit-only; audited HEAD f0bee420d62a424ee1df31b83206af8587fe12ee)
+tests_run: read tool on all 13 capture PNGs (12 screens + zhongwen-sentence-tone-375.png) plus PIL pixel contrast sampling and zoomed band/bridge crops; cross-checked capture-math.json, capture-zhongwen.json and capture-dark-off.json (pack night filter none, flag-off base filter brightness(0.55) saturate(0.85), Math arena fallback to arena-p.webp/arena-d.webp); tone marks wǒ xǐ huan chī mǐ fàn all sit on their vowels; no new live preview started (optional)
+files: measure/runs/subject_skin_packs_20261215/ux-browser-f0bee42.json, measure/runs/subject_skin_packs_20261215/ux-browser-f0bee42.log
+plan_updates: none (audit-only role; no plan, implementation, test or registry file edited)
+known_failures: No Blocker. UX-1 [Major] script-stack.tsx: at 375 px the 6x48 px cells plus 8 px gaps exceed the 311 px inner width, so 饭 wraps alone and splits 米饭 across lines, and the hidden per-syllable gloss wraps inside the 48 px cell to inflate row height (~190 px per row). UX-2 [Major] .cq-on-scene subtitles over bright pack backdrops measure 1.60:1 to 2.63:1 on zhongwen-games and 2.01:1 median on zhongwen-home-1280 (WCAG AA needs 4.5:1). UX-3 [Nit] bridge-progress.tsx: Math spans render as six unlabelled 8 px white dashes with no wood bridge styling. Concrete fixes for all three are in the result JSON.
+handoff: Orchestrator: Phase 4 UX browser review passes at f0bee420d62a424ee1df31b83206af8587fe12ee. Proceed to Phase 4 phase acceptance; route nonblocking UX-1 and UX-2 (and Nit UX-3) to Green/PM for a follow-up fix and capture refresh before the packs lose their preview flag. Note that starting a new live preview was optional and not run; the 13 rendered captures and the recorded Playwright DOM/filter outputs are the evidence.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,33 @@
+Review A · P3 · subject_skin_packs (run_id 11502)
+Route: kimi-code-plan-cn/kimi-for-coding
+HEAD 25eb200ba3dde34d1541365c0db5c8112a25a339 equals audited_head_sha.
+phase_base_sha: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+role_base_sha: 25eb200ba3dde34d1541365c0db5c8112a25a339 (baseline_sha at role start)
+
+Verdict: fail (round 1). Two Blockers, no nonblocking findings.
+- F1 [Blocker]: styles/subjects.css holds no rule for .subject-band--circle, .subject-band--triangle, .subject-band--square or .subject-band--hexagon (step-band.tsx:26). All four band shapes render as the same unshaped inline rectangle (FR-2).
+- F2 [Blocker]: styles/subjects.css declares no @font-face, and no component loads noto-sans-sc-subset.woff2 or noto-sans-latin-subset.woff2. ScriptStack and WordCard inherit --cq-font (Fredoka, Mitr, Noto Sans Thai), so the probed subsets of Task 3.15 are never used (FR-4, D-7).
+
+Verified green:
+- Domain build exit 0; domain test exit 0 (208 files passed, 4 skipped; 2693 tests passed, 19 skipped).
+- Phase 3 app suites (15 files, 309 tests) exit 0.
+- Full Primary suite exit 0 (428 files, 3319 tests).
+- check-types exit 0; eslint exit 0 (0 errors, 6 pre-existing warnings).
+- Real-art compare exit 0 (rows compared: 99). A fresh run into /tmp matches all 78 committed art and manifest files byte for byte. public/rpg/skin.json and task-collection.tsx are unchanged. No deploy file changed.
+- Font cmaps hold all 98 hanzi and all 25 pinyin letters; budgets hold (25620 / 19044 bytes); OFL 1.1 texts sit beside both files.
+- A4 missing-deliverable fixture exits 1 (18 failed, 9 passed). Four behavioral mutations each fail named tests.
+
+MEASURE_AGENT_RESULT
+run_id: 11502
+role: review-a
+status: fail
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+commits: none
+tests_run: heavy-run domain build and test exit 0 (2693 passed, 19 skipped); heavy-run 15 Phase 3 app test files exit 0 (309 passed); heavy-run full Primary suite exit 0 (428 files, 3319 passed); heavy-run check-types exit 0; heavy-run eslint exit 0 (0 errors, 6 warnings); real-art --check-sha256 exit 0 (rows compared: 99) and /tmp copy diff identical (78 files); read-only fontTools cmap check 0 missing hanzi or pinyin; A4 missing-deliverable probe exit 1 as required; 4 behavioral mutations each exit 1 with named failures
+files: measure/runs/subject_skin_packs_20261215/review-a-25eb200.json, measure/runs/subject_skin_packs_20261215/review-a-25eb200.log
+plan_updates: none
+known_failures: F1 [Blocker] FR-2 band shapes have no CSS rules in styles/subjects.css so all four shapes render identically; F2 [Blocker] FR-4 Noto subset fonts are never loaded by @font-face or applied by font-family
+handoff: Route F1 and F2 to Green (retry_implementation). Green adds scoped .subject-band--<shape> rules and @font-face plus font-family for the two Zhongwen subsets in styles/subjects.css, with CSS text assertions in step-band.test.tsx and script-stack.test.tsx, word-card.test.tsx or font-subset.test.ts. All other Phase 3 checks passed; see review-a-25eb200.json for file:line evidence.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

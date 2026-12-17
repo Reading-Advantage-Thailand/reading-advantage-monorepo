@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "role": "jr-green",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "run_id": 11471,
+  "route": "claude-agent/sonnet#high",
+  "red_model": "deepseek/deepseek-flash#high",
+  "coder_model": "none",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "role_base_sha": "5569979132ea6845774cd88ba7e189f6d62b8ee8",
+  "head_sha": "e8b81d399",
+  "commits": ["77aa0f42c", "e8b81d399"],
+  "tasks_closed": {
+    "3.12": "77aa0f42c",
+    "3.13": "77aa0f42c",
+    "3.14": "77aa0f42c",
+    "3.15": "77aa0f42c"
+  },
+  "tests": [
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run thai-slot-scan skin-manifest build-subject-packs font-subset",
+      "exit_code": 0,
+      "summary": "4 files passed, 42 tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art",
+      "exit_code": 0,
+      "summary": "rows compared: 99"
+    },
+    {
+      "command": "pnpm --dir packages/domain build; pnpm --dir packages/domain test",
+      "exit_code": 0,
+      "summary": "2693 passed, 19 skipped"
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage check-types",
+      "exit_code": 0,
+      "summary": "tsc clean"
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run",
+      "exit_code": 0,
+      "summary": "428 files passed, 3319 tests passed"
+    },
+    {
+      "command": "role-gate --role jr-green with GREEN_TEST_COMMAND set",
+      "exit_code": 1,
+      "summary": "FAIL: current phase still has 1 non-deferred incomplete tasks (the Phase 3 User Manual Verification task)"
+    }
+  ],
+  "known_failures": "role-gate jr-green: the Phase 3 User Manual Verification task is open and the gate has no rule to skip it",
+  "facts_changed": [
+    "The pack art tree (76 files, 2 pack manifests) and the two font subsets now exist under apps/primary-advantage/public/rpg/subjects/"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "run_id": 11592,
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "baseline_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "role_base_sha": "43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "audited_head_sha": "475e5f245f867e2e1af5eb42d6385d5790b9b6aa",
+  "accepted_head_sha": "475e5f245f867e2e1af5eb42d6385d5790b9b6aa",
+  "status": "pass",
+  "summary": "Acceptance audit of Phase 3 (Components, art and fonts) of subject_skin_packs_20261215 at audited HEAD 475e5f245f867e2e1af5eb42d6385d5790b9b6aa, phase base 978f60ca972057131716e0a0fcee7b07eaa13f6b, run in the main checkout, run_id 11592, route volcengine-agent-plan/glm-5.3-flash. Verdict: pass. Every Phase 3 gate was rerun by this acceptance at the audited HEAD through the heavy wrapper: domain build exits 0 and domain test exits 0 (209 files, 2696 passed, 19 skipped), the full Primary suite exits 0 (436 files, 3391 tests), check-types exits 0, the Pass 3A named list exits 0 (12 files, 270 tests), the Pass 3B named list exits 0 (7 files, 61 tests), and the real-art compare prints 'rows compared: 99' and exits 0, which equals the 44+55 data rows of the two handoff manifest.tsv files counted independently by this audit. bash measure/doctor.sh exits 1 with one cause only, the known stale V2 analyzer pin ('Analyzer input snapshot hash does not match current bytes'), while its four structural guard steps print PASS; this is the recorded known failure N-acc-3, not a new one, and the orchestrator refreshes the pin once at closeout. Prerequisite results all target the reviewed HEAD 43a542460b30119b6fa086fbff713c2f07dd4b6f: Review A, Review B and Review C round 3 are pass records with no open finding, and the adversarial pass (run 11570) is a pass record whose five late findings ADV-1 to ADV-5 sit in measure/tech-debt.md and in plan.md per the late-finding stop rule. The only commits after the reviewed HEAD are 93189cc9c (four adversarial test files, no product file) and 475e5f245 (measure/tech-debt.md and plan.md only), so every prerequisite result applies unchanged to the audited HEAD, and this acceptance names both as the allowed commits. The suite arithmetic reconciles: 432 files and 3366 tests at the review HEAD plus the 25 committed adversarial tests equal the 436 files and 3391 tests this audit ran. Scope checks hold: the phase diff 978f60ca9..475e5f245 changes only the planned Phase 3 product files, test files, pack art tree, font files and track records; task-collection.tsx and public/rpg/skin.json have empty diffs (D-25, AC-13); the Phase 1 baseline folder is unchanged since b038dd3ae; no Dockerfile, cloudbuild or workflow path and no skin.json path sits in the phase diff; all 19 task SHAs in the plan are ancestors of HEAD. The pack tree holds 38 art files per subject plus its pack-manifest.json, no boss file, both font subsets at 25620 and 19044 bytes within the 256000 and 61440 budgets, and both OFL texts; both pack manifests hold 38 file entries with no duplicate path, no empty spec and no hash-like key; font-subset.md holds 'Missing pinyin letters: 0'; art-files.md lists 80 rows; no 64-hex string sits in the pack manifests or the two track records. The @layer hit in styles/subjects.css is comment text only (line 3) and the pack-scene test strips comments first. The Thai characters that a direct grep of the phase diff finds sit in pre-existing lines of templates.ts (9 lines at the phase base) and page.test.tsx (2 lines at the phase base) with zero Thai lines added by the phase, and in the two messages/th.json files changed by commit 3204292d7 of track chibi_intro_player_20261214 brought in by the merge 01ea6a93d, whose own diff adds no Thai line; FR-7 rules and AC-7 hold for the scanned roots, and the committed adversarial Thai test over every track-commit added line passes in the suite. The Phase 3 'User Manual Verification' task is closed [x] in plan.md with the agent-record evidence this run produced (pack tree, rows compared: 99, the committed test runs); the plan.md closure is a working-tree edit because the harness denied git commit to this gate-only role twice, so the orchestrator commits it as a measure-only commit; the phase-acceptance role gate reads the working-tree plan and passed. No Blocker or Major is open, so the phase is accepted.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N-acc-4 [Nit] phase-acceptance: the measure/tracks.md row for this track (line 54) still reads 'the Phase 3 reviews A, B and C start when a model route outside the Claude and DeepSeek families is free (quota wait running since 2026-12-15)', which is stale: Reviews A, B and C and the adversarial pass ran and passed at 43a542460 after that line was written. The row makes no false resolution claim, so A6 is clean; it understates progress and is due the routine PM board update after this acceptance. Same class as the Phase 2 nit N-acc-2.",
+    "N-acc-5 [Nit] phase-acceptance: the plan.md closure of the Phase 3 'User Manual Verification' task is an uncommitted working-tree edit. The harness denied 'git commit' to this gate-only role twice (permission.rejected), so the mark the brief authorized could not be committed. The phase-acceptance role gate reads the working-tree plan.md and passed with the closure in place. The orchestrator commits measure/tracks/subject_skin_packs_20261215/plan.md (one measure-only commit) before Phase 4 starts; the diff is exactly the one task line flipped to [x] and its Evidence sub-line.",
+    "N-acc-6 [Nit] phase-acceptance, record note: the stale boss-art wording that ADV-5 routed to measure/tech-debt.md (plan Task 3.13 and Task 4.2 say the handoff art holds no boss file and the highest manifest result is 5; the handoff art holds all four boss files with result 9, and the delivered tree holds no boss file) stays in plan.md and spec.md at this HEAD. The delivered behaviour is what D-19 asks: no boss file in the tree and the goblin-king fallback. This acceptance re-checked the facts (zero boss or ink-blot files in the pack tree; manifest-result-9.tsv present; 99 data rows) and keeps the recorded late-finding disposition; no new round starts."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 475e5f245f867e2e1af5eb42d6385d5790b9b6aa at the start and again after every check that ran before the plan closure, equal to the audited_head_sha of the brief; the phase base 978f60ca972057131716e0a0fcee7b07eaa13f6b and the reviewed HEAD 43a542460b30119b6fa086fbff713c2f07dd4b6f are ancestors of HEAD.",
+    "Post-review commits: 93189cc9c adds exactly four test files (elvgames-asset-guard-adversarial, spec-table-cross-check, thai-slot-scan-adversarial, build-subject-packs-adversarial; 853 insertions) and 475e5f245 changes exactly measure/tech-debt.md and measure/tracks/subject_skin_packs_20261215/plan.md (9 insertions, 8 deletions); no product file changed after the reviewed HEAD, so the Review A, B, C and adversarial results apply unchanged, and this acceptance names both commits as the allowed test-only and docs-only commits.",
+    "Task SHAs: all 19 commit SHAs claimed by the Phase 3 task lines of plan.md (13d63e52c, 1c89a181f, 69b4e9607, 71e3accfb, d0bd83390, 2e3e6ccad, 0dcf381b8, 57cfa1d82, 7ebbf97a6, 8219114fa, ad7991eb7, 77aa0f42c, d87665e49, e6d342be6, 8c807126f, a91529193, 9d7a779a3, 93189cc9c, 475e5f245) pass git merge-base --is-ancestor against HEAD.",
+    "PROJECT_TESTS rerun at the audited HEAD: 'pnpm --dir packages/domain build && pnpm --dir packages/domain test' exits 0 (Test Files 209 passed, 4 skipped; Tests 2696 passed, 19 skipped), matching the Review B record at 43a5424. The first attempt of the full chain was SIGTERMed at the 600 s limit of this audit after the domain parts passed; the primary suite was rerun alone through the same wrapper: exit 0, Test Files 436 passed (436), Tests 3391 passed (3391), zero failures, zero skips.",
+    "Suite arithmetic: Review A/B/C round 3 records give 432 files and 3366 tests at 43a5424; the committed adversarial files add 4 files and 25 tests; 432+4=436 and 3366+25=3391 equal this audit's run exactly, so no hidden test and no lost test exists between the reviewed HEAD and the audited HEAD.",
+    "PROJECT_CHECKS rerun: 'pnpm --dir apps/primary-advantage check-types' exits 0. 'bash measure/doctor.sh' exits 1 with four PASS lines (A12/A13 guards 6, anti-pattern catalog A1-A15, task markers of 70 active plans, deferred:review-execution) and one failure line 'Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes' followed by 'DOCTOR: the architecture step did not produce a boundary verdict; the gate exits 1'. Recorded as the accepted known failure N-acc-3 per the brief; this role does not refresh the pin.",
+    "Real-art compare rerun: 'pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art' exits 0 and prints 'rows compared: 99'; this audit counted 45 lines in math/manifest.tsv and 56 lines in zhongwen/manifest.tsv = 44+55=99 data rows, so the labeled integer matches the row count (A3).",
+    "Pass 3A named list rerun: 'vitest run pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity' exits 0 with 12 test files and 270 tests (the 11 names collect 12 files because questController.pack-flag matches both the pack-flag and the r3 pack-flag-role test files). Pass 3B named list rerun: 'vitest run thai-slot-scan skin-manifest build-subject-packs font-subset' exits 0 with 7 test files and 61 tests (the 4 names collect the 3 committed adversarial and remediation companion files). Both named lists are subsets of the full suite that also passed.",
+    "Pack tree verified on disk: 38 art files under public/rpg/subjects/math (37 backdrop webp + pack-manifest.json excluded count holds with 28 backdrop files of seven scenes and 10 item files per the plan) and 38 under zhongwen excluding the fonts folder; find for '*boss*' and '*ink-blot*' over the tree returns 0 files, so D-19 holds in delivery; zhongwen/fonts holds noto-sans-sc-subset.woff2 (25620 bytes, budget 256000), noto-sans-latin-subset.woff2 (19044 bytes, budget 61440) and both OFL text files; git status over public/rpg/subjects is empty, so the committed tree has no drift.",
+    "Pack manifests verified: both hold a files array of 38 entries with 0 duplicate paths and 0 empty spec values, so the delivered tree does not carry the ADV-1 and ADV-2 latent weaknesses; no key or value holds sha, hash, checksum or digest and a 64-hex grep over both manifests, art-files.md and font-subset.md returns 0; font-subset.md holds the labeled line 'Missing pinyin letters: 0' (lines 71 and 74); art-files.md lists 80 rows; the handoff art folder holds the five manifest-result files per subject including manifest-result-9.tsv for zhongwen, matching the ADV-5 facts.",
+    "CSS spot checks: styles/subjects.css line 7 holds '.cq-backdrop--pack img, .dark .cq-backdrop--pack img { filter: none; }'; two @font-face rules with two unicode-range and two font-display: swap rules; the single '@layer' hit is the comment on line 3 that states the file holds no @layer block, and the pack-scene test strips comments before scanning.",
+    "Thai provenance (AC-7, FR-7): a U+0E00-U+0E7F grep over the text files of the phase diff finds four files. packages/domain/src/primary-quest/templates.ts held 9 Thai lines at the phase base and the phase added none; the home page test held 2 Thai lines at the phase base and the phase added none; apps/primary-advantage/messages/th.json and apps/storytime/messages/th.json were changed only by the merge 01ea6a93d, whose own diff for those files adds no Thai line; the Thai labels arrived from commit 3204292d7 of track chibi_intro_player_20261214 (approved Thai labels, task 1.8). FR-7's 'modified file keeps the Thai copy it already holds' rule and the D-10 claim that this card adds no key to messages/*.json both hold; the committed thai-slot-scan over the FR-7 roots and thai-slot-scan-adversarial over every track-commit added line pass in the suite.",
+    "Scope and guard checks: git diff --name-status 978f60ca9..475e5f245 over apps and packages holds 121 A and 31 M lines, all matching the plan's Phase 3 file table (components, lesson tree, ten scene pages, quest page and controller, domain home and quest files, pack tree, fonts, build script, subjects.css, two messages/th.json from the Chibi merge); the diff for components/lesson/task/task-collection.tsx and public/rpg/skin.json is empty (D-25, AC-13); the baseline folder measure/tracks/subject_skin_packs_20261215/baseline/ has an empty diff since the Phase 1 close b038dd3ae; the phase diff names no Dockerfile, cloudbuild or workflow path and holds 0 occurrences of public/rpg/skin.json (AC-14 path list, pre-checked here; the full gates of T4.5 belong to Phase 4).",
+    "A5 check on the current-phase plan claims: grep for 'PASS=[0-9]+' and 'all checks pass' over plan.md, art-files.md and font-subset.md finds nothing; the command claims this audit reproduced ('rows compared: 99', the test totals, the font sizes) all match reality; the one stale factual text (boss art, ADV-5) is recorded in tech-debt.md and kept as N-acc-6, not papered over.",
+    "A4 check: the adversarial pass proved on a fixture plan that the role-gate marker check reports 'FAIL: current phase still has 2 non-deferred incomplete tasks' for an all-[~] phase, so the check this acceptance relies on is not vacuous; after the plan closure, Phase 3 holds 0 incomplete tasks and the role gate passed.",
+    "A6 check: the tracks.md row claims no resolution ('In progress ...'), so no overstated resolution exists; its stale progress wording is N-acc-4.",
+    "A7 check: the committed adversarial filters hold their probes at HEAD — thai-slot-scan-adversarial reports a Thai character next to the words never, do not, don't, cannot say, forbidden and prohibited, and elvgames-asset-guard-adversarial catches 'Elv-Games-castle.webp' and the '-source-<hash>.png' import naming with a wider matcher and finds no hit in the pack tree or manifests; flag-off adversarial probes (unset, off, empty, Math, 'math ' with a space, bogus) pass in the suite.",
+    "Manual verification task: closed [x] in plan.md with the agent-record evidence line citing run 11592 and this result artifact; the evidence is real and produced by this run (pack tree counts, 'rows compared: 99', the committed test runs). The human steps that remain are Phase 4 steps (the twelve captures, the browser review, the design authority), which are not Phase 3 tasks. The closure is an uncommitted working-tree edit because the harness denied git commit to this role twice; recorded as N-acc-5 and handed to the orchestrator.",
+    "A provisional result JSON and log were written before the checks and refined into these final artifacts; HEAD stayed at 475e5f245f867e2e1af5eb42d6385d5790b9b6aa for every check and no commit was made by this role."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 475e5f245f867e2e1af5eb42d6385d5790b9b6aa (start, mid, and after all pre-closure checks; frozen)",
+    "git merge-base --is-ancestor for 978f60ca9, 43a542460, e8b81d399 and the 19 task SHAs of the Phase 3 plan lines -> exit 0 each",
+    "git show --stat 93189cc9c -> 4 test files, 853 insertions; git show --stat 475e5f245 -> measure/tech-debt.md and plan.md only",
+    "git diff --name-status 978f60ca9..475e5f245 -- apps packages -> 121 A, 31 M, all planned Phase 3 paths plus the two messages/th.json of the Chibi merge",
+    "git diff --stat 978f60ca9..475e5f245 -- task-collection.tsx skin.json -> empty (0 lines); git diff --stat b038dd3ae..475e5f245 -- measure/tracks/subject_skin_packs_20261215/baseline/ -> empty",
+    "git diff --name-only 978f60ca9..475e5f245 | grep -E 'Dockerfile|cloudbuild|.github/workflows' -> no match; grep -c 'public/rpg/skin.json' -> 0",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir packages/domain build && pnpm --dir packages/domain test && pnpm --dir apps/primary-advantage test' -> domain build and test exit 0 (209 files, 2696 passed, 19 skipped); the primary suite leg was SIGTERMed at the audit's own 600 s timeout and rerun alone: exit 0, 436 files, 3391 tests passed",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/primary-advantage check-types; bash measure/doctor.sh; tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art; vitest run <Pass 3A names>; vitest run <Pass 3B names>' -> CHECKTYPES-EXIT:0; DOCTOR-EXIT:1 with only the known V2 analyzer pin failure and four PASS guard lines; SHA-EXIT:0 with 'rows compared: 99'; PASS3A-EXIT:0 with 12 files 270 tests; PASS3B-EXIT:0 with 7 files 61 tests",
+    "find over public/rpg/subjects -> 38 art files per subject, 0 boss or ink-blot files; ls zhongwen/fonts -> the two woff2 subsets (25620 and 19044 bytes) and two OFL texts; git status --porcelain -- apps/primary-advantage/public/rpg/subjects -> empty",
+    "python3 over both pack-manifest.json -> 38 entries each, 0 duplicate paths, 0 empty spec, no hash-like key; grep -cP '[0-9a-f]{64}' over both manifests, art-files.md and font-subset.md -> 0; grep 'Missing pinyin letters' font-subset.md -> two hits, both 0; wc over the two handoff manifest.tsv -> 45+56 lines = 99 data rows",
+    "grep -n '@layer' styles/subjects.css -> one comment line only; grep 'filter: none' -> the committed dual-selector rule; grep -c 'unicode-range' and 'font-display: swap' -> 2 each",
+    "grep -P '[\\x{0E00}-\\x{0E7F}]' over the phase-diff text files -> 4 files; git show 978f60ca9 on templates.ts and page.test.tsx -> 9 and 2 pre-existing Thai lines; git diff added-line grep -> 0 Thai added by the phase; git show 01ea6a93d on the two th.json -> no added Thai line; git show 3204292d7 --stat -> the Chibi source commit",
+    "grep 'PASS=[0-9]+' and 'all checks pass' over plan.md, art-files.md, font-subset.md -> no match (A5)",
+    "role-gate for phase-acceptance on this result file and log -> recorded in gate_output"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/phase-accept-p3-475e5f2.json",
+    "measure/runs/subject_skin_packs_20261215/phase-accept-p3-475e5f2.log",
+    "measure/tracks/subject_skin_packs_20261215/plan.md (working-tree edit, uncommitted: the Phase 3 manual verification line closed [x] with the agent-record evidence; commit denied by role permission, N-acc-5)"
+  ],
+  "test_only_commits_allowed": [
+    "93189cc9c (four adversarial test files only, no product file)",
+    "475e5f245 (measure/tech-debt.md and measure/tracks/subject_skin_packs_20261215/plan.md only, the late-finding records)"
+  ],
+  "gate_output": "PASS: phase-acceptance gate passed",
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Every Phase 3 gate rerun exits 0 at the audited HEAD (domain 2696 tests, primary 3391 tests, check-types, both named lists), the real-art compare prints rows compared: 99, the pack tree matches the plan (38 files per subject, no boss file, fonts within budget), and the phase diff holds only the planned paths."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The Red evidence of both passes is failing-first with named assertions, the committed adversarial files add 25 probes that pass in the suite (marker check, Thai filter words, ElvGames matcher, spec-table cross-check), and the one weak surface (the shipped Thai allow-list of Task 3.12) is disclosed as ADV-3 in tech-debt with a wider committed test beside it."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 978f60ca9..475e5f245 holds 121 A and 31 M lines that all match the plan's Phase 3 file table; task-collection.tsx and skin.json have empty diffs; the two post-review commits are test-only and docs-only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim in this result names a command result or file count: the four heavy gate runs, the 99-row sha compare against independently counted manifest rows, the pack tree and font byte counts, the Thai provenance per file, and the suite arithmetic 432+4=436 and 3366+25=3391."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Round 3 verdict pass with no open finding at 43a5424; its records (r1 fixes at styles/subjects.css:16-45, suite 432 files 3366 tests, rows compared: 99) match this audit's own runs; its round 1 mutation table was not repeated line by line."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "kimi-code-plan-cn/kimi-for-coding",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Round 3 verdict pass with B-F4 fixed by the git rm --cached of 9d7a779a3 and the on-disk blob unchanged; this audit confirmed the file is untracked and exists on disk, and its domain count (209 files, 2696 tests) matches this audit's rerun exactly."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode/hy4-flash-free#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "Round 3 verdict pass confirming all six round 2 findings withdrawn with file:line proof and the 356-test Phase 3 file list unchanged; this audit's pack-tree, CSS and D-25 checks agree; its per-line contract citations were not repeated line by line."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "agreed": true,
+      "score": 5,
+      "evidence": "Verdict pass with five late findings all routed to tech-debt at 475e5f245; this audit re-verified each fact (ADV-1/ADV-2 latent in the script only, the delivered manifests clean; ADV-3/ADV-4 committed wider tests pass; ADV-5 stale text re-checked: 0 boss files delivered, manifest-result-9.tsv present) and none rises to a blocker."
+    }
+  ]
+}

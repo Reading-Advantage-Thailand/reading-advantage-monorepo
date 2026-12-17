@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "run_id": 11564,
+  "track_id": "subject_skin_packs_20261215",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "baseline_sha": "43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "role_base_sha": "43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "audited_head_sha": "43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "audited_head_is_head": true,
+  "diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "phase_diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "verdict": "pass",
+  "summary": "Round 3 correctness and architecture re-review of Phase 3 at HEAD 43a542460b30119b6fa086fbff713c2f07dd4b6f. Verdict pass with no open findings. Remediation r4 (9d7a779a3 and 43a542460) removes the out-of-scope script apps/primary-advantage/scripts/seed-qa-users.ts from the git index and adds plan evidence only. The on-disk file keeps blob 2939e169b unchanged, and no tracked file at HEAD references it. Round 1 fixes A-F1 (styles/subjects.css:41-45) and A-F2 (styles/subjects.css:16-35) still hold. All Phase 3 behavior matches spec.md and plan.md. All test and lint gates pass at HEAD. The 19 targeted app files pass (356 tests), domain build and test pass (2696 passed, 19 skipped), and the full Primary suite passes (432 files, 3366 tests). Check-types, eslint, and the real-art compare also pass (rows compared: 99). measure/doctor.sh exits 1 only on the accepted stale V2 analyzer pin (N-acc-3).",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 43a542460b30119b6fa086fbff713c2f07dd4b6f, equal to audited_head_sha, role_base_sha and baseline_sha. phase_base_sha is 978f60ca972057131716e0a0fcee7b07eaa13f6b. The provisional JSON and log were written first and then refined after the checks.",
+    "A-F3 resolved (FIX): commit 9d7a779a3 removes apps/primary-advantage/scripts/seed-qa-users.ts from the index (75 deletions). git ls-files and git ls-tree 43a542460 return empty for that path. git diff 978f60ca9..43a542460 -- apps/primary-advantage/scripts/seed-qa-users.ts is empty. The file stays on disk with git hash-object 2939e169b67ea67686b04a6deefbf8ccc9702bb1, identical to the removed index blob. git grep seed-qa-users 43a542460 -- apps packages exits 1, so no tracked file references it.",
+    "R4 scope: git diff 01ea6a93d..43a542460 touches only apps/primary-advantage/scripts/seed-qa-users.ts (index removal in 9d7a779a3) and measure/tracks/subject_skin_packs_20261215/plan.md (3 added lines in 43a542460). No production, test, style, art or font file changed after 01ea6a93d. The non-track paths in the full tree diff come from the origin/master merge 01ea6a93d and the other-track commits 25eb200ba and 3204292d7 reviewed in rounds 1 and 2.",
+    "A-F1 still fixed: components/subjects/step-band.tsx:26 emits subject-band--<shape>. styles/subjects.css:41 gives all four bands a 2.25rem inline-flex box, and lines 42-45 give four distinct shapes (50% circle, 3-point triangle, 4px square, 6-point hexagon). __tests__/subject-skins/subject-css-r3.test.ts:114-146 asserts each rule, four distinct declarations and exact vertex counts.",
+    "A-F2 still fixed: styles/subjects.css:16-31 declares @font-face for Subject Noto Sans SC and Subject Noto Sans with font-display swap and disjoint unicode-range values. Line 35 applies both faces to .subject-script and .subject-word-tile, used by script-stack.tsx:41 and word-card.tsx:13 and loaded through scene.tsx:6. subject-css-r3.test.ts:72-112 proves the wiring.",
+    "Phase 3 behavior and callers: scene fallback and dark filter (subjects.css:7-12), the cream work surface in base step 3, the script stack visibility toggle and keyboard buttons (script-stack.tsx:41-74), the tone-coloured word card (word-card.tsx:13-20), the school-scoped finished-lesson count with the null-school guard (packages/domain/src/primary-home/home.ts:78-90), the Ink Blot template and flag gate (questController.ts:31-41), and the symlink-safe build script (scripts/build-subject-packs.ts:119-230) match spec.md FR-1 to FR-8 and plan.md.",
+    "Test meaning and A4 probe: an isolated copy of subject-css-r3.test.ts under /tmp/opencode/review-a-r3-a4.6MkOFq failed 21 of 23 tests when styles/subjects.css was absent, including all 7 band-shape tests and all font-face tests (exit 1). In the real tree the same file passes all 23 tests. green-r3-a915291.log:34-36 records 39 failing-first assertions before the r3 fixes.",
+    "A3, A4 and A5 checks: count assertions parse labeled integers (/^rows compared: ([0-9]+)$/m and /^Missing pinyin letters:[ \\t]*([0-9]+)$/m). The r3 tests assert non-empty rule sets before reading declarations. plan.md holds no PASS=N, FAIL=0 or all-checks-pass claim (grep exit 1). The r4 diff adds no Thai character (grep exit 1).",
+    "Plan evidence check: plan.md:171-173 matches the r4 diff and the reproduced commands (git ls-files empty, file on disk, Phase 3 app tests exit 0, check-types exit 0). The Phase 3 User Manual Verification task (plan.md:174) stays open for phase acceptance. This is round 3 with no new finding, so the late-finding stop rule routes nothing. No CONTEST item was routed to Review A (green-r4-43a542460.log:12 records A-F3=FIX and B-F4=FIX).",
+    "Doctor known issue: bash measure/doctor.sh through heavy-run.sh exits 1 after four PASS guard lines with 'Analyzer input snapshot hash does not match current bytes'. phase-acceptance-e17f382.json:19 (N-acc-3) already accepted this stale V2 pin as a precondition of the push, refreshed once by the orchestrator."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 43a542460b30119b6fa086fbff713c2f07dd4b6f (equals audited_head_sha, role_base_sha and baseline_sha)",
+    "git diff 01ea6a93d..43a542460 && git ls-files apps/primary-advantage/scripts/seed-qa-users.ts && git hash-object apps/primary-advantage/scripts/seed-qa-users.ts -> only the index deletion and 3 plan lines; ls-files empty; disk blob 2939e169b67ea67686b04a6deefbf8ccc9702bb1 unchanged",
+    "git diff 978f60ca9..43a542460 -- apps/primary-advantage/scripts/seed-qa-users.ts -> empty; git grep seed-qa-users 43a542460 -- apps packages -> exit 1",
+    "heavy-run.sh -c 'pnpm --dir packages/domain build && pnpm --dir packages/domain test && pnpm --dir apps/primary-advantage exec vitest run subject-css-r3 subject-a11y-r3 pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag questController.pack-flag-role flag-off-identity thai-slot-scan skin-manifest build-subject-packs build-subject-packs-symlinks font-subset' -> exit 0; domain 209 files passed (4 skipped), 2696 tests passed (19 skipped); app 19 files passed, 356 tests passed",
+    "heavy-run.sh -c 'pnpm --dir apps/primary-advantage check-types && pnpm --dir apps/primary-advantage exec eslint components/subjects lib/rpg/subject-packs lib/rpg/subject-pack-flag.ts __tests__/subject-skins scripts/build-subject-packs.ts server/controllers/__tests__/questController.pack-flag-role.test.ts && pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art && pnpm --dir apps/primary-advantage test' -> exit 0; tsc clean; eslint clean; rows compared: 99; full Primary suite 432 files passed, 3366 tests passed",
+    "heavy-run.sh -c 'bash measure/doctor.sh' -> exit 1; four structural guard steps PASS; architecture step fails on the accepted stale V2 analyzer input pin (N-acc-3)",
+    "heavy-run.sh A4 missing-deliverable probe on an isolated copy of subject-css-r3.test.ts without styles/subjects.css -> exit 1, 21 of 23 tests failed including all band-shape and font-face assertions",
+    "git diff 01ea6a93d..43a542460 | grep -P '[\\x{0E00}-\\x{0E7F}]' -> exit 1 (no Thai added); grep -nE 'PASS=[0-9]+|FAIL=0|all checks pass' measure/tracks/subject_skin_packs_20261215/plan.md -> exit 1 (A5 clean)"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/review-a-43a5424.json",
+    "measure/runs/subject_skin_packs_20261215/review-a-43a5424.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "A-F3 is resolved (git ls-files empty at 43a542460, disk blob 2939e169b unchanged), A-F1 (styles/subjects.css:41-45) and A-F2 (styles/subjects.css:16-35) hold, and Phase 3 behavior matches spec.md FR-1 to FR-8."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The 38 r3 tests carry failing-first proof, the A4 probe fails 21 of 23 CSS tests without subjects.css, and all 356 targeted and 3366 full-suite tests pass; r4 changes no code, so its index-removal proof is git ls-files rather than a new unit test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 01ea6a93d..43a542460 removes only the out-of-scope apps/primary-advantage/scripts/seed-qa-users.ts from the index and adds 3 plan.md evidence lines, leaving the net phase tree diff free of unplanned app files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim was reproduced at HEAD 43a542460 by command: 356 targeted app tests, 2696 domain tests, 3366 full-suite tests, rows compared: 99, check-types, eslint, and the missing-CSS probe exit 1."
+    }
+  ]
+}

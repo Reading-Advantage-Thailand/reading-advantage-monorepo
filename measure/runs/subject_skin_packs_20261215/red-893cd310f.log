@@ -1,0 +1,119 @@
+Measure Mid Red log (run_id 11440)
+
+Track: subject_skin_packs_20261215
+Phase: Phase 3: Components, art and fonts (Pass 3B, Tasks 3.12 to 3.15)
+Role: mid-red
+Route: deepseek/deepseek-flash#high
+Provider error: none.
+Phase base: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Role base (pass base): cabd301a5811feae86bb9caba3664564bae33b20
+Head before work: cabd301a5811feae86bb9caba3664564bae33b20 (HEAD did not move between the pass base and this role)
+HEAD after commit: 893cd310fd42eb623ec1d7e4fab3e381be3ec92f
+Commit: 893cd310f test(primary): add subject pack pass 3B Red tests (track_id: subject_skin_packs_20261215)
+
+Dirty-path classification at start:
+- Relevant: none before the work. This role added four test files, one committed fixture art folder (four tiny art files), and edited one plan line.
+- Generated or ignorable: measure/runs/subject_skin_packs_20261215/ (git-ignored).
+- Unrelated work preserved and untouched: apps/*/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, packages/advantage-play-kit-3d/src/**, apps/primary-advantage/cloudbuild-backfill.yaml, apps/primary-advantage/scripts/seed-qa-users.ts, apps/science-advantage/lib/ci-gates/wave5-phase-8-de-prisma.test.ts, and the other untracked paths.
+- No production file changed. No stub file created. No task marked [x].
+
+Work done (tests and fixtures only):
+- New: apps/primary-advantage/__tests__/subject-skins/thai-slot-scan.test.ts (Task 3.12, FR-7, AC-7).
+  Roots of FR-7; skips only .woff2, .webp and .png; the explicit list of the four new test files is asserted to exist; the public/rpg/subjects root is asserted to exist and hold scanned text files; loose slot opener and strict FR-7 slot counts must be equal; Thai range U+0E00 to U+0E7F is written as an escape; controls cover a Thai character, a slot with no space after the colon, an unclosed slot and a full valid slot; the th copy of the Ink Blot template is read from @reading-advantage/domain/primary-quest and holds no Thai character.
+- New: apps/primary-advantage/scripts/__tests__/build-subject-packs.test.ts (Tasks 3.13 and 3.14, strategy 5.4 cases a to e and adversarial probes).
+- New fixture: apps/primary-advantage/scripts/__tests__/fixtures/subject-pack-art/ holds four tiny valid art files only: math/backdrops/market-square-landscape-day.webp (132 bytes, 1920x1080), math/items/abacus-shield.png (688 bytes, 256x256 RGBA), zhongwen/backdrops/shophouse-lane-portrait-day.webp (132 bytes, 1080x1920), zhongwen/items/teapot.png (688 bytes, 256x256 RGBA). The test writes both manifest.tsv files into a temp copy at run time and computes sha256 there. No hash is committed.
+- New: apps/primary-advantage/__tests__/subject-skins/skin-manifest.test.ts (Task 3.14, FR-8, AC-8, AC-10, AC-13). Walks the pack tree skipping fonts; exact 38-file set per subject; pack manifest exact keys and entry keys; every art file has one entry and vice versa; every place and item path of math.ts and zhongwen.ts exists; no ElvGames name; WebP and PNG headers are parsed without an image library; backdrops are under 250000 bytes with their pixel size; items are 256x256 with alpha; no boss file; shared manifest key scan; pack manifests and track *.md hold no 64-hex string and no hash key field; controls for the negative scans.
+- New: apps/primary-advantage/__tests__/subject-skins/font-subset.test.ts (Task 3.15, FR-4, AC-9, F38). Two font sizes; exactly four files in the font folder; two OFL files; no font entry in a pack manifest; font-subset.md names source files, weight, licence and command; labeled line Missing pinyin letters: 0; every sample-sentence hanzi sits in the label line Hanzi codepoints; no Python and no cache folder used.
+- Plan: one Red evidence line under Task 3.15. Task 3.12 stays the only [~] task. Tasks 3.13 to 3.15 stay [ ].
+- Note: no Thai character sits in any new test file. No test file holds a malformed slot. No test file holds a 64-hex string. No test file holds a literal measure/tracks/<id> path; track reads use resolveTrackDir from render-pages.tsx.
+- Deviation from one plan sentence: Task 3.14 says the fixture folder holds its own manifest.tsv. Test strategy 5.4 says no hash is committed and the test writes manifest.tsv in a temp copy at run time. This Red follows strategy 5.4, as the role brief directs.
+
+Red command (also the Green gate for Pass 3B):
+- pnpm --dir apps/primary-advantage exec vitest run thai-slot-scan skin-manifest build-subject-packs font-subset
+- Run through /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'. Exit code: 1. 4 of 4 test files failed. 31 tests failed, 11 passed. No collection error, no TypeError and no ReferenceError. Every failure is a named assertion.
+- The 11 passing tests are on purpose at HEAD: 9 in thai-slot-scan (new test files exist, skip list, Thai scan rules, four scanner controls, Ink Blot th copy) and 1 in skin-manifest (shared manifest key scan) and 1 in build-subject-packs (committed fixture art-only guard).
+
+Gate baseline note:
+- The role gate was run with --baseline cabd301a5811feae86bb9caba3664564bae33b20 (the pass base). With the Phase 3 base 978f60ca9, the mid-red non-test path check lists the Pass 3A production commits that jr-green made between 978f60ca9 and cabd301a5. The role base proves this pass committed new Red work.
+
+--- APP failing tests by file ---
+__tests__/subject-skins/thai-slot-scan.test.ts (2 failing):
+  - Thai-slot scan roots (FR-7, AC-7) > the scan root under public/rpg/subjects exists and holds scanned text files
+  - Thai-slot scan roots (FR-7, AC-7) > reads every FR-7 root and holds a non-empty scanned file set
+__tests__/subject-skins/skin-manifest.test.ts (9 failing):
+  - the pack tree and the pack manifest (FR-8, AC-8, AC-10) > the pack tree root exists and holds files (A4)
+  - the pack tree and the pack manifest (FR-8, AC-8, AC-10) > each pack manifest holds subject and files only, with the exact entry keys and no hash field
+  - the pack tree and the pack manifest (FR-8, AC-8, AC-10) > the pack tree and the pack manifest agree and hold every wave 1 and wave 2 file and no other file
+  - the pack tree and the pack manifest (FR-8, AC-8, AC-10) > every place and item path of math.ts and zhongwen.ts exists in the pack tree
+  - the pack tree and the pack manifest (FR-8, AC-8, AC-10) > each backdrop is under 250000 bytes and holds its pixel size
+  - the pack tree and the pack manifest (FR-8, AC-8, AC-10) > each item is 256 by 256 with alpha
+  - the pack tree and the pack manifest (FR-8, AC-8, AC-10) > no file name holds an ElvGames name
+  - the pack tree and the pack manifest (FR-8, AC-8, AC-10) > the pack tree holds no boss file
+  - the shared manifest and the no-hash rule (AC-13, D-3, D-13) > the pack manifests and the track *.md files hold no 64-hex string and no hash key field
+__tests__/subject-skins/font-subset.test.ts (6 failing):
+  - the two font subsets and their OFL files (FR-4, AC-9) > the two subset files exist and stay within their byte budgets
+  - the two font subsets and their OFL files (FR-4, AC-9) > the two OFL text files sit beside the subset files and the folder holds the four files only
+  - the two font subsets and their OFL files (FR-4, AC-9) > no font file sits in a pack manifest
+  - the font-subset record (FR-4, AC-9, F38) > names the source files, the weight, the licence and the subset command
+  - the font-subset record (FR-4, AC-9, F38) > holds the labeled line Missing pinyin letters: 0
+  - the font-subset record (FR-4, AC-9, F38) > every hanzi of the sample sentence sits in the codepoint list of font-subset.md
+scripts/__tests__/build-subject-packs.test.ts (14 failing):
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > holds an owned-path comment that names public/rpg/subjects/
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > case (a): --check-sha256 exits 0 and prints the labeled row count
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > case (b): one changed byte gives exit 1 and names the file
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > case (d): a copy run on a mismatch copies nothing
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > case (c): a missing file exits 1 and names it
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > case (c): an empty manifest, a header-only manifest and an absent manifest exit 1 (A4)
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > adversarial: a parent path segment in file exits 1 and copies nothing
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > adversarial: an absolute path in file exits 1
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > adversarial: uppercase hex in sha256 exits 1 and names the file
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > adversarial: a CRLF manifest passes the compare
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > adversarial: trailing spaces in a manifest pass the compare
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > adversarial: a missing --from value exits 1
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > case (e): a copy run writes the pack tree and a second run changes no file
+  - build-subject-packs CLI (Task 3.13, D-13, AC-19) > compares a non-copied character row and leaves it out of the pack tree
+
+CONTRACT FOR GREEN (paths under apps/primary-advantage unless the path starts with packages/):
+A. Production files and exact formats
+ 1. scripts/build-subject-packs.ts (new, Task 3.13). Node built-ins only (node:fs, node:path, node:url, node:crypto). No new dependency. Owned-path comment names public/rpg/subjects/ as the tree it writes and the folder the Forge sync leaves alone.
+    CLI flags in any order: --from <dir> (required; missing exits 1), --to <dir> (optional; default apps/primary-advantage/public/rpg/subjects), --check-sha256 (compare only, copies nothing).
+    Input: <from>/math/manifest.tsv and <from>/zhongwen/manifest.tsv. Tab-separated header file, bytes, pixels, sha256, result, prompt_id. A missing, empty or header-only manifest exits 1. Zero data rows exits 1. Trailing CR and spaces around each field are trimmed.
+    Path safety: file with any .. segment or an absolute path exits 1 and copies nothing.
+    Compare: sha256 of every data row of both manifests, including rows not copied (characters/, covers/, boss/). The sha256 column must be exactly 64 lower-case hex characters. Uppercase hex or a malformed digest exits 1. A changed byte or missing file exits 1. Every exit-1 failure prints a line naming the manifest file value.
+    Output stdout labeled line exactly: rows compared: <n> (n = total data rows of both manifests; real art is 99 = 44 math + 55 zhongwen). Print on --check-sha256 and on a copy run.
+    Copy: after every row compares, copy backdrops/<name>.webp rows to <to>/<subject>/<name>.webp and items/<name>.png rows to <to>/<subject>/items/<name>.png. Copy no other row. A failed compare copies nothing and leaves --to unchanged. --check-sha256 leaves --to unchanged (do not create it).
+    Pack manifest <to>/<subject>/pack-manifest.json: JSON object with exactly two keys, subject (math or zhongwen) and files (array). Each entry has exactly five keys: path, kind, source, spec, bytes. path = /rpg/subjects/<subject>/<name>.webp for a backdrop or /rpg/subjects/<subject>/items/<name>.png for an item. kind = backdrop or item. source = manifest file value (backdrops/<name>.webp or items/<name>.png). spec = manifest pixels value (1920x1080, 1080x1920 or 256x256). bytes = copied byte size. Sort entries by path. No hash field and no 64-hex string. Write 2-space JSON with a trailing newline.
+    Idempotence: write a file only when the target is missing or its bytes differ, so a second run changes no file, no byte and no mtime.
+    Real run (Task 3.13): pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --from ~/Desktop/handoff/subject-themes/art exits 0 and builds 38 art files per subject plus pack-manifest.json. The tree holds no boss file. Write art-files.md in the track folder with every copied file, source path and byte size.
+ 2. public/rpg/subjects/math/ and public/rpg/subjects/zhongwen/ (new, Task 3.13): 28 backdrop WebP files at the subject root (7 scenes x portrait/landscape x day/night) and 10 item PNG files under items/, plus pack-manifest.json. Every backdrop is under 250000 bytes and matches 1080x1920 portrait or 1920x1080 landscape. Every item is 256x256 RGBA PNG. No boss file. No ElvGames name.
+ 3. public/rpg/subjects/zhongwen/fonts/ (new, Task 3.15): exactly four files. noto-sans-sc-subset.woff2 at most 256000 bytes; noto-sans-latin-subset.woff2 at most 61440 bytes; OFL-noto-sans-sc.txt and OFL-noto-sans.txt with the SIL Open Font License 1.1 text. No font entry in either pack manifest.
+ 4. measure/tracks/subject_skin_packs_20261215/font-subset.md (new, Task 3.15): names NotoSansCJK-Regular.ttc, NotoSans-Regular.ttf, weight 400, SIL Open Font License 1.1, the command with .venv/bin/python and fontTools.subset. Holds the labeled line Missing pinyin letters: 0. Holds one labeled line that starts with Hanzi codepoints: and lists U+XXXX tokens (spaces or commas) including every hanzi of ZHONGWEN_SAMPLE (U+6211 U+559C U+6B22 U+5403 U+7C73 U+996D).
+B. Test files already written (do not weaken them):
+ 5. __tests__/subject-skins/thai-slot-scan.test.ts reads the FR-7 roots including text files under public/rpg/subjects/ (pack manifests and OFL files must hold no Thai character and no malformed slot). Keep the new test files free of Thai characters, malformed slots and 64-hex strings.
+ 6. scripts/__tests__/build-subject-packs.test.ts runs against its committed fixture art folder. It writes manifest.tsv into a temp copy at run time. Keep the fixture art-only and small.
+ 7. __tests__/subject-skins/skin-manifest.test.ts checks the built pack tree and pack-manifest.json and the shared manifest keys. Do not change public/rpg/skin.json.
+ 8. __tests__/subject-skins/font-subset.test.ts checks the four font files, the pack manifests and font-subset.md.
+C. Order and checks for Green:
+ 9. Write the script, run the real command, then run pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art and record rows compared: 99.
+ 10. Build the two font subsets and write font-subset.md, then run the Green gate: pnpm --dir apps/primary-advantage exec vitest run thai-slot-scan skin-manifest build-subject-packs font-subset exits 0 (all 42 tests).
+ 11. A second real copy run leaves git status --porcelain -- apps/primary-advantage/public/rpg/subjects empty.
+
+Gate output:
+PASS: mid-red gate passed
+Exit code: 0
+Command: env RED_TEST_COMMAND='pnpm --dir apps/primary-advantage exec vitest run thai-slot-scan skin-manifest build-subject-packs font-subset' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role mid-red --track subject_skin_packs_20261215 --phase 'Phase 3: Components, art and fonts' --baseline cabd301a5811feae86bb9caba3664564bae33b20 --log-file measure/runs/subject_skin_packs_20261215/red-893cd310f.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+baseline_sha: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+commits: 893cd310f
+tests_run: Red command through heavy-run.sh exit 1 (4 files failed, 31 tests failed on named assertions, 11 guards pass, no collection error)
+files_changed: 4 new test files under apps/primary-advantage (thai-slot-scan, skin-manifest, font-subset, scripts/__tests__/build-subject-packs); 4 tiny fixture art files under scripts/__tests__/fixtures/subject-pack-art/; measure/tracks/subject_skin_packs_20261215/plan.md (one Red evidence line)
+plan_updates: one Red evidence line under Task 3.15; Task 3.12 stays [~]; no task is [x]
+known_failures: the 31 intended Red failures listed above; no collection error; no production file changed
+handoff: Green implements the CONTRACT FOR GREEN list above with the exact CLI, file paths, pack-manifest JSON shape and font-subset.md labels; gate --baseline used the pass base cabd301a5 because the Phase 3 base includes the Pass 3A production commits in the non-test path check; no push ran
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

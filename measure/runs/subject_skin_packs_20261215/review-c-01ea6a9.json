@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "run_id": 11530,
+  "status": "pass",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "baseline_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "role_base_sha": "01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c",
+  "audited_head_sha": "01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c",
+  "audited_head_is_head": true,
+  "head_sha": "01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c",
+  "diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c",
+  "phase_diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..e2f0f2809",
+  "contract_applicability": "applicable: Phase 3 delivers the subject pack components, the finishedLessons student-home contract, PACK_QUEST_TEMPLATES, the teacher quest gate and the POST /api/v1/quest gate, the scene pack prop and the font subsets. The r3 remediation changes these same product files.",
+  "route": "opencode/hy4-flash-free#high",
+  "summary": "Pass on round 2. All six round 1 findings are fixed on audited HEAD 01ea6a93d with file:line proof. F1: subjects.css:16-31 declares both font faces with font-display swap and woff2 sources, and line 35 applies the faces; scene.tsx:6 imports the stylesheet. F2: script-stack.tsx:61-68 makes each hanzi a real button. F3: word-card.tsx:13 takes a cream tile styled at subjects.css:38. F4: subjects.css:40-45 defines four distinct band shapes. F5: script-stack.tsx:48 sets a 44 px toggle. F6: bridge-progress.tsx:22-30 and painted-signs.tsx:23-30 expose progressbar names and values, and work-surface.tsx:24-25 marks tick 7 with aria-current and a visible style. No new blocking defect. API and route contracts hold. 19 test files and 356 tests pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 withdrawn: styles/subjects.css:16-31 declares @font-face for noto-sans-sc-subset.woff2 and noto-sans-latin-subset.woff2 with font-display swap, woff2 src, weight 400 and unicode-range; subjects.css:35 sets font-family on .subject-script and .subject-word-tile; script-stack.tsx:41 and word-card.tsx:13 take those classes; scene.tsx:6 imports subjects.css and the lesson page at app/[locale]/(student)/student/lesson/[id]/page.tsx:8 imports Scene, so the stylesheet loads on the reading and card routes; subject-css-r3.test.ts:72-112 asserts both faces and their ranges.",
+    "F2 withdrawn: script-stack.tsx:61-68 renders each hanzi as <button type=\"button\"> with the hanzi as its accessible name and onClick; subject-a11y-r3.test.tsx:36-47 checks the button role and name, and lines 49-73 prove Enter, Space and Tab selection.",
+    "F3 withdrawn: word-card.tsx:13 takes subject-word-tile and subjects.css:38 gives it background-color #fffbeb, with dark text fixed at subjects.css:35; subject-css-r3.test.ts:148-173 computes every tone colour at or above 4.5:1 on the tile; painted-signs.tsx:34 takes subject-painted-sign, styled cream at subjects.css:52, so the home signs also sit on a controlled ground.",
+    "F4 withdrawn: subjects.css:40-45 defines width, height and four distinct shape declarations: circle at 50% radius, triangle at a 3-point clip-path, square at a small radius and hexagon at a 6-point clip-path; step-band.tsx:26 applies the class; subject-css-r3.test.ts:114-146 asserts four distinct shapes.",
+    "F5 withdrawn: script-stack.tsx:48 sets minHeight and minWidth to 44px on the pinyin toggle; subject-a11y-r3.test.tsx:82-88 pins both to at least 44px.",
+    "F6 withdrawn: bridge-progress.tsx:22-30 and painted-signs.tsx:23-30 expose role=progressbar with aria-label, aria-valuemin 0, aria-valuemax 14, aria-valuenow and aria-valuetext; work-surface.tsx:18-25 labels the number-line group and marks tick 7 with aria-current and subject-tick--selected; subjects.css:49 gives that tick visible weight, colour and background; subject-a11y-r3.test.tsx:106-161 asserts the names, values and the single selected tick.",
+    "Provenance: git rev-parse HEAD returned 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c, equal to role_base_sha and audited_head_sha. git diff e2f0f2809..HEAD changes only apps/primary-advantage/messages/th.json, apps/storytime/messages/th.json and measure/archive/chibi_intro_player_20261214/plan.md, so Phase 3 production code equals e2f0f2809 as the brief states.",
+    "Remediation scope: a91529193 changes styles/subjects.css and the six Phase 3 components plus two r3 test files; d87665e49 guards the home count at home.ts:90 when schoolId is absent; e6d342be6 rejects symlinks and out-of-root paths in build-subject-packs.ts:163-225; 8c807126f adds a quest-flag role test. No new user-facing defect was found in the changed lines.",
+    "Tests: heavy-run.sh ran vitest run subject-css-r3 subject-a11y-r3 pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset -> exit 0, 19 files passed, 356 tests passed.",
+    "API and route contracts: contracts.ts:32 keeps finishedLessons as a required nonnegative int; home.ts:100 returns Number(finishedLessonRows[0]?.finished ?? 0); student-view.ts:127 returns 0 offline; questController.ts:31-42 rejects a pack template when the flag names another pack with QuestError('TEMPLATE_NOT_FOUND', 404); route.ts:11-18 maps that to HTTP 404 via avatarErrorResponse and voice-route.ts. No route parity gap.",
+    "D-11 scene: scene.tsx:42-49 renders two <picture> elements under cq-backdrop--pack, each with a landscape source at min-width 900px and a night img with loading=lazy; subjects.css:7-12 holds the two-selector filter rule and the dark swap. No wired site passes dim.",
+    "D-13 build script: build-subject-packs.ts:163-225 rejects symlinks and paths outside the art folder and hashes every manifest row; lines 314-322 report rows compared, skip writes under --check-sha256 and write verified bytes. task-collection.tsx is unchanged in the diff, so D-25 keeps base step 2 as a plain list.",
+    "i18n: subject-a11y-r3.test.tsx:137-146 and thai-slot-scan pass, so the new UI strings hold no Thai character. The Thai files changed after e2f0f2809 belong to the chibi track, not this phase."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c; git log --oneline 978f60ca9..01ea6a93d -> 31 commits, including the r3 remediation a91529193 and the follow-up guards d87665e49, e6d342be6, 8c807126f, e2f0f2809",
+    "git diff --name-status 978f60ca9..01ea6a93d -- apps/primary-advantage packages/domain -> Phase 3 components, styles/subjects.css, scene and wired pages, domain home and quest files, build script, pack art and fonts, and tests; task-collection.tsx, skin.json, package.json, lockfiles and deploy files unchanged",
+    "git diff --name-status e2f0f2809..01ea6a93d -> only two messages/th.json files and one measure archive plan.md",
+    "git show a91529193, d87665e49, e6d342be6, 8c807126f -> verified the exact product changes for F1 to F6 and the hardening fixes",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir /home/daniebo/Desktop/reading-advantage-monorepo/apps/primary-advantage exec vitest run subject-css-r3 subject-a11y-r3 pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset' -> exit 0, 19 files passed, 356 tests passed",
+    "rg -n 'subjects.css' apps/primary-advantage -> only scene.tsx:6 imports the stylesheet; rg for Scene imports -> lesson/[id]/page.tsx:8, task-vocabulary-game.tsx:15 and 30 other pages import it",
+    "rg -n 'finishedLessons' -> contracts.ts:32, home.ts:100, student-view.ts:127; sed of route.ts and questController.ts -> pack flag 404 gate intact"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/review-c-01ea6a9.json",
+    "measure/runs/subject_skin_packs_20261215/review-c-01ea6a9.log"
+  ],
+  "files_audited": [
+    "apps/primary-advantage/styles/subjects.css",
+    "apps/primary-advantage/components/subjects/step-band.tsx",
+    "apps/primary-advantage/components/subjects/math/bridge-progress.tsx",
+    "apps/primary-advantage/components/subjects/math/work-surface.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/script-stack.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/word-card.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/painted-signs.tsx",
+    "apps/primary-advantage/components/rpg/scene.tsx",
+    "apps/primary-advantage/components/lesson/games/lesson-flashcard-game.tsx",
+    "apps/primary-advantage/components/lesson/task/task-reading.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/lesson/[id]/page.tsx",
+    "apps/primary-advantage/scripts/build-subject-packs.ts",
+    "apps/primary-advantage/server/controllers/questController.ts",
+    "apps/primary-advantage/app/api/v1/quest/route.ts",
+    "apps/primary-advantage/lib/student-view.ts",
+    "packages/domain/src/primary-home/contracts.ts",
+    "packages/domain/src/primary-home/home.ts",
+    "apps/primary-advantage/__tests__/subject-skins/subject-css-r3.test.ts",
+    "apps/primary-advantage/components/subjects/__tests__/subject-a11y-r3.test.tsx",
+    "measure/tracks/subject_skin_packs_20261215/spec.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All six round 1 findings are fixed with file:line proof at subjects.css:16-45, script-stack.tsx:48-68, word-card.tsx:13, bridge-progress.tsx:22-30, painted-signs.tsx:23-34 and work-surface.tsx:18-25, and 356 tests pass."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "subject-css-r3.test.ts:72-188 and subject-a11y-r3.test.tsx:35-161 assert the fonts, shapes, contrast, keyboard selection, touch size and progress values, with explicit control cases; failing-first order of the r3 tests is not recorded."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show a91529193 touches only styles/subjects.css, the six Phase 3 components and two r3 test files; task-collection.tsx, skin.json, package.json, lockfiles and deploy files are unchanged."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each withdrawn finding cites file:line, and the commands record 19 test files, 356 tests, the exact remediation diffs and the e2f0f2809..HEAD provenance check."
+    }
+  ]
+}

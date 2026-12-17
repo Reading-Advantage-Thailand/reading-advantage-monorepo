@@ -1,0 +1,274 @@
+Measure Mid Red log (run_id 11431)
+
+Track: subject_skin_packs_20261215
+Phase: Phase 3: Components, art and fonts (Pass 3A, Tasks 3.1 to 3.11)
+Role: mid-red
+Route: claude-agent/sonnet#high (the quota pick for red with the deepseek family excluded)
+Phase base: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Role base: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Head before work: 978f60ca972057131716e0a0fcee7b07eaa13f6b (equal to the base; HEAD did not move before the work)
+Commits: e2de804f3 test(primary): add subject pack pass 3A Red tests; e6b04a842 docs(measure): record the Pass 3A Red evidence
+Head after commits: e6b04a8425e7ca376e80fb77d1d7b1d78794bd24
+
+Dirty-path classification at start:
+- Relevant: none before the work. This role added test files, edited three existing test files and one plan line.
+- Generated or ignorable: measure/runs/subject_skin_packs_20261215/ (git-ignored).
+- Unrelated work preserved and untouched: apps/*/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, packages/advantage-play-kit-3d/src/**, apps/primary-advantage/cloudbuild-backfill.yaml, apps/primary-advantage/scripts/seed-qa-users.ts, apps/science-advantage/lib/ci-gates/wave5-phase-8-de-prisma.test.ts, and the other untracked paths.
+
+Work done (tests only, no production code, no stub file, no baseline file edit):
+- New: apps/primary-advantage/components/rpg/__tests__/pack-scene.test.tsx (Task 3.1): scene markup of the pack backdrop, the base fallback, boss art fallback of ink-blot, and the styles/subjects.css text rules with controls for the scope scan, the filter scan and the rule finder.
+- New: apps/primary-advantage/__tests__/subject-skins/subjects-css.ts (helper, not a test file): the CSS comment strip, the rule parser, the scope scan, the filter scan.
+- New: components/subjects/math/__tests__/work-surface.test.tsx (3.2), components/subjects/zhongwen/__tests__/script-stack.test.tsx (3.3 and strategy 5.10), components/subjects/zhongwen/__tests__/word-card.test.tsx (3.4), components/subjects/__tests__/step-band.test.tsx (3.5), components/subjects/__tests__/home-progress.test.tsx (3.6, app side, with the home page mount).
+- New: packages/domain/src/primary-quest/__tests__/pack-templates.test.ts (3.7).
+- New: __tests__/subject-skins/subject-pack-wiring.test.tsx (3.8), lesson-pack-tree.test.tsx (3.9), teacher-quest-list.test.tsx (3.10, page), server/controllers/__tests__/questController.pack-flag.test.ts (3.10, route), flag-off-identity.test.tsx (3.11).
+- Edited existing test files: packages/domain/src/__tests__/primary-home.test.ts (3.6 domain: the count query and the three edge cases of FR-5; the existing cases moved from 4 to 5 base queries and gained finishedLessons), app/[locale]/(student)/student/home/__tests__/page.test.tsx and preview-home.test.tsx (fixtures gain finishedLessons), app/[locale]/teacher/quest/__tests__/page.test.tsx (the quest module mock gains PACK_QUEST_TEMPLATES, Task 3.7).
+- Plan: one Red evidence line under Task 3.11. Task 3.1 stays the only [~] task. No task is [x]. The other Pass 3A tasks stay [ ] (the guard names Task 3.1 as the current task).
+- No Thai character sits in any new or edited test file (the range U+0E00 to U+0E7F is written as an escape; a literal-character slip was found and fixed before the commit). Every [TH: ...] string is a full slot. No hash field of our own. No literal measure/tracks/<id> path in a test (the harness helper reads the baseline files).
+- Deviation: the domain Red test for Task 3.6 extends the recording DB that already sits in primary-home.test.ts and not packages/domain/src/__tests__/mock-db.ts, because mock-db.ts records no where clause, no from table and no join. The recording DB renders each where clause with the Postgres dialect, which the student id and school id checks need. The recording DB gained the from table and the join tables.
+- Deviation: the flag-off identity test checks the Math games catalogue by fallback markers (shared arena files, no pack class, no /rpg/subjects/ URL) and not by "must differ", because the Math pack has no arena mapping (D-15). The home page and the lesson page must differ with both packs; the games catalogue must differ with zhongwen.
+- Note for the gate: 107 app tests pass at HEAD on purpose. They are the flag-off identity guards (flag unset, off, empty, bogus, Math, "math ", ZHONGWEN, each equal to its baseline file), scanner controls (A7), the optional-prop guards, and the unchanged shared list checks. Each has a failing positive control in the same file.
+
+Red command (also the Green gate for the app side):
+- pnpm --dir apps/primary-advantage exec vitest run pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity
+- Run through /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'. Exit code: 1. 11 test files failed (all 11), 160 tests failed, 107 passed. No collection error: every missing module fails a named test on an assertion, and every changed behavior fails on an assertion. No TypeError or ReferenceError.
+Domain Red (logged, part of the Green gate):
+- pnpm --dir packages/domain build exit 0; pnpm --dir packages/domain test exit 1. 2 files failed (src/__tests__/primary-home.test.ts 13 failing, src/primary-quest/__tests__/pack-templates.test.ts 11 failing), 24 tests failed, 2669 passed, 19 skipped, 4 files skipped. The other 206 files pass.
+
+Recommended extra Green checks (named tests do not cover them): pnpm --dir apps/primary-advantage exec vitest run components/lesson "app/[locale]/(student)/student/home" "app/[locale]/teacher/quest" (the existing lesson, home and teacher quest tests must stay green with no pack prop; strategy 5.3), then check-types, then the domain build before the app tests (the teacher-quest-list and questController.pack-flag tests read the real domain dist).
+
+CONTRACT FOR GREEN (paths under apps/primary-advantage unless the path starts with packages/):
+A. New production files
+ 1. styles/subjects.css (new). No @layer. Rules: `.cq-backdrop--pack img, .dark .cq-backdrop--pack img { filter: none }` (exactly these two selectors in one rule); `.subject-backdrop--night { display: none }` (a non-dark rule); `.dark .subject-backdrop--day { display: none }` and `.dark .subject-backdrop--night { display: <not none> }`; one rule for each of `.subject-tone-1` `#1d4ed8`, `.subject-tone-2` `#92400e`, `.subject-tone-3` `#115e59`, `.subject-tone-4` `#86198f`, `.subject-tone-neutral` `#4b5563` (a `color` declaration, the selector alone). Every selector names `cq-backdrop--pack` or a `subject-` class and no other class except `dark`. Every rule that sets `filter` sits under `.cq-backdrop--pack`. Imported with a static `import "@/styles/subjects.css"` by a file under components/subjects/ or by components/rpg/scene.tsx, never by styles/globals.css, app/ or lib/.
+ 2. components/subjects/step-band.tsx: `export function StepBand(props: { pack: PackId | "off"; step: number })`. null for "off", for no family (Math 13 and 14, Zhongwen 14) and for a step outside 1 to 14. Else one element `[data-testid="step-band"]` with data-band (band key), data-shape, data-step, class `subject-band--<shape>`, inline background-color = fill and color = text, text = the step number.
+ 3. components/subjects/math/work-surface.tsx: `export function WorkSurface(props: { className?: string })`. Root `div.subject-work-surface`, inline background-color #fff7ed, no `cq-` class on any element, `[data-testid="number-line"]` with 11 ticks `[data-tick="0".."10"]` each showing its number, tick 7 has data-selected="true" (only that tick).
+ 4. components/subjects/math/bridge-progress.tsx: `export function BridgeProgress(props: { finished: number })`. Root `[data-testid="bridge-progress"]`, one `[data-testid="bridge-span"]` per finished lesson, min(finished, 14), none for 0 or less.
+ 5. components/subjects/zhongwen/script-stack.tsx: `export const HANZI_SIZE_READING_PX = 32; HANZI_SIZE_CARD_PX = 96; PINYIN_SIZE_PX = 20; export function ScriptStack(props: { sample?: ZhongwenSample })` (default ZHONGWEN_SAMPLE). Root `[data-testid="script-stack"]`; per syllable a cell `[data-testid="syllable"]` (same non-empty inline style on every cell) holding in order `[data-layer="pinyin"]` (inline font-size 20px), `[data-layer="hanzi"]` (inline font-size 32px), `[data-layer="gloss"]`. Toggle `[data-testid="pinyin-toggle"]` (button, aria-pressed "true" at start; click flips): hidden pinyin layers get inline visibility:hidden and never display:none; hanzi layer markup never changes. A click on a hanzi layer sets data-selected="true" on that cell only (never on the hanzi layer), shows that cell's pinyin and gloss (not visibility hidden); the other gloss layers stay visibility:hidden; no <audio>, no play(). `[data-testid="sentence-gloss"]` shows the sentence gloss slot always. No `cq-` class, no `subject-tone-` class.
+ 6. components/subjects/zhongwen/word-card.tsx: `export function WordCard(props: { syllable: SampleSyllable })`. Root `[data-testid="word-card"]` data-tone="<tone>"; parts `[data-part="hanzi"]` (inline font-size 96px), `[data-part="pinyin"]` (the only element with class `subject-tone-<tone>`, exactly one such class), `[data-part="gloss"]`. No `cq-` class.
+ 7. components/subjects/zhongwen/painted-signs.tsx: `export function PaintedSigns(props: { finished: number })`. Root `[data-testid="painted-signs"]`, one `[data-testid="painted-sign"]` per finished lesson, min(finished, 14), text = the lesson number only ("1", "2", ...).
+ 8. packages/domain/src/primary-quest/pack-templates.ts: `export const PACK_QUEST_TEMPLATES: Readonly<Record<'math' | 'zhongwen', readonly QuestTemplate[]>>` with `import type { QuestTemplate } from "./templates.js"` (no import from apps/). math: []. zhongwen: one template, exactly the FR-5 table (id ink-blot-raid, title {en "The Ink Blot Raid", th "[TH: the ink blot raid title]"}, boss {artKey "ink-blot", name {en "The Ink Blot", th "[TH: the ink blot boss name]"}, hpPerStudent EXPECTED_DAMAGE_PER_STUDENT}, gameId "hero-vs-zombie", contentMode "vocabulary", the three goals).
+B. Changed production files
+ 9. components/rpg/scene.tsx: `Scene` gains `pack?: PackId | "off"`; uses resolvePlaceBackdrop(place, pack ?? "off"). Kind "pack": `.cq-backdrop` gets class `cq-backdrop--pack` and holds `picture.subject-backdrop--day` then `picture.subject-backdrop--night`, each with `<source media="(min-width: 900px)" srcSet=landscape>` and `<img src=portrait alt="">`; night img loading="lazy", day img not lazy. Kind "base": today's single picture. data-place stays the base place.
+10. lib/rpg/places.ts: bossArt("ink-blot") and bossStrip("ink-blot", clip) return the goblin-king paths; other keys unchanged.
+11. packages/domain/src/primary-quest/templates.ts: questTemplate(id) reads QUEST_TEMPLATES first, then the PACK_QUEST_TEMPLATES lists. index.ts exports PACK_QUEST_TEMPLATES (same object).
+12. packages/domain/src/primary-home/contracts.ts: `finishedLessons: z.number().int().nonnegative()` required, no max. home.ts: the count query is the FIFTH query of the first Promise.all batch (after the activity-day query): select({ finished: count() }) from studentAssignments, innerJoin(users) for the school scope, one AND: studentAssignments.studentId = user.id, then users.schoolId = user.schoolId, then (studentAssignments.completed = true OR studentAssignments.status = 'COMPLETED'). No join of articles or assignments. Empty rows read as 0. No new unscoped( call (one remains), no new table.
+13. lib/student-view.ts: previewHomeModel() returns finishedLessons: 0.
+14. Seven pages (home, assignments, vocabulary, lesson/[id], reedy, games/(catalog), games/story): import `subjectSkinPackFromEnv` from "@/lib/rpg/subject-pack-flag", set `const pack = subjectSkinPackFromEnv(process.env)` INSIDE the page function (never at module load), pass `pack={pack}` to every `<Scene>` (nine sites). The lesson page also passes `pack` to LessonCard. The home page renders `<BridgeProgress finished={home.finishedLessons} />` for pack math and `<PaintedSigns finished={home.finishedLessons} />` for zhongwen, once, and nothing for off. Pages import nothing from lib/rpg/subject-packs/.
+15. Lesson tree, each with optional `pack?: PackId | "off"` passed as received (undefined stays undefined): lesson-card.tsx -> LessonProgressBar; lesson-progress-bar.tsx -> LessonStepRail, TaskReading (steps 3, 5), TaskVocabularyFlashcards (9), TaskVocabularyGame (10), TaskSentenceFlashcards (11); in base step 3 with pack math it renders one `.subject-work-surface` (WorkSurface) outside .cq-panel; lesson-step-rail.tsx mounts one StepBand for the open step; task-reading.tsx with pack zhongwen renders `[data-testid="script-column"]` (inline background-color #fffbeb, no `cq-` class below it) holding one ScriptStack, the English passage stays in the old panel; task-vocabulary-game.tsx gives `<Scene place="arena" pack={pack}>` (client file: no flag import); task-vocabulary-flashcards.tsx and task-sentence-flashcards.tsx pass pack to LessonFlashcardGame; lesson-flashcard-game.tsx with pack zhongwen renders `[data-testid="word-card-strip"]` above the deck on the PLAYING screen with six WordCards (我 喜 欢 吃 米 饭), no tone class anywhere outside the strip. task-collection.tsx stays untouched.
+16. app/[locale]/teacher/quest/page.tsx: read the flag inside the page function; templates = shared list, plus PACK_QUEST_TEMPLATES.zhongwen when the flag is zhongwen (math adds the empty math list). Each template is copied with goals as a plain array.
+17. server/controllers/questController.ts: assignQuest reads subjectSkinPackFromEnv(process.env) at call time; when input.templateId is an id in PACK_QUEST_TEMPLATES[pack] and the flag is not that pack, throw new QuestError("TEMPLATE_NOT_FOUND", 404, ...) and never call assignClassQuest; every other input goes through unchanged.
+Data-testid list: step-band, number-line, bridge-progress, bridge-span, script-stack, syllable, pinyin-toggle, sentence-gloss, script-column, word-card, word-card-strip, painted-signs, painted-sign.
+
+--- APP failing tests by file ---
+__tests__/subject-skins/flag-off-identity.test.tsx (7 failing):
+  - control: the flag on changes the pages (AC-6) > the home page differs from its baseline with the flag zhongwen and shows the pack backdrop
+  - control: the flag on changes the pages (AC-6) > the home page differs from its baseline with the flag math and shows the pack backdrop
+  - control: the flag on changes the pages (AC-6) > the lesson page differs from its baseline with the flag zhongwen: the clearing backdrop, the band, the step-3 mount
+  - control: the flag on changes the pages (AC-6) > the lesson page differs from its baseline with the flag math: the clearing backdrop, the band, the step-3 mount
+  - control: the flag on changes the pages (AC-6) > the games catalogue differs from its baseline with the flag zhongwen: arena shows fresh-market
+  - LessonProgressBar renders the steps 1 to 14 with no band when the flag is off (FR-6) > control: the Math pack at step 3 shows a band, so the scan above is not vacuous
+  - the teacher quest page gives the form the shared list alone when the flag is off (FR-6) > control: the flag zhongwen adds the Ink Blot template
+__tests__/subject-skins/lesson-pack-tree.test.tsx (13 failing):
+  - LessonProgressBar passes the pack down (D-20, AC-18) > hands the pack zhongwen to the task of step 3 (reading)
+  - LessonProgressBar passes the pack down (D-20, AC-18) > hands the pack zhongwen to the task of step 5 (reading)
+  - LessonProgressBar passes the pack down (D-20, AC-18) > hands the pack zhongwen to the task of step 9 (vocab-cards)
+  - LessonProgressBar passes the pack down (D-20, AC-18) > hands the pack zhongwen to the task of step 10 (vocab-game)
+  - LessonProgressBar passes the pack down (D-20, AC-18) > hands the pack zhongwen to the task of step 11 (sentence-cards)
+  - LessonProgressBar passes the pack down (D-20, AC-18) > hands the pack as it got it to the task of step 3: off
+  - LessonProgressBar passes the pack down (D-20, AC-18) > hands the pack as it got it to the task of step 9: off
+  - LessonProgressBar passes the pack down (D-20, AC-18) > hands the pack as it got it to the task of step 10: off
+  - LessonProgressBar passes the pack down (D-20, AC-18) > hands the pack to the step rail: the open step shows the band of its family
+  - LessonCard passes the pack to the progress bar (D-20) > passes zhongwen, math and off as it got them
+  - the flashcard wrappers pass the pack to the game (strategy 5.3) > TaskVocabularyFlashcards shows the word card strip with zhongwen and none without a pack
+  - the flashcard wrappers pass the pack to the game (strategy 5.3) > TaskSentenceFlashcards shows the word card strip with zhongwen and none without a pack
+  - TaskVocabularyGame gives its scene the pack backdrop (D-15) > zhongwen: the arena scene shows fresh-market in two pictures
+__tests__/subject-skins/subject-pack-wiring.test.tsx (19 failing):
+  - the ten scene sites pass the pack (FR-6, D-15) > app/[locale]/(student)/student/home/pag… holds 1 scene site(s), each with a pack from the flag read
+  - the ten scene sites pass the pack (FR-6, D-15) > app/[locale]/(student)/student/assignme… holds 1 scene site(s), each with a pack from the flag read
+  - the ten scene sites pass the pack (FR-6, D-15) > app/[locale]/(student)/student/vocabula… holds 1 scene site(s), each with a pack from the flag read
+  - the ten scene sites pass the pack (FR-6, D-15) > app/[locale]/(student)/student/lesson/[… holds 2 scene site(s), each with a pack from the flag read
+  - the ten scene sites pass the pack (FR-6, D-15) > app/[locale]/(student)/student/reedy/pa… holds 2 scene site(s), each with a pack from the flag read
+  - the ten scene sites pass the pack (FR-6, D-15) > app/[locale]/(student)/student/games/(c… holds 1 scene site(s), each with a pack from the flag read
+  - the ten scene sites pass the pack (FR-6, D-15) > app/[locale]/(student)/student/games/st… holds 1 scene site(s), each with a pack from the flag read
+  - the ten scene sites pass the pack (FR-6, D-15) > components/lesson/task/task-vocabulary-… holds 1 scene site(s), each with a pack from the flag read
+  - the flag reads and the page logic (D-1, strategy 5.9) > app/[locale]/(student)/student/home/pag… imports the flag module and holds no pack logic
+  - the flag reads and the page logic (D-1, strategy 5.9) > app/[locale]/(student)/student/assignme… imports the flag module and holds no pack logic
+  - the flag reads and the page logic (D-1, strategy 5.9) > app/[locale]/(student)/student/vocabula… imports the flag module and holds no pack logic
+  - the flag reads and the page logic (D-1, strategy 5.9) > app/[locale]/(student)/student/lesson/[… imports the flag module and holds no pack logic
+  - the flag reads and the page logic (D-1, strategy 5.9) > app/[locale]/(student)/student/reedy/pa… imports the flag module and holds no pack logic
+  - the flag reads and the page logic (D-1, strategy 5.9) > app/[locale]/(student)/student/games/(c… imports the flag module and holds no pack logic
+  - the flag reads and the page logic (D-1, strategy 5.9) > app/[locale]/(student)/student/games/st… imports the flag module and holds no pack logic
+  - the flag reads and the page logic (D-1, strategy 5.9) > the vocabulary game is a client component that takes the pack as an optional prop and imports no flag
+  - the flag reads and the page logic (D-1, strategy 5.9) > the scene resolves the backdrop through the loader
+  - the flag reads and the page logic (D-1, strategy 5.9) > only server files import the flag module, and the seven pages are among them
+  - the pack stylesheet import (D-14) > is imported by pack components only
+__tests__/subject-skins/teacher-quest-list.test.tsx (4 failing):
+  - the teacher quest page list behind the flag (FR-5, AC-15) > gives the form the shared list plus the Ink Blot template for the flag zhongwen, each id once
+  - the teacher quest page list behind the flag (FR-5, AC-15) > control: the flag zhongwen changes the list that the flag off gives
+  - the real lists that the page reads (D-18) > keeps the shared list at its four ids and gives the pack list no boss art key of the shared list
+  - the real lists that the page reads (D-18) > holds every template id once across the shared list and the pack lists
+components/rpg/__tests__/pack-scene.test.tsx (16 failing):
+  - Scene with a pack backdrop (FR-1, D-11, AC-17) > renders two pictures inside .cq-backdrop, day then night, with the pack container class
+  - Scene with a pack backdrop (FR-1, D-11, AC-17) > gives each picture a landscape source and a portrait image with the four pack files (zhongwen guild-hall)
+  - Scene with a pack backdrop (FR-1, D-11, AC-17) > gives the Math pack its own scene files for the same base place (math guild-hall)
+  - Scene with a pack backdrop (FR-1, D-11, AC-17) > lets the night image load lazily and the day image load at once
+  - Scene with a pack backdrop (FR-1, D-11, AC-17) > keeps data-place as the base place for a mapped place
+  - Scene without a pack keeps the base backdrop (FR-6) > control: the same place with the zhongwen pack renders the pack backdrop
+  - boss art fallback (D-19) > sends the ink-blot front file to the shared goblin-king front file
+  - boss art fallback (D-19) > sends the ink-blot idle strip to the shared goblin-king strip
+  - boss art fallback (D-19) > sends the ink-blot hit strip to the shared goblin-king strip
+  - boss art fallback (D-19) > sends the ink-blot death strip to the shared goblin-king strip
+  - styles/subjects.css (D-11, D-14) > exists and holds rules (a non-empty rule set)
+  - styles/subjects.css (D-11, D-14) > holds no @layer block, so its rules beat the layered rules of rpg.css
+  - styles/subjects.css (D-11, D-14) > holds the filter rule under both selectors with `filter: none`
+  - styles/subjects.css (D-11, D-14) > hides the night picture by default and swaps the two pictures under .dark
+  - styles/subjects.css (D-11, D-14) > names the pack container class or a subject- class in every selector, and no other class but dark
+  - styles/subjects.css (D-11, D-14) > puts every filter rule under .cq-backdrop--pack
+components/subjects/__tests__/home-progress.test.tsx (20 failing):
+  - BridgeProgress (FR-5, AC-16) > shows 0 finished lessons as 0 spans
+  - BridgeProgress (FR-5, AC-16) > shows 1 finished lessons as 1 spans
+  - BridgeProgress (FR-5, AC-16) > shows 6 finished lessons as 6 spans
+  - BridgeProgress (FR-5, AC-16) > shows 14 finished lessons as 14 spans
+  - BridgeProgress (FR-5, AC-16) > shows 15 finished lessons as 14 spans
+  - BridgeProgress (FR-5, AC-16) > shows 40 finished lessons as 14 spans
+  - BridgeProgress (FR-5, AC-16) > shows -3 finished lessons as 0 spans
+  - BridgeProgress (FR-5, AC-16) > control: a different count gives a different span count
+  - PaintedSigns (FR-5, D-21, AC-16) > shows 0 finished lessons as 0 signs
+  - PaintedSigns (FR-5, D-21, AC-16) > shows 1 finished lessons as 1 signs
+  - PaintedSigns (FR-5, D-21, AC-16) > shows 6 finished lessons as 6 signs
+  - PaintedSigns (FR-5, D-21, AC-16) > shows 14 finished lessons as 14 signs
+  - PaintedSigns (FR-5, D-21, AC-16) > shows 15 finished lessons as 14 signs
+  - PaintedSigns (FR-5, D-21, AC-16) > shows 40 finished lessons as 14 signs
+  - PaintedSigns (FR-5, D-21, AC-16) > shows -3 finished lessons as 0 signs
+  - PaintedSigns (FR-5, D-21, AC-16) > shows the lesson number only on each sign, with no headword
+  - the preview home model (lib/student-view.ts) > gains the count of finished lessons, zero in Preview mode
+  - the student home mounts the pack progress behind the flag (AC-16, AC-6) > math: one bridge with six spans and no signs
+  - the student home mounts the pack progress behind the flag (AC-16, AC-6) > zhongwen: one row of painted signs with six signs and no bridge
+  - the student home mounts the pack progress behind the flag (AC-16, AC-6) > shows the real count of a student with more than 14 finished lessons as 14 spans
+components/subjects/__tests__/step-band.test.tsx (42 failing):
+  - StepBand (FR-2, AC-2) > holds the shape, the fill, the text colour and the step number of math see
+  - StepBand (FR-2, AC-2) > holds the shape, the fill, the text colour and the step number of math learn
+  - StepBand (FR-2, AC-2) > holds the shape, the fill, the text colour and the step number of math do
+  - StepBand (FR-2, AC-2) > holds the shape, the fill, the text colour and the step number of math tell
+  - StepBand (FR-2, AC-2) > holds the shape, the fill, the text colour and the step number of zhongwen meet
+  - StepBand (FR-2, AC-2) > holds the shape, the fill, the text colour and the step number of zhongwen read
+  - StepBand (FR-2, AC-2) > holds the shape, the fill, the text colour and the step number of zhongwen do
+  - StepBand (FR-2, AC-2) > holds the shape, the fill, the text colour and the step number of zhongwen tell
+  - StepBand (FR-2, AC-2) > gives math step 1 the family see
+  - StepBand (FR-2, AC-2) > gives math step 2 the family see
+  - StepBand (FR-2, AC-2) > gives math step 3 the family learn
+  - StepBand (FR-2, AC-2) > gives math step 4 the family learn
+  - StepBand (FR-2, AC-2) > gives math step 5 the family do
+  - StepBand (FR-2, AC-2) > gives math step 6 the family do
+  - StepBand (FR-2, AC-2) > gives math step 7 the family tell
+  - StepBand (FR-2, AC-2) > gives math step 8 the family tell
+  - StepBand (FR-2, AC-2) > gives math step 9 the family do
+  - StepBand (FR-2, AC-2) > gives math step 10 the family do
+  - StepBand (FR-2, AC-2) > gives math step 11 the family tell
+  - StepBand (FR-2, AC-2) > gives math step 12 the family tell
+  - StepBand (FR-2, AC-2) > gives zhongwen step 1 the family meet
+  - StepBand (FR-2, AC-2) > gives zhongwen step 2 the family meet
+  - StepBand (FR-2, AC-2) > gives zhongwen step 3 the family read
+  - StepBand (FR-2, AC-2) > gives zhongwen step 4 the family do
+  - StepBand (FR-2, AC-2) > gives zhongwen step 5 the family read
+  - StepBand (FR-2, AC-2) > gives zhongwen step 6 the family do
+  - StepBand (FR-2, AC-2) > gives zhongwen step 7 the family read
+  - StepBand (FR-2, AC-2) > gives zhongwen step 8 the family tell
+  - StepBand (FR-2, AC-2) > gives zhongwen step 9 the family do
+  - StepBand (FR-2, AC-2) > gives zhongwen step 10 the family do
+  - StepBand (FR-2, AC-2) > gives zhongwen step 11 the family do
+  - StepBand (FR-2, AC-2) > gives zhongwen step 12 the family tell
+  - StepBand (FR-2, AC-2) > gives zhongwen step 13 the family tell
+  - StepBand (FR-2, AC-2) > holds no band for math step 13
+  - StepBand (FR-2, AC-2) > holds no band for math step 14
+  - StepBand (FR-2, AC-2) > holds no band for zhongwen step 14
+  - StepBand (FR-2, AC-2) > holds no band for math step 0
+  - StepBand (FR-2, AC-2) > holds no band for zhongwen step 15
+  - StepBand (FR-2, AC-2) > holds no band for the pack off
+  - LessonStepRail with a pack (FR-2, AC-6) > mounts the band of the open step, once
+  - LessonStepRail with a pack (FR-2, AC-6) > follows the open step and the pack (zhongwen step 8 is Tell)
+  - LessonStepRail with a pack (FR-2, AC-6) > control: with a pack the markup differs from the markup with no pack
+server/controllers/__tests__/questController.pack-flag.test.ts (8 failing):
+  - assignQuest and the preview flag (AC-15) > rejects ink-blot-raid with the flag undefined
+  - assignQuest and the preview flag (AC-15) > rejects ink-blot-raid with the flag "off"
+  - assignQuest and the preview flag (AC-15) > rejects ink-blot-raid with the flag ""
+  - assignQuest and the preview flag (AC-15) > rejects ink-blot-raid with the flag "bogus"
+  - assignQuest and the preview flag (AC-15) > rejects ink-blot-raid with the flag "math"
+  - assignQuest and the preview flag (AC-15) > rejects ink-blot-raid with the flag "Zhongwen"
+  - assignQuest and the preview flag (AC-15) > rejects ink-blot-raid with the flag "zhongwen "
+  - assignQuest and the preview flag (AC-15) > reads the flag at call time: the same module answers both ways in one run
+components/subjects/math/__tests__/work-surface.test.tsx (5 failing):
+  - WorkSurface (FR-3, D-6, AC-3) > is a flat cream box with the cream token as its inline background
+  - WorkSurface (FR-3, D-6, AC-3) > holds no cq- class on the surface or on any descendant, and it has descendants (A4)
+  - WorkSurface (FR-3, D-6, AC-3) > holds the number line from 0 to 10 with the value 7
+  - WorkSurface (FR-3, D-6, AC-3) > renders inside .cq-content and outside every .cq-panel when it sits in a scene
+  - the work surface in base step 3 (AC-3) > renders once in base step 3 with the Math pack, inside .cq-content and outside .cq-panel
+components/subjects/zhongwen/__tests__/script-stack.test.tsx (11 failing):
+  - ScriptStack (FR-4, AC-4) > exports the three sizes of the theme file
+  - ScriptStack (FR-4, AC-4) > holds six cells in the order pinyin, hanzi, gloss, with the fixture text
+  - ScriptStack (FR-4, AC-4) > writes the sizes as inline styles and gives every cell the same inline style
+  - ScriptStack (FR-4, AC-4) > holds no cq- class and no tone colour class
+  - ScriptStack (FR-4, AC-4) > keeps the hanzi markup equal before and after the pinyin toggle, and keeps the hidden layer in the page
+  - ScriptStack (FR-4, AC-4) > hides the gloss of an unselected cell by visibility and never by display
+  - a tap on a hanzi (D-23, strategy 5.10) > selects the syllable and shows its pinyin and its gloss slot in place, with no hanzi change and no audio
+  - a tap on a hanzi (D-23, strategy 5.10) > control: a tap on another syllable moves the selection
+  - the reading task mount (FR-4) > mounts the script stack in a plain cream column that holds no cq- class
+  - the reading task mount (FR-4) > keeps the English passage and its tap-to-seek outside the script column, in the old panel
+  - the reading task mount (FR-4) > holds no tone colour class in the reading text render (AC-5)
+components/subjects/zhongwen/__tests__/word-card.test.tsx (15 failing):
+  - WordCard (FR-5, AC-18) > renders the hanzi, the pinyin with the tone colour class and the gloss of one fixture syllable
+  - WordCard (FR-5, AC-18) > takes the tone of its syllable 我 (tone 3)
+  - WordCard (FR-5, AC-18) > takes the tone of its syllable 喜 (tone 3)
+  - WordCard (FR-5, AC-18) > takes the tone of its syllable 欢 (tone neutral)
+  - WordCard (FR-5, AC-18) > takes the tone of its syllable 吃 (tone 1)
+  - WordCard (FR-5, AC-18) > takes the tone of its syllable 米 (tone 3)
+  - WordCard (FR-5, AC-18) > takes the tone of its syllable 饭 (tone 4)
+  - WordCard (FR-5, AC-18) > puts the tone colour class on the pinyin part only
+  - tone colours in styles/subjects.css (FR-5) > holds the rule .subject-tone-1 with the colour #1d4ed8
+  - tone colours in styles/subjects.css (FR-5) > holds the rule .subject-tone-2 with the colour #92400e
+  - tone colours in styles/subjects.css (FR-5) > holds the rule .subject-tone-3 with the colour #115e59
+  - tone colours in styles/subjects.css (FR-5) > holds the rule .subject-tone-4 with the colour #86198f
+  - tone colours in styles/subjects.css (FR-5) > holds the rule .subject-tone-neutral with the colour #4b5563
+  - the flashcard game with the zhongwen pack (D-24, AC-18) > mounts the strip of the six fixture word cards above the deck
+  - the flashcard game with the zhongwen pack (D-24, AC-18) > keeps the database cards English and uncoloured: every tone class sits inside the strip
+--- DOMAIN failing tests by file ---
+src/__tests__/primary-home.test.ts (13 failing):
+  - getStudentHome > returns XP, level, streak, the next open assignment, and the last unfinished article
+  - getStudentHome > filters every query of the student's own rows on the student's id
+  - getStudentHome > hides the lesson and the reading card when the student has no open assignment and no reads
+  - getStudentHome > skips read records whose target is not an article id
+  - getStudentHome finished lessons (FR-5, AC-16) > gives 0 when the student has no finished lesson
+  - getStudentHome finished lessons (FR-5, AC-16) > gives 0 when the count query returns no row
+  - getStudentHome finished lessons (FR-5, AC-16) > keeps the real count for a student with more than fourteen finished lessons
+  - getStudentHome finished lessons (FR-5, AC-16) > control: a different stored count gives a different result
+  - getStudentHome finished lessons (FR-5, AC-16) > counts an assignment row with no article when its row says finished: no join of articles or assignments
+  - getStudentHome finished lessons (FR-5, AC-16) > reads only the rows of the signed-in student and holds the school scope
+  - getStudentHome finished lessons (FR-5, AC-16) > takes the student id and the school id from the signed-in user, not from a constant
+  - studentHomeOutput finishedLessons (FR-5) > requires the count
+  - studentHomeOutput finishedLessons (FR-5) > accepts a count above 14 and rejects a negative or fractional count
+src/primary-quest/__tests__/pack-templates.test.ts (11 failing):
+  - PACK_QUEST_TEMPLATES (D-18, AC-15) > holds a math list and a zhongwen list, and no other key
+  - PACK_QUEST_TEMPLATES (D-18, AC-15) > holds an empty math list
+  - PACK_QUEST_TEMPLATES (D-18, AC-15) > holds one zhongwen template with the fields of FR-5
+  - PACK_QUEST_TEMPLATES (D-18, AC-15) > gives the Ink Blot the boss art key ink-blot
+  - PACK_QUEST_TEMPLATES (D-18, AC-15) > holds no Thai character in the th copy of the template
+  - PACK_QUEST_TEMPLATES (D-18, AC-15) > keeps the type and the type-only import in the source file
+  - PACK_QUEST_TEMPLATES (D-18, AC-15) > is exported by the barrel
+  - the shared list and the resolver (D-18, D-19) > finds the pack template with the resolver
+  - the shared list and the resolver (D-18, D-19) > reads the shared list first: a shared id still resolves to the shared template
+  - the shared list and the resolver (D-18, D-19) > keeps every id unique across the shared list and the pack lists
+  - the shared list and the resolver (D-18, D-19) > gives the pack list no boss art key that the shared list already uses
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+baseline_sha: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+commits: e2de804f3; e6b04a842
+tests_run: app Red command via heavy-run.sh exit 1 (11 files and 160 tests failed on assertions, 107 guards pass); pnpm --dir packages/domain build exit 0; pnpm --dir packages/domain test exit 1 (2 files, 24 tests failed; 206 files pass)
+files_changed: 13 new and 4 edited test files under apps/primary-advantage and packages/domain (the helper __tests__/subject-skins/subjects-css.ts is the only non-.test file); measure/tracks/subject_skin_packs_20261215/plan.md (one Red evidence line)
+plan_updates: one Red evidence line under Task 3.11; Task 3.1 stays [~]; no task is [x]
+known_failures: all failures are intended Red failures of Tasks 3.1 to 3.11 (listed above); no collection error
+handoff: Green implements the CONTRACT FOR GREEN list above with exact names, test ids and the flag read inside the page function; run the domain build before the app tests; also run the existing lesson, home and teacher quest tests; Pass 3B (Tasks 3.12 to 3.15) is not started; no push ran
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

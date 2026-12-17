@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: review-a
+run_id: 11564
+status: pass
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+phase_base_sha: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+role_base_sha: 43a542460b30119b6fa086fbff713c2f07dd4b6f
+audited_head_sha: 43a542460b30119b6fa086fbff713c2f07dd4b6f
+commits: none (audit-only of 978f60ca9..43a542460 at HEAD 43a542460)
+tests_run: heavy-run.sh vitest 19 Phase 3 and r3 app files (exit 0, 356 passed); heavy-run.sh packages/domain build and test (exit 0, 2696 passed, 19 skipped); heavy-run.sh apps/primary-advantage full test (exit 0, 432 files, 3366 passed); heavy-run.sh check-types (exit 0); heavy-run.sh eslint (exit 0); heavy-run.sh build-subject-packs --check-sha256 (exit 0, rows compared: 99); heavy-run.sh A4 missing-CSS probe on isolated subject-css-r3 copy (exit 1, 21 of 23 failed as expected); heavy-run.sh bash measure/doctor.sh (exit 1 only on accepted stale V2 analyzer pin N-acc-3; 4 guard steps PASS)
+files_changed: measure/runs/subject_skin_packs_20261215/review-a-43a5424.json, measure/runs/subject_skin_packs_20261215/review-a-43a5424.log
+plan_updates: none (audit-only role; no files outside measure/runs touched)
+known_failures: bash measure/doctor.sh exits 1 on 'Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes' — accepted known issue N-acc-3; the orchestrator refreshes the pin once before the push
+handoff: Round 3 re-review passes at audited HEAD 43a542460 with no open findings. A-F3 is fixed: 9d7a779a3 untracks apps/primary-advantage/scripts/seed-qa-users.ts (git ls-files and ls-tree empty; disk blob 2939e169b unchanged; git diff 978f60ca9..43a542460 for the path is empty), and 43a542460 adds only plan.md r4 evidence. A-F1 (styles/subjects.css:41-45) and A-F2 (styles/subjects.css:16-35) still hold. Phase 3 behavior matches spec.md and plan.md. Proceed to the remaining Phase 3 gates; plan.md:174 User Manual Verification stays open for phase acceptance.
+END_MEASURE_AGENT_RESULT

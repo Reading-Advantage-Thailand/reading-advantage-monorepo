@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "run_id": 11570,
+  "status": "pass",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "baseline_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "role_base_sha": "43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "audited_head_sha": "43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "audited_head_is_head": false,
+  "head_sha": "93189cc9cb1ee378ab08db78a55feca4b337e80c",
+  "diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "phase_diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "commits": ["93189cc9cb1ee378ab08db78a55feca4b337e80c"],
+  "contract_applicability": "applicable: Phase 3 delivers the subject pack components, the pack art tree, the two font subsets, the finishedLessons home contract and the SUBJECT_SKIN_PACK flag. The adversarial pass attacks the build script, the FR-7 Thai rule, the ElvGames rule, the pack data against the spec tables and the plan evidence of the phase.",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "summary": "Pass on the Phase 3 adversarial pass at audited HEAD 43a542460 (run 11570). No blocking implementation defect remains: the pack tree rebuilds byte for byte from the handoff art, the full Primary suite exits 0 (435 files, 3385 tests), the four new adversarial files exit 0 (4 files, 25 tests), the A4 marker check reports FAIL for an all-[~] phase, the A5 plan claims that name a command reproduce, and the A7 filter probes keep their hits. Five new findings are late findings under the Late-finding stop rule (round 4 of the phase): ADV-1 and ADV-2 in the build script, ADV-3 in the shipped Thai scan, ADV-4 in the shipped ElvGames guard, and ADV-5 stale boss-art text in the plan and the spec. Each fails the wrong-result exception, so each goes to measure/tech-debt.md and not to Green. The audited HEAD was the current HEAD when the pass ran; the only commit after it is the adversarial test commit 93189cc9c, which adds test files only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-1 (tech-debt): apps/primary-advantage/scripts/build-subject-packs.ts accepts a manifest row that appears twice and writes the same pack path twice into pack-manifest.json. The new test build-subject-packs-adversarial.test.ts (ADV-1) proves it: the duplicated row exits 0 and the pack manifest holds one path twice. The pack manifest has no runtime consumer, so no user or downstream consumer sees a wrong output; the wrong-result exception does not hold.",
+    "ADV-2 (tech-debt): the same script accepts a manifest row with an empty pixels column and writes spec: \"\" into the pack manifest entry. The new test (ADV-2) proves it: the row exits 0 and the entry holds an empty spec, a value the committed skin-manifest.test.ts rejects for the delivered tree. The pack manifest has no runtime consumer, so the wrong-result exception does not hold.",
+    "ADV-3 (tech-debt): the shipped FR-7 scan of Task 3.12 reads an allow-list of four test files beside its six roots; the track changed 177 files, so a Thai character in any other track file passes the scan. The new test thai-slot-scan-adversarial.test.ts now reads every added line of every track commit (10805 lines) and every file the track changed alone (145 files) and finds no Thai character. Test tooling is outside the wrong-result exception.",
+    "ADV-4 (tech-debt): the shipped ElvGames guard of skin-manifest.test.ts matches only \"elv games\" and \"elvgames\", while the import convention of packages/advantage-play-kit/scripts/import_elvgames_assets.py names every imported file <slug>-source-<hash>.png (43123 such files sit in packages/advantage-play-kit/assets/standard), so the guard cannot see an imported asset copied into a pack tree. The new test elvgames-asset-guard-adversarial.test.ts reads both pack trees and both pack manifests with the wider matcher and finds no hit today. Test tooling is outside the wrong-result exception.",
+    "ADV-5 (tech-debt): the boss-art text of the plan and the spec is stale. The handoff art holds all four boss files at ~/Desktop/handoff/subject-themes/art/zhongwen/boss/ (manifest rows 30 to 33, result 9, written 2026-12-15 18:40), while plan Task 3.13 says \"the handoff art holds none of the four boss files a pack needs\" and plan Task 4.2 says the highest manifest result value \"is 5 on 2026-12-15\" (it is 9), and spec line 58 says \"No Ink Blot front and no Ink Blot strip exists in the art\". The delivered pack tree holds no boss file, which is what D-19 asks, and the app falls back to the shared goblin-king art, so no user sees a wrong output; the plan and the spec are records and sit outside the wrong-result exception."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 43a542460b30119b6fa086fbff713c2f07dd4b6f at the start of the pass, equal to role_base_sha and audited_head_sha; git rev-parse 978f60ca9 returned 978f60ca972057131716e0a0fcee7b07eaa13f6b; the only commit after the audited HEAD is 93189cc9cb1ee378ab08db78a55feca4b337e80c, the adversarial test commit.",
+    "A4 attack: the marker check named in measure/anti-patterns.md does not exist in this repository (tests/mr_p*.sh is absent). The real phase marker gate of measure_interphase_checks.py was probed with a fixture plan in /tmp/opencode/a4-fixture: role-gate with role jr-green and an all-[~] phase prints \"FAIL: current phase still has 2 non-deferred incomplete tasks\" and exits 1; the all-[x] control drops that line. The check is not vacuous.",
+    "A5 attack on the plan claims: \"pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art\" exits 0 and prints \"rows compared: 99\"; a copy run into a temp folder is byte for byte identical to the committed pack tree and git status --porcelain -- apps/primary-advantage/public/rpg/subjects is empty; the hanzi subset is 25620 bytes and the Latin subset 19044 bytes, the font-subset.md line \"Missing pinyin letters: 0\" holds; git diff --stat 978f60ca9..43a542460 -- apps/primary-advantage/components/lesson/task/task-collection.tsx prints nothing, so the D-25 claim holds.",
+    "A5 attack on the boss art: ls ~/Desktop/handoff/subject-themes/art/zhongwen/boss/ lists ink-blot-front.webp and the idle, hit and death strips, and awk over the manifest counts 4 rows with result 9 against a highest result of 9 in the file, while plan Task 3.13 and Task 4.2 and spec line 58 say the opposite.",
+    "A7 attack: the ElvGames matcher of skin-manifest.test.ts is /elv\\s*games/i, which misses \"Elv-Games-castle.webp\" and \"goblin-king-source-00ba30eea93f.png\"; the wider matcher of the new test catches both and finds no hit in the pack tree or in the pack manifests.",
+    "A7 attack on the Thai rule: the new test reports a Thai character next to the words never, do not, don't, cannot say, forbidden and prohibited, so no filter word drops a hit.",
+    "Font routing: the fontTools cmap probe shows 25 of 25 pinyin letters in noto-sans-latin-subset.woff2 and no hanzi, and 98 codepoints in noto-sans-sc-subset.woff2 with the sample sentence 我喜欢吃米饭 present and no pinyin; the two unicode-range rules of styles/subjects.css route the two subsets.",
+    "Scope: git diff --name-only 978f60ca9..43a542460 lists only the Phase 3 product files, the Phase 3 test files, the pack tree, the two font files and the track records; the pack art came from the Forge handoff folder and no file name holds an ElvGames name.",
+    "No production file changed: the adversarial commit 93189cc9c adds four test files and touches no product file, so the delivered behaviour is unchanged by this pass."
+  ],
+  "commands": [
+    "bash heavy-run.sh -c 'pnpm --dir apps/primary-advantage exec vitest run build-subject-packs-adversarial thai-slot-scan-adversarial spec-table-cross-check elvgames-asset-guard-adversarial' -> exit 0, 4 files, 25 tests passed",
+    "bash heavy-run.sh -c 'pnpm --dir apps/primary-advantage test' -> exit 0, 435 files, 3385 tests passed",
+    "pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art -> exit 0, \"rows compared: 99\"",
+    "pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --from ~/Desktop/handoff/subject-themes/art --to <temp> -> exit 0, diff -r against the committed pack tree prints no difference",
+    "eslint on the four new test files -> exit 0",
+    "python3 measure_interphase_checks.py role-gate --repo /tmp/opencode/a4-fixture --role jr-green --track fixture_a4 --phase 'Phase 1: Fixture phase' -> exit 1 with 'FAIL: current phase still has 2 non-deferred incomplete tasks' for the all-[~] fixture; the all-[x] control drops that line",
+    "git rev-parse HEAD, git rev-parse 978f60ca9, git status --porcelain, git diff --name-only 978f60ca9..43a542460, git diff --stat 978f60ca9..43a542460 -- apps/primary-advantage/components/lesson/task/task-collection.tsx",
+    "fontTools cmap probe on both font subsets (25 of 25 pinyin letters, 98 SC codepoints)",
+    "awk over ~/Desktop/handoff/subject-themes/art/<subject>/manifest.tsv for the row counts and the result values (99 rows, 23 rows not copied, highest result 9)"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/adversarial-43a5424.json",
+    "measure/runs/subject_skin_packs_20261215/adversarial-43a5424.log",
+    "apps/primary-advantage/scripts/__tests__/build-subject-packs-adversarial.test.ts",
+    "apps/primary-advantage/__tests__/subject-skins/thai-slot-scan-adversarial.test.ts",
+    "apps/primary-advantage/__tests__/subject-skins/spec-table-cross-check.test.ts",
+    "apps/primary-advantage/__tests__/subject-skins/elvgames-asset-guard-adversarial.test.ts"
+  ],
+  "files_audited": [
+    "apps/primary-advantage/scripts/build-subject-packs.ts",
+    "apps/primary-advantage/scripts/__tests__/build-subject-packs.test.ts",
+    "apps/primary-advantage/__tests__/subject-skins/thai-slot-scan.test.ts",
+    "apps/primary-advantage/__tests__/subject-skins/skin-manifest.test.ts",
+    "apps/primary-advantage/__tests__/subject-skins/font-subset.test.ts",
+    "apps/primary-advantage/__tests__/subject-skins/subject-pack-wiring.test.tsx",
+    "apps/primary-advantage/__tests__/subject-skins/flag-off-identity.test.tsx",
+    "apps/primary-advantage/__tests__/subject-skins/subject-css-r3.test.ts",
+    "apps/primary-advantage/styles/subjects.css",
+    "apps/primary-advantage/lib/rpg/subject-pack-flag.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/math.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/zhongwen.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/tones.ts",
+    "apps/primary-advantage/components/subjects/zhongwen/script-stack.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/word-card.tsx",
+    "apps/primary-advantage/components/subjects/math/work-surface.tsx",
+    "apps/primary-advantage/components/subjects/step-band.tsx",
+    "apps/primary-advantage/components/lesson/lesson-progress-bar.tsx",
+    "apps/primary-advantage/components/lesson/task/task-reading.tsx",
+    "packages/domain/src/primary-home/home.ts",
+    "measure/tracks/subject_skin_packs_20261215/spec.md",
+    "measure/tracks/subject_skin_packs_20261215/plan.md",
+    "measure/tracks/subject_skin_packs_20261215/art-files.md",
+    "measure/tracks/subject_skin_packs_20261215/font-subset.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The pack tree rebuilds byte for byte from the handoff art and the full suite exits 0, but the build script accepts a duplicated manifest row and an empty pixels column (ADV-1 and ADV-2, proved by build-subject-packs-adversarial.test.ts)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The new tests run the real script through tsx on a temp art folder and read the real pack tree, the real git history and the real spec tables, so each claim has a failing-first shape; the two shipped guards of the phase (the Thai allow-list and the ElvGames matcher) still hold their hits only for the files they name (ADV-3 and ADV-4)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The commit 93189cc9c adds four test files and changes no product file; git diff --stat 978f60ca9..43a542460 lists only the Phase 3 product, test, art and record paths."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every finding carries a command result: the vitest run of the four new files (exit 0, 25 tests), the full suite (exit 0, 435 files, 3385 tests), the build script compare (rows compared: 99), the fontTools cmap probe and the manifest row counts."
+    }
+  ]
+}

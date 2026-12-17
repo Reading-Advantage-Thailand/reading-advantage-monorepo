@@ -1,0 +1,60 @@
+Review C UX/API contract audit, round 1, run 11501, model kimi-code-plan-cn/kimi-for-coding.
+
+Track: subject_skin_packs_20261215
+Phase: Phase 3: Components, art and fonts (round 1)
+Phase base SHA: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Role base SHA: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Audited HEAD: 25eb200ba3dde34d1541365c0db5c8112a25a339 (current HEAD)
+Route: kimi-code-plan-cn/kimi-for-coding
+Contract applicability: applicable (components, finishedLessons home contract, PACK_QUEST_TEMPLATES, teacher quest gate, scene pack prop, fonts).
+
+Result: FAIL on the audited content. One Blocker (F1), three Majors (F2-F4), two Nits (F5-F6). No CONTEST items were routed to this role in the brief, so no dispositions line applies.
+Audit JSON: measure/runs/subject_skin_packs_20261215/review-c-25eb200.json
+Write scope: only the JSON and this log under measure/runs/. No product, test, plan, or registry file edited. No commit. No browser capture run (Phase 4 owns captures).
+
+Checks run:
+- Provenance: git rev-parse HEAD is 25eb200ba3dde34d1541365c0db5c8112a25a339. Production and test code last changed in 77aa0f42c; later commits are docs only.
+- Path check: git diff --name-status 978f60ca9..25eb200ba -- apps/primary-advantage packages/domain lists 148 paths, all inside the Phase 3 plan. task-collection.tsx, public/rpg/skin.json, messages/*.json, package.json, lockfiles, and deploy files are untouched.
+- Phase 3 vitest through heavy-run.sh (15 names: pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset): exit 0, 15 files passed, 309 tests passed.
+- Domain build + test + app check-types through heavy-run.sh: exit 0; 208 domain files passed (4 skipped), 2693 tests passed (19 skipped); tsc --noEmit clean.
+- Real-art compare through heavy-run.sh: build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art -> exit 0, rows compared: 99.
+- Thai scan: git diff 978f60ca9..25eb200ba piped to grep -P '^\+.*[\x{0E00}-\x{0E7F}]' found no added Thai character.
+- WCAG contrast calculation (node): five tone colours on cream #fffbeb are 6.46:1 to 7.94:1 (pass AA); the eight band fill/text pairs are 6.92:1 to 13.93:1.
+
+Findings:
+- F1 [Blocker] review-c: styles/subjects.css:1-19, script-stack.tsx, and word-card.tsx never load or apply noto-sans-sc-subset.woff2 or noto-sans-latin-subset.woff2. No @font-face, next/font/local call, font-display, or font-family rule references them (plan.md:41 assigns "the font rules" to subjects.css). The browser never fetches the subsets; hanzi and pinyin inherit Fredoka/Mitr (--cq-font) and fall back to system fonts. Fix: load both subsets with font-display: swap scoped to Zhongwen pack components and add a CSS/markup test.
+- F2 [Major] review-c: script-stack.tsx:57-63 renders each tappable hanzi as a <div onClick> with no role, tabIndex, keyboard handler, or accessible name (WCAG 2.1.1, 4.1.2). Keyboard and screen-reader users cannot reveal a syllable's pinyin or gloss when pinyin is hidden. Fix: use a <button type="button"> or full button semantics plus a keyboard test.
+- F3 [Major] review-c: lesson-flashcard-game.tsx:643-649 mounts the word-card strip outside .cq-panel directly over the scene backdrop, and word-card.tsx:12 has no background. The tone colours pass AA on cream (6.46-7.94:1) but sit on uncontrolled painted and dark-night grounds (theme-zhongwen.md section 6 calls for a cream sign tile). Fix: give each card or the strip a cream tile background.
+- F4 [Major] review-c: step-band.tsx:21-30 sets class subject-band--<shape> on a bare inline <span>, but subjects.css defines no .subject-band--* rule. Circle, triangle, square, and hexagon render identically. Fix: add scoped shape rules and assert them in the CSS text test.
+- F5 [Nit] review-c: script-stack.tsx:39-47 pinyin toggle has class "self-start text-sm" with no padding or min-height (~20 px tall at 375 px), below the 24 px WCAG 2.5.8 floor and the 44-48 px app norm.
+- F6 [Nit] review-c: bridge-progress.tsx:11-17, painted-signs.tsx:12-20, and work-surface.tsx:20-28 lack accessible names/values and visual state: empty bridge spans have no role or value, painted signs read as bare numbers over the backdrop, and selected tick 7 has only data-selected="true" with no CSS or ARIA indication.
+
+Verified contracts (no finding):
+- finishedLessons is required nonnegative int in studentHomeOutput; getStudentHome and previewHomeModel return it; StudentHome stays server-internal.
+- PACK_QUEST_TEMPLATES matches D-18 and FR-5 with import type; teacher/quest/page.tsx appends pack templates only for the active pack; POST /api/v1/quest rejects ink-blot-raid with 404 TEMPLATE_NOT_FOUND unless SUBJECT_SKIN_PACK=zhongwen.
+- Optional pack prop preserves markup when omitted or off; flag-off identity matches the three frozen baselines for every off value.
+- Ink Blot boss art falls back to goblin-king front and strips; pack backdrops render day/night pictures with lazy night loading and filter: none.
+
+Gate exact output:
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --role review-c --file measure/runs/subject_skin_packs_20261215/review-c-25eb200.json
+PASS: audit result is valid
+(exit 0)
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track subject_skin_packs_20261215 --phase 'Phase 3: Components, art and fonts' --baseline 978f60ca972057131716e0a0fcee7b07eaa13f6b --result-file measure/runs/subject_skin_packs_20261215/review-c-25eb200.json --log-file measure/runs/subject_skin_packs_20261215/review-c-25eb200.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+FAIL: audit status must be pass, got 'fail'; F1 [Blocker] review-c: ...
+FAIL: current phase still has 1 non-deferred incomplete tasks
+(exit 1: F1 is the open Blocker; the one incomplete task is plan.md:165 User Manual Verification of Phase 3)
+
+MEASURE_AGENT_RESULT
+run_id: 11501
+role: review-c
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+commits: none
+tests_run: heavy-run Phase 3 vitest (15 files, 309 tests) exit 0; heavy-run domain build + test (2693 passed, 19 skipped) + app check-types exit 0; heavy-run build-subject-packs --check-sha256 exit 0 (rows compared: 99); added-Thai grep exit 1 (no matches); WCAG contrast node check
+files_changed: measure/runs/subject_skin_packs_20261215/review-c-25eb200.json; measure/runs/subject_skin_packs_20261215/review-c-25eb200.log
+plan_updates: none. Audit-only role; no production, test, plan, or registry file changed.
+known_failures: Audit verdict FAIL: F1 [Blocker] font subsets are never loaded or applied (no @font-face/next/font, font-display, or font-family rule); F2-F4 [Major] keyboard-inaccessible hanzi div, word cards over backdrop without a cream tile, StepBand shape classes with no CSS; F5-F6 [Nit] 20 px pinyin toggle target, missing accessible names/values and unstyled selected tick 7. All 309 Phase 3 app tests, 2693 domain tests, check-types, and the 99-row art compare pass. role-gate will fail on audit status fail and open plan.md:165 manual verification.
+handoff: Route F1 to Green (load both subsets with font-display: swap scoped to Zhongwen pack components, e.g. @font-face plus subject- font-family in styles/subjects.css, and add a failing-first CSS/markup test). Route F2-F6 to Green for button semantics on hanzi, cream tile behind word cards, CSS for the four band shapes, 44 px pinyin toggle target, and accessible progress/selected-tick states. API, quest route gate, finishedLessons, scene fallback, flag-off identity, and Thai-slot contracts hold. Re-review on the remediation HEAD. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

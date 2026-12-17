@@ -1,0 +1,17 @@
+Spec Review · track · subject_skin_packs · r1
+HEAD: e71b4f50f312bf4ce01dcfa86bdf9c75334f0efd (master)
+Provisional log. The review is in progress.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: partial
+track: subject_skin_packs_20261215
+phase: track setup
+commits: none
+tests_run: none. Provisional.
+files_changed: measure/runs/subject_skin_packs_20261215/spec-review-e71b4f5.json, measure/runs/subject_skin_packs_20261215/spec-review-e71b4f5.log
+plan_updates: none
+known_failures: review not finished
+handoff: Provisional. Wait for the final block.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

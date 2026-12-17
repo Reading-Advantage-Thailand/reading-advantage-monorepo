@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "role": "mid-red",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 2: Data, contract and loader",
+  "run_id": 11424,
+  "route": "deepseek/deepseek-flash#high",
+  "baseline_sha": "92b16a40e122030231ebee661bf4328e1c709ab3",
+  "phase_base_sha": "92b16a40e122030231ebee661bf4328e1c709ab3",
+  "role_base_sha": "92b16a40e122030231ebee661bf4328e1c709ab3",
+  "head_sha": "01a5bbda316f0fc43a71f6d263242bac71cfa3d3",
+  "commits": [
+    "01a5bbda316f0fc43a71f6d263242bac71cfa3d3"
+  ],
+  "red_rule": "failing-first. No red_kind line. contracts.md defines only gap_closing for the gap-closing Red round.",
+  "tests": [
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample",
+      "wrapper": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'",
+      "exit_code": 1,
+      "summary": "5 test files failed, 34 tests failed, 0 passed. Every named test failed with an AssertionError on ERR_MODULE_NOT_FOUND because the production modules do not exist yet. Counts: subject-pack-schema 8, subject-pack-data 13, subject-pack-loader 4, subject-pack-flag 4, zhongwen-sample 5."
+    }
+  ],
+  "files": [
+    "apps/primary-advantage/lib/rpg/__tests__/subject-pack-schema.test.ts",
+    "apps/primary-advantage/lib/rpg/__tests__/subject-pack-data.test.ts",
+    "apps/primary-advantage/lib/rpg/__tests__/subject-pack-loader.test.ts",
+    "apps/primary-advantage/lib/rpg/__tests__/subject-pack-flag.test.ts",
+    "apps/primary-advantage/lib/rpg/__tests__/zhongwen-sample.test.ts",
+    "measure/tracks/subject_skin_packs_20261215/plan.md"
+  ],
+  "production_files_changed": [],
+  "remaining_failures": [
+    "subject-pack-schema.test.ts > the pack ids are math and zhongwen",
+    "subject-pack-schema.test.ts > accepts the valid fixture pack",
+    "subject-pack-schema.test.ts > rejects a pack with an unknown place",
+    "subject-pack-schema.test.ts > rejects a tone colour outside the tone table",
+    "subject-pack-schema.test.ts > rejects a pack with a band of an unknown shape",
+    "subject-pack-schema.test.ts > rejects a pack with a band that has a fill and no text colour",
+    "subject-pack-schema.test.ts > rejects a pack with a missing field",
+    "subject-pack-schema.test.ts > parses both real packs",
+    "subject-pack-data.test.ts > the step-band shapes are circle, triangle, square and hexagon",
+    "subject-pack-data.test.ts > the Math pack has seven base place mappings from seven scenes",
+    "subject-pack-data.test.ts > the Zhongwen pack has seven base place mappings from six scenes",
+    "subject-pack-data.test.ts > the wave 2 places hold a mapping and no page (D-26)",
+    "subject-pack-data.test.ts > every place scene forms the four pack backdrop paths",
+    "subject-pack-data.test.ts > both packs hold the four band shapes and the eight fill and text pairs",
+    "subject-pack-data.test.ts > asserts the family or absence of a family for each of the fourteen base steps",
+    "subject-pack-data.test.ts > every band step is a base step number from 1 to 14",
+    "subject-pack-data.test.ts > each pack holds its ten item ids with the pack item paths",
+    "subject-pack-data.test.ts > the five tone colours match the tone table",
+    "subject-pack-data.test.ts > the progress of each pack matches the spec",
+    "subject-pack-data.test.ts > the pack ids, titles and work surface keys match the contract",
+    "subject-pack-data.test.ts > every label of each pack is a TH slot with no Thai character",
+    "subject-pack-loader.test.ts > resolves a pack without a mapping for shrine to the base shrine backdrop pair",
+    "subject-pack-loader.test.ts > resolves a mapped place to the four pack files",
+    "subject-pack-loader.test.ts > returns the base place with the pack id and the flag off uses the base pair",
+    "subject-pack-loader.test.ts > rejects an unknown place",
+    "subject-pack-flag.test.ts > an unset SUBJECT_SKIN_PACK reads as off",
+    "subject-pack-flag.test.ts > off, math and zhongwen are the only accepted values",
+    "subject-pack-flag.test.ts > unknown values read as off",
+    "subject-pack-flag.test.ts > the flag module has no NEXT_PUBLIC_ prefix",
+    "zhongwen-sample.test.ts > holds one sentence with a non-empty syllable list and a TH slot gloss",
+    "zhongwen-sample.test.ts > every syllable holds hanzi, pinyin, an allowed tone and a TH slot gloss",
+    "zhongwen-sample.test.ts > every pinyin is NFC and carries the mark of its tone",
+    "zhongwen-sample.test.ts > the fixture header names its source and marks the text unreviewed",
+    "zhongwen-sample.test.ts > the fixture source holds no character from U+0E00 to U+0E7F"
+  ],
+  "known_failures": "All 34 tests fail on purpose until Green adds the Phase 2 production modules.",
+  "plan_updates": "Tasks 2.1 to 2.5 are [~]. Phase 2 holds the Red command evidence line. No task is [x].",
+  "contract_for_green": {
+    "lib/rpg/subject-packs/schema.ts": [
+      "PACK_ID_VALUES: readonly [\"math\", \"zhongwen\"]",
+      "type PackId = \"math\" | \"zhongwen\"",
+      "packSchema: Zod schema for Pack with safeParse(input: unknown) and parse(input: unknown)",
+      "type Band",
+      "type Pack"
+    ],
+    "lib/rpg/subject-packs/step-bands.ts": [
+      "BAND_SHAPES: readonly [\"circle\", \"triangle\", \"square\", \"hexagon\"]",
+      "type BandShape = (typeof BAND_SHAPES)[number]"
+    ],
+    "lib/rpg/subject-packs/tones.ts": [
+      "TONE_NUMBERS: readonly [1, 2, 3, 4, \"neutral\"]",
+      "TONE_COLORS: Readonly<Record<Tone, string>>",
+      "type Tone = 1 | 2 | 3 | 4 | \"neutral\""
+    ],
+    "lib/rpg/subject-packs/math.ts": [
+      "MATH_PACK: Pack"
+    ],
+    "lib/rpg/subject-packs/zhongwen.ts": [
+      "ZHONGWEN_PACK: Pack"
+    ],
+    "lib/rpg/subject-packs/loader.ts": [
+      "type PackBackdropFiles = { portraitDay: string; portraitNight: string; landscapeDay: string; landscapeNight: string }",
+      "type BaseBackdropFiles = { phone: string; desktop: string }",
+      "type ResolvedBackdrop = { kind: \"pack\"; place: Place; pack: PackId; scene: string; files: PackBackdropFiles } | { kind: \"base\"; place: Place; pack: PackId | \"off\"; files: BaseBackdropFiles }",
+      "resolvePlaceBackdrop(place: Place, pack: PackId | \"off\"): ResolvedBackdrop"
+    ],
+    "lib/rpg/subject-pack-flag.ts": [
+      "PACK_FLAG_VALUES: readonly [\"off\", \"math\", \"zhongwen\"]",
+      "type PackFlag = (typeof PACK_FLAG_VALUES)[number]",
+      "subjectSkinPackFromEnv(env?: Record<string, string | undefined>): PackFlag"
+    ],
+    "lib/rpg/subject-packs/zhongwen-sample.ts": [
+      "type SampleSyllable = { hanzi: string; pinyin: string; tone: 1 | 2 | 3 | 4 | \"neutral\"; gloss: string }",
+      "type ZhongwenSample = { syllables: SampleSyllable[]; gloss: string }",
+      "ZHONGWEN_SAMPLE: ZhongwenSample"
+    ]
+  },
+  "unrelated_work_preserved": true,
+  "handoff": "Green implements the Phase 2 production files with the contract_for_green exports and values. Every test imports the module through a variable dynamic import and fails an assertion when the module is absent. Do not change the tests to pass by other names. Keep the wave 2 scene names out of app and component source. Keep the sample header with 'unreviewed fixture text' and a Source line. Use only [TH: ...] slots and no Thai character. Do not mark tasks [x] before the five names pass and check-types exits 0. No push ran."
+}

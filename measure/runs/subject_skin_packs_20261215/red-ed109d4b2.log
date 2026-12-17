@@ -1,0 +1,49 @@
+Measure Mid Red log (run_id 11421)
+
+Track: subject_skin_packs_20261215
+Phase: Phase 1: Baseline, harness and the PM hand-off
+Role: mid-red
+Route: deepseek/deepseek-flash#high
+Phase base: f6cf019d5bd169bded3e2fba6ce3d37392a5f71f
+Role base: f6cf019d5bd169bded3e2fba6ce3d37392a5f71f
+Head before work: f6cf019d5bd169bded3e2fba6ce3d37392a5f71f
+Head after commit: ed109d4b25c4fd9258892930e9fdb3fd4728a69b
+Red kind: gap_closing
+
+Dirty-path classification at start:
+- Relevant: apps/primary-advantage/__tests__/subject-skins/ (new) and measure/tracks/subject_skin_packs_20261215/{baseline.md,baseline/} (new).
+- Generated or ignorable: measure/runs/subject_skin_packs_20261215/ files (git-ignored).
+- Unrelated work preserved: apps/*/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, packages/advantage-play-kit-3d/src/**, apps/primary-advantage/cloudbuild-backfill.yaml, apps/primary-advantage/scripts/seed-qa-users.ts, and other untracked paths.
+
+Work done:
+- Added apps/primary-advantage/__tests__/subject-skins/render-pages.tsx. It renders the student home, the lesson page at base step 3, and the games catalogue. It resolves the track folder measure/tracks/<id> else measure/archive/<id>. The normaliser strips only request ids, dates and useId values and keeps /rpg/subjects/ URLs and subject- classes.
+- Added apps/primary-advantage/__tests__/subject-skins/baseline-pages.test.tsx. It records the three files with RECORD_BASELINE=1 and compares them otherwise. It holds the A7 normaliser control test.
+- Recorded measure/tracks/subject_skin_packs_20261215/baseline/home.html, lesson.html and games.html. Each holds a cq- class and a cq-backdrop. The lesson file holds aria-valuenow=3 and 14 rail segments (2 done, 1 current, 11 todo).
+- Wrote measure/tracks/subject_skin_packs_20261215/baseline.md with the base sha, manifest size, consumer list, test commands, viewport sizes and breakage proof.
+- Manifest check: 2960 lines, 66898 bytes, 244 entries, version 1.2.0.
+- Consumer check: grep for skin.json in apps/primary-advantage code prints no match. lib/rpg/places.ts line 33 holds the /rpg/backdrops paths.
+- Full Primary suite: pnpm --dir apps/primary-advantage test passed, 408 files, 2976 tests, 0 failed. Failing test names: none.
+- Breakage proof: flipped arena-p.webp to arena-q.webp in working-tree baseline/games.html (exit 0). Compare command exited 1 and failed games baseline holds the games catalogue markup on expect(html).toBe(baseline). Restored the byte (exit 0). Compare command exited 0.
+- A7 control: normaliseHtml kept a /rpg/subjects/math/tally-hall-portrait-day.webp URL and the classes subject-sign and subject-work-surface. Test passed.
+- git status --porcelain -- apps/primary-advantage | grep -v '^??' prints nothing.
+- Task 1.1 stays [~]. No production source under apps/ outside __tests__/subject-skins/ changed. No packages file changed.
+
+Commit:
+- ed109d4b2 test(measure): record skin pack page baselines (track_id: subject_skin_packs_20261215)
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 1: Baseline, harness and the PM hand-off
+commits: ed109d4b25c4fd9258892930e9fdb3fd4728a69b
+tests_run: RECORD_BASELINE=1 pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages exit 0 (6 tests); pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages exit 0 (6 tests); pnpm --dir apps/primary-advantage test exit 0 (408 files, 2976 tests)
+files_changed: apps/primary-advantage/__tests__/subject-skins/render-pages.tsx; apps/primary-advantage/__tests__/subject-skins/baseline-pages.test.tsx; measure/tracks/subject_skin_packs_20261215/baseline.md; measure/tracks/subject_skin_packs_20261215/baseline/home.html; measure/tracks/subject_skin_packs_20261215/baseline/lesson.html; measure/tracks/subject_skin_packs_20261215/baseline/games.html
+plan_updates: none; Task 1.1 stays [~]; Green closes T1.1 and T1.2 with shas
+known_failures: none; full Primary suite 408 files, 2976 tests, 0 failed
+red_kind: gap_closing
+gaps: the flag-off page baseline did not exist; Task 1.1 records the harness and three baseline files for AC-6
+breakage_proof: flipped arena-p.webp to arena-q.webp in working-tree baseline/games.html; pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages exited 1 and failed games baseline holds the games catalogue markup; restored byte and command exited 0; A7 control fed /rpg/subjects/math/tally-hall-portrait-day.webp and classes subject-sign and subject-work-surface to normaliseHtml and all three survived (exit 0)
+handoff: Green writes pm-handoff.md and closes Task 1.1 and Task 1.2 with shas. Baseline files are frozen. The lesson baseline is base step 3 with aria-valuenow=3 and 14 rail segments. The harness resolves measure/tracks/<id> else measure/archive/<id>. Keep RED_TEST_COMMAND as pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages. No push ran.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

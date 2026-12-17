@@ -1,0 +1,50 @@
+Spec Review · track · subject_skin_packs · closing check
+HEAD: 205f4ca94b45bdb03b6ce42e15c04cfbc76786d1 (master)
+Baseline: 205f4ca94b45bdb03b6ce42e15c04cfbc76786d1 (as the orchestrator asked, so the diff is empty)
+Reviewer: claude-agent/sonnet#xhigh. Run 11409 (continued).
+Superseded records: spec-review-937fc7f.*, spec-review-bf487f1.*, spec-review-e71b4f5.*. They stay as written.
+Verdict: pass. 0 Blockers, 0 Majors, 6 Nits (F34 to F39). retry_recommendation: none
+
+### What this track proposes
+The track adds a Math pack (Tally Town) and a Zhongwen pack (Shophouse Lane) to the Chibi Quest skin of Primary Advantage, as data and components behind a server flag that is off by default. An app-owned build script copies the wave 1 and wave 2 raw art (seven scenes and ten items per theme) into a pack tree, after it compares each row of the Forge manifest.tsv with the sha256 of the file on disk. Each pack maps scenes over shared places, adds four step bands over the 14 base lesson steps, and shows home progress. Math gets a flat work surface in base step 3. Zhongwen gets a script stack and a strip of fixture word cards with tone colours in the preview only, and an Ink Blot quest template kept out of the shared roster. Twelve captures and one tone-mark crop finish the card.
+
+### How the current system works, per this spec
+Per this spec, each Primary page wraps its content in a Scene that picks one of 13 places, and dark mode is a CSS class that darkens the backdrop through a rule in a layered stylesheet. The lesson is a fixed flow of 14 steps in shared client components, and the flashcard game shows English cards from the database. The shared manifest skin.json has no runtime reader, and the Forge sync copies it whole and leaves other files alone. The Class Quest roster is a fixed list of four templates, and the quest assign route resolves a template by id. The handoff art folder is raw art with a Forge manifest.tsv (sha256 and result columns), four files per scene, PNG items, and no Ink Blot front or strip.
+
+### Closing check results
+- F24 closed. D-11, AC-17 and Task 3.1 state the two-picture markup, the lazy night image, the pack class, the dark swap, the filter rule, and the one-picture flag-off markup. Dark mode is a class (layout.tsx:129-130) and the base filter is rpg.css:63, so the reason is right.
+- F25 closed. D-24, D-25, FR-5, AC-18 and Tasks 3.4 and 3.9: the strip of fixture word cards shows behind the zhongwen pack only; the database deck keeps English words with no colour; Key Vocabulary stays a plain list; the pack prop is optional and reaches the game through the two wrapper files.
+- F26 to F33 closed. 25 pinyin letters everywhere (no 26 remnant by grep). The section 'Questions for the PM' holds 8 questions with a default and a reversal each, and Task 1.2 sends it. Task 3.7 names index.ts and the teacher page test. AC-13 tests the shared manifest. The sentence source order names the Workbooks snapshot (153 approved skill nodes, verified).
+- PM addendum: all 95 rows of the two manifest.tsv files match the files on disk (sha256sum, 0 differ), so AC-19 would exit 0 today. The card stores no hash of its own. Wave 2: 7 scenes per theme, 56 backdrops under 250000 bytes (largest 249948), items at most 75365 bytes.
+- Greps: no deferred token, no deferred:pm, no [~], no [b], no Thai character in the track files. estimated_tasks 27 equals the 27 numbered tasks.
+
+### Findings (Nits; the full text with Fix and Rationale is in spec-review-205f4ca.json)
+- F34 [Nit] D-11 filter rule: `.cq-backdrop--pack img { filter: none }` (0,1,1) is lower than `.dark .cq-backdrop img` (0,2,1) and wins only because subjects.css is unlayered (rpg.css is layer(components) at globals.css:5). My round 2 fix text gave that selector. Say 'no @layer', add the second selector, test it, and check the computed filter in one capture.
+- F35 [Nit] Wave 2 mappings (archive, library, inn, observatory) have no wired page; add D-26 (data only). Task 2.2 says six Zhongwen mappings, FR-1 has seven place entries.
+- F36 [Nit] AC-19: the failing branch has no test (add a fixture mismatch case to Task 3.14), the compare covers 19 rows the card never copies (ask the PM, default as answered), and Task 4.2 should cite the command.
+- F37 [Nit] 'The card adds no hash' (spec.md:34-35, test-strategy.md:6) disagrees with the sha256 compare; reword to 'no hash of our own'.
+- F38 [Nit] The font-subset test reads the cmap with fontTools from ~/.cache/f5tts/.venv; record the cmap check once in font-subset.md instead.
+- F39 [Nit] Route rule 'unless the flag names the pack of that template'; Tasks 3.7 and 3.10 both own the teacher page; task-collection.tsx listed in Task 3.4 Files but unchanged; AC-13 check has no command in a task; the Defaults table skips D-17.
+
+No Major remains. The six Nits do not change what the card builds; the author can fix them without a further review.
+Facts changed: none.
+
+Gate command: python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track subject_skin_packs_20261215 --phase "track setup" --baseline 205f4ca94b45bdb03b6ce42e15c04cfbc76786d1 --result-file measure/runs/subject_skin_packs_20261215/spec-review-205f4ca.json --log-file measure/runs/subject_skin_packs_20261215/spec-review-205f4ca.log
+Gate output: see the final message.
+
+Final HEAD: 205f4ca94b45bdb03b6ce42e15c04cfbc76786d1 (master)
+
+MEASURE_AGENT_RESULT
+run_id: 11409
+role: spec-review
+status: pass
+track: subject_skin_packs_20261215
+phase: track setup
+commits: none
+tests_run: none. Source inspection, grep, a sha256sum compare of the 95 manifest rows (0 differ), and the role gate.
+files_changed: measure/runs/subject_skin_packs_20261215/spec-review-205f4ca.json, measure/runs/subject_skin_packs_20261215/spec-review-205f4ca.log
+plan_updates: none
+known_failures: none. Six Nits open (F34 to F39), none a Blocker or a Major.
+handoff: Pass. The card may start; the first task starts it. Fix the six Nits in spec.md, plan.md and test-strategy.md as the card runs; the exact fix text is in the JSON. F34 matters most: say that styles/subjects.css has no @layer, add the second selector, and check the computed filter of the night image once in a capture. F36 needs one fixture test and one optional PM question.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

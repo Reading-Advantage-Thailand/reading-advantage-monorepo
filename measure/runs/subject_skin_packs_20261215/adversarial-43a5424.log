@@ -1,0 +1,57 @@
+# Adversarial pass — Phase 3: Components, art and fonts
+
+Track: `subject_skin_packs_20261215`. Run 11570.
+Audited HEAD: `43a542460b30119b6fa086fbff713c2f07dd4b6f` (also `role_base_sha`).
+Phase base: `978f60ca972057131716e0a0fcee7b07eaa13f6b`.
+Test commit of this pass: `93189cc9cb1ee378ab08db78a55feca4b337e80c` (four test files, no product file).
+
+## Verdict
+
+Pass. No blocking implementation defect remains in the phase. Five new findings are late
+findings under the Late-finding stop rule of `measure-orchestrator/references/contracts.md`
+(round 4 of the phase). Each fails the wrong-result exception, so each goes to
+`measure/tech-debt.md` and not to Green.
+
+## What was attacked
+
+| Target | Attack | Result |
+| --- | --- | --- |
+| `scripts/build-subject-packs.ts` | duplicate manifest row | writes the same pack path twice into `pack-manifest.json` (ADV-1) |
+| `scripts/build-subject-packs.ts` | empty `pixels` column | writes `spec: ""` into the pack manifest (ADV-2) |
+| `scripts/build-subject-packs.ts` | `..` mid path, backslash `..`, empty file value, short row, reordered header, BOM, directory row, CRLF | every one of them exits 1 and writes nothing |
+| `scripts/build-subject-packs.ts` | folder row that the pack tree does not copy | compared but not copied, exit 0 |
+| FR-7 Thai rule | Thai character next to a filter word | the hit stays (A7) |
+| FR-7 Thai rule | the shipped allow-list of four test files | misses the other track files (ADV-3) |
+| ElvGames rule | `Elv-Games-…`, `elv games …`, `<slug>-source-<hash>.png` | the shipped matcher misses them (ADV-4) |
+| Spec tables FR-1, FR-2, FR-5 | cross-check against the pack data and `styles/subjects.css` | every number holds |
+| Plan and spec text | boss art and manifest result number | both records are stale (ADV-5) |
+| Phase marker gate | all-`[~]` fixture plan | the gate reports FAIL and exits 1 (A4) |
+
+## Command results
+
+- `pnpm --dir apps/primary-advantage exec vitest run build-subject-packs-adversarial thai-slot-scan-adversarial spec-table-cross-check elvgames-asset-guard-adversarial` → exit 0, 4 files, 25 tests passed.
+- `pnpm --dir apps/primary-advantage test` → exit 0, 435 files, 3385 tests passed.
+- `tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art` → exit 0, `rows compared: 99`.
+- A copy run into a temp folder is byte for byte identical to the committed pack tree; `git status --porcelain -- apps/primary-advantage/public/rpg/subjects` is empty.
+- `eslint` on the four new test files → exit 0.
+- `measure_interphase_checks.py role-gate` on the all-`[~]` fixture → exit 1 with `FAIL: current phase still has 2 non-deferred incomplete tasks`; the all-`[x]` control drops that line.
+- Font probe: 25 of 25 pinyin letters in the Latin subset, 98 SC codepoints in the SC subset, the two `unicode-range` rules route them.
+
+## Findings
+
+ADV-1 to ADV-5 are listed in `adversarial-43a5424.json` under `nonblocking_findings`. Each carries
+the command result that proves it. The orchestrator curates the tech-debt rows and the plan lines;
+this pass did not edit `measure/tech-debt.md` or `plan.md`.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+commits: 93189cc9
+tests_run: vitest run build-subject-packs-adversarial thai-slot-scan-adversarial spec-table-cross-check elvgames-asset-guard-adversarial (exit 0, 4 files, 25 tests); pnpm --dir apps/primary-advantage test (exit 0, 435 files, 3385 tests); tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art (exit 0, rows compared: 99); eslint on the four new test files (exit 0); measure_interphase_checks.py role-gate on the all-[~] fixture (exit 1, FAIL: current phase still has 2 non-deferred incomplete tasks)
+files_changed: measure/runs/subject_skin_packs_20261215/adversarial-43a5424.json; measure/runs/subject_skin_packs_20261215/adversarial-43a5424.log; apps/primary-advantage/scripts/__tests__/build-subject-packs-adversarial.test.ts; apps/primary-advantage/__tests__/subject-skins/thai-slot-scan-adversarial.test.ts; apps/primary-advantage/__tests__/subject-skins/spec-table-cross-check.test.ts; apps/primary-advantage/__tests__/subject-skins/elvgames-asset-guard-adversarial.test.ts
+plan_updates: none from this role; the orchestrator owns the plan lines and the tech-debt rows (measure/tech-debt.md is at its 50-line cap)
+known_failures: none
+handoff: Pass at audited HEAD 43a542460; no blocking defect; no production file changed by this pass. Five late findings go to tech-debt under the Late-finding stop rule: ADV-1 the build script writes a duplicated pack path when a manifest row repeats; ADV-2 the build script writes spec "" when a manifest row has an empty pixels column; ADV-3 the shipped FR-7 Thai scan reads an allow-list of four test files and misses the other track files; ADV-4 the shipped ElvGames matcher misses the <slug>-source-<hash>.png import convention; ADV-5 the plan Task 3.13 and Task 4.2 and spec line 58 keep the stale boss-art and manifest-result claims (the handoff art holds all four boss files and the highest result is 9). Each finding has one line of reason and a command result in adversarial-43a5424.json. The orchestrator curates tech-debt.md and adds the plan lines "Late finding ADV-1: tech-debt (...)" through "Late finding ADV-5: tech-debt (...)" under the Phase 3 heading. No CONTEST item was routed to this role, so no dispositions apply.
+END_MEASURE_AGENT_RESULT

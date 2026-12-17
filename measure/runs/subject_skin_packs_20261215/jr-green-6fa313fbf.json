@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "partial",
+  "role": "jr-green",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 1: Baseline, harness and the PM hand-off",
+  "run_id": 11422,
+  "route": "claude-agent/sonnet#high",
+  "red_model": "deepseek/deepseek-flash#high",
+  "coder_model": "none",
+  "phase_base_sha": "f6cf019d5bd169bded3e2fba6ce3d37392a5f71f",
+  "role_base_sha": "ed109d4b25c4fd9258892930e9fdb3fd4728a69b",
+  "head_sha": "6fa313fbfe8eb14187553c85b86c27a5e0201381",
+  "commits": [
+    "0e69441a8",
+    "bca92504b",
+    "6fa313fbf"
+  ],
+  "tasks_closed": {
+    "1.1": "ed109d4b2",
+    "1.2": "0e69441a8"
+  },
+  "tests": [
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages",
+      "exit_code": 0,
+      "summary": "1 file passed, 6 tests passed"
+    },
+    {
+      "command": "role-gate --role jr-green with GREEN_TEST_COMMAND set",
+      "exit_code": 1,
+      "summary": "FAIL: current phase still has 1 non-deferred incomplete tasks (the Phase 1 User Manual Verification task)"
+    }
+  ],
+  "files": [
+    "measure/tracks/subject_skin_packs_20261215/pm-handoff.md",
+    "measure/tracks/subject_skin_packs_20261215/plan.md"
+  ],
+  "known_failures": "role-gate jr-green: the Phase 1 User Manual Verification task is open and the gate has no rule to ignore it",
+  "facts_changed": [
+    "The Forge pack contract and the nine PM questions are written in pm-handoff.md",
+    "B6, B7 and B9 are marked answered 2026-12-15"
+  ],
+  "handoff": "The orchestrator forwards pm-handoff.md to the PM and decides how to close the Phase 1 User Manual Verification task. No push ran."
+}

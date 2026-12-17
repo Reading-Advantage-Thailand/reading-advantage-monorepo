@@ -1,0 +1,46 @@
+Closeout run 11826 for track subject_skin_packs_20261215 (Subject skin packs (Math, Zhongwen)).
+
+Pre-closeout HEAD: 0bd0e65f70221ad049a9a4ae77d68fe8b534fd0c (V2 analyzer pin refresh; changes only packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json).
+Final acceptance: run 11791 passed at audited code HEAD 13353505f392900d7834b3cd7bf109c8a27651ab. The final-acceptance role gate re-ran PASS at 0bd0e65f7.
+Phase acceptance: P1 b038dd3, P2 e17f382, P3 phase-accept-p3-475e5f2, P4 phase-accept-p4-r2-e6713ea, all pass.
+Adversarial pass: pass at 43a5424 (commit 93189cc9c). UX browser review: pass at f0bee42.
+
+Pre-closeout checks:
+- Plan: 36 [x] tasks with commit SHA evidence, 0 [~], 0 [ ], 0 [b]. Closeout added the acceptance head SHA to the two Phase 3 and Phase 4 Manual Verification task lines (475e5f245 and e6713ea2f) so every top-level [x] task carries a commit SHA.
+- A5: no false-claim anti-pattern in the plan text.
+- A6: registry note matches the accepted and adversarial state.
+- A9: fixed path measure/tracks/subject_skin_packs_20261215/ hits only archived track documents (after.md, plan.md, spec.md) and measure/runs evidence; zero hits in tests, scripts, apps, packages, docs, or support files.
+- Tech debt: rows ADV-1 to ADV-5 and UX-1 to UX-3 stay Open.
+
+Mutations:
+1. Moved measure/tracks/subject_skin_packs_20261215 to measure/archive/subject_skin_packs_20261215 with git mv.
+2. metadata.json: status done, completed 2026-12-17, updated_at 2026-12-17T00:00:00Z, closeout deviation note.
+3. measure/tracks.md: active row removed; [x] row added at the top of Archived Tracks with the exact metadata description; packs ship behind SUBJECT_SKIN_PACK, default off, no traffic move.
+4. Renamed the ignored final acceptance pair final-accept-1335350.{json,log} to final-acceptance-1335350.{json,log} so the checker final-acceptance-*.json contract path finds it; content unchanged.
+5. Wrote automation-supervisor-closeout-manifest.json in the archived track folder.
+6. Force-added measure/runs/subject_skin_packs_20261215/ (69 evidence files plus this closeout pair).
+7. Refreshed measure/generated/architecture.json and routes.md with bash measure/generate.sh at 0bd0e65f7.
+
+Gates:
+- bash measure/doctor.sh -> exit 0.
+- Interphase closeout checker -> PASS (exit 0).
+- Interphase role-gate closeout checker -> PASS (exit 0).
+- Post-archive A9 test check through heavy-run.sh: pnpm --dir apps/primary-advantage exec vitest run __tests__/subject-skins -> exit 0, 12 files passed, 174 tests passed.
+- No bulky run artifacts were identified for deletion; nothing deleted.
+
+Result JSON: measure/runs/subject_skin_packs_20261215/closeout-0bd0e65.json
+Manifest: measure/archive/subject_skin_packs_20261215/automation-supervisor-closeout-manifest.json
+
+MEASURE_AGENT_RESULT
+role: closeout
+run_id: 11826
+status: complete
+track: subject_skin_packs_20261215
+phase: track closeout
+commits: 0bd0e65f7 (pre-closeout HEAD); closeout archive commit is the commit that carries this log
+tests_run: bash measure/doctor.sh exit 0; interphase closeout checker PASS; interphase role-gate closeout PASS; heavy-run subject-skins 12 files 174 tests exit 0
+files_changed: measure/archive/subject_skin_packs_20261215/ (moved from measure/tracks/; metadata.json, plan.md, automation-supervisor-closeout-manifest.json), measure/tracks.md, measure/generated/architecture.json, measure/generated/routes.md, measure/runs/subject_skin_packs_20261215/ (all 69 evidence files plus closeout-0bd0e65.json and closeout-0bd0e65.log)
+plan_updates: no plan task edits in closeout; the pin-refresh task [x] 0bd0e65f7 from the working tree is committed; archived plan holds 36 [x], 0 [~], 0 [ ], 0 [b]
+known_failures: none
+handoff: Track archived with metadata done and completed 2026-12-17; registry row moved to Archived Tracks; evidence retained in measure/runs/subject_skin_packs_20261215/ (force-added); tech-debt rows ADV-1 to ADV-5 and UX-1 to UX-3 remain Open; packs ship behind SUBJECT_SKIN_PACK, default off, no traffic move. Facts changed: none.
+END_MEASURE_AGENT_RESULT

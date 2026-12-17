@@ -1,0 +1,65 @@
+Measure Jr Green log (run_id 11432)
+
+Track: subject_skin_packs_20261215
+Phase: Phase 3: Components, art and fonts (Pass 3A, Tasks 3.1 to 3.11)
+Role: jr-green
+Route: deepseek/deepseek-flash#high
+Red model: claude-agent/sonnet#high
+Coder model: none
+Phase base: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Role base: e6b04a8425e7ca376e80fb77d1d7b1d78794bd24
+Head before work: e6b04a8425e7ca376e80fb77d1d7b1d78794bd24 (confirmed with git rev-parse HEAD)
+Head after work: 10df117c7a186129c6b49aa0bbe2f6df342bad9b
+
+Dirty-path classification at start:
+- Relevant: none before the work.
+- Unrelated work preserved and untouched: apps/*/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, packages/advantage-play-kit-3d/src/**, apps/primary-advantage/cloudbuild-backfill.yaml, apps/primary-advantage/scripts/seed-qa-users.ts, apps/science-advantage/lib/ci-gates/wave5-phase-8-de-prisma.test.ts, packages/db/scripts/seed-qa-users.ts, and other untracked paths.
+- No unstaged or staged files of this role remain.
+
+Red rerun before Green:
+- The app Red command via heavy-run exited 1, 11 files failed, 160 tests failed, 107 passed (same as red-e6b04a8.log). Phase base is an ancestor of HEAD, and the committed Red change sits in phase_base_sha..HEAD (two commits e2de804f3 and e6b04a842).
+
+Implementation (no committed Red test edited; no coder delegated):
+- 13d63e52c: scene optional pack prop, pack day/night pictures, subjects.css, ink-blot boss fallback.
+- 312f247bf: StepBand component and rail mount.
+- 71e3accfb: ScriptStack component and TaskReading mount.
+- d0bd83390: WordCard, tone CSS rules, flashcard game strip, flashcard wrappers.
+- 69b4e9607: WorkSurface, LessonProgressBar pack prop and step-3 mount, TaskVocabularyGame pack prop.
+- 2e3e6ccad: domain finishedLessons contract and query, previewHomeModel count, BridgeProgress, PaintedSigns, home page mount.
+- 57cfa1d82: domain PACK_QUEST_TEMPLATES, resolver, barrel export.
+- 8219114fa: LessonCard pack prop pass-through.
+- 7ebbf97a6: remaining six student pages flag read and Scene pack prop.
+- ad7991eb7: teacher quest page flag gate and questController pack template gate.
+- 1c89a181f: scene.tsx Place type import fix.
+- 0dcf381b8: update the existing lib/__tests__/student-view.test.ts expectation for previewHomeModel finishedLessons (an existing non-Red test; the full suite caught it).
+- 10df117c7: plan.md closure of Tasks 3.1 to 3.11.
+
+Verification (all through heavy-run.sh -c):
+1. pnpm --dir packages/domain build: exit 0.
+2. pnpm --dir packages/domain test: exit 0, 208 files passed, 4 skipped; 2693 tests passed, 19 skipped.
+3. Red app command (11 names): exit 0, 11 files, 267 tests passed.
+4. Existing suites (components/lesson components/rpg student/home teacher/quest server/controllers): exit 0, 46 files, 313 tests passed.
+5. pnpm --dir apps/primary-advantage check-types: exit 0.
+6. eslint on the new and changed app files: exit 0, 0 errors, 6 pre-existing warnings (lesson-flashcard-game useEffect warning; lesson-progress-bar unused vars). eslint on the five changed domain files: exit 0.
+7. git diff --stat phase_base..HEAD -- measure/tracks/subject_skin_packs_20261215/baseline prints nothing; git diff --stat phase_base..HEAD -- public/rpg/skin.json components/lesson/task/task-collection.tsx prints nothing.
+8. git status --porcelain -- apps packages shows only other sessions' dirty paths; no untracked file of this role beyond the git-ignored measure/runs result files.
+9. Full Primary suite: pnpm --dir apps/primary-advantage test exit 0, 424 files passed, 3277 tests passed (failing list empty; baseline had 408 files, 2976 tests).
+
+Gate:
+- Command: GREEN_TEST_COMMAND = the Red app command && pnpm --dir packages/domain build && pnpm --dir packages/domain test && pnpm --dir apps/primary-advantage check-types; measure_interphase_checks.py role-gate --role jr-green --track subject_skin_packs_20261215 --phase "Phase 3: Components, art and fonts" --baseline 978f60ca972057131716e0a0fcee7b07eaa13f6b --result-file ... --log-file ... --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh.
+- Exit code: 1.
+- Output: FAIL: current phase still has 5 non-deferred incomplete tasks.
+- The GREEN_TEST_COMMAND passed (the gate printed no command failure). The 5 open tasks are Pass 3B (Tasks 3.12 to 3.15) and the Phase 3 User Manual Verification task. This is expected for the pass-level Green run; the orchestrator runs the final Phase 3 gate after Pass 3B.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+commits: 13d63e52c, 312f247bf, 71e3accfb, d0bd83390, 69b4e9607, 2e3e6ccad, 57cfa1d82, 8219114fa, 7ebbf97a6, ad7991eb7, 1c89a181f, 0dcf381b8, 10df117c7
+tests_run: domain build exit 0; domain test exit 0 (208 files passed, 4 skipped, 2693 tests passed, 19 skipped); Red app command exit 0 (11 files, 267 tests passed); existing suites exit 0 (46 files, 313 tests passed); check-types exit 0; eslint exit 0 (0 errors, 6 pre-existing warnings); full Primary suite exit 0 (424 files, 3277 tests passed)
+files_changed: 32 production files under apps/primary-advantage and packages/domain, 1 existing non-Red test update (lib/__tests__/student-view.test.ts), and plan.md
+plan_updates: Tasks 3.1 to 3.11 marked [x] with bare-last-SHA evidence lines in plan.md commit 10df117c7; Tasks 3.12 to 3.15 and the Phase 3 User Manual Verification stay [ ]
+known_failures: none in the tests or the implementation. role-gate jr-green exited 1 with only: FAIL: current phase still has 5 non-deferred incomplete tasks (Tasks 3.12 to 3.15 and the Phase 3 User Manual Verification task); GREEN_TEST_COMMAND passed.
+handoff: Pass 3A is complete at HEAD 10df117c7a186129c6b49aa0bbe2f6df342bad9b. No Red test was edited. The full Primary suite and all Green gates passed. No push ran. Next is Pass 3B (Task 3.12..3.15); the orchestrator runs the final Phase 3 gate after Pass 3B.
+END_MEASURE_AGENT_RESULT

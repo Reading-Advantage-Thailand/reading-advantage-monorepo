@@ -1,0 +1,26 @@
+# Phase acceptance log — Phase 2: Data, contract and loader — track subject_skin_packs_20261215
+# Route: volcengine-agent-plan/glm-5.3-flash, run_id 11430.
+# Audited HEAD e17f382354968c80215282067a9fd15cf023cc9b, frozen for the whole run; phase base 92b16a40e122030231ebee661bf4328e1c709ab3.
+# A provisional JSON and log were written first, then refined into these final artifacts after the checks.
+
+Checks run (all through the heavy-run wrapper where the strategy requires it):
+1. plan.md Phase 2: Tasks 2.1-2.5 and the manual verification line are [x]; every sha (afddf594d, 30c946653, 628c04ff9, 2c47bed0e, 49cb4c796, 4c9dda463) is an ancestor of HEAD (git merge-base --is-ancestor exit 0 each).
+2. Roles: Red red-01a5bbda3.json (mid-red, run 11424, deepseek/deepseek-flash#high, failing-first, 34 tests fail on ERR_MODULE_NOT_FOUND assertions, log RESULT: PASS); Green jr-green-4c9dda463.json (run 11425, claude-agent/sonnet#high, red_model deepseek — families differ); Review A review-a-4c9dda4.json PASS (2 Nits) and Review C review-c-4c9dda4.json PASS (5 Nits), both family deepseek (the Red family; disclosed independence limit judged acceptable: Review A mutation-tested the Red tests, 8 of 9 mutations caught, the miss is Nit A2-1; Review C lists the same two weak assertions independently). Review B not applicable; adversarial none in Phase 2. Gate reruns at the audited HEAD (no committed record existed of the orchestrator's reruns): jr-green with GREEN_TEST_COMMAND -> 'PASS: jr-green gate passed'; review-a -> 'PASS: review-a gate passed'; review-c -> 'PASS: review-c gate passed'.
+3. Strategy Phase 2 closeout gate: git diff --name-status 92b16a40e..HEAD -- apps packages prints exactly 13 'A' lines and no other status letter; the full suite is not rerun in Phase 2 (the strategy says so).
+4. Own runs through heavy-run.sh: five-name vitest exits 0 (5 files, 34 tests passed); check-types exits 0; eslint lib/rpg/subject-packs lib/rpg/subject-pack-flag.ts exits 0; Thai grep U+0E00-U+0E7F over the 13 files exits 1; hash grep over the same files exits 1.
+5. Commits 1d9440614 and e17f38235 touch only measure/ files (git diff --name-only 4c9dda463..HEAD); 1d9440614 changes one task text of the Zhongwen program plan (task stays [ ]); e17f38235 records the PM answers of 2026-12-15 18:35; no question is open.
+6. Doctor through heavy-run.sh exits 1 for one cause only: 'Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes'; all structural guard steps print PASS. Accepted known issue (not a Blocker): the V2 analyzer input pin is stale after the 13 new tracked files; the orchestrator refreshes the pin ONCE at the end of the card before the push; the pin refresh is a precondition of the push; this role does not refresh it.
+7. measure/tracks.md row [~], no 'Waits for PM', no deferred:pm; stale phase wording recorded as a Nit.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 2: Data, contract and loader
+commits: none (audit-only; HEAD stayed frozen at e17f382; no commit made)
+tests_run: heavy-run vitest subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample exit 0 (5 files, 34 tests); heavy-run check-types exit 0; heavy-run eslint lib/rpg/subject-packs lib/rpg/subject-pack-flag.ts exit 0; heavy-run bash measure/doctor.sh exit 1 (only the stale analyzer input pin; guard steps PASS; accepted known issue); Thai and hash greps exit 1 (no match); gate reruns: PASS: jr-green gate passed, PASS: review-a gate passed, PASS: review-c gate passed
+files_changed: measure/runs/subject_skin_packs_20261215/phase-acceptance-e17f382.json, measure/runs/subject_skin_packs_20261215/phase-acceptance-e17f382.log
+plan_updates: none (audit-only role)
+known_failures: bash measure/doctor.sh exits 1 on 'Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes' — accepted known issue N-acc-3; the orchestrator refreshes the pin once at the end of the card, before the push
+handoff: Phase 2 accepted at HEAD e17f382354968c80215282067a9fd15cf023cc9b with no Blocker or Major. Three Nits recorded (N-acc-1 the unrecorded orchestrator gate reruns, rerun here with PASS; N-acc-2 stale registry phase wording; N-acc-3 the doctor pin staleness, refresh once before the push). The three commits after the role results touch only measure/ files, so the prerequisite results apply. Phase 3 Task 3.1 is next; its check needs the pack backdrop scene test.
+END_MEASURE_AGENT_RESULT

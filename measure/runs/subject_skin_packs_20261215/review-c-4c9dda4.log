@@ -1,0 +1,50 @@
+Review C UX/API contract audit, round 1, run 11428, model deepseek/deepseek-flash#high.
+
+Track: subject_skin_packs_20261215
+Phase: Phase 2: Data, contract and loader (round 1)
+Phase base SHA: 92b16a40e122030231ebee661bf4328e1c709ab3
+Role base SHA: 92b16a40e122030231ebee661bf4328e1c709ab3
+Audited HEAD: 4c9dda4637d7da6bece9df251aa7be5df7b07644 (current HEAD)
+
+Result: PASS on the audited content. No Blocker, Major or late finding. Five Nits.
+Gate: the role-gate script exited 1 with exact output "FAIL: current phase still has 1 non-deferred incomplete tasks". The only open task is plan.md:128 (User Manual Verification of Phase 2). The audited content passes; this role cannot edit plan.md.
+
+Checks:
+- Provenance: git rev-parse HEAD is 4c9dda4637d7da6bece9df251aa7be5df7b07644, equal to audited_head_sha. The HEAD commit 4c9dda463 changes only plan.md (10 insertions, 5 deletions). git log 92b16a40e..HEAD lists 7 commits of this track.
+- Path check: git diff --name-status 92b16a40e..HEAD -- apps packages prints 13 A lines only: 5 tests under lib/rpg/__tests__, lib/rpg/subject-pack-flag.ts and 7 files under lib/rpg/subject-packs/. No existing file changed.
+- Vitest: heavy-run.sh ran the five-name command (subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample) with exit 0: 5 files passed, 34 tests passed.
+- Types: heavy-run.sh ran pnpm --dir apps/primary-advantage check-types with exit 0 and no tsc error.
+- Loader union: loader.ts:21-23 defines ResolvedBackdrop with one discriminant kind ("pack" | "base") and no parallel boolean. The pack branch holds place, pack, scene and four files; the base branch holds place, pack and the base pair. The resolver keeps the base place and the requested pack and falls back to backdropFiles(place).
+- Flag and D-20: subject-pack-flag.ts:4-7 gives PackFlag = "off" | "math" | "zhongwen", equal to PackId | "off" in D-20 (spec.md:86). PackFlag assigns to the prop type and to the loader parameter with no converter. No client module imports the flag in Phase 2, and the source holds no NEXT_PUBLIC_ prefix. Phase 3 wiring test (test-strategy.md:87) holds the server-only import rule.
+- Exports: schema.ts holds the one Zod schema and infers PackId, Band and Pack; step-bands.ts owns BandShape via BAND_SHAPES; tones.ts owns Tone and TONE_COLORS; no data file restates a pack type. The only repeated type text is the tone literal union (C2-4).
+- Spec data: math.ts and zhongwen.ts match the FR-1 place maps and item ids, the FR-2 family table (See/Learn/Do/Tell and Meet/Read/Do/Tell with exact steps and colours), the progress kinds with total 14, the five tone colours, workSurface "work-surface" and null, and TH-slot labels.
+- Thai and hash scan: grep -P '[\\x{0E00}-\\x{0E7F}]' over the 13 Phase 2 files exited 1. grep -i -E 'sha256|hash|checksum|digest' over the same files exited 1.
+- JSDoc: every export in the 8 product files has JSDoc with no brace types.
+- Late check: all Phase 3 imports exist: PackId, Pack, Band, BandShape, Tone, TONE_NUMBERS, TONE_COLORS, MATH_PACK, ZHONGWEN_PACK, SampleSyllable, ZhongwenSample, ZHONGWEN_SAMPLE, PackBackdropFiles, BaseBackdropFiles, ResolvedBackdrop, resolvePlaceBackdrop, PACK_FLAG_VALUES, PackFlag, subjectSkinPackFromEnv. No Phase 3 task must change a Phase 2 file.
+
+Nits:
+- C2-1 [Nit] subject-pack-data.test.ts:262-279 builds its own path string and matches it to a regex; it is self-referential. Fix: check the loader files for all seven places of each pack, or rename the test.
+- C2-2 [Nit] subject-pack-data.test.ts:404-412 asserts only non-empty title and workSurface; add exact "Tally Town", "Shophouse Lane" and "work-surface".
+- C2-3 [Nit] subject-pack-schema.test.ts header claims label-slot rejection (line 15) and all band fields required (line 11) without a negative case; add safeParse cases for a plain label and a band missing name or steps.
+- C2-4 [Nit] the tone union is written in tones.ts:2-5, zhongwen-sample.ts:18 and schema.ts:24; zhongwen-sample.ts can use type Tone and schema.ts can derive from TONE_NUMBERS.
+- C2-5 [Nit] subject-pack-flag.ts has no server-only import guard; add import "server-only"; at line 1.
+
+Gate exact output:
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track subject_skin_packs_20261215 --phase 'Phase 2: Data, contract and loader' --baseline 92b16a40e122030231ebee661bf4328e1c709ab3 --result-file measure/runs/subject_skin_packs_20261215/review-c-4c9dda4.json --log-file measure/runs/subject_skin_packs_20261215/review-c-4c9dda4.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+FAIL: current phase still has 1 non-deferred incomplete tasks
+(exit 1)
+
+MEASURE_AGENT_RESULT
+run_id: 11428
+role: review-c
+status: pass
+track: subject_skin_packs_20261215
+phase: Phase 2: Data, contract and loader
+commits: 01a5bbda3 afddf594d 30c946653 628c04ff9 2c47bed0e 49cb4c796 4c9dda463
+tests_run: heavy-run five-name vitest exit 0 (5 files, 34 tests passed); heavy-run check-types exit 0; Thai grep exit 1; hash grep exit 1
+files_changed: measure/runs/subject_skin_packs_20261215/review-c-4c9dda4.json; measure/runs/subject_skin_packs_20261215/review-c-4c9dda4.log
+plan_updates: none. Audit-only role; no production, test, plan or registry file changed.
+known_failures: none in the audited work. The review-c role-gate exited 1 with "FAIL: current phase still has 1 non-deferred incomplete tasks" because plan.md:128 holds the open User Manual Verification task of Phase 2; mark it complete and re-run the gate after the user verification step.
+handoff: Verdict PASS for Review C round 1 on Phase 2. Audited HEAD 4c9dda463 changes plan.md only; apps and packages have 13 A lines matching the plan and no existing file change. The loader return is a kind-discriminated union; PackFlag equals PackId | "off" so D-20 needs no converter; the flag has no NEXT_PUBLIC_ prefix and no client importer; the data matches FR-1, FR-2, FR-5 and D-26; no Thai character and no hash key; every export has JSDoc; all Phase 3 imports exist, so no late finding. Five Nits C2-1 to C2-5 (four test/type-quality, one optional server-only guard). Vitest 34 pass and check-types exit 0. The role-gate failed only on the open plan.md:128 manual verification task. Result JSON: measure/runs/subject_skin_packs_20261215/review-c-4c9dda4.json. audited_head_sha 4c9dda4637d7da6bece9df251aa7be5df7b07644. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

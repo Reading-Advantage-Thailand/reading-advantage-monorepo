@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "fail",
+  "run_id": 11502,
+  "track_id": "subject_skin_packs_20261215",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "baseline_sha": "25eb200ba3dde34d1541365c0db5c8112a25a339",
+  "role_base_sha": "25eb200ba3dde34d1541365c0db5c8112a25a339",
+  "audited_head_sha": "25eb200ba3dde34d1541365c0db5c8112a25a339",
+  "audited_head_is_head": true,
+  "diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..25eb200ba3dde34d1541365c0db5c8112a25a339",
+  "phase_diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..25eb200ba3dde34d1541365c0db5c8112a25a339",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "verdict": "fail",
+  "summary": "Round 1 correctness and architecture audit of Phase 3 at HEAD 25eb200ba3dde34d1541365c0db5c8112a25a339. Verdict fail with two Blockers. F1: styles/subjects.css holds no rule for the four subject-band--<shape> classes, so all four step-family bands render as the same unshaped inline rectangle (FR-2). F2: no @font-face rule or font-family declaration loads the two Noto subsets built in Task 3.15, so the script stack and word cards render in fallback OS fonts instead of the probed faces (FR-4, D-7). All other checked behavior holds. Domain build and test pass (2693 passed, 19 skipped). The 15 Phase 3 app test files pass (309 tests). The full Primary suite passes (428 files, 3319 tests). Check-types and eslint pass (0 errors, 6 pre-existing warnings). The real-art compare prints rows compared: 99, and a fresh script run into /tmp matches all 78 committed art and manifest files byte for byte. Font cmap checks confirm all 98 hanzi and 25 pinyin letters. An A4 missing-deliverable fixture fails all three artifact suites, and four behavioral mutations each fail named tests.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: styles/subjects.css holds no rule for .subject-band--circle, .subject-band--triangle, .subject-band--square or .subject-band--hexagon, which components/subjects/step-band.tsx:26 emits. The <span> at step-band.tsx:21-30 has only inline background-color and color, so all four families render as the same unshaped inline rectangle. components/subjects/__tests__/step-band.test.tsx:80-92 checks only the class name, data-shape and inline colours, so all 47 tests pass without any shape rule. Rationale: FR-2 and Task 3.5 require the four band shapes: circle, triangle, square and hexagon. Theme-math.md section 6 also requires the band to show the family colour and shape. Task 3.5 lists styles/subjects.css, yet added no band rule, and no later task adds one. Fix: add scoped .subject-band--<shape> rules (display, size, border-radius or clip-path) in styles/subjects.css under the subject- prefix of D-14, and assert the four rules in step-band.test.tsx through __tests__/subject-skins/subjects-css.ts.",
+    "F2 [Blocker] review-a: styles/subjects.css declares no @font-face rule, and no file in apps/primary-advantage loads noto-sans-sc-subset.woff2 or noto-sans-latin-subset.woff2 outside __tests__/subject-skins/font-subset.test.ts. ScriptStack (components/subjects/zhongwen/script-stack.tsx:54-63) and WordCard (components/subjects/zhongwen/word-card.tsx:13-18) set only fontSize and inherit --cq-font (styles/rpg.css:20: Fredoka, Mitr, Noto Sans Thai, system-ui). Those app faces hold no hanzi glyphs and miss pinyin caron letters such as U+01D6 to U+01DC, so the browser uses OS fallback fonts instead of the probed subsets built in Task 3.15. font-subset.test.ts:109-199 checks byte budgets, OFL files and font-subset.md text only. Rationale: FR-4 states that the hanzi face is a Noto Sans CJK SC subset and the latin face is Noto Sans (D-7, theme-zhongwen.md section 4). Phase 4 has no task to wire the fonts. Fix: declare @font-face for both /rpg/subjects/zhongwen/fonts/*.woff2 files in styles/subjects.css (subjects-css.ts:51 already skips @font-face) and apply the faces to the hanzi and pinyin layers, with CSS text assertions in script-stack.test.tsx, word-card.test.tsx or font-subset.test.ts."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 25eb200ba3dde34d1541365c0db5c8112a25a339, equal to audited_head_sha. phase_base_sha is 978f60ca972057131716e0a0fcee7b07eaa13f6b. baseline_sha and role_base_sha are 25eb200ba3dde34d1541365c0db5c8112a25a339 (HEAD at role start). Production and test code last changed in 77aa0f42c; e8b81d399, bb8f012e9 and 25eb200ba are docs-only commits.",
+    "Scope and deploy guardrails: git diff 978f60ca9..25eb200ba touches only the planned Phase 3 files under apps/primary-advantage, packages/domain and measure/. Grep of the changed paths found no Dockerfile, cloudbuild file, .github/workflows file, package.json, pnpm-lock.yaml, public/rpg/skin.json or components/lesson/task/task-collection.tsx change (D-3, D-25, FR-6, AC-13, AC-14). git status after the audit shows no modified tracked file.",
+    "Scene and fallback (FR-1, D-11, D-19): scene.tsx:21-61 defaults pack to off, calls resolvePlaceBackdrop, keeps data-place as the base place, and renders the day and night pictures only for kind pack. The night img has loading=lazy. styles/subjects.css:7 holds the exact two-selector filter:none rule with no @layer block. places.ts:67,74,118 maps ink-blot front and idle/hit/death strips to goblin-king.",
+    "Math and Zhongwen components (FR-2, FR-3, FR-4, FR-5): work-surface.tsx:15-33 renders the #fff7ed surface with no cq- class and the 0 to 10 number line with 7 selected. lesson-progress-bar.tsx:581 mounts it only at currentTask === 3 with pack math, outside .cq-panel. script-stack.tsx:33-74 keeps hanzi markup fixed on the pinyin toggle with visibility:hidden, shows the tapped syllable pinyin and gloss, and plays no audio. task-reading.tsx:106-110 mounts it in a #fffbeb column with no cq- class. BridgeProgress and PaintedSigns cap at 14 and handle 0 and negative counts; signs show the lesson number only (D-21).",
+    "Finished-lesson count (FR-5, AC-16): contracts.ts:32 adds required finishedLessons: z.number().int().nonnegative(). home.ts:77-87 counts student_assignments rows of the signed-in student joined to users for the school scope, with completed = true OR status = COMPLETED and no article or assignment join. student-view.ts:127 returns finishedLessons: 0 in previewHomeModel(). All StudentHome fixtures and callers compile under check-types.",
+    "Quest list and route gate (D-18, AC-15): pack-templates.ts exports PACK_QUEST_TEMPLATES with import type and the exact FR-5 Ink Blot fields. index.ts exports the barrel. templates.ts:103-107 resolves shared ids first, then pack ids. teacher/quest/page.tsx:32,57-61 reads the flag inside the page and appends only the active pack list. questController.ts:32-40 rejects a pack template id with 404 TEMPLATE_NOT_FOUND unless the flag names its pack.",
+    "Caller coverage: rg across apps/primary-advantage and packages found 10 wired Scene sites (home, assignments, vocabulary, two lesson, two reedy, games catalog, games story, TaskVocabularyGame). Unwired Scene sites use unmapped places or dim library pages (D-26). Teacher rehearsal page.tsx:49 renders LessonCard without pack and keeps base markup (D-20). student-quest-card.tsx:30 and boss-sprite.tsx:71 receive the ink-blot fallback through bossArt and bossStrip.",
+    "Build script and pack tree (D-13, FR-8, AC-8, AC-19): build-subject-packs.ts implements --from, --to, --check-sha256, path safety, lower-case 64-hex validation, all-row sha256 compare, labeled rows compared: <n>, sorted five-key pack-manifest.json entries, and writeIfChanged idempotence. Running it into /tmp/opencode/review-a-p3-subjects.* against ~/Desktop/handoff/subject-themes/art printed rows compared: 99; diff -r -x fonts against public/rpg/subjects showed all 78 art and manifest files byte-identical. art-files.md lists all 76 copied files with 0 byte mismatches.",
+    "Fonts (D-7, AC-9): hanzi subset is 25620 bytes (budget 256000) and latin subset is 19044 bytes (budget 61440), with SIL OFL 1.1 texts beside them and no font entry in either pack manifest. A read-only fontTools check with ~/.cache/f5tts/.venv/bin/python found 98 unique hanzi tokens in font-subset.md, 0 missing from the SC cmap, 0 missing of the 25 pinyin letters, and 0 missing of ASCII, U+0261 and U+0300-U+0304/U+030C. All 90 unique YCT 1 hanzi in sources.md plus the numerals one to ten are present.",
+    "A3, A4 and A5 checks: build-subject-packs.test.ts:256-259 parses /^rows compared: ([0-9]+)$/m and font-subset.test.ts:70-73 parses /^Missing pinyin letters:[ \\t]*([0-9]+)$/m, with no bare-digit count assertions. An isolated copy without public/rpg/subjects ran skin-manifest, font-subset and thai-slot-scan through heavy-run.sh and exited 1 (18 failed, 9 passed), proving missing-deliverable checks fail (A4). build-subject-packs.test.ts also proves empty, header-only and absent manifests exit 1. plan.md holds no PASS=N/FAIL=0 or all-checks-pass text (A5).",
+    "Thai scan (FR-7, AC-7): a scan of every non-binary file in the Phase 3 diff found 0 malformed slots and Thai characters only in pre-existing copy of home/__tests__/page.test.tsx and primary-quest/templates.ts, which FR-7 permits. Nit observation (not routed): thai-slot-scan.test.ts:44-49 lists only the four Pass 3B test files in NEW_TEST_FILES, so the eight Pass 3A test files outside components/subjects/ rely on this manual scan rather than the automated root list.",
+    "Test-meaning mutations in an isolated copy under /tmp/opencode/review-a-p3-mut4-* through heavy-run.sh: baselines passed (script-stack 14, work-surface 18, questController.pack-flag 14, pack-scene 27). M1 display:none instead of visibility:hidden in script-stack.tsx exited 1 (2 failed). M2 WorkSurface at step 4 instead of step 3 in lesson-progress-bar.tsx exited 1 (2 failed). M3 removing && pack !== owner in questController.ts exited 1 (8 failed). M4 deleting .dark .subject-backdrop--night from subjects.css exited 1 (1 failed). In contrast, the missing band-shape CSS (F1) and missing @font-face wiring (F2) pass the full 3319-test app suite.",
+    "Plan evidence check: every Phase 3 task claim in plan.md matched the commands run in this audit (267 Pass 3A tests, 42 Pass 3B tests, 19 primary-home tests, 15 pack-templates tests, 2693 domain tests, 3319 full Primary tests, rows compared: 99, 25620 and 19044 font bytes). The Phase 3 User Manual Verification task remains open for phase acceptance. This is round 1 of Phase 3, so the late-finding stop rule does not apply.",
+    "build-graph checkpoint: outcome no-report-warranted. The root graph.db holds 0 nodes and an older schema (repo-graph inspect reported no such column: documentation), so caller analysis used rg across apps and packages; no repo-graph or build-graph utility defect was observed."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 25eb200ba3dde34d1541365c0db5c8112a25a339 (equals audited_head_sha)",
+    "git diff 978f60ca972057131716e0a0fcee7b07eaa13f6b..25eb200ba3dde34d1541365c0db5c8112a25a339 -- apps/primary-advantage packages/domain -> reviewed all production and test changes",
+    "heavy-run.sh -c 'pnpm --dir packages/domain build && pnpm --dir packages/domain test && pnpm --dir apps/primary-advantage exec vitest run pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset' -> exit 0; domain 208 files passed, 4 skipped, 2693 tests passed, 19 skipped; app 15 files passed, 309 tests passed",
+    "heavy-run.sh -c 'pnpm --dir apps/primary-advantage check-types && pnpm --dir apps/primary-advantage exec eslint <phase 3 files> && pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art' -> exit 0; tsc clean; eslint 0 errors and 6 pre-existing warnings; rows compared: 99",
+    "heavy-run.sh -c 'pnpm --dir apps/primary-advantage test' -> exit 0, 428 files passed, 3319 tests passed",
+    "heavy-run.sh -c 'tsx scripts/build-subject-packs.ts --from ~/Desktop/handoff/subject-themes/art --to /tmp/opencode/review-a-p3-subjects.*' && diff -r -x fonts apps/primary-advantage/public/rpg/subjects /tmp/opencode/review-a-p3-subjects.* -> rows compared: 99; all 78 art and manifest files identical",
+    "~/.cache/f5tts/.venv/bin/python read-only cmap check -> 98 hanzi tokens (98 unique), 0 missing in SC cmap; 25 pinyin letters, 0 missing in latin cmap; 0 missing ASCII/combining marks; 0 YCT 1 hanzi missing",
+    "heavy-run.sh A4 missing-deliverable probe (vitest run skin-manifest font-subset thai-slot-scan without public/rpg/subjects) -> exit 1, 3 files failed, 18 tests failed, 9 passed",
+    "heavy-run.sh isolated mutation probe (script-stack, work-surface, questController.pack-flag, pack-scene) -> 4 baselines exit 0; 4 mutations each exit 1 with named failing assertions"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/review-a-25eb200.json",
+    "measure/runs/subject_skin_packs_20261215/review-a-25eb200.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "FR-1, FR-3, FR-5, FR-6, FR-7, FR-8 and build-subject-packs.ts match the spec, but step-band.tsx:26 has no shape CSS (FR-2) and script-stack.tsx:54-63 and word-card.tsx:13-18 never load the FR-4 font subsets."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "All 309 Phase 3 app tests and 2693 domain tests pass and catch four behavioral mutations plus the A4 missing-deliverable probe, yet no test catches the missing .subject-band--* CSS rules or the unreferenced woff2 subsets."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 978f60ca9..25eb200ba touches only the planned Phase 3 files, with no Dockerfile, cloudbuild, workflow, lockfile, skin.json or task-collection.tsx change."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every Phase 3 plan claim was reproduced by command in this audit: 267 Pass 3A tests, 42 Pass 3B tests, 2693 domain tests, 3319 full-suite tests, rows compared: 99, and the 25620 and 19044 byte font sizes."
+    }
+  ]
+}

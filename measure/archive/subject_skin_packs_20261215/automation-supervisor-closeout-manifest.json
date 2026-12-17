@@ -1,0 +1,61 @@
+{
+  "track_id": "subject_skin_packs_20261215",
+  "title": "Subject skin packs (Math, Zhongwen)",
+  "type": "feature",
+  "lane": "standard",
+  "audited_head_sha": "13353505f392900d7834b3cd7bf109c8a27651ab",
+  "pre_closeout_head_sha": "0bd0e65f70221ad049a9a4ae77d68fe8b534fd0c",
+  "pre_closeout_head_note": "The final acceptance audited code HEAD 13353505f. The only later commit is 0bd0e65f7, the V2 analyzer pin refresh, which changes only packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json. The final-acceptance role gate re-ran PASS at 0bd0e65f7.",
+  "final_acceptance": {
+    "accepted": "measure/runs/subject_skin_packs_20261215/final-acceptance-1335350.json",
+    "accepted_run_id": 11791,
+    "accepted_at": "13353505f392900d7834b3cd7bf109c8a27651ab",
+    "rename_note": "The result pair was delivered as final-accept-1335350.{json,log} and renamed here to final-acceptance-1335350.{json,log} so the interphase closeout checker finds the final-acceptance-*.json contract path. Content is unchanged."
+  },
+  "phase_acceptance": "Four phases accepted. Phase 1: phase-acceptance-b038dd3.json pass. Phase 2: phase-acceptance-e17f382.json pass. Phase 3: phase-accept-p3-475e5f2.json pass. Phase 4: phase-accept-p4-r2-e6713ea.json pass.",
+  "adversarial_and_ux": "Adversarial pass passed at 43a5424 (commit 93189cc9c, run 11570). UX browser review passed at f0bee42 (run 11749).",
+  "plan": "36 [x] tasks with commit SHA evidence, 0 [~], 0 [ ], 0 [b]. This includes the pin-refresh task [x] 0bd0e65f7 from the working tree. Closeout added the acceptance head SHA to the two Phase 3 and Phase 4 Manual Verification task lines (475e5f245 and e6713ea2f) so every top-level [x] task carries a commit SHA. A5 and A6 pass.",
+  "registry": "measure/tracks.md: active row removed; [x] row added at the top of Archived Tracks carrying the exact metadata description and the status note (final acceptance run 11791 passed; packs ship behind SUBJECT_SKIN_PACK, default off, no traffic move; adversarial pass passed at 43a5424).",
+  "metadata": "measure/archive/subject_skin_packs_20261215/metadata.json: status done, completed 2026-12-17, updated_at 2026-12-17T00:00:00Z.",
+  "retained": {
+    "run_folder": "measure/runs/subject_skin_packs_20261215 (69 files force-added with git add -f, plus closeout-0bd0e65.json and closeout-0bd0e65.log)",
+    "force_added": [
+      "measure/runs/subject_skin_packs_20261215/ (all 69 result and log files, including final-acceptance-1335350.json and final-acceptance-1335350.log)",
+      "measure/runs/subject_skin_packs_20261215/closeout-0bd0e65.json",
+      "measure/runs/subject_skin_packs_20261215/closeout-0bd0e65.log"
+    ]
+  },
+  "cleanup": [
+    "No bulky run artifacts were named by the orchestrator. No file was deleted. The final acceptance pair final-accept-1335350.{json,log} was renamed to final-acceptance-1335350.{json,log} (content unchanged)."
+  ],
+  "a9": {
+    "counts": {
+      "files": 3,
+      "line_hits": 11,
+      "tests_scripts_apps_packages": 0,
+      "runs_files": 39
+    },
+    "note": "All hits of the fixed path measure/tracks/subject_skin_packs_20261215/ before and after the archive move are in the track documents (after.md, plan.md, spec.md) and measure/runs evidence. No test, script, app, package, docs, or support file references the fixed path; reads go through resolveTrackDir in __tests__/subject-skins/render-pages.tsx. The archive move breaks no test.",
+    "hits": [
+      "measure/archive/subject_skin_packs_20261215/after.md: 2 lines",
+      "measure/archive/subject_skin_packs_20261215/plan.md: 8 lines",
+      "measure/archive/subject_skin_packs_20261215/spec.md: 1 line",
+      "measure/runs/subject_skin_packs_20261215/ (evidence logs and result JSON): 39 files"
+    ],
+    "fixes": []
+  },
+  "tech_debt": "Rows ADV-1 to ADV-5 (measure/tech-debt.md line 44) and UX-1 to UX-3 (measure/tech-debt.md line 46) stay Open with their triggers. No tech-debt or lessons change was warranted by closeout.",
+  "generated_freshness": "measure/generate.sh refreshed measure/generated/architecture.json and routes.md to source revision 0bd0e65f7 and both were staged and committed in the closeout commit. measure/gates.json is absent, so GENERATED_CHECK_COMMAND was supplied in the environment.",
+  "commands": [
+    "git rev-parse HEAD -> 0bd0e65f70221ad049a9a4ae77d68fe8b534fd0c",
+    "git show --stat 0bd0e65f7 -> only packages/architecture-enforcement/src/config/analyzer-reconciliation.v2.json",
+    "grep fixed path measure/tracks/subject_skin_packs_20261215/ -> 3 archived track docs (11 lines), 39 run evidence files, 0 outside measure",
+    "git mv measure/tracks/subject_skin_packs_20261215 measure/archive/subject_skin_packs_20261215 -> exit 0",
+    "bash measure/doctor.sh -> exit 0",
+    "bash measure/generate.sh -> refreshed measure/generated/architecture.json and routes.md to 0bd0e65f7",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir apps/primary-advantage exec vitest run __tests__/subject-skins' -> exit 0, 12 files passed, 174 tests passed (A9 post-archive test check)",
+    "GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' measure_interphase_checks.py closeout --track subject_skin_packs_20261215 -> PASS: closeout checks passed (exit 0)",
+    "GENERATED_CHECK_COMMAND='bash measure/generate.sh && git diff --quiet measure/generated/' measure_interphase_checks.py role-gate --role closeout --track subject_skin_packs_20261215 --result-file measure/runs/subject_skin_packs_20261215/closeout-0bd0e65.json --log-file measure/runs/subject_skin_packs_20261215/closeout-0bd0e65.log -> PASS: closeout gate passed (exit 0)"
+  ],
+  "archive_commit": "the closeout commit that carries this manifest (see git log -1)"
+}

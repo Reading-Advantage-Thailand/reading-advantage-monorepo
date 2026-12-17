@@ -1,0 +1,60 @@
+Spec Review · track · subject_skin_packs · r1
+HEAD: bf487f11da8215a20a28778076c57c3ab9f02259 (master)
+Baseline: f970eac871e74a07b66951dc02c6cd12e013bb85
+Reviewer: claude-agent/sonnet#xhigh. Run 11409.
+Superseded record: spec-review-e71b4f5.json and .log (head e71b4f50f) are a provisional record with no finding. They stay as written.
+Verdict: fail. 2 Blockers (F1, F2), 15 Majors (F3 to F17), 6 Nits (F18 to F23). retry_recommendation: escalate_human
+
+### What this track proposes
+The track adds a Math pack (Tally Town) and a Zhongwen pack (Shophouse Lane) to the Chibi Quest skin of Primary Advantage, as data and components. Each pack maps scenes and items over the shared places with a fallback, adds four step-family bands with shared shapes, and shows progress on the home (a bridge for Math, painted signs for Zhongwen). Math gets a flat work surface outside the skin. Zhongwen gets a script stack (pinyin above, hanzi, gloss below), tone colours on word cards, a Noto Sans SC subset and the Ink Blot boss. A server flag keeps the packs off by default and no traffic moves. The card is done with twelve captures and one tone-mark crop.
+
+### How the current system works, per this spec
+Per this spec, each Primary page wraps its content in a Scene that picks one of 13 places and builds the backdrop paths in lib/rpg/places.ts. The manifest skin.json lists the skin files but no code reads it, and the Forge sync copies the Forge manifest and files into public/rpg and leaves other files alone. The app has no flag module and reads server environment values in the page files. The student home reads getStudentHome, the Class Quest roster is a fixed list in the domain package, and the lesson components are shared client components. The Math and Zhongwen apps do not exist yet, so the packs preview in the base app.
+
+### Findings (one line each; the full text with Fix and Rationale is in spec-review-bf487f1.json)
+- F1 [Blocker] spec.md:134-138 FR-5, :208 AC-15; plan.md:102 Task 3.7: the Ink Blot template joins the shared QUEST_TEMPLATES list with no flag. The teacher quest page (teacher/quest/page.tsx:7,58) lists it for every teacher. AC-15 passes with no work. Fix: keep it out of the shared list or filter by the flag, write the template fields, cover the teacher page in AC-6.
+- F2 [Blocker] spec.md:112-122 FR-4, :205 AC-12; plan.md:98-99 Tasks 3.3, 3.4, :113 Task 4.2: the Zhongwen preview has no text source and no task gets the reviewed sentence. The base lesson reads English. Task 4.2 waits on deferred:forge, but the review is a Chinese-speaker review. Fix: a Phase 1 task for the sentence source and a typed sample file.
+- F3 [Major] spec.md:134-137 FR-5: BossSprite builds three strip files (boss-sprite.tsx:42-72, places.ts:111), not the front file. The plan delivers the front file only.
+- F4 [Major] spec.md:254-258 Start gate: the art folder is not empty. It holds 4 backdrop files per place, PNG items, no boss strips, and is not a Forge skin.json build. D-11 and D-12 differ from it. Fix: a dated record and a Forge pack contract task.
+- F5 [Major] spec.md:146-148 FR-6, :199 AC-6, D-14: the flag-off identity has no harness, the stylesheet claim is untestable and doubtful, and the scope is three pages only.
+- F6 [Major] spec.md:62-80, :95-99 FR-2; plan.md:89 Task 2.2: the step-to-family data for a 14-step lesson and the fill and text colours are undefined.
+- F7 [Major] spec.md:101-110 FR-3; plan.md:97 Task 3.2: a new lesson task changes the 14-step flow; step, content and saved progress are open.
+- F8 [Major] spec.md:84-93 FR-1; plan.md:96 Task 3.1: the item mapping has no data, caller or test. The ten items are not catalog ids.
+- F9 [Major] spec.md:90-93 FR-1, :58 D-15; plan.md:103 Task 3.8: mapped scenes (wizard-tower, assignments) are not wired. The game host claim is false (task-vocabulary-game.tsx:131). The capture is a catalog, not a game.
+- F10 [Major] spec.md:130-132 FR-5; plan.md:101 Task 3.6: the finished-lesson predicate and edge cases, the dropped headword, previewHomeModel and the domain dist build.
+- F11 [Major] test-strategy.md:71: Review B is not applicable is false, because Task 3.6 adds a student-scoped query.
+- F12 [Major] spec.md:243-252: the Zhongwen program Phase 3 script layer task overlaps FR-4; no task sends the ownership change to the PM.
+- F13 [Major] spec.md:109-122; plan.md:98 Task 3.3: the script stack against the cq-panel reading task, tap-to-seek, the gloss toggle, and the sizes.
+- F14 [Major] spec.md:175-186: the way the pack id reaches the client components is undefined; lesson-card.tsx is missing from the table.
+- F15 [Major] test-strategy.md:76-83: the capture environment (account, data, finished lessons, viewport) is undefined.
+- F16 [Major] spec.md:50 D-7; plan.md:107 Task 3.12: hanzi list, source font, weights, Latin list and tool are open. Budgets are realistic (measured 81344 and 19044 bytes).
+- F17 [Major] spec.md:150-154 FR-7; plan.md:105 Task 3.10: the Thai-slot scan has no scanned set; the English placeholder half is vacuous.
+- F18 [Nit] AC-11 and AC-12 file count differ (12 against 13).
+- F19 [Nit] AC-13, D-3, D-17: pinned manifest counts; the 600-line ceiling can bind; no wave 2 key scan.
+- F20 [Nit] AC-14, Task 4.4: <base> is undefined; the range includes other sessions' commits.
+- F21 [Nit] FR-3 says the skin document gains a rule; the non-goal says no rule changes.
+- F22 [Nit] places type, the five tone hex values and the cream token are not in the spec.
+- F23 [Nit] plan phases, Task 3.11 size, generate.sh, JSDoc and rule 5.
+
+Verified claims (see evidence in the JSON): the Math Phase 5 and Zhongwen Phase 4 task quotes are exact; the theme mappings, band families, tone table, Ink Blot, bridge and signs, stack order, flat work surface and Thai slots match the spec in 16 spot checks; the manifest numbers (2960 lines, 66898 bytes, 244 entries) and the budget arithmetic are correct; D-13 agrees with docs/primary-rpg-skin.md section 6 and the Forge sync script; no deferred:pm and no [~] in the five track files.
+Facts changed: none.
+
+Gate command: python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track subject_skin_packs_20261215 --phase "track setup" --baseline f970eac871e74a07b66951dc02c6cd12e013bb85 --result-file measure/runs/subject_skin_packs_20261215/spec-review-bf487f1.json --log-file measure/runs/subject_skin_packs_20261215/spec-review-bf487f1.log
+Gate output: see the final message.
+
+Final HEAD: bf487f11da8215a20a28778076c57c3ab9f02259 (master)
+
+MEASURE_AGENT_RESULT
+run_id: 11409
+role: spec-review
+status: fail
+track: subject_skin_packs_20261215
+phase: track setup
+commits: none
+tests_run: none. Source inspection, grep, node and python reads, fontTools subset measures, the role gate.
+files_changed: measure/runs/subject_skin_packs_20261215/spec-review-bf487f1.json, measure/runs/subject_skin_packs_20261215/spec-review-bf487f1.log
+plan_updates: none
+known_failures: 2 Blockers (F1 roster leak to the teacher page, F2 no Zhongwen text source or reviewed sentence) and 15 Majors (F3 to F17) open.
+handoff: Fix F1 and F2 first (the author fixes spec.md and plan.md, or escalates). F2 needs a PM decision on the source of the reviewed sentence. F4 and F8 need the PM orchestrator: the Forge pack contract and the item catalog meaning. F9 needs the PM reading of one game. Then fix F3 to F17 and the Nits, and run a re-review on the new HEAD. The art already arrived in the handoff folder, so the start gate text is stale. The gate with baseline f970eac reports the two track commits as files outside measure/runs/; use a baseline equal to the audited head for the next gate run.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

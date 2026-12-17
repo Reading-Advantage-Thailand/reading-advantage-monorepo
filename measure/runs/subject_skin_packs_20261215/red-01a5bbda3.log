@@ -1,0 +1,93 @@
+Measure Mid Red log (run_id 11424)
+
+Track: subject_skin_packs_20261215
+Phase: Phase 2: Data, contract and loader
+Role: mid-red
+Route: deepseek/deepseek-flash#high
+Phase base: 92b16a40e122030231ebee661bf4328e1c709ab3
+Role base: 92b16a40e122030231ebee661bf4328e1c709ab3
+Head before work: 92b16a40e122030231ebee661bf4328e1c709ab3
+Head after commit: 01a5bbda316f0fc43a71f6d263242bac71cfa3d3
+Commit: 01a5bbda3 test(rpg): add subject pack phase 2 tests (track_id: subject_skin_packs_20261215)
+
+Dirty-path classification at start:
+- Relevant: the five new test files under apps/primary-advantage/lib/rpg/__tests__/ and measure/tracks/subject_skin_packs_20261215/plan.md.
+- Generated or ignorable: measure/runs/subject_skin_packs_20261215/ files (git-ignored).
+- Unrelated work preserved: apps/*/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, packages/advantage-play-kit-3d/src/**, apps/primary-advantage/cloudbuild-backfill.yaml, apps/primary-advantage/scripts/seed-qa-users.ts, apps/science-advantage/lib/ci-gates/wave5-phase-8-de-prisma.test.ts, and the other untracked paths. None changed.
+
+Work done:
+- Added apps/primary-advantage/lib/rpg/__tests__/subject-pack-schema.test.ts (Task 2.1). It checks the pack ids, the valid fixture, rejection of an unknown place, a tone colour outside the tone table, an unknown band shape, a band with a fill and no text colour, and a missing field. It checks that both real packs parse.
+- Added apps/primary-advantage/lib/rpg/__tests__/subject-pack-data.test.ts (Task 2.2). It checks exact equality of the Math seven place map and the Zhongwen seven place map from six scenes. It checks the wave 2 mappings and scans app and component source for no wave 2 scene name, with a positive control. It checks the path shape only. It checks the four band shapes, the eight fill and text pairs, the family or no family for each of the fourteen base steps of each pack, the ten item ids with paths of each pack, the five tone colours, the progress, the ids, titles and work surface, and that every label is a [TH: ...] slot with no Thai character.
+- Added apps/primary-advantage/lib/rpg/__tests__/subject-pack-loader.test.ts (Task 2.3). It checks the base shrine pair for a pack without a mapping, the four pack files for a mapped place, the base place with the pack id, the off flag base pair, and rejection of an unknown place.
+- Added apps/primary-advantage/lib/rpg/__tests__/subject-pack-flag.test.ts (Task 2.4). It checks unset reads off, the accepted values are off, math and zhongwen, the adversarial list Math, "math ", empty, bogus, "zhongwen " and OFF read off, and the module source holds no NEXT_PUBLIC_ prefix, with a positive control.
+- Added apps/primary-advantage/lib/rpg/__tests__/zhongwen-sample.test.ts (Task 2.5). It checks one sentence, non-empty syllables, hanzi, pinyin, tone and [TH: ...] gloss per syllable, NFC pinyin with the tone mark of its tone, the header source line and unreviewed marker, and no character from U+0E00 to U+0E7F, with a positive control.
+- Every test file loads its production module with a dynamic import through a variable specifier and a try/catch that fails an assertion on the missing module. The strategy section 1 asks for this pattern, and the run lists every failing test name without a collection error.
+- No production code was created. No file under lib/rpg/subject-packs/ or lib/rpg/subject-pack-flag.ts exists. No packages file changed.
+- No Thai character sits in any test file. The range U+0E00 to U+0E7F is written as an escape.
+- No hash of our own sits in any test file.
+- Plan updates: Tasks 2.1 to 2.5 are [~]. A Red evidence line sits under Task 2.5 in Phase 2. No task is [x].
+
+Red command:
+- Command: pnpm --dir apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample
+- Run through: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '<command>'
+- Exit code: 1
+- Result: 5 test files failed, 34 tests failed, 0 passed.
+- Failure reason: every named test failed with AssertionError on the missing module (ERR_MODULE_NOT_FOUND). The Red gate (contracts.md) accepts any non-zero RED_TEST_COMMAND for a round without red_kind. The strategy asks for a named test that fails on an assertion, so the helper turns the missing module into an assertion failure.
+- Failing test names:
+  - subject-pack-schema.test.ts: the pack ids are math and zhongwen | accepts the valid fixture pack | rejects a pack with an unknown place | rejects a tone colour outside the tone table | rejects a pack with a band of an unknown shape | rejects a pack with a band that has a fill and no text colour | rejects a pack with a missing field | parses both real packs
+  - subject-pack-data.test.ts: the step-band shapes are circle, triangle, square and hexagon | the Math pack has seven base place mappings from seven scenes | the Zhongwen pack has seven base place mappings from six scenes | the wave 2 places hold a mapping and no page (D-26) | every place scene forms the four pack backdrop paths | both packs hold the four band shapes and the eight fill and text pairs | asserts the family or absence of a family for each of the fourteen base steps | every band step is a base step number from 1 to 14 | each pack holds its ten item ids with the pack item paths | the five tone colours match the tone table | the progress of each pack matches the spec | the pack ids, titles and work surface keys match the contract | every label of each pack is a TH slot with no Thai character
+  - subject-pack-loader.test.ts: resolves a pack without a mapping for shrine to the base shrine backdrop pair | resolves a mapped place to the four pack files | returns the base place with the pack id and the flag off uses the base pair | rejects an unknown place
+  - subject-pack-flag.test.ts: an unset SUBJECT_SKIN_PACK reads as off | off, math and zhongwen are the only accepted values | unknown values read as off | the flag module has no NEXT_PUBLIC_ prefix
+  - zhongwen-sample.test.ts: holds one sentence with a non-empty syllable list and a TH slot gloss | every syllable holds hanzi, pinyin, an allowed tone and a TH slot gloss | every pinyin is NFC and carries the mark of its tone | the fixture header names its source and marks the text unreviewed | the fixture source holds no character from U+0E00 to U+0E7F
+- Dynamic import probe: a temporary probe test loaded the existing ../renderer module through the same variable specifier helper and passed 1 test. The probe file was removed before the commit. Green can rely on the helper to load the new modules.
+
+red_kind note: This is a new-behavior round. contracts.md defines only red_kind: gap_closing. This round uses the default failing-first rule and writes no red_kind line inside the result block.
+
+Contract for Green (exact export names and types):
+1. lib/rpg/subject-packs/schema.ts
+   - PACK_ID_VALUES: readonly ["math", "zhongwen"]
+   - type PackId = "math" | "zhongwen"
+   - packSchema: Zod schema for Pack with safeParse(input: unknown) and parse(input: unknown)
+   - type Band: one band object with key string, name string, shape BandShape, fill string, text string, steps number[]
+   - type Pack: id PackId, title non-empty string, places Partial<Record<Place, string>>, items Record<string, string>, bands Band[], progress { kind: "bridge" | "painted-signs"; total: number }, tones { tone: Tone; color: string }[], workSurface string | null, labels Record<string, string>
+   - packSchema rejects an unknown place, a tone colour outside the five-hex tone table, an unknown band shape, a band with a fill and no text colour, and a missing top-level field. Both real packs parse.
+2. lib/rpg/subject-packs/step-bands.ts
+   - BAND_SHAPES: readonly ["circle", "triangle", "square", "hexagon"]
+   - type BandShape = (typeof BAND_SHAPES)[number]
+3. lib/rpg/subject-packs/tones.ts
+   - TONE_NUMBERS: readonly [1, 2, 3, 4, "neutral"]
+   - TONE_COLORS: Readonly<Record<Tone, string>> equal to { 1: "#1d4ed8", 2: "#92400e", 3: "#115e59", 4: "#86198f", neutral: "#4b5563" }
+   - type Tone = 1 | 2 | 3 | 4 | "neutral"
+4. lib/rpg/subject-packs/math.ts
+   - MATH_PACK: Pack. Band order is see, learn, do, tell. title non-empty. workSurface is a non-empty string. labels has at least one entry, each a full [TH: ...] slot. tones is [].
+5. lib/rpg/subject-packs/zhongwen.ts
+   - ZHONGWEN_PACK: Pack. Band order is meet, read, do, tell. title non-empty. workSurface is null. labels has at least one entry, each a full [TH: ...] slot. tones holds the five entries in order 1, 2, 3, 4, neutral.
+6. lib/rpg/subject-packs/loader.ts
+   - type PackBackdropFiles = { portraitDay: string; portraitNight: string; landscapeDay: string; landscapeNight: string }
+   - type BaseBackdropFiles = { phone: string; desktop: string }
+   - type ResolvedBackdrop = { kind: "pack"; place: Place; pack: PackId; scene: string; files: PackBackdropFiles } | { kind: "base"; place: Place; pack: PackId | "off"; files: BaseBackdropFiles }
+   - resolvePlaceBackdrop(place: Place, pack: PackId | "off"): ResolvedBackdrop
+   - Mapped place returns kind "pack" with the four pack paths and scene. Unmapped place or pack "off" returns kind "base" with /rpg/backdrops/<place>-p.webp and -d.webp. place stays the base place and pack stays the requested value. An unknown place throws.
+7. lib/rpg/subject-pack-flag.ts
+   - PACK_FLAG_VALUES: readonly ["off", "math", "zhongwen"]
+   - type PackFlag = (typeof PACK_FLAG_VALUES)[number]
+   - subjectSkinPackFromEnv(env?: Record<string, string | undefined>): PackFlag. The env defaults to process.env. It reads SUBJECT_SKIN_PACK. Any value other than the exact strings "math" and "zhongwen" reads "off". The source holds no NEXT_PUBLIC_ prefix.
+8. lib/rpg/subject-packs/zhongwen-sample.ts
+   - type SampleSyllable = { hanzi: string; pinyin: string; tone: 1 | 2 | 3 | 4 | "neutral"; gloss: string }
+   - type ZhongwenSample = { syllables: SampleSyllable[]; gloss: string }
+   - ZHONGWEN_SAMPLE: ZhongwenSample. Syllables non-empty. Every syllable has non-empty hanzi, non-empty NFC pinyin with the tone mark (tone 1 U+0304, tone 2 U+0301, tone 3 U+030C, tone 4 U+0300, neutral no tone mark), and a full [TH: ...] gloss. The sentence gloss is a full [TH: ...] slot. The leading header comment holds "unreviewed fixture text" and a Source line that names one of probe, Workbooks, zhongwen-yct1-2-knowledge-space.json or zhongwen_advantage_program_20261006/sources.md. The source holds no character from U+0E00 to U+0E7F.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 2: Data, contract and loader
+baseline_sha: 92b16a40e122030231ebee661bf4328e1c709ab3
+commits: 01a5bbda316f0fc43a71f6d263242bac71cfa3d3
+tests_run: pnpm --dir apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample via heavy-run.sh exit 1 (5 files, 34 tests failed on the missing modules, 0 passed)
+files_changed: apps/primary-advantage/lib/rpg/__tests__/subject-pack-schema.test.ts; apps/primary-advantage/lib/rpg/__tests__/subject-pack-data.test.ts; apps/primary-advantage/lib/rpg/__tests__/subject-pack-loader.test.ts; apps/primary-advantage/lib/rpg/__tests__/subject-pack-flag.test.ts; apps/primary-advantage/lib/rpg/__tests__/zhongwen-sample.test.ts; measure/tracks/subject_skin_packs_20261215/plan.md
+plan_updates: Tasks 2.1 to 2.5 are [~]; Phase 2 holds the Red command evidence line; no task is [x]
+known_failures: all 34 tests fail on purpose on ERR_MODULE_NOT_FOUND until Green adds the Phase 2 modules
+handoff: Green implements the eight modules with the exact exports and values in the Contract for Green list above. Do not rename exports. Keep wave 2 scene names out of app and component source. Keep the sample header and the [TH: ...] slots. Do not mark tasks [x] before the five names pass and check-types exits 0. No push ran.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "role": "jr-green",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "run_id": 11432,
+  "route": "deepseek/deepseek-flash#high",
+  "red_model": "claude-agent/sonnet#high",
+  "coder_model": "none",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "role_base_sha": "e6b04a8425e7ca376e80fb77d1d7b1d78794bd24",
+  "head_sha": "10df117c7a186129c6b49aa0bbe2f6df342bad9b",
+  "commits": [
+    "13d63e52c",
+    "312f247bf",
+    "71e3accfb",
+    "d0bd83390",
+    "69b4e9607",
+    "2e3e6ccad",
+    "57cfa1d82",
+    "8219114fa",
+    "7ebbf97a6",
+    "ad7991eb7",
+    "1c89a181f",
+    "0dcf381b8",
+    "10df117c7"
+  ],
+  "tasks_closed": {
+    "3.1": "13d63e52c, 1c89a181f",
+    "3.2": "69b4e9607",
+    "3.3": "71e3accfb",
+    "3.4": "d0bd83390",
+    "3.5": "312f247bf",
+    "3.6": "2e3e6ccad, 0dcf381b8",
+    "3.7": "57cfa1d82",
+    "3.8": "7ebbf97a6",
+    "3.9": "8219114fa",
+    "3.10": "ad7991eb7",
+    "3.11": "0dcf381b8"
+  },
+  "tests": [
+    {
+      "command": "pnpm --dir packages/domain build",
+      "exit_code": 0,
+      "summary": "tsc exit 0"
+    },
+    {
+      "command": "pnpm --dir packages/domain test",
+      "exit_code": 0,
+      "summary": "208 files passed, 4 skipped; 2693 tests passed, 19 skipped"
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity",
+      "exit_code": 0,
+      "summary": "11 files passed, 267 tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run components/lesson components/rpg \"app/[locale]/(student)/student/home\" \"app/[locale]/teacher/quest\" server/controllers",
+      "exit_code": 0,
+      "summary": "46 files passed, 313 tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage check-types",
+      "exit_code": 0,
+      "summary": "tsc --noEmit exit 0"
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec eslint <new and changed files>",
+      "exit_code": 0,
+      "summary": "0 errors, 6 pre-existing warnings"
+    },
+    {
+      "command": "pnpm --dir packages/domain exec eslint src/primary-home/contracts.ts src/primary-home/home.ts src/primary-quest/index.ts src/primary-quest/pack-templates.ts src/primary-quest/templates.ts",
+      "exit_code": 0,
+      "summary": "no output, exit 0"
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage test",
+      "exit_code": 0,
+      "summary": "424 files passed; 3277 tests passed"
+    }
+  ],
+  "files": [
+    "apps/primary-advantage/styles/subjects.css",
+    "apps/primary-advantage/components/rpg/scene.tsx",
+    "apps/primary-advantage/lib/rpg/places.ts",
+    "apps/primary-advantage/components/lesson/lesson-step-rail.tsx",
+    "apps/primary-advantage/components/subjects/step-band.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/script-stack.tsx",
+    "apps/primary-advantage/components/lesson/task/task-reading.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/word-card.tsx",
+    "apps/primary-advantage/components/lesson/games/lesson-flashcard-game.tsx",
+    "apps/primary-advantage/components/lesson/task/task-vocabulary-flashcards.tsx",
+    "apps/primary-advantage/components/lesson/task/task-sentence-flashcards.tsx",
+    "apps/primary-advantage/components/subjects/math/work-surface.tsx",
+    "apps/primary-advantage/components/lesson/lesson-progress-bar.tsx",
+    "apps/primary-advantage/components/lesson/task/task-vocabulary-game.tsx",
+    "packages/domain/src/primary-home/contracts.ts",
+    "packages/domain/src/primary-home/home.ts",
+    "apps/primary-advantage/lib/student-view.ts",
+    "apps/primary-advantage/components/subjects/math/bridge-progress.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/painted-signs.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/home/page.tsx",
+    "packages/domain/src/primary-quest/pack-templates.ts",
+    "packages/domain/src/primary-quest/templates.ts",
+    "packages/domain/src/primary-quest/index.ts",
+    "apps/primary-advantage/components/lesson/lesson-card.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/assignments/page.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/vocabulary/page.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/lesson/[id]/page.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/reedy/page.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/games/(catalog)/page.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/games/story/page.tsx",
+    "apps/primary-advantage/app/[locale]/teacher/quest/page.tsx",
+    "apps/primary-advantage/server/controllers/questController.ts",
+    "apps/primary-advantage/lib/__tests__/student-view.test.ts",
+    "measure/tracks/subject_skin_packs_20261215/plan.md"
+  ],
+  "known_failures": "none in the Green gates. role-gate jr-green exited 1 with only: FAIL: current phase still has 5 non-deferred incomplete tasks (Tasks 3.12 to 3.15 and the Phase 3 User Manual Verification task); GREEN_TEST_COMMAND passed.",
+  "facts_changed": [
+    "The shared scene takes an optional pack id and shows pack day and night backdrops for mapped places; an unmapped place or off keeps the base backdrop.",
+    "The Ink Blot boss art key ink-blot falls back to the shared goblin-king front and strip files.",
+    "The student home contract now holds finishedLessons, counted from the student's student_assignments rows in the school scope.",
+    "PACK_QUEST_TEMPLATES is exported by the domain primary-quest barrel and the teacher quest list and route accept the Ink Blot template only with the flag zhongwen.",
+    "The preview home model now returns finishedLessons: 0."
+  ],
+  "handoff": "Pass 3A (Tasks 3.1 to 3.11) is complete at HEAD 10df117c7a186129c6b49aa0bbe2f6df342bad9b. Tasks 3.12 to 3.15 and the Phase 3 User Manual Verification task stay open. The full Primary suite passed (424 files, 3277 tests). No push ran."
+}

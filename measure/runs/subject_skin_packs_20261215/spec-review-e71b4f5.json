@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "subject_skin_packs_20261215",
+  "track_id": "subject_skin_packs_20261215",
+  "phase": "track setup",
+  "round": "r1",
+  "baseline_sha": "f970eac871e74a07b66951dc02c6cd12e013bb85",
+  "audited_head_sha": "e71b4f50f312bf4ce01dcfa86bdf9c75334f0efd",
+  "route": "claude-agent/sonnet#xhigh",
+  "status": "inconclusive",
+  "verdict": "inconclusive",
+  "summary": "Provisional result. The review is in progress.",
+  "paraphrase": {
+    "proposes": "Provisional. The review is in progress.",
+    "current_system": "Provisional. The review is in progress."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [],
+  "commands": [],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/spec-review-e71b4f5.json",
+    "measure/runs/subject_skin_packs_20261215/spec-review-e71b4f5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "infrastructure_retry",
+  "confidence": "low"
+}

@@ -1,0 +1,97 @@
+# Phase acceptance, round 2 (r2) — Phase 4 Captures and closeout — subject skin packs
+
+Track: `subject_skin_packs_20261215`. Run 11770. Route: volcengine-agent-plan/glm-5.3-flash.
+Audited HEAD: `e6713ea2f3bec3526ba7ba5ca6807edbd1afa877`. Phase base sha: `0550677c74fee4c5d68731649dfd1fd8dd381c29`.
+Round 1 (run 11756, `phase-accept-p4-6475660.json`) failed on one blocker, F1 (literal track path in
+`spec-table-cross-check.test.ts`). Green run 11764 fixed F1 in `1a834c2be` (test change) and
+`e6713ea2f` (after.md and plan.md evidence). This round re-verified everything fresh at the audited HEAD.
+
+## Verdict
+
+FINAL: pass. Every Phase 4 gate holds at the audited HEAD; the round-1 blocker F1 is fixed and
+withdrawn; no new blocking finding.
+
+## Static verification (all rerun at the audited HEAD)
+
+- F1 (withdrawn): commit `1a834c2be` deletes `REPO_ROOT`/`SPEC_PATH` and reads the spec through
+  `path.join(resolveTrackDir(SUBJECT_SKIN_TRACK_ID), "spec.md")` (spec-table-cross-check.test.ts:25,35);
+  `render-pages.tsx:36-37` reads `measure/tracks/<id>` else `measure/archive/<id>` (A9). The line 7
+  comment no longer holds the literal path. `grep -rn "measure/tracks/subject_skin_packs" apps packages
+  --include='*.ts' --include='*.tsx'` exits 1 with no output. Green run 11764 recorded the mutation proof
+  (`expected 'learn' to be 'do'`, exit 1) and the archive proof (7 tests pass from `measure/archive/`).
+- N-acc-7 (withdrawn): `after.md:75` now states the finding and the fix accurately; the
+  `### Finding F1 fix` section (after.md:79-86) holds the checks and both proofs; commit `e6713ea2f`.
+- N-acc-8 (withdrawn): `measure/tracks.md` lines 54-55 still understate progress but claim no
+  resolution, so A6 stays clean (`The packs sit behind the flag, off by default` matches
+  `lib/rpg/subject-pack-flag.ts:18`, which returns `off` for unset or unknown values); the row is the
+  orchestrator's routine board update at closeout, not a phase defect, so the re-review does not keep it.
+- Commit ledger `f0bee420d..e6713ea2f`: 647566082 (docs: tech-debt.md +1, plan.md +4),
+  1a834c2be (one test file, the routed F1 fix; assertions and expected values unchanged),
+  e6713ea2f (docs: after.md, plan.md). No user-facing file changed after the UX browser review
+  run 11749, so that prerequisite and Green run 11736 both apply unchanged at the audited HEAD.
+- Capture names: `diff <(ls ~/Desktop/handoff/subject-themes/captures | sort) <(printf '%s\n'
+  {math,zhongwen}-{home,lesson,games}-{375,1280}.png zhongwen-sentence-tone-375.png | sort)` exits 0
+  with exactly the 13 required names (A3).
+- captures.md: labeled lines `Manifest result number: 9` (line 40) and `Finished lessons shown: 6`
+  (line 21); the FR-4 disclosure names the sentence, the marks and the 2027-02-01 review start.
+- Task 4.4: `git diff --numstat 0550677c7 -- docs/primary-rpg-skin.md` prints `125	0`, the same
+  against `f6cf019d5` (the base the plan names); additions only, 0 deleted lines.
+- Track path list (base `f6cf019d5`): 234 path lines (231 at round 1 plus one line for each of the
+  three post-review commits re-touching an already-listed file); forbidden grep
+  `Dockerfile|cloudbuild|^\.github/workflows/` exits 1 with no output; `public/rpg/skin.json` count 0.
+- D-25 / AC-13: `task-collection.tsx` and `skin.json` hold empty diffs since `978f60ca9`; the pack
+  tree's porcelain status is empty.
+- Baseline freeze: the baseline folder diff and porcelain status are both empty since `b038dd3ae`.
+- A5: the claim scan over plan.md and after.md exits 1 with no output.
+- Ancestry: `0550677c7` (phase base) and `475e5f245` (Phase 3 accepted HEAD) are ancestors of HEAD.
+- HEAD immutability: `git rev-parse HEAD` printed the audited sha at the start, mid-audit and after
+  the gate chain.
+
+## Live gate reruns (heavy-run, at the audited HEAD)
+
+- Seed refusals: `NODE_ENV=production` exits 1 with `Error: the capture seed refuses
+  NODE_ENV=production` (guard at seed-subject-pack-captures.ts:45, called at :170, before the dynamic
+  database import); `DATABASE_URL=postgresql://postgres:postgres@db.example.com:5432/primary_advantage`
+  exits 1 with `Error: the capture seed refuses the database host "db.example.com"; only a local host
+  is allowed` (guard at :60). PROD-REFUSAL-EXIT:1, REMOTE-REFUSAL-EXIT:1.
+- Real-art compare: exit 0 with `rows compared: 99` (SHA-EXIT:0).
+- PROJECT_TESTS (TESTS-EXIT:0): domain build exit 0; domain test exit 0 (Test Files 209 passed,
+  4 skipped (213); Tests 2696 passed, 19 skipped (2715); 213.54 s); full Primary suite exit 0
+  (Test Files 436 passed (436); Tests 3391 passed (3391); 619.93 s) — the same counts as after.md,
+  the Green run 11764 record and round 1.
+- PROJECT_CHECKS (CHECKS-EXIT:1): check-types exit 0 (the doctor command ran after the `&&` chain);
+  `bash measure/doctor.sh` exits 1 with four PASS lines (A12/A13 guards 6, anti-pattern catalog
+  A1-A15, task markers of 70 active plans, deferred:review-execution) and one failure cause only,
+  the known stale V2 analyzer pin N-acc-3 ("Analyzer input snapshot hash does not match current
+  bytes"), identical to the after.md record. The orchestrator refreshes the pin once at closeout.
+
+## Working-tree note
+
+The checkout holds uncommitted files of other sessions (packages/advantage-play-kit-3d/src/**,
+apps/*/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, untracked scratch files). The Green
+logs recorded the same unrelated dirty paths; the audited content is the committed HEAD and every
+heavy rerun executes against the same tree class. This role edited nothing outside measure/runs/
+and committed nothing.
+
+## Plan updates
+
+The Phase 4 'User Manual Verification' closure edit was attempted with this run's evidence and
+denied by the permission guard (`Permission denied: edit`) of this gate-only role, which writes
+only the supplied result artifact. The exact replacement text is in the handoff; the orchestrator
+applies it and commits it. No plan edit was made by this role.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+run_id: 11770
+status: pass
+track: subject_skin_packs_20261215
+phase: Phase 4: Captures and closeout (phase id P4)
+baseline_sha: 0550677c74fee4c5d68731649dfd1fd8dd381c29
+commits: e6713ea2f (audited HEAD), 1a834c2be (the routed F1 fix, test-only), 647566082 (docs), f0bee420d, 51511a07f, 9bfee1e77, ccff86ce8 (phase commits), 7a9bc0f0a (Task 4.1, ancestor of the baseline)
+tests_run: heavy-run seed refusals PROD exit 1 / REMOTE exit 1 with their exact refusal texts; heavy-run real-art compare exit 0 'rows compared: 99'; heavy-run domain build+test exit 0 (209 files, 2696 passed, 19 skipped); heavy-run primary suite exit 0 (436 files, 3391 passed); heavy-run check-types exit 0; heavy-run doctor exit 1 only on the known N-acc-3 analyzer pin with four PASS guard lines; capture-name diff exit 0 (13 names); capture labeled lines hold; docs numstat 125/0; path-list forbidden grep exit 1 no output, skin.json count 0 over 234 path lines; task-collection.tsx and skin.json empty diffs since 978f60ca9; baseline folder frozen; A5 scan exit 1 no output; literal-track-path grep over apps and packages ts/tsx exit 1 no output
+files: measure/runs/subject_skin_packs_20261215/phase-accept-p4-r2-e6713ea.json, measure/runs/subject_skin_packs_20261215/phase-accept-p4-r2-e6713ea.log (provisional writes refined in place); the plan.md closure edit was denied by the permission guard and is not applied
+plan_updates: the Phase 4 'User Manual Verification' task closure text is ready in the handoff; the permission guard denied this gate-only role the edit, so the orchestrator applies it and commits it
+known_failures: bash measure/doctor.sh exits 1 only on the known stale V2 analyzer pin (N-acc-3), refreshed by the orchestrator once at closeout in a clean worktree
+handoff: F1 is fixed and withdrawn; the orchestrator applies the plan.md closure edit from the handoff (replace the [ ] manual-verification line with [x] plus the run-11770 evidence sub-line) and commits it, updates the tracks.md board row (the withdrawn N-acc-8 wording), refreshes the V2 analyzer pin once in a clean worktree, and can run the closeout archive move (no test holds a literal measure/tracks/subject_skin_packs path, so the move breaks no test); UX-1 to UX-3 and ADV-1 to ADV-5 stay in tech-debt.md with their triggers
+dispositions: none
+END_MEASURE_AGENT_RESULT

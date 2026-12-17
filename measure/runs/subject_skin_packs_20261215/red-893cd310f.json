@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "role": "mid-red",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts (Pass 3B, Tasks 3.12 to 3.15)",
+  "run_id": 11440,
+  "route": "deepseek/deepseek-flash#high",
+  "baseline_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "role_base_sha": "cabd301a5811feae86bb9caba3664564bae33b20",
+  "gate_baseline_used": "cabd301a5811feae86bb9caba3664564bae33b20",
+  "head_sha": "893cd310fd42eb623ec1d7e4fab3e381be3ec92f",
+  "commits": ["893cd310f"],
+  "red_rule": "failing-first. No red_kind line.",
+  "tests": [
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run thai-slot-scan skin-manifest build-subject-packs font-subset",
+      "wrapper": "heavy-run.sh -c",
+      "exit_code": 1,
+      "summary": "4 of 4 files failed on named assertions: 31 tests failed, 11 passed (controls, the shared manifest key scan, the Thai scan rules and the Ink Blot th copy guard). No collection error."
+    }
+  ],
+  "production_files_changed": [],
+  "failing_names_file": "measure/runs/subject_skin_packs_20261215/red-893cd310f.log",
+  "plan_updates": "One Red evidence line under Task 3.15. Task 3.12 stays the only [~] task. No task is [x].",
+  "handoff": "See CONTRACT FOR GREEN in the log. Gate --baseline used the pass base cabd301a5 because the Phase 3 base 978f60c includes the Pass 3A production commits in the non-test path check."
+}

@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+run_id: 11550
+status: pass
+track: subject_skin_packs_20261215
+phase: P3 (round r4)
+phase_base_sha: 978f60ca9
+role_base_sha: 01ea6a93d
+implementation_commit: 9d7a779a3
+plan_evidence_commit: 43a542460b30119b6fa086fbff713c2f07dd4b6f
+head: 43a542460b30119b6fa086fbff713c2f07dd4b6f
+dispositions: A-F3=FIX; B-F4=FIX
+handoff: Removed apps/primary-advantage/scripts/seed-qa-users.ts from the index (75 deletions). The file stays on disk, unchanged. No file of this track references it. Tests: 20 Phase 3 app test files, 362 tests passed, via heavy-run. check-types exit 0. The Phase 3 User Manual Verification task stays open for phase acceptance. Facts changed: none.
+END_MEASURE_AGENT_RESULT

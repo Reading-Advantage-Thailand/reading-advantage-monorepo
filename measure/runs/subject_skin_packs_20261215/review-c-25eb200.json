@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "run_id": 11501,
+  "status": "fail",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "baseline_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "role_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "audited_head_sha": "25eb200ba3dde34d1541365c0db5c8112a25a339",
+  "audited_head_is_head": true,
+  "head_sha": "25eb200ba3dde34d1541365c0db5c8112a25a339",
+  "diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..25eb200ba3dde34d1541365c0db5c8112a25a339",
+  "phase_diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..25eb200ba3dde34d1541365c0db5c8112a25a339",
+  "contract_applicability": "applicable: Phase 3 delivers the subject pack components, the finishedLessons student home contract, PACK_QUEST_TEMPLATES, the teacher quest list and route gate, the scene pack prop, and the font subsets.",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "summary": "Fail with one Blocker: the Noto Sans SC and Noto Sans subsets exist on disk (25620 and 19044 bytes, OFL 1.1, cmap record Missing pinyin letters: 0) but no @font-face, next/font/local call, font-display declaration, or font-family rule loads or applies them, so the browser never fetches them and hanzi and pinyin fall back from Fredoka/Mitr to system fonts (F1). Three Major findings cover keyboard-inaccessible hanzi tap targets in ScriptStack (F2), word cards mounted without a cream tile over the scene backdrop where tone-colour contrast is uncontrolled (F3), and StepBand shape classes that have no CSS rules so all four shapes render identically (F4). Two Nits cover the ~20 px pinyin toggle touch target (F5) and missing accessible names/values plus an unstyled selected tick on home progress and the work surface (F6). The API and route contracts hold: finishedLessons is wired through getStudentHome and previewHomeModel; PACK_QUEST_TEMPLATES, the teacher page gate, and the POST /api/v1/quest 404 gate match D-18 and FR-5; flag-off markup matches the frozen baselines for every off value; no Thai character was added; all 309 Phase 3 app tests, 2693 domain tests, check-types, and the 99-row real-art compare pass.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: apps/primary-advantage/styles/subjects.css:1-19, components/subjects/zhongwen/script-stack.tsx:38-72, and components/subjects/zhongwen/word-card.tsx:12-20 never load or apply the two font subsets. No @font-face rule, next/font/local call, font-display declaration, or font-family rule references noto-sans-sc-subset.woff2 or noto-sans-latin-subset.woff2. Plan.md:41 assigns \"the font rules\" to styles/subjects.css, and FR-4 names Noto Sans CJK SC and Noto Sans as the script faces. At runtime the browser never requests either subset; hanzi and pinyin inherit --cq-font (Fredoka/Mitr, styles/rpg.css:27) and fall back to system fonts. Rationale: the subset files are inert, and the 375 px tone-mark layout check (AC-12) cannot rely on the specified font metrics. Fix: load both subsets with font-display: swap scoped to Zhongwen pack components (for example @font-face in styles/subjects.css plus a subject- font-family rule on the script stack and word card; __tests__/subject-skins/subjects-css.ts:51 already skips @font-face), and add a CSS/markup test that fails when the font rules or family references are absent."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-c: components/subjects/zhongwen/script-stack.tsx:57-63 makes each hanzi a <div onClick> with cursor:pointer and no role, tabIndex, keyboard handler, or accessible name. Keyboard and screen-reader users cannot select a syllable. When the pinyin toggle hides pinyin (lines 43, 51, 54), those users have no way to reveal a syllable's pinyin or gloss (FR-4, D-23; WCAG 2.1.1 and 4.1.2). Fix: render the hanzi control as a <button type=\"button\"> (or add role=\"button\", tabIndex={0}, Enter/Space handling, and an aria-label that names the syllable and its selected state), and add a keyboard test in script-stack.test.tsx.",
+    "F3 [Major] review-c: components/lesson/games/lesson-flashcard-game.tsx:643-649 mounts the word-card strip outside every .cq-panel, directly over the .cq-backdrop image, and components/subjects/zhongwen/word-card.tsx:12 gives the card no background. The tone colours pass WCAG AA on cream #fffbeb (computed 6.46:1 to 7.94:1), but over the fresh-market scene and dark night backdrop they sit on uncontrolled grounds (about 2.1:1 to 2.6:1 against dark ink/backgrounds). theme-zhongwen.md section 6 also specifies a cream sign tile behind each character. Fix: give the strip or each WordCard a cream tile background (for example #fffbeb) so the tone colours keep their checked contrast in day and dark mode, and assert the tile background in word-card.test.tsx.",
+    "F4 [Major] review-c: components/subjects/step-band.tsx:21-30 renders a bare inline <span> with class subject-band--<shape>, but styles/subjects.css:1-19 defines no .subject-band--* rule. Circle, triangle, square, and hexagon therefore render identically as a plain inline highlight behind one digit, with no padding and no shape (FR-2). components/subjects/__tests__/step-band.test.tsx:80-92 checks only the class name and data-shape attribute, so the missing shape styles pass. Fix: add scoped rules for the four shapes (size, padding, and shape via border-radius or clip-path under .subject-band--*) and assert those rules in the CSS text test.",
+    "F5 [Nit] review-c: components/subjects/zhongwen/script-stack.tsx:39-47 styles the pinyin toggle as \"self-start text-sm\" with no padding or min-height. At 375 px its tap height is about 20 px, below the 24 px WCAG 2.5.8 AA minimum and the 44-48 px touch norm of styles/rpg.css:119,255 and components/lesson/lesson-step-rail.tsx:84. Fix: give the toggle min-h-11 or min-h-12 and horizontal padding, and pin the class in script-stack.test.tsx.",
+    "F6 [Nit] review-c: components/subjects/math/bridge-progress.tsx:11-17, components/subjects/zhongwen/painted-signs.tsx:12-20, and components/subjects/math/work-surface.tsx:20-28 expose state only visually or only in data attributes. BridgeProgress renders empty spans with no role, label, or value; PaintedSigns reads as bare numbers \"1 2 3...\" with no group label and no sign surface over the home backdrop; WorkSurface marks tick 7 only with data-selected=\"true\" and no CSS or ARIA state, so neither sighted nor screen-reader users see that 7 is selected. Fix: add an accessible name and value (for example role=\"progressbar\" with aria-valuenow/aria-valuemax or an sr-only \"N of 14 lessons finished\"), a background for the signs, and a visible plus aria-current or aria-label highlight on tick 7."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 25eb200ba3dde34d1541365c0db5c8112a25a339, equal to audited_head_sha. phase_base_sha and role_base_sha are 978f60ca972057131716e0a0fcee7b07eaa13f6b. git log 978f60ca9..25eb200ba lists 24 commits: 15 product/test commits of this track, 8 docs(measure) commits of this track, and 25eb200ba (cloudsql_proxy_key_20261208 closeout, docs only). Product and test code is unchanged since 77aa0f42c (app) and e8b81d399 (plan).",
+    "Path check: git diff --name-status 978f60ca9..25eb200ba -- apps/primary-advantage packages/domain lists 148 paths: Phase 3 components, styles/subjects.css, 10 wired scene files, domain primary-home and primary-quest files, the build script, pack art and fonts, and tests. task-collection.tsx, public/rpg/skin.json, package.json, lockfiles, messages/*.json, and deploy files are untouched.",
+    "Tests: heavy-run.sh ran vitest run pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset -> exit 0, 15 files passed, 309 tests passed.",
+    "Domain and types: heavy-run.sh ran pnpm --dir packages/domain build && pnpm --dir packages/domain test && pnpm --dir apps/primary-advantage check-types -> exit 0; domain 208 files passed (4 skipped), 2693 tests passed (19 skipped); tsc --noEmit exited 0.",
+    "Art compare: heavy-run.sh ran pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art -> exit 0, rows compared: 99.",
+    "F1 font wiring: grep for 'noto-sans|@font-face|font-family|subjects\\.css' and 'woff2|font-display|localFont' across apps/primary-advantage finds no product reference to either subset. styles/subjects.css holds 19 lines (filter rule, day/night swap, five tone colours) and no @font-face or font-family rule. ScriptStack and WordCard set fontSize inline only, so they inherit --cq-font from styles/rpg.css:27. font-subset.test.ts checks file sizes, OFL files, and font-subset.md only, so the missing font loading passes all tests.",
+    "F2 keyboard access: script-stack.tsx:57-63 renders <div data-layer=\"hanzi\" style={{ fontSize: '32px', cursor: 'pointer' }} onClick={...}> with no role, tabIndex, onKeyDown, or aria-label. script-stack.test.tsx:181-216 fires mouse clicks only (fireEvent.click), so keyboard inaccessibility passes.",
+    "F3 tone contrast and surface: node WCAG contrast calculation gives tone 1 #1d4ed8 6.46:1, tone 2 #92400e 6.84:1, tone 3 #115e59 7.31:1, tone 4 #86198f 7.94:1, neutral #4b5563 7.29:1 on cream #fffbeb, matching theme-zhongwen.md section 4. The eight band fill/text pairs compute 6.92:1 to 13.93:1. However, lesson-flashcard-game.tsx:643-649 renders the strip as a sibling before .cq-panel with no background, and word-card.tsx:12 has only layout classes.",
+    "F4 step band shapes: step-band.tsx:26 sets className={subject-band--${band.shape}} on an inline <span> with no padding or display rule. grep of styles/subjects.css finds no .subject-band-- rule, so the four shapes of FR-2 render identically.",
+    "F5 and F6 accessibility details: the pinyin toggle (script-stack.tsx:39-47) has text-sm and no padding/min-height (~20 px height). BridgeProgress spans are empty with no ARIA role/value; PaintedSigns spans hold bare numbers over the home backdrop; WorkSurface tick 7 has data-selected=\"true\" with no matching CSS rule or ARIA state.",
+    "API and contract checks: packages/domain/src/primary-home/contracts.ts:32 adds finishedLessons as a required nonnegative integer, matching the Red contract in primary-home.test.ts:226 and strategy 5.8. Both producers (home.ts:97 and lib/student-view.ts:127) return it, and StudentHome is consumed server-side only in student/home/page.tsx. home.ts:77-87 filters student_id, joins users for school_id, and checks completed=true OR status='COMPLETED' without an articles join. packages/domain/src/primary-quest/pack-templates.ts exports PACK_QUEST_TEMPLATES with import type; templates.ts resolves shared first then pack lists; teacher/quest/page.tsx:57 appends pack templates only for the active pack; questController.ts:31-42 rejects ink-blot-raid with QuestError('TEMPLATE_NOT_FOUND', 404) unless the flag is zhongwen, and voice-route.ts:23 maps that to HTTP 404 { error: 'TEMPLATE_NOT_FOUND' }.",
+    "Flag-off identity and i18n: flag-off-identity.test.tsx passes for undefined, 'off', '', 'bogus', 'Math', 'math ', and 'ZHONGWEN' against the three frozen baselines. git diff 978f60ca9..25eb200ba | grep -P '^\\+.*[\\x{0E00}-\\x{0E7F}]' found no added Thai character. No browser capture or WebBridge run was performed; Phase 4 owns captures and UX browser review."
+  ],
+  "commands": [
+    "git rev-parse HEAD 978f60ca9 -> 25eb200ba3dde34d1541365c0db5c8112a25a339 and 978f60ca972057131716e0a0fcee7b07eaa13f6b; git log --oneline 978f60ca9..25eb200ba -> 24 commits",
+    "git diff --name-status 978f60ca9..25eb200ba -- apps/primary-advantage packages/domain -> 148 paths, no change to task-collection.tsx, skin.json, package.json, lockfiles, messages/*.json, or deploy files",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir /home/daniebo/Desktop/reading-advantage-monorepo/apps/primary-advantage exec vitest run pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset' -> exit 0, 15 files passed, 309 tests passed",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir /home/daniebo/Desktop/reading-advantage-monorepo/packages/domain build && pnpm --dir /home/daniebo/Desktop/reading-advantage-monorepo/packages/domain test && pnpm --dir /home/daniebo/Desktop/reading-advantage-monorepo/apps/primary-advantage check-types' -> exit 0, 2693 domain tests passed (19 skipped), tsc --noEmit clean",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir /home/daniebo/Desktop/reading-advantage-monorepo/apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art' -> exit 0, rows compared: 99",
+    "grep -rn -E 'noto-sans|@font-face|font-family|woff2|font-display|localFont' apps/primary-advantage -> no product reference to either subset font",
+    "git diff 978f60ca9..25eb200ba -- apps/primary-advantage packages/domain | grep -n -P '^\\+.*[\\x{0E00}-\\x{0E7F}]' -> exit 1, no added Thai characters",
+    "node -e (WCAG 2.x relative luminance contrast) -> tones on #fffbeb: 6.46, 6.84, 7.31, 7.94, 7.29; tones vs dark #1c1917: 2.61, 2.47, 2.31, 2.12, 2.31; eight band pairs: 6.92 to 13.93",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --role review-c --file measure/runs/subject_skin_packs_20261215/review-c-25eb200.json -> exit 0, PASS: audit result is valid",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role review-c --track subject_skin_packs_20261215 --phase 'Phase 3: Components, art and fonts' --baseline 978f60ca972057131716e0a0fcee7b07eaa13f6b --result-file measure/runs/subject_skin_packs_20261215/review-c-25eb200.json --log-file measure/runs/subject_skin_packs_20261215/review-c-25eb200.log --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -> exit 1: FAIL: audit status must be pass, got 'fail' (F1); FAIL: current phase still has 1 non-deferred incomplete tasks (plan.md:165 manual verification)"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/review-c-25eb200.json",
+    "measure/runs/subject_skin_packs_20261215/review-c-25eb200.log"
+  ],
+  "files_audited": [
+    "apps/primary-advantage/styles/subjects.css",
+    "apps/primary-advantage/components/rpg/scene.tsx",
+    "apps/primary-advantage/lib/rpg/places.ts",
+    "apps/primary-advantage/components/subjects/step-band.tsx",
+    "apps/primary-advantage/components/subjects/math/work-surface.tsx",
+    "apps/primary-advantage/components/subjects/math/bridge-progress.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/script-stack.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/word-card.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/painted-signs.tsx",
+    "apps/primary-advantage/components/lesson/lesson-card.tsx",
+    "apps/primary-advantage/components/lesson/lesson-progress-bar.tsx",
+    "apps/primary-advantage/components/lesson/lesson-step-rail.tsx",
+    "apps/primary-advantage/components/lesson/task/task-reading.tsx",
+    "apps/primary-advantage/components/lesson/task/task-vocabulary-game.tsx",
+    "apps/primary-advantage/components/lesson/games/lesson-flashcard-game.tsx",
+    "apps/primary-advantage/components/lesson/task/task-vocabulary-flashcards.tsx",
+    "apps/primary-advantage/components/lesson/task/task-sentence-flashcards.tsx",
+    "apps/primary-advantage/app/[locale]/(student)/student/home/page.tsx",
+    "apps/primary-advantage/app/[locale]/teacher/quest/page.tsx",
+    "apps/primary-advantage/server/controllers/questController.ts",
+    "apps/primary-advantage/app/api/v1/quest/route.ts",
+    "apps/primary-advantage/lib/voice-route.ts",
+    "apps/primary-advantage/lib/student-view.ts",
+    "apps/primary-advantage/lib/rpg/subject-packs/zhongwen-sample.ts",
+    "apps/primary-advantage/scripts/build-subject-packs.ts",
+    "packages/domain/src/primary-home/contracts.ts",
+    "packages/domain/src/primary-home/home.ts",
+    "packages/domain/src/primary-quest/pack-templates.ts",
+    "packages/domain/src/primary-quest/templates.ts",
+    "packages/domain/src/primary-quest/index.ts",
+    "measure/tracks/subject_skin_packs_20261215/spec.md",
+    "measure/tracks/subject_skin_packs_20261215/plan.md",
+    "measure/tracks/subject_skin_packs_20261215/test-strategy.md",
+    "measure/tracks/subject_skin_packs_20261215/font-subset.md",
+    "measure/tracks/subject_skin_packs_20261215/art-files.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "FR-4 and plan.md:41 (font rules): styles/subjects.css and the Zhongwen components never load or apply noto-sans-sc-subset.woff2 or noto-sans-latin-subset.woff2, and declare no font-display; see F1"
+  ],
+  "prod_wiring_violations": [
+    "FR-4 font wiring: the two subset files under public/rpg/subjects/zhongwen/fonts/ are unreachable at runtime because no stylesheet or next/font loader references them; see F1"
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "Home progress, quest gating, scene fallback, and flag-off identity match the spec and pass 309 app tests and 2693 domain tests, but styles/subjects.css:1-19 never loads the FR-4 fonts, script-stack.tsx:57-63 is not keyboard-operable, and step-band.tsx:26 has no shape CSS."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "The 309 Phase 3 tests assert markup, data attributes, and API gates well (including flag-off baseline equality and 404 route rejection), but font-subset.test.ts checks only file sizes/records, step-band.test.tsx:80-92 checks only class names, and script-stack.test.tsx:189 clicks a div with no keyboard case."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 978f60ca9..25eb200ba shows only planned Phase 3 files; task-collection.tsx, public/rpg/skin.json, messages/*.json, package.json, lockfiles, and deploy files are unchanged."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim cites file:line or a command result: heavy-run vitest 309 pass, domain 2693 pass, tsc exit 0, rows compared: 99, grep of font references, and computed WCAG contrast ratios."
+    }
+  ]
+}

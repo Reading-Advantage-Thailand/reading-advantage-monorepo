@@ -1,0 +1,56 @@
+MEASURE_AGENT_RESULT
+role: green
+run_id: 11505
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+status: pass
+phase_base_sha: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+role_base_sha: 25eb200ba3dde34d1541365c0db5c8112a25a339
+implementation_commits: d87665e49 (B-F1), e6d342be6 (B-F2), 8c807126f (B-F3), a91529193 (A-F1, A-F2, C-F1 to C-F6)
+plan_evidence_commit: e2f0f2809429bd22328220da30e71914066f6a9f
+final_head: e2f0f2809429bd22328220da30e71914066f6a9f
+tasks_flipped_x: "Task: Remediate review round r3" (commits d87665e49, e6d342be6, 8c807126f, a91529193)
+tasks_flipped_b: none
+user_manual_verification_task: left unchecked, untouched
+new_files:
+  - packages/domain/src/__tests__/primary-home-no-school.test.ts
+  - apps/primary-advantage/scripts/__tests__/build-subject-packs-symlinks.test.ts
+  - apps/primary-advantage/server/controllers/__tests__/questController.pack-flag-role.test.ts
+  - apps/primary-advantage/__tests__/subject-skins/subject-css-r3.test.ts
+  - apps/primary-advantage/components/subjects/__tests__/subject-a11y-r3.test.tsx
+changed_files:
+  - packages/domain/src/primary-home/home.ts
+  - apps/primary-advantage/scripts/build-subject-packs.ts
+  - apps/primary-advantage/styles/subjects.css
+  - apps/primary-advantage/__tests__/subject-skins/subjects-css.ts (helper: parseFontFaces, findRuleWithSelector added)
+  - apps/primary-advantage/components/subjects/math/bridge-progress.tsx
+  - apps/primary-advantage/components/subjects/math/work-surface.tsx
+  - apps/primary-advantage/components/subjects/zhongwen/painted-signs.tsx
+  - apps/primary-advantage/components/subjects/zhongwen/script-stack.tsx
+  - apps/primary-advantage/components/subjects/zhongwen/word-card.tsx
+  - measure/tracks/subject_skin_packs_20261215/plan.md
+dispositions: none
+red_proof:
+  - primary-home-no-school: 1 of 3 failed before the fix (params held an empty string for users.school_id)
+  - build-subject-packs-symlinks: 5 of 6 failed before the fix (control passed)
+  - subject-css-r3 and subject-a11y-r3: 33 of 38 failed before the fix
+  - questController.pack-flag-role: passes at once; it closes a test gap (B-F3), not a code defect
+gates:
+  - pnpm --dir packages/domain build: exit 0
+  - pnpm --dir packages/domain test: exit 0, 209 files passed (4 skipped), 2696 tests passed (19 skipped)
+  - 15 Phase 3 app test files + 2 new app files (vitest, heavy-run): exit 0, 19 files, 356 tests passed
+  - pnpm --dir apps/primary-advantage check-types: exit 0
+  - eslint on changed app and domain files: exit 0
+  - pnpm --dir apps/primary-advantage test (full): exit 0, 432 files, 3366 tests passed
+  - build-subject-packs.ts --from ~/Desktop/handoff/subject-themes/art --check-sha256: exit 0, "rows compared: 99"
+    (the --from path of the brief, subject-themes without /art, has no manifest.tsv; the plan command uses /art)
+  - copy run into a temp folder: diff -r -x fonts against public/rpg/subjects shows no difference
+facts_changed: none (no price, date, status, number, or name moved)
+notes:
+  - Thai: no Thai character added; the new aria strings are English.
+  - No dependency, no hash field, public/rpg/skin.json unchanged, no Dockerfile, cloudbuild, or workflow file touched.
+  - Unrelated dirty files (next-env.d.ts, www AGENTS.md, advantage-play-kit-3d src, untracked paths) were left alone and not staged.
+  - Extra rules beyond the brief, same finding C-F6/C-F3: .subject-painted-sign cream tile; .subject-script and .subject-work-surface set an explicit dark text colour on their cream grounds.
+  - Hanzi button has no aria-label and no aria-pressed: its name is its hanzi text, and a pressed state would change the hanzi markup on tap, which an existing Red test forbids.
+  - This log is not committed; the orchestrator runs role-gate with --log-file.
+END_MEASURE_AGENT_RESULT

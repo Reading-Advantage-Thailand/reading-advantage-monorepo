@@ -1,0 +1,14 @@
+Phase acceptance result for Phase 3: Components, art and fonts (run_id 11592). Audited HEAD 475e5f245f867e2e1af5eb42d6385d5790b9b6aa; phase base 978f60ca972057131716e0a0fcee7b07eaa13f6b; reviewed HEAD 43a542460b30119b6fa086fbff713c2f07dd4b6f. The result JSON beside this log holds the full evidence.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+commits: none by this role (gate-only; the plan closure edit is an uncommitted working-tree change handed to the orchestrator, N-acc-5)
+tests_run: domain build+test exit 0 (209 files, 2696 passed, 19 skipped); primary full suite exit 0 (436 files, 3391 tests); check-types exit 0; doctor exit 1 on the known stale V2 analyzer pin only (four guard steps PASS, N-acc-3); real-art compare exit 0 'rows compared: 99'; Pass 3A list exit 0 (12 files, 270 tests); Pass 3B list exit 0 (7 files, 61 tests)
+files_changed: measure/runs/subject_skin_packs_20261215/phase-accept-p3-475e5f2.json, measure/runs/subject_skin_packs_20261215/phase-accept-p3-475e5f2.log, measure/tracks/subject_skin_packs_20261215/plan.md (working-tree edit: the Phase 3 manual verification line closed [x] with agent-record evidence; commit denied twice by role permission)
+plan_updates: Phase 3 'User Manual Verification' task marked [x] with the evidence this run produced; reviews A/B/C and adversarial pass records and ADV-1 to ADV-5 tech-debt routing verified against HEAD
+known_failures: measure/doctor.sh exits 1 only on 'Analyzer input snapshot hash does not match current bytes' (the recorded N-acc-3 stale V2 analyzer pin; the orchestrator refreshes it once at closeout)
+handoff: Phase 3 is accepted at 475e5f245. The orchestrator commits plan.md (one measure-only docs commit) before Phase 4 starts. Phase 4 owns the twelve captures, the tone-mark crop, the browser review, the design authority sections and the T4.5 gates. The tracks.md row still says the reviews are pending a model route (N-acc-4); update it with the acceptance. ADV-5's stale boss-art wording stays per the late-finding stop rule (N-acc-6).
+END_MEASURE_AGENT_RESULT

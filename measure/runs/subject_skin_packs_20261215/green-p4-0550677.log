@@ -1,0 +1,147 @@
+Measure Jr Green log (run_id 11736)
+
+Track: subject_skin_packs_20261215
+Phase: Phase 4: Captures and closeout (phase id P4, Tasks 4.2 to 4.5)
+Role: jr-green
+Route: deepseek/deepseek-flash#high
+Red model: none (Phase 4 has no Red role, deviation recorded in test-strategy.md line 50)
+Coder model: none (no coder delegated)
+Phase base sha: 0550677c74fee4c5d68731649dfd1fd8dd381c29
+Role base sha: 0550677c74fee4c5d68731649dfd1fd8dd381c29 (git rev-parse HEAD before work matched)
+Head before work: 0550677c74fee4c5d68731649dfd1fd8dd381c29
+Head after work: f0bee420d62a424ee1df31b83206af8587fe12ee
+
+Committed Red change check:
+- Phase 4 has no Red role and no Red test commit (test-strategy.md line 50: tooling, capture and document tasks).
+- Task 4.1 commits 7a9bc0f0a and 0550677c7 sit at or before phase_base_sha, not inside phase_base_sha..HEAD.
+- Commits inside phase_base_sha..HEAD are this role's four commits: ccff86ce8, 9bfee1e77, 51511a07f, f0bee420d.
+- No committed Red test was edited. No test file was changed in Phase 4.
+
+Dirty-path classification at start:
+- Relevant: measure/tracks/subject_skin_packs_20261215/plan.md held only the carried [~] mark on Task 4.2 from the cancelled Green run; kept and committed in the plan commit f0bee420d.
+- Unrelated work preserved and untouched: apps/*/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, packages/advantage-play-kit-3d/src/**, apps/primary-advantage/cloudbuild-backfill.yaml, apps/primary-advantage/scripts/seed-qa-users.ts, docs/deployment/tutor-switch-brief.md, and other untracked paths. Staged by path only.
+- No unstaged or staged files of this role remain.
+
+Targeted commands before Green implementation:
+- Real-art compare via heavy-run: `pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art` exited 0 and printed `rows compared: 99`.
+- Mismatch proof on a scratchpad copy `/tmp/opencode/art-mismatch` with one byte changed in `math/backdrops/carpenter-yard-landscape-day.webp`: `--check-sha256 --from /tmp/opencode/art-mismatch` exited 1 with `error: math/backdrops/carpenter-yard-landscape-day.webp: sha256 differs from the manifest`. The real art folder was not edited.
+- Existing local DB at port 55432 matched the Task 4.1 seed record: 6 capture assignments with description `subject-skin-pack-capture`, 6 COMPLETED student_assignments for `ploy`, progress rows 21 (step 3) and 71 (step 10).
+
+Implementation (no Red test edited; no coder delegated):
+- ccff86ce8: captures.md update for Tasks 4.2 and 4.3 (capture table, data-place, backdrop basename, manifest result number 9, dark filter values, mismatch proof, Zhongwen sentence crop note).
+- 9bfee1e77: docs/primary-rpg-skin.md section 7 additions only (125 insertions, 0 deletions): four bands, work surface under rule 4, script stack, tone colours, preview flag, pack art build carve-out naming the asset rule at lines 122-124.
+- 51511a07f: measure/tracks/subject_skin_packs_20261215/after.md plus refreshed measure/generated/architecture.json and measure/generated/routes.md from `bash measure/generate.sh`.
+- f0bee420d: plan.md closure of Tasks 4.2 to 4.5 with evidence and commit shas; Phase 4 User Manual Verification left unchecked.
+
+Implementation run (production preview, inside heavy-run):
+- Build: `DATABASE_URL=postgresql://postgres:postgres@localhost:55432/primary_advantage DIRECT_DATABASE_URL=postgresql://postgres:postgres@localhost:55432/primary_advantage SUBJECT_SKIN_PACK=math pnpm --dir apps/primary-advantage build` exited 0.
+- Servers: same production build started with `next start` inside heavy-run; `SUBJECT_SKIN_PACK=math` port 3211, `SUBJECT_SKIN_PACK=zhongwen` port 3212, `SUBJECT_SKIN_PACK=off` port 3213. No next dev.
+- Browser: Playwright 1.61.0 headless Chromium via heavy-run; signed in as student `ploy` at `/en/auth/signin`; intro marker set in browser localStorage.
+- Twelve captures at 375x812 and 1280x900 in ~/Desktop/handoff/subject-themes/captures/:
+  - math-home-375.png, math-home-1280.png: route /en/student/home, data-place guild-hall, basenames market-square-portrait-day.webp, market-square-landscape-day.webp.
+  - math-lesson-375.png, math-lesson-1280.png: route /en/student/lesson/bceb7fb5-5e93-4fa6-8108-1787f351ec80 (step 3), data-place clearing, basenames carpenter-yard-portrait-day.webp, carpenter-yard-landscape-day.webp.
+  - math-games-375.png, math-games-1280.png: route /en/student/lesson/99c7a5ab-e46b-4cd4-aecf-7e3fa7b74fd2 (step 10, lesson vocabulary game), data-place arena, basenames arena-p.webp, arena-d.webp (Math has no arena mapping: live fallback proof).
+  - zhongwen-home-375.png, zhongwen-home-1280.png: data-place guild-hall, basenames shophouse-lane-portrait-day.webp, shophouse-lane-landscape-day.webp.
+  - zhongwen-lesson-375.png, zhongwen-lesson-1280.png: data-place clearing, basenames shophouse-lane-portrait-day.webp, shophouse-lane-landscape-day.webp.
+  - zhongwen-games-375.png, zhongwen-games-1280.png: data-place arena, basenames fresh-market-portrait-day.webp, fresh-market-landscape-day.webp.
+- Crop: zhongwen-sentence-tone-375.png, 343x520 element crop of [data-testid="script-column"] at 375x812, sits beside the twelve captures (13 files). Rendered DOM text pinyin wǒ xǐ huan chī mǐ fàn, hanzi 我 喜 欢 吃 米 饭; marks checked in DOM codepoints and in the crop.
+- Dark checks with html dark class: pack night img computed filter `none` for math and zhongwen at both widths (day picture display none, night picture display block). Flag-off home base dark filter of backdrop img: `brightness(0.55) saturate(0.85)` at both widths, one picture, no pack class, guild-hall-p.webp / guild-hall-d.webp.
+
+Gates:
+- Green gate (a): production refusal via heavy-run exited 1 with `Error: the capture seed refuses NODE_ENV=production`; remote host DATABASE_URL=postgresql://postgres:postgres@db.example.com:5432/primary_advantage exited 1 with `Error: the capture seed refuses the database host "db.example.com"; only a local host is allowed`.
+- Green gate (b): `diff <(ls ~/Desktop/handoff/subject-themes/captures | sort) <(printf '%s\n' {math,zhongwen}-{home,lesson,games}-{375,1280}.png zhongwen-sentence-tone-375.png | sort)` exited 0, printed nothing; folder count 13.
+- Green gate (c): captures.md holds `Manifest result number: 9` and `Finished lessons shown: 6`.
+- `bash measure/doctor.sh`: exit 1 on the known stale V2 analyzer pin (N-acc-3). Exact output:
+PASS: A12/A13 guard declarations and archive directories verified (6 guards)
+PASS: measure anti-pattern catalog exists with A1-A15
+PASS: all active track plans use only [ ], [~], [x], or [b] task markers (70 plans checked)
+PASS: executed review tracks are not fully blocked by deferred:review-execution
+$ pnpm --filter @reading-advantage/architecture-enforcement exec tsx src/architecture-check-cli.ts
+Architecture check failed: V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes
+undefined
+/home/daniebo/Desktop/reading-advantage-monorepo/packages/architecture-enforcement:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 2: tsx src/architecture-check-cli.ts
+[ELIFECYCLE] Command failed with exit code 1.
+ARCHITECTURE: step 4 exits 1; this is a tool failure, not a boundary verdict
+DOCTOR: the architecture step did not produce a boundary verdict; the gate exits 1
+- No file under packages/architecture-enforcement was changed in this role; the orchestrator refreshes the pin once after the final code commit using a clean worktree.
+- `bash measure/generate.sh`: exit 0, `Generated measure/generated/architecture.json and measure/generated/routes.md`.
+- `pnpm --dir packages/domain build`: exit 0.
+- `pnpm --dir packages/domain test`: exit 0, 209 files passed, 4 skipped; 2696 tests passed, 19 skipped.
+- `pnpm --dir apps/primary-advantage test`: exit 0, 436 files passed, 3391 tests passed; failing test names: none, same as baseline.md (none, 0 failed). Ran at 9bfee1e77 before after.md was written.
+- After after.md and plan.md updates: targeted scans `pnpm --dir apps/primary-advantage exec vitest run thai-slot-scan skin-manifest spec-table-cross-check font-subset` via heavy-run exited 0, 5 files, 39 tests passed; `thai-slot-scan-adversarial` exited 0, 1 file, 5 tests passed.
+- `pnpm --dir apps/primary-advantage check-types`: exit 0.
+- Track path list from base f6cf019d5bd169bded3e2fba6ce3d37392a5f71f at f0bee420d:
+  - `printf '%s\n' "$P" | grep -E 'Dockerfile|cloudbuild|^\.github/workflows/'` exited 1 with no output.
+  - `printf '%s\n' "$P" | grep -c 'public/rpg/skin.json'` printed 0 and exited 1.
+  - `git diff --numstat f6cf019d5bd169bded3e2fba6ce3d37392a5f71f -- docs/primary-rpg-skin.md` printed `125	0` (0 deleted lines).
+  - `rg -n 'PASS=[0-9]+.*FAIL=0|all checks pass' plan.md after.md` exited 1 with no output.
+  - shared manifest diff vs base prints nothing.
+- Manifest sizes: shared skin.json 2960 lines, 66898 bytes, 244 entries, version 1.2.0 (unchanged); math pack-manifest.json 7959 bytes, 38 entries; zhongwen pack-manifest.json 8085 bytes, 38 entries.
+- Registry measure/tracks.md untouched and still says the packs sit behind the flag, off by default. Track not archived. No Thai character added. No dependency or lockfile change. Captures live outside the repo and are not committed.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+run_id: 11736
+status: pass
+track: subject_skin_packs_20261215
+phase: Phase 4: Captures and closeout (phase id P4)
+phase_base_sha: 0550677c74fee4c5d68731649dfd1fd8dd381c29
+role_base_sha: 0550677c74fee4c5d68731649dfd1fd8dd381c29
+implementation_commits: ccff86ce8 (Tasks 4.2 and 4.3), 9bfee1e77 (Task 4.4), 51511a07f (Task 4.5)
+plan_evidence_commit: f0bee420d62a424ee1df31b83206af8587fe12ee
+final_head: f0bee420d62a424ee1df31b83206af8587fe12ee
+tasks_flipped_x: "Task 4.2" (ccff86ce8), "Task 4.3" (ccff86ce8), "Task 4.4" (9bfee1e77), "Task 4.5" (51511a07f)
+tasks_flipped_b: none
+user_manual_verification_task: "Measure - User Manual Verification 'Phase 4: Captures and closeout'" left [ ] and untouched
+new_files:
+  - measure/tracks/subject_skin_packs_20261215/after.md
+new_files_outside_repo:
+  - ~/Desktop/handoff/subject-themes/captures/math-home-375.png
+  - ~/Desktop/handoff/subject-themes/captures/math-home-1280.png
+  - ~/Desktop/handoff/subject-themes/captures/math-lesson-375.png
+  - ~/Desktop/handoff/subject-themes/captures/math-lesson-1280.png
+  - ~/Desktop/handoff/subject-themes/captures/math-games-375.png
+  - ~/Desktop/handoff/subject-themes/captures/math-games-1280.png
+  - ~/Desktop/handoff/subject-themes/captures/zhongwen-home-375.png
+  - ~/Desktop/handoff/subject-themes/captures/zhongwen-home-1280.png
+  - ~/Desktop/handoff/subject-themes/captures/zhongwen-lesson-375.png
+  - ~/Desktop/handoff/subject-themes/captures/zhongwen-lesson-1280.png
+  - ~/Desktop/handoff/subject-themes/captures/zhongwen-games-375.png
+  - ~/Desktop/handoff/subject-themes/captures/zhongwen-games-1280.png
+  - ~/Desktop/handoff/subject-themes/captures/zhongwen-sentence-tone-375.png
+changed_files:
+  - measure/tracks/subject_skin_packs_20261215/captures.md
+  - docs/primary-rpg-skin.md (125 additions, 0 deletions)
+  - measure/tracks/subject_skin_packs_20261215/plan.md
+  - measure/generated/architecture.json
+  - measure/generated/routes.md
+dispositions: none
+red_proof: no Red role in Phase 4 (deviation recorded in test-strategy.md line 50); no Red test commit; targeted commands were the art compare, mismatch proof, capture seed guard and capture-name checks.
+targeted_command_output:
+  - real-art compare: exit 0, `rows compared: 99`
+  - mismatch scratchpad copy: exit 1, `error: math/backdrops/carpenter-yard-landscape-day.webp: sha256 differs from the manifest`
+  - capture names diff: exit 0, no output; 13 files
+  - production refusal: exit 1, `Error: the capture seed refuses NODE_ENV=production`
+  - remote host refusal: exit 1, `Error: the capture seed refuses the database host "db.example.com"; only a local host is allowed`
+gates:
+  - bash measure/doctor.sh: exit 1, known stale V2 analyzer pin (N-acc-3); exact output in after.md; packages/architecture-enforcement untouched; orchestrator refresh pending
+  - bash measure/generate.sh: exit 0
+  - pnpm --dir packages/domain build: exit 0
+  - pnpm --dir packages/domain test: exit 0, 209 files passed (4 skipped), 2696 tests passed (19 skipped)
+  - pnpm --dir apps/primary-advantage test: exit 0, 436 files, 3391 tests passed; failing names none, same as baseline.md
+  - pnpm --dir apps/primary-advantage check-types: exit 0
+  - targeted scans with after.md and plan.md present: exit 0, 5 files, 39 tests; thai-slot-scan-adversarial exit 0, 5 tests
+  - track path list forbidden grep: exit 1, no output; public/rpg/skin.json count 0 (exit 1)
+  - docs diff numstat: 125 additions, 0 deleted lines
+  - A5 claim scan: exit 1, no output
+  - shared manifest: 2960 lines, 66898 bytes, 244 entries, version 1.2.0, unchanged
+  - pack manifests: math 7959 bytes 38 entries; zhongwen 8085 bytes 38 entries
+facts_changed: none (no price, date, status, number, or name moved; manifest result note records the manifest value 9 and marks the plan text of 5 stale)
+notes:
+  - Plan text of Task 4.2 that says the highest manifest result is 5 on 2026-12-15 is stale; the highest result of both manifests is 9 (math 5, zhongwen 9), recorded as `Manifest result number: 9` in captures.md and in the plan evidence.
+  - Production preview ran through heavy-run; build once and next start per flag (math, zhongwen, off). Playwright captured the screens with the intro gate marker set.
+  - Thai text: none new. No dependency, no lockfile change, no Dockerfile, no cloudbuild, no workflow file, no shared skin.json change.
+  - Unrelated dirty paths were left alone and not staged. No push ran.
+handoff: Phase 4 tasks 4.2 to 4.5 are complete at HEAD f0bee420d62a424ee1df31b83206af8587fe12ee. The thirteen captures and the Zhongwen tone-mark crop sit in ~/Desktop/handoff/subject-themes/captures/ outside the repo; captures.md names each file, width, route, data-place, backdrop basename, manifest result number 9 and the dark filter values. docs/primary-rpg-skin.md gains section 7 as additions only. after.md records the gate exit codes and manifest sizes; bash measure/doctor.sh exits 1 only on the known stale V2 analyzer pin (N-acc-3), which the orchestrator refreshes once after the final code commit in a clean worktree. The Phase 4 User Manual Verification task stays open for phase acceptance.
+END_MEASURE_AGENT_RESULT

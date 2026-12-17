@@ -1,0 +1,55 @@
+# Green remediation of Phase 4 finding F1 — subject skin packs
+
+Track: `subject_skin_packs_20261215`. Run 11764. Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash.
+Role base sha: `647566082c5f88fcf8e571835b2cddadb4220ccf`. Phase base sha: `0550677c74fee4c5d68731649dfd1fd8dd381c29`.
+Finding source: `measure/runs/subject_skin_packs_20261215/phase-accept-p4-6475660.json` (F1, Blocker).
+
+## What changed
+
+`apps/primary-advantage/__tests__/subject-skins/spec-table-cross-check.test.ts` read the spec through a
+literal path (`measure/tracks/subject_skin_packs_20261215/spec.md`). The file now reads the spec through
+`resolveTrackDir(SUBJECT_SKIN_TRACK_ID)` from `apps/primary-advantage/__tests__/subject-skins/render-pages.tsx`,
+the helper the other three track-reading tests use. The literal path and the literal comment are gone.
+The assertions, the expected values and the table names are unchanged.
+
+The record in `measure/tracks/subject_skin_packs_20261215/after.md` line 75 is corrected, and a new section
+`### Finding F1 fix` holds the checks of this round. `plan.md` Task 4.5 gains one evidence line that names
+finding F1 and commit `1a834c2be`. The Phase 4 User Manual Verification task stays `[ ]`.
+
+## Commands
+
+- `grep -rn "measure/tracks/subject_skin_packs" apps/primary-advantage/__tests__ apps/primary-advantage/lib` -> exit 1, no output. The same grep over every `*.ts` and `*.tsx` file of `apps` and `packages` -> exit 1, no output.
+- `pnpm --dir apps/primary-advantage exec vitest run spec-table-cross-check` -> exit 0, 1 file, 7 tests passed.
+- `pnpm --dir apps/primary-advantage exec eslint __tests__/subject-skins/spec-table-cross-check.test.ts` -> exit 0.
+- Mutation proof: the Math family cell of base step 3 in the FR-2 step table read `Do` instead of `Learn`; the test exited 1 with `AssertionError: math step 3 holds the family of the spec: expected 'learn' to be 'do'`. The spec file was restored; `git status --porcelain` over the track folder printed nothing.
+- Archive proof: the active track folder was moved aside and a copy was placed at `measure/archive/subject_skin_packs_20261215/`; the test exited 0 with 7 tests passed. The active folder was restored and the archive copy was removed.
+- `heavy-run.sh -c 'pnpm --dir apps/primary-advantage test'` -> exit 0, 436 files passed, 3391 tests passed, duration 571.93 s. The count matches the count in `after.md`.
+- `heavy-run.sh -c 'pnpm --dir apps/primary-advantage check-types'` -> exit 0.
+- `heavy-run.sh -c 'bash measure/doctor.sh'` -> exit 1 with the four structural guard steps passing and the known stale V2 analyzer pin (N-acc-3) as the only failure cause.
+- `rg -n 'PASS=[0-9]+.*FAIL=0|all checks pass' plan.md after.md` -> exit 1, no output (A5).
+
+## Unrelated work preserved
+
+The dirty paths of other sessions were left untouched: `apps/*/next-env.d.ts`, `apps/www-reading-advantage/AGENTS.md`,
+`packages/advantage-play-kit-3d/src/**`, `apps/primary-advantage/cloudbuild-backfill.yaml`,
+`apps/primary-advantage/scripts/seed-qa-users.ts`, `docs/deployment/tutor-switch-brief.md`, and the untracked scratch folders.
+
+MEASURE_AGENT_RESULT
+role: green
+status: pass
+run_id: 11764
+track: subject_skin_packs_20261215
+phase: Phase 4: Captures and closeout (P4)
+phase_base_sha: 0550677c74fee4c5d68731649dfd1fd8dd381c29
+role_base_sha: 647566082c5f88fcf8e571835b2cddadb4220ccf
+green_head_sha: e6713ea2f3bec3526ba7ba5ca6807edbd1afa877
+commits: 1a834c2be (implementation: test reads the spec through resolveTrackDir); e6713ea2f (plan evidence: after.md correction and plan.md evidence line)
+finding: F1 (phase-acceptance, run 11756) — spec-table-cross-check.test.ts held the literal track path
+tests_run: vitest run spec-table-cross-check (exit 0, 1 file, 7 tests); eslint __tests__/subject-skins/spec-table-cross-check.test.ts (exit 0); heavy-run pnpm --dir apps/primary-advantage test (exit 0, 436 files, 3391 tests); heavy-run pnpm --dir apps/primary-advantage check-types (exit 0); heavy-run bash measure/doctor.sh (exit 1, known N-acc-3 analyzer pin only); grep for the literal track path over apps/primary-advantage/__tests__ and apps/primary-advantage/lib (exit 1, no output); rg A5 claim scan over plan.md and after.md (exit 1, no output)
+files_changed: apps/primary-advantage/__tests__/subject-skins/spec-table-cross-check.test.ts; measure/tracks/subject_skin_packs_20261215/after.md; measure/tracks/subject_skin_packs_20261215/plan.md
+new_files: none
+plan_updates: Task 4.5 keeps its `[x]` marker and gains one evidence line under it that names finding F1 and commit 1a834c2be. No task moved to `[b]`. The Phase 4 User Manual Verification task stays `[ ]` for the acceptance rerun. No task was flipped to `[x]` by this round.
+known_failures: bash measure/doctor.sh exits 1 on the known stale V2 analyzer pin (N-acc-3, "Analyzer input snapshot hash does not match current bytes"); the four structural guard steps pass. No file under packages/architecture-enforcement/ changed in this role; the orchestrator refreshes the pin at closeout in a clean worktree.
+handoff: F1 is fixed. The file apps/primary-advantage/__tests__/subject-skins/spec-table-cross-check.test.ts reads the spec through resolveTrackDir(SUBJECT_SKIN_TRACK_ID) from apps/primary-advantage/__tests__/subject-skins/render-pages.tsx, so the closeout archive move breaks no test. The literal track path and the literal header comment are gone; the grep over apps/primary-advantage/__tests__ and apps/primary-advantage/lib prints nothing, and the same grep over every ts and tsx file of apps and packages prints nothing. The assertions and the expected values are unchanged, so the test still fails when a spec table cell changes (mutation proof: the Math family cell of base step 3 read Do; the test exited 1 with expected 'learn' to be 'do'; the spec file was restored and the track folder is clean in git). The archive proof passed: with the active track folder moved aside and a copy at measure/archive/subject_skin_packs_20261215/ the test exited 0 with 7 tests; the copy was removed. The after.md line 75 claim is corrected and after.md holds a new "Finding F1 fix" section with the checks of this round. The full Primary suite exits 0 with 436 files and 3391 tests, the same counts as after.md; check-types exits 0; eslint on the changed file exits 0. Phase base sha 0550677c74fee4c5d68731649dfd1fd8dd381c29; final Green HEAD e6713ea2f3bec3526ba7ba5ca6807edbd1afa877; implementation commit 1a834c2be; plan evidence commit e6713ea2f. No new file was added and no other track file changed. The acceptance reruns at e6713ea2f and closes the Phase 4 User Manual Verification task there. The dirty paths of other sessions were left untouched.
+dispositions: F1=FIX
+END_MEASURE_AGENT_RESULT

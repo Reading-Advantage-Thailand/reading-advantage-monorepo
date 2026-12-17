@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 4: Captures and closeout (phase id P4)",
+  "run_id": 11770,
+  "route": "volcengine-agent-plan/glm-5.3-flash",
+  "phase_base_sha": "0550677c74fee4c5d68731649dfd1fd8dd381c29",
+  "role_base_sha": "e6713ea2f3bec3526ba7ba5ca6807edbd1afa877",
+  "audited_head_sha": "e6713ea2f3bec3526ba7ba5ca6807edbd1afa877",
+  "status": "pass",
+  "summary": "FINAL verdict: pass. Phase 4 (Captures and closeout) of subject_skin_packs_20261215 at audited HEAD e6713ea2f3bec3526ba7ba5ca6807edbd1afa877, phase base 0550677c74fee4c5d68731649dfd1fd8dd381c29, run_id 11770, route volcengine-agent-plan/glm-5.3-flash. The round-1 blocker F1 is fixed and withdrawn: commit 1a834c2be reads the spec of spec-table-cross-check.test.ts through resolveTrackDir(SUBJECT_SKIN_TRACK_ID) from render-pages.tsx (which reads measure/tracks/<id> else measure/archive/<id>), the literal path and the literal comment are gone, the repo-wide grep over every ts and tsx of apps and packages exits 1 with no output, and Green run 11764 recorded mutation proof (expected 'learn' to be 'do') and archive proof (7 tests pass from a measure/archive/ copy). Round-1 nit N-acc-7 is fixed in the same change (after.md line 75 now names F1 and the fix; a Finding F1 fix section holds the proofs). Round-1 nit N-acc-8 (stale registry progress wording) is withdrawn: the row still understates progress but claims no resolution, so A6 stays clean, and the row is the orchestrator's routine board update at closeout. The commits after the f0bee420d prerequisites are 647566082 (docs: tech-debt.md +1, plan.md +4), 1a834c2be (one test file, the routed F1 fix) and e6713ea2f (docs: after.md, plan.md), so the UX browser review run 11749 and Green run 11736 at f0bee420d apply unchanged (no user-facing file changed after the review). Every gate reran live at the audited HEAD through heavy-run and holds: both seed refusals exit 1 with their exact texts, the real-art compare exits 0 with 'rows compared: 99', domain build and test exit 0 (209 files passed, 4 skipped; 2696 tests passed, 19 skipped), the full Primary suite exits 0 (436 files, 3391 tests, zero failures), check-types exits 0 (doctor ran after the && chain, so check-types exited 0), and doctor exits 1 only on the known stale V2 analyzer pin N-acc-3 with its four structural guard steps passing. Static checks verified fresh: the capture-name diff exits 0 with exactly the 13 required names, captures.md holds 'Manifest result number: 9' (line 40) and 'Finished lessons shown: 6' (line 21) and the FR-4 disclosure, docs/primary-rpg-skin.md numstat 125/0 against both bases, the track path list holds no Dockerfile, cloudbuild or workflow path and 0 occurrences of public/rpg/skin.json, the A5 claim scan exits 1 with no output, task-collection.tsx and skin.json hold empty diffs since 978f60ca9 (D-25, AC-13), and the baseline folder is frozen. The Phase 4 'User Manual Verification' plan task closure edit was attempted with this run's evidence and denied by the permission guard of this gate-only role; the exact replacement text is in the handoff for the orchestrator to apply and commit with the result.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned e6713ea2f3bec3526ba7ba5ca6807edbd1afa877 at the start, re-verified unchanged mid-audit and re-verified again after the gate chain; git merge-base --is-ancestor holds for the phase base 0550677c7 and the Phase 3 accepted HEAD 475e5f245.",
+    "F1 withdrawn: git show 1a834c2be deletes REPO_ROOT and SPEC_PATH and the spec() helper now returns fs.readFileSync(path.join(resolveTrackDir(SUBJECT_SKIN_TRACK_ID), 'spec.md'), 'utf8') (spec-table-cross-check.test.ts:25,35); render-pages.tsx:16 exports SUBJECT_SKIN_TRACK_ID and render-pages.tsx:36-37 resolveTrackDir reads measure/tracks/<id> else measure/archive/<id> (test-strategy.md line 16, A9); grep -rn 'measure/tracks/subject_skin_packs' apps packages --include='*.ts' --include='*.tsx' exits 1 with no output; the line 7 comment no longer holds the literal path.",
+    "F1 fix proof (Green run 11764, route minimax-cn-coding-plan/MiniMax-M3.1-Flash, record green-p4-r3-6475660.log): vitest run spec-table-cross-check exit 0 (1 file, 7 tests); eslint on the file exit 0; mutation proof exit 1 with AssertionError 'math step 3 holds the family of the spec: expected \\'learn\\' to be \\'do\\''; archive proof exit 0 with 7 tests from measure/archive/subject_skin_packs_20261215/; both proofs reverted, track folder clean in git; full suite exit 0 (436 files, 3391 tests); check-types exit 0; A5 rg scan exit 1.",
+    "N-acc-7 withdrawn: measure/tracks/subject_skin_packs_20261215/after.md line 75 now states the F1 finding and the resolveTrackDir fix accurately, and the new '### Finding F1 fix' section (after.md lines 79-86) holds the grep, the test run, the eslint run and both proofs; commit e6713ea2f wrote it.",
+    "N-acc-8 withdrawn: measure/tracks.md lines 54-55 still read 'Phase 4 (captures and closeout) is next; due 2027-01-22', which understates progress and claims no resolution, so A6 stays clean (the description line 'The packs sit behind the flag, off by default' matches lib/rpg/subject-pack-flag.ts:18, which returns 'off' for unset or unknown values); the row is the orchestrator's routine PM board update at closeout, not a phase defect, so the re-review does not carry it as a CONTEST keep.",
+    "Post-prerequisite commit ledger (f0bee420d..e6713ea2f): exactly 3 commits, git diff --stat shows 4 files (spec-table-cross-check.test.ts 9 lines, measure/tech-debt.md +1, after.md +10/-1, plan.md +5); 647566082 and e6713ea2f touch only measure records and 1a834c2be touches only one test file, so both prerequisite results at f0bee420d apply unchanged: no user-facing file changed after the UX review.",
+    "Prerequisite 1 (Green run 11736, route deepseek/deepseek-flash#high, pass at f0bee420d): its four commits ccff86ce8, 9bfee1e77, 51511a07f, f0bee420d are the phase commits inside phase_base_sha..f0bee420d; round 1 reran its gate checks live at 647566082 and this round reran them at e6713ea2f.",
+    "Prerequisite 2 (UX browser review run 11749, route kimi-code-plan-cn/kimi-for-coding, pass at f0bee420d): three nonblocking findings UX-1, UX-2, UX-3 routed by 647566082 to measure/tech-debt.md line 46 with the trigger 'fix before the flag default changes from off; refresh the captures after'; no Blocker is open, so the UX prerequisite holds and applies unchanged.",
+    "Green gate (a) rerun through heavy-run at this HEAD: NODE_ENV=production seed command exits 1 with 'Error: the capture seed refuses NODE_ENV=production' (assertCaptureSeedAllowed, seed-subject-pack-captures.ts:45, called at :170, before the dynamic database import); DATABASE_URL=postgresql://postgres:postgres@db.example.com:5432/primary_advantage seed command exits 1 with 'Error: the capture seed refuses the database host \"db.example.com\"; only a local host is allowed' (seed-subject-pack-captures.ts:60).",
+    "Green gate (b/c) rerun: diff of ls ~/Desktop/handoff/subject-themes/captures against the 13 required names exits 0 and prints nothing (A3: the names, not only the count); captures.md holds the labeled lines 'Manifest result number: 9' (line 40) and 'Finished lessons shown: 6' (line 21), and the FR-4 disclosure lines (69, 80) name the sentence, the marks and the Chinese-speaker review start 2027-02-01.",
+    "Real-art compare rerun through heavy-run at this HEAD: pnpm --dir apps/primary-advantage exec tsx scripts/build-subject-packs.ts --check-sha256 --from /home/daniebo/Desktop/handoff/subject-themes/art exits 0 and prints 'rows compared: 99'.",
+    "PROJECT_TESTS rerun through heavy-run at this HEAD: pnpm --dir packages/domain build exits 0 and pnpm --dir packages/domain test exits 0 (Test Files 209 passed, 4 skipped (213); Tests 2696 passed, 19 skipped (2715), duration 213.54 s); pnpm --dir apps/primary-advantage test exits 0 (Test Files 436 passed (436); Tests 3391 passed (3391), duration 619.93 s), matching the after.md and round-1 records exactly.",
+    "PROJECT_CHECKS rerun through heavy-run at this HEAD: pnpm --dir apps/primary-advantage check-types exits 0 (the doctor command ran after the && chain, so check-types exited 0). bash measure/doctor.sh exits 1 with four PASS lines (A12/A13 guards 6, anti-pattern catalog A1-A15, task markers of 70 active plans, deferred:review-execution) and one failure cause only, 'V2 reconciliation manifest is invalid: Analyzer input snapshot hash does not match current bytes' — the known stale V2 analyzer pin N-acc-3, identical to the after.md record; the orchestrator refreshes the pin once at closeout in a clean worktree.",
+    "Task 4.4 rerun: git diff --numstat 0550677c7 -- docs/primary-rpg-skin.md prints '125\\t0' and the same against f6cf019d5 (the base the plan names) prints '125\\t0'; additions only, the shared rules unchanged.",
+    "Track path list rerun (base f6cf019d5, the sha the plan names): 234 path lines (231 at round 1 plus one line each for the three post-review commits re-touching already-listed files); the forbidden grep 'Dockerfile|cloudbuild|^\\.github/workflows/' exits 1 with no output; the 'public/rpg/skin.json' count prints 0 (AC-14, D-25); apps/primary-advantage/cloudbuild-backfill.yaml is untracked work of another session and sits in no commit of the track.",
+    "D-25 and AC-13 rerun: git diff --stat 978f60ca9..e6713ea2f -- apps/primary-advantage/components/lesson/task/task-collection.tsx apps/primary-advantage/public/rpg/skin.json prints nothing; git status --porcelain -- apps/primary-advantage/public/rpg/subjects prints nothing.",
+    "Baseline freeze rerun: git diff --stat b038dd3ae..e6713ea2f -- measure/tracks/subject_skin_packs_20261215/baseline/ prints nothing and the folder's porcelain status is empty.",
+    "A5 scan rerun: grep -rn 'PASS=[0-9]*.*FAIL=0|all checks pass' over plan.md and after.md exits 1 with no output; the numeric claims cross-checked this round (13 names, rows compared: 99, 125/0 numstat, 234 path lines, 436 files, 3391 tests, 209 files, 2696 tests) all match the rerun reality.",
+    "A6 check: the registry description line matches the flag code reality (off by default, lib/rpg/subject-pack-flag.ts:18; the subject-pack-flag tests pass in the rerun suite); the stale progress wording is N-acc-8's subject, withdrawn as the orchestrator's routine board update.",
+    "Working-tree note: the checkout holds uncommitted files of other sessions (packages/advantage-play-kit-3d/src/**, apps/*/next-env.d.ts, apps/www-reading-advantage/AGENTS.md, untracked scratch files), the same set the round-1 audit and the Green logs classified as unrelated; the audited content is the committed HEAD and every heavy rerun executes against the same tree class. This role edited nothing outside measure/runs/ and committed nothing.",
+    "Manual verification task: the Phase 4 'User Manual Verification' plan task closure edit was attempted with this run's evidence (run 11770) and denied by the permission guard ('Permission denied: edit') of this gate-only role, which writes only the supplied result artifact; the exact replacement text is in the handoff and the orchestrator applies it, as the brief intended, before committing."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> e6713ea2f3bec3526ba7ba5ca6807edbd1afa877 (start, re-verified unchanged mid-audit and after the gate chain)",
+    "git log --oneline -8; git diff --stat f0bee420d..e6713ea2f -> 3 commits after the prerequisite HEAD, 4 files, 19 insertions, 6 deletions (1 test file, 3 measure records)",
+    "git show 1a834c2be -> the spec read goes through resolveTrackDir(SUBJECT_SKIN_TRACK_ID); the literal path and the literal comment are gone",
+    "grep -rn 'measure/tracks/subject_skin_packs' apps packages --include='*.ts' --include='*.tsx' -> exit 1, no output (A9/A13 clean)",
+    "grep -n 'resolveTrackDir|SUBJECT_SKIN_TRACK_ID' render-pages.tsx -> lines 16, 36-37, 50-51, 60-61 (the helper reads tracks else archive)",
+    "diff <(ls ~/Desktop/handoff/subject-themes/captures | sort) <(printf '%s\\n' {math,zhongwen}-{home,lesson,games}-{375,1280}.png zhongwen-sentence-tone-375.png | sort) -> exit 0, no output; 13 files",
+    "grep -n 'Manifest result number:|Finished lessons shown:' captures.md -> line 40 'Manifest result number: 9', line 21 'Finished lessons shown: 6'",
+    "git diff --numstat 0550677c7 -- docs/primary-rpg-skin.md -> '125\\t0'; same against f6cf019d5 -> '125\\t0'",
+    "P=$(git log --format=%H --grep='track_id: subject_skin_packs_20261215' f6cf019d5..HEAD | git diff-tree --stdin --no-commit-id --name-only --no-renames -r); forbidden grep exit 1 no output; skin.json count 0; wc -l 234",
+    "git diff --stat 978f60ca9..e6713ea2f -- task-collection.tsx skin.json -> empty; git status --porcelain -- public/rpg/subjects -> empty; git diff --stat b038dd3ae..e6713ea2f -- <track>/baseline/ -> empty",
+    "grep -rn 'PASS=[0-9]*.*FAIL=0|all checks pass' plan.md after.md -> exit 1, no output (A5)",
+    "heavy-run -c 'NODE_ENV=production tsx scripts/seed-subject-pack-captures.ts; DATABASE_URL=...@db.example.com... tsx ...; tsx scripts/build-subject-packs.ts --check-sha256 --from ~/Desktop/handoff/subject-themes/art' -> PROD-REFUSAL-EXIT:1 with the production refusal text; REMOTE-REFUSAL-EXIT:1 with the host refusal text; SHA-EXIT:0 with 'rows compared: 99'",
+    "heavy-run -c 'pnpm --dir packages/domain build && pnpm --dir packages/domain test && pnpm --dir apps/primary-advantage test' -> TESTS-EXIT:0; domain Test Files 209 passed, 4 skipped (213), Tests 2696 passed, 19 skipped (2715), 213.54 s; primary Test Files 436 passed (436), Tests 3391 passed (3391), 619.93 s",
+    "heavy-run -c 'pnpm --dir apps/primary-advantage check-types && bash measure/doctor.sh' -> CHECKS-EXIT:1 with check-types exit 0 (doctor ran after the && chain) and DOCTOR exit 1 with four PASS guard lines and only the known N-acc-3 analyzer-pin failure, identical to the after.md record",
+    "edit measure/tracks/subject_skin_packs_20261215/plan.md (close the manual-verification task) -> permission.rejected 'Permission denied: edit'; not retried through another tool; the orchestrator applies the edit from the handoff"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/phase-accept-p4-r2-e6713ea.json (written provisionally, refined in place)",
+    "measure/runs/subject_skin_packs_20261215/phase-accept-p4-r2-e6713ea.log (written provisionally, refined in place)"
+  ],
+  "test_only_commits_allowed": [
+    "647566082 (measure/tech-debt.md and plan.md only; docs-only)",
+    "1a834c2be (spec-table-cross-check.test.ts only; test-only, the routed F1 fix; assertions and expected values unchanged)",
+    "e6713ea2f (after.md and plan.md only; docs-only)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "plan_updates": "The Phase 4 'User Manual Verification' closure edit was attempted with this run's evidence and denied by the permission guard of this gate-only role; the exact replacement text is in the handoff and the orchestrator applies it and commits it. No plan edit was made by this role.",
+  "known_failures": "bash measure/doctor.sh exits 1 only on the known stale V2 analyzer pin (N-acc-3; the architecture step's 'Analyzer input snapshot hash does not match current bytes'), with its four structural guard steps passing; the orchestrator refreshes the pin once at closeout in a clean worktree. Recorded as the accepted known failure per the brief.",
+  "handoff": "F1 is fixed and withdrawn; every Phase 4 gate reran at e6713ea2f and the acceptance passes. Orchestrator steps: (1) apply the plan closure edit the permission guard denied to this role — replace the line '- [ ] Task: Measure - User Manual Verification 'Phase 4: Captures and closeout' (Protocol in workflow.md)' with '- [x] Task: Measure - User Manual Verification 'Phase 4: Captures and closeout' (Protocol in workflow.md)' plus the sub-line '  - Evidence: agent record (acceptance run 11770, measure/runs/subject_skin_packs_20261215/phase-accept-p4-r2-e6713ea.json). F1 fixed (spec-table-cross-check.test.ts reads the spec through resolveTrackDir, commit 1a834c2be; the literal-track-path grep over apps and packages prints nothing; Green run 11764 holds the mutation and archive proofs). Gates reran at e6713ea2f through heavy-run: seed refusals exit 1 with their exact texts; real-art compare exit 0 rows compared: 99; domain build and test exit 0 (209 files, 2696 tests); full Primary suite exit 0 (436 files, 3391 tests, zero failures); check-types exit 0; doctor exits 1 only on the known stale V2 analyzer pin N-acc-3 with its four structural guard steps passing. The 13 capture names and the captures.md labeled lines hold; docs numstat 125/0; the path list has no Dockerfile/cloudbuild/workflow and 0 skin.json entries; task-collection.tsx and skin.json stay empty-diffed since 978f60ca9; the baseline folder is frozen.' — and commit it; (2) update the measure/tracks.md board row (the withdrawn N-acc-8 wording); (3) refresh the V2 analyzer pin (N-acc-3) once in a clean worktree; (4) run the closeout archive move: no test holds a literal measure/tracks/subject_skin_packs path, so the move breaks no test. UX-1 to UX-3 and ADV-1 to ADV-5 stay in measure/tech-debt.md with their recorded triggers.",
+  "gate_output": "NOT RUN: the audit-result and role-gate checks run after the orchestrator reads this result.",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Every Phase 4 deliverable verified fresh at e6713ea2f (13 capture names, labeled lines, docs numstat 125/0, path lists, D-25 empty diffs) and the round-1 closeout-gate blocker F1 is fixed with mutation and archive proof, so the phase is complete."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Phase 4 adds no test by design (deviation recorded at test-strategy.md line 50) and the full suite (436 files, 3391 tests) plus the seed guards prove the delivered behaviour; the one test that broke the helper rule now reads through resolveTrackDir and Green proved it still fails on a spec mutation and passes from the archive copy."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The three commits after the prerequisite HEAD touch exactly the routed fix (one test file, read-path only) and the two required records (after.md, plan.md, tech-debt.md); the phase diff holds only docs and measure files and task-collection.tsx and skin.json stay empty-diffed since 978f60ca9."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim in this result names a rerun command or file:line result; the round-1 gap (the inaccurate after.md line 75 claim, N-acc-7) is corrected in e6713ea2f and re-verified."
+    }
+  ],
+  "reviewer_ratings": [],
+  "reviewer_ratings_note": "Phase 4 has no review-a, review-b, review-c or adversarial result to rate (test-strategy.md line 53); the results this round read (Green runs 11736 and 11764, ux-browser-review run 11749) are outside the rubric's reviewer roles, and both pass records were re-verified command by command."
+}

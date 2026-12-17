@@ -51,8 +51,6 @@ This file tracks all major tracks for the project.
 
 
 
-- [~] **Track: Subject skin packs (Math, Zhongwen)** *(subject_skin_packs_20261215)* — *In progress: Phases 3 and 4 accepted (Reviews A, B and C and the adversarial pass passed; phase acceptance run 11592 passed at 475e5f245; Phase 4 acceptance run 11770 passed at e6713ea2f); final acceptance and closeout are next; due 2027-01-22* *Link: [./tracks/subject_skin_packs_20261215/](./tracks/subject_skin_packs_20261215/)*
-  *Add the Math and Zhongwen subject skin packs to the Chibi Quest skin as data and components, behind a preview flag in Primary Advantage. The packs sit behind the flag, off by default.*
 
 
 
@@ -787,6 +785,10 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: Subject skin packs (Math, Zhongwen)** *(subject_skin_packs_20261215)* — *created 2026-12-15; archived 2026-12-17; done; final acceptance run 11791 passed; packs ship behind SUBJECT_SKIN_PACK, default off, no traffic move* *Link: [./archive/subject_skin_packs_20261215/](./archive/subject_skin_packs_20261215/)*
+  *Add the Math and Zhongwen subject skin packs to the Chibi Quest skin as data and components, behind a preview flag in Primary Advantage.*
+  Archived 2026-12-17: all four phases accepted; final acceptance run 11791 passed at 13353505f and the final-acceptance role gate re-ran PASS at 0bd0e65f7 (V2 pin refresh commit); adversarial pass passed at 43a5424 (commit 93189cc9c); UX browser review passed at f0bee42; late findings ADV-1 to ADV-5 and UX-1 to UX-3 are recorded in measure/tech-debt.md.
 
 - [x] **Track: Cloud SQL proxy key (light card)** *(cloudsql_proxy_key_20261208)* — *created 2026-12-08, archived 2026-12-16; done* *Link: [./archive/cloudsql_proxy_key_20261208/](./archive/cloudsql_proxy_key_20261208/)*
   *Description: The key `845259644e93` of `cloudsql-proxy@reading-advantage.iam.gserviceaccount.com` was disabled 2026-12-15 17:31Z (00:31 ICT). The key was not deleted. Nobody named an owner, so the dated default of 2026-12-16 passed. The last `cloudsql.instances.connect` with the key was 2026-11-11 15:16Z. Task 1.2 was not needed: if a person reports lost access, the PM gives that person their own IAM user with Cloud SQL Client. The card is closed and archived.*

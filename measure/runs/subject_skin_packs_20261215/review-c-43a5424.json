@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "run_id": 11551,
+  "status": "pass",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 3: Components, art and fonts",
+  "baseline_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "phase_base_sha": "978f60ca972057131716e0a0fcee7b07eaa13f6b",
+  "role_base_sha": "43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "audited_head_sha": "43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "audited_head_is_head": true,
+  "head_sha": "43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "diff_range": "01ea6a93d3b2921385d7d1958c1ccfb9038f0d6c..43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "phase_diff_range": "978f60ca972057131716e0a0fcee7b07eaa13f6b..43a542460b30119b6fa086fbff713c2f07dd4b6f",
+  "contract_applicability": "applicable: Phase 3 delivers the subject pack components, the finishedLessons student-home contract, PACK_QUEST_TEMPLATES and the POST /api/v1/quest gate, the scene pack prop and the font subsets. The r4 diff changes only an out-of-scope untracked QA seed script and the plan evidence, so no in-scope component, route, style or test changed and the round 2 contract review still binds.",
+  "route": "opencode/hy4-flash-free#high",
+  "summary": "Pass on round 3 re-review at audited HEAD 43a542460. The diff 01ea6a93d..43a542460 touches only apps/primary-advantage/scripts/seed-qa-users.ts (git rm --cached of an out-of-scope untracked file) and the plan evidence. No component, route, style or test changed, no Phase 3 path references the removed file, and its disk content is byte-identical to 01ea6a93d. All six round 2 findings stay withdrawn with file:line proof. API, route and accessibility contracts hold. 19 Phase 3 app test files and 356 tests pass, matching round 2 exactly.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 43a542460b30119b6fa086fbff713c2f07dd4b6f, equal to role_base_sha and audited_head_sha; 978f60ca9 resolves to the phase baseline; audited HEAD is current.",
+    "Diff scope: git diff --name-status 01ea6a93d..43a542460 returns exactly two paths: D apps/primary-advantage/scripts/seed-qa-users.ts and M measure/tracks/subject_skin_packs_20261215/plan.md. No component, route, style, font or test changed in r4.",
+    "Commit attribution: git diff-tree on 9d7a779a3 shows only the seed-script deletion; on 43a542460 only the three-line plan evidence addition. Both commits carry the track tag (track_id: subject_skin_packs_20261215).",
+    "Removed file: git ls-files no longer lists apps/primary-advantage/scripts/seed-qa-users.ts; the file stays on disk and its sha256 (7685f2363a510cb28ab50dcec3197974e53c26dd50e2a613a8bead29c6fca4b4) equals the blob at 01ea6a93d. rg for 'seed-qa-users' across the app, packages/domain and the track folder finds no code import; the only hits are the two plan evidence lines. The guarded seed is packages/db/src/seed/primary-qa-seed.ts.",
+    "Round 2 F1 holds: styles/subjects.css:16 and :24 declare the two @font-face rules with font-display swap at :21 and :29; :35 sets the font family, :38 the cream tile; scene.tsx:6 imports subjects.css. Unchanged in r4.",
+    "Round 2 F2 holds: script-stack.tsx:61 renders a real button for each hanzi; :48 sets the 44 px touch target. Unchanged in r4.",
+    "Round 2 F3 holds: word-card.tsx takes subject-word-tile; subjects.css:35 sets dark text and :38 sets #fffbeb. painted-signs.tsx takes subject-painted-sign at subjects.css:52. Unchanged in r4.",
+    "Round 2 F4 holds: subjects.css:42-45 defines circle, triangle, square and hexagon shapes. Unchanged in r4.",
+    "Round 2 F5 holds: script-stack.tsx:48 applies TOUCH_TARGET_PX to minHeight and minWidth. Unchanged in r4.",
+    "Round 2 F6 holds: bridge-progress.tsx:24-28 and painted-signs.tsx:25-29 expose role=progressbar with min, max and now; subjects.css:49 styles the selected tick. Unchanged in r4.",
+    "API and route contracts: contracts.ts:32 keeps finishedLessons as a required nonnegative int; home.ts:100 returns Number(finishedLessonRows[0]?.finished ?? 0); student-view.ts:127 returns 0 offline; questController.ts:31-37 rejects a pack template when the flag names another pack with QuestError('TEMPLATE_NOT_FOUND', 404); route.ts:17 maps that to HTTP 404 via avatarErrorResponse. No route parity gap.",
+    "Tests: heavy-run.sh ran vitest run subject-css-r3 subject-a11y-r3 pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset -> exit 0, 19 files passed, 356 tests passed, identical to round 2.",
+    "Coverage reconciliation: the 17 name filters select exactly 19 app test files; questController.pack-flag and build-subject-packs each match two files. plan.md:173 records '20 files, 362 tests', which folds in the six-test domain file primary-home-no-school.test.ts; that count is a Green record, not a Phase 3 app test-file count, and it changes no product behavior.",
+    "D-11 scene and D-13 build script are unchanged since round 2: subjects.css:7 holds the filter rule and dark swap; build-subject-packs.ts is untouched in r4. No new user-facing defect in the two changed paths."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 43a542460b30119b6fa086fbff713c2f07dd4b6f; git rev-parse --verify 43a542460^{commit}, 01ea6a93d^{commit}, 978f60ca9^{commit} -> all resolve",
+    "git status --short -> unrelated dirty work in other apps and untracked folders; no Phase 3 product file staged or modified",
+    "git log --oneline 01ea6a93d..43a542460 -> 43a542460 (plan evidence), 9d7a779a3 (seed-script untrack)",
+    "git diff --name-status 01ea6a93d..43a542460 -> D apps/primary-advantage/scripts/seed-qa-users.ts, M measure/tracks/subject_skin_packs_20261215/plan.md",
+    "git diff --stat 01ea6a93d..43a542460 -> 2 files changed, 3 insertions, 75 deletions",
+    "git ls-tree -r HEAD --name-only | rg seed-qa-users -> no output; git ls-tree -r 01ea6a93d --name-only | rg seed-qa-users -> the script is listed",
+    "rg -n 'seed-qa-users' apps/primary-advantage packages/domain measure/tracks/subject_skin_packs_20261215 -> only the two plan evidence lines at plan.md:172-173",
+    "git show 01ea6a93d:apps/primary-advantage/scripts/seed-qa-users.ts | sha256sum and sha256sum of the disk file -> both 7685f2363a510cb28ab50dcec3197974e53c26dd50e2a613a8bead29c6fca4b4",
+    "bash /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'pnpm --dir /home/daniebo/Desktop/reading-advantage-monorepo/apps/primary-advantage exec vitest run subject-css-r3 subject-a11y-r3 pack-scene work-surface script-stack word-card step-band home-progress subject-pack-wiring lesson-pack-tree teacher-quest-list questController.pack-flag flag-off-identity thai-slot-scan skin-manifest build-subject-packs font-subset' -> exit 0, 19 files passed, 356 tests passed",
+    "find apps/primary-advantage -name '*.test.ts' -o -name '*.test.tsx' filtered by the Phase 3 names -> exactly 19 files, all included in the run",
+    "rg -n on subjects.css, script-stack.tsx, bridge-progress.tsx, painted-signs.tsx, contracts.ts, home.ts, student-view.ts, questController.ts, route.ts and scene.tsx -> round 2 file:line claims all reproduce"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/review-c-43a5424.json",
+    "measure/runs/subject_skin_packs_20261215/review-c-43a5424.log"
+  ],
+  "files_audited": [
+    "apps/primary-advantage/styles/subjects.css",
+    "apps/primary-advantage/components/rpg/scene.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/script-stack.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/word-card.tsx",
+    "apps/primary-advantage/components/subjects/zhongwen/painted-signs.tsx",
+    "apps/primary-advantage/components/subjects/math/bridge-progress.tsx",
+    "apps/primary-advantage/server/controllers/questController.ts",
+    "apps/primary-advantage/app/api/v1/quest/route.ts",
+    "apps/primary-advantage/lib/student-view.ts",
+    "packages/domain/src/primary-home/contracts.ts",
+    "packages/domain/src/primary-home/home.ts",
+    "apps/primary-advantage/scripts/seed-qa-users.ts",
+    "measure/tracks/subject_skin_packs_20261215/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "Round 2 file:line claims reproduce on 43a542460 at subjects.css:16-49, script-stack.tsx:48-61 and the unchanged API files, and 356 tests pass."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "vitest run of the 19 Phase 3 app test files exited 0 with 356 tests; the round 2 record does not pin the failing-first order of every r3 test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 01ea6a93d..43a542460 lists only the untracked QA seed script deletion and the plan evidence; no product code changed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim cites a file:line, a git command result, or the heavy-run exit 0 with 19 files and 356 tests."
+    }
+  ]
+}

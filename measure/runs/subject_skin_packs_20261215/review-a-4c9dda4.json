@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "status": "pass",
+  "track_id": "subject_skin_packs_20261215",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 2: Data, contract and loader",
+  "phase_base_sha": "92b16a40e122030231ebee661bf4328e1c709ab3",
+  "baseline_sha": "92b16a40e122030231ebee661bf4328e1c709ab3",
+  "role_base_sha": "92b16a40e122030231ebee661bf4328e1c709ab3",
+  "audited_head_sha": "4c9dda4637d7da6bece9df251aa7be5df7b07644",
+  "audited_head_is_head": true,
+  "diff_range": "92b16a40e122030231ebee661bf4328e1c709ab3..4c9dda4637d7da6bece9df251aa7be5df7b07644",
+  "phase_diff_range": "92b16a40e122030231ebee661bf4328e1c709ab3..4c9dda4637d7da6bece9df251aa7be5df7b07644",
+  "route": "deepseek/deepseek-flash#high",
+  "verdict": "pass",
+  "summary": "Round 1 correctness and architecture audit of Phase 2 at HEAD 4c9dda4637d7da6bece9df251aa7be5df7b07644. Verdict pass, no Blocker or Major. The committed diff from phase_base_sha 92b16a40e is 13 new files under apps/primary-advantage/lib/rpg/ and no changed existing file; the HEAD commit 4c9dda463 changes only plan.md. I checked the pack contract, both packs, step bands, tone table, loader, preview flag and sample fixture against spec.md FR-1 to FR-7 and theme-math.md and theme-zhongwen.md sections 2 to 6, and against the handoff art folder names. All values match, including the 7+7 place maps, 14 base steps per pack, 8 fill/text pairs, 10 item ids per pack, 5 tone colours and the [TH: ...] labels. The 5 test files hold 34 tests and exit 0; check-types and eslint exit 0. Eight production mutations in a copy under /tmp/opencode/p2-review-a were each caught by named tests except a wrong pack title, which all 34 tests pass (Nit A2-1). One path-shape test asserts a string it builds itself (Nit A2-2). The loader fallback, the flag exact values and no NEXT_PUBLIC_ prefix, the Zod single source of types, JSDoc on every export and the sample fixture NFC tone marks all hold.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "A2-1 [Nit] review-a: subject-pack-data.test.ts:404-412 (test 'the pack ids, titles and work surface keys match the contract') asserts only title.length > 0 and a non-empty MATH_PACK.workSurface. It never asserts the theme titles 'Tally Town' and 'Shophouse Lane' or the workSurface key 'work-surface'. In my copy, changing math.ts:23 title to 'Wrong Town' left all 34 tests passing (exit 0). Rationale: a wrong English pack title would pass the suite, though the current data is correct. Fix: assert MATH_PACK.title === 'Tally Town', ZHONGWEN_PACK.title === 'Shophouse Lane' and MATH_PACK.workSurface === 'work-surface'.",
+    "A2-2 [Nit] review-a: subject-pack-data.test.ts:262-279 (test 'every place scene forms the four pack backdrop paths') builds the path string with the same template the regex tests, after already asserting the scene is kebab-case. The path assertion is tautological and never calls resolvePlaceBackdrop. Rationale: the test proves only that scene names are kebab-case, while the loader test at subject-pack-loader.test.ts:90-117 proves the real path shape. Fix: call resolvePlaceBackdrop(place, pack.id) for one mapped place of each pack and assert its four files match the path pattern, or remove the tautological assertion."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 4c9dda4637d7da6bece9df251aa7be5df7b07644, equal to audited_head_sha. phase_base_sha, baseline_sha and role_base_sha are 92b16a40e122030231ebee661bf4328e1c709ab3. git show --stat 4c9dda463 lists only measure/tracks/subject_skin_packs_20261215/plan.md (10 insertions, 5 deletions). Green commits afddf594d (schema, step-bands, tones), 30c946653 (math, zhongwen), 628c04ff9 (loader), 2c47bed0e (flag), 49cb4c796 (zhongwen-sample) each add only their named production file. Red 01a5bbda3 adds the 5 test files and plan.md; the record says Red commit 01a5bbda3 has 5 test files.",
+    "Scope: git diff --name-status 92b16a40e122030231ebee661bf4328e1c709ab3..HEAD -- apps packages prints 13 A lines and no other line. No package file changes and no file under packages/ imports from apps/.",
+    "Spot-check of values against spec FR-1/FR-2/FR-5 and theme sections 2-6 and the art folder names: math.ts:24-32 maps guild-hall to market-square, clearing to carpenter-yard, wizard-tower to counting-house, archive to tile-works, library to weigh-pier, inn to clock-tower, observatory to tally-hall. zhongwen.ts:26-34 maps guild-hall and clearing to shophouse-lane, wizard-tower to sign-shop, arena to fresh-market, archive to river-pier, library to tea-house, inn to breakfast-shop. The art dirs ~/Desktop/handoff/subject-themes/art/{math,zhongwen}/backdrops hold those scene names with portrait/landscape day/night files. math.ts:35-38 and zhongwen.ts:37-40 hold the eight shape/fill/text pairs and step families matching spec FR-2 and theme sections 3. math.ts:4-15 and zhongwen.ts:5-16 hold the ten item ids each, matching the handoff art items folders and FR-1. tones.ts:8-14 holds the five tone hex values of FR-5 and theme-zhongwen section 4. math.ts:40 and zhongwen.ts:42 hold progress bridge/painted-signs total 14. math.ts:43-47 and zhongwen.ts:45-50 labels are all full [TH: ...] slots.",
+    "Loader: loader.ts:35-54 checks PLACES membership, returns kind base with backdropFiles(place) for pack off or an unmapped place, and returns kind pack with the four /rpg/subjects/<pack>/<scene>-{portrait,landscape}-{day,night}.webp paths for a mapped place. loader.ts:37 reads PACKS[pack].places[place] when pack is not off. Tests subject-pack-loader.test.ts:68-88 cover shrine for both packs and arena for math; lines 90-117 cover guild-hall/math and clearing/zhongwen four files; lines 119-133 cover base place/pack identity and off; lines 135-139 cover unknown place throw.",
+    "Flag: subject-pack-flag.ts:16-19 reads only env.SUBJECT_SKIN_PACK and accepts only exact 'math' or 'zhongwen'; every other value returns 'off'. The file has no 'use client' and no NEXT_PUBLIC_ prefix. Tests subject-pack-flag.test.ts:58-84 cover unset, undefined, off, math, zhongwen, 'Math', 'math ', '', 'bogus', 'zhongwen ' and 'OFF'; lines 86-94 scan the source for NEXT_PUBLIC_ with a positive control.",
+    "Schema: schema.ts:6-68 defines PACK_ID_VALUES, packSchema, bandSchema and infers Pack and Band with z.infer. The toneEntrySchema refine at schema.ts:28-30 requires each tone's colour to equal TONE_COLORS[tone]; this matches spec FR-5 and the tone table in theme-zhongwen section 4, and both real packs parse. Tests subject-pack-schema.test.ts hold 8 tests: ids, valid fixture, unknown place, tone colour, unknown shape, missing text colour, missing each of 9 fields, and parse of both real packs. Zod version is 3.25.76; partial places parse works.",
+    "Sample fixture: zhongwen-sample.ts:1-12 header names 'unreviewed fixture text' and Source zhongwen-yct1-2-knowledge-space.json (handoff zhongwen-b1 snapshot), the skill nodes for 我, 喜欢, 吃 and 米饭. I opened ~/Desktop/handoff/zhongwen-b1/snapshot/zhongwen-yct1-2-knowledge-space.json and found 我 wǒ, 喜欢 xǐ huan, 吃 chī, 米饭 mǐ fàn. Lines 26-36 hold 6 syllables with NFC pinyin and the matching tone mark (wǒ 3, xǐ 3, huan neutral, chī 1, mǐ 3, fàn 4), all glosses and the sentence gloss are [TH: ...] slots, and the file holds no hash field. Tests zhongwen-sample.test.ts hold 5 tests covering sentence shape, syllable fields, NFC tone marks, header text with headerOf control, and no Thai character with positive control.",
+    "Thai scan: a Python scan of the 13 changed files with the escape range U+0E00-U+0E7F found no Thai character in any file. Loose [TH: count equals strict [TH: [^]]+] count in every file (math.ts 3/3, zhongwen.ts 4/4, zhongwen-sample.ts 8/8, schema.ts 2/2, subject-pack-data.test.ts 3/3, subject-pack-schema.test.ts 2/2, zhongwen-sample.test.ts 4/4, others 0/0).",
+    "JSDoc: every export in schema.ts, step-bands.ts, tones.ts, math.ts, zhongwen.ts, loader.ts, zhongwen-sample.ts and subject-pack-flag.ts has a JSDoc comment. Functions with parameters use @param and @returns with no types. No change exists in any file that needs JSDoc.",
+    "Mutation runs on an isolated copy under /tmp/opencode/p2-review-a/apps/primary-advantage through heavy-run: M1 math See fill #fed7aa to #fed7ab -> exit 1, failed 'subject pack data > both packs hold the four band shapes and the eight fill and text pairs'. M2 math Tell steps [7,8,11,12] to [7,8,11] -> exit 1, failed 'subject pack data > asserts the family or absence of a family for each of the fourteen base steps'. M3 swap math guild-hall/clearing scenes -> exit 1, failed 'the Math pack has seven base place mappings from seven scenes' and loader 'resolves a mapped place to the four pack files'. M4 zhongwen item writing-brush -> writing-brushx -> exit 1, failed 'each pack holds its ten item ids with the pack item paths'. M5 flag accepts 'Math' -> exit 1, failed 'unknown values read as off'. M6 loader returns undefined for shrine -> exit 1, failed 'resolves a pack without a mapping for shrine to the base shrine backdrop pair' and 'returns the base place with the pack id and the flag off uses the base pair'. M7 schema tone refine removed -> exit 1, failed 'rejects a tone colour outside the tone table'. M8 math title 'Wrong Town' -> exit 0, 34 passed (finding A2-1). M9 loader swapped base phone/desktop -> exit 1, failed two loader tests.",
+    "Plan evidence check: Phase 2 tasks 2.1 to 2.5 claim the five-name vitest command exits 0 with 5 files and 34 tests (schema 8, data 13, loader 4, flag 4, sample 5). My heavy-run run of the same command exited 0 with 5 files and 34 tests passed. check-types exited 0. eslint lib/rpg/subject-packs lib/rpg/subject-pack-flag.ts exited 0. The plan claims no PASS=N/FAIL=0 or all-checks-pass text. No A3 bare-digit count or A4 missing-deliverable marker check appears in the changed files.",
+    "Late check: this is round 1 of Phase 2, so no finding is late."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 4c9dda4637d7da6bece9df251aa7be5df7b07644",
+    "git diff --name-status 92b16a40e122030231ebee661bf4328e1c709ab3..HEAD -- apps packages -> 13 A lines only",
+    "git show --stat 4c9dda463 -> measure/tracks/subject_skin_packs_20261215/plan.md only",
+    "heavy-run.sh -c 'pnpm --dir apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample' -> exit 0, 5 files passed, 34 tests passed",
+    "heavy-run.sh -c 'pnpm --dir apps/primary-advantage check-types' -> exit 0",
+    "heavy-run.sh -c 'pnpm --dir apps/primary-advantage exec eslint lib/rpg/subject-packs lib/rpg/subject-pack-flag.ts' -> exit 0",
+    "heavy-run.sh -c 'pnpm --dir /tmp/opencode/p2-review-a/apps/primary-advantage exec vitest run subject-pack-schema subject-pack-data subject-pack-loader subject-pack-flag zhongwen-sample' with 9 sequential mutations -> M1 to M7 and M9 exit 1 with named failing tests; M8 math title 'Wrong Town' exit 0, 34 passed",
+    "python3 scan of the 13 changed files -> no U+0E00-U+0E7F character, loose [TH: count equals strict slot count per file",
+    "python3 read of ~/Desktop/handoff/zhongwen-b1/snapshot/zhongwen-yct1-2-knowledge-space.json -> 我 wǒ, 喜欢 xǐ huan, 吃 chī, 米饭 mǐ fàn"
+  ],
+  "changed_files": [
+    "measure/runs/subject_skin_packs_20261215/review-a-4c9dda4.json",
+    "measure/runs/subject_skin_packs_20261215/review-a-4c9dda4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "math.ts:24-47, zhongwen.ts:26-50, tones.ts:8-14, loader.ts:35-54 and subject-pack-flag.ts:16-19 match spec FR-1 to FR-7 and the theme tables on every value spot-checked."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Mutations M1 to M7 and M9 each fail a named test in the 34-test suite, while M8 (math title changed to 'Wrong Town') exits 0 and subject-pack-data.test.ts:271-275 asserts a path string it builds itself."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status 92b16a40e..HEAD -- apps packages prints 13 A lines and no other line, and HEAD 4c9dda463 changes only plan.md."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim cites a heavy-run command result, a mutation exit code, or a file:line in the audited files."
+    }
+  ]
+}

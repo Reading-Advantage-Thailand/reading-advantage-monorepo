@@ -1,0 +1,51 @@
+Spec Review · track · subject_skin_packs · r2
+HEAD: 937fc7f25dab4596493f54e58bc973572df723e1 (master)
+Baseline: 937fc7f25dab4596493f54e58bc973572df723e1 (as the orchestrator asked, so the diff is empty)
+Reviewer: claude-agent/sonnet#xhigh. Run 11409 (continued).
+Superseded records: spec-review-bf487f1.* (round 1, fail) and spec-review-e71b4f5.* (provisional). They stay as written.
+Verdict: fail. 0 Blockers, 2 Majors (F24, F25), 8 Nits (F26 to F33). retry_recommendation: escalate_human
+
+### What this track proposes
+The track adds a Math pack (Tally Town) and a Zhongwen pack (Shophouse Lane) to the Chibi Quest skin of Primary Advantage, as data and components behind a server flag that is off by default. An app-owned build script converts the raw wave 1 handoff art into a pack tree and a pack manifest, because the art is not a Forge build. Each pack maps scenes over shared places (four day and night files per scene), adds four step bands over the 14 base lesson steps, and shows home progress. Math gets a flat work surface in base step 3. Zhongwen gets a script stack with one unreviewed fixture sentence, tone-coloured word cards, two font subsets, and an Ink Blot quest template kept out of the shared roster. Twelve captures and one tone-mark crop finish the card.
+
+### How the current system works, per this spec
+Per this spec, each Primary page wraps its content in a Scene that picks one of 13 places, and dark mode is a CSS class that darkens the backdrop. The lesson is a fixed flow of 14 base steps in shared client components, and the flashcard game reads English cards from the database. The shared manifest skin.json has no runtime reader, and the Forge sync copies it whole and leaves other files alone. The Class Quest roster is a fixed list of four templates that the teacher form lists, and the student home reads getStudentHome. The handoff art folder holds raw art with four backdrop files per scene and PNG items, and no Ink Blot front or strip.
+
+### Round 1 findings F1 to F23: all closed in the files
+F1 closed (D-18, AC-15; the AC reads the boss art key because templates.ts:72-75 keeps the dragon-fire boss). F2 closed in substance (fixture, layout-only reading of 'reviewed', no deferred token; residual F30). F3 closed. F4 closed (the art record is dated and true: 110 files, 44 and 51 art files, backdrops under 250000 bytes, items 256 by 256, same abacus file). F5 closed (harness, honest D-14). F6 closed (step table and 8 fill and text pairs match the themes). F7 closed. F8 closed. F9 closed (10 scene sites, all lines exist). F10 closed (field name still unnamed). F11, F12, F13 closed. F14 partly (F25). F15 closed (seed:demo, ploy, DEMO41 exist). F16 closed except the count (F28). F17, F18 closed. F19 partly (F29). F20, F21, F22, F23 closed.
+
+### Findings
+- F24 [Major] spec.md:75 D-11, :316; plan.md:113 Task 3.1: the markup of a four-file day and night backdrop is undefined. Dark mode is a class (layout.tsx:129-130), so the server cannot pick the night file, and the base dark filter (rpg.css:62-64) would darken it twice. Fix: two picture elements (day, night), a swap rule under .dark, lazy night image, a no-filter override, and assertions in pack-scene.test.tsx.
+- F25 [Major] spec.md:226-228 FR-5, :84 D-20; plan.md:116 Task 3.4: the word card has no data in the flashcard game (English cards from the database), the Key Vocabulary step (base step 2, a plain list) has no mount, the two flashcard wrapper files are not named, and the pack prop is typed as required. Fix: define the data (fixture syllables strip) or drop the Key Vocabulary sentence, add the wrappers, make the prop optional.
+- F26 [Nit] Task 3.7 omits primary-quest/index.ts and the existing teacher quest page test mock; PACK_QUEST_TEMPLATES needs a per-pack shape; assignQuest accepts the pack id with the flag off.
+- F27 [Nit] Task 3.11 and 3.12: the build test reads a Desktop path, the second-run check is false after the first run, and no test ties the pack data paths to the tree.
+- F28 [Nit] The Latin list holds 25 pinyin letters, not 26 (my round 1 text said 26 and was wrong); the cmap check has no command.
+- F29 [Nit] AC-13, D-17 and a risk row are stale after D-3 (the shared manifest stays untouched).
+- F30 [Nit] The sentence source points to a Workbooks track where the probe still waits; the Workbooks release holds approved words with pinyinTone.
+- F31 [Nit] Record drift: 'starts now' and 'Started' with a [ ] row, index.md, estimated_tasks 25 against 29, a process sentence in the plan, pinned line numbers, FR-7 two rules against three, jsdom size asserts, a large Task 3.8.
+- F32 [Nit] The 7 'Questions for the PM' are in no committed file; Task 1.2 names five. The defaults that I could read are reasonable and reversible (list in the JSON).
+- F33 [Nit] D-13 departs from docs/primary-rpg-skin.md:122-124 (Forge builds public/rpg/); record the carve-out in Task 4.4, and put the pending independent look of the art in the Risks table.
+
+Full text with Fix and Rationale: spec-review-937fc7f.json.
+Scope check: the growth from 258 to 412 lines adds no scope beyond the PM card and breaks no non-goal. The plan has no [~], no [b], no deferred token and no deferred:pm. The start gate text is true now (the art is present); the card is not marked started.
+Facts changed: none.
+
+Gate command: python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/reading-advantage-monorepo --role spec-review --track subject_skin_packs_20261215 --phase "track setup" --baseline 937fc7f25dab4596493f54e58bc973572df723e1 --result-file measure/runs/subject_skin_packs_20261215/spec-review-937fc7f.json --log-file measure/runs/subject_skin_packs_20261215/spec-review-937fc7f.log
+Gate output: see the final message.
+
+Final HEAD: 937fc7f25dab4596493f54e58bc973572df723e1 (master)
+
+MEASURE_AGENT_RESULT
+run_id: 11409
+role: spec-review
+status: fail
+track: subject_skin_packs_20261215
+phase: track setup
+commits: none
+tests_run: none. Source inspection, grep, stat and file reads of the art, and the role gate.
+files_changed: measure/runs/subject_skin_packs_20261215/spec-review-937fc7f.json, measure/runs/subject_skin_packs_20261215/spec-review-937fc7f.log
+plan_updates: none
+known_failures: 2 Majors open: F24 (markup of the four-file day and night backdrop) and F25 (word card data and mounts). 8 Nits open (F26 to F33).
+handoff: No Blocker. This is the re-review, so under the standard the 2 Majors go to Accepted Risks after the user decides. A small fix of F24 and F25 in spec.md and plan.md, with the Nits, closes all open items. F28 is an error of this review in round 1 (25 letters, not 26). The 7 PM questions are not in a committed file (F32). No product decision is needed, except the PM answers that Task 1.2 asks for.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

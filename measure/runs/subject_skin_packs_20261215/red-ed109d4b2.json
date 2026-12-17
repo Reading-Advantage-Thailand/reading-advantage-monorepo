@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "role": "mid-red",
+  "track": "subject_skin_packs_20261215",
+  "phase": "Phase 1: Baseline, harness and the PM hand-off",
+  "run_id": 11421,
+  "route": "deepseek/deepseek-flash#high",
+  "red_kind": "gap_closing",
+  "baseline_sha": "f6cf019d5bd169bded3e2fba6ce3d37392a5f71f",
+  "phase_base_sha": "f6cf019d5bd169bded3e2fba6ce3d37392a5f71f",
+  "role_base_sha": "f6cf019d5bd169bded3e2fba6ce3d37392a5f71f",
+  "head_sha": "ed109d4b25c4fd9258892930e9fdb3fd4728a69b",
+  "commits": [
+    "ed109d4b25c4fd9258892930e9fdb3fd4728a69b"
+  ],
+  "gaps": [
+    "The flag-off page baseline did not exist. Task 1.1 records the page harness and the three baseline files for AC-6."
+  ],
+  "breakage_proof": [
+    {
+      "test": "games baseline holds the games catalogue markup",
+      "mutation": "One byte in the working-tree baseline/games.html: arena-p.webp -> arena-q.webp.",
+      "result": "The compare command pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages exited 1 on expect(html).toBe(baseline). The byte was restored and the command exited 0."
+    },
+    {
+      "test": "A7 control: the normaliser keeps a /rpg/subjects/ URL and a subject- class",
+      "mutation": "None. It is a positive control on normaliseHtml.",
+      "result": "The input held /rpg/subjects/math/tally-hall-portrait-day.webp and the classes subject-sign and subject-work-surface. All three survived. The test passed."
+    }
+  ],
+  "tests": [
+    {
+      "command": "RECORD_BASELINE=1 pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages",
+      "exit_code": 0,
+      "summary": "Wrote baseline/home.html, baseline/lesson.html and baseline/games.html. 6 tests passed."
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages",
+      "exit_code": 0,
+      "summary": "1 file passed, 6 tests passed."
+    },
+    {
+      "command": "pnpm --dir apps/primary-advantage test",
+      "exit_code": 0,
+      "summary": "408 files passed, 2976 tests passed, 0 failed."
+    },
+    {
+      "command": "Breakage: flip arena-p.webp to arena-q.webp in baseline/games.html, run compare",
+      "exit_code": 1,
+      "summary": "Failed the named test games baseline holds the games catalogue markup on expect(html).toBe(baseline)."
+    },
+    {
+      "command": "Restore arena-p.webp in baseline/games.html, run compare",
+      "exit_code": 0,
+      "summary": "1 file passed, 6 tests passed."
+    }
+  ],
+  "files": [
+    "apps/primary-advantage/__tests__/subject-skins/render-pages.tsx",
+    "apps/primary-advantage/__tests__/subject-skins/baseline-pages.test.tsx",
+    "measure/tracks/subject_skin_packs_20261215/baseline.md",
+    "measure/tracks/subject_skin_packs_20261215/baseline/home.html",
+    "measure/tracks/subject_skin_packs_20261215/baseline/lesson.html",
+    "measure/tracks/subject_skin_packs_20261215/baseline/games.html",
+    "measure/runs/subject_skin_packs_20261215/red-ed109d4b2.json",
+    "measure/runs/subject_skin_packs_20261215/red-ed109d4b2.log"
+  ],
+  "remaining_failures": [],
+  "known_failures": "none",
+  "production_files_changed": [],
+  "unrelated_work_preserved": true,
+  "plan_updates": "none. Task 1.1 stays [~]. Green closes T1.1 and T1.2 with shas.",
+  "facts_changed": [],
+  "handoff": "Green writes pm-handoff.md and closes Task 1.1 and Task 1.2 with shas. The baseline files are frozen after this commit. The lesson baseline is base step 3 with aria-valuenow=3 and 14 rail segments. The harness resolves measure/tracks/<id> else measure/archive/<id>. Normalise keeps /rpg/subjects/ URLs and subject- classes. Keep RED_TEST_COMMAND as pnpm --dir apps/primary-advantage exec vitest run subject-skins/baseline-pages. Do not change the baseline files. No push ran."
+}

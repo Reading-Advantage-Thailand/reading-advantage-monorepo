@@ -1,0 +1,57 @@
+# Final acceptance: subject_skin_packs_20261215
+
+Run id 11791. Route volcengine-agent-plan/glm-5.3-flash. Audited HEAD 13353505f392900d7834b3cd7bf109c8a27651ab. Track base f6cf019d5bd169bded3e2fba6ce3d37392a5f71f (baseline.md). Gate-only role: this run edited nothing outside the two result files and committed nothing. Written provisionally first, refined in place after the gate runs.
+
+## Verdict
+
+PASS. No blocking finding. The known failure bash measure/doctor.sh exit 1 is the recorded stale V2 analyzer pin N-acc-3 only.
+
+## Provenance and phase records
+
+- git rev-parse HEAD = 13353505f392900d7834b3cd7bf109c8a27651ab at the start, mid-audit and after every gate run; HEAD frozen.
+- Exactly one passing phase-acceptance result per phase: Phase 1 phase-acceptance-b038dd3.json (audited b038dd3ae, base f6cf019d), Phase 2 phase-acceptance-e17f382.json (audited e17f38235, base 92b16a40e), Phase 3 phase-accept-p3-475e5f2.json (audited 475e5f245, base 978f60ca9, run 11592), Phase 4 phase-accept-p4-r2-e6713ea.json (audited e6713ea2f, base 0550677c7, run 11770; round 1 failed on F1, fixed by 1a834c2be).
+- Ancestry: every audited HEAD is an ancestor of HEAD and every phase base is an ancestor of its audited HEAD (git merge-base --is-ancestor exit 0 each).
+- Later-commit coverage: the coverage path-diff (git -c core.quotepath=off diff --no-renames -z --name-only e6713ea2f HEAD, NUL-split) lists measure/tracks.md and measure/tracks/<track>/plan.md only. Commit 13353505f is the measure-only docs commit (registry row plus the Phase 4 plan closure the audited Phase 4 handoff prescribed). plan.md is a plan file; the registry row is verified under A6 in this run; the strict-letter note and the judgment sit in the JSON evidence, and 13353505f is recorded in test_only_commits_allowed.
+- Track scope: track-scope over f6cf019d..13353505f printed 65 IN SCOPE commits, 3 SKIPPED commits of other tracks (cloudsql_proxy_key_20261208 25eb200ba; chibi_intro_player_20261214 3204292d7 and ebf5824b3) and 186 PATH lines; the verbatim output is in the JSON evidence and was re-verified against a fresh run (all three lists identical). Both coverage-diff path strings appear verbatim in the PATH lines.
+
+## Gates (all through heavy-run.sh at the audited HEAD)
+
+- PROJECT_LINT: pnpm --dir apps/primary-advantage exec eslint components/subjects lib/rpg/subject-packs lib/rpg/subject-pack-flag.ts __tests__/subject-skins scripts/build-subject-packs.ts scripts/seed-subject-pack-captures.ts -> exit 0.
+- PROJECT_CHECKS: pnpm --dir apps/primary-advantage check-types -> exit 0. bash measure/doctor.sh -> exit 1 with four PASS guard lines and one cause only: the stale V2 analyzer pin (N-acc-3). Recorded known failure; the orchestrator refreshes the pin once in a clean worktree after final acceptance; no code commit follows.
+- PROJECT_TESTS: pnpm --dir packages/domain build -> exit 0; pnpm --dir packages/domain test -> exit 0 (209 files, 2696 tests, 19 skipped); pnpm --dir apps/primary-advantage test -> exit 0 (436 files, 3391 tests, zero failures). Failing test names: none, a subset of baseline.md (which records none). Counts equal the after.md records exactly.
+- Flag-off identity: vitest run flag-off-identity -> exit 0 (1 file, 40 tests).
+- seed:demo: DATABASE_URL=postgresql://postgres:postgres@localhost:55432/primary_advantage pnpm --dir apps/primary-advantage seed:demo -> exit 0 (demo school reseeded, DEMO41). The bare command against the app .env default (localhost:6432) fails on the missing schema; N-acc-10 in the JSON.
+- Real-art sha compare: tsx scripts/build-subject-packs.ts --check-sha256 --from /home/daniebo/Desktop/handoff/subject-themes/art -> exit 0, rows compared: 99.
+
+## Static checks
+
+- D-25: git diff --stat 978f60ca9..HEAD -- apps/primary-advantage/public/rpg/skin.json apps/primary-advantage/components/lesson/task/task-collection.tsx prints nothing.
+- Baseline folder frozen since b038dd3ae (empty diff). Shared manifest 2960 lines / 66898 bytes / 244 entries, equal to the baseline.md labeled lines.
+- A5: grep PASS=N/FAIL=0/all checks pass over plan.md and after.md exits 1; numeric claims cross-checked (436/3391, 209/2696, rows compared: 99, 38 entries per pack manifest, 65/3/186 scope lines).
+- A6: the registry row reflects the adversarial test state accurately and the description line names the packs behind the flag, off by default.
+- A9: no literal measure/tracks/subject_skin_packs path in any test of apps, packages or tests; reads go through resolveTrackDir, so the archive move breaks no test.
+- Forbidden paths: no Dockerfile, cloudbuild or workflow path in the 186 PATH lines; 0 occurrences of public/rpg/skin.json.
+- Pack manifests: 38 entries each, 0 duplicate paths, 0 empty specs, 0 hash-like keys.
+- Tech-debt rows: ADV-1 to ADV-5 (line 44) and UX-1 to UX-3 (line 46), both Open with recorded triggers.
+- Working tree: only two untracked files of other sessions (apps/primary-advantage/cloudbuild-backfill.yaml, apps/primary-advantage/scripts/seed-qa-users.ts); track and runs folders clean.
+- AC coverage: every AC-1 to AC-19 has its owner phase and passing proof (see the JSON evidence). Thai and ElvGames guards are committed tests that passed inside the full suite.
+
+## Nonblocking findings
+
+- N-acc-9: after.md line 19 says three structural guard steps pass; the output block and this rerun show four. Understates.
+- N-acc-10: the bare seed:demo command needs the port-55432 database URL of captures.md; the app .env default points at a schema-less database. seed:demo reset the demo school, so re-run scripts/seed-subject-pack-captures.ts before any new capture check.
+- N-acc-11: the full-range net diff differs from the track-scope PATH set by the merge-brought other-track paths and the add-then-untracked seed-qa-users.ts; track-scope is authoritative.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+run_id: 11791
+status: pass
+track: subject_skin_packs_20261215
+phase: Whole track (Phases 1 to 4)
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS check-types exit 0, doctor exit 1 on the recorded N-acc-3 pin only; PROJECT_TESTS domain build 0, domain test 0 (209 files, 2696 tests), primary suite 0 (436 files, 3391 tests, zero failures); flag-off-identity exit 0 (40 tests); seed:demo exit 0 on the local database port 55432; real-art sha compare exit 0 rows compared: 99
+files_changed: measure/runs/subject_skin_packs_20261215/final-accept-1335350.json, measure/runs/subject_skin_packs_20261215/final-accept-1335350.log
+plan_updates: none (gate-only role; the Phase 4 plan closure was already committed by the orchestrator in 13353505f)
+known_failures: bash measure/doctor.sh exits 1 only on the known stale V2 analyzer pin N-acc-3 with its four structural guard steps passing; the orchestrator refreshes the pin once in a clean worktree after final acceptance and no code commit follows
+handoff: Route to measure-closeout for the archive move. Refresh the V2 analyzer pin (N-acc-3) once in a clean worktree against 13353505f; update the measure/tracks.md board row at closeout; the archive move breaks no test (all reads go through resolveTrackDir); keep the tech-debt rows ADV-1 to ADV-5 and UX-1 to UX-3 with their triggers; re-run scripts/seed-subject-pack-captures.ts on DATABASE_URL=postgresql://postgres:postgres@localhost:55432/primary_advantage before any new capture check (seed:demo reset the demo data).
+END_MEASURE_AGENT_RESULT

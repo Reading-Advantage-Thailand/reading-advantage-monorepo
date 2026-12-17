@@ -1,0 +1,50 @@
+Measure Jr Green log (run_id 11471)
+
+Track: subject_skin_packs_20261215
+Phase: Phase 3: Components, art and fonts (Pass 3B, Tasks 3.12 to 3.15)
+Role: jr-green
+Route: claude-agent/sonnet#high. Red route: deepseek/deepseek-flash#high (run_id 11440). No coder was spawned.
+Phase base: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+Role base: 5569979132ea6845774cd88ba7e189f6d62b8ee8 (HEAD at handoff). Red commit 893cd310f is inside phase_base_sha..HEAD.
+Final HEAD: e8b81d399
+Commits: 77aa0f42c (implementation), e8b81d399 (plan evidence)
+
+Work done:
+- New: apps/primary-advantage/scripts/build-subject-packs.ts (Node built-ins only; owned-path comment names public/rpg/subjects/).
+- New: apps/primary-advantage/public/rpg/subjects/{math,zhongwen}/ with 28 backdrop WebP + 10 item PNG + pack-manifest.json each (76 art files, 2 manifests).
+- New: public/rpg/subjects/zhongwen/fonts/ with four files: noto-sans-sc-subset.woff2 (25620 bytes), noto-sans-latin-subset.woff2 (19044 bytes), OFL-noto-sans-sc.txt, OFL-noto-sans.txt.
+- New track docs: art-files.md (76 copied files, source path and byte size, no hash), font-subset.md (sources, weight 400, SIL OFL 1.1, command, 98 hanzi codepoints, cmap output, Missing pinyin letters: 0).
+- Plan: Tasks 3.12 to 3.15 [x] with the bare last SHA 77aa0f42c and an Evidence line each. No Red test, fixture or skin.json changed.
+
+Gate results (all through heavy-run.sh):
+- real run: tsx scripts/build-subject-packs.ts --from ~/Desktop/handoff/subject-themes/art exit 0, output: rows compared: 99
+- check: same command with --check-sha256 exit 0, output: rows compared: 99
+- second copy run: git status --porcelain -- apps/primary-advantage/public/rpg/subjects printed nothing after the commit; file ctimes unchanged after the second run
+- vitest run thai-slot-scan skin-manifest build-subject-packs font-subset: exit 0, 4 files, 42 tests passed (run twice, before and after the plan edit)
+- pnpm --dir packages/domain build: exit 0; pnpm --dir packages/domain test: exit 0 (2693 passed, 19 skipped)
+- pnpm --dir apps/primary-advantage check-types: exit 0
+- eslint on scripts/build-subject-packs.ts: exit 0
+- full Primary suite: exit 0, 428 files, 3319 tests passed
+
+Fabricate-vs-block: no human-gated task in this pass. No task is [b].
+Deviation: the repository holds no .venv. The font tools ran from ~/.cache/f5tts/.venv/bin/python (fontTools 4.69.1), the path named in spec D-7 and plan Task 3.15. font-subset.md records that path, and it holds the substring .venv/bin/python.
+Commit note: the first commit subject was 103 characters and the commitlint hook rejected it; the second subject passed.
+
+Role gate note: the gate for role jr-green reports one open non-deferred task in the phase. That task is the Phase 3 User Manual Verification task, which the phase acceptance role owns. No rule lets the gate skip it (same result as the Phase 1 Green run).
+
+MEASURE_AGENT_RESULT
+role: jr-green
+run_id: 11471
+status: complete
+track: subject_skin_packs_20261215
+phase: Phase 3: Components, art and fonts
+baseline_sha: cabd301a5811feae86bb9caba3664564bae33b20
+phase_base_sha: 978f60ca972057131716e0a0fcee7b07eaa13f6b
+head_sha: e8b81d399
+commits: 77aa0f42c, e8b81d399
+tests_run: thai-slot-scan skin-manifest build-subject-packs font-subset exit 0 (4 files, 42 tests); packages/domain build and test exit 0; primary check-types exit 0; eslint on the new script exit 0; full Primary suite exit 0 (428 files, 3319 tests); real art compare rows compared: 99 (copy run and --check-sha256); second copy run leaves public/rpg/subjects clean
+files_changed: apps/primary-advantage/scripts/build-subject-packs.ts; apps/primary-advantage/public/rpg/subjects/{math,zhongwen}/ (76 art files, 2 pack-manifest.json, 4 font files); measure/tracks/subject_skin_packs_20261215/art-files.md; font-subset.md; plan.md
+plan_updates: Tasks 3.12, 3.13, 3.14, 3.15 flipped to [x] with the bare last SHA 77aa0f42c and an Evidence line each; no task [b]
+known_failures: role-gate jr-green still lists the open Phase 3 User Manual Verification task as a non-deferred incomplete task; the phase acceptance role owns it
+handoff: Review roles scope the audit to the new script, the pack tree and the two track docs. Facts for review: the repository has no .venv, so the fonts came from ~/.cache/f5tts/.venv/bin/python (fontTools 4.69.1), as spec D-7 names. 76 art files hold no boss file. public/rpg/skin.json is unchanged. Hanzi subset 25620 bytes, latin subset 19044 bytes. Facts changed: the pack art tree and the two font subsets now exist in the app public folder; no price, date or status moved.
+END_MEASURE_AGENT_RESULT
