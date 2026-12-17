@@ -4,8 +4,8 @@
  * (FR-1, FR-2, FR-5, AC-2).
  *
  * The tests of Task 2.2 and of Task 3.5 read hand-written tables of the expected values. This file
- * reads the tables of `measure/tracks/subject_skin_packs_20261215/spec.md` itself, so a change of
- * the spec table and a change of the data cannot drift apart without a failure.
+ * reads the tables of the spec of the subject skin packs track itself, through `resolveTrackDir`,
+ * so a change of the spec table and a change of the data cannot drift apart without a failure.
  *
  * The checks are:
  * - The family of every one of the fourteen base steps of both packs, read from the FR-2 step table.
@@ -22,10 +22,9 @@ import { describe, expect, it } from "vitest";
 import { MATH_PACK } from "@/lib/rpg/subject-packs/math";
 import { TONE_COLORS } from "@/lib/rpg/subject-packs/tones";
 import { ZHONGWEN_PACK } from "@/lib/rpg/subject-packs/zhongwen";
+import { resolveTrackDir, SUBJECT_SKIN_TRACK_ID } from "./render-pages";
 
 const APP_ROOT = path.resolve(__dirname, "../..");
-const REPO_ROOT = path.resolve(APP_ROOT, "../..");
-const SPEC_PATH = path.join(REPO_ROOT, "measure/tracks/subject_skin_packs_20261215/spec.md");
 const CSS_PATH = path.join(APP_ROOT, "styles/subjects.css");
 
 /**
@@ -33,7 +32,7 @@ const CSS_PATH = path.join(APP_ROOT, "styles/subjects.css");
  * @returns The spec text.
  */
 function spec(): string {
-  return fs.readFileSync(SPEC_PATH, "utf8");
+  return fs.readFileSync(path.join(resolveTrackDir(SUBJECT_SKIN_TRACK_ID), "spec.md"), "utf8");
 }
 
 /**
