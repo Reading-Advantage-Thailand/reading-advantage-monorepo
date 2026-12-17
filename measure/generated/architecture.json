@@ -1,7 +1,7 @@
 {
   "schemaVersion": "measure.architecture.v1",
-  "generatedAt": "2026-12-15T14:36:00+07:00",
-  "sourceRevision": "800285e8c7e38abf115fd73c3eeae1919e0bce84",
+  "generatedAt": "2026-12-17T11:29:17+07:00",
+  "sourceRevision": "9bfee1e7767270366b7f5e114092027ce0a195c0",
   "projectType": "typescript-monorepo",
   "workspaceRoots": {
     "apps": [
