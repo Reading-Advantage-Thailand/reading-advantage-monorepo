@@ -89,6 +89,8 @@ type AddedLine = { commit: string; file: string; text: string };
 
 /**
  * Reads the added lines of every commit of the track. A merge commit adds no line of its own.
+ * Files under measure/ are skipped: they are evidence (run records and archives that quote the
+ * findings, slot text included), not shipped copy.
  * @param commits The commit shas.
  * @returns The added lines.
  */
@@ -97,6 +99,7 @@ function addedLines(commits: string[]): AddedLine[] {
   for (const commit of commits) {
     const files = git(["diff-tree", "--no-commit-id", "--name-only", "-r", commit]).split("\n").filter((line) => line.trim().length > 0);
     for (const file of files) {
+      if (file.startsWith("measure/")) continue;
       const patch = git(["show", "--format=", "-U0", commit, "--", file]);
       for (const line of patch.split("\n")) {
         if (!line.startsWith("+") || line.startsWith("+++")) continue;
