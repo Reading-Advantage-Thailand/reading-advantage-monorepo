@@ -6,6 +6,6 @@
 - [x] Task: Give the four timing-out tests in apps/primary-advantage/scripts/__tests__/build-subject-packs.test.ts (around lines 388, 403, 469, 562) an explicit 60000 ms timeout without changing assertions. Done when: the file passes locally. Also run apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx once locally and report only.
   - Evidence: commit 6795d4db1 (60_000 on the four closing lines 401, 414, 560, 581). vitest run scripts/__tests__/build-subject-packs: 29 of 29 passed, exit 0. Report only: providers.test.tsx passed locally, 39 of 39, exit 0; not edited.
 - [~] Task: Final check. pnpm --dir apps/primary-advantage check-types exits 0, eslint on changed files exits 0, and the full Primary suite passes through heavy-run.sh with a 30 minute limit. Done when: all three results are recorded here.
-  - Evidence: check-types exit 0 (tsc --noEmit). eslint exit 0 on the two changed test files and on packages/db/scripts/seed-subject-pack-captures.ts. Full suite: pending.
+  - Evidence: check-types exit 0 (tsc --noEmit). eslint exit 0 on the two changed test files and on packages/db/scripts/seed-subject-pack-captures.ts. Full suite: HEAVY_RUN_TIMEOUT_S=1800 heavy-run.sh -c 'pnpm --dir apps/primary-advantage test' exit 0; Test Files 436 passed (436), Tests 3391 passed (3391); log /home/daniebo/.cache/ci-repair-suite.txt.
 - [ ] Task: Close the card. git mv this folder to measure/archive/, move its line to Archived as [x] with the commit shas.
   - Evidence: (blocked by the Result 1 line above)
