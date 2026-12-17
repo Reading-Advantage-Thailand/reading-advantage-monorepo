@@ -72,6 +72,14 @@ The manifest version is 1.2.0. The pack manifests are `apps/primary-advantage/pu
 
 - The A5 claim scan over `plan.md` and `after.md` (`rg -n` with the strategy pattern) exits 1 with no output.
 - `measure/tracks.md` line 54 to 55 keeps the registry entry for this track; the description line says: `The packs sit behind the flag, off by default.` The registry was not edited in this role.
-- The track folder stays at `measure/tracks/subject_skin_packs_20261215/`. No archive move happened. Tests resolve the track folder through `resolveTrackDir` in `__tests__/subject-skins/render-pages.tsx`, not a literal archived path. The catalog guard printed `PASS: A12/A13 guard declarations and archive directories verified (6 guards)`.
+- The track folder stays at `measure/tracks/subject_skin_packs_20261215/`. No archive move happened. The tests read the track folder through `resolveTrackDir` in `__tests__/subject-skins/render-pages.tsx`, not a literal path. Phase 4 acceptance finding F1 (run 11756) showed that `__tests__/subject-skins/spec-table-cross-check.test.ts` held the literal track path and read `spec.md` with `fs.readFileSync`. The Green fix reads the spec through `resolveTrackDir(SUBJECT_SKIN_TRACK_ID)`. The catalog guard printed `PASS: A12/A13 guard declarations and archive directories verified (6 guards)`.
 - The capture environment and all 13 image files live outside the repository in `~/Desktop/handoff/subject-themes/captures/`; the capture commits hold no image file. Thai text: none new. No dependency, no lockfile change, no shared manifest change, no ElvGames asset.
 - The real-art compare before the capture run exited 0 with `rows compared: 99`; the scratchpad mismatch copy exited 1 naming `math/backdrops/carpenter-yard-landscape-day.webp`. The real art folder was not edited.
+
+### Finding F1 fix
+
+- `grep -rn "measure/tracks/subject_skin_packs" apps/primary-advantage/__tests__ apps/primary-advantage/lib` exits 1 and prints nothing.
+- `pnpm --dir apps/primary-advantage exec vitest run spec-table-cross-check` exited 0 with 1 file and 7 tests passed.
+- `pnpm --dir apps/primary-advantage exec eslint __tests__/subject-skins/spec-table-cross-check.test.ts` exited 0.
+- Mutation proof: the Math family cell of base step 3 in the FR-2 step table read `Do` instead of `Learn`; the test exited 1 with `AssertionError: math step 3 holds the family of the spec: expected 'learn' to be 'do'`. The spec file was restored, and `git status --porcelain` over the track folder printed nothing.
+- Archive proof: the active track folder was moved aside and a copy was placed at `measure/archive/subject_skin_packs_20261215/`; the test exited 0 with 7 tests passed. The active folder was restored, and the archive copy was removed.
