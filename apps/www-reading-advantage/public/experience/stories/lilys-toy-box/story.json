@@ -362,8 +362,7 @@
     }
   ],
   "source": {
-    "file": "content/primary/bank-1/b001.json",
-    "translationsGenerated": true
+    "file": "content/primary/bank-1/b001.json"
   },
   "audio": {
     "article": "article.mp3",

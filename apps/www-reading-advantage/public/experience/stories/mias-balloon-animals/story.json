@@ -421,8 +421,7 @@
     }
   ],
   "source": {
-    "file": "content/primary/bank-2/b001.json",
-    "translationsGenerated": true
+    "file": "content/primary/bank-2/b001.json"
   },
   "audio": {
     "article": "article.mp3",
