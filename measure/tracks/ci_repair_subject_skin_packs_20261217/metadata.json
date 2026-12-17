@@ -1,0 +1,11 @@
+{
+  "track_id": "ci_repair_subject_skin_packs_20261217",
+  "type": "chore",
+  "lane": "light",
+  "status": "in_progress",
+  "created_at": "2026-12-17T00:00:00Z",
+  "updated_at": "2026-12-17T00:00:00Z",
+  "description": "CI repair after the subject skin packs push: architecture debt in the seed script, Thai slot scan reading measure/ records, and build-subject-packs test timeouts.",
+  "estimated_tasks": 6,
+  "deviation_notes": "Light card. No spec, no review, no phase gates."
+}

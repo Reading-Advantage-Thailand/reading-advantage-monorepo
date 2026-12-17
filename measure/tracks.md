@@ -66,6 +66,9 @@ This file tracks all major tracks for the project.
 - [x] **Track: Sales Advantage Structural Alignment** *Link: [./tracks/sales_structural_alignment_20260919/](./tracks/sales_structural_alignment_20260919/)*
   Align shared authentication helpers, locale handling, keyboard access, announcements, and administrator navigation. **Implemented 2026-09-20 (5/6 tasks, 35 scoped tests green, tsc and eslint clean). Task 1 (shared `packages/auth` helper move) deferred — needs a dedicated cross-app track, registered in tech-debt; Task 6 recorded as tech-debt (App Router layout constraint); owner manual verification PASSED 2026-09-22.**
 
+- [~] **Track: CI repair after the subject skin packs push (light card)** *(ci_repair_subject_skin_packs_20261217)* — *created 2026-12-17* *Link: [./tracks/ci_repair_subject_skin_packs_20261217/](./tracks/ci_repair_subject_skin_packs_20261217/)*
+  Repair three failures of CI run 50024091408 on 6dfe78cb2: architecture boundary debt in the seed script, a Thai slot scan that reads measure/ records, and four build-subject-packs test timeouts.
+
 ## Current Focus (owner-confirmed 2026-08-10)
 
 Multiple programs are in flight. Use this portfolio order when selecting work:

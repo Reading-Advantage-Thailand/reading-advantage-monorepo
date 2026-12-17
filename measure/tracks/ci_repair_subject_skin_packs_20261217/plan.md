@@ -1,0 +1,11 @@
+## Phase 1
+- [~] Task: Move apps/primary-advantage/scripts/seed-subject-pack-captures.ts to packages/db/scripts/seed-subject-pack-captures.ts with git mv. Fix its imports and usage comment, keep the production-host and remote-host refusals byte-identical, and update every reference outside measure/archive. Done when: pnpm architecture:check --skip-input-snapshot-pin --policy v2 prints no new-debt additions for the script, and the seed-subject-pack refusal tests pass.
+  - Evidence: (pending)
+- [ ] Task: Make the Thai slot scan skip lines of files under measure/ in addedLines (and the Thai-character test if it has the same exposure) in apps/primary-advantage/__tests__/subject-skins/thai-slot-scan-adversarial.test.ts. Done when: vitest run thai-slot-scan-adversarial exits 0 with at least one real slot read, and a temporary malformed "[TH: " slot in a shipped file makes the test fail.
+  - Evidence: (pending)
+- [ ] Task: Give the four timing-out tests in apps/primary-advantage/scripts/__tests__/build-subject-packs.test.ts (around lines 388, 403, 469, 562) an explicit 60000 ms timeout without changing assertions. Done when: the file passes locally. Also run apps/primary-advantage/__tests__/i18n-namespaces/providers.test.tsx once locally and report only.
+  - Evidence: (pending)
+- [ ] Task: Final check. pnpm --dir apps/primary-advantage check-types exits 0, eslint on changed files exits 0, and the full Primary suite passes through heavy-run.sh with a 30 minute limit. Done when: all three results are recorded here.
+  - Evidence: (pending)
+- [ ] Task: Close the card. git mv this folder to measure/archive/, move its line to Archived as [x] with the commit shas.
+  - Evidence: (pending)
