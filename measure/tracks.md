@@ -66,9 +66,6 @@ This file tracks all major tracks for the project.
 - [x] **Track: Sales Advantage Structural Alignment** *Link: [./tracks/sales_structural_alignment_20260919/](./tracks/sales_structural_alignment_20260919/)*
   Align shared authentication helpers, locale handling, keyboard access, announcements, and administrator navigation. **Implemented 2026-09-20 (5/6 tasks, 35 scoped tests green, tsc and eslint clean). Task 1 (shared `packages/auth` helper move) deferred — needs a dedicated cross-app track, registered in tech-debt; Task 6 recorded as tech-debt (App Router layout constraint); owner manual verification PASSED 2026-09-22.**
 
-- [~] **Track: CI repair after the subject skin packs push (light card)** *(ci_repair_subject_skin_packs_20261217)* — *created 2026-12-17* *Link: [./tracks/ci_repair_subject_skin_packs_20261217/](./tracks/ci_repair_subject_skin_packs_20261217/)*
-  Repair three failures of CI run 50024091408 on 6dfe78cb2: architecture boundary debt in the seed script, a Thai slot scan that reads measure/ records, and four build-subject-packs test timeouts.
-
 ## Current Focus (owner-confirmed 2026-08-10)
 
 Multiple programs are in flight. Use this portfolio order when selecting work:
@@ -787,6 +784,9 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: shelved, not done (PM 2026-11-27). New apps wait for TypeScript and tooling.*
 
 ## Archived Tracks
+
+- [x] **Track: CI repair after the subject skin packs push (light card)** *(ci_repair_subject_skin_packs_20261217)* — *created 2026-12-17; archived 2026-12-17; done; pin refresh a15fc1bae; checks clean (findings=877, parseErrors=0, debt additions=0)* *Link: [./archive/ci_repair_subject_skin_packs_20261217/](./archive/ci_repair_subject_skin_packs_20261217/)*
+  Repair three failures of CI run 50024091408 on 6dfe78cb2: architecture boundary debt in the seed script (moved to packages/db, commit de476913b), a Thai slot scan that reads measure/ records (1ca4e53d3), and four build-subject-packs test timeouts (6795d4db1).
 
 - [x] **Track: Forge story translations flag cleanup (light card)** *(forge_story_translations_flag_cleanup_20261217)* — *created 2026-12-17; archived 2026-12-17; done* *Link: [./archive/forge_story_translations_flag_cleanup_20261217/](./archive/forge_story_translations_flag_cleanup_20261217/)*
 
