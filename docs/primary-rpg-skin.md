@@ -125,3 +125,128 @@ Status lives in the track plan.
   lane-f.
 - **Captures.** Each phase report lives in `measure/tracks/primary_rpg_skin_20261006/phase<n>/`
   with captures at 375×812 (viewport, plus one screen down) and 1280×900, day and night.
+
+## 7. Subject skin packs (Math, Zhongwen)
+
+The Chibi Quest skin gains two subject packs: Math (Tally Town) and Zhongwen (Shophouse Lane).
+Each pack holds scene and item data, four step-family bands, its own home progress and, for
+Zhongwen, a script stack and tone colours. A pack mounts as data and components behind the
+preview flag. No traffic moves, and no deploy belongs to the pack. This section records the pack
+additions. Rules 1 to 9 and the implementation notes above stay unchanged.
+
+### The four bands
+
+Both packs use the same four band shapes: a circle, a triangle, a square and a hexagon. The Math
+families are See, Learn, Do and Tell. The Zhongwen families are Meet, Read, Do and Tell. The band
+of a base lesson step is the family of the theme step at the same position. Math base steps 13
+and 14 hold no band, and Zhongwen base step 14 holds no band. One module holds the band contract
+and the shapes (`apps/primary-advantage/components/subjects/step-band.tsx`), and the pack data
+names the families, steps and colours.
+
+| Pack | Family | Shape | Fill | Text |
+| --- | --- | --- | --- | --- |
+| Math | See | circle | `#fed7aa` | `#7c2d12` |
+| Math | Learn | triangle | `#dbeafe` | `#1e3a8a` |
+| Math | Do | square | `#ccfbf1` | `#134e4a` |
+| Math | Tell | hexagon | `#ede9fe` | `#4c1d95` |
+| Zhongwen | Meet | circle | `#f5d0fe` | `#701a75` |
+| Zhongwen | Read | triangle | `#99f6e4` | `#134e4a` |
+| Zhongwen | Do | square | `#fde68a` | `#78350f` |
+| Zhongwen | Tell | hexagon | `#e7e5e4` | `#1c1917` |
+
+### The work surface under rule 4
+
+Rule 4 keeps reading protected. The Math work surface follows rule 4 and stays outside the skin
+chrome. The component is `apps/primary-advantage/components/subjects/math/work-surface.tsx` and
+its class is `subject-work-surface`, not a `cq-` class. It renders inside `.cq-content` and
+outside every `.cq-panel`, inside base step 3 (First Reading) when the pack is Math. The surface
+is a flat cream box with the cream token `#fff7ed`. No texture, backdrop, sprite, guide or band
+enters it. It holds one fixture: a number line from 0 to 10 with the value 7. The card adds no
+step, no lesson task file and no progress change; the lesson keeps its fourteen steps, its rail
+and its timer.
+
+The Zhongwen reading column also stays outside the skin. It is plain cream with the cream token
+`#fffbeb` and holds no `cq-` class. A stroke-order player and a writing grid stay out of scope.
+
+### The script stack
+
+The Zhongwen script stack is `apps/primary-advantage/components/subjects/zhongwen/script-stack.tsx`.
+The order is fixed: pinyin above, hanzi in the middle, the Thai gloss below. The hanzi never
+moves when a layer hides. The pinyin toggle hides the pinyin layer without shifting the hanzi
+baseline. A tap or keyboard selection on a hanzi selects that syllable and shows its pinyin and its
+gloss slot in place. The selection moves no hanzi box and plays no audio. There is no gloss toggle.
+The sizes are the theme minimums: hanzi 32 px in the reading column, hanzi 96 px on a word card and
+pinyin 20 px. The cells sit side by side with equal width, the pinyin sits above its hanzi, and a
+word never splits across lines.
+
+The hanzi face is a Noto Sans CJK SC subset and the Latin face is a Noto Sans subset. Both live
+under `public/rpg/subjects/zhongwen/fonts/` with their OFL text files beside them. The hanzi
+subset is at most 256000 bytes and the Latin subset is at most 61440 bytes. The sample sentence
+lives in `apps/primary-advantage/lib/rpg/subject-packs/zhongwen-sample.ts`. It is unreviewed
+fixture text. The Chinese-speaker review starts on 2027-02-01 and is not a gate of this card.
+
+### The tone colours
+
+The tone colours apply to word cards only. Reading text and every other text keep the ink
+colour. The colour never carries a tone alone: the tone mark always shows. The word card is
+`apps/primary-advantage/components/subjects/zhongwen/word-card.tsx` and its classes sit in
+`styles/subjects.css`. Behind the Zhongwen pack, the flashcard game shows a strip of word cards
+above its deck. The database deck keeps its English words and holds no tone colour. The Key
+Vocabulary step, base step 2, keeps the plain list and takes no tone colour in this card.
+
+| Tone | Colour | Hex |
+| --- | --- | --- |
+| 1 | Blue | `#1d4ed8` |
+| 2 | Amber brown | `#92400e` |
+| 3 | Teal | `#115e59` |
+| 4 | Plum | `#86198f` |
+| Neutral | Grey | `#4b5563` |
+
+### The preview flag
+
+The preview flag is the server environment variable `SUBJECT_SKIN_PACK`. Its values are `off`
+(the default), `math` and `zhongwen`. An unset or unknown value reads as `off`. The name has no
+`NEXT_PUBLIC_` prefix, so the client bundle does not change when the flag is off. With the flag
+off, the student pages keep the Phase 1 markup: no pack class, no `/rpg/subjects/` URL, fourteen
+rail segments with no band, and the shared four quest templates on the teacher quest page. A pack
+shows only when the flag names it.
+
+With a pack on, a mapped place renders two `<picture>` elements inside `.cq-backdrop`: a day one
+with the class `subject-backdrop--day` and a night one with the class `subject-backdrop--night`.
+The container takes `cq-backdrop--pack`. Each picture holds a landscape `<source>` at
+`(min-width: 900px)` and a portrait `<img>`; the night `<img>` loads lazily. The pack stylesheet,
+`apps/primary-advantage/styles/subjects.css`, has no `@layer` block, swaps the pictures under the
+dark class, and holds the filter rule `.cq-backdrop--pack img, .dark .cq-backdrop--pack img { filter: none }`.
+That rule removes the base dark filter of `styles/rpg.css`, so the night file is never darkened
+twice. An unmapped place, such as `arena` in the Math pack, keeps the shared base backdrop.
+
+The Math home shows a bridge that grows one span per finished lesson, up to 14. The Zhongwen home
+shows painted signs that grow one sign per finished lesson, up to 14. Each painted sign shows its
+lesson number only (D-21). The home contract carries the count of finished lessons. The Zhongwen
+pack names the Ink Blot as its boss through the template `ink-blot-raid` in the pack quest list;
+the shared quest roster keeps its four templates. The quest route accepts a pack template id only
+when the flag names the pack of that template. The handoff art holds no Ink Blot boss file, so the
+boss art key `ink-blot` falls back to the shared `goblin-king` files.
+
+### The pack art build
+
+This section is the carve-out of the asset rule in section 6 at
+`docs/primary-rpg-skin.md:122-124`. That rule says the Forge session owns the reproducible build of
+`public/rpg/` and `public/packs/avatar/`, and the app never hand-copies Forge output. The carve-out
+is one folder: the card owns the pack tree under `public/rpg/subjects/` and writes it with
+`apps/primary-advantage/scripts/build-subject-packs.ts` from the handoff art
+(`--from <dir>`, default source `~/Desktop/handoff/subject-themes/art`). The Forge owns every
+other folder of `public/rpg/` and owns `public/packs/avatar/`.
+
+Each pack holds its own manifest at `public/rpg/subjects/<subject>/pack-manifest.json`. The
+shared manifest `apps/primary-advantage/public/rpg/skin.json` stays untouched and holds no
+`subjects/` key, so the Forge sync leaves `public/rpg/subjects/` alone. Before any copy, the build
+script compares every row of the two `manifest.tsv` files with the sha256 of the file on disk,
+including the character and cover rows that the pack tree does not copy, and stops when one row
+differs. The `--check-sha256` flag runs that compare alone and copies nothing. The script stores
+no hash of its own; it compares only with the sha256 column of the Forge manifest.
+
+A backdrop is four WebP files per place: portrait at 1080 by 1920 and landscape at 1920 by 1080,
+day and night, each under 250000 bytes. An item is a PNG at 256 by 256 with alpha. The pack
+manifest names each copied file with its kind, source path, spec and byte size. The two font
+subsets are app-owned and stay out of the pack manifest. No ElvGames asset enters the pack tree.
