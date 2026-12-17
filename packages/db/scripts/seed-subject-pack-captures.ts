@@ -10,10 +10,9 @@
  * before it imports the database client. It imports nothing from scripts/seed-demo.ts, because
  * that file runs main() on import.
  *
- * Usage (from the app folder):
- *   pnpm --dir apps/primary-advantage exec tsx scripts/seed-subject-pack-captures.ts
+ * Usage (from the database package folder; set DATABASE_URL in the shell, this folder loads no .env):
+ *   pnpm --dir packages/db exec tsx scripts/seed-subject-pack-captures.ts
  */
-import "dotenv/config";
 import { and, eq, inArray } from "drizzle-orm";
 
 /** The class code of the demo class in scripts/seed-demo.ts. */
