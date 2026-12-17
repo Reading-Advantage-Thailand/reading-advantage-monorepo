@@ -1,0 +1,11 @@
+{
+  "track_id": "forge_story_translations_flag_cleanup_20261217",
+  "type": "chore",
+  "lane": "light",
+  "status": "in-progress",
+  "created_at": "2026-12-17T00:00:00Z",
+  "updated_at": "2026-12-17T00:00:00Z",
+  "description": "Remove the translationsGenerated flag from the source object of 8 Forge story.json copies and match the Forge SHA-256 values.",
+  "estimated_tasks": 1,
+  "deviation_notes": "Light card. No spec, no review, no phase gates."
+}
