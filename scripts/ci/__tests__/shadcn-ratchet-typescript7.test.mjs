@@ -142,6 +142,37 @@ const OTHER_CARD_PINS = [
 ];
 
 /**
+ * Exact approved override lines added by security_upgrade_20261217 (PR #31).
+ * Unrelated or altered overrides still fail the baseline comparison.
+ */
+const SECURITY_UPGRADE_20261217_LINES = new Set([
+  '"cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"',
+  '"ws@>=8.0.0 <8.23.0": "^8.23.0"',
+  '"react-router@>=7.0.0 <7.18.3": "^7.18.3"',
+  '"follow-redirects@<1.16.2": "^1.16.2"',
+  '"engine.io@<6.6.13": "^6.6.13"',
+  '"basic-ftp@>=6.0.0 <6.2.4": "^6.2.4"',
+  '"sanitize-html@>=2.0.0 <2.18.0": "^2.18.0"',
+  '"react-router-dom@>=6.30.0 <6.30.6": "^6.30.6"',
+  '"csv-parse@>=7.0.0 <7.0.2": "^7.0.2"',
+  '"fast-xml-parser@>=5.0.0 <5.12.1": "^5.12.1"',
+  '"semver@>=7.0.0 <7.8.6": "^7.8.6"',
+  '"semver@>=6.0.0 <6.3.2": "^6.3.2"',
+  '"hono@>=4.0.0 <4.13.16": "^4.13.16"',
+  '"@hono/node-server@>=1.19.0 <1.19.18": "^1.19.18"',
+  '"@hono/node-server@>=2.0.0 <2.1.3": "^2.1.3"',
+  '"qs@>=6.0.0 <6.16.1": "^6.16.1"',
+  '"protobufjs@>=7.0.0 <7.6.6": "^7.6.6"',
+  '"minimatch@>=11.0.0 <11.0.8": "^11.0.8"',
+  '"glob@>=13.0.0 <13.0.7": "^13.0.7"',
+  '"glob@>=14.0.0 <14.0.6": "^14.0.6"',
+  '"terser@>=5.0.0 <5.51.3": "^5.51.3"',
+  '"baseline-browser-mapping@>=2.0.0 <2.11.0": "^2.11.0"',
+  '"fflate@>=0.6.0 <0.6.11": "^0.6.11"',
+  '"fflate@>=0.7.0 <0.7.5": "^0.7.5"',
+]);
+
+/**
  * Drops the override lines that other upgrade cards move.
  *
  * The ratchet guards the exception set, not the version pins of the other
@@ -159,7 +190,7 @@ function withoutOtherCardPins(block) {
       (line) =>
         !OTHER_CARD_PINS.some((pin) =>
           new RegExp(`^\\s*"?${pin}"?:\\s`).test(line),
-        ),
+        ) && !SECURITY_UPGRADE_20261217_LINES.has(line.trim()),
     )
     .join("\n");
 }
