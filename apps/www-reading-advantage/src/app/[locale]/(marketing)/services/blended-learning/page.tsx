@@ -52,7 +52,7 @@ export default async function BlendedLearning() {
   const challenges = challengeIndexes.map((challengeIndex) =>
     t(`forTeachers.challenges.${challengeIndex}`),
   );
-  const levelIndexes = [0, 1, 2, 3, 4] as const;
+  const levelIndexes = [0, 1, 2] as const;
   const levels = levelIndexes.map((levelIndex) =>
     t(`levels.levels.${levelIndex}`),
   );
