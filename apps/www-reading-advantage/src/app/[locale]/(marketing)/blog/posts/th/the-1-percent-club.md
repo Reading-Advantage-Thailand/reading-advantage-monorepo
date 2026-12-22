@@ -7,6 +7,7 @@ author: "Reading Advantage Marketing Team"
 product: "/products/codecamp-advantage"
 tags: ["ทักษะดิจิทัล", "การศึกษาโค้ดดิ้ง", "กำลังแรงงานไทย", "CodeCamp Advantage", "อนาคตของการทำงาน"]
 readingTime: 7
+draft: true
 ---
 
 # คลับ 1%: วิกฤตทักษะดิจิทัลของไทย และวิธีเข้าร่วมคลับนี้

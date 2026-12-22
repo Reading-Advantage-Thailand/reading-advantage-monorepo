@@ -6,6 +6,7 @@ coverImage: "/images/reading-advantage-demo.png"
 product: "/products"
 author: "Reading Advantage Team"
 tags: ["Welcome", "Education", "Learning"]
+draft: true
 ---
 
 # Welcome to Our Blog

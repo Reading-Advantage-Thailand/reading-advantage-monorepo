@@ -7,6 +7,7 @@ author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags: ["Managed Services", "Digital Transformation", "Thai Education", "School Administration", "Future-Ready"]
 readingTime: 8
+draft: true
 ---
 
 # The Future of the 'Quality School': What Happens to Schools That Fail to Adapt to the 2026 Digital Standards?

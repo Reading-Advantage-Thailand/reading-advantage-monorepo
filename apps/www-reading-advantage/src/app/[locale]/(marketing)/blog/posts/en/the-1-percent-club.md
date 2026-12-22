@@ -7,6 +7,7 @@ author: "Reading Advantage Marketing Team"
 product: "/products/codecamp-advantage"
 tags: ["Digital Skills", "Coding Education", "Thailand Workforce", "CodeCamp Advantage", "Future of Work"]
 readingTime: 7
+draft: true
 ---
 
 # The 1% Club: Thailand's Digital Skills Gap and How to Join Them

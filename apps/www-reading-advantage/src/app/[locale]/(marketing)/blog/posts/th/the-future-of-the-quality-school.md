@@ -7,6 +7,7 @@ author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags: ["Managed Services", "Digital Transformation", "Thai Education", "School Administration", "Future-Ready"]
 readingTime: 8
+draft: true
 ---
 
 # อนาคตของโรงเรียนคุณภาพ: อะไรจะเกิดขึ้นกับโรงเรียนที่ไม่ปรับตัวให้ทันมาตรฐานดิจิทัลปี 2026?

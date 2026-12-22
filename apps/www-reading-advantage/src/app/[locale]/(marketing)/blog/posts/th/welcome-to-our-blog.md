@@ -5,6 +5,7 @@ excerpt: บทความแรกของเราในภาษาไท�
 product: "/products"
 author: ทีม Reading Advantage
 tags: ["ภาษาไทย", "การศึกษา"]
+draft: true
 ---
 
 ## ยินดีต้อนรับ
