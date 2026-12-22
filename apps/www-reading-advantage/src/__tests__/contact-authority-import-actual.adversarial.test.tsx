@@ -66,7 +66,7 @@ describe("contact authority duplicate-check probes", () => {
     const shipped = await shippedContactDetails();
     expect(shipped.supportEmail).not.toBe(contactDetails.supportEmail);
     expect(shipped.supportEmail).toBe("support@reading-advantage.com");
-    expect(shipped.phoneNumber).toBe("+66 099-005-8038");
+    expect(shipped.phoneNumber).toBe("099-005-8038");
     expect(shipped.tiktokUrl).toBe(
       "https://www.tiktok.com/@reading.advantage",
     );

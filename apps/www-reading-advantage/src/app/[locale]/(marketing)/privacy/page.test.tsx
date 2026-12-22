@@ -8,10 +8,11 @@ import {
   PRIVACY_EXPECTED_EN,
   PRIVACY_EXPECTED_TH,
 } from "@/__tests__/fixtures/privacy-expected";
+import { contactDetails } from "@/config/contact";
 
 const SITE_ORIGIN = "https://reading-advantage.com";
 const SUPPORT_EMAIL = "support@reading-advantage.com";
-const PHONE_HREF = "tel:+660990058038";
+const PHONE_HREF = "tel:+66990058038";
 
 afterEach(() => {
   cleanup();
@@ -68,6 +69,15 @@ describe("Privacy page", () => {
     const { container } = await renderPrivacy("en");
     expect(hrefs(container)).toContain(`mailto:${SUPPORT_EMAIL}`);
     expect(hrefs(container)).toContain(PHONE_HREF);
+  });
+
+  it("uses the +66 href with nine digits and no leading zero", () => {
+    expect(PHONE_HREF).toMatch(/^tel:\+66\d{9}$/);
+    expect(PHONE_HREF.startsWith("tel:+660")).toBe(false);
+    const visible = contactDetails.phoneNumber
+      .replace(/\D/g, "")
+      .replace(/^0/, "");
+    expect(PHONE_HREF).toBe(`tel:+66${visible}`);
   });
 
   it("gives notFound for zh", async () => {

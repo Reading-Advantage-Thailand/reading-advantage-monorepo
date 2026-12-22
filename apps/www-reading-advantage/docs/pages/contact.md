@@ -29,7 +29,7 @@
 ### Phone Card
 - Title: "Call Us"
 - Description: "Give us a call to speak directly with our support team."
-- Phone: +66 099-005-8038
+- Phone: 099-005-8038
 
 ### Location Card
 - Title: "Location"
