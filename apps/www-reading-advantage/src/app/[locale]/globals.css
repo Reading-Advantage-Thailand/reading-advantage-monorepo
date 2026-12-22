@@ -249,6 +249,7 @@ main {
     line-height: 1.25;
     margin-top: 2em;
     margin-bottom: 0.75em;
+    scroll-margin-top: 6rem;
   }
   & h1 {
     font-size: 2em;
