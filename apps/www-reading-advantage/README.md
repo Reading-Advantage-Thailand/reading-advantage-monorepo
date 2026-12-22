@@ -30,3 +30,9 @@ We follow a spec-driven git workflow. Before starting new work:
 3. Reference the relevant spec + issue in branches, commits, and PRs.
 
 See `CLAUDE.md` and `AGENTS.md` for collaboration expectations. Legacy `todo.md` items will be transitioned into specs/issues during the migration.
+
+## Before a push that deploys
+- The deploy runs the photo test (`e2e/photos.spec.ts`) first. A failed test stops the deploy.
+- Run the test here against a production build: `BASE_URL=http://localhost:<port> pnpm --filter www-reading-advantage exec playwright test e2e/photos.spec.ts`
+- A change of only test files does not start a deploy.
+- The test counts the hero file that a page names, also with an empty alt.
