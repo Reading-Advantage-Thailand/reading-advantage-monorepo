@@ -1,0 +1,498 @@
+import { execFileSync } from "node:child_process";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { ComponentProps } from "react";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createTranslator } from "next-intl";
+import enMessages from "@/locales/en";
+import thMessages from "@/locales/th";
+import zhMessages from "@/locales/zh";
+import {
+  en as enServices,
+  th as thServices,
+  zh as zhServices,
+} from "@/locales/pages/services";
+import {
+  en as enBlended,
+  th as thBlended,
+  zh as zhBlended,
+} from "@/locales/pages/blended-learning";
+import {
+  en as enPrimary,
+  th as thPrimary,
+  zh as zhPrimary,
+} from "@/locales/pages/products/primary-advantage";
+import {
+  en as enHome,
+  th as thHome,
+  zh as zhHome,
+} from "@/locales/pages/home";
+import {
+  en as enAbout,
+  th as thAbout,
+  zh as zhAbout,
+} from "@/locales/pages/about";
+import {
+  en as enMastery,
+  th as thMastery,
+  zh as zhMastery,
+} from "@/locales/pages/mastery-advantage";
+import {
+  en as enOverview,
+  th as thOverview,
+  zh as zhOverview,
+} from "@/locales/pages/products/overview";
+import {
+  en as enTutor,
+  th as thTutor,
+  zh as zhTutor,
+} from "@/locales/pages/products/tutor-advantage";
+import {
+  en as enB2b,
+  th as thB2b,
+  zh as zhB2b,
+} from "@/locales/components/products/b2b-solutions";
+import Services from "@/app/[locale]/(marketing)/services/page";
+import BlendedLearning from "@/app/[locale]/(marketing)/services/blended-learning/page";
+
+/*
+ * Text deletions of the change list 2026-12-22 (track www_change_list_20261027).
+ * The rows pin the exact new text of the English, Thai, and Chinese locale files.
+ * The render tests pin that no empty badge or status element stays on the screen.
+ */
+
+const APP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const BASE_REF = "origin/master";
+const REPO_PATH = "apps/www-reading-advantage/";
+
+const FIVE_TITLES =
+  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2";
+const FIVE_TITLES_EN =
+  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, and Reading Advantage Origins 2";
+const FIVE_TITLES_TH =
+  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4 และ Reading Advantage Origins 2";
+const ZH_TITLES = "、Primary Advantage Origins 3.2、Primary Advantage Quest 4";
+
+type Locale = "en" | "th" | "zh";
+
+const MESSAGES: Record<Locale, unknown> = {
+  en: enMessages,
+  th: thMessages,
+  zh: zhMessages,
+};
+const SERVICES_BY_LOCALE = { en: enServices, th: thServices, zh: zhServices };
+const BLENDED_BY_LOCALE = { en: enBlended, th: thBlended, zh: zhBlended };
+const LOCALE_LIST: readonly Locale[] = ["en", "th", "zh"];
+
+const hoisted = vi.hoisted(() => ({
+  state: { messages: {} as unknown },
+}));
+
+vi.mock("@/locales/server", () => ({
+  getI18n: vi.fn(async () => (key: string) => key),
+  getScopedI18n: vi.fn(async (scope: string) => (key: string) => {
+    let value: unknown = hoisted.state.messages;
+    for (const segment of `${scope}.${key}`.split(".")) {
+      if (
+        value === null ||
+        typeof value !== "object" ||
+        !(segment in (value as object))
+      ) {
+        return `${scope}.${key}`;
+      }
+      value = (value as Record<string, unknown>)[segment];
+    }
+    return typeof value === "string" ? value : `${scope}.${key}`;
+  }),
+}));
+
+vi.mock("next/image", () => ({
+  default: (props: ComponentProps<"img">) => <img {...props} />,
+}));
+
+const baseFileCache = new Map<string, string>();
+
+/**
+ * Reads one file of the base revision, which is origin/master.
+ * @param relativePath The path of the file, relative to the app root.
+ * @returns The file text of the base revision.
+ */
+function baseFile(relativePath: string): string {
+  const cached = baseFileCache.get(relativePath);
+  if (cached !== undefined) return cached;
+  const text = execFileSync(
+    "git",
+    ["show", `${BASE_REF}:${REPO_PATH}${relativePath}`],
+    {
+    cwd: APP_ROOT,
+    encoding: "utf8",
+  });
+  baseFileCache.set(relativePath, text);
+  return text;
+}
+
+/**
+ * Wraps a value in double quotes, as the locale source files write it.
+ * @param value The locale string.
+ * @returns The quoted source form of the string.
+ */
+function quoted(value: string): string {
+  return JSON.stringify(value);
+}
+
+/**
+ * Checks that a value is the base text with one segment added, and nothing else.
+ * @param value The current locale value.
+ * @param base The text of the file at the base revision.
+ * @param inserted The segment that the change adds.
+ */
+function expectInsertionOnly(
+  value: string,
+  base: string,
+  inserted: string,
+): void {
+  expect(value.split(inserted), "the segment is inserted once").toHaveLength(
+    2,
+  );
+  const restored = value.replace(inserted, "");
+  expect(restored).not.toBe(value);
+  expect(base, "the restored value is the base text").toContain(
+    quoted(restored),
+  );
+}
+
+/**
+ * Checks that a value is unchanged from the base revision.
+ * @param value The current locale value.
+ * @param base The text of the file at the base revision.
+ */
+function expectUnchanged(value: string, base: string): void {
+  expect(value.length).toBeGreaterThan(0);
+  expect(base, "the value is the base text").toContain(quoted(value));
+}
+
+beforeEach(() => {
+  hoisted.state.messages = enMessages;
+});
+
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+describe("deleted sentences, English and Thai", () => {
+  const rows = [
+    {
+      name: "primary cefr body en",
+      value: enPrimary.cefr.body,
+      old: "Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027.",
+      next: "Three series lead students from Pre-A1 to A2: Origins, Quest, and Adventure. Primary Advantage is CEFR-aligned.",
+    },
+    {
+      name: "primary cefr body th",
+      value: thPrimary.cefr.body,
+      old: "Quest 4",
+      next: "หนังสือสามชุด ได้แก่ Origins, Quest และ Adventure พานักเรียนจากระดับ Pre-A1 ถึง A2 Primary Advantage สอดคล้องกับ CEFR",
+    },
+    {
+      name: "home placement description en",
+      value: enHome.engine.pillars.placement.description,
+      old: "Adaptive features for Primary Advantage are targeted for May 2027.",
+      next: "Placement uses edge-calibrated assessment to find the level where a student is ready to learn.",
+    },
+    {
+      name: "home placement description th",
+      value: thHome.engine.pillars.placement.description,
+      old: "2027",
+      next: "การจัดตำแหน่งใช้การประเมินที่ปรับขอบเขตเพื่อหาระดับที่นักเรียนพร้อมเรียน",
+    },
+    {
+      name: "about positioning description en",
+      value: enAbout.sections.positioning.description,
+      old: "Our focus through May 2027 is Tutor Advantage.",
+      next: "We sell the same printed books through two channels. Tutor Advantage is for families: a local tutor teaches one class package, which covers one workbook. Blended Learning is for schools: workbooks, the app, and teacher training.",
+    },
+    {
+      name: "about positioning description th",
+      value: thAbout.sections.positioning.description,
+      old: "2027",
+      next: "เราขายหนังสือพิมพ์ชุดเดียวกันผ่านสองช่องทาง Tutor Advantage สำหรับครอบครัว: ติวเตอร์ท้องถิ่นสอนหนึ่งแพ็กเกจคลาส ซึ่งเท่ากับหนึ่งเล่ม Blended Learning สำหรับโรงเรียน: แบบฝึกหัด แอป และการอบรมครู",
+    },
+    {
+      name: "mastery primary description en",
+      value: enMastery.powersEveryProduct.cards.primary.description,
+      old: "Adaptive features are targeted for May 2027.",
+      next: "Entering through tagged content. Shadow mode runs in semester 2 2026.",
+    },
+    {
+      name: "mastery primary description th",
+      value: thMastery.powersEveryProduct.cards.primary.description,
+      old: "2027",
+      next: "กำลังเข้าสู่ผ่านเนื้อหาที่ติดแท็ก โหมดเงา (shadow mode) ทำงานในภาคเรียนที่ 2 ปี 2026",
+    },
+    {
+      name: "services feature 0.1 en",
+      value: enServices.services[0].features[1],
+      old: "Printed now:",
+      next: FIVE_TITLES,
+    },
+    {
+      name: "services feature 0.1 th",
+      value: thServices.services[0].features[1],
+      old: ":",
+      next: FIVE_TITLES,
+    },
+    {
+      name: "blended feature 1 en",
+      value: enBlended.features.items[1],
+      old: "Printed now:",
+      next: FIVE_TITLES,
+    },
+    {
+      name: "blended feature 1 th",
+      value: thBlended.features.items[1],
+      old: ":",
+      next: FIVE_TITLES,
+    },
+    {
+      name: "home tutor books en",
+      value: enHome.tutor.books,
+      old: "On sale now:",
+      next: `${FIVE_TITLES_EN}.`,
+    },
+    {
+      name: "home tutor books th",
+      value: thHome.tutor.books,
+      old: ":",
+      next: FIVE_TITLES_TH,
+    },
+    {
+      name: "overview tutor description en",
+      value: enOverview.gradeBands.tutor.description,
+      old: "3.1, and Reading",
+      next: "A tutor-led class network. A local tutor teaches one workbook in each class package, from 3,000 baht. On sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, and Reading Advantage Origins 2.",
+    },
+    {
+      name: "overview tutor description th",
+      value: thOverview.gradeBands.tutor.description,
+      next: "เครือข่ายคลาสที่สอนโดยติวเตอร์ ติวเตอร์ในพื้นที่สอนหนึ่งเวิร์กบุ๊กในแต่ละแพ็กเกจคลาส ราคาเริ่มต้น 3,000 บาท วางจำหน่ายแล้ว: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4 และ Reading Advantage Origins 2",
+    },
+  ] as const;
+
+  it.each(rows)("$name holds exactly the new text", ({ value, old, next }) => {
+    if (old !== undefined) expect(value).not.toContain(old);
+    expect(value).toBe(next);
+  });
+
+  it("overview tutor description th keeps its prefix", () => {
+    expect(thOverview.gradeBands.tutor.description).toContain(
+      "วางจำหน่ายแล้ว: ",
+    );
+  });
+});
+
+describe("empty badge and status texts", () => {
+  it("the services status texts are empty where the design removes them", () => {
+    for (const locale of ["en", "th"] as const) {
+      const services = SERVICES_BY_LOCALE[locale].services;
+      for (const index of [0, 2, 3] as const) {
+        expect(services[index].status, `${locale} ${index} status`).toBe("");
+        expect(services[index].statusBadge, `${locale} ${index} badge`).toBe(
+          "",
+        );
+      }
+      expect(services[1].status, `${locale} card 1 status`).not.toBe("");
+      expect(services[1].statusBadge, `${locale} card 1 badge`).not.toBe("");
+    }
+  });
+
+  it("the blended hero badge and levels badge are empty in English and Thai", () => {
+    expect(enBlended.hero.badge).toBe("");
+    expect(thBlended.hero.badge).toBe("");
+    expect(enBlended.levels.availabilityBadge).toBe("");
+    expect(thBlended.levels.availabilityBadge).toBe("");
+    expect(enBlended.levels.availabilityDate).toBe(FIVE_TITLES);
+    expect(thBlended.levels.availabilityDate).toBe(FIVE_TITLES);
+  });
+});
+
+describe("Chinese text", () => {
+  it("the primary page shows the new English, because its zh block is the en block", () => {
+    expect(zhPrimary.cefr.body).toBe(enPrimary.cefr.body);
+  });
+
+  it("keeps every Chinese text that has no English book list", () => {
+    const baseHome = baseFile("src/locales/pages/home.ts");
+    const baseAbout = baseFile("src/locales/pages/about.ts");
+    const baseMastery = baseFile("src/locales/pages/mastery-advantage.ts");
+    const baseServices = baseFile("src/locales/pages/services.ts");
+    const baseBlended = baseFile("src/locales/pages/blended-learning.ts");
+
+    expectUnchanged(zhHome.engine.pillars.placement.description, baseHome);
+    expectUnchanged(zhAbout.sections.positioning.description, baseAbout);
+    expectUnchanged(zhMastery.powersEveryProduct.cards.primary.description, baseMastery);
+    for (const service of zhServices.services) {
+      expectUnchanged(service.status, baseServices);
+      expectUnchanged(service.statusBadge, baseServices);
+    }
+    expectUnchanged(zhBlended.hero.badge, baseBlended);
+    expectUnchanged(zhBlended.levels.availabilityBadge, baseBlended);
+  });
+
+  it("adds only the two book titles to each Chinese book list", () => {
+    expectInsertionOnly(
+      zhServices.services[0].features[1],
+      baseFile("src/locales/pages/services.ts"),
+      ZH_TITLES,
+    );
+    expectInsertionOnly(
+      zhBlended.features.items[1],
+      baseFile("src/locales/pages/blended-learning.ts"),
+      ZH_TITLES,
+    );
+    expectInsertionOnly(
+      zhBlended.levels.availabilityDate,
+      baseFile("src/locales/pages/blended-learning.ts"),
+      ZH_TITLES,
+    );
+    expectInsertionOnly(
+      zhHome.tutor.books,
+      baseFile("src/locales/pages/home.ts"),
+      ZH_TITLES,
+    );
+    expectInsertionOnly(
+      zhOverview.gradeBands.tutor.description,
+      baseFile("src/locales/pages/products/overview.ts"),
+      ZH_TITLES,
+    );
+  });
+});
+
+describe("b2b solutions article count", () => {
+  it("keeps only the article count in English and Thai", () => {
+    expect(enB2b.products.readingAdvantage.features[2]).toBe(
+      "Over 10,000 articles",
+    );
+    expect(thB2b.products.readingAdvantage.features[2]).toBe(
+      "บทความกว่า 10,000 บทความ",
+    );
+  });
+
+  it("removes only the second half of the Chinese line", () => {
+    const value = zhB2b.products.readingAdvantage.features[2];
+    const base = baseFile("src/locales/components/products/b2b-solutions.ts");
+    const start = base.indexOf(quoted(value).slice(0, -1));
+    expect(start, "the new text starts the base value").toBeGreaterThanOrEqual(
+      0,
+    );
+    const rest = base.slice(start + 1);
+    const oldValue = rest.slice(0, rest.indexOf('"'));
+    expect(oldValue.startsWith(value)).toBe(true);
+    const removed = oldValue.slice(value.length);
+    expect(removed.length).toBeGreaterThan(0);
+    expect(removed).toMatch(/^[^\x00-\x7F]+$/);
+  });
+});
+
+describe("teaching hours", () => {
+  const rows = [
+    { name: "en tutor role", value: enTutor.tutorRole.points[0] },
+    { name: "en faq", value: enTutor.faq.items[0].answer },
+    { name: "th tutor role", value: thTutor.tutorRole.points[0] },
+    { name: "th faq", value: thTutor.faq.items[0].answer },
+    { name: "zh tutor role", value: zhTutor.tutorRole.points[0] },
+    { name: "zh faq", value: zhTutor.faq.items[0].answer },
+  ] as const;
+
+  it.each(rows)("$name says 22–23 hours and no 25", ({ value }) => {
+    expect(value.split("22–23"), "one new number").toHaveLength(2);
+    expect(value).not.toMatch(/(?<!\d)25(?!\d)/);
+    const base = baseFile("src/locales/pages/products/tutor-advantage.ts");
+    expect(base, "the rest of the value is the base text").toContain(
+      quoted(value.replace("22–23", "25")),
+    );
+  });
+});
+
+describe("services page", () => {
+  it.each(LOCALE_LIST)(
+    "%s draws a badge and a status only when the text exists",
+    async (locale) => {
+      hoisted.state.messages = MESSAGES[locale];
+      render(await Services());
+      const page = SERVICES_BY_LOCALE[locale];
+      page.services.forEach((service, index) => {
+        const heading = screen.getByRole("heading", {
+          level: 3,
+          name: service.name,
+        });
+        const card = heading.closest("div.group");
+        expect(card, `${locale} card ${index}`).not.toBeNull();
+        const element = card as HTMLElement;
+        const badge = element.querySelector("div.absolute.top-4");
+        const calendar = element.querySelector(".lucide-calendar");
+        if (service.statusBadge) {
+          expect(badge, `${locale} card ${index} badge`).not.toBeNull();
+          expect(badge).toHaveTextContent(service.statusBadge);
+        } else {
+          expect(badge, `${locale} card ${index} badge`).toBeNull();
+        }
+        if (service.status) {
+          expect(calendar, `${locale} card ${index} status`).not.toBeNull();
+          expect(calendar?.parentElement).toHaveTextContent(service.status);
+        } else {
+          expect(calendar, `${locale} card ${index} status`).toBeNull();
+        }
+      });
+      expect(screen.queryByText(/pages\.services\./)).toBeNull();
+    },
+  );
+});
+
+describe("blended learning page", () => {
+  it.each(LOCALE_LIST)(
+    "%s draws the hero badge and the levels badge only when the text exists",
+    async (locale) => {
+      hoisted.state.messages = MESSAGES[locale];
+      const { container } = render(await BlendedLearning());
+      const page = BLENDED_BY_LOCALE[locale];
+      const heroBadge = container.querySelector(".backdrop-blur-sm.mb-6");
+      if (page.hero.badge) {
+        expect(heroBadge, `${locale} hero badge`).not.toBeNull();
+        expect(heroBadge).toHaveTextContent(page.hero.badge);
+      } else {
+        expect(heroBadge, `${locale} hero badge`).toBeNull();
+      }
+      const levelsBadge = container.querySelector("div.text-sm.text-sky-100");
+      if (page.levels.availabilityBadge) {
+        expect(levelsBadge, `${locale} levels badge`).not.toBeNull();
+        expect(levelsBadge).toHaveTextContent(page.levels.availabilityBadge);
+      } else {
+        expect(levelsBadge, `${locale} levels badge`).toBeNull();
+      }
+      expect(
+        screen.queryAllByText(page.levels.availabilityDate).length,
+        `${locale} levels date`,
+      ).toBeGreaterThan(0);
+      expect(screen.queryByText(/pages\.blendedLearning\./)).toBeNull();
+    },
+  );
+});
+
+describe("next-intl empty message", () => {
+  it("returns an empty string, not the key name", () => {
+    const translate = createTranslator({
+      locale: "en",
+      messages: {
+        pages: {
+          services: {
+            services: [{ status: "", statusBadge: "" }],
+          },
+        },
+      },
+    });
+    expect(translate("pages.services.services.0.status")).toBe("");
+    expect(translate("pages.services.services.0.statusBadge")).toBe("");
+  });
+});
