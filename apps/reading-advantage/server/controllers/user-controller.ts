@@ -18,6 +18,7 @@ import {
 import { ActivityType, LicenseType, Role } from "@/lib/enums";
 import { ActivityType as ModelActivityType, UserXpEarned } from "@/components/models/user-activity-log-model";
 import { getCurrentUser } from "@/lib/session";
+import { sameScope } from "@/server/utils/scope";
 import { recordAuditEventSafe } from "@/server/utils/audit-recorder";
 import { verifyActivityTarget, resolveCanonicalActivityTarget } from "@/server/activity-target";
 import {
@@ -909,8 +910,14 @@ export async function updateUserData(req: ExtendedNextRequest) {
     }
 
     if (sessionRole === Role.ADMIN) {
-      const callerSchoolId = req.session?.user.school_id;
-      if (!callerSchoolId || user.schoolId !== callerSchoolId) {
+      const caller = req.session?.user;
+      const samePersonScope = sameScope(
+        { schoolId: caller?.school_id, licenseId: caller?.license_id },
+        { schoolId: user.schoolId, licenseId: user.licenseId },
+      );
+      const grantsSystem = data.role === Role.SYSTEM;
+      const changesSystem = user.role === Role.SYSTEM;
+      if (!samePersonScope || grantsSystem || changesSystem) {
         return NextResponse.json(
           { message: "Forbidden - Access denied to this resource" },
           { status: 403 },
@@ -1342,40 +1349,6 @@ export async function deleteUser(req: ExtendedNextRequest) {
     return NextResponse.json({ message: "User deleted successfully" });
   } catch (error) {
     console.error("Error deleting user:", error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 },
-    );
-  }
-}
-
-export async function deleteAllUsers(req: ExtendedNextRequest) {
-  try {
-    const batchSize = 100;
-
-    let batch;
-    do {
-      batch = await db.select().from(classroomStudents).limit(batchSize);
-      if (batch.length > 0) {
-        await db.delete(classroomStudents).where(
-          inArray(classroomStudents.id, batch.map((s) => s.id))
-        );
-      }
-    } while (batch.length > 0);
-
-    let userBatch;
-    do {
-      userBatch = await db.select().from(users).limit(batchSize);
-      if (userBatch.length > 0) {
-        await db.delete(users).where(
-          inArray(users.id, userBatch.map((u) => u.id))
-        );
-      }
-    } while (userBatch.length > 0);
-
-    return NextResponse.json({ message: "All users deleted successfully" });
-  } catch (error) {
-    console.error("Error deleting all users:", error);
     return NextResponse.json(
       { message: "Internal server error" },
       { status: 500 },

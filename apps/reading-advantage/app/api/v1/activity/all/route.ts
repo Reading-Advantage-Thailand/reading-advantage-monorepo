@@ -1,8 +1,9 @@
 import { logRequest } from "@/server/middleware";
-import { protect } from "@/server/controllers/auth-controller";
+import { protect, restrictTo } from "@/server/controllers/auth-controller";
 import { createEdgeRouter } from "next-connect";
 import { NextResponse, type NextRequest } from "next/server";
 import { getAllUsersActivity } from "@/server/controllers/activity-controller";
+import { Role } from "@/lib/enums";
 
 export interface RequestContext {
   params: Promise<Record<string, never>>;
@@ -13,7 +14,7 @@ const router = createEdgeRouter<NextRequest, RequestContext>();
 router.use(logRequest);
 router.use(protect);
 //api/activity
-router.get(getAllUsersActivity) as any;
+router.get(restrictTo(Role.SYSTEM) as any, getAllUsersActivity) as any;
 
 export async function GET(request: NextRequest, ctx: RequestContext) {
   const result = await router.run(request, ctx);

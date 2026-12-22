@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
 import isoWeek from "dayjs/plugin/isoWeek";
 import { getStudentClassroomId } from "@/server/services/classroom-service";
+import { sameScope } from "@/server/utils/scope";
 import {
   db,
   eq,
@@ -260,6 +261,7 @@ export async function getAllStudentList(req: ExtendedNextRequest) {
         updatedAt: users.updatedAt,
         licenseId: users.licenseId,
         role: users.role,
+        schoolId: users.schoolId,
       })
       .from(users)
       .where(
@@ -272,7 +274,23 @@ export async function getAllStudentList(req: ExtendedNextRequest) {
         )
       );
 
-    const studentIds = directStudents.map((s) => s.id);
+    // A SYSTEM caller sees every school. A staff caller sees only
+    // students in the same scope.
+    const callerScope = {
+      schoolId: user.school_id ?? null,
+      licenseId: user.license_id ?? null,
+    };
+    const scopedStudents =
+      user.role === "SYSTEM"
+        ? directStudents
+        : directStudents.filter((student) =>
+            sameScope(callerScope, {
+              schoolId: student.schoolId,
+              licenseId: student.licenseId,
+            }),
+          );
+
+    const studentIds = scopedStudents.map((s) => s.id);
     const licenseUserRows =
       studentIds.length > 0
         ? await db
@@ -287,8 +305,17 @@ export async function getAllStudentList(req: ExtendedNextRequest) {
       licensesByUser[r.userId].push(r.licenseId);
     }
 
-    const studentsResult = directStudents.map((s) => ({
-      ...s,
+    const studentsResult = scopedStudents.map((s) => ({
+      id: s.id,
+      name: s.name,
+      email: s.email,
+      xp: s.xp,
+      level: s.level,
+      cefrLevel: s.cefrLevel,
+      createdAt: s.createdAt,
+      updatedAt: s.updatedAt,
+      licenseId: s.licenseId,
+      role: s.role,
       licenseOnUsers: (licensesByUser[s.id] ?? []).map((lid) => ({ licenseId: lid })),
     }));
 
