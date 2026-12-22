@@ -8,7 +8,7 @@
    "path": "altar.glb",
    "kind": "model",
    "format": "glb",
-   "byteSize": 132888,
+   "byteSize": 135352,
    "triangles": 1498,
    "textureSize": 512,
    "skinned": false,
@@ -421,5 +421,5 @@
    }
   }
  },
- "byteSize": 2522024
+ "byteSize": 2524488
 }

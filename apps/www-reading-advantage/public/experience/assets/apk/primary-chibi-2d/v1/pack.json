@@ -24233,8 +24233,8 @@
    "height": 128,
    "format": "png",
    "alpha": true,
-   "byteSize": 5384,
-   "sha256": "b22191d6e96ed5412e7c398c3991b80d43e0b8a80a586d3d702c1f4b02d130ad",
+   "byteSize": 5288,
+   "sha256": "d0a23a5c0fdc701ff7fa64633f85de7191d41efb3f7a15bace22d800cfc6bb64",
    "grid": {
     "frameWidth": 128,
     "frameHeight": 128,
