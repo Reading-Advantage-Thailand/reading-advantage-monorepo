@@ -17,6 +17,7 @@ const OFF = [
   { from: "/blog/future-education-ai", to: "/blog" },
   { from: "/blog/the-managed-school-a-success-story", to: "/blog" },
   { from: "/blog/case-study-the-bilingual-breakthrough", to: "/blog" },
+  { from: "/case-studies", to: "/products" },
 ] as const;
 
 const LOCALES = ["en", "th", "zh"] as const;

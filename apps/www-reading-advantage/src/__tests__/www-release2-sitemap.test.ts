@@ -27,7 +27,6 @@ describe("sitemap", () => {
       "",
       "/about",
       "/blog",
-      "/case-studies",
       "/contact",
       "/features",
       "/mastery-advantage",
