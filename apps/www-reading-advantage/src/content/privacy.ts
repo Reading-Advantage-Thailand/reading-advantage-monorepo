@@ -68,13 +68,16 @@ const th: PrivacyContent = {
 
 const content: Record<PrivacyLocale, PrivacyContent> = { en, th };
 
+/** The locales that have privacy page text. */
+export const privacyLocales = Object.keys(content) as readonly PrivacyLocale[];
+
 /**
  * Reports whether a locale has privacy page text.
  * @param locale The route locale.
  * @returns True for English and Thai.
  */
 export function isPrivacyLocale(locale: string): locale is PrivacyLocale {
-  return locale === "en" || locale === "th";
+  return (privacyLocales as readonly string[]).includes(locale);
 }
 
 /**

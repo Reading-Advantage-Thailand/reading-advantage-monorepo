@@ -11,7 +11,11 @@ import {
   useCurrentLocale,
   useScopedI18n,
 } from "@/locales/client";
+import { usePathname } from "@/locales/navigation";
 import { Locale, localeNames } from "@/config/locale-config";
+import { isPrivacyLocale } from "@/content/privacy";
+
+const PRIVACY_PATH = "/privacy";
 
 export function LocaleSwitcher() {
   const t = useScopedI18n("components.localeSwitcher");
@@ -19,16 +23,25 @@ export function LocaleSwitcher() {
 
   // Get the current locale
   const currentLocale = useCurrentLocale();
+  const pathname = usePathname();
+
+  // The privacy page has English and Thai text only, so it offers only those.
+  const offeredLocales = (Object.keys(localeNames) as Locale[]).filter(
+    (locale) => pathname !== PRIVACY_PATH || isPrivacyLocale(locale),
+  );
+  const selectedLocale =
+    offeredLocales.find((locale) => locale === currentLocale) ??
+    offeredLocales[0];
 
   // Move the current locale to the front of the array
   const sortedLocales = [
-    currentLocale,
-    ...Object.keys(localeNames).filter((locale) => locale !== currentLocale),
+    ...offeredLocales.filter((locale) => locale === selectedLocale),
+    ...offeredLocales.filter((locale) => locale !== selectedLocale),
   ];
 
   return (
     <Select
-      defaultValue={currentLocale}
+      defaultValue={selectedLocale}
       onValueChange={(locale) => changeLocale(locale as Locale)}
     >
       <SelectTrigger className="w-25 bg-white border-sky-100 text-black focus:ring-sky-500 focus:ring-offset-2 focus:ring-offset-sky-50  font-medium">

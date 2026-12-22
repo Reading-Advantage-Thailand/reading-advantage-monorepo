@@ -15,6 +15,7 @@ vi.mock("@/locales/navigation", () => ({
       ...props,
     });
   }),
+  usePathname: vi.fn(() => "/"),
 }));
 
 vi.mock("next/navigation", () => ({
