@@ -1,7 +1,7 @@
 ---
 title: "The Teacher Who Said She Could Not Teach English"
 date: "2026-11-16"
-excerpt: "Khru Nok teaches P4, not English. On Monday morning she opens a printed lesson plan with every step already written, and the class begins. This is the Thai school we are building toward."
+excerpt: "The teacher teaches P4, not English. On Monday morning she opens a printed lesson plan with every step already written, and the class begins. This is the Thai school we are building toward."
 author: "Reading Advantage Team"
 tags:
   - Primary Advantage
@@ -13,7 +13,7 @@ coverImage: "/blog/2026-11-16-teacher-monday.webp"
 
 "I teach P4. I do not teach English. I cannot."
 
-Khru Nok said it plainly, in the director's office, with the timetable on the wall behind her. The timetable had an empty box where English belonged. Nobody was free to fill it.
+The teacher said it plainly, in the director's office, with the timetable on the wall behind her. The timetable had an empty box where English belonged. Nobody was free to fill it.
 
 On Sunday evening, she opens the class book on her laptop. She switches on rehearsal mode and reads the first lesson aloud to her living room, one step at a time. The projector view shows her exactly what the children will see. The 13-step guide comes in English and Thai, so she always knows what each step is for and what to say next.
 
@@ -65,9 +65,7 @@ A good English classroom does not depend on one person's accent. It depends on a
 
 Picture a Thai school where English is never the box that stays empty. No child waits a year because no specialist was free. In every room, a Thai teacher opens the book, and she knows what comes next.
 
-That is where we are heading. In the 2027 school year, Thai primary schools open Science Advantage, Math Advantage, and Zhongwen Advantage: the same printed rhythm, the same teacher at the front. A new Advantage app aims to open every month, and Storytime Advantage leads the way in November.
-
-Khru Nok never became an English specialist. She became something her school needed more: a teacher whose class begins on time, every Monday.
+That is where we are heading. In the 2027 school year, Thai primary schools open Science Advantage, Math Advantage, and Zhongwen Advantage: the same printed rhythm, the same teacher at the front.
 
 See the Primary Advantage class book and the lesson plan behind it:
 

@@ -21,8 +21,6 @@ This guide offers practical strategies and clear-eyed advice to help you confide
 
 Thailand's position as a regional hub makes multilingual ability particularly advantageous for young people growing up here. English remains the global language of business, science, and international communication, while Mandarin Chinese has become increasingly important for economic and diplomatic relations across Asia. Mastery of both, alongside Thai, positions your child to navigate multiple cultural and professional spheres with ease.
 
-The benefits extend beyond career opportunities. Research consistently shows that children who learn multiple languages develop stronger cognitive flexibility, improved problem-solving abilities, and enhanced memory skills. Learning to switch between different linguistic structures exercises the brain in ways that strengthen overall academic performance.
-
 Moreover, maintaining Thai—the native language—preserves your child's connection to family, culture, and community. Bilingual and multilingual children often demonstrate greater empathy and cultural awareness, understanding from an early age that people express themselves and view the world in different ways.
 
 ## Practical Strategies for Multilingual Success
@@ -41,7 +39,7 @@ The good news for parents is that multilingualism does not require perfection or
 
 ## Common Myths About Raising Multilingual Children
 
-Misconceptions about multilingual upbringing often discourage parents from pursuing this goal. Let us address the most persistent myths with what research actually tells us.
+Misconceptions about multilingual upbringing often discourage parents from pursuing this goal.
 
 **Myth: Learning multiple languages causes language delays or confusion.**
 
@@ -63,14 +61,10 @@ Reality: Any level of multilingualism provides cognitive and practical advantage
 
 While family involvement and consistent exposure form the foundation of language learning, structured programs play an important supporting role. Qualified instruction ensures that children develop proper pronunciation, grammar foundations, and literacy skills in each language.
 
-Zhongwen Advantage, a program offered through Reading Advantage, provides focused Chinese language instruction that complements home and school learning. Designed with Thai children in mind, the program builds conversational fluency alongside reading and writing skills, helping students develop genuine confidence in Mandarin Chinese.
-
-Similar structured approaches for English and Thai—through quality schools, tutoring programs, and supplemental courses—ensure that children receive comprehensive language development that extends beyond casual conversation.
-
 ## Start Your Child's Multilingual Journey Today
 
 Raising a multilingual child requires intentionality, but it does not require perfection. Every conversation in a second language, every story read together, every moment of patient encouragement contributes to your child's linguistic future.
 
 The investment you make now in your child's multilingual development pays dividends throughout their education and into their career. The world is becoming more interconnected, and the ability to communicate across cultures is a profound advantage.
 
-Ready to take the next step? Explore Reading Advantage's language programs and discover how structured support can help your child thrive in Thai, English, and Chinese. Your child's multilingual future begins with a single conversation—and you are already having it.
+Your child's multilingual future begins with a single conversation—and you are already having it.

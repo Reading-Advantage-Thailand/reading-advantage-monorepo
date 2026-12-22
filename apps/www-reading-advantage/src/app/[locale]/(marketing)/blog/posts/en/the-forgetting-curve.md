@@ -12,11 +12,7 @@ Why do we seem to forget new information so quickly? Whether you're learning a l
 
 ## The Forgetting Curve: Our Brain's Natural Pattern
 
-In the late 19th century, psychologist Hermann Ebbinghaus conducted groundbreaking research on memory and forgetting. He discovered that memory loss follows a predictable pattern, now known as the "forgetting curve." This curve shows that we tend to forget approximately:
-
-- 50-80% of new information within 24 hours
-- Up to 90% of information within a week
-- Nearly all details within a month without review
+In the late 19th century, psychologist Hermann Ebbinghaus conducted groundbreaking research on memory and forgetting. He discovered that memory loss follows a predictable pattern, now known as the "forgetting curve."
 
 But why does our brain forget so readily? The answer lies in how our memory systems evolved and function.
 
@@ -69,8 +65,6 @@ The key to overcoming the forgetting curve lies in a principle called spaced rep
 - Reviewing information at gradually increasing intervals
 - Strengthening neural pathways before memories fade completely
 - Utilizing the brain's natural spacing effect for optimal learning
-
-Research shows that spaced repetition can improve long-term retention by 200-300% compared to massed practice (cramming).
 
 ## Best Practices for Memory Enhancement
 

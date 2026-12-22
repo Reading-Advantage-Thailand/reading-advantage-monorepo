@@ -4,8 +4,7 @@ date: "2026-05-14"
 excerpt: "Teaching kids to spot deepfakes and AI scams."
 coverImage: "/blog/day21-digital-safety-more-than-just-a-password_001.jpg"
 author: "Reading Advantage Marketing Team"
-product: "/products/stem-advantage"
-tags: ["Digital Safety", "STEM Advantage", "Parenting", "Thai Education", "Cybersecurity", "AI"]
+tags: ["Digital Safety", "Parenting", "Thai Education", "Cybersecurity", "AI"]
 readingTime: 8
 ---
 
@@ -24,8 +23,6 @@ At Reading Advantage, we believe the most powerful tool for keeping children saf
 Walk into any Thai classroom, and you'll find students who have never known a world without smartphones and social media. These digital natives are fluent in scrolling, liking, and sharing. But fluency in technology doesn't mean immunity to its dangers.
 
 Today's children face threats that would have seemed like science fiction just five years ago.
-
-**Deepfakes are targeting your children.** In 2023, a Thai teenager received a WhatsApp message appearing to be from a classmate—a video showing the classmate "caught" doing something embarrassing, with a demand for money to prevent it from being shared. The video was entirely AI-generated. The classmate had no idea her face had been stolen and manipulated.
 
 AI-generated content has become so sophisticated that even adults struggle to distinguish what's real. A teenager might receive a seemingly authentic message from a "friend" asking for money or personal information—completely fabricated by AI, mimicking voice and writing style after analyzing the friend's publicly available content.
 
@@ -55,22 +52,6 @@ A child who learns how algorithms recommend content understands the mechanisms b
 
 These aren't abstract concepts. They're practical skills that translate directly to safer online behavior.
 
-## How Reading Advantage STEM Programs Build Digital Resilience
-
-At Reading Advantage, our STEM programs are designed with modern threats in mind. We don't just teach children how to use technology—we teach them how it works.
-
-In our programs, students learn:
-
-**How AI generates realistic content**, giving them the ability to spot the subtle tells that indicate manipulation. They understand that videos can be fabricated, voices can be cloned, and photos can be generated.
-
-**How social engineering works**, including the psychological triggers that make people share information or transfer money. Students practice recognizing these tactics in safe, educational environments.
-
-**How data privacy functions**, helping children understand why certain information should remain private and how their digital footprint can be used against them.
-
-**How to think computationally**, breaking down complex problems and evaluating information systematically. These analytical skills transfer directly to evaluating the authenticity of digital content.
-
-The result? Students who don't just follow safety rules—they understand why those rules exist. Students who can adapt to new threats because they understand the underlying technology. Students who become their own best defense.
-
 ## Practical Tips to Start the Conversation
 
 You don't need to be a tech expert to help your child navigate digital threats. Here are practical steps you can begin this week:
@@ -88,9 +69,5 @@ You don't need to be a tech expert to help your child navigate digital threats. 
 The digital world your children inherit won't be less complex than today's—it will be more complex. New technologies will create new opportunities and new threats in equal measure.
 
 The children who thrive won't be those who avoid technology. They'll be those who understand it deeply enough to navigate its challenges confidently.
-
-At Reading Advantage, we're committed to building that understanding one student at a time. Our STEM Advantage programs combine technical knowledge with critical thinking skills, creating digital citizens who are informed, analytical, and resilient.
-
-**Ready to give your child the tools they need for digital safety that goes beyond passwords?** Explore our STEM Advantage program at /products/stem-advantage and discover how we're preparing Thai children for a secure digital future.
 
 Because in a world of sophisticated digital threats, knowledge is the most powerful protection you can give your child.

@@ -33,8 +33,6 @@ The expiration of rote learning isn't just an AI story. It's already visible in 
 
 **Growing:** Data analysts who interpret ambiguous results, product designers who solve novel problems, research scientists who design original experiments, entrepreneurs who identify opportunities in uncertainty, educators who personalize learning for diverse needs. These roles require judgment, creativity, and the ability to navigate situations without predetermined answers.
 
-Thai employers are already adjusting. In recent surveys of hiring managers across Bangkok's tech, finance, and manufacturing sectors, the most requested skills weren't "strong memory" or "fast recall." They were "problem-solving ability," "creative thinking," "adaptability to new tools," and "capacity for independent learning." The market has spoken, and it's speaking in a language that memorization cannot answer.
-
 ## What to Teach Instead: Scientific Thinking
 
 If memorization is losing its value, what should replace it? The answer isn't another form of content consumption. It's a fundamentally different way of engaging with knowledge: scientific thinking.
@@ -51,24 +49,6 @@ Scientific thinking isn't about remembering scientific facts. It's about approac
 
 These capabilities don't just prepare students for science careers. They prepare them for any career that requires navigating uncertainty, solving novel problems, or creating original value. In other words, they prepare them for the economy that is emerging right now.
 
-## How Science Advantage Builds Future-Ready Thinkers
-
-At Science Advantage, we've designed our curriculum around a simple principle: children learn to think by thinking, not by memorizing what other people have thought.
-
-**For primary students (ages 6-8)**, our programs emphasize observation and questioning. Children explore natural phenomena—why ice melts, why plants grow toward light, why magnets attract—and develop the habit of forming explanations based on evidence rather than accepting answers from authority. They keep science journals, make predictions, and learn that being wrong is a normal part of discovering what's right.
-
-**For developing students (ages 9-12)**, we introduce structured experimentation. Students design their own investigations with controlled variables, measurable outcomes, and systematic data collection. They learn that a beautiful experiment isn't one that confirms expectations—it's one that reveals something true, even when that truth is surprising.
-
-**For advanced students (ages 13-16)**, the focus shifts to real-world application. Students tackle open-ended problems: How can we reduce plastic waste in our school? What factors affect solar panel efficiency in Thailand's climate? How do we design an experiment to test whether a new fertilizer actually works? These projects require students to integrate scientific thinking with research skills, project management, and persuasive communication.
-
-What makes Science Advantage different from traditional science classes? Three things:
-
-First, **we prioritize process over content.** A student who can design a valid experiment understands more about science than one who has memorized a hundred facts but cannot investigate a question independently.
-
-Second, **we embrace productive struggle.** Our instructors resist the urge to provide answers quickly. Instead, they guide students through the discomfort of uncertainty, teaching them that confusion is often the first step toward genuine understanding.
-
-Third, **we connect learning to real consequences.** When students see that their experiments produce genuine, observable outcomes—not predetermined textbook results—they develop ownership of their learning that no amount of memorization can replicate.
-
 ## The Question Every Parent Must Answer
 
 The expiration date for rote learning has passed. This isn't an opinion about education philosophy—it's an observation about technological and economic reality. AI has made memorization obsolete. Employers have made problem-solving essential. The gap between what schools teach and what children need grows wider every year.
@@ -77,8 +57,4 @@ The students who will succeed in the AI era aren't the ones who memorized the mo
 
 The good news is that your child can develop these capabilities—not someday in some distant future, but right now, through hands-on science education that builds genuine thinking skills.
 
-At Science Advantage, we've designed programs specifically for Thai children ages 6 to 16 that replace passive memorization with active investigation. Your child will design experiments, test hypotheses, analyze real data, and build the scientific thinking capabilities that will serve them in any career they choose.
-
 The expiration date for rote learning has passed. The question isn't whether education will change—it's whether your child will be ready for the world that replaces it.
-
-Ready to prepare your child for the future? [Explore Science Advantage Programs](/products/science-advantage) and discover how hands-on scientific thinking builds the capabilities that actually matter in the AI era.

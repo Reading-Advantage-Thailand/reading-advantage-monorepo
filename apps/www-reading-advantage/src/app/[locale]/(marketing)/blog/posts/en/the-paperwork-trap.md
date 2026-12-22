@@ -41,18 +41,6 @@ A new parent communication initiative? Teachers handle it. A new assessment repo
 
 The solution is not to tell teachers to work faster. It is to redesign the operating model so teaching time is protected.
 
-## What Managed Services Actually Solves
-
-Reading Advantage Managed Services exists for this exact problem. It is not a cosmetic consulting package and it is not a generic outsourcing model. It is an operational support system for schools that want to improve quality without overloading their staff.
-
-The first step is visibility. We help schools map where teacher time is actually going: lesson planning, parent communication, reporting, scheduling, curriculum coordination, assessment preparation, and compliance evidence. Most schools discover that the issue is not one large task. It is a network of small, repeated tasks with no clear owner or process.
-
-The second step is workflow redesign. Some tasks should remain with teachers because they require professional judgment. Others should move to administrative support, shared templates, centralized scheduling, or repeatable operating procedures. The goal is not to remove responsibility. The goal is to put responsibility in the right place.
-
-The third step is implementation support. A better workflow only matters if people can use it consistently. Managed Services helps schools create practical routines: reporting cycles, curriculum calendars, parent communication standards, classroom observation support, and leadership dashboards that make the school easier to manage.
-
-Most importantly, this work is done with respect for teachers. The message is not "teachers are failing." The message is "teachers are being asked to carry too much operational weight." When the system improves, teachers can do what they were hired to do.
-
 ## Returning Teachers to Teaching
 
 A healthy school does not measure professionalism by how late teachers stay to complete paperwork. It measures professionalism by the quality of learning students experience each day.
@@ -65,4 +53,4 @@ For Thai schools competing in a demanding market, reducing teacher administrativ
 
 The paperwork trap will not disappear by asking teachers to be more dedicated. They are already dedicated. It disappears when school leaders build systems worthy of that dedication.
 
-If your school is ready to reduce administrative overload and return teachers to teaching, learn more about [Reading Advantage Managed Services](/services/managed-service). We help schools build the operational backbone that great teaching deserves.
+If your school is ready to reduce administrative overload and return teachers to teaching, learn more about [Reading Advantage Managed Services](/services/managed-service).

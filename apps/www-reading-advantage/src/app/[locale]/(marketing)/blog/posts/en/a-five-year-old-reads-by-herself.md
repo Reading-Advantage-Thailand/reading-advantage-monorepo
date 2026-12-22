@@ -25,7 +25,7 @@ alt: A Thai mother sits beside her five-year-old daughter on a woven mat, watchi
 caption: One word, read by herself, changes the sound of the evening.
 ```
 
-Her mother did not explain the letter or translate the page. She stayed close and listened. The QR codes on the Thai home card had opened the song and the books on their phone.
+Her mother did not explain the letter or translate the page. She stayed close and listened.
 
 She signed in on their first visit. Now the phone remembers them. Her daughter can tap any word to hear its recorded clip, or press the sentence button to hear the whole line.
 
@@ -64,21 +64,21 @@ The next morning, the same sound belongs to a classroom full of children.
 
 The teacher holds up a picture. Small voices answer. The song starts, and the clapping arrives a little early.
 
-She does not need to be an English specialist. Her printed script places the Thai beside the English. It shows what to say, what the children do, and what to watch for. Her attention stays with the children in front of her.
+She does not need to be an English specialist. Her attention stays with the children in front of her.
 
 ```figure
 src: /blog/a-five-year-old-reads-by-herself-classroom-morning.webp
-alt: A teacher holds up a picture card in a bright classroom while a group of small children sing and clap on a mat
+alt: A teacher holds up a picture in a bright classroom while a group of small children sing and clap on a mat
 caption: The morning carries the same sound, with a Thai teacher teaching the class.
 ```
 
-Review returns on a printed card strip, so children meet yesterday’s sound again. A Friday picture check shows which sounds and words need another visit. The routine is clear enough to repeat and human enough to enjoy.
+A Friday picture check shows which sounds and words need another visit. The routine is clear enough to repeat and human enough to enjoy.
 
 ## The country beyond one room
 
 Now picture that evening across Thailand.
 
-A father hums Pip’s song while clearing the table in Khon Kaen. A grandmother scans the Thai home card beside the family shop. A kindergarten teacher starts Monday with the picture her class missed on Friday.
+A father hums Pip’s song while clearing the table in Khon Kaen. A kindergarten teacher starts Monday with the picture her class missed on Friday.
 
 Storytime Advantage opens in November for Anuban 2 to P2, and at P3 those children walk straight into Primary Advantage. It leads the new Advantage apps we aim to open, one every month.
 

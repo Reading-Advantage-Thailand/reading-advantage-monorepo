@@ -43,11 +43,7 @@ The teacher guides the discussion. The children bring evidence from the text. To
 
 This also supports a teacher who is unsure of her own English answer. She does not need to perform certainty. She can lean on the text and the class data, then keep the discussion anchored to both.
 
-We are building a live display of how the whole class answered. That display will bring the class's responses into the discussion while the question is still open.
-
 ## After the bell, one child
-
-The vision continues after the children leave.
 
 The teacher opens the Primary Advantage class reports. The latest attempt sits beside earlier attempts, so she can look at the lesson without relying on memory.
 

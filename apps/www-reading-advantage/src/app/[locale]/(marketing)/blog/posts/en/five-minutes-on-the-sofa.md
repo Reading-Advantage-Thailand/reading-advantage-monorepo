@@ -36,7 +36,7 @@ alt: A mother in a navy blouse and a child in a yellow dress share one phone on 
 caption: One phone, one song, and five minutes together after dinner.
 ```
 
-This is the family evening we are building toward. Storytime Advantage launches on 30 November 2026. A parent needs one phone and a few quiet minutes after dinner.
+This is the family evening we are building toward. A parent needs one phone and a few quiet minutes after dinner.
 
 ## The week fits on one phone
 

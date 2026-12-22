@@ -51,7 +51,7 @@ This is ambitious systems thinking for an eight-hour student competition. It sho
 
 The central idea connects typing directly to action. Instead of entering words into a separate exercise box, the design associates each enemy with a word. Typing becomes a way to target and attack, turning keyboard accuracy into visible movement and effects on screen.
 
-That concept has exciting educational potential. Every correct character can provide immediate feedback. Completing a word can become a meaningful success. Repeated typing can build both vocabulary familiarity and keyboard confidence while the surrounding game creates a reason to continue practicing.
+That concept has exciting educational potential. Every correct character can provide immediate feedback. Completing a word can become a meaningful success.
 
 Fah also explored adaptive ideas such as tracking typing speed, accuracy, and streaks. These systems point toward a learning experience that could respond to the player rather than presenting the same challenge every time.
 

@@ -51,14 +51,6 @@ Learning is emotional. Frustration, anxiety, and loss of confidence are common o
 **Fostering Independence**
 The ultimate goal of mentorship is working yourself out of a job. A mentor's success is measured not by how dependent your child becomes on extra help, but by how confidently your child navigates challenges alone.
 
-## Real Results: When Mentorship Transforms Students
-
-Consider a typical scenario we see repeatedly at Reading Advantage: a high school student performing adequately but never reaching their potential. They study, they pass tests, but they never feel truly confident. Every new subject feels like starting from scratch.
-
-With tutor-style support, this student might get slightly better grades. But with mentorship methodology, something shifts. Over months, these students develop what we call "learning confidence"—the belief that they can figure things out, that confusion is temporary and solvable, that effort leads to improvement.
-
-We've watched students move from passive recipients of information to active learners who ask better questions, solve problems creatively, and approach exams without anxiety. This transformation isn't about memorizing more facts. It's about seeing themselves as capable learners.
-
 ## Why Thai Students Particularly Need Mentor-Style Teaching
 
 Thailand's education system has many strengths, but cultural and structural factors create specific challenges that mentor-style intervention addresses directly.
@@ -75,26 +67,8 @@ University admissions in Thailand and abroad increasingly value critical thinkin
 **Confidence and Independence**
 Many Thai students are conditioned to follow instructions rather than think independently. Mentorship directly counters this tendency, building the confidence to voice opinions, question assumptions, and approach unfamiliar problems without fear.
 
-## How Tutor Advantage Combines Both
-
-This is precisely why Reading Advantage developed the **Tutor Advantage** program.
-
-We recognize that students sometimes need content support—quick explanations, targeted practice, curriculum alignment. But we also know that content support alone doesn't produce lasting change.
-
-**Tutor Advantage** pairs subject matter expertise with mentorship methodology. Our instructors don't just explain lessons; they teach students how to understand lessons independently. They don't just help with homework; they build the systems and habits that make homework manageable without constant support.
-
-Every session includes explicit attention to metacognitive skills, learning strategies, and emotional encouragement. Students learn *why* something makes sense, not just *what* the answer is. They develop confidence that transfers across subjects and situations.
-
-The result? Students who stop needing us—because they've become learners who can succeed on their own.
-
 ## What Does Your Child Actually Need?
 
 Ask yourself: is your child struggling with a specific subject, or are they struggling with learning itself?
 
 If they simply missed some material, targeted tutoring might help. But if frustration is building, confidence is eroding, or learning feels harder than it should—your child needs more than information delivery. They need someone who will change how they approach learning entirely.
-
-The investment you make in mentorship today pays dividends for years. Your child won't just survive the next test; they'll develop capabilities that serve them through university, careers, and life.
-
-**Ready to see what mentor-style support can do for your child?** Visit [Reading Advantage Tutor Advantage program](/products/tutor-advantage) to learn about our approach and schedule a consultation. The right support isn't just about better grades—it's about giving your child the tools to become their own best teacher.
-
-*Your child's potential isn't limited by their current performance. It's limited only by the quality of support they receive. Make the choice that changes how they learn—forever.*

@@ -21,8 +21,6 @@ This isn't a hypothetical scenario. For millions of Thai families, misinformatio
 
 ## Thailand's Misinformation Epidemic
 
-The numbers tell a sobering story. Thailand ranks among the world's most active social media users, with the average person spending over three hours daily on platforms like Facebook, LINE, and TikTok. This connectivity has tremendous benefits, but it has also created fertile ground for false information to spread faster than truth.
-
 During election periods, health crises, and natural disasters, the volume of misinformation spikes dramatically. False health claims about miracle cures circulate widely. Fabricated political statements are shared as fact. Doctored images and AI-generated content blur the line between reality and fiction so effectively that even tech-savvy adults struggle to distinguish them.
 
 Why are Thais particularly vulnerable? Several cultural factors amplify the problem:
@@ -63,18 +61,6 @@ Critical reading goes far beyond basic literacy. A child who can read critically
 
 These skills don't just protect children from fake news. They transform them from passive consumers of information into active, discerning thinkers. A child who reads critically will question a misleading advertisement, recognize bias in a news article, and spot logical fallacies in an argument. These capabilities serve them in every aspect of life, from academic performance to professional success to civic engagement.
 
-## How Reading Advantage Builds Critical Readers
-
-At Reading Advantage, we believe that critical reading should be taught as early as possible, before children develop the habit of passive consumption. Our programs are designed to build these capabilities progressively:
-
-**For early readers (ages 6-8)**, we focus on foundational comprehension and basic source awareness. Children learn to distinguish between fact and opinion, identify who is telling a story, and recognize when information comes from a reliable source versus an unreliable one. Simple exercises—like comparing two versions of the same event—build the habit of questioning what they read.
-
-**For developing readers (ages 9-12)**, we introduce more sophisticated analytical skills. Students learn to identify author's purpose, recognize emotional manipulation in language, and evaluate evidence quality. They practice comparing multiple sources on the same topic and identifying where those sources agree and disagree.
-
-**For advanced readers (ages 13-16)**, the focus shifts to real-world application. Students analyze news articles, social media posts, and advertising copy using the same frameworks that professional fact-checkers employ. They learn about cognitive biases, logical fallacies, and the techniques that misinformation campaigns use to exploit human psychology.
-
-Throughout every level, our approach emphasizes active engagement over passive reception. Students don't just read—they respond, debate, revise their thinking, and defend their conclusions with evidence. This process builds not only critical reading skills but also the confidence to stand by well-reasoned beliefs, even when those beliefs contradict what everyone else in the family chat is sharing.
-
 ## A Different Kind of Protection
 
 You can't monitor every piece of content your child encounters online. You can't fact-check every message they receive. You can't shield them from the information chaos that defines our digital age.
@@ -84,5 +70,3 @@ But you can give them something better than protection: you can give them judgme
 Critical reading is the judgment that allows a child to scroll past manipulation, question sensational claims, and seek out reliable information. It is the foundation of digital citizenship and the prerequisite for informed participation in society. It is, quite simply, the most important skill a child can develop in the twenty-first century.
 
 The fake news in your family chat isn't going away. But your child's vulnerability to it can.
-
-**Ready to build your child's critical reading defenses?** [Explore Reading Advantage](/products/reading-advantage) and discover how our programs develop the analytical skills that protect young minds from misinformation—today and for the rest of their lives.

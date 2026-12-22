@@ -21,7 +21,7 @@ The solution lies in a skill that is more essential than ever: **critical readin
 
 Critical reading is the ability to engage with a text actively and thoughtfully. It means asking questions as you read: What is the author really saying? What evidence supports their argument? What is left unsaid? What might I be missing?
 
-In the digital age, this skill has become a survival tool. We encounter more information in a single day than people did in an entire month a century ago. Algorithms feed us content designed to capture attention, not deepen understanding. Misinformation spreads faster than facts. Without the ability to read critically, students become passive consumers of whatever narrative is most compelling or most popular.
+In the digital age, this skill has become a survival tool. Algorithms feed us content designed to capture attention, not deepen understanding. Misinformation spreads faster than facts. Without the ability to read critically, students become passive consumers of whatever narrative is most compelling or most popular.
 
 Critical reading transforms students from passive recipients into active thinkers. It builds the foundation for analytical reasoning, clear writing, and informed decision-making. These are the skills that separate those who merely survive in a knowledge economy from those who thrive in it.
 
@@ -39,11 +39,11 @@ Think of it like exercise. A brisk walk will keep you moving, but only dedicated
 
 ## The Comprehension Challenge for Thai Students
 
-Thai students face unique challenges when it comes to reading comprehension. The Thai language itself presents particular demands—it is an analytical language with complex sentence structures and a writing system that requires significant visual processing. Studies consistently show that Thai students struggle with reading comprehension at higher rates than many of their international peers, particularly when texts become longer and more demanding.
+Thai students face unique challenges when it comes to reading comprehension. The Thai language itself presents particular demands—it is an analytical language with complex sentence structures and a writing system that requires significant visual processing.
 
 Beyond linguistic factors, the shift to digital learning has introduced new complications. Students are accustomed to short-form content: videos, memes, quick updates. When confronted with a dense academic passage, many lack the stamina to sustain attention. They've developed habits that support quick consumption but undermine deeper comprehension.
 
-Teachers in Thailand report that students often read words accurately but fail to grasp meaning. They can decode sentences but miss main ideas. They recognize vocabulary in isolation but struggle to interpret it in context. These aren't failures of intelligence—they're failures of training. Critical reading is a skill, and like any skill, it must be explicitly taught and deliberately practiced.
+These aren't failures of intelligence—they're failures of training. Critical reading is a skill, and like any skill, it must be explicitly taught and deliberately practiced.
 
 ## Building Critical Reading Skills with Reading Advantage
 
@@ -53,12 +53,12 @@ Our approach combines structured instruction with engaging practice. We teach st
 
 Reading Advantage uses carefully leveled texts that challenge students without overwhelming them. Our curriculum focuses on building stamina gradually, helping students move from short passages to longer, more complex material over time. We emphasize comprehension strategies, not just decoding. Students learn to monitor their own understanding, recognize when something doesn't make sense, and apply techniques to clarify meaning.
 
-Perhaps most importantly, we make critical reading practice consistent. Like any skill, reading comprehension improves with regular, focused exercise. Our program provides the structure and repetition that build lasting proficiency.
+Perhaps most importantly, we make critical reading practice consistent. Like any skill, reading comprehension improves with regular, focused exercise.
 
 ## Ready to Develop Stronger Readers?
 
 Critical reading is not a luxury—it is a necessity in today's complex information landscape. Students who master this skill gain an advantage that extends far beyond the classroom. They become better thinkers, more discerning consumers of information, and more effective communicators.
 
-At Reading Advantage, we are committed to helping Thai students develop the reading skills they need to succeed. If you're a parent or educator looking for a proven way to build critical reading abilities, we invite you to learn more about our program.
+At Reading Advantage, we are committed to helping Thai students develop the reading skills they need to succeed.
 
 **[Discover Reading Advantage](/products/reading-advantage)** and give your students the tools they need to read deeply, think clearly, and succeed in every subject.

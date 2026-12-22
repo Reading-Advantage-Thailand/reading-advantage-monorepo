@@ -19,7 +19,7 @@ readingTime: 8
 
 Every three years, the same ritual unfolds. PISA releases its rankings. Thai newspapers publish the numbers. Social media erupts with blame. Politicians promise reform. And then — nothing changes until the next cycle begins.
 
-Thai students consistently score in the bottom third of global PISA assessments. In the latest results, Thailand ranked 59th out of 81 countries in mathematics, 58th in science, and 60th in reading. The headlines are devastating. The public reaction is predictable. And the underlying problem remains almost entirely unaddressed.
+The headlines are devastating. The public reaction is predictable. And the underlying problem remains almost entirely unaddressed.
 
 Here is what almost no one in the public conversation acknowledges: **PISA scores are not the disease. They are a symptom.** Treating the symptom while ignoring the disease guarantees that the condition will worsen.
 
@@ -67,8 +67,6 @@ The trap works like this:
 
 **Textbook dependency.** Thai classrooms rely heavily on textbooks that present information as settled facts rather than as questions to explore. Students learn that knowledge is something received from authority, not something constructed through investigation. This directly contradicts the PISA approach, which treats knowledge as something students must actively build.
 
-**Large class sizes.** With 40-50 students per class, teachers cannot provide the individualized feedback and guided discussion that develop critical thinking. Whole-class lecture becomes the only feasible instructional method. Students become passive recipients rather than active participants.
-
 **Assessment mismatch.** School exams reward the skills that PISA does not test, while PISA tests the skills that school exams do not reward. Students who excel in the Thai system often struggle with PISA-style problems. Students who would excel at PISA-style thinking often receive poor grades in the Thai system.
 
 These structural factors create a self-reinforcing cycle. The curriculum demands coverage. Exams demand memorization. Teachers comply. Students learn to comply. Everyone involved is doing exactly what the system asks. And the system is producing exactly the results it is designed to produce.
@@ -83,27 +81,7 @@ Improving Thailand's PISA scores requires more than new textbooks, better teache
 
 **Invest in reading comprehension.** Every subject teacher should be a reading teacher. Science teachers should teach students to read scientific articles critically. History teachers should teach students to evaluate primary sources. Math teachers should teach students to decode complex problem statements. Reading comprehension is not the English teacher's job alone. It is everyone's responsibility.
 
-**Reduce class sizes.** Meaningful discussion, feedback, and individualized guidance require manageable group sizes. Classes of 20-25 students allow the interaction patterns that develop thinking. Classes of 50 students make such interaction impossible.
-
 **Empower teachers as professionals.** Teachers need autonomy to adapt curriculum to their students' needs, time for professional development, and respect as knowledge workers rather than treatment as bureaucratic functionaries. Systems that micromanage teachers produce teachers who micromanage students.
-
-## Why Reading Advantage Addresses the Root Cause
-
-Most education interventions in Thailand treat symptoms. They provide extra tutoring for exam preparation. They distribute tablets without changing pedagogy. They add hours to the school day without changing what happens in those hours.
-
-Reading Advantage was designed differently. We address the root cause: the failure to develop reading comprehension as a transferable, powerful skill.
-
-Our approach recognizes that reading comprehension is not a single ability but a constellation of skills that can be explicitly taught and systematically developed. We work with students to build:
-
-**Textual analysis.** The ability to identify main ideas, supporting evidence, and logical structure in complex texts. This skill transfers directly to every academic subject and professional context.
-
-**Critical evaluation.** The ability to assess credibility, identify bias, and recognize rhetorical strategies. In an era of misinformation, this is not an academic luxury. It is a survival skill.
-
-**Synthesis across sources.** The ability to compare multiple perspectives, identify agreements and disagreements, and construct informed positions. This is the thinking that PISA tests and that modern citizenship requires.
-
-**Metacognitive awareness.** The ability to monitor one's own understanding, identify confusion, and apply repair strategies. Students who know when they don't understand can seek help. Students who don't know when they don't understand cannot.
-
-These skills develop through guided practice with appropriately challenging texts, supported by feedback that helps students recognize their own thinking patterns. They cannot be developed through lectures, memorization, or test preparation. They require the sustained, individualized engagement that the traditional classroom cannot provide.
 
 ## The Hard Truth
 
@@ -116,5 +94,3 @@ This change is difficult. It threatens established interests. It requires patien
 But the alternative is continued decline. In a global economy that increasingly rewards critical thinking, creative problem-solving, and communication, a nation that trains its young people to memorize rather than to think consigns itself to permanent disadvantage.
 
 PISA scores are a symptom. The disease is a curriculum and assessment system designed for a world that no longer exists. Until Thailand treats the disease, the symptom will persist — and worsen.
-
-**Reading Advantage works with students, parents, and schools to develop the reading comprehension skills that genuine education reform requires. The solution is not more of the same. It is something fundamentally different.**

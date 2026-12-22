@@ -29,9 +29,7 @@ There are only people who have learned to think logically and people who haven't
 
 The belief that mathematical ability is an innate gift is one of the most destructive ideas in education. It convinces students that struggle means inadequacy. It tells them that if algebra doesn't come easily, they should give up and focus on something else.
 
-Neuroscience has thoroughly debunked this myth. Studies using fMRI scans show that the same brain regions activate during logical reasoning whether a person is solving a math problem, debugging code, analyzing a legal contract, or planning a chess strategy. Mathematical thinking is not a separate mental faculty. It is structured reasoning applied to quantitative contexts.
-
-Dr. Jo Boaler, a Stanford mathematics education professor, has spent decades studying math learning. Her research consistently shows that the students who succeed in mathematics are not those with "math brains." They are the students who understand that math is a subject of patterns, connections, and logical sequences — and who are given the time and support to discover those patterns for themselves.
+Mathematical thinking is not a separate mental faculty. It is structured reasoning applied to quantitative contexts.
 
 ## Why Thai Students Struggle With This Shift
 
@@ -80,28 +78,6 @@ Even professions that seem unrelated to mathematics benefit enormously from math
 
 When a student says "I'm not good at math," what they usually mean is "I haven't yet learned to think in the structured way that mathematics requires." That is not a permanent condition. It is a solvable problem.
 
-## How Math Advantage Teaches Logic First
-
-Traditional math tutoring in Thailand often reinforces the very problem it claims to solve. It drills computation. It emphasizes speed. It treats mathematics as a performance rather than a process.
-
-Math Advantage was designed differently.
-
-Our approach begins with a simple principle: **understanding before procedure**. Students don't memorize the quadratic formula until they understand why quadratic relationships exist. They don't learn geometric proofs until they can visualize why the relationships being proven must be true.
-
-We use what mathematicians call "low floor, high ceiling" problems — tasks that every student can begin, but that offer rich depth for those who explore further. A student who is struggling begins at the floor. A student who is advanced explores the ceiling. Both develop logical reasoning. Both build mathematical confidence.
-
-Our curriculum also explicitly teaches the mindset shift. Students learn that confusion is not failure — it is the brain growing new connections. They learn that speed is not intelligence — depth is. They learn that every mathematician, from ancient Greece to modern Silicon Valley, struggled with problems before solving them.
-
-## The Transformation
-
-The results of this approach are not theoretical. We see them in classrooms across Thailand.
-
-Nattawut, a 14-year-old student in Bangkok, entered our program convinced he "couldn't do math." His school grades supported this belief — he had failed mathematics for three consecutive years. Within six months of working with Math Advantage, he had not only passed his school exams but had begun helping classmates understand concepts his teachers had given up on explaining.
-
-What changed? Not his brain. His understanding of what mathematics actually is.
-
-"I used to think math was about being fast," Nattawut explains. "Now I know it's about being right — and being right takes thinking."
-
 ## What Parents Can Do Today
 
 If your child says "I'm not good at math," resist the temptation to agree or to offer comfort by redirecting them to other subjects. Instead, help them reframe the statement.
@@ -121,5 +97,3 @@ The student who believes "I'm not a math person" has been failed by a system tha
 Logic can be taught. Reasoning can be developed. Mathematical confidence can be built.
 
 The numbers are just the vocabulary. The thinking is the real skill.
-
-**Math Advantage helps students discover that they were never "bad at math." They simply hadn't been taught to think mathematically yet.**

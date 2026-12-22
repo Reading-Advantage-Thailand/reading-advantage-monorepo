@@ -25,19 +25,11 @@ Here's the uncomfortable truth many Thai parents discover too late: being labele
 
 ## When "Smart" Becomes a Prison
 
-Pong (not his real name) was six years old when his school recommended him for their gifted program. His mother still remembers the pride she felt at the parent-teacher meeting. *"My son is special,"* she thought.
-
-By age twelve, Pong refused to do homework. At fourteen, he stopped attending math classes entirely. His mother couldn't understand — he was supposed to be the smart one.
-
-What she didn't realize was that years of impossibly high expectations had created a silent pressure he couldn't escape. When gifted children hit a challenge they can't immediately solve, they don't think *"this is hard"* — they think *"something is wrong with me."* After all, gifted kids aren't supposed to struggle.
+When gifted children hit a challenge they can't immediately solve, they don't think *"this is hard"* — they think *"something is wrong with me."* After all, gifted kids aren't supposed to struggle.
 
 This psychological trap has a name: **fixed mindset**, and it transforms love of learning into fear of failure.
 
-## The Research Is Unsettling
-
-The assumption that gifted children are destined for success is dangerously simplistic. Research on **twice-exceptional learners** (children who are gifted but also face learning challenges) shows that early identification often leads to emotional exhaustion rather than achievement.
-
-A landmark study published in the *Journal of Advanced Academics* found that academically gifted students reported significantly higher levels of academic anxiety than their peers — not because they lacked ability, but because they felt they couldn't afford to demonstrate any weakness. The label that was meant to empower them became a cage.
+The assumption that gifted children are destined for success is dangerously simplistic.
 
 In the Thai education system, where academic rankings dominate school culture, gifted students face added pressure. Classmates expect perfection. Teachers assume they're handling everything. Parents, proud of the label, may push harder rather than ease back.
 
@@ -52,8 +44,6 @@ Here's why: math is the subject where "smart" children first encounter problems 
 Then comes algebra. Geometry. Trigonometry. And suddenly, the answers don't come instantly.
 
 For a gifted child with a fixed mindset, this feels like losing their identity. *"If I'm not the smart one anymore, then who am I?"* The emotional spiral starts — avoidance, frustration, resentment — and math becomes the trigger.
-
-This is why Math Advantage was designed differently.
 
 ## What Parents Can Do Differently
 
@@ -78,24 +68,3 @@ Withdrawal from subjects they once loved. Extreme anxiety before tests. Declinin
 ### 5. Build emotional vocabulary
 
 Gifted children often struggle to articulate frustration. Help them name their feelings: "It sounds like you're feeling frustrated. That's okay — it means you care."
-
-## The Math Advantage Approach
-
-At Reading Advantage, we understand that **sustainable academic success** requires more than natural ability. Math Advantage combines rigorous mathematical training with emotional support strategies proven to help gifted learners thrive long-term.
-
-Our experienced instructors recognize the signs of gifted burnout and work with students to build genuine confidence — not the fragile kind that depends on always being first, but the resilient kind that can handle challenges and keep learning.
-
-**Every student who joins Math Advantage receives:**
-
-- Personalized learning plans that meet them where they are
-- Small group instruction for individual attention
-- Growth mindset coaching integrated into every session
-- Progress tracking so parents stay informed
-
-Because your child deserves more than a label. They deserve the tools to succeed — and the resilience to recover when things get hard.
-
-## Your child's potential isn't in the label they carry — it's in the learning habits you help them build today.
-
-Ready to learn how Math Advantage can support your gifted learner? Visit our course page and schedule a free consultation to discover how we help Thai students not just survive mathematics, but genuinely thrive in it.
-
-**[Explore Math Advantage →](/products/math-advantage)**

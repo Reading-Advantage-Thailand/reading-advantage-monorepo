@@ -11,26 +11,13 @@ readingTime: 7
 
 # Math Phobia: The Intergenerational Curse — How Parental Anxiety About Math Is Passed to Children, and How to Break It
 
-
-
-
 ## You're Not Bad at Math. And Neither Is Your Kid.
 
 Let me ask you something: What's the first thing that comes to mind when you think about helping your child with their math homework?
 
 If you felt a little twinge of dread, a flash of memory from your own school days, or maybe even a wave of relief that *someone else* handles the math portion—you're not alone. In fact, you're in very good company.
 
-**Studies show that approximately 46% of parents experience some level of math anxiety.** And here's the part that most people don't realize: that anxiety doesn't just stay locked inside you. It spills over. It ripples outward. It lands on your kids in ways you're not even conscious of.
-
-## The Science Behind the Worry
-
-You might be thinking, "Okay, but I'm careful. I don't *say* anything negative around my kids about math." The trouble is, it often doesn't start with words.
-
-Researchers have long studied what's called **"intergenerational transmission of math anxiety."** In one landmark study published in the *Proceedings of the National Academy of Sciences*, researchers found that when math-anxious parents worked with their children on math homework, their anxiety—though hidden—**directly impacted their child's math performance**. The children learned less, performed worse on assessments, and began to associate math with stress.
-
-Not because the parents told them to feel that way. Not because they made a single negative comment. But because **children are extraordinarily sensitive to unspoken emotional signals.** They pick up on your hesitation. They notice when you skip over the math section of a game app. They sense the relief in your voice when a subject changes at the dinner table.
-
-And here's the most sobering finding: this effect was strongest in **parents who held back from helping at all**—not because they didn't care, but because their own math anxiety had become so deeply rooted that even the idea of sitting down with numbers triggered a stress response.
+And here's the part that most people don't realize: that anxiety doesn't just stay locked inside you. It spills over. It ripples outward. It lands on your kids in ways you're not even conscious of.
 
 ## The Little Things That Do Big Damage
 
@@ -49,7 +36,7 @@ This is where the narrative needs to shift—and it's more powerful than you mig
 
 For decades, the dominant cultural story around math was that you're either born with it or you're not. That math ability is a fixed trait, like eye color. If you didn't get the gene, tough luck.
 
-**But decades of educational research tell a very different story.** Math is a skill. Like playing an instrument. Like writing. Like cooking. It improves with practice, with good instruction, with patience, and—critically—with a supportive emotional environment.
+Math is a skill. Like playing an instrument. Like writing. Like cooking. It improves with practice, with good instruction, with patience, and—critically—with a supportive emotional environment.
 
 When children believe that math ability is **malleable**, they approach problems differently. They persist longer. They see mistakes not as evidence of failure, but as data. They say things like *"I haven't figured this out yet"* instead of *"I can't do this."*
 
@@ -65,12 +52,4 @@ You model curiosity instead of avoidance. *"Hmm, I'm not sure. Let's figure this
 
 And when you need support—when you genuinely don't know how to explain a concept, or when your own stress is too high to be the patient guide your child needs—**that's not failure. That's wisdom.**
 
-## Where Math Advantage Fits In
-
-This is exactly why **Math Advantage** exists. It's designed to meet children where they are emotionally and academically—building not just skills, but confidence. Our approach uses adaptive learning technology that adjusts to your child's pace, so they experience the powerful feeling of steady, visible progress.
-
-**Every small win builds on the next.** And as your child starts to *feel* capable in math, something remarkable happens: the math-phobia narrative that may have lived in your family for generations begins to quiet. The cycle doesn't just bend—it breaks.
-
 You don't have to be the math tutor in your household. But you can be the parent who helped their child believe that math is something they can do. That's a gift that echoes far beyond the classroom.
-
-*Math Advantage is built for families who want to replace math anxiety with math confidence—one skill at a time.*

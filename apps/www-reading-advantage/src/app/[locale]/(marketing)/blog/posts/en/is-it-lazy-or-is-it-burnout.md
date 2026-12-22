@@ -17,7 +17,7 @@ Your first thought might be: *Are they just being lazy?*
 
 Before you reach that conclusion, consider this — what if your child isn't lazy at all? What if their brain is running on empty?
 
-In Thailand, a growing number of students are experiencing a phenomenon educators and psychologists are calling **"ภาวะสมองล้า"** or **Brain Burnout** — a state of mental exhaustion where the brain simply cannot engage anymore, no matter how hard the student tries.
+**"ภาวะสมองล้า"** or **Brain Burnout** — a state of mental exhaustion where the brain simply cannot engage anymore, no matter how hard the student tries.
 
 Understanding the difference between laziness and burnout is one of the most important things a parent can learn this year.
 
@@ -34,9 +34,7 @@ If this sounds familiar, your child isn't choosing to disengage. **Their cogniti
 
 ## Why Thai Students Are Especially Vulnerable
 
-Thailand's academic culture is intense. From a young age, many students juggle school, tutoring centers, supplemental worksheets, and exam preparation. The pressure to perform starts earlier and builds higher than most countries.
-
-Research on student well-being consistently shows that Thai students report high levels of academic stress, particularly in **mathematics and science** — subjects that carry enormous weight in university entrance exams and carry deep cultural expectations of mastery.
+Thailand's academic culture is intense. From a young age, many students juggle school, tutoring centers, supplemental worksheets, and exam preparation.
 
 This constant high-pressure environment creates a perfect storm for brain burnout:
 
@@ -86,8 +84,6 @@ When children feel burned out, the pressure of "getting it right" becomes paraly
 ### 6. Use Adaptive, AI-Powered Learning Tools
 
 Traditional one-size-fits-all practice often worsens burnout. If a child is struggling, repetitive drilling of the same content intensifies exhaustion without building understanding. Look for learning platforms that **adapt to your child's actual level** — starting where they are, moving at their pace, and keeping engagement high through personalization.
-
-This is where **Math Advantage** can make a meaningful difference. Our AI-powered adaptive learning platform is designed with your child's cognitive wellbeing in mind. It identifies exactly where your student is struggling, creates a personalized learning path that doesn't overwhelm, and builds confidence through steady, appropriate progress. Learning feels achievable again — not impossible.
 
 ### 7. Watch for the Signs and Act Early
 
