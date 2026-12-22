@@ -141,6 +141,21 @@ describe("the public pages", () => {
     expect(container.textContent).not.toMatch(/in print|is next|in preparation|planned/i);
   });
 
+  it.each(["en", "th"])("keeps each book name of Our books on one line in %s", async (locale) => {
+    state.locale = locale;
+    const { container } = render(await BooksPage());
+    const kept = [...container.querySelectorAll("p span.whitespace-nowrap")].map((span) => span.textContent);
+    expect(kept).toEqual(["Primary Advantage Origins 2", "Primary Advantage Origins 3.1", "Primary Advantage Origins 3.2", "Primary Advantage Quest 4"]);
+  });
+
+  it("gives the running text of Our books the weight of the Thai face", async () => {
+    state.locale = "th";
+    const { container } = render(await BooksPage());
+    const paragraphs = [...container.querySelectorAll("p")];
+    expect(paragraphs).toHaveLength(5);
+    for (const paragraph of paragraphs) expect(paragraph.className).toContain("font-medium");
+  });
+
   it("redirects the old Authors page to Our books for good", async () => {
     state.locale = "th";
     state.redirects = [];

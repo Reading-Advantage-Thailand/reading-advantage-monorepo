@@ -5,6 +5,26 @@ import { Panel, RpgLink } from "@/components/rpg/chrome";
 import { Scene } from "@/components/rpg/scene";
 import { BOOK_COVERS, LANDING_ART } from "@/configs/landing";
 
+const BOOK_NAME = /(Primary Advantage (?:Origins|Quest|Adventure) \d+(?:\.\d+)?)/;
+const BODY_WEIGHT = "font-medium [font-variation-settings:'wght'_500]";
+
+/**
+ * Keeps each book name of a text on one line, except in the narrow three-column layout.
+ * @param text The translated text.
+ * @returns The text with each book name in its own span.
+ */
+function keepBookNames(text: string) {
+  return text.split(BOOK_NAME).map((part, index) =>
+    index % 2 ? (
+      <span key={part} className="whitespace-nowrap md:max-lg:whitespace-normal">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 /**
  * Localizes the Our books page metadata; the title is complete, so the site template is not added.
  * @param props.params Route parameters carrying the locale.
@@ -30,13 +50,13 @@ export default async function BooksPage() {
       <h1 className="cq-on-scene text-4xl font-bold md:text-5xl">{t("title")}</h1>
       <Panel className="grid items-center gap-8 md:grid-cols-3 md:p-8">
         <BookMockup picture={LANDING_ART.bookCover} alt={t("mockupAlt")} className="max-w-52" />
-        <p className="text-lg md:col-span-2">{t("intro")}</p>
+        <p className={`text-lg md:col-span-2 ${BODY_WEIGHT}`}>{t("intro")}</p>
       </Panel>
       <div className="grid gap-6 md:grid-cols-3">
         {(["origins", "quest", "adventure"] as const).map((series) => (
           <Panel key={series} className="gap-3">
             <h2 className="text-xl font-bold">{t(`series.${series}.title`)}</h2>
-            <p>{t(`series.${series}.body`)}</p>
+            <p className={BODY_WEIGHT}>{keepBookNames(t(`series.${series}.body`))}</p>
             {BOOK_COVERS[series].length > 0 && (
               <ul className="mt-auto flex flex-wrap gap-3 pt-2">
                 {BOOK_COVERS[series].map((cover) => (
@@ -59,7 +79,7 @@ export default async function BooksPage() {
       </div>
       <Panel className="gap-3 md:p-8">
         <h2 className="text-2xl font-bold">{t("team.title")}</h2>
-        <p className="text-lg">{t("team.body")}</p>
+        <p className={`text-lg ${BODY_WEIGHT}`}>{t("team.body")}</p>
       </Panel>
       <RpgLink href="/contact" tone="gold" className="self-start">
         {tSite("trialCta")}
