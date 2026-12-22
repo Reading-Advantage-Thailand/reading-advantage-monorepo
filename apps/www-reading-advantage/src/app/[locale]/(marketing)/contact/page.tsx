@@ -1,4 +1,6 @@
 import { getScopedI18n } from "@/locales/server";
+import { Link } from "@/locales/navigation";
+import { getPrivacyContent, isPrivacyLocale } from "@/content/privacy";
 import Image from "next/image";
 import {
   Mail,
@@ -44,10 +46,15 @@ export async function generateMetadata(props: {
  */
 export default async function ContactPage(
   props?: {
+    params?: Promise<{ locale: string }>;
     searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
   },
 ) {
   const t = await getScopedI18n("pages.contact");
+  const locale = props?.params ? (await props.params).locale : "en";
+  const privacyLine = isPrivacyLocale(locale)
+    ? getPrivacyContent(locale).contactLine
+    : null;
   const query = props?.searchParams ? await props.searchParams : undefined;
   const requestKnown = query?.request === "demo";
   const programKnown = query?.program === "science";
@@ -161,6 +168,16 @@ export default async function ContactPage(
               <p className="text-sky-800 font-semibold">{t("location.city")}</p>
             </div>
           </div>
+          {privacyLine ? (
+            <p className="mt-12 text-center">
+              <Link
+                href="/privacy"
+                className="text-sm font-medium text-sky-800 underline underline-offset-4 hover:text-sky-600"
+              >
+                {privacyLine}
+              </Link>
+            </p>
+          ) : null}
         </div>
       </section>
 
