@@ -27,7 +27,7 @@ export const en = {
             features: {
                 0: "Strengthen English comprehension with sustained extensive reading routines",
                 1: "Research shows extensive reading outperforms traditional grammar instruction (Aka, 2019)",
-                2: "Over 10,000 articles, now being pruned and re-generated against the knowledge graph",
+                2: "Over 10,000 articles",
                 3: "Use reading analytics to confer with students and guide instruction",
             },
         },
@@ -127,7 +127,7 @@ export const th = {
             features: {
                 0: "พัฒนาความเข้าใจการอ่านภาษาอังกฤษผ่านกิจวัตรการอ่านแบบกว้างขวางอย่างต่อเนื่อง",
                 1: "งานวิจัยแสดงว่าการอ่านแบบกว้างขวางให้ผลดีกว่าการสอนไวยากรณ์แบบดั้งเดิม (Aka, 2019)",
-                2: "บทความกว่า 10,000 บทความ ขณะนี้กำลังคัดและสร้างใหม่ให้ตรงกับกราฟความรู้",
+                2: "บทความกว่า 10,000 บทความ",
                 3: "ใช้ข้อมูลการอ่านพูดคุยกับนักเรียนและวางแนวทางการสอน",
             },
         },
@@ -228,7 +228,7 @@ export const zh = {
             features: {
                 0: "通过持续的泛读训练强化英语阅读理解",
                 1: "研究表明，泛读优于传统语法教学（Aka，2019）",
-                2: "超过 10,000 篇文章，正在对照知识图谱精简并重新生成",
+                2: "超过 10,000 篇文章",
                 3: "利用阅读数据与学生交流并调整教学",
             },
         },

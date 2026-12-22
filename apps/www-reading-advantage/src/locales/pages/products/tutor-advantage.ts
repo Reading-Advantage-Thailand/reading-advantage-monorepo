@@ -144,7 +144,7 @@ export const en = {
         "heading": "Teach a class in your community",
         "description": "Tutors teach one printed workbook to a small group, in person. The company provides the books and the apps: a tutor app, a LINE student app, and payments.",
         "points": [
-            "You teach the class. The class package is one workbook, about 25 hours of teaching.",
+            "You teach the class. The class package is one workbook, about 22–23 hours of teaching.",
             "A unilevel commission model pays tutors for the classes they teach and for the tutors they bring into the network.",
             "Commission is calculated by the system and settled each month.",
             "The calculator on this page shows examples. Ask us about your own case."
@@ -221,7 +221,7 @@ export const en = {
         "items": [
             {
                 "question": "What is a class package?",
-                "answer": "One class package is one printed workbook, taught by a local tutor to a small group. It is about 25 hours of teaching. Class packages start from 3,000 baht, and the price adapts to the market."
+                "answer": "One class package is one printed workbook, taught by a local tutor to a small group. It is about 22–23 hours of teaching. Class packages start from 3,000 baht, and the price adapts to the market."
             },
             {
                 "question": "Which books are on sale?",
@@ -481,7 +481,7 @@ export const th = {
         "heading": "สอนคลาสในชุมชนของคุณ",
         "description": "ติวเตอร์สอนเวิร์กบุ๊กที่พิมพ์เป็นเล่มหนึ่งเล่มให้กลุ่มเล็กแบบพบหน้า บริษัทจัดหาหนังสือและแอปให้ ได้แก่ แอปติวเตอร์ แอปนักเรียนบน LINE และระบบชำระเงิน",
         "points": [
-            "คุณเป็นผู้สอนคลาส หนึ่งแพ็กเกจคลาสคือหนึ่งเวิร์กบุ๊ก ใช้เวลาสอนประมาณ 25 ชั่วโมง",
+            "คุณเป็นผู้สอนคลาส หนึ่งแพ็กเกจคลาสคือหนึ่งเวิร์กบุ๊ก ใช้เวลาสอนประมาณ 22–23 ชั่วโมง",
             "โมเดลคอมมิชชันแบบยูนิเลเวลจ่ายค่าคอมมิชชันให้ติวเตอร์ตามคลาสที่สอนและติวเตอร์ที่ชวนเข้าเครือข่าย",
             "ระบบคำนวณค่าคอมมิชชันและชำระทุกเดือน",
             "เครื่องคำนวณในหน้านี้แสดงตัวอย่าง ทักมาคุยกับเราเรื่องกรณีของคุณเองได้"
@@ -558,7 +558,7 @@ export const th = {
         "items": [
             {
                 "question": "แพ็กเกจคลาสคืออะไร",
-                "answer": "หนึ่งแพ็กเกจคลาสคือเวิร์กบุ๊กที่พิมพ์เป็นเล่มหนึ่งเล่ม สอนโดยติวเตอร์ในพื้นที่ให้กลุ่มเล็ก ใช้เวลาสอนประมาณ 25 ชั่วโมง ราคาเริ่มต้น 3,000 บาท และปรับตามตลาด"
+                "answer": "หนึ่งแพ็กเกจคลาสคือเวิร์กบุ๊กที่พิมพ์เป็นเล่มหนึ่งเล่ม สอนโดยติวเตอร์ในพื้นที่ให้กลุ่มเล็ก ใช้เวลาสอนประมาณ 22–23 ชั่วโมง ราคาเริ่มต้น 3,000 บาท และปรับตามตลาด"
             },
             {
                 "question": "ตอนนี้มีหนังสือเล่มไหนวางจำหน่าย",
@@ -818,7 +818,7 @@ export const zh = {
         "heading": "在您的社区开班授课",
         "description": "导师当面向小组讲授一本印刷练习册。公司提供图书和应用：导师应用、LINE 学生应用和支付功能。",
         "points": [
-            "您负责授课。一个课程包对应一本练习册，约 25 小时的教学。",
+            "您负责授课。一个课程包对应一本练习册，约 22–23 小时的教学。",
             "多级（unilevel）佣金模式按导师所授课程以及带入网络的导师支付佣金。",
             "系统计算佣金，并按月结算。",
             "The calculator on this page shows examples. Ask us about your own case."
@@ -898,7 +898,7 @@ export const zh = {
         "items": [
             {
                 "question": "什么是课程包？",
-                "answer": "一个课程包对应一本印刷练习册，由本地导师向小组讲授，约 25 小时。课程包 3,000 泰铢起，价格随市场调整。"
+                "answer": "一个课程包对应一本印刷练习册，由本地导师向小组讲授，约 22–23 小时。课程包 3,000 泰铢起，价格随市场调整。"
             },
             {
                 "question": "目前在售哪些图书？",
