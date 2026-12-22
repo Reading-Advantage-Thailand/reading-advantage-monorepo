@@ -181,8 +181,15 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+type TextRow = {
+  readonly name: string;
+  readonly value: string;
+  readonly old?: string;
+  readonly next: string;
+};
+
 describe("deleted sentences, English and Thai", () => {
-  const rows = [
+  const rows: readonly TextRow[] = [
     {
       name: "primary cefr body en",
       value: enPrimary.cefr.body,
@@ -278,7 +285,7 @@ describe("deleted sentences, English and Thai", () => {
       value: thOverview.gradeBands.tutor.description,
       next: "เครือข่ายคลาสที่สอนโดยติวเตอร์ ติวเตอร์ในพื้นที่สอนหนึ่งเวิร์กบุ๊กในแต่ละแพ็กเกจคลาส ราคาเริ่มต้น 3,000 บาท วางจำหน่ายแล้ว: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4 และ Reading Advantage Origins 2",
     },
-  ] as const;
+  ];
 
   it.each(rows)("$name holds exactly the new text", ({ value, old, next }) => {
     if (old !== undefined) expect(value).not.toContain(old);
@@ -391,7 +398,9 @@ describe("b2b solutions article count", () => {
     expect(oldValue.startsWith(value)).toBe(true);
     const removed = oldValue.slice(value.length);
     expect(removed.length).toBeGreaterThan(0);
-    expect(removed).toMatch(/^[^\x00-\x7F]+$/);
+    expect(
+      [...removed].every((char) => (char.codePointAt(0) ?? 0) > 0x7f),
+    ).toBe(true);
   });
 });
 
