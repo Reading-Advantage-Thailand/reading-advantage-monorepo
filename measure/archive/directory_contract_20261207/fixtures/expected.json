@@ -654,6 +654,60 @@
       ],
       "result": "denied",
       "reason": "username_taken"
+    },
+    {
+      "scenario_id": "sc_50_licence_replaced_same_student",
+      "rule_ids": [
+        "REL-4",
+        "SEAT-1"
+      ],
+      "record_labels": [
+        "fx-lic-a-english-1",
+        "fx-seat-a-eng-a1"
+      ],
+      "result": "allowed",
+      "reason": "seat_given_under_new_licence"
+    },
+    {
+      "scenario_id": "sc_51_two_english_programs_one_seat",
+      "rule_ids": [
+        "SEAT-4",
+        "MEM-6"
+      ],
+      "record_labels": [
+        "fx-seat-a-eng-a1",
+        "fx-program-primary-1",
+        "fx-program-reading-1"
+      ],
+      "result": "allowed",
+      "reason": "seat_kept_until_last_program_row_ends"
+    },
+    {
+      "scenario_id": "sc_52_student_beside_admin_row",
+      "rule_ids": [
+        "REL-6",
+        "MEM-5"
+      ],
+      "record_labels": [
+        "fx-person-a-4",
+        "fx-mem-a4-admin-a"
+      ],
+      "result": "denied",
+      "reason": "student_and_staff_overlap"
+    },
+    {
+      "scenario_id": "sc_53_teacher_listed_by_second_school",
+      "rule_ids": [
+        "PRV-8",
+        "SYN-8"
+      ],
+      "record_labels": [
+        "fx-person-f18-1",
+        "fx-mem-f18-teacher-b",
+        "fx-school-b-1"
+      ],
+      "result": "allowed",
+      "reason": "listed_by_membership_read"
     }
   ]
 }

@@ -2,6 +2,7 @@ import { createContext } from "@reading-advantage/api/context";
 import { codecampAppRouter } from "@reading-advantage/api/codecamp";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 
+import { getAccountAdapter } from "@/lib/account-adapter";
 import { isLegacyCodecampAuthEnabled } from "@/lib/auth-mode";
 import {
   CODECAMP_SESSION_COOKIE,
@@ -17,8 +18,11 @@ import {
  */
 async function handler(req: Request): Promise<Response> {
   if (isLegacyCodecampAuthEnabled()) {
+    const { value: legacyCookieToken } = await getAccountAdapter().readSessionCookie({
+      cookieHeader: req.headers.get("cookie"),
+    });
     const token =
-      readCodecampCookie(req, "session_token") ??
+      legacyCookieToken ??
       (req.headers.get("authorization")?.startsWith("Bearer ")
         ? req.headers.get("authorization")?.slice("Bearer ".length)
         : undefined);

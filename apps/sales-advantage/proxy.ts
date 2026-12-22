@@ -1,6 +1,7 @@
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { resolveSessionCookie } from "@reading-advantage/auth/account-adapter";
 import { routing } from "./i18n/routing";
 import { isLegacySalesAuthEnabled } from "./lib/auth-mode";
 import { SALES_SESSION_COOKIE } from "./lib/company-oidc";
@@ -8,7 +9,7 @@ import { resolveRequestLocale } from "./lib/locale-resolution";
 import { getPublicOrigin, getPublicUrl } from "./lib/public-url";
 import { buildSignInHref } from "./lib/sign-in-href";
 
-const LEGACY_SESSION_COOKIE = "session_token";
+const LEGACY_SESSION_COOKIE = resolveSessionCookie("local", { production: process.env.NODE_ENV === "production" }).name;
 const intlMiddleware = createIntlMiddleware(routing);
 
 function isProtectedPath(lowerPath: string): boolean {

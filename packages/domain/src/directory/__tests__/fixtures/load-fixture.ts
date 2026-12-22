@@ -41,6 +41,15 @@ const expected = (
 ).expected;
 
 /**
+ * Lists every expected entry of `expected.json`, duplicates included.
+ * The artifact test of the fixture scenarios counts entries with it.
+ * @returns A copy of the entries.
+ */
+export function expectedEntries(): Array<{ scenario_id: string; result: string; reason: string; rule_ids?: string[]; record_labels?: string[] }> {
+  return structuredClone(expected) as never;
+}
+
+/**
  * Names of the fixture rows that the tests use.
  * One place holds the label of every row, so a rename of the fixture needs one edit.
  */

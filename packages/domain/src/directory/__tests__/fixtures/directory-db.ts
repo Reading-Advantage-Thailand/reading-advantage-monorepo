@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-// @ts-nocheck DRAFT: the modules under test do not exist until track 2 (red-tests.md).
+// @ts-nocheck Draft fixture builders keep untyped parameters (red-tests.md).
 import { vi } from "vitest";
 import { createMockDb } from "../../../__tests__/mock-db.js";
 import { LABELS, fx, fxScenarioOnly, omitLabel, rows } from "./load-fixture.js";
@@ -128,16 +128,43 @@ export function eligibleStudent(personLabel: string, schoolLabel: string, progra
 }
 
 /**
+ * The row that the writer gate read returns (Q19, section 18.2).
+ *
+ * A writer whose actor is an `ADMIN` reads one live `ADMIN` membership of the
+ * school that it writes in, with `limit 1`, before the transaction and before
+ * any lock. One row means the actor may write. An empty list means refusal.
+ * The row holds the id only, so a script that reads it at the wrong index
+ * fails by assertion and not by a missing column.
+ */
+export const ADMIN_GATE_ROW = { id: "00000000-0000-4000-8000-00000000ad01" };
+
+/**
+ * Makes the scripted result of one writer gate read of an `ADMIN` actor (Q19).
+ * @returns A new list with the one live `ADMIN` membership row.
+ */
+export function adminGateRead() {
+  return [{ ...ADMIN_GATE_ROW }];
+}
+
+/**
  * Builds the mocked database for one `assignSeat` call (SEAT-2).
  *
  * The four read queries run in the order of the spec: the person row with
  * its memberships (locked), the licences of the school, subject and term
  * (locked), the live seats of the person for the subject and term, and the
  * live seats of the licence.
+ *
+ * Q19: the call of an `ADMIN` actor reads the writer gate first, before the
+ * transaction. A `SYSTEM` actor makes no gate read. The caller names the
+ * actor kind with `gate`, and the builder never guesses it.
+ * @param gate True for an `ADMIN` actor (one gate read at index 0). False for `SYSTEM`.
  */
-export function seatDb({ holder, licences, ownSeats = [], liveSeats = [] }) {
+export function seatDb({ holder, licences, ownSeats = [], liveSeats = [], gate }) {
+  if (typeof gate !== "boolean") {
+    throw new Error("seatDb: name the actor kind with gate: true (ADMIN) or gate: false (SYSTEM)");
+  }
   return createMockDb({
-    selectSequence: [[holder], licences, ownSeats, liveSeats],
+    selectSequence: [...(gate ? [adminGateRead()] : []), [holder], licences, ownSeats, liveSeats],
     insertReturning: [{ id: "00000000-0000-4000-8000-00000000aaaa" }],
   });
 }
@@ -239,24 +266,41 @@ export function licenceWriteDb({ licences = [], liveSeats = [], licence = null }
 /**
  * Builds the mocked database for one membership write (REL-5, REL-6, MEM-6).
  *
- * The assumed read order of `addMembership` is three reads: the person, the
- * school, then the memberships of the person. The assumed read order of
+ * The assumed read order of `addMembership` is the writer gate, then three
+ * reads: the person, the school, then the memberships of the person. The assumed read order of
  * `removeMembership` is three reads: the membership row, the memberships of
  * the person in the school, then the live seats of the person in the school.
+ *
+ * Q19: the actor of every membership write in these tests is an `ADMIN`, so
+ * each call reads the writer gate once. `addMembership` reads it first, at
+ * index 0, before the transaction. `removeMembership` reads it after the
+ * membership row, at index 1, because the gate needs the school of the row.
+ * A removal of an unknown row stops at index 0 and reads no gate.
+ * @param writer The writer under test: "add" or "remove". The builder never guesses it.
  * @param person The person row.
  * @param school The school row.
  * @param memberships The memberships that the person holds.
  * @param seats The live seats of the person in the school.
- * @param membership The membership row that a removal reads.
+ * @param membership The membership row that a removal reads. Null scripts an unknown row.
  * @returns The mocked database.
  */
-export function membershipWriteDb({ person, school, memberships = [], seats = [], membership = null } = {}) {
+export function membershipWriteDb({
+  writer,
+  person,
+  school,
+  memberships = [],
+  seats = [],
+  membership = null,
+}) {
+  if (writer !== "add" && writer !== "remove") {
+    throw new Error('membershipWriteDb: name the writer with writer: "add" or writer: "remove"');
+  }
+  const selectSequence =
+    writer === "add"
+      ? [adminGateRead(), [person], [school], memberships]
+      : [membership ? [membership] : [], adminGateRead(), memberships, seats];
   return createMockDb({
-    selectSequence: [
-      membership ? [membership] : [person],
-      membership ? memberships : [school],
-      membership ? seats : memberships,
-    ],
+    selectSequence,
     insertReturning: [{ id: "00000000-0000-4000-8000-00000000d002" }],
     updateReturning: [{ id: "00000000-0000-4000-8000-00000000d002" }],
   });
@@ -265,19 +309,39 @@ export function membershipWriteDb({ person, school, memberships = [], seats = []
 /**
  * Builds the mocked database for one transfer (MEM-3, CLS-1).
  *
- * The assumed read order of `transferPerson` is five reads: the person, the
- * live memberships of the old school, the live seats of the old school, the
- * classes that the person owns, then the licences of the new school.
+ * The read order of `transferPerson` is five reads: the person with the old
+ * and the new school row (the school rows hold `id`, `version` and `status`),
+ * the live memberships of the old school, the live seats of the old school,
+ * the classes that the person owns, then the licences of the new school. The
+ * school versions start at the fixture versions (SYN-1), so the version bump
+ * of the writer has a real value to raise.
  * @param person The person row.
  * @param memberships The memberships of the old school.
  * @param seats The seats of the old school.
  * @param classes The classes that the person owns.
  * @param licences The licences of the new school.
+ * @param fromSchool The old school row. The default is the fixture school A.
+ * @param toSchool The new school row. The default is the fixture school B.
  * @returns The mocked database.
  */
-export function transferDb({ person, memberships = [], seats = [], classes = [], licences = [] } = {}) {
+export function transferDb({
+  person,
+  memberships = [],
+  seats = [],
+  classes = [],
+  licences = [],
+  fromSchool = row("schools", LABELS.schoolA),
+  toSchool = row("schools", LABELS.schoolB),
+} = {}) {
+  const schoolJson = (school) => ({ id: school.id, version: school.version, status: school.status });
   return createMockDb({
-    selectSequence: [[person], memberships, seats, classes, licences],
+    selectSequence: [
+      [{ person, fromSchool: schoolJson(fromSchool), toSchool: schoolJson(toSchool) }],
+      memberships,
+      seats,
+      classes,
+      licences,
+    ],
     insertReturning: [{ id: "00000000-0000-4000-8000-00000000d003" }],
     updateReturning: [{ id: "00000000-0000-4000-8000-00000000d003" }],
   });

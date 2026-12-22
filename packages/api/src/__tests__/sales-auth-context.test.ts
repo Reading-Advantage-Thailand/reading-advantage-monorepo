@@ -19,6 +19,27 @@ vi.mock("@reading-advantage/auth", async (importOriginal) => {
   return { ...actual, validateSession: mockValidateSession };
 });
 
+// Phase 4 wiring (spec 6.1): the context reads the user through
+// `adapter.getCurrentUser`. The member runs the legacy session mock this suite
+// asserts on. No assertion of this suite changes.
+const mockAdapter = vi.hoisted(() => ({
+  getCurrentUser: vi.fn(),
+  // Wiring for the 6.2 context.ts cookie row: read the header the cookies mock renders.
+  readSessionCookie: vi.fn(async ({ cookieHeader }: { cookieHeader?: string | null }) => ({
+    name: "session_token",
+    value: cookieHeader?.match(/(?:^|; )session_token=([^;]*)/)?.[1] ?? null,
+  })),
+}));
+vi.mock("@reading-advantage/auth/account-adapter", () => ({
+  createAccountAdapter: () => mockAdapter,
+}));
+mockAdapter.getCurrentUser.mockImplementation(
+  async (request: { token: string; executor: unknown }) => {
+    const session = await mockValidateSession(request.executor, request.token);
+    return session ? session.user : null;
+  },
+);
+
 vi.mock("next/headers", () => ({
   cookies: mockCookies,
 }));
@@ -57,6 +78,8 @@ beforeEach(() => {
   mockCookies.mockResolvedValue({
     get: (name: string) =>
       name === "session_token" ? { value: "test-session-token" } : undefined,
+    // The cookie header that the adapter read receives (spec 6.2 context.ts row).
+    toString: () => "session_token=test-session-token",
   });
 });
 

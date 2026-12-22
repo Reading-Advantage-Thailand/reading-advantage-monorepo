@@ -9,6 +9,11 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./account-adapter": {
+      "types": "./dist/account-adapter/index.d.ts",
+      "import": "./dist/account-adapter/index.js",
+      "default": "./dist/account-adapter/index.js"
+    },
     "./company-identity": {
       "types": "./dist/company-identity/index.d.ts",
       "import": "./dist/company-identity/index.js",
@@ -49,6 +54,7 @@
   "dependencies": {
     "@node-rs/argon2": "catalog:",
     "@reading-advantage/db": "workspace:*",
+    "@reading-advantage/types": "workspace:*",
     "bcryptjs": "catalog:",
     "drizzle-orm": "^0.45.0",
     "postgres": "catalog:",

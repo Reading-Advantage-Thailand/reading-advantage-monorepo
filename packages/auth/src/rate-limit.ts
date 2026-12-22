@@ -121,6 +121,7 @@ export const DEFAULT_IP_RATE_LIMIT_CONFIG: RateLimitConfig = {
 const inMemoryStore = new Map<string, RateLimitStoreEntry>();
 
 let configuredStore: RateLimitStore = createInMemoryRateLimitStore();
+let configuredStoreExplicit = false;
 let configuredUsernameConfig: RateLimitConfig = {
   ...DEFAULT_RATE_LIMIT_CONFIG,
 };
@@ -230,6 +231,7 @@ export function configureRateLimiter(
 ): void {
   if (opts.store) {
     configuredStore = opts.store;
+    configuredStoreExplicit = true;
   }
   if (opts.config) {
     configuredUsernameConfig = { ...DEFAULT_RATE_LIMIT_CONFIG, ...opts.config };
@@ -237,6 +239,14 @@ export function configureRateLimiter(
   if (opts.ipConfig) {
     configuredIpConfig = { ...DEFAULT_IP_RATE_LIMIT_CONFIG, ...opts.ipConfig };
   }
+}
+
+/**
+ * Tells whether the rate limiter has an explicitly configured store.
+ * @returns True after `configureRateLimiter` or `configurePostgresRateLimiter` set a store.
+ */
+export function isRateLimitStoreConfigured(): boolean {
+  return configuredStoreExplicit;
 }
 
 /**
@@ -458,6 +468,22 @@ export async function recordFailure(
 }
 
 /**
+ * Records one failed attempt in one bucket (FR-7, D32).
+ * @param kind - The bucket kind.
+ * @param identifier - The bare identifier of the bucket.
+ */
+export async function recordFailureForBucket(
+  kind: "username" | "ip",
+  identifier: string,
+): Promise<void> {
+  await recordIdentifierFailure(
+    identifier,
+    kind,
+    kind === "username" ? configuredUsernameConfig : configuredIpConfig,
+  );
+}
+
+/**
  * Resets the rate-limit buckets for the given (username, ip). Called on
  * successful login to clear the failure counters.
  * @param username - Account username/identifier.
@@ -482,6 +508,7 @@ export const _testkit = {
   resetRateLimiter() {
     inMemoryStore.clear();
     configuredStore = createInMemoryRateLimitStore();
+    configuredStoreExplicit = false;
     configuredUsernameConfig = { ...DEFAULT_RATE_LIMIT_CONFIG };
     configuredIpConfig = { ...DEFAULT_IP_RATE_LIMIT_CONFIG };
   },

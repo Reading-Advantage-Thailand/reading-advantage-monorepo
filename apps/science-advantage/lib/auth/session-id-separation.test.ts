@@ -60,6 +60,12 @@ vi.mock('@reading-advantage/db/schema', () => ({
     expiresAt: 'sessions.expiresAt',
     createdAt: 'sessions.createdAt',
   },
+  accounts: {
+    id: 'accounts.id',
+    userId: 'accounts.userId',
+    providerId: 'accounts.providerId',
+    temporaryPasswordIssuedAt: 'accounts.temporaryPasswordIssuedAt',
+  },
   users: {
     id: 'users.id',
     username: 'users.username',

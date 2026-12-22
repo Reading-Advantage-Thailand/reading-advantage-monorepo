@@ -4,19 +4,10 @@ import { db } from "@reading-advantage/db";
 import { users, accounts, schools } from "@reading-advantage/db/schema";
 import {
   hashPassword,
-  createSession,
-  SESSION_COOKIE_NAME,
 } from "@reading-advantage/auth";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-
-const COOKIE_OPTIONS = {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax" as const,
-  maxAge: 7 * 24 * 60 * 60,
-  path: "/",
-};
+import { accountAdapter } from "../../account-adapter.js";
 
 const DEMO_USERS = [
   { id: "student_demo", username: "student_demo", name: "Student Demo", role: "STUDENT" as const },
@@ -123,7 +114,7 @@ export async function handleImpersonate(request: NextRequest) {
       });
     }
 
-    const session = await createSession(db, user.id);
+    const created = await accountAdapter.session.create({ userId: user.id, executor: db });
 
     const response = NextResponse.json({
       success: true,
@@ -136,7 +127,19 @@ export async function handleImpersonate(request: NextRequest) {
       },
     });
 
-    response.cookies.set(SESSION_COOKIE_NAME, session.token, COOKIE_OPTIONS);
+    const { cookie } = await accountAdapter.setSessionCookie({
+      token: created.token,
+      expiresAt: created.expiresAt,
+    });
+    response.cookies.set(cookie.name, cookie.value ?? "", {
+      httpOnly: cookie.httpOnly,
+      secure: cookie.secure,
+      sameSite: "lax",
+      path: cookie.path,
+      ...(cookie.maxAge !== undefined ? { maxAge: cookie.maxAge } : {}),
+      ...(cookie.expires ? { expires: new Date(cookie.expires) } : {}),
+      ...(cookie.domain ? { domain: cookie.domain } : {}),
+    });
     return response;
   } catch (error) {
     console.error(

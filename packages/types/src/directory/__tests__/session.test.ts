@@ -278,6 +278,7 @@ describe("directory student sign-in result (SES-14)", () => {
 
   it("accepts a result with the person and its class login", () => {
     const result = directoryResolveStudentLoginResultSchema.safeParse({
+      outcome: "signed_in",
       person: PERSON,
       classLogin: CLASS_LOGIN_SUMMARY,
     });
@@ -285,8 +286,18 @@ describe("directory student sign-in result (SES-14)", () => {
   });
 
   it("reads a missing class login as null", () => {
-    const parsed = directoryResolveStudentLoginResultSchema.parse({ person: PERSON });
-    expect(parsed?.classLogin).toBeNull();
+    const parsed = directoryResolveStudentLoginResultSchema.parse({ outcome: "signed_in", person: PERSON });
+    // Narrow on the outcome before a classLogin read.
+    if (parsed === null) {
+      throw new Error("expected a signed_in result");
+    }
+    if ("outcome" in parsed) {
+      expect(parsed.outcome).toBe("signed_in");
+      if (parsed.outcome !== "signed_in") {
+        throw new Error("expected a signed_in result");
+      }
+    }
+    expect(parsed.classLogin).toBeNull();
   });
 
   it("accepts a null result when nothing matches", () => {
@@ -297,7 +308,7 @@ describe("directory student sign-in result (SES-14)", () => {
 
   it("refuses a result without a person", () => {
     expect(
-      directoryResolveStudentLoginResultSchema.safeParse({ classLogin: null }).success,
+      directoryResolveStudentLoginResultSchema.safeParse({ outcome: "signed_in", classLogin: null }).success,
     ).toBe(false);
   });
 });

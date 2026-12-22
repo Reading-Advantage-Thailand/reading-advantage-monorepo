@@ -9,6 +9,7 @@ import {
 } from "@reading-advantage/auth";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { accountAdapter } from "../../account-adapter.js";
 
 const registerSchema = z.object({
   username: z.string().min(1).max(100),
@@ -38,7 +39,9 @@ export async function handleRegister(request: NextRequest) {
     }
 
     // FR-6: Gate behind TEACHER/ADMIN session (requireRole calls requireAuth internally).
-    const cookie = request.cookies.get("session_token")?.value;
+    const { value: cookie } = await accountAdapter.readSessionCookie({
+      cookieHeader: request.cookies.toString(),
+    });
     if (!cookie) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }

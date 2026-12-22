@@ -2,7 +2,6 @@ import {
   createCompanyIdentityServiceAuthConfig,
   createCompanyOidcClient,
   readRequestCookie,
-  validateSession,
   type CompanyOidcIdentity,
   type ProductAuthorizationScope,
   type UserContext,
@@ -14,6 +13,7 @@ import {
   type ResolvedSalesCompanyPrincipal,
 } from "@reading-advantage/domain";
 
+import { accountAdapter } from "./account-adapter";
 import { isLegacySalesAuthEnabled } from "./auth-mode";
 
 /** Principal shape shared by company mode and the explicit legacy rollback mode. */
@@ -163,8 +163,12 @@ export function readSalesCookie(
  * @param request Request carrying a legacy cookie or bearer token.
  * @returns Opaque legacy session token or undefined.
  */
-function readLegacySalesToken(request: Request): string | undefined {
-  const cookieToken = readSalesCookie(request, "session_token");
+async function readLegacySalesToken(
+  request: Request,
+): Promise<string | undefined> {
+  const { value: cookieToken } = await accountAdapter.readSessionCookie({
+    cookieHeader: request.headers.get("cookie"),
+  });
   if (cookieToken) return cookieToken;
   const authorization = request.headers.get("authorization");
   return authorization?.startsWith("Bearer ")
@@ -180,11 +184,11 @@ function readLegacySalesToken(request: Request): string | undefined {
 async function authenticateLegacySalesRequest(
   request: Request,
 ): Promise<SalesRequestAuthenticationResult> {
-  const token = readLegacySalesToken(request);
+  const token = await readLegacySalesToken(request);
   if (!token) return { kind: "no-session" };
-  const session = await validateSession(db, token);
-  if (!session) return { kind: "no-session" };
-  const principal = await resolveLegacySalesCompanyPrincipal(db, session.user.id);
+  const user = await accountAdapter.getCurrentUser({ token, executor: db });
+  if (!user) return { kind: "no-session" };
+  const principal = await resolveLegacySalesCompanyPrincipal(db, user.id);
   return principal
     ? { kind: "authenticated", principal }
     : { kind: "no-sales-role" };

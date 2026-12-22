@@ -1,7 +1,7 @@
 import { randomInt } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { generateStudentUsername, type DB } from "@reading-advantage/db";
-import { accounts, classroomStudents, sessions, users } from "@reading-advantage/db/schema";
+import { accounts, classroomStudents, users } from "@reading-advantage/db/schema";
 import { hashPassword, type RateLimitStore, type UserContext } from "@reading-advantage/auth";
 import { createTenantDB } from "../db-contract.js";
 import { authorizeClassroom } from "./access.js";
@@ -11,6 +11,7 @@ import type { ResetClassPasswordsInput, ResetClassPasswordsOutput, ResetStudentP
 import { ensureStudentCredentials } from "./credentials.js";
 import { StudentLoginError } from "./errors.js";
 import { guardClassPasswordReset, guardStudentPasswordReset } from "./rate-limits.js";
+import type { StudentSessionRevokeAdapter } from "./session.js";
 
 /** Number of characters in a generated initial password. */
 export const INITIAL_PASSWORD_LENGTH = 8;
@@ -156,6 +157,7 @@ export async function provisionStudentLogins(params: {
  * @param params.user The teacher of the class, or an admin of its school.
  * @param params.meta Client IP and user agent for the audit entry.
  * @param params.input The class.
+ * @param params.adapter The account adapter of the caller (D25).
  * @returns The class name, the sheet rows (name, username, new password) sorted by name, and
  * the students whose password did not change.
  * @throws {StudentLoginError} `forbidden`, `not_found`, or `rate_limited`.
@@ -166,6 +168,7 @@ export async function resetClassPasswords(params: {
   user: UserContext;
   meta: RequestMeta;
   input: ResetClassPasswordsInput;
+  adapter: StudentSessionRevokeAdapter;
 }): Promise<ResetClassPasswordsOutput> {
   const { db, store, user, meta, input } = params;
   const { classroom, tenantDb } = await authorizeClassroom(db, user, input.classroomId);
@@ -200,10 +203,9 @@ export async function resetClassPasswords(params: {
   for (const row of prepared) {
     try {
       // The new password and the end of the old sessions are stored together or not at all.
-      // `revokeAllUserSessions` takes the root client, so the delete runs on the transaction here.
       await tenantDb.transaction(async (tx) => {
         await upsertCredentialPassword(tx, row.userId, row.hash);
-        await tx.delete(sessions).where(eq(sessions.userId, row.userId));
+        await params.adapter.session.revokeAll({ userId: row.userId, executor: tx });
       });
       students.push({ userId: row.userId, name: row.name, username: row.username, password: row.password });
     } catch (error) {
@@ -237,6 +239,7 @@ export async function resetClassPasswords(params: {
  * @param params.user The teacher of the class, or an admin of its school.
  * @param params.meta Client IP and user agent for the audit entry.
  * @param params.input The class and the student.
+ * @param params.adapter The account adapter of the caller (D25).
  * @returns The student's name, username, and new plain password.
  * @throws {StudentLoginError} `forbidden`, `not_found` (the student is not in the class), or
  * `rate_limited`.
@@ -247,6 +250,7 @@ export async function resetStudentPassword(params: {
   user: UserContext;
   meta: RequestMeta;
   input: ResetStudentPasswordInput;
+  adapter: StudentSessionRevokeAdapter;
 }): Promise<ResetStudentPasswordOutput> {
   const { db, store, user, meta, input } = params;
   const { classroom, tenantDb } = await authorizeClassroom(db, user, input.classroomId);
@@ -271,7 +275,7 @@ export async function resetStudentPassword(params: {
   // The new password and the end of the old sessions are stored together or not at all.
   await tenantDb.transaction(async (tx) => {
     await upsertCredentialPassword(tx, row.userId, hash);
-    await tx.delete(sessions).where(eq(sessions.userId, row.userId));
+    await params.adapter.session.revokeAll({ userId: row.userId, executor: tx });
   });
   await auditStudentLogin(
     { userId: user.id, role: user.role, ip: meta.ip, userAgent: meta.userAgent },

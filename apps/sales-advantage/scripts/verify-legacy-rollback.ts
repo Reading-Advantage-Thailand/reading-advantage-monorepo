@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { resolveSessionCookie } from "@reading-advantage/auth/account-adapter";
 import { z } from "zod";
 
 const environmentSchema = z.object({
@@ -133,9 +134,12 @@ export async function verifyLegacyRollback(
   const validatedInput = verificationInputSchema.parse(input);
   const baseUrl = new URL(validatedInput.baseUrl);
   const requestId = `sales-legacy-rollback-${randomUUID()}`;
+  const sessionCookieName = resolveSessionCookie("local", {
+    production: process.env.NODE_ENV === "production",
+  }).name;
   const headers = {
     Accept: "application/json",
-    Cookie: `session_token=${validatedInput.sessionToken}`,
+    Cookie: `${sessionCookieName}=${validatedInput.sessionToken}`,
     "X-Request-Id": requestId,
   };
   const expectedUserId = `sales:${validatedInput.repairManifestJson.accountId}`;

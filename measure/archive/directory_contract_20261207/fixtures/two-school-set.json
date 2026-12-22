@@ -19,6 +19,7 @@
     "The person claims of the attempts name the person id dir_person_pending_0001. The directory has not created that person yet.",
     "The rows of sc_40 to sc_43 break REL-3, REL-5 or REL-6 on purpose. They are scenario-only rows.",
     "The list scenario_only_rows names every row that only the conflict scenarios use.",
+    "The scenarios sc_50 to sc_53 are F-15 to F-18 of the archived spec. Only sc_53 adds rows: the teacher of school A with a TEACHER row in school B. They are scenario-only rows.",
     "The term 2026-T1b sits inside the term 2026-T1. The pair of licences of sc_40 uses both."
   ],
   "programs_used": [
@@ -212,6 +213,17 @@
       "school_id": "00000000-0000-4000-8000-0000000000a1",
       "status": "active",
       "created_at": "2026-05-04T00:00:00+07:00"
+    },
+    {
+      "label": "fx-person-f18-1",
+      "id": "dir_person_f18_0001",
+      "username": "foxtrot@example.invalid",
+      "display_username": "foxtrot@example.invalid",
+      "name": "Fixture Teacher Foxtrot",
+      "email": "foxtrot@example.invalid",
+      "school_id": "00000000-0000-4000-8000-0000000000a1",
+      "status": "active",
+      "created_at": "2026-05-04T00:00:00+07:00"
     }
   ],
   "memberships": [
@@ -236,7 +248,8 @@
     { "label": "fx-mem-rel6-1-school-a", "id": "00000000-0000-4000-8000-000000001016", "person_id": "dir_person_rel6_0001", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
     { "label": "fx-mem-rel6-1-school-b", "id": "00000000-0000-4000-8000-000000001017", "person_id": "dir_person_rel6_0001", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
     { "label": "fx-mem-rel6-2-student", "id": "00000000-0000-4000-8000-000000001018", "person_id": "dir_person_rel6_0002", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "STUDENT", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
-    { "label": "fx-mem-rel6-2-teacher", "id": "00000000-0000-4000-8000-000000001019", "person_id": "dir_person_rel6_0002", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "TEACHER", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null }
+    { "label": "fx-mem-rel6-2-teacher", "id": "00000000-0000-4000-8000-000000001019", "person_id": "dir_person_rel6_0002", "school_id": "00000000-0000-4000-8000-0000000000a1", "program": null, "role": "TEACHER", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null },
+    { "label": "fx-mem-f18-teacher-b", "id": "00000000-0000-4000-8000-00000000101a", "person_id": "dir_person_f18_0001", "school_id": "00000000-0000-4000-8000-0000000000b1", "program": null, "role": "TEACHER", "starts_on": "2026-05-04", "ends_on": null, "revoked_at": null }
   ],
   "classes": [
     { "label": "fx-class-a-reading-1", "id": "00000000-0000-4000-8000-000000002001", "school_id": "00000000-0000-4000-8000-0000000000a1", "name": "Fixture Class A Reading One", "teacher_id": "dir_person_a_0003", "grade": 4, "archived": false, "class_code": "FIXTURE-CODE-3001", "code_expires_at": "2026-12-31T17:00:00+07:00", "picture_password_enabled": true },
@@ -346,6 +359,8 @@
     "fx-mem-rel6-1-school-b",
     "fx-mem-rel6-2-student",
     "fx-mem-rel6-2-teacher",
+    "fx-person-f18-1",
+    "fx-mem-f18-teacher-b",
     "fx-lic-a-math-t1-first",
     "fx-lic-a-math-t1b-second",
     "fx-claim-rel5-1-reading-1",
@@ -650,6 +665,31 @@
       "sentence": "A name held in the same program is not free.",
       "records": ["fx-attempt-006", "fx-claim-a1-reading-1"],
       "rule_ids": ["USR-1", "USR-8"]
+    },
+    {
+      "id": "sc_50_licence_replaced_same_student",
+      "sentence": "A licence with live seats is cancelled. A new licence of the same school, subject and term key takes the same student.",
+      "records": ["fx-lic-a-english-1", "fx-seat-a-eng-a1"],
+      "rule_ids": ["REL-4", "SEAT-1"]
+    },
+    {
+      "id": "sc_51_two_english_programs_one_seat",
+      "sentence": "A student has STUDENT rows for two English programs. One row ends, then the other.",
+      "records": ["fx-seat-a-eng-a1", "fx-program-primary-1", "fx-program-reading-1"],
+      "rule_ids": ["SEAT-4", "MEM-6"]
+    },
+    {
+      "id": "sc_52_student_beside_admin_row",
+      "sentence": "A STUDENT row is added beside a live all-programs ADMIN row of the same person.",
+      "records": ["fx-person-a-4", "fx-mem-a4-admin-a"],
+      "rule_ids": ["REL-6", "MEM-5"]
+    },
+    {
+      "id": "sc_53_teacher_listed_by_second_school",
+      "sentence": "A teacher has home school A and a live TEACHER row in school B.",
+      "records": ["fx-person-f18-1", "fx-mem-f18-teacher-b", "fx-school-b-1"],
+      "rule_ids": ["PRV-8", "SYN-8"],
+      "scenario_only": true
     }
   ]
 }

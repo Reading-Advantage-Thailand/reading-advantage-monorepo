@@ -73,14 +73,24 @@ export type DirectoryLicenceChangeRequest = z.infer<
 >;
 
 /** The result of a licence write that ran. */
-export const directoryLicenceWriteResultSchema = z.object({
-  licence_id: directoryUuidSchema,
-  seat_count: z.number().int().nonnegative(),
-  starts_on: bangkokDaySchema,
-  ends_on: bangkokDaySchema,
-  status: directoryLicenceStatusSchema,
-  school_version: z.number().int().nonnegative(),
-});
+export const directoryLicenceWriteResultSchema = z
+  .object({
+    licence_id: directoryUuidSchema,
+    seat_count: z.number().int().nonnegative(),
+    starts_on: bangkokDaySchema,
+    ends_on: bangkokDaySchema,
+    status: directoryLicenceStatusSchema,
+    school_version: z.number().int().nonnegative(),
+  })
+  .superRefine((result, ctx) => {
+    if (result.ends_on < result.starts_on) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["ends_on"],
+        message: "A licence ends on or after the day it starts",
+      });
+    }
+  });
 
 /** The result of a licence write that ran. */
 export type DirectoryLicenceWriteResult = z.infer<

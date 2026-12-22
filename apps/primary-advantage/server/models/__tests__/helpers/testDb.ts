@@ -93,7 +93,10 @@ CREATE TABLE IF NOT EXISTS sessions (
   created_at timestamp NOT NULL DEFAULT now(),
   updated_at timestamp NOT NULL DEFAULT now(),
   ip_address text,
-  user_agent text
+  user_agent text,
+  auth_strength text,
+  idle_timeout_seconds integer,
+  last_seen_at timestamp
 );
 
 CREATE TABLE IF NOT EXISTS primary_lesson_attempts (

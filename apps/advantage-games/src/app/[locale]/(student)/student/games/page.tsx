@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cookies } from "next/headers";
-import { SESSION_COOKIE_NAME, validateSession } from "@reading-advantage/auth";
 import { db } from "@reading-advantage/db";
 import { StudentChallengeCatalogPanel, StudentRpgCatalogPanel } from "@reading-advantage/advantage-play-kit/react";
 import { CARTRIDGE_CHALLENGE_CAPABILITIES, getCartridgeCatalogEntry } from "@reading-advantage/game-cartridges";
@@ -14,6 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { getAccountAdapter } from "@/lib/account-adapter";
 import { gameCards } from "@/lib/gameCards";
 import { cn } from "@/lib/utils";
 import { withBasePath } from "@/lib/games-runtime";
@@ -41,12 +41,15 @@ export default async function StudentGamesCatalogPage({
   params,
 }: StudentGamesCatalogPageProps) {
   const { locale } = await params;
-  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
-  const session = token ? await validateSession(db, token) : null;
-  const ownerKey = session?.user.role === "STUDENT" && session.user.schoolId
-    ? `${session.user.schoolId}:${session.user.id}`
+  const cookieStore = await cookies();
+  const { value: token } = await getAccountAdapter().readSessionCookie({
+    cookieHeader: cookieStore.toString(),
+  });
+  const account = token ? await getAccountAdapter().getCurrentUser({ token, executor: db }) : null;
+  const ownerKey = account?.role === "STUDENT" && account.schoolId
+    ? `${account.schoolId}:${account.id}`
     : undefined;
-  const canManageChallenges = Boolean(session?.user.schoolId && (session.user.role === "TEACHER" || session.user.role === "ADMIN"));
+  const canManageChallenges = Boolean(account?.schoolId && (account.role === "TEACHER" || account.role === "ADMIN"));
   const challengeGames = Object.fromEntries(Object.entries(CARTRIDGE_CHALLENGE_CAPABILITIES).flatMap(([gameId, capability]) => {
     const entry = getCartridgeCatalogEntry(gameId);
     return entry ? [[gameId, { title: entry.title, version: capability.version }]] : [];

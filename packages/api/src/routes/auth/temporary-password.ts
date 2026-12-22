@@ -10,11 +10,11 @@ import {
   checkRateLimit,
   recordFailure,
   resetLimit,
-  revokeAllUserSessions,
   recordAuditEvent,
 } from "@reading-advantage/auth";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { accountAdapter } from "../../account-adapter.js";
 import { getClientIp } from "./client-ip.js";
 import { getDummyHash } from "./login.js";
 
@@ -97,7 +97,7 @@ async function changeTemporaryPassword(request: NextRequest): Promise<Response> 
       .returning({ id: accounts.id });
     if (updated.length === 0) return NextResponse.json(INVALID, { status: 401 });
 
-    await revokeAllUserSessions(db, user.id);
+    await accountAdapter.session.revokeAll({ userId: user.id, executor: db });
     await resetLimit(lowerUsername, ...limitKeys);
     recordAuditEvent(
       { actorUserId: user.id, actorRole: user.role, ipAddress: clientIp ?? null, userAgent: request.headers.get("user-agent") ?? null },

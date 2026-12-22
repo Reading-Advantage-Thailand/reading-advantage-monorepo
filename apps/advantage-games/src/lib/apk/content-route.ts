@@ -21,7 +21,7 @@ export interface ApkContentRouteDependencies {
   /** Name of the shared first-party session cookie. */
   sessionCookieName: string;
   /** Resolves an opaque cookie token to its database-backed session. */
-  validateSession: (token: string) => Promise<AuthenticatedSession | null>;
+  getCurrentUser: (token: string) => Promise<AuthenticatedSession | null>;
   /** Creates a school-scoped database for the authenticated student. */
   createTenantDb: (schoolId: string) => ContentArguments["db"];
   /** Reads student-owned content through the games domain. */
@@ -172,7 +172,7 @@ export function createApkContentRoute(
       }
 
       try {
-        const session = await dependencies.validateSession(token);
+        const session = await dependencies.getCurrentUser(token);
         if (!session) {
           return errorResponse(401, "UNAUTHORIZED", "Authentication required");
         }

@@ -2,16 +2,58 @@ import { cookies } from 'next/headers';
 import { db } from '@reading-advantage/db';
 import {
   getSession as sharedGetSession,
-  createSession as sharedCreateSession,
-  SESSION_COOKIE_NAME,
+  recordAuditEvent,
 } from '@reading-advantage/auth';
-import type { Session, CreateSessionResult } from '@reading-advantage/auth';
+import type { Role, Session, CreateSessionResult } from '@reading-advantage/auth';
+import {
+  checkRateLimit,
+  checkRateLimitByIp,
+  recordFailureForBucket,
+  resetLimit,
+} from '@reading-advantage/auth/rate-limit';
+import { createAccountAdapter } from '@reading-advantage/auth/account-adapter';
 import { env } from '@/lib/env';
 import { setRequestContextUserId } from '@/lib/observability/context';
 
 const SESSION_DURATION_SECONDS = 7 * 24 * 60 * 60;
 
-export { SESSION_COOKIE_NAME };
+/** The account adapter of this app, in mode local over the shared database (D25). */
+const accountAdapter = createAccountAdapter({
+  store: 'local',
+  db,
+  audit: {
+    record: (event) =>
+      recordAuditEvent(
+        {
+          actorUserId: event.actorPersonId,
+          actorRole: (event.actorRole ?? null) as Role | null,
+          ipAddress: event.ipAddress ?? null,
+          userAgent: event.userAgent ?? null,
+        },
+        {
+          action: event.action,
+          ...(event.targetType ? { targetType: event.targetType } : {}),
+          ...(event.targetId ? { targetId: event.targetId } : {}),
+          ...(event.metadata ? { metadata: event.metadata } : {}),
+        },
+      ),
+  },
+  rateLimit: {
+    consume: async ({ kind, key }) => {
+      const check = kind === 'username' ? await checkRateLimit(key) : await checkRateLimitByIp(key);
+      return {
+        allowed: check.allowed,
+        remaining: check.allowed ? (kind === 'username' ? 5 : 30) : 0,
+        retry_after_seconds: check.allowed ? null : (check.retriesAfter ?? 60),
+        ...(check.captchaRequired !== undefined ? { captchaRequired: check.captchaRequired } : {}),
+      };
+    },
+    recordFailure: ({ kind, key }) => recordFailureForBucket(kind, key),
+    resetLimit: ({ username, ip }) => resetLimit(username, ip),
+  },
+  production: env.NODE_ENV === 'production',
+  now: () => new Date(),
+});
 
 /**
  * Create a new session for a user (delegates to shared auth with local db).
@@ -22,7 +64,17 @@ export { SESSION_COOKIE_NAME };
  * The raw `db` import is the documented bypass for this EXEMPT table.
  */
 export async function createSession(userId: string): Promise<CreateSessionResult> {
-  return sharedCreateSession(db, userId);
+  const created = await accountAdapter.session.create({ userId, executor: db });
+  // The adapter result holds the session; the legacy shape also carries the user of the token.
+  const session = await sharedGetSession(db, created.token);
+  return {
+    id: created.id,
+    userId,
+    token: created.token,
+    expiresAt: new Date(created.expiresAt),
+    authStrength: created.authStrength,
+    user: session?.user ?? ({ id: userId } as unknown as CreateSessionResult['user']),
+  };
 }
 
 /**
@@ -30,12 +82,16 @@ export async function createSession(userId: string): Promise<CreateSessionResult
  */
 export async function setSessionCookie(token: string): Promise<void> {
   const cookieStore = await cookies();
-  cookieStore.set(SESSION_COOKIE_NAME, token, {
-    httpOnly: true,
-    secure: env.NODE_ENV === 'production',
+  const { cookie } = await accountAdapter.setSessionCookie({
+    token,
+    expiresAt: new Date(Date.now() + SESSION_DURATION_SECONDS * 1000).toISOString(),
+  });
+  cookieStore.set(cookie.name, cookie.value ?? '', {
+    httpOnly: cookie.httpOnly,
+    secure: cookie.secure,
     sameSite: 'lax',
-    maxAge: SESSION_DURATION_SECONDS,
-    path: '/',
+    ...(cookie.maxAge !== undefined ? { maxAge: cookie.maxAge } : {}),
+    path: cookie.path,
   });
 }
 
@@ -44,7 +100,13 @@ export async function setSessionCookie(token: string): Promise<void> {
  */
 export async function getSessionToken(): Promise<string | null> {
   const cookieStore = await cookies();
-  return cookieStore.get(SESSION_COOKIE_NAME)?.value || null;
+  const { name } = await accountAdapter.readSessionCookie({ cookieHeader: null });
+  const rawValue = cookieStore.get(name)?.value;
+  if (!rawValue) return null;
+  const { value } = await accountAdapter.readSessionCookie({
+    cookieHeader: `${name}=${rawValue}`,
+  });
+  return value || null;
 }
 
 /**
@@ -52,7 +114,8 @@ export async function getSessionToken(): Promise<string | null> {
  */
 export async function deleteSessionCookie(): Promise<void> {
   const cookieStore = await cookies();
-  cookieStore.delete(SESSION_COOKIE_NAME);
+  const { cookie } = await accountAdapter.clearSessionCookie({});
+  cookieStore.delete(cookie.name);
 }
 
 /**

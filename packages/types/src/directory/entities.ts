@@ -66,18 +66,28 @@ export const directoryPersonRowSchema = z.object({
 export type DirectoryPersonRow = z.infer<typeof directoryPersonRowSchema>;
 
 /** One membership row of one person in one school. */
-export const directoryMembershipRowSchema = z.object({
-  id: directoryUuidSchema,
-  person_id: directoryIdSchema,
-  school_id: directoryUuidSchema,
-  program: directoryProgramSchema.nullable().default(null),
-  role: directoryRoleSchema,
-  starts_on: bangkokDaySchema,
-  ends_on: bangkokDaySchema.nullable().default(null),
-  revoked_at: isoTimestampSchema.nullable().default(null),
-  created_at: isoTimestampSchema.optional(),
-  updated_at: isoTimestampSchema.optional(),
-});
+export const directoryMembershipRowSchema = z
+  .object({
+    id: directoryUuidSchema,
+    person_id: directoryIdSchema,
+    school_id: directoryUuidSchema,
+    program: directoryProgramSchema.nullable().default(null),
+    role: directoryRoleSchema,
+    starts_on: bangkokDaySchema,
+    ends_on: bangkokDaySchema.nullable().default(null),
+    revoked_at: isoTimestampSchema.nullable().default(null),
+    created_at: isoTimestampSchema.optional(),
+    updated_at: isoTimestampSchema.optional(),
+  })
+  .superRefine((row, ctx) => {
+    if (row.ends_on !== null && row.ends_on < row.starts_on) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["ends_on"],
+        message: "A membership ends on or after the day it starts",
+      });
+    }
+  });
 
 /** One membership row of one person in one school. */
 export type DirectoryMembershipRow = z.infer<
@@ -103,16 +113,26 @@ export const directoryClassRowSchema = z.object({
 export type DirectoryClassRow = z.infer<typeof directoryClassRowSchema>;
 
 /** One class member row. */
-export const directoryClassMemberRowSchema = z.object({
-  class_id: directoryUuidSchema,
-  person_id: directoryIdSchema,
-  school_id: directoryUuidSchema,
-  role: directoryClassMemberRoleSchema,
-  joined_on: bangkokDaySchema,
-  ends_on: bangkokDaySchema.nullable().default(null),
-  created_at: isoTimestampSchema.optional(),
-  updated_at: isoTimestampSchema.optional(),
-});
+export const directoryClassMemberRowSchema = z
+  .object({
+    class_id: directoryUuidSchema,
+    person_id: directoryIdSchema,
+    school_id: directoryUuidSchema,
+    role: directoryClassMemberRoleSchema,
+    joined_on: bangkokDaySchema,
+    ends_on: bangkokDaySchema.nullable().default(null),
+    created_at: isoTimestampSchema.optional(),
+    updated_at: isoTimestampSchema.optional(),
+  })
+  .superRefine((row, ctx) => {
+    if (row.ends_on !== null && row.ends_on < row.joined_on) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["ends_on"],
+        message: "A class member ends on or after the day they join",
+      });
+    }
+  });
 
 /** One class member row. */
 export type DirectoryClassMemberRow = z.infer<
@@ -120,30 +140,33 @@ export type DirectoryClassMemberRow = z.infer<
 >;
 
 /** One licence row of one school for one subject and one term. */
-export const directoryLicenceRowSchema = z.object({
-  id: directoryUuidSchema,
-  school_id: directoryUuidSchema,
-  subject: directorySubjectSchema,
-  term_key: z.string().min(1),
-  seat_count: z.number().int().nonnegative(),
-  starts_on: bangkokDaySchema,
-  ends_on: bangkokDaySchema,
-  status: directoryLicenceStatusSchema.default("active"),
-  created_at: isoTimestampSchema.optional(),
-  updated_at: isoTimestampSchema.optional(),
-});
+export const directoryLicenceRowSchema = z
+  .object({
+    id: directoryUuidSchema,
+    school_id: directoryUuidSchema,
+    subject: directorySubjectSchema,
+    term_key: z.string().min(1),
+    seat_count: z.number().int().nonnegative(),
+    starts_on: bangkokDaySchema,
+    ends_on: bangkokDaySchema,
+    status: directoryLicenceStatusSchema.default("active"),
+    created_at: isoTimestampSchema.optional(),
+    updated_at: isoTimestampSchema.optional(),
+  })
+  .superRefine((row, ctx) => {
+    if (row.ends_on < row.starts_on) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["ends_on"],
+        message: "A licence ends on or after the day it starts",
+      });
+    }
+  });
 
 /** One licence row of one school for one subject and one term. */
 export type DirectoryLicenceRow = z.infer<typeof directoryLicenceRowSchema>;
 
-/**
- * One seat row of one student.
- *
- * REL-1: the school, subject and term of the row equal those of its licence.
- * The row has no date column; it lives while `released_at` is null and its
- * licence is live (ACC-7).
- */
-export const directoryLicenceSeatRowSchema = z.object({
+const directoryLicenceSeatRowShape = {
   id: directoryUuidSchema,
   school_id: directoryUuidSchema,
   licence_id: directoryUuidSchema,
@@ -154,7 +177,31 @@ export const directoryLicenceSeatRowSchema = z.object({
   released_at: isoTimestampSchema.nullable().default(null),
   created_at: isoTimestampSchema.optional(),
   updated_at: isoTimestampSchema.optional(),
-});
+};
+
+/**
+ * One seat row of one student.
+ *
+ * REL-1: the school, subject and term of the row equal those of its licence.
+ * The row has no date column; it lives while `released_at` is null and its
+ * licence is live (ACC-7). `shape` stays on the refined schema for callers
+ * that read the column list.
+ */
+export const directoryLicenceSeatRowSchema = Object.assign(
+  z.object(directoryLicenceSeatRowShape).superRefine((row, ctx) => {
+    if (
+      row.released_at !== null &&
+      Date.parse(row.released_at) < Date.parse(row.assigned_at)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["released_at"],
+        message: "A seat is released at or after the time it was assigned",
+      });
+    }
+  }),
+  { shape: directoryLicenceSeatRowShape },
+);
 
 /** One seat row of one student. */
 export type DirectoryLicenceSeatRow = z.infer<
@@ -178,18 +225,28 @@ export type DirectoryLoginRateLimitRow = z.infer<
 >;
 
 /** One audit event row of the directory. */
-export const directoryAuditEventRowSchema = z.object({
-  id: directoryUuidSchema,
-  at: isoTimestampSchema,
-  actor_person_id: directoryIdSchema.nullable().default(null),
-  actor_staff_id: z.string().min(1).nullable().default(null),
-  action: z.string().min(1).max(128),
-  target_type: z.string().min(1),
-  target_id: z.string().min(1).nullable().default(null),
-  school_id: directoryUuidSchema.nullable().default(null),
-  reason: z.string().nullable().default(null),
-  metadata: z.record(z.unknown()).default({}),
-});
+export const directoryAuditEventRowSchema = z
+  .object({
+    id: directoryUuidSchema,
+    at: isoTimestampSchema,
+    actor_person_id: directoryIdSchema.nullable().default(null),
+    actor_staff_id: z.string().min(1).nullable().default(null),
+    action: z.string().min(1).max(128),
+    target_type: z.string().min(1),
+    target_id: z.string().min(1).nullable().default(null),
+    school_id: directoryUuidSchema.nullable().default(null),
+    reason: z.string().nullable().default(null),
+    metadata: z.record(z.unknown()).default({}),
+  })
+  .superRefine((row, ctx) => {
+    if (row.actor_person_id !== null && row.actor_staff_id !== null) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["actor_staff_id"],
+        message: "An audit event names at most one actor",
+      });
+    }
+  });
 
 /** One audit event row of the directory. */
 export type DirectoryAuditEventRow = z.infer<
@@ -321,8 +378,8 @@ export type DirectorySchoolTermTotalsRow = z.infer<
 export const directoryProgramIdMapRowSchema = z.object({
   kind: directoryIdMapKindSchema,
   program: directoryProgramSchema,
-  local_id: z.string().min(1),
-  directory_id: z.string().min(1),
+  local_id: z.string().min(1).max(128),
+  directory_id: z.string().min(1).max(128),
   school_id: directoryUuidSchema,
   state: z.string().min(1),
   mapped_at: isoTimestampSchema,

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { DB } from "@reading-advantage/db";
 import { verifyPassword } from "@reading-advantage/auth";
+import { revokeAllUserSessions } from "@reading-advantage/auth";
 import { createMockDb } from "./mock-db.js";
 import { makeStore } from "./student-login-helpers.js";
 import { resetClassPasswordsOutput, resetStudentPasswordOutput } from "../student-login/contracts.js";
@@ -25,8 +26,17 @@ const rows = [
   { userId: "u1", name: "Ann Smith", username: "p3a1" },
 ];
 const asDb = (db: ReturnType<typeof createMockDb>) => db as unknown as DB;
+/**
+ * Phase 4 wiring of the earlier rows: an adapter that runs the legacy session revoke that
+ * those rows assert. The assertions of the earlier rows stay as they are.
+ */
+const legacyAdapter = () => ({
+  session: {
+    revokeAll: ({ userId, executor }: { userId: string; executor: DB }) => revokeAllUserSessions(executor, userId),
+  },
+});
 const run = (db: ReturnType<typeof createMockDb>, user = teacher, store = makeStore()) =>
-  resetClassPasswords({ db: asDb(db), store, user, meta, input: { classroomId: CLASS_ID } });
+  resetClassPasswords({ db: asDb(db), store, user, meta, input: { classroomId: CLASS_ID }, adapter: legacyAdapter() });
 
 /** Returns the values written by each `insert(...).values(...)` call (the mock reuses one builder). */
 function insertedValues(db: ReturnType<typeof createMockDb>): Record<string, unknown>[] {
@@ -120,7 +130,7 @@ describe("resetClassPasswords", () => {
 describe("resetStudentPassword (one student, PR review 2026-10-20)", () => {
   const ann = { userId: "u1", name: "Ann Smith", username: "p3a1" };
   const runOne = (db: ReturnType<typeof createMockDb>, user = teacher, store = makeStore(), studentUserId = "u1") =>
-    resetStudentPassword({ db: asDb(db), store, user, meta, input: { classroomId: CLASS_ID, studentUserId } });
+    resetStudentPassword({ db: asDb(db), store, user, meta, input: { classroomId: CLASS_ID, studentUserId }, adapter: legacyAdapter() });
 
   it("sets a new password for the one student only, ends only that student's sessions, and audits", async () => {
     const db = createMockDb({ selectSequence: [[classRow], [ann]] });
@@ -183,5 +193,86 @@ describe("resetStudentPassword (one student, PR review 2026-10-20)", () => {
     const db = createMockDb({ selectSequence: [[classRow], [ann]] });
     await expect(runOne(db, teacher, store)).rejects.toMatchObject({ code: "rate_limited" });
     expect(db.insert).not.toHaveBeenCalled();
+  });
+});
+
+// --- Phase 4, spec 6.1 usernames.ts:206 and :274: adapter.session.revokeAll runs on the transaction (D25). ---
+
+/**
+ * A db whose transaction hands the callback a second, distinct handle, and records
+ * whether a call happened while the transaction callback was running.
+ */
+function txDb(selectSequence: unknown[][]) {
+  const tx = createMockDb();
+  const state = { inTx: false };
+  const db = createMockDb({
+    selectSequence,
+    transactionFn: async (fn) => {
+      state.inTx = true;
+      try {
+        return await fn(tx);
+      } finally {
+        state.inTx = false;
+      }
+    },
+  });
+  return { db, tx, state };
+}
+
+/** Fake of the narrow adapter member that usernames.ts uses; it records the executor and the transaction state. */
+function recordingAdapter(state: { inTx: boolean }) {
+  const calls: { userId: string; executor: unknown; inTx: boolean }[] = [];
+  const adapter = {
+    session: {
+      revokeAll: vi.fn(async (request: { userId: string; executor: unknown }) => {
+        calls.push({ userId: request.userId, executor: request.executor, inTx: state.inTx });
+        return { revoked: 1 };
+      }),
+    },
+  };
+  return { adapter, calls };
+}
+
+describe("6.1 usernames.ts:206 resetClassPasswords ends the sessions through adapter.session.revokeAll with executor tx", () => {
+  it("calls revokeAll once for each student, inside the student's transaction, and deletes no session row itself", async () => {
+    const { db, tx, state } = txDb([[classRow], rows]);
+    const { adapter, calls } = recordingAdapter(state);
+    const out = await resetClassPasswords({ db: asDb(db), store: makeStore(), user: teacher, meta, input: { classroomId: CLASS_ID }, adapter } as Parameters<typeof resetClassPasswords>[0]);
+
+    expect(out.students).toHaveLength(2);
+    expect(adapter.session.revokeAll).toHaveBeenCalledTimes(2);
+    expect(calls.map((c) => c.userId).sort()).toEqual(["u1", "u2"]);
+    for (const call of calls) {
+      expect(call.inTx).toBe(true);
+      expect(call.executor).not.toBe(db);
+    }
+    expect(db.delete).not.toHaveBeenCalled();
+    expect(tx.delete).not.toHaveBeenCalled();
+  });
+
+  it("rolls the password write back when adapter.session.revokeAll fails, and reports the student as failed", async () => {
+    const { db, state } = txDb([[classRow], [rows[0]!]]);
+    const { adapter } = recordingAdapter(state);
+    adapter.session.revokeAll.mockRejectedValueOnce(new Error("revoke failed"));
+    const out = await resetClassPasswords({ db: asDb(db), store: makeStore(), user: teacher, meta, input: { classroomId: CLASS_ID }, adapter } as Parameters<typeof resetClassPasswords>[0]);
+    expect(out.students).toEqual([]);
+    expect(out.failed).toEqual([{ userId: "u2", name: "Bo Jones" }]);
+  });
+});
+
+describe("6.1 usernames.ts:274 resetStudentPassword ends the sessions through adapter.session.revokeAll with executor tx", () => {
+  it("calls revokeAll once for the one student, inside the transaction, and deletes no session row itself", async () => {
+    const { db, tx, state } = txDb([[classRow], [{ userId: "u1", name: "Ann Smith", username: "p3a1" }]]);
+    const { adapter, calls } = recordingAdapter(state);
+    const out = await resetStudentPassword({
+      db: asDb(db), store: makeStore(), user: teacher, meta, input: { classroomId: CLASS_ID, studentUserId: "u1" }, adapter,
+    } as Parameters<typeof resetStudentPassword>[0]);
+
+    expect(out.userId).toBe("u1");
+    expect(adapter.session.revokeAll).toHaveBeenCalledTimes(1);
+    expect(calls[0]).toMatchObject({ userId: "u1", inTx: true });
+    expect(calls[0]!.executor).not.toBe(db);
+    expect(db.delete).not.toHaveBeenCalled();
+    expect(tx.delete).not.toHaveBeenCalled();
   });
 });

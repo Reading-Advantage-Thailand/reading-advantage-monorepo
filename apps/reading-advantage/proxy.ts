@@ -4,6 +4,7 @@ import createMiddleware from "next-intl/middleware";
 import { getSession } from "@reading-advantage/auth";
 import { db } from "@reading-advantage/db";
 import { routing } from "./i18n/routing";
+import { getAccountAdapter } from "./lib/account-adapter";
 
 interface ProxyUser {
   role: string;
@@ -40,7 +41,9 @@ function isPublicPage(normalizedPath: string): boolean {
 }
 
 async function middleware(req: NextRequest) {
-  const sessionToken = req.cookies.get("session_token")?.value;
+  const { value: sessionToken } = getAccountAdapter().readSessionCookie({
+    cookieHeader: req.headers.get("cookie"),
+  });
 
   let userData: ProxyUser | null = null;
   let sessionFailure: "expired" | "error" | null = null;

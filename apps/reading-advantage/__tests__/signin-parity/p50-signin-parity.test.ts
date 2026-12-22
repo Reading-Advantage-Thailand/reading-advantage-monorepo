@@ -66,7 +66,15 @@ jest.mock("@reading-advantage/db", () => {
           return p50state.users.length > 0 ? p50state.users.shift() : [];
         }
         if (name === "accounts") {
-          return p50state.accounts.length > 0 ? p50state.accounts.shift() : [];
+          const rows = p50state.accounts.length > 0 ? p50state.accounts.shift()! : [];
+          /* A stored credential row has these columns; the adapter reads them. */
+          return rows.map((row) => ({
+            id: "p50-account",
+            userId: "p50-account-user",
+            providerId: "credential",
+            temporaryPasswordIssuedAt: null,
+            ...(row as object),
+          }));
         }
         return p50state.fallback;
       },
@@ -128,12 +136,53 @@ jest.mock("@reading-advantage/auth", () => {
   const actual = jest.requireActual("@reading-advantage/auth");
   return {
     ...actual,
-    createSession: jest.fn(async () => ({ token: "p50-test-session-token" })),
+    /* A session token has 64 characters; the adapter checks the length. */
+    createSession: jest.fn(async () => ({ token: "p50-test-session-token".padEnd(64, "0") })),
     checkRateLimit: jest.fn(async () => ({ allowed: true })),
     recordFailure: jest.fn(async () => undefined),
     resetLimit: jest.fn(async () => undefined),
     recordAuditEvent: jest.fn(async () => undefined),
     configurePostgresRateLimiter: jest.fn(() => undefined),
+  };
+});
+
+/* The login runs in the account adapter. The adapter reaches its rate limit  */
+/* and its session insert inside the auth package, not through the barrel.    */
+/* Both modules send those calls to the barrel mocks above (8.4).             */
+
+jest.mock("@reading-advantage/auth/rate-limit", () => {
+  const actual = jest.requireActual("@reading-advantage/auth/rate-limit");
+  const barrel = () => jest.requireMock("@reading-advantage/auth");
+  return {
+    ...actual,
+    isRateLimitStoreConfigured: () => true,
+    checkRateLimit: (key: string) => barrel().checkRateLimit(key),
+    recordFailureForBucket: () => barrel().recordFailure(),
+    resetLimit: (username: string) => barrel().resetLimit(username),
+  };
+});
+
+jest.mock("../../../../packages/auth/dist/session.js", () => {
+  const actual = jest.requireActual("../../../../packages/auth/dist/session.js");
+  return {
+    ...actual,
+    createSession: async (executor: unknown, userId: string) => ({
+      id: "p50-session",
+      userId,
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      authStrength: "full",
+      user: {
+        id: userId,
+        username: "p50-session-user",
+        name: null,
+        role: "STUDENT",
+        schoolId: null,
+        xp: 0,
+        level: 1,
+        cefrLevel: "A1-",
+      },
+      ...(await jest.requireMock("@reading-advantage/auth").createSession(executor, userId)),
+    }),
   };
 });
 
@@ -342,10 +391,12 @@ describe("P5.0 sign-in parity (password cases)", () => {
       jest.spyOn(console, "info").mockImplementation(spy),
       jest.spyOn(console, "debug").mockImplementation(spy),
     ];
+    let refused: NextResponse;
+    let accepted: NextResponse;
     try {
       const st = p50state();
       st.users = [[], []];
-      await handleLogin(loginRequest("nosuchuser", marker));
+      refused = await handleLogin(loginRequest("nosuchuser", marker));
       const user = {
         id: "u-leak-1",
         username: "p50leak",
@@ -357,7 +408,7 @@ describe("P5.0 sign-in parity (password cases)", () => {
       const argonHash = await hashPassword(marker);
       st.accounts = [[{ password: argonHash }]];
       st.fallback = [{ xp: 0, level: 1, cefrLevel: "A1-", email: null, image: null }];
-      await handleLogin(loginRequest("p50leak", marker));
+      accepted = await handleLogin(loginRequest("p50leak", marker));
     } finally {
       spies.forEach((s) => s.mockRestore());
     }
@@ -365,6 +416,11 @@ describe("P5.0 sign-in parity (password cases)", () => {
     expect(`log_lines_checked=${seen.length} markers_found=${hits.length}`).toBe(
       `log_lines_checked=${seen.length} markers_found=0`,
     );
+    /* The case proves something only when each sign-in ran to its answer. */
+    expect(refused.status).toBe(401);
+    expect(accepted.status).toBe(200);
+    expect(responseSessionCookie(accepted)).toContain("p50-test-session-token");
+    expect(seen.filter((line) => line.includes("p50-test-session-token"))).toEqual([]);
   });
 
   it("CHARACTERIZATION: a successful login records the login audit event", async () => {

@@ -3,13 +3,11 @@ import {
   handleLogout,
   handleSession,
 } from "@reading-advantage/api/routes/auth";
-import {
-  deleteSession,
-  SESSION_COOKIE_NAME,
-} from "@reading-advantage/auth";
 import { db } from "@reading-advantage/db";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { resolveSessionCookie } from "@reading-advantage/auth/account-adapter";
+import { getAccountAdapter } from "../account-adapter";
 import {
   sharedLoginSuccessSchema,
   sharedSessionResponseSchema,
@@ -17,13 +15,14 @@ import {
 
 const PRIVATE_NO_STORE = "no-store, private";
 
-function clearSessionCookie(response: NextResponse): void {
-  response.cookies.set(SESSION_COOKIE_NAME, "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+async function clearSessionCookie(response: NextResponse): Promise<void> {
+  const { cookie } = await getAccountAdapter().clearSessionCookie({});
+  response.cookies.set(cookie.name, cookie.value ?? "", {
+    httpOnly: cookie.httpOnly,
+    secure: cookie.secure,
     sameSite: "lax",
-    maxAge: 0,
-    path: "/",
+    ...(cookie.maxAge !== undefined ? { maxAge: cookie.maxAge } : {}),
+    path: cookie.path,
   });
 }
 
@@ -46,16 +45,22 @@ export async function handleStudentLogin(
     return response;
   }
 
-  const token = response.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const cookieName = resolveSessionCookie("local", {
+    production: process.env.NODE_ENV === "production",
+  }).name;
+  const rawToken = response.cookies.get(cookieName)?.value;
+  const { value: token } = await getAccountAdapter().readSessionCookie({
+    cookieHeader: rawToken === undefined ? null : `${cookieName}=${rawToken}`,
+  });
   if (token) {
-    await deleteSession(db, token);
+    await getAccountAdapter().logout({ token, executor: db });
   }
 
   const forbidden = NextResponse.json(
     { message: "A student account is required" },
     { status: 403, headers: { "Cache-Control": PRIVATE_NO_STORE } },
   );
-  clearSessionCookie(forbidden);
+  await clearSessionCookie(forbidden);
   return forbidden;
 }
 

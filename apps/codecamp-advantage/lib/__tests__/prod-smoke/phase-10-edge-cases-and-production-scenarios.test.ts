@@ -2,6 +2,9 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { hashPassword } from "@reading-advantage/auth";
+import { createAccountAdapter } from "@reading-advantage/auth/account-adapter";
+import { accounts, users } from "@reading-advantage/db/schema";
 import {
   parseCloudBuildSteps,
   hasMinInstances,
@@ -157,6 +160,68 @@ const CODECAMP_TYPES_SOURCE = resolve(
   MONOREPO_ROOT,
   "packages/types/src/codecamp.ts",
 );
+
+// ─── Session-cookie lifetime probe ─────────────────────────
+
+/** 7 days in seconds: the session lifetime that the client sees. */
+const SEVEN_DAYS_SECONDS = 604_800;
+
+/** The login route must pass the adapter lifetime on to the cookie it sets. */
+const ROUTE_FORWARDS_MAX_AGE = /maxAge:\s*result\.cookie\.maxAge\b/;
+
+/**
+ * Signs in through the account adapter of mode local, as the login route does,
+ * over an in-memory store that holds one user. No database and no network.
+ * @returns The session cookie that the adapter sets.
+ */
+async function signInSessionCookie() {
+  const password = "phase10-lifetime-probe";
+  const user = { id: "u10", username: "phase10", name: null, role: "INTERN", schoolId: null, xp: 0, level: 1, cefrLevel: "A1" };
+  const account = {
+    id: "a10",
+    userId: user.id,
+    providerId: "credential",
+    password: await hashPassword(password),
+    temporaryPasswordIssuedAt: null,
+  };
+  const select = (rows: unknown[]) => {
+    const chain = {
+      where: () => chain,
+      limit: () => chain,
+      orderBy: () => chain,
+      for: () => chain,
+      then: (resolveRows: (value: unknown[]) => unknown) => Promise.resolve(rows).then(resolveRows),
+    };
+    return chain;
+  };
+  const store = {
+    select: () => ({
+      from: (table: unknown) => select(table === users ? [user] : table === accounts ? [account] : []),
+    }),
+    insert: () => ({ values: (row: unknown) => ({ returning: async () => [row] }) }),
+    transaction: async (run: (tx: unknown) => unknown): Promise<unknown> => run(store),
+  };
+  const adapter = createAccountAdapter({
+    store: "local",
+    db: store as never,
+    audit: { record: async () => undefined },
+    rateLimit: {
+      consume: async () => ({ allowed: true, remaining: 5, retry_after_seconds: null }),
+      recordFailure: async () => undefined,
+      resetLimit: async () => undefined,
+    },
+    production: true,
+    now: () => new Date("2026-01-01T00:00:00Z"),
+  });
+  const result = await adapter.login({
+    method: "password",
+    username: user.username,
+    password,
+    program: "codecamp",
+    executor: store as never,
+  });
+  return result.cookie;
+}
 
 // ─── Test gating helpers ───────────────────────────────────
 
@@ -473,19 +538,24 @@ describe("Phase 10 — Long-running sessions (production)", () => {
   });
 
   describe("Session-cookie attributes & expiry source contract", () => {
-    it("login route pins the session cookie maxAge to 7 days — source-contract detector for 'Session remains valid for expected duration'", () => {
-      // The login route's COOKIE_OPTIONS.maxAge is the source of
-      // truth for the user-facing session lifetime. A regression
-      // that drops or shortens the maxAge (e.g. for a "remember
-      // me" toggle) would break the 7-day expiry contract
-      // surfaced to the client.
-      const src = readSourceOrThrow(LOGIN_ROUTE_SOURCE, "login route");
-      // 7 days = 7 * 24 * 60 * 60 = 604_800 seconds.
-      const sevenDaysMatch = src.match(/maxAge:\s*7\s*\*\s*24\s*\*\s*60\s*\*\s*60/);
+    it("login route pins the session cookie maxAge to 7 days — behaviour detector for 'Session remains valid for expected duration'", async () => {
+      // The login route hands the sign-in to the account adapter, and the
+      // adapter sets the user-facing session lifetime. A regression that drops
+      // or shortens it (e.g. for a "remember me" toggle) would break the 7-day
+      // expiry contract surfaced to the client.
+      const cookie = await signInSessionCookie();
+      expect(cookie.name).toBe("session_token");
       expect(
-        sevenDaysMatch,
-        "login route must pin COOKIE_OPTIONS.maxAge to 7 days (= 7 * 24 * 60 * 60 seconds); a regression that drops or shortens this constant breaks the 'Session remains valid for expected duration' contract",
+        cookie.maxAge,
+        "the sign-in must set a session cookie maxAge of 7 days (604800 seconds); a regression that drops or shortens it breaks the 'Session remains valid for expected duration' contract",
+      ).toBe(SEVEN_DAYS_SECONDS);
+      const src = readSourceOrThrow(LOGIN_ROUTE_SOURCE, "login route");
+      expect(
+        src.match(ROUTE_FORWARDS_MAX_AGE),
+        "login route must set the cookie maxAge from the adapter result",
       ).not.toBeNull();
+      // Negative control: a route that pins its own shorter lifetime is rejected.
+      expect("maxAge: 24 * 60 * 60".match(ROUTE_FORWARDS_MAX_AGE)).toBeNull();
     });
 
     it("auth session schema pins the DB session lifetime to 7 days — source-contract detector for server-side expiry parity", () => {
@@ -867,7 +937,7 @@ describe("Phase 10 — Deployment during use (production)", () => {
 // ─── P2 launch gate (single hard assertion) ────────────────
 
 describe("Phase 10 — P2 launch gate (single hard assertion)", () => {
-  it("all Phase 10 P2 acceptance criteria are met (launch gate)", () => {
+  it("all Phase 10 P2 acceptance criteria are met (launch gate)", async () => {
     const missing: string[] = [];
 
     // 1. cloudbuild.yaml deploy step must pin --min-instances=0
@@ -900,11 +970,13 @@ describe("Phase 10 — P2 launch gate (single hard assertion)", () => {
       );
     }
 
-    // 4. Login route must pin cookie maxAge to 7 days.
+    // 4. The sign-in must pin the cookie maxAge to 7 days, and the login
+    //    route must pass it on.
     const loginSrc = readSourceOrThrow(LOGIN_ROUTE_SOURCE, "login route");
-    if (!/maxAge:\s*7\s*\*\s*24\s*\*\s*60\s*\*\s*60/.test(loginSrc)) {
+    const { maxAge } = await signInSessionCookie();
+    if (maxAge !== SEVEN_DAYS_SECONDS || !ROUTE_FORWARDS_MAX_AGE.test(loginSrc)) {
       missing.push(
-        "login route COOKIE_OPTIONS.maxAge is not pinned to 7 days — breaks the 'Session remains valid for expected duration' contract",
+        "login session cookie maxAge is not pinned to 7 days — breaks the 'Session remains valid for expected duration' contract",
       );
     }
 

@@ -6,6 +6,7 @@ import { generateCardToken, hashCardToken } from "../student-login/codes.js";
 import { qrTokenSignInInput, QR_TOKEN_LENGTH } from "../student-login/contracts.js";
 import { guardCardScan, recordCardMiss, STUDENT_LOGIN_LIMITS } from "../student-login/rate-limits.js";
 import { issueClassCardTokens, rotateCardToken, signInWithCardToken } from "../student-login/card-token.js";
+import { revokeAllUserSessions } from "@reading-advantage/auth";
 
 const recordAuditEvent = vi.hoisted(() => vi.fn());
 const createSession = vi.hoisted(() => vi.fn());
@@ -14,6 +15,38 @@ vi.mock("@reading-advantage/auth", async (orig) => ({
   recordAuditEvent,
   createSession,
 }));
+
+/**
+ * Phase 4 wiring of the earlier rows: an adapter that runs the legacy mocks that
+ * those rows assert. The assertions of the earlier rows stay as they are.
+ */
+function legacyAdapter() {
+  return {
+    session: {
+      create: async (request: {
+        userId: string;
+        authStrength?: "full" | "code_only";
+        expiresAt?: string;
+        idleTimeoutSeconds?: number;
+        singleDevice?: boolean;
+        ipAddress?: string;
+        userAgent?: string;
+        executor: DB;
+      }) => {
+        const created = await createSession(request.executor, request.userId, {
+          ...(request.authStrength ? { authStrength: request.authStrength } : {}),
+          ...(request.expiresAt ? { expiresAt: new Date(request.expiresAt) } : {}),
+          ...(request.idleTimeoutSeconds !== undefined ? { idleTimeoutSeconds: request.idleTimeoutSeconds } : {}),
+          ...(request.singleDevice !== undefined ? { singleDevice: request.singleDevice } : {}),
+          ...(request.ipAddress ? { ipAddress: request.ipAddress } : {}),
+          ...(request.userAgent ? { userAgent: request.userAgent } : {}),
+        });
+        return { token: created.token, expiresAt: created.expiresAt.toISOString(), authStrength: created.authStrength ?? "full" };
+      },
+      revokeAll: ({ userId, executor }: { userId: string; executor: DB }) => revokeAllUserSessions(executor, userId),
+    },
+  };
+}
 
 const CLASS_ID = "11111111-1111-4111-8111-111111111111";
 const SCHOOL = "22222222-2222-4222-8222-222222222222";
@@ -68,7 +101,7 @@ describe("card scan rate limit", () => {
 describe("signInWithCardToken", () => {
   const input = () => ({ token: generateCardToken() });
   const run = (db: ReturnType<typeof createMockDb>, store = makeStore(), i = input()) =>
-    signInWithCardToken({ db: asDb(db), store, meta, input: i, now: NOW });
+    signInWithCardToken({ db: asDb(db), store, meta, input: i, now: NOW, adapter: legacyAdapter() });
 
   it("signs in a student with a full session and the student session policy", async () => {
     const db = createMockDb({ selectSequence: [[{ userId: "stu-1", credentialId: "c1", schoolId: SCHOOL }]] });
@@ -105,7 +138,7 @@ describe("signInWithCardToken", () => {
 
 describe("rotateCardToken", () => {
   const rotate = (db: ReturnType<typeof createMockDb>, user = teacher) =>
-    rotateCardToken({ db: asDb(db), user, meta, input: { classroomId: CLASS_ID, studentUserId: "stu-1" } });
+    rotateCardToken({ db: asDb(db), user, meta, input: { classroomId: CLASS_ID, studentUserId: "stu-1" }, adapter: legacyAdapter() });
 
   it("overwrites the stored hash, returns the new token once, and audits", async () => {
     const db = createMockDb({ selectSequence: [[classRow], [], [{ credentialId: "cred-1" }]] });
@@ -162,5 +195,70 @@ describe("issueClassCardTokens", () => {
     const out = await issueClassCardTokens({ db: asDb(db), user: teacher, meta, input: { classroomId: CLASS_ID } });
     expect(out).toEqual([]);
     expect(recordAuditEvent).not.toHaveBeenCalled();
+  });
+});
+
+// --- Phase 4, spec 6.1: the caller passes the adapter as `params.adapter` (D25). ---
+// The domain function imports no adapter module. It calls the member that the caller passes.
+
+/** Fake of the narrow adapter members that card-token.ts and session.ts use. */
+function fakeAdapter() {
+  return {
+    session: {
+      create: vi.fn(async (request: { userId: string; authStrength?: "full" | "code_only" }) => ({
+        id: "ses-1",
+        token: "a".repeat(64),
+        expiresAt: new Date(NOW.getTime() + 1000).toISOString(),
+        authStrength: request.authStrength ?? "full",
+        cookie: { name: "session_token", value: "a".repeat(64), path: "/", httpOnly: true, secure: false, sameSite: "lax" },
+      })),
+      revokeAll: vi.fn(async () => ({ revoked: 1 })),
+    },
+  };
+}
+/** Adds `adapter` without a TypeScript excess-property check, so the file compiles before the wiring exists. */
+const withAdapter = <T extends object>(params: T, adapter: unknown): T => ({ ...params, adapter }) as T;
+
+describe("6.1 card-token.ts:134 rotateCardToken ends the sessions through adapter.session.revokeAll", () => {
+  it("calls adapter.session.revokeAll with the student id and the db as executor, and deletes no row itself", async () => {
+    const adapter = fakeAdapter();
+    const db = createMockDb({ selectSequence: [[classRow], [], [{ credentialId: "cred-1" }]] });
+    const out = await rotateCardToken(
+      withAdapter({ db: asDb(db), user: teacher, meta, input: { classroomId: CLASS_ID, studentUserId: "stu-1" } }, adapter),
+    );
+    expect(out.credentialId).toBe("cred-1");
+    expect(adapter.session.revokeAll).toHaveBeenCalledTimes(1);
+    expect(adapter.session.revokeAll).toHaveBeenCalledWith({ userId: "stu-1", executor: db });
+    expect(db.delete).not.toHaveBeenCalled();
+  });
+});
+
+describe("6.1 session.ts:33 signInWithCardToken creates the session through adapter.session.create", () => {
+  it("calls adapter.session.create with the student session policy as the contract fields and never createSession", async () => {
+    const adapter = fakeAdapter();
+    const db = createMockDb({ selectSequence: [[{ userId: "stu-1", credentialId: "c1", schoolId: SCHOOL }]] });
+    const out = await signInWithCardToken(
+      withAdapter({ db: asDb(db), store: makeStore(), meta, input: { token: generateCardToken() }, now: NOW }, adapter),
+    );
+    expect(createSession).not.toHaveBeenCalled();
+    expect(adapter.session.create).toHaveBeenCalledTimes(1);
+    expect(adapter.session.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        userId: "stu-1",
+        authStrength: "full",
+        idleTimeoutSeconds: 1800,
+        singleDevice: true,
+        expiresAt: "2026-10-05T10:00:00.000Z",
+        ipAddress: "1.1.1.1",
+        userAgent: "ua",
+        executor: db,
+      }),
+    );
+    expect(out).toMatchObject({ user: { id: "stu-1", role: "STUDENT" }, authStrength: "full", token: "a".repeat(64) });
+    expect(out.expiresAt).toEqual(new Date(NOW.getTime() + 1000));
+    expect(recordAuditEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ actorUserId: "stu-1" }),
+      expect.objectContaining({ action: "auth:login", metadata: expect.objectContaining({ method: "qr", authStrength: "full" }) }),
+    );
   });
 });

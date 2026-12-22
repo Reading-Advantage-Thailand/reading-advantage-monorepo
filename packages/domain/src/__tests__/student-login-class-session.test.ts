@@ -10,11 +10,14 @@ import {
   getNameListForCode,
 } from "../student-login/class-session.js";
 import { STUDENT_LOGIN_LIMITS } from "../student-login/rate-limits.js";
+import { startStudentSession } from "../student-login/session.js";
 
 const recordAuditEvent = vi.hoisted(() => vi.fn());
+const createSession = vi.hoisted(() => vi.fn());
 vi.mock("@reading-advantage/auth", async (orig) => ({
   ...(await orig<typeof import("@reading-advantage/auth")>()),
   recordAuditEvent,
+  createSession,
 }));
 
 const CLASS_ID = "11111111-1111-4111-8111-111111111111";
@@ -415,5 +418,51 @@ describe("startClassSession lifetime", () => {
       }),
     ).rejects.toMatchObject({ code: "not_found" });
     expect(db.insert).not.toHaveBeenCalled();
+  });
+});
+
+// --- Phase 4, spec 6.1 session.ts:33: startStudentSession creates the session through adapter.session.create (D25). ---
+
+describe("6.1 session.ts:33 startStudentSession", () => {
+  const adapter = () => ({
+    session: {
+      create: vi.fn(async (request: { authStrength?: "full" | "code_only" }) => ({
+        id: "ses-1",
+        token: "c".repeat(64),
+        expiresAt: new Date(NOW.getTime() + 1000).toISOString(),
+        authStrength: request.authStrength ?? "full",
+        cookie: { name: "session_token", value: "c".repeat(64), path: "/", httpOnly: true, secure: false, sameSite: "lax" },
+      })),
+    },
+  });
+
+  it("calls adapter.session.create with the policy fields, the class of the sign-in, and the db as executor, never createSession", async () => {
+    createSession.mockReset();
+    createSession.mockResolvedValue({ token: "legacy", expiresAt: new Date(NOW.getTime() + 1000), authStrength: "code_only" });
+    const a = adapter();
+    const db = createMockDb();
+    const out = await startStudentSession({
+      db: asDb(db), userId: "stu-1", meta: actor, authStrength: "code_only", method: "code_only", classroomId: CLASS_ID, now: NOW, adapter: a,
+    } as Parameters<typeof startStudentSession>[0]);
+    expect(createSession).not.toHaveBeenCalled();
+    expect(a.session.create).toHaveBeenCalledTimes(1);
+    expect(a.session.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        userId: "stu-1",
+        authStrength: "code_only",
+        idleTimeoutSeconds: 1800,
+        singleDevice: true,
+        expiresAt: "2026-10-05T10:00:00.000Z",
+        ipAddress: "1.1.1.1",
+        userAgent: "ua",
+        executor: db,
+      }),
+    );
+    expect(out).toMatchObject({ user: { id: "stu-1", role: "STUDENT" }, authStrength: "code_only", token: "c".repeat(64) });
+    expect(out.expiresAt).toEqual(new Date(NOW.getTime() + 1000));
+    expect(recordAuditEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ actorUserId: "stu-1" }),
+      expect.objectContaining({ action: "auth:login", metadata: expect.objectContaining({ method: "code_only", classroomId: CLASS_ID, authStrength: "code_only" }) }),
+    );
   });
 });

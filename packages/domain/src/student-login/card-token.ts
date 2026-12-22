@@ -7,7 +7,7 @@ import {
   primaryStudentCredentials,
   users,
 } from "@reading-advantage/db/schema";
-import { revokeAllUserSessions, type RateLimitStore, type UserContext } from "@reading-advantage/auth";
+import type { RateLimitStore, UserContext } from "@reading-advantage/auth";
 import { authorizeClassroom } from "./access.js";
 import { auditStudentLogin } from "./audit.js";
 import { generateCardToken, hashCardToken } from "./codes.js";
@@ -16,7 +16,12 @@ import type { RequestMeta } from "./class-session.js";
 import { ensureStudentCredentials } from "./credentials.js";
 import { StudentLoginError } from "./errors.js";
 import { guardCardScan, recordCardMiss } from "./rate-limits.js";
-import { startStudentSession, type StudentSignInResult } from "./session.js";
+import {
+  startStudentSession,
+  type StudentSessionCreateAdapter,
+  type StudentSessionRevokeAdapter,
+  type StudentSignInResult,
+} from "./session.js";
 
 /** A raw card token shown once, for example on the QR print page. The database holds only its hash. */
 export interface IssuedCardToken {
@@ -37,6 +42,7 @@ export interface IssuedCardToken {
  * @param params.meta Client IP and user agent.
  * @param params.input The scanned token.
  * @param params.now Current time. Tests replace it.
+ * @param params.adapter The account adapter of the caller (D25).
  * @returns The user, a `full` auth strength, and the session token.
  * @throws {StudentLoginError} `rate_limited` or `invalid_credentials`.
  */
@@ -46,6 +52,7 @@ export async function signInWithCardToken(params: {
   meta: RequestMeta;
   input: QrTokenSignInInput;
   now?: Date;
+  adapter: StudentSessionCreateAdapter;
 }): Promise<StudentSignInResult> {
   const { db, store, meta } = params;
   const now = params.now ?? new Date();
@@ -86,6 +93,7 @@ export async function signInWithCardToken(params: {
     authStrength: "full",
     method: "qr",
     ...(params.now ? { now: params.now } : {}),
+    adapter: params.adapter,
   });
 }
 
@@ -96,6 +104,7 @@ export async function signInWithCardToken(params: {
  * @param params.user The teacher of the class, or an admin of its school.
  * @param params.meta Client IP and user agent for the audit entry.
  * @param params.input The class and the student user id.
+ * @param params.adapter The account adapter of the caller (D25).
  * @returns The credential id and the new raw token, to print once.
  * @throws {StudentLoginError} `forbidden`, or `not_found` when the student is not in the class.
  */
@@ -104,6 +113,7 @@ export async function rotateCardToken(params: {
   user: UserContext;
   meta: RequestMeta;
   input: RotateCardTokenInput;
+  adapter: StudentSessionRevokeAdapter;
 }): Promise<{ credentialId: string; token: string }> {
   const { db, user, meta, input } = params;
   const { classroom, tenantDb } = await authorizeClassroom(db, user, input.classroomId);
@@ -131,7 +141,7 @@ export async function rotateCardToken(params: {
     .set({ cardTokenHash: hashCardToken(token), rotatedAt: now, updatedAt: now })
     .where(eq(primaryStudentCredentials.id, target.credentialId));
   // A lost or stolen card stops at once: the student's sessions end with the old token.
-  await revokeAllUserSessions(db, input.studentUserId);
+  await params.adapter.session.revokeAll({ userId: input.studentUserId, executor: db });
   await auditStudentLogin(
     { userId: user.id, role: user.role, ip: meta.ip, userAgent: meta.userAgent },
     "student_login:card_rotate",

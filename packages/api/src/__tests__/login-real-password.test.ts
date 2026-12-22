@@ -14,6 +14,8 @@ const mockDb = vi.hoisted(() => ({
   transaction: vi.fn(),
 }));
 const authMocks = vi.hoisted(() => ({
+  createSession: vi.fn().mockResolvedValue({ token: "s".repeat(64) }),
+  checkRateLimit: vi.fn().mockReturnValue({ allowed: true }),
   recordFailure: vi.fn(),
   resetLimit: vi.fn(),
 }));
@@ -41,11 +43,56 @@ vi.mock("@reading-advantage/auth", async () => {
   return {
     ...actual,
     ...authMocks,
-    createSession: vi.fn().mockResolvedValue({ token: "session-token" }),
-    checkRateLimit: vi.fn().mockReturnValue({ allowed: true }),
     SESSION_COOKIE_NAME: "session_token",
     recordAuditEvent: vi.fn().mockResolvedValue(undefined),
     configurePostgresRateLimiter: vi.fn(),
+  };
+});
+
+// Phase 4 wiring (spec 6.1): the login route builds the real adapter. The
+// module mocks below stand in for the modules it calls, so the assertions of
+// this suite keep observing them. No assertion of this suite changes.
+vi.mock("../../../auth/dist/session.js", async () => {
+  const actual = await vi.importActual("../../../auth/dist/session.js");
+  return {
+    ...(actual as object),
+    createSession: async (executor: unknown, userId: string, opts: object = {}) => ({
+      id: "s1",
+      userId,
+      expiresAt: new Date(Date.now() + 86400000),
+      authStrength: "full",
+      user: {
+        id: userId,
+        username: "u",
+        name: null,
+        role: "TEACHER",
+        schoolId: null,
+        xp: 0,
+        level: 1,
+        cefrLevel: "A1",
+      },
+      ...(await authMocks.createSession(executor as never, userId, opts as never)),
+    }),
+  };
+});
+vi.mock("@reading-advantage/auth/rate-limit", async () => {
+  const actual = await vi.importActual("@reading-advantage/auth/rate-limit");
+  return {
+    ...(actual as object),
+    isRateLimitStoreConfigured: () => true,
+    checkRateLimit: async (key: string) => {
+      const check = await authMocks.checkRateLimit(key);
+      return {
+        allowed: check.allowed,
+        remaining: check.allowed ? 5 : 0,
+        retry_after_seconds: check.allowed ? null : 60,
+      };
+    },
+    checkRateLimitByIp: async () => ({ allowed: true, remaining: 30, retry_after_seconds: null }),
+    recordFailureForBucket: async (kind: string, key: string) => {
+      if (kind === "username") await authMocks.recordFailure(key);
+    },
+    resetLimit: async (username: string) => authMocks.resetLimit(username),
   };
 });
 
@@ -152,7 +199,7 @@ describe("real legacy password login", () => {
   it("falls back to users.password when the credential row has a null password", async () => {
     const legacy = await hashPassword("Password123!");
     mockTransaction();
-    queueLogin({ ...baseUser, password: legacy }, [{ userId: "u1", providerId: "credential", password: null }]);
+    queueLogin({ ...baseUser, password: legacy }, [{ id: "a1", userId: "u1", providerId: "credential", password: null }]);
 
     expect((await handleLegacy(req("Password123!"))).status).toBe(200);
   });

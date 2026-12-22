@@ -1,4 +1,5 @@
-import { AuthError, SESSION_COOKIE_NAME, requireRole } from "@reading-advantage/auth";
+import { AuthError, requireRole } from "@reading-advantage/auth";
+import { resolveSessionCookie } from "@reading-advantage/auth/account-adapter";
 import { db } from "@reading-advantage/db";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse } from "next/server";
@@ -16,6 +17,7 @@ import { getPublicOrigin, getPublicUrl } from "./lib/public-url";
 import { buildSignInHref } from "./lib/sign-in-href";
 
 const intlMiddleware = createIntlMiddleware(routing);
+const legacySessionCookieName = resolveSessionCookie("local", { production: process.env.NODE_ENV === "production" }).name;
 
 /** Expires the Codecamp session cookie with its original host-only attributes. */
 function expireCodecampSessionCookie(response: NextResponse): void {
@@ -58,7 +60,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
   if (isAdminPath(lowerPath)) {
     const legacyMode = isLegacyCodecampAuthEnabled();
-    const sessionCookie = legacyMode ? SESSION_COOKIE_NAME : CODECAMP_SESSION_COOKIE;
+    const sessionCookie = legacyMode ? legacySessionCookieName : CODECAMP_SESSION_COOKIE;
     const sessionToken = request.cookies.get(sessionCookie)?.value;
     if (!sessionToken) {
       if (legacyMode) return NextResponse.redirect(getPublicUrl(request, "/"));
@@ -78,7 +80,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
         }
         if (error instanceof AuthError && error.code === "UNAUTHORIZED") {
           const response = NextResponse.redirect(getPublicUrl(request, "/"));
-          response.cookies.set(SESSION_COOKIE_NAME, "", {
+          response.cookies.set(legacySessionCookieName, "", {
             path: "/",
             maxAge: 0,
             sameSite: "lax",

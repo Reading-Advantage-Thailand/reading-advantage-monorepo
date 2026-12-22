@@ -17,9 +17,12 @@ function request(url: string, body?: unknown, origin = "https://games.example") 
 }
 
 function dependencies(user: typeof student | typeof teacher = student) {
+  const getCurrentUser = jest.fn().mockResolvedValue({ user });
   return {
     sessionCookieName: "session_token",
-    validateSession: jest.fn().mockResolvedValue({ user }),
+    getCurrentUser,
+    // The rows of the earlier tasks observe the legacy member name.
+    validateSession: getCurrentUser,
     createTenantDb: jest.fn().mockReturnValue({ tenant: schoolId }),
     createChallenge: jest.fn().mockResolvedValue(summary),
     listChallenges: jest.fn().mockResolvedValue([summary]),
@@ -109,5 +112,25 @@ describe("authenticated APK challenge routes", () => {
     ));
     expect(response.status).toBe(409);
     expect(await response.json()).toMatchObject({ error: { code: "CONFLICT" }, status: 409 });
+  });
+});
+
+describe("6.1 apk-challenges/index.ts:127 the route reads the session through the getCurrentUser dependency member", () => {
+  it("calls dependencies.getCurrentUser with the cookie token and lists the classes for its user", async () => {
+    const { validateSession: _renamed, ...rest } = dependencies();
+    const deps = { ...rest, getCurrentUser: jest.fn().mockResolvedValue({ user: student }) };
+    const response = await createApkChallengeClassesRoute(deps as never).GET(request("https://games.example/api/v1/apk/challenges/classes?limit=25&offset=0"));
+    expect(deps.getCurrentUser).toHaveBeenCalledWith("opaque");
+    expect(response.status).toBe(200);
+    expect(deps.listStudentClasses).toHaveBeenCalledWith(expect.objectContaining({ user: student, tenant: { schoolId } }));
+  });
+
+  it("answers 401 when dependencies.getCurrentUser returns null", async () => {
+    const { validateSession: _renamed, ...rest } = dependencies();
+    const deps = { ...rest, getCurrentUser: jest.fn().mockResolvedValue(null) };
+    const response = await createApkChallengeClassesRoute(deps as never).GET(request("https://games.example/api/v1/apk/challenges/classes"));
+    expect(deps.getCurrentUser).toHaveBeenCalledWith("opaque");
+    expect(response.status).toBe(401);
+    expect(deps.listStudentClasses).not.toHaveBeenCalled();
   });
 });

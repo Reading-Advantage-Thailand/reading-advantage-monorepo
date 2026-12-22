@@ -1,4 +1,4 @@
-import { recordAuditEvent, type Role } from "@reading-advantage/auth";
+import { boundAccountRequestMeta, recordAuditEvent, type Role } from "@reading-advantage/auth";
 
 /** Audit actions written by student login (FR-10). */
 export type StudentLoginAuditAction =
@@ -25,6 +25,7 @@ export interface StudentLoginActor {
 
 /**
  * Writes one audit event. A failed write is logged and does not stop the sign-in or teacher action.
+ * The function applies the account request metadata policy.
  * @param actor Who acted and from where.
  * @param action The audit action.
  * @param target The target type and id, for example the class or the credential.
@@ -38,11 +39,14 @@ export async function auditStudentLogin(
   metadata?: Record<string, unknown>,
 ): Promise<void> {
   try {
+    const meta = boundAccountRequestMeta(actor);
     await recordAuditEvent(
-      { actorUserId: actor.userId, actorRole: actor.role, ipAddress: actor.ip, userAgent: actor.userAgent },
+      { actorUserId: actor.userId, actorRole: actor.role, ipAddress: meta.ip ?? null, userAgent: meta.userAgent ?? null },
       { action, targetType: target.type, targetId: target.id, ...(metadata ? { metadata } : {}) },
     );
   } catch (error) {
-    console.error(`Audit event ${action} failed:`, error instanceof Error ? error.message : "Unknown");
+    // Reports a failed audit write.
+    const source = error instanceof Error && error.cause instanceof Error ? error.cause : error;
+    console.error(`Audit event ${action} failed: ${source instanceof Error ? source.name : "Unknown"}`);
   }
 }

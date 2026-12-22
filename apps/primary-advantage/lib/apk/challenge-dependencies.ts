@@ -1,3 +1,4 @@
+import { resolveSessionCookie } from "@reading-advantage/auth/account-adapter";
 import { db } from "@reading-advantage/db";
 import { createTenantDB } from "@reading-advantage/domain";
 import { createClassChallenge, listClassChallenges, listOwnedChallengeClasses, listStudentChallengeClasses, startClassChallengeRun } from "@reading-advantage/domain/challenges";
@@ -8,8 +9,8 @@ import { getCurrentUser } from "@/lib/session";
 
 /** Primary host dependencies for authenticated APK challenge routes. */
 export const apkChallengeDependencies: ApkChallengeRouteDependencies = {
-  sessionCookieName: "session_token",
-  validateSession: async () => {
+  sessionCookieName: resolveSessionCookie("local", { production: process.env.NODE_ENV === "production" }).name,
+  getCurrentUser: async () => {
     const user = await getCurrentUser();
     return user ? { user } : null;
   },

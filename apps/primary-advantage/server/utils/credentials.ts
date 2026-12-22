@@ -1,7 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { hashPassword } from "@reading-advantage/auth";
-import { eq, type SQL } from "drizzle-orm";
+import type { AccountExecutor } from "@reading-advantage/auth/account-adapter";
+import type { SQL } from "drizzle-orm";
 import { accounts, sessions } from "@reading-advantage/db/schema";
+import { getAccountAdapter } from "@/lib/account-adapter";
 
 /** Minimal insert surface shared by the db client and a transaction. */
 interface InsertCapable {
@@ -73,5 +75,9 @@ interface DeleteCapable {
  * @param userId The account whose sessions end.
  */
 export async function revokeSessionsInTx(tx: DeleteCapable, userId: string): Promise<void> {
-  await tx.delete(sessions).where(eq(sessions.userId, userId));
+  await getAccountAdapter().session.revokeAll({
+    userId,
+    // A transaction is a valid executor for the adapter write; the request type names the main handle.
+    executor: tx as unknown as AccountExecutor,
+  });
 }

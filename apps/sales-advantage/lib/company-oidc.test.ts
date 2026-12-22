@@ -8,6 +8,22 @@ const mocks = vi.hoisted(() => ({
   legacyMode: vi.fn(),
 }));
 
+// Phase 4, spec 6.1 company-oidc.ts:185: the legacy session is read through adapter.getCurrentUser.
+const adapterMock = vi.hoisted(() => ({ getCurrentUser: vi.fn(), readSessionCookie: vi.fn() }));
+vi.mock("@reading-advantage/auth/account-adapter", () => ({ createAccountAdapter: () => adapterMock }));
+// Wiring of the earlier rows: the adapter member runs the legacy session mock that they assert.
+adapterMock.getCurrentUser.mockImplementation(async (request: { token: string; executor: unknown }) => {
+  const session = await mocks.validateSession(request.executor, request.token);
+  return session ? session.user : null;
+});
+adapterMock.readSessionCookie.mockImplementation(async ({ cookieHeader }: { cookieHeader?: string | null }) => {
+  const first = (cookieHeader ?? "").split(";")[0] ?? "";
+  const index = first.indexOf("=");
+  return {
+    name: index >= 0 ? first.slice(0, index).trim() : "session_token",
+    value: index >= 0 ? first.slice(index + 1).trim() : null,
+  };
+});
 vi.mock("@reading-advantage/db", () => ({ db: { kind: "database" } }));
 vi.mock("@reading-advantage/domain", () => ({
   resolveSalesCompanyPrincipal: mocks.resolve,
@@ -165,5 +181,41 @@ describe("Sales company session projection", () => {
         new Request("https://sales.reading-advantage.com/api/auth/session"),
       ),
     ).resolves.toEqual({ kind: "no-session" });
+  });
+});
+
+describe("6.1 company-oidc.ts:185 the legacy session is read through adapter.getCurrentUser", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    adapterMock.getCurrentUser.mockReset();
+    mocks.legacyMode.mockReturnValue(true);
+  });
+  const legacyRequest = () =>
+    new Request("https://sales.reading-advantage.com/api/trpc", { headers: { cookie: "session_token=legacy-cookie-token" } });
+
+  it("calls adapter.getCurrentUser with the cookie token and the db as executor, never validateSession", async () => {
+    adapterMock.getCurrentUser.mockResolvedValue({
+      id: identity.sub, username: "dual.product.user", name: "Dual Product User", role: "ADMIN",
+      schoolId: "00000000-0000-4000-8000-000000000099", schoolChoiceRequired: false,
+    });
+    mocks.resolveLegacy.mockResolvedValue(mappedLegacyPrincipal);
+    await expect(authenticateSalesRequest(legacyRequest())).resolves.toEqual({
+      kind: "authenticated",
+      principal: mappedLegacyPrincipal,
+    });
+    expect(adapterMock.getCurrentUser).toHaveBeenCalledTimes(1);
+    expect(adapterMock.getCurrentUser).toHaveBeenCalledWith(
+      expect.objectContaining({ token: "legacy-cookie-token", executor: { kind: "database" } }),
+    );
+    expect(mocks.validateSession).not.toHaveBeenCalled();
+    expect(mocks.resolveLegacy).toHaveBeenCalledWith({ kind: "database" }, identity.sub);
+  });
+
+  it("answers no-session when adapter.getCurrentUser returns null", async () => {
+    adapterMock.getCurrentUser.mockResolvedValue(null);
+    const result = await authenticateSalesRequest(legacyRequest());
+    expect(adapterMock.getCurrentUser).toHaveBeenCalledTimes(1);
+    expect(result).toEqual({ kind: "no-session" });
+    expect(mocks.resolveLegacy).not.toHaveBeenCalled();
   });
 });

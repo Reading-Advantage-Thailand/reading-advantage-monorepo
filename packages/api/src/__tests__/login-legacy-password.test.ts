@@ -18,7 +18,7 @@ const authMocks = vi.hoisted(() => ({
   adoptLegacyPassword: vi.fn().mockResolvedValue(true),
   rehashOnLogin: vi.fn().mockResolvedValue({ migrated: false }),
   verifyPassword: vi.fn().mockResolvedValue(true),
-  createSession: vi.fn().mockResolvedValue({ token: "session-token" }),
+  createSession: vi.fn().mockResolvedValue({ token: "s".repeat(64) }),
   recordFailure: vi.fn(),
 }));
 
@@ -48,6 +48,63 @@ vi.mock("@reading-advantage/auth", async () => {
     resetLimit: vi.fn(),
     SESSION_COOKIE_NAME: "session_token",
     recordAuditEvent: vi.fn().mockResolvedValue(undefined),
+  };
+});
+
+// Phase 4 wiring (spec 6.1): the login route builds the real adapter. The
+// module mocks below stand in for the modules it calls, so the assertions of
+// this suite keep observing them. No assertion of this suite changes.
+vi.mock("@reading-advantage/auth/password", async () => {
+  const actual = await vi.importActual("@reading-advantage/auth/password");
+  return {
+    ...(actual as object),
+    verifyPassword: authMocks.verifyPassword,
+    rehashOnLogin: authMocks.rehashOnLogin,
+    // The adapter hands the primitive a transaction facade over the request
+    // executor (D25). The row asserts the executor, so the mock records the
+    // executor behind the facade.
+    adoptLegacyPassword: (
+      executor: { transaction?: unknown; select?: unknown },
+      ...rest: unknown[]
+    ) =>
+      authMocks.adoptLegacyPassword(
+        (executor.transaction && !executor.select ? mockDb : executor) as never,
+        ...(rest as never[]),
+      ),
+  };
+});
+vi.mock("../../../auth/dist/session.js", async () => {
+  const actual = await vi.importActual("../../../auth/dist/session.js");
+  return {
+    ...(actual as object),
+    createSession: async (executor: unknown, userId: string, opts: object = {}) => ({
+      id: "s1",
+      userId,
+      expiresAt: new Date(Date.now() + 86400000),
+      authStrength: "full",
+      user: {
+        id: userId,
+        username: "u",
+        name: null,
+        role: "TEACHER",
+        schoolId: null,
+        xp: 0,
+        level: 1,
+        cefrLevel: "A1",
+      },
+      ...(await authMocks.createSession(executor as never, userId, opts as never)),
+    }),
+  };
+});
+vi.mock("@reading-advantage/auth/rate-limit", async () => {
+  const actual = await vi.importActual("@reading-advantage/auth/rate-limit");
+  return {
+    ...(actual as object),
+    isRateLimitStoreConfigured: () => true,
+    checkRateLimit: async () => ({ allowed: true, remaining: 5, retry_after_seconds: null }),
+    checkRateLimitByIp: async () => ({ allowed: true, remaining: 30, retry_after_seconds: null }),
+    recordFailureForBucket: async (_kind: string, key: string) => authMocks.recordFailure(key),
+    resetLimit: async () => undefined,
   };
 });
 
@@ -147,7 +204,7 @@ describe("login with a legacy users.password hash", () => {
   });
 
   it("prefers the credential account hash and rehashes it", async () => {
-    queueLogin([{ userId: "u1", providerId: "credential", password: "$2a$10$accounthash" }]);
+    queueLogin([{ id: "a1", userId: "u1", providerId: "credential", password: "$2a$10$accounthash" }]);
 
     const response = await login();
 
