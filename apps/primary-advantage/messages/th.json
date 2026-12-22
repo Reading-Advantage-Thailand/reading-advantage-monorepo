@@ -4203,43 +4203,43 @@
   },
   "PublicSite": {
     "tagline": "หนังสือแบบฝึกหัดภาษาอังกฤษฉบับพิมพ์และแอปการอ่าน สำหรับชั้น ป.3–ป.6",
-    "trialCta": "Contact us for a free trial",
-    "signIn": "Sign in"
+    "trialCta": "ติดต่อเราเพื่อทดลองใช้ฟรี",
+    "signIn": "เข้าสู่ระบบ"
   },
   "PublicHome": {
     "meta": {
-      "title": "Primary Advantage | English workbooks and a reading app for grades 3–6",
-      "description": "Primary Advantage pairs printed English workbooks with a reading app for grades 3–6. CEFR-aligned levels, a game world around the reading, and tools for Thai teachers."
+      "title": "Primary Advantage | หนังสือแบบฝึกหัดภาษาอังกฤษและแอปการอ่าน ป.3–ป.6",
+      "description": "Primary Advantage จับคู่หนังสือแบบฝึกหัดภาษาอังกฤษฉบับพิมพ์กับแอปการอ่าน สำหรับ ป.3–ป.6 มีระดับที่สอดคล้องกับ CEFR และเครื่องมือสำหรับครูไทย ส่วนเด็ก ๆ ได้อ่านอยู่ในโลกของเกม"
     },
     "hero": {
       "title": "Primary Advantage",
-      "tagline": "Read the book in class. Continue the adventure in the app.",
-      "forSchools": "For schools",
+      "tagline": "อ่านหนังสือในห้องเรียน แล้วผจญภัยต่อในแอป",
+      "forSchools": "สำหรับโรงเรียน",
       "phoneAlt": "The Primary Advantage home page on a phone: the student's hero in the guild hall, with the day streak, XP, and level signs and the Class Quest banner"
     },
     "book": {
-      "title": "The book and the app",
-      "body": "Each Primary Advantage workbook has 14 lessons. The app has the same lessons, with audio, pictures, and practice. Students read the printed book in class and continue in the app.",
+      "title": "หนังสือและแอป",
+      "body": "หนังสือแบบฝึกหัด Primary Advantage แต่ละเล่มมี 14 บทเรียน แอปมีบทเรียนเดียวกัน พร้อมเสียง ภาพ และกิจกรรมฝึกฝน นักเรียนอ่านหนังสือฉบับพิมพ์ในห้องเรียน แล้วเรียนต่อในแอป",
       "mockupAlt": "The cover of the Primary Advantage Origins 3.2 workbook",
       "classBookAlt": "The class book on a phone: Primary Advantage Origins 2, with lesson 1 marked \"Now in class\"",
-      "classBookCaption": "In the app: the class book for Primary Advantage Origins 2"
+      "classBookCaption": "ในแอป: หนังสือเรียนของชั้น Primary Advantage Origins 2"
     },
     "inside": {
-      "title": "Inside the app",
-      "intro": "Every page of the app is a place in Chibi Quest, a picture-book game world. The story page stays plain, so the reading comes first.",
+      "title": "ภายในแอป",
+      "intro": "ทุกหน้าในแอปคือสถานที่หนึ่งใน Chibi Quest โลกของเกมในแบบหนังสือภาพ ส่วนหน้าอ่านเรื่องจัดไว้เรียบง่าย เพื่อให้การอ่านมาก่อน",
       "hero": {
-        "title": "Choose a hero",
-        "body": "Each student chooses a hero, then picks its skin, hair, eye, and clothes colors.",
+        "title": "เลือกฮีโร่",
+        "body": "นักเรียนแต่ละคนเลือกฮีโร่ของตัวเอง แล้วเลือกสีผิว สีผม สีตา และสีชุด",
         "alt": "The hero shrine on desktop: the hero classes stand on stones, each with a name sign"
       },
       "shop": {
-        "title": "Earn GP, choose gear",
-        "body": "Students earn Guild Points (GP) when they read and practice. They spend GP on gear for their hero in the shop. GP cannot be bought with money.",
+        "title": "สะสม GP แล้วเลือกอุปกรณ์",
+        "body": "นักเรียนได้รับ Guild Points (GP) เมื่ออ่านและฝึกฝน แล้วใช้ GP ซื้ออุปกรณ์ให้ฮีโร่ในร้านค้า GP ใช้เงินซื้อไม่ได้",
         "alt": "The avatar shop on a phone: gear with GP prices, and the bracers marked \"Owned\" after the student buys them"
       },
       "quest": {
-        "title": "Class Quest: one boss, the whole class",
-        "body": "During the week, students meet reading goals to earn power-ups. Then the whole class fights one boss together on the classroom projector. There is no leaderboard and no ranking.",
+        "title": "Class Quest: บอสตัวเดียว สู้กันทั้งห้อง",
+        "body": "ระหว่างสัปดาห์ นักเรียนอ่านให้ถึงเป้าเพื่อรับพาวเวอร์อัป จากนั้นทั้งห้องร่วมกันสู้กับบอสตัวเดียวบนจอโปรเจกเตอร์หน้าชั้น ไม่มีกระดานผู้นำที่จัดอันดับนักเรียน",
         "alt": "Class Quest on a phone: the Goblin King, the class damage meter, and the student's hero with five hearts"
       },
       "reedy": {
@@ -4254,78 +4254,78 @@
       }
     },
     "teachers": {
-      "title": "For teachers",
-      "body": "Designed for Thai teachers. Each lesson has a step-by-step plan in the Teacher manual, so you always know what to do next.",
+      "title": "สำหรับครู",
+      "body": "ออกแบบมาสำหรับครูไทย ทุกบทเรียนมีแผนการสอนทีละขั้นตอนในคู่มือครู คุณครูจึงรู้เสมอว่าต้องทำอะไรต่อ",
       "points": [
-        "Open each lesson for the class when you teach it from the workbook.",
-        "Show the lesson and the Class Quest battle on the classroom projector.",
-        "See each student's progress, lesson by lesson, and who needs help."
+        "เปิดแต่ละบทเรียนให้ชั้นเรียน เมื่อคุณครูสอนบทนั้นจากหนังสือแบบฝึกหัด",
+        "แสดงบทเรียนและการต่อสู้ใน Class Quest บนจอโปรเจกเตอร์ในห้องเรียน",
+        "ดูความก้าวหน้าของนักเรียนแต่ละคนทีละบทเรียน และรู้ว่าใครต้องการความช่วยเหลือ"
       ],
       "alt": "The class progress page on desktop: each student's lessons, with a mark on the students who need help"
     },
     "levels": {
-      "title": "Levels",
-      "body": "Primary Advantage is CEFR-aligned, with 15 levels from Pre-A1 (A0) to B2. Each CEFR band has three levels, so students move up in small steps."
+      "title": "ระดับการเรียน",
+      "body": "Primary Advantage สอดคล้องกับ CEFR มี 15 ระดับ ตั้งแต่ Pre-A1 (A0) ถึง B2 แต่ละระดับ CEFR แบ่งเป็น 3 ระดับย่อย นักเรียนจึงก้าวขึ้นได้ทีละน้อย"
     },
     "families": {
-      "title": "For families",
-      "body": "Children can also learn with the same books outside school. In Tutor Advantage, a local tutor teaches the class, and one class package uses one workbook.",
-      "link": "Find out about Tutor Advantage"
+      "title": "สำหรับครอบครัว",
+      "body": "เด็ก ๆ เรียนด้วยหนังสือชุดเดียวกันนอกโรงเรียนได้ด้วย ใน Tutor Advantage มีติวเตอร์ในพื้นที่เป็นผู้สอน แพ็กเกจคลาส 1 แพ็กเกจใช้หนังสือแบบฝึกหัด 1 เล่ม",
+      "link": "ดูรายละเอียด Tutor Advantage"
     },
     "contact": {
-      "title": "Talk to us",
-      "body": "Schools: ask us for a free trial or a demo. Families: ask us about Tutor Advantage classes.",
+      "title": "คุยกับเรา",
+      "body": "สำหรับโรงเรียน: ขอทดลองใช้ฟรีหรือขอชมการสาธิตจากเรา สำหรับครอบครัว: สอบถามเรื่องคลาส Tutor Advantage ได้เลย",
       "line": "LINE Official Account",
       "lineQrAlt": "QR code for the Reading Advantage LINE Official Account",
       "facebook": "Facebook",
-      "phone": "Phone",
-      "email": "Email"
+      "phone": "โทรศัพท์",
+      "email": "อีเมล"
     }
   },
   "PublicAbout": {
     "meta": {
-      "title": "About us | Primary Advantage",
-      "description": "Reading Advantage (Thailand) is a curriculum publisher in Khon Kaen. We make Primary Advantage: printed English workbooks and a reading app for grades 3–6."
+      "title": "เกี่ยวกับเรา | Primary Advantage",
+      "description": "Reading Advantage (Thailand) เป็นสำนักพิมพ์หลักสูตรที่ตั้งอยู่ในขอนแก่น เราจัดทำ Primary Advantage หนังสือแบบฝึกหัดภาษาอังกฤษฉบับพิมพ์และแอปการอ่าน สำหรับ ป.3–ป.6"
     },
-    "title": "About us",
+    "title": "เกี่ยวกับเรา",
     "who": {
-      "title": "Who we are",
-      "body": "Reading Advantage (Thailand) is a curriculum publisher in Khon Kaen. Phikul Phookathin and Daniel Bo started the company in January 2024. We make printed English workbooks and matching apps for Thai schools and families."
+      "title": "เราคือใคร",
+      "body": "Reading Advantage (Thailand) เป็นสำนักพิมพ์หลักสูตรที่ตั้งอยู่ในขอนแก่น ก่อตั้งโดยพิกุล ภูกะฐิน และ Daniel Bo เราจัดทำหนังสือแบบฝึกหัดภาษาอังกฤษฉบับพิมพ์และแอปที่คู่กัน สำหรับโรงเรียนและครอบครัวไทย"
     },
     "product": {
-      "title": "What Primary Advantage is",
+      "title": "Primary Advantage คืออะไร",
       "body": "Primary Advantage is English reading for grades 3–6 (ages 8–11). Each workbook has 14 lessons with stories and informational texts, new words, questions, and writing, and the app has the same lessons. Every article, question, and word is being tagged to Mastery Advantage, our map of English skills. The method is extensive reading. Research shows extensive reading outperforms traditional grammar instruction (Aka, 2019)."
     },
     "schools": {
-      "title": "For schools: Blended Learning",
-      "body": "Schools use Primary Advantage through Blended Learning: printed workbooks and the app, with teacher training and step-by-step lesson plans. The lesson plans assume the teacher is a fluent Thai speaker, not a native English teacher."
+      "title": "สำหรับโรงเรียน: Blended Learning",
+      "body": "โรงเรียนใช้ Primary Advantage ผ่าน Blended Learning ซึ่งมีทั้งหนังสือแบบฝึกหัดฉบับพิมพ์และแอป พร้อมการอบรมครูและแผนการสอนทีละขั้นตอน แผนการสอนเขียนขึ้นสำหรับครูไทย"
     },
     "families": {
-      "title": "For families: Tutor Advantage",
-      "body": "Families can learn with the same books through Tutor Advantage. A local tutor teaches the class, and one class package uses one workbook.",
-      "link": "Find out about Tutor Advantage"
+      "title": "สำหรับครอบครัว: Tutor Advantage",
+      "body": "ครอบครัวเรียนด้วยหนังสือชุดเดียวกันได้ผ่าน Tutor Advantage โดยมีติวเตอร์ในพื้นที่เป็นผู้สอน แพ็กเกจคลาส 1 แพ็กเกจใช้หนังสือแบบฝึกหัด 1 เล่ม",
+      "link": "ดูรายละเอียด Tutor Advantage"
     }
   },
   "PublicContact": {
     "meta": {
-      "title": "Contact us | Primary Advantage",
-      "description": "Contact Reading Advantage about Primary Advantage: a free trial or a demo for your school, or Tutor Advantage classes for your child."
+      "title": "ติดต่อเรา | Primary Advantage",
+      "description": "ติดต่อ Reading Advantage เรื่อง Primary Advantage ขอทดลองใช้ฟรีหรือชมการสาธิตสำหรับโรงเรียนของคุณ หรือสอบถามเรื่องคลาส Tutor Advantage สำหรับลูกของคุณ"
     },
-    "title": "Contact us",
-    "intro": "Schools can ask for a free trial or a demo. Families can ask about Tutor Advantage classes. Send us a message on LINE or Facebook, call us, or send an email.",
+    "title": "ติดต่อเรา",
+    "intro": "โรงเรียนที่อยากทดลองใช้ฟรีหรือชมการสาธิต และครอบครัวที่สนใจคลาส Tutor Advantage ติดต่อเราได้เลย ส่งข้อความทาง LINE หรือ Facebook โทรหาเรา หรือส่งอีเมลมา",
     "line": "LINE Official Account",
     "lineQrAlt": "QR code for the Reading Advantage LINE Official Account",
     "facebook": "Facebook",
-    "phone": "Phone",
-    "email": "Email"
+    "phone": "โทรศัพท์",
+    "email": "อีเมล"
   },
   "PublicBooks": {
     "meta": {
-      "title": "Our books | Primary Advantage",
-      "description": "The Primary Advantage workbook series: Origins, Quest, and Adventure. Written and edited by the Reading Advantage team in Khon Kaen."
+      "title": "หนังสือของเรา | Primary Advantage",
+      "description": "หนังสือแบบฝึกหัดชุด Primary Advantage ได้แก่ Origins, Quest และ Adventure เขียนและตรวจแก้โดยทีม Reading Advantage ในขอนแก่น"
     },
-    "title": "Our books",
-    "intro": "Primary Advantage is a series of printed English workbooks for grades 3–6. Each book has 14 lessons, and the app has the same lessons. The series follows the CEFR levels.",
+    "title": "หนังสือของเรา",
+    "intro": "Primary Advantage คือชุดหนังสือแบบฝึกหัดภาษาอังกฤษฉบับพิมพ์สำหรับ ป.3–ป.6 แต่ละเล่มมี 14 บทเรียน และแอปมีบทเรียนเดียวกัน หนังสือทั้งชุดเรียงตามระดับ CEFR",
     "series": {
       "origins": {
         "title": "Primary Advantage Origins",
@@ -4341,8 +4341,8 @@
       }
     },
     "team": {
-      "title": "Who makes the books",
-      "body": "The Reading Advantage team in Khon Kaen writes and edits every book. The founders lead the team: Phikul Phookathin (President; M.Ed., Educational Leadership) and Daniel Bo (Product Manager). Together they have 40 years of teaching experience."
+      "title": "ผู้จัดทำหนังสือ",
+      "body": "ทีม Reading Advantage ในขอนแก่นเขียนและตรวจแก้หนังสือทุกเล่ม ผู้ก่อตั้งเป็นผู้นำทีม ได้แก่ พิกุล ภูกะฐิน (ประธานบริษัท, M.Ed. สาขาภาวะผู้นำทางการศึกษา) และ Daniel Bo (ผู้จัดการผลิตภัณฑ์) ทั้งสองมีประสบการณ์การสอนรวมกัน 40 ปี"
     },
     "mockupAlt": "The cover of the Primary Advantage Origins 3.2 workbook",
     "covers": {
