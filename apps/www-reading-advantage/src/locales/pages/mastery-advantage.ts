@@ -151,28 +151,6 @@ export const en = {
             },
         },
     },
-    powersEveryProduct: {
-        eyebrow: "Where it runs",
-        title: "Live in CodeCamp Advantage. Entering Primary Advantage.",
-        description:
-            "Mastery Advantage runs in production for CodeCamp Advantage. It is entering Primary Advantage through tagged content. Our live product lines are Primary Advantage, Reading Advantage, and CodeCamp Advantage.",
-        cards: {
-            codecamp: {
-                status: "Live",
-                logoAlt: "CodeCamp Advantage logo",
-                description: "Mastery Advantage runs in production for CodeCamp Advantage.",
-            },
-            primary: {
-                status: "Entering",
-                logoAlt: "Primary Advantage logo",
-                description: "Entering through tagged content. Shadow mode runs in semester 2 2026.",
-            },
-            reading: {
-                logoAlt: "Reading Advantage logo",
-                description: "Rolling out to all of our products.",
-            },
-        },
-    },
     cta: {
         eyebrow: "See it in action",
         title: "Twenty minutes. Your students' data, on your screen.",
@@ -335,28 +313,6 @@ export const th = {
             },
         },
     },
-    powersEveryProduct: {
-        eyebrow: "ใช้งานที่ไหนบ้าง",
-        title: "ใช้งานจริงใน CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage",
-        description:
-            "Mastery Advantage ทำงานในระบบจริงของ CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage ผ่านเนื้อหาที่ติดแท็ก สายผลิตภัณฑ์ที่เปิดใช้งานแล้วคือ Primary Advantage, Reading Advantage และ CodeCamp Advantage",
-        cards: {
-            codecamp: {
-                status: "ใช้งานจริง",
-                logoAlt: "โลโก้ CodeCamp Advantage",
-                description: "Mastery Advantage ทำงานในระบบจริงของ CodeCamp Advantage",
-            },
-            primary: {
-                status: "กำลังเข้าสู่",
-                logoAlt: "โลโก้ Primary Advantage",
-                description: "กำลังเข้าสู่ผ่านเนื้อหาที่ติดแท็ก โหมดเงา (shadow mode) ทำงานในภาคเรียนที่ 2 ปี 2026",
-            },
-            reading: {
-                logoAlt: "โลโก้ Reading Advantage",
-                description: "กำลังทยอยนำไปใช้กับผลิตภัณฑ์ทั้งหมดของเรา",
-            },
-        },
-    },
     cta: {
         eyebrow: "ดูการทำงานจริง",
         title: "ยี่สิบนาที ข้อมูลนักเรียนของคุณ บนหน้าจอของคุณ",
@@ -516,29 +472,6 @@ export const zh = {
             proficiency: {
                 title: "熟练度评估",
                 description: "熟练度通过学生交互持续测量。每次响应都会更新系统对技能熟练度的估计，提供学生进度的实时可见性。",
-            },
-        },
-    },
-    powersEveryProduct: {
-        eyebrow: "应用范围",
-        title: "已在 CodeCamp Advantage 中上线，正进入 Primary Advantage。",
-        description:
-            "Mastery Advantage 已在 CodeCamp Advantage 的生产环境中运行，并正通过已标记的内容进入 Primary Advantage。我们已上线的产品线是 Primary Advantage、Reading Advantage 和 CodeCamp Advantage。",
-        cards: {
-            codecamp: {
-                status: "已上线",
-                logoAlt: "CodeCamp Advantage 标志",
-                description: "Mastery Advantage 已在 CodeCamp Advantage 的生产环境中运行。",
-            },
-            primary: {
-                status: "正在进入",
-                logoAlt: "Primary Advantage 标志",
-                description: "正通过已标记的内容进入。影子模式在 2026 年第二学期运行。自适应功能的目标时间是 2027 年 5 月。",
-            },
-            reading: {
-                status: "暂未",
-                logoAlt: "Reading Advantage 标志",
-                description: "目前 Reading Advantage 中没有。它将在 Primary Advantage 之后跟进，暂无日期。",
             },
         },
     },

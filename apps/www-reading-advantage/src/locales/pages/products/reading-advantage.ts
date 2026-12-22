@@ -85,7 +85,6 @@ export const en = {
     description:
       "Reading Advantage uses the extensive-reading methodology that controlled research has found effective. Results vary with implementation quality and reading volume.",
     stats: [
-      { value: "10,000+", label: "Articles in the Library" },
       { value: "18", label: "CEFR-Aligned Levels" },
       { value: "AI", label: "Reading Assistant" },
     ],
@@ -289,7 +288,6 @@ export const th = {
     description:
       "Reading Advantage ใช้วิธีการอ่านเชิงขยายที่งานวิจัยแบบควบคุมพบว่ามีประสิทธิภาพ ผลลัพธ์ขึ้นอยู่กับคุณภาพการนำไปใช้และปริมาณการอ่าน",
     stats: [
-      { value: "10,000+", label: "บทความในคลัง" },
       { value: "18", label: "ระดับที่สอดคล้องกับ CEFR" },
       { value: "AI", label: "ผู้ช่วยการอ่าน" },
     ],
@@ -484,7 +482,6 @@ export const zh = {
     description:
       "Reading Advantage 采用经对照研究证明有效的泛读方法。结果取决于实施质量和阅读量。",
     stats: [
-      { value: "10,000+", label: "文章库文章数" },
       { value: "18", label: "与 CEFR 对齐的级别" },
       { value: "AI", label: "阅读助手" },
     ],

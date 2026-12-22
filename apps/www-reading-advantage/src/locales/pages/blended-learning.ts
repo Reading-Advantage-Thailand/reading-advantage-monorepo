@@ -73,7 +73,7 @@ export const en = {
     },
     cta: {
         title: "Ready to Empower Your Teachers?",
-        description: "Blended Learning is available now. Request information to see how workbooks and the app work together in your school.",
+        description: "Request information to see how workbooks and the app work together in your school.",
         button1: "Get Started",
         button2: "Talk to Us",
     },
@@ -154,7 +154,7 @@ export const th = {
     },
     cta: {
         title: "พร้อมที่จะมอบพลังให้ครูของคุณหรือยัง?",
-        description: "Blended Learning พร้อมให้บริการแล้ว ขอข้อมูลเพื่อดูว่าหนังสือแบบฝึกหัดและแอปทำงานร่วมกันในโรงเรียนของคุณอย่างไร",
+        description: "ขอข้อมูลเพื่อดูว่าหนังสือแบบฝึกหัดและแอปทำงานร่วมกันในโรงเรียนของคุณอย่างไร",
         button1: "เริ่มต้นใช้งาน",
         button2: "พูดคุยกับเรา",
     },
@@ -235,7 +235,7 @@ export const zh = {
     },
     cta: {
         title: "准备好赋能您的教师了吗？",
-        description: "混合学习现已提供。欢迎咨询，了解练习册与应用程序如何在您的学校协同使用。",
+        description: "欢迎咨询，了解练习册与应用程序如何在您的学校协同使用。",
         button1: "开始使用",
         button2: "联系我们",
     },

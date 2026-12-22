@@ -39,7 +39,6 @@ export const en = {
                 1: "Mastery Advantage engine: Knowledge Space Theory and FSRS spaced repetition",
                 2: "Learning analytics for teachers and tutors",
                 3: "CEFR-aligned reading levels",
-                4: "Live in CodeCamp Advantage, entering Primary Advantage through tagged content",
             },
         },
         impact: {
@@ -157,7 +156,6 @@ export const th = {
                 1: "เครื่องยนต์ Mastery Advantage ใช้ทฤษฎีปริภูมิความรู้และการทบทวนแบบ FSRS",
                 2: "การวิเคราะห์การเรียนรู้สำหรับครูและติวเตอร์",
                 3: "ระดับการอ่านที่สอดคล้อง CEFR",
-                4: "ใช้งานจริงใน CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage ผ่านเนื้อหาที่ติดแท็ก",
             },
         },
         impact: {
@@ -275,7 +273,6 @@ export const zh = {
                 1: "Mastery Advantage 引擎：知识空间理论与 FSRS 间隔重复",
                 2: "面向教师和导师的学习分析",
                 3: "符合 CEFR 的阅读级别",
-                4: "已用于 CodeCamp Advantage，正通过标记内容进入 Primary Advantage",
             },
         },
         impact: {
@@ -331,7 +328,7 @@ export const zh = {
         },
         positioning: {
             title: "我们的方法",
-            description: "我们通过两个渠道销售同样的纸质书。Tutor Advantage 面向家庭：本地导师教授一个课程包，即一本练习册。Blended Learning 面向学校：练习册、应用和教师培训。到 2027 年 5 月，我们的重点是 Tutor Advantage。",
+            description: "我们通过两个渠道销售同样的纸质书。Tutor Advantage 面向家庭：本地导师教授一个课程包，即一本练习册。Blended Learning 面向学校：练习册、应用和教师培训。",
         },
         cta: {
             title: "想了解更多吗？",

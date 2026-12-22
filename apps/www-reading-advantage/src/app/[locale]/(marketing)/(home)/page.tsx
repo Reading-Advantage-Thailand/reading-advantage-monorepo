@@ -154,11 +154,7 @@ export default async function Home({
                 </Link>
               </div>
 
-              <dl className="mt-14 grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-site-border max-w-xl">
-                <div>
-                  <dd className="text-3xl md:text-4xl font-semibold tracking-tight text-black">3</dd>
-                  <dt className="text-xs text-site-body mt-2 leading-snug">{t("hero.stats.products")}</dt>
-                </div>
+              <dl className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 pt-8 border-t border-site-border max-w-xl">
                 <div>
                   <dd className="text-3xl md:text-4xl font-semibold tracking-tight text-black">14</dd>
                   <dt className="text-xs text-site-body mt-2 leading-snug">{t("v2.hero.stats.lessons")}</dt>
@@ -331,9 +327,6 @@ export default async function Home({
             className="mb-14"
           />
 
-          <h3 className="mb-2 text-sm font-semibold uppercase tracking-eyebrow text-black">
-            {t("v2.products.liveLabel")}
-          </h3>
           <p className="mb-6 max-w-2xl text-sm leading-relaxed text-site-body">
             {t("v2.products.liveNote")}
           </p>

@@ -149,7 +149,7 @@ export default async function AboutPage() {
                   {t("sections.technology.title")}
                 </h3>
                 <ul className="space-y-3">
-                  {([0, 1, 2, 3, 4] as const).map((i) => (
+                  {([0, 1, 2, 3] as const).map((i) => (
                     <li
                       key={i}
                       className="flex items-start gap-3 text-site-body"

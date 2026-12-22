@@ -78,6 +78,7 @@ export default async function ReadingAdvantage() {
       <HeroSection
         height="medium"
         alignment="left"
+        className="[&_h1]:text-white"
         title={t("hero.title")}
         description={`${t("hero.subtitle")} ${t("hero.description")}`}
         ctaButton={{
@@ -451,21 +452,13 @@ export default async function ReadingAdvantage() {
                 value={t("resultsSection.stats.0.value")}
                 label={t("resultsSection.stats.0.label")}
                 variant="sky"
-                size="lg"
-                data-testid="stat-pill"
-                className="md:-translate-y-4"
-              />
-              <FloatingPill
-                value={t("resultsSection.stats.1.value")}
-                label={t("resultsSection.stats.1.label")}
-                variant="sky"
                 size="md"
                 data-testid="stat-pill"
                 className="md:translate-y-6"
               />
               <FloatingPill
-                value={t("resultsSection.stats.2.value")}
-                label={t("resultsSection.stats.2.label")}
+                value={t("resultsSection.stats.1.value")}
+                label={t("resultsSection.stats.1.label")}
                 variant="sky"
                 size="lg"
                 data-testid="stat-pill"

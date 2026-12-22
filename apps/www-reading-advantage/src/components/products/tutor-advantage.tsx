@@ -37,20 +37,15 @@ export default async function TutorAdvantage() {
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
         {/* Main glass card */}
         <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-700">
-          <div className="relative bg-white/20 backdrop-blur-lg rounded-3xl p-10 border border-white/30 shadow-2xl">
-            {/* Logo section */}
-            <div className="flex justify-center mb-8 relative z-10 animate-in fade-in zoom-in-95 duration-500 delay-100">
-              <div className="relative w-40 h-40">
-                <div className="absolute inset-0 bg-gradient-to-br from-white/30 to-transparent rounded-3xl blur-2xl" />
-                <Image
-                  src={siteLogos.tutor.square}
-                  alt="Tutor Advantage"
-                  fill
-                  sizes="10rem"
-                  className="relative z-10 object-contain"
-                />
-              </div>
-            </div>
+          {/* Logo section */}
+          <div className="flex justify-center mb-8 relative z-10 animate-in fade-in zoom-in-95 duration-500 delay-100">
+            <Image
+              src={siteLogos.tutor.color}
+              alt="Tutor Advantage"
+              width={240}
+              height={60}
+              className="h-16 w-auto"
+            />
           </div>
 
           {/* Heading */}
@@ -128,9 +123,6 @@ export default async function TutorAdvantage() {
               {t("joinCaption")}
             </p>
           </div>
-
-          {/* Decorative gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-3xl pointer-events-none" />
         </div>
       </div>
     </section>

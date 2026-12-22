@@ -96,7 +96,7 @@ const PRODUCT_BLOCKS = [
   { name: "Reading", testId: "product-block-readingAdvantage" },
 ] as const;
 
-const TUTOR_SECTION_LOGO_SELECTOR = 'img[src*="/square/tutor-advantage.svg"]';
+const TUTOR_SECTION_LOGO_SELECTOR = 'img[src*="/horizontal/tutor-advantage.svg"]';
 
 interface PagePhoto {
   mark: string;

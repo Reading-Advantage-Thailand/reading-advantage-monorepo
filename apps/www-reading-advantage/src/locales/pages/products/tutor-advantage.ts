@@ -105,9 +105,9 @@ export const en = {
         ]
     },
     books: {
-        "eyebrow": "On sale now",
-        "heading": "Three books on sale",
-        "description": "One class package covers one workbook. More books go on sale when each book is printed.",
+        "eyebrow": "The books",
+        "heading": "Choose the book for your child's level",
+        "description": "One class package covers one workbook.",
         "items": [
             {
                 "name": "Primary Advantage Origins 2",
@@ -223,8 +223,8 @@ export const en = {
                 "answer": "One class package is one printed workbook, taught by a local tutor to a small group. It is about 22–23 hours of teaching. Class packages start from 3,000 baht, and the price adapts to the market."
             },
             {
-                "question": "Which books are on sale?",
-                "answer": "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2. Each level goes on sale when its book is printed."
+                "question": "Which books can my child use?",
+                "answer": "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2."
             },
             {
                 "question": "Is Tutor Advantage an AI tutor app?",
@@ -248,44 +248,8 @@ export const en = {
         "eyebrow": "The basics"
     },
     platformAlt: "Tutor Advantage workbook and class materials",
-    valuePropositions: {
-        features: [
-            {
-                title: "One Class Package, One Workbook",
-                icon: "📚",
-                points: [
-                    "Each class package covers one printed workbook of 14 lessons, taught by a local tutor.",
-                    "Class packages start from 3,000 baht. The price adapts to the market.",
-                    "Tutor Advantage delivers the 13 printed workbook steps as 18 class phases.",
-                ],
-            },
-            {
-                title: "Three Books on Sale",
-                icon: "📖",
-                points: [
-                    "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2.",
-                    "More books go on sale when each book is printed.",
-                    "Books name their CEFR level, and the active program stops at A2.",
-                ],
-            },
-            {
-                title: "A Tutor-Led Class Network",
-                icon: "👩‍🏫",
-                points: [
-                    "Local tutors teach the classes and the company provides the books.",
-                    "Tutors earn commission under a unilevel commission model.",
-                    "Tutors teach the same printed books that schools use in Blended Learning.",
-                ],
-            },
-        ],
-    },
-    steps: [
-            { title: "Choose", description: "Choose a workbook from the three books on sale." },
-            { title: "Learn", description: "A local tutor teaches the 14 lessons in the class package." },
-            { title: "Practice", description: "Students practice speaking with Reedy on the lessons they finished." },
-    ],
     stats: [
-            { value: "3", label: "Books on sale" },
+            { value: "18", label: "Phases in each class" },
             { value: "3,000", label: "Baht, from, per class package" },
             { value: "14", label: "Lessons in each workbook" },
     ],
@@ -328,7 +292,6 @@ export const en = {
         platformFeatures: "WHAT YOU GET",
         trustedByEducators: "THE BASICS",
         readyToStart: "READY TO START?",
-        cefrCoverage: "Books on sale",
         launchingSoon: "Baht per class package",
         poweredLearning: "Lessons per workbook",
     },
@@ -441,9 +404,9 @@ export const th = {
         ]
     },
     books: {
-        "eyebrow": "วางจำหน่ายแล้ว",
-        "heading": "หนังสือสามเล่มที่วางจำหน่าย",
-        "description": "หนึ่งแพ็กเกจคลาสใช้หนึ่งเวิร์กบุ๊ก หนังสือเล่มใหม่จะเปิดขายเมื่อพิมพ์เสร็จ",
+        "eyebrow": "หนังสือ",
+        "heading": "เลือกหนังสือให้ตรงกับระดับของลูกคุณ",
+        "description": "หนึ่งแพ็กเกจคลาสใช้หนึ่งเวิร์กบุ๊ก",
         "items": [
             {
                 "name": "Primary Advantage Origins 2",
@@ -559,8 +522,8 @@ export const th = {
                 "answer": "หนึ่งแพ็กเกจคลาสคือเวิร์กบุ๊กที่พิมพ์เป็นเล่มหนึ่งเล่ม สอนโดยติวเตอร์ในพื้นที่ให้กลุ่มเล็ก ใช้เวลาสอนประมาณ 22–23 ชั่วโมง ราคาเริ่มต้น 3,000 บาท และปรับตามตลาด"
             },
             {
-                "question": "ตอนนี้มีหนังสือเล่มไหนวางจำหน่าย",
-                "answer": "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 2 แต่ละระดับจะเปิดขายเมื่อหนังสือพิมพ์เสร็จ"
+                "question": "ลูกของฉันใช้หนังสือเล่มไหนได้บ้าง",
+                "answer": "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 2"
             },
             {
                 "question": "Tutor Advantage เป็นแอปติวเตอร์ AI หรือไม่",
@@ -584,44 +547,8 @@ export const th = {
         "eyebrow": "ข้อมูลพื้นฐาน"
     },
     platformAlt: "เวิร์กบุ๊กและสื่อการสอนของ Tutor Advantage",
-    valuePropositions: {
-        features: [
-            {
-                title: "หนึ่งแพ็กเกจคลาส หนึ่งเวิร์กบุ๊ก",
-                icon: "📚",
-                points: [
-                    "แต่ละแพ็กเกจคลาสใช้เวิร์กบุ๊กที่พิมพ์เป็นเล่มหนึ่งเล่ม 14 บทเรียน สอนโดยติวเตอร์ในพื้นที่",
-                    "แพ็กเกจคลาสเริ่มต้น 3,000 บาท ราคาปรับตามตลาด",
-                    "Tutor Advantage สอน 13 ขั้นตอนของเวิร์กบุ๊กเป็น 18 ช่วงในคลาส",
-                ],
-            },
-            {
-                title: "หนังสือสามเล่มที่วางจำหน่าย",
-                icon: "📖",
-                points: [
-                    "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 2",
-                    "หนังสือเล่มใหม่จะเปิดขายเมื่อพิมพ์เสร็จ",
-                    "หนังสือระบุระดับ CEFR และโปรแกรมที่ใช้งานอยู่ครอบคลุมถึงระดับ A2",
-                ],
-            },
-            {
-                title: "เครือข่ายคลาสที่สอนโดยติวเตอร์",
-                icon: "👩‍🏫",
-                points: [
-                    "ติวเตอร์ในพื้นที่เป็นผู้สอน และบริษัทจัดหาหนังสือให้",
-                    "ติวเตอร์ได้รับค่าคอมมิชชันตามโมเดลคอมมิชชันแบบยูนิเลเวล",
-                    "ติวเตอร์สอนจากหนังสือเล่มเดียวกับที่โรงเรียนใช้ใน Blended Learning",
-                ],
-            },
-        ],
-    },
-    steps: [
-            { title: "เลือก", description: "เลือกเวิร์กบุ๊กจากหนังสือสามเล่มที่วางจำหน่าย" },
-            { title: "เรียน", description: "ติวเตอร์ในพื้นที่สอน 14 บทเรียนในแพ็กเกจคลาส" },
-            { title: "ฝึก", description: "นักเรียนฝึกพูดกับ Reedy ในบทเรียนที่เรียนจบแล้ว" },
-    ],
     stats: [
-            { value: "3", label: "หนังสือที่วางจำหน่าย" },
+            { value: "18", label: "ช่วงการเรียนในแต่ละคลาส" },
             { value: "3,000", label: "บาท เริ่มต้นต่อแพ็กเกจคลาส" },
             { value: "14", label: "บทเรียนในเวิร์กบุ๊กแต่ละเล่ม" },
     ],
@@ -664,7 +591,6 @@ export const th = {
         platformFeatures: "สิ่งที่คุณได้รับ",
         trustedByEducators: "ข้อมูลพื้นฐาน",
         readyToStart: "พร้อมเริ่มต้น?",
-        cefrCoverage: "หนังสือที่วางจำหน่าย",
         launchingSoon: "บาทต่อแพ็กเกจคลาส",
         poweredLearning: "บทเรียนต่อเวิร์กบุ๊ก",
     },
@@ -777,9 +703,9 @@ export const zh = {
         ]
     },
     books: {
-        "eyebrow": "现已在售",
-        "heading": "三本在售图书",
-        "description": "一个课程包对应一本练习册。每本新书印刷完成后即开始销售。",
+        "eyebrow": "The books",
+        "heading": "在售图书",
+        "description": "一个课程包对应一本练习册。",
         "items": [
             {
                 "name": "Primary Advantage Origins 2",
@@ -899,7 +825,7 @@ export const zh = {
             },
             {
                 "question": "目前在售哪些图书？",
-                "answer": "Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 2。每个级别在其图书印刷完成后开始销售。"
+                "answer": "Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 2。"
             },
             {
                 "question": "Tutor Advantage 是 AI 导师应用吗？",
@@ -923,44 +849,8 @@ export const zh = {
         "eyebrow": "基本信息"
     },
     platformAlt: "Tutor Advantage 练习册与课堂材料",
-    valuePropositions: {
-        features: [
-            {
-                title: "一个课程包，一本练习册",
-                icon: "📚",
-                points: [
-                    "每个课程包对应一本印刷练习册（14 节课），由本地导师讲授。",
-                    "课程包 3,000 泰铢起，价格随市场调整。",
-                    "Tutor Advantage 把练习册的 13 个印刷步骤分为 18 个课堂阶段。",
-                ],
-            },
-            {
-                title: "三本在售图书",
-                icon: "📖",
-                points: [
-                    "Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 2。",
-                    "每本新书印刷完成后即开始销售。",
-                    "图书标明 CEFR 级别，目前的教学范围到 A2 为止。",
-                ],
-            },
-            {
-                title: "导师授课的班级网络",
-                icon: "👩‍🏫",
-                points: [
-                    "本地导师负责授课，公司提供图书。",
-                    "导师按多级（unilevel）佣金模式获得佣金。",
-                    "导师使用与学校 Blended Learning 相同的印刷图书授课。",
-                ],
-            },
-        ],
-    },
-    steps: [
-            { title: "选择", description: "从三本在售图书中选择一本练习册。" },
-            { title: "学习", description: "本地导师在课程包内讲授 14 节课。" },
-            { title: "练习", description: "学生在已完成的课程上与 Reedy 练习口语。" },
-    ],
     stats: [
-            { value: "3", label: "本在售图书" },
+            { value: "18", label: "Phases in each class" },
             { value: "3,000", label: "泰铢起，每个课程包" },
             { value: "14", label: "每本练习册的课时" },
     ],
@@ -1003,7 +893,6 @@ export const zh = {
         platformFeatures: "包含内容",
         trustedByEducators: "基本信息",
         readyToStart: "准备好开始了吗？",
-        cefrCoverage: "本在售图书",
         launchingSoon: "泰铢，每个课程包",
         poweredLearning: "每本练习册的课时",
     },

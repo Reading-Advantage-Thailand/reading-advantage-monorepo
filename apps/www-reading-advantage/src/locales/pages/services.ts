@@ -10,7 +10,7 @@ export const en = {
   services: [
     {
       name: "Blended Learning Model",
-      status: "",
+      status: "Your school gets a program your teachers teach from the printed book and the app.",
       statusBadge: "",
       description:
         "Printed workbooks plus the app, with teacher training, for Thai classrooms.",
@@ -46,7 +46,7 @@ export const en = {
     },
     {
       name: "Onboarding & Setup",
-      status: "",
+      status: "Your school gets a complete start with account setup, enrollment, training, and ongoing support.",
       statusBadge: "",
       description:
         "Comprehensive implementation support with defined setup and review steps.",
@@ -64,7 +64,7 @@ export const en = {
     },
     {
       name: "Free English Reading Assembly",
-      status: "",
+      status: "Your students get games, songs, competitions, and prizes at an English reading assembly.",
       statusBadge: "",
       description:
         "Bring excitement to your school with our free 1-hour English reading assembly! Students enjoy games, songs, competitions, and prizes while discovering the joy of reading in English.",
@@ -99,7 +99,7 @@ export const th = {
   services: [
     {
       name: "รูปแบบการเรียนแบบผสมผสาน",
-      status: "",
+      status: "โรงเรียนของคุณได้รับโปรแกรมที่ครูสอนด้วยหนังสือแบบฝึกหัดฉบับพิมพ์และแอป",
       statusBadge: "",
       description:
         "หนังสือแบบฝึกหัดที่พิมพ์เป็นเล่มคู่กับแอป พร้อมการอบรมครู สำหรับห้องเรียนไทย",
@@ -135,7 +135,7 @@ export const th = {
     },
     {
       name: "การฝึกอบรมและการตั้งค่า",
-      status: "",
+      status: "โรงเรียนของคุณเริ่มต้นได้ครบทุกอย่าง ทั้งการตั้งค่าบัญชี การลงทะเบียน การอบรมครู และการสนับสนุนอย่างต่อเนื่อง",
       statusBadge: "",
       description:
         "การสนับสนุนการนำไปใช้งานแบบครบถ้วนพร้อมขั้นตอนการตั้งค่าและทบทวนที่ชัดเจน",
@@ -153,7 +153,7 @@ export const th = {
     },
     {
       name: "กิจกรรมส่งเสริมการอ่านภาษาอังกฤษ\nFree English Reading Assembly",
-      status: "",
+      status: "นักเรียนของคุณได้เล่นเกม ร้องเพลง แข่งขัน และรับรางวัลในกิจกรรมการอ่านภาษาอังกฤษของโรงเรียน",
       statusBadge: "",
       description:
         "กิจกรรมส่งเสริมการอ่านภาษาอังกฤษ 1 ชั่วโมง ฟรี! นักเรียนสนุกกับเกม เพลง การแข่งขัน พร้อมรับของรางวัล",

@@ -67,7 +67,7 @@ export const en = {
   },
   engine: {
     heading: "One engine, growing across the curriculum",
-    body: "Mastery Advantage combines Knowledge Space Theory and FSRS spaced repetition. It runs in production in CodeCamp Advantage and is entering Primary Advantage through tagged content.",
+    body: "Mastery Advantage combines Knowledge Space Theory and FSRS spaced repetition.",
   },
   blended: {
     heading: "The book stays in the lesson",
@@ -176,7 +176,7 @@ export const th = {
   },
   engine: {
     heading: "หนึ่งเอนจินที่เติบโตไปพร้อมกับหลักสูตร",
-    body: "Mastery Advantage ผสานทฤษฎีพื้นที่ความรู้ (Knowledge Space Theory) กับระบบทบทวนแบบเว้นระยะ FSRS ปัจจุบันใช้งานจริงใน CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage ผ่านเนื้อหาที่ติดแท็กข้อมูล",
+    body: "Mastery Advantage ผสานทฤษฎีพื้นที่ความรู้ (Knowledge Space Theory) กับระบบทบทวนแบบเว้นระยะ FSRS",
   },
   blended: {
     heading: "เวิร์กบุ๊กยังเป็นส่วนหนึ่งของทุกบทเรียน",

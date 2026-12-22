@@ -110,7 +110,21 @@ function params(locale: Locale): { params: Promise<{ locale: string }> } {
   return { params: Promise.resolve({ locale }) };
 }
 
-beforeEach(() => use("en"));
+beforeEach(() => {
+  use("en");
+  window.HTMLMediaElement.prototype.play = vi.fn(async () => {});
+  window.HTMLMediaElement.prototype.pause = vi.fn();
+  window.matchMedia = vi.fn(() => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  })) as unknown as typeof window.matchMedia;
+  window.IntersectionObserver = class {
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
+  } as unknown as typeof window.IntersectionObserver;
+});
 
 afterEach(() => {
   cleanup();
@@ -174,7 +188,8 @@ describe("R2.1 the books section of the Tutor page", () => {
   it.each(LOCALES)("%s page draws the value 18 once in the facts", async (locale) => {
     use(locale);
     const { container } = render(await TutorAdvantage(params(locale)));
-    const values = [...container.querySelectorAll("dd")].map((element) => element.textContent);
+    const facts = container.querySelector("dl") as HTMLElement;
+    const values = [...facts.querySelectorAll("dd")].map((element) => element.textContent);
     expect(values).toEqual(["18", "3,000", "14"]);
     expect(container.textContent).not.toContain("pages.products");
   });

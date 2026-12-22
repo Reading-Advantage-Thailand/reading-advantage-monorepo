@@ -54,14 +54,14 @@ export const th = {
         primary: {
             title: "Primary Advantage",
             gradeRange: "ประถมศึกษาตอนปลาย (ป.3-ป.6)",
-            description: "เร่งการอ่านคล่องด้วยคลังเนื้อหา FICTION และ Non-Fiction แบบแบ่งระดับ มีสื่อสองภาษาและเวิร์กบุ๊กที่พิมพ์เป็นเล่ม Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4",
+            description: "เร่งการอ่านคล่องด้วยคลังเนื้อหา FICTION และ Non-Fiction แบบแบ่งระดับ มีสื่อสองภาษาและเวิร์กบุ๊กที่พิมพ์เป็นเล่ม หนังสือ: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2 และ Primary Advantage Quest 4",
             ctaLabel: "ทำความรู้จัก Primary",
             imageAlt: "ปกหนังสือแบบฝึกหัด Primary Advantage Origins 2 ฉบับพิมพ์ พร้อมภาพวาดนักผจญภัยตัวน้อยสองคน",
         },
         reading: {
             title: "Reading Advantage",
             gradeRange: "มัธยมศึกษาตอนต้น-ปลาย (ม.1-ม.6)",
-            description: "เตรียมความพร้อมสู่มหาวิทยาลัยด้วยการฝึกการอ่านเชิงลึก ระบบวิเคราะห์ความก้าวหน้า และแดชบอร์ดสำหรับครู Reading Advantage Origins 2",
+            description: "เตรียมความพร้อมสู่มหาวิทยาลัยด้วยการฝึกการอ่านเชิงลึก ระบบวิเคราะห์ความก้าวหน้า และแดชบอร์ดสำหรับครู หนังสือ: Reading Advantage Origins 2",
             ctaLabel: "เยี่ยมชม Reading",
             imageAlt: "ปกหนังสือแบบฝึกหัด Reading Advantage Origins 2 ฉบับพิมพ์ พร้อมภาพวาดนักเดินทางสองคนที่หน้ากระดานประกาศของหมู่บ้าน",
         },

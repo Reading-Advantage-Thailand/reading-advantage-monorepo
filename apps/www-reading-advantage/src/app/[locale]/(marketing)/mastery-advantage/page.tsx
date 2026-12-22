@@ -11,7 +11,7 @@ import {
   MasteryReviewPanel,
 } from "@/components/marketing/mastery-panels";
 import { SectionHeader } from "@/components/marketing/section-header";
-import { siteLogos, siteVideos } from "@/lib/site-assets";
+import { siteVideos } from "@/lib/site-assets";
 import { buildMarketingMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -58,35 +58,6 @@ export default async function MasteryAdvantagePage() {
     { title: t("technicalOverview.pillars.edgeCalibration.title"), description: t("technicalOverview.pillars.edgeCalibration.description") },
     { title: t("technicalOverview.pillars.placement.title"), description: t("technicalOverview.pillars.placement.description") },
     { title: t("technicalOverview.pillars.proficiency.title"), description: t("technicalOverview.pillars.proficiency.description") },
-  ];
-
-  const runs = [
-    {
-      key: "codecamp",
-      logo: siteLogos.codecamp.color,
-      logoAlt: t("powersEveryProduct.cards.codecamp.logoAlt"),
-      status: t("powersEveryProduct.cards.codecamp.status"),
-      description: t("powersEveryProduct.cards.codecamp.description"),
-      badge: "bg-emerald-100 text-emerald-900",
-      bar: "bg-mastery-mastered",
-    },
-    {
-      key: "primary",
-      logo: siteLogos.primary.color,
-      logoAlt: t("powersEveryProduct.cards.primary.logoAlt"),
-      status: t("powersEveryProduct.cards.primary.status"),
-      description: t("powersEveryProduct.cards.primary.description"),
-      badge: "bg-amber-100 text-amber-800",
-      bar: "bg-mastery-ready",
-    },
-    {
-      key: "reading",
-      logo: siteLogos.reading.color,
-      logoAlt: t("powersEveryProduct.cards.reading.logoAlt"),
-      description: t("powersEveryProduct.cards.reading.description"),
-      badge: "bg-site-border text-slate-800",
-      bar: "bg-site-navy",
-    },
   ];
 
   const graphLabels = graphLabelsFrom((key, values) => t(key as never, values as never));
@@ -246,34 +217,6 @@ export default async function MasteryAdvantagePage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* WHERE IT RUNS */}
-      <section className="border-y border-site-border bg-white py-24 md:py-32">
-        <div className="container mx-auto max-w-6xl px-4">
-          <SectionHeader
-            eyebrow={t("powersEveryProduct.eyebrow")}
-            title={t("powersEveryProduct.title")}
-            description={t("powersEveryProduct.description")}
-            className="mb-14"
-          />
-          <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
-            {runs.map((run) => (
-              <li key={run.key} className="flex flex-col overflow-hidden rounded-2xl border border-site-border bg-site-page">
-                <div className={`h-1.5 ${run.bar}`} />
-                <div className="flex flex-1 flex-col gap-5 p-7">
-                  <div className="flex items-center justify-between gap-3">
-                    <img src={run.logo} alt={run.logoAlt} className="h-12 w-auto max-w-3/5" />
-                    {"status" in run && run.status ? (
-                      <span className={`rounded-full px-3 py-1 text-xs font-semibold ${run.badge}`}>{run.status}</span>
-                    ) : null}
-                  </div>
-                  <p className="text-sm leading-relaxed text-site-body">{run.description}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

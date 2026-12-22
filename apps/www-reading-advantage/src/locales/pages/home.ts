@@ -13,7 +13,7 @@ export const en = {
             channel: "Channel for families",
             imageAlt: "A tutor and a small group of students work together on a printed workbook.",
             bookAlt: "A printed Primary Advantage workbook open on a table.",
-            booksLabel: "On sale now",
+            booksLabel: "The books",
             priceLabel: "Class package from",
             price: "3,000 baht",
             priceNote: "One class package covers one workbook. The price adapts to the market.",
@@ -29,7 +29,6 @@ export const en = {
             eyebrowStep: "Step",
         },
         products: {
-            liveLabel: "Live now",
             liveNote: "The same printed books reach students through two channels: Tutor Advantage for families and Blended Learning for schools.",
             cta: "View product",
             primary: {
@@ -61,11 +60,10 @@ export const en = {
         eyebrow: "Mastery Advantage · The Adaptive Engine",
         title: "One engine behind every workbook. Every student on their own path to mastery.",
         description:
-            "Mastery Advantage is the KST + FSRS engine behind our workbooks and apps. It is live in CodeCamp Advantage and entering Primary Advantage through tagged content. It maps skills, schedules reviews, and shows what each student needs next.",
+            "Mastery Advantage is the KST + FSRS engine behind our workbooks and apps. It maps skills, schedules reviews, and shows what each student needs next.",
         cta: "Book a 20-min demo",
         secondaryCta: "See the engine",
         stats: {
-            products: "Live product lines",
             skills: "Skill graph in motion",
             engine: "KST + SRS engine",
         },
@@ -102,9 +100,9 @@ export const en = {
     },
     suite: {
         eyebrow: "The suite",
-        title: "Three live product lines. More on the roadmap.",
+        title: "One family of books and apps.",
         description:
-            "Primary Advantage, Reading Advantage, and CodeCamp Advantage are live. Mastery Advantage runs in CodeCamp Advantage and is entering Primary Advantage through tagged content. In the 2027 school year, Thai primary schools open Science Advantage, Math Advantage, and Zhongwen Advantage: workbooks and apps. STEM Advantage is planned. The first Storytime Advantage unit is available now.",
+            "The family starts with Storytime Advantage in Anuban 2 and goes on through Primary Advantage and Reading Advantage to CodeCamp Advantage. In the 2027 school year, Thai primary schools open Science Advantage, Math Advantage, and Zhongwen Advantage: workbooks and apps.",
     },
     mission: {
         title: "Student Success Is Our Mission",
@@ -238,7 +236,7 @@ export const th = {
             channel: "ช่องทางสำหรับครอบครัว",
             imageAlt: "ติวเตอร์และนักเรียนกลุ่มเล็กเรียนด้วยกันจากสมุดงานที่พิมพ์",
             bookAlt: "สมุดงาน Primary Advantage ที่พิมพ์แล้ววางเปิดอยู่บนโต๊ะ",
-            booksLabel: "วางจำหน่ายแล้ว",
+            booksLabel: "หนังสือ",
             priceLabel: "แพ็กเกจคลาสเริ่มต้น",
             price: "3,000 บาท",
             priceNote: "หนึ่งแพ็กเกจคลาสครอบคลุมสมุดงานหนึ่งเล่ม ราคาปรับตามตลาด",
@@ -254,7 +252,6 @@ export const th = {
             eyebrowStep: "ขั้นที่",
         },
         products: {
-            liveLabel: "เปิดใช้งานแล้ว",
             liveNote: "สมุดงานเล่มเดียวกันถึงนักเรียนผ่านสองช่องทาง: Tutor Advantage สำหรับครอบครัว และ Blended Learning สำหรับโรงเรียน",
             cta: "ดูผลิตภัณฑ์",
             primary: {
@@ -286,11 +283,10 @@ export const th = {
         eyebrow: "Mastery Advantage · เครื่องยนต์ปรับตัว",
         title: "เครื่องยนต์เดียวเบื้องหลังสมุดงานทุกเล่ม นักเรียนทุกคนอยู่ในเส้นทางสู่ความชำนาญของตัวเอง",
         description:
-            "Mastery Advantage คือเครื่องยนต์ KST + FSRS เบื้องหลังสมุดงานและแอปของเรา ใช้งานจริงแล้วใน CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage ผ่านเนื้อหาที่ติดแท็ก ทำแผนที่ทักษะ จัดตารางทบทวน และแสดงสิ่งที่นักเรียนแต่ละคนต้องการถัดไป",
+            "Mastery Advantage คือเครื่องยนต์ KST + FSRS เบื้องหลังสมุดงานและแอปของเรา ทำแผนที่ทักษะ จัดตารางทบทวน และแสดงสิ่งที่นักเรียนแต่ละคนต้องการถัดไป",
         cta: "จองสาธิต 20 นาที",
         secondaryCta: "ดูเครื่องยนต์",
         stats: {
-            products: "สายผลิตภัณฑ์ที่เปิดใช้งาน",
             skills: "ทักษะที่ทำแผนที่",
             engine: "เครื่องยนต์ KST + SRS",
         },
@@ -327,9 +323,9 @@ export const th = {
     },
     suite: {
         eyebrow: "ชุดผลิตภัณฑ์",
-        title: "สามสายผลิตภัณฑ์ที่เปิดใช้งานแล้ว และอีกหลายสายอยู่ในแผนงาน",
+        title: "หนังสือและแอปที่เรียงต่อกันเป็นชุดเดียว",
         description:
-            "Primary Advantage, Reading Advantage และ CodeCamp Advantage เปิดใช้งานแล้ว Mastery Advantage ทำงานอยู่ใน CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage ผ่านเนื้อหาที่ติดแท็ก Science, Math, Zhongwen และ STEM Advantage อยู่ในแผนงาน หน่วยการเรียนรู้แรกของ Storytime Advantage พร้อมใช้งานแล้ว",
+            "การเรียนเริ่มจาก Storytime Advantage ในชั้นอนุบาล 2 ต่อด้วย Primary Advantage และ Reading Advantage จนถึง CodeCamp Advantage ในปีการศึกษา 2570 โรงเรียนประถมศึกษาไทยจะเปิดใช้ Science Advantage, Math Advantage และ Zhongwen Advantage ทั้งหนังสือแบบฝึกหัดและแอป",
     },
     mission: {
         title: "ภารกิจของเราคือความสำเร็จของนักเรียน",
@@ -463,7 +459,7 @@ export const zh = {
             channel: "面向家庭的渠道",
             imageAlt: "一位导师和一小组学生一起使用纸质练习册学习。",
             bookAlt: "摊开在桌上的 Primary Advantage 纸质练习册。",
-            booksLabel: "现已发售",
+            booksLabel: "The books",
             priceLabel: "课程包起价",
             price: "3,000 泰铢",
             priceNote: "一个课程包对应一本练习册。价格会随市场调整。",
@@ -479,7 +475,6 @@ export const zh = {
             eyebrowStep: "步骤",
         },
         products: {
-            liveLabel: "已上线",
             liveNote: "同一套纸质书通过两个渠道到达学生：面向家庭的 Tutor Advantage 和面向学校的 Blended Learning。",
             cta: "查看产品",
             primary: {
@@ -511,11 +506,10 @@ export const zh = {
         eyebrow: "Mastery Advantage · 自适应引擎",
         title: "每一本练习册背后的同一个引擎。每个学生都走在自己的精通之路上。",
         description:
-            "Mastery Advantage 是我们练习册和应用背后的 KST + FSRS 引擎。它已在 CodeCamp Advantage 中上线，并通过带标签的内容进入 Primary Advantage。它映射技能、安排复习，并呈现每个学生下一步所需。",
+            "Mastery Advantage 是我们练习册和应用背后的 KST + FSRS 引擎。它映射技能、安排复习，并呈现每个学生下一步所需。",
         cta: "预约20分钟演示",
         secondaryCta: "了解引擎",
         stats: {
-            products: "已上线产品线",
             skills: "已映射技能",
             engine: "KST + SRS 引擎",
         },
@@ -552,9 +546,9 @@ export const zh = {
     },
     suite: {
         eyebrow: "产品套件",
-        title: "三条已上线的产品线，更多已在路线图中。",
+        title: "One family of books and apps.",
         description:
-            "Primary Advantage、Reading Advantage 和 CodeCamp Advantage 已上线。Mastery Advantage 在 CodeCamp Advantage 中运行，并通过带标签的内容进入 Primary Advantage。在2027学年，泰国小学开设 Science Advantage、Math Advantage 和 Zhongwen Advantage，配套练习册和应用。",
+            "在2027学年，泰国小学开设 Science Advantage、Math Advantage 和 Zhongwen Advantage，配套练习册和应用。",
     },
     mission: {
         title: "学生的成功就是我们的使命",
