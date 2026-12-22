@@ -206,7 +206,7 @@ export const zh = {
     },
     {
       name: "托管服务",
-      status: "暂未提供",
+      status: "规划中",
       statusBadge: "路线图",
       description:
         "规划中的服务：我们同时提供技术和教师，实现完整的英语部门外包。是否推出取决于学校需求。",

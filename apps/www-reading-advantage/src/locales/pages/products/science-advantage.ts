@@ -368,13 +368,13 @@ export const zh = {
   metadata: {
     title: "Science Advantage - Reading Advantage Thailand",
     description:
-      "Science Advantage 是计划中的科学图书系列，包含纸质练习册和数字版本。已开发完成但尚未发布，在我们的路线图上。",
+      "Science Advantage 是面向2027学年的科学图书系列，包含纸质练习册和数字版本。",
   },
   hero: {
     title: "Science Advantage",
     subtitle: "路线图上的科学练习册系列",
     description:
-      "纸质科学练习册配数字版本，对接 Mastery Advantage 知识图谱。已开发完成，尚未发布。",
+      "面向2027学年的纸质科学练习册，配数字版本，对接 Mastery Advantage 知识图谱。",
     badge: "在我们的路线图上",
     comingSoon: "在我们的路线图上",
     cta: "申请演示",
@@ -473,7 +473,7 @@ export const zh = {
   cta: {
     heading: "对 Science Advantage 感兴趣吗？",
     description:
-      "Science Advantage 在我们的路线图上，暂无发布日期。欢迎联系我们，告诉我们您的需求。",
+      "Science Advantage 计划于2027学年推出。欢迎联系我们，告诉我们您的需求。",
     buttons: {
       requestDemo: "申请演示",
       contactSales: "联系销售",
@@ -508,7 +508,7 @@ export const zh = {
   },
   waitlist: {
     heading: "告诉我们您感兴趣",
-    description: "Science Advantage 暂无发布日期。我们会保留您的邮箱以便通知动态。",
+    description: "Science Advantage 计划于2027学年推出。我们会保留您的邮箱以便通知动态。",
     form: {
       placeholder: "请输入您的邮箱",
       button: "提交",

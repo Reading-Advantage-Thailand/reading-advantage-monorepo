@@ -143,7 +143,7 @@ export const zh = {
     title: "托管服务",
     subtitle: "规划中的服务",
     description: "我们同时提供技术和教师，实现完整的英语部门外包。",
-    badge: "暂未提供",
+    badge: "规划中",
     primaryCta: "了解更多",
     secondaryCta: "登记兴趣",
   },
@@ -186,12 +186,12 @@ export const zh = {
     ],
   },
   roadmap: {
-    title: "暂未提供",
+    title: "规划中",
     badge: "路线图",
     description:
-      "托管服务暂未提供。是否推出取决于学校需求。我们接受感兴趣学校的询问，目前没有确定日期。",
+      "我们的学校项目将纸质练习册与数字应用结合。更完整的服务正在规划中，准备就绪后我们会公布。",
     targetLabel: "状态",
-    targetDate: "取决于学校需求",
+    targetDate: "规划中",
   },
   cta: {
     title: "登记兴趣",

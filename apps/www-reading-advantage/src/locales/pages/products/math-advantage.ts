@@ -186,7 +186,7 @@ export const zh = {
     hero: {
         title: "数学优势",
         subtitle: "我们路线图中 · 规划中",
-        description: "数学优势在我们的产品路线图中。这是计划中的数学图书系列，包含纸质练习册和数字版本，对接 Mastery Advantage 知识图谱，暂无发布日期。",
+        description: "数学优势在我们的产品路线图中。这是计划中的数学图书系列，包含纸质练习册和数字版本，对接 Mastery Advantage 知识图谱，计划于2027学年推出。",
         comingSoon: "路线图中",
     },
     heroAlt: "交互式数字数学学习环境",
@@ -255,7 +255,7 @@ export const zh = {
     },
     cta: {
         heading: "对数学优势感兴趣吗？",
-        description: "数学优势在我们的路线图中。暂无发布日期，欢迎告诉我们您的需求。",
+        description: "数学优势计划于2027学年推出，欢迎告诉我们您的需求。",
         button: "告诉我们您感兴趣",
         contactUs: "联系我们",
     },

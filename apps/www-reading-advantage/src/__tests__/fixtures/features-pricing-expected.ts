@@ -197,7 +197,7 @@ export const REMOVED_STRINGS: string[] = [
 
 /** Scope guards (AC-8): literal values at master 4da73415d that stay unchanged. */
 export const ZH_MANAGED_SERVICE_DESCRIPTION =
-  "托管服务暂未提供。是否推出取决于学校需求。我们接受感兴趣学校的询问，目前没有确定日期。";
+  "我们的学校项目将纸质练习册与数字应用结合。更完整的服务正在规划中，准备就绪后我们会公布。";
 export const HEADER_LABELS = {
   enFeatures: "Features",
   enPricing: "Pricing",

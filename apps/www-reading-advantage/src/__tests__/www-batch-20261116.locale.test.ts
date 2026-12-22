@@ -57,14 +57,14 @@ const ROW_A = [
     key: "components.products.b2bSolutions.products.scienceAdvantage.features.3",
     en: "Planned for Thai primary schools in the 2027 school year",
     th: "มีแผนเปิดให้โรงเรียนประถมไทยใช้ในปีการศึกษา 2570",
-    zh: "尚未确定发布日期",
+    zh: "计划于2027学年面向泰国小学开放",
     old: { en: "No release date has been set", th: "ยังไม่มีกำหนดวันเปิดตัว" },
   },
   {
     key: "components.products.b2bSolutions.products.zhongwenAdvantage.features.3",
     en: "Planned for Thai primary schools in the 2027 school year",
     th: "มีแผนเปิดให้โรงเรียนประถมไทยใช้ในปีการศึกษา 2570",
-    zh: "尚未确定发布日期",
+    zh: "计划于2027学年面向泰国小学开放",
     old: { en: "No release date has been set", th: "ยังไม่มีกำหนดวันเปิดตัว" },
   },
 ] as const;
@@ -272,13 +272,13 @@ describe("www batch 2026-11-16, product detail pages (PM decision)", () => {
     expect(read("th", key)).not.toContain(removed.th);
   });
 
-  it("leaves the zh lines of the three detail pages as they are", () => {
-    expect(read("zh", "pages.products.mathAdvantage.hero.description")).toContain("暂无发布日期");
-    expect(read("zh", "pages.products.mathAdvantage.cta.description")).toContain("暂无发布日期");
-    expect(read("zh", "pages.products.scienceAdvantage.cta.description")).toContain("暂无发布日期");
-    expect(read("zh", "pages.products.scienceAdvantage.waitlist.description")).toContain("暂无发布日期");
-    expect(read("zh", "pages.products.zhongwenAdvantage.hero.description")).toContain("暂无发布日期");
-    expect(read("zh", "pages.products.zhongwenAdvantage.waitlist.description")).toContain("暂无发布日期");
+  it("holds the zh 2027 school year line on the three detail pages", () => {
+    expect(read("zh", "pages.products.mathAdvantage.hero.description")).toContain("2027学年");
+    expect(read("zh", "pages.products.mathAdvantage.cta.description")).toContain("2027学年");
+    expect(read("zh", "pages.products.scienceAdvantage.cta.description")).toContain("2027学年");
+    expect(read("zh", "pages.products.scienceAdvantage.waitlist.description")).toContain("2027学年");
+    expect(read("zh", "pages.products.zhongwenAdvantage.hero.description")).toContain("2027学年");
+    expect(read("zh", "pages.products.zhongwenAdvantage.waitlist.description")).toContain("2027学年");
   });
 
   it("keeps the sentence out of the meta, og, and twitter descriptions", () => {

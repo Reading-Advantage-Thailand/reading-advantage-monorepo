@@ -133,7 +133,7 @@ export const zh = {
     title: "规划中的中文学习",
     subtitle: "我们路线图中 · 规划中",
     description:
-      "Zhongwen Advantage 在我们的路线图上，计划做成对接 Mastery Advantage 知识图谱的练习册系列，暂无发布日期。",
+      "Zhongwen Advantage 是对接 Mastery Advantage 知识图谱的练习册系列，计划于2027学年推出。",
     badge: "我们路线图中",
     ctaButton: "告诉我们您感兴趣",
     alt: "数字化中文学习与文化元素",
@@ -180,7 +180,7 @@ export const zh = {
   },
   waitlist: {
     joinWaitlist: "告诉我们您感兴趣",
-    description: "Zhongwen Advantage 暂无发布日期。",
+    description: "Zhongwen Advantage 计划于2027学年推出。",
   },
   cta: {
     heading: "开启您的中文学习之旅",

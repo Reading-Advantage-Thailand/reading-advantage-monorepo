@@ -246,12 +246,12 @@ export const zh = {
         scienceAdvantage: {
             title: "Science Advantage",
             badge: "在我们的路线图上",
-            gradeRange: "科学图书系列，已开发但尚未发布",
+            gradeRange: "面向2027学年的科学图书系列",
             features: {
                 0: "已制作为纸质练习册加数字版本",
                 1: "计划结合阅读探究与互动探索",
                 2: "计划建立在 Mastery Advantage 知识图谱之上",
-                3: "尚未确定发布日期",
+                3: "计划于2027学年面向泰国小学开放",
             },
         },
         mathAdvantage: {
@@ -273,7 +273,7 @@ export const zh = {
                 0: "计划为中文学习者提供分级叙事与资讯阅读",
                 1: "计划配备拼音、声调音频与英文摘要等双语支架",
                 2: "计划建立在 Mastery Advantage 知识图谱之上",
-                3: "尚未确定发布日期",
+                3: "计划于2027学年面向泰国小学开放",
             },
         },
         storytimeAdvantage: {

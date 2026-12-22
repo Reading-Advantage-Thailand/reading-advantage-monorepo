@@ -148,7 +148,7 @@ export const en = {
             1: {
                 title: "Easy Classroom Launch",
                 description:
-                    "Start with onboarding support, classroom setup guidance, and practices drawn from our pilot classrooms.",
+                    "Start with onboarding support and classroom setup guidance.",
             },
             2: {
                 title: "Progress You Can Trust",
@@ -161,7 +161,7 @@ export const en = {
         eyebrow: "How it works",
         title: "The Big 4 Quality Protocol.",
         description:
-            "The system is the expert. Four simple fidelity rules, drawn from pilot classrooms across Thailand, that keep a reading program consistent from classroom to classroom.",
+            "The system is the expert. Four simple fidelity rules that keep a reading program consistent from classroom to classroom.",
     },
     qualityProtocol: {
         badge: "BIG 4 PROTOCOL",
@@ -374,7 +374,7 @@ export const th = {
             1: {
                 title: "เริ่มใช้ในห้องเรียนได้ง่าย",
                 description:
-                    "เริ่มต้นด้วยการอบรมเริ่มต้น คู่มือการตั้งค่าห้องเรียน และแนวปฏิบัติจากห้องเรียนนำร่องของเรา",
+                    "เริ่มต้นด้วยการอบรมเริ่มต้น คู่มือการตั้งค่าห้องเรียน และแนวปฏิบัติ",
             },
             2: {
                 title: "ความก้าวหน้าที่คุณไว้วางใจได้",
@@ -387,7 +387,7 @@ export const th = {
         eyebrow: "วิธีการทำงาน",
         title: "โปรโตคอลคุณภาพ The Big 4",
         description:
-            "ระบบคือผู้เชี่ยวชาญ กฎความเที่ยงธรรมสี่ข้อง่ายๆ ที่ได้มาจากห้องเรียนนำร่องทั่วประเทศไทย ช่วยให้โปรแกรมการอ่านสม่ำเสมอในทุกห้องเรียน",
+            "ระบบคือผู้เชี่ยวชาญ กฎความเที่ยงธรรมสี่ข้อง่ายๆ ช่วยให้โปรแกรมการอ่านสม่ำเสมอในทุกห้องเรียน",
     },
     qualityProtocol: {
         badge: "โปรโตคอล Big 4",
@@ -599,7 +599,7 @@ export const zh = {
             1: {
                 title: "轻松启动课堂",
                 description:
-                    "从入门培训、课堂设置指导和我们试点课堂的实践开始",
+                    "从入门培训和课堂设置指导开始",
             },
             2: {
                 title: "值得信赖的进步",
@@ -611,7 +611,7 @@ export const zh = {
         eyebrow: "工作原理",
         title: "Big 4 质量协议。",
         description:
-            "系统即专家。四条简单的保真度规则，源自泰国各地的试点课堂，让阅读项目在每间教室保持一致。",
+            "系统即专家。四条简单的保真度规则，让阅读项目在每间教室保持一致。",
     },
     qualityProtocol: {
         badge: "Big 4 协议",

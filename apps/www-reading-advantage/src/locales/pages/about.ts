@@ -47,7 +47,6 @@ export const en = {
             list: {
                 0: "Tutor Advantage: a local tutor teaches one class package per workbook",
                 1: "Local tutors in communities across Thailand",
-                2: "We report our scale and results honestly",
             },
         },
         values: {
@@ -166,7 +165,6 @@ export const th = {
             list: {
                 0: "Tutor Advantage: ติวเตอร์ท้องถิ่นสอนหนึ่งแพ็กเกจคลาสต่อหนึ่งเล่ม",
                 1: "ติวเตอร์ท้องถิ่นในชุมชนต่าง ๆ",
-                2: "เรารายงานขนาดและผลลัพธ์ของเราอย่างตรงไปตรงมา",
             },
         },
         values: {
@@ -285,7 +283,6 @@ export const zh = {
             list: {
                 0: "Tutor Advantage：本地导师每个课程包教一本练习册",
                 1: "各社区的本地导师",
-                2: "我们如实报告规模与成果",
             },
         },
         values: {
