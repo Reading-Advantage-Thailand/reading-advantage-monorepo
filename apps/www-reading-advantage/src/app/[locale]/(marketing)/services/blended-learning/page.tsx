@@ -345,9 +345,9 @@ export default async function BlendedLearning() {
                 </Link>
               </Button>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="lg"
-                className="text-xl px-14 py-6 rounded-3xl border-2 border-white text-white hover:bg-white hover:text-sky-800 font-bold"
+                className="text-xl px-14 py-6 rounded-3xl border-2 border-white bg-sky-800 text-white hover:bg-white hover:text-sky-800 font-bold"
                 asChild
               >
                 <Link href="/contact">

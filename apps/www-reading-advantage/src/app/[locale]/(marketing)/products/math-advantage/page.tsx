@@ -114,7 +114,8 @@ export default async function MathAdvantage({
                 {t("hero.title")}
               </h1>
               <p className="text-xl md:text-2xl lg:text-3xl leading-relaxed mb-8 text-orange-50">
-                {t("hero.subtitle")} {t("hero.description")}
+                <span className="mb-4 block">{t("hero.subtitle")}</span>
+                <span className="block">{t("hero.description")}</span>
               </p>
               <Link
                 href="mailto:support@reading-advantage.com?subject=Math Advantage Inquiry&body=Hi team,%0A%0AI'm interested in learning more about Math Advantage for my school/organization.%0A%0APlease provide more information about:%0A- Pricing options%0A- Implementation timeline%0A- Technical requirements%0A%0AThank you!"
