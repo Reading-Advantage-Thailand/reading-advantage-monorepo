@@ -45,6 +45,7 @@ export async function generateMetadata({
 export default async function BlogPage({ params }: PageProps) {
   const { locale } = await params;
   const t = await getScopedI18n("pages.blog");
+  const contactCta = await getScopedI18n("components.blog.contactCta");
   const allPosts = await getAllPosts(locale as "en" | "th" | "zh");
   const { posts, totalPages } = await getPaginatedPosts(1, 9, allPosts);
 
@@ -52,9 +53,9 @@ export default async function BlogPage({ params }: PageProps) {
     <main>
       <HeroSection
         title={t("title")}
-        description="Educational insights, learning strategies, and product updates from Reading Advantage."
+        description={t("description")}
         ctaButton={{
-          text: "Contact Us",
+          text: contactCta("action"),
           href: "/contact",
           variant: "primary",
         }}

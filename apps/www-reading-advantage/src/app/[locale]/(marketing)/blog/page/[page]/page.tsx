@@ -95,14 +95,15 @@ export default async function BlogPaginatedPage({ params }: PageProps) {
   const { posts } = await getPaginatedPosts(pageNumber, 9, allPosts);
   const t = await getScopedI18n("pages.blog");
   const title = t("numberedTitle", { page: pageNumber });
+  const contactCta = await getScopedI18n("components.blog.contactCta");
 
   return (
     <main>
       <HeroSection
         title={title}
-        description="Educational insights, learning strategies, and product updates from Reading Advantage."
+        description={t("numberedDescription", { page: pageNumber })}
         ctaButton={{
-          text: "Contact Us",
+          text: contactCta("action"),
           href: "/contact",
           variant: "primary",
         }}
