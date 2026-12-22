@@ -261,7 +261,6 @@ describe("P2.8 blog tags", () => {
           author: "A",
           tags: ["EdTech Innovation"],
           readingTime: 1,
-          draft: false,
         }}
       />,
     );

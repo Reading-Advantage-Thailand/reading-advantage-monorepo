@@ -107,7 +107,7 @@ export default async function ManagedService() {
                 alt={t("images.teacherAssistAlt")}
                 width={560}
                 height={420}
-                className="aspect-4/3 w-full rounded-3xl object-cover object-[50%_42%] shadow-xl mb-8"
+                className="rounded-3xl shadow-xl mb-8"
               />
 
               <span className="uppercase tracking-widest text-xs font-semibold text-sky-800">
