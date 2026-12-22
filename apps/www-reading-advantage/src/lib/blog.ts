@@ -5,8 +5,6 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
-import rehypeSlug from "rehype-slug";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import GithubSlugger from "github-slugger";
 import { BlogPost, BlogListItem } from "@/types/blog";
 import { isBlogBlock, remarkBlogBlocks } from "@/lib/blog-blocks";
@@ -171,6 +169,32 @@ function validateFrontmatter(data: unknown): BlogFrontmatter {
   };
 }
 
+interface MarkdownNode {
+  type: string;
+  depth?: number;
+  value?: string;
+  children?: MarkdownNode[];
+  data?: { hProperties?: Record<string, string> };
+}
+
+function markdownText(node: MarkdownNode): string {
+  return node.value ?? (node.children ?? []).map(markdownText).join("");
+}
+
+/**
+ * Gives each level 2 and level 3 heading the id that extractHeadings links to.
+ * @returns The remark plugin.
+ */
+function remarkHeadingIds() {
+  return (tree: MarkdownNode) => {
+    const slugger = new GithubSlugger();
+    for (const node of tree.children ?? []) {
+      if (node.type !== "heading" || (node.depth !== 2 && node.depth !== 3)) continue;
+      node.data = { hProperties: { id: slugger.slug(markdownText(node)) } };
+    }
+  };
+}
+
 /**
  * Renders the Markdown body of a post to HTML, with the rich blocks of docs/blog-post-format.md.
  * @param markdown The post body without frontmatter.
@@ -186,9 +210,8 @@ export async function renderBlogMarkdown(
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkBlogBlocks({ locale }))
+    .use(remarkHeadingIds)
     .use(remarkHtml, { sanitize: false })
-    .use(rehypeSlug)
-    .use(rehypeAutolinkHeadings)
     .process(markdown);
   return processedContent.toString();
 }

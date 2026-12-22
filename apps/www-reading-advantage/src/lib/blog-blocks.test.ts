@@ -219,7 +219,8 @@ describe("plain Markdown", () => {
         // A post with a rich block is outside the plain-Markdown invariant.
         const block = content.match(blockFence);
         if (block && isBlogBlock(block[1])) continue;
-        expect(await renderBlogMarkdown(content, locale), file).toBe(await baseline(content));
+        const html = await renderBlogMarkdown(content, locale);
+        expect(html.replace(/(<h[23]) id="[^"]*"/g, "$1"), file).toBe(await baseline(content));
         checked++;
       }
     }
