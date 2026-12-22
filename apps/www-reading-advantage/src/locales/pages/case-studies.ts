@@ -3,7 +3,7 @@ export const en = {
         badge: "ILLUSTRATIVE EXAMPLES",
         title: "Case Studies",
         subtitle: "Illustrative Scenarios",
-        description: "The scenarios below are illustrative examples of how Reading Advantage can be used in classroom settings. They are not specific outcomes from named institutions. We have one active school today, Boonyathat in Kalasin, on Primary Advantage. We will publish real case studies with verified results only with the school's consent.",
+        description: "The scenarios below are illustrative examples of how Reading Advantage can be used in classroom settings. They are not specific outcomes from named institutions. We will publish real case studies with verified results only with the school's consent.",
     },
     implementationPeriod: "Implementation Period: ",
     highlights: "Key Highlights:",
@@ -13,10 +13,6 @@ export const en = {
         collaborativeGroup: "Small collaborative group learning session with students working together",
         teacherDashboard: "Teacher analytics dashboard displaying student progress data",
         studentWorkbook: "Physical student workbook with structured reading exercises and guided activities",
-    },
-    testimonial: {
-        quote: "\u201C{quote}\u201D",
-        attribution: "\u2014 {school}",
     },
     schools: [
         {
@@ -40,12 +36,6 @@ export const en = {
                     description: "Consistency across all quality protocols",
                     score: "Illustrative score",
                 },
-            },
-            testimonial: {
-                quote: "No teacher testimonial is published yet. Real teacher feedback will appear here with consent. (Illustrative example)",
-                author: "Illustrative teacher",
-                role: "English Teacher",
-                school: "Illustrative example",
             },
             highlights: [
                 "What we would measure: weekly lesson preparation time (illustrative)",
@@ -75,12 +65,6 @@ export const en = {
                     description: "Consistency across all quality protocols",
                     score: "Illustrative score",
                 },
-            },
-            testimonial: {
-                quote: "No teacher testimonial is published yet. Real teacher feedback will appear here with consent. (Illustrative example)",
-                author: "Illustrative teacher",
-                role: "English Teacher",
-                school: "Illustrative example",
             },
             highlights: [
                 "What we would observe: how consistently teachers run reading sessions (illustrative)",
@@ -124,7 +108,7 @@ export const th = {
         badge: "ตัวอย่างเชิงอธิบาย",
         title: "กรณีศึกษา",
         subtitle: "สถานการณ์ตัวอย่างเชิงอธิบาย",
-        description: "สถานการณ์ด้านล่างนี้เป็นตัวอย่างเชิงอธิบายวิธีการใช้ Reading Advantage ในห้องเรียน มิใช่ผลลัพธ์เฉพาะจากโรงเรียนที่ระบุชื่อ ปัจจุบันเรามีโรงเรียนที่ใช้งานอยู่ 1 แห่ง คือ โรงเรียนบุญยาทัตพลประสิทธิ์ จังหวัดกาฬสินธุ์ ใช้ Primary Advantage เราจะเผยแพร่กรณีศึกษาจริงพร้อมผลลัพธ์ที่ตรวจสอบได้เมื่อโรงเรียนยินยอมเท่านั้น",
+        description: "สถานการณ์ด้านล่างนี้เป็นตัวอย่างเชิงอธิบายวิธีการใช้ Reading Advantage ในห้องเรียน มิใช่ผลลัพธ์เฉพาะจากโรงเรียนที่ระบุชื่อ เราจะเผยแพร่กรณีศึกษาจริงพร้อมผลลัพธ์ที่ตรวจสอบได้เมื่อโรงเรียนยินยอมเท่านั้น",
     },
     implementationPeriod: "ระยะเวลาการนำไปใช้: ",
     highlights: "จุดเด่นหลัก:",
@@ -134,10 +118,6 @@ export const th = {
         collaborativeGroup: "กลุ่มการเรียนรู้ร่วมมือขนาดเล็กที่นักเรียนทำงานร่วมกัน",
         teacherDashboard: "แดชบอร์ดการวิเคราะห์ของครูแสดงข้อมูลความก้าวหน้าของนักเรียน",
         studentWorkbook: "หนังสือแบบฝึกหัดนักเรียนทางกายภาพพร้อมแบบฝึกหัดการอ่านที่มีโครงสร้างและกิจกรรมแนะนำ",
-    },
-    testimonial: {
-        quote: "\u201C{quote}\u201D",
-        attribution: "\u2014 {school}",
     },
     schools: [
         {
@@ -161,12 +141,6 @@ export const th = {
                     description: "ความสม่ำเสมอในทุกโปรโตคอลคุณภาพ",
                     score: "คะแนนตัวอย่าง",
                 },
-            },
-            testimonial: {
-                quote: "ยังไม่มีคำรับรองจากครูที่เผยแพร่ ความคิดเห็นจริงจากครูจะแสดงที่นี่เมื่อได้รับความยินยอม (ตัวอย่างเชิงอธิบาย)",
-                author: "ครูตัวอย่าง",
-                role: "ครูสอนภาษาอังกฤษ",
-                school: "ตัวอย่างเชิงอธิบาย",
             },
             highlights: [
                 "สิ่งที่เราจะวัด: เวลาเตรียมการสอนรายสัปดาห์ (ตัวอย่าง)",
@@ -196,12 +170,6 @@ export const th = {
                     description: "ความสม่ำเสมอในทุกโปรโตคอลคุณภาพ",
                     score: "คะแนนตัวอย่าง",
                 },
-            },
-            testimonial: {
-                quote: "ยังไม่มีคำรับรองจากครูที่เผยแพร่ ความคิดเห็นจริงจากครูจะแสดงที่นี่เมื่อได้รับความยินยอม (ตัวอย่างเชิงอธิบาย)",
-                author: "ครูตัวอย่าง",
-                role: "ครูสอนภาษาอังกฤษ",
-                school: "ตัวอย่างเชิงอธิบาย",
             },
             highlights: [
                 "สิ่งที่เราจะสังเกต: ความสม่ำเสมอที่ครูจัดเซสชันการอ่าน (ตัวอย่าง)",
@@ -245,7 +213,7 @@ export const zh = {
         badge: "说明性示例",
         title: "案例研究",
         subtitle: "说明性场景",
-        description: "以下场景是 Reading Advantage 在课堂环境中使用方式的说明性示例。它们并非来自具名学校的具体成果。我们目前有 1 所在用学校：加拉信府的 Boonyathat，使用 Primary Advantage。只有在学校同意后，我们才会发布带有验证结果的真实案例研究。",
+        description: "以下场景是 Reading Advantage 在课堂环境中使用方式的说明性示例。它们并非来自具名学校的具体成果。只有在学校同意后，我们才会发布带有验证结果的真实案例研究。",
     },
     implementationPeriod: "实施周期: ",
     highlights: "主要亮点:",
@@ -255,10 +223,6 @@ export const zh = {
         collaborativeGroup: "小型协作学习小组，学生共同学习",
         teacherDashboard: "教师分析仪表板显示学生进度数据",
         studentWorkbook: "实体学生练习册，包含结构化阅读练习和指导活动",
-    },
-    testimonial: {
-        quote: "\u201C{quote}\u201D",
-        attribution: "\u2014 {school}",
     },
     schools: [
         {
@@ -282,12 +246,6 @@ export const zh = {
                     description: "在所有质量协议上的一致性",
                     score: "说明性分数",
                 },
-            },
-            testimonial: {
-                quote: "目前尚未发布教师评价。获得同意后，真实的教师反馈将显示在此处。（说明性示例）",
-                author: "说明性教师",
-                role: "英语教师",
-                school: "说明性示例",
             },
             highlights: [
                 "我们将衡量：每周备课时间（说明性）",
@@ -317,12 +275,6 @@ export const zh = {
                     description: "在所有质量协议上的一致性",
                     score: "说明性分数",
                 },
-            },
-            testimonial: {
-                quote: "目前尚未发布教师评价。获得同意后，真实的教师反馈将显示在此处。（说明性示例）",
-                author: "说明性教师",
-                role: "英语教师",
-                school: "说明性示例",
             },
             highlights: [
                 "我们将观察：教师开展阅读课的一致性（说明性）",

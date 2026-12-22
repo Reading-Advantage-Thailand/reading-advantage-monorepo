@@ -6,7 +6,6 @@ import {
   BookOpen,
   Target,
   CheckCircle,
-  Users,
   BarChart3,
   GraduationCap,
 } from "lucide-react";
@@ -70,12 +69,6 @@ export default async function CaseStudies() {
         description: t(`schools.${schoolIndex}.outcomes.fidelity.description`),
         score: t(`schools.${schoolIndex}.outcomes.fidelity.score`),
       },
-    },
-    testimonial: {
-      quote: t(`schools.${schoolIndex}.testimonial.quote`),
-      author: t(`schools.${schoolIndex}.testimonial.author`),
-      role: t(`schools.${schoolIndex}.testimonial.role`),
-      school: t(`schools.${schoolIndex}.testimonial.school`),
     },
     highlights: highlightIndexes.map((highlightIndex) =>
       t(`schools.${schoolIndex}.highlights.${highlightIndex}`),
@@ -233,47 +226,18 @@ export default async function CaseStudies() {
                 </div>
 
                 {/* Highlights */}
-                <div className="grid md:grid-cols-2 gap-6 mb-12">
-                  <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-4">
-                      {t("highlights")}
-                    </h4>
-                    <ul className="space-y-3">
-                      {school.highlights.map((highlight, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <CheckCircle className="w-6 h-6 text-emerald-800 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Teacher Testimonial */}
-                  <div className="bg-gradient-to-br from-sky-50 to-sky-50 rounded-2xl p-8 border border-sky-100">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 bg-gradient-to-br from-sky-400 to-sky-400 rounded-full flex items-center justify-center">
-                        <Users className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <div className="font-bold text-lg text-slate-900">
-                          {school.testimonial.author}
-                        </div>
-                        <div className="text-sm text-site-body">
-                          {school.testimonial.role}
-                        </div>
-                      </div>
-                    </div>
-                    <p className="text-slate-700 leading-relaxed italic">
-                      {t("testimonial.quote", {
-                        quote: school.testimonial.quote,
-                      })}
-                    </p>
-                    <div className="mt-4 text-sm text-site-body">
-                      {t("testimonial.attribution", {
-                        school: school.testimonial.school,
-                      })}
-                    </div>
-                  </div>
+                <div className="mb-12">
+                  <h4 className="text-xl font-bold text-slate-900 mb-4">
+                    {t("highlights")}
+                  </h4>
+                  <ul className="space-y-3">
+                    {school.highlights.map((highlight, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <CheckCircle className="w-6 h-6 text-emerald-800 flex-shrink-0 mt-0.5" />
+                        <span className="text-slate-700">{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 {/* Dashboard and Workbook Images */}

@@ -4,7 +4,7 @@ export const en = {
     subtitle:
       "Extensive reading with a large article library and interactive practice",
     description:
-      "Reading Advantage offers English articles with audio, translations, and vocabulary practice. Blended Learning pairs teacher-led classes with student workbooks. No school uses Reading Advantage yet. It is available through Tutor Advantage class packages as Reading Advantage Origins 2.",
+      "Reading Advantage offers English articles with audio, translations, and vocabulary practice. Blended Learning pairs teacher-led classes with student workbooks.",
   },
   blendedLearning: {
     buttonLabel: "Blended Learning",
@@ -212,7 +212,7 @@ export const th = {
     subtitle:
       "การอ่านเชิงขยายพร้อมคลังบทความขนาดใหญ่และกิจกรรมฝึกแบบโต้ตอบ",
     description:
-      "Reading Advantage มีบทความภาษาอังกฤษพร้อมเสียง คำแปล และการฝึกคำศัพท์ Blended Learning ใช้การสอนโดยครูร่วมกับหนังสือแบบฝึกหัดของนักเรียน ยังไม่มีโรงเรียนใดใช้ Reading Advantage ขณะนี้มีให้เรียนผ่านแพ็กเกจคลาสของ Tutor Advantage ในชื่อ Reading Advantage Origins 2",
+      "Reading Advantage มีบทความภาษาอังกฤษพร้อมเสียง คำแปล และการฝึกคำศัพท์ Blended Learning ใช้การสอนโดยครูร่วมกับหนังสือแบบฝึกหัดของนักเรียน",
   },
   blendedLearning: {
     buttonLabel: "การเรียนแบบผสมผสาน",
@@ -416,7 +416,7 @@ export const zh = {
     title: "AI 辅助的英语阅读",
     subtitle: "拥有大型文章库和互动练习的泛读",
     description:
-      "Reading Advantage 提供带音频、翻译和词汇练习的英语文章。混合学习（Blended Learning）将教师主导的课程与学生练习册相结合。目前还没有学校使用 Reading Advantage，可通过 Tutor Advantage 课程包以 Reading Advantage Origins 2 的形式学习。",
+      "Reading Advantage 提供带音频、翻译和词汇练习的英语文章。混合学习（Blended Learning）将教师主导的课程与学生练习册相结合。",
   },
   blendedLearning: {
     buttonLabel: "混合学习",

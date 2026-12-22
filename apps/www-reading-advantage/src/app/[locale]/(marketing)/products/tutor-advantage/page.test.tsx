@@ -65,7 +65,7 @@ describe("TutorAdvantage", () => {
     const jsx = await TutorAdvantage({ params: Promise.resolve({ locale: "en" }) });
     render(jsx);
     const cards = document.querySelectorAll("[data-testid='testimonial-card']");
-    expect(cards.length).toBeGreaterThanOrEqual(3);
+    expect(cards.length).toBeGreaterThanOrEqual(2);
   });
 
   it("renders overlapping section", async () => {

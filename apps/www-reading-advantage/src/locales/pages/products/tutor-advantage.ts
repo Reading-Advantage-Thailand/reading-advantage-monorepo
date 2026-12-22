@@ -305,7 +305,6 @@ export const en = {
         heading: "Our Commitment",
         items: [
             { icon: "🔬", title: "Research-Backed", description: "Research shows extensive reading outperforms traditional grammar instruction (Aka, 2019)." },
-            { icon: "🤝", title: "Honest About Scale", description: "We are a small team. Tutor Advantage grows one tutor and one class at a time." },
             { icon: "💎", title: "Clear Price", description: "Class packages start from 3,000 baht. One class package covers one workbook." },
         ],
     },
@@ -643,7 +642,6 @@ export const th = {
         heading: "ความมุ่งมั่นของเรา",
         items: [
             { icon: "🔬", title: "อิงงานวิจัย", description: "งานวิจัยแสดงว่าการอ่านปริมาณมากให้ผลดีกว่าการสอนไวยากรณ์แบบดั้งเดิม (Aka, 2019)" },
-            { icon: "🤝", title: "ตรงไปตรงมาเรื่องขนาด", description: "เราเป็นทีมขนาดเล็ก Tutor Advantage เติบโตทีละติวเตอร์และทีละคลาส" },
             { icon: "💎", title: "ราคาชัดเจน", description: "แพ็กเกจคลาสเริ่มต้น 3,000 บาท หนึ่งแพ็กเกจคลาสใช้หนึ่งเวิร์กบุ๊ก" },
         ],
     },
@@ -984,7 +982,6 @@ export const zh = {
         heading: "我们的承诺",
         items: [
             { icon: "🔬", title: "研究支持", description: "研究表明，大量阅读优于传统语法教学（Aka，2019）。" },
-            { icon: "🤝", title: "如实说明规模", description: "我们是一个小团队。Tutor Advantage 一位导师、一个班级地逐步成长。" },
             { icon: "💎", title: "价格清晰", description: "课程包 3,000 泰铢起，一个课程包对应一本练习册。" },
         ],
     },

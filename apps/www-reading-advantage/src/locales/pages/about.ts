@@ -46,10 +46,8 @@ export const en = {
             title: "Social Impact",
             list: {
                 0: "Tutor Advantage: a local tutor teaches one class package per workbook",
-                1: "One active school today: Boonyathat in Kalasin, on Primary Advantage",
-                2: "Under 500 active students as of September 2026",
-                3: "Local tutors in communities across Thailand",
-                4: "We report our scale and results honestly",
+                1: "Local tutors in communities across Thailand",
+                2: "We report our scale and results honestly",
             },
         },
         values: {
@@ -167,10 +165,8 @@ export const th = {
             title: "ผลกระทบทางสังคม",
             list: {
                 0: "Tutor Advantage: ติวเตอร์ท้องถิ่นสอนหนึ่งแพ็กเกจคลาสต่อหนึ่งเล่ม",
-                1: "ปัจจุบันมีโรงเรียนที่ใช้งานอยู่ 1 แห่ง คือ โรงเรียนบุญยาทัตพลประสิทธิ์ จังหวัดกาฬสินธุ์ ใช้ Primary Advantage",
-                2: "นักเรียนที่ใช้งานอยู่ไม่ถึง 500 คน ณ เดือนกันยายน 2026",
-                3: "ติวเตอร์ท้องถิ่นในชุมชนต่าง ๆ",
-                4: "เรารายงานขนาดและผลลัพธ์ของเราอย่างตรงไปตรงมา",
+                1: "ติวเตอร์ท้องถิ่นในชุมชนต่าง ๆ",
+                2: "เรารายงานขนาดและผลลัพธ์ของเราอย่างตรงไปตรงมา",
             },
         },
         values: {
@@ -288,10 +284,8 @@ export const zh = {
             title: "社会影响",
             list: {
                 0: "Tutor Advantage：本地导师每个课程包教一本练习册",
-                1: "目前有 1 所在用学校：加拉信府的 Boonyathat，使用 Primary Advantage",
-                2: "截至 2026 年 9 月，在读学生不足 500 人",
-                3: "各社区的本地导师",
-                4: "我们如实报告规模与成果",
+                1: "各社区的本地导师",
+                2: "我们如实报告规模与成果",
             },
         },
         values: {
