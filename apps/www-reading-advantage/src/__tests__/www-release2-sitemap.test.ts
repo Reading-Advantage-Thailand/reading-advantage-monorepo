@@ -7,7 +7,7 @@ import sitemap from "@/app/sitemap";
  * /robots.txt returned the home page, because the [locale] segment took them.
  */
 
-const ORIGIN = "https://reading-advantage.com";
+const ORIGIN = "https://www.reading-advantage.com";
 
 afterEach(() => vi.unstubAllEnvs());
 

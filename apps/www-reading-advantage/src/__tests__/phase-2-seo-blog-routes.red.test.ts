@@ -34,7 +34,7 @@ const BLOG_POSTS_ROOT = resolve(
   APP_ROOT,
   "src/app/[locale]/(marketing)/blog/posts",
 );
-const SITE_ORIGIN = "https://reading-advantage.com";
+const SITE_ORIGIN = "https://www.reading-advantage.com";
 const OPEN_GRAPH_IMAGE = "/images/teacher-at-board.png";
 const SUPPORTED_LOCALES = ["en", "th", "zh"] as const;
 const BLOG_LOCALES = ["en", "th", "xx"] as const;

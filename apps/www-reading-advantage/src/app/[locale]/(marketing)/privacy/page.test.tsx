@@ -10,7 +10,7 @@ import {
 } from "@/__tests__/fixtures/privacy-expected";
 import { contactDetails } from "@/config/contact";
 
-const SITE_ORIGIN = "https://reading-advantage.com";
+const SITE_ORIGIN = "https://www.reading-advantage.com";
 const SUPPORT_EMAIL = "support@reading-advantage.com";
 const PHONE_HREF = "tel:+66990058038";
 

@@ -19,7 +19,7 @@ vi.mock("@/lib/seo", async () => {
 import { buildMarketingMetadata, SITE_DESCRIPTION } from "@/lib/seo";
 
 const APP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const SITE_ORIGIN = "https://reading-advantage.com";
+const SITE_ORIGIN = "https://www.reading-advantage.com";
 const OPEN_GRAPH_IMAGE = "/images/teacher-at-board.png";
 const LOCALES = {
   en: { messages: enMessages, openGraphLocale: "en_US" },

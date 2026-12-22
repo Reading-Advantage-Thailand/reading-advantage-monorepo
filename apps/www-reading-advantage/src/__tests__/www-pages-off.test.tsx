@@ -38,7 +38,7 @@ vi.mock("@/locales/navigation", () => ({
 
 vi.mock("@/switcher/locale-switcher", () => ({ LocaleSwitcher: () => null }));
 
-const ORIGIN = "https://reading-advantage.com";
+const ORIGIN = "https://www.reading-advantage.com";
 const LOCALES = ["en", "th", "zh"] as const;
 const OFF_PATHS = ["/products/stem-advantage", "/blog/future-education-ai"];
 const OFF_POST = "future-education-ai";

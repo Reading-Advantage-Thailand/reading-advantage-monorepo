@@ -209,11 +209,11 @@ describe("blog pagination routes", () => {
       "{page}",
       "2",
     );
-    const canonical = "https://reading-advantage.com/th/blog/page/2";
+    const canonical = "https://www.reading-advantage.com/th/blog/page/2";
     const languages = Object.fromEntries(
       getBlogPostLocales().map((locale) => [
         locale,
-        `https://reading-advantage.com/${locale}/blog/page/2`,
+        `https://www.reading-advantage.com/${locale}/blog/page/2`,
       ]),
     );
 
@@ -242,18 +242,18 @@ describe("blog pagination routes", () => {
       const numberedMetadata = await generateBlogPaginationMetadata({
         params: Promise.resolve({ locale, page: "2" }),
       });
-      const rootCanonical = `https://reading-advantage.com/${locale}/blog`;
+      const rootCanonical = `https://www.reading-advantage.com/${locale}/blog`;
       const numberedCanonical =
-        `https://reading-advantage.com/${locale}/blog/page/2`;
+        `https://www.reading-advantage.com/${locale}/blog/page/2`;
       const rootLanguages = {
-        en: "https://reading-advantage.com/en/blog",
-        th: "https://reading-advantage.com/th/blog",
-        zh: "https://reading-advantage.com/zh/blog",
+        en: "https://www.reading-advantage.com/en/blog",
+        th: "https://www.reading-advantage.com/th/blog",
+        zh: "https://www.reading-advantage.com/zh/blog",
       };
       const numberedLanguages = {
-        en: "https://reading-advantage.com/en/blog/page/2",
-        th: "https://reading-advantage.com/th/blog/page/2",
-        zh: "https://reading-advantage.com/zh/blog/page/2",
+        en: "https://www.reading-advantage.com/en/blog/page/2",
+        th: "https://www.reading-advantage.com/th/blog/page/2",
+        zh: "https://www.reading-advantage.com/zh/blog/page/2",
       };
 
       expect(rootMetadata.alternates).toEqual({
@@ -285,8 +285,8 @@ describe("blog pagination routes", () => {
     });
 
     const languages = {
-      en: "https://reading-advantage.com/en/blog/page/2",
-      th: "https://reading-advantage.com/th/blog/page/2",
+      en: "https://www.reading-advantage.com/en/blog/page/2",
+      th: "https://www.reading-advantage.com/th/blog/page/2",
     };
     expect(enMetadata.alternates).toEqual({
       canonical: languages.en,
