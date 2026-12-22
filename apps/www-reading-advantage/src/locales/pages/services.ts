@@ -194,7 +194,7 @@ export const zh = {
         "印刷练习册加应用程序，并提供教师培训，服务泰国课堂。",
       features: [
         "符合CEFR标准的练习册，覆盖Pre-A1至A2的现行课程",
-        "已印刷：Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 2",
+        "Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 2",
         "支持泰国教师开展结构化、符合CEFR标准的英语课程",
         "包含教案和教师指南",
         "2天入职和支持",

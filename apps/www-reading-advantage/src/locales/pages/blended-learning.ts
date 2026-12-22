@@ -185,7 +185,7 @@ export const zh = {
         badge: "关键特性",
         items: [
             "符合CEFR标准的练习册，覆盖Pre-A1至A2的现行课程",
-            "已印刷：Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 2",
+            "Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 2",
             "支持泰国教师开展结构化、符合CEFR标准的英语课程",
             "包含教案和教师指南",
             "2天入职和支持",
@@ -207,7 +207,7 @@ export const zh = {
         badge: "Pre-A1至A2现行课程",
         description: "我们的现行课程涵盖CEFR的Pre-A1至A2级别。练习册符合CEFR标准，按册逐步印刷。",
         levels: ["Pre-A1", "A1", "A2"],
-        availabilityBadge: "已印刷的练习册现已提供",
+        availabilityBadge: "",
         availabilityDate: "Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 2",
         ctaButton: "请求样本",
     },

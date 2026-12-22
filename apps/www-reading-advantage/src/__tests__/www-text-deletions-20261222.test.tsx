@@ -71,8 +71,15 @@ const APP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const BASE_REF = "origin/master";
 const REPO_PATH = "apps/www-reading-advantage/";
 
-const FIVE_TITLES =
-  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2";
+const BOOK_TITLES = [
+  "Primary Advantage Origins 2",
+  "Primary Advantage Origins 3.1",
+  "Primary Advantage Origins 3.2",
+  "Primary Advantage Quest 4",
+  "Reading Advantage Origins 2",
+] as const;
+const FIVE_TITLES = BOOK_TITLES.join(", ");
+const ZH_FIVE_TITLES = BOOK_TITLES.join("、");
 const FIVE_TITLES_EN =
   "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, and Reading Advantage Origins 2";
 const FIVE_TITLES_TH =
@@ -441,20 +448,21 @@ describe("Chinese text", () => {
       expectUnchanged(service.statusBadge, baseServices);
     }
     expectUnchanged(zhBlended.hero.badge, baseBlended);
-    expectUnchanged(zhBlended.levels.availabilityBadge, baseBlended);
+  });
+
+  it("the Chinese levels badge is empty", () => {
+    expect(zhBlended.levels.availabilityBadge).toBe("");
+  });
+
+  it.each([
+    { name: "services feature 0.1", value: zhServices.services[0].features[1] },
+    { name: "blended feature 1", value: zhBlended.features.items[1] },
+  ])("$name holds the five titles and no printed label", ({ value }) => {
+    expect(value).toBe(ZH_FIVE_TITLES);
+    expect(value).not.toContain("已印刷");
   });
 
   it("adds only the two book titles to each Chinese book list", () => {
-    expectInsertionOnly(
-      zhServices.services[0].features[1],
-      baseFile("src/locales/pages/services.ts"),
-      ZH_TITLES,
-    );
-    expectInsertionOnly(
-      zhBlended.features.items[1],
-      baseFile("src/locales/pages/blended-learning.ts"),
-      ZH_TITLES,
-    );
     expectInsertionOnly(
       zhBlended.levels.availabilityDate,
       baseFile("src/locales/pages/blended-learning.ts"),
