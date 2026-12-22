@@ -399,8 +399,9 @@ describe("empty badge and status texts", () => {
           "",
         );
       }
-      expect(services[1].status, `${locale} card 1 status`).not.toBe("");
-      expect(services[1].statusBadge, `${locale} card 1 badge`).not.toBe("");
+      // Daniel, 2026-12-22: the Managed Service card shows no status words.
+      expect(services[1].status, `${locale} card 1 status`).toBe("");
+      expect(services[1].statusBadge, `${locale} card 1 badge`).toBe("");
     }
   });
 
@@ -426,10 +427,16 @@ describe("Chinese text", () => {
     const baseBlended = baseFile("src/locales/pages/blended-learning.ts");
 
     expectUnchanged(zhHome.engine.pillars.placement.description, baseHome);
-    for (const service of zhServices.services) {
+    zhServices.services.forEach((service, index) => {
+      // The Managed Service card (index 1) shows no status words.
+      if (index === 1) {
+        expect(service.status).toBe("");
+        expect(service.statusBadge).toBe("");
+        return;
+      }
       expectUnchanged(service.status, baseServices);
       expectUnchanged(service.statusBadge, baseServices);
-    }
+    });
     expectUnchanged(zhBlended.hero.badge, baseBlended);
   });
 

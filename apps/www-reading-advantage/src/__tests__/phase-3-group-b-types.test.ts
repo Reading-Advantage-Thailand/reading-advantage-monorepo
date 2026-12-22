@@ -313,8 +313,9 @@ describe("Phase 3 Group B locale contracts", () => {
         expect(service.features.every(Boolean)).toBe(true);
       }
 
-      expect(messages.pages.services.services[1].status).toBeTruthy();
-      expect(messages.pages.services.services[1].statusBadge).toBeTruthy();
+      // The Managed Service card shows no status words.
+      expect(messages.pages.services.services[1].status).toBe("");
+      expect(messages.pages.services.services[1].statusBadge).toBe("");
 
       expect(
         Object.keys(messages.components.products.b2bSolutions.products).sort(),

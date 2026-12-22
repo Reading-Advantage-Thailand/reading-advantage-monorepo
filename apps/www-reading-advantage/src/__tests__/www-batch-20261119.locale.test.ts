@@ -239,33 +239,21 @@ const LIMITS = [
   },
 ] as const;
 
-/** File line 56 (2026-11-12): the Managed Service condition goes. FP1 replaces the pricingTable, roadmap.description and trustSignals entries. */
+/** File line 56 (2026-11-12) and Daniel, 2026-12-22: the Managed Service condition and status words go. */
 const MANAGED_SERVICE = [
-  {
-    key: "pages.managedService.hero.badge",
-    en: "IN PLANNING",
-    th: "อยู่ระหว่างการวางแผน",
-  },
-  {
-    key: "pages.managedService.roadmap.title",
-    en: "In planning",
-    th: "อยู่ระหว่างการวางแผน",
-  },
-  {
-    key: "pages.managedService.roadmap.targetDate",
-    en: "In planning",
-    th: "อยู่ระหว่างการวางแผน",
-  },
-  {
-    key: "pages.services.services.1.status",
-    en: "In planning",
-    th: "อยู่ระหว่างการวางแผน",
-  },
+  { key: "pages.services.services.1.status", en: "", th: "" },
   {
     key: "pages.services.services.1.description",
-    en: "Planned service: we provide the technology and the teacher for complete English department outsourcing.",
-    th: "บริการที่วางแผนไว้: เรามอบทั้งเทคโนโลยีและครูสำหรับการจัดการแผนกวิชาภาษาอังกฤษแบบครบวงจร",
+    en: "We provide the technology and the teacher for complete English department outsourcing.",
+    th: "เรามอบทั้งเทคโนโลยีและครูสำหรับการจัดการแผนกวิชาภาษาอังกฤษแบบครบวงจร",
   },
+] as const;
+
+/** The status elements that left the Managed Service page, keys included. */
+const MANAGED_SERVICE_REMOVED = [
+  "pages.managedService.hero.badge",
+  "pages.managedService.roadmap.title",
+  "pages.managedService.roadmap.targetDate",
 ] as const;
 
 describe("www batch 2026-11-19, home roadmap strip (file line 51)", () => {
@@ -329,6 +317,11 @@ describe("www batch 2026-11-19, Managed Service condition goes (file line 56)", 
   it.each(MANAGED_SERVICE)("holds the new en and th line at $key", ({ key, en: enLine, th: thLine }) => {
     expect(read("en", key)).toBe(enLine);
     expect(read("th", key)).toBe(thLine);
+  });
+
+  it.each(MANAGED_SERVICE_REMOVED)("has no key %s in en and th", (key) => {
+    expect(read("en", key)).toBeUndefined();
+    expect(read("th", key)).toBeUndefined();
   });
 });
 
