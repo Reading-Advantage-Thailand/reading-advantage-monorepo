@@ -113,6 +113,6 @@ describe('3D editions', () => {
 
   it('the lobby packs hold the heroes and the brazier', () => {
     const edition = modelEditionOf(packsOf(LOBBY_PACKS), [...HEROES, 'brazier']);
-    expect(editionModelIndex(edition).path('brazier')).toMatch(/^packs\/sunken-vault\/1\.0\.0\/brazier\.glb$/);
+    expect(editionModelIndex(edition).path('brazier')).toMatch(/^packs\/sunken-vault\/1\.0\.3\/brazier\.glb$/);
   });
 });

@@ -1,6 +1,6 @@
 {
  "id": "primary-chibi-2d",
- "version": "1.6.0",
+ "version": "1.6.4",
  "root": "/assets/apk/primary-chibi-2d/v1",
  "files": {
   "adventurer.attack": {
@@ -4948,8 +4948,8 @@
    "height": 812,
    "format": "png",
    "alpha": false,
-   "byteSize": 202703,
-   "sha256": "293804b1eaa96c2da1467f77ff54495b48f2eaf02b737f654d2f3dabfda79b1e",
+   "byteSize": 204201,
+   "sha256": "20c0be2c70b96a50b0a1472e6e15ee2322469ccd8542448576ef384319afaf90",
    "provenance": {
     "source": "advantage-forge/src/games/hero-vs-zombie/view (the 3D set, baked)",
     "license": "AGPL-3.0-or-later"
@@ -5044,8 +5044,8 @@
    "height": 439,
    "format": "png",
    "alpha": false,
-   "byteSize": 83792,
-   "sha256": "ced79e9b9573dfb29c3803d50f5df0f9806f138843f632f6e0a5de6cf66dff05",
+   "byteSize": 83045,
+   "sha256": "bdce6dd2a333b39c56105d0bc7c8ccbc811c5e15425d72b60dbe76ca48a44211",
    "provenance": {
     "source": "advantage-forge/src/games/paladins-twin-soul/view (the 3D set, baked)",
     "license": "AGPL-3.0-or-later"
@@ -27035,8 +27035,8 @@
    "height": 128,
    "format": "png",
    "alpha": true,
-   "byteSize": 5384,
-   "sha256": "b22191d6e96ed5412e7c398c3991b80d43e0b8a80a586d3d702c1f4b02d130ad",
+   "byteSize": 5334,
+   "sha256": "2dead37019b2664adbd5b56fb89137cbe152b24eb55485aefc53110300c22b3b",
    "grid": {
     "frameWidth": 128,
     "frameHeight": 128,
@@ -28547,8 +28547,8 @@
    "height": 172,
    "format": "png",
    "alpha": true,
-   "byteSize": 4173,
-   "sha256": "a385a0c8d0661e6a5028de1c61094644cb293e86daef59ec7f1e10b8bb6a99d0",
+   "byteSize": 4024,
+   "sha256": "759861c7e0ce2d0b2dffd761dd5d213440a21c9c23868cdac7b184c28f0a793f",
    "grid": {
     "frameWidth": 172,
     "frameHeight": 172,

@@ -1,15 +1,15 @@
 {
  "id": "sunken-vault",
- "version": "1.0.0",
- "root": "packs/sunken-vault/1.0.0",
+ "version": "1.0.3",
+ "root": "packs/sunken-vault/1.0.3",
  "files": {
   "altar": {
    "id": "altar",
    "path": "altar.glb",
    "kind": "model",
    "format": "glb",
-   "byteSize": 132888,
-   "triangles": 1498,
+   "byteSize": 137088,
+   "triangles": 1496,
    "textureSize": 512,
    "skinned": false,
    "clips": [],
@@ -17,7 +17,7 @@
    "provenance": {
     "source": "advantage-forge/assets/altar.ts",
     "license": "AGPL-3.0-or-later",
-    "forgeCommit": "0ef9c9b",
+    "forgeCommit": "cb32fdcc",
     "tool": "scripts/apk3d-models.ts"
    }
   },
@@ -278,7 +278,7 @@
    "path": "sarcophagus.glb",
    "kind": "model",
    "format": "glb",
-   "byteSize": 89468,
+   "byteSize": 91180,
    "triangles": 1500,
    "textureSize": 512,
    "skinned": false,
@@ -287,7 +287,7 @@
    "provenance": {
     "source": "advantage-forge/assets/sarcophagus.ts",
     "license": "AGPL-3.0-or-later",
-    "forgeCommit": "8b9827f",
+    "forgeCommit": "95e9e875",
     "tool": "scripts/apk3d-models.ts"
    }
   },
@@ -421,5 +421,5 @@
    }
   }
  },
- "byteSize": 2522024
+ "byteSize": 2527936
 }

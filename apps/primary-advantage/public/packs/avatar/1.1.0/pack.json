@@ -575,8 +575,8 @@
    "path": "pieces/cleric-book.glb",
    "kind": "model",
    "format": "glb",
-   "byteSize": 107608,
-   "triangles": 3736,
+   "byteSize": 104796,
+   "triangles": 3758,
    "textureSize": 512,
    "skinned": false,
    "clips": [],
@@ -584,7 +584,7 @@
    "provenance": {
     "source": "advantage-forge/assets/cleric-book.ts",
     "license": "AGPL-3.0-or-later",
-    "forgeCommit": "2ec30854",
+    "forgeCommit": "7e11474f",
     "tool": "scripts/avatar-pack.ts"
    }
   },
@@ -593,8 +593,8 @@
    "path": "pieces/cleric-hammer.glb",
    "kind": "model",
    "format": "glb",
-   "byteSize": 135512,
-   "triangles": 1234,
+   "byteSize": 123212,
+   "triangles": 1092,
    "textureSize": 512,
    "skinned": false,
    "clips": [],
@@ -602,7 +602,7 @@
    "provenance": {
     "source": "advantage-forge/assets/cleric-hammer.ts",
     "license": "AGPL-3.0-or-later",
-    "forgeCommit": "2ec30854",
+    "forgeCommit": "535b53e3",
     "tool": "scripts/avatar-pack.ts"
    }
   },
@@ -1223,8 +1223,8 @@
    "path": "pieces/grimoire.glb",
    "kind": "model",
    "format": "glb",
-   "byteSize": 121484,
-   "triangles": 1622,
+   "byteSize": 122136,
+   "triangles": 1800,
    "textureSize": 512,
    "skinned": false,
    "clips": [],
@@ -1232,7 +1232,7 @@
    "provenance": {
     "source": "advantage-forge/assets/grimoire.ts",
     "license": "AGPL-3.0-or-later",
-    "forgeCommit": "2e90acb4",
+    "forgeCommit": "2f27f4d6",
     "tool": "scripts/avatar-pack.ts"
    }
   },
@@ -2731,5 +2731,5 @@
    }
   }
  },
- "byteSize": 16016752
+ "byteSize": 16002292
 }

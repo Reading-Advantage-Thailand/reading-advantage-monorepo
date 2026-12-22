@@ -1,6 +1,6 @@
 {
  "id": "primary-rpg-skin",
- "version": "1.2.0",
+ "version": "1.2.2",
  "avatar": {
   "version": "1.1.0",
   "forgeCommit": "97f4093a"
@@ -95,7 +95,7 @@
     "height": 1080
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 165568
+   "byteSize": 150008
   },
   "backdrops/boss-arena-p.webp": {
    "kind": "backdrop",
@@ -108,7 +108,7 @@
     "height": 1920
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 113828
+   "byteSize": 101558
   },
   "backdrops/clearing-d.webp": {
    "kind": "backdrop",
@@ -173,7 +173,7 @@
     "height": 1080
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 178036
+   "byteSize": 165102
   },
   "backdrops/guild-hall-p.webp": {
    "kind": "backdrop",
@@ -186,7 +186,7 @@
     "height": 1920
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 126962
+   "byteSize": 120920
   },
   "backdrops/inn-d.webp": {
    "kind": "backdrop",
@@ -277,7 +277,7 @@
     "height": 1080
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 133872
+   "byteSize": 120518
   },
   "backdrops/shrine-p.webp": {
    "kind": "backdrop",
@@ -290,7 +290,7 @@
     "height": 1920
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 93372
+   "byteSize": 85994
   },
   "backdrops/treasure-vault-d.webp": {
    "kind": "backdrop",
@@ -329,7 +329,7 @@
     "height": 1080
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 152516
+   "byteSize": 141830
   },
   "backdrops/wizard-tower-p.webp": {
    "kind": "backdrop",
@@ -342,7 +342,7 @@
     "height": 1920
    },
    "forgeCommit": "73fb6ad5",
-   "byteSize": 97690
+   "byteSize": 89140
   },
   "fonts/fredoka-latin.woff2": {
    "kind": "copy",
@@ -637,8 +637,8 @@
     "view": "front",
     "size": 256
    },
-   "forgeCommit": "2ec30854",
-   "byteSize": 6492
+   "forgeCommit": "7e11474f",
+   "byteSize": 7308
   },
   "items/cleric-hammer.webp": {
    "kind": "view",
@@ -649,8 +649,8 @@
     "view": "front",
     "size": 256
    },
-   "forgeCommit": "2ec30854",
-   "byteSize": 5574
+   "forgeCommit": "535b53e3",
+   "byteSize": 5620
   },
   "items/cloak.webp": {
    "kind": "view",
@@ -1069,8 +1069,8 @@
     "view": "front",
     "size": 256
    },
-   "forgeCommit": "2e90acb4",
-   "byteSize": 7160
+   "forgeCommit": "2f27f4d6",
+   "byteSize": 7850
   },
   "items/guardian-hammer.webp": {
    "kind": "view",
