@@ -10,6 +10,7 @@ import thMessages from "@/locales/th";
 import zhMessages from "@/locales/zh";
 import Home from "@/app/[locale]/(marketing)/(home)/page";
 import Services from "@/app/[locale]/(marketing)/services/page";
+import CaseStudies from "@/app/[locale]/(marketing)/case-studies/page";
 import ManagedService from "@/app/[locale]/(marketing)/services/managed-service/page";
 import BlendedLearning from "@/app/[locale]/(marketing)/services/blended-learning/page";
 import ReadingAdvantage from "@/app/[locale]/(marketing)/products/reading-advantage/page";
@@ -304,5 +305,14 @@ describe("A8 trademark sign", () => {
     );
     expect(graph).not.toContain("®");
     expect(graph).toContain("Mastery Advantage ™");
+  });
+});
+
+describe("the case studies hero after P2.4", () => {
+  it.each(LOCALES)("%s is as tall as its title and button", async (locale) => {
+    use(locale);
+    const { container } = render(await CaseStudies());
+    const section = container.querySelector("h1")?.closest("section") as HTMLElement;
+    expect(section.className).toContain("min-h-hero-compact");
   });
 });

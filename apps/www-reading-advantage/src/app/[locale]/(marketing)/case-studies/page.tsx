@@ -48,7 +48,8 @@ export default async function CaseStudies() {
           variant: "primary",
           icon: <ArrowRight className="w-5 h-5" />,
         }}
-        height="medium"
+        height="compact"
+        className="pb-16"
       />
 
       {/* Methodology Section */}
