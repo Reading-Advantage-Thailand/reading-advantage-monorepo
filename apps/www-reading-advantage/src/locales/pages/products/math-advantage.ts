@@ -37,7 +37,7 @@ export const en = {
     },
     subjectCoverage: {
         heading: "Planned Subject Areas",
-        subjects: ["Arithmetic", "Algebra", "Geometry", "Trigonometry", "Calculus", "Statistics"],
+        subjects: ["Arithmetic", "Algebra", "Geometry", "Statistics"],
     },
     benefits: {
         heading: "What Math Advantage Plans to Offer",
@@ -121,7 +121,7 @@ export const th = {
     },
     subjectCoverage: {
         heading: "หัวข้อที่วางแผนไว้",
-        subjects: ["เลขคณิต", "พีชคณิต", "เรขาคณิต", "ตรีโกณมิติ", "แคลคูลัส", "สถิติ"],
+        subjects: ["เลขคณิต", "พีชคณิต", "เรขาคณิต", "สถิติ"],
     },
     benefits: {
         heading: "สิ่งที่ Math Advantage วางแผนจะมอบให้",
@@ -205,7 +205,7 @@ export const zh = {
     },
     subjectCoverage: {
         heading: "计划涵盖的内容",
-        subjects: ["算术", "代数", "几何", "三角学", "微积分", "统计学"],
+        subjects: ["算术", "代数", "几何", "统计学"],
     },
     benefits: {
         heading: "数学优势计划提供什么",

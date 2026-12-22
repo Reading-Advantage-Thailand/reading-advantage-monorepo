@@ -57,8 +57,6 @@ export default async function MathAdvantage({
     t("subjectCoverage.subjects.1"),
     t("subjectCoverage.subjects.2"),
     t("subjectCoverage.subjects.3"),
-    t("subjectCoverage.subjects.4"),
-    t("subjectCoverage.subjects.5"),
   ];
 
   const benefits = [
