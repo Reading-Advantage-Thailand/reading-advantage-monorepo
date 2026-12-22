@@ -233,6 +233,19 @@ describe("R2.3 Chinese, deletion only", () => {
   });
 });
 
+describe("R2.4 the covers of the Tutor page", () => {
+  it.each(LOCALES)("%s shows three covers, two in a row on a phone", async (locale) => {
+    use(locale);
+    const { container } = render(await TutorAdvantage(params(locale)));
+    const list = [...container.querySelectorAll("ul")].find((element) =>
+      element.querySelector('img[src*="primary-origins-2-cover"]'),
+    ) as HTMLElement;
+    expect(list.children).toHaveLength(3);
+    expect(list.className).toContain("grid-cols-2");
+    expect(list.className).toContain("md:grid-cols-3");
+  });
+});
+
 describe("R2.7 status texts", () => {
   it.each([
     { locale: "en", gone: /entering Primary Advantage|Entering Primary Advantage|Live in CodeCamp|It is live in|runs in production in CodeCamp|Blended Learning is available now/i },

@@ -244,16 +244,16 @@ export default async function TutorAdvantage({
             accent="text-emerald-800"
             className="mb-12"
           />
-          <ul className="grid gap-6 md:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
             {books.map((book, i) => (
               <li
                 key={book.name}
                 className="overflow-hidden rounded-3xl border border-emerald-200 bg-white shadow-sm"
               >
                 <ProductPicture picture={BOOK_COVERS[i]} alt={book.alt} />
-                <div className="p-6">
-                  <img src={BOOK_LOGOS[i]} alt="" className="mb-4 h-8 w-auto" />
-                  <h3 className="text-xl font-semibold text-slate-900">{book.name}</h3>
+                <div className="p-3 md:p-6">
+                  <img src={BOOK_LOGOS[i]} alt="" className="mb-3 h-6 w-auto md:mb-4 md:h-8" />
+                  <h3 className="text-base font-semibold text-slate-900 md:text-xl">{book.name}</h3>
                 </div>
               </li>
             ))}
