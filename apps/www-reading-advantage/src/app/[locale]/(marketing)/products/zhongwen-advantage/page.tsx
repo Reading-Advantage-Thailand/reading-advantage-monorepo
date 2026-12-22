@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Globe,
   Sparkles,
-  Mail,
 } from "lucide-react";
 import { getScopedI18n } from "@/locales/server";
 import { buildMarketingMetadata } from "@/lib/seo";
@@ -58,6 +57,7 @@ export default async function ZhongwenAdvantage({
 }) {
   const { locale } = await params;
   const t = await getScopedI18n("pages.products.zhongwenAdvantage");
+  const h = await getScopedI18n("components.common.header");
 
   const interactiveFeatures = [
     {
@@ -438,23 +438,15 @@ export default async function ZhongwenAdvantage({
               <p className="text-site-body text-center mb-8">
                 {t("waitlist.description")}
               </p>
-              <form className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
-                <div className="relative flex-1">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-site-body/60" />
-                  <input
-                    type="email"
-                    placeholder={t("waitlist.emailPlaceholder")}
-                    className="w-full pl-12 pr-4 py-4 rounded-2xl border border-fuchsia-200 bg-white text-slate-900 placeholder:text-site-body focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:border-transparent"
-                  />
-                </div>
-                <button
-                  type="submit"
+              <div className="flex justify-center">
+                <Link
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 bg-fuchsia-600 text-white px-8 py-4 rounded-2xl font-bold transition-all duration-300 hover:bg-fuchsia-800 hover:-translate-y-1 shadow-lg"
                 >
-                  {t("waitlist.subscribe")}
+                  {h("contactUs")}
                   <ArrowRight className="w-5 h-5" />
-                </button>
-              </form>
+                </Link>
+              </div>
             </div>
           </div>
         </div>

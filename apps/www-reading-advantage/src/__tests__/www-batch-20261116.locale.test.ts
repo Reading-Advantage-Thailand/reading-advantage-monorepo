@@ -255,8 +255,8 @@ const DETAIL_NO_DATE = [
   },
   {
     key: "pages.products.zhongwenAdvantage.waitlist.description",
-    en: "Zhongwen Advantage is planned for the 2027 school year. Leave your email for news as we build the app and workbooks.",
-    th: "Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2570 ฝากอีเมลของคุณไว้เพื่อรับข่าวระหว่างที่เราพัฒนาแอปและหนังสือแบบฝึกหัด",
+    en: "Zhongwen Advantage is planned for the 2027 school year.",
+    th: "Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2570",
     removed: { en: "Zhongwen Advantage has no release date.", th: "Zhongwen Advantage ยังไม่มีกำหนดวันเปิดตัว" },
   },
 ] as const;

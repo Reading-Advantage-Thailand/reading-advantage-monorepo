@@ -50,10 +50,7 @@ export const en = {
   },
   waitlist: {
     joinWaitlist: "Tell Us You Are Interested",
-    description:
-      "Zhongwen Advantage is planned for the 2027 school year. Leave your email for news as we build the app and workbooks.",
-    emailPlaceholder: "Enter your email",
-    subscribe: "Send",
+    description: "Zhongwen Advantage is planned for the 2027 school year.",
   },
   cta: {
     heading: "Start Your Chinese Learning Journey",
@@ -118,10 +115,7 @@ export const th = {
   },
   waitlist: {
     joinWaitlist: "บอกเราว่าคุณสนใจ",
-    description:
-      "Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2570 ฝากอีเมลของคุณไว้เพื่อรับข่าวระหว่างที่เราพัฒนาแอปและหนังสือแบบฝึกหัด",
-    emailPlaceholder: "ป้อนอีเมลของคุณ",
-    subscribe: "ส่ง",
+    description: "Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2570",
   },
   cta: {
     heading: "เริ่มต้นการเดินทางเรียนภาษาจีนของคุณ",
@@ -186,9 +180,7 @@ export const zh = {
   },
   waitlist: {
     joinWaitlist: "告诉我们您感兴趣",
-    description: "Zhongwen Advantage 暂无发布日期。我们会保留您的邮箱以便通知动态。",
-    emailPlaceholder: "请输入您的邮箱",
-    subscribe: "提交",
+    description: "Zhongwen Advantage 暂无发布日期。",
   },
   cta: {
     heading: "开启您的中文学习之旅",

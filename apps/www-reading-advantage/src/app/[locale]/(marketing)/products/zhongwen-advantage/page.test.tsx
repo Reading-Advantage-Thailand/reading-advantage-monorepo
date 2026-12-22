@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { render, cleanup } from "@testing-library/react";
+import { render, screen, cleanup } from "@testing-library/react";
 import ZhongwenAdvantage from "@/app/[locale]/(marketing)/products/zhongwen-advantage/page";
 
 afterEach(() => {
@@ -34,4 +34,22 @@ describe("ZhongwenAdvantage", () => {
     const cards = document.querySelectorAll("[data-testid='editorial-card']");
     expect(cards.length).toBeGreaterThanOrEqual(2);
   });
+});
+
+describe("ZhongwenAdvantage waitlist section", () => {
+  it.each(["en", "th", "zh"])(
+    "renders no form and no email input, and has the contact link, in %s",
+    async (locale) => {
+      const ui = await ZhongwenAdvantage({
+        params: Promise.resolve({ locale }),
+      } as never);
+      const { container } = render(ui);
+      expect(container.querySelector("form")).toBeNull();
+      expect(container.querySelector('input[type="email"]')).toBeNull();
+      const link = screen
+        .getByText("components.common.header.contactUs")
+        .closest("a");
+      expect(link).toHaveAttribute("href", "/contact");
+    },
+  );
 });
