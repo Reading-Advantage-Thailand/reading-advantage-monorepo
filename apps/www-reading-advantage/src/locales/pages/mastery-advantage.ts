@@ -32,17 +32,6 @@ export const en = {
             axisTime: "Time",
             reviewDue: "Review due",
         },
-        progress: {
-            label: "Skill progress",
-            caption: "One view shows what each student has mastered, what is ready, and what is still locked.",
-            example: "Illustrative example, not real student data.",
-            skills: {
-                a: "Skill A",
-                b: "Skill B",
-                c: "Skill C",
-                d: "Skill D",
-            },
-        },
     },
     tagged: {
         eyebrow: "Tagged content",
@@ -117,12 +106,6 @@ export const en = {
             },
         },
     },
-    progress: {
-        eyebrow: "Progress tracking",
-        title: "Every skill, tracked and visible.",
-        description:
-            "Teachers and admins see exactly which skills each student has mastered, which they're working on, and which ones they're not ready for yet. No guesswork.",
-    },
     technicalOverview: {
         eyebrow: "How it works",
         title: "The technology behind the engine.",
@@ -193,17 +176,6 @@ export const th = {
             axisMemory: "ความจำ",
             axisTime: "เวลา",
             reviewDue: "ถึงเวลาทบทวน",
-        },
-        progress: {
-            label: "ความก้าวหน้าของทักษะ",
-            caption: "มุมมองเดียวแสดงสิ่งที่นักเรียนแต่ละคนเชี่ยวชาญแล้ว สิ่งที่พร้อมเรียน และสิ่งที่ยังล็อกอยู่",
-            example: "ตัวอย่างประกอบ ไม่ใช่ข้อมูลนักเรียนจริง",
-            skills: {
-                a: "ทักษะ A",
-                b: "ทักษะ B",
-                c: "ทักษะ C",
-                d: "ทักษะ D",
-            },
         },
     },
     tagged: {
@@ -279,12 +251,6 @@ export const th = {
             },
         },
     },
-    progress: {
-        eyebrow: "การติดตามความก้าวหน้า",
-        title: "ทุกทักษะ ติดตามและมองเห็นได้",
-        description:
-            "ครูและผู้ดูแลระบบเห็นว่านักเรียนแต่ละคนเชี่ยวชาญทักษะใด กำลังเรียนอะไร และยังไม่พร้อมเรียนอะไร ไม่ต้องเดา",
-    },
     technicalOverview: {
         eyebrow: "วิธีการทำงาน",
         title: "เทคโนโลยีเบื้องหลังเครื่องยนต์",
@@ -355,17 +321,6 @@ export const zh = {
             axisMemory: "记忆",
             axisTime: "时间",
             reviewDue: "该复习了",
-        },
-        progress: {
-            label: "技能进度",
-            caption: "一个视图展示每个学生已掌握什么、什么已可学习、什么仍未解锁。",
-            example: "示意图，并非真实学生数据。",
-            skills: {
-                a: "技能 A",
-                b: "技能 B",
-                c: "技能 C",
-                d: "技能 D",
-            },
         },
     },
     tagged: {
@@ -440,12 +395,6 @@ export const zh = {
                 locked: "未解锁",
             },
         },
-    },
-    progress: {
-        eyebrow: "进度追踪",
-        title: "每个技能，都可追踪和可见。",
-        description:
-            "教师和管理员可以准确看到每个学生已经掌握的技能、正在学习的技能以及还没准备好的技能。无需猜测。",
     },
     technicalOverview: {
         eyebrow: "工作原理",

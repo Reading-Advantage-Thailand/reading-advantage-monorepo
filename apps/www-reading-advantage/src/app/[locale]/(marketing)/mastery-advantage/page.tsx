@@ -7,7 +7,6 @@ import { graphLabelsFrom } from "@/components/marketing/mastery-graph-labels";
 import { MasteryHeroVideo } from "@/components/marketing/mastery-hero-video";
 import {
   MasteryPathPanel,
-  MasteryProgressPanel,
   MasteryReviewPanel,
 } from "@/components/marketing/mastery-panels";
 import { SectionHeader } from "@/components/marketing/section-header";
@@ -140,35 +139,6 @@ export default async function MasteryAdvantagePage() {
           />
           <div className="overflow-hidden rounded-3xl border border-site-border shadow-panel">
             <MasteryAdvantageGraph interactive labels={graphLabels} className="w-full" />
-          </div>
-        </div>
-      </section>
-
-      {/* PROGRESS YOU CAN SEE */}
-      <section className="py-24 md:py-32">
-        <div className="container mx-auto max-w-6xl px-4">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              <SectionHeader
-                eyebrow={t("progress.eyebrow")}
-                title={t("progress.title")}
-                description={t("progress.description")}
-              />
-            </div>
-            <div className="lg:col-span-6">
-              <MasteryProgressPanel
-                label={t("panels.progress.label")}
-                caption={t("panels.progress.caption")}
-                states={states}
-                example={t("panels.progress.example")}
-                skills={[
-                  t("panels.progress.skills.a"),
-                  t("panels.progress.skills.b"),
-                  t("panels.progress.skills.c"),
-                  t("panels.progress.skills.d"),
-                ]}
-              />
-            </div>
           </div>
         </div>
       </section>
