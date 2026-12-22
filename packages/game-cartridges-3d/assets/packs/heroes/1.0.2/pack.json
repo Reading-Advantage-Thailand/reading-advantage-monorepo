@@ -1,7 +1,7 @@
 {
  "id": "heroes",
- "version": "1.0.1",
- "root": "packs/heroes/1.0.1",
+ "version": "1.0.2",
+ "root": "packs/heroes/1.0.2",
  "files": {
   "adventurer": {
    "id": "adventurer",
@@ -39,8 +39,8 @@
    "path": "cleric.glb",
    "kind": "model",
    "format": "glb",
-   "byteSize": 576016,
-   "triangles": 14198,
+   "byteSize": 575332,
+   "triangles": 14192,
    "textureSize": 512,
    "skinned": true,
    "clips": [
@@ -61,7 +61,7 @@
    "provenance": {
     "source": "advantage-forge/assets/cleric.ts",
     "license": "AGPL-3.0-or-later",
-    "forgeCommit": "8cf507e",
+    "forgeCommit": "caf1a7cd",
     "tool": "scripts/apk3d-models.ts"
    }
   },
@@ -190,5 +190,5 @@
    }
   }
  },
- "byteSize": 3220696
+ "byteSize": 3220012
 }
