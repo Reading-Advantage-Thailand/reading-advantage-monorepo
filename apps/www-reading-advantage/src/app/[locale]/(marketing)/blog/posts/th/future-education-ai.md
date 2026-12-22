@@ -3,6 +3,7 @@ title: "อนาคตของการศึกษา: การเรีย�
 date: "2024-12-28"
 excerpt: "เมื่อรัฐแอริโซนาอนุมัติโรงเรียน charter แห่งแรกที่ใช้ AI เป็นหลัก Reading Advantage (ประเทศไทย) พร้อมที่จะเปลี่ยนแปลงการศึกษาสองภาษาด้วยชุดแพลตฟอร์มการเรียนรู้ที่ขับเคลื่อนด้วย AI ที่ออกแบบมาสำหรับโรงเรียนไทย"
 coverImage: "/blog/future-education-ai.webp"
+draft: true
 author: "Reading Advantage Research Team"
 product: "/products"
 tags: ["นวัตกรรมการศึกษา", "การเรียนรู้ด้วย AI", "การศึกษาสองภาษา"]

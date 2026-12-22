@@ -12,6 +12,12 @@ const withNextIntl = createNextIntlPlugin('./src/i18n.ts')
 
 import type { NextConfig } from 'next'
 
+// Temporary redirects, because these pages can come back.
+const PAGES_OFF = [
+  { from: '/products/stem-advantage', to: '/products' },
+  { from: '/blog/future-education-ai', to: '/blog' },
+]
+
 const nextConfig: NextConfig = {
   transpilePackages: [],
   output: 'standalone' as const,
@@ -44,6 +50,10 @@ const nextConfig: NextConfig = {
         destination: '/:locale',
         permanent: true,
       },
+      ...PAGES_OFF.flatMap(({ from, to }) => [
+        { source: from, destination: to, permanent: false },
+        { source: `/:locale(en|th|zh)${from}`, destination: `/:locale${to}`, permanent: false },
+      ]),
     ]
   },
 }

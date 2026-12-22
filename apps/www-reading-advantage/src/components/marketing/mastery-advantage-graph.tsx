@@ -82,7 +82,6 @@ const PLANNED: ReadonlySet<Domain> = new Set([
   "storytime",
   "math",
   "science",
-  "stem",
   "zhongwen",
 ]);
 

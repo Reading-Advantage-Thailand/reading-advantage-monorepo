@@ -20,7 +20,6 @@ const PAGE_PATHS = [
   "/products/primary-advantage",
   "/products/reading-advantage",
   "/products/science-advantage",
-  "/products/stem-advantage",
   "/products/storytime-advantage",
   "/products/tutor-advantage",
   "/products/zhongwen-advantage",

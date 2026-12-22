@@ -28,11 +28,6 @@ export const navigation: NavItem[] = [
         description: "Hands-on science education",
       },
       {
-        title: "STEM Advantage",
-        href: "/products/stem-advantage",
-        description: "Integrated STEM learning platform",
-      },
-      {
         title: "Zhongwen Advantage",
         href: "/products/zhongwen-advantage",
         description: "Chinese language learning platform",

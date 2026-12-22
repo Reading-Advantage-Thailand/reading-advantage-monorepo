@@ -103,7 +103,6 @@ export default async function Home({
     { key: "math-advantage", name: "Math Advantage", logo: siteLogos.math.color, tag: t("v2.products.roadmapTag2027") },
     { key: "zhongwen-advantage", name: "Zhongwen Advantage", logo: siteLogos.zhongwen.color, tag: t("v2.products.roadmapTag2027") },
     { key: "storytime-advantage", name: "Storytime Advantage", logo: siteLogos.storytime.color },
-    { key: "stem-advantage", name: "STEM Advantage", logo: siteLogos.stem.color, tag: t("v2.products.roadmapTag") },
   ];
 
   const tutorBooks = [
@@ -349,7 +348,7 @@ export default async function Home({
             {t("v2.products.roadmapLabel")}
           </h3>
           <p className="mb-6 text-sm text-site-body">{t("v2.products.roadmapNote")}</p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {roadmapProducts.map((product) => (
               <HomeRoadmapCard
                 key={product.key}

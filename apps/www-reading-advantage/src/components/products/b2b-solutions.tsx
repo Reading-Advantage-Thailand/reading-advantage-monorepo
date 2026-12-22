@@ -3,7 +3,6 @@ import { Link } from "@/locales/navigation";
 import Image from "next/image";
 import {
   BookOpen,
-  Bot,
   Calculator,
   Languages,
   BookMarked,
@@ -20,7 +19,6 @@ import { productPictures, type ProductPictureFile } from "@/lib/product-pictures
 type ProductKey =
   | "primaryAdvantage"
   | "readingAdvantage"
-  | "stemAdvantage"
   | "scienceAdvantage"
   | "mathAdvantage"
   | "zhongwenAdvantage"
@@ -39,12 +37,11 @@ interface ProductConfig {
   bgColor: string;
   logo?: string;
   icon?: LucideIcon;
-  layout?: "feature" | "standard";
+  layout?: "feature" | "standard" | "wide";
   badgeKey?: `products.${
     | "scienceAdvantage"
     | "mathAdvantage"
-    | "zhongwenAdvantage"
-    | "stemAdvantage"}.badge`;
+    | "zhongwenAdvantage"}.badge`;
   gradientFrom: string;
   gradientTo: string;
   accentColor: string;
@@ -57,7 +54,6 @@ type ProductConfigList = readonly [
   ProductConfig & { key: "mathAdvantage" },
   ProductConfig & { key: "zhongwenAdvantage" },
   ProductConfig & { key: "storytimeAdvantage" },
-  ProductConfig & { key: "stemAdvantage" },
   ProductConfig & { key: "codecampAdvantage" },
 ];
 
@@ -142,21 +138,11 @@ const productConfigs: ProductConfigList = [
     accentColor: "text-amber-800",
   },
   {
-    key: "stemAdvantage",
-    href: "/products/stem-advantage",
-    bgColor: "from-indigo-50 to-indigo-100",
-    logo: siteLogos.stem.square,
-    icon: Bot,
-    badgeKey: "products.stemAdvantage.badge",
-    gradientFrom: "from-indigo-400",
-    gradientTo: "to-indigo-600",
-    accentColor: "text-indigo-800",
-  },
-  {
     key: "codecampAdvantage",
     href: "/products/codecamp-advantage",
     bgColor: "from-fuchsia-50 to-indigo-50",
     icon: Code,
+    layout: "wide",
     gradientFrom: "from-fuchsia-400",
     gradientTo: "to-indigo-400",
     accentColor: "text-fuchsia-800",
@@ -221,7 +207,9 @@ export default async function B2BSolutions() {
                 className={`${
                   product.layout === "feature"
                     ? "col-span-full lg:col-span-2"
-                    : ""
+                    : product.layout === "wide"
+                      ? "lg:col-span-2"
+                      : ""
                 } animate-in fade-in zoom-in-95 duration-500`}
                 style={{ "--delay": `${baseDelay}ms` }}
               >

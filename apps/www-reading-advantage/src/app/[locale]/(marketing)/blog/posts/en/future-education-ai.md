@@ -3,6 +3,7 @@ title: "The Future of Education: AI-Powered Learning in Thailand and Beyond"
 date: "2024-12-28"
 excerpt: "As Arizona approves the first AI-only charter school, Reading Advantage (Thailand) prepares to transform bilingual education with a comprehensive suite of AI-powered learning platforms designed for Thai schools."
 coverImage: "/blog/future-education-ai.webp"
+draft: true
 author: "Reading Advantage Research Team"
 product: "/products"
 tags: ["Education Innovation", "AI Learning", "Bilingual Education"]
