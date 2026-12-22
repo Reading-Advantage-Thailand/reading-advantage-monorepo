@@ -261,7 +261,6 @@ jest.mock("@/lib/session", () => ({
 }));
 
 import { getCurrentUser } from "@/lib/session";
-import { licenses as licensesTable } from "@reading-advantage/db/schema";
 import { extractWhere } from "../xp-authority/helpers/stateful-db";
 import * as usersRoute from "@/app/api/v1/users/route";
 import * as activityAllRoute from "@/app/api/v1/activity/all/route";
@@ -272,6 +271,10 @@ import * as adminDashboardRoute from "@/app/api/v1/admin/dashboard/route";
 const mockedGetCurrentUser = getCurrentUser as jest.MockedFunction<
   typeof getCurrentUser
 >;
+
+const { licenses: licensesTable } = jest.requireMock<{ licenses: object }>(
+  "@reading-advantage/db",
+);
 
 const SCHOOL_A = "school-a";
 const SCHOOL_B = "school-b";

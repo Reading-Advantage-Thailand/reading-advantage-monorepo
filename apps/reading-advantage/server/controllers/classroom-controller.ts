@@ -7,7 +7,6 @@ import dayjs from "dayjs";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
 import isoWeek from "dayjs/plugin/isoWeek";
 import { getStudentClassroomId } from "@/server/services/classroom-service";
-import { sameScope } from "@/server/utils/scope";
 import {
   db,
   eq,
@@ -37,6 +36,7 @@ import {
   studentAssignments,
   licenseOnUsers,
 } from "@reading-advantage/db/schema";
+import { sameScope } from "@/server/utils/scope";
 
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isoWeek);
