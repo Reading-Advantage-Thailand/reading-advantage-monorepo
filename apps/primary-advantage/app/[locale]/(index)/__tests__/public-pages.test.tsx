@@ -58,6 +58,18 @@ const PAGES: { name: string; page: () => Promise<ReactElement>; title: (m: Messa
   { name: "books", page: BooksPage, title: (m) => (m.PublicBooks as { title: string }).title },
 ];
 
+const BOOK_TEXTS_EN = [
+  "Pre-A1 (A0). First stories and short informational texts about school, family, friends, and the world around them. Books: Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Primary Advantage Origins 3.2.",
+  "A1. Longer stories and texts, with new words in each lesson, for students who can read simple English. Books: Primary Advantage Quest 4.",
+  "A2. Stories and informational texts for students who read with more confidence.",
+];
+
+const BOOK_TEXTS_TH = [
+  "ระดับ Pre-A1 (A0) เรื่องอ่านชุดแรกและบทความให้ความรู้สั้น ๆ เกี่ยวกับโรงเรียน ครอบครัว เพื่อน และโลกรอบตัวเด็ก หนังสือ: Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Primary Advantage Origins 3.2",
+  "ระดับ A1 เรื่องอ่านและบทความที่ยาวขึ้น มีคำศัพท์ใหม่ในทุกบทเรียน สำหรับนักเรียนที่อ่านภาษาอังกฤษง่าย ๆ ได้ หนังสือ: Primary Advantage Quest 4",
+  "ระดับ A2 เรื่องอ่านและบทความให้ความรู้ สำหรับนักเรียนที่อ่านได้อย่างมั่นใจมากขึ้น",
+];
+
 describe("the public pages", () => {
   for (const locale of Object.keys(MESSAGES)) {
     it(`render every page in ${locale} with its title and no form`, async () => {
@@ -117,6 +129,16 @@ describe("the public pages", () => {
     expect(covers(series.origins.title)).toEqual([alt.origins2, alt.origins31, alt.origins32]);
     expect(covers(series.quest.title)).toEqual([alt.quest4]);
     expect(covers(series.adventure.title)).toEqual([]);
+  });
+
+  it.each(Object.keys(MESSAGES))("shows the series texts of Our books in %s", async (locale) => {
+    state.locale = locale;
+    const { container } = render(await BooksPage());
+    const bodies = (["origins", "quest", "adventure"] as const).map(
+      (series) => screen.getByRole("heading", { name: en.PublicBooks.series[series].title }).parentElement!.querySelector("p")!.textContent,
+    );
+    expect(bodies).toEqual(locale === "th" ? BOOK_TEXTS_TH : BOOK_TEXTS_EN);
+    expect(container.textContent).not.toMatch(/in print|is next|in preparation|planned/i);
   });
 
   it("redirects the old Authors page to Our books for good", async () => {
