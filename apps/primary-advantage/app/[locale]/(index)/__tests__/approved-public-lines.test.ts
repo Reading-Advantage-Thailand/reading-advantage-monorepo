@@ -16,4 +16,8 @@ describe("the approved lines of the public pages", () => {
   it.each(Object.entries(approved.en))("shows %s in the new English wherever the page is English", (key, text) => {
     for (const messages of [en, cn, tw]) expect(at(messages, key)).toBe(text);
   });
+
+  it("names no Mastery Advantage tagging in the four message files", () => {
+    for (const messages of [en, th, cn, tw]) expect(JSON.stringify(messages)).not.toContain("is being tagged to Mastery Advantage");
+  });
 });

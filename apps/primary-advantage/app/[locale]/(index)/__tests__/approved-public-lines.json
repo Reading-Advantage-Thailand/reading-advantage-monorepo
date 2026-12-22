@@ -33,6 +33,7 @@
     "PublicAbout.who.title": "เราคือใคร",
     "PublicAbout.who.body": "Reading Advantage (Thailand) เป็นสำนักพิมพ์หลักสูตรที่ตั้งอยู่ในขอนแก่น ก่อตั้งโดยพิกุล ภูกะฐิน และ Daniel Bo เราจัดทำหนังสือแบบฝึกหัดภาษาอังกฤษฉบับพิมพ์และแอปที่คู่กัน สำหรับโรงเรียนและครอบครัวไทย",
     "PublicAbout.product.title": "Primary Advantage คืออะไร",
+    "PublicAbout.product.body": "Primary Advantage คือการอ่านภาษาอังกฤษสำหรับ ป.3–ป.6 (อายุ 8–11 ปี) หนังสือแบบฝึกหัดแต่ละเล่มมี 14 บทเรียน ประกอบด้วยเรื่องอ่านและบทความให้ความรู้ คำศัพท์ใหม่ คำถาม และการเขียน แอปมีบทเรียนเดียวกัน วิธีที่เราใช้คือการอ่านเชิงกว้าง งานวิจัยแสดงให้เห็นว่าการอ่านเชิงกว้างมีประสิทธิภาพเหนือกว่าการสอนแบบไวยากรณ์ดั้งเดิม (Aka, 2019)",
     "PublicAbout.schools.title": "สำหรับโรงเรียน: Blended Learning",
     "PublicAbout.schools.body": "โรงเรียนใช้ Primary Advantage ผ่าน Blended Learning ซึ่งมีทั้งหนังสือแบบฝึกหัดฉบับพิมพ์และแอป พร้อมการอบรมครูและแผนการสอนทีละขั้นตอน แผนการสอนเขียนขึ้นสำหรับครูไทย",
     "PublicAbout.families.title": "สำหรับครอบครัว: Tutor Advantage",
@@ -57,6 +58,7 @@
   },
   "en": {
     "PublicAbout.who.body": "Reading Advantage (Thailand) is a curriculum publisher in Khon Kaen, founded by Phikul Phookathin and Daniel Bo. We make printed English workbooks and matching apps for Thai schools and families.",
+    "PublicAbout.product.body": "Primary Advantage is English reading for grades 3–6 (ages 8–11). Each workbook has 14 lessons with stories and informational texts, new words, questions, and writing, and the app has the same lessons. The method is extensive reading. Research shows extensive reading outperforms traditional grammar instruction (Aka, 2019).",
     "PublicAbout.schools.body": "Schools use Primary Advantage through Blended Learning: printed workbooks and the app, with teacher training and step-by-step lesson plans. The lesson plans are written for Thai teachers."
   }
 }
