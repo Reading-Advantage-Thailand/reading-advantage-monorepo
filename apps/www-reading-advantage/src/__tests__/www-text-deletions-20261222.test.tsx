@@ -53,6 +53,11 @@ import {
   th as thB2b,
   zh as zhB2b,
 } from "@/locales/components/products/b2b-solutions";
+import {
+  en as enTutorComponent,
+  th as thTutorComponent,
+  zh as zhTutorComponent,
+} from "@/locales/components/products/tutor-advantage";
 import Services from "@/app/[locale]/(marketing)/services/page";
 import BlendedLearning from "@/app/[locale]/(marketing)/services/blended-learning/page";
 
@@ -172,6 +177,55 @@ function expectUnchanged(value: string, base: string): void {
   expect(base, "the value is the base text").toContain(quoted(value));
 }
 
+/**
+ * Reads the base value of a string from its file text, around an ASCII marker.
+ * @param base The text of the file at the base revision.
+ * @param marker An ASCII part of the value.
+ * @returns The whole quoted value that holds the marker.
+ */
+function baseValueAround(base: string, marker: string): string {
+  const at = base.indexOf(marker);
+  if (at < 0) throw new Error(`the base file holds no ${marker}`);
+  const start = base.lastIndexOf('"', at);
+  const end = base.indexOf('"', at);
+  return base.slice(start + 1, end);
+}
+
+/**
+ * Checks that the value is the base value with one leading label removed.
+ * @param value The current locale value.
+ * @param base The text of the file at the base revision.
+ * @param marker An ASCII part of the base value.
+ */
+function expectLabelRemoved(
+  value: string,
+  base: string,
+  marker: string,
+): void {
+  const old = baseValueAround(base, marker);
+  expect(old.endsWith(value), "the value ends the base value").toBe(true);
+  expect(old).not.toBe(value);
+  const label = old.slice(0, old.length - value.length);
+  expect(
+    [...label].every((char) => (char.codePointAt(0) ?? 0) > 0x7f),
+    "the removed label is not ASCII",
+  ).toBe(true);
+}
+
+/**
+ * Collects every string leaf of a locale tree.
+ * @param value The locale value.
+ * @returns Each string, in tree order.
+ */
+function stringLeaves(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(stringLeaves);
+  if (value && typeof value === "object") {
+    return Object.values(value).flatMap(stringLeaves);
+  }
+  return [];
+}
+
 beforeEach(() => {
   hoisted.state.messages = enMessages;
 });
@@ -266,24 +320,24 @@ describe("deleted sentences, English and Thai", () => {
       name: "home tutor books en",
       value: enHome.tutor.books,
       old: "On sale now:",
-      next: `${FIVE_TITLES_EN}.`,
+      next: "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2.",
     },
     {
       name: "home tutor books th",
       value: thHome.tutor.books,
       old: ":",
-      next: FIVE_TITLES_TH,
+      next: "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 2",
     },
     {
       name: "overview tutor description en",
       value: enOverview.gradeBands.tutor.description,
-      old: "3.1, and Reading",
-      next: "A tutor-led class network. A local tutor teaches one workbook in each class package, from 3,000 baht. On sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, and Reading Advantage Origins 2.",
+      old: "On sale:",
+      next: "A tutor-led class network. A local tutor teaches one workbook in each class package, from 3,000 baht.",
     },
     {
       name: "overview tutor description th",
       value: thOverview.gradeBands.tutor.description,
-      next: "เครือข่ายคลาสที่สอนโดยติวเตอร์ ติวเตอร์ในพื้นที่สอนหนึ่งเวิร์กบุ๊กในแต่ละแพ็กเกจคลาส ราคาเริ่มต้น 3,000 บาท วางจำหน่ายแล้ว: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4 และ Reading Advantage Origins 2",
+      next: "เครือข่ายคลาสที่สอนโดยติวเตอร์ ติวเตอร์ในพื้นที่สอนหนึ่งเวิร์กบุ๊กในแต่ละแพ็กเกจคลาส ราคาเริ่มต้น 3,000 บาท",
     },
   ];
 
@@ -291,12 +345,55 @@ describe("deleted sentences, English and Thai", () => {
     if (old !== undefined) expect(value).not.toContain(old);
     expect(value).toBe(next);
   });
+});
 
-  it("overview tutor description th keeps its prefix", () => {
-    expect(thOverview.gradeBands.tutor.description).toContain(
-      "วางจำหน่ายแล้ว: ",
-    );
-  });
+describe("book lists on the product cards", () => {
+  const base = baseFile("src/locales/pages/products/overview.ts");
+  const rows = [
+    {
+      name: "primary en",
+      value: enOverview.gradeBands.primary.description,
+      suffix:
+        " Books: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, and Primary Advantage Quest 4.",
+    },
+    {
+      name: "primary th",
+      value: thOverview.gradeBands.primary.description,
+      suffix:
+        " Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4",
+    },
+    {
+      name: "primary zh",
+      value: zhOverview.gradeBands.primary.description,
+      suffix:
+        " Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4",
+    },
+    {
+      name: "reading en",
+      value: enOverview.gradeBands.reading.description,
+      suffix: " Books: Reading Advantage Origins 2.",
+    },
+    {
+      name: "reading th",
+      value: thOverview.gradeBands.reading.description,
+      suffix: " Reading Advantage Origins 2",
+    },
+    {
+      name: "reading zh",
+      value: zhOverview.gradeBands.reading.description,
+      suffix: " Reading Advantage Origins 2",
+    },
+  ] as const;
+
+  it.each(rows)(
+    "$name names its books after the present text",
+    ({ value, suffix }) => {
+      expect(value.endsWith(suffix)).toBe(true);
+      const old = value.slice(0, value.length - suffix.length);
+      expect(old.length).toBeGreaterThan(0);
+      expect(base, "the present text is the base text").toContain(quoted(old));
+    },
+  );
 });
 
 describe("empty badge and status texts", () => {
@@ -363,16 +460,60 @@ describe("Chinese text", () => {
       baseFile("src/locales/pages/blended-learning.ts"),
       ZH_TITLES,
     );
-    expectInsertionOnly(
+  });
+
+  it("removes the sale label from the Chinese home books line", () => {
+    expectLabelRemoved(
       zhHome.tutor.books,
       baseFile("src/locales/pages/home.ts"),
-      ZH_TITLES,
+      "Primary Advantage Origins 2、",
     );
-    expectInsertionOnly(
-      zhOverview.gradeBands.tutor.description,
+  });
+
+  it("removes the books sentence from the Chinese tutor card", () => {
+    const value = zhOverview.gradeBands.tutor.description;
+    const old = baseValueAround(
       baseFile("src/locales/pages/products/overview.ts"),
-      ZH_TITLES,
+      "Primary Advantage Origins 2、",
     );
+    expect(old.startsWith(value), "the value starts the base value").toBe(true);
+    expect(old).not.toBe(value);
+    const removed = old.slice(value.length);
+    expect(removed).toContain("Primary Advantage Origins 2");
+    expect(removed).toContain("Reading Advantage Origins 2");
+  });
+});
+
+describe("Tutor Advantage texts", () => {
+  const forbidden = [
+    "Primary Advantage Origins 3.2",
+    "Primary Advantage Quest 4",
+  ] as const;
+  const sources = {
+    "overview tutor en": enOverview.gradeBands.tutor,
+    "overview tutor th": thOverview.gradeBands.tutor,
+    "overview tutor zh": zhOverview.gradeBands.tutor,
+    "home tutor en": enHome.tutor,
+    "home tutor th": thHome.tutor,
+    "home tutor zh": zhHome.tutor,
+    "tutor page en": enTutor,
+    "tutor page th": thTutor,
+    "tutor page zh": zhTutor,
+    "tutor component en": enTutorComponent,
+    "tutor component th": thTutorComponent,
+    "tutor component zh": zhTutorComponent,
+  } as const;
+
+  it("name no book that belongs to another product", () => {
+    const hits: string[] = [];
+    for (const [name, tree] of Object.entries(sources)) {
+      for (const text of stringLeaves(tree)) {
+        for (const title of forbidden) {
+          if (text.includes(title)) hits.push(`${name}: ${title}`);
+        }
+      }
+    }
+    expect(hits).toEqual([]);
   });
 });
 
