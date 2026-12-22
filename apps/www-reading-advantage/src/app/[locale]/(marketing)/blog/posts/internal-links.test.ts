@@ -272,8 +272,8 @@ describe("internal links: read rule (control)", () => {
     }
   });
 
-  it("trims ** from the bold path (en line 122, th line 96)", () => {
-    const lines = { [EN_MD]: 122, [TH_MD]: 96 };
+  it("trims ** from the bold path (en line 64, th line 52)", () => {
+    const lines = { [EN_MD]: 64, [TH_MD]: 52 };
     for (const [file, lineNo] of Object.entries(lines)) {
       const bold = articleTargets().filter((t) => t.file === file && t.kind === "bold");
       expect(bold, `${file} bold spans`).toHaveLength(1);

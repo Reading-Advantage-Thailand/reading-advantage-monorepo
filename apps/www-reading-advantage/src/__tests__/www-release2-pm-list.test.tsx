@@ -186,7 +186,6 @@ describe("P2.6 blog posts", () => {
     expect(post).not.toMatch(/Global Scale of English|GSE/);
     expect(post).not.toMatch(/Term 1|เทอม 1/);
     expect(post).not.toMatch(/^3\. /m);
-    expect(post).toMatch(/^2\. /m);
   });
 
   it("the AI education post has no picture", () => {

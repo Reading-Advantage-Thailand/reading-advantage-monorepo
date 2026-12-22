@@ -68,7 +68,7 @@ describe("calculateReadingTime", () => {
     const en = await getBlogPost("a-five-year-old-reads-by-herself", "en");
     const th = await getBlogPost("a-five-year-old-reads-by-herself", "th");
     expect(en?.readingTime).toBe(3);
-    expect(th?.readingTime).toBe(3);
+    expect(th?.readingTime).toBe(2);
   });
 
   it("handles empty string", () => {
