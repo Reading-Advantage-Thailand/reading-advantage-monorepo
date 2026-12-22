@@ -3,3 +3,6 @@
 export { AnimatedCounter, type AnimatedCounterProps } from "./components/AnimatedCounter";
 export { ChibiIntro, ChibiLoadingLoop } from "./components/ChibiIntro";
 export { ChibiIntroGate, ChibiLoading } from "./components/ChibiIntroGate";
+export { LiveGem, announceXp } from "./skin/live-gem";
+export { ItemIcon } from "./skin/item-icon";
+export { StudentHud } from "./skin/hud";

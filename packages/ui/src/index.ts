@@ -42,3 +42,24 @@ export { StatusChip, statusChipVariants, type StatusChipProps } from "./componen
 export { PageTransition, ShimmerSkeleton } from "./components/Motion";
 export { cardHoverClassName } from "./lib/card-hover";
 export { EmptyState, ErrorState, type StatePanelProps } from "./components/StatePanel";
+// The Chibi Quest skin. The hook components (LiveGem, ItemIcon, StudentHud) are in the "@reading-advantage/ui/client" entry.
+export {
+  Panel,
+  Sign,
+  Banner,
+  Meter,
+  Hearts,
+  Coins,
+  Gem,
+  rpgButton,
+  RpgLink,
+  RpgButton,
+  Plaque,
+  Bubble,
+  type LinkComponent,
+  type RpgTone,
+} from "./skin/chrome";
+export { Scene, type Backdrop, type BackdropFiles, type PackBackdropFiles } from "./skin/scene";
+export { Sprite } from "./skin/sprite";
+export { Toolbar, Signpost, NAV_ART, type NavProps, type SignpostItem, type ToolbarLabels, type ToolbarTab } from "./skin/toolbar";
+export { PLACES, ART, itemArt, slotArt, type Place } from "./skin/places";

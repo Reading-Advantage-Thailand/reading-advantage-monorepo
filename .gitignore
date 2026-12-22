@@ -59,3 +59,6 @@ measure/runs/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Private lesson content of the subject apps (Science, Math, Zhongwen)
+apps/*/content/

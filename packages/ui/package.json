@@ -14,7 +14,8 @@
     "./client": {
       "types": "./dist/client.d.ts",
       "import": "./dist/client.js"
-    }
+    },
+    "./rpg.css": "./src/skin/rpg.css"
   },
   "files": [
     "dist"
