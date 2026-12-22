@@ -48,9 +48,9 @@ interface Target {
 /** The five targets the review found, in read order. Paths are not pinned here. */
 const EXPECTED_TARGETS: ReadonlyArray<readonly [string, TargetKind]> = [
   [EN_MD, "product"],
-  [EN_MD, "bold"],
+  [EN_MD, "link"],
   [TH_MD, "product"],
-  [TH_MD, "bold"],
+  [TH_MD, "link"],
   [TH_JSON, "segment"],
 ];
 
@@ -269,18 +269,6 @@ describe("internal links: read rule (control)", () => {
       const product = articleTargets().filter((t) => t.file === file && t.kind === "product");
       expect(product).toHaveLength(1);
       expect(raw.split("\n")[6]).toBe(`product: "${product[0].path}"`);
-    }
-  });
-
-  it("trims ** from the bold path (en line 64, th line 52)", () => {
-    const lines = { [EN_MD]: 64, [TH_MD]: 52 };
-    for (const [file, lineNo] of Object.entries(lines)) {
-      const bold = articleTargets().filter((t) => t.file === file && t.kind === "bold");
-      expect(bold, `${file} bold spans`).toHaveLength(1);
-      expect(bold[0].path).not.toContain("*");
-      const line = readPost(file).split("\n")[lineNo - 1];
-      expect(line).toMatch(/\*\*\//); // the line holds a bold span that starts with /
-      expect(line).toContain(bold[0].path);
     }
   });
 

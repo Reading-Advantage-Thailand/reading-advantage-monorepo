@@ -40,12 +40,12 @@ const ALL_FILES = [EN_MD, TH_MD, TH_JSON] as const;
 const FIXED_PATH = "/services/managed-service";
 const COVER_PATH = "/blog/day44-ep-programs-is-the-roi-worth-it_001_001.jpg";
 
-/** The bold line of the English article, as edited by the fix. */
-const EN_BOLD_LINE =
-  "The path to genuine EP value is not mysterious. It requires the right tools, the right data, and the commitment to measure what matters. For schools ready to demonstrate real outcomes, the path begins at **/services/managed-service**.";
-/** The bold line of the Thai article, as edited by the fix. */
-const TH_BOLD_LINE =
-  "สำรวจโซลูชันและเริ่มต้นเส้นทางสู่การเรียนรู้ภาษาอังกฤษที่มีประสิทธิภาพได้ที่ **/services/managed-service**";
+/** The link line of the English article. */
+const EN_LINK_LINE =
+  "The path to genuine EP value is not mysterious. It requires the right tools, the right data, and the commitment to measure what matters. For schools ready to demonstrate real outcomes, the path begins at [Reading Advantage Managed Services](/services/managed-service).";
+/** The link line of the Thai article. */
+const TH_LINK_LINE =
+  "สำรวจโซลูชันและเริ่มต้นเส้นทางสู่การเรียนรู้ภาษาอังกฤษที่มีประสิทธิภาพได้ที่ [Reading Advantage Managed Services](/services/managed-service)";
 /** The text of the edited Thai segment (the last one). */
 const TH_SEGMENT_TEXT = "สำรวจโซลูชันที่ช่วยยกระดับการศึกษาได้ที่ /services/managed-service";
 
@@ -55,7 +55,6 @@ const FRONT_MATTER_KEYS = [
   "date",
   "excerpt",
   "product",
-  "readingTime",
   "tags",
   "title",
 ];
@@ -184,12 +183,12 @@ describe("EP article files: every slash token", () => {
 
 describe("EP article files: exact edited lines", () => {
   it.each([
-    [EN_MD, EN_BOLD_LINE],
-    [TH_MD, TH_BOLD_LINE],
-  ])("%s holds one bold path line with the exact text", (file, expected) => {
+    [EN_MD, EN_LINK_LINE],
+    [TH_MD, TH_LINK_LINE],
+  ])("%s holds one path link line with the exact text", (file, expected) => {
     const raw = readPost(file);
-    expect(raw.split("\n").filter((line) => line.includes("**/"))).toEqual([expected]);
-    expect(raw.split(`**${FIXED_PATH}**`)).toHaveLength(2);
+    expect(raw.split("\n").filter((line) => line.includes(`](${FIXED_PATH})`))).toEqual([expected]);
+    expect(raw.split(`](${FIXED_PATH})`)).toHaveLength(2);
   });
 
   it.each([EN_MD, TH_MD])("%s keeps one product line and the front matter keys", (file) => {
@@ -290,14 +289,14 @@ describe.each([
   { locale: "en", messages: en },
   { locale: "th", messages: th },
 ] as const)("EP article ($locale): rendered by the real loader", ({ locale, messages }) => {
-  it("loads the product value and a body whose only path is the bold text", async () => {
+  it("loads the product value and a body whose only path is the link", async () => {
     const post = await getBlogPost(SLUG, locale);
     expect(post).not.toBeNull();
     expect(post?.product).toBe(FIXED_PATH);
     const html = post?.content ?? "";
-    expect(html.match(/<strong>\/[^<]*<\/strong>/g)).toEqual([`<strong>${FIXED_PATH}</strong>`]);
+    expect(html.match(/<strong>\/[^<]*<\/strong>/g)).toBeNull();
     const targets = [...html.matchAll(/\b(?:href|src)\s*=\s*["']([^"']*)["']/gi)].map((m) => m[1]);
-    expect(targets.filter((target) => !target.startsWith("#"))).toEqual([]);
+    expect(targets.filter((target) => !target.startsWith("#"))).toEqual([FIXED_PATH]);
   });
 
   it("builds a CTA link that reaches the localized Managed Service page", async () => {
