@@ -1,11 +1,10 @@
 ---
 title: "เวลาหน้าจอ: เสพ vs สร้าง — เปลี่ยน iPad ของลูกจากของเล่นเป็นเครื่องมือพัฒนาทักษะ"
 date: "2026-06-01"
-excerpt: "Turning your child's iPad from a distraction into a development tool."
+excerpt: "ลองเปลี่ยนมุมมองดูนะครับ — แท็บเล็ตเป็นเครื่องมือ และเครื่องมือเดียวกันจะให้ผลลัพธ์ต่างกันมากขึ้นอยู่กับว่าเราใช้มันอย่างไร"
 coverImage: "/blog/day41-screen-time-consumption-vs-creation_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Screen Time", "Digital Creation", "STEM Education", "Child Development"]
-readingTime: 7
 ---
 
 # เวลาหน้าจอ: เสพ vs สร้าง — เปลี่ยน iPad ของลูกจากของเล่นเป็นเครื่องมือพัฒนาทักษะ

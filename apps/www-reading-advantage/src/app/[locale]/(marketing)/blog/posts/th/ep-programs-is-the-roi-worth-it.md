@@ -6,7 +6,6 @@ coverImage: "/blog/day44-ep-programs-is-the-roi-worth-it_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags: ["EP Programs", "Thai Education", "English Program", "Managed Services", "EdTech"]
-readingTime: 7
 ---
 
 # หลักสูตร EP คุ้มค่าไหม? ตีแผ่ ROI ของโรงเรียนสอนภาษาอังกฤษ
@@ -49,6 +48,6 @@ readingTime: 7
 
 ## พร้อมก้าวต่อไปกับ Reading Advantage
 
-สำรวจโซลูชันและเริ่มต้นเส้นทางสู่การเรียนรู้ภาษาอังกฤษที่มีประสิทธิภาพได้ที่ **/services/managed-service**
+สำรวจโซลูชันและเริ่มต้นเส้นทางสู่การเรียนรู้ภาษาอังกฤษที่มีประสิทธิภาพได้ที่ [Reading Advantage Managed Services](/services/managed-service)
 
 การศึกษาที่ดีที่สุดไม่ได้วัดจากจำนวนเงินที่จ่าย แต่วัดจากผลลัพธ์ที่เป็นรูปธรรม

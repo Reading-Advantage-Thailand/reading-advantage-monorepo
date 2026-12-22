@@ -69,4 +69,4 @@ caption: แผนการสอนและเฉลยใน class book ข�
 
 ดู class book และแผนการสอนของ Primary Advantage:
 
-https://www.reading-advantage.com/en/products/primary-advantage
+https://www.reading-advantage.com/th/products/primary-advantage

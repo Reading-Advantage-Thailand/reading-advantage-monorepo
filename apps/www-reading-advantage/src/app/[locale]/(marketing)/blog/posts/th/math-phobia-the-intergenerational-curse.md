@@ -1,12 +1,11 @@
 ---
 title: "โรคกลัวคณิตศาสตร์: ความกลัวที่ส่งต่อจากรุ่นสู่รุ่น และวิธีหยุดวงจรนี้"
 date: "2026-06-02"
-excerpt: "How parental anxiety about math is passed to children, and how to break it."
+excerpt: "คำตอบไม่ได้อยู่ที่การบังคับให้ลูกทำโจทย์เยอะๆ ครับ แต่อยู่ที่การทำให้ลูกรู้สึกว่าคณิตศาสตร์เป็นเรื่องสนุก เป็นเรื่องที่ทำได้ และเป็นเรื่องที่ไม่ต้องกลัว"
 coverImage: "/blog/day42-math-phobia-the-intergenerational-curse_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/math-advantage"
 tags: ["Math Anxiety", "Parenting", "Math Education", "Child Development", "Math Advantage"]
-readingTime: 7
 ---
 
 # โรคกลัวคณิตศาสตร์: ความกลัวที่ส่งต่อจากรุ่นสู่รุ่น และวิธีหยุดวงจรนี้

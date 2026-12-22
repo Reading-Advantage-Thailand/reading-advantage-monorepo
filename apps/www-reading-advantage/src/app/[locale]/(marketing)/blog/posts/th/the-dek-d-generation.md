@@ -1,11 +1,10 @@
 ---
 title: "เด็ก Gen-D: รุ่นใหม่ที่เรียนรู้ด้วยตัวเอง ฝ่าข้อจำกัดของโรงเรียนแบบเดิมๆ"
 date: "2026-05-31"
-excerpt: "How self-directed learners are bypassing traditional school limitations."
+excerpt: "Gen-D คือเด็กรุ่นปัจจุบันที่เติบโตมาพร้อมเทคโนโลยีดิจิทัลอย่างแท้จริง"
 coverImage: "/blog/day40-the-dek-d-generation_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Self-Directed Learning", "Digital Creators", "Coding Education", "Thai Education"]
-readingTime: 6
 ---
 
 # เด็ก Gen-D: รุ่นใหม่ที่เรียนรู้ด้วยตัวเอง ฝ่าข้อจำกัดของโรงเรียนแบบเดิมๆ

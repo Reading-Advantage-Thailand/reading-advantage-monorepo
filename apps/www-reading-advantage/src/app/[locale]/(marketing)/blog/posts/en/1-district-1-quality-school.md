@@ -6,7 +6,6 @@ coverImage: "/blog/day04-quality-school_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags: ["Education Policy", "Thailand Schools", "Quality Education", "Managed Services", "Parent Guide"]
-readingTime: 8
 ---
 
 # 1 District 1 Quality School: A Parent's Guide to Thailand's Education Revolution
@@ -37,19 +36,19 @@ The policy also affects school selection directly. As quality schools become est
 
 Understanding what "quality" means under this policy helps you evaluate your options and advocate for your child.
 
-**Curriculum Excellence**
+### Curriculum Excellence
 
 Quality schools implement internationally-aligned curricula while maintaining Thai cultural identity. This means students develop critical thinking skills alongside foundational knowledge. The curriculum emphasizes STEM education, digital literacy, and language proficiency—particularly English and Chinese—preparing children for Thailand's role in the global economy.
 
-**Qualified Teachers**
+### Qualified Teachers
 
 A school cannot achieve quality certification without teachers who meet advanced professional standards. This includes ongoing professional development, training in modern pedagogical methods, and subject-matter expertise. The policy requires schools to invest in teacher growth, recognizing that excellent instruction is the foundation of educational quality.
 
-**Modern Facilities**
+### Modern Facilities
 
 Quality schools must provide infrastructure that supports 21st-century learning. This includes science laboratories, computer facilities, libraries with current resources, and sports facilities. The policy sets minimum standards while encouraging schools to exceed baseline requirements.
 
-**Technology Integration**
+### Technology Integration
 
 Digital tools are no longer optional. Quality schools implement technology across instruction, administration, and assessment. Students learn digital skills; teachers use data analytics to improve instruction; parents receive regular digital communication about their children's progress.
 
@@ -57,19 +56,19 @@ Digital tools are no longer optional. Quality schools implement technology acros
 
 Transparency demands acknowledging that this ambitious policy meets real obstacles. Schools pursuing quality certification face significant challenges:
 
-**Resource Constraints**
+### Resource Constraints
 
 Upgrading facilities, training teachers, and modernizing curricula require substantial investment. While the government provides support, many schools—particularly in lower-income districts—struggle to bridge funding gaps. A school might have excellent leadership and dedicated teachers but lack the capital for laboratory equipment or technology infrastructure.
 
-**Teacher Capacity**
+### Teacher Capacity
 
 Thailand faces a nationwide shortage of teachers trained in modern instructional methods. Schools committed to quality certification often need intensive professional development programs that take time away from instruction. The demand for trained educators exceeds supply.
 
-**Implementation Complexity**
+### Implementation Complexity
 
 Curriculum reform isn't simply adopting new textbooks. It requires changing how teachers instruct, how students learn, and how schools assess progress. This systemic change meets natural resistance and requires sustained support.
 
-**Assessment Rigor**
+### Assessment Rigor
 
 Meeting quality standards means demonstrating measurable improvement on standardized assessments while also showing growth in harder-to-quantify skills like creativity and collaboration. Schools must balance accountability requirements with holistic education goals.
 
