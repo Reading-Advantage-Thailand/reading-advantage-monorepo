@@ -23,6 +23,7 @@ const OFF = [
   { from: "/blog/the-future-of-the-quality-school", to: "/blog" },
   { from: "/blog/ai-education-evolution", to: "/blog" },
   { from: "/blog/science-of-storytelling", to: "/blog" },
+  { from: "/blog/the-distance-learning-gap", to: "/blog" },
 ] as const;
 
 const LOCALES = ["en", "th", "zh"] as const;

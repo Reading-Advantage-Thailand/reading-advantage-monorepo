@@ -192,6 +192,7 @@ describe("blog", () => {
         OFF_POST,
         "science-of-storytelling",
         "the-1-percent-club",
+        "the-distance-learning-gap",
         "the-future-of-the-quality-school",
         "the-managed-school-a-success-story",
         "welcome-to-our-blog",
