@@ -266,7 +266,8 @@ describe("R2.7 status texts", () => {
     expect(facts.children).toHaveLength(2);
     expect(facts.className).toContain("grid-cols-2");
     const products = container.querySelector("#products") as HTMLElement;
-    expect(products.querySelectorAll("h3")).toHaveLength(1);
+    // The Chinese page has no heading above the later products.
+    expect(products.querySelectorAll("h3")).toHaveLength(locale === "zh" ? 0 : 1);
     expect(container.textContent).not.toContain("pages.home");
     for (const key of ["hero.stats.products", "v2.products.liveLabel"]) {
       expect(lookup(`pages.home.${key}`)).toBe(`pages.home.${key}`);

@@ -344,9 +344,11 @@ export default async function Home({
             ))}
           </div>
 
-          <h3 className="mb-2 text-sm font-semibold uppercase tracking-eyebrow text-site-body">
-            {t("v2.products.roadmapLabel")}
-          </h3>
+          {t("v2.products.roadmapLabel") ? (
+            <h3 className="mb-2 text-sm font-semibold uppercase tracking-eyebrow text-site-body">
+              {t("v2.products.roadmapLabel")}
+            </h3>
+          ) : null}
           <p className="mb-6 text-sm text-site-body">{t("v2.products.roadmapNote")}</p>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {roadmapProducts.map((product) => (

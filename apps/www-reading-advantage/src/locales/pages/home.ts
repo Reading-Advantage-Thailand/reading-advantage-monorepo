@@ -278,7 +278,7 @@ export const th = {
         },
     },
     kstSrs: "KST+SRS",
-    challengeLabel: "Challenge 0{num}",
+    challengeLabel: "0{num}",
     hero: {
         eyebrow: "Mastery Advantage · เครื่องยนต์ปรับตัว",
         title: "เครื่องยนต์เดียวเบื้องหลังสมุดงานทุกเล่ม นักเรียนทุกคนอยู่ในเส้นทางสู่ความชำนาญของตัวเอง",
@@ -489,7 +489,7 @@ export const zh = {
                 description: "面向成年人的全栈工程训练营。Mastery Advantage 在其中运行。",
                 meta: "约 12 至 15 周。",
             },
-            roadmapLabel: "路线图中",
+            roadmapLabel: "",
             roadmapNote: "在2027学年，泰国小学开设 Science Advantage、Math Advantage 和 Zhongwen Advantage，配套练习册和应用。",
             roadmapTag: "计划中",
             roadmapTag2027: "2027 school year",
