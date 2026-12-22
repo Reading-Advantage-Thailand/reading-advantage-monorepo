@@ -8,7 +8,7 @@ export const en = {
     title: "Science Advantage",
     subtitle: "Science for Thai Primary Schools · 2027 School Year",
     description:
-      "In the 2027 school year, young scientists open printed workbooks and a Science Advantage app, both tagged to the Mastery Advantage knowledge graph. We are building the app now on the Primary Advantage base.",
+      "In the 2027 school year, young scientists open printed workbooks and a Science Advantage app, both tagged to the Mastery Advantage knowledge graph.",
     badge: "For the 2027 school year",
     comingSoon: "For the 2027 school year",
     cta: "Request Demo",
@@ -191,7 +191,7 @@ export const th = {
     title: "Science Advantage",
     subtitle: "วิทยาศาสตร์สำหรับโรงเรียนประถมไทย · ปีการศึกษา 2570",
     description:
-      "ในปีการศึกษา 2570 นักวิทยาศาสตร์ตัวน้อยจะได้เปิดหนังสือแบบฝึกหัดฉบับพิมพ์และใช้แอป Science Advantage ทั้งสองส่วนติดแท็กเชื่อมกับกราฟความรู้ Mastery Advantage ขณะนี้เรากำลังพัฒนาแอปโดยใช้พื้นฐานของ Primary Advantage",
+      "ในปีการศึกษา 2570 นักวิทยาศาสตร์ตัวน้อยจะได้เปิดหนังสือแบบฝึกหัดฉบับพิมพ์และใช้แอป Science Advantage ทั้งสองส่วนติดแท็กเชื่อมกับกราฟความรู้ Mastery Advantage",
     badge: "สำหรับปีการศึกษา 2570",
     comingSoon: "สำหรับปีการศึกษา 2570",
     cta: "ขอสาธิต",

@@ -3,7 +3,7 @@ export const en = {
     title: "Chinese Learning for the 2027 School Year",
     subtitle: "Workbooks and an App for Thai Primary Schools",
     description:
-      "In the 2027 school year, Thai primary students open Zhongwen Advantage workbooks and a dedicated app, both tagged to the Mastery Advantage knowledge graph. We are building the app now on the Primary Advantage base.",
+      "In the 2027 school year, Thai primary students open Zhongwen Advantage workbooks and a dedicated app, both tagged to the Mastery Advantage knowledge graph.",
     badge: "For the 2027 school year",
     ctaButton: "Tell Us You Are Interested",
     alt: "Digital Chinese language learning with cultural elements",
@@ -92,7 +92,7 @@ export const th = {
     title: "เรียนภาษาจีนสำหรับปีการศึกษา 2570",
     subtitle: "หนังสือแบบฝึกหัดและแอปสำหรับโรงเรียนประถมไทย",
     description:
-      "ในปีการศึกษา 2570 นักเรียนประถมไทยจะได้เปิดหนังสือแบบฝึกหัด Zhongwen Advantage และใช้แอปเฉพาะวิชา ทั้งสองส่วนติดแท็กเชื่อมกับกราฟความรู้ Mastery Advantage ขณะนี้เรากำลังพัฒนาแอปโดยใช้พื้นฐานของ Primary Advantage",
+      "ในปีการศึกษา 2570 นักเรียนประถมไทยจะได้เปิดหนังสือแบบฝึกหัด Zhongwen Advantage และใช้แอปเฉพาะวิชา ทั้งสองส่วนติดแท็กเชื่อมกับกราฟความรู้ Mastery Advantage",
     badge: "สำหรับปีการศึกษา 2570",
     ctaButton: "บอกเราว่าคุณสนใจ",
     alt: "การเรียนรู้ภาษาจีนดิจิทัลพร้อมองค์ประกอบทางวัฒนธรรม",

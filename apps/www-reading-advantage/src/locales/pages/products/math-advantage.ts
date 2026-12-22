@@ -2,7 +2,7 @@ export const en = {
     hero: {
         title: "Math Advantage",
         subtitle: "Math for Thai Primary Schools · 2027 School Year",
-        description: "In the 2027 school year, young mathematicians open printed workbooks and a Math Advantage app, both tagged to the Mastery Advantage knowledge graph. We are building the app now on the Primary Advantage base.",
+        description: "In the 2027 school year, young mathematicians open printed workbooks and a Math Advantage app, both tagged to the Mastery Advantage knowledge graph.",
         comingSoon: "For the 2027 school year",
     },
     heroAlt: "Interactive digital math learning environment",
@@ -86,7 +86,7 @@ export const th = {
     hero: {
         title: "แมธแอดแวนเทจ",
         subtitle: "คณิตศาสตร์สำหรับโรงเรียนประถมไทย · ปีการศึกษา 2570",
-        description: "ในปีการศึกษา 2570 นักคณิตศาสตร์ตัวน้อยจะได้เปิดหนังสือแบบฝึกหัดฉบับพิมพ์และใช้แอป Math Advantage ทั้งสองส่วนติดแท็กเชื่อมกับกราฟความรู้ Mastery Advantage ขณะนี้เรากำลังพัฒนาแอปโดยใช้พื้นฐานของ Primary Advantage",
+        description: "ในปีการศึกษา 2570 นักคณิตศาสตร์ตัวน้อยจะได้เปิดหนังสือแบบฝึกหัดฉบับพิมพ์และใช้แอป Math Advantage ทั้งสองส่วนติดแท็กเชื่อมกับกราฟความรู้ Mastery Advantage",
         comingSoon: "สำหรับปีการศึกษา 2570",
     },
     heroAlt: "สภาพแวดล้อมการเรียนรู้คณิตศาสตร์ดิจิทัลแบบโต้ตอบ",
