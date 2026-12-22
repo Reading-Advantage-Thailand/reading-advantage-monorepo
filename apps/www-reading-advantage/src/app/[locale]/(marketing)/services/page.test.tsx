@@ -75,9 +75,19 @@ describe("Services localized status tones", () => {
         const card = heading.closest("div.group");
 
         expect(card).not.toBeNull();
-        const badge = within(card as HTMLElement).getByText(
-          service.statusBadge,
-        );
+        const element = card as HTMLElement;
+        if (!service.statusBadge) {
+          expect(
+            element.querySelector("div.absolute.top-4"),
+            `${locale} badge ${toneCase.serviceIndex}`,
+          ).toBeNull();
+          expect(
+            element.querySelector(".lucide-calendar"),
+            `${locale} status ${toneCase.serviceIndex}`,
+          ).toBeNull();
+          continue;
+        }
+        const badge = within(element).getByText(service.statusBadge);
         expect(badge).toHaveTextContent(service.statusBadge);
         const tone = computedForElement(badge, [
           "background-color",

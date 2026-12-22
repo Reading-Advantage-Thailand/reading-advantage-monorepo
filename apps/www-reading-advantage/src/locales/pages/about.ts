@@ -95,7 +95,7 @@ export const en = {
         },
         positioning: {
             title: "Our Approach",
-            description: "We sell the same printed books through two channels. Tutor Advantage is for families: a local tutor teaches one class package, which covers one workbook. Blended Learning is for schools: workbooks, the app, and teacher training. Our focus through May 2027 is Tutor Advantage.",
+            description: "We sell the same printed books through two channels. Tutor Advantage is for families: a local tutor teaches one class package, which covers one workbook. Blended Learning is for schools: workbooks, the app, and teacher training.",
         },
         cta: {
             title: "Want to know more?",
@@ -213,7 +213,7 @@ export const th = {
         },
         positioning: {
             title: "แนวทางของเรา",
-            description: "เราขายหนังสือพิมพ์ชุดเดียวกันผ่านสองช่องทาง Tutor Advantage สำหรับครอบครัว: ติวเตอร์ท้องถิ่นสอนหนึ่งแพ็กเกจคลาส ซึ่งเท่ากับหนึ่งเล่ม Blended Learning สำหรับโรงเรียน: แบบฝึกหัด แอป และการอบรมครู จุดเน้นของเราถึงเดือนพฤษภาคม 2027 คือ Tutor Advantage",
+            description: "เราขายหนังสือพิมพ์ชุดเดียวกันผ่านสองช่องทาง Tutor Advantage สำหรับครอบครัว: ติวเตอร์ท้องถิ่นสอนหนึ่งแพ็กเกจคลาส ซึ่งเท่ากับหนึ่งเล่ม Blended Learning สำหรับโรงเรียน: แบบฝึกหัด แอป และการอบรมครู",
         },
         cta: {
             title: "อยากทราบข้อมูลเพิ่มเติมหรือไม่?",

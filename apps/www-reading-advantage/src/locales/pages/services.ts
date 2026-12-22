@@ -10,13 +10,13 @@ export const en = {
   services: [
     {
       name: "Blended Learning Model",
-      status: "Available now",
-      statusBadge: "ACTIVE",
+      status: "",
+      statusBadge: "",
       description:
         "Printed workbooks plus the app, with teacher training, for Thai classrooms.",
       features: [
         "CEFR-aligned workbooks for the Pre-A1 to A2 active program",
-        "Printed now: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 2",
+        "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2",
         "Support Thai teachers to deliver structured, CEFR-aligned English lessons",
         "Lesson plans and teacher guides included",
         "2-day onboarding and support",
@@ -46,8 +46,8 @@ export const en = {
     },
     {
       name: "Onboarding & Setup",
-      status: "Available Now",
-      statusBadge: "ACTIVE",
+      status: "",
+      statusBadge: "",
       description:
         "Comprehensive implementation support with defined setup and review steps.",
       features: [
@@ -64,8 +64,8 @@ export const en = {
     },
     {
       name: "Free English Reading Assembly",
-      status: "Now Booking",
-      statusBadge: "ACTIVE",
+      status: "",
+      statusBadge: "",
       description:
         "Bring excitement to your school with our free 1-hour English reading assembly! Students enjoy games, songs, competitions, and prizes while discovering the joy of reading in English.",
       features: [
@@ -99,13 +99,13 @@ export const th = {
   services: [
     {
       name: "รูปแบบการเรียนแบบผสมผสาน",
-      status: "พร้อมให้บริการแล้ว",
-      statusBadge: "ใช้งาน",
+      status: "",
+      statusBadge: "",
       description:
         "หนังสือแบบฝึกหัดที่พิมพ์เป็นเล่มคู่กับแอป พร้อมการอบรมครู สำหรับห้องเรียนไทย",
       features: [
         "หนังสือแบบฝึกหัดที่สอดคล้องกับ CEFR สำหรับโปรแกรมระดับ Pre-A1 ถึง A2",
-        "พิมพ์แล้ว: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 2",
+        "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2",
         "สนับสนุนครูไทยให้สอนภาษาอังกฤษอย่างเป็นขั้นตอนตามแนว CEFR",
         "มีแผนการสอนและคู่มือครูพร้อม",
         "การฝึกอบรมเริ่มต้น 2 วันและการสนับสนุน",
@@ -135,8 +135,8 @@ export const th = {
     },
     {
       name: "การฝึกอบรมและการตั้งค่า",
-      status: "พร้อมใช้งานแล้ว",
-      statusBadge: "ใช้งาน",
+      status: "",
+      statusBadge: "",
       description:
         "การสนับสนุนการนำไปใช้งานแบบครบถ้วนพร้อมขั้นตอนการตั้งค่าและทบทวนที่ชัดเจน",
       features: [
@@ -153,8 +153,8 @@ export const th = {
     },
     {
       name: "กิจกรรมส่งเสริมการอ่านภาษาอังกฤษ\nFree English Reading Assembly",
-      status: "เปิดรับจองแล้ว",
-      statusBadge: "ใช้งาน",
+      status: "",
+      statusBadge: "",
       description:
         "กิจกรรมส่งเสริมการอ่านภาษาอังกฤษ 1 ชั่วโมง ฟรี! นักเรียนสนุกกับเกม เพลง การแข่งขัน พร้อมรับของรางวัล",
       features: [
@@ -194,7 +194,7 @@ export const zh = {
         "印刷练习册加应用程序，并提供教师培训，服务泰国课堂。",
       features: [
         "符合CEFR标准的练习册，覆盖Pre-A1至A2的现行课程",
-        "已印刷：Primary Advantage Origins 2、Primary Advantage Origins 3.1、Reading Advantage Origins 2",
+        "已印刷：Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 2",
         "支持泰国教师开展结构化、符合CEFR标准的英语课程",
         "包含教案和教师指南",
         "2天入职和支持",

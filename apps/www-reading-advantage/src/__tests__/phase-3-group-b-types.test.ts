@@ -300,14 +300,17 @@ describe("Phase 3 Group B locale contracts", () => {
 
       for (const service of messages.pages.services.services) {
         expect(service.name).toBeTruthy();
-        expect(service.status).toBeTruthy();
-        expect(service.statusBadge).toBeTruthy();
+        expect(typeof service.status).toBe("string");
+        expect(typeof service.statusBadge).toBe("string");
         expect(service.description).toBeTruthy();
         expect(service.cta).toBeTruthy();
         expect(service.href).toBeTruthy();
         expect(service.image).toBeTruthy();
         expect(service.features.every(Boolean)).toBe(true);
       }
+
+      expect(messages.pages.services.services[1].status).toBeTruthy();
+      expect(messages.pages.services.services[1].statusBadge).toBeTruthy();
 
       expect(
         Object.keys(messages.components.products.b2bSolutions.products).sort(),

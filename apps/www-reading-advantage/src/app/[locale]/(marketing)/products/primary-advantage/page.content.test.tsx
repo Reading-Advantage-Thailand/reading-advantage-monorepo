@@ -7,7 +7,6 @@ import enMessages from "@/locales/en";
 import thMessages from "@/locales/th";
 import zhMessages from "@/locales/zh";
 import {
-  APPROVED_DATE_SENTENCE,
   CONTAINERS,
   DEMO,
   GAME_NAMES,
@@ -180,17 +179,12 @@ const FORBIDDEN_TERMS: ReadonlyArray<{ name: string; re: RegExp }> = [
 ];
 
 /**
- * Finds the forbidden terms in a text, after the two approved date sentences are removed.
+ * Finds the forbidden terms in a text.
  * @param text The text to scan.
  * @returns The names of the forbidden terms that the text holds.
  */
 function findForbiddenTerms(text: string): string[] {
-  const scanned = text
-    .split(APPROVED_DATE_SENTENCE.en)
-    .join("")
-    .split(APPROVED_DATE_SENTENCE.th)
-    .join("");
-  return FORBIDDEN_TERMS.filter(({ re }) => re.test(scanned)).map(
+  return FORBIDDEN_TERMS.filter(({ re }) => re.test(text)).map(
     ({ name }) => name,
   );
 }
@@ -322,7 +316,7 @@ describe("control: scanners and fixture", () => {
     }
   });
 
-  it("control: the scanner passes the approved date sentence and the Thai badge", () => {
+  it("control: the scanner passes the page text and the Thai badge", () => {
     const section3 = CONTAINERS.find(({ testId }) => testId === "pa-section-3");
     const bodies = (section3?.texts ?? []).filter(
       ({ kind }) => kind === "body",
@@ -330,8 +324,6 @@ describe("control: scanners and fixture", () => {
     expect(bodies, "section 3 bodies: 1").toHaveLength(1);
     expect(findForbiddenTerms(bodies[0].en)).toEqual([]);
     expect(findForbiddenTerms(bodies[0].th)).toEqual([]);
-    expect(findForbiddenTerms(APPROVED_DATE_SENTENCE.en)).toEqual([]);
-    expect(findForbiddenTerms(APPROVED_DATE_SENTENCE.th)).toEqual([]);
     expect(findForbiddenTerms("ทดลอง")).toEqual([]);
     expect(
       findForbiddenTerms("Reedy with a trial label"),
@@ -339,10 +331,11 @@ describe("control: scanners and fixture", () => {
     ).toEqual([]);
   });
 
-  it("control: the scanner flags a second date next to the approved sentence", () => {
-    expect(
-      findForbiddenTerms(`${APPROVED_DATE_SENTENCE.en} Starting 2026.`),
-    ).toEqual(["year"]);
+  it("control: the scanner flags every date", () => {
+    expect(findForbiddenTerms("Reach schools in May 2027.")).toEqual([
+      "year",
+      "English month",
+    ]);
   });
 
   it("control: the fixture strings pass the forbidden-term scanner", () => {

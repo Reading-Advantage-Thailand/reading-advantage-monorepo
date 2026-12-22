@@ -44,6 +44,8 @@ export async function generateMetadata(props: {
  */
 export default async function BlendedLearning() {
   const t = await getScopedI18n("pages.blendedLearning");
+  const heroBadge = t("hero.badge");
+  const availabilityBadge = t("levels.availabilityBadge");
   const featureIndexes = [0, 1, 2, 3, 4, 5] as const;
   const features = featureIndexes.map((featureIndex) =>
     t(`features.items.${featureIndex}`),
@@ -89,11 +91,15 @@ export default async function BlendedLearning() {
           variant: "white",
           icon: <ArrowRight className="w-6 h-6" />,
         }}
-        badge={{
-          text: t("hero.badge"),
-          icon: <Calendar className="w-4 h-4" />,
-          variant: "sky",
-        }}
+        badge={
+          heroBadge
+            ? {
+                text: heroBadge,
+                icon: <Calendar className="w-4 h-4" />,
+                variant: "sky",
+              }
+            : undefined
+        }
         floatingImage={{
           src: "/images/blended-learning.png",
           alt: "Blended Learning Model",
@@ -248,9 +254,9 @@ export default async function BlendedLearning() {
             <div className="inline-flex items-center gap-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 rounded-full px-6 py-4 mb-8">
               <Calendar className="w-6 h-6 text-amber-400" />
               <div className="text-left">
-                <div className="text-sm text-sky-100">
-                  {t("levels.availabilityBadge")}
-                </div>
+                {availabilityBadge ? (
+                  <div className="text-sm text-sky-100">{availabilityBadge}</div>
+                ) : null}
                 <div className="text-lg font-bold text-white">
                   {t("levels.availabilityDate")}
                 </div>

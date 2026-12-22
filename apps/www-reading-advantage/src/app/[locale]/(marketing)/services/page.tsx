@@ -140,19 +140,21 @@ export default async function Services() {
                   style={{ "--delay": `${index * 100}ms` }}
                 >
                   {/* Status Badge */}
-                  <div className="absolute top-4 right-4 z-10">
-                    <div
-                      className={`px-3 py-1 rounded-full text-xs font-bold ${
-                        service.statusTone === "active"
-                          ? "bg-emerald-100 text-emerald-800"
-                          : service.statusTone === "upcoming"
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-site-border text-slate-700"
-                      }`}
-                    >
-                      {service.statusBadge}
+                  {service.statusBadge ? (
+                    <div className="absolute top-4 right-4 z-10">
+                      <div
+                        className={`px-3 py-1 rounded-full text-xs font-bold ${
+                          service.statusTone === "active"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : service.statusTone === "upcoming"
+                              ? "bg-amber-100 text-amber-800"
+                              : "bg-site-border text-slate-700"
+                        }`}
+                      >
+                        {service.statusBadge}
+                      </div>
                     </div>
-                  </div>
+                  ) : null}
 
                   {/* Image */}
                   <div className="relative aspect-video overflow-hidden">
@@ -168,10 +170,12 @@ export default async function Services() {
 
                   {/* Content */}
                   <div className="p-8">
-                    <div className="inline-flex items-center gap-2 bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-sm font-bold mb-4">
-                      <Calendar className="w-4 h-4" />
-                      {service.status}
-                    </div>
+                    {service.status ? (
+                      <div className="inline-flex items-center gap-2 bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-sm font-bold mb-4">
+                        <Calendar className="w-4 h-4" />
+                        {service.status}
+                      </div>
+                    ) : null}
 
                     <h3 className="text-2xl font-bold text-slate-900 mb-4 whitespace-pre-line">
                       {service.name}

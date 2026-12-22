@@ -9,7 +9,6 @@ import enMessages from "@/locales/en";
 import thMessages from "@/locales/th";
 import zhMessages from "@/locales/zh";
 import {
-  APPROVED_DATE_SENTENCE,
   DEMO,
   IMAGES,
   PAGE_CONTAINER_IDS,
@@ -189,16 +188,12 @@ const STRICT_TERMS: ReadonlyArray<{ name: string; re: RegExp }> = [
 ];
 
 /**
- * Finds the strict terms in a text. The two approved date sentences and the two approved demo hints are removed first.
+ * Finds the strict terms in a text. The two approved demo hints are removed first.
  * @param text The text to scan.
  * @returns The names of the terms that the text holds.
  */
 function findStrict(text: string): string[] {
   const scanned = text
-    .split(APPROVED_DATE_SENTENCE.en)
-    .join(" ")
-    .split(APPROVED_DATE_SENTENCE.th)
-    .join(" ")
     .split(DEMO.strings.hint.en)
     .join(" ")
     .split(DEMO.strings.hint.th)
@@ -435,8 +430,6 @@ describe("control: the strict scanners find an injected defect", () => {
 
   it("control: the strict term scanner passes the approved text", () => {
     const allowed = [
-      APPROVED_DATE_SENTENCE.en,
-      APPROVED_DATE_SENTENCE.th,
       "ทดลอง",
       "Preview",
       "See pricing",
@@ -460,9 +453,9 @@ describe("control: the strict scanners find an injected defect", () => {
     expect(findStrict(`${DEMO.strings.hint.en} Free.`)).toEqual(["free term"]);
   });
 
-  it("control: the approved sentence does not hide a second defect next to it", () => {
-    expect(findStrict(`Free. ${APPROVED_DATE_SENTENCE.en}`)).toEqual(["free term"]);
-    expect(findStrict(`${APPROVED_DATE_SENTENCE.th} ราคา ฿500`)).toEqual(["currency sign"]);
+  it("control: a second defect next to a passed text stays visible", () => {
+    expect(findStrict("Free. The books are printed.")).toEqual(["free term"]);
+    expect(findStrict("ราคา ฿500")).toEqual(["currency sign"]);
   });
 
   it("control: the spacing scanner flags NBSP, ZWSP, tab, double space, and edge space", () => {

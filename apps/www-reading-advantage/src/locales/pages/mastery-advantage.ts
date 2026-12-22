@@ -165,7 +165,7 @@ export const en = {
             primary: {
                 status: "Entering",
                 logoAlt: "Primary Advantage logo",
-                description: "Entering through tagged content. Shadow mode runs in semester 2 2026. Adaptive features are targeted for May 2027.",
+                description: "Entering through tagged content. Shadow mode runs in semester 2 2026.",
             },
             reading: {
                 logoAlt: "Reading Advantage logo",
@@ -349,7 +349,7 @@ export const th = {
             primary: {
                 status: "กำลังเข้าสู่",
                 logoAlt: "โลโก้ Primary Advantage",
-                description: "กำลังเข้าสู่ผ่านเนื้อหาที่ติดแท็ก โหมดเงา (shadow mode) ทำงานในภาคเรียนที่ 2 ปี 2026 ฟีเจอร์ปรับตัวตั้งเป้าไว้ที่เดือนพฤษภาคม 2027",
+                description: "กำลังเข้าสู่ผ่านเนื้อหาที่ติดแท็ก โหมดเงา (shadow mode) ทำงานในภาคเรียนที่ 2 ปี 2026",
             },
             reading: {
                 logoAlt: "โลโก้ Reading Advantage",

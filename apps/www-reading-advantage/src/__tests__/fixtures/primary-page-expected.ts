@@ -66,7 +66,7 @@ export const CONTAINERS: readonly ExpectedContainer[] = [
     testId: "pa-section-3",
     texts: [
       { kind: "headline", en: "Books that follow the CEFR levels", th: "หนังสือที่เรียงตามระดับ CEFR" },
-      { kind: "body", en: "Three series lead students from Pre-A1 to A2: Origins, Quest, and Adventure. Primary Advantage is CEFR-aligned. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027.", th: "หนังสือสามชุด ได้แก่ Origins, Quest และ Adventure พานักเรียนจากระดับ Pre-A1 ถึง A2 Primary Advantage สอดคล้องกับ CEFR Primary Advantage Origins 3.2 และ Primary Advantage Quest 4 จะถึงโรงเรียนในเดือนพฤษภาคม 2027" },
+      { kind: "body", en: "Three series lead students from Pre-A1 to A2: Origins, Quest, and Adventure. Primary Advantage is CEFR-aligned.", th: "หนังสือสามชุด ได้แก่ Origins, Quest และ Adventure พานักเรียนจากระดับ Pre-A1 ถึง A2 Primary Advantage สอดคล้องกับ CEFR" },
     ],
     links: [],
   },
@@ -156,12 +156,6 @@ export const IMAGE_SECTION_COUNTS: readonly number[] = [2, 2, 1, 4, 2, 1, 3, 1];
 export const META = {
   title: { en: "Primary Advantage | Reading Advantage", th: "Primary Advantage | Reading Advantage" },
   description: { en: "Primary Advantage is a printed English workbook for grades 3 to 6 and an app with the same lessons. Schools use it in Blended Learning.", th: "Primary Advantage คือแบบฝึกหัดภาษาอังกฤษฉบับพิมพ์สำหรับ ป.3 ถึง ป.6 และแอปที่มีบทเรียนเดียวกัน โรงเรียนใช้ผ่าน Blended Learning" },
-} as const;
-
-/** The one approved date sentence of section 3, in English and in Thai. */
-export const APPROVED_DATE_SENTENCE = {
-  en: "Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027.",
-  th: "Primary Advantage Origins 3.2 และ Primary Advantage Quest 4 จะถึงโรงเรียนในเดือนพฤษภาคม 2027",
 } as const;
 
 /** The four game names. They stay in English in the Thai copy. */

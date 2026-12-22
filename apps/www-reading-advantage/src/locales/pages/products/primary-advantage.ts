@@ -23,7 +23,7 @@ export const en = {
   },
   cefr: {
     headline: "Books that follow the CEFR levels",
-    body: "Three series lead students from Pre-A1 to A2: Origins, Quest, and Adventure. Primary Advantage is CEFR-aligned. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027.",
+    body: "Three series lead students from Pre-A1 to A2: Origins, Quest, and Adventure. Primary Advantage is CEFR-aligned.",
   },
   students: {
     headline: "Students read, listen, ask, and write",
@@ -105,7 +105,7 @@ export const th = {
   },
   cefr: {
     headline: "หนังสือที่เรียงตามระดับ CEFR",
-    body: "หนังสือสามชุด ได้แก่ Origins, Quest และ Adventure พานักเรียนจากระดับ Pre-A1 ถึง A2 Primary Advantage สอดคล้องกับ CEFR Primary Advantage Origins 3.2 และ Primary Advantage Quest 4 จะถึงโรงเรียนในเดือนพฤษภาคม 2027",
+    body: "หนังสือสามชุด ได้แก่ Origins, Quest และ Adventure พานักเรียนจากระดับ Pre-A1 ถึง A2 Primary Advantage สอดคล้องกับ CEFR",
   },
   students: {
     headline: "นักเรียนอ่าน ฟัง ถาม และเขียน",
