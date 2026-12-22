@@ -32,6 +32,7 @@ vi.mock("@/locales/server", () => ({
 const PRODUCT_KEYS = [
   "primaryAdvantage",
   "readingAdvantage",
+  // The locale files keep the STEM Advantage keys; the page renders no card.
   "stemAdvantage",
   "scienceAdvantage",
   "mathAdvantage",
@@ -48,7 +49,6 @@ const B2B_RENDER_ORDER = [
   "mathAdvantage",
   "zhongwenAdvantage",
   "storytimeAdvantage",
-  "stemAdvantage",
   "codecampAdvantage",
 ] as const;
 const SERVICE_FEATURE_INDEXES = [0, 1, 2, 3, 4, 5] as const;
@@ -93,7 +93,6 @@ const ROADMAP_BADGE_KEYS: readonly string[] = [
   "scienceAdvantage",
   "mathAdvantage",
   "zhongwenAdvantage",
-  "stemAdvantage",
 ];
 
 const EXPECTED_B2B_KEYS = [
@@ -324,7 +323,9 @@ describe("Phase 3 Group B locale contracts", () => {
         const product =
           messages.components.products.b2bSolutions.products[productKey];
         expect(product.title).toBeTruthy();
-        expect("badge" in product).toBe(ROADMAP_BADGE_KEYS.includes(productKey));
+        expect("badge" in product).toBe(
+          ROADMAP_BADGE_KEYS.includes(productKey) || productKey === "stemAdvantage",
+        );
         expect(product.gradeRange).toBeTruthy();
         expect(Object.keys(product.features)).toEqual(
           productKey === "storytimeAdvantage" ? ["0", "3"] : ["0", "1", "2", "3"],

@@ -272,8 +272,9 @@ describe("R2.7 status texts", () => {
       expect(lookup(`pages.home.${key}`)).toBe(`pages.home.${key}`);
     }
     expect(screen.getByTestId("home-roadmap-storytime-advantage").querySelector("span")).toBeNull();
-    expect(screen.getByTestId("home-roadmap-stem-advantage").textContent).toContain(
-      lookup("pages.home.v2.products.roadmapTag") as string,
+    // STEM Advantage left the site; the planned cards keep their year tag.
+    expect(screen.getByTestId("home-roadmap-science-advantage").textContent).toContain(
+      lookup("pages.home.v2.products.roadmapTag2027") as string,
     );
   });
 

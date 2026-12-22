@@ -94,7 +94,7 @@ describe("products page product blocks", () => {
 
   it("keeps the logo tile for the products that are not built yet", async () => {
     const { container } = render(await renderB2B());
-    for (const key of ["scienceAdvantage", "mathAdvantage", "zhongwenAdvantage", "stemAdvantage"]) {
+    for (const key of ["scienceAdvantage", "mathAdvantage", "zhongwenAdvantage"]) {
       const block = container.querySelector(`[data-testid="product-block-${key}"]`);
       expect(productImages(block as Element)).toHaveLength(0);
       expect((block as Element).querySelectorAll("img").length).toBeGreaterThan(0);

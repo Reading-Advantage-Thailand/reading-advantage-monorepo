@@ -16,13 +16,15 @@ import {
 
 const DRAFT = "blog-format-sample";
 
+function englishPostFiles(): string[] {
+  return fs.readdirSync(postsDirectory("en")).filter((file) => file.endsWith(".md"));
+}
+
 function publishedEnglishCount(): number {
-  return fs
-    .readdirSync(postsDirectory("en"))
-    .filter(
-      (file) =>
-        matter(fs.readFileSync(path.join(postsDirectory("en"), file), "utf8")).data.draft !== true,
-    ).length;
+  return englishPostFiles().filter(
+    (file) =>
+      matter(fs.readFileSync(path.join(postsDirectory("en"), file), "utf8")).data.draft !== true,
+  ).length;
 }
 
 afterEach(() => {
@@ -65,7 +67,7 @@ describe("draft posts in development", () => {
     expect(post?.draft).toBe(true);
     expect(post?.content).toContain('<figure class="blog-figure">');
     expect((await getAllBlogPosts("en")).map((item) => item.slug)).toContain(DRAFT);
-    expect(getBlogPostTotalPages("en", 1)).toBe(publishedEnglishCount() + 1);
+    expect(getBlogPostTotalPages("en", 1)).toBe(englishPostFiles().length);
   });
 
   it("renders every post on disk without an error", async () => {
