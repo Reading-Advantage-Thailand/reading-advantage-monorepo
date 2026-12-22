@@ -75,7 +75,8 @@ import ReadingAdvantage from "@/app/[locale]/(marketing)/products/reading-advant
  */
 
 const APP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const BASE_REF = "origin/master";
+/** The commit before release 1. CI reads it because each checkout uses fetch-depth 0. */
+const BASE_REF = "4b06a108e";
 const REPO_PATH = "apps/www-reading-advantage/";
 
 const BOOK_TITLES = [
@@ -133,7 +134,7 @@ vi.mock("next/image", () => ({
 const baseFileCache = new Map<string, string>();
 
 /**
- * Reads one file of the base revision, which is origin/master.
+ * Reads one file of the base revision, which is the commit before release 1.
  * @param relativePath The path of the file, relative to the app root.
  * @returns The file text of the base revision.
  */
