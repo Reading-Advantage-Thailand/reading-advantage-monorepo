@@ -187,9 +187,14 @@ describe("blog", () => {
         .filter((slug) => !published.includes(slug));
       expect(drafts).toContain(OFF_POST);
       expect(drafts.filter((slug) => slug !== "blog-format-sample").sort()).toEqual([
+        ...(locale === "en" ? ["ai-education-evolution"] : []),
         "case-study-the-bilingual-breakthrough",
         OFF_POST,
+        "science-of-storytelling",
+        "the-1-percent-club",
+        "the-future-of-the-quality-school",
         "the-managed-school-a-success-story",
+        "welcome-to-our-blog",
       ]);
     }
   });

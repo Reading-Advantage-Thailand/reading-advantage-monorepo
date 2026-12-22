@@ -18,6 +18,11 @@ const OFF = [
   { from: "/blog/the-managed-school-a-success-story", to: "/blog" },
   { from: "/blog/case-study-the-bilingual-breakthrough", to: "/blog" },
   { from: "/case-studies", to: "/products" },
+  { from: "/blog/welcome-to-our-blog", to: "/blog" },
+  { from: "/blog/the-1-percent-club", to: "/blog" },
+  { from: "/blog/the-future-of-the-quality-school", to: "/blog" },
+  { from: "/blog/ai-education-evolution", to: "/blog" },
+  { from: "/blog/science-of-storytelling", to: "/blog" },
 ] as const;
 
 const LOCALES = ["en", "th", "zh"] as const;
