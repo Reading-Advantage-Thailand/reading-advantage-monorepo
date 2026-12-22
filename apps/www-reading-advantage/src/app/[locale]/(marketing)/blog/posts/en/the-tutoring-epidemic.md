@@ -6,7 +6,6 @@ coverImage: "/blog/day31-the-tutoring-epidemic_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/tutor-advantage"
 tags: ["Tutoring", "Thai Education", "Student Wellbeing", "Parent Guide", "Tutor Advantage"]
-readingTime: 7
 ---
 
 # The Tutoring Epidemic: Is 12 Hours of Extra Tutoring Helping or Harming Your Child's Brain?

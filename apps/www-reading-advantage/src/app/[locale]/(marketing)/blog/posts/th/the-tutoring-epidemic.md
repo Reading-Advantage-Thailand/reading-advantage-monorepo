@@ -6,7 +6,6 @@ coverImage: "/blog/day31-the-tutoring-epidemic_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/tutor-advantage"
 tags: ["เรียนพิเศษ", "การศึกษาไทย", "สุขภาพนักเรียน", "คู่มือผู้ปกครอง", "Tutor Advantage"]
-readingTime: 7
 ---
 
 # วิกฤตเรียนพิเศษ: เรียนพิเศษ 12 ชั่วโมงต่อสัปดาห์ ช่วยหรือทำร้ายสมองลูกคุณ?

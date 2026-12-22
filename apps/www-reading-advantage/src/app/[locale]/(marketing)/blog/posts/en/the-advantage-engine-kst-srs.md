@@ -6,7 +6,6 @@ coverImage: "/blog/advantage-engine-kst-srs-mastery.png"
 author: "Reading Advantage Marketing Team"
 product: "/products/reading-advantage"
 tags: ["KST", "SRS", "Cognitive Science", "Adaptive Learning", "EdTech Innovation"]
-readingTime: 10
 ---
 
 # The Advantage Engine: Precision Learning at the Edge of Ability

@@ -12,7 +12,6 @@ tags:
   - Zhongwen Advantage
   - Quality Content
   - Chinese Language
-readingTime: 6
 ---
 
 # AI-Slops vs. Authentic Content: How to Protect Your Child from Educational Junk

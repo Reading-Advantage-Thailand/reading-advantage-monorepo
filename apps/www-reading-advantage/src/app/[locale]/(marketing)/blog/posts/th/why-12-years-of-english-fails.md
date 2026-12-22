@@ -6,7 +6,6 @@ coverImage: "/blog/day32-why-12-years-of-english-fails_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/primary-advantage"
 tags: ["การเรียนภาษาอังกฤษ", "การศึกษาไทย", "Primary Advantage", "การซึมซับภาษา", "คู่มือผู้ปกครอง"]
-readingTime: 7
 ---
 
 # เรียนอังกฤษ 12 ปี ทำไมพูดไม่ได้

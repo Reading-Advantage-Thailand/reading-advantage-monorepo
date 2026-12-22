@@ -5,7 +5,6 @@ excerpt: "The new careers in the Eastern Economic Corridor (EEC) and how to prep
 coverImage: "/blog/day35-beyond-doctor-or-engineer_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["EEC", "STEM", "Thai Education", "Career Preparation"]
-readingTime: 7
 ---
 
 # Beyond Doctor or Engineer

@@ -6,7 +6,6 @@ coverImage: "/blog/day36-fake-news-in-the-family-chat_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/reading-advantage"
 tags: ["ข่าวปลอม", "รู้เท่าทันดิจิทัล", "การอ่านเชิงวิพากษ์", "การศึกษาไทย", "Reading Advantage"]
-readingTime: 7
 ---
 
 # ข่าวปลอมในกรุ๊ปไลน์ครอบครัว: ทำไมการอ่านเชิงวิพากษ์จึงเป็นเกราะป้องกันข้อมูลเท็จที่ดีที่สุด

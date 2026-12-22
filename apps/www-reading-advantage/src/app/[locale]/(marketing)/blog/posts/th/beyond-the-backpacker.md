@@ -6,7 +6,6 @@ coverImage: "/blog/day05-qualified-teachers_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/tutor-advantage"
 tags: ["ครูที่มีคุณสมบัติ", "การศึกษาภาษาอังกฤษ", "Tutor Advantage", "คุณภาพการสอน", "เคล็ดลับผู้ปกครอง"]
-readingTime: 7
 ---
 
 # มากกว่าแค่เจ้าของภาษา: คุณค่าของครูที่มีวุฒิการศึกษา

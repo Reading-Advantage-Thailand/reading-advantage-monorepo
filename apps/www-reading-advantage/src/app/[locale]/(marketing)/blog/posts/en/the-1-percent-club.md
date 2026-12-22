@@ -6,7 +6,6 @@ coverImage: "/blog/day03-digital-skills-gap_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/codecamp-advantage"
 tags: ["Digital Skills", "Coding Education", "Thailand Workforce", "CodeCamp Advantage", "Future of Work"]
-readingTime: 7
 draft: true
 ---
 

@@ -5,7 +5,6 @@ excerpt: "How self-directed learners are bypassing traditional school limitation
 coverImage: "/blog/day40-the-dek-d-generation_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Self-Directed Learning", "Digital Creators", "Coding Education", "Thai Education"]
-readingTime: 7
 ---
 
 # The "Dek-D" Generation: How Self-Directed Learners Are Bypassing Traditional School Limitations

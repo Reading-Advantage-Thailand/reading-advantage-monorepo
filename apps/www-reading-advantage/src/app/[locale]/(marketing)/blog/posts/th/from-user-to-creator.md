@@ -5,7 +5,6 @@ excerpt: "ทำไมการใช้เทคโนโลยีจึงไ�
 coverImage: "/blog/day25-from-user-to-creator_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["STEM", "ทักษะดิจิทัล", "การเขียนโค้ด", "ความคิดสร้างสรรค์", "การศึกษาไทย"]
-readingTime: 5
 ---
 
 # จากผู้ใช้สู่ผู้สร้าง

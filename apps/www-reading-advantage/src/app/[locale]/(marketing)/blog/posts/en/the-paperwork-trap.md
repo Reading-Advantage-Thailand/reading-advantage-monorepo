@@ -6,7 +6,6 @@ coverImage: "/blog/day33-the-paperwork-trap_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags: ["Teacher Burnout", "Thai Education", "Managed Services", "School Operations", "Education Leadership"]
-readingTime: 7
 ---
 
 # The Paperwork Trap: Why Thai Teachers Are Burning Out From Admin Tasks

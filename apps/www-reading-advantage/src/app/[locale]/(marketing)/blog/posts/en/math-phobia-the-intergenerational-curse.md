@@ -6,7 +6,6 @@ coverImage: "/blog/day42-math-phobia-the-intergenerational-curse_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/math-advantage"
 tags: ["Math Anxiety", "Parenting", "Math Education", "Child Development", "Math Advantage"]
-readingTime: 7
 ---
 
 # Math Phobia: The Intergenerational Curse — How Parental Anxiety About Math Is Passed to Children, and How to Break It

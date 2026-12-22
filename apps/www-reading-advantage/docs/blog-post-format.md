@@ -29,7 +29,8 @@ draft: true
 ```
 
 - `title`, `date` (`YYYY-MM-DD`), `excerpt`, and `author` are necessary.
-- `tags`, `coverImage`, `readingTime`, and `product` are optional.
+- `tags`, `coverImage`, and `product` are optional.
+- The site counts the reading time. Do not write it in the front matter.
 - `draft: true` is optional. See section 5.
 
 ## 3. Rich elements

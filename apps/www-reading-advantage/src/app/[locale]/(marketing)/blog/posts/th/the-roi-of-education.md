@@ -6,7 +6,6 @@ coverImage: "/blog/day22-the-roi-of-education_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/tutor-advantage"
 tags: ["ROI", "Tutor Advantage", "ผู้ปกครอง", "การศึกษาไทย", "การลงทุน", "LinkedIn"]
-readingTime: 8
 ---
 
 # ผลตอบแทนจากการลงทุนด้านการศึกษา

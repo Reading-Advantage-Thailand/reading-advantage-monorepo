@@ -6,7 +6,6 @@ coverImage: "/blog/day43-the-distance-learning-gap_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/tutor-advantage"
 tags: ["Distance Learning", "Thai Education", "Personalized Learning", "Tutor Advantage", "EdTech"]
-readingTime: 7
 ---
 
 # ช่องว่างของการเรียนทางไกล — ทำไมทีวีดาวเทียมถึงไม่พอ และทำไมต้องมีฟีดแบ็กที่เฉพาะบุคคล

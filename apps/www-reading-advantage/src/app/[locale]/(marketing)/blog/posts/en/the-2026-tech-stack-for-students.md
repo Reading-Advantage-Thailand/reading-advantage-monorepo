@@ -5,7 +5,6 @@ excerpt: "A guide to the essential tools students need—AI, coding environments
 coverImage: "/blog/day28-the-2026-tech-stack-for-students_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Technology", "AI Literacy", "Coding", "Digital Skills"]
-readingTime: 6
 ---
 
 # The 2026 Tech Stack for Students: A Guide to the Essential Tools (AI, Coding Environments, and More)

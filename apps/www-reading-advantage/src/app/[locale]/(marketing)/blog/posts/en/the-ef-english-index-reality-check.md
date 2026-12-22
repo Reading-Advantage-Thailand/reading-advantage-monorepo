@@ -6,7 +6,6 @@ coverImage: "/blog/day38-the-ef-english-index-reality-check_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/reading-advantage"
 tags: ["EF English Proficiency Index", "English Education", "Thai Education", "Reading Comprehension", "Reading Advantage"]
-readingTime: 7
 ---
 
 # The EF English Index Reality Check

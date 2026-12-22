@@ -5,7 +5,6 @@ excerpt: "A roadmap for Thai parents preparing their children for the future wor
 coverImage: "/blog/day12-thai-graduate-skills_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Future Skills", "Thai Education", "Digital Literacy", "Coding for Kids", "Parent Guide"]
-readingTime: 7
 ---
 
 # 5 Skills Every Thai Graduate Needs by 2030

@@ -7,7 +7,6 @@ draft: true
 author: "Reading Advantage Marketing Team"
 product: "/products/primary-advantage"
 tags: ["Primary Advantage", "การศึกษาสองภาษา", "กรณีศึกษา", "ความคล่องแคล่วภาษาอังกฤษ", "นักเรียนไทย"]
-readingTime: 6
 ---
 
 # กรณีศึกษา: ความสำเร็จของหลักสูตรสองภาษา — เมื่อน้องน้ำจากเด็กสอบตกกลายเป็นเด็กพูดภาษาอังกฤษคล่อง

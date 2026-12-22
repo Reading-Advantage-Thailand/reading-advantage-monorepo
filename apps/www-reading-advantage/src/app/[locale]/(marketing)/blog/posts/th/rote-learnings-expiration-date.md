@@ -6,7 +6,6 @@ coverImage: "/blog/day37-rote-learnings-expiration-date_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/science-advantage"
 tags: ["การท่องจำ", "AI", "การศึกษาวิทยาศาสตร์", "การศึกษาไทย", "Science Advantage"]
-readingTime: 7
 ---
 
 # จุดจบของการท่องจำ: ทำไมการจำข้อมูลจะไม่รอดในยุค AI และควรสอนอะไรแทน

@@ -5,7 +5,6 @@ excerpt: "อาชีพใหม่ใน EEC ที่พ่อแม่ค�
 coverImage: "/blog/day35-beyond-doctor-or-engineer_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["EEC", "STEM", "การศึกษาไทย", "การเตรียมอาชีพ"]
-readingTime: 7
 ---
 
 # มากกว่าหมอหรือวิศวะ

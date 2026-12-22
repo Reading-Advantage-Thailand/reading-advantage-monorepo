@@ -6,7 +6,6 @@ coverImage: "/blog/day20-the-science-of-curiosity_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/science-advantage"
 tags: ["Curiosity", "Science Advantage", "Parenting", "Thai Education", "Learning Science"]
-readingTime: 8
 ---
 
 # The Science of Curiosity: How to Keep the Why Alive in a System That Demands What

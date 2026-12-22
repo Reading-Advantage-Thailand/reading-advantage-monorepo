@@ -6,7 +6,6 @@ coverImage: "/blog/day03-digital-skills-gap_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/codecamp-advantage"
 tags: ["ทักษะดิจิทัล", "การศึกษาโค้ดดิ้ง", "กำลังแรงงานไทย", "CodeCamp Advantage", "อนาคตของการทำงาน"]
-readingTime: 7
 draft: true
 ---
 

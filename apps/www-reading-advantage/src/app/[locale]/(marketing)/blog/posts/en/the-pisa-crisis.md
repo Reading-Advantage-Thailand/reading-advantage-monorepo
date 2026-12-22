@@ -6,7 +6,6 @@ coverImage: "/blog/day02-pisa-crisis_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/reading-advantage"
 tags: ["PISA", "Thai Education", "Reading Comprehension", "Math Performance", "Literacy Crisis"]
-readingTime: 7
 ---
 
 # The PISA Crisis: Why Reading is a Math Problem

@@ -6,7 +6,6 @@ coverImage: "/blog/advantage-engine-kst-srs-mastery.png"
 author: "ทีมการตลาด Reading Advantage"
 product: "/products/reading-advantage"
 tags: ["KST", "SRS", "วิทยาศาสตร์การเรียนรู้", "การเรียนรู้แบบปรับตัว", "นวัตกรรม EdTech"]
-readingTime: 10
 ---
 
 # Advantage Engine: การเรียนรู้ที่แม่นยำ ณ ขีดสุดของความสามารถ

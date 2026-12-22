@@ -6,7 +6,6 @@ coverImage: "/blog/day36-fake-news-in-the-family-chat_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/reading-advantage"
 tags: ["Fake News", "Digital Literacy", "Critical Reading", "Thai Education", "Reading Advantage"]
-readingTime: 7
 ---
 
 # Fake News in the Family Chat: Why Critical Reading Is the Ultimate Defense Against Digital Misinformation

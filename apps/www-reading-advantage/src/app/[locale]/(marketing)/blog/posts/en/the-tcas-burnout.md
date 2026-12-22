@@ -6,7 +6,6 @@ coverImage: "/blog/day34-the-tcas-burnout_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/math-advantage"
 tags: ["TCAS", "Thai Education", "Math Advantage", "Logical Thinking", "University Admissions"]
-readingTime: 7
 ---
 
 # The TCAS Burnout

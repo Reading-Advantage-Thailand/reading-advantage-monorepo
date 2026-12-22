@@ -5,7 +5,6 @@ excerpt: "ทักษะการเขียนโค้ดไม่ได้�
 coverImage: "/blog/day17-coding-for-non-coders_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["โค้ดดิ้ง", "ทักษะอาชีพ", "การศึกษาไทย", "ตรรกะ"]
-readingTime: 8
 ---
 
 ***

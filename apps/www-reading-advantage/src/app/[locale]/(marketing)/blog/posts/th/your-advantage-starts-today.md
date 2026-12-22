@@ -6,7 +6,6 @@ coverImage: "/blog/day30-your-advantage-starts-today_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products"
 tags: ["Reading Advantage", "แคมเปญ 30 วัน", "การศึกษา", "นักเรียนไทย", "ภาคเรียนใหม่"]
-readingTime: 7
 ---
 
 # Advantage ของคุณเริ่มต้นวันนี้: สรุปแคมเปญ 30 วัน Advantage และคำเชิญชวนสุดท้ายสำหรับภาคเรียนใหม่

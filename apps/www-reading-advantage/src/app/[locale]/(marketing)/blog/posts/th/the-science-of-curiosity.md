@@ -6,7 +6,6 @@ coverImage: "/blog/day20-the-science-of-curiosity_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/science-advantage"
 tags: ["Curiosity", "Science Advantage", "Parenting", "Thai Education", "Learning Science"]
-readingTime: 8
 ---
 
 # วิทยาศาสตร์แห่งความอยากรู้อยากเห็น: วิธีรักษาคำถามทำไมให้มีชีวิตในระบบที่ต้องการคำตอบอะไร

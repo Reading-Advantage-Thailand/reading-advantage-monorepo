@@ -128,7 +128,6 @@ interface BlogFrontmatter {
   excerpt: string;
   author: string;
   tags: string[];
-  readingTime?: number;
   coverImage?: string;
   product?: string;
   draft: boolean;
@@ -162,7 +161,6 @@ function validateFrontmatter(data: unknown): BlogFrontmatter {
     excerpt: d.excerpt,
     author: d.author,
     tags: tags.map(String),
-    readingTime: typeof d.readingTime === "number" ? d.readingTime : undefined,
     coverImage: typeof d.coverImage === "string" ? d.coverImage : undefined,
     product: typeof d.product === "string" ? d.product : undefined,
     draft: d.draft === true,
@@ -226,7 +224,6 @@ async function parseBlogFile(
   const frontmatter = validateFrontmatter(data);
   const locale = normalizeBlogLocale(path.basename(path.dirname(fullPath)));
   const htmlContent = await renderBlogMarkdown(content, locale);
-  const readingTime = frontmatter.readingTime ?? calculateReadingTime(content);
 
   return {
     slug,
@@ -237,7 +234,7 @@ async function parseBlogFile(
     excerpt: frontmatter.excerpt,
     author: frontmatter.author,
     tags: frontmatter.tags,
-    readingTime,
+    readingTime: calculateReadingTime(content),
     coverImage: frontmatter.coverImage,
     product: frontmatter.product,
     draft: frontmatter.draft,

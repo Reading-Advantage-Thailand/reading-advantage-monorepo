@@ -125,19 +125,6 @@ describe("blog post frontmatter — required fields", () => {
 // ─── Optional frontmatter ─────────────────────────────────────────────────────
 
 describe("blog post frontmatter — optional fields", () => {
-  it("readingTime if present is a positive number on every post", () => {
-    expect(
-      violationsFor(
-        allPosts,
-        "readingTime is a positive number",
-        (post) =>
-          post.data.readingTime === undefined ||
-          (typeof post.data.readingTime === "number" &&
-            post.data.readingTime > 0),
-      ),
-    ).toEqual([]);
-  });
-
   it("coverImage if present is an absolute path starting with / on every post", () => {
     expect(
       violationsFor(

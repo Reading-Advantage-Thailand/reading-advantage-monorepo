@@ -5,7 +5,6 @@ excerpt: "Why play-based learning alone leaves children unprepared for Grade 1, 
 coverImage: "/blog/day16-play-based-learning-lie_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Play-Based Learning", "Early Education", "Parent Guide", "Thai Education"]
-readingTime: 7
 ---
 
 # The Play-Based Learning Lie: Why Play is Important, but Structure is Essential for Grade 1 Success

@@ -7,7 +7,6 @@ draft: true
 author: "Reading Advantage Marketing Team"
 product: "/products/primary-advantage"
 tags: ["Primary Advantage", "Bilingual Education", "Case Study", "English Fluency", "Thai Students"]
-readingTime: 6
 ---
 
 # Case Study: The Bilingual Breakthrough — How One Student Went From Failing to Fluent

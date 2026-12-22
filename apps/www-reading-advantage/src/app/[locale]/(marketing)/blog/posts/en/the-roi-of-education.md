@@ -6,7 +6,6 @@ coverImage: "/blog/day22-the-roi-of-education_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/tutor-advantage"
 tags: ["ROI", "Tutor Advantage", "Parenting", "Thai Education", "Investment", "LinkedIn"]
-readingTime: 8
 ---
 
 # The ROI of Education

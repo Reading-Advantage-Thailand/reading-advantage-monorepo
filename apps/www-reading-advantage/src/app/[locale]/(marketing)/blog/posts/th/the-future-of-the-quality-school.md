@@ -6,7 +6,6 @@ coverImage: "/blog/day18-the-future-of-the-quality-school_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags: ["Managed Services", "Digital Transformation", "Thai Education", "School Administration", "Future-Ready"]
-readingTime: 8
 draft: true
 ---
 

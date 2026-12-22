@@ -5,7 +5,6 @@ excerpt: "Turning your child's iPad from a distraction into a development tool."
 coverImage: "/blog/day41-screen-time-consumption-vs-creation_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Screen Time", "Digital Creation", "STEM Education", "Child Development"]
-readingTime: 7
 ---
 
 # Screen Time: Consumption vs. Creation — Turning Your Child's iPad From a Distraction Into a Development Tool

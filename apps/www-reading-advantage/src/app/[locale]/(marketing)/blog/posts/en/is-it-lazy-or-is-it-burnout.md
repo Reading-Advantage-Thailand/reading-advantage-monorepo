@@ -6,7 +6,6 @@ coverImage: "/blog/day01-lazy-or-burnout_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/math-advantage"
 tags: ["Brain Burnout", "Student Wellness", "Mental Health", "Math Advantage", "Parenting Tips"]
-readingTime: 6
 ---
 
 # Is It Lazy, or Is It Burnout? Understanding the Hidden Crisis in Thai Students

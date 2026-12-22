@@ -12,7 +12,6 @@ tags:
   - Critical Thinking
   - Reading Advantage
   - Education Reform
-readingTime: 8
 ---
 
 # Why PISA Scores Are a Symptom, Not the Disease

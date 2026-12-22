@@ -13,7 +13,6 @@ tags:
     "Khon Kaen Technical College",
     "AI Creativity",
   ]
-readingTime: 4
 ---
 
 # Meet Copter: Turning English Vocabulary into a Neon Space Battle

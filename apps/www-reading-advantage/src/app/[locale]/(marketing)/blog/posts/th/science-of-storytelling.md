@@ -12,7 +12,6 @@ tags:
   - Storytime Advantage
   - วิทยาศาสตร์สมอง
   - ความเห็นอกเห็นใจ
-readingTime: 6
 draft: true
 ---
 

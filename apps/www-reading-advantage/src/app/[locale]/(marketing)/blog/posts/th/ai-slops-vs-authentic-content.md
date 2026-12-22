@@ -12,7 +12,6 @@ tags:
   - Zhongwen Advantage
   - เนื้อหาคุณภาพ
   - ภาษาจีน
-readingTime: 6
 ---
 
 # AI-Slops กับเนื้อหาที่แท้จริง: ปกป้องลูกจากขยะการศึกษา AI

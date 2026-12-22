@@ -6,7 +6,6 @@ coverImage: "/blog/day32-why-12-years-of-english-fails_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/primary-advantage"
 tags: ["English Learning", "Thai Education", "Primary Advantage", "Language Acquisition", "Parent Guide"]
-readingTime: 7
 ---
 
 # Why 12 Years of English Fails

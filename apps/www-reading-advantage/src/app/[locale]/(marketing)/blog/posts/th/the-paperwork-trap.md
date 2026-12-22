@@ -6,7 +6,6 @@ coverImage: "/blog/day33-the-paperwork-trap_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags: ["งานเอกสารครู", "การศึกษาไทย", "Managed Services", "บริหารโรงเรียน", "ภาวะหมดไฟของครู"]
-readingTime: 7
 ---
 
 # กับดักงานเอกสารของครูไทย: ทำไมครูหมดไฟ และโรงเรียนจะคืนเวลาให้การสอนได้อย่างไร

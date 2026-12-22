@@ -6,7 +6,6 @@ coverImage: "/blog/day37-rote-learnings-expiration-date_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/science-advantage"
 tags: ["Rote Learning", "AI", "Science Education", "Thai Education", "Science Advantage"]
-readingTime: 7
 ---
 
 # Rote Learning's Expiration Date: Why Memorization Won't Survive the AI Era, and What to Teach Instead

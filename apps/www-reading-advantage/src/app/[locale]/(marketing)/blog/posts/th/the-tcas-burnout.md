@@ -6,7 +6,6 @@ coverImage: "/blog/day34-the-tcas-burnout_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/math-advantage"
 tags: ["TCAS", "การศึกษาไทย", "Math Advantage", "การคิดเชิงตรรกะ", "สอบเข้ามหาวิทยาลัย"]
-readingTime: 7
 ---
 
 # ภาวะหมดไฟจาก TCAS

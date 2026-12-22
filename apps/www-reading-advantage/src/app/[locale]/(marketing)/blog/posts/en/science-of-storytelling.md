@@ -13,7 +13,6 @@ tags:
   - Neuroscience
   - Empathy
   - Chinese Language
-readingTime: 6
 draft: true
 ---
 

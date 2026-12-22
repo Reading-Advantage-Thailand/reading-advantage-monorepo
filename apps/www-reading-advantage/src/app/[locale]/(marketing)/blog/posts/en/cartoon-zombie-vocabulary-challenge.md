@@ -13,7 +13,6 @@ tags:
     "Game-Based Learning",
     "AI Creativity",
   ]
-readingTime: 4
 ---
 
 # Meet Cartoon: Bringing Vocabulary Practice to a Playful Zombie Graveyard

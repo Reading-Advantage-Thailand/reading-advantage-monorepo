@@ -12,7 +12,6 @@ tags:
   - Math Advantage
   - Burnout
   - Child Development
-readingTime: 6
 ---
 
 # The 'Gifted' Trap: Why the Smartest Kids Burn Out First

@@ -6,7 +6,6 @@ coverImage: "/blog/day26-the-demographic-crisis-and-your-school_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags: ["Managed Services", "Demographic Crisis", "School Leadership", "Thai Education", "Quality"]
-readingTime: 6
 ---
 
 # The Demographic Crisis and Your School: How Quality Becomes the Survival Strategy

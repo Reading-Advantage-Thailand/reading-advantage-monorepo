@@ -5,7 +5,6 @@ excerpt: "Teaching kids to spot deepfakes and AI scams."
 coverImage: "/blog/day21-digital-safety-more-than-just-a-password_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Digital Safety", "Parenting", "Thai Education", "Cybersecurity", "AI"]
-readingTime: 8
 ---
 
 # Digital Safety: More than just a Password

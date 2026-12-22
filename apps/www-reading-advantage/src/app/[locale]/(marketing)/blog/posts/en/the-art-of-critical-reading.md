@@ -6,7 +6,6 @@ coverImage: "/blog/day24-the-art-of-critical-reading_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/reading-advantage"
 tags: ["Reading", "Critical Thinking", "Digital Age", "Thai Education", "Comprehension"]
-readingTime: 5
 ---
 
 # The Art of Critical Reading

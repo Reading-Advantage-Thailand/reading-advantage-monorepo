@@ -6,7 +6,6 @@ coverImage: "/blog/day02-pisa-crisis_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/reading-advantage"
 tags: ["PISA", "การศึกษาไทย", "ความเข้าใจในการอ่าน", "ผลสัมฤทธิ์ทางคณิตศาสตร์", "วิกฤตการรู้หนังสือ"]
-readingTime: 7
 ---
 
 # วิกฤต PISA: ทำไมการอ่านถึงเป็นปัญหาของคณิตศาสตร์

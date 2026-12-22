@@ -6,7 +6,6 @@ coverImage: "/blog/day05-qualified-teachers_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/tutor-advantage"
 tags: ["Qualified Teachers", "English Education", "Tutor Advantage", "Teaching Quality", "Parenting Tips"]
-readingTime: 7
 ---
 
 # Beyond the Backpacker: The Value of Qualified Teachers

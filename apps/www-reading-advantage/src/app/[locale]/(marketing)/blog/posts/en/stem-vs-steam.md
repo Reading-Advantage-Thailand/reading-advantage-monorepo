@@ -11,7 +11,6 @@ tags:
   - Thai Education
   - 21st Century Skills
   - Child Development
-readingTime: 6
 ---
 
 # STEM vs. STEAM: Which One Does Your Child Need?

@@ -6,7 +6,6 @@ coverImage: "/blog/day26-the-demographic-crisis-and-your-school_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags: ["Managed Services", "วิกฤตประชากร", "การบริหารโรงเรียน", "การศึกษาไทย", "คุณภาพ"]
-readingTime: 6
 ---
 
 # วิกฤตประชากรและโรงเรียนของคุณ

@@ -13,7 +13,6 @@ tags:
   - Thai Education
   - Case Study
   - School Improvement
-readingTime: 7
 ---
 
 # The Managed School: A Success Story

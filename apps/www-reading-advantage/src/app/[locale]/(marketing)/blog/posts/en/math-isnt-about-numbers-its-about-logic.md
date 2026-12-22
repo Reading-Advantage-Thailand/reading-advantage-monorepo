@@ -12,7 +12,6 @@ tags:
   - Thai Education
   - Growth Mindset
   - Problem Solving
-readingTime: 7
 ---
 
 # Math Isn't About Numbers, It's About Logic

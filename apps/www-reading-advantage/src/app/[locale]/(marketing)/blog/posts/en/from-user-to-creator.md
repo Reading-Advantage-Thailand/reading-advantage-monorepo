@@ -5,7 +5,6 @@ excerpt: "Why consuming technology isn't the same as understanding it."
 coverImage: "/blog/day25-from-user-to-creator_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["STEM", "Digital Literacy", "Coding", "Creativity", "Thai Education"]
-readingTime: 5
 ---
 
 # From User to Creator

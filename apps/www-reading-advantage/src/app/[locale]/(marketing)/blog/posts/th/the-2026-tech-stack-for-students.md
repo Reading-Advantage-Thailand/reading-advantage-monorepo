@@ -5,7 +5,6 @@ excerpt: "คู่มือเครื่องมือจำเป็นส�
 coverImage: "/blog/day28-the-2026-tech-stack-for-students_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["เทคโนโลยี", "AI Literacy", "การเขียนโค้ด", "ทักษะดิจิทัล"]
-readingTime: 6
 ---
 
 # เทคโนโลยีที่นักเรียนต้องมีในปี 2026: คู่มือเครื่องมือจำเป็น

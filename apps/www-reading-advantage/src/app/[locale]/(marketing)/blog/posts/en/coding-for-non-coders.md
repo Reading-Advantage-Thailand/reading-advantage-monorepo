@@ -5,7 +5,6 @@ excerpt: "Computational thinking doesn't replace medical expertise—it amplifie
 coverImage: "/blog/day17-coding-for-non-coders_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Coding", "Career Skills", "Thai Education", "Logic"]
-readingTime: 8
 ---
 
 # Coding for Non-Coders

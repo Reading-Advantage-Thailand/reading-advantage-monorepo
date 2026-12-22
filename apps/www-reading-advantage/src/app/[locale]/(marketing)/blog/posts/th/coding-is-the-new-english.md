@@ -5,7 +5,6 @@ excerpt: "ทำไม Syntax ถึงสำคัญเท่ากับ Gram
 coverImage: "/blog/day06-coding-is-the-new-english_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["การศึกษาเขียนโค้ด", "ทักษะดิจิทัล", "อนาคตของการทำงาน", "อาชีพ STEM"]
-readingTime: 7
 ---
 
 # โค้ดดิ้งคือภาษาอังกฤษยุคใหม่: ทำไม Syntax ถึงสำคัญเท่ากับ Grammar ในปี 2026

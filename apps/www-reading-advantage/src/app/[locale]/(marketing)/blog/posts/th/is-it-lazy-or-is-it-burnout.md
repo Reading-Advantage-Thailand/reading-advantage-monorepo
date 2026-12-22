@@ -6,7 +6,6 @@ coverImage: "/blog/day01-lazy-or-burnout_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/math-advantage"
 tags: ["ภาวะสมองล้า", "สุขภาพจิตนักเรียน", "สุขภาพจิต", "Math Advantage", "เคล็ดลับการเลี้ยงลูก"]
-readingTime: 6
 ---
 
 # ขี้เกียจหรือสมองล้า? ทำความเข้าใจภาวะสมองล้าในนักเรียนไทย

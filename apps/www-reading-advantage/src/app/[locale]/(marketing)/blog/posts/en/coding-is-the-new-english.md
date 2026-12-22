@@ -5,7 +5,6 @@ excerpt: "Why syntax is as important as grammar for the 2026 job market."
 coverImage: "/blog/day06-coding-is-the-new-english_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["Coding Education", "Digital Skills", "Future of Work", "STEM Careers"]
-readingTime: 7
 ---
 
 # Coding is the New English: Why Syntax Matters as Much as Grammar in 2026

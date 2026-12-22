@@ -13,7 +13,6 @@ tags:
   - Academic Retention
   - Child Development
   - Adaptive Learning
-readingTime: 6
 ---
 
 # Solving the Forgotten Summer: How to Prevent Learning Loss During Thai School Holidays Without the Stress

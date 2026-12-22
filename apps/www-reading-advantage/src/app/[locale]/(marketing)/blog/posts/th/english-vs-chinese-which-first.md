@@ -6,7 +6,6 @@ coverImage: "/blog/day39-english-vs-chinese-which-first_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/zhongwen-advantage"
 tags: ["Bilingual Education", "Trilingual Child", "Chinese Learning", "English Learning", "Zhongwen Advantage"]
-readingTime: 6
 ---
 
 # อังกฤษ vs จีน

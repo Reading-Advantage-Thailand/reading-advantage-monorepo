@@ -6,7 +6,6 @@ coverImage: "/blog/day30-your-advantage-starts-today_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products"
 tags: ["Reading Advantage", "30-Day Campaign", "Education", "Thai Students", "New Semester"]
-readingTime: 6
 ---
 
 # Your Advantage Starts Today: A Wrap-Up of the 30-Day Advantage Campaign and a Final Call to Action for the New Semester

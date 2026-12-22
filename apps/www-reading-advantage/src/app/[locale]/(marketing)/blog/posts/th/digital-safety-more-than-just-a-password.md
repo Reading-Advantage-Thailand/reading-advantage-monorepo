@@ -5,7 +5,6 @@ excerpt: "สอนเด็กให้จับตา deepfakes และก�
 coverImage: "/blog/day21-digital-safety-more-than-just-a-password_001.jpg"
 author: "Reading Advantage Marketing Team"
 tags: ["ความปลอดภัยดิจิทัล", "ผู้ปกครอง", "การศึกษาไทย", "ความปลอดภัยไซเบอร์", "AI"]
-readingTime: 8
 ---
 
 # ความปลอดภัยดิจิทัล: เป็นมากกว่าแค่รหัสผ่าน

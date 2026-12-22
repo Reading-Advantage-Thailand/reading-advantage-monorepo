@@ -13,7 +13,6 @@ tags:
     "Khon Kaen Technical College",
     "AI Creativity",
   ]
-readingTime: 4
 ---
 
 # Meet Fah: Imagining Vocabulary Practice as an Underwater Survival Adventure
