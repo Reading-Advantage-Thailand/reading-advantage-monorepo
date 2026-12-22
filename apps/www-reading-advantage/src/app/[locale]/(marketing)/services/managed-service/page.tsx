@@ -2,7 +2,6 @@ import { Link } from "@/locales/navigation";
 import Image from "next/image";
 import {
   ArrowRight,
-  Calendar,
   CheckCircle,
   Users,
   Zap,
@@ -62,14 +61,9 @@ export default async function ManagedService() {
       {/* Hero */}
       <HeroSection
         title={
-          <div>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-slate-900 leading-tight mb-4 tracking-tight">
-              {t("hero.title")}
-            </h1>
-            <h2 className="text-2xl md:text-3xl text-sky-800 font-semibold leading-relaxed">
-              {t("hero.subtitle")}
-            </h2>
-          </div>
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-slate-900 leading-tight mb-4 tracking-tight">
+            {t("hero.title")}
+          </h1>
         }
         description={
           <p className="text-xl md:text-2xl lg:text-3xl leading-relaxed text-site-body">
@@ -81,11 +75,6 @@ export default async function ManagedService() {
           href: "#overview",
           variant: "white",
           icon: <ArrowRight className="w-5 h-5" />,
-        }}
-        badge={{
-          text: t("hero.badge"),
-          icon: <Calendar className="w-5 h-5" />,
-          variant: "amber",
         }}
         floatingImage={{
           src: "/images/teacher-and-dashboard.png",
@@ -221,27 +210,9 @@ export default async function ManagedService() {
       {/* Roadmap */}
       <section className="py-24 bg-slate-900 text-white">
         <div className="container mx-auto px-4 max-w-4xl text-center">
-          <span className="uppercase tracking-widest text-xs font-semibold text-amber-300">
-            {t("roadmap.badge")}
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-2 mb-8 tracking-tight">
-            {t("roadmap.title")}
-          </h2>
           <p className="text-xl md:text-2xl text-site-border mb-12 leading-relaxed">
             {t("roadmap.description")}
           </p>
-
-          <div className="inline-flex items-center gap-4 bg-white/10 border border-white/30 rounded-3xl px-8 py-6 mb-12">
-            <Calendar className="w-8 h-8 text-amber-400" />
-            <div className="text-left">
-              <div className="text-sm text-sky-100">
-                {t("roadmap.targetLabel")}
-              </div>
-              <div className="text-2xl font-bold">
-                {t("roadmap.targetDate")}
-              </div>
-            </div>
-          </div>
 
           <div className="flex flex-wrap justify-center gap-6">
             <Button

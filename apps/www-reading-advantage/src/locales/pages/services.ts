@@ -28,10 +28,10 @@ export const en = {
     },
     {
       name: "Managed Service",
-      status: "In planning",
-      statusBadge: "ROADMAP",
+      status: "",
+      statusBadge: "",
       description:
-        "Planned service: we provide the technology and the teacher for complete English department outsourcing.",
+        "We provide the technology and the teacher for complete English department outsourcing.",
       features: [
         "Fully outsourced English department",
         "Structured onboarding and implementation review",
@@ -117,10 +117,10 @@ export const th = {
     },
     {
       name: "บริการจัดการแบบครบวงจร",
-      status: "อยู่ระหว่างการวางแผน",
-      statusBadge: "แผนงาน",
+      status: "",
+      statusBadge: "",
       description:
-        "บริการที่วางแผนไว้: เรามอบทั้งเทคโนโลยีและครูสำหรับการจัดการแผนกวิชาภาษาอังกฤษแบบครบวงจร",
+        "เรามอบทั้งเทคโนโลยีและครูสำหรับการจัดการแผนกวิชาภาษาอังกฤษแบบครบวงจร",
       features: [
         "แผนกวิชาภาษาอังกฤษแบบจัดการภายนอกทั้งหมด",
         "การเริ่มต้นใช้งานอย่างเป็นขั้นตอน",
@@ -206,10 +206,10 @@ export const zh = {
     },
     {
       name: "托管服务",
-      status: "规划中",
-      statusBadge: "路线图",
+      status: "",
+      statusBadge: "",
       description:
-        "规划中的服务：我们同时提供技术和教师，实现完整的英语部门外包。是否推出取决于学校需求。",
+        "我们同时提供技术和教师，实现完整的英语部门外包。",
       features: [
         "完全外包英语部门",
         "结构化的入门和实施审查",

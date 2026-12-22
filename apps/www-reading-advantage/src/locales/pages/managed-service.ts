@@ -1,10 +1,8 @@
 export const en = {
   hero: {
     title: "Managed Service",
-    subtitle: "Planned Service",
     description:
       "We provide the technology and the teachers for complete English department outsourcing.",
-    badge: "IN PLANNING",
     primaryCta: "Learn More",
     secondaryCta: "Register Interest",
   },
@@ -49,12 +47,8 @@ export const en = {
     ],
   },
   roadmap: {
-    title: "In planning",
-    badge: "ROADMAP",
     description:
       "Our school programs bring printed workbooks and digital apps together.",
-    targetLabel: "Status",
-    targetDate: "In planning",
   },
   cta: {
     title: "Register Interest",
@@ -71,10 +65,8 @@ export const en = {
 export const th = {
   hero: {
     title: "บริการจัดการแบบครบวงจร",
-    subtitle: "บริการที่วางแผนไว้",
     description:
       "เรามอบทั้งเทคโนโลยีและครูสำหรับการจัดการแผนกวิชาภาษาอังกฤษแบบครบวงจรภายนอก",
-    badge: "อยู่ระหว่างการวางแผน",
     primaryCta: "เรียนรู้เพิ่มเติม",
     secondaryCta: "ลงทะเบียนความสนใจ",
   },
@@ -119,12 +111,8 @@ export const th = {
     ],
   },
   roadmap: {
-    title: "อยู่ระหว่างการวางแผน",
-    badge: "แผนงาน",
     description:
       "โปรแกรมสำหรับโรงเรียนของเราใช้เวิร์กบุ๊กฉบับพิมพ์ควบคู่กับแอปดิจิทัล",
-    targetLabel: "สถานะ",
-    targetDate: "อยู่ระหว่างการวางแผน",
   },
   cta: {
     title: "ลงทะเบียนความสนใจ",
@@ -141,9 +129,7 @@ export const th = {
 export const zh = {
   hero: {
     title: "托管服务",
-    subtitle: "规划中的服务",
     description: "我们同时提供技术和教师，实现完整的英语部门外包。",
-    badge: "规划中",
     primaryCta: "了解更多",
     secondaryCta: "登记兴趣",
   },
@@ -186,12 +172,8 @@ export const zh = {
     ],
   },
   roadmap: {
-    title: "规划中",
-    badge: "路线图",
     description:
       "我们的学校项目将纸质练习册与数字应用结合。",
-    targetLabel: "状态",
-    targetDate: "规划中",
   },
   cta: {
     title: "登记兴趣",
