@@ -49,6 +49,13 @@ describe("blog heading links", () => {
     ]);
   });
 
+  it("keeps a linked heading clear of the fixed header", () => {
+    const css = fs.readFileSync(path.join(process.cwd(), "src/app/[locale]/globals.css"), "utf8");
+    const headingRule = /@utility prose \{[\s\S]*?& h4 \{([^}]*)\}/.exec(css)?.[1];
+    // The header is 5rem high.
+    expect(headingRule).toContain("scroll-margin-top: 6rem;");
+  });
+
   it("adds no element inside a heading", async () => {
     expect(await renderBlogMarkdown("## Read a **book**\n")).toBe(
       '<h2 id="read-a-book">Read a <strong>book</strong></h2>\n',
