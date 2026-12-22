@@ -176,8 +176,7 @@ export const en = {
     eyebrow: "Adaptive Engine",
     heading: "Reading practice built to connect to a knowledge graph",
     description:
-      "Mastery Advantage is the KST + FSRS engine that maps skills and schedules practice. Reading Advantage articles are being regenerated against the same graph.",
-    alt: "Reading Advantage adaptive learning visualization",
+      "Mastery Advantage is the KST + FSRS engine that maps skills and schedules practice.",
   },
   eyebrows: {
     platform: "PLATFORM",
@@ -381,8 +380,7 @@ export const th = {
     eyebrow: "เครื่องยนต์ปรับตัว",
     heading: "การฝึกอ่านที่สร้างมาเพื่อเชื่อมกับกราฟความรู้",
     description:
-      "Mastery Advantage คือเครื่องยนต์ KST + FSRS ที่จัดทำแผนที่ทักษะและกำหนดเวลาฝึกฝน บทความ Reading Advantage กำลังถูกสร้างใหม่ให้ตรงกับกราฟเดียวกัน",
-    alt: "ภาพจำลองการเรียนรู้แบบปรับตัวของ Reading Advantage",
+      "Mastery Advantage คือเครื่องยนต์ KST + FSRS ที่จัดทำแผนที่ทักษะและกำหนดเวลาฝึกฝน",
   },
   eyebrows: {
     platform: "แพลตฟอร์ม",
@@ -567,8 +565,7 @@ export const zh = {
     eyebrow: "自适应引擎",
     heading: "为连接知识图谱而构建的阅读练习",
     description:
-      "Mastery Advantage 是映射技能并安排练习的 KST + FSRS 引擎。Reading Advantage 的文章正在按同一图谱重新生成。",
-    alt: "Reading Advantage 自适应学习可视化",
+      "Mastery Advantage 是映射技能并安排练习的 KST + FSRS 引擎。",
   },
   eyebrows: {
     platform: "平台",

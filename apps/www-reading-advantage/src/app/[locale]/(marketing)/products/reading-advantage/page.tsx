@@ -17,7 +17,6 @@ import HeroSection from "@/components/marketing/hero-section";
 import { OverlappingSection } from "@/components/ui/overlapping-section";
 import { FloatingPill } from "@/components/ui/floating-pill";
 import { HorizontalStrip } from "@/components/ui/horizontal-strip";
-import { MarketingSvgClient } from "@/components/marketing/marketing-svg-client";
 import { buildMarketingMetadata } from "@/lib/seo";
 import { siteLogos } from "@/lib/site-assets";
 import type { Metadata } from "next";
@@ -96,36 +95,21 @@ export default async function ReadingAdvantage() {
           src: siteLogos.reading.square,
           alt: "Reading Advantage Logo",
         }}
-        backgroundImage={{
-          src: "/images/hero-reading-advantage.jpg",
-          alt: "Student engaging with digital reading platform",
-        }}
       />
 
-      {/* Adaptive Learning Path — SVG Visualization */}
+      {/* Adaptive Learning Path */}
       <section className="py-24 bg-white border-y border-site-border">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-5">
-              <span className="uppercase tracking-widest text-xs font-semibold text-sky-800 mb-4 block">
-                {t("adaptiveEngine.eyebrow")}
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                {t("adaptiveEngine.heading")}
-              </h2>
-              <p className="text-base md:text-lg leading-relaxed text-site-body">
-                {t("adaptiveEngine.description")}
-              </p>
-            </div>
-            <div className="lg:col-span-7">
-              <div className="relative rounded-3xl overflow-hidden border border-site-border bg-white shadow-lg">
-                <MarketingSvgClient
-                  baseName="ra-marketing-reading-advantage"
-                  className="w-full h-auto"
-                  alt={t("adaptiveEngine.alt")}
-                />
-              </div>
-            </div>
+          <div className="max-w-3xl mx-auto text-center">
+            <span className="uppercase tracking-widest text-xs font-semibold text-sky-800 mb-4 block">
+              {t("adaptiveEngine.eyebrow")}
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              {t("adaptiveEngine.heading")}
+            </h2>
+            <p className="text-base md:text-lg leading-relaxed text-site-body">
+              {t("adaptiveEngine.description")}
+            </p>
           </div>
         </div>
       </section>
