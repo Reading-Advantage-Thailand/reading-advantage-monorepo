@@ -3,10 +3,10 @@ import "./globals.css";
 import { ReactNode } from "react";
 import { LocaleProvider } from "@/providers/locale-provider";
 import { getMessages } from "next-intl/server";
-import { SITE_DESCRIPTION } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_ORIGIN } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://reading-advantage.com"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: "Reading Advantage (Thailand) - Innovative EdTech Solutions",
   description: SITE_DESCRIPTION,
   keywords:
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Reading Advantage Thailand - Innovative EdTech Solutions",
     description: SITE_DESCRIPTION,
     images: ["/images/teacher-at-board.png"],
-    url: "https://reading-advantage.com",
+    url: SITE_ORIGIN,
   },
 };
 

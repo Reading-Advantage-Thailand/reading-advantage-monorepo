@@ -7,7 +7,7 @@ const OPEN_GRAPH_LOCALES = {
   zh: "zh_CN",
 } as const;
 /** The public origin of the site. */
-export const SITE_ORIGIN = "https://reading-advantage.com";
+export const SITE_ORIGIN = "https://www.reading-advantage.com";
 const OPEN_GRAPH_IMAGE = "/images/teacher-at-board.png";
 
 /** The general description of the site, for a page that has no own description. */
