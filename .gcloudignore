@@ -15,6 +15,7 @@ apps/*
 !apps/accounts/**
 !apps/www-reading-advantage
 !apps/www-reading-advantage/**
+apps/www-reading-advantage/blog-videos/
 !apps/reading-advantage
 !apps/reading-advantage/**
 !apps/primary-advantage

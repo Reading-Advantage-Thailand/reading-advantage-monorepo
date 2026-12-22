@@ -40,7 +40,7 @@ const args = process.argv.slice(2);
 const blogPath = args[0];
 const outDir = args.includes('--out-dir')
   ? args[args.indexOf('--out-dir') + 1]
-  : 'public/videos';
+  : 'blog-videos';
 const segmentsPath = args.includes('--segments')
   ? args[args.indexOf('--segments') + 1]
   : null;

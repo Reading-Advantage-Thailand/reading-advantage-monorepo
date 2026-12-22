@@ -24,9 +24,9 @@ Generate one marketing blog post per day from the 30-Day "Advantage" Blog Market
 8. Generate the Thai video from the day's Thai markdown file:
    - `npx tsx scripts/generate-blog-video.ts "src/app/[locale]/(marketing)/blog/posts/th/{slug}.md"`
 9. Verify the Thai video artifact before commit:
-   - Confirm output exists in `public/videos/{thai-slug}.mp4`.
+   - Confirm output exists in `blog-videos/{thai-slug}.mp4`.
    - Confirm audio stream exists:
-     - `ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=nw=1:nk=1 "public/videos/{thai-slug}.mp4"`
+     - `ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=nw=1:nk=1 "blog-videos/{thai-slug}.mp4"`
    - Confirm duration alignment between narration and final video is within 1.0 second.
 10. Commit with a descriptive message referencing the day number and track.
 11. Push to `main`.
