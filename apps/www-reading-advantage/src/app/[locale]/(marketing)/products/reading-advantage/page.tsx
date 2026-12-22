@@ -395,11 +395,8 @@ export default async function ReadingAdvantage() {
       </OverlappingSection>
 
       {/* Horizontal Strip — Educational Games */}
-      <HorizontalStrip
-        background="bg-white"
-        padding="py-16"
-        data-testid="games-strip"
-      >
+      {/* The heading stays outside the scroll strip: scroll snap would push it out of view. */}
+      <div className="bg-white pt-16" data-testid="games-strip">
         <div className="container mx-auto px-4 mb-8 w-full">
           <span className="uppercase tracking-widest text-xs font-semibold text-sky-800 mb-2 block">
             {t("eyebrows.educationalGames")}
@@ -408,33 +405,35 @@ export default async function ReadingAdvantage() {
             {t("games.heading")}
           </h2>
         </div>
-        {games.map((game, index) => (
-          <div
-            key={game.title}
-            className="snap-start flex-shrink-0 w-75 group relative bg-white rounded-3xl overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl border border-sky-100"
-            style={{ "--delay": `${index * 150}ms` }}
-          >
-            <div className="relative aspect-square overflow-hidden">
-              <Image
-                src={game.image}
-                alt={game.title}
-                fill
-                sizes="300px"
-                className="object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <HorizontalStrip background="bg-white" padding="pb-16">
+          {games.map((game, index) => (
+            <div
+              key={game.title}
+              className="snap-start flex-shrink-0 w-75 group relative bg-white rounded-3xl overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl border border-sky-100"
+              style={{ "--delay": `${index * 150}ms` }}
+            >
+              <div className="relative aspect-square overflow-hidden">
+                <Image
+                  src={game.image}
+                  alt={game.title}
+                  fill
+                  sizes="300px"
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-slate-900 mb-2">
+                  {game.title}
+                </h3>
+                <p className="text-site-body text-sm leading-relaxed">
+                  {game.description}
+                </p>
+              </div>
             </div>
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-slate-900 mb-2">
-                {game.title}
-              </h3>
-              <p className="text-site-body text-sm leading-relaxed">
-                {game.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </HorizontalStrip>
+          ))}
+        </HorizontalStrip>
+      </div>
 
       {/* Stats as Floating Pills — Results */}
       <section className="relative py-24 bg-white overflow-hidden">

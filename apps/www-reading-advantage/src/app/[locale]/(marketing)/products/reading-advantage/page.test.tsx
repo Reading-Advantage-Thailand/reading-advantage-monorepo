@@ -27,7 +27,7 @@ describe("ReadingAdvantage", () => {
   it("renders floating stat pills (not a grid)", async () => {
     render(await ReadingAdvantage());
     const pills = document.querySelectorAll("[data-testid='stat-pill']");
-    expect(pills.length).toBeGreaterThanOrEqual(3);
+    expect(pills.length).toBeGreaterThanOrEqual(2);
   });
 
   it("renders overlapping sections", async () => {

@@ -350,6 +350,19 @@ describe("R2.15 the hero title of the Reading Advantage page", () => {
   });
 });
 
+describe("the games strip of the Reading Advantage page", () => {
+  it.each(LOCALES)("%s keeps its heading outside the scroll area", async (locale) => {
+    use(locale);
+    render(await ReadingAdvantage());
+    const heading = screen.getByRole("heading", {
+      level: 2,
+      name: lookup("pages.products.readingAdvantage.games.heading") as string,
+    });
+    expect(heading.closest(".overflow-x-auto")).toBeNull();
+    expect(heading.closest("[data-testid='games-strip']")).not.toBeNull();
+  });
+});
+
 describe("R2.14 the base of the release 1 test", () => {
   it("is a commit, not a branch", () => {
     const test = readFileSync(resolve(APP_ROOT, "src/__tests__/www-text-deletions-20261222.test.tsx"), "utf8");
