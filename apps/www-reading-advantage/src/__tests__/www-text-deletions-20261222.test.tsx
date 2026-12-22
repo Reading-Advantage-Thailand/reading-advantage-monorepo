@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ComponentProps } from "react";
@@ -58,8 +59,14 @@ import {
   th as thTutorComponent,
   zh as zhTutorComponent,
 } from "@/locales/components/products/tutor-advantage";
+import {
+  en as enReading,
+  th as thReading,
+  zh as zhReading,
+} from "@/locales/pages/products/reading-advantage";
 import Services from "@/app/[locale]/(marketing)/services/page";
 import BlendedLearning from "@/app/[locale]/(marketing)/services/blended-learning/page";
+import ReadingAdvantage from "@/app/[locale]/(marketing)/products/reading-advantage/page";
 
 /*
  * Text deletions of the change list 2026-12-22 (track www_change_list_20261027).
@@ -652,5 +659,145 @@ describe("next-intl empty message", () => {
     });
     expect(translate("pages.services.services.0.status")).toBe("");
     expect(translate("pages.services.services.0.statusBadge")).toBe("");
+  });
+});
+
+const READING_BY_LOCALE = { en: enReading, th: thReading };
+const PICTURE_LOCALES = ["en", "th"] as const;
+
+describe("reading advantage page pictures", () => {
+  it.each(PICTURE_LOCALES)(
+    "%s draws the text column alone in its row, with no panel",
+    async (locale) => {
+      hoisted.state.messages = MESSAGES[locale];
+      render(await ReadingAdvantage());
+      const text = READING_BY_LOCALE[locale].adaptiveEngine;
+      const heading = screen.getByRole("heading", {
+        level: 2,
+        name: text.heading,
+      });
+      expect(screen.getByText(text.eyebrow)).toBeInTheDocument();
+      expect(screen.getByText(text.description)).toBeInTheDocument();
+      const section = heading.closest("section") as HTMLElement;
+      expect(section.querySelector("object, img")).toBeNull();
+      const column = heading.parentElement as HTMLElement;
+      expect(column.parentElement?.children).toHaveLength(1);
+      expect(column.parentElement?.parentElement).toBe(section);
+    },
+  );
+
+  it.each(PICTURE_LOCALES)(
+    "%s draws the hero on the gradient, with no photo",
+    async (locale) => {
+      hoisted.state.messages = MESSAGES[locale];
+      render(await ReadingAdvantage());
+      const hero = screen
+        .getByRole("heading", { level: 1 })
+        .closest("section") as HTMLElement;
+      expect(
+        hero.querySelector('img[src*="hero-reading-advantage"]'),
+      ).toBeNull();
+      expect(hero.querySelectorAll("img")).toHaveLength(1);
+      expect(
+        hero.querySelector(".from-sky-400.to-sky-800.z-0"),
+      ).not.toBeNull();
+    },
+  );
+});
+
+describe("removed files and keys", () => {
+  it.each([
+    "public/marketing/ra-marketing-reading-advantage.svg",
+    "public/marketing/ra-marketing-reading-advantage-th.svg",
+    "public/images/hero-reading-advantage.jpg",
+    "src/components/marketing/marketing-svg-client.tsx",
+  ])("%s is absent", (relativePath) => {
+    expect(existsSync(resolve(APP_ROOT, relativePath))).toBe(false);
+  });
+
+  it("has no alternative text for the panel in any language", () => {
+    for (const block of [enReading, thReading, zhReading]) {
+      expect(block.adaptiveEngine).not.toHaveProperty("alt");
+    }
+  });
+});
+
+/**
+ * Lists the SVG files that the page and component sources name.
+ * @returns The file paths, relative to the app root.
+ */
+function svgFilesInUse(): string[] {
+  const sourceRoot = resolve(APP_ROOT, "src");
+  const found = new Set<string>();
+  const entries = readdirSync(sourceRoot, {
+    recursive: true,
+    encoding: "utf8",
+  });
+  for (const entry of entries) {
+    if (!/\.tsx?$/.test(entry)) continue;
+    if (/\.test\.|__tests__/.test(entry)) continue;
+    const source = readFileSync(resolve(sourceRoot, entry), "utf8");
+    for (const [, baseName] of source.matchAll(/baseName="([^"]+)"/g)) {
+      found.add(`public/marketing/${baseName}.svg`);
+      const thai = `public/marketing/${baseName}-th.svg`;
+      if (existsSync(resolve(APP_ROOT, thai))) found.add(thai);
+    }
+    for (const [, path] of source.matchAll(/["'`](\/[\w./-]+\.svg)["'`]/g)) {
+      found.add(`public${path}`);
+    }
+  }
+  return [...found].sort();
+}
+
+/**
+ * Reads the visible words of an SVG file. Styles, gradients, and filters are
+ * not visible words.
+ * @param relativePath The file path, relative to the app root.
+ * @returns The text of each title, description, and text element.
+ */
+function svgWords(relativePath: string): string[] {
+  const document = new DOMParser().parseFromString(
+    readFileSync(resolve(APP_ROOT, relativePath), "utf8"),
+    "image/svg+xml",
+  );
+  return [...document.querySelectorAll("title, desc, text")].map(
+    (element) => element.textContent?.trim() ?? "",
+  );
+}
+
+describe("SVG files that a page uses", () => {
+  it("show no percentage and no growth number", () => {
+    const files = svgFilesInUse();
+    expect(files).toContain(
+      "public/marketing/ra-marketing-math-advantage-th.svg",
+    );
+    const hits = files.flatMap((file) =>
+      svgWords(file)
+        .filter((words) => /%|\d\s*×|×\s*\d|growth|เติบโต/i.test(words))
+        .map((words) => `${file}: ${words}`),
+    );
+    expect(hits).toEqual([]);
+  });
+});
+
+describe("reading advantage engine description", () => {
+  it.each([
+    {
+      locale: "en",
+      value: enReading.adaptiveEngine.description,
+      next: "Mastery Advantage is the KST + FSRS engine that maps skills and schedules practice.",
+    },
+    {
+      locale: "th",
+      value: thReading.adaptiveEngine.description,
+      next: "Mastery Advantage คือเครื่องยนต์ KST + FSRS ที่จัดทำแผนที่ทักษะและกำหนดเวลาฝึกฝน",
+    },
+    {
+      locale: "zh",
+      value: zhReading.adaptiveEngine.description,
+      next: "Mastery Advantage 是映射技能并安排练习的 KST + FSRS 引擎。",
+    },
+  ])("$locale holds the first sentence only", ({ value, next }) => {
+    expect(value).toBe(next);
   });
 });
