@@ -60,7 +60,7 @@ export const en = {
         eyebrow: "Mastery Advantage · The Adaptive Engine",
         title: "One engine behind every workbook. Every student on their own path to mastery.",
         description:
-            "Mastery Advantage is the KST + FSRS engine behind our workbooks and apps. It maps skills, schedules reviews, and shows what each student needs next.",
+            "Mastery Advantage is the KST + FSRS engine behind our workbooks and apps. It maps skills and schedules reviews.",
         cta: "Book a 20-min demo",
         secondaryCta: "See the engine",
         stats: {
@@ -283,7 +283,7 @@ export const th = {
         eyebrow: "Mastery Advantage · เครื่องยนต์ปรับตัว",
         title: "เครื่องยนต์เดียวเบื้องหลังสมุดงานทุกเล่ม นักเรียนทุกคนอยู่ในเส้นทางสู่ความชำนาญของตัวเอง",
         description:
-            "Mastery Advantage คือเครื่องยนต์ KST + FSRS เบื้องหลังสมุดงานและแอปของเรา ทำแผนที่ทักษะ จัดตารางทบทวน และแสดงสิ่งที่นักเรียนแต่ละคนต้องการถัดไป",
+            "Mastery Advantage คือเครื่องยนต์ KST + FSRS เบื้องหลังสมุดงานและแอปของเรา ทำแผนที่ทักษะ จัดตารางทบทวน",
         cta: "จองสาธิต 20 นาที",
         secondaryCta: "ดูเครื่องยนต์",
         stats: {
@@ -506,7 +506,7 @@ export const zh = {
         eyebrow: "Mastery Advantage · 自适应引擎",
         title: "每一本练习册背后的同一个引擎。每个学生都走在自己的精通之路上。",
         description:
-            "Mastery Advantage 是我们练习册和应用背后的 KST + FSRS 引擎。它映射技能、安排复习，并呈现每个学生下一步所需。",
+            "Mastery Advantage 是我们练习册和应用背后的 KST + FSRS 引擎。它映射技能、安排复习。",
         cta: "预约20分钟演示",
         secondaryCta: "了解引擎",
         stats: {

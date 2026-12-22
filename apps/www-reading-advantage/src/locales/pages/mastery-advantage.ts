@@ -48,7 +48,7 @@ export const en = {
         eyebrow: "Tagged content",
         title: "How a lesson is tagged.",
         description:
-            "Every printed workbook has 14 lessons. We tag each lesson to skills in the Mastery Advantage knowledge graph. The same tags connect the workbook to its digital twin.",
+            "Every printed workbook has 14 lessons. We tag lessons to skills in the Mastery Advantage knowledge graph. The same tags connect the workbook to its digital twin.",
         steps: {
             lesson: {
                 title: "A workbook lesson",
@@ -56,7 +56,7 @@ export const en = {
             },
             tag: {
                 title: "Tagged to skills",
-                description: "Each lesson links to the skills it teaches and practices. Skills align to CEFR levels.",
+                description: "Lessons link to the skills they teach and practice. Skills align to CEFR levels.",
             },
             graph: {
                 title: "Placed in the graph",
@@ -210,7 +210,7 @@ export const th = {
         eyebrow: "เนื้อหาที่ติดแท็ก",
         title: "บทเรียนถูกติดแท็กอย่างไร",
         description:
-            "หนังสือแบบฝึกหัดพิมพ์ทุกเล่มมี 14 บทเรียน เราติดแท็กแต่ละบทเรียนเข้ากับทักษะในกราฟความรู้ของ Mastery Advantage แท็กชุดเดียวกันเชื่อมหนังสือกับฉบับดิจิทัล",
+            "หนังสือแบบฝึกหัดพิมพ์ทุกเล่มมี 14 บทเรียน เราติดแท็กบทเรียนเข้ากับทักษะในกราฟความรู้ของ Mastery Advantage แท็กชุดเดียวกันเชื่อมหนังสือกับฉบับดิจิทัล",
         steps: {
             lesson: {
                 title: "บทเรียนในหนังสือ",
@@ -218,7 +218,7 @@ export const th = {
             },
             tag: {
                 title: "ติดแท็กกับทักษะ",
-                description: "แต่ละบทเรียนเชื่อมกับทักษะที่สอนและฝึก ทักษะสอดคล้องกับระดับ CEFR",
+                description: "บทเรียนเชื่อมกับทักษะที่สอนและฝึก ทักษะสอดคล้องกับระดับ CEFR",
             },
             graph: {
                 title: "วางในกราฟ",
@@ -372,7 +372,7 @@ export const zh = {
         eyebrow: "已标记的内容",
         title: "一节课如何被标记。",
         description:
-            "每本印刷练习册有 14 节课。我们把每节课标记到 Mastery Advantage 知识图中的技能。同样的标记把练习册与它的数字版连接起来。",
+            "每本印刷练习册有 14 节课。",
         steps: {
             lesson: {
                 title: "一节练习册课程",
@@ -380,7 +380,7 @@ export const zh = {
             },
             tag: {
                 title: "标记到技能",
-                description: "每节课链接到它教授和练习的技能。技能与 CEFR 等级对应。",
+                description: "技能与 CEFR 等级对应。",
             },
             graph: {
                 title: "放入图中",

@@ -13,9 +13,9 @@ export const en = {
   heroAlt: "Pip in a Storytime Advantage week 1 story picture",
   adaptiveEngine: {
     eyebrow: "Mastery Advantage",
-    heading: "Every Item on One Skill Map",
+    heading: "One Skill Map",
     description:
-      "Every sound, word, and sentence frame is tagged to the Mastery Advantage skill map, the same English map used by the Primary Advantage books.",
+      "Every sound is tagged to the Mastery Advantage skill map.",
     alt: "The cover picture of Storytime Advantage Level 2.",
   },
   keyFeatures: {
@@ -145,9 +145,9 @@ export const th = {
   heroAlt: "Pip ในภาพประกอบเรื่องประจำสัปดาห์ที่ 1 ของ Storytime Advantage",
   adaptiveEngine: {
     eyebrow: "Mastery Advantage",
-    heading: "ทุกรายการอยู่บนแผนผังทักษะเดียวกัน",
+    heading: "แผนผังทักษะ",
     description:
-      "ทุกเสียง ทุกคำ และทุกรูปประโยค ผูกกับแผนผังทักษะ Mastery Advantage ซึ่งเป็นแผนผังภาษาอังกฤษเดียวกับที่ใช้ในหนังสือ Primary Advantage",
+      "ทุกเสียง ผูกกับแผนผังทักษะ Mastery Advantage",
     alt: "ภาพปกของ Storytime Advantage Level 2",
   },
   keyFeatures: {
