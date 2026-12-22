@@ -176,8 +176,8 @@ export const PAGE_COPY: Readonly<Record<(typeof CONTAINER_IDS)[number], readonly
   ],
   "st-section-1": [
     { key: "adaptiveEngine.eyebrow", en: "Mastery Advantage", th: "Mastery Advantage" },
-    { key: "adaptiveEngine.heading", en: "Every Item on One Skill Map", th: "ทุกรายการอยู่บนแผนผังทักษะเดียวกัน" },
-    { key: "adaptiveEngine.description", en: "Every sound, word, and sentence frame is tagged to the Mastery Advantage skill map, the same English map used by the Primary Advantage books.", th: "ทุกเสียง ทุกคำ และทุกรูปประโยค ผูกกับแผนผังทักษะ Mastery Advantage ซึ่งเป็นแผนผังภาษาอังกฤษเดียวกับที่ใช้ในหนังสือ Primary Advantage" },
+    { key: "adaptiveEngine.heading", en: "One Skill Map", th: "แผนผังทักษะ" },
+    { key: "adaptiveEngine.description", en: "Every sound is tagged to the Mastery Advantage skill map.", th: "ทุกเสียง ผูกกับแผนผังทักษะ Mastery Advantage" },
   ],
   "st-section-2": [
     { key: "eyebrows.keyFeatures", en: "WHAT IS IN THE PROGRAM", th: "สิ่งที่มีในหลักสูตร" },
