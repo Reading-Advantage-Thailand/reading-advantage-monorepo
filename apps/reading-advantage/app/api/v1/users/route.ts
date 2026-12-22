@@ -1,9 +1,10 @@
-import { protect } from "@/server/controllers/auth-controller";
+import { protect, restrictTo } from "@/server/controllers/auth-controller";
 import {
   getAllUsers,
   updateUserData,
   deleteUser,
 } from "@/server/controllers/user-controller";
+import { Role } from "@/lib/enums";
 import { logRequest } from "@/server/middleware";
 import { createEdgeRouter } from "next-connect";
 import { NextResponse, type NextRequest } from "next/server";
@@ -16,9 +17,10 @@ const router = createEdgeRouter<NextRequest, RequestContext>();
 
 router.use(logRequest);
 router.use(protect);
-router.get(getAllUsers) as any;
-router.patch(updateUserData) as any;
-router.delete(deleteUser) as any; // Future implementation for deleting a user
+router.get(restrictTo(Role.SYSTEM) as any, getAllUsers) as any;
+router.patch(restrictTo(Role.SYSTEM, Role.ADMIN) as any, updateUserData) as any;
+router.delete(restrictTo(Role.SYSTEM) as any, deleteUser) as any; // Future implementation for deleting a user
+router.post(restrictTo(Role.SYSTEM) as any) as any;
 
 export async function GET(request: NextRequest, ctx: RequestContext) {
   const result = await router.run(request, ctx);
