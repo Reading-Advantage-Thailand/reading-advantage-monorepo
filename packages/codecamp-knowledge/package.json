@@ -40,7 +40,7 @@
     "@reading-advantage/activity-runtime": "workspace:*",
     "@reading-advantage/activity-tutorial": "workspace:*",
     "@reading-advantage/knowledge-space-core": "workspace:*",
-    "zod": "^4.1.12"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@reading-advantage/config": "workspace:*",
