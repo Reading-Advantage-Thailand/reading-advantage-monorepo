@@ -9,15 +9,15 @@
   "paragraphs": [
     {
       "text": "Mia has a lot of balloons. \"Look, Lily!\" says Mia. \"I make animal balloons.\" Mia makes a red bear. Then she makes a black bat. \"Is it scary?\" asks Lily. \"No, it is funny,\" says Mia. Lily smiles.",
-      "translation": "เมียมีบอลลูนเยอะมาก \"ดูนี่สิ ลิลลี่!\" เมียพูด \"ฉันทำบอลลูนรูปสัตว์\" เมียทำหมีสีแดง แล้วเธอก็ทำค้างคาวสีดำ \"มันน่ากลัวไหม\" ลิลลี่ถาม \"ไม่หรอก มันตลกต่างหาก\" เมียพูด ลิลลี่ยิ้ม"
+      "translation": "มีอามีบอลลูนเยอะมาก \"ดูนี่สิ ลิลลี่!\" มีอาพูด \"ฉันทำบอลลูนรูปสัตว์\" มีอาทำหมีสีแดง แล้วเธอก็ทำค้างคาวสีดำ \"มันน่ากลัวไหม\" ลิลลี่ถาม \"ไม่หรอก มันตลกต่างหาก\" มีอาพูด ลิลลี่ยิ้ม"
     },
     {
       "text": "Leo comes to the door. He has a green hat. It has two big eyes. \"I am an alien!\" says Leo. \"Hello, Mia! Hello, Lily!\" Leo wants a balloon. \"A bear, please,\" he says. Mia gives him the red bear. Leo holds it and says, \"Thank you!\"",
-      "translation": "ลีโอมาที่ประตู เขาใส่หมวกสีเขียว หมวกมีตาโตสองดวง \"ฉันเป็นมนุษย์ต่างดาว!\" ลีโอพูด \"สวัสดี เมีย! สวัสดี ลิลลี่!\" ลีโออยากได้บอลลูน \"ขอหมีหน่อยนะ\" เขาพูด เมียให้หมีสีแดงกับเขา ลีโอถือมันไว้และพูดว่า \"ขอบคุณ!\""
+      "translation": "ลีโอมาที่ประตู เขาใส่หมวกสีเขียว หมวกมีตาโตสองดวง \"ฉันเป็นมนุษย์ต่างดาว!\" ลีโอพูด \"สวัสดี มีอา! สวัสดี ลิลลี่!\" ลีโออยากได้บอลลูน \"ขอหมีหน่อยนะ\" เขาพูด มีอาให้หมีสีแดงกับเขา ลีโอถือมันไว้และพูดว่า \"ขอบคุณ!\""
     },
     {
       "text": "Pip runs into the room. \"Woof!\" Pip hits the bat balloon. The black bat is on the floor. \"Is Pip angry?\" asks Lily. \"No, he wants to play,\" says Mia. Mia makes a small dog balloon. Pip sits next to Leo. They are happy.",
-      "translation": "ปิ๊ปวิ่งเข้ามาในห้อง \"โฮ่ง!\" ปิ๊ปตีบอลลูนค้างคาว ค้างคาวสีดำอยู่บนพื้น \"ปิ๊ปโกรธหรือเปล่า\" ลิลลี่ถาม \"ไม่ใช่ เขาอยากเล่น\" เมียพูด เมียทำบอลลูนหมาตัวเล็ก ปิ๊ปนั่งอยู่ข้างลีโอ พวกเขามีความสุข"
+      "translation": "ปิ๊ปวิ่งเข้ามาในห้อง \"โฮ่ง!\" ปิ๊ปตีบอลลูนค้างคาว ค้างคาวสีดำอยู่บนพื้น \"ปิ๊ปโกรธหรือเปล่า\" ลิลลี่ถาม \"ไม่ใช่ เขาอยากเล่น\" มีอาพูด มีอาทำบอลลูนหมาตัวเล็ก ปิ๊ปนั่งอยู่ข้างลีโอ พวกเขามีความสุข"
     }
   ],
   "images": [
@@ -111,7 +111,7 @@
         "of",
         "balloons."
       ],
-      "translation": "เมียมีบอลลูนเยอะมาก",
+      "translation": "มีอามีบอลลูนเยอะมาก",
       "paragraph": 0
     },
     {
@@ -178,7 +178,7 @@
         "red",
         "bear."
       ],
-      "translation": "เมียให้หมีสีแดงกับเขา",
+      "translation": "มีอาให้หมีสีแดงกับเขา",
       "paragraph": 1
     },
     {
@@ -220,7 +220,7 @@
         "dog",
         "balloon."
       ],
-      "translation": "เมียทำบอลลูนหมาตัวเล็ก",
+      "translation": "มีอาทำบอลลูนหมาตัวเล็ก",
       "paragraph": 2
     },
     {
