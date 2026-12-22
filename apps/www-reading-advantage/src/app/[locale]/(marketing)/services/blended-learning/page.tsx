@@ -350,7 +350,7 @@ export default async function BlendedLearning() {
                 className="text-xl px-14 py-6 rounded-3xl border-2 border-white text-white hover:bg-white hover:text-sky-800 font-bold"
                 asChild
               >
-                <Link href="/case-studies">
+                <Link href="/contact">
                   <Target className="w-8 h-8" />
                   {t("cta.button2")}
                   <ArrowRight className="w-8 h-8" />

@@ -9,7 +9,6 @@ const PAGE_PATHS = [
   "",
   "/about",
   "/blog",
-  "/case-studies",
   "/contact",
   "/features",
   "/mastery-advantage",

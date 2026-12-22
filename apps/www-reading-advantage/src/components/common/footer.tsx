@@ -46,14 +46,6 @@ export default async function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/case-studies"
-                    className="text-site-body hover:text-black transition-colors "
-                  >
-                    {t("quickLinks.links.caseStudies")}
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/contact"
                     className="text-site-body hover:text-black transition-colors "
                   >

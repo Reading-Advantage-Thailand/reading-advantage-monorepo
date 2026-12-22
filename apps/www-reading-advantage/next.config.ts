@@ -18,6 +18,7 @@ const PAGES_OFF = [
   { from: '/blog/future-education-ai', to: '/blog' },
   { from: '/blog/the-managed-school-a-success-story', to: '/blog' },
   { from: '/blog/case-study-the-bilingual-breakthrough', to: '/blog' },
+  { from: '/case-studies', to: '/products' },
 ]
 
 const nextConfig: NextConfig = {

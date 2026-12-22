@@ -48,10 +48,6 @@ export function Header() {
       href: "/pricing",
     },
     {
-      title: n("caseStudies"),
-      href: "/case-studies",
-    },
-    {
       title: n("blog"),
       href: "/blog",
     },
