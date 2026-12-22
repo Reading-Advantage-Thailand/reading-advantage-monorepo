@@ -129,7 +129,7 @@ export default async function MasteryAdvantagePage() {
       </section>
 
       {/* EXPLORE THE GRAPH */}
-      <section className="border-y border-site-border bg-white py-24 md:py-32">
+      <section className="py-24 md:py-32">
         <div className="container mx-auto max-w-5xl px-4">
           <SectionHeader
             eyebrow={t("explorer.eyebrow")}
