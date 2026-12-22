@@ -6,7 +6,7 @@
 export const CONTACT_CHANNELS = {
   line: { href: "https://line.me/ti/p/Pf7_EF98Pv", text: "ReadingAdvantage", qr: "/landing/line-qr.webp" },
   facebook: { href: "https://www.facebook.com/readingadvantage", text: "facebook.com/readingadvantage" },
-  phone: { href: "tel:+66990058038", text: "+66 099-005-8038" },
+  phone: { href: "tel:+66990058038", text: "099-005-8038" },
   email: { href: "mailto:support@reading-advantage.com", text: "support@reading-advantage.com" },
 } as const;
 

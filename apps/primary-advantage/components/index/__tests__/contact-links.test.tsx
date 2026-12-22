@@ -26,6 +26,14 @@ describe("ContactLinks", () => {
     expect(screen.getByRole("img", { name: "LINE QR code" })).toHaveAttribute("src", CONTACT_CHANNELS.line.qr);
   });
 
+  it("shows the phone number in its Thai form and dials the international form", () => {
+    render(<ContactLinks labels={labels} />);
+    const phone = screen.getByRole("link", { name: /Phone/ });
+    expect(phone).toHaveTextContent("099-005-8038");
+    expect(phone).not.toHaveTextContent("+66");
+    expect(phone).toHaveAttribute("href", "tel:+66990058038");
+  });
+
   it("uses only https, tel, and mailto links in the channel config", () => {
     for (const { href } of Object.values(CONTACT_CHANNELS)) expect(href).toMatch(/^(https:\/\/|tel:\+|mailto:)/);
   });
