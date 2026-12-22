@@ -3,6 +3,7 @@ title: "โรงเรียนที่บริหารจัดการอ
 date: "2026-05-06"
 excerpt: "กรณีศึกษาจากชีวิตจริงว่าโรงเรียนแห่งหนึ่งในไทยเปลี่ยนจากสถานการณ์ครูหมดไฟและนักเรียนลดลง สู่สถาบันที่เฟื่องฟูผ่านการบริหารจัดการอย่างมืออาชีพได้อย่างไร"
 coverImage: "/blog/day13-managed-school_001.jpg"
+draft: true
 author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags:

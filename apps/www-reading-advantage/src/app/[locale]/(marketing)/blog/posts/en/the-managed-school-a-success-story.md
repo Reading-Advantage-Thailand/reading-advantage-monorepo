@@ -3,6 +3,7 @@ title: "The Managed School: A Success Story"
 date: "2026-05-06"
 excerpt: "A real-world case study of how one Thai school transformed from teacher burnout and declining enrollment into a thriving institution through professional managed services."
 coverImage: "/blog/day13-managed-school_001.jpg"
+draft: true
 author: "Reading Advantage Marketing Team"
 product: "/services/managed-service"
 tags:

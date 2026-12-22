@@ -3,6 +3,7 @@ title: "กรณีศึกษา: ความสำเร็จของห�
 date: "2026-05-22"
 excerpt: "เมื่อน้องน้ำจากเด็กสอบตกกลายเป็นเด็กพูดภาษาอังกฤษคล่อง"
 coverImage: "/blog/day29-case-study-the-bilingual-breakthrough_001.jpg"
+draft: true
 author: "Reading Advantage Marketing Team"
 product: "/products/primary-advantage"
 tags: ["Primary Advantage", "การศึกษาสองภาษา", "กรณีศึกษา", "ความคล่องแคล่วภาษาอังกฤษ", "นักเรียนไทย"]

@@ -3,6 +3,7 @@ title: "Case Study: The Bilingual Breakthrough"
 date: "2026-05-22"
 excerpt: "How one student went from failing to fluent using our bilingual methodology."
 coverImage: "/blog/day29-case-study-the-bilingual-breakthrough_001.jpg"
+draft: true
 author: "Reading Advantage Marketing Team"
 product: "/products/primary-advantage"
 tags: ["Primary Advantage", "Bilingual Education", "Case Study", "English Fluency", "Thai Students"]

@@ -16,6 +16,8 @@ import type { NextConfig } from 'next'
 const PAGES_OFF = [
   { from: '/products/stem-advantage', to: '/products' },
   { from: '/blog/future-education-ai', to: '/blog' },
+  { from: '/blog/the-managed-school-a-success-story', to: '/blog' },
+  { from: '/blog/case-study-the-bilingual-breakthrough', to: '/blog' },
 ]
 
 const nextConfig: NextConfig = {
