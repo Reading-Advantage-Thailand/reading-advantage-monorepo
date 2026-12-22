@@ -139,13 +139,13 @@ export function Header() {
           </div>
 
           {/* Main Navigation */}
-          <nav className="hidden lg:flex space-x-8">
+          <nav className="hidden lg:flex space-x-3 xl:space-x-8">
             {navigation.map((link) => {
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-slate-700 hover:text-black transition-colors relative py-2  font-medium text-base ${
+                  className={`whitespace-nowrap text-slate-700 hover:text-black transition-colors relative py-2  font-medium text-base ${
                     pathname === link.href ? "font-semibold" : ""
                   }`}
                 >
