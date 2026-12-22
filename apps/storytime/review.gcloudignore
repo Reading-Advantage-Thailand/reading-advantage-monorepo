@@ -1,6 +1,6 @@
 # The upload of a review build of the Storytime app (plan task 6.2, round 8).
 #
-# It keeps only what the storytime image needs: apps/storytime, the six packages of the Dockerfile
+# It keeps only what the storytime image needs: apps/storytime, the eight packages of the Dockerfile
 # COPY set, the root manifests, and the lock and workspace files. Gitignore has a strict rule: no
 # rule re-includes a file below an ignored folder. So this file uses /apps/* and /packages/* with
 # one re-include per folder it keeps, and never a bare *.
@@ -20,6 +20,8 @@
 !/packages/db
 !/packages/read-along
 !/packages/storage
+!/packages/ui
+!/packages/utils
 !/package.json
 !/pnpm-lock.yaml
 !/pnpm-workspace.yaml
