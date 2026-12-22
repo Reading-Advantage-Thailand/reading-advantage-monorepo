@@ -178,7 +178,7 @@ describe("blog", () => {
     expect(related.map((post) => post.slug)).not.toContain(OFF_POST);
   });
 
-  it("removes only that post", () => {
+  it("removes only that post and the retired posts", () => {
     for (const locale of ["en", "th"] as const) {
       const published = publishedSlugs(locale);
       const all = readdirSync(postsDirectory(locale)).filter((file) => file.endsWith(".md"));
@@ -186,7 +186,11 @@ describe("blog", () => {
         .map((file) => file.replace(/\.md$/, ""))
         .filter((slug) => !published.includes(slug));
       expect(drafts).toContain(OFF_POST);
-      expect(drafts.filter((slug) => slug !== "blog-format-sample")).toEqual([OFF_POST]);
+      expect(drafts.filter((slug) => slug !== "blog-format-sample").sort()).toEqual([
+        "case-study-the-bilingual-breakthrough",
+        OFF_POST,
+        "the-managed-school-a-success-story",
+      ]);
     }
   });
 });

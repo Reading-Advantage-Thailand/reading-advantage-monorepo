@@ -6,9 +6,8 @@ import nextConfig from "../../next.config";
 import middleware from "../proxy";
 
 /*
- * Track www_change_list_20261027. STEM Advantage and the future-education-ai
- * post are off the site. Each old address gets a temporary redirect, because a
- * page can come back.
+ * Track www_change_list_20261027. Each address that is off the site gets a
+ * temporary redirect, because a page can come back.
  */
 
 const ORIGIN = "https://reading-advantage.com";
@@ -16,6 +15,8 @@ const ORIGIN = "https://reading-advantage.com";
 const OFF = [
   { from: "/products/stem-advantage", to: "/products" },
   { from: "/blog/future-education-ai", to: "/blog" },
+  { from: "/blog/the-managed-school-a-success-story", to: "/blog" },
+  { from: "/blog/case-study-the-bilingual-breakthrough", to: "/blog" },
 ] as const;
 
 const LOCALES = ["en", "th", "zh"] as const;
