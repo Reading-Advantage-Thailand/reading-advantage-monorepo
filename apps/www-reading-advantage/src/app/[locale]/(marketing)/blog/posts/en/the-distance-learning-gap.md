@@ -6,6 +6,7 @@ coverImage: "/blog/day43-the-distance-learning-gap_001_001.jpg"
 author: "Reading Advantage Marketing Team"
 product: "/products/tutor-advantage"
 tags: ["Distance Learning", "Thai Education", "Personalized Learning", "Tutor Advantage", "EdTech"]
+draft: true
 ---
 
 # The Distance Learning Gap — Why Satellite TV Isn't Enough, and the Critical Need for Personalized Feedback
