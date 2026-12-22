@@ -79,10 +79,6 @@ export default async function CodecampAdvantage({
         <div className="absolute -right-24 top-0 h-96 w-96 rounded-full bg-amber-400/20 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:px-8 lg:grid-cols-split-even lg:items-center lg:py-28">
           <div>
-            <div className="mb-7 inline-flex items-center gap-2 border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-eyebrow text-emerald-300">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-              {t("hero.badge")}
-            </div>
             <p className="mb-4 font-mono text-sm uppercase tracking-eyebrow-wide text-amber-400">
               {t("hero.eyebrow")}
             </p>
@@ -119,7 +115,6 @@ export default async function CodecampAdvantage({
             <div className="relative overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl shadow-black/40">
               <div className="flex items-center justify-between border-b border-slate-700 px-4 py-3 font-mono text-2xs uppercase tracking-widest text-site-border/80">
                 <span>{t("hero.previewLabel")}</span>
-                <span className="text-emerald-400">{t("hero.status")}</span>
               </div>
               <Image
                 src="/images/codecamp/dashboard-20260715.png"
@@ -438,9 +433,6 @@ export default async function CodecampAdvantage({
       <section className="bg-amber-400 py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-bold uppercase tracking-eyebrow-wide text-slate-700">
-              {t("cta.eyebrow")}
-            </p>
             <h2 className="mt-4 text-4xl font-black tracking-tighter sm:text-5xl">
               {t("cta.heading")}
             </h2>

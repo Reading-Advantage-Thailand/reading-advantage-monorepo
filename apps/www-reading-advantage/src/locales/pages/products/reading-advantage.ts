@@ -8,7 +8,6 @@ export const en = {
   },
   blendedLearning: {
     buttonLabel: "Blended Learning",
-    newBadge: "NOW AVAILABLE",
     heading: "Blended Learning",
     studentWorkbooks: {
       title: "Student Workbooks",
@@ -215,7 +214,6 @@ export const th = {
   },
   blendedLearning: {
     buttonLabel: "การเรียนแบบผสมผสาน",
-    newBadge: "พร้อมให้บริการแล้ว",
     heading: "การเรียนแบบผสมผสาน",
     studentWorkbooks: {
       title: "หนังสือนักเรียน",
@@ -418,7 +416,6 @@ export const zh = {
   },
   blendedLearning: {
     buttonLabel: "混合学习",
-    newBadge: "现已可用",
     heading: "混合学习",
     studentWorkbooks: {
       title: "学生练习册",

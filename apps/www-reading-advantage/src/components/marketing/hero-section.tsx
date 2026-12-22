@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 export interface HeroProps {
   title: string | ReactNode;
-  description: string | ReactNode;
+  description?: string | ReactNode;
   ctaButton?: {
     text: string;
     href: string;
@@ -152,7 +152,7 @@ export default function HeroSection({
             )}
 
             {/* Description */}
-            {typeof description === "string" ? (
+            {!description ? null : typeof description === "string" ? (
               <p className="text-xl md:text-2xl lg:text-3xl leading-relaxed mb-8 text-site-body">
                 {description}
               </p>

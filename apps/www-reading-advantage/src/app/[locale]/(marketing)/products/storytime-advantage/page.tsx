@@ -50,9 +50,6 @@ export default async function StorytimeAdvantage({
       >
         <div className="container mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-32 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8 lg:py-24">
           <div className="lg:col-span-6">
-            <span className="mb-6 inline-flex rounded-full bg-amber-100 px-4 py-2 text-sm font-bold text-amber-800">
-              {t("hero.comingSoon")}
-            </span>
             <h1 className="mb-5 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
               {t("hero.title")}
             </h1>

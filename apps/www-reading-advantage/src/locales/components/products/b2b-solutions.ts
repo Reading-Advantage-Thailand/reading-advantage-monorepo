@@ -1,7 +1,6 @@
 export const en = {
     title: "Printed Workbooks and a Digital Twin",
-    description: "Each product line is a printed workbook with a digital twin, tagged to the Mastery Advantage knowledge graph. We report results per school and do not promise outcomes.",
-    mostPopular: "Live Now",
+    description: "Each product line is a printed workbook with a digital twin, tagged to the Mastery Advantage knowledge graph.",
     seeSuccessStories: "See How We Report Results",
     cta: {
         learnMore: "Learn More",
@@ -9,7 +8,6 @@ export const en = {
     products: {
         primaryAdvantage: {
             title: "Primary Advantage",
-            badge: "NOW AVAILABLE",
             gradeRange: "Primary English, CEFR Pre-A1 to A2",
             imageAlt: "Primary Advantage lesson in the app: the Introduction step with a picture of a dog and the list of 14 steps",
             features: {
@@ -21,7 +19,6 @@ export const en = {
         },
         readingAdvantage: {
             title: "Reading Advantage",
-            badge: "Available Now",
             gradeRange: "English reading, CEFR A1 to A2 active scope",
             imageAlt: "Printed Reading Advantage Origins 2 workbook cover with two drawn travelers at a village notice board",
             features: {
@@ -77,7 +74,6 @@ export const en = {
         },
         storytimeAdvantage: {
             title: "Storytime Advantage",
-            badge: "Available now",
             gradeRange: "English program for Anuban 2 to P2",
             imageAlt: "Storytime Advantage sound page for the letter n, with a drawn girl pointing at a bird's nest",
             features: {
@@ -87,7 +83,6 @@ export const en = {
         },
         codecampAdvantage: {
             title: "CodeCamp Advantage",
-            badge: "LIVE PLATFORM",
             gradeRange: "Full-stack development internship",
             features: {
                 0: "Deliver a production curriculum across 4 phases, 20 modules, and 106 guided lessons",
@@ -100,8 +95,7 @@ export const en = {
 };
 export const th = {
     title: "แบบฝึกหัดเล่มพิมพ์และเวอร์ชันดิจิทัล",
-    description: "ทุกไลน์ผลิตภัณฑ์คือแบบฝึกหัดเล่มพิมพ์พร้อมเวอร์ชันดิจิทัล เชื่อมกับกราฟความรู้ Mastery Advantage เรารายงานผลรายโรงเรียนและไม่สัญญาผลลัพธ์",
-    mostPopular: "เปิดให้บริการแล้ว",
+    description: "ทุกไลน์ผลิตภัณฑ์คือแบบฝึกหัดเล่มพิมพ์พร้อมเวอร์ชันดิจิทัล เชื่อมกับกราฟความรู้ Mastery Advantage",
     seeSuccessStories: "ดูวิธีที่เรารายงานผล",
     cta: {
         learnMore: "ดูรายละเอียด",
@@ -109,7 +103,6 @@ export const th = {
     products: {
         primaryAdvantage: {
             title: "Primary Advantage",
-            badge: "พร้อมใช้งานแล้ว",
             gradeRange: "ภาษาอังกฤษระดับประถม CEFR Pre-A1 ถึง A2",
             imageAlt: "บทเรียน Primary Advantage ในแอป: ขั้นแนะนำพร้อมภาพสุนัขและรายการ 14 ขั้นตอน",
             features: {
@@ -121,7 +114,6 @@ export const th = {
         },
         readingAdvantage: {
             title: "Reading Advantage",
-            badge: "พร้อมใช้งานแล้ว",
             gradeRange: "การอ่านภาษาอังกฤษ ขอบเขตหลัก CEFR A1 ถึง A2",
             imageAlt: "ปกหนังสือแบบฝึกหัด Reading Advantage Origins 2 ฉบับพิมพ์ พร้อมภาพวาดนักเดินทางสองคนที่หน้ากระดานประกาศของหมู่บ้าน",
             features: {
@@ -177,7 +169,6 @@ export const th = {
         },
         storytimeAdvantage: {
             title: "Storytime Advantage",
-            badge: "พร้อมใช้งานแล้ว",
             gradeRange: "หลักสูตรภาษาอังกฤษสำหรับอนุบาล 2 ถึง ป.2",
             imageAlt: "หน้าเสียงตัว n ของ Storytime Advantage พร้อมภาพวาดเด็กหญิงชี้ไปที่รังนก",
             features: {
@@ -187,7 +178,6 @@ export const th = {
         },
         codecampAdvantage: {
             title: "CodeCamp Advantage",
-            badge: "แพลตฟอร์มพร้อมใช้งาน",
             gradeRange: "การฝึกงานพัฒนาฟูลสแตก",
             features: {
                 0: "ใช้หลักสูตรจริง 4 เฟส 20 โมดูล และ 106 บทเรียนแบบมีแนวทาง",
@@ -201,8 +191,7 @@ export const th = {
 
 export const zh = {
     title: "纸质练习册与数字版本",
-    description: "每条产品线都是纸质练习册加数字版本，对接 Mastery Advantage 知识图谱。我们按学校报告成果，不承诺结果。",
-    mostPopular: "现已上线",
+    description: "每条产品线都是纸质练习册加数字版本，对接 Mastery Advantage 知识图谱。",
     seeSuccessStories: "了解我们如何报告成果",
     cta: {
         learnMore: "了解更多",
@@ -210,7 +199,6 @@ export const zh = {
     products: {
         primaryAdvantage: {
             title: "Primary Advantage",
-            badge: "现已上线",
             gradeRange: "小学英语，CEFR Pre-A1 至 A2",
             imageAlt: "应用中的 Primary Advantage 课程：带有小狗图片的导入步骤和 14 个步骤的列表",
             features: {
@@ -222,7 +210,6 @@ export const zh = {
         },
         readingAdvantage: {
             title: "Reading Advantage",
-            badge: "现已上线",
             gradeRange: "英语阅读，当前重点为 CEFR A1 至 A2",
             imageAlt: "Reading Advantage Origins 2 练习册印刷封面，画有两位旅行者站在村庄布告栏前",
             features: {
@@ -278,7 +265,6 @@ export const zh = {
         },
         storytimeAdvantage: {
             title: "Storytime Advantage",
-            badge: "Available now",
             gradeRange: "面向 Anuban 2 至 P2 的英语课程",
             imageAlt: "Storytime Advantage 字母 n 发音页面，画中的女孩指着鸟巢",
             features: {
@@ -288,7 +274,6 @@ export const zh = {
         },
         codecampAdvantage: {
             title: "CodeCamp Advantage",
-            badge: "平台已上线",
             gradeRange: "全栈开发实习课程",
             features: {
                 0: "提供覆盖 4 个阶段、20 个模块和 106 节引导课程的生产课程",

@@ -41,8 +41,11 @@ interface ProductConfig {
   logo?: string;
   icon?: LucideIcon;
   layout?: "feature" | "standard";
-  badgeType?: "new" | "flagship";
-  badgeKey?: `products.${ProductKey}.badge`;
+  badgeKey?: `products.${
+    | "scienceAdvantage"
+    | "mathAdvantage"
+    | "zhongwenAdvantage"
+    | "stemAdvantage"}.badge`;
   gradientFrom: string;
   gradientTo: string;
   accentColor: string;
@@ -74,7 +77,6 @@ const productConfigs: ProductConfigList = [
     logo: siteLogos.reading.square,
     icon: BookOpen,
     layout: "feature",
-    badgeKey: "products.readingAdvantage.badge",
     gradientFrom: "from-sky-400",
     gradientTo: "to-sky-600",
     accentColor: "text-sky-800",
@@ -89,7 +91,6 @@ const productConfigs: ProductConfigList = [
     bgColor: "from-sky-50 to-sky-100",
     logo: siteLogos.primary.square,
     layout: "standard",
-    badgeType: "new",
     gradientFrom: "from-sky-300",
     gradientTo: "to-sky-400",
     accentColor: "text-sky-800",
@@ -137,7 +138,6 @@ const productConfigs: ProductConfigList = [
     bgColor: "from-amber-50 to-amber-100",
     logo: siteLogos.storytime.square,
     icon: BookMarked,
-    badgeKey: "products.storytimeAdvantage.badge",
     gradientFrom: "from-amber-400",
     gradientTo: "to-amber-600",
     accentColor: "text-amber-800",
@@ -158,7 +158,6 @@ const productConfigs: ProductConfigList = [
     href: "/products/codecamp-advantage",
     bgColor: "from-fuchsia-50 to-indigo-50",
     icon: Code,
-    badgeKey: "products.codecampAdvantage.badge",
     gradientFrom: "from-fuchsia-400",
     gradientTo: "to-indigo-400",
     accentColor: "text-fuchsia-800",
@@ -185,13 +184,7 @@ export default async function B2BSolutions() {
     const gradeRange = t(`products.${config.key}.gradeRange`);
     const imageAlt = config.picture ? t(config.picture.altKey) : undefined;
 
-    const badgeLabel = config.badgeKey
-      ? t(config.badgeKey)
-      : config.badgeType === "flagship"
-        ? t("mostPopular")
-        : config.badgeType === "new"
-          ? t(`products.${config.key}.badge`)
-          : undefined;
+    const badgeLabel = config.badgeKey ? t(config.badgeKey) : undefined;
 
     return {
       ...config,

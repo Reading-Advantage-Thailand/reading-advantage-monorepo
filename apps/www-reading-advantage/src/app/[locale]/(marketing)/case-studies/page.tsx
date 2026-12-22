@@ -1,17 +1,8 @@
 import { Link } from "@/locales/navigation";
-import Image from "next/image";
-import {
-  ArrowRight,
-  TrendingUp,
-  BookOpen,
-  Target,
-  CheckCircle,
-  BarChart3,
-  GraduationCap,
-} from "lucide-react";
+import { ArrowRight, BarChart3 } from "lucide-react";
 import { getScopedI18n } from "@/locales/server";
 import HeroSection from "@/components/marketing/hero-section";
-import { buildMarketingMetadata } from "@/lib/seo";
+import { buildMarketingMetadata, SITE_DESCRIPTION } from "@/lib/seo";
 import type { Metadata } from "next";
 
 /**
@@ -25,10 +16,9 @@ export async function generateMetadata(props: {
   const { locale } = await props.params;
   const t = await getScopedI18n("pages.caseStudies");
   const title = t("hero.title");
-  const description = t("hero.description");
 
   return buildMarketingMetadata({
-    description,
+    description: SITE_DESCRIPTION,
     locale,
     path: "/case-studies",
     title,
@@ -41,39 +31,7 @@ export async function generateMetadata(props: {
  */
 export default async function CaseStudies() {
   const t = await getScopedI18n("pages.caseStudies");
-  const schoolIndexes = [0, 1] as const;
-  const highlightIndexes = [0, 1, 2, 3] as const;
   const methodIndexes = [0, 1, 2, 3] as const;
-  const schools = schoolIndexes.map((schoolIndex) => ({
-    name: t(`schools.${schoolIndex}.name`),
-    type: t(`schools.${schoolIndex}.type`),
-    duration: t(`schools.${schoolIndex}.duration`),
-    outcomes: {
-      heading: t(`schools.${schoolIndex}.outcomes.heading`),
-      readingImprovement: {
-        title: t(`schools.${schoolIndex}.outcomes.readingImprovement.title`),
-        description: t(
-          `schools.${schoolIndex}.outcomes.readingImprovement.description`,
-        ),
-        delta: t(`schools.${schoolIndex}.outcomes.readingImprovement.delta`),
-      },
-      readingVolume: {
-        title: t(`schools.${schoolIndex}.outcomes.readingVolume.title`),
-        description: t(
-          `schools.${schoolIndex}.outcomes.readingVolume.description`,
-        ),
-        metric: t(`schools.${schoolIndex}.outcomes.readingVolume.metric`),
-      },
-      fidelity: {
-        title: t(`schools.${schoolIndex}.outcomes.fidelity.title`),
-        description: t(`schools.${schoolIndex}.outcomes.fidelity.description`),
-        score: t(`schools.${schoolIndex}.outcomes.fidelity.score`),
-      },
-    },
-    highlights: highlightIndexes.map((highlightIndex) =>
-      t(`schools.${schoolIndex}.highlights.${highlightIndex}`),
-    ),
-  }));
   const methods = methodIndexes.map((methodIndex) => ({
     title: t(`methodology.methods.${methodIndex}.title`),
     description: t(`methodology.methods.${methodIndex}.description`),
@@ -84,12 +42,6 @@ export default async function CaseStudies() {
       {/* Hero Section */}
       <HeroSection
         title={t("hero.title")}
-        description={`${t("hero.subtitle")} ${t("hero.description")}`}
-        badge={{
-          text: t("hero.badge"),
-          icon: <Target className="w-4 h-4" />,
-          variant: "sky",
-        }}
         ctaButton={{
           text: t("cta.button"),
           href: "/contact",
@@ -98,174 +50,6 @@ export default async function CaseStudies() {
         }}
         height="medium"
       />
-
-      {/* School Case Studies */}
-      {schools.map((school, index) => (
-        <section
-          key={`${index}-${school.name}`}
-          className={`relative py-24 ${index % 2 === 0 ? "bg-white" : "bg-gradient-to-br from-sky-50 via-white to-amber-50"}`}
-        >
-          <div className="container mx-auto px-4">
-            <div className="max-w-6xl mx-auto">
-              <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
-                {/* School Header */}
-                <div className="mb-12">
-                  <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-4 py-2 rounded-full text-sm font-bold mb-4">
-                    <GraduationCap className="w-4 h-4" />
-                    {school.type}
-                  </div>
-                  <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-2">
-                    {school.name}
-                  </h2>
-                  <p className="text-lg text-site-body">
-                    {t("implementationPeriod")}
-                    {school.duration}
-                  </p>
-                </div>
-
-                {/* Classroom Images */}
-                <div className="grid md:grid-cols-3 gap-4 mb-12">
-                  <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl">
-                    <Image
-                      src={
-                        index === 0
-                          ? "/images/students-engaging-with-app.png"
-                          : "/images/students-with-app.png"
-                      }
-                      alt={t("altTexts.studentsEngaged")}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl">
-                    <Image
-                      src="/images/teacher-assisting-students.png"
-                      alt={t("altTexts.teacherAssistance")}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl">
-                    <Image
-                      src={
-                        index === 0
-                          ? "/images/small-group.png"
-                          : "/images/teacher-at-board.png"
-                      }
-                      alt={t("altTexts.collaborativeGroup")}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Measurable Outcomes */}
-                <div className="bg-gradient-to-br from-white to-sky-50 rounded-3xl p-10 border border-sky-100 shadow-xl mb-12">
-                  <h3 className="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
-                    <BarChart3 className="w-8 h-8 text-sky-800" />
-                    {school.outcomes.heading}
-                  </h3>
-                  <div className="grid md:grid-cols-3 gap-6">
-                    {/* Reading Improvement */}
-                    <div className="bg-white rounded-2xl p-6 border border-sky-100 shadow-lg">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-12 h-12 bg-gradient-to-br from-sky-400 to-sky-400 rounded-xl flex items-center justify-center">
-                          <TrendingUp className="w-6 h-6 text-white" />
-                        </div>
-                        <h4 className="font-bold text-xl text-slate-900">
-                          {school.outcomes.readingImprovement.title}
-                        </h4>
-                      </div>
-                      <p className="text-sm text-site-body mb-3">
-                        {school.outcomes.readingImprovement.description}
-                      </p>
-                      <div className="text-2xl font-bold text-sky-800">
-                        {school.outcomes.readingImprovement.delta}
-                      </div>
-                    </div>
-
-                    {/* Reading Volume */}
-                    <div className="bg-white rounded-2xl p-6 border border-sky-100 shadow-lg">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-400 rounded-xl flex items-center justify-center">
-                          <BookOpen className="w-6 h-6 text-white" />
-                        </div>
-                        <h4 className="font-bold text-xl text-slate-900">
-                          {school.outcomes.readingVolume.title}
-                        </h4>
-                      </div>
-                      <p className="text-sm text-site-body mb-3">
-                        {school.outcomes.readingVolume.description}
-                      </p>
-                      <div className="text-2xl font-bold text-amber-800">
-                        {school.outcomes.readingVolume.metric}
-                      </div>
-                    </div>
-
-                    {/* Fidelity Score */}
-                    <div className="bg-white rounded-2xl p-6 border border-sky-100 shadow-lg">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-xl flex items-center justify-center">
-                          <Target className="w-6 h-6 text-white" />
-                        </div>
-                        <h4 className="font-bold text-xl text-slate-900">
-                          {school.outcomes.fidelity.title}
-                        </h4>
-                      </div>
-                      <p className="text-sm text-site-body mb-3">
-                        {school.outcomes.fidelity.description}
-                      </p>
-                      <div className="text-2xl font-bold text-emerald-800">
-                        {school.outcomes.fidelity.score}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Highlights */}
-                <div className="mb-12">
-                  <h4 className="text-xl font-bold text-slate-900 mb-4">
-                    {t("highlights")}
-                  </h4>
-                  <ul className="space-y-3">
-                    {school.highlights.map((highlight, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle className="w-6 h-6 text-emerald-800 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Dashboard and Workbook Images */}
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl">
-                    <Image
-                      src="/images/teacher-and-dashboard.png"
-                      alt={t("altTexts.teacherDashboard")}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="relative aspect-video rounded-2xl overflow-hidden shadow-xl">
-                    <Image
-                      src="/images/workbook-cover.png"
-                      alt={t("altTexts.studentWorkbook")}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      ))}
 
       {/* Methodology Section */}
       <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
@@ -282,12 +66,9 @@ export default async function CaseStudies() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16 animate-in fade-in duration-700">
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-white">
                 {t("methodology.title")}
               </h2>
-              <p className="text-xl text-site-border max-w-3xl mx-auto leading-relaxed">
-                {t("methodology.description")}
-              </p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">

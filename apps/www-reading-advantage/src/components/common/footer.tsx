@@ -60,6 +60,16 @@ export default async function Footer() {
                     {t("quickLinks.links.contact")}
                   </Link>
                 </li>
+                {t("quickLinks.links.privacy") ? (
+                  <li>
+                    <Link
+                      href="/privacy"
+                      className="text-site-body hover:text-black transition-colors "
+                    >
+                      {t("quickLinks.links.privacy")}
+                    </Link>
+                  </li>
+                ) : null}
               </ul>
             </div>
             <div>

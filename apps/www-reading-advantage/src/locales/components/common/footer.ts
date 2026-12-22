@@ -9,6 +9,7 @@ export const en = {
             services: "Services",
             caseStudies: "Case Studies",
             contact: "Contact",
+            privacy: "Privacy",
         },
     },
     contactUs: {
@@ -31,6 +32,7 @@ export const th = {
             services: "บริการ",
             caseStudies: "กรณีศึกษา",
             contact: "ติดต่อเรา",
+            privacy: "ความเป็นส่วนตัว",
         },
     },
     contactUs: {
@@ -53,6 +55,7 @@ export const zh = {
             services: "服务",
             caseStudies: "案例研究",
             contact: "联系我们",
+            privacy: "",
         },
     },
     contactUs: {

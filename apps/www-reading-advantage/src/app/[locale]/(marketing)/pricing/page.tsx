@@ -176,14 +176,6 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <section data-testid="pricing-managed" className="py-20 md:py-24">
-        <div className="container mx-auto px-4">
-          <p className="mx-auto max-w-3xl text-center text-base leading-relaxed text-site-body">
-            {t("managed.body")}
-          </p>
-        </div>
-      </section>
-
       <FaqList
         testId="pricing-faq"
         heading={t("faq.heading")}

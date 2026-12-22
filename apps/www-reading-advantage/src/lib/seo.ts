@@ -9,6 +9,10 @@ const OPEN_GRAPH_LOCALES = {
 const SITE_ORIGIN = "https://reading-advantage.com";
 const OPEN_GRAPH_IMAGE = "/images/teacher-at-board.png";
 
+/** The general description of the site, for a page that has no own description. */
+export const SITE_DESCRIPTION =
+  "Printed workbooks and a digital twin, tagged to the Mastery Advantage knowledge graph, taught by local tutors or in schools.";
+
 /** A locale supported by the public marketing routes. */
 export type MarketingLocale = (typeof SUPPORTED_LOCALES)[number];
 

@@ -1,82 +1,9 @@
 export const en = {
     hero: {
-        badge: "ILLUSTRATIVE EXAMPLES",
         title: "Case Studies",
-        subtitle: "Illustrative Scenarios",
-        description: "The scenarios below are illustrative examples of how Reading Advantage can be used in classroom settings. They are not specific outcomes from named institutions.",
     },
-    implementationPeriod: "Implementation Period: ",
-    highlights: "Key Highlights:",
-    altTexts: {
-        studentsEngaged: "Students actively engaged with Reading Advantage app on tablets during classroom activity",
-        teacherAssistance: "Teacher providing personalized assistance to students using Reading Advantage platform",
-        collaborativeGroup: "Small collaborative group learning session with students working together",
-        teacherDashboard: "Teacher analytics dashboard displaying student progress data",
-        studentWorkbook: "Physical student workbook with structured reading exercises and guided activities",
-    },
-    schools: [
-        {
-            name: "Illustrative example — not a real school",
-            type: "A school using Primary Advantage (illustrative)",
-            duration: "6 months (illustrative)",
-            outcomes: {
-                heading: "Outcome Categories",
-                readingImprovement: {
-                    title: "Reading Benchmark Improvement",
-                    description: "Pre/post testing framework designed for classroom measurement",
-                    delta: "Illustrative figure",
-                },
-                readingVolume: {
-                    title: "Reading Volume",
-                    description: "Average articles read per student per term (category, not a real number)",
-                    metric: "Illustrative article count",
-                },
-                fidelity: {
-                    title: "Big 4 Fidelity Score",
-                    description: "Consistency across all quality protocols",
-                    score: "Illustrative score",
-                },
-            },
-            highlights: [
-                "What we would measure: weekly lesson preparation time (illustrative)",
-                "What we would measure: student engagement (illustrative)",
-                "What we would measure: reading benchmark scores before and after (illustrative)",
-                "What we would measure: reading volume per student (illustrative)",
-            ],
-        },
-        {
-            name: "Illustrative example — not a real school",
-            type: "A school using Blended Learning (illustrative)",
-            duration: "4 months (illustrative)",
-            outcomes: {
-                heading: "Outcome Categories",
-                readingImprovement: {
-                    title: "Reading Benchmark Improvement",
-                    description: "Pre/post testing framework designed for classroom measurement",
-                    delta: "Illustrative figure",
-                },
-                readingVolume: {
-                    title: "Reading Volume",
-                    description: "Average articles read per student per term (category, not a real number)",
-                    metric: "Illustrative article count",
-                },
-                fidelity: {
-                    title: "Big 4 Fidelity Score",
-                    description: "Consistency across all quality protocols",
-                    score: "Illustrative score",
-                },
-            },
-            highlights: [
-                "What we would observe: how consistently teachers run reading sessions (illustrative)",
-                "What we would observe: students choose their own articles (illustrative)",
-                "What we would measure: progress per learner on the dashboard (illustrative)",
-                "What we would record: device availability in the classroom (illustrative)",
-            ],
-        },
-    ],
     methodology: {
         title: "How We Measure Success",
-        description: "When we publish case studies, we will report these measures for each school, because results vary by implementation quality and reading volume.",
         methods: [
             {
                 title: "Pre/Post Benchmark Testing",
@@ -105,83 +32,10 @@ export const en = {
 
 export const th = {
     hero: {
-        badge: "ตัวอย่างเชิงอธิบาย",
         title: "กรณีศึกษา",
-        subtitle: "สถานการณ์ตัวอย่างเชิงอธิบาย",
-        description: "สถานการณ์ด้านล่างนี้เป็นตัวอย่างเชิงอธิบายวิธีการใช้ Reading Advantage ในห้องเรียน มิใช่ผลลัพธ์เฉพาะจากโรงเรียนที่ระบุชื่อ",
     },
-    implementationPeriod: "ระยะเวลาการนำไปใช้: ",
-    highlights: "จุดเด่นหลัก:",
-    altTexts: {
-        studentsEngaged: "นักเรียนมีส่วนร่วมอย่างมากกับแอป Reading Advantage บนแท็บเล็ตในกิจกรรมห้องเรียน",
-        teacherAssistance: "ครูให้ความช่วยเหลือเฉพาะบุคคลแก่นักเรียนโดยใช้แพลตฟอร์ม Reading Advantage",
-        collaborativeGroup: "กลุ่มการเรียนรู้ร่วมมือขนาดเล็กที่นักเรียนทำงานร่วมกัน",
-        teacherDashboard: "แดชบอร์ดการวิเคราะห์ของครูแสดงข้อมูลความก้าวหน้าของนักเรียน",
-        studentWorkbook: "หนังสือแบบฝึกหัดนักเรียนทางกายภาพพร้อมแบบฝึกหัดการอ่านที่มีโครงสร้างและกิจกรรมแนะนำ",
-    },
-    schools: [
-        {
-            name: "ตัวอย่างเชิงอธิบาย — ไม่ใช่โรงเรียนจริง",
-            type: "โรงเรียนที่ใช้ Primary Advantage (ตัวอย่าง)",
-            duration: "6 เดือน (ตัวอย่าง)",
-            outcomes: {
-                heading: "หมวดผลลัพธ์",
-                readingImprovement: {
-                    title: "การปรับปรุงเกณฑ์มาตรฐานการอ่าน",
-                    description: "กรอบการทดสอบก่อนและหลังที่ออกแบบมาสำหรับการวัดในห้องเรียน",
-                    delta: "ตัวเลขตัวอย่าง",
-                },
-                readingVolume: {
-                    title: "ปริมาณการอ่าน",
-                    description: "บทความเฉลี่ยที่อ่านต่อนักเรียนต่อเทอม (หมวดหมู่ ไม่ใช่ตัวเลขจริง)",
-                    metric: "จำนวนบทความตัวอย่าง",
-                },
-                fidelity: {
-                    title: "คะแนนความเที่ยงตรง Big 4",
-                    description: "ความสม่ำเสมอในทุกโปรโตคอลคุณภาพ",
-                    score: "คะแนนตัวอย่าง",
-                },
-            },
-            highlights: [
-                "สิ่งที่เราจะวัด: เวลาเตรียมการสอนรายสัปดาห์ (ตัวอย่าง)",
-                "สิ่งที่เราจะวัด: การมีส่วนร่วมของนักเรียน (ตัวอย่าง)",
-                "สิ่งที่เราจะวัด: คะแนนมาตรฐานการอ่านก่อนและหลัง (ตัวอย่าง)",
-                "สิ่งที่เราจะวัด: ปริมาณการอ่านต่อนักเรียน (ตัวอย่าง)",
-            ],
-        },
-        {
-            name: "ตัวอย่างเชิงอธิบาย — ไม่ใช่โรงเรียนจริง",
-            type: "โรงเรียนที่ใช้ Blended Learning (ตัวอย่าง)",
-            duration: "4 เดือน (ตัวอย่าง)",
-            outcomes: {
-                heading: "หมวดผลลัพธ์",
-                readingImprovement: {
-                    title: "การปรับปรุงเกณฑ์มาตรฐานการอ่าน",
-                    description: "กรอบการทดสอบก่อนและหลังที่ออกแบบมาสำหรับการวัดในห้องเรียน",
-                    delta: "ตัวเลขตัวอย่าง",
-                },
-                readingVolume: {
-                    title: "ปริมาณการอ่าน",
-                    description: "บทความเฉลี่ยที่อ่านต่อนักเรียนต่อเทอม (หมวดหมู่ ไม่ใช่ตัวเลขจริง)",
-                    metric: "จำนวนบทความตัวอย่าง",
-                },
-                fidelity: {
-                    title: "คะแนนความเที่ยงตรง Big 4",
-                    description: "ความสม่ำเสมอในทุกโปรโตคอลคุณภาพ",
-                    score: "คะแนนตัวอย่าง",
-                },
-            },
-            highlights: [
-                "สิ่งที่เราจะสังเกต: ความสม่ำเสมอที่ครูจัดเซสชันการอ่าน (ตัวอย่าง)",
-                "สิ่งที่เราจะสังเกต: นักเรียนเลือกบทความเอง (ตัวอย่าง)",
-                "สิ่งที่เราจะวัด: ความก้าวหน้ารายบุคคลบนแดชบอร์ด (ตัวอย่าง)",
-                "สิ่งที่เราจะบันทึก: จำนวนอุปกรณ์ในห้องเรียน (ตัวอย่าง)",
-            ],
-        },
-    ],
     methodology: {
         title: "วิธีที่เราวัดความสำเร็จ",
-        description: "เมื่อเผยแพร่กรณีศึกษา เราจะรายงานตัวชี้วัดเหล่านี้ของแต่ละโรงเรียน เพราะผลลัพธ์ขึ้นอยู่กับคุณภาพการนำไปใช้และปริมาณการอ่าน",
         methods: [
             {
                 title: "การทดสอบเกณฑ์มาตรฐานก่อนและหลัง",
@@ -210,83 +64,10 @@ export const th = {
 
 export const zh = {
     hero: {
-        badge: "说明性示例",
         title: "案例研究",
-        subtitle: "说明性场景",
-        description: "以下场景是 Reading Advantage 在课堂环境中使用方式的说明性示例。它们并非来自具名学校的具体成果。",
     },
-    implementationPeriod: "实施周期: ",
-    highlights: "主要亮点:",
-    altTexts: {
-        studentsEngaged: "学生在课堂活动中使用平板电脑积极使用Reading Advantage应用",
-        teacherAssistance: "教师使用Reading Advantage平台为学生提供个性化协助",
-        collaborativeGroup: "小型协作学习小组，学生共同学习",
-        teacherDashboard: "教师分析仪表板显示学生进度数据",
-        studentWorkbook: "实体学生练习册，包含结构化阅读练习和指导活动",
-    },
-    schools: [
-        {
-            name: "说明性示例 — 非真实学校",
-            type: "使用 Primary Advantage 的学校（说明性）",
-            duration: "6个月（说明性）",
-            outcomes: {
-                heading: "结果类别",
-                readingImprovement: {
-                    title: "阅读基准提升",
-                    description: "为课堂测量设计的前/后测试框架",
-                    delta: "说明性数字",
-                },
-                readingVolume: {
-                    title: "阅读量",
-                    description: "每学期每名学生平均阅读的文章数（类别，非真实数字）",
-                    metric: "说明性文章数",
-                },
-                fidelity: {
-                    title: "Big 4 保真度评分",
-                    description: "在所有质量协议上的一致性",
-                    score: "说明性分数",
-                },
-            },
-            highlights: [
-                "我们将衡量：每周备课时间（说明性）",
-                "我们将衡量：学生参与度（说明性）",
-                "我们将衡量：前后阅读基准分数（说明性）",
-                "我们将衡量：每名学生的阅读量（说明性）",
-            ],
-        },
-        {
-            name: "说明性示例 — 非真实学校",
-            type: "使用 Blended Learning 的学校（说明性）",
-            duration: "4个月（说明性）",
-            outcomes: {
-                heading: "结果类别",
-                readingImprovement: {
-                    title: "阅读基准提升",
-                    description: "为课堂测量设计的前/后测试框架",
-                    delta: "说明性数字",
-                },
-                readingVolume: {
-                    title: "阅读量",
-                    description: "每学期每名学生平均阅读的文章数（类别，非真实数字）",
-                    metric: "说明性文章数",
-                },
-                fidelity: {
-                    title: "Big 4 保真度评分",
-                    description: "在所有质量协议上的一致性",
-                    score: "说明性分数",
-                },
-            },
-            highlights: [
-                "我们将观察：教师开展阅读课的一致性（说明性）",
-                "我们将观察：学生自选文章（说明性）",
-                "我们将衡量：仪表板上每位学习者的进度（说明性）",
-                "我们将记录：课堂设备数量（说明性）",
-            ],
-        },
-    ],
     methodology: {
         title: "我们如何衡量成功",
-        description: "发布案例研究时，我们会报告每所学校的这些指标，因为成果会因实施质量和阅读量而异。",
         methods: [
             {
                 title: "实施前/后基准测试",

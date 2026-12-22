@@ -8,7 +8,7 @@ export const en = {
     },
     sections: {
         introduction: {
-            description: "Reading Advantage (Thailand) is a curriculum publisher based in Khon Kaen. We make printed workbooks and a digital twin, tagged to the Mastery Advantage knowledge graph. We were founded in January 2024 by Phikul Phookathin and Daniel Bo. We are a team of five and we are self-funded.",
+            description: "Reading Advantage (Thailand) is a curriculum publisher based in Khon Kaen. We make printed workbooks and a digital twin, tagged to the Mastery Advantage knowledge graph. We were founded in January 2024 by Phikul Phookathin and Daniel Bo.",
         },
         story: {
             title: "Our Story",
@@ -69,7 +69,7 @@ export const en = {
         research: {
             title: "Academic Research Foundation",
             description:
-                "Our methods build on extensive-reading research. Research shows extensive reading outperforms traditional grammar instruction (Aka, 2019). We report results per school because results vary by implementation quality and reading volume.",
+                "Our methods build on extensive-reading research. Research shows extensive reading outperforms traditional grammar instruction (Aka, 2019).",
         },
         bigFour: {
             title: "The Big 4 Quality Protocol",
@@ -126,7 +126,7 @@ export const th = {
     },
     sections: {
         introduction: {
-            description: "Reading Advantage (Thailand) เป็นสำนักพิมพ์หลักสูตรที่ตั้งอยู่ในขอนแก่น เราผลิตแบบฝึกหัดเล่มพิมพ์และเวอร์ชันดิจิทัลที่เชื่อมกับกราฟความรู้ Mastery Advantage ก่อตั้งในเดือนมกราคม 2024 โดยพิกุล ภูกะฐิน และ Daniel Bo ทีมของเรามี 5 คนและใช้ทุนของตนเอง",
+            description: "Reading Advantage (Thailand) เป็นสำนักพิมพ์หลักสูตรที่ตั้งอยู่ในขอนแก่น เราผลิตแบบฝึกหัดเล่มพิมพ์และเวอร์ชันดิจิทัลที่เชื่อมกับกราฟความรู้ Mastery Advantage ก่อตั้งในเดือนมกราคม 2024 โดยพิกุล ภูกะฐิน และ Daniel Bo",
         },
         story: {
             title: "เรื่องราวของเรา",
@@ -187,7 +187,7 @@ export const th = {
         research: {
             title: "พื้นฐานการวิจัยทางวิชาการ",
             description:
-                "วิธีการของเราต่อยอดจากงานวิจัยการอ่านแบบกว้างขวาง งานวิจัยแสดงว่าการอ่านแบบกว้างขวางให้ผลดีกว่าการสอนไวยากรณ์แบบดั้งเดิม (Aka, 2019) เรารายงานผลรายโรงเรียน เพราะผลลัพธ์ขึ้นอยู่กับคุณภาพการนำไปใช้และปริมาณการอ่าน",
+                "วิธีการของเราต่อยอดจากงานวิจัยการอ่านแบบกว้างขวาง งานวิจัยแสดงว่าการอ่านแบบกว้างขวางให้ผลดีกว่าการสอนไวยากรณ์แบบดั้งเดิม (Aka, 2019)",
         },
         bigFour: {
             title: "โปรโตคอลคุณภาพ Big 4",
@@ -244,7 +244,7 @@ export const zh = {
     },
     sections: {
         introduction: {
-            description: "Reading Advantage（泰国）是一家总部位于孔敬的课程出版商。我们制作纸质练习册和数字版本，对接 Mastery Advantage 知识图谱。公司由 Phikul Phookathin 和 Daniel Bo 于 2024 年 1 月创立，团队 5 人，自筹资金。",
+            description: "Reading Advantage（泰国）是一家总部位于孔敬的课程出版商。我们制作纸质练习册和数字版本，对接 Mastery Advantage 知识图谱。公司由 Phikul Phookathin 和 Daniel Bo 于 2024 年 1 月创立。",
         },
         story: {
             title: "我们的故事",
@@ -305,7 +305,7 @@ export const zh = {
         research: {
             title: "学术研究基础",
             description:
-                "我们的方法建立在泛读研究之上。研究表明，泛读优于传统语法教学（Aka，2019）。我们按学校报告成果，因为成果会因实施质量和阅读量而异。",
+                "我们的方法建立在泛读研究之上。研究表明，泛读优于传统语法教学（Aka，2019）。",
         },
         bigFour: {
             title: "Big 4 质量协议",

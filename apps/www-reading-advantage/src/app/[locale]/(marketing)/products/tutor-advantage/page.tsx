@@ -159,10 +159,6 @@ export default async function TutorAdvantage({
                 className="h-12 w-auto md:h-14"
               />
             </div>
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-emerald-300 px-4 py-2 text-sm font-semibold text-emerald-950">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-900 motion-safe:animate-pulse" />
-              {t("hero.comingSoon")}
-            </p>
             <h1 className="mb-6 text-4xl font-semibold leading-display tracking-tight sm:text-5xl lg:text-6xl">
               {t("hero.title")}
             </h1>

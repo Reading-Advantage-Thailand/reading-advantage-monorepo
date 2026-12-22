@@ -1,7 +1,6 @@
 /** English copy for the Codecamp Advantage product page. */
 export const en = {
   hero: {
-    badge: "Live learning platform",
     eyebrow: "Full-stack development internship",
     title: "Build software. Prove mastery.",
     subtitle: "A production pathway from first commit to deployed application.",
@@ -10,7 +9,6 @@ export const en = {
     primaryCta: "Open Codecamp Advantage",
     secondaryCta: "Explore the curriculum",
     previewLabel: "Production dashboard",
-    status: "Live",
     dashboardAlt: "Codecamp Advantage production curriculum dashboard",
     stats: {
       phases: { value: "4", label: "Curriculum phases" },
@@ -197,7 +195,6 @@ export const en = {
     },
   },
   cta: {
-    eyebrow: "The platform is live",
     heading: "See the first complete Mastery Advantage implementation.",
     description:
       "Open Codecamp Advantage and explore the full-stack curriculum now running in production.",
@@ -208,7 +205,6 @@ export const en = {
 /** Thai copy for the Codecamp Advantage product page. */
 export const th = {
   hero: {
-    badge: "แพลตฟอร์มการเรียนรู้พร้อมใช้งาน",
     eyebrow: "การฝึกงานพัฒนาฟูลสแตก",
     title: "สร้างซอฟต์แวร์ พิสูจน์ความเชี่ยวชาญ",
     subtitle: "เส้นทางจริงตั้งแต่คอมมิตแรกจนถึงแอปที่นำขึ้นใช้งาน",
@@ -217,7 +213,6 @@ export const th = {
     primaryCta: "เปิด Codecamp Advantage",
     secondaryCta: "ดูหลักสูตร",
     previewLabel: "แดชบอร์ดระบบจริง",
-    status: "พร้อมใช้งาน",
     dashboardAlt: "แดชบอร์ดหลักสูตรจริงของ Codecamp Advantage",
     stats: {
       phases: { value: "4", label: "เฟสหลักสูตร" },
@@ -390,7 +385,6 @@ export const th = {
     },
   },
   cta: {
-    eyebrow: "แพลตฟอร์มพร้อมใช้งาน",
     heading: "ดูการใช้ Mastery Advantage แบบครบวงจรครั้งแรก",
     description:
       "เปิด Codecamp Advantage และสำรวจหลักสูตรฟูลสแตกที่กำลังทำงานในระบบจริง",
@@ -401,7 +395,6 @@ export const th = {
 /** Simplified Chinese copy for the Codecamp Advantage product page. */
 export const zh = {
   hero: {
-    badge: "学习平台已上线",
     eyebrow: "全栈开发实习课程",
     title: "构建软件，证明掌握",
     subtitle: "从第一次提交到应用上线的完整实战路径",
@@ -410,7 +403,6 @@ export const zh = {
     primaryCta: "打开 Codecamp Advantage",
     secondaryCta: "查看课程",
     previewLabel: "生产环境仪表板",
-    status: "已上线",
     dashboardAlt: "Codecamp Advantage 生产课程仪表板",
     stats: {
       phases: { value: "4", label: "课程阶段" },
@@ -572,7 +564,6 @@ export const zh = {
     },
   },
   cta: {
-    eyebrow: "平台已上线",
     heading: "查看首个完整 Mastery Advantage 实施",
     description: "打开 Codecamp Advantage，探索正在生产环境运行的全栈课程。",
     button: "访问 Codecamp Advantage",

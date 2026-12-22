@@ -9,7 +9,6 @@ export const en = {
     subtitle: "English for Anuban 2 to P2 (ages 4 to 8)",
     description:
       "A child taps a word and hears it. The class joins the song. Storytime Advantage brings one sound, one song, and two books to each week, on a phone at home and a screen in the classroom.",
-    comingSoon: "Available now",
   },
   heroAlt: "Pip in a Storytime Advantage week 1 story picture",
   adaptiveEngine: {
@@ -142,7 +141,6 @@ export const th = {
     subtitle: "ภาษาอังกฤษสำหรับอนุบาล 2 ถึง ป.2 (อายุประมาณ 4 ถึง 8 ปี)",
     description:
       "เด็กคนหนึ่งแตะคำแล้วได้ยินเสียงอ่าน ทั้งชั้นร้องเพลงไปด้วยกัน Storytime Advantage นำหนึ่งเสียง หนึ่งเพลง และหนังสือสองเล่มมาสู่ทุกสัปดาห์ บนโทรศัพท์ที่บ้านและจอในห้องเรียน",
-    comingSoon: "เปิดให้ใช้งานแล้ว",
   },
   heroAlt: "Pip ในภาพประกอบเรื่องประจำสัปดาห์ที่ 1 ของ Storytime Advantage",
   adaptiveEngine: {

@@ -21,7 +21,7 @@ It’s not just a collection of digital lessons; it’s a sophisticated implemen
 
 Most educational software uses "linear levels"—Level 1 leads to Level 2, and so on. But human knowledge isn't a straight line; it's a web. 
 
-**Knowledge Space Theory (KST)**, a mathematical framework pioneered by Jean-Claude Falmagne, models learning as a directed graph of skills. In our system, we don’t just track a "grade." We map a student’s precise **Knowledge State** across thousands of granular objectives aligned with the Global Scale of English (GSE) and international math standards.
+**Knowledge Space Theory (KST)**, a mathematical framework pioneered by Jean-Claude Falmagne, models learning as a directed graph of skills. In our system, we don’t just track a "grade."
 
 The engine computes what we call the **"Outer Fringe"** (or the Zone of Proximal Development). This is the exact set of skills a student is perfectly ready to learn *right now* because they have mastered every necessary prerequisite. By serving content exclusively at the Outer Fringe, we ensure that every minute a student spends in our app is a minute spent in a state of "Flow."
 
@@ -40,7 +40,6 @@ The crisis in Thai private education is often defined by a shortage of qualified
 The Advantage Engine empowers Thai teachers to become high-impact facilitators. 
 1. **Fidelity:** The KST graph ensures the curriculum is delivered with surgical precision, regardless of the teacher’s native fluency.
 2. **Accountability:** Our teacher dashboards show real-time "Prerequisite Gaps" and "Misconception Clusters," allowing for data-driven interventions.
-3. **Efficiency:** SRS guarantees that Term 1 vocabulary isn't forgotten by Term 2, maximizing the ROI of every tuition baht.
 
 ## The Future is Adaptive
 

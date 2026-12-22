@@ -13,7 +13,6 @@ export const en = {
     heading: "Chinese learning paths built on mastery data",
     description:
       "Built on Mastery Advantage, the engine that uses Knowledge Space Theory and FSRS spaced repetition to map skills and schedule practice.",
-    alt: "Zhongwen Advantage adaptive learning visualization",
   },
   eyebrows: {
     levelMapping: "LEVEL MAPPING",
@@ -78,7 +77,6 @@ export const th = {
     heading: "เส้นทางการเรียนภาษาจีนที่สร้างจากข้อมูลความเชี่ยวชาญ",
     description:
       "สร้างบน Mastery Advantage เครื่องยนต์ที่ใช้ทฤษฎีปริภูมิความรู้และการทบทวนแบบ FSRS เพื่อจัดทำแผนที่ทักษะและกำหนดเวลาฝึกฝน",
-    alt: "ภาพจำลองการเรียนรู้แบบปรับตัวของ Zhongwen Advantage",
   },
   eyebrows: {
     levelMapping: "การจัดระดับ",
@@ -143,7 +141,6 @@ export const zh = {
     heading: "基于掌握度数据的中文学习路径",
     description:
       "基于 Mastery Advantage，该引擎使用知识空间理论和 FSRS 间隔重复来映射技能并安排练习。",
-    alt: "Zhongwen Advantage 自适应学习可视化",
   },
   eyebrows: {
     levelMapping: "级别映射",

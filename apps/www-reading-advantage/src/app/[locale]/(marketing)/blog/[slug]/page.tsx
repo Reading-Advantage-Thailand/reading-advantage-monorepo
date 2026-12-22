@@ -11,7 +11,6 @@ import {
 } from "@/lib/blog";
 import { BlogHeader } from "@/components/blog/blog-header";
 import { BlogBreadcrumbs } from "@/components/blog/blog-breadcrumbs";
-import { BlogTags } from "@/components/blog/blog-tags";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 import { RelatedPosts } from "@/components/blog/related-posts";
 import { ProductCTA } from "@/components/blog/product-cta";
@@ -187,7 +186,6 @@ async function BlogPost(props: Props) {
           readingTime={post.readingTime}
           locale={effectiveLocale}
         />
-        <BlogTags tags={post.tags} className="mb-8" />
         <div className="border-t" />
         <div className="lg:grid lg:grid-cols-4 lg:gap-8 mt-8">
           <div className="lg:col-span-3">

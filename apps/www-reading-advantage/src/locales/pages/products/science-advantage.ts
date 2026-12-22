@@ -173,7 +173,6 @@ export const en = {
     heading: "Inquiry-based science, tagged to the knowledge graph",
     description:
       "Built on Mastery Advantage, the engine that uses Knowledge Space Theory and FSRS spaced repetition to map skills and schedule practice.",
-    alt: "Science Advantage adaptive learning visualization",
   },
   eyebrows: {
     whyScienceAdvantage: "WHY SCIENCE ADVANTAGE",
@@ -355,7 +354,6 @@ export const th = {
     heading: "วิทยาศาสตร์เชิงสืบเสาะ เชื่อมกับกราฟความรู้",
     description:
       "สร้างบน Mastery Advantage เครื่องยนต์ที่ใช้ทฤษฎีปริภูมิความรู้และการทบทวนแบบ FSRS เพื่อจัดทำแผนที่ทักษะและกำหนดเวลาฝึกฝน",
-    alt: "ภาพจำลองการเรียนรู้แบบปรับตัวของ Science Advantage",
   },
   eyebrows: {
     whyScienceAdvantage: "ทำไมต้อง SCIENCE ADVANTAGE",
@@ -519,7 +517,6 @@ export const zh = {
     heading: "基于探究的科学教育，对接知识图谱",
     description:
       "基于 Mastery Advantage，该引擎使用知识空间理论和 FSRS 间隔重复来映射技能并安排练习。",
-    alt: "Science Advantage 自适应学习可视化",
   },
   eyebrows: {
     whyScienceAdvantage: "为什么选择 SCIENCE ADVANTAGE",

@@ -16,7 +16,6 @@ import { siteLogos } from "@/lib/site-assets";
 import { OverlappingSection } from "@/components/ui/overlapping-section";
 import { StepFlow } from "@/components/ui/step-flow";
 import { Card } from "@/components/ui/card";
-import { MarketingSvg } from "@/components/marketing/marketing-svg";
 import type { Locale } from "@/config/locale-config";
 
 /**
@@ -105,31 +104,19 @@ export default async function StemAdvantage({
         </div>
       </section>
 
-      {/* Adaptive Learning Path — SVG Visualization */}
+      {/* Adaptive Learning Path */}
       <section className="py-24 bg-white border-y border-site-border">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-5">
-              <span className="uppercase tracking-widest text-xs font-semibold text-indigo-800 mb-4 block">
-                {t("adaptiveEngine.eyebrow")}
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                {t("adaptiveEngine.heading")}
-              </h2>
-              <p className="text-base md:text-lg leading-relaxed text-site-body">
-                {t("adaptiveEngine.description")}
-              </p>
-            </div>
-            <div className="lg:col-span-7">
-              <div className="relative rounded-3xl overflow-hidden border border-site-border bg-white shadow-lg">
-                <MarketingSvg
-                  baseName="ra-marketing-stem-advantage"
-                  locale={locale as Locale}
-                  className="w-full h-auto"
-                  alt={t("adaptiveEngine.alt")}
-                />
-              </div>
-            </div>
+          <div className="max-w-3xl mx-auto text-center">
+            <span className="uppercase tracking-widest text-xs font-semibold text-indigo-800 mb-4 block">
+              {t("adaptiveEngine.eyebrow")}
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              {t("adaptiveEngine.heading")}
+            </h2>
+            <p className="text-base md:text-lg leading-relaxed text-site-body">
+              {t("adaptiveEngine.description")}
+            </p>
           </div>
         </div>
       </section>
@@ -190,12 +177,6 @@ export default async function StemAdvantage({
               </div>
               <div className="lg:col-span-7">
                 <div className="mb-8">
-                  <span
-                    className="text-display md:text-8xl font-bold leading-none text-indigo-800 block"
-                    data-testid="oversized-stat"
-                  >
-                    75%
-                  </span>
                   <span className="text-2xl md:text-3xl font-bold text-slate-900">
                     {t("coreFeatures.heading")}
                   </span>

@@ -107,7 +107,6 @@ export const en = {
         eyebrow: "Adaptive Engine",
         heading: "Project-based STEM learning, built on mastery data",
         description: "Built on Mastery Advantage, the engine that uses Knowledge Space Theory and FSRS spaced repetition to map skills and schedule practice.",
-        alt: "STEM Advantage adaptive learning visualization",
     },
     eyebrows: {
         gradeLevels: "GRADE LEVELS",
@@ -226,7 +225,6 @@ export const th = {
         eyebrow: "เครื่องยนต์ปรับตัว",
         heading: "การเรียนรู้ STEM แบบโครงการ สร้างจากข้อมูลความเชี่ยวชาญ",
         description: "สร้างบน Mastery Advantage เครื่องยนต์ที่ใช้ทฤษฎีปริภูมิความรู้และการทบทวนแบบ FSRS เพื่อจัดทำแผนที่ทักษะและกำหนดเวลาฝึกฝน",
-        alt: "ภาพจำลองการเรียนรู้แบบปรับตัวของ STEM Advantage",
     },
     eyebrows: {
         gradeLevels: "ระดับชั้นเรียน",
@@ -345,7 +343,6 @@ export const zh = {
         eyebrow: "自适应引擎",
         heading: "基于项目的 STEM 学习，建立在掌握度数据上",
         description: "基于 Mastery Advantage，该引擎使用知识空间理论和 FSRS 间隔重复来映射技能并安排练习。",
-        alt: "STEM Advantage 自适应学习可视化",
     },
     eyebrows: {
         gradeLevels: "年级水平",

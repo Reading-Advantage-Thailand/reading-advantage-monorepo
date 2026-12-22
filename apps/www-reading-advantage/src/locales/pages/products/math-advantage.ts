@@ -79,7 +79,6 @@ export const en = {
         eyebrow: "Adaptive Engine",
         heading: "Math paths built on mastery data",
         description: "Built on Mastery Advantage, the engine that uses Knowledge Space Theory and FSRS spaced repetition to map skills and schedule practice.",
-        alt: "Math Advantage adaptive learning visualization",
     },
     eyebrows: {
         subjectsCovered: "Subjects Covered",
@@ -171,7 +170,6 @@ export const th = {
         eyebrow: "เครื่องยนต์ปรับตัว",
         heading: "เส้นทางคณิตศาสตร์ที่สร้างจากข้อมูลความเชี่ยวชาญ",
         description: "สร้างบน Mastery Advantage เครื่องยนต์ที่ใช้ทฤษฎีปริภูมิความรู้และการทบทวนแบบ FSRS เพื่อจัดทำแผนที่ทักษะและกำหนดเวลาฝึกฝน",
-        alt: "ภาพจำลองการเรียนรู้แบบปรับตัวของ Math Advantage",
     },
     eyebrows: {
         subjectsCovered: "วิชาที่ครอบคลุม",
@@ -263,7 +261,6 @@ export const zh = {
         eyebrow: "自适应引擎",
         heading: "基于掌握度数据的数学路径",
         description: "基于 Mastery Advantage，该引擎使用知识空间理论和 FSRS 间隔重复来映射技能并安排练习。",
-        alt: "Math Advantage 自适应学习可视化",
     },
     eyebrows: {
         subjectsCovered: "涵盖科目",

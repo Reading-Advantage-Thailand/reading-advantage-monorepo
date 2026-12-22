@@ -52,7 +52,7 @@ export const en = {
     title: "In planning",
     badge: "ROADMAP",
     description:
-      "Our school programs bring printed workbooks and digital apps together. A fuller service is in planning; we will share it when it is ready.",
+      "Our school programs bring printed workbooks and digital apps together.",
     targetLabel: "Status",
     targetDate: "In planning",
   },
@@ -122,7 +122,7 @@ export const th = {
     title: "อยู่ระหว่างการวางแผน",
     badge: "แผนงาน",
     description:
-      "โปรแกรมสำหรับโรงเรียนของเราใช้เวิร์กบุ๊กฉบับพิมพ์ควบคู่กับแอปดิจิทัล บริการที่ครบขึ้นอยู่ระหว่างการวางแผน เราจะแจ้งให้ทราบเมื่อพร้อม",
+      "โปรแกรมสำหรับโรงเรียนของเราใช้เวิร์กบุ๊กฉบับพิมพ์ควบคู่กับแอปดิจิทัล",
     targetLabel: "สถานะ",
     targetDate: "อยู่ระหว่างการวางแผน",
   },
@@ -189,7 +189,7 @@ export const zh = {
     title: "规划中",
     badge: "路线图",
     description:
-      "我们的学校项目将纸质练习册与数字应用结合。更完整的服务正在规划中，准备就绪后我们会公布。",
+      "我们的学校项目将纸质练习册与数字应用结合。",
     targetLabel: "状态",
     targetDate: "规划中",
   },

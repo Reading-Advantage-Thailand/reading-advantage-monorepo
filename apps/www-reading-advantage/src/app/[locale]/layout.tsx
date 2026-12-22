@@ -3,19 +3,18 @@ import "./globals.css";
 import { ReactNode } from "react";
 import { LocaleProvider } from "@/providers/locale-provider";
 import { getMessages } from "next-intl/server";
+import { SITE_DESCRIPTION } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://reading-advantage.com"),
   title: "Reading Advantage (Thailand) - Innovative EdTech Solutions",
-  description:
-    "Printed workbooks and a digital twin, tagged to the Mastery Advantage knowledge graph, taught by local tutors or in schools.",
+  description: SITE_DESCRIPTION,
   keywords:
     "curriculum publisher, printed workbooks, English learning, Tutor Advantage, coding bootcamp, Thailand education",
   authors: [{ name: "Reading Advantage Thailand" }],
   openGraph: {
     title: "Reading Advantage Thailand - Innovative EdTech Solutions",
-    description:
-      "Printed workbooks and a digital twin, tagged to the Mastery Advantage knowledge graph, taught by local tutors or in schools.",
+    description: SITE_DESCRIPTION,
     images: ["/images/teacher-at-board.png"],
     url: "https://reading-advantage.com",
   },

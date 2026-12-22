@@ -86,9 +86,6 @@ export const en = {
     body: "A Tutor Advantage class package includes one printed workbook and about 22–23 hours with a local tutor. Packages start at 3,000 baht and adapt to the market.",
     button: "Explore Tutor Advantage",
   },
-  managed: {
-    body: "A fuller service is in planning; we will share it when it is ready.",
-  },
   faq: {
     heading: "Questions about school and family pricing",
     items: [
@@ -195,9 +192,6 @@ export const th = {
     heading: "ครอบครัวเรียนรู้ไปกับติวเตอร์ในพื้นที่",
     body: "แพ็กเกจคลาสของ Tutor Advantage ประกอบด้วยเวิร์กบุ๊กฉบับพิมพ์หนึ่งเล่ม และเวลาเรียนกับติวเตอร์ในพื้นที่ประมาณ 22–23 ชั่วโมง แพ็กเกจเริ่มต้นที่ 3,000 บาท และราคาอาจปรับตามตลาด",
     button: "ดูเพิ่มเติมเกี่ยวกับ Tutor Advantage",
-  },
-  managed: {
-    body: "บริการที่ครบขึ้นอยู่ระหว่างการวางแผน เราจะแจ้งให้ทราบเมื่อพร้อม",
   },
   faq: {
     heading: "คำถามเกี่ยวกับราคาสำหรับโรงเรียนและครอบครัว",
