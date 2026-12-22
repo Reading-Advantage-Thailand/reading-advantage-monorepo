@@ -50,7 +50,7 @@ export const en = {
             roadmapTag2027: "2027 school year",
         },
         schools: {
-            imageAlt: "A teacher at the board while students work from printed workbooks and tablets.",
+            imageAlt: "",
             blended: "Blended Learning means printed workbooks plus the digital app, with teacher training. Schools use the same books as families.",
             cta: "Talk to us about Blended Learning",
         },
@@ -275,7 +275,7 @@ export const th = {
             roadmapTag2027: "ปีการศึกษา 2570",
         },
         schools: {
-            imageAlt: "ครูยืนหน้ากระดานขณะที่นักเรียนเรียนจากสมุดงานที่พิมพ์และแท็บเล็ต",
+            imageAlt: "",
             blended: "Blended Learning คือสมุดงานที่พิมพ์ร่วมกับแอปดิจิทัล พร้อมการอบรมครู โรงเรียนใช้สมุดงานเล่มเดียวกับที่ครอบครัวใช้",
             cta: "คุยกับเราเรื่อง Blended Learning",
         },
@@ -500,7 +500,7 @@ export const zh = {
             roadmapTag2027: "2027 school year",
         },
         schools: {
-            imageAlt: "老师站在黑板前，学生使用纸质练习册和平板电脑学习。",
+            imageAlt: "",
             blended: "Blended Learning 是纸质练习册加数字应用，并包含教师培训。学校使用的书与家庭使用的相同。",
             cta: "咨询 Blended Learning",
         },

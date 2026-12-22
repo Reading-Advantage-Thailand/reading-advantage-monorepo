@@ -24,7 +24,7 @@ export const en = {
       ],
       cta: "Request Information",
       href: "/services/blended-learning",
-      image: "/images/blended-learning.png",
+      image: "/images/thai-classroom-teacher-800.webp",
     },
     {
       name: "Managed Service",
@@ -60,7 +60,7 @@ export const en = {
       ],
       cta: "Get Started",
       href: "/contact",
-      image: "/images/students-at-board.png",
+      image: "/images/students-at-board-crop.webp",
     },
     {
       name: "Free English Reading Assembly",
@@ -113,7 +113,7 @@ export const th = {
       ],
       cta: "ขอข้อมูล",
       href: "/services/blended-learning",
-      image: "/images/blended-learning.png",
+      image: "/images/thai-classroom-teacher-800.webp",
     },
     {
       name: "บริการจัดการแบบครบวงจร",
@@ -149,7 +149,7 @@ export const th = {
       ],
       cta: "เริ่มต้นใช้งาน",
       href: "/contact",
-      image: "/images/students-at-board.png",
+      image: "/images/students-at-board-crop.webp",
     },
     {
       name: "กิจกรรมส่งเสริมการอ่านภาษาอังกฤษ\nFree English Reading Assembly",
@@ -202,7 +202,7 @@ export const zh = {
       ],
       cta: "请求信息",
       href: "/services/blended-learning",
-      image: "/images/blended-learning.png",
+      image: "/images/thai-classroom-teacher-800.webp",
     },
     {
       name: "托管服务",
@@ -237,7 +237,7 @@ export const zh = {
       ],
       cta: "开始使用",
       href: "/contact",
-      image: "/images/students-at-board.png",
+      image: "/images/students-at-board-crop.webp",
     },
     {
       name: "英语阅读推广活动\nFree English Reading Assembly",

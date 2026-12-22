@@ -42,7 +42,7 @@ export interface MasteryGraphLabels {
 }
 
 export const DEFAULT_GRAPH_LABELS: MasteryGraphLabels = {
-  idle: "Mastery Advantage ®",
+  idle: "Mastery Advantage ™",
   forgetting: "About to forget — reviewing before it fades",
   reviewing: "Reviewing…",
   reviewed: "Reviewed! Memory secured.",

@@ -6,4 +6,5 @@ export const contactDetails = {
   tiktokLabel: "@reading.advantage",
   lineQrSrc: "/line-qr.jpg",
   lineQrAlt: "Line QR",
+  lineUrl: "https://line.me/ti/p/Pf7_EF98Pv",
 };

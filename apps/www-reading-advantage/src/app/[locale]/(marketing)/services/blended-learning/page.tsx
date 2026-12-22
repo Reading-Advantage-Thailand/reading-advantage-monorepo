@@ -101,8 +101,8 @@ export default async function BlendedLearning() {
             : undefined
         }
         floatingImage={{
-          src: "/images/blended-learning.png",
-          alt: "Blended Learning Model",
+          src: "/images/thai-classroom-teacher-800.webp",
+          alt: "",
         }}
         height="medium"
         alignment="left"
@@ -133,12 +133,12 @@ export default async function BlendedLearning() {
                 <div className="absolute inset-0 bg-gradient-to-br from-sky-100 to-sky-100 rounded-3xl blur-3xl -translate-y-4 -translate-x-4" />
                 <div className="relative bg-gradient-to-br from-sky-50 to-sky-50 rounded-3xl p-8">
                   <Image
-                    src="/images/workbook-cover.png"
+                    src="/images/products/primary-origins-2-cover.webp"
                     alt={t("altTexts.studentWorkbook")}
-                    width={400}
-                    height={300}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="rounded-3xl shadow-xl"
+                    width={480}
+                    height={651}
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="mx-auto h-auto rounded-3xl shadow-xl"
                   />
                 </div>
               </div>

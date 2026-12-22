@@ -7,9 +7,18 @@ import { graphLabelsFrom } from "@/components/marketing/mastery-graph-labels";
 import { SiteImageView } from "@/components/marketing/site-image";
 import { SectionHeader } from "@/components/marketing/section-header";
 import { HomeLiveCard, HomeRoadmapCard } from "@/components/marketing/home-product-cards";
-import { siteImages, siteLogos } from "@/lib/site-assets";
+import { siteImages, siteLogos, type SiteImage } from "@/lib/site-assets";
 import { buildMarketingMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
+
+/** The school picture of the home page. It is decorative, so its alt text is empty. */
+const SCHOOL_PICTURE: SiteImage = {
+  sm: "/images/thai-classroom-teacher-800.webp",
+  lg: "/images/thai-classroom-teacher-1600.webp",
+  width: 1600,
+  height: 900,
+  tags: ["blended", "any"],
+};
 
 /**
  * Builds metadata for the public home route.
@@ -376,7 +385,7 @@ export default async function Home({
             </SectionHeader>
             <div className="lg:col-span-6 overflow-hidden rounded-3xl border border-sky-800">
               <SiteImageView
-                image={siteImages.classroomBlended}
+                image={SCHOOL_PICTURE}
                 alt={t("v2.schools.imageAlt")}
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="w-full h-auto"

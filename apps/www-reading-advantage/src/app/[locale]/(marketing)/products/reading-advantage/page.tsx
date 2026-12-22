@@ -87,7 +87,7 @@ export default async function ReadingAdvantage() {
           icon: <ArrowRight className="w-6 h-6" />,
         }}
         floatingImage={{
-          src: "/images/students-at-board.png",
+          src: "/images/students-at-board-crop.webp",
           alt: "Students at interactive display board using Reading Advantage platform",
         }}
         customGradient="bg-gradient-to-br from-sky-400 to-sky-800"
@@ -317,16 +317,16 @@ export default async function ReadingAdvantage() {
                   <div className="space-y-6">
                     <div className="relative aspect-3/4 rounded-2xl overflow-hidden shadow-lg">
                       <Image
-                        src="/images/blended-learning.png"
+                        src="/images/students-with-app.png"
                         alt={t("altText.blendedLearningTeacher")}
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover"
                       />
                     </div>
-                    <div className="relative aspect-3/4 rounded-2xl overflow-hidden shadow-lg">
+                    <div className="relative aspect-480/651 rounded-2xl overflow-hidden shadow-lg">
                       <Image
-                        src="/images/workbook-cover.png"
+                        src="/images/products/reading-origins-2-cover.webp"
                         alt={t("altText.blendedLearningWorkbook")}
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
@@ -524,7 +524,7 @@ export default async function ReadingAdvantage() {
                 <div className="relative bg-white/5 backdrop-blur-sm border border-white/20 rounded-3xl p-6">
                   <div className="relative aspect-4/3 rounded-2xl overflow-hidden">
                     <Image
-                      src="/images/students-at-board.png"
+                      src="/images/students-at-board-crop.webp"
                       alt={t("altText.studentsAtBoard")}
                       fill
                       sizes="(max-width: 1024px) 100vw, 40vw"

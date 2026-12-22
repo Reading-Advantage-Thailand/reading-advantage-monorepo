@@ -1,6 +1,6 @@
 export const en = {
     heading: "Tutor Advantage (TA)",
-    description: "Teach English classes in your community from printed workbooks. Tutor Advantage is a tutor-led class network with a commission model.",
+    description: "Teach English classes in your community from printed workbooks. Tutor Advantage is a tutor-led class network.",
     features: [
         {
             title: "Printed Workbooks",
@@ -13,10 +13,6 @@ export const en = {
         {
             title: "Reedy Voice Practice",
             description: "Your students practice speaking with Reedy on the lessons they finished.",
-        },
-        {
-            title: "Commission Model",
-            description: "Earn commission on the class packages you teach and on the tutors you bring into the network, under a unilevel model",
         }
     ],
     joinButton: "Join Our Network",
@@ -26,7 +22,7 @@ export const en = {
 
 export const th = {
     heading: "Tutor Advantage (TA)",
-    description: "สอนภาษาอังกฤษในชุมชนของคุณจากเวิร์กบุ๊กที่พิมพ์เป็นเล่ม Tutor Advantage คือเครือข่ายคลาสที่สอนโดยติวเตอร์ พร้อมโมเดลคอมมิชชัน",
+    description: "สอนภาษาอังกฤษในชุมชนของคุณจากเวิร์กบุ๊กที่พิมพ์เป็นเล่ม Tutor Advantage คือเครือข่ายคลาสที่สอนโดยติวเตอร์",
     features: [
         {
             title: "เวิร์กบุ๊กพิมพ์เป็นเล่ม",
@@ -39,10 +35,6 @@ export const th = {
         {
             title: "ฝึกพูดกับ Reedy",
             description: "นักเรียนของคุณฝึกพูดกับ Reedy ในบทเรียนที่เรียนจบแล้ว",
-        },
-        {
-            title: "โมเดลคอมมิชชัน",
-            description: "รับค่าคอมมิชชันจากแพ็กเกจคลาสที่คุณสอน และจากติวเตอร์ที่คุณชวนเข้าเครือข่าย ตามโมเดลยูนิเลเวล",
         }
     ],
     joinButton: "เข้าร่วมเครือข่ายของเรา",
@@ -52,7 +44,7 @@ export const th = {
 
 export const zh = {
     heading: "Tutor Advantage (TA)",
-    description: "使用印刷练习册，在您的社区讲授英语班。Tutor Advantage 是由导师授课的班级网络，采用佣金模式。",
+    description: "使用印刷练习册，在您的社区讲授英语班。Tutor Advantage 是由导师授课的班级网络。",
     features: [
         {
             title: "印刷练习册",
@@ -65,10 +57,6 @@ export const zh = {
         {
             title: "Reedy 口语练习",
             description: "您的学生在已完成的课程上与 Reedy 练习口语。",
-        },
-        {
-            title: "佣金模式",
-            description: "按多级（unilevel）模式，从您讲授的课程包以及您带入网络的导师中获得佣金",
         }
     ],
     joinButton: "加入我们的网络",

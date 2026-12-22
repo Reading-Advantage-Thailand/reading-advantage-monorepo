@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@/locales/navigation";
 import Image from "next/image";
-import { Fragment } from "react";
 import {
   BookOpen,
   Bot,
@@ -216,155 +215,130 @@ export default async function B2BSolutions() {
           {products.map((product, index) => {
             const baseDelay = index * 100;
             return (
-              <Fragment key={product.key}>
+              <div
+                key={product.key}
+                data-testid={`product-block-${product.key}`}
+                className={`${
+                  product.layout === "feature"
+                    ? "col-span-full lg:col-span-2"
+                    : ""
+                } animate-in fade-in zoom-in-95 duration-500`}
+                style={{ "--delay": `${baseDelay}ms` }}
+              >
                 <div
-                  data-testid={`product-block-${product.key}`}
-                  className={`${
-                    product.layout === "feature"
-                      ? "col-span-full lg:col-span-2"
-                      : ""
-                  } animate-in fade-in zoom-in-95 duration-500`}
-                  style={{ "--delay": `${baseDelay}ms` }}
+                  className={`
+                    relative flex h-full flex-col overflow-hidden p-8 rounded-2xl
+                    bg-gradient-to-br ${product.bgColor}
+                    backdrop-blur-sm border border-white/20 shadow-md
+                    hover:shadow-lg hover:-translate-y-2 transition-all duration-300
+                  `}
                 >
+                  {/* Gradient overlay */}
                   <div
-                    className={`
-                      relative flex h-full flex-col overflow-hidden p-8 rounded-2xl
-                      bg-gradient-to-br ${product.bgColor}
-                      backdrop-blur-sm border border-white/20 shadow-md
-                      hover:shadow-lg hover:-translate-y-2 transition-all duration-300
-                    `}
-                  >
-                    {/* Gradient overlay */}
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-br ${product.gradientFrom}/10 ${product.gradientTo}/10 rounded-2xl -z-10`}
-                    />
+                    className={`absolute inset-0 bg-gradient-to-br ${product.gradientFrom}/10 ${product.gradientTo}/10 rounded-2xl -z-10`}
+                  />
 
-                    {/* Header */}
-                    <div className="mb-4 flex items-center justify-between gap-4">
-                      {product.logo ? (
-                        <div className="relative z-10 w-24 h-24">
-                          <Image
-                            src={product.logo}
-                            alt={product.title}
-                            fill
-                            sizes="6rem"
-                            className="object-contain drop-shadow-lg"
-                          />
-                        </div>
-                      ) : (
-                        <div className="relative z-10">
-                          <div
-                            className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${product.gradientFrom} ${product.gradientTo} flex items-center justify-center shadow-lg`}
-                          >
-                            {product.icon && (
-                              <product.icon
-                                className="w-8 h-8 text-white"
-                                strokeWidth={1.5}
-                              />
-                            )}
-                          </div>
-                        </div>
-                      )}
-                      {product.badgeLabel && (
-                        <span
-                          className={`
-                            relative z-10 bg-white/80 backdrop-blur-sm text-sm font-semibold px-4 py-1.5 rounded-full
-                            border border-white/40 shadow-sm ${product.accentColor}
-                          `}
-                        >
-                          {product.badgeLabel}
-                        </span>
-                      )}
-                    </div>
-
-                    {product.picture && product.imageAlt && (
-                      <div className="relative z-10 mb-6">
-                        <ProductPicture
-                          picture={product.picture.file}
-                          alt={product.imageAlt}
+                  {/* Header */}
+                  <div className="mb-4 flex items-center justify-between gap-4">
+                    {product.logo ? (
+                      <div className="relative z-10 w-24 h-24">
+                        <Image
+                          src={product.logo}
+                          alt={product.title}
+                          fill
+                          sizes="6rem"
+                          className="object-contain drop-shadow-lg"
                         />
                       </div>
-                    )}
-
-                    {/* Content */}
-                    <div className="mb-4 relative z-10">
-                      <h3
-                        className={`text-2xl md:text-3xl font-bold mb-2 ${product.accentColor}`}
-                      >
-                        {product.title}
-                      </h3>
-                      <p className="text-sm font-semibold uppercase tracking-wide text-site-body">
-                        {product.gradeRange}
-                      </p>
-                    </div>
-
-                    {/* Features */}
-                    <ul className="mb-6 flex-1 space-y-2 text-slate-700 relative z-10">
-                      {product.features.map((feature, featureIndex) => (
-                        <li
-                          key={`${product.key}-${featureIndex}`}
-                          className="flex items-start animate-in fade-in slide-in-from-left-4 duration-300"
-                          style={{
-                            "--delay": `${baseDelay + featureIndex * 50}ms`,
-                          }}
+                    ) : (
+                      <div className="relative z-10">
+                        <div
+                          className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${product.gradientFrom} ${product.gradientTo} flex items-center justify-center shadow-lg`}
                         >
-                          <ArrowRight
-                            className="w-5 h-5 mr-2 flex-shrink-0 mt-0.5 text-site-body"
-                            strokeWidth={2}
-                          />
-                          <span className="leading-relaxed">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* CTA */}
-                    <div className="mt-auto flex justify-end relative z-10">
-                      <Button
-                        asChild
+                          {product.icon && (
+                            <product.icon
+                              className="w-8 h-8 text-white"
+                              strokeWidth={1.5}
+                            />
+                          )}
+                        </div>
+                      </div>
+                    )}
+                    {product.badgeLabel && (
+                      <span
                         className={`
-                          group bg-gradient-to-r ${product.gradientFrom} ${product.gradientTo}
-                          text-white px-8 py-3 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300
+                          relative z-10 bg-white/80 backdrop-blur-sm text-sm font-semibold px-4 py-1.5 rounded-full
+                          border border-white/40 shadow-sm ${product.accentColor}
                         `}
                       >
-                        <Link
-                          href={product.href}
-                          className="inline-flex items-center gap-2"
-                        >
-                          {t("cta.learnMore")}
-                          <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                        </Link>
-                      </Button>
-                    </div>
-
-                    {/* Glassmorphism overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-2xl pointer-events-none" />
+                        {product.badgeLabel}
+                      </span>
+                    )}
                   </div>
-                </div>
 
-                {product.key === "readingAdvantage" && (
-                  <div
-                    className="animate-in fade-in zoom-in-95 duration-500"
-                    style={{ "--delay": `${baseDelay + 50}ms` }}
-                  >
-                    <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-white border border-sky-200 shadow-md hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
-                      <Image
-                        src="/images/blended-learning.png"
-                        alt="Blended learning approach"
-                        width={800}
-                        height={1200}
-                        sizes="(min-width: 1024px) 25vw, 100vw"
-                        className="h-auto w-full"
+                  {product.picture && product.imageAlt && (
+                    <div className="relative z-10 mb-6">
+                      <ProductPicture
+                        picture={product.picture.file}
+                        alt={product.imageAlt}
                       />
-                      <div className="space-y-3 p-6 text-center">
-                        <p className="text-lg font-semibold text-slate-800">
-                          {t("seeSuccessStories")}
-                        </p>
-                        <p className="text-site-body">{t("description")}</p>
-                      </div>
                     </div>
+                  )}
+
+                  {/* Content */}
+                  <div className="mb-4 relative z-10">
+                    <h3
+                      className={`text-2xl md:text-3xl font-bold mb-2 ${product.accentColor}`}
+                    >
+                      {product.title}
+                    </h3>
+                    <p className="text-sm font-semibold uppercase tracking-wide text-site-body">
+                      {product.gradeRange}
+                    </p>
                   </div>
-                )}
-              </Fragment>
+
+                  {/* Features */}
+                  <ul className="mb-6 flex-1 space-y-2 text-slate-700 relative z-10">
+                    {product.features.map((feature, featureIndex) => (
+                      <li
+                        key={`${product.key}-${featureIndex}`}
+                        className="flex items-start animate-in fade-in slide-in-from-left-4 duration-300"
+                        style={{
+                          "--delay": `${baseDelay + featureIndex * 50}ms`,
+                        }}
+                      >
+                        <ArrowRight
+                          className="w-5 h-5 mr-2 flex-shrink-0 mt-0.5 text-site-body"
+                          strokeWidth={2}
+                        />
+                        <span className="leading-relaxed">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA */}
+                  <div className="mt-auto flex justify-end relative z-10">
+                    <Button
+                      asChild
+                      className={`
+                        group bg-gradient-to-r ${product.gradientFrom} ${product.gradientTo}
+                        text-white px-8 py-3 rounded-xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300
+                      `}
+                    >
+                      <Link
+                        href={product.href}
+                        className="inline-flex items-center gap-2"
+                      >
+                        {t("cta.learnMore")}
+                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+                    </Button>
+                  </div>
+
+                  {/* Glassmorphism overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-2xl pointer-events-none" />
+                </div>
+              </div>
             );
           })}
         </div>

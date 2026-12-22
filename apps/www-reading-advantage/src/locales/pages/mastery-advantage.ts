@@ -82,7 +82,7 @@ export const en = {
         description:
             "Pick a subject, then play the example or step through it. See a skill about to fade, the review that saves it, and the new skills it opens.",
         labels: {
-            idle: "Mastery Advantage ®",
+            idle: "Mastery Advantage ™",
             forgetting: "About to forget — reviewing before it fades",
             reviewing: "Reviewing…",
             reviewed: "Reviewed! Memory secured.",
@@ -266,7 +266,7 @@ export const th = {
         description:
             "เลือกวิชา แล้วกดเล่นหรือกดดูทีละขั้น คุณจะเห็นทักษะที่กำลังจะลืม การทบทวนที่ช่วยไว้ และทักษะใหม่ที่เปิดขึ้น",
         labels: {
-            idle: "Mastery Advantage ®",
+            idle: "Mastery Advantage ™",
             forgetting: "ใกล้ลืมแล้ว — ทบทวนก่อนที่ความจำจะจางลง",
             reviewing: "กำลังทบทวน…",
             reviewed: "ทบทวนแล้ว! ความจำกลับมาแน่น",
@@ -450,7 +450,7 @@ export const zh = {
         description:
             "选择一个科目，然后播放示例或逐步查看。你会看到一项即将遗忘的技能、挽救它的复习，以及随之解锁的新技能。",
         labels: {
-            idle: "Mastery Advantage ®",
+            idle: "Mastery Advantage ™",
             forgetting: "快要忘记了——在记忆淡去之前复习",
             reviewing: "正在复习…",
             reviewed: "已复习！记忆已巩固。",

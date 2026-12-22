@@ -160,7 +160,7 @@ export default async function Services() {
                   <div className="relative aspect-video overflow-hidden">
                     <Image
                       src={service.image}
-                      alt={service.name}
+                      alt={service.image.includes("thai-classroom-teacher") ? "" : service.name}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-110 transition-transform duration-500"

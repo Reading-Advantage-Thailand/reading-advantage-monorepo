@@ -103,11 +103,11 @@ export default async function ManagedService() {
             {/* Left — Image & Overview */}
             <div className="lg:col-span-7">
               <Image
-                src="/images/teacher-assisting-students.png"
+                src="/images/students-with-app.png"
                 alt={t("images.teacherAssistAlt")}
                 width={560}
                 height={420}
-                className="rounded-3xl shadow-xl mb-8"
+                className="aspect-4/3 w-full rounded-3xl object-cover object-[50%_42%] shadow-xl mb-8"
               />
 
               <span className="uppercase tracking-widest text-xs font-semibold text-sky-800">

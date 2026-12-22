@@ -8,7 +8,7 @@ export const en = {
         secondaryCta: "Request Information",
     },
     altTexts: {
-        studentWorkbook: "Student Workbook",
+        studentWorkbook: "Primary Advantage Origins 2 workbook cover",
         teacherLeading: "Teacher leading classroom",
     },
     overview: {

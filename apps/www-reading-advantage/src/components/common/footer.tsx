@@ -88,13 +88,20 @@ export default async function Footer() {
                   {contactDetails.tiktokLabel}
                 </li>
                 <li>
-                  <Image
-                    src={contactDetails.lineQrSrc}
-                    width={100}
-                    height={100}
-                    alt={contactDetails.lineQrAlt}
-                    className="rounded-lg"
-                  />
+                  <a
+                    href={contactDetails.lineUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block"
+                  >
+                    <Image
+                      src={contactDetails.lineQrSrc}
+                      width={100}
+                      height={100}
+                      alt={contactDetails.lineQrAlt}
+                      className="rounded-lg"
+                    />
+                  </a>
                 </li>
               </ul>
             </div>

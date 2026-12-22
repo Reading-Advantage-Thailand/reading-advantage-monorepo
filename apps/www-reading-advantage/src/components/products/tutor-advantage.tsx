@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@/locales/navigation";
 import Image from "next/image";
-import { Network, Brain, GraduationCap, Clock, ArrowRight } from "lucide-react";
+import { Network, Brain, GraduationCap, ArrowRight } from "lucide-react";
 import { getScopedI18n } from "@/locales/server";
 import { siteLogos } from "@/lib/site-assets";
 import ProductPicture from "@/components/products/product-picture";
@@ -25,11 +25,6 @@ export default async function TutorAdvantage() {
       title: t("features.2.title"),
       description: t("features.2.description"),
       icon: GraduationCap,
-    },
-    {
-      title: t("features.3.title"),
-      description: t("features.3.description"),
-      icon: Clock,
     },
   ];
 
@@ -77,7 +72,7 @@ export default async function TutorAdvantage() {
           </div>
 
           {/* Features grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 relative z-10">
+          <div className="grid md:grid-cols-3 gap-6 mb-10 relative z-10">
             {features.map((feature, index) => (
               <div
                 key={feature.title}

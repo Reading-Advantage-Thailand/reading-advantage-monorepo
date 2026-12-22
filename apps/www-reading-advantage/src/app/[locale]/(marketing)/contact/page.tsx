@@ -221,18 +221,25 @@ export default async function ContactPage(
                 <p className="text-sm text-sky-100 mb-4">
                   {t("lineQr.description")}
                 </p>
-                <div className="flex items-center justify-center bg-white rounded-xl p-4 mb-3">
-                  <Image
-                    src={contactDetails.lineQrSrc}
-                    alt={t("lineQrCode")}
-                    width={200}
-                    height={200}
-                    className="rounded-xl"
-                  />
-                </div>
-                <p className="text-center text-sm font-semibold text-sky-100">
-                  {t("lineQr.caption")}
-                </p>
+                <a
+                  href={contactDetails.lineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                >
+                  <div className="flex items-center justify-center bg-white rounded-xl p-4 mb-3">
+                    <Image
+                      src={contactDetails.lineQrSrc}
+                      alt={t("lineQrCode")}
+                      width={200}
+                      height={200}
+                      className="rounded-xl"
+                    />
+                  </div>
+                  <p className="text-center text-sm font-semibold text-sky-100">
+                    {t("lineQr.caption")}
+                  </p>
+                </a>
               </div>
 
               <Button variant="white" className="mt-6 w-full" asChild>

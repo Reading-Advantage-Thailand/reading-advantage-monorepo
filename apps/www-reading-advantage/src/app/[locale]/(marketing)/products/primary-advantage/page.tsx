@@ -33,7 +33,7 @@ const SECTIONS = [
   {
     testId: "pa-section-3",
     key: "cefr",
-    images: [{ name: "cefr-book-series", alt: "cefrBookSeries", width: 1216, height: 184 }],
+    images: [{ name: "primary-four-books", alt: "cefrBookSeries", width: 1216, height: 420 }],
   },
   {
     testId: "pa-section-4",

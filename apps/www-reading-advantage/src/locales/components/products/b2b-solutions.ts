@@ -1,7 +1,6 @@
 export const en = {
     title: "Printed Workbooks and a Digital Twin",
     description: "Each product line is a printed workbook with a digital twin, tagged to the Mastery Advantage knowledge graph.",
-    seeSuccessStories: "See How We Report Results",
     cta: {
         learnMore: "Learn More",
     },
@@ -96,7 +95,6 @@ export const en = {
 export const th = {
     title: "แบบฝึกหัดเล่มพิมพ์และเวอร์ชันดิจิทัล",
     description: "ทุกไลน์ผลิตภัณฑ์คือแบบฝึกหัดเล่มพิมพ์พร้อมเวอร์ชันดิจิทัล เชื่อมกับกราฟความรู้ Mastery Advantage",
-    seeSuccessStories: "ดูวิธีที่เรารายงานผล",
     cta: {
         learnMore: "ดูรายละเอียด",
     },
@@ -192,7 +190,6 @@ export const th = {
 export const zh = {
     title: "纸质练习册与数字版本",
     description: "每条产品线都是纸质练习册加数字版本，对接 Mastery Advantage 知识图谱。",
-    seeSuccessStories: "了解我们如何报告成果",
     cta: {
         learnMore: "了解更多",
     },

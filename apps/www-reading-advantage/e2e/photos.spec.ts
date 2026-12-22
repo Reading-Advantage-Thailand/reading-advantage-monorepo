@@ -67,7 +67,7 @@ const PAGES: PhotoTarget[] = [
   {
     name: "services-blended-learning",
     path: "/services/blended-learning",
-    heroSrc: "blended-learning.png",
+    heroSrc: "thai-classroom-teacher-800.webp",
   },
   {
     name: "services-managed-service",
@@ -121,12 +121,6 @@ interface MeasuredPhoto extends PagePhoto {
 }
 /** The share of the photo area that visible text boxes may cover (task 1.1, R1). */
 const MAX_TEXT_OVERLAP_PERCENT = 10;
-
-/**
- * Product picture files that sit in a product area but live outside `/images/products/`.
- * The report-results card of `/products` shows this file (b2b-solutions.tsx).
- */
-const PRODUCT_EXTRA_PICTURE_FILES = ["/images/blended-learning.png"];
 
 /**
  * Marks every photo on the current page so later steps can find it again.
@@ -794,8 +788,7 @@ test.describe("www products photos", () => {
             (photo) =>
               photo.loaded &&
               (photo.blockTestId !== null ||
-                photo.src.includes("/images/products/") ||
-                PRODUCT_EXTRA_PICTURE_FILES.some((file) => photo.src.includes(file))),
+                photo.src.includes("/images/products/")),
           );
           if (productPictures.length === 0) {
             problems.push("the products page shows no product picture");
