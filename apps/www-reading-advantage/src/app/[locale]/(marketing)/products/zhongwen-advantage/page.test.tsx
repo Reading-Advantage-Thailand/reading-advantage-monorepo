@@ -7,11 +7,11 @@ afterEach(() => {
 });
 
 describe("ZhongwenAdvantage", () => {
-  it("renders level mapping visualization", async () => {
+  it("renders no level mapping (selling lines, D3)", async () => {
     const jsx = await ZhongwenAdvantage({ params: Promise.resolve({ locale: "en" }) });
     render(jsx);
     const mapping = document.querySelector("[data-testid='level-mapping']");
-    expect(mapping).toBeInTheDocument();
+    expect(mapping).toBeNull();
   });
 
   it("renders combined FAQ/waitlist section", async () => {

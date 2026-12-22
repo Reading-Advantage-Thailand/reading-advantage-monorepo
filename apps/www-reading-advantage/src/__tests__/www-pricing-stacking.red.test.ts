@@ -1,3 +1,5 @@
+import { SELLING } from "./fixtures/www-selling-lines-approved";
+
 import { describe, expect, it } from "vitest";
 import enMessages from "@/locales/en";
 import thMessages from "@/locales/th";
@@ -48,8 +50,8 @@ const NEW_EN = [
   "Each total counts the same students in the same grades. A school picks one English program per grade, then adds subjects on the same curve.",
   "Primary Advantage plus Math Advantage for the same students: 1,800 baht",
   "A school that chooses Primary Advantage English and Math Advantage for the same students pays 1,800 baht per student per year for the app, teacher training and support.",
-  "Schools start with one English program per grade. Science Advantage, Math Advantage and Zhongwen Advantage are planned for the 2027 school year.",
-  "Each subject counts once toward the per-student yearly total. English counts once, through the one English program of that grade. Science Advantage, Math Advantage and Zhongwen Advantage are planned for the 2027 school year.",
+  SELLING["4"].en,
+  SELLING["5"].en.replace("A: ", ""),
 ];
 
 /** New stacking strings in Thai (TH-FP-R2-01, 03, 04, 05, 06, 07). */
@@ -58,8 +60,8 @@ const NEW_TH = [
   "ราคารวมแต่ละขั้นนับนักเรียนกลุ่มเดียวกันในชั้นเดียวกัน โรงเรียนเลือกโปรแกรมภาษาอังกฤษหนึ่งโปรแกรมต่อหนึ่งชั้น แล้วเพิ่มวิชาตามอัตราค่าบริการเดียวกัน",
   "Primary Advantage บวก Math Advantage สำหรับนักเรียนกลุ่มเดียวกัน: 1,800 บาท",
   "โรงเรียนที่เลือกภาษาอังกฤษผ่าน Primary Advantage และ Math Advantage สำหรับนักเรียนกลุ่มเดียวกัน จ่าย 1,800 บาทต่อนักเรียนหนึ่งคนต่อปี สำหรับแอป การอบรมครู และการสนับสนุน",
-  "โรงเรียนเริ่มด้วยโปรแกรมภาษาอังกฤษหนึ่งโปรแกรมต่อหนึ่งชั้น ส่วน Science Advantage, Math Advantage และ Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2027",
-  "วิชาแต่ละวิชาในหลักสูตรของโรงเรียนนับรวมหนึ่งครั้งในราคารายปีต่อนักเรียนหนึ่งคน วิชาภาษาอังกฤษนับหนึ่งครั้งผ่านโปรแกรมภาษาอังกฤษประจำชั้นนั้น ส่วน Science Advantage, Math Advantage และ Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2027",
+  SELLING["4"].th,
+  SELLING["5"].th,
 ];
 
 /** Exact S2 row labels, rows 1 to 4 only (TH-FP-R2-02). */

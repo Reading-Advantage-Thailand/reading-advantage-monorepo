@@ -37,10 +37,10 @@ describe("MathAdvantage", () => {
     expect(overlap).toBeInTheDocument();
   });
 
-  it("renders floating pills", async () => {
+  it("renders no floating pill (selling lines, D4)", async () => {
     const element = await MathAdvantage({ params: Promise.resolve({ locale: "en" }) });
     render(element);
     const pills = document.querySelectorAll("[data-testid='stat-pill']");
-    expect(pills.length).toBeGreaterThanOrEqual(2);
+    expect(pills).toHaveLength(0);
   });
 });

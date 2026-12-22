@@ -13,7 +13,6 @@ import { getScopedI18n } from "@/locales/server";
 import { buildMarketingMetadata } from "@/lib/seo";
 import { siteLogos } from "@/lib/site-assets";
 import { OverlappingSection } from "@/components/ui/overlapping-section";
-import { FloatingPill } from "@/components/ui/floating-pill";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Locale } from "@/config/locale-config";
 
@@ -239,14 +238,6 @@ export default async function MathAdvantage({
                   className="object-cover"
                 />
               </div>
-              <div className="absolute -top-4 -right-4">
-                <FloatingPill
-                  value="AI"
-                  label="Powered"
-                  variant="orange"
-                  size="sm"
-                />
-              </div>
             </div>
           </div>
         </div>
@@ -298,49 +289,6 @@ export default async function MathAdvantage({
           </div>
         </div>
       </OverlappingSection>
-
-      {/* Stats — Roadmap placeholder for future product readiness */}
-      <section className="py-24 bg-gradient-to-br from-orange-50 to-amber-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <span className="uppercase tracking-widest text-xs font-semibold text-orange-800 mb-4 block">
-              {t("eyebrows.results")}
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
-              {t("eyebrows.provenImpact")}
-            </h2>
-          </div>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8 max-w-4xl mx-auto">
-            <div data-testid="stat-pill" className="md:-translate-y-6">
-              <FloatingPill
-                value="KST"
-                label={t("statsBenefits.fasterLearning")}
-                variant="orange"
-                size="md"
-              />
-            </div>
-            <div className="z-10">
-              <FloatingPill
-                value="AI"
-                label={t("statsBenefits.confidenceBoost")}
-                variant="amber"
-                size="lg"
-              />
-            </div>
-            <div data-testid="stat-pill" className="md:translate-y-6">
-              <FloatingPill
-                value="SRS"
-                label={t("statsBenefits.aiSupport")}
-                variant="orange"
-                size="md"
-              />
-            </div>
-          </div>
-          <p className="mt-12 text-center text-sm text-site-body max-w-2xl mx-auto">
-            Math Advantage is on our product roadmap.
-          </p>
-        </div>
-      </section>
 
       {/* Final CTA — Full-width orange gradient */}
       <section className="py-24 bg-gradient-to-br from-orange-600 via-orange-600 to-amber-600 text-white relative overflow-hidden">

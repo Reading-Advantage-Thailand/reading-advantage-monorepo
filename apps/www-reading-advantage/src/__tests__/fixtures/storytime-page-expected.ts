@@ -1,4 +1,5 @@
 import { APPROVED } from "./www-release2-approved-th";
+import { SELLING } from "./www-selling-lines-approved";
 
 export const CONTAINER_IDS = [
   "st-hero",
@@ -227,7 +228,7 @@ export const PAGE_COPY: Readonly<Record<(typeof CONTAINER_IDS)[number], readonly
     { key: "faq.questions.3.question", en: "Who is Storytime Advantage for?", th: "Storytime Advantage เหมาะกับใคร" },
     { key: "faq.questions.3.answer", en: "Storytime Advantage is for children from Anuban 2 to P2, ages 4 to 8. Schools open it on a classroom screen, and families open it on a phone at home. A weekly Thai parent page includes a 5-minute home activity.", th: "Storytime Advantage เหมาะสำหรับเด็กอนุบาล 2 ถึง ป.2 อายุ 4 ถึง 8 ปี โรงเรียนเปิดใช้บนจอในห้องเรียน และครอบครัวเปิดใช้บนโทรศัพท์ที่บ้าน หน้าสำหรับผู้ปกครองภาษาไทยประจำสัปดาห์มีกิจกรรมที่บ้าน 5 นาที" },
     { key: "faq.questions.4.question", en: "What happens after P2?", th: "หลังจาก ป.2 แล้วเรียนอะไรต่อ" },
-    { key: "faq.questions.4.answer", en: "Storytime Advantage: Anuban 2 to P2. Primary Advantage from P3. A P3 class without phonics runs the Primary catch-up module.", th: "Storytime Advantage: Anuban 2 to P2. Primary Advantage from P3. A P3 class without phonics runs the Primary catch-up module." },
+    { key: "faq.questions.4.answer", en: SELLING["1"].en, th: SELLING["1"].th },
   ],
   "st-cta": [
     { key: "cta.heading", en: "Interested in Storytime Advantage?", th: "สนใจ Storytime Advantage ไหม" },

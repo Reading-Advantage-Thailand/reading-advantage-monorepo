@@ -15,6 +15,8 @@
  * Track: www_features_pricing_20261120.
  */
 
+import { SELLING } from "./www-selling-lines-approved";
+
 export interface FixtureEntry {
   /** Thai-check line id, TH-FP-01 to TH-FP-95. */
   id: string;
@@ -105,13 +107,13 @@ export const PRICING_ENTRIES: FixtureEntry[] = [
   { id: "TH-FP-75", label: `S5 heading`, en: `Books are priced separately`, th: `หนังสือคิดราคาแยกต่างหาก` },
   { id: "TH-FP-76", label: `S5 body`, en: `Printed workbooks are priced per book, by quotation.`, th: `เวิร์กบุ๊กฉบับพิมพ์คิดราคาเป็นรายเล่ม โดยเสนอราคาแยกต่างหาก` },
   { id: "TH-FP-77", label: `S6 heading`, en: `Start with English. Plan for more.`, th: `เริ่มจากภาษาอังกฤษ แล้ววางแผนเพิ่มวิชา` },
-  { id: "TH-FP-78", label: `S6 body`, en: `Schools start with one English program per grade. Science Advantage, Math Advantage and Zhongwen Advantage are planned for the 2027 school year.`, th: `โรงเรียนเริ่มด้วยโปรแกรมภาษาอังกฤษหนึ่งโปรแกรมต่อหนึ่งชั้น ส่วน Science Advantage, Math Advantage และ Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2027` },
+  { id: "TH-FP-78", label: `S6 body`, en: SELLING["4"].en, th: SELLING["4"].th },
   { id: "TH-FP-79", label: `S7 heading`, en: `For families, learning happens with a local tutor`, th: `ครอบครัวเรียนรู้ไปกับติวเตอร์ในพื้นที่` },
   { id: "TH-FP-80", label: `S7 body`, en: `A Tutor Advantage class package includes one printed workbook and about 22–23 hours with a local tutor. Packages start at 3,000 baht and adapt to the market.`, th: `แพ็กเกจคลาสของ Tutor Advantage ประกอบด้วยเวิร์กบุ๊กฉบับพิมพ์หนึ่งเล่ม และเวลาเรียนกับติวเตอร์ในพื้นที่ประมาณ 22–23 ชั่วโมง แพ็กเกจเริ่มต้นที่ 3,000 บาท และราคาอาจปรับตามตลาด` },
   { id: "TH-FP-81", label: `S7 button`, en: `Explore Tutor Advantage`, th: `ดูเพิ่มเติมเกี่ยวกับ Tutor Advantage` },
   { id: "TH-FP-83", label: `S9 heading`, en: `Questions about school and family pricing`, th: `คำถามเกี่ยวกับราคาสำหรับโรงเรียนและครอบครัว` },
   { id: "TH-FP-84", label: `S9 Q1`, en: `Q: What counts as a subject?`, th: `วิชาใดบ้างที่นับรวมในราคา?` },
-  { id: "TH-FP-85", label: `S9 A1`, en: `A: Each subject counts once toward the per-student yearly total. English counts once, through the one English program of that grade. Science Advantage, Math Advantage and Zhongwen Advantage are planned for the 2027 school year.`, th: `วิชาแต่ละวิชาในหลักสูตรของโรงเรียนนับรวมหนึ่งครั้งในราคารายปีต่อนักเรียนหนึ่งคน วิชาภาษาอังกฤษนับหนึ่งครั้งผ่านโปรแกรมภาษาอังกฤษประจำชั้นนั้น ส่วน Science Advantage, Math Advantage และ Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2027` },
+  { id: "TH-FP-85", label: `S9 A1`, en: SELLING["5"].en, th: SELLING["5"].th },
   { id: "TH-FP-86", label: `S9 Q2`, en: `Q: Are printed books included in the school price?`, th: `ราคาสำหรับโรงเรียนรวมหนังสือฉบับพิมพ์หรือไม่?` },
   { id: "TH-FP-87", label: `S9 A2`, en: `A: No. Printed workbooks are priced separately, per book, by quotation.`, th: `ไม่รวม เวิร์กบุ๊กฉบับพิมพ์คิดราคาแยกเป็นรายเล่ม โดยเสนอราคาแยกต่างหาก` },
   { id: "TH-FP-88", label: `S9 Q3`, en: `Q: What about families?`, th: `แล้วครอบครัวมีทางเลือกอย่างไร?` },

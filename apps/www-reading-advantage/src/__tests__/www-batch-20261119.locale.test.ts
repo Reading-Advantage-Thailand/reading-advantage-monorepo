@@ -337,7 +337,8 @@ describe("www batch 2026-11-19, planned-product pages (file line 57)", () => {
     const text = await renderedText(() =>
       MathPage({ params: Promise.resolve({ locale: "en" }) }),
     );
-    expect(text).toContain("Math Advantage is on our product roadmap.");
+    // The approved deletion D4 of release 2 removed the whole block.
+    expect(text).not.toContain("Math Advantage is on our product roadmap.");
     expect(text).not.toContain("Specific efficacy stats");
   });
 

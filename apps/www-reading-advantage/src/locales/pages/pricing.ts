@@ -79,7 +79,7 @@ export const en = {
   },
   whichSubjects: {
     heading: "Start with English. Plan for more.",
-    body: "Schools start with one English program per grade. Science Advantage, Math Advantage and Zhongwen Advantage are planned for the 2027 school year.",
+    body: "Schools start with one English program per grade. In the 2027 school year, Thai primary schools open Science Advantage, Math Advantage, and Zhongwen Advantage: workbooks and apps.",
   },
   family: {
     heading: "For families, learning happens with a local tutor",
@@ -91,7 +91,7 @@ export const en = {
     items: [
       {
         q: "Q: What counts as a subject?",
-        a: "A: Each subject counts once toward the per-student yearly total. English counts once, through the one English program of that grade. Science Advantage, Math Advantage and Zhongwen Advantage are planned for the 2027 school year.",
+        a: "A: Each subject counts once toward the per-student yearly total. English counts once, through the one English program of that grade. In the 2027 school year, Thai primary schools open Science Advantage, Math Advantage, and Zhongwen Advantage: workbooks and apps.",
       },
       {
         q: "Q: Are printed books included in the school price?",
@@ -186,7 +186,7 @@ export const th = {
   },
   whichSubjects: {
     heading: "เริ่มจากภาษาอังกฤษ แล้ววางแผนเพิ่มวิชา",
-    body: "โรงเรียนเริ่มด้วยโปรแกรมภาษาอังกฤษหนึ่งโปรแกรมต่อหนึ่งชั้น ส่วน Science Advantage, Math Advantage และ Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2027",
+    body: "โรงเรียนเริ่มด้วยโปรแกรมภาษาอังกฤษหนึ่งโปรแกรมต่อหนึ่งชั้น ในปีการศึกษา 2570 โรงเรียนประถมศึกษาไทยจะเปิดใช้ Science Advantage, Math Advantage และ Zhongwen Advantage ทั้งหนังสือแบบฝึกหัดและแอป",
   },
   family: {
     heading: "ครอบครัวเรียนรู้ไปกับติวเตอร์ในพื้นที่",
@@ -198,7 +198,7 @@ export const th = {
     items: [
       {
         q: "วิชาใดบ้างที่นับรวมในราคา?",
-        a: "วิชาแต่ละวิชาในหลักสูตรของโรงเรียนนับรวมหนึ่งครั้งในราคารายปีต่อนักเรียนหนึ่งคน วิชาภาษาอังกฤษนับหนึ่งครั้งผ่านโปรแกรมภาษาอังกฤษประจำชั้นนั้น ส่วน Science Advantage, Math Advantage และ Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2027",
+        a: "วิชาแต่ละวิชาในหลักสูตรของโรงเรียนนับรวมหนึ่งครั้งในราคารายปีต่อนักเรียนหนึ่งคน วิชาภาษาอังกฤษนับหนึ่งครั้งผ่านโปรแกรมภาษาอังกฤษประจำชั้นนั้น ในปีการศึกษา 2570 โรงเรียนประถมศึกษาไทยจะเปิดใช้ Science Advantage, Math Advantage และ Zhongwen Advantage ทั้งหนังสือแบบฝึกหัดและแอป",
       },
       {
         q: "ราคาสำหรับโรงเรียนรวมหนังสือฉบับพิมพ์หรือไม่?",

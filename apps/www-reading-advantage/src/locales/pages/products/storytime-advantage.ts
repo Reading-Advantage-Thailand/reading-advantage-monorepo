@@ -101,7 +101,7 @@ export const en = {
       {
         question: "What happens after P2?",
         answer:
-          "Storytime Advantage: Anuban 2 to P2. Primary Advantage from P3. A P3 class without phonics runs the Primary catch-up module.",
+          "Storytime Advantage takes children from Anuban 2 to P2. From P3 they go on with Primary Advantage: workbooks and an app.",
       },
     ],
   },
@@ -202,7 +202,7 @@ export const th = {
       { question: "ต้องใช้อะไรเพื่อเปิด Storytime Advantage", answer: "โทรศัพท์ที่บ้านหรือจอในห้องเรียน ผู้ปกครอง หรือครูประจำชั้น เข้าสู่ระบบเมื่อเปิดใช้ครั้งแรก จากนั้นอุปกรณ์จะยังคงเข้าสู่ระบบไว้" },
       { question: "ครูอนุบาลที่ไม่ใช่ครูภาษาอังกฤษสอนได้ไหม", answer: "ได้ แอปมีเสียงอ่านภาษาอังกฤษให้ หนังสืออ่านตามอ่านให้ฟังทีละหน้า และแตะคำใดก็ได้เพื่อฟังเสียงอ่าน ครูยังใช้โหมดอ่านช้าและวิดีโอเพลงกับเด็กทั้งชั้นได้" },
       { question: "Storytime Advantage เหมาะกับใคร", answer: "Storytime Advantage เหมาะสำหรับเด็กอนุบาล 2 ถึง ป.2 อายุ 4 ถึง 8 ปี โรงเรียนเปิดใช้บนจอในห้องเรียน และครอบครัวเปิดใช้บนโทรศัพท์ที่บ้าน หน้าสำหรับผู้ปกครองภาษาไทยประจำสัปดาห์มีกิจกรรมที่บ้าน 5 นาที" },
-      { question: "หลังจาก ป.2 แล้วเรียนอะไรต่อ", answer: "Storytime Advantage: Anuban 2 to P2. Primary Advantage from P3. A P3 class without phonics runs the Primary catch-up module." },
+      { question: "หลังจาก ป.2 แล้วเรียนอะไรต่อ", answer: "Storytime Advantage พาเด็กเรียนตั้งแต่อนุบาล 2 ถึง ป.2 แล้วชั้น ป.3 เรียนต่อกับ Primary Advantage ด้วยหนังสือแบบฝึกหัดและแอป" },
     ],
   },
   cta: {

@@ -4,7 +4,6 @@ import { Link } from "@/locales/navigation";
 import {
   BookOpen,
   Bot,
-  BookMarked,
   PenTool,
   MessageCircle,
   Users,
@@ -58,54 +57,22 @@ export default async function ZhongwenAdvantage({
   const t = await getScopedI18n("pages.products.zhongwenAdvantage");
   const h = await getScopedI18n("components.common.header");
 
-  const interactiveFeatures = [
-    {
-      icon: PenTool,
-      title: "Character Mastery",
-      description:
-        "Advanced stroke recognition technology with real-time feedback helps students perfect their handwriting.",
-    },
-    {
-      icon: MessageCircle,
-      title: "Pronunciation Perfect",
-      description:
-        "Tone recognition exercises with AI-powered feedback ensure accurate spoken Chinese.",
-    },
-  ];
+  const interactiveFeatures = [PenTool, MessageCircle].map((icon, i) => ({
+    icon,
+    title: t(`interactiveLearning.features.${i}.title` as "interactiveLearning.features.0.title"),
+    description: t(`interactiveLearning.features.${i}.description` as "interactiveLearning.features.0.description"),
+  }));
 
-  const educatorFeatures = [
-    {
-      icon: Users,
-      title: "Class Management",
-      description:
-        "Comprehensive tools for tracking and managing student progress across all skill levels.",
-    },
-    {
-      icon: BarChart3,
-      title: "Progress Tracking",
-      description:
-        "Detailed analytics and performance insights for every student.",
-    },
-    {
-      icon: FileText,
-      title: "Custom Content",
-      description:
-        "Create and assign customized learning materials tailored to your curriculum.",
-    },
-  ];
+  const educatorFeatures = [Users, BarChart3, FileText].map((icon, i) => ({
+    icon,
+    title: t(`forEducators.features.${i}.title` as "forEducators.features.0.title"),
+    description: t(`forEducators.features.${i}.description` as "forEducators.features.0.description"),
+  }));
 
-  const faqItems = [
-    {
-      question: "What are the technical requirements?",
-      answer:
-        "Zhongwen Advantage will be accessible on any modern web browser, with mobile apps available for iOS and Android.",
-    },
-    {
-      question: "Does it support both simplified and traditional characters?",
-      answer:
-        "Yes, our platform supports both simplified and traditional Chinese characters to accommodate different learning needs.",
-    },
-  ];
+  const faqItems = [0, 1].map((i) => ({
+    question: t(`faq.items.${i}.question` as "faq.items.0.question"),
+    answer: t(`faq.items.${i}.answer` as "faq.items.0.answer"),
+  }));
 
   return (
     <main className="overflow-x-hidden">
@@ -176,107 +143,6 @@ export default async function ZhongwenAdvantage({
         </div>
       </section>
 
-      {/* Full-Width Color Room (Fuchsia) - Level Mapping */}
-      <section className="bg-gradient-to-br from-fuchsia-400 via-fuchsia-600 to-fuchsia-600 py-24">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <span className="uppercase tracking-widest text-xs font-semibold text-fuchsia-100 mb-4 block text-center">
-              {t("eyebrows.levelMapping")}
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-white">
-              {t("levelMapping.dualLevelLearning")}
-            </h2>
-            <div
-              data-testid="level-mapping"
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
-            >
-              {/* Column 1 */}
-              <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
-                    <BookOpen className="w-5 h-5 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white">
-                    Reading Advantage
-                  </h3>
-                </div>
-                <div className="space-y-3">
-                  {[1, 2, 3, 4, 5, 6].map((level) => (
-                    <div
-                      key={level}
-                      className="flex items-center justify-between bg-white/10 rounded-xl px-4 py-3"
-                    >
-                      <span className="text-white font-medium">
-                        {t("levelMapping.levelLabel", { level })}
-                      </span>
-                      <ArrowRight className="w-4 h-4 text-fuchsia-200" />
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 text-center text-fuchsia-200 text-sm">
-                  {t("levelMapping.mapsToHsk13")}
-                </div>
-              </div>
-
-              {/* Column 2 */}
-              <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
-                    <Bot className="w-5 h-5 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white">
-                    {t("levelMapping.aiProgression")}
-                  </h3>
-                </div>
-                <div className="space-y-3">
-                  {[7, 8, 9, 10, 11, 12].map((level) => (
-                    <div
-                      key={level}
-                      className="flex items-center justify-between bg-white/10 rounded-xl px-4 py-3"
-                    >
-                      <span className="text-white font-medium">
-                        {t("levelMapping.levelLabel", { level })}
-                      </span>
-                      <ArrowRight className="w-4 h-4 text-fuchsia-200" />
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 text-center text-fuchsia-200 text-sm">
-                  {t("levelMapping.mapsToHsk46")}
-                </div>
-              </div>
-
-              {/* Column 3 */}
-              <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
-                    <BookMarked className="w-5 h-5 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white">
-                    {t("levelMapping.hskLevels")}
-                  </h3>
-                </div>
-                <div className="space-y-3">
-                  {[1, 2, 3, 4, 5, 6].map((level) => (
-                    <div
-                      key={level}
-                      className="bg-white/10 rounded-xl px-4 py-3 text-center"
-                    >
-                      <span className="text-white font-medium">
-                        {t("levelMapping.hskLabel", { level })}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 text-center text-fuchsia-200 text-sm">
-                  {t("levelMapping.standardizedCertification")}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Large Image Break */}
       <LargeImageBreak
         data-testid="image-break"
@@ -324,23 +190,9 @@ export default async function ZhongwenAdvantage({
                 <h2 className="text-4xl md:text-5xl font-bold mb-8 text-slate-900">
                   {t("interactiveLearning.heading")}
                 </h2>
-                <p className="text-lg text-site-body leading-relaxed mb-8">
+                <p className="text-lg text-site-body leading-relaxed">
                   {t("interactiveLearning.description")}
                 </p>
-                <div className="space-y-4">
-                  {[
-                    "Real-time stroke recognition for handwriting practice",
-                    "AI-powered tone feedback for pronunciation mastery",
-                    "Personalized learning paths based on HSK standards",
-                  ].map((point, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <div className="w-2 h-2 bg-fuchsia-400 rounded-full mt-2 flex-shrink-0" />
-                      <span className="text-site-body leading-relaxed">
-                        {point}
-                      </span>
-                    </div>
-                  ))}
-                </div>
               </div>
               <div className="lg:col-span-5 space-y-6">
                 {interactiveFeatures.map((feature) => (

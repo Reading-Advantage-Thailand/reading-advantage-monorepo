@@ -15,21 +15,12 @@ export const en = {
       "Built on Mastery Advantage, the engine that uses Knowledge Space Theory and FSRS spaced repetition to map skills and schedule practice.",
   },
   eyebrows: {
-    levelMapping: "LEVEL MAPPING",
     interactiveLearning: "INTERACTIVE LEARNING",
     forEducators: "FOR EDUCATORS",
     questions: "QUESTIONS?",
-    getStarted: "GET STARTED",
+    getStarted: "2027 SCHOOL YEAR",
   },
   levelMapping: {
-    dualLevelLearning: "Dual-Level Learning System",
-    levelLabel: "Level {level}",
-    mapsToHsk13: "Maps to HSK 1-3",
-    mapsToHsk46: "Maps to HSK 4-6",
-    aiProgression: "Mastery-Based Progression",
-    hskLevels: "HSK Levels",
-    hskLabel: "HSK {level}",
-    standardizedCertification: "Standardized Certification",
     alt: "Chinese calligraphy and learning materials",
     confidence: "Learn Chinese Step by Step",
     readingLibrary: "Extensive reading library",
@@ -39,20 +30,54 @@ export const en = {
   interactiveLearning: {
     heading: "Workbook and App, Working Together",
     description:
-      "The plan pairs a printed workbook with a digital twin, so students practice on paper and in the app.",
+      "A printed workbook and its app will go together, so students will practice on paper and in the app.",
+    features: [
+      {
+        title: "Every character comes with its sound and meaning.",
+        description: "Your students will meet each character with its pinyin and Thai meaning in the workbook, then review the same words in the app.",
+      },
+      {
+        title: "Hear each tone.",
+        description: "Every reading passage in the app will have audio. Your students will hear how each word rises and falls.",
+      },
+    ],
   },
   forEducators: {
     heading: "Tools for Teachers",
+    features: [
+      {
+        title: "See every child.",
+        description: "Before planning the next lesson, the teacher will see how each child is doing with tones and how much each child understands.",
+      },
+      {
+        title: "Know where to help.",
+        description: "The teacher will know which child to sit with for tones, and which child is ready for a harder text.",
+      },
+      {
+        title: "A lesson ready to teach.",
+        description: "The teacher will open the workbook and find the steps of the lesson in order.",
+      },
+    ],
   },
   faq: {
     heading: "Frequently Asked Questions",
+    items: [
+      {
+        question: "How will a school use Zhongwen Advantage?",
+        answer: "The teacher will teach from the workbook, and students will practice the same lesson in the app. Thai primary schools start in the 2027 school year.",
+      },
+      {
+        question: "Where does a child with no Chinese begin?",
+        answer: "The workbook will give its instructions in Thai, and pinyin will help your students read the characters. They will start from something they know.",
+      },
+    ],
   },
   waitlist: {
     joinWaitlist: "Tell Us You Are Interested",
     description: "Zhongwen Advantage is planned for the 2027 school year.",
   },
   cta: {
-    heading: "Start Your Chinese Learning Journey",
+    heading: "Plan Your Chinese Classroom",
     description:
       "Put Zhongwen Advantage on your plan for the 2027 school year. Tell us what your teachers and students need.",
     buttons: {
@@ -79,21 +104,12 @@ export const th = {
       "สร้างบน Mastery Advantage เครื่องยนต์ที่ใช้ทฤษฎีปริภูมิความรู้และการทบทวนแบบ FSRS เพื่อจัดทำแผนที่ทักษะและกำหนดเวลาฝึกฝน",
   },
   eyebrows: {
-    levelMapping: "การจัดระดับ",
     interactiveLearning: "การเรียนรู้แบบโต้ตอบ",
     forEducators: "สำหรับนักการศึกษา",
     questions: "มีคำถาม?",
-    getStarted: "เริ่มต้นใช้งาน",
+    getStarted: "ปีการศึกษา 2570",
   },
   levelMapping: {
-    dualLevelLearning: "ระบบการเรียนรู้สองระดับ",
-    levelLabel: "ระดับ {level}",
-    mapsToHsk13: "เชื่อมโยงกับ HSK 1-3",
-    mapsToHsk46: "เชื่อมโยงกับ HSK 4-6",
-    aiProgression: "ความก้าวหน้าตามความเชี่ยวชาญ",
-    hskLevels: "ระดับ HSK",
-    hskLabel: "HSK {level}",
-    standardizedCertification: "ใบรับรองมาตรฐาน",
     alt: "การเขียนพู่กันจีนและสื่อการเรียนรู้",
     confidence: "เรียนภาษาจีนทีละขั้น",
     readingLibrary: "ห้องสมุดอ่านเสริม",
@@ -101,22 +117,56 @@ export const th = {
     culturalImmersion: "เนื้อหาการจุ่มวัฒนธรรม",
   },
   interactiveLearning: {
-    heading: "แบบฝึกหัดและแอปทำงานร่วมกัน",
+    heading: "หนังสือแบบฝึกหัดและแอปทำงานร่วมกัน",
     description:
-      "แผนคือจับคู่แบบฝึกหัดเล่มพิมพ์กับเวอร์ชันดิจิทัล เพื่อให้นักเรียนฝึกทั้งบนกระดาษและในแอป",
+      "หนังสือแบบฝึกหัดฉบับพิมพ์กับแอปจะมาคู่กัน นักเรียนจะได้ฝึกทั้งบนกระดาษและในแอป",
+    features: [
+      {
+        title: "อักษรจีนทุกตัวมีคำอ่านและคำแปลกำกับ",
+        description: "นักเรียนของคุณจะได้เรียนอักษรจีนพร้อมพินอินและคำแปลภาษาไทยในหนังสือแบบฝึกหัด แล้วทบทวนคำเดิมอีกครั้งในแอป",
+      },
+      {
+        title: "ฟังวรรณยุกต์ให้ชัด",
+        description: "บทอ่านทุกบทในแอปจะมีเสียงอ่าน นักเรียนของคุณจะได้ยินว่าแต่ละคำออกเสียงสูงต่ำอย่างไร",
+      },
+    ],
   },
   forEducators: {
     heading: "เครื่องมือสำหรับครู",
+    features: [
+      {
+        title: "เห็นเด็กทุกคนในชั้น",
+        description: "ก่อนเตรียมคาบต่อไป ครูจะเห็นว่าเด็กแต่ละคนทำเรื่องวรรณยุกต์ได้แค่ไหน และอ่านเข้าใจแค่ไหน",
+      },
+      {
+        title: "รู้ว่าควรช่วยตรงไหน",
+        description: "ครูจะรู้ว่าควรนั่งฝึกวรรณยุกต์กับใคร และใครพร้อมอ่านเรื่องที่ยากขึ้น",
+      },
+      {
+        title: "บทเรียนพร้อมสอน",
+        description: "ครูจะเปิดหนังสือแบบฝึกหัด แล้วพบขั้นตอนของบทเรียนเรียงไว้พร้อมสอน",
+      },
+    ],
   },
   faq: {
     heading: "คำถามที่พบบ่อย",
+    items: [
+      {
+        question: "โรงเรียนจะใช้ Zhongwen Advantage อย่างไร",
+        answer: "ครูจะสอนจากหนังสือแบบฝึกหัด แล้วนักเรียนจะฝึกบทเรียนเดียวกันต่อในแอป โรงเรียนประถมไทยเริ่มได้ในปีการศึกษา 2570",
+      },
+      {
+        question: "เด็กที่ไม่เคยเรียนภาษาจีนจะเริ่มจากตรงไหน",
+        answer: "คำสั่งในหนังสือแบบฝึกหัดจะเป็นภาษาไทย และจะมีพินอินช่วยอ่านอักษรจีน เด็กจึงเริ่มจากสิ่งที่คุ้นเคย",
+      },
+    ],
   },
   waitlist: {
     joinWaitlist: "บอกเราว่าคุณสนใจ",
     description: "Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2570",
   },
   cta: {
-    heading: "เริ่มต้นการเดินทางเรียนภาษาจีนของคุณ",
+    heading: "เตรียมห้องเรียนภาษาจีนของคุณ",
     description:
       "เพิ่ม Zhongwen Advantage ในแผนปีการศึกษา 2570 แล้วบอกเราว่าครูและนักเรียนของคุณต้องการอะไร",
     buttons: {
@@ -143,21 +193,12 @@ export const zh = {
       "基于 Mastery Advantage，该引擎使用知识空间理论和 FSRS 间隔重复来映射技能并安排练习。",
   },
   eyebrows: {
-    levelMapping: "级别映射",
     interactiveLearning: "互动学习",
     forEducators: "教育者专区",
     questions: "有问题吗？",
     getStarted: "立即开始",
   },
   levelMapping: {
-    dualLevelLearning: "双级学习系统",
-    levelLabel: "级别 {level}",
-    mapsToHsk13: "对应 HSK 1-3",
-    mapsToHsk46: "对应 HSK 4-6",
-    aiProgression: "基于掌握度的进阶",
-    hskLevels: "HSK 级别",
-    hskLabel: "HSK {level}",
-    standardizedCertification: "标准化认证",
     alt: "中国书法与学习材料",
     confidence: "一步一步学中文",
     readingLibrary: "广泛的阅读库",
@@ -168,12 +209,46 @@ export const zh = {
     heading: "练习册与应用协同",
     description:
       "计划将纸质练习册与数字版本配对，学生可在纸上和应用中练习。",
+    features: [
+      {
+        title: "Every character comes with its sound and meaning.",
+        description: "Your students will meet each character with its pinyin and Thai meaning in the workbook, then review the same words in the app.",
+      },
+      {
+        title: "Hear each tone.",
+        description: "Every reading passage in the app will have audio. Your students will hear how each word rises and falls.",
+      },
+    ],
   },
   forEducators: {
     heading: "为教师提供的工具",
+    features: [
+      {
+        title: "See every child.",
+        description: "Before planning the next lesson, the teacher will see how each child is doing with tones and how much each child understands.",
+      },
+      {
+        title: "Know where to help.",
+        description: "The teacher will know which child to sit with for tones, and which child is ready for a harder text.",
+      },
+      {
+        title: "A lesson ready to teach.",
+        description: "The teacher will open the workbook and find the steps of the lesson in order.",
+      },
+    ],
   },
   faq: {
     heading: "常见问题",
+    items: [
+      {
+        question: "How will a school use Zhongwen Advantage?",
+        answer: "The teacher will teach from the workbook, and students will practice the same lesson in the app. Thai primary schools start in the 2027 school year.",
+      },
+      {
+        question: "Where does a child with no Chinese begin?",
+        answer: "The workbook will give its instructions in Thai, and pinyin will help your students read the characters. They will start from something they know.",
+      },
+    ],
   },
   waitlist: {
     joinWaitlist: "告诉我们您感兴趣",

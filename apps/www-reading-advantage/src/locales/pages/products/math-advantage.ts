@@ -8,11 +8,6 @@ export const en = {
     heroAlt: "Interactive digital math learning environment",
     logoAlt: "Math Advantage Logo",
     problemGenerationAlt: "Math Advantage problem generation concept",
-    statsBenefits: {
-        fasterLearning: "Step-by-Step Learning",
-        confidenceBoost: "Build Confidence",
-        aiSupport: "Digital Support",
-    },
     keyFeatures: {
         heading: "Key Features",
         smartProblemGeneration: {
@@ -84,8 +79,6 @@ export const en = {
         subjectsCovered: "Subjects Covered",
         smartProblemGeneration: "Smart Problem Generation",
         benefits: "Benefits",
-        results: "Progress",
-        provenImpact: "What to Expect",
     },
 };
 
@@ -99,11 +92,6 @@ export const th = {
     heroAlt: "สภาพแวดล้อมการเรียนรู้คณิตศาสตร์ดิจิทัลแบบโต้ตอบ",
     logoAlt: "โลโก้ Math Advantage",
     problemGenerationAlt: "แนวคิดการสร้างโจทย์ของ Math Advantage",
-    statsBenefits: {
-        fasterLearning: "เรียนรู้ทีละขั้น",
-        confidenceBoost: "สร้างความมั่นใจ",
-        aiSupport: "การสนับสนุนดิจิทัล",
-    },
     keyFeatures: {
         heading: "คุณสมบัติเด่น",
         smartProblemGeneration: {
@@ -175,8 +163,6 @@ export const th = {
         subjectsCovered: "วิชาที่ครอบคลุม",
         smartProblemGeneration: "การสร้างโจทย์อัจฉริยะ",
         benefits: "ประโยชน์",
-        results: "ความก้าวหน้า",
-        provenImpact: "สิ่งที่คาดหวัง",
     },
 };
 
@@ -190,11 +176,6 @@ export const zh = {
     heroAlt: "交互式数字数学学习环境",
     logoAlt: "Math Advantage 标志",
     problemGenerationAlt: "Math Advantage 题目生成概念",
-    statsBenefits: {
-        fasterLearning: "循序渐进学习",
-        confidenceBoost: "建立信心",
-        aiSupport: "数字支持",
-    },
     keyFeatures: {
         heading: "主要功能",
         smartProblemGeneration: {
@@ -266,7 +247,5 @@ export const zh = {
         subjectsCovered: "涵盖科目",
         smartProblemGeneration: "智能题目生成",
         benefits: "优势",
-        results: "进度",
-        provenImpact: "可期待的内容",
     },
 };
