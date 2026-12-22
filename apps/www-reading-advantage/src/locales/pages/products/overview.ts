@@ -30,7 +30,7 @@ export const en = {
             gradeRange: "Families, direct",
             description: "A tutor-led class network. A local tutor teaches one workbook in each class package, from 3,000 baht. On sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2.",
             ctaLabel: "Explore Tutor Advantage",
-            imageAlt: "Tutor Advantage app showing a vocabulary flashcard for the word neighbour",
+            imageAlt: "Tutor Advantage app showing a vocabulary flashcard for the word dolphin",
         },
     },
     cta: {
@@ -70,7 +70,7 @@ export const th = {
             gradeRange: "สำหรับครอบครัว (ซื้อโดยตรง)",
             description: "เครือข่ายคลาสที่สอนโดยติวเตอร์ ติวเตอร์ในพื้นที่สอนหนึ่งเวิร์กบุ๊กในแต่ละแพ็กเกจคลาส ราคาเริ่มต้น 3,000 บาท วางจำหน่ายแล้ว: Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 2",
             ctaLabel: "ทำความรู้จัก Tutor Advantage",
-            imageAlt: "แอป Tutor Advantage แสดงบัตรคำศัพท์ของคำว่า neighbour",
+            imageAlt: "แอป Tutor Advantage แสดงบัตรคำศัพท์ของคำว่า dolphin",
         },
     },
     cta: {
@@ -110,7 +110,7 @@ export const zh = {
             gradeRange: "家庭直接购买",
             description: "由导师授课的班级网络。每个课程包由本地导师讲授一本练习册，3,000 泰铢起。在售：Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 2。",
             ctaLabel: "了解 Tutor Advantage",
-            imageAlt: "Tutor Advantage 应用中的单词卡，显示单词 neighbour",
+            imageAlt: "Tutor Advantage 应用中的单词卡，显示单词 dolphin",
         },
     },
     cta: {

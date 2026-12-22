@@ -21,7 +21,7 @@ export const en = {
     ],
     joinButton: "Join Our Network",
     joinCaption: "Class packages for families start from 3,000 baht.",
-    imageAlt: "Tutor Advantage app showing a vocabulary flashcard for the word neighbour"
+    imageAlt: "Tutor Advantage app showing a vocabulary flashcard for the word dolphin"
 }
 
 export const th = {
@@ -47,7 +47,7 @@ export const th = {
     ],
     joinButton: "เข้าร่วมเครือข่ายของเรา",
     joinCaption: "แพ็กเกจคลาสสำหรับครอบครัวเริ่มต้น 3,000 บาท",
-    imageAlt: "แอป Tutor Advantage แสดงบัตรคำศัพท์ของคำว่า neighbour"
+    imageAlt: "แอป Tutor Advantage แสดงบัตรคำศัพท์ของคำว่า dolphin"
 }
 
 export const zh = {
@@ -73,5 +73,5 @@ export const zh = {
     ],
     joinButton: "加入我们的网络",
     joinCaption: "面向家庭的课程包 3,000 泰铢起",
-    imageAlt: "Tutor Advantage 应用中的单词卡，显示单词 neighbour"
+    imageAlt: "Tutor Advantage 应用中的单词卡，显示单词 dolphin"
 }
