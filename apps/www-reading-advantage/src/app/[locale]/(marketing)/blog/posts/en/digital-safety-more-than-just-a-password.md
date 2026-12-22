@@ -31,7 +31,7 @@ AI-generated content has become so sophisticated that even adults struggle to di
 
 **Social engineering has gone digital.** Scammers now research children's social media profiles to create devastatingly personalized phishing attempts. They know your child's favorite sports team, their teacher's name, their upcoming school trip. Information that once seemed harmless—shared widely and publicly—now becomes ammunition for sophisticated manipulation attempts.
 
-These aren't rare, edge-case scenarios. Our partner schools across Bangkok, Chiang Mai, and Phuket report increasing incidents of students encountering some form of AI-manipulated content or social engineering attempts weekly.
+These aren't rare, edge-case scenarios.
 
 ## Why Passwords Alone Won't Keep Them Safe
 
