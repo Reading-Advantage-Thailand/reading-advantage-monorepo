@@ -8,9 +8,10 @@
  * question: does a reader see the photos at every width?
  *
  * A photo is a raster image that passes these rules:
- * - an empty alt, `aria-hidden="true"`, or an ancestor with `aria-hidden="true"`
- *   marks a decorative image; it is not a photo (the home `texture-warm`
- *   background);
+ * - an empty alt marks a decorative image, except the hero file that the page
+ *   target names; `aria-hidden="true"`, or an ancestor with `aria-hidden="true"`,
+ *   also marks a decorative image. A decorative image is not a photo (the home
+ *   `texture-warm` background);
  * - an SVG file, a file under `/media/brand/` (brand logos), or an alt that
  *   names a logo, an icon, or a QR code marks a logo or an icon; it is not a
  *   photo;
@@ -125,10 +126,12 @@ const MAX_TEXT_OVERLAP_PERCENT = 10;
 /**
  * Marks every photo on the current page so later steps can find it again.
  * @param page The Playwright page.
+ * @param heroSrc The hero file of the page target. It counts with an empty alt.
  * @returns The photo descriptions and the broken images of the page main content.
  */
 async function markPhotos(
   page: Page,
+  heroSrc?: string,
 ): Promise<{ photos: PagePhoto[]; brokenImages: string[] }> {
   await page.addStyleTag({
     content: `
@@ -142,12 +145,13 @@ async function markPhotos(
     `,
   });
 
-  return page.evaluate((tutorLogoSelector) => {
+  return page.evaluate(({ tutorLogoSelector, heroSrc }) => {
     const isPhotoElement = (img: HTMLImageElement): boolean => {
       const src = img.currentSrc || img.src || "";
       if (src === "") return false;
       const alt = (img.getAttribute("alt") ?? "").trim();
-      if (alt === "") return false;
+      const isNamedHero = heroSrc !== undefined && src.includes(heroSrc);
+      if (alt === "" && !isNamedHero) return false;
       if (img.getAttribute("aria-hidden") === "true") return false;
       if (img.closest('[aria-hidden="true"]') !== null) return false;
       if (/\.svg(\?|#|$)/i.test(src)) return false;
@@ -202,7 +206,7 @@ async function markPhotos(
       });
     }
     return { photos, brokenImages };
-  }, TUTOR_SECTION_LOGO_SELECTOR);
+  }, { tutorLogoSelector: TUTOR_SECTION_LOGO_SELECTOR, heroSrc });
 }
 
 /** The measured state of one photo. */
@@ -509,12 +513,14 @@ async function measureTextOverlap(
 /**
  * Measures every photo of the current page.
  * @param page The Playwright page.
+ * @param heroSrc The hero file of the page target. It counts with an empty alt.
  * @returns The measured photos and the broken images of the page main content.
  */
 async function measurePagePhotos(
   page: Page,
+  heroSrc?: string,
 ): Promise<{ photos: MeasuredPhoto[]; brokenImages: string[] }> {
-  const { photos, brokenImages } = await markPhotos(page);
+  const { photos, brokenImages } = await markPhotos(page, heroSrc);
   const measured: MeasuredPhoto[] = [];
   for (const photo of photos) {
     measured.push({ ...photo, ...(await measurePhoto(page, photo.mark)) });
@@ -710,7 +716,10 @@ test.describe("www marketing photos", () => {
           }, testInfo) => {
             test.setTimeout(150_000);
             await openPage(page, locale, target);
-            const { photos, brokenImages } = await measurePagePhotos(page);
+            const { photos, brokenImages } = await measurePagePhotos(
+              page,
+              target.heroSrc,
+            );
             const counted = photos.filter(isPhotoSize);
             const problems = [...brokenImages, ...photoProblems(photos, counted)];
 
