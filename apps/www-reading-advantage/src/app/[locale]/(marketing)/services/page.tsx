@@ -170,7 +170,7 @@ export default async function Services() {
 
                   {/* Content */}
                   <div className="p-8">
-                    {service.status ? (
+                    {service.status && service.statusBadge ? (
                       <div className="inline-flex items-center gap-2 bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-sm font-bold mb-4">
                         <Calendar className="w-4 h-4" />
                         {service.status}
@@ -180,6 +180,13 @@ export default async function Services() {
                     <h3 className="text-2xl font-bold text-slate-900 mb-4 whitespace-pre-line">
                       {service.name}
                     </h3>
+
+                    {/* A benefit line is a sentence, so it gets no status pill. */}
+                    {service.status && !service.statusBadge ? (
+                      <p className="mb-4 font-semibold leading-relaxed text-sky-800">
+                        {service.status}
+                      </p>
+                    ) : null}
 
                     <p className="text-site-body mb-6 leading-relaxed">
                       {service.description}

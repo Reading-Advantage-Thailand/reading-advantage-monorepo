@@ -16,7 +16,7 @@ vi.mock("@/lib/seo", async () => {
   };
 });
 
-import { buildMarketingMetadata } from "@/lib/seo";
+import { buildMarketingMetadata, SITE_DESCRIPTION } from "@/lib/seo";
 
 const APP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const SITE_ORIGIN = "https://reading-advantage.com";
@@ -88,7 +88,7 @@ const COMPLETED_ROUTE_METADATA = [
     load: () => import("@/app/[locale]/(marketing)/case-studies/page"),
     expected: (messages: LocaleMessages) => ({
       title: messages.pages.caseStudies.hero.title,
-      description: messages.pages.caseStudies.hero.description,
+      description: SITE_DESCRIPTION,
     }),
   },
   {

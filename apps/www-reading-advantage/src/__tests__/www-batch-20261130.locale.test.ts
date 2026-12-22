@@ -43,12 +43,6 @@ const LAUNCH = [
     old: { en: "It launches on 30 November 2026", th: "เปิดตัววันที่ 30 พฤศจิกายน 2569" },
   },
   {
-    key: "pages.products.storytimeAdvantage.hero.comingSoon",
-    en: "Available now",
-    th: "เปิดให้ใช้งานแล้ว",
-    old: { en: "Launches 30 November 2026", th: "เปิดตัววันที่ 30 พฤศจิกายน 2569" },
-  },
-  {
     key: "pages.products.storytimeAdvantage.cta.description",
     en: "The app is available now. Ask us on LINE OA for the steps to join Storytime Advantage with your family or class.",
     th: "แอปเปิดให้ใช้งานแล้ว สอบถามขั้นตอนการเข้าร่วม Storytime Advantage สำหรับครอบครัวหรือชั้นเรียนของคุณได้ทาง LINE OA",
@@ -66,24 +60,6 @@ const LAUNCH = [
     th: "ภาษาอังกฤษสำหรับอนุบาล 2 ถึง ป.2 หน่วยการเรียนรู้แรกพร้อมใช้งานแล้ว",
     old: { en: "the first unit launches on 30 November 2026", th: "หน่วยการเรียนรู้แรกเปิดตัววันที่ 30 พฤศจิกายน 2569" },
   },
-  {
-    key: "components.products.b2bSolutions.products.storytimeAdvantage.badge",
-    en: "Available now",
-    th: "พร้อมใช้งานแล้ว",
-    old: { en: "Launches 30 November 2026", th: "เปิดตัววันที่ 30 พฤศจิกายน 2569" },
-  },
-  {
-    key: "pages.home.v2.products.storytimePreparingLabel",
-    en: "Available now",
-    th: "พร้อมใช้งานแล้ว",
-    old: { en: "Launches 30 November 2026", th: "เปิดตัววันที่ 30 พฤศจิกายน 2569" },
-  },
-  {
-    key: "pages.home.suite.description",
-    en: "Primary Advantage, Reading Advantage, and CodeCamp Advantage are live. Mastery Advantage runs in CodeCamp Advantage and is entering Primary Advantage through tagged content. In the 2027 school year, Thai primary schools open Science Advantage, Math Advantage, and Zhongwen Advantage: workbooks and apps. STEM Advantage is planned. The first Storytime Advantage unit is available now.",
-    th: "Primary Advantage, Reading Advantage และ CodeCamp Advantage เปิดใช้งานแล้ว Mastery Advantage ทำงานอยู่ใน CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage ผ่านเนื้อหาที่ติดแท็ก Science, Math, Zhongwen และ STEM Advantage อยู่ในแผนงาน หน่วยการเรียนรู้แรกของ Storytime Advantage พร้อมใช้งานแล้ว",
-    old: { en: "The first Storytime Advantage unit launches on 30 November 2026", th: "หน่วยการเรียนรู้แรกของ Storytime Advantage เปิดตัววันที่ 30 พฤศจิกายน 2569" },
-  },
 ] as const;
 
 describe("www batch 2026-11-30, storytime launch day", () => {
@@ -100,27 +76,24 @@ describe("www batch 2026-11-30, storytime launch day", () => {
   it("shows the English launch lines on the zh storytime page through the spread", () => {
     for (const key of [
       "pages.products.storytimeAdvantage.metadata.description",
-      "pages.products.storytimeAdvantage.hero.comingSoon",
       "pages.products.storytimeAdvantage.cta.description",
     ]) {
       expect(read("zh", key)).toBe(read("en", key));
     }
   });
 
-  it("holds the English launch line in the zh navigation, badge, and preparing label", () => {
+  it("holds the English launch line in the zh navigation", () => {
     expect(read("zh", "components.common.navigation.itemsDescription.storytimeAdvantage")).toBe(
       "English for Anuban 2 to P2; the first unit is available now",
     );
-    expect(read("zh", "components.products.b2bSolutions.products.storytimeAdvantage.badge")).toBe("Available now");
-    expect(read("zh", "pages.home.v2.products.storytimePreparingLabel")).toBe("Available now");
   });
 
-  it("keeps the zh overview line and the merged zh suite line in Chinese", () => {
+  it("keeps the zh overview line and the zh suite line in Chinese", () => {
     expect(read("zh", "pages.products.overview.gradeBands.storytime.description")).toBe(
       "Storytime Advantage 是面向 Anuban 2 至 P2 的英语课程。每周有一个发音、一首歌和两本书。",
     );
     expect(read("zh", "pages.home.suite.description")).toBe(
-      "Primary Advantage、Reading Advantage 和 CodeCamp Advantage 已上线。Mastery Advantage 在 CodeCamp Advantage 中运行，并通过带标签的内容进入 Primary Advantage。在2027学年，泰国小学开设 Science Advantage、Math Advantage 和 Zhongwen Advantage，配套练习册和应用。",
+      "在2027学年，泰国小学开设 Science Advantage、Math Advantage 和 Zhongwen Advantage，配套练习册和应用。",
     );
   });
 

@@ -1,6 +1,5 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BlogTags } from "@/components/blog/blog-tags";
 import { BlogCard } from "@/components/blog/blog-card";
 import type { BlogListItem } from "@/types/blog";
 import { computedForElement } from "./fixtures/real-css";
@@ -113,7 +112,7 @@ function findMobileOverflowFailures(
 }
 
 describe("Final Phase 4 browser regression contracts", () => {
-  it("detects overflow in the real article tag and related card structures", async () => {
+  it("draws no tag in the related card, so no tag can overflow (P2.8)", async () => {
     Object.defineProperty(window, "innerWidth", {
       configurable: true,
       value: 390,
@@ -129,15 +128,11 @@ describe("Final Phase 4 browser regression contracts", () => {
       coverImage: "/images/related-article.jpg",
     };
     const card = await BlogCard({ post, locale: "en" });
-    const rendered = render(
-      <>
-        <BlogTags tags={[longTag]} />
-        {card}
-      </>,
-    );
-    const failures = findMobileOverflowFailures(rendered.container, [longTag]);
+    const rendered = render(card);
 
-    expect(failures).toEqual([]);
+    expect(rendered.container.textContent).toContain(post.title);
+    expect(rendered.container.textContent).not.toContain(longTag);
+    expect(findMobileOverflowFailures(rendered.container, [longTag])).toEqual([]);
   });
 
   it("catches the observed 490px counterexample across all overflow classes", () => {

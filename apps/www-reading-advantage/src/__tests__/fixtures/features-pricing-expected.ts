@@ -56,7 +56,7 @@ export const FEATURES_ENTRIES: FixtureEntry[] = [
   { id: "TH-FP-27", label: `Science Math Zhongwen card status`, en: `Your school opens three subjects in the 2027 school year.`, th: `โรงเรียนของคุณเปิดสอนสามวิชาในปีการศึกษา 2027` },
   { id: "TH-FP-28", label: `Science Math Zhongwen card body`, en: `Each subject is planned as an app with printed workbooks, built on the Primary Advantage base.`, th: `เราวางแผนให้แต่ละวิชาเป็นแอปที่ใช้คู่กับเวิร์กบุ๊กฉบับพิมพ์ โดยพัฒนาต่อยอดจากพื้นฐานของ Primary Advantage` },
   { id: "TH-FP-29", label: `S3 heading`, en: `One engine, growing across the curriculum`, th: `หนึ่งเอนจินที่เติบโตไปพร้อมกับหลักสูตร` },
-  { id: "TH-FP-30", label: `S3 body`, en: `Mastery Advantage combines Knowledge Space Theory and FSRS spaced repetition. It runs in production in CodeCamp Advantage and is entering Primary Advantage through tagged content.`, th: `Mastery Advantage ผสานทฤษฎีพื้นที่ความรู้ (Knowledge Space Theory) กับระบบทบทวนแบบเว้นระยะ FSRS ปัจจุบันใช้งานจริงใน CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage ผ่านเนื้อหาที่ติดแท็กข้อมูล` },
+  { id: "TH-FP-30", label: `S3 body`, en: `Mastery Advantage combines Knowledge Space Theory and FSRS spaced repetition.`, th: `Mastery Advantage ผสานทฤษฎีพื้นที่ความรู้ (Knowledge Space Theory) กับระบบทบทวนแบบเว้นระยะ FSRS` },
   { id: "TH-FP-31", label: `S4 heading`, en: `The book stays in the lesson`, th: `เวิร์กบุ๊กยังเป็นส่วนหนึ่งของทุกบทเรียน` },
   { id: "TH-FP-32", label: `S4 body 1`, en: `Blended Learning means printed workbooks and the digital app. Each workbook has 14 lessons and its own digital twin.`, th: `Blended Learning คือการเรียนด้วยเวิร์กบุ๊กฉบับพิมพ์ควบคู่กับแอปดิจิทัล เวิร์กบุ๊กแต่ละเล่มมี 14 บทเรียน และมีแอปที่ทำงานคู่กัน` },
   { id: "TH-FP-33", label: `S4 body 2`, en: `Your teacher leads the class. The app supports the learning experience.`, th: `ครูเป็นผู้นำชั้นเรียน ส่วนแอปช่วยสนับสนุนการเรียนรู้` },
@@ -109,7 +109,6 @@ export const PRICING_ENTRIES: FixtureEntry[] = [
   { id: "TH-FP-79", label: `S7 heading`, en: `For families, learning happens with a local tutor`, th: `ครอบครัวเรียนรู้ไปกับติวเตอร์ในพื้นที่` },
   { id: "TH-FP-80", label: `S7 body`, en: `A Tutor Advantage class package includes one printed workbook and about 22–23 hours with a local tutor. Packages start at 3,000 baht and adapt to the market.`, th: `แพ็กเกจคลาสของ Tutor Advantage ประกอบด้วยเวิร์กบุ๊กฉบับพิมพ์หนึ่งเล่ม และเวลาเรียนกับติวเตอร์ในพื้นที่ประมาณ 22–23 ชั่วโมง แพ็กเกจเริ่มต้นที่ 3,000 บาท และราคาอาจปรับตามตลาด` },
   { id: "TH-FP-81", label: `S7 button`, en: `Explore Tutor Advantage`, th: `ดูเพิ่มเติมเกี่ยวกับ Tutor Advantage` },
-  { id: "TH-FP-82", label: `S8 body`, en: `A fuller service is in planning; we will share it when it is ready.`, th: `บริการที่ครบขึ้นอยู่ระหว่างการวางแผน เราจะแจ้งให้ทราบเมื่อพร้อม` },
   { id: "TH-FP-83", label: `S9 heading`, en: `Questions about school and family pricing`, th: `คำถามเกี่ยวกับราคาสำหรับโรงเรียนและครอบครัว` },
   { id: "TH-FP-84", label: `S9 Q1`, en: `Q: What counts as a subject?`, th: `วิชาใดบ้างที่นับรวมในราคา?` },
   { id: "TH-FP-85", label: `S9 A1`, en: `A: Each subject counts once toward the per-student yearly total. English counts once, through the one English program of that grade. Science Advantage, Math Advantage and Zhongwen Advantage are planned for the 2027 school year.`, th: `วิชาแต่ละวิชาในหลักสูตรของโรงเรียนนับรวมหนึ่งครั้งในราคารายปีต่อนักเรียนหนึ่งคน วิชาภาษาอังกฤษนับหนึ่งครั้งผ่านโปรแกรมภาษาอังกฤษประจำชั้นนั้น ส่วน Science Advantage, Math Advantage และ Zhongwen Advantage วางแผนไว้สำหรับปีการศึกษา 2027` },
@@ -140,8 +139,8 @@ export const PRICING_META = {
 
 /** managed-service roadmap.description pair (TH-FP-95, spec section 5). */
 export const MANAGED_ROADMAP = {
-  en: `Our school programs bring printed workbooks and digital apps together. A fuller service is in planning; we will share it when it is ready.`,
-  th: `โปรแกรมสำหรับโรงเรียนของเราใช้เวิร์กบุ๊กฉบับพิมพ์ควบคู่กับแอปดิจิทัล บริการที่ครบขึ้นอยู่ระหว่างการวางแผน เราจะแจ้งให้ทราบเมื่อพร้อม`,
+  en: `Our school programs bring printed workbooks and digital apps together.`,
+  th: `โปรแกรมสำหรับโรงเรียนของเราใช้เวิร์กบุ๊กฉบับพิมพ์ควบคู่กับแอปดิจิทัล`,
 };
 
 /** Price-table columns (TH-FP-61), split on " | ". */
@@ -197,7 +196,7 @@ export const REMOVED_STRINGS: string[] = [
 
 /** Scope guards (AC-8): literal values at master 4da73415d that stay unchanged. */
 export const ZH_MANAGED_SERVICE_DESCRIPTION =
-  "我们的学校项目将纸质练习册与数字应用结合。更完整的服务正在规划中，准备就绪后我们会公布。";
+  "我们的学校项目将纸质练习册与数字应用结合。";
 export const HEADER_LABELS = {
   enFeatures: "Features",
   enPricing: "Pricing",

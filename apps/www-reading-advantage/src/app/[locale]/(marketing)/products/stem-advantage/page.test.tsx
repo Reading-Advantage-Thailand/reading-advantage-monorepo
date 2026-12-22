@@ -13,10 +13,10 @@ describe("StemAdvantage", () => {
     expect(screen.getByTestId("grade-timeline")).toBeInTheDocument();
   });
 
-  it("renders oversized stat callout", async () => {
+  it("renders no oversized stat callout (release 2 row P2.7)", async () => {
     const ui = await StemAdvantage({ params: Promise.resolve({ locale: "en" }) } as never);
     render(ui);
-    expect(screen.getByTestId("oversized-stat")).toBeInTheDocument();
+    expect(screen.queryByTestId("oversized-stat")).toBeNull();
   });
 
   it("renders overlapping section", async () => {

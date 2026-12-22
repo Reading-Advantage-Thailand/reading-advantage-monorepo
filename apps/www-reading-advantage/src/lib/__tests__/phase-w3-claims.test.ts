@@ -195,10 +195,9 @@ describe("1A — Product count", () => {
     expect(countMatches([...HOME_LEAVES, ...MASTERY_LEAVES], banned)).toBe(0);
   });
 
-  it("positive control: a truthful count string is present", () => {
-    const truthful =
-      /four products|4 products|one engine, four|live in CodeCamp Advantage/gi;
-    expect(truthful.test(lines([...HOME_LEAVES, ...MASTERY_LEAVES]))).toBe(true);
+  it("positive control: the family headline is present", () => {
+    const headline = /One family of books and apps\./;
+    expect(headline.test(lines([...HOME_LEAVES, ...MASTERY_LEAVES]))).toBe(true);
   });
 });
 
@@ -292,9 +291,10 @@ describe("1E — Placeholder case studies", () => {
     expect(helper.audit(claims).placeholderCaseStudyCount).toBe(0);
   });
 
-  it("positive control: case-studies page keeps illustrative framing", () => {
+  it("has no illustrative scenario left (release 2 row P2.4)", () => {
     const illustrative = /illustrative examples|illustrative scenarios|examples from schools/gi;
-    expect(illustrative.test(lines(CASE_LEAVES))).toBe(true);
+    expect(illustrative.test(lines(CASE_LEAVES))).toBe(false);
+    expect(lines(CASE_LEAVES)).toContain("Case Studies");
   });
 });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import en from "@/locales/en";
 import th from "@/locales/th";
@@ -87,12 +87,6 @@ const ROW_B = [
     old: { en: "The first unit is being prepared.", th: "กำลังจัดเตรียมหน่วยการเรียนรู้แรก" },
   },
   {
-    key: "pages.products.storytimeAdvantage.hero.comingSoon",
-    en: "Available now",
-    th: "เปิดให้ใช้งานแล้ว",
-    old: { en: "In Preparation", th: "กำลังจัดเตรียม" },
-  },
-  {
     key: "pages.products.storytimeAdvantage.cta.description",
     en: "The app is available now. Ask us on LINE OA for the steps to join Storytime Advantage with your family or class.",
     th: "แอปเปิดให้ใช้งานแล้ว สอบถามขั้นตอนการเข้าร่วม Storytime Advantage สำหรับครอบครัวหรือชั้นเรียนของคุณได้ทาง LINE OA",
@@ -106,24 +100,6 @@ const ROW_B = [
     en: "English for Anuban 2 to P2; the first unit is available now",
     th: "ภาษาอังกฤษสำหรับอนุบาล 2 ถึง ป.2 หน่วยการเรียนรู้แรกพร้อมใช้งานแล้ว",
     old: { en: "the first unit is being prepared", th: "กำลังจัดเตรียมหน่วยการเรียนรู้แรก" },
-  },
-  {
-    key: "components.products.b2bSolutions.products.storytimeAdvantage.badge",
-    en: "Available now",
-    th: "พร้อมใช้งานแล้ว",
-    old: { en: "First unit being prepared", th: "กำลังจัดเตรียมหน่วยแรก" },
-  },
-  {
-    key: "pages.home.v2.products.storytimePreparingLabel",
-    en: "Available now",
-    th: "พร้อมใช้งานแล้ว",
-    old: { en: "First unit being prepared", th: "กำลังจัดเตรียมหน่วยแรก" },
-  },
-  {
-    key: "pages.home.suite.description",
-    en: "Primary Advantage, Reading Advantage, and CodeCamp Advantage are live. Mastery Advantage runs in CodeCamp Advantage and is entering Primary Advantage through tagged content. In the 2027 school year, Thai primary schools open Science Advantage, Math Advantage, and Zhongwen Advantage: workbooks and apps. STEM Advantage is planned. The first Storytime Advantage unit is available now.",
-    th: "Primary Advantage, Reading Advantage และ CodeCamp Advantage เปิดใช้งานแล้ว Mastery Advantage ทำงานอยู่ใน CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage ผ่านเนื้อหาที่ติดแท็ก Science, Math, Zhongwen และ STEM Advantage อยู่ในแผนงาน หน่วยการเรียนรู้แรกของ Storytime Advantage พร้อมใช้งานแล้ว",
-    old: { en: "The first Storytime Advantage unit is being prepared.", th: "กำลังจัดเตรียมหน่วยการเรียนรู้แรกของ Storytime Advantage" },
   },
   {
     key: "pages.products.overview.gradeBands.storytime.description",
@@ -186,7 +162,6 @@ describe("www batch 2026-11-16, row B", () => {
     for (const key of [
       "pages.products.storytimeAdvantage.metadata.description",
       "pages.products.storytimeAdvantage.hero.description",
-      "pages.products.storytimeAdvantage.hero.comingSoon",
       "pages.products.storytimeAdvantage.cta.description",
     ]) {
       expect(read("zh", key)).toBe(read("en", key));
@@ -303,10 +278,9 @@ describe("www batch 2026-11-16, product detail pages (PM decision)", () => {
 
 describe("www batch 2026-11-16, the science mockup SVGs", () => {
   it.each(["ra-marketing-science-advantage.svg", "ra-marketing-science-advantage-th.svg"])(
-    "holds no GSE label in %s",
+    "%s left the site with its panel (release 2 row P2.7)",
     (name) => {
-      const svg = readFileSync(resolve(process.cwd(), "public/marketing", name), "utf8");
-      expect(svg).not.toContain("GSE");
+      expect(existsSync(resolve(process.cwd(), "public/marketing", name))).toBe(false);
     },
   );
 });

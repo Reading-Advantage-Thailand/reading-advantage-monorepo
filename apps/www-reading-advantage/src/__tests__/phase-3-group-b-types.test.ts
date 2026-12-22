@@ -88,6 +88,14 @@ const PICTURED_PRODUCT_KEYS: readonly string[] = [
   "storytimeAdvantage",
 ];
 
+/** The status badges left the live products (release 2 row P2.10). */
+const ROADMAP_BADGE_KEYS: readonly string[] = [
+  "scienceAdvantage",
+  "mathAdvantage",
+  "zhongwenAdvantage",
+  "stemAdvantage",
+];
+
 const EXPECTED_B2B_KEYS = [
   ...B2B_RENDER_ORDER.flatMap((productKey) => [
     `products.${productKey}.title`,
@@ -98,16 +106,13 @@ const EXPECTED_B2B_KEYS = [
     ...(PICTURED_PRODUCT_KEYS.includes(productKey)
       ? [`products.${productKey}.imageAlt`]
       : []),
-    `products.${productKey}.badge`,
+    ...(ROADMAP_BADGE_KEYS.includes(productKey)
+      ? [`products.${productKey}.badge`]
+      : []),
   ]),
   "title",
   "description",
-  ...B2B_RENDER_ORDER.flatMap((productKey) => [
-    "cta.learnMore",
-    ...(productKey === "readingAdvantage"
-      ? ["seeSuccessStories", "description"]
-      : []),
-  ]),
+  ...B2B_RENDER_ORDER.map(() => "cta.learnMore"),
 ];
 
 type AssertionIssue = {
@@ -319,7 +324,7 @@ describe("Phase 3 Group B locale contracts", () => {
         const product =
           messages.components.products.b2bSolutions.products[productKey];
         expect(product.title).toBeTruthy();
-        expect(product.badge).toBeTruthy();
+        expect("badge" in product).toBe(ROADMAP_BADGE_KEYS.includes(productKey));
         expect(product.gradeRange).toBeTruthy();
         expect(Object.keys(product.features)).toEqual(
           productKey === "storytimeAdvantage" ? ["0", "3"] : ["0", "1", "2", "3"],

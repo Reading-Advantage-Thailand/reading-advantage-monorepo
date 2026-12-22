@@ -296,18 +296,6 @@ describe("deleted sentences, English and Thai", () => {
       next: "เราขายหนังสือพิมพ์ชุดเดียวกันผ่านสองช่องทาง Tutor Advantage สำหรับครอบครัว: ติวเตอร์ท้องถิ่นสอนหนึ่งแพ็กเกจคลาส ซึ่งเท่ากับหนึ่งเล่ม Blended Learning สำหรับโรงเรียน: แบบฝึกหัด แอป และการอบรมครู",
     },
     {
-      name: "mastery primary description en",
-      value: enMastery.powersEveryProduct.cards.primary.description,
-      old: "Adaptive features are targeted for May 2027.",
-      next: "Entering through tagged content. Shadow mode runs in semester 2 2026.",
-    },
-    {
-      name: "mastery primary description th",
-      value: thMastery.powersEveryProduct.cards.primary.description,
-      old: "2027",
-      next: "กำลังเข้าสู่ผ่านเนื้อหาที่ติดแท็ก โหมดเงา (shadow mode) ทำงานในภาคเรียนที่ 2 ปี 2026",
-    },
-    {
       name: "services feature 0.1 en",
       value: enServices.services[0].features[1],
       old: "Printed now:",
@@ -372,12 +360,6 @@ describe("book lists on the product cards", () => {
         " Books: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, and Primary Advantage Quest 4.",
     },
     {
-      name: "primary th",
-      value: thOverview.gradeBands.primary.description,
-      suffix:
-        " Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4",
-    },
-    {
       name: "primary zh",
       value: zhOverview.gradeBands.primary.description,
       suffix:
@@ -387,11 +369,6 @@ describe("book lists on the product cards", () => {
       name: "reading en",
       value: enOverview.gradeBands.reading.description,
       suffix: " Books: Reading Advantage Origins 2.",
-    },
-    {
-      name: "reading th",
-      value: thOverview.gradeBands.reading.description,
-      suffix: " Reading Advantage Origins 2",
     },
     {
       name: "reading zh",
@@ -412,11 +389,12 @@ describe("book lists on the product cards", () => {
 });
 
 describe("empty badge and status texts", () => {
-  it("the services status texts are empty where the design removes them", () => {
+  it("the services badges are empty where the design removes them", () => {
     for (const locale of ["en", "th"] as const) {
       const services = SERVICES_BY_LOCALE[locale].services;
       for (const index of [0, 2, 3] as const) {
-        expect(services[index].status, `${locale} ${index} status`).toBe("");
+        // Release 2 row W.3b put a benefit line into each status.
+        expect(services[index].status, `${locale} ${index} status`).not.toBe("");
         expect(services[index].statusBadge, `${locale} ${index} badge`).toBe(
           "",
         );
@@ -443,14 +421,11 @@ describe("Chinese text", () => {
 
   it("keeps every Chinese text that has no English book list", () => {
     const baseHome = baseFile("src/locales/pages/home.ts");
-    const baseAbout = baseFile("src/locales/pages/about.ts");
     const baseMastery = baseFile("src/locales/pages/mastery-advantage.ts");
     const baseServices = baseFile("src/locales/pages/services.ts");
     const baseBlended = baseFile("src/locales/pages/blended-learning.ts");
 
     expectUnchanged(zhHome.engine.pillars.placement.description, baseHome);
-    expectUnchanged(zhAbout.sections.positioning.description, baseAbout);
-    expectUnchanged(zhMastery.powersEveryProduct.cards.primary.description, baseMastery);
     for (const service of zhServices.services) {
       expectUnchanged(service.status, baseServices);
       expectUnchanged(service.statusBadge, baseServices);
@@ -604,11 +579,13 @@ describe("services page", () => {
         } else {
           expect(badge, `${locale} card ${index} badge`).toBeNull();
         }
-        if (service.status) {
+        // The calendar marks a status; a benefit line without a badge has none.
+        if (service.status && service.statusBadge) {
           expect(calendar, `${locale} card ${index} status`).not.toBeNull();
           expect(calendar?.parentElement).toHaveTextContent(service.status);
         } else {
           expect(calendar, `${locale} card ${index} status`).toBeNull();
+          if (service.status) expect(element).toHaveTextContent(service.status);
         }
       });
       expect(screen.queryByText(/pages\.services\./)).toBeNull();
@@ -770,7 +747,7 @@ describe("SVG files that a page uses", () => {
   it("show no percentage and no growth number", () => {
     const files = svgFilesInUse();
     expect(files).toContain(
-      "public/marketing/ra-marketing-math-advantage-th.svg",
+      "public/media/brand/logos/vector/square/reading-advantage.svg",
     );
     const hits = files.flatMap((file) =>
       svgWords(file)

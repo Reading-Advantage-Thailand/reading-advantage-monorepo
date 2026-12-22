@@ -237,11 +237,6 @@ const LIMITS = [
     en: "Planned",
     th: "อยู่ในแผน",
   },
-  {
-    key: "pages.masteryAdvantage.powersEveryProduct.cards.reading.description",
-    en: "Rolling out to all of our products.",
-    th: "กำลังทยอยนำไปใช้กับผลิตภัณฑ์ทั้งหมดของเรา",
-  },
 ] as const;
 
 /** File line 56 (2026-11-12): the Managed Service condition goes. FP1 replaces the pricingTable, roadmap.description and trustSignals entries. */
@@ -314,12 +309,12 @@ describe("www batch 2026-11-19, limit words go (file line 55)", () => {
     expect(read("th", key)).toBe(thLine);
   });
 
-  it("removes the reading status label in en and th", () => {
-    expect(read("en", "pages.masteryAdvantage.powersEveryProduct.cards.reading.status")).toBeUndefined();
-    expect(read("th", "pages.masteryAdvantage.powersEveryProduct.cards.reading.status")).toBeUndefined();
+  it("has no section on where the engine runs (release 2 row R2.7)", () => {
+    expect(read("en", "pages.masteryAdvantage.powersEveryProduct")).toBeUndefined();
+    expect(read("th", "pages.masteryAdvantage.powersEveryProduct")).toBeUndefined();
   });
 
-  it("renders the reading card with no status badge", async () => {
+  it("renders no sale status on the Mastery Advantage page", async () => {
     const text = await renderedText(() => MasteryPage());
     expect(text).not.toContain("On sale now");
   });

@@ -74,12 +74,8 @@ describe("Remaining Phase 4 browser regression contracts", () => {
       cardStyle["min-width"] === "calc(var(--spacing) * 0)" &&
       cardStyle["max-width"] === "100%" &&
       frameStyle["max-width"] === "100%" &&
-      tags.length === 1 &&
-      tags.every(
-        (tag) =>
-          computedForElement(tag, ["overflow-wrap"])["overflow-wrap"] ===
-          "break-word",
-      );
+      // Release 2 row P2.8 removed the tags from the card.
+      tags.length === 0;
 
     expect
       .soft(

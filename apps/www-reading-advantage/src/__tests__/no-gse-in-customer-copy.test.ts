@@ -135,20 +135,7 @@ const TERMS = [
 ] as const;
 
 /** A hit the PM must decide. It does not fail the test. */
-const PENDING = [
-  {
-    file: "src/app/[locale]/(marketing)/blog/posts/en/the-advantage-engine-kst-srs.md",
-    snippet: "Global Scale of English (GSE)",
-    reason:
-      "The PM decision of 2026-11-16 sends the CEFR sentence for this blog post. This track edits no blog post.",
-  },
-  {
-    file: "src/app/[locale]/(marketing)/blog/posts/th/the-advantage-engine-kst-srs.md",
-    snippet: "Global Scale of English (GSE)",
-    reason:
-      "The Thai text of the same blog post needs the PM sentence before an edit. This track edits no blog post.",
-  },
-] as const;
+const PENDING: ReadonlyArray<{ file: string; snippet: string; reason: string }> = [];
 
 /** One blocked-term hit in one customer-copy line. */
 interface Hit {

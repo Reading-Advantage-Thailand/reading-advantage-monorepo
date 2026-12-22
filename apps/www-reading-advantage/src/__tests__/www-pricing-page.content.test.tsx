@@ -92,7 +92,6 @@ const SECTION_ORDER = [
   "pricing-books",
   "pricing-which-subjects",
   "pricing-family",
-  "pricing-managed",
   "pricing-faq",
   "pricing-next-step",
 ] as const;
@@ -127,8 +126,8 @@ afterEach(() => {
 });
 
 describe("control: fixture and hooks", () => {
-  it("control: the fixture lists 10 sections and 4 price rows", () => {
-    expect(SECTION_ORDER.length, "sections: 10").toBe(10);
+  it("control: the fixture lists 9 sections and 4 price rows", () => {
+    expect(SECTION_ORDER.length, "sections: 9").toBe(9);
     expect(PRICE_ROWS_EN.length, "price rows: 4").toBe(4);
     expect(PRICE_COLUMNS_EN.length, "price columns: 3").toBe(3);
   });
@@ -163,8 +162,8 @@ describe.each(LOCALES)("PricingPage content in %s", (locale) => {
     await renderLocale(locale);
   });
 
-  it("renders the ten sections in the spec order (FR-8)", () => {
-    expect(sectionHookOrder(), "sections: 10 in order").toEqual([...SECTION_ORDER]);
+  it("renders the nine sections in the spec order (FR-8, release 2 row P2.10)", () => {
+    expect(sectionHookOrder(), "sections: 9 in order").toEqual([...SECTION_ORDER]);
   });
 
   it("renders the price table with a caption, three columns and four rows (FR-9, D10)", () => {

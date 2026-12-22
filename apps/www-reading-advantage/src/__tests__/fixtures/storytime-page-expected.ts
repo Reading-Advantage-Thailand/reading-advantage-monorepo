@@ -1,3 +1,5 @@
+import { APPROVED } from "./www-release2-approved-th";
+
 export const CONTAINER_IDS = [
   "st-hero",
   "st-section-1",
@@ -70,34 +72,31 @@ export const EXPECTED_AUX_COPY = {
 
 export const LABEL_COPY = {
   en: {
-    badge: "Available now",
     gradeRange: "English program for Anuban 2 to P2",
     features: [
       "One sound, one song, and two books each week",
       "QR links open the song and books",
     ],
     navigation: "English for Anuban 2 to P2; the first unit is available now",
-    home: "Primary Advantage, Reading Advantage, and CodeCamp Advantage are live. Mastery Advantage runs in CodeCamp Advantage and is entering Primary Advantage through tagged content. In the 2027 school year, Thai primary schools open Science Advantage, Math Advantage, and Zhongwen Advantage: workbooks and apps. STEM Advantage is planned. The first Storytime Advantage unit is available now.",
+    home: APPROVED[8].en,
   },
   th: {
-    badge: "พร้อมใช้งานแล้ว",
     gradeRange: "หลักสูตรภาษาอังกฤษสำหรับอนุบาล 2 ถึง ป.2",
     features: [
       "หนึ่งเสียง หนึ่งเพลง และหนังสือสองเล่มต่อสัปดาห์",
       "คิวอาร์โค้ดเปิดเพลงและหนังสือ",
     ],
     navigation: "ภาษาอังกฤษสำหรับอนุบาล 2 ถึง ป.2 หน่วยการเรียนรู้แรกพร้อมใช้งานแล้ว",
-    home: "Primary Advantage, Reading Advantage และ CodeCamp Advantage เปิดใช้งานแล้ว Mastery Advantage ทำงานอยู่ใน CodeCamp Advantage และกำลังเข้าสู่ Primary Advantage ผ่านเนื้อหาที่ติดแท็ก Science, Math, Zhongwen และ STEM Advantage อยู่ในแผนงาน หน่วยการเรียนรู้แรกของ Storytime Advantage พร้อมใช้งานแล้ว",
+    home: APPROVED[8].th,
   },
   zh: {
-    badge: "Available now",
     gradeRange: "面向 Anuban 2 至 P2 的英语课程",
     features: [
       "每周一个发音、一首歌和两本书",
       "二维码可打开歌曲和书籍",
     ],
     navigation: "English for Anuban 2 to P2; the first unit is available now",
-    home: "Primary Advantage、Reading Advantage 和 CodeCamp Advantage 已上线。Mastery Advantage 在 CodeCamp Advantage 中运行，并通过带标签的内容进入 Primary Advantage。在2027学年，泰国小学开设 Science Advantage、Math Advantage 和 Zhongwen Advantage，配套练习册和应用。",
+    home: "在2027学年，泰国小学开设 Science Advantage、Math Advantage 和 Zhongwen Advantage，配套练习册和应用。",
   },
 } as const;
 
@@ -170,7 +169,6 @@ export interface ExpectedCopy {
  */
 export const PAGE_COPY: Readonly<Record<(typeof CONTAINER_IDS)[number], readonly ExpectedCopy[]>> = {
   "st-hero": [
-    { key: "hero.comingSoon", en: "Available now", th: "เปิดให้ใช้งานแล้ว" },
     { key: "hero.title", en: "Stories, Songs, and First Sounds", th: "นิทาน เพลง และเสียงแรกของภาษาอังกฤษ" },
     { key: "hero.subtitle", en: "English for Anuban 2 to P2 (ages 4 to 8)", th: "ภาษาอังกฤษสำหรับอนุบาล 2 ถึง ป.2 (อายุประมาณ 4 ถึง 8 ปี)" },
     { key: "hero.description", en: "A child taps a word and hears it. The class joins the song. Storytime Advantage brings one sound, one song, and two books to each week, on a phone at home and a screen in the classroom.", th: "เด็กคนหนึ่งแตะคำแล้วได้ยินเสียงอ่าน ทั้งชั้นร้องเพลงไปด้วยกัน Storytime Advantage นำหนึ่งเสียง หนึ่งเพลง และหนังสือสองเล่มมาสู่ทุกสัปดาห์ บนโทรศัพท์ที่บ้านและจอในห้องเรียน" },

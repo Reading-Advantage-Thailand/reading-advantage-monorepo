@@ -187,30 +187,29 @@ describe("Storytime Advantage content", () => {
     state.messages = MESSAGES[locale];
     const expected = LABEL_COPY[locale === "th" ? "th" : locale === "zh" ? "zh" : "en"];
     const card = lookup("components.products.b2bSolutions.products.storytimeAdvantage") as {
-      badge: string;
+      badge?: string;
       gradeRange: string;
       features: Record<string, string>;
     };
-    const cardCopy = [card.badge, card.gradeRange, ...Object.values(card.features)];
+    const cardCopy = [card.gradeRange, ...Object.values(card.features)];
     const navigation = lookup("components.common.navigation.itemsDescription.storytimeAdvantage");
     const home = lookup("pages.home.suite.description");
-    const homeStatus = lookup("pages.home.v2.products.storytimePreparingLabel");
     const allCopy = [...cardCopy, navigation, home];
 
-    expect(cardCopy).toEqual([expected.badge, expected.gradeRange, ...expected.features]);
+    // Release 2 row P2.10 removed both status badges.
+    expect(card.badge).toBeUndefined();
+    expect(lookup("pages.home.v2.products.storytimePreparingLabel")).toBeUndefined();
+    expect(cardCopy).toEqual([expected.gradeRange, ...expected.features]);
     expect(navigation).toBe(expected.navigation);
     const staticNavigation = navigationConfigStorytimeDescription();
     expect(staticNavigation).toBe(LABEL_COPY.en.navigation);
     expect(home).toBe(expected.home);
-    expect(homeStatus).toBe(expected.badge);
-    expect([...allCopy, homeStatus].every((value) => typeof value === "string")).toBe(true);
+    expect(allCopy.every((value) => typeof value === "string")).toBe(true);
     for (const value of allCopy as string[]) expect(findUnapprovedClaimTerms(value)).toEqual([]);
-    expect(findUnapprovedClaimTerms(homeStatus as string)).toEqual([]);
     expect(findUnapprovedClaimTerms(staticNavigation ?? "")).toEqual([]);
     expect(cardCopy.join("\n")).not.toMatch(/roadmap|planned|แผนงาน|วางแผน|路线图|规划中/i);
     expect(navigation).not.toMatch(/roadmap|planned|แผนงาน|วางแผน|路线图|规划中/i);
     expect(home).not.toMatch(/Storytime Advantage.{0,80}(?:roadmap|planned|แผนงาน|วางแผน|路线图|规划中)/i);
-    expect(homeStatus).not.toMatch(/roadmap|planned|แผนงาน|วางแผน|路线图|规划中/i);
   });
 
   it.each(["en", "th", "zh"] as const)("renders approved copy, links, and images in %s", async (locale) => {

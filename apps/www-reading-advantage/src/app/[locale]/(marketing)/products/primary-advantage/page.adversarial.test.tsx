@@ -519,7 +519,7 @@ describe("control: the strict scanners find an injected defect", () => {
 
     hero.removeAttribute("aria-label");
     const picture = document.createElement("picture");
-    picture.innerHTML = '<source srcset="/images/primary-advantage/cefr-book-series.webp">';
+    picture.innerHTML = '<source srcset="/images/primary-advantage/primary-four-books.webp">';
     hero.appendChild(picture);
     expect(fileReferenceProblems(document.body).length, "picture and source tags").toBe(1);
   });
