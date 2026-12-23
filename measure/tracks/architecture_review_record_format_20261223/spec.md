@@ -240,7 +240,7 @@ The Auth branch joined with the My words branch needs 34 additions and 2 renames
 - The planned list equals v1 plus the planned lists of the manifest. A read-only comparison of the dry run files showed this on 2026-12-23.
 - Each of the 36 new entries equals the entry with the same key in `a950b6bdf`, except the rationale of the 34 additions. The two renames keep their old rationale.
 - The new rationale of the additions, exact: "Reviewed direct import of the schema, the query builder or the test database driver. The tests and the test helper of the Primary flashcards build, fill or read an in-memory database with it. The entry of actions/flashcard.ts is a moved import line."
-- Reason: the first text was untrue for 10 of the 34 additions.
+- Reason: the first text was untrue for some of the additions.
 
 This card proves the case in a scratch worktree. The Auth card makes the real write on its own branch, with a new review, because its HEAD is another commit.
 
