@@ -207,10 +207,10 @@ describe("Mastery Advantage graph", () => {
     expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
       "Reading",
       "Primary",
-      "Storytime, Planned",
-      "Math, Planned",
-      "Science, Planned",
-      "Zhongwen, Planned",
+      "Storytime",
+      "Math",
+      "Science",
+      "Zhongwen",
       "Tutor",
     ]);
   });

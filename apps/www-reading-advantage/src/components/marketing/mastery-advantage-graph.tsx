@@ -6,7 +6,6 @@ import {
   DOMAINS,
   DOMAIN_META,
   graphData,
-  type Domain,
   type GraphData,
 } from "./mastery-advantage-graph-data";
 
@@ -25,7 +24,6 @@ export interface MasteryGraphLabels {
   pathUpdated: string;
   svgLabel: string;
   example: string;
-  planned: string;
   tabsLabel: string;
   controlsLabel: string;
   play: string;
@@ -56,7 +54,6 @@ export const DEFAULT_GRAPH_LABELS: MasteryGraphLabels = {
   pathUpdated: "Your path has been updated",
   svgLabel: "Mastery Advantage knowledge graph",
   example: "Illustrative example, not real student data.",
-  planned: "Planned",
   tabsLabel: "Choose a subject",
   controlsLabel: "Graph controls",
   play: "Play",
@@ -76,14 +73,6 @@ export const DEFAULT_GRAPH_LABELS: MasteryGraphLabels = {
     locked: "Locked",
   },
 };
-
-/** Domains whose Advantage product is a planned book line with no date. */
-const PLANNED: ReadonlySet<Domain> = new Set([
-  "storytime",
-  "math",
-  "science",
-  "zhongwen",
-]);
 
 type NodeState = "mastered" | "ready" | "current" | "locked" | "forgetting" | "refreshed";
 
@@ -342,9 +331,6 @@ export function MasteryAdvantageGraph({
                 }}
               >
                 {DOMAIN_META[d].label.replace(" Advantage", "")}
-                {PLANNED.has(d) && (
-                  <span className="sr-only">{`, ${labels.planned}`}</span>
-                )}
               </button>
             );
           })}
@@ -722,7 +708,6 @@ export function MasteryAdvantageGraph({
           )}
 
           <p className="mt-3 text-xs text-white/70">
-            {PLANNED.has(domain) ? `${labels.planned}. ` : ""}
             {labels.example}
           </p>
         </div>

@@ -66,6 +66,16 @@ describe("interactive MasteryAdvantageGraph", () => {
     expect(screen.getByRole("region", { name: /what is next/i })).toHaveTextContent(/ready/);
   });
 
+  it("shows no Planned mark on any tab or under the graph", async () => {
+    const user = userEvent.setup();
+    render(<MasteryAdvantageGraph interactive />);
+    for (const tab of screen.getAllByRole("tab")) {
+      await user.click(tab);
+      expect(tab).not.toHaveAccessibleName(/planned/i);
+      expect(screen.getByText(/illustrative example/i).textContent).toBe(DEFAULT_GRAPH_LABELS.example);
+    }
+  });
+
   it("labels the example as illustrative", () => {
     render(<MasteryAdvantageGraph interactive />);
     expect(screen.getByText(/illustrative example, not real student data/i)).toBeInTheDocument();

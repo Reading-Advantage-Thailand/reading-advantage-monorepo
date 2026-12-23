@@ -232,11 +232,6 @@ const LIMITS = [
     en: "Science book line",
     th: "ชุดหนังสือวิทยาศาสตร์",
   },
-  {
-    key: "pages.masteryAdvantage.explorer.labels.planned",
-    en: "Planned",
-    th: "อยู่ในแผน",
-  },
 ] as const;
 
 /** File line 56 (2026-11-12) and Daniel, 2026-12-22: the Managed Service condition and status words go. */

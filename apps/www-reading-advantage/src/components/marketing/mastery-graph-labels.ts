@@ -3,7 +3,7 @@ import type { MasteryGraphLabels } from "./mastery-advantage-graph";
 const KEYS = [
   "idle", "forgetting", "reviewing", "reviewed", "reviewedTag", "ready", "readyTag",
   "learning", "unlocked", "expandedOne", "expandedMany", "pathUpdated", "svgLabel",
-  "example", "planned", "tabsLabel", "controlsLabel", "play", "pause", "previous",
+  "example", "tabsLabel", "controlsLabel", "play", "pause", "previous",
   "next", "stepOf", "whatsNext", "nextTitle", "nextHere", "nextReady", "nextNone",
 ] as const;
 
