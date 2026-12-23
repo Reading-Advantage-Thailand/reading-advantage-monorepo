@@ -34,6 +34,14 @@ const mockDb = vi.hoisted(() => ({
 }));
 
 const mockRecordAuditEvent = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+const authMocks = vi.hoisted(() => ({
+  hashPassword: vi.fn().mockResolvedValue("hash"),
+  verifyPassword: vi.fn().mockResolvedValue(true),
+  createSession: vi.fn().mockResolvedValue({ token: "s".repeat(64) }),
+  checkRateLimit: vi.fn().mockReturnValue({ allowed: true }),
+  recordFailure: vi.fn(),
+  resetLimit: vi.fn(),
+}));
 
 vi.mock("@reading-advantage/db", () => ({
   db: mockDb,
@@ -72,14 +80,68 @@ vi.mock("@reading-advantage/auth", async () => {
   );
   return {
     ...actual,
-    hashPassword: vi.fn().mockResolvedValue("hash"),
-    verifyPassword: vi.fn().mockResolvedValue(true),
-    createSession: vi.fn().mockResolvedValue({ token: "session-token" }),
-    checkRateLimit: vi.fn().mockReturnValue({ allowed: true }),
-    recordFailure: vi.fn(),
-    resetLimit: vi.fn(),
+    ...authMocks,
     SESSION_COOKIE_NAME: "session_token",
     recordAuditEvent: mockRecordAuditEvent,
+  };
+});
+
+// Phase 4 wiring (spec 6.1): the login route builds the real adapter. The
+// module mocks below stand in for the modules it calls, so the assertions of
+// this suite keep observing them. No assertion of this suite changes.
+vi.mock("@reading-advantage/auth/password", async () => {
+  const actual = await vi.importActual("@reading-advantage/auth/password");
+  return {
+    ...(actual as object),
+    hashPassword: authMocks.hashPassword,
+    verifyPassword: authMocks.verifyPassword,
+  };
+});
+vi.mock("../../../auth/dist/session.js", async () => {
+  const actual = await vi.importActual("../../../auth/dist/session.js");
+  return {
+    ...(actual as object),
+    createSession: async (executor: unknown, userId: string, opts: object = {}) => ({
+      id: "s1",
+      userId,
+      expiresAt: new Date(Date.now() + 86400000),
+      authStrength: "full",
+      user: {
+        id: userId,
+        username: "u",
+        name: null,
+        role: "TEACHER",
+        schoolId: null,
+        xp: 0,
+        level: 1,
+        cefrLevel: "A1",
+      },
+      ...(await authMocks.createSession(executor as never, userId, opts as never)),
+    }),
+  };
+});
+vi.mock("@reading-advantage/auth/rate-limit", async () => {
+  const actual = await vi.importActual("@reading-advantage/auth/rate-limit");
+  let lastUsername: string | undefined;
+  return {
+    ...(actual as object),
+    isRateLimitStoreConfigured: () => true,
+    checkRateLimit: async (key: string) => {
+      lastUsername = key;
+      const check = await authMocks.checkRateLimit(key);
+      return {
+        allowed: check.allowed,
+        remaining: check.allowed ? 5 : 0,
+        retry_after_seconds: check.allowed ? null : 60,
+      };
+    },
+    checkRateLimitByIp: async (ip: string) => {
+      // The legacy combined check took the IP as its second argument.
+      await authMocks.checkRateLimit(lastUsername ?? ip, ip);
+      return { allowed: true, remaining: 30, retry_after_seconds: null };
+    },
+    recordFailureForBucket: async (_kind: string, key: string) => authMocks.recordFailure(key),
+    resetLimit: async (username: string) => authMocks.resetLimit(username),
   };
 });
 
@@ -114,7 +176,7 @@ describe("Phase 2 — Task 16: FR-9 audit events in handleLogin and handleResetP
     vi.mocked(auth.verifyPassword).mockResolvedValue(true);
     vi.mocked(auth.createSession).mockResolvedValue({
       id: "s1",
-      token: "session-token",
+      token: "s".repeat(64),
       userId: "u1",
       expiresAt: new Date(Date.now() + 86400000),
       user: {
@@ -143,7 +205,7 @@ describe("Phase 2 — Task 16: FR-9 audit events in handleLogin and handleResetP
       )
       .mockReturnValueOnce(
         selectResult([
-          { userId: "u1", providerId: "credential", password: "hash" },
+          { id: "a1", userId: "u1", providerId: "credential", password: "hash" },
         ])
       )
       .mockReturnValueOnce(
@@ -178,7 +240,7 @@ describe("Phase 2 — Task 16: FR-9 audit events in handleLogin and handleResetP
     vi.mocked(auth.verifyPassword).mockResolvedValue(true);
     vi.mocked(auth.createSession).mockResolvedValue({
       id: "s1",
-      token: "session-token",
+      token: "s".repeat(64),
       userId: "u1",
       expiresAt: new Date(Date.now() + 86400000),
       user: {
@@ -205,7 +267,7 @@ describe("Phase 2 — Task 16: FR-9 audit events in handleLogin and handleResetP
         ]),
       )
       .mockReturnValueOnce(
-        selectResult([{ userId: "u1", providerId: "credential", password: "hash" }]),
+        selectResult([{ id: "a1", userId: "u1", providerId: "credential", password: "hash" }]),
       )
       .mockReturnValueOnce(
         selectResult([{ xp: 0, level: 1, cefrLevel: "A1-", email: null, image: null }]),
@@ -252,7 +314,7 @@ describe("Phase 2 — Task 16: FR-9 audit events in handleLogin and handleResetP
       )
       .mockReturnValueOnce(
         selectResult([
-          { userId: "u1", providerId: "credential", password: "hash" },
+          { id: "a1", userId: "u1", providerId: "credential", password: "hash" },
         ])
       );
 

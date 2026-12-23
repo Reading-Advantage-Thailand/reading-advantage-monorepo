@@ -6,7 +6,7 @@ import {
   primaryStudentCredentials,
   users,
 } from "@reading-advantage/db/schema";
-import { revokeAllUserSessions, type RateLimitStore, type UserContext } from "@reading-advantage/auth";
+import type { RateLimitStore, UserContext } from "@reading-advantage/auth";
 import { createTenantDB } from "../db-contract.js";
 import { authorizeClassroom } from "./access.js";
 import { auditStudentLogin, type StudentLoginActor } from "./audit.js";
@@ -21,7 +21,7 @@ import {
 import { ensureStudentCredentials } from "./credentials.js";
 import { resolveCode, type OpenClassSession, type RequestMeta } from "./class-session.js";
 import { StudentLoginError } from "./errors.js";
-import { startStudentSession, type StudentSignInResult } from "./session.js";
+import { startStudentSession, type StudentSessionCreateAdapter, type StudentSessionRevokeAdapter, type StudentSignInResult } from "./session.js";
 
 /** Wrong picture tries before the lock (FR-3). */
 export const MAX_PICTURE_FAILURES = 5;
@@ -89,6 +89,7 @@ function lockedError(lockedUntil: Date, now: Date): StudentLoginError {
  * @param params.meta Client IP and user agent.
  * @param params.input Code, student handle, and the 3 pictures.
  * @param params.now Current time. Tests replace it.
+ * @param params.adapter The account adapter of the caller (D25).
  * @returns The user, a `full` auth strength, and the session token.
  * @throws {StudentLoginError} `rate_limited`, `invalid_code`, `invalid_credentials`, or `locked`.
  */
@@ -98,6 +99,7 @@ export async function signInWithPicture(params: {
   meta: RequestMeta;
   input: PicturePasswordSignInInput;
   now?: Date;
+  adapter: StudentSessionCreateAdapter;
 }): Promise<StudentSignInResult> {
   const { db, meta, input } = params;
   const now = params.now ?? new Date();
@@ -147,7 +149,7 @@ export async function signInWithPicture(params: {
     .update(primaryStudentCredentials)
     .set({ failedCount: 0, lockedUntil: null, updatedAt: now })
     .where(eq(primaryStudentCredentials.id, row.credentialId));
-  return startStudentSession({ db, userId: row.userId, meta, authStrength: "full", method: "picture", classroomId: session.classroomId, now });
+  return startStudentSession({ db, userId: row.userId, meta, authStrength: "full", method: "picture", classroomId: session.classroomId, now, adapter: params.adapter });
 }
 
 /**
@@ -158,6 +160,7 @@ export async function signInWithPicture(params: {
  * @param params.meta Client IP and user agent.
  * @param params.input Code and student handle.
  * @param params.now Current time. Tests replace it.
+ * @param params.adapter The account adapter of the caller (D25).
  * @returns The user, a `code_only` auth strength, and the session token.
  * @throws {StudentLoginError} `rate_limited`, `invalid_code`, `forbidden` while the picture
  * password is on, or `invalid_credentials` for a handle outside the class.
@@ -168,6 +171,7 @@ export async function signInWithCodeOnly(params: {
   meta: RequestMeta;
   input: CodeOnlySignInInput;
   now?: Date;
+  adapter: StudentSessionCreateAdapter;
 }): Promise<StudentSignInResult> {
   const { db, meta, input } = params;
   const now = params.now ?? new Date();
@@ -182,7 +186,7 @@ export async function signInWithCodeOnly(params: {
   if (setting?.picturePasswordEnabled !== false) {
     throw new StudentLoginError("forbidden", "This class needs a picture password.");
   }
-  return startStudentSession({ db, userId: row.userId, meta, authStrength: "code_only", method: "code_only", classroomId: session.classroomId, now });
+  return startStudentSession({ db, userId: row.userId, meta, authStrength: "code_only", method: "code_only", classroomId: session.classroomId, now, adapter: params.adapter });
 }
 
 /** A picture sequence shown once to the teacher, for example on the class sheet. */
@@ -252,6 +256,7 @@ export async function assignPicturePasswords(params: {
  * @param params.user The teacher of the class, or an admin of its school.
  * @param params.meta Client IP and user agent for the audit entry.
  * @param params.input The class and the student user id.
+ * @param params.adapter The account adapter of the caller (D25).
  * @returns The new sequence, shown once.
  * @throws {StudentLoginError} `forbidden`, or `not_found` when the student is not in the class.
  */
@@ -260,6 +265,7 @@ export async function resetPicturePassword(params: {
   user: UserContext;
   meta: RequestMeta;
   input: ResetPicturePasswordInput;
+  adapter: StudentSessionRevokeAdapter;
 }): Promise<{ credentialId: string; pictures: number[] }> {
   const { db, user, meta, input } = params;
   const { classroom, tenantDb } = await authorizeClassroom(db, user, input.classroomId);
@@ -285,7 +291,7 @@ export async function resetPicturePassword(params: {
     .set({ pictureHash: await hashPictureSequence(pictures), failedCount: 0, lockedUntil: null, updatedAt: new Date() })
     .where(eq(primaryStudentCredentials.id, target.credentialId));
   // A stolen sign-in stops at once: the old sequence's sessions end.
-  await revokeAllUserSessions(db, input.studentUserId);
+  await params.adapter.session.revokeAll({ userId: input.studentUserId, executor: db });
   await auditStudentLogin(teacherActor(user, meta), "student_login:reset", { type: "student_credential", id: target.credentialId }, { classroomId: classroom.id });
   return { credentialId: target.credentialId, pictures };
 }

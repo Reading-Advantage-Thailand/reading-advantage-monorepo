@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { AuthError, SESSION_COOKIE_NAME, getSession, requireRole, type Role } from '@reading-advantage/auth';
+import { AuthError, getSession, requireRole, type Role } from '@reading-advantage/auth';
+import { resolveSessionCookie } from '@reading-advantage/auth/account-adapter';
 import { db } from '@reading-advantage/db';
 import { env } from '@/lib/env';
 import { logger } from '@/lib/observability/logger';
 
 const DEV_AUTH_ENABLED = env.DEV_AUTH_ENABLED;
+const sessionCookieName = resolveSessionCookie('local', { production: env.NODE_ENV === 'production' }).name;
 
 // Route -> required role. Hierarchy means STUDENT(1) blocked from TEACHER(2)+,
 // but TEACHER/ADMIN can transparently view STUDENT pages.
@@ -30,7 +32,7 @@ function redirect(request: NextRequest, target: string, search?: Record<string, 
 }
 
 function clearSessionCookie(response: NextResponse): NextResponse {
-  response.cookies.set(SESSION_COOKIE_NAME, '', {
+  response.cookies.set(sessionCookieName, '', {
     path: '/',
     maxAge: 0,
     sameSite: 'lax',
@@ -40,7 +42,7 @@ function clearSessionCookie(response: NextResponse): NextResponse {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const sessionToken = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const sessionToken = request.cookies.get(sessionCookieName)?.value;
 
   // /signin: redirect-when-authed; clear bad cookies; allow unauthenticated.
   if (pathname === '/signin') {

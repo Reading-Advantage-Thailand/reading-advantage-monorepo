@@ -1,9 +1,9 @@
 import { db } from "@reading-advantage/db";
 import {
   recordAuditEvent,
-  revokeAllUserSessions,
   type AuditContext,
 } from "@reading-advantage/auth";
+import { getAccountAdapter } from "@/lib/account-adapter";
 import { logger } from "@/lib/observability/logger";
 
 /** Who performed a password write; null for self-service sign-up. */
@@ -53,7 +53,7 @@ export async function afterPasswordWrite(params: {
   }
   if (!created && !sessionsRevoked) {
     try {
-      await revokeAllUserSessions(db, userId);
+      await getAccountAdapter().session.revokeAll({ userId, executor: db });
     } catch (error) {
       logger.error("password_write_session_revocation_failed", { message: error instanceof Error ? error.message : "Unknown" });
       throw new Error("Password changed but session revocation failed");

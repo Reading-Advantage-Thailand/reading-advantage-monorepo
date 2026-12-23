@@ -46,6 +46,32 @@ async function renderCatalog(locale: string) {
   );
 }
 
+// Phase 4, spec 6.1: the module builds the adapter with `createAccountAdapter` and reads the user through it.
+jest.mock("@reading-advantage/auth/account-adapter", () => {
+  const adapter = {
+    // The rows of the earlier tasks mock the barrel session read.
+    getCurrentUser: jest.fn(async (...args: unknown[]) => {
+      const { validateSession } = jest.requireMock("@reading-advantage/auth") as {
+        validateSession: (...readArgs: unknown[]) => Promise<{ user?: unknown } | null>;
+      };
+      const session = await validateSession(...args);
+      return session?.user ?? session ?? null;
+    }),
+    logout: jest.fn(),
+    readSessionCookie: jest.fn(async () => {
+      const { cookies } = jest.requireMock("next/headers") as {
+        cookies: () => Promise<{ get: (name: string) => { value?: string } | undefined }>;
+      };
+      const store = await cookies();
+      return { name: "session_token", value: store.get("session_token")?.value ?? null };
+    }),
+  };
+  return { createAccountAdapter: () => adapter, mockAccountAdapter: adapter };
+});
+const { mockAccountAdapter } = jest.requireMock("@reading-advantage/auth/account-adapter") as {
+  mockAccountAdapter: { getCurrentUser: jest.Mock; logout: jest.Mock; readSessionCookie: jest.Mock };
+};
+
 describe("StudentGamesCatalogPage", () => {
   beforeEach(() => mockCatalogSession.mockResolvedValue(null));
 
@@ -111,5 +137,18 @@ describe("StudentGamesCatalogPage", () => {
 
     const home = screen.getByRole("link", { name: /back to arcade/i });
     expect(["/", "/en"]).toContain(home.getAttribute("href"));
+  });
+});
+
+describe("6.1 page.tsx:45 the catalog reads the student through adapter.getCurrentUser", () => {
+  it("scopes the rewards to the user of adapter.getCurrentUser and never calls validateSession", async () => {
+    mockCatalogSession.mockReset();
+    mockAccountAdapter.getCurrentUser.mockReset();
+    mockAccountAdapter.getCurrentUser.mockResolvedValue({ id: "student-a", schoolId: "school-a", role: "STUDENT", schoolChoiceRequired: false });
+    await renderCatalog("en");
+    expect(mockAccountAdapter.getCurrentUser).toHaveBeenCalledTimes(1);
+    expect(mockAccountAdapter.getCurrentUser).toHaveBeenCalledWith(expect.objectContaining({ token: "catalog-session-fixture" }));
+    expect(mockCatalogSession).not.toHaveBeenCalled();
+    expect(screen.getByTestId("catalog-rewards")).toHaveAttribute("data-owner", "school-a:student-a");
   });
 });

@@ -17,7 +17,7 @@ export interface ApkCompletionRouteDependencies {
   /** Name of the shared first-party session cookie. */
   sessionCookieName: string;
   /** Resolves an opaque cookie token to its database-backed session. */
-  validateSession: (token: string) => Promise<AuthenticatedSession | null>;
+  getCurrentUser: (token: string) => Promise<AuthenticatedSession | null>;
   /** Creates a school-scoped TenantDB for the authenticated user's school. */
   createTenantDb: (schoolId: string) => CompletionArguments["db"];
   /** Persists the validated completion through the shared domain command. */
@@ -200,7 +200,7 @@ export function createApkCompletionRoute(
       }
 
       try {
-        const session = await dependencies.validateSession(sessionToken);
+        const session = await dependencies.getCurrentUser(sessionToken);
         if (!session) {
           return errorResponse(401, "UNAUTHORIZED", "Authentication required");
         }

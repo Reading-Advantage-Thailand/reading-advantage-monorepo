@@ -23,9 +23,12 @@ function createRequest(
 }
 
 function createDependencies() {
+  const getCurrentUser = jest.fn().mockResolvedValue({ user: student });
   return {
     sessionCookieName: "session_token",
-    validateSession: jest.fn().mockResolvedValue({ user: student }),
+    getCurrentUser,
+    // The rows of the earlier tasks observe the legacy member name.
+    validateSession: getCurrentUser,
     createTenantDb: jest.fn().mockReturnValue({ tenant: "school-1" }),
     listContent: jest.fn().mockResolvedValue({
       mode: "vocabulary",
@@ -249,5 +252,27 @@ describe("createApkContentRoute", () => {
     expect(
       (await createApkContentRoute(schoollessDependencies).GET(createRequest())).status,
     ).toBe(403);
+  });
+});
+
+describe("6.1 content-route.ts:175 the route reads the session through the getCurrentUser dependency member", () => {
+  it("calls dependencies.getCurrentUser with the cookie token and lists the content for its user", async () => {
+    const { validateSession: _renamed, ...rest } = createDependencies();
+    const dependencies = { ...rest, getCurrentUser: jest.fn().mockResolvedValue({ user: student }) };
+    const { GET } = createApkContentRoute(dependencies as never);
+    const response = await GET(createRequest());
+    expect(dependencies.getCurrentUser).toHaveBeenCalledWith("opaque-token");
+    expect(response.status).toBe(200);
+    expect(dependencies.listContent).toHaveBeenCalledTimes(1);
+  });
+
+  it("answers 401 and lists nothing when dependencies.getCurrentUser returns null", async () => {
+    const { validateSession: _renamed, ...rest } = createDependencies();
+    const dependencies = { ...rest, getCurrentUser: jest.fn().mockResolvedValue(null) };
+    const { GET } = createApkContentRoute(dependencies as never);
+    const response = await GET(createRequest());
+    expect(dependencies.getCurrentUser).toHaveBeenCalledWith("opaque-token");
+    expect(response.status).toBe(401);
+    expect(dependencies.listContent).not.toHaveBeenCalled();
   });
 });

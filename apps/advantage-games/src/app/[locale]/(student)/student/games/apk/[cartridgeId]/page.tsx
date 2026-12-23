@@ -1,5 +1,4 @@
 import { getCartridgeCatalogEntry } from "@reading-advantage/game-cartridges";
-import { SESSION_COOKIE_NAME, validateSession } from "@reading-advantage/auth";
 import { db } from "@reading-advantage/db";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -9,6 +8,7 @@ import {
   AuthenticatedCartridgeHost,
   type AppRouteLocale,
 } from "@/components/apk/AuthenticatedCartridgeHost";
+import { getAccountAdapter } from "@/lib/account-adapter";
 
 type AuthenticatedApkPageProps = {
   params: Promise<{ locale: string; cartridgeId: string }>;
@@ -56,10 +56,13 @@ export default async function AuthenticatedApkPage({
     ? { success: true as const, data: undefined }
     : challengeIdSchema.safeParse(query.challengeId);
   if (!challengeIdResult.success) notFound();
-  const sessionToken = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
-  const session = sessionToken ? await validateSession(db, sessionToken) : null;
-  const ownerKey = session?.user.role === "STUDENT" && session.user.schoolId
-    ? `${session.user.schoolId}:${session.user.id}`
+  const cookieStore = await cookies();
+  const { value: sessionToken } = await getAccountAdapter().readSessionCookie({
+    cookieHeader: cookieStore.toString(),
+  });
+  const account = sessionToken ? await getAccountAdapter().getCurrentUser({ token: sessionToken, executor: db }) : null;
+  const ownerKey = account?.role === "STUDENT" && account.schoolId
+    ? `${account.schoolId}:${account.id}`
     : undefined;
 
   return (

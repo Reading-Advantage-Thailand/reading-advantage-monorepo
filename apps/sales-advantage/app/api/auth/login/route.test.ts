@@ -17,6 +17,27 @@ vi.mock("@reading-advantage/auth", async (importOriginal) => ({
   deleteSession: mocks.deleteSession,
   SESSION_COOKIE_NAME: "session_token",
 }));
+// Phase 4, spec 6.1 login/route.ts:73,91: the session ends through adapter.logout.
+const adapterMock = vi.hoisted(() => ({ logout: vi.fn(), readSessionCookie: vi.fn(), setSessionCookie: vi.fn(), clearSessionCookie: vi.fn() }));
+vi.mock("@reading-advantage/auth/account-adapter", () => ({ createAccountAdapter: () => adapterMock }));
+// Wiring of the earlier rows: the adapter member runs the legacy delete mock that they assert.
+adapterMock.logout.mockImplementation((request: { token: string; executor: unknown }) =>
+  mocks.deleteSession(request.executor, request.token),
+);
+adapterMock.readSessionCookie.mockImplementation(async ({ cookieHeader }: { cookieHeader?: string | null }) => {
+  const first = (cookieHeader ?? "").split(";")[0] ?? "";
+  const index = first.indexOf("=");
+  return {
+    name: index >= 0 ? first.slice(0, index).trim() : "session_token",
+    value: index >= 0 ? first.slice(index + 1).trim() : null,
+  };
+});
+adapterMock.setSessionCookie.mockImplementation(async ({ token }: { token: string }) => ({
+  cookie: { name: "session_token", value: token, path: "/", httpOnly: true, secure: false, sameSite: "lax", maxAge: 604800 },
+}));
+adapterMock.clearSessionCookie.mockImplementation(async () => ({
+  cookie: { name: "session_token", value: "", path: "/", httpOnly: true, secure: false, sameSite: "lax", maxAge: 0 },
+}));
 vi.mock("@reading-advantage/db", () => ({ db: { kind: "database" } }));
 vi.mock("@reading-advantage/domain", () => ({
   resolveLegacySalesCompanyPrincipal: mocks.resolveLegacy,
@@ -152,5 +173,82 @@ describe("POST /api/auth/login", () => {
     );
     expect(response.headers.get("set-cookie")).toContain("session_token=");
     expect(response.headers.get("set-cookie")).toContain("Max-Age=0");
+  });
+});
+
+describe("6.2 POST /api/auth/login cookie rows use adapter cookie calls", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.legacyMode.mockReturnValue(true);
+    mocks.handleLogin.mockResolvedValue(successfulSourceLogin());
+    mocks.resolveLegacy.mockResolvedValue(mappedPrincipal);
+    adapterMock.logout.mockResolvedValue({
+      cookie: { name: "session_token", value: "", path: "/", httpOnly: true, secure: false, sameSite: "lax", maxAge: 0 },
+    });
+    adapterMock.readSessionCookie.mockResolvedValue({ name: "session_token", value: "legacy-session-token" });
+    adapterMock.setSessionCookie.mockResolvedValue({
+      cookie: { name: "session_token", value: "legacy-session-token", path: "/", httpOnly: true, secure: false, sameSite: "lax", maxAge: 604800 },
+    });
+    adapterMock.clearSessionCookie.mockResolvedValue({
+      cookie: { name: "session_token", value: "", path: "/", httpOnly: true, secure: false, sameSite: "lax", maxAge: 0 },
+    });
+  });
+
+  it("login/route.ts:63 reads the issued source cookie via adapter.readSessionCookie", async () => {
+    const response = await POST(request());
+    expect(response.status).toBe(200);
+    expect(adapterMock.readSessionCookie).toHaveBeenCalled();
+  });
+
+  it("login/route.ts:81 sets the session cookie via adapter.setSessionCookie", async () => {
+    const response = await POST(request());
+    expect(response.status).toBe(200);
+    expect(adapterMock.setSessionCookie).toHaveBeenCalled();
+    expect(response.headers.get("set-cookie")).toContain("session_token=legacy-session-token");
+  });
+
+  it("login/route.ts:29 clears the cookie via adapter.clearSessionCookie on the denied-legacy response", async () => {
+    mocks.resolveLegacy.mockResolvedValue(null);
+    const response = await POST(request());
+    expect(response.status).toBe(403);
+    expect(adapterMock.clearSessionCookie).toHaveBeenCalled();
+    expect(response.headers.get("set-cookie")).toContain("Max-Age=0");
+  });
+});
+
+describe("6.1 POST /api/auth/login ends the source session through adapter.logout", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.legacyMode.mockReturnValue(true);
+    mocks.handleLogin.mockResolvedValue(successfulSourceLogin());
+    mocks.resolveLegacy.mockResolvedValue(mappedPrincipal);
+    mocks.deleteSession.mockResolvedValue(undefined);
+    adapterMock.logout.mockResolvedValue({
+      cookie: { name: "session_token", value: "", path: "/", httpOnly: true, secure: false, sameSite: "lax", maxAge: 0 },
+    });
+  });
+
+  it("route.ts:73 a missing or revoked Sales mapping calls adapter.logout with the issued token, never deleteSession", async () => {
+    mocks.resolveLegacy.mockResolvedValue(null);
+    const response = await POST(request());
+    expect(response.status).toBe(403);
+    expect(adapterMock.logout).toHaveBeenCalledTimes(1);
+    expect(adapterMock.logout).toHaveBeenCalledWith(
+      expect.objectContaining({ token: "legacy-session-token", executor: { kind: "database" } }),
+    );
+    expect(mocks.deleteSession).not.toHaveBeenCalled();
+  });
+
+  it("route.ts:91 a failure after the token was issued calls adapter.logout with the issued token, never deleteSession", async () => {
+    mocks.resolveLegacy.mockRejectedValue(new Error("mapping unavailable"));
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const response = await POST(request());
+    error.mockRestore();
+    expect(response.status).toBe(500);
+    expect(adapterMock.logout).toHaveBeenCalledTimes(1);
+    expect(adapterMock.logout).toHaveBeenCalledWith(
+      expect.objectContaining({ token: "legacy-session-token", executor: { kind: "database" } }),
+    );
+    expect(mocks.deleteSession).not.toHaveBeenCalled();
   });
 });

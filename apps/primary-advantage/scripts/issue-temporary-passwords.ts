@@ -25,8 +25,9 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@reading-advantage/db";
-import { accounts, schools, sessions, users } from "@reading-advantage/db/schema";
+import { accounts, schools, users } from "@reading-advantage/db/schema";
 import { hashPassword } from "@reading-advantage/auth";
+import { getAccountAdapter } from "@/lib/account-adapter";
 import {
   generateTemporaryPassword,
   isInsideDirectory,
@@ -116,8 +117,8 @@ async function main() {
             target: [accounts.userId, accounts.providerId],
             set: { password: user.hash, temporaryPasswordIssuedAt: now, updatedAt: now },
           });
+        await getAccountAdapter().session.revokeAll({ userId: user.id, executor: tx });
       }
-      await tx.delete(sessions).where(inArray(sessions.userId, issued.map((user) => user.id)));
     });
   } catch (error) {
     rmSync(out!, { force: true });

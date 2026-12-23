@@ -7,9 +7,9 @@ import {
   classroomTeachers,
   classroomStudents,
 } from "@reading-advantage/db/schema";
-import { validateSession } from "@reading-advantage/auth";
 import { z } from "zod";
 import { LicenseType, Role } from "@/lib/enums";
+import { getAccountAdapter } from "@/lib/account-adapter";
 
 export const sessionUserSchema = z.object({
   id: z.string(),
@@ -67,15 +67,17 @@ async function getUserLicenseLevel(
 
 export async function getCurrentUser() {
   const cookieStore = await cookies();
-  const token = cookieStore.get("session_token")?.value;
+  const { value: token } = await getAccountAdapter().readSessionCookie({
+    cookieHeader: cookieStore.toString(),
+  });
 
   if (!token) {
     return null;
   }
 
-  // Validate session using the shared auth package (Drizzle)
-  const session = await validateSession(db, token);
-  if (!session) {
+  // Read the session through the account adapter (D25)
+  const account = await getAccountAdapter().getCurrentUser({ token, executor: db });
+  if (!account) {
     return null;
   }
 
@@ -96,7 +98,7 @@ export async function getCurrentUser() {
         schoolId: users.schoolId,
       })
       .from(users)
-      .where(eq(users.id, session.user.id))
+      .where(eq(users.id, account.id))
       .limit(1);
 
     if (!user) {
@@ -145,7 +147,7 @@ export async function getCurrentUser() {
       : false;
 
     const licenseLevel = await getUserLicenseLevel(
-      session.user.id,
+      account.id,
       activeLicenseId,
       effectiveExpirationDate
     );
@@ -155,7 +157,7 @@ export async function getCurrentUser() {
 
     const sessionUser = sessionUserSchema.parse({
       id: user.id,
-      username: session.user.username ?? user.email ?? "",
+      username: account.username ?? user.email ?? "",
       email: user.email ?? "",
       display_name: user.name ?? "",
       role: user.role,

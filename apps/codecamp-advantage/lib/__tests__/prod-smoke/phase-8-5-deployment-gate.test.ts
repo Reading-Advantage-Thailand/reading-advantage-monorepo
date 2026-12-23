@@ -76,6 +76,7 @@ const TRACKS_DIRS = [
   resolve(MONOREPO_ROOT, "measure/archive"),
 ] as const;
 const TECH_DEBT_MD = resolve(MONOREPO_ROOT, "measure/tech-debt.md");
+const TECH_DEBT_ARCHIVE_MD = resolve(MONOREPO_ROOT, "measure/tech-debt-archive.md");
 
 // ─── Follow-up track naming convention ────────────────────────────
 //
@@ -561,7 +562,10 @@ describe("Phase 8.5 — Cloud Build deploy artifact", () => {
 describe("Phase 8.5 — Follow-up tracks filed for deploy-fixed-only findings", () => {
   it("tech-debt.md mentions the 3 P1 follow-ups (codecamp_qa_prod_20260517 row)", () => {
     expect(existsSync(TECH_DEBT_MD), `tech-debt.md not found at ${TECH_DEBT_MD}`).toBe(true);
-    const text = readFileSync(TECH_DEBT_MD, "utf8");
+    const text = [TECH_DEBT_MD, TECH_DEBT_ARCHIVE_MD]
+      .flatMap((path) => readFileSync(path, "utf8").split(/\r?\n/))
+      .filter((line) => line.includes("codecamp_qa_prod_20260517"))
+      .join("\n");
     expect(
       text,
       "tech-debt.md must contain a row tagged codecamp_qa_prod_20260517 logging the 3 P1 follow-ups",

@@ -1,15 +1,15 @@
-import { and, eq, gt, inArray, isNull } from "drizzle-orm";
+import { and, eq, gt, isNull } from "drizzle-orm";
 import type { DB } from "@reading-advantage/db";
 import {
   classroomStudents,
   primaryClassLoginSessions,
   primaryStudentCredentials,
-  sessions,
   users,
 } from "@reading-advantage/db/schema";
 import type { UserContext } from "@reading-advantage/auth";
 import { authorizeClassroom } from "./access.js";
 import type { ClassLoginRosterInput, ClassLoginRosterOutput } from "./contracts.js";
+import type { StudentSessionLiveAdapter } from "./session.js";
 
 /**
  * Reads the live sign-in roster of a class for the teacher view (FR-4): the open class
@@ -22,6 +22,7 @@ import type { ClassLoginRosterInput, ClassLoginRosterOutput } from "./contracts.
  * @param params.user The teacher of the class, or an admin of its school.
  * @param params.input The class.
  * @param params.now Current time. Tests replace it.
+ * @param params.adapter The account adapter of the caller (D25).
  * @returns The roster, students sorted by name.
  * @throws {StudentLoginError} `forbidden` or `not_found`.
  */
@@ -30,6 +31,7 @@ export async function getClassLoginRoster(params: {
   user: UserContext;
   input: ClassLoginRosterInput;
   now?: Date;
+  adapter: StudentSessionLiveAdapter;
 }): Promise<ClassLoginRosterOutput> {
   const now = params.now ?? new Date();
   const { classroom, tenantDb } = await authorizeClassroom(params.db, params.user, params.input.classroomId);
@@ -69,20 +71,16 @@ export async function getClassLoginRoster(params: {
 
   const live = new Map<string, { signedIn: boolean; lastSeenAt: Date | null }>();
   if (rows.length > 0) {
-    const studentSessions = await tenantDb
-      .select({
-        userId: sessions.userId,
-        createdAt: sessions.createdAt,
-        lastSeenAt: sessions.lastSeenAt,
-        idleTimeoutSeconds: sessions.idleTimeoutSeconds,
-      })
-      .from(sessions)
-      .where(and(inArray(sessions.userId, rows.map((row) => row.userId)), gt(sessions.expiresAt, now)));
+    const { sessions: studentSessions } = await params.adapter.session.liveForPeople({
+      personIds: rows.map((row) => row.userId),
+      now: now.toISOString(),
+      executor: params.db,
+    });
     for (const s of studentSessions) {
-      const seen = s.lastSeenAt ?? s.createdAt;
+      const seen = new Date(s.lastSeenAt ?? s.createdAt);
       const active = s.idleTimeoutSeconds == null || now.getTime() - seen.getTime() <= s.idleTimeoutSeconds * 1000;
-      const prev = live.get(s.userId);
-      live.set(s.userId, {
+      const prev = live.get(s.personId);
+      live.set(s.personId, {
         signedIn: (prev?.signedIn ?? false) || active,
         lastSeenAt: prev?.lastSeenAt && prev.lastSeenAt > seen ? prev.lastSeenAt : seen,
       });

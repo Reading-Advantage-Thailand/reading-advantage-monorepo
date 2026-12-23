@@ -1,5 +1,5 @@
 import { db } from "@reading-advantage/db";
-import { createSession } from "@reading-advantage/auth";
+import { getAccountAdapter } from "@/lib/account-adapter";
 
 (async () => {
   const userId = process.argv[2];
@@ -8,9 +8,11 @@ import { createSession } from "@reading-advantage/auth";
     process.exit(1);
   }
 
-  const result = await createSession(db, userId, {
+  const result = await getAccountAdapter().session.create({
+    userId,
     ipAddress: "127.0.0.1",
     userAgent: "playwright-test",
+    executor: db,
   });
 
   console.log(result.token);

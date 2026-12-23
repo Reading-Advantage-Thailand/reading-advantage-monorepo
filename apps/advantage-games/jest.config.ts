@@ -29,6 +29,9 @@ const config: Config = {
     '^@reading-advantage/api/routes/apk-challenges$': '<rootDir>/../../packages/api/dist/routes/apk-challenges/index.js',
     '^@reading-advantage/api/routes/auth$': '<rootDir>/../../packages/api/dist/routes/auth/index.js',
     '^@reading-advantage/auth(/.*)?$': '<rootDir>/../../packages/auth/dist$1',
+    // The directory subpath resolves to dist/directory/index.js (package export), not dist/directory.
+    '^@reading-advantage/types/directory$': '<rootDir>/../../packages/types/dist/directory/index.js',
+    '^@reading-advantage/types(/.*)?$': '<rootDir>/../../packages/types/dist$1',
     // These two db subpaths do not follow the dist/<subpath> shape. Their real
     // targets come from the package exports map in packages/db/package.json.
     // The generic db rule below would resolve them to a path that does not exist.

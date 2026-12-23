@@ -218,18 +218,38 @@ export type DirectorySessionCheck = z.infer<
  * The seat row has no date column (REL-1). This summary adds the `starts_on`
  * and `ends_on` of the licence so a caller can judge the term (ACC-7).
  */
-export const directorySeatSummarySchema = z.object({
-  id: directoryUuidSchema,
-  school_id: directoryUuidSchema,
-  licence_id: directoryUuidSchema,
-  person_id: directoryIdSchema,
-  subject: directorySubjectSchema,
-  term_key: z.string().min(1),
-  assigned_at: isoTimestampSchema,
-  released_at: isoTimestampSchema.nullable(),
-  licence_starts_on: bangkokDaySchema,
-  licence_ends_on: bangkokDaySchema,
-});
+export const directorySeatSummarySchema = z
+  .object({
+    id: directoryUuidSchema,
+    school_id: directoryUuidSchema,
+    licence_id: directoryUuidSchema,
+    person_id: directoryIdSchema,
+    subject: directorySubjectSchema,
+    term_key: z.string().min(1),
+    assigned_at: isoTimestampSchema,
+    released_at: isoTimestampSchema.nullable(),
+    licence_starts_on: bangkokDaySchema,
+    licence_ends_on: bangkokDaySchema,
+  })
+  .superRefine((seat, ctx) => {
+    if (
+      seat.released_at !== null &&
+      Date.parse(seat.released_at) < Date.parse(seat.assigned_at)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["released_at"],
+        message: "A seat is released at or after the time it was assigned",
+      });
+    }
+    if (seat.licence_ends_on < seat.licence_starts_on) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["licence_ends_on"],
+        message: "A licence ends on or after the day it starts",
+      });
+    }
+  });
 
 /** One seat of one student with the dates of its licence. */
 export type DirectorySeatSummary = z.infer<typeof directorySeatSummarySchema>;

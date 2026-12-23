@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import type { DB } from "@reading-advantage/db";
 import { createMockDb } from "./mock-db.js";
 import { classLoginRosterOutput } from "../student-login/contracts.js";
@@ -13,8 +13,27 @@ const classRow = { id: CLASS_ID, schoolId: SCHOOL, name: "P3A", teacherId: "t1",
 const NOW = new Date("2026-10-05T03:00:00Z");
 const minutesAgo = (m: number) => new Date(NOW.getTime() - m * 60_000);
 const asDb = (db: ReturnType<typeof createMockDb>) => db as unknown as DB;
-const run = (db: ReturnType<typeof createMockDb>, user = teacher) =>
-  getClassLoginRoster({ db: asDb(db), user, input: { classroomId: CLASS_ID }, now: NOW });
+/** Phase 4 wiring of the earlier rows: the sessions that those rows gave to the fourth read. */
+const toLive = (s: { userId: string; createdAt: Date; lastSeenAt: Date | null; idleTimeoutSeconds: number | null }) => ({
+  personId: s.userId,
+  sessionId: `s-${s.userId}-${s.createdAt.getTime()}`,
+  createdAt: s.createdAt.toISOString(),
+  lastSeenAt: s.lastSeenAt ? s.lastSeenAt.toISOString() : null,
+  expiresAt: new Date(NOW.getTime() + 3600_000).toISOString(),
+  idleTimeoutSeconds: s.idleTimeoutSeconds,
+});
+const run = (
+  db: ReturnType<typeof createMockDb>,
+  user = teacher,
+  sessions: ReturnType<typeof toLive>[] = [],
+) =>
+  getClassLoginRoster({
+    db: asDb(db),
+    user,
+    input: { classroomId: CLASS_ID },
+    now: NOW,
+    adapter: { session: { liveForPeople: async () => ({ sessions }) } },
+  });
 
 const rows = [
   { userId: "u2", name: "Bo Jones", username: "p3a2", pictureHash: null, cardTokenHash: "c".repeat(64) },
@@ -32,7 +51,7 @@ describe("getClassLoginRoster", () => {
       { userId: "u2", createdAt: minutesAgo(50), lastSeenAt: minutesAgo(45), idleTimeoutSeconds: 1800 },
     ];
     const db = createMockDb({ selectSequence: [[classRow], [{ id: SESSION_ID, expiresAt }], rows, sessions] });
-    const out = await run(db);
+    const out = await run(db, teacher, sessions.map(toLive));
 
     expect(out.classroomName).toBe("P3A");
     expect(out.picturePasswordEnabled).toBe(true);
@@ -54,7 +73,7 @@ describe("getClassLoginRoster", () => {
       { userId: "u1", createdAt: minutesAgo(90), lastSeenAt: minutesAgo(60), idleTimeoutSeconds: 1800 },
     ];
     const db = createMockDb({ selectSequence: [[classRow], [], [rows[1]], sessions] });
-    const out = await run(db);
+    const out = await run(db, teacher, sessions.map(toLive));
     expect(out.openSession).toBeNull();
     expect(out.students[0]).toMatchObject({ signedIn: true, lastSeenAt: minutesAgo(60) });
   });
@@ -74,5 +93,50 @@ describe("getClassLoginRoster", () => {
   it("rejects a teacher who is not on the class", async () => {
     const db = createMockDb({ selectSequence: [[{ ...classRow, teacherId: "other" }], []] });
     await expect(run(db)).rejects.toMatchObject({ code: "forbidden" });
+  });
+});
+
+// --- Phase 4, spec 6.1 roster.ts:79: the live sessions come from adapter.session.liveForPeople (D25). ---
+
+/** Fake of the narrow adapter member that roster.ts uses. */
+function fakeAdapter(sessions: { personId: string; sessionId: string; createdAt: string; lastSeenAt: string | null; expiresAt: string; idleTimeoutSeconds: number | null }[]) {
+  return { session: { liveForPeople: vi.fn(async () => ({ sessions })) } };
+}
+
+describe("6.1 roster.ts:79 getClassLoginRoster reads the live sessions through adapter.session.liveForPeople", () => {
+  it("asks the adapter for the people of the class and derives signedIn and lastSeenAt from the answer", async () => {
+    const expiresAt = new Date(NOW.getTime() + 3600_000);
+    const adapter = fakeAdapter([
+      { personId: "u1", sessionId: "s1", createdAt: minutesAgo(20).toISOString(), lastSeenAt: minutesAgo(2).toISOString(), expiresAt: expiresAt.toISOString(), idleTimeoutSeconds: 1800 },
+      { personId: "u2", sessionId: "s2", createdAt: minutesAgo(50).toISOString(), lastSeenAt: minutesAgo(45).toISOString(), expiresAt: expiresAt.toISOString(), idleTimeoutSeconds: 1800 },
+    ]);
+    // The session read is no longer a database read of this function: the sequence holds three reads.
+    const db = createMockDb({ selectSequence: [[classRow], [{ id: SESSION_ID, expiresAt }], rows] });
+    const params = { db: asDb(db), user: teacher, input: { classroomId: CLASS_ID }, now: NOW, adapter };
+    const out = await getClassLoginRoster(params);
+
+    expect(adapter.session.liveForPeople).toHaveBeenCalledTimes(1);
+    expect(adapter.session.liveForPeople).toHaveBeenCalledWith({
+      personIds: ["u2", "u1", "u3"],
+      now: NOW.toISOString(),
+      executor: db,
+    });
+    expect(db.select).toHaveBeenCalledTimes(3);
+    expect(out.students[0]).toEqual({
+      userId: "u1", name: "Ann Smith", username: "p3a1", hasPicturePassword: true, hasCardToken: false,
+      signedIn: true, lastSeenAt: minutesAgo(2),
+    });
+    expect(out.students[1]).toMatchObject({ hasPicturePassword: false, hasCardToken: true, signedIn: false, lastSeenAt: minutesAgo(45) });
+    expect(out.students[2]).toMatchObject({ signedIn: false, lastSeenAt: null });
+    expect(() => classLoginRosterOutput.parse(out)).not.toThrow();
+  });
+
+  it("does not call the adapter for an empty class", async () => {
+    const adapter = fakeAdapter([]);
+    const db = createMockDb({ selectSequence: [[classRow], [], []] });
+    const params = { db: asDb(db), user: teacher, input: { classroomId: CLASS_ID }, now: NOW, adapter };
+    const out = await getClassLoginRoster(params);
+    expect(out.students).toEqual([]);
+    expect(adapter.session.liveForPeople).not.toHaveBeenCalled();
   });
 });

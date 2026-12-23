@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { ZodType } from "zod";
 import { db } from "@reading-advantage/db";
-import { SESSION_COOKIE_NAME, createPostgresRateLimitStore, type UserContext } from "@reading-advantage/auth";
+import { createPostgresRateLimitStore, type UserContext } from "@reading-advantage/auth";
 import { getClientIp } from "@reading-advantage/api/routes/auth";
 import { studentLogin } from "@reading-advantage/domain";
+import { getAccountAdapter } from "@/lib/account-adapter";
 import { canUseFullAuthFeature } from "@/lib/auth-strength";
 import { getCurrentSession } from "@/lib/session";
 import { logger } from "@/lib/observability/logger";
@@ -114,12 +115,17 @@ export function studentHandler<T>(
       const { body, session } = await run({ meta: requestMeta(request), input });
       const response = NextResponse.json(body, NO_STORE);
       if (session) {
-        response.cookies.set(SESSION_COOKIE_NAME, session.token, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
+        const { cookie } = await getAccountAdapter().setSessionCookie({
+          token: session.token,
+          expiresAt: session.expiresAt.toISOString(),
+        });
+        response.cookies.set(cookie.name, cookie.value ?? "", {
+          httpOnly: cookie.httpOnly,
+          secure: cookie.secure,
           sameSite: "lax",
-          path: "/",
-          expires: session.expiresAt,
+          ...(cookie.domain !== null ? { domain: cookie.domain } : {}),
+          ...(cookie.maxAge !== undefined ? { maxAge: cookie.maxAge } : {}),
+          path: cookie.path,
         });
       }
       return response;

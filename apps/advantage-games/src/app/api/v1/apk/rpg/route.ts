@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { SESSION_COOKIE_NAME, validateSession } from "@reading-advantage/auth";
 import { db } from "@reading-advantage/db";
 import { createTenantDB } from "@reading-advantage/domain/db-contract";
 import {
@@ -11,6 +10,7 @@ import {
   equipRpgCosmeticResultSchema,
   studentRpgStateSchema,
 } from "@reading-advantage/game-contracts";
+import { getAccountAdapter, toUserContext } from "@/lib/account-adapter";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,17 +20,20 @@ function errorResponse(status: number, code: string, message: string) {
 }
 
 async function getStudentContext(request: NextRequest) {
-  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const { value: token } = await getAccountAdapter().readSessionCookie({
+    cookieHeader: request.cookies.toString(),
+  });
   if (!token) return { error: errorResponse(401, "UNAUTHORIZED", "Authentication required") };
-  const session = await validateSession(db, token);
+  const session = await getAccountAdapter().getCurrentUser({ token, executor: db });
   if (!session) return { error: errorResponse(401, "UNAUTHORIZED", "Authentication required") };
-  if (session.user.role !== "STUDENT") {
+  const user = toUserContext(session);
+  if (user.role !== "STUDENT") {
     return { error: errorResponse(403, "FORBIDDEN", "A student account is required") };
   }
-  if (!session.user.schoolId) {
+  if (!user.schoolId) {
     return { error: errorResponse(403, "TENANT_REQUIRED", "A school assignment is required") };
   }
-  return { user: session.user, tenant: { schoolId: session.user.schoolId } };
+  return { user, tenant: { schoolId: user.schoolId } };
 }
 
 /**

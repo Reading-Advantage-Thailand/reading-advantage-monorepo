@@ -1,16 +1,16 @@
 import { z } from "zod";
 import { and, eq, type SQL } from "drizzle-orm";
 import { db } from "@reading-advantage/db";
-import { users, accounts, sessions } from "@reading-advantage/db/schema";
+import { users, accounts } from "@reading-advantage/db/schema";
 import {
   hashPassword,
   requireRole,
-  revokeAllUserSessions,
   recordAuditEvent,
   AuthError,
 } from "@reading-advantage/auth";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { accountAdapter } from "../../account-adapter.js";
 
 export const resetPasswordSchema = z.object({
   userId: z.string().min(1),
@@ -77,10 +77,12 @@ async function resetWithOptions(
     const { userId, newPassword } = parsed.data;
 
     // Single auth+role gate — requireRole calls requireAuth internally
-    const cookie = request.cookies.get("session_token")?.value;
+    const { value: cookie } = await accountAdapter.readSessionCookie({
+      cookieHeader: request.cookies.toString(),
+    });
     let session;
     try {
-      session = await requireRole(db, cookie, "TEACHER");
+      session = await requireRole(db, cookie ?? undefined, "TEACHER");
     } catch (err) {
       if (err instanceof AuthError && err.code === "UNAUTHORIZED") {
         return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
@@ -168,12 +170,12 @@ async function resetWithOptions(
       // Atomic: a failed revocation rolls back the new password.
       await db.transaction(async (tx) => {
         await writeAccount(tx);
-        await tx.delete(sessions).where(eq(sessions.userId, userId));
+        await accountAdapter.session.revokeAll({ userId, executor: tx });
       });
     } else {
       await writeAccount(db);
       // Revoke all sessions for the target user
-      await revokeAllUserSessions(db, userId);
+      await accountAdapter.session.revokeAll({ userId, executor: db });
     }
 
     // FR-9: audit event

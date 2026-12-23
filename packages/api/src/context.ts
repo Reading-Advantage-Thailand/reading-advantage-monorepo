@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { db } from "@reading-advantage/db";
 import {
-  validateSession,
   type AuthContext,
   type UserContext,
   type Tenant,
@@ -11,6 +10,7 @@ import {
 import { createTenantDB } from "@reading-advantage/domain/db-contract";
 import type { Context } from "./trpc.js";
 import { cookies } from "next/headers";
+import { accountAdapter } from "./account-adapter.js";
 
 export const roleSchema = z.enum([
   "INTERN",
@@ -56,7 +56,10 @@ export async function getAuthToken(
   opts: LegacyContextOptions = {},
 ): Promise<string | undefined> {
   const cookieStore = await cookies();
-  let token = cookieStore.get("session_token")?.value;
+  const { value: cookieToken } = await accountAdapter.readSessionCookie({
+    cookieHeader: cookieStore.toString(),
+  });
+  let token = cookieToken ?? undefined;
 
   if (!token && opts.authorization?.startsWith("Bearer ")) {
     token = opts.authorization.slice(7);
@@ -97,21 +100,21 @@ export async function createContext(
       if (!token) {
         auth = null;
       } else {
-        const session = await validateSession(db, token);
-        if (session) {
+        const account = await accountAdapter.getCurrentUser({ token, executor: db });
+        if (account) {
           const user: UserContext = {
-            id: session.user.id,
-            username: session.user.username,
-            name: session.user.name,
-            role: roleSchema.parse(session.user.role),
-            schoolId: session.user.schoolId,
-            xp: session.user.xp,
-            level: session.user.level,
-            cefrLevel: session.user.cefrLevel,
+            id: account.id,
+            username: account.username,
+            name: account.name ?? null,
+            role: roleSchema.parse(account.role),
+            schoolId: account.schoolId,
+            xp: account.xp ?? 0,
+            level: account.level ?? 0,
+            cefrLevel: account.cefrLevel ?? "",
           };
 
           const tenant: Tenant = {
-            schoolId: session.user.schoolId,
+            schoolId: account.schoolId,
           };
 
           auth = { user, tenant };

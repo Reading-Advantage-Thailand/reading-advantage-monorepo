@@ -134,3 +134,13 @@ export {
   runPurgeWithLock,
   AUDIT_RETENTION_LOCK_KEY,
 } from "./audit-retention-job.js";
+
+// Request metadata limits of the account adapter. The domain imports
+// this from the package root: a domain file never imports the adapter subpath.
+export {
+  ACCOUNT_IP_MAX_LENGTH,
+  ACCOUNT_USER_AGENT_MAX_LENGTH,
+  boundAccountRequestMeta,
+  type AccountRequestMeta,
+  type AccountRequestMetaInput,
+} from "./request-meta.js";

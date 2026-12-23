@@ -21,6 +21,39 @@ vi.mock("@reading-advantage/auth", async (orig) => ({
   recordAuditEvent,
   createSession,
 }));
+import { revokeAllUserSessions } from "@reading-advantage/auth";
+
+/**
+ * Phase 4 wiring of the earlier rows: an adapter that runs the legacy mocks that
+ * those rows assert. The assertions of the earlier rows stay as they are.
+ */
+function legacyAdapter() {
+  return {
+    session: {
+      create: async (request: {
+        userId: string;
+        authStrength?: "full" | "code_only";
+        expiresAt?: string;
+        idleTimeoutSeconds?: number;
+        singleDevice?: boolean;
+        ipAddress?: string;
+        userAgent?: string;
+        executor: DB;
+      }) => {
+        const created = await createSession(request.executor, request.userId, {
+          ...(request.authStrength ? { authStrength: request.authStrength } : {}),
+          ...(request.expiresAt ? { expiresAt: new Date(request.expiresAt) } : {}),
+          ...(request.idleTimeoutSeconds !== undefined ? { idleTimeoutSeconds: request.idleTimeoutSeconds } : {}),
+          ...(request.singleDevice !== undefined ? { singleDevice: request.singleDevice } : {}),
+          ...(request.ipAddress ? { ipAddress: request.ipAddress } : {}),
+          ...(request.userAgent ? { userAgent: request.userAgent } : {}),
+        });
+        return { token: created.token, expiresAt: created.expiresAt.toISOString(), authStrength: created.authStrength ?? "full" };
+      },
+      revokeAll: ({ userId, executor }: { userId: string; executor: DB }) => revokeAllUserSessions(executor, userId),
+    },
+  };
+}
 
 const CLASS_ID = "11111111-1111-4111-8111-111111111111";
 const SCHOOL = "22222222-2222-4222-8222-222222222222";
@@ -49,7 +82,7 @@ beforeEach(async () => {
 });
 
 const signIn = (db: ReturnType<typeof createMockDb>, pictures = [1, 2, 3], store = makeStore()) =>
-  signInWithPicture({ db: asDb(db), store, meta, input: { code: "ABCDEF", studentId: "cred-1", pictures }, now: NOW });
+  signInWithPicture({ db: asDb(db), store, meta, input: { code: "ABCDEF", studentId: "cred-1", pictures }, now: NOW, adapter: legacyAdapter() });
 
 describe("signInWithPicture", () => {
   it("signs in with the right pictures and a full session", async () => {
@@ -138,7 +171,7 @@ describe("signInWithPicture", () => {
 
 describe("signInWithCodeOnly", () => {
   const run = (db: ReturnType<typeof createMockDb>) =>
-    signInWithCodeOnly({ db: asDb(db), store: makeStore(), meta, input: { code: "ABCDEF", studentId: "cred-1" }, now: NOW });
+    signInWithCodeOnly({ db: asDb(db), store: makeStore(), meta, input: { code: "ABCDEF", studentId: "cred-1" }, now: NOW, adapter: legacyAdapter() });
 
   it("gives a code_only session when the class turned the picture password off", async () => {
     const db = createMockDb({ selectSequence: [[session], [{ picturePasswordEnabled: false }], [credRow()]] });
@@ -190,7 +223,7 @@ describe("assignPicturePasswords", () => {
 describe("resetPicturePassword", () => {
   it("sets a new sequence, unlocks, and audits", async () => {
     const db = createMockDb({ selectSequence: [[classRow], [{ credentialId: "cred-1" }]] });
-    const out = await resetPicturePassword({ db: asDb(db), user: teacher, meta, input: { classroomId: CLASS_ID, studentUserId: "stu-1" } });
+    const out = await resetPicturePassword({ db: asDb(db), user: teacher, meta, input: { classroomId: CLASS_ID, studentUserId: "stu-1" }, adapter: legacyAdapter() });
     expect(db.delete).toHaveBeenCalledOnce(); // active sessions of the student end at once
     expect(out.pictures).toHaveLength(3);
     const set = db.update.mock.results[0]!.value.set.mock.calls[0][0];
@@ -204,13 +237,13 @@ describe("resetPicturePassword", () => {
 
   it("returns not_found for a student who is not in the class", async () => {
     const db = createMockDb({ selectSequence: [[classRow], []] });
-    await expect(resetPicturePassword({ db: asDb(db), user: teacher, meta, input: { classroomId: CLASS_ID, studentUserId: "x" } })).rejects.toMatchObject({ code: "not_found" });
+    await expect(resetPicturePassword({ db: asDb(db), user: teacher, meta, input: { classroomId: CLASS_ID, studentUserId: "x" }, adapter: legacyAdapter() })).rejects.toMatchObject({ code: "not_found" });
     expect(db.update).not.toHaveBeenCalled();
   });
 
   it("rejects a teacher who is not on the class", async () => {
     const db = createMockDb({ selectSequence: [[{ ...classRow, teacherId: "other" }], []] });
-    await expect(resetPicturePassword({ db: asDb(db), user: teacher, meta, input: { classroomId: CLASS_ID, studentUserId: "stu-1" } })).rejects.toMatchObject({ code: "forbidden" });
+    await expect(resetPicturePassword({ db: asDb(db), user: teacher, meta, input: { classroomId: CLASS_ID, studentUserId: "stu-1" }, adapter: legacyAdapter() })).rejects.toMatchObject({ code: "forbidden" });
   });
 });
 
@@ -239,5 +272,68 @@ describe("getClassLockouts", () => {
   it("rejects a student", async () => {
     const db = createMockDb({ selectSequence: [[classRow]] });
     await expect(getClassLockouts({ db: asDb(db), user: student, input: { classroomId: CLASS_ID } })).rejects.toMatchObject({ code: "forbidden" });
+  });
+});
+
+// --- Phase 4, spec 6.1: the caller passes the adapter as `params.adapter` (D25). ---
+
+/** Fake of the narrow adapter members that picture-password.ts and session.ts use. */
+function fakeAdapter() {
+  return {
+    session: {
+      create: vi.fn(async (request: { userId: string; authStrength?: "full" | "code_only" }) => ({
+        id: "ses-1",
+        token: "b".repeat(64),
+        expiresAt: new Date(NOW.getTime() + 1000).toISOString(),
+        authStrength: request.authStrength ?? "full",
+        cookie: { name: "session_token", value: "b".repeat(64), path: "/", httpOnly: true, secure: false, sameSite: "lax" },
+      })),
+      revokeAll: vi.fn(async () => ({ revoked: 1 })),
+    },
+  };
+}
+/** Adds `adapter` without a TypeScript excess-property check, so the file compiles before the wiring exists. */
+const withAdapter = <T extends object>(params: T, adapter: unknown): T => ({ ...params, adapter }) as T;
+
+describe("6.1 picture-password.ts:288 resetPicturePassword ends the sessions through adapter.session.revokeAll", () => {
+  it("calls adapter.session.revokeAll with the student id and the db as executor, and deletes no row itself", async () => {
+    const adapter = fakeAdapter();
+    const db = createMockDb({ selectSequence: [[classRow], [{ credentialId: "cred-1" }]] });
+    const out = await resetPicturePassword(
+      withAdapter({ db: asDb(db), user: teacher, meta, input: { classroomId: CLASS_ID, studentUserId: "stu-1" } }, adapter),
+    );
+    expect(out.pictures).toHaveLength(3);
+    expect(adapter.session.revokeAll).toHaveBeenCalledTimes(1);
+    expect(adapter.session.revokeAll).toHaveBeenCalledWith({ userId: "stu-1", executor: db });
+    expect(db.delete).not.toHaveBeenCalled();
+  });
+});
+
+describe("6.1 session.ts:33 picture and code-only sign-in create the session through adapter.session.create", () => {
+  it("signInWithPicture calls adapter.session.create with a full session and never createSession", async () => {
+    const adapter = fakeAdapter();
+    const db = createMockDb({ selectSequence: [[session], [credRow()]], updateReturning: [{ lockedUntil: null }] });
+    const out = await signInWithPicture(
+      withAdapter({ db: asDb(db), store: makeStore(), meta, input: { code: "ABCDEF", studentId: "cred-1", pictures: [1, 2, 3] }, now: NOW }, adapter),
+    );
+    expect(createSession).not.toHaveBeenCalled();
+    expect(adapter.session.create).toHaveBeenCalledTimes(1);
+    expect(adapter.session.create).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: "stu-1", authStrength: "full", ipAddress: "1.1.1.1", userAgent: "ua", executor: db }),
+    );
+    expect(out).toMatchObject({ user: { id: "stu-1", role: "STUDENT" }, authStrength: "full", token: "b".repeat(64) });
+  });
+
+  it("signInWithCodeOnly calls adapter.session.create with a code_only session and never createSession", async () => {
+    const adapter = fakeAdapter();
+    const db = createMockDb({ selectSequence: [[session], [{ picturePasswordEnabled: false }], [credRow()]] });
+    const out = await signInWithCodeOnly(
+      withAdapter({ db: asDb(db), store: makeStore(), meta, input: { code: "ABCDEF", studentId: "cred-1" }, now: NOW }, adapter),
+    );
+    expect(createSession).not.toHaveBeenCalled();
+    expect(adapter.session.create).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: "stu-1", authStrength: "code_only", executor: db }),
+    );
+    expect(out.authStrength).toBe("code_only");
   });
 });

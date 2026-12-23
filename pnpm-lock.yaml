@@ -2751,6 +2751,9 @@ importers:
       '@reading-advantage/db':
         specifier: workspace:*
         version: link:../db
+      '@reading-advantage/types':
+        specifier: workspace:*
+        version: link:../types
       bcryptjs:
         specifier: 'catalog:'
         version: 3.0.3

@@ -1,7 +1,7 @@
 import { db } from "@reading-advantage/db";
-import { deleteSession, SESSION_COOKIE_NAME } from "@reading-advantage/auth";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { accountAdapter } from "../../account-adapter.js";
 
 /**
  * Handles user logout by deleting the session and clearing the cookie.
@@ -10,19 +10,24 @@ import type { NextRequest } from "next/server";
  * @returns NextResponse with cleared session cookie
  */
 export async function handleLogout(request: NextRequest) {
-  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const { value: token } = await accountAdapter.readSessionCookie({
+    cookieHeader: request.cookies.toString(),
+  });
 
   if (token) {
-    await deleteSession(db, token);
+    await accountAdapter.logout({ token, executor: db });
   }
 
+  const { cookie } = await accountAdapter.clearSessionCookie({});
   const response = NextResponse.json({ success: true });
-  response.cookies.set(SESSION_COOKIE_NAME, "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+  response.cookies.set(cookie.name, cookie.value ?? "", {
+    httpOnly: cookie.httpOnly,
+    secure: cookie.secure,
     sameSite: "lax",
-    maxAge: 0,
-    path: "/",
+    path: cookie.path,
+    ...(cookie.maxAge !== undefined ? { maxAge: cookie.maxAge } : {}),
+    ...(cookie.expires ? { expires: new Date(cookie.expires) } : {}),
+    ...(cookie.domain ? { domain: cookie.domain } : {}),
   });
 
   return response;

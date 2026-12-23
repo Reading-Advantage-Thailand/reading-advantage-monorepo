@@ -39,6 +39,32 @@ jest.mock("@/components/apk/AuthenticatedCartridgeHost", () => ({
   ),
 }));
 
+// Phase 4, spec 6.1: the module builds the adapter with `createAccountAdapter` and reads the user through it.
+jest.mock("@reading-advantage/auth/account-adapter", () => {
+  const adapter = {
+    // The rows of the earlier tasks mock the barrel session read.
+    getCurrentUser: jest.fn(async ({ token, executor }: { token: string; executor: unknown }) => {
+      const { validateSession } = jest.requireMock("@reading-advantage/auth") as {
+        validateSession: (...readArgs: unknown[]) => Promise<{ user?: unknown } | null>;
+      };
+      const session = await validateSession(executor, token);
+      return session?.user ?? session ?? null;
+    }),
+    logout: jest.fn(),
+    readSessionCookie: jest.fn(async () => {
+      const { cookies } = jest.requireMock("next/headers") as {
+        cookies: () => Promise<{ get: (name: string) => { value?: string } | undefined }>;
+      };
+      const store = await cookies();
+      return { name: "session_token", value: store.get("session_token")?.value ?? null };
+    }),
+  };
+  return { createAccountAdapter: () => adapter, mockAccountAdapter: adapter };
+});
+const { mockAccountAdapter } = jest.requireMock("@reading-advantage/auth/account-adapter") as {
+  mockAccountAdapter: { getCurrentUser: jest.Mock; logout: jest.Mock; readSessionCookie: jest.Mock };
+};
+
 describe("AuthenticatedApkPage", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -159,5 +185,26 @@ describe("AuthenticatedApkPage", () => {
         params: Promise.resolve({ locale: "en", cartridgeId: "unknown" }),
       }),
     ).rejects.toThrow("NEXT_NOT_FOUND");
+  });
+});
+
+describe("6.1 page.tsx:60 the cartridge page reads the student through adapter.getCurrentUser", () => {
+  it("passes the user of adapter.getCurrentUser to the host and never calls validateSession", async () => {
+    jest.clearAllMocks();
+    mockAccountAdapter.getCurrentUser.mockReset();
+    mockGetCartridgeCatalogEntry.mockReturnValue({
+      id: "wizard-vs-zombie", title: "Wizard vs. Zombie", description: "Defend the ward.", inputMode: "vocabulary",
+    });
+    mockCookies.mockResolvedValue({ get: jest.fn().mockReturnValue({ value: "opaque-session" }) });
+    mockValidateSession.mockResolvedValue(null);
+    mockAccountAdapter.getCurrentUser.mockResolvedValue({ id: "student-7", role: "STUDENT", schoolId: "school-1", schoolChoiceRequired: false });
+
+    render(await AuthenticatedApkPage({ params: Promise.resolve({ locale: "en", cartridgeId: "wizard-vs-zombie" }) }));
+
+    expect(mockAccountAdapter.getCurrentUser).toHaveBeenCalledWith(
+      expect.objectContaining({ token: "opaque-session", executor: { kind: "mock-db" } }),
+    );
+    expect(mockValidateSession).not.toHaveBeenCalled();
+    expect(screen.getByTestId("authenticated-cartridge-host")).toHaveTextContent("owner=school-1:student-7");
   });
 });

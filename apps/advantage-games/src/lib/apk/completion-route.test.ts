@@ -49,9 +49,12 @@ function createRequest(
 }
 
 function createDependencies() {
+  const getCurrentUser = jest.fn().mockResolvedValue({ user: student });
   return {
     sessionCookieName: "session_token",
-    validateSession: jest.fn().mockResolvedValue({ user: student }),
+    getCurrentUser,
+    // The rows of the earlier tasks observe the legacy member name.
+    validateSession: getCurrentUser,
     createTenantDb: jest.fn().mockReturnValue({ kind: "tenant-db" }),
     recordCompletion: jest.fn().mockResolvedValue({
       xpEarned: 9,
@@ -268,5 +271,27 @@ describe("authenticated APK completion route", () => {
     );
     expect(JSON.stringify(errorSpy.mock.calls)).not.toContain("password secret");
     errorSpy.mockRestore();
+  });
+});
+
+describe("6.1 completion-route.ts:203 the route reads the session through the getCurrentUser dependency member", () => {
+  it("calls dependencies.getCurrentUser with the cookie token and records the completion for its user", async () => {
+    const { validateSession: _renamed, ...rest } = createDependencies();
+    const dependencies = { ...rest, getCurrentUser: jest.fn().mockResolvedValue({ user: student }) };
+    const { POST } = createApkCompletionRoute(dependencies as never);
+    const response = await POST(createRequest());
+    expect(dependencies.getCurrentUser).toHaveBeenCalledWith("opaque-token");
+    expect(response.status).toBe(200);
+    expect(dependencies.recordCompletion).toHaveBeenCalledTimes(1);
+  });
+
+  it("answers 401 and records nothing when dependencies.getCurrentUser returns null", async () => {
+    const { validateSession: _renamed, ...rest } = createDependencies();
+    const dependencies = { ...rest, getCurrentUser: jest.fn().mockResolvedValue(null) };
+    const { POST } = createApkCompletionRoute(dependencies as never);
+    const response = await POST(createRequest());
+    expect(dependencies.getCurrentUser).toHaveBeenCalledWith("opaque-token");
+    expect(response.status).toBe(401);
+    expect(dependencies.recordCompletion).not.toHaveBeenCalled();
   });
 });

@@ -18,6 +18,38 @@ jest.mock("@reading-advantage/auth", () => ({
 
 jest.mock("@reading-advantage/db", () => ({ db: { kind: "mock-db" } }));
 
+// Phase 4, spec 6.1: the module builds the adapter with `createAccountAdapter` and revokes through it.
+jest.mock("@reading-advantage/auth/account-adapter", () => {
+  const adapter = {
+    // The rows of the earlier tasks mock the barrel session delete.
+    logout: jest.fn(async ({ token, executor }: { token: string; executor: unknown }) => {
+      const { deleteSession } = jest.requireMock("@reading-advantage/auth") as {
+        deleteSession: (...deleteArgs: unknown[]) => Promise<unknown>;
+      };
+      return deleteSession(executor, token);
+    }),
+    readSessionCookie: jest.fn(async ({ cookieHeader }: { cookieHeader?: string | null }) => {
+      const first = (cookieHeader ?? "").split(";")[0] ?? "";
+      const index = first.indexOf("=");
+      return {
+        name: index >= 0 ? first.slice(0, index).trim() : "session_token",
+        value: index >= 0 ? first.slice(index + 1).trim() : null,
+      };
+    }),
+    clearSessionCookie: jest.fn(async () => ({
+      cookie: { name: "session_token", value: "", path: "/", httpOnly: true, secure: false, sameSite: "lax", maxAge: 0 },
+    })),
+  };
+  return {
+    createAccountAdapter: () => adapter,
+    mockAccountAdapter: adapter,
+    resolveSessionCookie: jest.fn(() => ({ name: "session_token" })),
+  };
+});
+const { mockAccountAdapter } = jest.requireMock("@reading-advantage/auth/account-adapter") as {
+  mockAccountAdapter: { logout: jest.Mock; readSessionCookie: jest.Mock; clearSessionCookie: jest.Mock };
+};
+
 describe("Advantage Games server auth adapter", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -120,5 +152,29 @@ describe("Advantage Games server auth adapter", () => {
     });
     await expect(handleStudentLogout(request)).resolves.toBe(sharedResponse);
     expect(handleLogout).toHaveBeenCalledWith(request);
+  });
+});
+
+describe("6.1 server.ts:51 a session of a non-student account ends through adapter.logout", () => {
+  it("calls adapter.logout with the token and the db as executor, never deleteSession, and still answers 403", async () => {
+    jest.clearAllMocks();
+    mockAccountAdapter.logout.mockResolvedValue({
+      cookie: { name: "session_token", value: "", path: "/", httpOnly: true, secure: false, sameSite: "lax", maxAge: 0 },
+    });
+    const sharedResponse = NextResponse.json({ success: true, user: { id: "teacher-1", role: "TEACHER" } });
+    sharedResponse.cookies.set("session_token", "teacher-token", { httpOnly: true, sameSite: "lax", path: "/" });
+    handleLogin.mockResolvedValue(sharedResponse);
+
+    const { handleStudentLogin } = await import("./server");
+    const response = await handleStudentLogin(
+      new NextRequest("http://localhost/api/auth/login", { method: "POST", body: JSON.stringify({ username: "teacher", password: "secret" }) }),
+    );
+
+    expect(mockAccountAdapter.logout).toHaveBeenCalledTimes(1);
+    expect(mockAccountAdapter.logout).toHaveBeenCalledWith(
+      expect.objectContaining({ token: "teacher-token", executor: { kind: "mock-db" } }),
+    );
+    expect(deleteSession).not.toHaveBeenCalled();
+    expect(response.status).toBe(403);
   });
 });

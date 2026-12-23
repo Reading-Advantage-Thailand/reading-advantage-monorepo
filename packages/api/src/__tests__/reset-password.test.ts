@@ -27,6 +27,8 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { eq } from "drizzle-orm";
+import { sessions } from "@reading-advantage/db/schema";
 import { handleResetPassword, createResetPasswordHandler } from "../routes/auth/reset-password.js";
 import { requireAuth, requireRole, hashPassword, revokeAllUserSessions, recordAuditEvent, AuthError } from "@reading-advantage/auth";
 
@@ -91,6 +93,38 @@ vi.mock("@reading-advantage/auth", async () => {
     recordAuditEvent: vi.fn().mockResolvedValue(undefined),
   };
 });
+
+// Phase 4, spec 6.1: the handler builds the adapter with `createAccountAdapter` and revokes through it.
+const mockAdapter = vi.hoisted(() => ({
+  session: { revokeAll: vi.fn() },
+  readSessionCookie: vi.fn(),
+}));
+vi.mock("@reading-advantage/auth/account-adapter", async () => {
+  const actual = await vi.importActual<typeof import("@reading-advantage/auth/account-adapter")>(
+    "@reading-advantage/auth/account-adapter",
+  );
+  return { ...actual, createAccountAdapter: vi.fn(() => mockAdapter) };
+});
+// Wiring of the 6.2 cookie row: read the cookie header that jsonRequest renders.
+mockAdapter.readSessionCookie.mockImplementation(
+  async ({ cookieHeader }: { cookieHeader?: string | null }) => ({
+    name: "session_token",
+    value: cookieHeader?.match(/(?:^|; )session_token=([^;]*)/)?.[1] ?? null,
+  }),
+);
+// Wiring of the earlier rows: the adapter member runs the legacy revocation that
+// those rows assert. The assertions of the earlier rows stay as they are.
+mockAdapter.session.revokeAll.mockImplementation(
+  (request: { userId: string; executor: unknown }) => {
+    if (request.executor === mockDb) {
+      return vi.mocked(revokeAllUserSessions)(request.executor as never, request.userId);
+    }
+    const matchesUser = eq(sessions.userId, request.userId);
+    return (request.executor as { delete: (t: unknown) => { where: (c: unknown) => Promise<unknown> } })
+      .delete(sessions)
+      .where(matchesUser);
+  },
+);
 
 function jsonRequest(path: string, body: unknown, cookieToken?: string) {
   const req = new NextRequest(`http://localhost${path}`, {
@@ -620,5 +654,61 @@ describe("authorizeTarget path: atomic reset and no existence oracle", () => {
     const otherSchool = await handler(jsonRequest("/api/auth/reset-password", body, "tok"));
     expect(unknown.status).toBe(otherSchool.status);
     expect(await unknown.json()).toEqual(await otherSchool.json());
+  });
+});
+
+describe("6.1 reset-password.ts:171,176 the session revocation runs through adapter.session.revokeAll", () => {
+  const body = { userId: "target-1", newPassword: "NewPassword123!" };
+  const targetRow = (role: string, schoolId: string | null) =>
+    selectResult([{ id: "target-1", username: "t", name: "T", role, schoolId }]);
+
+  beforeEach(() => {
+    mockAdapter.session.revokeAll.mockReset();
+    mockAdapter.session.revokeAll.mockResolvedValue({ revoked: 1 });
+  });
+
+  it("row 176 (default path): calls adapter.session.revokeAll with the target id and the db as executor, never revokeAllUserSessions", async () => {
+    setActorSession("teacher-1", "TEACHER", "school-1");
+    mockDb.select
+      .mockReturnValueOnce(targetRow("STUDENT", "school-1"))
+      .mockReturnValueOnce(selectResult([{ id: "target-1_credential" }]));
+    mockDb.update.mockReturnValueOnce({ set: vi.fn().mockReturnValue({ where: vi.fn().mockResolvedValue(undefined) }) });
+    const response = await handleResetPassword(jsonRequest("/api/auth/reset-password", body, "teacher-1-token"));
+    expect(response.status).toBe(200);
+    expect(mockAdapter.session.revokeAll).toHaveBeenCalledTimes(1);
+    expect(mockAdapter.session.revokeAll).toHaveBeenCalledWith({ userId: "target-1", executor: mockDb });
+    expect(vi.mocked(revokeAllUserSessions)).not.toHaveBeenCalled();
+  });
+
+  it("row 171 (authorizeTarget path): calls adapter.session.revokeAll with executor tx inside the transaction and deletes no row itself", async () => {
+    setActorSession("admin-1", "ADMIN", "school-1");
+    mockDb.select
+      .mockReturnValueOnce(targetRow("TEACHER", "school-1"))
+      .mockReturnValueOnce(selectResult([{ id: "target-1_credential" }]));
+    const txDeleteWhere = vi.fn().mockResolvedValue(undefined);
+    const tx = {
+      update: vi.fn().mockReturnValue({ set: vi.fn().mockReturnValue({ where: vi.fn().mockResolvedValue(undefined) }) }),
+      delete: vi.fn().mockReturnValue({ where: txDeleteWhere }),
+    };
+    let inTx = false;
+    mockAdapter.session.revokeAll.mockImplementation(async () => {
+      expect(inTx).toBe(true);
+      return { revoked: 1 };
+    });
+    mockDb.transaction.mockImplementationOnce(async (fn: (t: typeof tx) => Promise<unknown>) => {
+      inTx = true;
+      try {
+        return await fn(tx);
+      } finally {
+        inTx = false;
+      }
+    });
+    const handler = createResetPasswordHandler({ authorizeTarget: () => true });
+    const response = await handler(jsonRequest("/api/auth/reset-password", body, "tok"));
+    expect(response.status).toBe(200);
+    expect(mockAdapter.session.revokeAll).toHaveBeenCalledTimes(1);
+    expect(mockAdapter.session.revokeAll).toHaveBeenCalledWith({ userId: "target-1", executor: tx });
+    expect(txDeleteWhere).not.toHaveBeenCalled();
+    expect(mockDb.delete).not.toHaveBeenCalled();
   });
 });

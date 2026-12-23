@@ -13,7 +13,17 @@ const domain = vi.hoisted(() => ({
   getClassLoginRoster: vi.fn(),
   resetClassPasswords: vi.fn(),
   resetStudentPassword: vi.fn(),
+  resetPicturePassword: vi.fn(),
+  signInWithCodeOnly: vi.fn(),
 }));
+// Phase 4, spec 6.1: the handlers build the adapter with `createAccountAdapter` and pass it as `params.adapter`.
+// Phase 4, spec 6.2: the sign-in cookie is written through `adapter.setSessionCookie`.
+const adapterSentinel = vi.hoisted(() => ({
+  kind: "account-adapter",
+  setSessionCookie: vi.fn(),
+  readSessionCookie: vi.fn(),
+}));
+vi.mock("@reading-advantage/auth/account-adapter", () => ({ createAccountAdapter: () => adapterSentinel }));
 
 vi.mock("@reading-advantage/db", async (orig) => ({ ...(await orig<typeof import("@reading-advantage/db")>()), db: {} }));
 vi.mock("@/lib/session", () => ({ getCurrentSession }));
@@ -28,7 +38,7 @@ vi.mock("@reading-advantage/domain", async (orig) => {
 });
 
 import { studentLogin } from "@reading-advantage/domain";
-import { startClass, enterCode, pictureSignIn, qrSignIn, rotateCard, issueCards, readRoster, resetPasswords, resetStudentPassword } from "../student-login/handlers";
+import { startClass, enterCode, pictureSignIn, codeOnlySignIn, qrSignIn, rotateCard, resetPicture, issueCards, readRoster, resetPasswords, resetStudentPassword } from "../student-login/handlers";
 
 const CLASS_ID = "11111111-1111-4111-8111-111111111111";
 const SESSION_ID = "33333333-3333-4333-8333-333333333333";
@@ -38,6 +48,19 @@ const teacherSession = { authStrength: "full", user: { id: "t1", role: "TEACHER"
 
 beforeEach(() => {
   vi.clearAllMocks();
+  // The local cookie write of the adapter: name session_token, no Domain, a Max-Age from the expiry.
+  adapterSentinel.setSessionCookie.mockReset();
+  adapterSentinel.setSessionCookie.mockImplementation(async ({ token, expiresAt }: { token: string; expiresAt: string }) => ({
+    cookie: {
+      name: "session_token",
+      value: token,
+      path: "/",
+      httpOnly: true,
+      secure: false,
+      sameSite: "Lax",
+      maxAge: Math.max(0, Math.floor((new Date(expiresAt).getTime() - Date.now()) / 1000)),
+    },
+  }));
 });
 
 describe("teacher handlers", () => {
@@ -366,5 +389,98 @@ describe("class session lifetime handler", () => {
     getCurrentSession.mockResolvedValue({ ...teacherSession, authStrength: "code_only" });
     expect((await startClass(post("/x", { classroomId: CLASS_ID, lifetime: "7d" }))).status).toBe(403);
     expect(domain.startClassSession).not.toHaveBeenCalled();
+  });
+});
+
+describe("6.1 the student-login handlers pass the adapter as params.adapter to the domain functions", () => {
+  const expiresAt = new Date(Date.now() + 3600_000);
+  const signedIn = { user: { id: "u1", role: "STUDENT" }, authStrength: "full", token: "secret-token", expiresAt };
+
+  it("pictureSignIn passes adapter to signInWithPicture", async () => {
+    domain.signInWithPicture.mockResolvedValue(signedIn);
+    await pictureSignIn(post("/picture", { code: "ABCDEF", studentId: "c1", pictures: [1, 2, 3] }));
+    expect(domain.signInWithPicture).toHaveBeenCalledWith(expect.objectContaining({ adapter: adapterSentinel }));
+  });
+
+  it("codeOnlySignIn passes adapter to signInWithCodeOnly", async () => {
+    domain.signInWithCodeOnly.mockResolvedValue({ ...signedIn, authStrength: "code_only" });
+    await codeOnlySignIn(post("/code-only", { code: "ABCDEF", studentId: "c1" }));
+    expect(domain.signInWithCodeOnly).toHaveBeenCalledWith(expect.objectContaining({ adapter: adapterSentinel }));
+  });
+
+  it("qrSignIn passes adapter to signInWithCardToken", async () => {
+    domain.signInWithCardToken.mockResolvedValue(signedIn);
+    await qrSignIn(post("/qr", { token: "A".repeat(43) }));
+    expect(domain.signInWithCardToken).toHaveBeenCalledWith(expect.objectContaining({ adapter: adapterSentinel }));
+  });
+
+  it("rotateCard passes adapter to rotateCardToken", async () => {
+    getCurrentSession.mockResolvedValue(teacherSession);
+    domain.rotateCardToken.mockResolvedValue({ credentialId: "c1", token: "A".repeat(43) });
+    await rotateCard(post("/rotate", { classroomId: CLASS_ID, studentUserId: "s1" }));
+    expect(domain.rotateCardToken).toHaveBeenCalledWith(expect.objectContaining({ adapter: adapterSentinel }));
+  });
+
+  it("resetPicture passes adapter to resetPicturePassword", async () => {
+    getCurrentSession.mockResolvedValue(teacherSession);
+    domain.resetPicturePassword.mockResolvedValue({ pictures: [1, 2, 3] });
+    await resetPicture(post("/reset-picture", { classroomId: CLASS_ID, studentUserId: "s1" }));
+    expect(domain.resetPicturePassword).toHaveBeenCalledWith(expect.objectContaining({ adapter: adapterSentinel }));
+  });
+
+  it("readRoster passes adapter to getClassLoginRoster", async () => {
+    getCurrentSession.mockResolvedValue(teacherSession);
+    domain.getClassLoginRoster.mockResolvedValue({ classroomName: "P3A", picturePasswordEnabled: true, openSession: null, students: [] });
+    await readRoster(post("/roster", { classroomId: CLASS_ID }));
+    expect(domain.getClassLoginRoster).toHaveBeenCalledWith(expect.objectContaining({ adapter: adapterSentinel }));
+  });
+
+  it("resetPasswords passes adapter to resetClassPasswords", async () => {
+    getCurrentSession.mockResolvedValue(teacherSession);
+    domain.resetClassPasswords.mockResolvedValue({ classroomName: "P3A", students: [], failed: [] });
+    await resetPasswords(post("/reset", { classroomId: CLASS_ID }));
+    expect(domain.resetClassPasswords).toHaveBeenCalledWith(expect.objectContaining({ adapter: adapterSentinel }));
+  });
+
+  it("resetStudentPassword passes adapter to resetStudentPassword", async () => {
+    getCurrentSession.mockResolvedValue(teacherSession);
+    domain.resetStudentPassword.mockResolvedValue({ userId: "u1", name: "Ann", username: "p3a1", password: "abcd2345" });
+    await resetStudentPassword(post("/reset-one", { classroomId: CLASS_ID, studentUserId: "u1" }));
+    expect(domain.resetStudentPassword).toHaveBeenCalledWith(expect.objectContaining({ adapter: adapterSentinel }));
+  });
+});
+
+describe("6.2 http.ts:117 the sign-in cookie goes through adapter.setSessionCookie", () => {
+  const expiresAt = new Date(Date.now() + 3600_000);
+  const signedIn = { user: { id: "u1", role: "STUDENT" }, authStrength: "full", token: "secret-token", expiresAt };
+
+  it("keeps the local cookie facts: name session_token, HttpOnly, SameSite=Lax, Path=/, the expiry, no Domain", async () => {
+    domain.signInWithPicture.mockResolvedValue(signedIn);
+    const res = await pictureSignIn(post("/picture", { code: "ABCDEF", studentId: "h1", pictures: [1, 2, 3] }));
+    expect(res.status).toBe(200);
+    const cookie = res.headers.get("set-cookie") ?? "";
+    expect(cookie).toMatch(/^session_token=secret-token/);
+    expect(cookie.toLowerCase()).toContain("httponly");
+    expect(cookie.toLowerCase()).toContain("samesite=lax");
+    expect(cookie.toLowerCase()).toContain("path=/");
+    expect(cookie.toLowerCase()).not.toContain("domain=");
+    // The expiry is the session expiry, written as Expires (before) or Max-Age (after the adapter).
+    const expires = /Expires=([^;]+)/i.exec(cookie)?.[1];
+    const maxAge = /Max-Age=(\d+)/i.exec(cookie)?.[1];
+    const expiryMs = expires ? Date.parse(expires) : maxAge ? Date.now() + Number(maxAge) * 1000 : NaN;
+    expect(Math.abs(expiryMs - expiresAt.getTime())).toBeLessThan(5000);
+  });
+
+  it("sets the cookie with adapter.setSessionCookie(token, expiresAt) and returns the cookie of the adapter", async () => {
+    domain.signInWithPicture.mockResolvedValue(signedIn);
+    adapterSentinel.setSessionCookie.mockResolvedValueOnce({
+      cookie: { name: "session_token", value: "adapter-cookie-value", path: "/", httpOnly: true, secure: false, sameSite: "Lax", maxAge: 3599 },
+    });
+    const res = await pictureSignIn(post("/picture", { code: "ABCDEF", studentId: "h1", pictures: [1, 2, 3] }));
+    expect(res.status).toBe(200);
+    const request = adapterSentinel.setSessionCookie.mock.calls[0]?.[0] as { token?: string; expiresAt?: string };
+    expect(request.token).toBe("secret-token");
+    expect(new Date(request.expiresAt ?? "").getTime()).toBe(expiresAt.getTime());
+    expect(res.headers.get("set-cookie")).toContain("adapter-cookie-value");
   });
 });

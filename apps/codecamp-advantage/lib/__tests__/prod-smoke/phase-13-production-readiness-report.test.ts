@@ -159,6 +159,7 @@ const TRACKS_ROOT = resolve(MONOREPO_ROOT, "measure");
 const REPORT_SUMMARY_PATH = resolve(HERE, "report-summary.json");
 const PARITY_MATRIX_PATH = resolve(HERE, "local-qa-parity-matrix.json");
 const TECH_DEBT_PATH = resolve(MONOREPO_ROOT, "measure/tech-debt.md");
+const TECH_DEBT_ARCHIVE_PATH = resolve(MONOREPO_ROOT, "measure/tech-debt-archive.md");
 
 // ─── Typed reader (unit-tested in Suite 2) ──────────────────
 
@@ -1179,7 +1180,9 @@ describe("Phase 13 — Cross-reference contract (filesystem regression detectors
       expect.fail(`${TECH_DEBT_PATH} does not exist — cannot audit tech-debt cross-reference`);
       return;
     }
-    const content = readFileSync(TECH_DEBT_PATH, "utf-8");
+    const content = [TECH_DEBT_PATH, TECH_DEBT_ARCHIVE_PATH]
+      .map((path) => readFileSync(path, "utf-8"))
+      .join("\n");
     // Find the row(s) tagged with `codecamp_qa_prod_20260517`. We
     // use a simple heuristic: any line containing the track id.
     const rows = content.split(/\r?\n/).filter((line) => line.includes("codecamp_qa_prod_20260517"));

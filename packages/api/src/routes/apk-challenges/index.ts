@@ -23,7 +23,7 @@ type Session = { user: User };
 /** Dependencies for authenticated APK challenge routes. */
 export interface ApkChallengeRouteDependencies {
   sessionCookieName: string;
-  validateSession: (token: string) => Promise<Session | null>;
+  getCurrentUser: (token: string) => Promise<Session | null>;
   createTenantDb: (schoolId: string) => Db;
   createChallenge: typeof createClassChallenge;
   listChallenges: typeof listClassChallenges;
@@ -124,7 +124,7 @@ async function authenticate(request: ApkChallengeRequest, dependencies: ApkChall
   const token = readCookie(request.headers.get("cookie"), dependencies.sessionCookieName);
   if (!token) return null;
   try {
-    const session = await dependencies.validateSession(token);
+    const session = await dependencies.getCurrentUser(token);
     return session?.user.schoolId ? session : null;
   } catch {
     return null;

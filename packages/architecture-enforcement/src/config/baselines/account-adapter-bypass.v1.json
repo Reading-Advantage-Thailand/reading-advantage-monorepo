@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "domain": "account-adapter",
+  "entries": [
+    {
+      "sourcePath": "apps/advantage-games/src/lib/account-adapter.ts",
+      "line": 1,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/advantage-games/src/lib/account-adapter.ts",
+      "line": 3,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/advantage-games/src/lib/account-adapter.ts",
+      "line": 4,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/advantage-games/src/lib/account-adapter.ts",
+      "line": 5,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/advantage-games/src/lib/account-adapter.ts",
+      "line": 6,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/advantage-games/src/lib/account-adapter.ts",
+      "line": 27,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/advantage-games/src/lib/account-adapter.ts",
+      "line": 44,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/advantage-games/src/lib/account-adapter.ts",
+      "line": 52,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/advantage-games/src/lib/account-adapter.ts",
+      "line": 53,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 1,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 3,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 4,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 5,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 6,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 26,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 45,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 46,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 58,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/codecamp-advantage/lib/account-adapter.ts",
+      "line": 59,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/lib/account-adapter.ts",
+      "line": 1,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/lib/account-adapter.ts",
+      "line": 3,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/lib/account-adapter.ts",
+      "line": 4,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/lib/account-adapter.ts",
+      "line": 5,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/lib/account-adapter.ts",
+      "line": 6,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/lib/account-adapter.ts",
+      "line": 28,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/lib/account-adapter.ts",
+      "line": 45,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/lib/account-adapter.ts",
+      "line": 53,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/lib/account-adapter.ts",
+      "line": 54,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/issue-temporary-passwords.ts",
+      "line": 29,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/issue-temporary-passwords.ts",
+      "line": 89,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/issue-temporary-passwords.ts",
+      "line": 106,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/seed-demo.ts",
+      "line": 37,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/seed-demo.ts",
+      "line": 146,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/seed-host-proof-session.ts",
+      "line": 15,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/seed-host-proof-session.ts",
+      "line": 143,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/seed-host-proof-session.ts",
+      "line": 146,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/seed-host-proof-session.ts",
+      "line": 148,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/scripts/seed-host-proof-session.ts",
+      "line": 156,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/server/utils/credentials.ts",
+      "line": 2,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/server/utils/credentials.ts",
+      "line": 26,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/server/utils/credentials.ts",
+      "line": 34,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/server/utils/credentials.ts",
+      "line": 51,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/server/utils/passwordEvents.ts",
+      "line": 3,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/server/utils/passwordEvents.ts",
+      "line": 46,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/primary-advantage/server/utils/passwordEvents.ts",
+      "line": 73,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/account-adapter.ts",
+      "line": 1,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/account-adapter.ts",
+      "line": 3,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/account-adapter.ts",
+      "line": 4,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/account-adapter.ts",
+      "line": 5,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/account-adapter.ts",
+      "line": 6,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/account-adapter.ts",
+      "line": 26,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/account-adapter.ts",
+      "line": 43,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/account-adapter.ts",
+      "line": 51,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/account-adapter.ts",
+      "line": 52,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/lib/password-utils.ts",
+      "line": 9,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-smoke-user.ts",
+      "line": 19,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-smoke-user.ts",
+      "line": 36,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-smoke-user.ts",
+      "line": 67,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-smoke-user.ts",
+      "line": 76,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-smoke-user.ts",
+      "line": 130,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-smoke-user.ts",
+      "line": 148,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-smoke-user.ts",
+      "line": 162,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-smoke-user.ts",
+      "line": 166,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-system-accounts.ts",
+      "line": 10,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-system-accounts.ts",
+      "line": 83,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-system-accounts.ts",
+      "line": 107,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/create-system-accounts.ts",
+      "line": 111,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed-host-proof-session.ts",
+      "line": 26,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed-host-proof-session.ts",
+      "line": 63,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed-host-proof-session.ts",
+      "line": 66,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed-host-proof-session.ts",
+      "line": 71,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed-host-proof-session.ts",
+      "line": 73,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed/demo-seed.ts",
+      "line": 336,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed/demo-seed.ts",
+      "line": 337,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed/demo-seed.ts",
+      "line": 341,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed/demo-seed.ts",
+      "line": 348,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/reading-advantage/scripts/seed/demo-seed.ts",
+      "line": 353,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/sales-advantage/lib/account-adapter.ts",
+      "line": 2,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/sales-advantage/lib/account-adapter.ts",
+      "line": 4,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/sales-advantage/lib/account-adapter.ts",
+      "line": 5,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/sales-advantage/lib/account-adapter.ts",
+      "line": 6,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/sales-advantage/lib/account-adapter.ts",
+      "line": 7,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/sales-advantage/lib/account-adapter.ts",
+      "line": 23,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "apps/sales-advantage/lib/account-adapter.ts",
+      "line": 40,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/sales-advantage/lib/account-adapter.ts",
+      "line": 48,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/sales-advantage/lib/account-adapter.ts",
+      "line": 49,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/create-test-users.ts",
+      "line": 2,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/create-test-users.ts",
+      "line": 46,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/create-test-users.ts",
+      "line": 76,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed-demo-users.ts",
+      "line": 2,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed-demo-users.ts",
+      "line": 9,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed-demo-users.ts",
+      "line": 67,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed/seed-activity-data.ts",
+      "line": 2,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed/seed-activity-data.ts",
+      "line": 49,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed/seed-activity-data.ts",
+      "line": 91,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed/seed-activity-data.ts",
+      "line": 133,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed/seed-demo-data.ts",
+      "line": 2,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed/seed-demo-data.ts",
+      "line": 41,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "apps/science-advantage/scripts/seed/seed-demo-data.ts",
+      "line": 102,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/api/src/account-adapter.ts",
+      "line": 1,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "packages/api/src/account-adapter.ts",
+      "line": 34,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "packages/api/src/account-adapter.ts",
+      "line": 66,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/account-adapter.ts",
+      "line": 67,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/impersonate.ts",
+      "line": 6,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/impersonate.ts",
+      "line": 89,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/impersonate.ts",
+      "line": 106,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/login.ts",
+      "line": 6,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/login.ts",
+      "line": 8,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/login.ts",
+      "line": 19,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/login.ts",
+      "line": 29,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/register.ts",
+      "line": 6,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/register.ts",
+      "line": 93,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/register.ts",
+      "line": 110,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/reset-password.ts",
+      "line": 6,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/reset-password.ts",
+      "line": 8,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/reset-password.ts",
+      "line": 146,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/reset-password.ts",
+      "line": 160,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/reset-password.ts",
+      "line": 163,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/reset-password.ts",
+      "line": 192,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 6,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 7,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 10,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 11,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 12,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 13,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 69,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 80,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 86,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 88,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 92,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 94,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 101,
+      "pattern": "checkRateLimit|recordFailure|resetLimit|consumeRateLimit|configurePostgresRateLimiter"
+    },
+    {
+      "sourcePath": "packages/api/src/routes/auth/temporary-password.ts",
+      "line": 102,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "packages/db/src/seed/codecamp-users-seed.ts",
+      "line": 7,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/db/src/seed/codecamp-users-seed.ts",
+      "line": 45,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/db/src/seed/codecamp-users-seed.ts",
+      "line": 66,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/db/src/seed/codecamp-users-seed.ts",
+      "line": 95,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/db/src/seed/primary-qa-seed.ts",
+      "line": 7,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/db/src/seed/primary-qa-seed.ts",
+      "line": 75,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/db/src/seed/primary-qa-seed.ts",
+      "line": 79,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/db/src/seed/primary-qa-seed.ts",
+      "line": 83,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/db/src/seed/primary-qa-seed.ts",
+      "line": 99,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/codecamp/intern-accounts.ts",
+      "line": 9,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/codecamp/intern-accounts.ts",
+      "line": 166,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/codecamp/intern-accounts.ts",
+      "line": 177,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/domain/src/directory/port.ts",
+      "line": 3,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/directory/port.ts",
+      "line": 55,
+      "pattern": "validateSession|createSession|deleteSession|revokeAllUserSessions"
+    },
+    {
+      "sourcePath": "packages/domain/src/directory/port.ts",
+      "line": 647,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/directory/port.ts",
+      "line": 665,
+      "pattern": "validateSession|createSession|deleteSession|revokeAllUserSessions"
+    },
+    {
+      "sourcePath": "packages/domain/src/directory/port.ts",
+      "line": 738,
+      "pattern": "validateSession|createSession|deleteSession|revokeAllUserSessions"
+    },
+    {
+      "sourcePath": "packages/domain/src/directory/port.ts",
+      "line": 742,
+      "pattern": "validateSession|createSession|deleteSession|revokeAllUserSessions"
+    },
+    {
+      "sourcePath": "packages/domain/src/directory/port.ts",
+      "line": 757,
+      "pattern": "validateSession|createSession|deleteSession|revokeAllUserSessions"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/audit.ts",
+      "line": 1,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/audit.ts",
+      "line": 43,
+      "pattern": "recordAuditEvent"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/codes.ts",
+      "line": 2,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/codes.ts",
+      "line": 44,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/codes.ts",
+      "line": 54,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/roster.ts",
+      "line": 19,
+      "pattern": "validateSession|createSession|deleteSession|revokeAllUserSessions"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/usernames.ts",
+      "line": 5,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/usernames.ts",
+      "line": 40,
+      "pattern": "from\\((accounts|sessions)\\)|insert\\((accounts|sessions)\\)|delete\\((sessions)\\)|update\\((accounts|sessions)\\)"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/usernames.ts",
+      "line": 111,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/usernames.ts",
+      "line": 195,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    },
+    {
+      "sourcePath": "packages/domain/src/student-login/usernames.ts",
+      "line": 274,
+      "pattern": "hashPassword|verifyPassword|rehashOnLogin|adoptLegacyPassword|createCredentialAccount"
+    }
+  ]
+}

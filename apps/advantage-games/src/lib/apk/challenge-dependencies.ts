@@ -1,4 +1,5 @@
-import { SESSION_COOKIE_NAME, validateSession } from "@reading-advantage/auth";
+import { resolveSessionCookie } from "@reading-advantage/auth/account-adapter";
+import { getAccountAdapter, toUserContext } from "@/lib/account-adapter";
 import { db } from "@reading-advantage/db";
 import { createTenantDB } from "@reading-advantage/domain/db-contract";
 import { createClassChallenge, listClassChallenges, listOwnedChallengeClasses, listStudentChallengeClasses, startClassChallengeRun } from "@reading-advantage/domain/challenges";
@@ -8,8 +9,11 @@ import type { ApkChallengeRouteDependencies } from "./challenge-route";
 
 /** Production dependencies for authenticated APK challenge routes. */
 export const apkChallengeDependencies: ApkChallengeRouteDependencies = {
-  sessionCookieName: SESSION_COOKIE_NAME,
-  validateSession: (token) => validateSession(db, token),
+  sessionCookieName: resolveSessionCookie("local", { production: process.env.NODE_ENV === "production" }).name,
+  getCurrentUser: async (token) => {
+    const account = await getAccountAdapter().getCurrentUser({ token, executor: db });
+    return account ? { user: toUserContext(account) } : null;
+  },
   createTenantDb: (schoolId) => createTenantDB(db, { schoolId }),
   createChallenge: createClassChallenge,
   listChallenges: listClassChallenges,

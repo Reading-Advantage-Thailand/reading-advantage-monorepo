@@ -1,6 +1,8 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { getCurrentUser } from "@/lib/session";
+import { getAccountAdapter } from "@/lib/account-adapter";
 import { db, eq } from "@reading-advantage/db";
 import { userSentenceRecords } from "@reading-advantage/db/schema";
 
@@ -57,11 +59,16 @@ export async function getSentencesForOrderingGame(): Promise<{
     }
 
     // Use the API endpoint we created
+    const cookieStore = await cookies();
+    const { name: sessionCookieName, value: sessionToken } =
+      await getAccountAdapter().readSessionCookie({
+        cookieHeader: cookieStore.toString(),
+      });
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/api/v1/flashcard/decks/${user.id}/sentences-for-ordering`,
       {
         headers: {
-          Cookie: `session_token=${user.id}`,
+          Cookie: `${sessionCookieName}=${sessionToken ?? ""}`,
         },
       },
     );

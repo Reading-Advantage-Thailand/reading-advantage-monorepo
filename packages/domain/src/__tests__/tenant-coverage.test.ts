@@ -227,7 +227,8 @@ const MODULE_DIRS = readdirSync(DOMAIN_SRC, { withFileTypes: true })
   )
   .map((d) => join(DOMAIN_SRC, d.name));
 
-const TENANT_EXEMPT_MODULES = ["audit"];
+// directory tables use classifyDirectoryTable (T-3) and the T-2 and T-4 PGlite proofs.
+const TENANT_EXEMPT_MODULES = ["audit", "directory"];
 
 function collectTsFiles(dir: string): string[] {
   const files: string[] = [];

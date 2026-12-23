@@ -79,18 +79,27 @@ export type DirectoryResolveStudentLoginRequest = z.infer<
   typeof directoryResolveStudentLoginRequestSchema
 >;
 
-/**
- * The result of one student sign-in (SES-10, SES-14).
- *
- * The call returns this object, or null when the person, the class or the
- * token does not match. `classLogin` is not null for the `class_code_name`
- * method.
- */
+/** A successful student sign-in includes the class login for code-only access. */
+const directoryStudentSignInBody = z.object({
+  outcome: z.literal("signed_in"),
+  person: directoryPersonSummarySchema,
+  classLogin: directoryClassLoginSessionSummarySchema.nullable().default(null),
+});
+
+/** A class that requires a picture password refuses code-only access without returning a person. */
+export const directoryStudentLoginRefusalSchema = z.object({
+  outcome: z.literal("refused"),
+  refusal: z.literal("picture_password_required"),
+});
+
+/** The refusal of a class code and name sign-in while the class has the picture password on. */
+export type DirectoryStudentLoginRefusal = z.infer<
+  typeof directoryStudentLoginRefusalSchema
+>;
+
+/** The outcome distinguishes a sign-in from a refusal. Invalid credentials return null (SES-10, SES-14). */
 export const directoryResolveStudentLoginResultSchema = z
-  .object({
-    person: directoryPersonSummarySchema,
-    classLogin: directoryClassLoginSessionSummarySchema.nullable().default(null),
-  })
+  .discriminatedUnion("outcome", [directoryStudentSignInBody, directoryStudentLoginRefusalSchema])
   .nullable();
 
 /** The result of one student sign-in. */
