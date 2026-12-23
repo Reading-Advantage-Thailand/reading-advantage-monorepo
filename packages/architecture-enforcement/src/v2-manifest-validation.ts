@@ -108,6 +108,48 @@ const REVIEW_EVIDENCE_PATHS = REVIEW_ROLES.map(
 );
 const OWNER_RECEIPT_PATH =
   "measure/tracks/durable_job_worker_platform_20260713/owner-receipt.json";
+const BASELINE_CHANGE_ROLE = "baseline-change";
+/** Only place and name form of a baseline change review evidence file. */
+export const BASELINE_CHANGE_EVIDENCE_PATH_PATTERN =
+  /^packages\/architecture-enforcement\/src\/config\/reviews\/[a-z0-9][a-z0-9_-]{0,127}\.json$/;
+const BASELINE_CHANGE_RECORD_ERROR = "Baseline change review record is invalid";
+const artifactReferenceSchema = z
+  .object({ path: z.string(), sha256: z.string().regex(SHA256_PATTERN) })
+  .strict();
+const baselineChangeEvidenceSchema = z
+  .object({
+    role: z.literal(BASELINE_CHANGE_ROLE),
+    maker: z.string().regex(REVIEWER_ID_PATTERN),
+    reviewer: z.string().regex(REVIEWER_ID_PATTERN),
+    result: z.literal("accepted"),
+    reviewedCommit: z.string().regex(/^[a-f0-9]{40}$/),
+    v1ManifestSha256: z.literal(V1_MANIFEST_SHA256),
+    v2Artifacts: z.array(artifactReferenceSchema).length(3),
+    baselineAdditions: z.array(baselineEntrySchema),
+    baselineRemovals: z.array(baselineEntrySchema),
+    baselineRenames: z.array(
+      z
+        .object({ previous: baselineEntrySchema, entry: baselineEntrySchema })
+        .strict(),
+    ),
+  })
+  .strict();
+const baselineChangeRecordSchema = z
+  .object({
+    role: z.literal(BASELINE_CHANGE_ROLE),
+    reviewer: z.string().regex(REVIEWER_ID_PATTERN),
+    result: z.literal("accepted"),
+    evidencePath: z.string().regex(BASELINE_CHANGE_EVIDENCE_PATH_PATTERN),
+    evidenceSha256: z.string().regex(SHA256_PATTERN),
+    v1ManifestSha256: z.literal(V1_MANIFEST_SHA256),
+    v2Artifacts: z.array(artifactReferenceSchema),
+  })
+  .strict();
+
+/** Accepted review evidence of one baseline change. */
+export type BaselineChangeReviewEvidence = z.infer<
+  typeof baselineChangeEvidenceSchema
+>;
 const V2_MANIFEST_KEYS = [
   "schemaVersion",
   "reconciliationId",
@@ -662,6 +704,72 @@ function validateReviewSync(
   }
 }
 
+/**
+ * Parses the evidence file of one baseline change review. The checks run in a
+ * fixed order: the result, the exact format, then the two ids.
+ * @param source Exact UTF-8 text of the evidence file.
+ * @returns The accepted evidence.
+ * @throws When the result is not accepted, the format is not exact, or the reviewer is the maker.
+ */
+export function parseBaselineChangeReviewEvidence(
+  source: string,
+): BaselineChangeReviewEvidence {
+  const formatError = "Review evidence is invalid: the format is not exact";
+  let value: unknown;
+  try {
+    value = JSON.parse(source);
+  } catch {
+    throw new Error(formatError);
+  }
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new Error(formatError);
+  }
+  if ((value as Record<string, unknown>).result !== "accepted") {
+    throw new Error("Review evidence is invalid: the review is not accepted");
+  }
+  const parsed = baselineChangeEvidenceSchema.safeParse(value);
+  if (!parsed.success) throw new Error(formatError);
+  if (parsed.data.maker === parsed.data.reviewer) {
+    throw new Error("Review evidence is invalid: the reviewer is the maker");
+  }
+  return parsed.data;
+}
+
+/** Validates the one baseline change record and its evidence file bytes. */
+function validateBaselineChangeReviewSync(
+  repoRoot: string,
+  manifest: Record<string, unknown>,
+  review: unknown,
+): void {
+  const parsed = baselineChangeRecordSchema.safeParse(review);
+  if (
+    !parsed.success ||
+    !artifactReferencesEqual(
+      parsed.data.v2Artifacts,
+      manifest.v2Artifacts as ArtifactReference[],
+    )
+  ) {
+    throw new Error(BASELINE_CHANGE_RECORD_ERROR);
+  }
+  const record = parsed.data;
+  if (!existsSync(resolve(repoRoot, record.evidencePath))) {
+    throw new Error(`Review evidence is missing: ${record.evidencePath}`);
+  }
+  const bytes = readExactSync(repoRoot, record.evidencePath);
+  if (sha256Bytes(bytes) !== record.evidenceSha256) {
+    throw new Error("review evidence bytes do not match the manifest");
+  }
+  const evidence = parseBaselineChangeReviewEvidence(
+    Buffer.from(bytes).toString("utf8"),
+  );
+  if (
+    (["role", "reviewer", "result", "v1ManifestSha256", "v2Artifacts"] as const)
+      .some((key) => canonicalJson(record[key]) !== canonicalJson(evidence[key]))
+  ) {
+    throw new Error(BASELINE_CHANGE_RECORD_ERROR);
+  }
+}
+
 /** Validates the strict structural and byte contract synchronously. */
 function validateManifestShapeSync(
   repoRoot: string,
@@ -724,7 +832,13 @@ function validateManifestShapeSync(
   if (!Array.isArray(reviews) || reviews.length > REVIEW_ROLES.length) {
     throw new Error("Review records must be an ordered candidate prefix");
   }
-  for (let index = 0; index < reviews.length; index += 1) {
+  const isBaselineChange =
+    reviews.length === 1 &&
+    (reviews[0] as { role?: unknown } | null)?.role === BASELINE_CHANGE_ROLE;
+  if (isBaselineChange) {
+    validateBaselineChangeReviewSync(repoRoot, manifest, reviews[0]);
+  }
+  for (let index = 0; !isBaselineChange && index < reviews.length; index += 1) {
     const review = reviews[index];
     if (
       typeof review !== "object" ||
