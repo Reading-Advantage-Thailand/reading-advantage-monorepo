@@ -1119,9 +1119,9 @@
       "allCardsUpToDate": "All cards are up to date. Come back later for more reviews.",
       "readyToStudy": "Ready to study!",
       "cardsReadyForReview": "{count} cards are ready for review.",
-      "learningProgress": "Learning Progress",
-      "complete": "Complete",
-      "mastered": "{count} mastered",
+      "learningProgress": "Review progress",
+      "complete": "Up to date",
+      "mastered": "{count} to review later",
       "toReview": "{count} to review",
       "back": "Back",
       "current": "Current",
@@ -1355,7 +1355,7 @@
   },
   "VocabularyPage": {
     "vocabularyCard": "Vocabulary Card",
-    "description": "Review vocabulary words and expand your language skills with spaced repetition",
+    "description": "Review vocabulary words and expand your language skills",
     "translationLanguageDescription": "Definitions will be shown in this language"
   },
   "AuthPage": {
@@ -2878,7 +2878,7 @@
     "loadError": "We could not load the games.",
     "loadErrorHint": "Check the internet connection and try again.",
     "storyLink": "Word adventures",
-    "storyLinkDescription": "Play 3D games with the words you saved from your reading.",
+    "storyLinkDescription": "Play 3D games with words from your reading.",
     "challengePanel": {
       "title": "Class challenges",
       "tryAgain": "Try again",
@@ -2902,14 +2902,14 @@
   },
   "StoryGames": {
     "title": "Word adventures",
-    "description": "Play 3D games with the words and sentences you saved from your reading. Older phones play the 2D version.",
+    "description": "Play 3D games with words and sentences from your reading. Older phones play the 2D version.",
     "chooseGame": "Choose a game",
     "loading": "Loading your saved words…",
     "loadError": "Could not load your saved words. Try again later.",
     "saved": "This practice set has {words, plural, one {# word} other {# words}} and {sentences, plural, one {# sentence} other {# sentences}} from your reading.",
-    "needWords": "{count, plural, one {Save # more word to play.} other {Save # more words to play.}}",
+    "needWords": "{count, plural, one {# more word to play.} other {# more words to play.}}",
     "needSentences": "{count, plural, one {Save # more sentence to play.} other {Save # more sentences to play.}}",
-    "readMore": "Read and save more words",
+    "readMore": "Read more stories",
     "flat": "2D mode (older phones)",
     "save": {
       "saving": "Saving your result…",
@@ -3646,14 +3646,14 @@
   },
   "Flashcards": {
     "vocabularyTitle": "My words",
-    "vocabularySubtitle": "Practice the words you saved from stories.",
+    "vocabularySubtitle": "Practice words from your stories.",
     "sentencesTitle": "My sentences",
     "sentencesSubtitle": "Practice the sentences you saved from stories.",
     "practiceTabs": "Practice type",
     "loadError": "We could not load your cards.",
     "loadErrorHint": "Check the internet connection and try again.",
     "vocabularyEmpty": "No words saved yet",
-    "vocabularyEmptyHint": "Read a story and save new words. They show here for practice.",
+    "vocabularyEmptyHint": "Finish a lesson, or answer all the questions of a story or a chapter. New words show here for practice.",
     "sentencesEmpty": "No sentences saved yet",
     "sentencesEmptyHint": "Read a story and save sentences. They show here for practice.",
     "findStory": "Find a story"

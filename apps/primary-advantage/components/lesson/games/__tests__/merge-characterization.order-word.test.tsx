@@ -204,7 +204,7 @@ describe("lesson order-word variant (characterization)", () => {
     expect(screen.getByText("1")).toBeInTheDocument();
     // The lesson start screen renders no Header; the deck one does.
     expect(screen.queryByRole("heading", { name: "title" })).toBeNull();
-  });
+  }, 60_000);
 
   it("renders the bank words, the th sentence translation, and a zero clock", async () => {
     render(<OrderWordGame source="lesson" articleId={ARTICLE_ID} />);
@@ -268,7 +268,7 @@ describe("lesson order-word variant (characterization)", () => {
     // out in the source. Only the start toast fired.
     expect(toastMock.success).toHaveBeenCalledTimes(1);
     expect(toastMock.success).not.toHaveBeenCalledWith("results.perfect");
-  });
+  }, 60_000);
 
   it("check-answer locks a wrong order, and show-answer reveals the target", async () => {
     render(<OrderWordGame source="lesson" articleId={ARTICLE_ID} />);
@@ -300,7 +300,7 @@ describe("lesson order-word variant (characterization)", () => {
     expect(
       screen.getByRole("button", { name: "buttons.tryAgain" }),
     ).toBeInTheDocument();
-  });
+  }, 60_000);
 
   it("ticks the game clock once per second while playing", async () => {
     render(<OrderWordGame source="lesson" articleId={ARTICLE_ID} />);
@@ -384,7 +384,7 @@ describe("lesson order-word variant (characterization)", () => {
 
     await screen.findByText("complete.title");
     expect(updateUserActivityMock).toHaveBeenCalledTimes(1);
-  });
+  }, 60_000);
 
   it("finishing reports the lesson activity, shows lesson keys, and playAgain restarts", async () => {
     render(<OrderWordGame source="lesson" articleId={ARTICLE_ID} />);

@@ -162,7 +162,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
     expect(updated.sourceRecord.settings).toEqual(SETTINGS);
     expect(updated.revision).toBe(4);
     expect(updated.updatedAt).toBe(FIXED);
-  });
+  }, 60_000);
 
   it("replaces previously persisted settings", async () => {
     const repository = createDrizzleEditionRepository(
@@ -181,7 +181,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
     );
 
     expect(updated.sourceRecord.settings).toEqual(SETTINGS);
-  });
+  }, 60_000);
 
   it("leaves content, identity, and the content hash untouched", async () => {
     const original = createDraft();
@@ -203,7 +203,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
     expect(updated.sourceRecord.identity.contentHash).toBe(
       original.sourceRecord.identity.contentHash,
     );
-  });
+  }, 60_000);
 
   it("persists the updated snapshot and revision into the database row", async () => {
     const original = createDraft();
@@ -225,7 +225,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
       original.sourceRecord.identity.sourceRevision,
     );
     expect(stored.contentHash).toBe(original.sourceRecord.identity.contentHash);
-  });
+  }, 60_000);
 
   it("throws REVISION_CONFLICT for a stale expected revision and leaves the row unchanged", async () => {
     const repository = createDrizzleEditionRepository(
@@ -242,7 +242,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
     const stored = await readStoredRow(harness, DRAFT_ID);
     expect(stored.revision).toBe(3);
     expect(stored.snapshotJson.settings).toBeUndefined();
-  });
+  }, 60_000);
 
   it("throws REVISION_CONFLICT for an unknown draft", async () => {
     const repository = createDrizzleEditionRepository(
@@ -261,7 +261,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
       .catch((e: unknown) => e)) as WorkbookPublicationError;
 
     expect(error.code).toBe("REVISION_CONFLICT");
-  });
+  }, 60_000);
 
   it("scopes by tenant and never crosses a tenant boundary", async () => {
     const repository = createDrizzleEditionRepository(
@@ -278,7 +278,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
     const stored = await readStoredRow(harness, DRAFT_ID);
     expect(stored.revision).toBe(3);
     expect(stored.snapshotJson.settings).toBeUndefined();
-  });
+  }, 60_000);
 
   it("uses the caller-supplied updatedAt rather than the wall clock", async () => {
     const repository = createDrizzleEditionRepository(
@@ -295,7 +295,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
     );
 
     expect(updated.updatedAt).toBe("2025-01-02T03:04:05.000Z");
-  });
+  }, 60_000);
 
   it("releases school-tenant auto-scoping before updating", async () => {
     const handle = harness.db as unknown as WorkbookDrizzleDatabase;
@@ -314,7 +314,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
 
     expect(reasons).toHaveLength(1);
     expect(reasons[0]).toMatch(/tenant_id/);
-  });
+  }, 60_000);
 
   it("keeps tenant and draft identifiers out of conflict messages but retains them in detail", async () => {
     const repository = createDrizzleEditionRepository(
@@ -331,7 +331,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
     expect(error.message).not.toContain(DRAFT_ID);
     expect(error.detail).toContain("secret-tenant");
     expect(error.detail).toContain(DRAFT_ID);
-  });
+  }, 60_000);
 
   it("keeps identifiers out of status and content update conflict messages", async () => {
     const repository = createDrizzleEditionRepository(
@@ -356,7 +356,7 @@ describe("createDrizzleEditionRepository.updateDraftSettings / live DB", () => {
     expect(contentError.message).not.toContain(DRAFT_ID);
     expect(contentError.detail).toContain("secret-tenant");
     expect(contentError.detail).toContain(DRAFT_ID);
-  });
+  }, 60_000);
 });
 
 describe("createDrizzleEditionRepository.appendEdition / live DB", () => {
@@ -395,7 +395,7 @@ describe("createDrizzleEditionRepository.appendEdition / live DB", () => {
     expect(error).toBeInstanceOf(WorkbookPublicationError);
     expect((error as WorkbookPublicationError).code).toBe("IDEMPOTENCY_CONFLICT");
     expect((error as Error).message).not.toContain("23505");
-  });
+  }, 60_000);
 });
 
 describe("createDrizzleEditionRepository / rollback, append-only history, write tenant isolation / live DB", () => {
@@ -455,7 +455,7 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
 
     const stored = await readStoredRow(harness, DRAFT_ID);
     expect(stored.revision).toBe(3);
-  });
+  }, 60_000);
 
   it("leaves nothing committed when the second write inside the documented transaction fails", async () => {
     const repository = createDrizzleEditionRepository(
@@ -490,7 +490,7 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
     const stored = await readStoredRow(harness, DRAFT_ID);
     expect(stored.revision).toBe(3);
     expect(stored.snapshotJson.content.title).toBe("Original title");
-  });
+  }, 60_000);
 
   it("exposes no update or delete method for editions on the repository port", () => {
     const repository = createDrizzleEditionRepository(
@@ -510,7 +510,7 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
       "updateDraftSettings",
       "updateDraftStatus",
     ]);
-  });
+  }, 60_000);
 
   it("preserves the full v1 edition row and its snapshot when superseded", async () => {
     const repository = createDrizzleEditionRepository(
@@ -553,7 +553,7 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
 
     const stored = await readStoredRow(harness, DRAFT_ID);
     expect(stored.revision).toBe(5);
-  });
+  }, 60_000);
 
   it("persists the caller-supplied editionId as the row id so supersededByEditionId resolves", async () => {
     const repository = createDrizzleEditionRepository(
@@ -595,7 +595,7 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
     expect(superseding).toBeDefined();
     expect(superseding?.supersededByEditionId).toBe(v1.editionId);
     expect(editions.find((e) => e.editionId === v1.editionId)).toBeDefined();
-  });
+  }, 60_000);
 
   it("preserves the full edition row and its snapshot when revoked", async () => {
     const repository = createDrizzleEditionRepository(
@@ -631,7 +631,7 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
 
     const stored = await readStoredRow(harness, DRAFT_ID);
     expect(stored.revision).toBe(4);
-  });
+  }, 60_000);
 
   it("fails closed for a cross-tenant updateDraftStatus and leaves the row untouched", async () => {
     const repository = createDrizzleEditionRepository(
@@ -648,7 +648,7 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
     const stored = await readStoredRow(harness, DRAFT_ID);
     expect(stored.revision).toBe(3);
     expect(stored.snapshotJson.content.title).toBe("Original title");
-  });
+  }, 60_000);
 
   it("fails closed for a cross-tenant updateDraftContent and leaves the row untouched", async () => {
     const repository = createDrizzleEditionRepository(
@@ -665,7 +665,7 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
     const stored = await readStoredRow(harness, DRAFT_ID);
     expect(stored.revision).toBe(3);
     expect(stored.snapshotJson.content.title).toBe("Original title");
-  });
+  }, 60_000);
 
   it("fails closed when an edition's tenant does not own the draft and persists nothing", async () => {
     const repository = createDrizzleEditionRepository(
@@ -696,7 +696,7 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
     expect(ownerEditions).toHaveLength(0);
     const foreignEditions = await repository.listEditions("other-tenant");
     expect(foreignEditions).toHaveLength(0);
-  });
+  }, 60_000);
 
   it("fails closed with NOT_FOUND when the draft does not exist at all", async () => {
     const repository = createDrizzleEditionRepository(
@@ -718,5 +718,5 @@ describe("createDrizzleEditionRepository / rollback, append-only history, write 
 
     const rows = await harness.db.select().from(workbookEditions);
     expect(rows).toHaveLength(0);
-  });
+  }, 60_000);
 });

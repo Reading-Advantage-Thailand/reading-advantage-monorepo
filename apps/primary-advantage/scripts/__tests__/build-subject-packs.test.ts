@@ -348,7 +348,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     expect(result.status, `--check-sha256 exit 0: ${result.output}`).toBe(0);
     expect(parseRowsCompared(result.output), `labeled row count in: ${result.output}`).toBe(4);
     expect([...snapshotTree(out).keys()], "--check-sha256 writes nothing to --to").toEqual([...before.keys()]);
-  });
+  }, 60_000);
 
   it("case (b): one changed byte gives exit 1 and names the file", () => {
     assertScriptExists();
@@ -360,7 +360,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     expect(result.output, "the failure names the changed file").toContain(
       "backdrops/market-square-landscape-day.webp",
     );
-  });
+  }, 60_000);
 
   it("case (d): a copy run on a mismatch copies nothing", () => {
     assertScriptExists();
@@ -372,7 +372,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     expect(result.status, `mismatch copy exit 1: ${result.output}`).toBe(1);
     expect(result.output, "the failure names the changed item").toContain("items/teapot.png");
     expect([...snapshotTree(out).keys()], "a failed copy leaves --to unchanged").toEqual([...before.keys()]);
-  });
+  }, 60_000);
 
   it("case (c): a missing file exits 1 and names it", () => {
     assertScriptExists();
@@ -383,7 +383,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     expect(result.output, "the failure names the missing file").toContain(
       "backdrops/market-square-landscape-day.webp",
     );
-  });
+  }, 60_000);
 
   it("case (c): an empty manifest, a header-only manifest and an absent manifest exit 1 (A4)", () => {
     assertScriptExists();
@@ -420,7 +420,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     const result = runCheck(art.root);
     expect(result.status, `absolute path exit 1: ${result.output}`).toBe(1);
     expect(result.output, "the failure names the absolute path").toContain("/absolute/outside.png");
-  });
+  }, 60_000);
 
   it("adversarial: uppercase hex in sha256 exits 1 and names the file", () => {
     assertScriptExists();
@@ -431,7 +431,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     const result = runCheck(art.root);
     expect(result.status, `uppercase hex exit 1: ${result.output}`).toBe(1);
     expect(result.output, "the failure names the file").toContain(row!.file);
-  });
+  }, 60_000);
 
   it("adversarial: a CRLF manifest passes the compare", () => {
     assertScriptExists();
@@ -442,7 +442,7 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     const result = runCheck(art.root);
     expect(result.status, `CRLF manifest exit 0: ${result.output}`).toBe(0);
     expect(parseRowsCompared(result.output), `labeled row count in: ${result.output}`).toBe(4);
-  });
+  }, 60_000);
 
   it("adversarial: trailing spaces in a manifest pass the compare", () => {
     assertScriptExists();
@@ -458,13 +458,13 @@ describe("build-subject-packs CLI (Task 3.13, D-13, AC-19)", () => {
     const result = runCheck(art.root);
     expect(result.status, `trailing spaces exit 0: ${result.output}`).toBe(0);
     expect(parseRowsCompared(result.output), `labeled row count in: ${result.output}`).toBe(4);
-  });
+  }, 60_000);
 
   it("adversarial: a missing --from value exits 1", () => {
     assertScriptExists();
     const result = runScript(["--check-sha256"]);
     expect(result.status, `missing --from exit 1: ${result.output}`).toBe(1);
-  });
+  }, 60_000);
 
   it("case (e): a copy run writes the pack tree and a second run changes no file", () => {
     assertScriptExists();

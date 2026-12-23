@@ -346,6 +346,58 @@ CREATE TABLE IF NOT EXISTS primary_student_credentials (
   created_at timestamp NOT NULL DEFAULT now(),
   updated_at timestamp NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS flashcard_decks (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  name text NOT NULL,
+  type text NOT NULL,
+  description text,
+  created_at timestamp NOT NULL DEFAULT now(),
+  updated_at timestamp NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS flashcard_cards (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  deck_id uuid NOT NULL REFERENCES flashcard_decks(id) ON DELETE CASCADE,
+  front text NOT NULL,
+  back text NOT NULL,
+  source_id text,
+  "order" integer NOT NULL DEFAULT 0,
+  created_at timestamp NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS flashcard_progress (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  card_id uuid NOT NULL REFERENCES flashcard_cards(id) ON DELETE CASCADE,
+  correct_count integer NOT NULL DEFAULT 0,
+  incorrect_count integer NOT NULL DEFAULT 0,
+  last_reviewed_at timestamp,
+  next_review_at timestamp,
+  created_at timestamp NOT NULL DEFAULT now(),
+  updated_at timestamp NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS card_reviews (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  card_id uuid NOT NULL REFERENCES flashcard_cards(id) ON DELETE CASCADE,
+  rating integer NOT NULL,
+  time_spent integer,
+  reviewed_at timestamp NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS sentencs_and_words_for_flashcard (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  article_id uuid REFERENCES articles(id) ON DELETE CASCADE,
+  chapter_id text,
+  sentence jsonb,
+  audio_sentences_url text,
+  words jsonb,
+  words_url text,
+  created_at timestamp NOT NULL DEFAULT now(),
+  updated_at timestamp NOT NULL DEFAULT now()
+);
 `;
 
 const TABLES = [
@@ -367,6 +419,11 @@ const TABLES = [
   "primary_lesson_attempts",
   "user_activity",
   "xp_logs",
+  "flashcard_progress",
+  "card_reviews",
+  "flashcard_cards",
+  "flashcard_decks",
+  "sentencs_and_words_for_flashcard",
   "user_roles",
   "roles",
   "users",

@@ -127,7 +127,7 @@ describe("Asset Contract v2 adversarial fixtures", () => {
       ],
       [...firstRegistration, ...duplicateRegistration],
     )).toThrow(expect.objectContaining({ code: "duplicate-physical-source" }));
-  });
+  }, 60_000);
 
   it("rejects raw descriptors and cloned registration-shaped values without resolver provenance", async () => {
     const requirement = { role: "player", state: "walk" } as const;

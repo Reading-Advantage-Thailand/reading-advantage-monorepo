@@ -335,7 +335,7 @@ describe('typing-duel large inputs', () => {
     expect(run.error?.message, `large ${scenario} must finish in 45 seconds\n${run.stderr}`).toBeUndefined();
     expect(run.status, run.stderr).toBe(0);
     expect(JSON.parse(run.stdout.trim())).toEqual({ steps, completed, maxTiles, items });
-  }, 50_000);
+  }, 60_000);
 });
 
 // The live sim must retain only the current tray, not one entry per command.

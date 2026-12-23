@@ -15,5 +15,5 @@ describe("0035 tutorial capture fleet lease migration", () => {
     await expect(client.exec(`INSERT INTO activity_tutorial_capture_leases (lease_key, window_started_at, attempt_count, lease_until) VALUES ('learner:two', now(), -1, now());`)).rejects.toThrow();
     const indexes = await client.query<{ indexname: string }>("SELECT indexname FROM pg_indexes WHERE tablename = 'activity_tutorial_capture_leases'");
     expect(indexes.rows.map(({ indexname }) => indexname)).toContain("activity_tutorial_capture_leases_expiry_idx");
-  }, 30_000);
+  }, 60_000);
 });

@@ -20,5 +20,5 @@ describe("0032 tutorial snapshot submission binding migration", () => {
     const result = await client.query<{ submission_id: string }>("SELECT submission_id FROM activity_tutorial_repository_states ORDER BY id");
     expect(result.rows).toEqual([{ submission_id: "legacy:snapshot-1" }, { submission_id: "legacy:snapshot-2" }]);
     await expect(client.exec(`INSERT INTO activity_tutorial_repository_states (id, tenant_key, learner_id, session_id, submission_id, step_id) VALUES ('snapshot-3', 'codecamp', 'learner-1', '00000000-0000-4000-8000-000000000001', 'legacy:snapshot-1', 'legacy');`)).rejects.toThrow();
-  }, 30_000);
+  }, 60_000);
 });

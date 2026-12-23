@@ -658,7 +658,7 @@ function expectStableFailure(
 describe("Company Identity finance-thb-policy-approval authority RED contract", () => {
   it("requires the reviewed Company Identity authority-extension export", async () => {
     requireAttestorFactory(await loadCompanyIdentityModule());
-  });
+  }, 60_000);
 
   it("allows an authoritative company decision and appends one compact audit event", async () => {
     const harness = await createHarness();

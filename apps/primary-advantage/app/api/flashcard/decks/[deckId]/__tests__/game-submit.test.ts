@@ -12,17 +12,21 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/session", () => ({ currentUser: mocks.currentUser, getCurrentUser: mocks.currentUser }));
-vi.mock("@reading-advantage/domain/primary-avatar", () => ({ grantGpForXp: vi.fn() }));
+vi.mock("@reading-advantage/domain/primary-avatar", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@reading-advantage/domain/primary-avatar")>()),
+  grantGpForXp: vi.fn(),
+}));
 
 /** Chainable select stub: each awaited chain takes the next queued row set. */
-function chain() {
-  const rows = mocks.queue.shift() ?? [];
+function chain(rows: unknown[] = mocks.queue.shift() ?? []) {
   const stub: Record<string, unknown> = {};
-  for (const m of ["from", "where", "limit", "orderBy"]) stub[m] = () => stub;
+  for (const m of ["from", "where", "limit", "orderBy", "for"]) stub[m] = () => stub;
   stub.then = (resolve: (v: unknown) => unknown) => Promise.resolve(rows).then(resolve);
   return stub;
 }
 const fakeDb = () => ({
+  // The reads inside the save (the user row lock and the day's XP) take no queued rows.
+  transaction: async (run: (tx: unknown) => unknown) => run({ ...fakeDb(), select: () => chain([]) }),
   select: () => chain(),
   insert: () => ({
     values: (v: Record<string, unknown>) => {

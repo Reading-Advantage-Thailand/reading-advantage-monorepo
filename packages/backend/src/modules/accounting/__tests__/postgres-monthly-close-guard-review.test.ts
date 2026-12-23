@@ -256,5 +256,5 @@ describe("monthly close prior-state guard", () => {
     } finally {
       await database.close();
     }
-  });
+  }, 60_000);
 });

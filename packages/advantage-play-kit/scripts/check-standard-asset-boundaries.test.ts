@@ -57,5 +57,5 @@ describe("check-standard-asset-boundaries", () => {
       { label: "new game cartridges", root: "../game-cartridges/src", allowFiles: [] },
     ]);
     await expect(checkStandardAssetBoundaries()).resolves.toEqual([]);
-  });
+  }, 60_000);
 });

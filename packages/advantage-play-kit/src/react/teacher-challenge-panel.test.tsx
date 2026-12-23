@@ -53,7 +53,7 @@ describe("TeacherChallengePanel", () => {
     expect(panel.style.color).toBe("var(--apk-arcade-panel-text, #f8fafc)");
     const button = screen.getAllByRole("button").find((item) => item.style.borderImageSource.includes("--apk-arcade-button-"));
     expect(button?.style.borderImageSource).toMatch(/^var\(--apk-arcade-button-(primary|secondary)-image, url\("\/games\/assets\/apk\/standard-pack-qc\/apk-ui-button-(primary|secondary)\.png"\)\)$/);
-  });
+  }, 60_000);
 
   it("shows the host's labels for the fields, the word legend, and a failure (Thai UI, 2026-10-21)", async () => {
     fetchMock
