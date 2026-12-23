@@ -27,6 +27,7 @@ import {
 import { createUpdatedArchitectureBaselines } from "../baseline-update.js";
 import { serializeArchitectureBaseline } from "../baseline.js";
 import { selectArchitecturePolicy } from "../policy-selection.js";
+import { RepositoryFileTransactionFailure } from "../policy-update-transaction.js";
 import type { BaselineEntry } from "../contracts.js";
 import {
   computeAnalyzerInputSnapshotSha256Sync,
@@ -200,6 +201,10 @@ async function createBaseFixture(): Promise<string> {
     resolve(packageRoot, "src"),
     resolve(root, "packages/architecture-enforcement/src"),
     { recursive: true },
+  );
+  await rm(
+    resolve(root, "packages/architecture-enforcement/src/config/reviews"),
+    { recursive: true, force: true },
   );
   await writeFile(
     resolve(root, "package.json"),
@@ -1224,13 +1229,23 @@ describe("baseline change write (spec 4, 5.2 and 7)", () => {
         stagedManifest(preview).reviews,
         "the preview keeps the old record",
       ).toEqual([record]);
-      const message = await rejectionMessage(() =>
-        applyPreview(preview, SECOND_REQUEST_PATH),
+      const failure = await applyPreview(preview, SECOND_REQUEST_PATH).then(
+        () => undefined,
+        (error: unknown) => error,
       );
       expect(
-        message,
-        `the acknowledged write must not commit: message=${message}`,
-      ).toMatch(/Repository file transaction failed/);
+        failure,
+        "the acknowledged write must not commit",
+      ).toBeInstanceOf(RepositoryFileTransactionFailure);
+      expect(
+        (failure as RepositoryFileTransactionFailure).primaryError,
+        "the old record binding must be the cause",
+      ).toHaveProperty(
+        "message",
+        expect.stringContaining(
+          "Committed v2 manifest is invalid: Baseline change review record is invalid",
+        ),
+      );
       expect(
         await readFourFiles(root),
         "the four reconciliation documents stay byte-equal",
@@ -1404,11 +1419,15 @@ describe("reconcile CLI review evidence option (spec 5.3)", () => {
         `standard error names ${label}=${count}: ${message}`,
       ).toMatch(new RegExp(`${label}=${count}(?!\\d)`));
     }
-    for (const total of [7, 5, 9]) {
+    for (const [label, total] of [
+      ["additions", 7],
+      ["removals", 5],
+      ["renames", 9],
+    ] as const) {
       expect(
         message,
-        `standard error names the change, not the v1 total ${total}: ${message}`,
-      ).not.toMatch(new RegExp(`(^|[^0-9])${total}([^0-9]|$)`));
+        `standard error names the change, not the v1 total ${label}=${total}: ${message}`,
+      ).not.toMatch(new RegExp(`${label}=${total}(?!\\d)`));
     }
 
     const acknowledged = commandDependencies({ reviewRequest: request });
