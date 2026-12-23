@@ -238,6 +238,9 @@ The Auth branch joined with the My words branch needs 34 additions and 2 renames
 - All 36 new entries are in files of `apps/primary-advantage`. One owner fits all of them.
 - The two renames go from `actions/flashcard.ts` to two test files. The entries keep the earlier owner and rationale, as in `a950b6bdf`.
 - The planned list equals v1 plus the planned lists of the manifest. A read-only comparison of the dry run files showed this on 2026-12-23.
+- Each of the 36 new entries equals the entry with the same key in `a950b6bdf`, except the rationale of the 34 additions. The two renames keep their old rationale.
+- The new rationale of the additions, exact: "Reviewed direct import of the schema, the query builder or the test database driver. The tests and the test helper of the Primary flashcards build, fill or read an in-memory database with it. The entry of actions/flashcard.ts is a moved import line."
+- Reason: the first text was untrue for 10 of the 34 additions.
 
 This card proves the case in a scratch worktree. The Auth card makes the real write on its own branch, with a new review, because its HEAD is another commit.
 
@@ -257,7 +260,7 @@ This card proves the case in a scratch worktree. The Auth card makes the real wr
 | AC-10 | `reconciliation-manifest.ts` has no diff against `346bb8eec`. The record holds no other hash field than the table in 3.1. | command |
 | AC-11 | On the branch of this card, both check commands exit 0. Both list files have no diff against `346bb8eec`. | command |
 | AC-12 | In the joined tree of section 9, the request holds 34 additions, 0 removals and 2 renames. The write exits 0, and `pnpm architecture:check --policy v2` exits 0. | command |
-| AC-13 | In that tree, each of the 36 new entries equals the entry with the same key in `a950b6bdf`. | command |
+| AC-13 | In that tree, each of the 36 new entries equals the entry with the same key in `a950b6bdf`, except the rationale of the 34 additions (section 9). | command |
 | AC-14 | In that tree, after the write is committed, all tests of the package pass. | command |
 | AC-15 | `docs/architecture-enforcement.md` holds the seven steps of section 4 and the merge rule. | review |
 | AC-16 | After a change of only an import spelling and a pin refresh, `architecture:check` is clean. A write of only this difference does not commit, and the four files stay byte-equal. | test |

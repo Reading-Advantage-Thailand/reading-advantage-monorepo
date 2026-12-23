@@ -82,16 +82,22 @@ Decisions:
     - AC-3: for each of the three commits, copy the eight v1 and v2 files with `git show` to a new temporary folder. Call `validateAnalyzerReconciliationManifestV2Sync` with `validateCurrentState: false`. Each result is `{ valid: true }`.
   - Result: the commit sha, the exit codes, and the AC-3 output in `measure/runs/architecture_review_record_format_20261223/`.
 - [~] Task 6: the real case (spec 9; AC-12 to AC-14).
-  - Now: part 1 (the join and the request) runs, runs 16019 and 16020.
-  - Next: a reviewer of another model fills the evidence. Then the write follows.
+  - Now: run 16073 proves AC-14.
   - Files: none in the repository. Scratch worktree `/var/tmp/arch-review-join/reading-advantage-monorepo`, detached at `42ee2f761`.
   - When `42ee2f761` is gone: join `29029c609` with `a950b6bdf` again. Take the manifest and the list files of the Auth side. Correct the conflict in `packages/db/src/__tests__/storytime-schema.test.ts`.
   - Steps: merge the head of this card, and keep the manifest of the Auth side. Install, build as in Task 5, refresh the pins and commit. Then do the steps of spec 4.
-  - Owner: `primary-advantage-platform`. Rationale: "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+  - Owner: `primary-advantage-platform`. Rationale: "Reviewed direct import of the schema, the query builder or the test database driver. The tests and the test helper of the Primary flashcards build, fill or read an in-memory database with it. The entry of actions/flashcard.ts is a moved import line."
   - Evidence path: `packages/architecture-enforcement/src/config/reviews/architecture_review_record_format_20261223.json`. The reviewer is another model than the maker.
   - Red command, after the pin commit: `pnpm architecture:check --skip-input-snapshot-pin --policy v2` exits 1 with `additions=34, removals=0, renames=2`.
   - Green commands: the acknowledged command exits 0. After the commit, `pnpm architecture:check --policy v2` exits 0, and `VT` with no path exits 0. A read-only comparison shows AC-13.
   - Result: the request file, the evidence file, the exit codes and the AC-13 count (36 of 36) in the run folder. Nothing is pushed. Remove the worktree after the final acceptance.
+  - Scratch tree of this case: `/var/tmp/duel-16019-a/reading-advantage-monorepo`.
+  - Run 16019: the join and the first request. Run 16037: the request with the new rationale.
+  - Run 16040: an independent reviewer accepted 36 of 36 entries.
+  - Run 16045: the write, commit `b565aa7c8` in the scratch tree. The request held 34 additions, 0 removals and 2 renames.
+  - AC-13 holds: 34 additions differ in the rationale only, and 2 renames are equal. The check after the commit exited 0.
+  - Fixture defect of run 16045: the base fixture copied the real evidence file, so 2 rows of the write test failed. Repair: `2c37426f0` (run 16058).
+  - Evidence: `measure/runs/architecture_review_record_format_20261223/task6-16045/`.
 - [~] Task 7: reviews and final acceptance.
   - Review A (run 15937) read `59a2de53e`: fail. Two blocking findings, F4 and F7. The reviewer withdrew F1. Nits: F2, F3, F5 and F6.
   - Review B (run 15938) read `59a2de53e`: pass. One nit, a repeated field in the evidence file.
@@ -111,9 +117,8 @@ Decisions:
   - Fix round result:
     - Red `fa9d29ea3` (run 15952). Green `0df8c50cd` (run 15977). Pins `217f0fdd8`. Task 5 is repeated.
     - Review A round 2 (run 16014) read `217f0fdd8`: pass, 0 blocking findings.
-    - Two nits stay. F8: the forbidden totals match bare digits. F9: the AC-16 row checks only the outer transaction error.
-    - Decision: this card does not fix them, because each test change needs new pins and a new review.
-    - They go into the next change of `architecture-baseline-change-write.test.ts`. Task 8 records them.
+    - Two nits. F8: the forbidden totals matched bare digits. F9: the AC-16 row checked only the outer transaction error.
+    - F8 and F9 are done in `2c37426f0` (run 16058), with the fixture repair of Task 6.
   - Review A and Review B read the head of Task 5. Review B also reads the refusals of spec 7 and the limit of row 4.
   - After a fix in code or tests: refresh the pins, and repeat Task 5. Repeat Task 6 when the fix changes the preview, the write or the validator.
   - Before the final acceptance, the card itself goes onto the branch. The gate looks for it there.
@@ -121,8 +126,5 @@ Decisions:
 - [ ] Task 8: merge and closeout.
   - Merge as in "Start point and merge". CI on the pull request passes.
   - Replace line 25 of `measure/tech-debt.md` with the limits of spec 11: one owner for each write, pairs by file, and the return to a v1 place. The file stays at 50 lines.
-  - In the same place, write the two test nits of Review A for the next change of `architecture-baseline-change-write.test.ts`:
-    - F8: the forbidden totals match bare digits. Parse the labeled counts.
-    - F9: the AC-16 row checks only the outer transaction error. Check its primary error.
   - Give the seven steps of spec 4 and the values of Task 6 to the Auth card.
   - Result: the merge sha on master, and the line in the Auth plan.
