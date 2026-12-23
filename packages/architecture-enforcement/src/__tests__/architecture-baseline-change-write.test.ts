@@ -87,6 +87,7 @@ const OTHER_COMMIT = "Review evidence is invalid: it names another commit";
 const OTHER_CHANGE = "Review evidence is invalid: it names another change";
 const PRESENT_PREVIEW_TEXT =
   "Architecture reconciliation preview wrote nothing; review the plan hash and rerun with explicit acknowledgement.\n";
+const RAW_BYTE_MARKER = "__RAW_BYTE__";
 
 const HEAVY_TIMEOUT_MS = 600_000;
 
@@ -267,6 +268,48 @@ async function writeEvidence(
   await writeFile(target, source, "utf8");
 }
 
+/** Writes exact evidence bytes with their parent folder. */
+async function writeEvidenceBytes(
+  root: string,
+  bytes: Uint8Array,
+  path = REQUEST_PATH,
+): Promise<void> {
+  const target = resolve(root, path);
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, bytes);
+}
+
+/** Serializes evidence with one raw byte inside the first rationale it holds. */
+function evidenceSourceWithRawByte(evidence: Record<string, unknown>): Buffer {
+  const copy = structuredClone(evidence) as Record<string, unknown>;
+  const additions = copy.baselineAdditions as Record<string, unknown>[];
+  const removals = copy.baselineRemovals as Record<string, unknown>[];
+  const renames = copy.baselineRenames as Array<{
+    previous: Record<string, unknown>;
+    entry: Record<string, unknown>;
+  }>;
+  const target =
+    additions[0] ?? removals[0] ?? renames[0]?.previous ?? renames[0]?.entry;
+  if (!target) throw new Error("the fixture change is empty");
+  target.rationale = `Reviewed ${RAW_BYTE_MARKER} fixture entry.`;
+  const [before, after] = `${JSON.stringify(copy, null, 2)}\n`.split(
+    RAW_BYTE_MARKER,
+  );
+  return Buffer.concat([
+    Buffer.from(before!, "utf8"),
+    Buffer.from([0xff]),
+    Buffer.from(after!, "utf8"),
+  ]);
+}
+
+/** Serializes evidence after a UTF-8 byte order mark. */
+function evidenceSourceWithBom(evidence: Record<string, unknown>): Buffer {
+  return Buffer.concat([
+    Buffer.from([0xef, 0xbb, 0xbf]),
+    Buffer.from(`${JSON.stringify(evidence, null, 2)}\n`, "utf8"),
+  ]);
+}
+
 /** Fills a pending request as an accepting reviewer would. */
 function acceptedEvidence(
   request: Record<string, unknown>,
@@ -433,7 +476,7 @@ afterAll(async () => {
       .splice(0)
       .map((root) => rm(root, { recursive: true, force: true })),
   );
-});
+}, HEAVY_TIMEOUT_MS);
 
 /** One synthetic database entry that no fixture entry can collide with. */
 function anotherEntry(): Record<string, unknown> {
@@ -596,15 +639,15 @@ describe("baseline change write (spec 4, 5.2 and 7)", () => {
       expect(message, "standard error names the request path").toContain(
         REQUEST_PATH,
       );
-      for (const count of [
-        (request.baselineAdditions as unknown[]).length,
-        (request.baselineRemovals as unknown[]).length,
-        (request.baselineRenames as unknown[]).length,
-      ]) {
+      for (const [label, count] of [
+        ["additions", (request.baselineAdditions as unknown[]).length],
+        ["removals", (request.baselineRemovals as unknown[]).length],
+        ["renames", (request.baselineRenames as unknown[]).length],
+      ] as const) {
         expect(
           message,
-          `standard error names the number ${count}: ${message}`,
-        ).toMatch(new RegExp(`(^|[^0-9])${count}([^0-9]|$)`));
+          `standard error names ${label}=${count}: ${message}`,
+        ).toMatch(new RegExp(`${label}=${count}(?!\\d)`));
       }
     },
     HEAVY_TIMEOUT_MS,
@@ -841,6 +884,30 @@ describe("baseline change write (spec 4, 5.2 and 7)", () => {
       expect(message, "non-JSON evidence bytes must be refused").toBe(
         FORMAT_NOT_EXACT,
       );
+    },
+    HEAVY_TIMEOUT_MS,
+  );
+
+  it.each([
+    { label: "raw_byte", build: evidenceSourceWithRawByte },
+    { label: "bom", build: evidenceSourceWithBom },
+  ])(
+    "ac5_row3_preview_refuses_inexact_utf8_$label",
+    async ({ label, build }) => {
+      const root = await cloneFixture(baseRoot, `utf8-${label}`);
+      await writeEvidenceBytes(root, build(acceptedEvidence(pendingRequest)));
+      const before = await readFourFiles(root);
+      const message = await rejectionMessage(() =>
+        previewWithEvidence(root, REQUEST_PATH),
+      );
+      expect(
+        message,
+        `the format refusal must match: message=${message}`,
+      ).toBe(FORMAT_NOT_EXACT);
+      expect(
+        await readFourFiles(root),
+        "the four reconciliation documents stay byte-equal",
+      ).toEqual(before);
     },
     HEAVY_TIMEOUT_MS,
   );
@@ -1091,6 +1158,88 @@ describe("baseline change write (spec 4, 5.2 and 7)", () => {
   );
 
   it(
+    "ac8_import_spelling_change_is_a_stated_limit (guard, passes at HEAD)",
+    async () => {
+      const root = await createRecordedFixture("spelling");
+      await addDatabaseImportFile(root, "spelling");
+      const firstPreview = await previewWithEvidence(root, SECOND_REQUEST_PATH);
+      const request = (
+        firstPreview as { reviewRequest?: Record<string, unknown> }
+      ).reviewRequest;
+      expect(request, "the second change returns a review request").toBeDefined();
+      await writeEvidence(
+        root,
+        evidenceSource(acceptedEvidence(request!, NEXT_REVIEWER)),
+        SECOND_REQUEST_PATH,
+      );
+      const secondPreview = await previewWithEvidence(root, SECOND_REQUEST_PATH);
+      const outcome = await applyPreview(secondPreview, SECOND_REQUEST_PATH);
+      expect(outcome.state, "the reviewed second write must commit").toBe(
+        "committed",
+      );
+      commitFixture(root, "reviewed baseline change");
+      const record = (
+        (await readManifest(root)).reviews as Record<string, unknown>[]
+      )[0]!;
+      const sourcePath = resolve(root, "apps/new-debt/spelling.ts");
+      const original = await readFile(sourcePath, "utf8");
+      const changed = original.replace(
+        '"@reading-advantage/db"',
+        '"../../packages/db/src/index.js"',
+      );
+      expect(changed, "the fixture import must change").not.toBe(original);
+      await writeFile(sourcePath, changed, "utf8");
+      commitFixture(root, "spelling change");
+      const stderr: string[] = [];
+      const refresh = await runArchitecturePinRefreshCli(
+        ["--acknowledge"],
+        root,
+        {
+          writeStdout: () => undefined,
+          writeStderr: (value) => stderr.push(value),
+        },
+      );
+      expect(
+        refresh,
+        `the acknowledged pin refresh must exit 0: stderr=${stderr.join("")}`,
+      ).toBe(0);
+      commitFixture(root, "pins");
+      const checkStdout: string[] = [];
+      const checkStderr: string[] = [];
+      const check = await mainArchitectureCheckCli(["--policy", "v2"], root, {
+        writeStdout: (value) => checkStdout.push(value),
+        writeStderr: (value) => checkStderr.push(value),
+      });
+      expect(
+        check,
+        `the check passes after the pin refresh and sees no addition, removal or rename: stdout=${checkStdout.join("")} stderr=${checkStderr.join("")}`,
+      ).toBe(0);
+      const before = await readFourFiles(root);
+      const preview = await previewWithEvidence(root, SECOND_REQUEST_PATH);
+      expect(
+        (preview as { reviewRequest?: unknown }).reviewRequest,
+        "the spelling change returns no review request",
+      ).toBeUndefined();
+      expect(
+        stagedManifest(preview).reviews,
+        "the preview keeps the old record",
+      ).toEqual([record]);
+      const message = await rejectionMessage(() =>
+        applyPreview(preview, SECOND_REQUEST_PATH),
+      );
+      expect(
+        message,
+        `the acknowledged write must not commit: message=${message}`,
+      ).toMatch(/Repository file transaction failed/);
+      expect(
+        await readFourFiles(root),
+        "the four reconciliation documents stay byte-equal",
+      ).toEqual(before);
+    },
+    HEAVY_TIMEOUT_MS,
+  );
+
+  it(
     "ac2_row8_architecture_check_exits_2_after_the_commit",
     async () => {
       const root = await createRecordedFixture("row8");
@@ -1166,6 +1315,24 @@ describe("reconcile CLI review evidence option (spec 5.3)", () => {
     );
   });
 
+  it("cli_refuses_a_flag_as_the_review_evidence_value", () => {
+    for (const args of [
+      ["--review-evidence", "--acknowledge", "--review-evidence", REQUEST_PATH],
+      ["--review-evidence", "--owner", "x"],
+    ]) {
+      let message = "";
+      try {
+        parseArchitectureReconciliationArguments(args, "/cwd", () => "/repo");
+      } catch (error) {
+        message = error instanceof Error ? error.message : String(error);
+      }
+      expect(
+        message,
+        `a flag after the option is a missing value: args=${args.join(" ")}`,
+      ).toBe("--review-evidence requires a path");
+    }
+  });
+
   it("cli_keeps_three_argument_calls_without_the_option (guard, passes at HEAD)", async () => {
     const dependencies = commandDependencies();
     await runCli(["--policy", "v2"], dependencies.values);
@@ -1227,11 +1394,15 @@ describe("reconcile CLI review evidence option (spec 5.3)", () => {
     ]);
     const message = written.stderr.join("");
     expect(message, "standard error names the path").toContain(REQUEST_PATH);
-    for (const count of [2, 1, 3]) {
+    for (const [label, count] of [
+      ["additions", 2],
+      ["removals", 1],
+      ["renames", 3],
+    ] as const) {
       expect(
         message,
-        `standard error names the number ${count}: ${message}`,
-      ).toMatch(new RegExp(`(^|[^0-9])${count}([^0-9]|$)`));
+        `standard error names ${label}=${count}: ${message}`,
+      ).toMatch(new RegExp(`${label}=${count}(?!\\d)`));
     }
     for (const total of [7, 5, 9]) {
       expect(

@@ -41,6 +41,7 @@ const BYTES_MISMATCH = "review evidence bytes do not match the manifest";
 const NOT_ACCEPTED = "Review evidence is invalid: the review is not accepted";
 const FORMAT_NOT_EXACT = "Review evidence is invalid: the format is not exact";
 const MAKER_IS_REVIEWER = "Review evidence is invalid: the reviewer is the maker";
+const RAW_BYTE_MARKER = "__RAW_BYTE__";
 
 const temporaryRoots: string[] = [];
 
@@ -222,6 +223,41 @@ async function rewriteEvidence(
   const record = (manifest.reviews as Record<string, unknown>[])[0]!;
   record.evidenceSha256 = sha256(evidenceSource);
   await writeManifest(fixture.root, manifest);
+}
+
+/** Replaces the evidence bytes and keeps the record byte binding current. */
+async function rewriteEvidenceBytes(
+  fixture: RecordFixture,
+  bytes: Buffer,
+): Promise<void> {
+  await writeFile(resolve(fixture.root, REVIEW_PATH), bytes);
+  const manifest = await readManifest(fixture.root);
+  const record = (manifest.reviews as Record<string, unknown>[])[0]!;
+  record.evidenceSha256 = createHash("sha256").update(bytes).digest("hex");
+  await writeManifest(fixture.root, manifest);
+}
+
+/** Serializes evidence with one raw byte inside the first addition rationale. */
+function evidenceSourceWithRawByte(evidence: Record<string, unknown>): Buffer {
+  const copy = structuredClone(evidence) as Record<string, unknown>;
+  const additions = copy.baselineAdditions as Record<string, unknown>[];
+  additions[0]!.rationale = `Reviewed ${RAW_BYTE_MARKER} fixture entry.`;
+  const [before, after] = `${JSON.stringify(copy, null, 2)}\n`.split(
+    RAW_BYTE_MARKER,
+  );
+  return Buffer.concat([
+    Buffer.from(before!, "utf8"),
+    Buffer.from([0xff]),
+    Buffer.from(after!, "utf8"),
+  ]);
+}
+
+/** Serializes evidence after a UTF-8 byte order mark. */
+function evidenceSourceWithBom(evidence: Record<string, unknown>): Buffer {
+  return Buffer.concat([
+    Buffer.from([0xef, 0xbb, 0xbf]),
+    Buffer.from(`${JSON.stringify(evidence, null, 2)}\n`, "utf8"),
+  ]);
 }
 
 /** Applies one mutation to the record and writes the manifest. */
@@ -484,6 +520,18 @@ describe("baseline-change review record (spec 3 and 5.1)", () => {
     },
   );
 
+  it.each([
+    { label: "raw_byte", build: evidenceSourceWithRawByte },
+    { label: "bom", build: evidenceSourceWithBom },
+  ])(
+    "ac2_evidence_inexact_utf8_$label",
+    async ({ build }) => {
+      const fixture = await createRecordFixture();
+      await rewriteEvidenceBytes(fixture, build(fixture.evidence));
+      await expectRefused(fixture.root, FORMAT_NOT_EXACT);
+    },
+  );
+
   it("ac2_row8_committed_manifest_refuses_missing_or_changed_evidence", async () => {
     const fixture = await createRecordFixture();
     const source = await readFile(resolve(fixture.root, REVIEW_PATH), "utf8");
@@ -511,12 +559,22 @@ describe("baseline-change review record (spec 3 and 5.1)", () => {
   it("ac2_accepted_status_is_refused (guard, passes at HEAD)", async () => {
     const fixture = await createRecordFixture();
     const manifest = await readManifest(fixture.root);
-    manifest.acceptance = { status: "accepted", defaultPolicy: "v2" };
+    manifest.acceptance = {
+      status: "accepted",
+      defaultPolicy: "v2",
+      ownerBinding: {
+        ownerId: "run-15700",
+        ownerReceiptPath:
+          "measure/tracks/durable_job_worker_platform_20260713/owner-receipt.json",
+        ownerReceiptSha256: "b".repeat(64),
+        ownerReviewSubjectSha256: manifest.reviewSubjectSha256,
+      },
+    };
     await writeManifest(fixture.root, manifest);
     const result = await validate(fixture.root);
     expect(
-      result.valid,
-      "one baseline-change record must never make a manifest accepted",
-    ).toBe(false);
+      result.errors,
+      "one baseline-change record must fail the four-review rule",
+    ).toEqual(["Accepted manifests require all reviews and v2 default"]);
   });
 });
