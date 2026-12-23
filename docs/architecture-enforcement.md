@@ -62,30 +62,56 @@ review evidence, so a candidate manifest without a review record cannot write.
 ### Review a list change
 
 The maker is the person or model that changes the list. A second model is the
-reviewer. The maker works in a worktree with a clean HEAD. Commit the source
-change and the pin refresh before step 1. Use the same `--owner`, `--rationale`,
-and `--review-evidence` values in all runs.
+reviewer. The maker works with a clean working tree. Commit the source change
+and the pin refresh before step 1. Use the same `--owner`, `--rationale`, and
+`--review-evidence` values in all runs.
+
+Before the first check or preview, build two packages:
+
+```bash
+pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core
+```
+
+Without this build, the analyzer reports `MODULE_RESOLUTION_ERROR`.
+
+A preview exits with code 1, so `pnpm` prints error lines after it. This is
+expected. Through the root `pnpm` script, exit code 2 shows as 1.
+
+From step 1 to step 5, keep the request file untracked and do not commit. A new
+HEAD makes the review invalid.
 
 1. **Preview.** The maker runs the first command. No file exists at `<path>`, so
-   the command writes the request file there. It prints the number of additions,
-   removals, and renames. It exits with code 1.
+   the command writes the request file there. It exits with code 1. It prints two
+   sets of counts. The counts in the line that starts with
+   `Architecture reconciliation preview wrote the review request` are the change
+   of this write. It is the last line before the `pnpm` error lines. The counts
+   above it are totals against v1. The reviewer uses the last line.
 2. **Review.** The reviewer reads the request file and the code at
    `reviewedCommit`. The reviewer checks each entry:
    - The file holds the import or use at that line.
    - The owner is the owner of that file.
-   - The rationale is true for that entry.
-   - A rename between two files has a rationale that is true for the new file.
+   - The rationale is true for that entry. One rationale covers all additions of
+     a write, so it must be true for each of them.
+   - A rename keeps its old owner and rationale. The old use really moved, and
+     the rationale is true for the new file.
    - A removed use is gone from the code.
 3. **Record.** The reviewer fills `maker`, `reviewer`, and `result` in the file.
    Each id has the form `run-<run id>`. The accepted value of `result` is
    `accepted`. The reviewer changes no other field.
 4. **Second preview.** The maker runs the first command again. The command
    checks the evidence, stages the review record, and prints the plan hash. It
-   exits with code 1.
-5. **Write.** The maker runs the second command with that plan hash. The command
-   writes the four files and validates them. It exits with code 0.
-6. **Commit.** The maker commits the changed list files, the manifest, and the
-   evidence file in one commit.
+   exits with code 1. No `Architecture reconciliation failed` line means that the
+   command accepted the review. A `wrote the review request` line means that no
+   file was at `<path>`.
+5. **Write.** The maker runs the second command with the plan hash of step 4.
+   The output of step 4 holds two plan hashes. Use the
+   `Architecture reconciliation plan hash`. The command can change four files:
+   the manifest, the ownership map, and the two v2 baselines. `git status` shows
+   which files changed. The command validates the files and exits with code 0.
+   The `Architecture manifest hash` that it prints is the hash of the manifest
+   before the write.
+6. **Commit.** The maker puts each changed file and the new evidence file in one
+   commit. `git commit -a` does not add the evidence file.
 7. **Check.** `pnpm architecture:check --policy v2` exits 0. The write needs no
    pin refresh after it.
 
@@ -121,11 +147,13 @@ order of the table.
 | `maker` equals `reviewer` | `Review evidence is invalid: the reviewer is the maker` |
 | `reviewedCommit` is not HEAD | `Review evidence is invalid: it names another commit` |
 | The evidence holds another change, a part of the change, or other list files | `Review evidence is invalid: it names another change` |
+| `--expected-plan-hash` is not the plan hash of the preview | `Acknowledged reconciliation plan hash does not match preview` |
 | A write has no review record | `V2 reconciliation refuses a staged baseline delta without a review record` |
 
 A change of the evidence file between step 4 and step 5 also refuses the write.
-After the commit, a missing or changed evidence file makes the manifest invalid,
-and `pnpm architecture:check --policy v2` exits 2.
+After the commit, a missing or changed evidence file makes the manifest invalid.
+Then `pnpm architecture:check --policy v2` fails: the check exits with code 2,
+and the root `pnpm` script shows 1.
 
 The command compares the two ids that the reviewer writes. It cannot prove who
 the reviewer is. The run log and the card review show this.
