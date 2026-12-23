@@ -172,7 +172,9 @@ export function parseArchitectureReconciliationArguments(
       index += 1;
     } else if (argument === "--review-evidence") {
       const value = args[index + 1];
-      if (!value) throw new Error("--review-evidence requires a path");
+      if (!value || value.startsWith("--")) {
+        throw new Error("--review-evidence requires a path");
+      }
       reviewEvidencePath = value;
       index += 1;
     } else if (argument === "--owner" || argument === "--rationale") {

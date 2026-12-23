@@ -705,6 +705,23 @@ function validateReviewSync(
 }
 
 /**
+ * Decodes the bytes of one evidence file as strict UTF-8. A byte order mark
+ * stays in the text, so the evidence parse refuses it.
+ * @param bytes Exact bytes of the evidence file.
+ * @returns The decoded text.
+ * @throws When the bytes are not valid UTF-8.
+ */
+export function decodeReviewEvidence(bytes: Uint8Array): string {
+  try {
+    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+      bytes,
+    );
+  } catch {
+    throw new Error("Review evidence is invalid: the format is not exact");
+  }
+}
+
+/**
  * Parses the evidence file of one baseline change review. The checks run in a
  * fixed order: the result, the exact format, then the two ids.
  * @param source Exact UTF-8 text of the evidence file.
@@ -760,7 +777,7 @@ function validateBaselineChangeReviewSync(
     throw new Error("review evidence bytes do not match the manifest");
   }
   const evidence = parseBaselineChangeReviewEvidence(
-    Buffer.from(bytes).toString("utf8"),
+    decodeReviewEvidence(bytes),
   );
   if (
     (["role", "reviewer", "result", "v1ManifestSha256", "v2Artifacts"] as const)

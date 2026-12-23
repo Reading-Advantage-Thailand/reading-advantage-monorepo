@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 import {
   analyzeArchitectureSources,
@@ -68,6 +68,7 @@ import {
   BASELINE_CHANGE_EVIDENCE_PATH_PATTERN,
   computeAnalyzerInputSnapshotWithOverlay,
   computeV2ManifestReviewSubjectSha256,
+  decodeReviewEvidence,
   parseBaselineChangeReviewEvidence,
   validateAnalyzerReconciliationManifestV2,
   validateAnalyzerReconciliationManifestV2Sync,
@@ -834,10 +835,9 @@ async function stageBaselineChangeReview(input: {
       },
     };
   }
-  const source = await readRepositoryFile(
-    input.repoRoot,
-    reviewEvidencePath,
-    input.dependencies.fileOperations,
+  // The file adapter returns decoded text, so it cannot show invalid bytes.
+  const source = decodeReviewEvidence(
+    readFileSync(resolve(input.repoRoot, reviewEvidencePath)),
   );
   const evidence = parseBaselineChangeReviewEvidence(source);
   if (evidence.reviewedCommit !== head) {
