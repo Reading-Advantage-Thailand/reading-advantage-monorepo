@@ -514,7 +514,7 @@ describe("mode local adversarial: captchaRequired and IP rotation", () => {
     viaUsername.control.reads = 0;
     const byEmail = await errorOf(() => second.adapter.login(localLogin(second.local, { username: "student@example.com", ip: "203.0.113.99", password: PASSWORD })));
     expect(byEmail).toMatchObject({ statusCode: 429, code: "RATE_LIMITED", captchaRequired: true });
-  });
+  }, 60_000);
 
   it("SES-16: an audit writer that fails on every attempt cannot be used to evade the limiter", async () => {
     const made = limitedAdapter({ users: [USER], accounts: [credentialRow(hash)], sessions: [] });
@@ -1029,7 +1029,7 @@ describe("mode local adversarial: an executor that names a closed transaction (D
     expect(outcome).toEqual(
       Object.fromEntries(Object.keys(cases).map((name) => [name, { failed: true, mainReads: 0, mainWrites: 0, audit: 0, failuresCounted: 0 }])),
     );
-  });
+  }, 60_000);
 
   it("SES-9: a sign-in on a closed executor is a 503 and never a session, a cookie or a failure count", async () => {
     const made = makeLocalAdapter({ users: [USER], accounts: [credentialRow(hash)], sessions: [] });

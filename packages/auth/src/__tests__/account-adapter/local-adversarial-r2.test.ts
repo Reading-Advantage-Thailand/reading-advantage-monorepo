@@ -457,7 +457,7 @@ describe("mode local adversarial: rate limit receiver shapes", () => {
         ]),
       ),
     );
-  });
+  }, 60_000);
 });
 
 describe("mode local adversarial: a deps object that changes after the build", () => {

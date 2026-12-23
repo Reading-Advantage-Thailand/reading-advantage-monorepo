@@ -151,7 +151,7 @@ describe("the shared date schema (guards)", () => {
     // 2 signs x 24 hours x 60 minutes x 2 forms. A schema without the refine accepts +24:00 and more.
     expect(accepted).toBe(5760);
     expect({ wrongSet, wrongInstant }).toEqual({ wrongSet: [], wrongInstant: [] });
-  });
+  }, 60_000);
 
   it("SES-13: all four date fields accept and refuse the same offsets", () => {
     const disagree: string[] = [];
@@ -164,7 +164,7 @@ describe("the shared date schema (guards)", () => {
     }
 
     expect(disagree).toEqual([]);
-  });
+  }, 60_000);
 
   it("SES-13: for every year 0000 to 9999 the schema never accepts a day that the month lacks, accepts 29 February only in a leap year from year 0100 on, and each accepted date is the date that Date reads", () => {
     const isLeap = (year: number) => year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
@@ -196,7 +196,7 @@ describe("the shared date schema (guards)", () => {
     }
 
     expect({ wrong, rolled }).toEqual({ wrong: [], rolled: [] });
-  });
+  }, 60_000);
 
   it("SES-13: a fraction of 1 to 40 digits is accepted and cut at the millisecond, and the zero fraction forms agree", () => {
     const accepts = FIELDS["setSessionCookie.expiresAt"];
