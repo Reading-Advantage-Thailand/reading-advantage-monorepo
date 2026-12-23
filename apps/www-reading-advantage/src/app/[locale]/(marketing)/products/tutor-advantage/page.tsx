@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import Image from "next/image";
-import { Link } from "@/locales/navigation";
 import { ArrowRight, Check, Mic } from "lucide-react";
 import { getScopedI18n } from "@/locales/server";
 import { buildMarketingMetadata } from "@/lib/seo";
+import { contactDetails } from "@/config/contact";
 import { siteLogos } from "@/lib/site-assets";
 import { SectionHeader } from "@/components/marketing/section-header";
 import { TutorClassStepper } from "@/components/marketing/tutor-class-stepper";
@@ -171,13 +171,15 @@ export default async function TutorAdvantage({
               <p className="text-sm text-emerald-100">{t("heroExtra.priceNote")}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/contact"
+              <a
+                href={contactDetails.tutorLineUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-emerald-950 shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950 motion-reduce:transition-none"
               >
                 {t("heroExtra.cta")}
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Link>
+              </a>
               <a
                 href="#become-a-tutor"
                 className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-emerald-200 px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950"
@@ -348,13 +350,15 @@ export default async function TutorAdvantage({
                 </li>
               ))}
             </ul>
-            <Link
-              href="/contact"
+            <a
+              href={contactDetails.tutorLineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-900 px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2"
             >
               {t("tutorRole.cta")}
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -448,19 +452,23 @@ export default async function TutorAdvantage({
           <h2 className="mb-6 text-4xl font-semibold tracking-tight md:text-5xl">{t("cta.heading")}</h2>
           <p className="mx-auto mb-10 max-w-2xl text-lg text-emerald-50">{t("cta.description")}</p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/contact"
+            <a
+              href={contactDetails.tutorLineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-emerald-950 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950"
             >
               {t("cta.buttons.register")}
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/contact"
+            </a>
+            <a
+              href={contactDetails.tutorLineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-emerald-200 px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-950"
             >
               {t("cta.buttons.apply")}
-            </Link>
+            </a>
           </div>
         </div>
       </section>

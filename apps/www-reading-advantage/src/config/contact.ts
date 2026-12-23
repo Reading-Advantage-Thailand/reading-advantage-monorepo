@@ -7,4 +7,5 @@ export const contactDetails = {
   lineQrSrc: "/line-qr.jpg",
   lineQrAlt: "Line QR",
   lineUrl: "https://line.me/ti/p/Pf7_EF98Pv",
+  tutorLineUrl: "https://lin.ee/5LRn0YM",
 };
