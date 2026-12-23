@@ -92,17 +92,25 @@ HEAD makes the review invalid.
    - The owner is the owner of that file.
    - The rationale is true for that entry. One rationale covers all additions of
      a write, so it must be true for each of them.
-   - A rename keeps its old owner and rationale. The old use really moved, and
-     the rationale is true for the new file.
+   - A rename pairs one removed use with one new use of the same rule, evidence
+     kind, resource, and target. The two files can differ, so a rename is no
+     proof that the code moved. The new use keeps the old owner and rationale.
+     The old use is gone from its place, the new use exists, and the kept owner
+     and rationale are true for the new use.
    - A removed use is gone from the code.
 3. **Record.** The reviewer fills `maker`, `reviewer`, and `result` in the file.
    Each id has the form `run-<run id>`. The accepted value of `result` is
    `accepted`. The reviewer changes no other field.
 4. **Second preview.** The maker runs the first command again. The command
    checks the evidence, stages the review record, and prints the plan hash. It
-   exits with code 1. No `Architecture reconciliation failed` line means that the
-   command accepted the review. A `wrote the review request` line means that no
-   file was at `<path>`.
+   exits with code 1. No output line appears only for an accepted review. The
+   command accepted the review only when all of these are true:
+   - The evidence file was at `<path>` before this run. The output has no
+     `wrote the review request` line.
+   - The output has no `Architecture reconciliation failed` line.
+   - The change counts are not all zero. With no change, the command does not
+     read the evidence. This run prints no change counts, so use the counts of
+     step 1, and change no source or list file after step 1.
 5. **Write.** The maker runs the second command with the plan hash of step 4.
    The output of step 4 holds two plan hashes. Use the
    `Architecture reconciliation plan hash`. The command can change four files:
@@ -136,18 +144,20 @@ commit the pins, and start at step 1.
 ### Refusals
 
 Each refusal of the reconcile command leaves the manifest, the ownership map,
-and both list files unchanged. The command applies the evidence checks in the
-order of the table.
+and both list files unchanged. The command applies the checks in the order of
+the table.
 
 | Case | Message |
 | --- | --- |
+| `--expected-plan-hash` is not 64 lower-case hex characters | `--expected-plan-hash requires a lowercase SHA-256 digest` |
 | The path is outside the evidence place | `Review evidence path is not allowed: <path>` |
+| The file is not strict UTF-8, has a byte order mark, or is not one JSON object | `Review evidence is invalid: the format is not exact` |
 | `result` is not `accepted` | `Review evidence is invalid: the review is not accepted` |
-| The file is not JSON, or its format is not exact | `Review evidence is invalid: the format is not exact` |
+| A field of the file is unknown, missing, or wrong | `Review evidence is invalid: the format is not exact` |
 | `maker` equals `reviewer` | `Review evidence is invalid: the reviewer is the maker` |
 | `reviewedCommit` is not HEAD | `Review evidence is invalid: it names another commit` |
 | The evidence holds another change, a part of the change, or other list files | `Review evidence is invalid: it names another change` |
-| `--expected-plan-hash` is not the plan hash of the preview | `Acknowledged reconciliation plan hash does not match preview` |
+| A well-formed `--expected-plan-hash` is not the plan hash of the preview | `Acknowledged reconciliation plan hash does not match preview` |
 | A write has no review record | `V2 reconciliation refuses a staged baseline delta without a review record` |
 
 A change of the evidence file between step 4 and step 5 also refuses the write.
