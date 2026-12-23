@@ -99,7 +99,7 @@ Decisions:
   - Fixture defect of run 16045: the base fixture copied the real evidence file, so 2 rows of the write test failed. Repair: `2c37426f0` (run 16058).
   - AC-14 holds (run 16073). The scratch tree took the test repair and the guide, then refreshed the pins at `0a152177f`. The check exited 0. The full suite passed with the real evidence file in the tree: 506 of 506 tests in 42 files.
   - Evidence: `measure/runs/architecture_review_record_format_20261223/task6-16045/` and `green-16073.log`.
-- [~] Task 7: reviews and final acceptance.
+- [x] Task 7: reviews and final acceptance. 3b519ca66
   - Review A (run 15937) read `59a2de53e`: fail. Two blocking findings, F4 and F7. The reviewer withdrew F1. Nits: F2, F3, F5 and F6.
   - Review B (run 15938) read `59a2de53e`: pass. One nit, a repeated field in the evidence file.
   - Triage of 2026-12-23:
@@ -124,7 +124,16 @@ Decisions:
   - After a fix in code or tests: refresh the pins, and repeat Task 5. Repeat Task 6 when the fix changes the preview, the write or the validator.
   - Before the final acceptance, the card itself goes onto the branch. The gate looks for it there.
   - Result: the result files in the run folder, with zero blocking findings.
-- [ ] Task 8: merge and closeout.
+  - Later rounds, after the guide text of run 16073:
+    - Review A run 16014 passed at `217f0fdd8` (above).
+    - Review A run 16100 failed at `c0625734a`, with F10 and F11 in the guide. Run 16105 corrected the text.
+    - Review A run 16112 passed at `3b519ca66`.
+    - Review B run 16101 passed at `c0625734a`.
+    - The machine checks (lint, types, all tests) pass at `3b519ca66`.
+    - Final acceptance run 16120 passed at `3b519ca66`: 16 of 16 criteria.
+  - Evidence: `measure/runs/architecture_review_record_format_20261223/final-acceptance-3b519ca66.json`.
+- [b] Task 8: merge and closeout. (deferred:primary_my_words_review_20261222)
+  - The merge follows "My words" on master. Target: 2026-12-31.
   - Merge as in "Start point and merge". CI on the pull request passes.
   - Replace line 25 of `measure/tech-debt.md` with the limits of spec 11: one owner for each write, pairs by file, and the return to a v1 place. The file stays at 50 lines.
   - Give the seven steps of spec 4 and the values of Task 6 to the Auth card.
