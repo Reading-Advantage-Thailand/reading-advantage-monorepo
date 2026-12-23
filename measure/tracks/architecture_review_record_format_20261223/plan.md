@@ -71,6 +71,7 @@ Decisions:
 - [x] Task 5: the pins and the gate of the branch. 59a2de53e
   - The pins are committed at 59a2de53e. Full suite 474 of 474 at `59a2de53e`; types, lint and both architecture checks exit 0 (run 15853, `green-15853.log`).
   - Repeat after the fix: the pins are committed at 217f0fdd8. Full suite 480 of 480; types, lint and both architecture checks exit 0 (run 15977, `green-15977.log`).
+  - Repeat after the test repair and the guide (run 16073): guide `c8220de65`, pins `4f7c27edc`. The check exits 0, and the full suite passes 480 of 480.
   - Files: `src/config/analyzer-reconciliation.v2.json`, by the pin refresh command only.
   - Before the first check: `pnpm turbo run build --filter=@reading-advantage/backend --filter=@reading-advantage/knowledge-space-core`.
   - Red command: `pnpm architecture:check --skip-input-snapshot-pin --policy v2` fails before the refresh. The CLI exits 2, and the root `pnpm` script returns 1.
@@ -81,8 +82,7 @@ Decisions:
     - AC-11: `git diff --quiet 346bb8eec HEAD -- packages/architecture-enforcement/src/config/baselines` exits 0. After a merge of master, compare with the merged master commit.
     - AC-3: for each of the three commits, copy the eight v1 and v2 files with `git show` to a new temporary folder. Call `validateAnalyzerReconciliationManifestV2Sync` with `validateCurrentState: false`. Each result is `{ valid: true }`.
   - Result: the commit sha, the exit codes, and the AC-3 output in `measure/runs/architecture_review_record_format_20261223/`.
-- [~] Task 6: the real case (spec 9; AC-12 to AC-14).
-  - Now: run 16073 proves AC-14.
+- [x] Task 6: the real case (spec 9; AC-12 to AC-14). 0a152177f
   - Files: none in the repository. Scratch worktree `/var/tmp/arch-review-join/reading-advantage-monorepo`, detached at `42ee2f761`.
   - When `42ee2f761` is gone: join `29029c609` with `a950b6bdf` again. Take the manifest and the list files of the Auth side. Correct the conflict in `packages/db/src/__tests__/storytime-schema.test.ts`.
   - Steps: merge the head of this card, and keep the manifest of the Auth side. Install, build as in Task 5, refresh the pins and commit. Then do the steps of spec 4.
@@ -97,7 +97,8 @@ Decisions:
   - Run 16045: the write, commit `b565aa7c8` in the scratch tree. The request held 34 additions, 0 removals and 2 renames.
   - AC-13 holds: 34 additions differ in the rationale only, and 2 renames are equal. The check after the commit exited 0.
   - Fixture defect of run 16045: the base fixture copied the real evidence file, so 2 rows of the write test failed. Repair: `2c37426f0` (run 16058).
-  - Evidence: `measure/runs/architecture_review_record_format_20261223/task6-16045/`.
+  - AC-14 holds (run 16073). The scratch tree took the test repair and the guide, then refreshed the pins at `0a152177f`. The check exited 0. The full suite passed with the real evidence file in the tree: 506 of 506 tests in 42 files.
+  - Evidence: `measure/runs/architecture_review_record_format_20261223/task6-16045/` and `green-16073.log`.
 - [~] Task 7: reviews and final acceptance.
   - Review A (run 15937) read `59a2de53e`: fail. Two blocking findings, F4 and F7. The reviewer withdrew F1. Nits: F2, F3, F5 and F6.
   - Review B (run 15938) read `59a2de53e`: pass. One nit, a repeated field in the evidence file.
