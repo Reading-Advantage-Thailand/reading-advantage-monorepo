@@ -18,6 +18,7 @@ import {
   runArchitectureReconciliationCli,
   type ArchitectureReconciliationCliDependencies,
 } from "../architecture-reconciliation-cli.js";
+import { mainArchitectureCheckCli } from "../architecture-check-cli.js";
 import { runArchitecturePinRefreshCli } from "../architecture-pin-refresh-cli.js";
 import {
   checkArchitectureRepository,
@@ -434,6 +435,25 @@ afterAll(async () => {
   );
 });
 
+/** One synthetic database entry that no fixture entry can collide with. */
+function anotherEntry(): Record<string, unknown> {
+  return {
+    schemaVersion: 1,
+    ruleId: "DATABASE_BOUNDARY",
+    domain: "database",
+    sourcePath: "apps/review-fixture/extra.ts",
+    line: 1,
+    column: 1,
+    evidenceKind: "static-import",
+    importSpecifier: "@reading-advantage/db",
+    resolvedTarget: "packages/db/src/index.ts",
+    semanticKey: "f".repeat(64),
+    instanceKey: "f".repeat(64),
+    owner: OWNER,
+    rationale: RATIONALE,
+  };
+}
+
 /** Drops one record from whichever change array is not empty. */
 function withoutOnePart(
   evidence: Record<string, unknown>,
@@ -640,11 +660,16 @@ describe("baseline change write (spec 4, 5.2 and 7)", () => {
     HEAVY_TIMEOUT_MS,
   );
 
-  it(
-    "ac5_row2_path_outside_the_rule_is_refused",
-    async () => {
+  it.each([
+    "docs/notes.json",
+    "packages/architecture-enforcement/src/config/reviews/Architecture_Review.json",
+    "packages/architecture-enforcement/src/config/reviews/../reviews/architecture_review_record_format_20261223.json",
+    "/tmp/architecture_review_record_format_20261223.json",
+    "measure/tracks/architecture_review_record_format_20261223/reviews/baseline-change.json",
+  ])(
+    "ac5_row2_path_outside_the_rule_is_refused (%s)",
+    async (path) => {
       const root = await cloneFixture(baseRoot, "row2");
-      const path = "docs/notes.json";
       const before = await readFourFiles(root);
       const message = await rejectionMessage(async () => {
         const options = {
@@ -705,21 +730,7 @@ describe("baseline change write (spec 4, 5.2 and 7)", () => {
         ...acceptedEvidence(request),
         baselineAdditions: [
           ...(request.baselineAdditions as unknown[]),
-          {
-            schemaVersion: 1,
-            ruleId: "DATABASE_BOUNDARY",
-            domain: "database",
-            sourcePath: "apps/review-fixture/extra.ts",
-            line: 1,
-            column: 1,
-            evidenceKind: "static-import",
-            importSpecifier: "@reading-advantage/db",
-            resolvedTarget: "packages/db/src/index.ts",
-            semanticKey: "f".repeat(64),
-            instanceKey: "f".repeat(64),
-            owner: OWNER,
-            rationale: RATIONALE,
-          },
+          anotherEntry(),
         ],
       }),
     },
@@ -754,6 +765,82 @@ describe("baseline change write (spec 4, 5.2 and 7)", () => {
         await readFourFiles(root),
         "the four reconciliation documents stay byte-equal",
       ).toEqual(before);
+    },
+    HEAVY_TIMEOUT_MS,
+  );
+
+  it.each([
+    {
+      label: "result_before_format_and_row4",
+      expected: NOT_ACCEPTED,
+      evidence: (request: Record<string, unknown>) => ({
+        ...acceptedEvidence(request),
+        result: "pending",
+        extra: true,
+        maker: REVIEWER,
+      }),
+    },
+    {
+      label: "format_before_row4",
+      expected: FORMAT_NOT_EXACT,
+      evidence: (request: Record<string, unknown>) => ({
+        ...acceptedEvidence(request),
+        extra: true,
+        maker: REVIEWER,
+      }),
+    },
+    {
+      label: "row4_before_row5_and_row6",
+      expected: MAKER_IS_REVIEWER,
+      evidence: (request: Record<string, unknown>) => ({
+        ...acceptedEvidence(request),
+        maker: REVIEWER,
+        reviewedCommit: "b".repeat(40),
+        baselineAdditions: [
+          ...(request.baselineAdditions as unknown[]),
+          anotherEntry(),
+        ],
+      }),
+    },
+    {
+      label: "row5_before_row6",
+      expected: OTHER_COMMIT,
+      evidence: (request: Record<string, unknown>) => ({
+        ...acceptedEvidence(request),
+        reviewedCommit: "b".repeat(40),
+        baselineAdditions: [
+          ...(request.baselineAdditions as unknown[]),
+          anotherEntry(),
+        ],
+      }),
+    },
+  ])(
+    "ac5_check_order_$label",
+    async ({ expected, evidence }) => {
+      const root = await cloneFixture(baseRoot, "order");
+      await writeEvidence(root, evidenceSource(evidence(pendingRequest)));
+      const message = await rejectionMessage(() =>
+        previewWithEvidence(root, REQUEST_PATH),
+      );
+      expect(
+        message,
+        `the first failing check must win: message=${message}`,
+      ).toBe(expected);
+    },
+    HEAVY_TIMEOUT_MS,
+  );
+
+  it(
+    "ac5_row3_preview_refuses_non_json_evidence",
+    async () => {
+      const root = await cloneFixture(baseRoot, "non-json");
+      await writeEvidence(root, "not-json\n");
+      const message = await rejectionMessage(() =>
+        previewWithEvidence(root, REQUEST_PATH),
+      );
+      expect(message, "non-JSON evidence bytes must be refused").toBe(
+        FORMAT_NOT_EXACT,
+      );
     },
     HEAVY_TIMEOUT_MS,
   );
@@ -1002,6 +1089,46 @@ describe("baseline change write (spec 4, 5.2 and 7)", () => {
     },
     HEAVY_TIMEOUT_MS,
   );
+
+  it(
+    "ac2_row8_architecture_check_exits_2_after_the_commit",
+    async () => {
+      const root = await createRecordedFixture("row8");
+      const dependencies = {
+        writeStdout: () => undefined,
+        writeStderr: () => undefined,
+      };
+      const present = await mainArchitectureCheckCli(
+        ["--policy", "v2"],
+        root,
+        dependencies,
+      );
+      expect(
+        present,
+        "the committed record must pass the manifest check",
+      ).toBe(1);
+      const evidencePath = resolve(root, REQUEST_PATH);
+      const original = await readFile(evidencePath, "utf8");
+      await rm(evidencePath);
+      const missing = await mainArchitectureCheckCli(
+        ["--policy", "v2"],
+        root,
+        dependencies,
+      );
+      expect(
+        missing,
+        "a missing evidence file must exit 2",
+      ).toBe(2);
+      await writeEvidence(root, `${original} `);
+      const changed = await mainArchitectureCheckCli(
+        ["--policy", "v2"],
+        root,
+        dependencies,
+      );
+      expect(changed, "a changed evidence file must exit 2").toBe(2);
+    },
+    HEAVY_TIMEOUT_MS,
+  );
 });
 
 describe("reconcile CLI review evidence option (spec 5.3)", () => {
@@ -1149,6 +1276,48 @@ describe("reconcile CLI review evidence option (spec 5.3)", () => {
       noRequest.stderr.join(""),
       "the present preview text stays without a request",
     ).toBe(PRESENT_PREVIEW_TEXT);
+  });
+
+  it("cli_default_write_review_request_uses_wx_and_creates_the_folder", async () => {
+    const root = await mkdtemp(join(tmpdir(), "architecture-default-write-"));
+    temporaryRoots.push(root);
+    const request = cliRequestFixture();
+    const dependencies = {
+      preview: async () =>
+        previewFixture(request) as unknown as ArchitectureReconciliationPreview,
+      discoverRepositoryRoot: () => root,
+      writeStdout: () => undefined,
+      writeStderr: () => undefined,
+    };
+    const requestPath = resolve(root, REQUEST_PATH);
+    await mkdir(dirname(requestPath), { recursive: true });
+    await writeFile(requestPath, "sentinel bytes\n", "utf8");
+    const message = await rejectionMessage(() =>
+      runArchitectureReconciliationCli(
+        ["--review-evidence", REQUEST_PATH],
+        root,
+        dependencies,
+      ),
+    );
+    expect(
+      message,
+      "the default write must not replace an existing file",
+    ).toMatch(/EEXIST|exist/i);
+    expect(
+      await readFile(requestPath, "utf8"),
+      "the present bytes stay",
+    ).toBe("sentinel bytes\n");
+    await rm(dirname(requestPath), { recursive: true, force: true });
+    const exit = await runArchitectureReconciliationCli(
+      ["--review-evidence", REQUEST_PATH],
+      root,
+      dependencies,
+    );
+    expect(exit, "the preview still exits 1").toBe(1);
+    expect(
+      await readFile(requestPath, "utf8"),
+      "the default write makes the missing folder and the exact bytes",
+    ).toBe(`${JSON.stringify(request, null, 2)}\n`);
   });
 });
 

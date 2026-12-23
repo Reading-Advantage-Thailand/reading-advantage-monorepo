@@ -405,6 +405,31 @@ describe("baseline-change review record (spec 3 and 5.1)", () => {
     await expectRefused(fixture.root, RECORD_INVALID);
   });
 
+  it.each([
+    {
+      label: "uppercase_name",
+      path: "packages/architecture-enforcement/src/config/reviews/Architecture_Review.json",
+    },
+    {
+      label: "dot_segment",
+      path: "packages/architecture-enforcement/src/config/reviews/../reviews/architecture_review_record_format_20261223.json",
+    },
+    {
+      label: "absolute_path",
+      path: "/tmp/architecture_review_record_format_20261223.json",
+    },
+    {
+      label: "track_folder",
+      path: "measure/tracks/architecture_review_record_format_20261223/reviews/baseline-change.json",
+    },
+  ])("ac2_record_path_$label", async ({ path }) => {
+    const fixture = await createRecordFixture();
+    await patchRecord(fixture, (record) => {
+      record.evidencePath = path;
+    });
+    await expectRefused(fixture.root, RECORD_INVALID);
+  });
+
   it("ac2_missing_evidence_is_refused", async () => {
     const fixture = await createRecordFixture();
     await rm(resolve(fixture.root, REVIEW_PATH));
