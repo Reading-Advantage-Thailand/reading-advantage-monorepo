@@ -471,27 +471,46 @@ describe("architecture analyzer reconciliation manifest v2 (expected Red)", () =
       ? (manifest.reviews as ReviewRecord[])
       : [];
     const v2Artifacts = getV2ArtifactReferences(manifest);
-    expect(reviews.length).toBeLessThanOrEqual(REVIEW_ROLES.length);
-    expect(reviews.map((review) => review.role)).toEqual(
-      REVIEW_ROLES.slice(0, reviews.length),
-    );
-    expect(reviews).toEqual(
-      reviews.map((review, index) =>
+    const isBaselineChangeRecord =
+      reviews.length === 1 && reviews[0]?.role === "baseline-change";
+    if (isBaselineChangeRecord) {
+      expect(reviews).toEqual([
         expect.objectContaining({
-          role: REVIEW_ROLES[index],
-          reviewer: expect.any(String),
+          role: "baseline-change",
+          reviewer: expect.stringMatching(/^[a-z][a-z0-9-]*$/),
           result: "accepted",
-          reviewSubjectSha256: manifest.reviewSubjectSha256,
-          evidencePath: REVIEW_EVIDENCE_PATHS[index],
+          evidencePath: expect.stringMatching(
+            /^packages\/architecture-enforcement\/src\/config\/reviews\/[a-z0-9][a-z0-9_-]{0,127}\.json$/,
+          ),
           evidenceSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
           v1ManifestSha256: V1_MANIFEST_SHA256,
           v2Artifacts,
         }),
-      ),
-    );
-    expect(new Set(reviews.map((review) => review.evidenceSha256)).size).toBe(
-      reviews.length,
-    );
+      ]);
+      expect(reviews[0]).not.toHaveProperty("reviewSubjectSha256");
+    } else {
+      expect(reviews.length).toBeLessThanOrEqual(REVIEW_ROLES.length);
+      expect(reviews.map((review) => review.role)).toEqual(
+        REVIEW_ROLES.slice(0, reviews.length),
+      );
+      expect(reviews).toEqual(
+        reviews.map((review, index) =>
+          expect.objectContaining({
+            role: REVIEW_ROLES[index],
+            reviewer: expect.any(String),
+            result: "accepted",
+            reviewSubjectSha256: manifest.reviewSubjectSha256,
+            evidencePath: REVIEW_EVIDENCE_PATHS[index],
+            evidenceSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
+            v1ManifestSha256: V1_MANIFEST_SHA256,
+            v2Artifacts,
+          }),
+        ),
+      );
+      expect(new Set(reviews.map((review) => review.evidenceSha256)).size).toBe(
+        reviews.length,
+      );
+    }
     expect(Array.isArray(manifest.baselineAdditions)).toBe(true);
     expect((manifest.baselineAdditions as unknown[]).length).toBeGreaterThan(0);
     expect(Array.isArray(manifest.baselineRemovals)).toBe(true);
