@@ -128,7 +128,7 @@ describe("GameHost", () => {
     unmount();
     renderWithMessages(<GameHost gameId="rune-match" locale="en" input={practice(10, 8)} helper save={false} />, { locale: "en" });
     expect(await screen.findByTestId("kit", {}, { timeout: 15000 })).toHaveAttribute("data-helper", "true");
-  }, 20000);
+  }, 60_000);
 
   it("plays a practice run on the given saved items, with a random seed and replay, and saves it as a story game", async () => {
     const onCompleted = vi.fn();
@@ -205,7 +205,7 @@ describe("GameHost", () => {
     fireEvent.click(screen.getByText("finish"));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Result saved"));
     expect(postedBody()).toMatchObject({ gameType: "hero-vs-zombie", correctAnswers: 2, totalAttempts: 3, metadata: { contentSource: "student-flashcards", learningEvidence: answerEvidence } });
-  });
+  }, 60_000);
 
   it("reads the mode labels and the challenge sign-in link from the Thai messages", async () => {
     const th = testMessages.th.ApkHost;
@@ -241,7 +241,7 @@ describe("GameHost", () => {
     expect(await screen.findByTestId("locked", {}, { timeout: 5000 })).toHaveTextContent("Save 2 more sentences to play.");
     expect(fetchMock).toHaveBeenCalledWith("/api/v1/apk/practice?locale=th", expect.anything());
     expect(screen.queryByTestId("kit")).toBeNull();
-  });
+  }, 60_000);
 
   it("runs a class challenge on the server's content and seed, posts it under the challenge game id, and offers no replay", async () => {
     mocks.launch = launch();

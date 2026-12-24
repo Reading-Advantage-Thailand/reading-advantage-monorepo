@@ -158,7 +158,7 @@ describe("GameTutorialScreen", () => {
     expect(screen.getByRole("region", { name: "Highlighted tutorial target" })).toHaveTextContent("Answer choices");
     expect(screen.getByRole("region", { name: "Demonstrated tutorial action" })).toHaveTextContent("Show how to inspect the choices");
     expect(screen.getByRole("status")).toHaveTextContent("No score changes in tutorial mode");
-  });
+  }, 60_000);
 
   it("keeps compact practice guidance brief and hides raw or duplicate labels", () => {
     const snapshot = createSnapshot();

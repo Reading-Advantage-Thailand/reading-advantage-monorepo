@@ -1,7 +1,7 @@
 "use client";
 import { isPreviewResult } from "@/lib/student-view";
 import { usePreviewSave } from "@/components/student/student-view-provider";
-import React, { useState, useTransition } from "react";
+import React, { useRef, useState, useTransition } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +17,6 @@ import {
   Zap,
   CheckCircle,
   Loader2,
-  Brain,
   Play,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -57,12 +56,16 @@ export function FlashcardGameInline({
   const [cardRating, setCardRating] = useState<{ [cardId: string]: Rating }>(
     {},
   );
+  // The cards whose rating the server has confirmed: a second try does not send them again.
+  const savedCardIds = useRef(new Set<string>());
   const t = useTranslations("SentencesPage.sentencesCard");
   const { user, refresh } = useAuth();
   const { isPreview, notSaved } = usePreviewSave();
 
   const currentCard = cards[currentIndex];
   const progress = cards.length > 0 ? (completedCards / cards.length) * 100 : 0;
+  // 0 while the last rating saves.
+  const remainingCards = Math.max(0, cards.length - completedCards - 1);
 
   const handleFlipCard = () => {
     setCards((prev) =>
@@ -87,8 +90,8 @@ export function FlashcardGameInline({
         ),
       );
     } else {
-      const finalCompleted = completedCards + 1;
-      setCompletedCards(finalCompleted);
+      // Not completedCards + 1: a second try of the save comes here again.
+      setCompletedCards(cards.length);
 
       startTransition(async () => {
         try {
@@ -97,23 +100,26 @@ export function FlashcardGameInline({
             setSessionComplete(true);
             return;
           }
-          const reviewPromises = Object.entries({
+          const unsaved = Object.entries({
             ...cardRating,
             [currentCard.id]: rating,
-          }).map(([cardId, cardRating]) =>
-            reviewCard(cardId, cardRating as Rating),
+          }).filter(([cardId]) => !savedCardIds.current.has(cardId));
+
+          // Waits for every save, so a confirmed one is known also when another one fails.
+          const results = await Promise.allSettled(
+            unsaved.map(async ([cardId, cardRating]) => {
+              const result = await reviewCard(cardId, cardRating as Rating);
+              if (isPreviewResult(result) || !result.success) {
+                throw new Error("Rating not saved");
+              }
+              savedCardIds.current.add(cardId);
+            }),
           );
+          const failure = results.find((result) => result.status === "rejected");
+          if (failure) throw failure.reason;
 
-          const results = await Promise.all(reviewPromises);
-
-          const allSuccess = results.every((r) => !isPreviewResult(r) && r.success);
-
-          if (allSuccess) {
-            setSessionComplete(true);
-            await refresh();
-          } else {
-            toast.error("Failed to save ratings");
-          }
+          setSessionComplete(true);
+          await refresh();
         } catch (error) {
           console.error("Error rating cards:", error);
           toast.error("Failed to save ratings");
@@ -127,6 +133,7 @@ export function FlashcardGameInline({
     setCompletedCards(0);
     setSessionComplete(false);
     setCardRating({});
+    savedCardIds.current.clear();
     setCards((prev) => prev.map((card) => ({ ...card, flipped: false })));
   };
 
@@ -154,7 +161,7 @@ export function FlashcardGameInline({
           </div>
 
           {/* Stats Grid */}
-          <div className="mx-auto grid max-w-2xl grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mx-auto grid max-w-xs grid-cols-1 gap-6">
             <Card className="relative overflow-hidden">
               <CardContent className="p-6 text-center">
                 <Target className="mx-auto mb-3 h-8 w-8 text-blue-500" />
@@ -176,16 +183,6 @@ export function FlashcardGameInline({
                 <p className="text-muted-foreground text-sm">Completion Rate</p>
               </CardContent>
             </Card> */}
-
-            <Card className="relative overflow-hidden">
-              <CardContent className="p-6 text-center">
-                <Brain className="mx-auto mb-3 h-8 w-8 text-purple-500" />
-                <div className="text-3xl font-bold text-purple-600">
-                  +{completedCards * 3}
-                </div>
-                <p className="text-muted-foreground text-sm">{t("xpEarned")}</p>
-              </CardContent>
-            </Card>
           </div>
 
           {/* Achievement Alert */}
@@ -245,7 +242,7 @@ export function FlashcardGameInline({
         <Progress value={progress} className="h-2" />
         <div className="text-center">
           <Badge variant="outline" className="text-xs">
-            {cards.length - completedCards - 1} {t("remaining")}
+            {remainingCards} {t("remaining")}
           </Badge>
         </div>
       </div>
@@ -446,7 +443,7 @@ export function FlashcardGameInline({
             </div>
             <div className="space-y-1">
               <div className="text-2xl font-bold text-purple-600">
-                {cards.length - completedCards - 1}
+                {remainingCards}
               </div>
               <div className="text-muted-foreground text-xs">
                 {t("remaining")}

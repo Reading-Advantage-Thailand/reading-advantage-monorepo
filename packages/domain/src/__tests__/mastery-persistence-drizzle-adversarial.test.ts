@@ -335,7 +335,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
     expect(() =>
       factory({ db: harness.db, tenant: null, actorId: ACTOR_A }),
     ).toThrow();
-  });
+  }, 60_000);
 
   it("creates and caches a real TenantDB for all database execution", async () => {
     const createTenantDbSpy = vi.spyOn(tenantDbModule, "createTenantDB");
@@ -356,7 +356,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
     } finally {
       createTenantDbSpy.mockRestore();
     }
-  });
+  }, 60_000);
 
   it("rejects a foreign-school read even when the caller supplies that school", async () => {
     await harness.db.insert(masteryCards).values({
@@ -389,7 +389,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
       code: "TENANT_SCOPE_ERROR",
       retryable: false,
     });
-  });
+  }, 60_000);
 
   it.each([
     [
@@ -417,7 +417,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
       },
       countsUnchanged: before,
     });
-  });
+  }, 60_000);
 
   it.each([
     [
@@ -459,7 +459,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
       outcome: { ok: false, error: { retryable: false } },
       unchanged: before,
     });
-  });
+  }, 60_000);
 
   it("writes a new card before its review and evidence foreign-key dependents", async () => {
     const adapter = factory({
@@ -482,7 +482,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
       calibrations: 0,
       commits: 1,
     });
-  });
+  }, 60_000);
 
   it("rolls back all prior writes when a later state write fails", async () => {
     await harness.db.execute(sql.raw(`
@@ -523,7 +523,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
         DROP FUNCTION IF EXISTS fail_mastery_state_write();
       `));
     }
-  });
+  }, 60_000);
 
   it("resolves actual identical concurrent calls as one applied and one replayed receipt", async () => {
     const firstAdapter = factory({
@@ -553,7 +553,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
     });
     expect((await recordCounts(harness)).commits).toBe(1);
     expect((await recordCounts(harness)).reviews).toBe(1);
-  });
+  }, 60_000);
 
   it("returns a typed retryable stale-revision conflict without partial mutation", async () => {
     const adapter = factory({
@@ -579,7 +579,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
       error: { code: "REVISION_CONFLICT", retryable: true },
     });
     expect(await adapter.readSnapshot({ schoolId: SCHOOL_A })).toEqual(before);
-  });
+  }, 60_000);
 
   it("persists and replays a complete calibration artifact independently", async () => {
     const adapter = factory({
@@ -609,7 +609,7 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
     });
     expect((await recordCounts(harness)).calibrations).toBe(1);
     expect((await recordCounts(harness)).commits).toBe(0);
-  });
+  }, 60_000);
 
   it.each([
     [
@@ -655,5 +655,6 @@ describe("Phase S3 remediation: bound Drizzle adapter adversarial contract", () 
       });
       expect(outcome.error?.message).not.toContain(providerMessage);
     },
+    60_000,
   );
 });

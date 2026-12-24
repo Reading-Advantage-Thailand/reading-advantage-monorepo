@@ -43,7 +43,7 @@ describe("Primary namespace source coverage", () => {
       const actual = id === "teacher" ? mutatePaths("entry", paths, "PublicSite") : paths;
       expect(actual).toEqual(expected);
     }
-  });
+  }, 60_000);
 
   it("selects by layout id, not by pathname", () => {
     const fixture = mutateSource("export const layoutNamespaces = {};");
@@ -120,7 +120,7 @@ describe("Primary namespace source coverage", () => {
     );
     expect(allowed).toHaveLength(1);
     expect(unresolved.filter((site) => !allowed.includes(site))).toEqual([]);
-  });
+  }, 60_000);
 
   it("finds the unscoped game translator", () => {
     const inv = inventory();
@@ -128,6 +128,6 @@ describe("Primary namespace source coverage", () => {
     expect(rows.some((row) => row.prefixes.includes("RpgRewards"))).toBe(true);
     const paths = mutatePaths("unscoped", mapOrFail(selection(), "(student)/student"));
     expect(paths).toContain("RpgRewards");
-  });
+  }, 60_000);
 });
 

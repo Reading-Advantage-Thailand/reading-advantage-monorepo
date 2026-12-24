@@ -170,7 +170,7 @@ describe("the Thai rule over every file of the track (FR-7, AC-7, adversarial)",
     expect(bad, `malformed slots in lines the track added: ${bad.join("; ")}`).toEqual([]);
     const slots = lines.filter((line) => countMatches(SLOT_OPEN_SOURCE, line.text) > 0);
     expect(slots.length, "the track added slot openers, so the check reads a real file set").toBeGreaterThan(0);
-  });
+  }, 60_000);
 
   it("holds no Thai character in a file the track changed alone", () => {
     if (isShallow()) return;

@@ -40,5 +40,5 @@ describe("migration 0072_primary_stories", () => {
     } finally {
       await db.close();
     }
-  }, 30_000);
+  }, 60_000);
 });

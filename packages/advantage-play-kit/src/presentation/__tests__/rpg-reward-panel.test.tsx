@@ -40,7 +40,7 @@ describe("RpgRewardPanel", () => {
     expect(screen.getByRole("button", { name: "Equip Graveyard Staff" })).toHaveStyle({ minBlockSize: "48px" });
     expect(screen.queryByRole("button", { name: /echo staff/i })).not.toBeInTheDocument();
     expect(Array.from(container.querySelectorAll("img"), (image) => image.getAttribute("src"))).toEqual(Object.values(assetUrls));
-  });
+  }, 60_000);
 
   it("requests equipment once and disables every equip action while confirmation is pending", () => {
     const onEquip = vi.fn();

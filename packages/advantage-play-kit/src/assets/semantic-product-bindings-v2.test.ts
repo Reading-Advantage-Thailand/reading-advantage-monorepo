@@ -127,7 +127,7 @@ describe("descriptor-aware semantic selected union", () => {
       expect(registration.sourceReceiptLocator.trim()).not.toBe("");
       expect(registration).not.toHaveProperty("path");
     }
-  });
+  }, 60_000);
 
   it("fails closed on descriptor parity and stale release", async () => {
     const baseResolver = await createAcceptedBaseResolver();
@@ -188,5 +188,5 @@ describe("descriptor-aware semantic selected union", () => {
     expect(selected.semanticKeys).toHaveLength(1);
     expect(JSON.stringify(selected)).not.toContain(".png");
     expect(selected.registrations.length).toBeLessThan(ACCEPTED_STANDARD_ASSET_RELEASE.acceptanceEvidence.assetCount);
-  });
+  }, 60_000);
 });

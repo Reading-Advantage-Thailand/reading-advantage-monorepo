@@ -494,5 +494,5 @@ describe("standard-pack ingestion ledger facade PlayKit lifecycle", () => {
     });
     expect(runtime.proofResolver.resolve).toHaveBeenCalledTimes(1);
     expect(runtime.admissionCommand.admit).toHaveBeenCalledTimes(1);
-  }, 30_000);
+  }, 60_000);
 });

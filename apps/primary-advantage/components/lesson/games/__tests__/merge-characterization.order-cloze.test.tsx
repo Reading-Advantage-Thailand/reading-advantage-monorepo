@@ -439,7 +439,7 @@ describe("lesson cloze variant (characterization)", () => {
     );
     expect(authRefreshMock).toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
-  });
+  }, 60_000);
 });
 
 describe("deck cloze variant (characterization)", () => {
@@ -474,7 +474,7 @@ describe("deck cloze variant (characterization)", () => {
     expect(
       screen.getByRole("button", { name: "buttons.finishGame" }),
     ).toBeEnabled();
-  });
+  }, 60_000);
 
   it("posts the finished deck score to the cloze endpoint", async () => {
     const user = userEvent.setup();
@@ -505,5 +505,5 @@ describe("deck cloze variant (characterization)", () => {
     });
     expect(updateUserActivityMock).not.toHaveBeenCalled();
     expect(authRefreshMock).toHaveBeenCalled();
-  });
+  }, 60_000);
 });

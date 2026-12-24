@@ -1,6 +1,6 @@
 {
  "id": "primary-rpg-skin",
- "version": "1.2.2",
+ "version": "1.2.3",
  "avatar": {
   "version": "1.1.0",
   "forgeCommit": "97f4093a"
@@ -2594,8 +2594,8 @@
     "view": "front",
     "size": 192
    },
-   "forgeCommit": "a36ec6e6",
-   "byteSize": 9312
+   "forgeCommit": "0b7da31f",
+   "byteSize": 8800
   },
   "kit/icons/gem.webp": {
    "kind": "view",

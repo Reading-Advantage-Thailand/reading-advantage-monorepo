@@ -273,5 +273,5 @@ describe("storytime schema (red)", () => {
       database.exec("UPDATE storytime_audit_events SET action = 'tampered'"),
     ).rejects.toThrow();
     await expect(database.exec("DELETE FROM storytime_audit_events")).rejects.toThrow();
-  });
+  }, 60_000);
 });

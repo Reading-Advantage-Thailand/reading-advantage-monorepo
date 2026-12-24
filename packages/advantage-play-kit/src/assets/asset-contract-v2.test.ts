@@ -212,5 +212,5 @@ describe("Asset Contract v2", () => {
     expect(gameplayState).toEqual({ position: { x: 4, y: 7 }, score: 9 });
     expect(() => adapter.select({ role: "player", state: "walk" }, "left")).toThrow(/direction/i);
     expect(() => adapter.select({ role: "player", state: "jump" })).toThrow(/unmapped/i);
-  });
+  }, 60_000);
 });

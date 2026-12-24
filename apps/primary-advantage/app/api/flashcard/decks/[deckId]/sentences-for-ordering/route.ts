@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { eq, and, desc, isNotNull, sql } from 'drizzle-orm';
-import { flashcardDecks, flashcardCards, cardReviews, articles, users } from '@reading-advantage/db/schema';
-import { getTenantDB, getUnscopedDB } from '@reading-advantage/domain';
+import { eq, and, desc, isNotNull } from 'drizzle-orm';
+import { flashcardDecks, flashcardCards, cardReviews, articles } from '@reading-advantage/db/schema';
+import { getUnscopedDB } from '@reading-advantage/domain';
 import { assertCan, AuthError } from '@reading-advantage/auth';
 import { currentUser } from "@/lib/session";
 import { resolveFlashcardGameXpAward } from "@/lib/authorization";
@@ -43,10 +43,8 @@ export async function GET(
     const { deckId } = await params;
 
     // Fetch deck (replaces Prisma `findFirst({ where, include.cards.include.reviews })`).
-    const tenantDb = getTenantDB({ schoolId: user.schoolId });
     // Flashcard, article, and activity tables are REFERENTIAL (no schoolId);
     // scoping below uses the caller userId and deckId/cardId owner filters.
-    // Only the users XP increment uses the tenant-scoped handle.
     const flashDb = getUnscopedDB("flashcardDecks, flashcardCards, cardReviews, articles, userActivity, and xpLogs have no schoolId; scoped via userId, deckId, and cardId owner filters");
     const [deck] = await flashDb.select().from(flashcardDecks)
       .where(
@@ -211,7 +209,7 @@ export async function GET(
  * Records a completed sentence-ordering game and awards server-side XP.
  * @param request Request with the game score and timer body.
  * @param params Route params carrying the deck id.
- * @returns The success flag or an error response.
+ * @returns The success flag with the XP that was paid, or an error response.
  */
 export async function POST(
   request: NextRequest,
@@ -239,8 +237,7 @@ export async function POST(
 
   const { deckId } = await params;
 
-  const tenantDb = getTenantDB({ schoolId: user.schoolId });
-  // userActivity and xpLogs are REFERENTIAL; users is FLAT (tenant-scoped).
+  // userActivity and xpLogs are REFERENTIAL; recordDeckGame scopes the users row by school.
   const flashDb = getUnscopedDB("userActivity and xpLogs have no schoolId; scoped via caller userId and deck targetId");
 
   // The body must be valid and the deck must belong to the caller.
@@ -255,8 +252,8 @@ export async function POST(
     .where(eq(flashcardCards.deckId, deckId));
   const xpEarned = resolveFlashcardGameXpAward(score, cardRows.length);
 
-  // One activity row per user, game, and deck; each play pays its XP (legacy behavior).
-  await recordDeckGame(flashDb, {
+  // Saves the play and adds its XP to the user, up to the daily limit of the deck games.
+  const paid = await recordDeckGame(flashDb, {
     userId: user.id as string,
     schoolId: user.schoolId ?? null,
     activityType: ActivityType.SENTENCE_ORDERING,
@@ -265,11 +262,5 @@ export async function POST(
     xpEarned,
   });
 
-  // Increment user XP (replaces Prisma `user.update({ data: { xp: { increment } } })`).
-  // users is FLAT; TenantDB scopes the increment to the caller's school.
-  await tenantDb.update(users)
-    .set({ xp: sql`${users.xp} + ${xpEarned}` })
-    .where(eq(users.id, user.id as string));
-
-  return NextResponse.json({ success: true });
+  return NextResponse.json({ success: true, xpEarned: paid });
 }

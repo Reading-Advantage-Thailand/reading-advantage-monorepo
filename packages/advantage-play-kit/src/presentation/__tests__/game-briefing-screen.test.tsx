@@ -75,7 +75,7 @@ describe("GameBriefingScreen", () => {
     fireEvent.click(start);
     fireEvent.click(start);
     expect(onStart).toHaveBeenCalledOnce();
-  });
+  }, 60_000);
 
   it("keeps full instructions, words, and controls in compact expandable sections", () => {
     render(

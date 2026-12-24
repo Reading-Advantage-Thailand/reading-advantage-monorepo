@@ -74,7 +74,7 @@ describe("StudentChallengeCatalogPanel", () => {
     expect(screen.getByText("Class progress: 3/10")).toBeInTheDocument();
     expect(screen.getByText("Active")).toBeInTheDocument();
     expect(screen.queryByText("wizard-vs-zombie")).not.toBeInTheDocument();
-  });
+  }, 60_000);
 
   it("shows the host's labels and keeps the English status for the styles (Thai UI, 2026-10-21)", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });

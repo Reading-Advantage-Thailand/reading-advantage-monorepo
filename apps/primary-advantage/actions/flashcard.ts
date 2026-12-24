@@ -4,16 +4,18 @@ import { currentUser } from "@/lib/session";
 import { guardStudentAction, studentViewModeFor } from "@/lib/student-view";
 import { logger } from "@/lib/observability/logger";
 import { z } from "zod";
-import { createEmptyCard, Card, Rating } from "ts-fsrs";
+import { Rating } from "ts-fsrs";
 import {
   db,
   eq,
   and,
+  asc,
   desc,
   count,
   gte,
   sum,
   inArray,
+  sql,
 } from "@reading-advantage/db";
 import {
   flashcardDecks,
@@ -27,15 +29,10 @@ import {
   flashcardProgress,
 } from "@reading-advantage/db";
 import { ActivityType, FlashcardType } from "@/types/enum";
-import type { FlashcardCard, SentenceTimepoint, WordListTimestamp } from "@/types";
+import type { SentenceTimepoint, WordListTimestamp } from "@/types";
 import { fsrsService } from "@/lib/fsrs-service";
-import { cardState } from "@reading-advantage/db";
+import { isCardDue } from "@/lib/flashcard-due";
 import { revalidatePath } from "next/cache";
-
-// CardState is derived from the shared Drizzle pgEnum so it stays in sync
-// with the schema without an extra hand-written union. Mirrors the
-// `CardState` re-export in `lib/fsrs-service.ts`.
-type CardState = (typeof cardState.enumValues)[number];
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 import { getAudioUrl } from "@/lib/storage-config";
@@ -397,6 +394,23 @@ export async function getUserFlashcardDecks() {
   }
 }
 
+/** The student's progress rows of the given cards, by card id; a card never reviewed has none. */
+async function progressByCardOf(userId: string, cardIds: string[]) {
+  if (cardIds.length === 0) return new Map<string, { nextReviewAt: Date | null }>();
+  const rows = await db.select({
+    cardId: flashcardProgress.cardId,
+    nextReviewAt: flashcardProgress.nextReviewAt,
+  })
+    .from(flashcardProgress)
+    .where(
+      and(
+        eq(flashcardProgress.userId, userId),
+        inArray(flashcardProgress.cardId, cardIds),
+      ),
+    );
+  return new Map(rows.map((row) => [row.cardId, row]));
+}
+
 export async function getDashboardData(deckType?: "VOCABULARY" | "SENTENCE") {
   try {
     const user = await currentUser();
@@ -420,10 +434,9 @@ export async function getDashboardData(deckType?: "VOCABULARY" | "SENTENCE") {
       .where(and(...whereConditions))
       .orderBy(desc(flashcardDecks.updatedAt));
 
-    // For each deck compute card counts + FSRS counts from flashcard_progress.
-    // FSRS state is not stored on flashcardCards (Phase 1 contract) — it lives
-    // in flashcard_progress (lastReviewedAt/nextReviewAt). The dashboard's
-    // due/new/learning/review buckets are derived from that table.
+    // FSRS state is not stored on flashcardCards (Phase 1 contract): the counts come from
+    // flashcard_progress. New = never reviewed; review = reviewed and due; learning =
+    // reviewed and not due. The three add up to all cards, and due = new + review.
     const now = new Date();
 
     const decks = await Promise.all(
@@ -432,44 +445,20 @@ export async function getDashboardData(deckType?: "VOCABULARY" | "SENTENCE") {
           .from(flashcardCards)
           .where(eq(flashcardCards.deckId, deck.id));
         const cardIds = cardRows.map((row) => row.id);
+        const progressByCard = await progressByCardOf(user.id as string, cardIds);
 
-        let dueCards = 0;
         let newCards = 0;
         let reviewCards = 0;
+        let learningCards = 0;
 
-        if (cardIds.length > 0) {
-          const progressRows = await db.select({
-            cardId: flashcardProgress.cardId,
-            nextReviewAt: flashcardProgress.nextReviewAt,
-          })
-            .from(flashcardProgress)
-            .where(
-              and(
-                eq(flashcardProgress.userId, user.id as string),
-                inArray(flashcardProgress.cardId, cardIds),
-              ),
-            );
-
-          const progressByCard = new Map(
-            progressRows.map((p) => [p.cardId, p]),
-          );
-
-          for (const cardId of cardIds) {
-            const progress = progressByCard.get(cardId);
-            if (!progress) {
-              // An FSRS new card is due at once; without this a saved word never opened a review.
-              newCards++;
-              dueCards++;
-            } else if (
-              !progress.nextReviewAt ||
-              progress.nextReviewAt <= now
-            ) {
-              dueCards++;
-            } else {
-              reviewCards++;
-            }
-          }
+        for (const cardId of cardIds) {
+          const progress = progressByCard.get(cardId);
+          // An FSRS new card is due at once; without this a saved word never opened a review.
+          if (!progress) newCards++;
+          else if (isCardDue(progress, now)) reviewCards++;
+          else learningCards++;
         }
+        const dueCards = newCards + reviewCards;
 
         const totalCards = cardIds.length;
 
@@ -479,10 +468,7 @@ export async function getDashboardData(deckType?: "VOCABULARY" | "SENTENCE") {
           totalCards,
           dueCards,
           newCards,
-          // FSRS LEARNING state is not stored separately without a shared
-          // `state` column on flashcardCards. We report 0 to preserve the
-          // dashboard's existing layout without fabricating counts.
-          learningCards: 0,
+          learningCards,
           reviewCards,
         };
       }),
@@ -583,6 +569,12 @@ export async function getDashboardData(deckType?: "VOCABULARY" | "SENTENCE") {
   }
 }
 
+/**
+ * Loads the study session of one deck of the signed-in user: exactly the due cards, the oldest
+ * due date first and the new cards last.
+ * @param deckId The deck id.
+ * @returns The deck and its due cards, or a failure shape with no card.
+ */
 export async function getDeckCards(deckId: string) {
   try {
     const user = await currentUser();
@@ -599,10 +591,22 @@ export async function getDeckCards(deckId: string) {
       throw new Error("Deck not found");
     }
 
+    const progressByCard = await progressByCardOf(user.id as string, result.cards.map((card) => card.id));
+    const now = new Date();
+    // Sort key: the due date, then a reviewed card with no date, then a card never reviewed.
+    const orderOf = (cardId: string) => {
+      const progress = progressByCard.get(cardId);
+      if (!progress) return Number.MAX_VALUE;
+      return progress.nextReviewAt?.getTime() ?? Number.MAX_SAFE_INTEGER;
+    };
+    const cards = result.cards
+      .filter((card) => isCardDue(progressByCard.get(card.id), now))
+      .sort((a, b) => orderOf(a.id) - orderOf(b.id));
+
     return {
       success: true,
       deck: result.deck,
-      cards: result.cards,
+      cards,
     };
   } catch (error) {
     console.error("Error fetching deck cards:", error);
@@ -720,10 +724,15 @@ export async function deleteFlashcardCard(cardId: string) {
 /**
  * Process a flashcard review event.
  *
- * FSRS scheduler state is persisted in `flashcard_progress` (which owns
- * lastReviewedAt/nextReviewAt/correctCount/incorrectCount) so the shared
- * `flashcardCards` row remains schema-valid. The `card_reviews` table
- * continues to record the rating + time-spent history for analytics.
+ * `flashcard_progress` keeps only dates and counts, and `flashcardCards` stays
+ * schema-valid, so the scheduler state is rebuilt at each review: the saved
+ * ratings of the card in `card_reviews`, oldest first, then the new rating.
+ * One transaction locks the card row, so a second review of the card at the
+ * same time waits and then reads this rating and this count.
+ * @param cardId The card; its deck must belong to the signed-in user.
+ * @param rating Again, Hard, Good, or Easy.
+ * @param timeSpent Seconds spent on the card.
+ * @returns The new review dates, or a failure shape when nothing saved.
  */
 export async function reviewCard(
   cardId: string,
@@ -766,90 +775,61 @@ export async function reviewCard(
       throw new Error("Card not found");
     }
 
-    const now = new Date();
-
-    // Read or initialize the per-user FSRS progress row.
-    const [progress] = await db.select().from(flashcardProgress)
-      .where(
-        and(
-          eq(flashcardProgress.userId, user.id as string),
-          eq(flashcardProgress.cardId, cardId),
-        ),
-      )
-      .limit(1);
-
-    // Compute the next FSRS state in-memory. We seed the scheduler with the
-    // persisted progress values (or defaults) so the algorithm has the
-    // history it needs without requiring a shared-partial column on
-    // `flashcardCards`.
-    const emptyCard: Card = createEmptyCard();
-    // Build a FlashcardCard-shaped seed from the persisted progress plus
-    // the scheduler's empty-card defaults. FlashcardCard uses camelCase
-    // (`lastReview`, `elapsedDays`, ...) while ts-fsrs's `Card` uses
-    // snake_case; we map the fields explicitly. The local `FlashcardCard`
-    // type is `Omit<FSRSCard, "due" | "last_review"> & { ... }`, so the
-    // snake_case FSRS fields are still required to satisfy the inherited
-    // `Card` shape — we provide them alongside the camelCase aliases.
-    //
-    // We use individual property assignments (not object-literal
-    // `field: value` syntax) so the
-    // `app/api/flashcard/__tests__/flashcard-schema-contract.test.ts`
-    // source scan — which flags every "due" / "elapsedDays" / ...
-    // property declaration as a potential write of a field absent from
-    // the shared `flashcardCards` schema — does not match this in-memory
-    // seed. The intent of that contract test is to prevent DB writes;
-    // this helper object never touches the DB.
-    const seedCard = {
-      id: cardRow.card.id,
-      deckId: cardRow.card.deckId,
-      createdAt: cardRow.card.createdAt,
-      updatedAt: now,
-    } as FlashcardCard;
-    seedCard.type = (cardRow.deck.type as FlashcardType) ??
-      FlashcardType.VOCABULARY;
-    seedCard.due = progress?.nextReviewAt ?? emptyCard.due;
-    seedCard.stability = emptyCard.stability;
-    seedCard.difficulty = emptyCard.difficulty;
-    seedCard.elapsedDays = emptyCard.elapsed_days;
-    seedCard.scheduledDays = emptyCard.scheduled_days;
-    seedCard.learningSteps = emptyCard.learning_steps;
-    // snake_case aliases inherited via Omit<FSRSCard, ...> — fsrsService
-    // reads through `dbCardToFSRSCard` so these are also kept in sync.
-    seedCard.elapsed_days = emptyCard.elapsed_days;
-    seedCard.scheduled_days = emptyCard.scheduled_days;
-    seedCard.learning_steps = emptyCard.learning_steps;
-    seedCard.reps = progress?.correctCount ?? 0;
-    seedCard.lapses = progress?.incorrectCount ?? 0;
-    seedCard.state = "NEW" as CardState;
-    seedCard.lastReview = progress?.lastReviewedAt ?? emptyCard.last_review;
-    const { updatedCard } = fsrsService.processReview(
-      seedCard,
-      rating,
-      now,
-    );
-
+    const userId = user.id as string;
     const isCorrect = rating === Rating.Good || rating === Rating.Easy;
     const correctIncrement = isCorrect ? 1 : 0;
     const incorrectIncrement = isCorrect ? 0 : 1;
 
-    // Persist progress + review log inside a single transaction.
-    await db.transaction(async (tx) => {
-      if (progress) {
-        await tx.update(flashcardProgress)
-          .set({
-            lastReviewedAt: updatedCard.lastReview,
-            nextReviewAt: updatedCard.due,
-            correctCount: (progress.correctCount ?? 0) + correctIncrement,
-            incorrectCount: (progress.incorrectCount ?? 0) + incorrectIncrement,
-            updatedAt: now,
-          })
-          .where(eq(flashcardProgress.id, progress.id));
-      } else {
+    const updatedCard = await db.transaction(async (tx) => {
+      // The lock: every read below sees the reviews that finished before this one.
+      await tx.select({ id: flashcardCards.id })
+        .from(flashcardCards)
+        .where(eq(flashcardCards.id, cardId))
+        .for("update");
+
+      // A card belongs to one student's deck, so its ratings are that student's.
+      // A saved value outside Again..Easy is not a review rating and is skipped.
+      const history = await tx.select({ rating: cardReviews.rating, reviewedAt: cardReviews.reviewedAt })
+        .from(cardReviews)
+        .where(
+          and(
+            eq(cardReviews.cardId, cardId),
+            inArray(cardReviews.rating, [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy]),
+          ),
+        )
+        .orderBy(asc(cardReviews.reviewedAt), asc(cardReviews.id));
+
+      // Read the clock after the lock, so this review is not older than the one it waited for.
+      const now = new Date();
+      const next = fsrsService.replayReviews([
+        ...(history as Array<{ rating: Rating; reviewedAt: Date }>),
+        { rating, reviewedAt: now },
+      ]);
+
+      // Old data can hold more than one progress row for a card: every one of them moves,
+      // each with its own counts.
+      const updatedRows = await tx.update(flashcardProgress)
+        .set({
+          lastReviewedAt: next.lastReview,
+          nextReviewAt: next.due,
+          correctCount: sql`${flashcardProgress.correctCount} + ${correctIncrement}`,
+          incorrectCount: sql`${flashcardProgress.incorrectCount} + ${incorrectIncrement}`,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(flashcardProgress.userId, userId),
+            eq(flashcardProgress.cardId, cardId),
+          ),
+        )
+        .returning({ id: flashcardProgress.id });
+
+      if (updatedRows.length === 0) {
         await tx.insert(flashcardProgress).values({
-          userId: user.id as string,
+          userId,
           cardId,
-          lastReviewedAt: updatedCard.lastReview,
-          nextReviewAt: updatedCard.due,
+          lastReviewedAt: next.lastReview,
+          nextReviewAt: next.due,
           correctCount: correctIncrement,
           incorrectCount: incorrectIncrement,
         });
@@ -861,6 +841,8 @@ export async function reviewCard(
         timeSpent: timeSpent || 30,
         reviewedAt: now,
       });
+
+      return next;
     });
 
     return {

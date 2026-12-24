@@ -27,7 +27,7 @@
     },
     {
       "path": "packages/architecture-enforcement/src/config/baselines/database.v2.json",
-      "sha256": "89ff5c9654d1ee142c088ec808666b59aa05b9876f20e6dbd8418227a6dda9d5"
+      "sha256": "5bbdf5bdc2cff50353dfafe99bd3aef95c8a2c6ead8b6a86bcf09a42a919c781"
     },
     {
       "path": "packages/architecture-enforcement/src/config/baselines/provider.v2.json",
@@ -36,12 +36,12 @@
   ],
   "analyzerImplementationTreeSha256": "1e079a8cd7f71d92f44da28898a46f148e45358245a1014d14bfe6148575808f",
   "implementationAndTestTreeSha256": "f8fd697a8952463ae3681d51de35cf5305b0870f632f17d70826d67de9feec56",
-  "analyzerInputSnapshotSha256": "4021f63b800ba70191620547119a41275e1d1a5f54eb6c88bc9f4b1c029eae00",
+  "analyzerInputSnapshotSha256": "41d9096cc4804df81d9948d3fbca780e85caaa32ea6f909c361ed7403850adaf",
   "reportSha256s": [
-    "49ab3a27e1160f649b2cb28ffacde10eae88c7abc69a09a75eb60fb5a6c93eec",
-    "49ab3a27e1160f649b2cb28ffacde10eae88c7abc69a09a75eb60fb5a6c93eec"
+    "348f7f51e2f26bd4fa547d41397c299aa1c0bc47f681457dcab303d6c1e6b7ff",
+    "348f7f51e2f26bd4fa547d41397c299aa1c0bc47f681457dcab303d6c1e6b7ff"
   ],
-  "reviewSubjectSha256": "347800b083f0b25e87fa1e867ebcc94d0a6040ff55ab499c1397a7214ab3d5aa",
+  "reviewSubjectSha256": "4419f5c9ea9d7b597a6b36ed28c355e7568051eae2c351c5b791cc86961c5c48",
   "reviews": [],
   "baselineAdditions": [
     {
@@ -273,6 +273,36 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-no-transaction-guard.test.ts",
+      "line": 28,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "2fd49e2bdccd966b0912f9893c29cbbff4071559b8f2256957350917cf261c7e",
+      "owner": "reading_standard_base_20261126",
+      "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/marketing/app/api/video/research-topics/route.ts",
+      "line": 25,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "3013b004a0478bc056b1fb0bd5882214b2ae18b9494697919696b65a39acde15",
+      "owner": "reading-advantage-platform",
+      "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/accounts/scripts/idempotency-postgres.integration.test.ts",
       "line": 7,
       "column": 1,
@@ -304,6 +334,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/models/__tests__/studentModel.security.test.ts",
+      "line": 3,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "3735f11e13bd35c8e2037b700c8d895ada5832dcc6ce70877381d1f3fac1b460",
+      "owner": "primary-advantage-platform",
+      "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/reading-advantage/__tests__/controllers/assignment-controller-security.test.ts",
       "line": 62,
       "column": 1,
@@ -313,6 +358,21 @@
       "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
       "instanceKey": "37ec786b22a403a4c979b017563694ab28ba2e6920a3d31d58432104cffa0510",
       "owner": "api-platform",
+      "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/sales-advantage/scripts/sales-release-contract.real-db.test.ts",
+      "line": 3,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "39fe198414e843194bfc134d9fcfe3270e53bbc0bfdfb195a89f029c6c8e8bea",
+      "owner": "primary-advantage-platform",
       "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
     },
     {
@@ -419,6 +479,21 @@
       "instanceKey": "3fb16bacd2cc7c4f50507ac9e72d8a88e75a15efb7e950930c8140b192d5a87c",
       "owner": "reading_standard_base_20261126",
       "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/utils/__tests__/flashcard-game-submit-limit.pglite.test.ts",
+      "line": 18,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "3fbbaf760ab973658c7218bb2df65b3c24f6fa87eef571d9b66cc6a14bd6c657",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -815,6 +890,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/utils/__tests__/flashcard-game-submit-parallel-adversarial.pglite.test.ts",
+      "line": 19,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "551fce1e785e190a8a7908752891a0668b17cb2031ba0414131cecd6a73f0bc1",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/advantage-games/tests/e2e/apk/seed-authenticated-student-content.ts",
       "line": 28,
       "column": 65,
@@ -915,6 +1005,21 @@
       "instanceKey": "5978b5a4ba6bab051595ce9d3e9f23b796721efe7352eddea330d562654506a0",
       "owner": "reading_standard_base_20261126",
       "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/utils/__tests__/flashcard-game-submit-no-school.pglite.test.ts",
+      "line": 5,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "5a744e9c83aa4afafe8855a62e42e5313fe4cc4c29c4a877317d43276cf602e5",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -1141,6 +1246,21 @@
       "instanceKey": "6d69acfc09ef9fec8f1ec0f0f2a27a4b3a055cde9b27c6c2698099ffdd19ba40",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-duplicate-progress-adversarial.test.ts",
+      "line": 9,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "6e249863ee799373169a833804b5a6d7a38aef449b1250f4862bb8eda696c5bb",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -1401,6 +1521,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-failure.pglite.test.ts",
+      "line": 16,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "7fe3392ddfc845f74c2f2cd023ab3713eb69b12746258aa427d06deeaa869a4c",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/primary-advantage/server/models/__tests__/classroomModel.authorization.test.ts",
       "line": 3,
       "column": 1,
@@ -1456,6 +1591,36 @@
       "instanceKey": "846e85217dca0a8b2e33c75fd7484fdc90cb7e66b44abb49c0a9b06356630fcb",
       "owner": "reading_standard_base_20261126",
       "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-adversarial.pglite.test.ts",
+      "line": 10,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "848d5e0ee166b046abc02581d1ee8dc7a71c878495d6aa47d41f54914dab0aff",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-old-data-adversarial.test.ts",
+      "line": 10,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "852e44072c5393c8829e730a64daad02c50ef52304a076938cba5ba194dce807",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -1536,6 +1701,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/models/__tests__/helpers/testDbMigrations.ts",
+      "line": 22,
+      "column": 1,
+      "evidenceKind": "namespace-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "f04fd3b03c4db776a97db952898c13d441202589c070efec27f2e4518c612ff8",
+      "instanceKey": "88564a3de92fddae8545b3b3c9908b5d59edf0b18e8a365c3aecc8f0cf481124",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-story-canonical.test.ts",
       "line": 15,
       "column": 1,
@@ -1561,6 +1741,21 @@
       "instanceKey": "8a69e8b4804c4cad5c5d89392513c4206f3043ba296e449dd3837cf772b0df53",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/lib/primary-evidence-sql.ts",
+      "line": 2,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "instanceKey": "8cf5f3fa16f18716844f6d4521d8742054b2e917ece47c0c488e1c967ff11335",
+      "owner": "primary-advantage-platform",
+      "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
     },
     {
       "schemaVersion": 1,
@@ -1626,6 +1821,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/components/stories/chapter-questions.tsx",
+      "line": 1,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "instanceKey": "92143f214e4b726c6d5199b7cc441ea1d1af55b951777fdd13f560d2f04bb2ba",
+      "owner": "primary-advantage-platform",
+      "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/marketing/app/api/campaigns/route.ts",
       "line": 23,
       "column": 1,
@@ -1651,6 +1861,36 @@
       "instanceKey": "92b153257457627dadab14917ca753fdabb179247276be808a20ef6edb0b05de",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/reading-advantage/__tests__/actions/submit-rating-xp-red.test.ts",
+      "line": 22,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "instanceKey": "92b25a344c6560d578cab0ee106d264911eb99e7ee2c2d9af90a96493b12b5d6",
+      "owner": "reading_standard_base_20261126",
+      "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/workbooks/lib/workbook-transaction.ts",
+      "line": 1,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "instanceKey": "93497a1fcd72621eff70c9a82701100c2681f6ac864ab1ef4ce5d57bf6fc661b",
+      "owner": "primary-advantage-platform",
+      "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
     },
     {
       "schemaVersion": 1,
@@ -1701,6 +1941,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-failure.pglite.test.ts",
+      "line": 37,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "9505c115ff6a2e6b81ed2875e160b384b494661e35d7dd9e581a87a6c379219d",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/primary-advantage/server/controllers/teacherController.ts",
       "line": 14,
       "column": 1,
@@ -1741,6 +1996,36 @@
       "instanceKey": "9581e9cd9f06842feda8ebc0f6ac456f34f3e51cf5a587accc545bb56c6d408f",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-limit.pglite.test.ts",
+      "line": 32,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "95b3de7262b445a8082874a29d8f7ca39112176f4052f213377362620babfa2e",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-absence-adversarial.test.ts",
+      "line": 10,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "instanceKey": "960999767640199b4b675cbccadfda1ecb03f5af8d4459fbb3a15e03caa59207",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -2677,6 +2962,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-progress-rows-adversarial.test.ts",
+      "line": 17,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "b10a4e54a16af670c200fccf68ad35774674e1c127c777fdc36b30e14b21c7d0",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/reading-advantage/__tests__/services/demo-refresh-service.test.ts",
       "line": 80,
       "column": 1,
@@ -2778,6 +3078,21 @@
       "instanceKey": "b4e7978068e8c0c2647cbac26f98ba63962147f859f9f6faa7c1e0f5696dfafc",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-flow.pglite.test.ts",
+      "line": 8,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "instanceKey": "b50aebb93ac2b6df34af9848807780f23392bfc4008adffa30114e11676d7d36",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -2948,6 +3263,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-limit.pglite.test.ts",
+      "line": 39,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "b9ade9da1fe691fba9c6e76548d1a83eea15813e08ba1e922ab84b94f1a35c32",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/primary-advantage/server/utils/auth.ts",
       "line": 6,
       "column": 1,
@@ -3033,6 +3363,21 @@
       "instanceKey": "bce4910646a1e4bf1c0d9df1fe0e3b4008eb5c0b2880a0710450bccd1e55cd94",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit.pglite.test.ts",
+      "line": 28,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "bd06d21737c1f3282682898c173feeb53425af11b8b142284aed21a622e1efd4",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -3143,6 +3488,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-transaction-retry-adversarial.pglite.test.ts",
+      "line": 17,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "c1bef5bd27c6f365633c126799130618def5995c87d210bebdd7711513d6203a",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/reading-advantage/__tests__/xp-authority/helpers/stateful-db.ts",
       "line": 675,
       "column": 17,
@@ -3213,6 +3573,21 @@
       "instanceKey": "c4da42c2be892e0431dc60b4450bfdbb922a549070907f8294aa6e15f10ad908",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-adversarial.pglite.test.ts",
+      "line": 31,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "c4f2e1ef1e4cbd17d9745dda9aeccc0f5cd9f40309478b22c15a99dc68185426",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -3333,6 +3708,21 @@
       "instanceKey": "cae04b0816345b382f6cf3e00d5f15c25b553da2c0fe0121a77c1a230f190a35",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-review-history.test.ts",
+      "line": 9,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "instanceKey": "cae32c5821fd947ac145b62a3719795be55dff299a813b3f2e06dc8f14d5b727",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -3489,6 +3879,36 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/utils/__tests__/flashcard-game-submit.pglite.test.ts",
+      "line": 13,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "cf15a0c827d6a6661cdac0b6a51c80836128a2a559ed4ed6ef73ffee2867fe03",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-duplicate-progress-adversarial.test.ts",
+      "line": 10,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "instanceKey": "cf4a8d6245a34f4792347fd4d7ed9f9870fe6196089612690b361e209286e942",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/reading-advantage/server/game-completion.ts",
       "line": 1,
       "column": 1,
@@ -3589,6 +4009,21 @@
       "instanceKey": "d30246d2a34ad567f9475c3ef0bed35783d9b860e3874784f1466753cc202812",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit.pglite.test.ts",
+      "line": 37,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "d39bdeca7c77e4c4d64deeed41a721fbb9e5ab55e9addf0b84ff51e517125c95",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -4376,6 +4811,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-study-session.test.ts",
+      "line": 8,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db",
+      "resolvedTarget": "packages/db/src/index.ts",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "instanceKey": "f0ce06acde0e27f1f3bc3b2fb0a7555e6d7384593d61212cbcb7d756d80d81f2",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/science-advantage/app/(teacher)/teacher/page.tsx",
       "line": 4,
       "column": 1,
@@ -4476,6 +4926,21 @@
       "instanceKey": "f22ec805f72db09147a055244b50d265cb577cc09d807f1f751986aff4290ffe",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/utils/__tests__/flashcard-game-submit-no-school.pglite.test.ts",
+      "line": 4,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "f2c530bd12c753b53a4192b8fa83e7b9da733d0a8bd512531f2e1a55c61c1610",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -4680,6 +5145,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/models/__tests__/helpers/testDbMigrations.ts",
+      "line": 21,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm/pglite",
+      "resolvedTarget": "external:drizzle-orm/pglite",
+      "semanticKey": "4ece4839673d61f6467f5792cd207b351e1b263e28038df6a82a39d06b839e7b",
+      "instanceKey": "f80d7062103757cdb9db60b52621f66b07a1dfb26f89d88928d257b1ed975228",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/primary-advantage/scripts/seed-host-proof-session.ts",
       "line": 16,
       "column": 1,
@@ -4725,6 +5205,21 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/utils/__tests__/flashcard-game-submit-parallel-adversarial.pglite.test.ts",
+      "line": 20,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/schema",
+      "resolvedTarget": "packages/db/src/schema/index.ts",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "instanceKey": "fb980f8c697b82a83adf4b52bc2419a6ad3517cac3eb7332f15952a4ebecbf76",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
       "sourcePath": "apps/primary-advantage/app/api/users/search/__tests__/route.test.ts",
       "line": 32,
       "column": 1,
@@ -4765,6 +5260,21 @@
       "instanceKey": "fc5f67a440d96bc0d2c60ad591dcb906a40edda0fd2d078060b8a2b45be27ae3",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/primary-advantage/server/utils/__tests__/flashcard-game-submit-limit.pglite.test.ts",
+      "line": 17,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "drizzle-orm",
+      "resolvedTarget": "external:drizzle-orm",
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "instanceKey": "fc694cf656916eb5008530b7c05446838939fc2da483f724d70192bfc341cd68",
+      "owner": "primary-advantage-platform",
+      "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
     },
     {
       "schemaVersion": 1,
@@ -5225,16 +5735,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/licenses/route.ts",
-        "line": 2,
+        "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-daily-cap-adversarial.pglite.test.ts",
+        "line": 19,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "drizzle-orm",
         "resolvedTarget": "external:drizzle-orm",
         "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "096a430787d553c565f9b3b59bf59a1a9634e3d634c9a813d2c0de44250f2aa7",
+        "instanceKey": "0610150c9a43721729f14993520fbf3613a9a316c90d24a5b5a56aa9af793fc9",
         "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+        "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
       }
     },
     {
@@ -5263,15 +5773,15 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/__tests__/userModel.article-records.test.ts",
-        "line": 9,
+        "sourcePath": "apps/primary-advantage/app/api/licenses/route.ts",
+        "line": 2,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "drizzle-orm",
         "resolvedTarget": "external:drizzle-orm",
         "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "0b963b8658b0e1e4214fc7b9fe3cb1f84d7c0fe6f2fb8c0859916b0a661bb6d9",
-        "owner": "marketing-platform",
+        "instanceKey": "096a430787d553c565f9b3b59bf59a1a9634e3d634c9a813d2c0de44250f2aa7",
+        "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -5282,14 +5792,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/classrooms/route.ts",
-        "line": 4,
+        "sourcePath": "apps/primary-advantage/server/models/__tests__/userModel.article-records.test.ts",
+        "line": 9,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "drizzle-orm",
         "resolvedTarget": "external:drizzle-orm",
         "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "0c76da1e41bc0d67d405b3f6671eea003a223f06ace087a0c82a064fcd043430",
+        "instanceKey": "0b963b8658b0e1e4214fc7b9fe3cb1f84d7c0fe6f2fb8c0859916b0a661bb6d9",
         "owner": "marketing-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -5320,6 +5830,25 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
+        "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-review-schedule.test.ts",
+        "line": 10,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "0254a63f3663dc04ca289d65f8f24535f6ca6705c66817967e427cc7bbca73c3",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "1574c6291608725e70270296acdb0c8f7074eb2dc2a4c9dbe8fd8f2e187505c6",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
         "sourcePath": "apps/primary-advantage/app/[locale]/admin/reedy/page.tsx",
         "line": 2,
         "column": 1,
@@ -5334,7 +5863,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "1574c6291608725e70270296acdb0c8f7074eb2dc2a4c9dbe8fd8f2e187505c6",
+      "previousInstanceKey": "1a2382ac2486b9700b5fa86445a935bf8949bc8b70bb1d5a8dafc926fabf98d3",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -5353,7 +5882,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "1a2382ac2486b9700b5fa86445a935bf8949bc8b70bb1d5a8dafc926fabf98d3",
+      "previousInstanceKey": "1b8157df4cd87fa9697a66c78e092bb54f3b2d5651123b98a3b6e88ddbbf280b",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -5372,7 +5901,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "1b8157df4cd87fa9697a66c78e092bb54f3b2d5651123b98a3b6e88ddbbf280b",
+      "previousInstanceKey": "1dc3fdfa4ef8e74dacaf9bc8d4e27410e6ac35f2e911f96d8fcaa5b8f2e08ee6",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -5390,39 +5919,20 @@
       }
     },
     {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "1dc3fdfa4ef8e74dacaf9bc8d4e27410e6ac35f2e911f96d8fcaa5b8f2e08ee6",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/reading-advantage/server/flashcard-completion.ts",
-        "line": 7,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "0bab3f354dbfab77b647917e0b126685a6285e5dc220001b86c1db6396d55c37",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
-      }
-    },
-    {
       "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
       "previousInstanceKey": "1ef99f7d3f7165aff72e7e90a8bfb43cfc242fd20609fe487464e9f30203e6b3",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/__tests__/schoolModel.leaderboard-roles.test.ts",
-        "line": 3,
+        "sourcePath": "apps/primary-advantage/app/api/classrooms/route.ts",
+        "line": 4,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "drizzle-orm",
         "resolvedTarget": "external:drizzle-orm",
         "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "10d6373456c9fc2038915fa0da336de592a9718650f020697fe5f2d0a8d2ac5e",
+        "instanceKey": "0c76da1e41bc0d67d405b3f6671eea003a223f06ace087a0c82a064fcd043430",
         "owner": "marketing-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -5453,16 +5963,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/scripts/backfill-primary-evidence.ts",
-        "line": 20,
+        "sourcePath": "apps/reading-advantage/server/flashcard-completion.ts",
+        "line": 7,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "0c1b783afc18207f4a3c7624eb913358a8610bb66eb460cbcc6b32560eef78b4",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+        "instanceKey": "0bab3f354dbfab77b647917e0b126685a6285e5dc220001b86c1db6396d55c37",
+        "owner": "reading_standard_base_20261126",
+        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
       }
     },
     {
@@ -5472,15 +5982,15 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/marketing/app/__tests__/topic-save-concurrency-live.test.ts",
+        "sourcePath": "apps/primary-advantage/server/models/__tests__/schoolModel.leaderboard-roles.test.ts",
         "line": 3,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "drizzle-orm",
         "resolvedTarget": "external:drizzle-orm",
         "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "156957fd126257926e29847d3b3d5520aff0f4c5eb17cc96e02644ace78e03aa",
-        "owner": "api-platform",
+        "instanceKey": "10d6373456c9fc2038915fa0da336de592a9718650f020697fe5f2d0a8d2ac5e",
+        "owner": "marketing-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -5491,14 +6001,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "packages/domain/scripts/import-lesson-guides.ts",
-        "line": 19,
+        "sourcePath": "apps/primary-advantage/scripts/backfill-primary-evidence.ts",
+        "line": 20,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "136da23d21f0fd47a7c7a8801207a08db6335c59a179c06ef16d90b80bde2a64",
+        "instanceKey": "0c1b783afc18207f4a3c7624eb913358a8610bb66eb460cbcc6b32560eef78b4",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -5530,6 +6040,25 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
+        "sourcePath": "packages/domain/scripts/import-lesson-guides.ts",
+        "line": 19,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "136da23d21f0fd47a7c7a8801207a08db6335c59a179c06ef16d90b80bde2a64",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "252e05cc0695519956288a3234f560a2857a235ad14cbe8d07cc60aca1489067",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
         "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-typed-raw-target.test.ts",
         "line": 14,
         "column": 1,
@@ -5543,8 +6072,27 @@
       }
     },
     {
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "previousInstanceKey": "2662d2dea8c5bc5fbac976b9903407762843b4b1f59d86866f59d092abfea963",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/marketing/app/__tests__/topic-save-concurrency-live.test.ts",
+        "line": 3,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "drizzle-orm",
+        "resolvedTarget": "external:drizzle-orm",
+        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+        "instanceKey": "156957fd126257926e29847d3b3d5520aff0f4c5eb17cc96e02644ace78e03aa",
+        "owner": "api-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "252e05cc0695519956288a3234f560a2857a235ad14cbe8d07cc60aca1489067",
+      "previousInstanceKey": "27e05bf8b7c981d10ef600db101b5a5c3b0b6bb6d34c60f04bea6bbf81a9ccba",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -5562,27 +6110,27 @@
       }
     },
     {
-      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-      "previousInstanceKey": "2662d2dea8c5bc5fbac976b9903407762843b4b1f59d86866f59d092abfea963",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "28db7a2d410715c6020302d22639552c5142006d3ee3a7ff046ee88a53c58e73",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/upload/csv/route.ts",
-        "line": 6,
+        "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-progress-rows-adversarial.test.ts",
+        "line": 18,
         "column": 1,
         "evidenceKind": "static-import",
-        "importSpecifier": "drizzle-orm",
-        "resolvedTarget": "external:drizzle-orm",
-        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "1a714d55249bb0b0f284ae2de58bdc896b9300ac94fe4bbc1d5b82fc4352dbf5",
-        "owner": "marketing-platform",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "174597efdf190685c4cc2113c94595e131b04bb3f58947af4b89966062b998a1",
+        "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "27e05bf8b7c981d10ef600db101b5a5c3b0b6bb6d34c60f04bea6bbf81a9ccba",
+      "previousInstanceKey": "2985c92195f4ec925c89b3d5bd8c75c24b1ac78a3e30f58efcfb4cfee8933fa8",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -5601,7 +6149,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "28db7a2d410715c6020302d22639552c5142006d3ee3a7ff046ee88a53c58e73",
+      "previousInstanceKey": "2a1a06e17073e40db11acdafe4d88666b24496d6bee6bb24c07da9c9b4159ba7",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -5619,8 +6167,27 @@
       }
     },
     {
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "previousInstanceKey": "2a573ef8a5620d4100d9f965b4b1026e83f4c991dab0514544a2bc8c95e387f7",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-transaction-retry-adversarial.pglite.test.ts",
+        "line": 38,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db/schema",
+        "resolvedTarget": "packages/db/src/schema/index.ts",
+        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+        "instanceKey": "02daa583fdab5ddf49a8c47be414c3a1930ae3007722eb34b50cdafc0a866ab2",
+        "owner": "primary-advantage-platform",
+        "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+      }
+    },
+    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "2985c92195f4ec925c89b3d5bd8c75c24b1ac78a3e30f58efcfb4cfee8933fa8",
+      "previousInstanceKey": "2aefabd5d8987bb9535ea33153d1ee02b88b81b28c2a547e733e2beef67d68ce",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -5634,63 +6201,6 @@
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
         "instanceKey": "1af6f52e9907817b4a6eb705152c17f555dd63b0a1ace26f38e06ed1ceb1a6f6",
         "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "2a1a06e17073e40db11acdafe4d88666b24496d6bee6bb24c07da9c9b4159ba7",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/sales-advantage/lib/company-oidc.ts",
-        "line": 10,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "1dfa0a023df05a2d8b03305500b9cb677071fe70f9a7327390110ae205aa3ba8",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-      "previousInstanceKey": "2a573ef8a5620d4100d9f965b4b1026e83f4c991dab0514544a2bc8c95e387f7",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-story-laq-sum.test.ts",
-        "line": 15,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db/schema",
-        "resolvedTarget": "packages/db/src/schema/index.ts",
-        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "055b21df823c2f7740abaa8f5cbda3bd464d90f6665a730b2d358a5b466398bb",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "2aefabd5d8987bb9535ea33153d1ee02b88b81b28c2a547e733e2beef67d68ce",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/lib/book-link/open-book-link.ts",
-        "line": 1,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "1e5a4c189b2ab4d187ca70b6827bc53c7847f0b3dbfe2cc208a797cefe0355dd",
-        "owner": "reading-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -5720,14 +6230,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/lib/student-login/http.ts",
-        "line": 3,
+        "sourcePath": "apps/sales-advantage/lib/company-oidc.ts",
+        "line": 10,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "204b3fbf63728b98c645ed19b11dc9a17e9f0bdb09f1840c8b73037bfcd09e97",
+        "instanceKey": "1dfa0a023df05a2d8b03305500b9cb677071fe70f9a7327390110ae205aa3ba8",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -5739,16 +6249,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-mixed-history.test.ts",
-        "line": 14,
+        "sourcePath": "apps/primary-advantage/lib/book-link/open-book-link.ts",
+        "line": 1,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "222ecd3b44996fe703f2f3a7edf30ac0c926045b37b3446a70a2996642da84e8",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+        "instanceKey": "1e5a4c189b2ab4d187ca70b6827bc53c7847f0b3dbfe2cc208a797cefe0355dd",
+        "owner": "reading-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
     {
@@ -5758,14 +6268,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "packages/domain/scripts/import-lesson-packages.ts",
-        "line": 23,
+        "sourcePath": "apps/primary-advantage/lib/student-login/http.ts",
+        "line": 3,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "2271d6764cd352a08d4bd3edaa9be3fa96e68ca88a8dae69f0bd08e3fa26f8c7",
+        "instanceKey": "204b3fbf63728b98c645ed19b11dc9a17e9f0bdb09f1840c8b73037bfcd09e97",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -5796,14 +6306,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/reading-advantage/server/activity-target.ts",
-        "line": 2,
+        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-mixed-history.test.ts",
+        "line": 14,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "23d93ee0c4fa7915f89689e0a1481264f4191d869090b13c396f8cd1f6696475",
+        "instanceKey": "222ecd3b44996fe703f2f3a7edf30ac0c926045b37b3446a70a2996642da84e8",
         "owner": "reading_standard_base_20261126",
         "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
       }
@@ -5834,16 +6344,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/scripts/backfill-primary-evidence.ts",
-        "line": 22,
+        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-story-laq-sum.test.ts",
+        "line": 15,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db/schema",
         "resolvedTarget": "packages/db/src/schema/index.ts",
         "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "0e2b04e053cf507af22ba632c677eb921920a2a209c4afbba3b8812ea3c6db5a",
-        "owner": "marketing-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+        "instanceKey": "055b21df823c2f7740abaa8f5cbda3bd464d90f6665a730b2d358a5b466398bb",
+        "owner": "reading_standard_base_20261126",
+        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
       }
     },
     {
@@ -5853,15 +6363,15 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/teacherModel.ts",
-        "line": 180,
+        "sourcePath": "packages/domain/scripts/import-lesson-packages.ts",
+        "line": 23,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "28c1b4ec349aa3e202238261a16ee2c3f7c4f32d1bb1c9d8625b6f471f9ee0e4",
-        "owner": "science-advantage-platform",
+        "instanceKey": "2271d6764cd352a08d4bd3edaa9be3fa96e68ca88a8dae69f0bd08e3fa26f8c7",
+        "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -5872,16 +6382,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/v1/apk/rpg/route.ts",
+        "sourcePath": "apps/reading-advantage/server/activity-target.ts",
         "line": 2,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "28edfdee378c56b5350bd35a04156ab0e78e303851d41c9b5da4433756669463",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+        "instanceKey": "23d93ee0c4fa7915f89689e0a1481264f4191d869090b13c396f8cd1f6696475",
+        "owner": "reading_standard_base_20261126",
+        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
       }
     },
     {
@@ -5910,16 +6420,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/reading-advantage/proxy.ts",
-        "line": 5,
+        "sourcePath": "apps/primary-advantage/server/models/teacherModel.ts",
+        "line": 180,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "2b0afe1d35b98ffa8e1592df032ba484928f17968b614dda80b03603d9c0e098",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+        "instanceKey": "28c1b4ec349aa3e202238261a16ee2c3f7c4f32d1bb1c9d8625b6f471f9ee0e4",
+        "owner": "science-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
     {
@@ -5929,16 +6439,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/helpers/xp-live-db.ts",
-        "line": 9,
+        "sourcePath": "apps/primary-advantage/app/api/upload/csv/route.ts",
+        "line": 6,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "drizzle-orm",
         "resolvedTarget": "external:drizzle-orm",
         "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "1cda61d4b388a90eb7769a0356252a7f952b71ae5d9674f2454bce101440dd07",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+        "instanceKey": "1a714d55249bb0b0f284ae2de58bdc896b9300ac94fe4bbc1d5b82fc4352dbf5",
+        "owner": "marketing-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
     {
@@ -5948,15 +6458,15 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/sales-advantage/lib/rate-limit.ts",
-        "line": 5,
+        "sourcePath": "apps/primary-advantage/app/api/v1/apk/rpg/route.ts",
+        "line": 2,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "2d6a63eb13fbb6fa6af12fcf3ed677ece20825267afc04e5f11ca2c67bb58f8e",
-        "owner": "sales-advantage-platform",
+        "instanceKey": "28edfdee378c56b5350bd35a04156ab0e78e303851d41c9b5da4433756669463",
+        "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -5986,16 +6496,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/articleModel.ts",
-        "line": 10,
+        "sourcePath": "apps/reading-advantage/proxy.ts",
+        "line": 5,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "2d94e476932a8c33def34164923e8a1da8d6b4458eca1d029ee1183772db2961",
-        "owner": "marketing-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+        "instanceKey": "2b0afe1d35b98ffa8e1592df032ba484928f17968b614dda80b03603d9c0e098",
+        "owner": "reading_standard_base_20261126",
+        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
       }
     },
     {
@@ -6005,15 +6515,15 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/lessonModel.ts",
-        "line": 2,
+        "sourcePath": "apps/sales-advantage/lib/rate-limit.ts",
+        "line": 5,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "2d9da195615d625c1da1048b957cee61449f055116701cb501afe680223d88e4",
-        "owner": "primary-advantage-platform",
+        "instanceKey": "2d6a63eb13fbb6fa6af12fcf3ed677ece20825267afc04e5f11ca2c67bb58f8e",
+        "owner": "sales-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -6043,15 +6553,15 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/[locale]/teacher/class-roster/[classroomId]/page.tsx",
-        "line": 1,
+        "sourcePath": "apps/primary-advantage/server/models/articleModel.ts",
+        "line": 10,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "2dc62e5fb8934765bb071846d04f012406f379819e32dacbb4fd6bf21eda6f20",
-        "owner": "primary-advantage-platform",
+        "instanceKey": "2d94e476932a8c33def34164923e8a1da8d6b4458eca1d029ee1183772db2961",
+        "owner": "marketing-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -6081,6 +6591,44 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/models/lessonModel.ts",
+        "line": 2,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "2d9da195615d625c1da1048b957cee61449f055116701cb501afe680223d88e4",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "534e17758d96b13ee788588a9eca98d7b713f3e38925620dff50a2ef9b6314e2",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/app/[locale]/teacher/class-roster/[classroomId]/page.tsx",
+        "line": 1,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "2dc62e5fb8934765bb071846d04f012406f379819e32dacbb4fd6bf21eda6f20",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "56a7b3a1eaebd1e51ba48f272dafbf5da8d823e137151f49fac3770fe8926d62",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
         "sourcePath": "apps/reading-advantage/server/controllers/classroom-controller.ts",
         "line": 10,
         "column": 1,
@@ -6095,7 +6643,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "534e17758d96b13ee788588a9eca98d7b713f3e38925620dff50a2ef9b6314e2",
+      "previousInstanceKey": "575850b6616d7405fa63a56366ee3b2dda086820b904813a04cd0fc488bb0f3d",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6114,7 +6662,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "56a7b3a1eaebd1e51ba48f272dafbf5da8d823e137151f49fac3770fe8926d62",
+      "previousInstanceKey": "592695c9715087118148c855a559d4346e0fa9e4e99b80b9cb34e5bb9d14e4df",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6127,44 +6675,6 @@
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
         "instanceKey": "2ed82f70c93b425cf7e92b80d8492d82668bf85dbc207b00f83246759770a5be",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "575850b6616d7405fa63a56366ee3b2dda086820b904813a04cd0fc488bb0f3d",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/assignmentModel.ts",
-        "line": 20,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "2f10ef9ddd9e5b96597da6b559a40c28f408b525c6abe82c6ecef8f56188c175",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "592695c9715087118148c855a559d4346e0fa9e4e99b80b9cb34e5bb9d14e4df",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/marketing/app/api/ready/route.ts",
-        "line": 7,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "2f2f9182770e813543415fcd55ac57c5a611bfa16aee0e9d63c2653a3be6805c",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -6214,6 +6724,44 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/models/assignmentModel.ts",
+        "line": 20,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "2f10ef9ddd9e5b96597da6b559a40c28f408b525c6abe82c6ecef8f56188c175",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "5ddeb1ffd03ca899301716792b29af4da59a15c69dc626111e2c3fe84de589b8",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/marketing/app/api/ready/route.ts",
+        "line": 7,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "2f2f9182770e813543415fcd55ac57c5a611bfa16aee0e9d63c2653a3be6805c",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "5eda6bcd6f7c55b644a735a273f8d4f472ea6c39329d5c7319b6c7fa3b99f643",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
         "sourcePath": "apps/reading-advantage/app/[locale]/(teacher)/teacher/student-progress/[studentId]/page.tsx",
         "line": 12,
         "column": 1,
@@ -6228,7 +6776,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "5ddeb1ffd03ca899301716792b29af4da59a15c69dc626111e2c3fe84de589b8",
+      "previousInstanceKey": "63cdaaa0318bf0041a04f26a9647ee5b9daf5871344b713fb6aefaeae6c2a19c",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6247,26 +6795,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "5eda6bcd6f7c55b644a735a273f8d4f472ea6c39329d5c7319b6c7fa3b99f643",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/actions/flashcard.ts",
-        "line": 32,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "357ebd2f337d4abae1e932939d4ca3360652fed4b963e61c29446301e49e2fa2",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "63cdaaa0318bf0041a04f26a9647ee5b9daf5871344b713fb6aefaeae6c2a19c",
+      "previousInstanceKey": "64e2cffa647572e20586f9a40e0d1ae3f7fe5abfbfaca5b3f5e6f528c0f4eeba",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6285,7 +6814,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "64e2cffa647572e20586f9a40e0d1ae3f7fe5abfbfaca5b3f5e6f528c0f4eeba",
+      "previousInstanceKey": "67c076da3186d1ab49fe902d22c1f7c0f3ffc0ff99a3aa535ac8fed3045933f4",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6303,27 +6832,27 @@
       }
     },
     {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "67c076da3186d1ab49fe902d22c1f7c0f3ffc0ff99a3aa535ac8fed3045933f4",
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "previousInstanceKey": "6a21de7dafe923372516f638284a96df57ff81bad7b3361952844e8796e73fc9",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/__tests__/writerModels.behavior.test.ts",
-        "line": 4,
+        "sourcePath": "apps/primary-advantage/scripts/backfill-primary-evidence.ts",
+        "line": 22,
         "column": 1,
         "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "3eed0fae76d562ca1604ed0c9762a1107eb73737417b14c1ae649b408d607cd8",
-        "owner": "primary-advantage-platform",
+        "importSpecifier": "@reading-advantage/db/schema",
+        "resolvedTarget": "packages/db/src/schema/index.ts",
+        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+        "instanceKey": "0e2b04e053cf507af22ba632c677eb921920a2a209c4afbba3b8812ea3c6db5a",
+        "owner": "marketing-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
     {
       "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-      "previousInstanceKey": "6a21de7dafe923372516f638284a96df57ff81bad7b3361952844e8796e73fc9",
+      "previousInstanceKey": "6a26791fda048c8c2be1331c877d49b65636a283ddaa4ae1c6ca7bea66ee3993",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6341,39 +6870,20 @@
       }
     },
     {
-      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-      "previousInstanceKey": "6a26791fda048c8c2be1331c877d49b65636a283ddaa4ae1c6ca7bea66ee3993",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/licenses/route.ts",
-        "line": 3,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db/schema",
-        "resolvedTarget": "packages/db/src/schema/index.ts",
-        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "1e724d1a29398a9b629ff0846c831e6eb3332dcd6c4e4b598136fa5d83f393ca",
-        "owner": "marketing-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
       "previousInstanceKey": "6b21bbb1778991d53054aac1f882358bcfba9b9c8ab9333424569399b5b85cad",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/v1/apk/content/route.ts",
-        "line": 2,
+        "sourcePath": "apps/primary-advantage/server/models/__tests__/writerModels.behavior.test.ts",
+        "line": 4,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "3f4f1d00dc9d1245569a9aa934bd2b1abe5044dcb889762bae6ce13d7103c8d3",
+        "instanceKey": "3eed0fae76d562ca1604ed0c9762a1107eb73737417b14c1ae649b408d607cd8",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -6404,16 +6914,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-chapter-read-xp.test.ts",
-        "line": 15,
+        "sourcePath": "apps/primary-advantage/app/api/flashcard/decks/[deckId]/__tests__/game-submit-daily-cap-adversarial.pglite.test.ts",
+        "line": 40,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db/schema",
         "resolvedTarget": "packages/db/src/schema/index.ts",
         "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "205e67512128a3ec572c6249e18d3b19307cbd25a0d51f0213155bb17d0839d5",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+        "instanceKey": "1e5901b12144e8d8d330593fe42f30e61c726d109d0d0d62bd369dcb6986ffc5",
+        "owner": "primary-advantage-platform",
+        "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
       }
     },
     {
@@ -6423,21 +6933,59 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-mixed-history.test.ts",
-        "line": 15,
+        "sourcePath": "apps/primary-advantage/app/api/licenses/route.ts",
+        "line": 3,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db/schema",
         "resolvedTarget": "packages/db/src/schema/index.ts",
         "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "217c6967fb630cc24548914999b814cce91f77663c20c75211c89e0cbbcad681",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+        "instanceKey": "1e724d1a29398a9b629ff0846c831e6eb3332dcd6c4e4b598136fa5d83f393ca",
+        "owner": "marketing-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
       "previousInstanceKey": "707957d792a8b7fab973b12b6c26558155a43139fd3551c2b8289dca0371b42e",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/app/api/v1/apk/content/route.ts",
+        "line": 2,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "3f4f1d00dc9d1245569a9aa934bd2b1abe5044dcb889762bae6ce13d7103c8d3",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "70be4eed0120fe36415b1d64e2673fc6e2cdda3d6704e9cc081f2a1761ec2e25",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/actions/flashcard.ts",
+        "line": 20,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "3f4f8147e0a8a3816322482881db4c9cf36f9fa695384b3c88386ada33b415b0",
+        "owner": "primary-advantage-platform",
+        "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "7283909f9d13e960416f03d3dae8f1429382108b459b16dc494c9501277e2b8c",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6456,7 +7004,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "70be4eed0120fe36415b1d64e2673fc6e2cdda3d6704e9cc081f2a1761ec2e25",
+      "previousInstanceKey": "7307968df8c297e5aef32784e07d4f724af024c0695e37ae4114aef0ce22f8c7",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6475,7 +7023,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "7283909f9d13e960416f03d3dae8f1429382108b459b16dc494c9501277e2b8c",
+      "previousInstanceKey": "753006c65292a858b61f723b70a22cbb73450a3d1163471a867f9c9c3173c918",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6494,7 +7042,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "7307968df8c297e5aef32784e07d4f724af024c0695e37ae4114aef0ce22f8c7",
+      "previousInstanceKey": "76ff1e6b316d9cb84e40f392d3764db372450bcc583f18934a2c1e91aeffb262",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6513,7 +7061,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "753006c65292a858b61f723b70a22cbb73450a3d1163471a867f9c9c3173c918",
+      "previousInstanceKey": "775574187870d7d53c5f6a06331bf6ec98aa887f320e0fcaf17a1f1a4293802e",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6532,7 +7080,26 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "76ff1e6b316d9cb84e40f392d3764db372450bcc583f18934a2c1e91aeffb262",
+      "previousInstanceKey": "77612dd73fc6a23b4ab36a7be5f6e8ff0275a570dde026e389b88e18840f69ff",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-old-data-adversarial.test.ts",
+        "line": 11,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "43600f94fd04416d75c47260f1c1b6467664751593808bccfcd3bdc783fc5d7c",
+        "owner": "primary-advantage-platform",
+        "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "7baea9446e077c60fc8f0d36ce3528d5c6afb5c7b0ae090fdb46b2e32c0008fe",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6551,7 +7118,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "775574187870d7d53c5f6a06331bf6ec98aa887f320e0fcaf17a1f1a4293802e",
+      "previousInstanceKey": "7d6e8ca5b74f9f6698214fd8e8ad22eddec1fd981132fb04ab4ef43568db33a3",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6570,7 +7137,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "77612dd73fc6a23b4ab36a7be5f6e8ff0275a570dde026e389b88e18840f69ff",
+      "previousInstanceKey": "7dbb3a10520b3dd1757edcf109b4bbf0315ffaafb32eaf93f6926596e5c81830",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6584,63 +7151,6 @@
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
         "instanceKey": "4729fb3ace5463326e81930d221d70dabc08ed04618314dc74ae616be79522eb",
         "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "7baea9446e077c60fc8f0d36ce3528d5c6afb5c7b0ae090fdb46b2e32c0008fe",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/actions/user.ts",
-        "line": 6,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "477489808da7b56fa9ecbc4cd99d777deb380f4c7fd8ea23e10a1b7da0f6b80a",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "7d6e8ca5b74f9f6698214fd8e8ad22eddec1fd981132fb04ab4ef43568db33a3",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/reading-advantage/lib/apk/challenge-dependencies.ts",
-        "line": 1,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "4909c488897565d7fe8ce57088bd8ffa8df1a5ced7f2384a2035ddbeed8f562f",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "7dbb3a10520b3dd1757edcf109b4bbf0315ffaafb32eaf93f6926596e5c81830",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/utils/school-admin-rows.ts",
-        "line": 2,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "4ce9f6d03d2c681db1d203b5af19d79d18dee1e97a5a2d1b9e379c2906d9897a",
-        "owner": "sales-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -6670,14 +7180,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/controllers/voiceController.ts",
-        "line": 2,
+        "sourcePath": "apps/primary-advantage/actions/user.ts",
+        "line": 6,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "4d03bf4660ce3aaeb9ed600f4edf6aa51107941e435be2eb980104fe7f67b00d",
+        "instanceKey": "477489808da7b56fa9ecbc4cd99d777deb380f4c7fd8ea23e10a1b7da0f6b80a",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -6685,6 +7195,25 @@
     {
       "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
       "previousInstanceKey": "874ab8557ba97bda8f7258b13038597a51ecbc9fc3bdf3c27e07ed847367ec10",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/helpers/xp-live-db.ts",
+        "line": 9,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "drizzle-orm",
+        "resolvedTarget": "external:drizzle-orm",
+        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+        "instanceKey": "1cda61d4b388a90eb7769a0356252a7f952b71ae5d9674f2454bce101440dd07",
+        "owner": "reading_standard_base_20261126",
+        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+      }
+    },
+    {
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "previousInstanceKey": "87ceaca3dbe538a6f7bf2136e6435c23691463d898eba5f40e2a791e8870ee7a",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6702,27 +7231,65 @@
       }
     },
     {
-      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-      "previousInstanceKey": "87ceaca3dbe538a6f7bf2136e6435c23691463d898eba5f40e2a791e8870ee7a",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "885701fdbd8f44ab0036fb4dfdfe4a757062c3abc1b968a73f53929eceb147e3",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/licenses/[id]/route.ts",
-        "line": 3,
+        "sourcePath": "apps/reading-advantage/lib/apk/challenge-dependencies.ts",
+        "line": 1,
         "column": 1,
         "evidenceKind": "static-import",
-        "importSpecifier": "drizzle-orm",
-        "resolvedTarget": "external:drizzle-orm",
-        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "20b7bf377e05f6b59138443bae1b15df5295211b0db2b9c7a95ee3dccc469ffa",
-        "owner": "webhooks-platform",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "4909c488897565d7fe8ce57088bd8ffa8df1a5ced7f2384a2035ddbeed8f562f",
+        "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "885701fdbd8f44ab0036fb4dfdfe4a757062c3abc1b968a73f53929eceb147e3",
+      "previousInstanceKey": "8a038cce0ddb7fcec722ea4ce9f76b27b2b4877fb3c1348ca92b04dfbff3f06e",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/utils/school-admin-rows.ts",
+        "line": 2,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "4ce9f6d03d2c681db1d203b5af19d79d18dee1e97a5a2d1b9e379c2906d9897a",
+        "owner": "sales-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "8a7f7a808a9a2a88ea51a5ad236eeca6bd977aa9a4423cd0afd917a9e1d5f9da",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/controllers/voiceController.ts",
+        "line": 2,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "4d03bf4660ce3aaeb9ed600f4edf6aa51107941e435be2eb980104fe7f67b00d",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "8a8a8b47ff7cba2baf5953118e302d09e27995c95baf099311f655788c88fb37",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6741,7 +7308,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "8a038cce0ddb7fcec722ea4ce9f76b27b2b4877fb3c1348ca92b04dfbff3f06e",
+      "previousInstanceKey": "8ae2f936b4791d1d110e52afa64d209dfe20ccbbf4121659836df084d78fd340",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6760,7 +7327,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "8a7f7a808a9a2a88ea51a5ad236eeca6bd977aa9a4423cd0afd917a9e1d5f9da",
+      "previousInstanceKey": "8ae526f099cf6e011ec5c4a9b548d0493d2df1fb299bdae0f7d41b65c38f5f95",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6779,7 +7346,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "8a8a8b47ff7cba2baf5953118e302d09e27995c95baf099311f655788c88fb37",
+      "previousInstanceKey": "8c0022229acb401c9f5dde5338824635fbf1e3a7761de01256367191bc341c98",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6797,8 +7364,27 @@
       }
     },
     {
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "previousInstanceKey": "8c5fc5f465b086e60a311ae8678f45635db761361e7d799c47df68498f0b2421",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/app/api/licenses/[id]/route.ts",
+        "line": 3,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "drizzle-orm",
+        "resolvedTarget": "external:drizzle-orm",
+        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+        "instanceKey": "20b7bf377e05f6b59138443bae1b15df5295211b0db2b9c7a95ee3dccc469ffa",
+        "owner": "webhooks-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "8ae2f936b4791d1d110e52afa64d209dfe20ccbbf4121659836df084d78fd340",
+      "previousInstanceKey": "8c8ed96df1e8e872c1d18e798aa3ce027fda7ca62c66a787fc20203f8d286239",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -6813,82 +7399,6 @@
         "instanceKey": "51a92dc3d8e418b3d27463cb3dc81d4123fe21667f16d111c9cbd2f61e8bc32a",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "8ae526f099cf6e011ec5c4a9b548d0493d2df1fb299bdae0f7d41b65c38f5f95",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/scripts/issue-temporary-passwords.ts",
-        "line": 27,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "51f3f0eef0cd56ff1d57edf9087cb9d38bcc965d0725fc44624abfb4efa49ca3",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "8c0022229acb401c9f5dde5338824635fbf1e3a7761de01256367191bc341c98",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/__tests__/userModel.activity.behavior.test.ts",
-        "line": 8,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "52418b9f3ee398369de734fa4aceb788d6e1223e4fbb4fea2eea9e5e3fd4f81a",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-      "previousInstanceKey": "8c5fc5f465b086e60a311ae8678f45635db761361e7d799c47df68498f0b2421",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/__tests__/classroomModel.system-students.test.ts",
-        "line": 3,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "drizzle-orm",
-        "resolvedTarget": "external:drizzle-orm",
-        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "272f28e510c82a7d6cdaf5922e965d430cf55fb41274070eaf156f21b3d1328a",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "8c8ed96df1e8e872c1d18e798aa3ce027fda7ca62c66a787fc20203f8d286239",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/reading-advantage/__tests__/scripts/create-smoke-user.test.ts",
-        "line": 13,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "537585d11772e5fdf46111a1bca54af8158ad9f264a7343fef69466e86a5c3ac",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
       }
     },
     {
@@ -6917,14 +7427,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/actions/__tests__/finish-quiz-existing-row.test.ts",
-        "line": 48,
+        "sourcePath": "apps/primary-advantage/scripts/issue-temporary-passwords.ts",
+        "line": 27,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "56b4d104bf3f9782d9e235caf0a0d67950d79dcd654d641bb9c6c917a5b5d58e",
+        "instanceKey": "51f3f0eef0cd56ff1d57edf9087cb9d38bcc965d0725fc44624abfb4efa49ca3",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -6955,14 +7465,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/controllers/classBookController.ts",
-        "line": 1,
+        "sourcePath": "apps/primary-advantage/server/models/__tests__/userModel.activity.behavior.test.ts",
+        "line": 8,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "577c317eaae0c18ed7f208455414c9ee7059587ad01766eea195576ae237a28d",
+        "instanceKey": "52418b9f3ee398369de734fa4aceb788d6e1223e4fbb4fea2eea9e5e3fd4f81a",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -6974,14 +7484,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/reading-advantage/__tests__/qa-lesson-page/reader-empty-states.test.tsx",
-        "line": 87,
+        "sourcePath": "apps/reading-advantage/__tests__/scripts/create-smoke-user.test.ts",
+        "line": 13,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "57f41f766b083adf54ae28fdaff10f73e29f0733af8282a1071cd17fb54c27c6",
+        "instanceKey": "537585d11772e5fdf46111a1bca54af8158ad9f264a7343fef69466e86a5c3ac",
         "owner": "reading_standard_base_20261126",
         "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
       }
@@ -7050,14 +7560,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/advantage-games/src/lib/apk/challenge-dependencies.ts",
-        "line": 2,
+        "sourcePath": "apps/primary-advantage/actions/__tests__/finish-quiz-existing-row.test.ts",
+        "line": 48,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "590c6ff15b84bdeff62997bd4defbd2440177bb82ea3ae0006c0b087fc2e82fa",
+        "instanceKey": "56b4d104bf3f9782d9e235caf0a0d67950d79dcd654d641bb9c6c917a5b5d58e",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -7126,6 +7636,82 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/controllers/classBookController.ts",
+        "line": 1,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "577c317eaae0c18ed7f208455414c9ee7059587ad01766eea195576ae237a28d",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "a65b2dd29984b0e70dc9473c2608de6502847b9ada9d39461a60d24c568c8fe8",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/reading-advantage/__tests__/qa-lesson-page/reader-empty-states.test.tsx",
+        "line": 87,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "57f41f766b083adf54ae28fdaff10f73e29f0733af8282a1071cd17fb54c27c6",
+        "owner": "reading_standard_base_20261126",
+        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "a81bb245f9907be557be0a4da73fa201ea9a4d2a449445d24844af79dd7625a2",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/advantage-games/src/lib/apk/challenge-dependencies.ts",
+        "line": 2,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "590c6ff15b84bdeff62997bd4defbd2440177bb82ea3ae0006c0b087fc2e82fa",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "previousInstanceKey": "a87f20b41605120137f8fffca59bf476ccb38436592f0e584a56b01082686f0d",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-chapter-read-xp.test.ts",
+        "line": 15,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db/schema",
+        "resolvedTarget": "packages/db/src/schema/index.ts",
+        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+        "instanceKey": "205e67512128a3ec572c6249e18d3b19307cbd25a0d51f0213155bb17d0839d5",
+        "owner": "reading_standard_base_20261126",
+        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "aa5ed9625920e8cbcd771b317cebea0051911ce0e2ffcc319c2794c90b556b20",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
         "sourcePath": "apps/primary-advantage/components/system/edit-license-form.tsx",
         "line": 40,
         "column": 1,
@@ -7140,7 +7726,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "a65b2dd29984b0e70dc9473c2608de6502847b9ada9d39461a60d24c568c8fe8",
+      "previousInstanceKey": "aaae38c6cd975181664ed756f3983099ac8275965edc3bfc2d6e60a579a2ce97",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7159,7 +7745,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "a81bb245f9907be557be0a4da73fa201ea9a4d2a449445d24844af79dd7625a2",
+      "previousInstanceKey": "aafd7e76ee7c6682e5d04193465af35568adf097ad4d01345fec598d581e782e",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7177,27 +7763,8 @@
       }
     },
     {
-      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-      "previousInstanceKey": "a87f20b41605120137f8fffca59bf476ccb38436592f0e584a56b01082686f0d",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/users/[id]/reminder-reread/route.ts",
-        "line": 5,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db/schema",
-        "resolvedTarget": "packages/db/src/schema/index.ts",
-        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "276c9396b39793ab553c34b79297540834a0483f0df58e62bd2f77e20e7f484c",
-        "owner": "marketing-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "aa5ed9625920e8cbcd771b317cebea0051911ce0e2ffcc319c2794c90b556b20",
+      "previousInstanceKey": "abc27fa95461af48e73a96094e1163ef45774463bc334901828022474282c221",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7210,63 +7777,6 @@
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
         "instanceKey": "5d062da3c578f777cd6c17840932429f701e55426d5dc61d01e5f45422df0757",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "aaae38c6cd975181664ed756f3983099ac8275965edc3bfc2d6e60a579a2ce97",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/reading-advantage/__test__/structural-ux-part-a-placement.test.ts",
-        "line": 32,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "5f6fe06bf482d52a8df6a09505c2fa96eee99cbe13c980422df90108389cb5d3",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "aafd7e76ee7c6682e5d04193465af35568adf097ad4d01345fec598d581e782e",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "packages/auth/src/credential-account.ts",
-        "line": 1,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "603ca3faeeba0357eef2d466b00199fe4baf264a25a8aff3a01697f1149b9e9c",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "abc27fa95461af48e73a96094e1163ef45774463bc334901828022474282c221",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/reading-advantage/server/controllers/level-test-controller.ts",
-        "line": 7,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "62174592d7b4ec9bf53b8b683e66046b847811b4c24e7cba74d0918ef0f4ebc6",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -7297,6 +7807,82 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
+        "sourcePath": "apps/reading-advantage/__test__/structural-ux-part-a-placement.test.ts",
+        "line": 32,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "5f6fe06bf482d52a8df6a09505c2fa96eee99cbe13c980422df90108389cb5d3",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "b0262b5b58136b384d48680d1763546c76350d1075b02358f9d5fb5a68727751",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "packages/auth/src/credential-account.ts",
+        "line": 1,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "603ca3faeeba0357eef2d466b00199fe4baf264a25a8aff3a01697f1149b9e9c",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "previousInstanceKey": "b16fca5f91b57da738e8176beae98ad5469594df3976d61ef0245b603bd00847",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-live-mixed-history.test.ts",
+        "line": 15,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db/schema",
+        "resolvedTarget": "packages/db/src/schema/index.ts",
+        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+        "instanceKey": "217c6967fb630cc24548914999b814cce91f77663c20c75211c89e0cbbcad681",
+        "owner": "reading_standard_base_20261126",
+        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "b1be7af09bd9cc28141e137a4a2d4d8ef6b3fdd3257ae38041fc49f6bf102be7",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/reading-advantage/server/controllers/level-test-controller.ts",
+        "line": 7,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "62174592d7b4ec9bf53b8b683e66046b847811b4c24e7cba74d0918ef0f4ebc6",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "b4d88a57d0cc38b707cfb73cb073c770c21a02e6134be49ccc2a8b04ebef2483",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
         "sourcePath": "packages/api/src/routes/auth/login.ts",
         "line": 4,
         "column": 1,
@@ -7310,8 +7896,46 @@
       }
     },
     {
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "previousInstanceKey": "b5aef7a5d2b56b18e3c754175829969e060842edcbee92e3237b5277143ee824",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/models/__tests__/classroomModel.system-students.test.ts",
+        "line": 3,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "drizzle-orm",
+        "resolvedTarget": "external:drizzle-orm",
+        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+        "instanceKey": "272f28e510c82a7d6cdaf5922e965d430cf55fb41274070eaf156f21b3d1328a",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "previousInstanceKey": "b6da62192850b6ecd046417becfccb77b3508e11dcdf4348a86449b30d81a220",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/app/api/users/[id]/reminder-reread/route.ts",
+        "line": 5,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db/schema",
+        "resolvedTarget": "packages/db/src/schema/index.ts",
+        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+        "instanceKey": "276c9396b39793ab553c34b79297540834a0483f0df58e62bd2f77e20e7f484c",
+        "owner": "marketing-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "b0262b5b58136b384d48680d1763546c76350d1075b02358f9d5fb5a68727751",
+      "previousInstanceKey": "b6fd35fb13703a9ac669ead3e127b0b2edcd3ee97534e2315a9589dcc5eacf17",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7329,27 +7953,27 @@
       }
     },
     {
-      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-      "previousInstanceKey": "b16fca5f91b57da738e8176beae98ad5469594df3976d61ef0245b603bd00847",
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "ba934676125b9f86c9bf4a4f29182b50e15d1117adbc6b5e70565b9e1694eb60",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/users/me/school/admins/[adminId]/route.ts",
-        "line": 4,
+        "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-due-boundary-adversarial.test.ts",
+        "line": 8,
         "column": 1,
         "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db/schema",
-        "resolvedTarget": "packages/db/src/schema/index.ts",
-        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "2945529f9ebf95d3ccc4b878e187b8f3cf97093cff2e36908f6241227ffcf477",
-        "owner": "marketing-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "65f3867718a992e236653e21de9a134783985668daa7c9e3f336d7ddab95884a",
+        "owner": "primary-advantage-platform",
+        "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
       }
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "b1be7af09bd9cc28141e137a4a2d4d8ef6b3fdd3257ae38041fc49f6bf102be7",
+      "previousInstanceKey": "bee62612a339ef97822971e133ba4c06c84adf31ee1270b7f94a960b21df2cbb",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7368,7 +7992,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "b4d88a57d0cc38b707cfb73cb073c770c21a02e6134be49ccc2a8b04ebef2483",
+      "previousInstanceKey": "bf504ef3211f1ed23b92fc391a20d6422e720961ba7d2cd3e99bd768bdc50b7f",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7386,46 +8010,8 @@
       }
     },
     {
-      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-      "previousInstanceKey": "b5aef7a5d2b56b18e3c754175829969e060842edcbee92e3237b5277143ee824",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/__tests__/classroomModel.last-activity.test.ts",
-        "line": 7,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "drizzle-orm",
-        "resolvedTarget": "external:drizzle-orm",
-        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "3044849a6d2dfeeb29c99602ff07a0ea811dfe0553d8bfea2239aee1f5f51f6e",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-      "previousInstanceKey": "b6da62192850b6ecd046417becfccb77b3508e11dcdf4348a86449b30d81a220",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/api/users/me/school/route.ts",
-        "line": 4,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db/schema",
-        "resolvedTarget": "packages/db/src/schema/index.ts",
-        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "2a80c06fef8eef5866427e74c168958611c025894bdeded3f3c5e6fce9cf69ae",
-        "owner": "marketing-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "b6fd35fb13703a9ac669ead3e127b0b2edcd3ee97534e2315a9589dcc5eacf17",
+      "previousInstanceKey": "bfca5d039cb46fe4c8acdec74905e424c01be78ad2c37e076d1ffe6f8f41be01",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7444,7 +8030,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "ba934676125b9f86c9bf4a4f29182b50e15d1117adbc6b5e70565b9e1694eb60",
+      "previousInstanceKey": "c097e8fd63718c9e7ffe92dc5046524545e0a83dc191b79eaa73e2e1375e979d",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7462,8 +8048,27 @@
       }
     },
     {
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "previousInstanceKey": "c1597db7630d32ea93be9ecbdd1b789055ee7821a127c81335aa065c67ef23ae",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/utils/__tests__/flashcard-game-submit.pglite.test.ts",
+        "line": 12,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "drizzle-orm",
+        "resolvedTarget": "external:drizzle-orm",
+        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+        "instanceKey": "2734d4f1662dcbf515af429c1ea03fb6545805a6d17440f8608a212ffe617bea",
+        "owner": "primary-advantage-platform",
+        "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+      }
+    },
+    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "bee62612a339ef97822971e133ba4c06c84adf31ee1270b7f94a960b21df2cbb",
+      "previousInstanceKey": "c367a903d5a1b1e849e0e9a0d8a459cb8c4586f735ad9b910aac760c6ff603e0",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7482,7 +8087,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "bf504ef3211f1ed23b92fc391a20d6422e720961ba7d2cd3e99bd768bdc50b7f",
+      "previousInstanceKey": "c6f4b7d46ef0f49a8389b69b43de242e7c20c4b560aa0e538de405d7b3f75277",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7495,101 +8100,6 @@
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
         "instanceKey": "6cdbf5cf3eceaf00236517db3fd555d08dbaa37113dca5653d87fb806a45096b",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "bfca5d039cb46fe4c8acdec74905e424c01be78ad2c37e076d1ffe6f8f41be01",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/sales-advantage/scripts/sales-curriculum-reconciliation.real-db.test.ts",
-        "line": 8,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "6e350d2a9f7588915342320d0c3390b51ed2b39e0f60a9fc5ec1ae9b4036d6c8",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "c097e8fd63718c9e7ffe92dc5046524545e0a83dc191b79eaa73e2e1375e979d",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/components/manage-tab.tsx",
-        "line": 17,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "7135aafc5f5f7b3ee2969578e81c4b57da9e249b5bc5aba7e6dfbb5a90b6fc25",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-      "previousInstanceKey": "c1597db7630d32ea93be9ecbdd1b789055ee7821a127c81335aa065c67ef23ae",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/__tests__/studentModel.security.test.ts",
-        "line": 3,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "drizzle-orm",
-        "resolvedTarget": "external:drizzle-orm",
-        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "3735f11e13bd35c8e2037b700c8d895ada5832dcc6ce70877381d1f3fac1b460",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "c367a903d5a1b1e849e0e9a0d8a459cb8c4586f735ad9b910aac760c6ff603e0",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/lessonModel.ts",
-        "line": 4,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "71ac2b2a2e63bfe5c9ec6d87c7a113686fe813e7c295299b22cf288cbbe5c5b8",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "c6f4b7d46ef0f49a8389b69b43de242e7c20c4b560aa0e538de405d7b3f75277",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/[locale]/(student)/student/games/story/page.tsx",
-        "line": 1,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "72af3f030af8b2a50e9311c2152b74b56bb4ea030cff24b3fcc5ecc6c44c232e",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -7620,14 +8130,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/[locale]/(student)/student/read/[articleId]/page.tsx",
-        "line": 20,
+        "sourcePath": "apps/sales-advantage/scripts/sales-curriculum-reconciliation.real-db.test.ts",
+        "line": 8,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "751ccbbb202cbc495446282adcbd694acc369cd5bb5ec06477f3404504f77fb2",
+        "instanceKey": "6e350d2a9f7588915342320d0c3390b51ed2b39e0f60a9fc5ec1ae9b4036d6c8",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -7639,14 +8149,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/reading-advantage/server/services/classroom-service.ts",
-        "line": 8,
+        "sourcePath": "apps/primary-advantage/components/manage-tab.tsx",
+        "line": 17,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "773eb4957565502a2ba385157841435f3a80a1c1e48eeb9a13f6653170754d7b",
+        "instanceKey": "7135aafc5f5f7b3ee2969578e81c4b57da9e249b5bc5aba7e6dfbb5a90b6fc25",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -7677,14 +8187,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/models/articleModel.ts",
-        "line": 140,
+        "sourcePath": "apps/primary-advantage/server/models/lessonModel.ts",
+        "line": 4,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "79f7086ce4aba342f2502f824e6735be521a965111d848609390bbcef64e3404",
+        "instanceKey": "71ac2b2a2e63bfe5c9ec6d87c7a113686fe813e7c295299b22cf288cbbe5c5b8",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
@@ -7715,6 +8225,101 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
+        "sourcePath": "apps/primary-advantage/app/[locale]/(student)/student/games/story/page.tsx",
+        "line": 1,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "72af3f030af8b2a50e9311c2152b74b56bb4ea030cff24b3fcc5ecc6c44c232e",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "d619a57bc6892d295ef81381a67a8f2152504d516ee40a02603a26dcad9b288d",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/app/[locale]/(student)/student/read/[articleId]/page.tsx",
+        "line": 20,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "751ccbbb202cbc495446282adcbd694acc369cd5bb5ec06477f3404504f77fb2",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "d72ebfd087c11974281b1e84b37cde9b932530d6473ab91f589a8343e9b899a2",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/reading-advantage/server/services/classroom-service.ts",
+        "line": 8,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "773eb4957565502a2ba385157841435f3a80a1c1e48eeb9a13f6653170754d7b",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "d7e87957a891f57269f72d4760dcc4389bbc6463c3436cc63e683e1e94e370ad",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/actions/__tests__/flashcard-dashboard-counts.test.ts",
+        "line": 10,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "793f27450fb3ec1fbb639fa25a1c2f43445b14ff08093cc779aa2732f5d70eb9",
+        "owner": "primary-advantage-platform",
+        "rationale": "Tests of the flashcard actions and routes import the schema and the query builder to seed and read an in-memory database. The flashcard action entry is a moved import line."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "da68768dceb7c858e9d3a5dc03d369131e732fccbf87e93dd9009b371c44d8ea",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/models/articleModel.ts",
+        "line": 140,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "79f7086ce4aba342f2502f824e6735be521a965111d848609390bbcef64e3404",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "db7f63e90c433176eb874e3f200b25ec7ed8262be6e6d22816e5fda24367d36a",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
         "sourcePath": "apps/primary-advantage/actions/lesson-attempts.ts",
         "line": 3,
         "column": 1,
@@ -7729,26 +8334,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "d619a57bc6892d295ef81381a67a8f2152504d516ee40a02603a26dcad9b288d",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/actions/flashcard.ts",
-        "line": 18,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "7b24205ee5f6c4fe709cba9f0b37f9e1dfee173fbef76555e115114c9b624595",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "d72ebfd087c11974281b1e84b37cde9b932530d6473ab91f589a8343e9b899a2",
+      "previousInstanceKey": "dcebd68fea64781e456b1fd5d8a0fce1bebec2073a28c1bc70de41f4b2e96313",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7763,82 +8349,6 @@
         "instanceKey": "7befe00312aa3c133126cfbd4d3d58efe5ff9755fabcd8d7abbfffd10c63b10b",
         "owner": "reading_standard_base_20261126",
         "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "d7e87957a891f57269f72d4760dcc4389bbc6463c3436cc63e683e1e94e370ad",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/lib/apk/challenge-dependencies.ts",
-        "line": 1,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "7c34f322824efcbcd2e2d78cfafb3643648bd78b5f0a0a769bd25cf7c25afb33",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "da68768dceb7c858e9d3a5dc03d369131e732fccbf87e93dd9009b371c44d8ea",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/server/utils/__tests__/role-sql.test.ts",
-        "line": 4,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "7c9c70c2684b84b0a5b2b973a8e35601a70cbc7e6e85b5e1b8450a00d3d447b9",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "db7f63e90c433176eb874e3f200b25ec7ed8262be6e6d22816e5fda24367d36a",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/actions/story-question.ts",
-        "line": 4,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "7cb30a2400c109cce8d658aca631648806d3a1c0bd93c76596ae71a2183221fb",
-        "owner": "sales-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "dcebd68fea64781e456b1fd5d8a0fce1bebec2073a28c1bc70de41f4b2e96313",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/lib/student-login/handlers.ts",
-        "line": 1,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "7d5c5c0ddfbcd1e08050f03fac36d3c186754da2cd8ee02773f25f72013bf69c",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
     {
@@ -7867,6 +8377,101 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
+        "sourcePath": "apps/primary-advantage/lib/apk/challenge-dependencies.ts",
+        "line": 1,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "7c34f322824efcbcd2e2d78cfafb3643648bd78b5f0a0a769bd25cf7c25afb33",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+      "previousInstanceKey": "e3141584965bce4e54fac6ed9ff3ee35ac63d00ac3d290cb85884ab182868140",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/models/__tests__/classroomModel.last-activity.test.ts",
+        "line": 7,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "drizzle-orm",
+        "resolvedTarget": "external:drizzle-orm",
+        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
+        "instanceKey": "3044849a6d2dfeeb29c99602ff07a0ea811dfe0553d8bfea2239aee1f5f51f6e",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "e422f0ef1e01240f5375a15b3a505fa303494af1aa5ea4e58349cab56924acd6",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/server/utils/__tests__/role-sql.test.ts",
+        "line": 4,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "7c9c70c2684b84b0a5b2b973a8e35601a70cbc7e6e85b5e1b8450a00d3d447b9",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "e76c00c3ef1116086323f00a461fdbeaa7a6b896a9b2bf25ed935ada3bcae316",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/actions/story-question.ts",
+        "line": 4,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "7cb30a2400c109cce8d658aca631648806d3a1c0bd93c76596ae71a2183221fb",
+        "owner": "sales-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "e7ea319b28e924845f61c8e0802c58b69dd97b1667377f695c05a83f7ea05f2a",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/lib/student-login/handlers.ts",
+        "line": 1,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db",
+        "resolvedTarget": "packages/db/src/index.ts",
+        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+        "instanceKey": "7d5c5c0ddfbcd1e08050f03fac36d3c186754da2cd8ee02773f25f72013bf69c",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
+      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
+      "previousInstanceKey": "e805bbcd6854bc15f61f1fb45dbc9c362909eaefbe0b3179a5e5cd6acfc1d238",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
         "sourcePath": "apps/primary-advantage/scripts/seed-demo.ts",
         "line": 19,
         "column": 1,
@@ -7880,27 +8485,8 @@
       }
     },
     {
-      "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-      "previousInstanceKey": "e3141584965bce4e54fac6ed9ff3ee35ac63d00ac3d290cb85884ab182868140",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/sales-advantage/scripts/sales-release-contract.real-db.test.ts",
-        "line": 3,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "drizzle-orm",
-        "resolvedTarget": "external:drizzle-orm",
-        "semanticKey": "e2209cd44a6e72855d9ac8cf54f02cc2475463e5d181deb65dc8dd449eaff1ed",
-        "instanceKey": "39fe198414e843194bfc134d9fcfe3270e53bbc0bfdfb195a89f029c6c8e8bea",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "e422f0ef1e01240f5375a15b3a505fa303494af1aa5ea4e58349cab56924acd6",
+      "previousInstanceKey": "e897e357867ef7cc8b02ffd45b56dc4dab4f9df3ab20c5ed2163d44a28f3aa98",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7919,7 +8505,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "e76c00c3ef1116086323f00a461fdbeaa7a6b896a9b2bf25ed935ada3bcae316",
+      "previousInstanceKey": "e90f9431e70093aac282f35c842bbeab66a837c5b662f7f0083e789e365b8e09",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7938,7 +8524,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "e7ea319b28e924845f61c8e0802c58b69dd97b1667377f695c05a83f7ea05f2a",
+      "previousInstanceKey": "eb03558ff0b7f16fa06e317711526a7dff325b678c7e8f0c0fdd1082c1b075fa",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7956,8 +8542,27 @@
       }
     },
     {
+      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+      "previousInstanceKey": "eccabd74386b76039f1f8a66ec5d154ed17c1f456d1fcdef2de01ea5d53138cd",
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/primary-advantage/app/api/users/me/school/admins/[adminId]/route.ts",
+        "line": 4,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db/schema",
+        "resolvedTarget": "packages/db/src/schema/index.ts",
+        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
+        "instanceKey": "2945529f9ebf95d3ccc4b878e187b8f3cf97093cff2e36908f6241227ffcf477",
+        "owner": "marketing-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
+      }
+    },
+    {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "e805bbcd6854bc15f61f1fb45dbc9c362909eaefbe0b3179a5e5cd6acfc1d238",
+      "previousInstanceKey": "ece99cc4fd275fbad4ad093187197d0ce1f2a7c2eb51bc25fea314332168cecb",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7976,7 +8581,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "e897e357867ef7cc8b02ffd45b56dc4dab4f9df3ab20c5ed2163d44a28f3aa98",
+      "previousInstanceKey": "ef5d5de669f503a6e1ba1f7cff91d341c04b05ed4b1a3107ed30cf5f9c252199",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -7995,7 +8600,7 @@
     },
     {
       "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "e90f9431e70093aac282f35c842bbeab66a837c5b662f7f0083e789e365b8e09",
+      "previousInstanceKey": "f3c0b1259708450407e6bee6d93492977165d77330b187a6774f99de537e0da8",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
@@ -8013,116 +8618,21 @@
       }
     },
     {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "eb03558ff0b7f16fa06e317711526a7dff325b678c7e8f0c0fdd1082c1b075fa",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "packages/auth/src/__tests__/credential-account.test.ts",
-        "line": 2,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "8ace2773b97e5634810aeecda111525b669b4eb7358cfa6b48be1d59e790d2e4",
-        "owner": "sales-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-      "previousInstanceKey": "eccabd74386b76039f1f8a66ec5d154ed17c1f456d1fcdef2de01ea5d53138cd",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/reading-advantage/__tests__/xp-authority/xp-no-transaction-guard.test.ts",
-        "line": 28,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db/schema",
-        "resolvedTarget": "packages/db/src/schema/index.ts",
-        "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "2fd49e2bdccd966b0912f9893c29cbbff4071559b8f2256957350917cf261c7e",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "ece99cc4fd275fbad4ad093187197d0ce1f2a7c2eb51bc25fea314332168cecb",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/workbooks/lib/repository.ts",
-        "line": 1,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "8b7f4184557e569a90ce4dbabd98ac05e1b52954fb2cc65a1fbb12ef29c8f554",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "ef5d5de669f503a6e1ba1f7cff91d341c04b05ed4b1a3107ed30cf5f9c252199",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/app/[locale]/teacher/quest/[questId]/live/page.tsx",
-        "line": 4,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "8c4b1b6c83c6d6be6fc67551e038e1df64cb215cba5e32c1aaada5e94ee7c045",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
-      "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-      "previousInstanceKey": "f3c0b1259708450407e6bee6d93492977165d77330b187a6774f99de537e0da8",
-      "entry": {
-        "schemaVersion": 1,
-        "ruleId": "DATABASE_BOUNDARY",
-        "domain": "database",
-        "sourcePath": "apps/primary-advantage/lib/primary-evidence-sql.ts",
-        "line": 2,
-        "column": 1,
-        "evidenceKind": "static-import",
-        "importSpecifier": "@reading-advantage/db",
-        "resolvedTarget": "packages/db/src/index.ts",
-        "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "8cf5f3fa16f18716844f6d4521d8742054b2e917ece47c0c488e1c967ff11335",
-        "owner": "primary-advantage-platform",
-        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
-      }
-    },
-    {
       "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
       "previousInstanceKey": "f4428fae5b45651c38ebe06fbb9f9878748dae4373c9f1b205b55c3fd84ba032",
       "entry": {
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/marketing/app/api/video/research-topics/route.ts",
-        "line": 25,
+        "sourcePath": "apps/primary-advantage/app/api/users/me/school/route.ts",
+        "line": 4,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db/schema",
         "resolvedTarget": "packages/db/src/schema/index.ts",
         "semanticKey": "e705202b9ac8ca74885a1afe3ac0e11f29180779e0ef824445c921faf8752eee",
-        "instanceKey": "3013b004a0478bc056b1fb0bd5882214b2ae18b9494697919696b65a39acde15",
-        "owner": "reading-advantage-platform",
+        "instanceKey": "2a80c06fef8eef5866427e74c168958611c025894bdeded3f3c5e6fce9cf69ae",
+        "owner": "marketing-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -8152,15 +8662,15 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/primary-advantage/components/stories/chapter-questions.tsx",
-        "line": 1,
+        "sourcePath": "packages/auth/src/__tests__/credential-account.test.ts",
+        "line": 2,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "92143f214e4b726c6d5199b7cc441ea1d1af55b951777fdd13f560d2f04bb2ba",
-        "owner": "primary-advantage-platform",
+        "instanceKey": "8ace2773b97e5634810aeecda111525b669b4eb7358cfa6b48be1d59e790d2e4",
+        "owner": "sales-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
@@ -8171,16 +8681,16 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/reading-advantage/__tests__/actions/submit-rating-xp-red.test.ts",
-        "line": 22,
+        "sourcePath": "apps/workbooks/lib/repository.ts",
+        "line": 1,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "92b25a344c6560d578cab0ee106d264911eb99e7ee2c2d9af90a96493b12b5d6",
-        "owner": "reading_standard_base_20261126",
-        "rationale": "Reading standard-base track keeps server-owned XP ledger and activity-log data access in app route and controller code; port to domain follows the repo migration plan. Reviewed on master merge 2026-12-06: review-a-b71e8b4-p510, final-acceptance-47634d1, phase-acceptance-47634d1-p5-r4."
+        "instanceKey": "8b7f4184557e569a90ce4dbabd98ac05e1b52954fb2cc65a1fbb12ef29c8f554",
+        "owner": "primary-advantage-platform",
+        "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
     },
     {
@@ -8209,14 +8719,14 @@
         "schemaVersion": 1,
         "ruleId": "DATABASE_BOUNDARY",
         "domain": "database",
-        "sourcePath": "apps/workbooks/lib/workbook-transaction.ts",
-        "line": 1,
+        "sourcePath": "apps/primary-advantage/app/[locale]/teacher/quest/[questId]/live/page.tsx",
+        "line": 4,
         "column": 1,
         "evidenceKind": "static-import",
         "importSpecifier": "@reading-advantage/db",
         "resolvedTarget": "packages/db/src/index.ts",
         "semanticKey": "680bc1ed31e8e098b970d8dbc7de2e00f9d290696f4e59bf3d2edba587064105",
-        "instanceKey": "93497a1fcd72621eff70c9a82701100c2681f6ac864ab1ef4ce5d57bf6fc661b",
+        "instanceKey": "8c4b1b6c83c6d6be6fc67551e038e1df64cb215cba5e32c1aaada5e94ee7c045",
         "owner": "primary-advantage-platform",
         "rationale": "Reviewed direct database match selected by DATABASE_BOUNDARY; migrate it into an approved ownership root."
       }
