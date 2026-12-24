@@ -53,6 +53,19 @@ afterEach(() => {
   restoreMock();
 });
 
+/** Renders the page with the real messages of one locale. */
+async function renderWithRealCopy(locale: string): Promise<void> {
+  const dict = REAL[locale]!;
+  vi.mocked(getScopedI18n).mockImplementation(() => {
+    const translator = ((key: string) =>
+      resolve(dict, key)) as Awaited<ReturnType<typeof getScopedI18n>>;
+
+    return Promise.resolve(translator);
+  });
+  const jsx = await TutorAdvantage({ params: Promise.resolve({ locale }) });
+  render(jsx);
+}
+
 describe("TutorAdvantage", () => {
   it("renders horizontal process flow", async () => {
     const jsx = await TutorAdvantage({ params: Promise.resolve({ locale: "en" }) });
@@ -148,19 +161,6 @@ describe("TutorAdvantage", () => {
 });
 
 describe("TutorAdvantage real-copy downline gate (D-17, AC-17)", () => {
-  /** Renders the page with the real messages of one locale. */
-  async function renderWithRealCopy(locale: string): Promise<void> {
-    const dict = REAL[locale]!;
-    vi.mocked(getScopedI18n).mockImplementation(() => {
-      const translator = ((key: string) =>
-        resolve(dict, key)) as Awaited<ReturnType<typeof getScopedI18n>>;
-
-      return Promise.resolve(translator);
-    });
-    const jsx = await TutorAdvantage({ params: Promise.resolve({ locale }) });
-    render(jsx);
-  }
-
   /** Fails on any downline wording, in English or Thai. */
   function expectNoDownline(step: string): void {
     const text = document.body.textContent ?? "";
@@ -186,6 +186,27 @@ describe("TutorAdvantage real-copy downline gate (D-17, AC-17)", () => {
         await user.click(button);
         expectNoDownline(`${locale} preset ${index + 1}`);
       }
+    });
+  }
+});
+
+describe("TutorAdvantage LINE buttons", () => {
+  const address = "https://lin.ee/5LRn0YM";
+  const labels = ["heroExtra.cta", "tutorRole.cta", "cta.buttons.register", "cta.buttons.apply"];
+
+  for (const locale of ["en", "th", "zh"] as const) {
+    it(`${locale}: the four buttons open the Tutor LINE address in a new tab`, async () => {
+      await renderWithRealCopy(locale);
+      const links = [...document.querySelectorAll(`a[href="${address}"]`)];
+
+      expect(links.map((link) => link.textContent?.trim())).toEqual(
+        labels.map((key) => resolve(REAL[locale]!, key)),
+      );
+      for (const link of links) {
+        expect(link).toHaveAttribute("target", "_blank");
+        expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      }
+      expect(document.querySelector('a[href="/contact"]')).toBeNull();
     });
   }
 });

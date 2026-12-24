@@ -25,7 +25,7 @@ const CALC_EN = {
   heading: "See how one month's commission works",
   description:
     "The calculator uses the same formula as our settlement system. Choose the price, your students, and your legs, and see the month. Every figure is an example, not a promise of income.",
-  volumeNote: "Volume is the class package price times the students who paid in the month.",
+  volumeNote: "Volume is the class package price times the students.",
   rateNote:
     "The rate starts near 40% on a small volume. It passes 50% at 20,000 baht and approaches 71% at very high volume.",
   payoutNote:
@@ -100,7 +100,7 @@ const CALC_TH = {
   heading: "ดูว่าค่าคอมมิชชันของหนึ่งเดือนคิดอย่างไร",
   description:
     "เครื่องคำนวณนี้ใช้สูตรเดียวกับระบบสรุปยอดของเรา เลือกราคา จำนวนนักเรียนของคุณเอง และจำนวนสาย แล้วดูยอดของเดือนนั้น ตัวเลขทุกตัวเป็นตัวอย่าง ไม่ใช่คำสัญญาเรื่องรายได้",
-  volumeNote: "ยอดรวม คือราคาแพ็กเกจคลาสคูณกับจำนวนนักเรียนที่จ่ายเงินในเดือนนั้น",
+  volumeNote: "ยอดรวม คือราคาแพ็กเกจคลาสคูณกับจำนวนนักเรียน",
   rateNote:
     "อัตราเริ่มต้นใกล้ 40% เมื่อยอดรวมยังน้อย ผ่าน 50% ที่ 20,000 บาท และเข้าใกล้ 71% เมื่อยอดรวมสูงมาก",
   payoutNote:
