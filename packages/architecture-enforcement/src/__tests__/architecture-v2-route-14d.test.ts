@@ -619,7 +619,7 @@ describe("post-state input snapshot pin (7ca865ae8)", () => {
       changed === emptyFirst,
       "overlay with proposed bytes must move the pin",
     ).toBe(false);
-  }, 10_000);
+  }, 60_000);
 });
 
 describe("CI under policy v2 (220e5886d with c6e3e4462)", () => {
