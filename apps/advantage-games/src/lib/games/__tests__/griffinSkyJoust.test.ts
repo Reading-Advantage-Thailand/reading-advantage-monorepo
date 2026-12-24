@@ -5,10 +5,20 @@ const mockVocabulary = [
   { term: 'the cat sits', translation: 'แมวนั่ง' },
 ];
 
+// Sentence pick, then x, y and direction for each enemy. The enemies are far apart.
+const fixedRngValues = [0, 0.1, 0.1, 0.9, 0.5, 0.5, 0.1, 0.9, 0.9, 0.9];
+
+function createState() {
+  let index = 0;
+  return createGriffinSkyJoustState(mockVocabulary, {
+    rng: () => fixedRngValues[index++ % fixedRngValues.length],
+  });
+}
+
 describe('griffinSkyJoust', () => {
   describe('createGriffinSkyJoustState', () => {
     it('should create initial state with vocabulary', () => {
-      const state = createGriffinSkyJoustState(mockVocabulary);
+      const state = createState();
       expect(state.status).toBe('start');
       expect(state.words).toEqual(['the', 'cat', 'sits']);
       expect(state.enemies.length).toBe(3);
@@ -22,7 +32,7 @@ describe('griffinSkyJoust', () => {
 
   describe('startGame', () => {
     it('should transition to playing phase', () => {
-      const state = createGriffinSkyJoustState(mockVocabulary);
+      const state = createState();
       const started = startGame(state);
       expect(started.status).toBe('playing');
     });
@@ -30,7 +40,7 @@ describe('griffinSkyJoust', () => {
 
   describe('flap', () => {
     it('should apply upward impulse and horizontal drift', () => {
-      let state = createGriffinSkyJoustState(mockVocabulary);
+      let state = createState();
       state = startGame(state);
       const flapped = flap(state, 1);
       expect(flapped.player.vy).toBe(GRIFFIN_SKY_JOUST_CONFIG.difficulties.medium.flapImpulse);
@@ -38,7 +48,7 @@ describe('griffinSkyJoust', () => {
     });
 
     it('should not flap if not playing', () => {
-      const state = createGriffinSkyJoustState(mockVocabulary);
+      const state = createState();
       const flapped = flap(state, 1);
       expect(flapped.player.vy).toBe(0);
     });
@@ -46,7 +56,7 @@ describe('griffinSkyJoust', () => {
 
   describe('tickGriffinSkyJoust', () => {
     it('should apply gravity to player', () => {
-      let state = createGriffinSkyJoustState(mockVocabulary);
+      let state = createState();
       state = startGame(state);
       const ticked = tickGriffinSkyJoust(state, 100); // 100ms
       expect(ticked.player.vy).toBeGreaterThan(0);
@@ -54,7 +64,7 @@ describe('griffinSkyJoust', () => {
     });
 
     it('should wrap around horizontally', () => {
-      let state = createGriffinSkyJoustState(mockVocabulary);
+      let state = createState();
       state = startGame(state);
       state.player.x = 10;
       state.player.vx = -200;
@@ -63,7 +73,7 @@ describe('griffinSkyJoust', () => {
     });
 
     it('should handle collision from above with correct word', () => {
-      let state = createGriffinSkyJoustState(mockVocabulary);
+      let state = createState();
       state = startGame(state);
       
       // Position player above first enemy
@@ -80,7 +90,7 @@ describe('griffinSkyJoust', () => {
     });
 
     it('should handle collision from above with wrong word', () => {
-      let state = createGriffinSkyJoustState(mockVocabulary);
+      let state = createState();
       state = startGame(state);
       
       // Position player above SECOND enemy (wrong order)
@@ -94,7 +104,7 @@ describe('griffinSkyJoust', () => {
     });
 
     it('should handle collision from below', () => {
-      let state = createGriffinSkyJoustState(mockVocabulary);
+      let state = createState();
       state = startGame(state);
       
       const targetEnemy = state.enemies[0];
@@ -106,7 +116,7 @@ describe('griffinSkyJoust', () => {
     });
 
     it('should trigger victory when all words collected', () => {
-      let state = createGriffinSkyJoustState(mockVocabulary);
+      let state = createState();
       state = startGame(state);
       state.targetIndex = 2; // Last word
       
@@ -120,7 +130,7 @@ describe('griffinSkyJoust', () => {
     });
 
     it('should trigger defeat when HP reach zero', () => {
-      let state = createGriffinSkyJoustState(mockVocabulary);
+      let state = createState();
       state = startGame(state);
       state.player.hp = 1;
       
@@ -135,7 +145,7 @@ describe('griffinSkyJoust', () => {
 
   describe('calculateXP', () => {
     it('should calculate XP with bonuses', () => {
-      const state = createGriffinSkyJoustState(mockVocabulary);
+      const state = createState();
       state.correctAnswers = 3;
       state.totalAttempts = 3;
       state.player.hp = 3;

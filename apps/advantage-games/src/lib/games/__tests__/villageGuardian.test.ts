@@ -3,6 +3,7 @@ import {
   tickVillageGuardian,
   calculateXP,
   type VillageGuardianState,
+  type VillageGuardianConfig,
 } from '../villageGuardian'
 import {
   VILLAGE_GUARDIAN_CONFIG,
@@ -18,6 +19,31 @@ const mockVocabulary = [
   { term: 'A dog runs', translation: 'Un chien court' },
   { term: 'The bird flies', translation: "L'oiseau vole" },
 ]
+
+// Sentence pick, villager jitter (6), villager shuffle (2), then monster direction, x and y.
+// The monster starts in the lower left corner, far from the knight and the villagers.
+const fixedRngValues = [0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.99, 0.99, 0, 0, 0.99]
+
+function createState(config: VillageGuardianConfig = {}) {
+  let index = 0
+  return createVillageGuardianState(mockVocabulary, {
+    rng: () => fixedRngValues[index++ % fixedRngValues.length],
+    ...config,
+  })
+}
+
+// Some game paths call Math.random directly and do not use config.rng.
+function useFixedMathRandom() {
+  let randomSpy: jest.SpyInstance
+
+  beforeEach(() => {
+    randomSpy = jest.spyOn(Math, 'random').mockReturnValue(0)
+  })
+
+  afterEach(() => {
+    randomSpy.mockRestore()
+  })
+}
 
 describe('villageGuardianConfig', () => {
   it('exports correct game dimensions', () => {
@@ -52,41 +78,41 @@ describe('createVillageGuardianState', () => {
   })
 
   it('creates state with default difficulty and opponent', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     expect(state.status).toBe('playing')
     expect(state.difficulty).toBe('normal')
     expect(state.opponentType).toBe('bandits')
   })
   it('creates state with custom difficulty', () => {
-    const state = createVillageGuardianState(mockVocabulary, { difficulty: 'hard' })
+    const state = createState({ difficulty: 'hard' })
     expect(state.difficulty).toBe('hard')
   })
   it('creates state with custom opponent type', () => {
-    const state = createVillageGuardianState(mockVocabulary, { opponentType: 'dragons' })
+    const state = createState({ opponentType: 'dragons' })
     expect(state.opponentType).toBe('dragons')
   })
   it('initializes knight at correct position', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     expect(state.knight.x).toBe(GAME_WIDTH / 2)
     expect(state.knight.y).toBe(100)
     expect(state.knight.lives).toBe(VILLAGE_GUARDIAN_CONFIG.initialLives)
   })
   it('spawns villagers based on word count', () => {
-    const state = createVillageGuardianState(mockVocabulary, { difficulty: 'easy' })
+    const state = createState({ difficulty: 'easy' })
     const diffConfig = getDifficultyConfig('easy')
     expect(state.villagers.length).toBe(Math.min(diffConfig.wordCount, state.words.length))
   })
   it('spawns one monster', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     expect(state.monsters.length).toBe(1)
   })
   it('initializes empty trail and collectedWords', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     expect(state.trail).toEqual([])
     expect(state.collectedWords).toEqual([])
   })
   it('sets correct timer based on difficulty', () => {
-    const state = createVillageGuardianState(mockVocabulary, { difficulty: 'hard' })
+    const state = createState({ difficulty: 'hard' })
     expect(state.timer).toBe(getTimerDuration('hard'))
     expect(state.maxTimer).toBe(getTimerDuration('hard'))
   })
@@ -94,44 +120,44 @@ describe('createVillageGuardianState', () => {
 
 describe('tickVillageGuardian', () => {
   it('returns same state when not playing', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const endedState = { ...state, status: 'victory' as const }
     const newState = tickVillageGuardian(endedState, 50)
     expect(newState).toBe(endedState)
   })
 
   it('decrements timer', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const newState = tickVillageGuardian(state, 100)
     expect(newState.timer).toBe(state.timer - 100)
   })
 
   it('sets defeat when timer reaches zero', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const lowTimerState = { ...state, timer: 50 }
     const newState = tickVillageGuardian(lowTimerState, 100)
     expect(newState.status).toBe('defeat')
   })
   it('increments game time', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const newState = tickVillageGuardian(state, 50)
     expect(newState.gameTime).toBe(50)
   })
   it('moves knight based on input', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const input = { dx: 1, dy: 0 }
     const newState = tickVillageGuardian(state, 100, input)
     expect(newState.knight.x).toBeGreaterThan(state.knight.x)
   })
   it('moves knight diagonally with normalized speed', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const input = { dx: 1, dy: 1 }
     const newState = tickVillageGuardian(state, 100, input)
     expect(newState.knight.x).toBeGreaterThan(state.knight.x)
     expect(newState.knight.y).toBeGreaterThan(state.knight.y)
   })
   it('keeps knight within bounds', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const cornerState = {
       ...state,
       knight: { ...state.knight, x: 10, y: 10 },
@@ -142,7 +168,7 @@ describe('tickVillageGuardian', () => {
     expect(newState.knight.y).toBeGreaterThanOrEqual(VILLAGE_GUARDIAN_CONFIG.knightSize / 2)
   })
   it('decreases invulnerability time', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const invincibleState = {
       ...state,
       knight: { ...state.knight, invulnerabilityTime: 500 },
@@ -153,7 +179,7 @@ describe('tickVillageGuardian', () => {
 })
 describe('villager collision mechanics', () => {
   it('collecting correct villager increments correctAnswers only, not wrongAnswers', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const targetVillager = state.villagers.find((v) => v.orderIndex === 0)!
     const stateWithKnightOnVillager: VillageGuardianState = {
       ...state,
@@ -170,7 +196,7 @@ describe('villager collision mechanics', () => {
   })
 
   it('collecting correct villager adds it to trail and collectedWords', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const targetVillager = state.villagers.find((v) => v.orderIndex === 0)!
     const stateWithKnightOnVillager: VillageGuardianState = {
       ...state,
@@ -182,7 +208,7 @@ describe('villager collision mechanics', () => {
   })
 
   it('touching wrong-order villager increments wrongAnswers and hides villager', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const wrongVillager = state.villagers.find((v) => v.orderIndex !== 0)
     if (!wrongVillager) return
     const stateWithKnightOnWrong: VillageGuardianState = {
@@ -197,7 +223,7 @@ describe('villager collision mechanics', () => {
   })
 
   it('touching wrong villager applies time penalty', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const wrongVillager = state.villagers.find((v) => v.orderIndex !== 0)
     if (!wrongVillager) return
     const stateWithKnightOnWrong: VillageGuardianState = {
@@ -211,8 +237,10 @@ describe('villager collision mechanics', () => {
 })
 
 describe('level progression (no victory state)', () => {
+  useFixedMathRandom()
+
   it('advances to level 2 when knight reaches sanctuary with full trail', () => {
-    const state = createVillageGuardianState(mockVocabulary, { difficulty: 'easy' })
+    const state = createState({ difficulty: 'easy' })
     const fullTrail = state.words.map((word, i) => ({
       id: `trail-${i}`,
       x: VILLAGE_GUARDIAN_CONFIG.sanctuaryPosition.x,
@@ -238,7 +266,7 @@ describe('level progression (no victory state)', () => {
   })
 
   it('adds an extra monster each level (up to max)', () => {
-    const state = createVillageGuardianState(mockVocabulary, { difficulty: 'easy' })
+    const state = createState({ difficulty: 'easy' })
     const fullTrail = state.words.map((word, i) => ({
       id: `trail-${i}`,
       x: VILLAGE_GUARDIAN_CONFIG.sanctuaryPosition.x,
@@ -261,7 +289,7 @@ describe('level progression (no victory state)', () => {
   })
 
   it('does not advance level when trail is not full', () => {
-    const state = createVillageGuardianState(mockVocabulary, { difficulty: 'easy' })
+    const state = createState({ difficulty: 'easy' })
     const partialTrail = [
       { id: 'trail-0', x: VILLAGE_GUARDIAN_CONFIG.sanctuaryPosition.x, y: VILLAGE_GUARDIAN_CONFIG.sanctuaryPosition.y, word: state.words[0], orderIndex: 0 },
     ]
@@ -280,25 +308,16 @@ describe('level progression (no victory state)', () => {
   })
 
   it('initializes with level 1', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     expect(state.level).toBe(1)
   })
 })
 
 describe('monster collision', () => {
-  let randomSpy: jest.SpyInstance;
-
-  beforeEach(() => {
-    randomSpy = jest.spyOn(Math, 'random').mockReturnValue(0);
-  });
-
-  afterEach(() => {
-    randomSpy.mockRestore();
-  });
+  useFixedMathRandom()
 
   it('knight loses a life when monster hits and trail is empty', () => {
-
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const stateWithMonsterOnKnight: VillageGuardianState = {
       ...state,
       trail: [],
@@ -310,7 +329,7 @@ describe('monster collision', () => {
   })
 
   it('monster hitting trail scatters villagers and resets trail', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     // Place knight and trail segment at the same location so updateTrail doesn't move segment away
     const knightX = state.knight.x
     const knightY = state.knight.y
@@ -333,7 +352,7 @@ describe('monster collision', () => {
   })
 
   it('knight gets invulnerability after monster scatters trail', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const knightX = state.knight.x
     const knightY = state.knight.y
     const trail = [
@@ -351,7 +370,7 @@ describe('monster collision', () => {
 
 describe('trail following', () => {
   it('trail segment moves toward knight position', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const trailState: VillageGuardianState = {
       ...state,
       trail: [{ id: 'seg-0', x: 100, y: 100, word: state.words[0], orderIndex: 0 }],
@@ -365,7 +384,7 @@ describe('trail following', () => {
 
 describe('monster movement', () => {
   it('goblin monsters chase the knight', () => {
-    const state = createVillageGuardianState(mockVocabulary, { opponentType: 'goblins' })
+    const state = createState({ opponentType: 'goblins' })
     const stateWithPositions: VillageGuardianState = {
       ...state,
       knight: { ...state.knight, x: 390, y: 350 },
@@ -376,7 +395,7 @@ describe('monster movement', () => {
   })
 
   it('dragon monsters chase the knight more aggressively', () => {
-    const state = createVillageGuardianState(mockVocabulary, { opponentType: 'dragons' })
+    const state = createState({ opponentType: 'dragons' })
     const stateWithPositions: VillageGuardianState = {
       ...state,
       knight: { ...state.knight, x: 390, y: 350 },
@@ -387,7 +406,7 @@ describe('monster movement', () => {
   })
 
   it('bandit monsters bounce off walls', () => {
-    const state = createVillageGuardianState(mockVocabulary, { opponentType: 'bandits' })
+    const state = createState({ opponentType: 'bandits' })
     const stateAtWall: VillageGuardianState = {
       ...state,
       monsters: [{ ...state.monsters[0], x: 5, y: 350, velocityX: -1, velocityY: 0 }],
@@ -398,8 +417,10 @@ describe('monster movement', () => {
 })
 
 describe('hiding villager behavior', () => {
+  useFixedMathRandom()
+
   it('hiding villager timer decrements each tick', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const villagerWithHide = state.villagers.map((v, i) =>
       i === 0 ? { ...v, hiding: true, hideTimer: 1000 } : v
     )
@@ -412,7 +433,7 @@ describe('hiding villager behavior', () => {
   })
 
   it('hiding villager becomes visible again when timer expires', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const villagerWithHide = state.villagers.map((v, i) =>
       i === 0 ? { ...v, hiding: true, hideTimer: 50 } : v
     )
@@ -427,7 +448,7 @@ describe('hiding villager behavior', () => {
 
 describe('calculateXP', () => {
   it('calculates base XP from correct answers', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const completedState = {
       ...state,
       correctAnswers: 5,
@@ -439,7 +460,7 @@ describe('calculateXP', () => {
   })
 
   it('adds accuracy bonus for 90%+ accuracy', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const highAccuracyState = {
       ...state,
       correctAnswers: 5,
@@ -449,7 +470,7 @@ describe('calculateXP', () => {
     expect(xp).toBeGreaterThanOrEqual(7)
   })
   it('caps XP at maxXP', () => {
-    const state = createVillageGuardianState(mockVocabulary)
+    const state = createState()
     const perfectState = {
       ...state,
       correctAnswers: 10,
