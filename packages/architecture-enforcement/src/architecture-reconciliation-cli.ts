@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   applyArchitectureReconciliation,
@@ -28,6 +30,8 @@ export interface ArchitectureReconciliationCliOptions {
   policyVersion?: ArchitecturePolicyVersion;
   /** Accountable owner and reviewed rationale for genuinely new entries. */
   newDebtMetadata?: NewDebtReviewMetadata;
+  /** Repository path of the review evidence file of a v2 baseline change. */
+  reviewEvidencePath?: string;
 }
 
 /** Replaceable command boundaries used by production and isolated tests. */
@@ -37,6 +41,7 @@ export interface ArchitectureReconciliationCliDependencies {
     preview: ArchitectureReconciliationPreview,
     expectedPlanHash: string,
     newDebtMetadata?: NewDebtReviewMetadata,
+    reviewEvidencePath?: string,
   ): Promise<ArchitectureReconciliationApplyResult>;
   /** Finds the containing repository root. */
   discoverRepositoryRoot(cwd: string): string;
@@ -45,11 +50,18 @@ export interface ArchitectureReconciliationCliDependencies {
     repoRoot: string,
     policyVersion?: ArchitecturePolicyVersion,
     newDebtMetadata?: NewDebtReviewMetadata,
+    reviewEvidencePath?: string,
   ): Promise<ArchitectureReconciliationPreview>;
   /** Writes one complete diagnostic to standard error. */
   writeStderr(value: string): void;
   /** Writes one complete result to standard output. */
   writeStdout(value: string): void;
+  /** Creates a new review request file and never replaces a file. */
+  writeReviewRequest?(
+    repoRoot: string,
+    path: string,
+    contents: string,
+  ): Promise<void>;
 }
 
 /** Discovers the containing git repository root. */
@@ -60,6 +72,17 @@ function discoverRepositoryRoot(cwd: string): string {
   }).trim();
 }
 
+/** Creates the folder and writes a review request to a new file. */
+async function writeReviewRequest(
+  repoRoot: string,
+  path: string,
+  contents: string,
+): Promise<void> {
+  const target = resolve(repoRoot, path);
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, contents, { encoding: "utf8", flag: "wx" });
+}
+
 /** Resolves production command dependencies without partial undefined values. */
 function resolveDependencies(
   overrides: Partial<ArchitectureReconciliationCliDependencies> | undefined,
@@ -67,27 +90,30 @@ function resolveDependencies(
   return {
     apply:
       overrides?.apply ??
-      ((preview, expectedPlanHash, newDebtMetadata) =>
+      ((preview, expectedPlanHash, newDebtMetadata, reviewEvidencePath) =>
         applyArchitectureReconciliation({
           preview,
           acknowledge: true,
           expectedReconciliationPlanHash: expectedPlanHash,
           ...(newDebtMetadata ? { newDebtMetadata } : {}),
+          ...(reviewEvidencePath ? { reviewEvidencePath } : {}),
         })),
     discoverRepositoryRoot:
       overrides?.discoverRepositoryRoot ?? discoverRepositoryRoot,
     preview:
       overrides?.preview ??
-      ((repoRoot, policyVersion, newDebtMetadata) =>
+      ((repoRoot, policyVersion, newDebtMetadata, reviewEvidencePath) =>
         previewArchitectureReconciliation({
           repoRoot,
           ...(policyVersion ? { policyVersion } : {}),
           ...(newDebtMetadata ? { newDebtMetadata } : {}),
+          ...(reviewEvidencePath ? { reviewEvidencePath } : {}),
         })),
     writeStderr:
       overrides?.writeStderr ?? ((value) => process.stderr.write(value)),
     writeStdout:
       overrides?.writeStdout ?? ((value) => process.stdout.write(value)),
+    writeReviewRequest: overrides?.writeReviewRequest ?? writeReviewRequest,
   };
 }
 
@@ -111,6 +137,7 @@ export function parseArchitectureReconciliationArguments(
   let policyVersion: ArchitecturePolicyVersion | undefined;
   let owner: string | undefined;
   let rationale: string | undefined;
+  let reviewEvidencePath: string | undefined;
   for (let index = 0; index < args.length; index += 1) {
     const argument = args[index];
     if (argument === "--acknowledge") {
@@ -143,6 +170,13 @@ export function parseArchitectureReconciliationArguments(
       if (!value) throw new Error("--repo-root requires a path");
       repoRoot = value;
       index += 1;
+    } else if (argument === "--review-evidence") {
+      const value = args[index + 1];
+      if (!value || value.startsWith("--")) {
+        throw new Error("--review-evidence requires a path");
+      }
+      reviewEvidencePath = value;
+      index += 1;
     } else if (argument === "--owner" || argument === "--rationale") {
       const value = args[index + 1];
       if (!value) throw new Error(`${argument} requires a value`);
@@ -170,6 +204,7 @@ export function parseArchitectureReconciliationArguments(
     repoRoot: repoRoot ?? discover(cwd),
     ...(policyVersion ? { policyVersion } : {}),
     ...(owner && rationale ? { newDebtMetadata: { owner, rationale } } : {}),
+    ...(reviewEvidencePath ? { reviewEvidencePath } : {}),
   };
 }
 
@@ -214,11 +249,16 @@ export async function runArchitectureReconciliationCli(
     cwd,
     dependencies.discoverRepositoryRoot,
   );
-  const newDebtMetadata = options.newDebtMetadata;
+  const { newDebtMetadata, reviewEvidencePath } = options;
+  // Without the option, preview and apply keep their three arguments.
+  const evidenceArgument: [string?] = reviewEvidencePath
+    ? [reviewEvidencePath]
+    : [];
   const preview = await dependencies.preview(
     options.repoRoot,
     options.policyVersion,
     newDebtMetadata,
+    ...evidenceArgument,
   );
   if (!options.acknowledge) {
     const result = {
@@ -230,6 +270,18 @@ export async function runArchitectureReconciliationCli(
         ? `${JSON.stringify(result, null, 2)}\n`
         : formatHuman(result.state, result.summary),
     );
+    const request = preview.reviewRequest;
+    if (reviewEvidencePath && request) {
+      await dependencies.writeReviewRequest!(
+        options.repoRoot,
+        reviewEvidencePath,
+        `${JSON.stringify(request, null, 2)}\n`,
+      );
+      dependencies.writeStderr(
+        `Architecture reconciliation preview wrote the review request ${reviewEvidencePath} (additions=${request.baselineAdditions.length}, removals=${request.baselineRemovals.length}, renames=${request.baselineRenames.length}); have it reviewed, then run the preview again.\n`,
+      );
+      return 1;
+    }
     dependencies.writeStderr(
       "Architecture reconciliation preview wrote nothing; review the plan hash and rerun with explicit acknowledgement.\n",
     );
@@ -239,6 +291,7 @@ export async function runArchitectureReconciliationCli(
     preview,
     options.expectedPlanHash!,
     newDebtMetadata,
+    ...evidenceArgument,
   );
   if (applied.transactionOutcome.state === "not-acknowledged") {
     throw new Error(

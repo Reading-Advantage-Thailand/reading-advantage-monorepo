@@ -158,6 +158,16 @@ async function createFamilyFixture(): Promise<string> {
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, await readFile(resolve(REPO_ROOT, path), "utf8"));
   }
+  // The committed manifest can hold a review record whose evidence file is
+  // not part of this copied family. The fixture keeps reviews empty; the
+  // review subject excludes reviews, so it stays bound.
+  const manifestPath = resolve(repoRoot, V2_MANIFEST);
+  const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as Record<
+    string,
+    unknown
+  >;
+  manifest.reviews = [];
+  await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   return repoRoot;
 }
 

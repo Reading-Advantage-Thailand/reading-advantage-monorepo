@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 import {
   analyzeArchitectureSources,
@@ -45,7 +45,10 @@ import {
   type AnalyzerReconciliationValidationSummary,
   type ValidateAnalyzerReconciliationInput,
 } from "./reconciliation-manifest.js";
-import type { ArchitectureBaselines } from "./ratchet.js";
+import type {
+  ArchitectureBaselines,
+  ArchitectureComparison,
+} from "./ratchet.js";
 import { compareStableStrings } from "./stable-order.js";
 import type {
   ArchitecturePolicyStatus,
@@ -62,11 +65,15 @@ import {
 } from "./workspace-resolution.js";
 import { V1_ARTIFACT_BINDINGS } from "./v1-validation.js";
 import {
+  BASELINE_CHANGE_EVIDENCE_PATH_PATTERN,
   computeAnalyzerInputSnapshotWithOverlay,
   computeV2ManifestReviewSubjectSha256,
+  decodeReviewEvidence,
+  parseBaselineChangeReviewEvidence,
   validateAnalyzerReconciliationManifestV2,
   validateAnalyzerReconciliationManifestV2Sync,
   V2_TENANT_REGISTRY_EXCEPTION_ID,
+  type BaselineChangeReviewEvidence,
 } from "./v2-manifest-validation.js";
 import { checkArchitectureRepository } from "./architecture-check.js";
 import {
@@ -146,6 +153,18 @@ export interface ArchitectureReconciliationSummary {
   counts: ArchitectureReconciliationCounts;
 }
 
+/** Difference between the committed list and the list that a write proposes. */
+type BaselineChange = Pick<
+  BaselineChangeReviewEvidence,
+  "baselineAdditions" | "baselineRemovals" | "baselineRenames"
+>;
+
+/** Pending evidence file that a reviewer fills in before the write. */
+export type BaselineChangeReviewRequest = Omit<
+  BaselineChangeReviewEvidence,
+  "result"
+> & { result: "pending" };
+
 /** Complete preview retained for exact acknowledged application. */
 export interface ArchitectureReconciliationPreview {
   /** Version of the preview contract. */
@@ -168,6 +187,8 @@ export interface ArchitectureReconciliationPreview {
   policyVersion?: ArchitecturePolicyVersion;
   /** Committed lifecycle status used by policy-aware v2. */
   policyStatus?: ArchitecturePolicyStatus;
+  /** Request to review a change that has no evidence file yet. */
+  reviewRequest?: BaselineChangeReviewRequest;
 }
 
 /** Replaceable orchestration boundaries used by production and isolated tests. */
@@ -207,6 +228,8 @@ export interface ArchitectureReconciliationDependencies {
   previewTransaction: typeof previewRepositoryFileTransaction;
   /** Applies the exact generic file transaction after wrapper validation. */
   applyTransaction: typeof applyRepositoryFileTransaction;
+  /** Reads the commit id of HEAD, which review evidence must name. */
+  readHeadCommit(repoRoot: string): string;
 }
 
 /** Inputs accepted by the mutation-free reconciliation preview. */
@@ -219,6 +242,8 @@ export interface PreviewArchitectureReconciliationOptions {
   dependencies?: Partial<ArchitectureReconciliationDependencies>;
   /** Optional accountable owner and rationale for genuinely new entries. */
   newDebtMetadata?: NewDebtReviewMetadata;
+  /** Repository path of the review evidence file of a v2 baseline change. */
+  reviewEvidencePath?: string;
 }
 
 /** Inputs accepted by the explicitly acknowledged reconciliation apply. */
@@ -233,6 +258,8 @@ export interface ApplyArchitectureReconciliationOptions {
   dependencies?: Partial<ArchitectureReconciliationDependencies>;
   /** Optional accountable owner and rationale for genuinely new entries. */
   newDebtMetadata?: NewDebtReviewMetadata;
+  /** Repository path of the review evidence file of a v2 baseline change. */
+  reviewEvidencePath?: string;
 }
 
 /** Result of applying or declining the exact reconciliation preview. */
@@ -296,6 +323,14 @@ function listTrackedArchitectureInputPaths(
   ].sort(compareStableStrings);
 }
 
+/** Reads the commit id of HEAD. */
+function readHeadCommit(repoRoot: string): string {
+  return execFileSync("git", ["rev-parse", "HEAD"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  }).trim();
+}
+
 /** Resolves complete dependency defaults without allowing undefined functions. */
 function resolveDependencies(
   overrides: Partial<ArchitectureReconciliationDependencies> | undefined,
@@ -331,6 +366,7 @@ function resolveDependencies(
       overrides?.previewTransaction ?? previewRepositoryFileTransaction,
     applyTransaction:
       overrides?.applyTransaction ?? applyRepositoryFileTransaction,
+    readHeadCommit: overrides?.readHeadCommit ?? readHeadCommit,
   };
 }
 
@@ -729,11 +765,114 @@ function stagedDeltaAgainstV1(
   return { additions, removals, renames };
 }
 
+/** Selects the complete entries of one comparison, in its order. */
+function baselineChange(
+  comparison: ArchitectureComparison,
+  committed: ArchitectureBaselines,
+  updated: ArchitectureBaselines,
+): BaselineChange {
+  const byInstance = (
+    baselines: ArchitectureBaselines,
+  ): Map<string, BaselineEntry> =>
+    new Map(
+      [...baselines.database.entries, ...baselines.provider.entries].map(
+        (entry) => [entry.instanceKey, entry],
+      ),
+    );
+  const before = byInstance(committed);
+  const after = byInstance(updated);
+  return {
+    baselineAdditions: comparison.additions.map(
+      (finding) => after.get(finding.instanceKey)!,
+    ),
+    baselineRemovals: comparison.removals.map(
+      (finding) => before.get(finding.instanceKey)!,
+    ),
+    baselineRenames: comparison.renames.map((rename) => ({
+      previous: before.get(rename.previousInstanceKey)!,
+      entry: after.get(rename.currentInstanceKey)!,
+    })),
+  };
+}
+
+/**
+ * Selects the staged review records of one v2 preview.
+ * @param input Committed records, proposed change, and optional evidence path.
+ * @returns The records to stage, and a request when the change needs a review.
+ * @throws When the evidence file does not accept exactly this change at HEAD.
+ */
+async function stageBaselineChangeReview(input: {
+  repoRoot: string;
+  dependencies: ArchitectureReconciliationDependencies;
+  committedReviews: unknown;
+  change: BaselineChange;
+  v2Artifacts: BaselineChangeReviewEvidence["v2Artifacts"];
+  reviewEvidencePath?: string;
+}): Promise<{
+  reviews: unknown;
+  reviewRequest?: BaselineChangeReviewRequest;
+}> {
+  const { change, v2Artifacts, reviewEvidencePath } = input;
+  if (Object.values(change).every((records) => records.length === 0)) {
+    return { reviews: input.committedReviews };
+  }
+  const head = input.dependencies.readHeadCommit(input.repoRoot);
+  if (
+    reviewEvidencePath === undefined ||
+    !existsSync(resolve(input.repoRoot, reviewEvidencePath))
+  ) {
+    return {
+      reviews: [],
+      reviewRequest: {
+        role: "baseline-change",
+        maker: "",
+        reviewer: "",
+        result: "pending",
+        reviewedCommit: head,
+        v1ManifestSha256: V1_MANIFEST_SHA256,
+        v2Artifacts,
+        ...change,
+      },
+    };
+  }
+  // The file adapter returns decoded text, so it cannot show invalid bytes.
+  const source = decodeReviewEvidence(
+    readFileSync(resolve(input.repoRoot, reviewEvidencePath)),
+  );
+  const evidence = parseBaselineChangeReviewEvidence(source);
+  if (evidence.reviewedCommit !== head) {
+    throw new Error("Review evidence is invalid: it names another commit");
+  }
+  const reviewed = {
+    v2Artifacts: evidence.v2Artifacts,
+    baselineAdditions: evidence.baselineAdditions,
+    baselineRemovals: evidence.baselineRemovals,
+    baselineRenames: evidence.baselineRenames,
+  };
+  if (canonicalJson(reviewed) !== canonicalJson({ v2Artifacts, ...change })) {
+    throw new Error("Review evidence is invalid: it names another change");
+  }
+  return {
+    reviews: [
+      {
+        role: evidence.role,
+        reviewer: evidence.reviewer,
+        result: evidence.result,
+        evidencePath: reviewEvidencePath,
+        evidenceSha256: textSha256(source),
+        v1ManifestSha256: evidence.v1ManifestSha256,
+        v2Artifacts,
+      },
+    ],
+  };
+}
+
 async function previewV2ArchitectureReconciliation(input: {
   repoRoot: string;
   dependencies: ArchitectureReconciliationDependencies;
   selection: ReturnType<typeof selectArchitecturePolicy>;
   newDebtMetadata?: NewDebtReviewMetadata;
+  reviewEvidencePath?: string;
 }): Promise<ArchitectureReconciliationPreview> {
   const manifestSource = await readRepositoryFile(
     input.repoRoot,
@@ -802,20 +941,36 @@ async function previewV2ArchitectureReconciliation(input: {
   const delta = stagedDeltaAgainstV1(v1Anchor, updated);
   const serializedDatabase = serializeArchitectureBaseline(updated.database);
   const serializedProvider = serializeArchitectureBaseline(updated.provider);
+  const v2Artifacts = manifest.v2Artifacts.map((reference) => {
+    if (reference.path === V2_RECONCILIATION_DESTINATION_PATHS[2]) {
+      return { ...reference, sha256: textSha256(serializedDatabase) };
+    }
+    if (reference.path === V2_RECONCILIATION_DESTINATION_PATHS[3]) {
+      return { ...reference, sha256: textSha256(serializedProvider) };
+    }
+    return reference;
+  });
+  const review = await stageBaselineChangeReview({
+    repoRoot: input.repoRoot,
+    dependencies: input.dependencies,
+    committedReviews: manifest.reviews,
+    change: baselineChange(
+      report.comparison!,
+      { database: databaseBaseline, provider: providerBaseline },
+      updated,
+    ),
+    v2Artifacts,
+    ...(input.reviewEvidencePath !== undefined
+      ? { reviewEvidencePath: input.reviewEvidencePath }
+      : {}),
+  });
   const newManifest: Record<string, unknown> = {
     ...manifest,
+    reviews: review.reviews,
     baselineAdditions: delta.additions,
     baselineRemovals: delta.removals,
     baselineRenames: delta.renames,
-    v2Artifacts: manifest.v2Artifacts.map((reference) => {
-      if (reference.path === V2_RECONCILIATION_DESTINATION_PATHS[2]) {
-        return { ...reference, sha256: textSha256(serializedDatabase) };
-      }
-      if (reference.path === V2_RECONCILIATION_DESTINATION_PATHS[3]) {
-        return { ...reference, sha256: textSha256(serializedProvider) };
-      }
-      return reference;
-    }),
+    v2Artifacts,
   };
   const proposedSnapshot = await computeAnalyzerInputSnapshotWithOverlay(
     input.repoRoot,
@@ -904,6 +1059,7 @@ async function previewV2ArchitectureReconciliation(input: {
     summary,
     policyVersion: "v2",
     policyStatus: input.selection.status,
+    ...(review.reviewRequest ? { reviewRequest: review.reviewRequest } : {}),
   };
 }
 
@@ -916,6 +1072,15 @@ export async function previewArchitectureReconciliation(
   options: PreviewArchitectureReconciliationOptions,
 ): Promise<ArchitectureReconciliationPreview> {
   const dependencies = resolveDependencies(options.dependencies);
+  const { reviewEvidencePath } = options;
+  if (
+    reviewEvidencePath !== undefined &&
+    !BASELINE_CHANGE_EVIDENCE_PATH_PATTERN.test(reviewEvidencePath)
+  ) {
+    throw new Error(
+      `Review evidence path is not allowed: ${reviewEvidencePath}`,
+    );
+  }
   const policy = await validateCommittedPolicyForReconciliation(
     options.repoRoot,
     options.policyVersion,
@@ -928,6 +1093,7 @@ export async function previewArchitectureReconciliation(
       ...(options.newDebtMetadata
         ? { newDebtMetadata: options.newDebtMetadata }
         : {}),
+      ...(reviewEvidencePath !== undefined ? { reviewEvidencePath } : {}),
     });
   }
   const manifestSource = await readRepositoryFile(
@@ -1291,6 +1457,9 @@ export async function applyArchitectureReconciliation(
       : {}),
     ...(options.newDebtMetadata
       ? { newDebtMetadata: options.newDebtMetadata }
+      : {}),
+    ...(options.reviewEvidencePath !== undefined
+      ? { reviewEvidencePath: options.reviewEvidencePath }
       : {}),
     dependencies,
   });
