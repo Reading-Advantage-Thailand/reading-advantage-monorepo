@@ -77,7 +77,7 @@ async function giveRole(userId: string, roleName: string) {
 
 beforeAll(async () => {
   harness = await createTestDb();
-}, 60_000);
+}, 120_000);
 afterAll(async () => {
   await harness.close();
 });

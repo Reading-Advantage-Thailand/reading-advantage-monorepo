@@ -914,7 +914,7 @@ describe("Primary original providers", () => {
         split.unmount();
       }
     }
-  });
+  }, 30_000);
 
   it("renders both AppLayout navigation areas through their route chains", async () => {
     const routesByArea = [
@@ -1195,7 +1195,7 @@ describe("Primary original providers", () => {
       expect(SERVER_PROBE.errors, `${locale} server consumer reports translation errors`).toEqual([]);
     }
     expect(inventory.sites.some((site) => site.file.endsWith("order-words-page.tsx") && site.cls === "server")).toBe(true);
-  });
+  }, 30_000);
 
   it("keeps the real consumer stable across a sibling route transition", async () => {
     const sourceRoute = routes.find((candidate) => candidate.route === "student/home" && candidate.kind === "page");

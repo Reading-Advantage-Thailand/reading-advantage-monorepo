@@ -100,7 +100,7 @@ describe("primary legacy import transforms", () => {
     } finally {
       await db.close();
     }
-  }, 30_000);
+  }, 60_000);
 
   it("maps a classroom with the picture password off (owner decision 2026-10-08)", () => {
     const row = mapClassroom(

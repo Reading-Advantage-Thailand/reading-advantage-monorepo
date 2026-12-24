@@ -1355,7 +1355,7 @@
   },
   "VocabularyPage": {
     "vocabularyCard": "词汇卡",
-    "description": "使用间隔重复法复习词汇并扩展语言技能",
+    "description": "复习词汇并扩展语言技能",
     "translationLanguageDescription": "定义将以此语言显示"
   },
   "AuthPage": {
@@ -1903,7 +1903,7 @@
       "sorcerer-ziggurat": "按每个句子中单词的顺序，一块一块踩着符文方块爬上阶梯金字塔，点亮塔顶的水晶。",
       "spellweavers-run": "在魔法之路上奔跑，按顺序选出写着句子下一个单词的发光球，念完整个句子的咒语。",
       "storm-castle-tower": "爬上城堡塔楼，按句子中单词的顺序打开单词窗户，避开落下的热油和石头。",
-      "typing-duel": "逐个字母输入你收藏的单词，击倒林间小路上的敌人。",
+      "typing-duel": "逐个字母输入已保存的单词，击倒林间小路上的敌人。",
       "village-guardian": "按句子中单词的顺序呼唤村民，保护他们不被强盗和哥布林抓走，再带他们进谷仓。"
     }
   },
@@ -2878,7 +2878,7 @@
     "loadError": "我们无法加载游戏。",
     "loadErrorHint": "请检查网络连接，然后再试一次。",
     "storyLink": "单词冒险",
-    "storyLinkDescription": "用你在阅读中保存的单词玩 3D 游戏。",
+    "storyLinkDescription": "用你读到的单词玩 3D 游戏。",
     "challengePanel": {
       "title": "班级挑战",
       "tryAgain": "重试",
@@ -2902,14 +2902,14 @@
   },
   "StoryGames": {
     "title": "单词冒险",
-    "description": "用你在阅读中保存的单词和句子玩 3D 游戏。旧手机会玩 2D 版本。",
+    "description": "用你读到的单词和句子玩 3D 游戏。旧手机会玩 2D 版本。",
     "chooseGame": "选择一个游戏",
-    "loading": "正在加载你保存的单词…",
-    "loadError": "无法加载你保存的单词。请稍后再试。",
+    "loading": "正在加载已保存的单词…",
+    "loadError": "无法加载已保存的单词。请稍后再试。",
     "saved": "这组练习有来自你阅读的 {words, plural, other {# 个单词}}和 {sentences, plural, other {# 个句子}}。",
-    "needWords": "{count, plural, other {再保存 # 个单词就能玩。}}",
+    "needWords": "{count, plural, other {还差 # 个单词就能玩。}}",
     "needSentences": "{count, plural, other {再保存 # 个句子就能玩。}}",
-    "readMore": "阅读并保存更多单词",
+    "readMore": "阅读更多故事",
     "flat": "2D 模式（旧手机）",
     "save": {
       "saving": "正在保存你的成绩…",
@@ -3646,14 +3646,14 @@
   },
   "Flashcards": {
     "vocabularyTitle": "我的单词",
-    "vocabularySubtitle": "练习你从故事中保存的单词。",
+    "vocabularySubtitle": "练习你读过的故事里的单词。",
     "sentencesTitle": "我的句子",
     "sentencesSubtitle": "练习你从故事中保存的句子。",
     "practiceTabs": "练习类型",
     "loadError": "我们无法加载你的卡片。",
     "loadErrorHint": "请检查网络连接，然后再试一次。",
-    "vocabularyEmpty": "还没有保存单词",
-    "vocabularyEmptyHint": "读一个故事并保存新单词。它们会显示在这里供你练习。",
+    "vocabularyEmpty": "这里还没有单词",
+    "vocabularyEmptyHint": "完成一节课，或者答完一个故事或一个章节的所有问题。新单词会显示在这里供你练习。",
     "sentencesEmpty": "还没有保存句子",
     "sentencesEmptyHint": "读一个故事并保存句子。它们会显示在这里供你练习。",
     "findStory": "找一个故事"

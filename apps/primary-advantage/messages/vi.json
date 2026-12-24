@@ -1355,7 +1355,7 @@
   },
   "VocabularyPage": {
     "vocabularyCard": "Thẻ từ vựng",
-    "description": "Ôn tập từ vựng và mở rộng kỹ năng ngôn ngữ với phương pháp lặp lại ngắt quãng",
+    "description": "Ôn tập từ vựng và mở rộng kỹ năng ngôn ngữ",
     "translationLanguageDescription": "Định nghĩa sẽ được hiển thị bằng ngôn ngữ này"
   },
   "AuthPage": {
@@ -1903,7 +1903,7 @@
       "sorcerer-ziggurat": "Leo lên tháp bậc thang từng khối rune một, theo thứ tự của mỗi câu, và thắp sáng viên pha lê trên đỉnh.",
       "spellweavers-run": "Chạy trên con đường phép thuật và chọn quả cầu phát sáng có từ tiếp theo của câu, theo thứ tự, để niệm cả câu.",
       "storm-castle-tower": "Leo lên tháp lâu đài, mở các cửa sổ từ theo thứ tự các từ trong câu, và tránh dầu và đá rơi xuống.",
-      "typing-duel": "Gõ từng chữ cái của từ bạn đã lưu để đánh bại kẻ địch trên con đường rừng.",
+      "typing-duel": "Gõ từng chữ cái của từ đã lưu để đánh bại kẻ địch trên con đường rừng.",
       "village-guardian": "Gọi dân làng theo thứ tự các từ trong câu, bảo vệ họ khỏi bọn cướp và yêu tinh, rồi dẫn họ vào chuồng."
     }
   },
@@ -2878,7 +2878,7 @@
     "loadError": "Chúng mình không tải được các trò chơi.",
     "loadErrorHint": "Hãy kiểm tra kết nối internet rồi thử lại.",
     "storyLink": "Phiêu lưu từ vựng",
-    "storyLinkDescription": "Chơi trò chơi 3D với các từ bạn đã lưu khi đọc.",
+    "storyLinkDescription": "Chơi trò chơi 3D với các từ bạn gặp khi đọc.",
     "challengePanel": {
       "title": "Thử thách của lớp",
       "tryAgain": "Thử lại",
@@ -2902,14 +2902,14 @@
   },
   "StoryGames": {
     "title": "Phiêu lưu từ vựng",
-    "description": "Chơi trò chơi 3D với các từ và câu bạn đã lưu khi đọc. Điện thoại cũ sẽ chơi bản 2D.",
+    "description": "Chơi trò chơi 3D với các từ và câu bạn gặp khi đọc. Điện thoại cũ sẽ chơi bản 2D.",
     "chooseGame": "Chọn một trò chơi",
-    "loading": "Đang tải các từ bạn đã lưu…",
-    "loadError": "Không tải được các từ bạn đã lưu. Hãy thử lại sau.",
+    "loading": "Đang tải các từ đã lưu của bạn…",
+    "loadError": "Không tải được các từ đã lưu của bạn. Hãy thử lại sau.",
     "saved": "Bộ luyện tập này có {words, plural, other {# từ}} và {sentences, plural, other {# câu}} từ phần đọc của bạn.",
-    "needWords": "{count, plural, other {Hãy lưu thêm # từ để chơi.}}",
+    "needWords": "{count, plural, other {Cần thêm # từ để chơi.}}",
     "needSentences": "{count, plural, other {Hãy lưu thêm # câu để chơi.}}",
-    "readMore": "Đọc và lưu thêm từ",
+    "readMore": "Đọc thêm truyện",
     "flat": "Chế độ 2D (điện thoại cũ)",
     "save": {
       "saving": "Đang lưu kết quả của bạn…",
@@ -3646,14 +3646,14 @@
   },
   "Flashcards": {
     "vocabularyTitle": "Từ của tôi",
-    "vocabularySubtitle": "Luyện tập các từ bạn đã lưu từ truyện.",
+    "vocabularySubtitle": "Luyện tập các từ trong những truyện bạn đã đọc.",
     "sentencesTitle": "Câu của tôi",
     "sentencesSubtitle": "Luyện tập các câu bạn đã lưu từ truyện.",
     "practiceTabs": "Loại luyện tập",
     "loadError": "Chúng mình không tải được các thẻ của bạn.",
     "loadErrorHint": "Hãy kiểm tra kết nối internet rồi thử lại.",
-    "vocabularyEmpty": "Chưa lưu từ nào",
-    "vocabularyEmptyHint": "Hãy đọc một truyện và lưu từ mới. Các từ sẽ hiện ở đây để luyện tập.",
+    "vocabularyEmpty": "Chưa có từ nào ở đây",
+    "vocabularyEmptyHint": "Hãy hoàn thành một bài học, hoặc trả lời hết câu hỏi của một truyện hay một chương. Từ mới sẽ hiện ở đây để luyện tập.",
     "sentencesEmpty": "Chưa lưu câu nào",
     "sentencesEmptyHint": "Hãy đọc một truyện và lưu các câu. Các câu sẽ hiện ở đây để luyện tập.",
     "findStory": "Tìm một truyện"

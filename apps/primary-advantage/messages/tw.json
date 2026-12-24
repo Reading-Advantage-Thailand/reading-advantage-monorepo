@@ -1355,7 +1355,7 @@
   },
   "VocabularyPage": {
     "vocabularyCard": "詞彙卡",
-    "description": "使用間隔重複法複習詞彙並擴展語言技能",
+    "description": "複習詞彙並擴展語言技能",
     "translationLanguageDescription": "定義將以此語言顯示"
   },
   "AuthPage": {
@@ -1903,7 +1903,7 @@
       "sorcerer-ziggurat": "按照每個句子中單字的順序，一塊一塊踩著符文方塊爬上階梯金字塔，點亮塔頂的水晶。",
       "spellweavers-run": "在魔法之路上奔跑，按順序選出寫著句子下一個單字的發光球，唸完整個句子的咒語。",
       "storm-castle-tower": "爬上城堡塔樓，按照句子中單字的順序打開單字窗戶，避開落下的熱油和石頭。",
-      "typing-duel": "逐個字母輸入你收藏的單字，擊倒林間小路上的敵人。",
+      "typing-duel": "逐個字母輸入你的單字，擊倒林間小路上的敵人。",
       "village-guardian": "按照句子中單字的順序呼喚村民，保護他們不被強盜和哥布林抓走，再帶他們進穀倉。"
     }
   },
@@ -2878,7 +2878,7 @@
     "loadError": "無法載入遊戲。",
     "loadErrorHint": "請檢查網路連線，然後再試一次。",
     "storyLink": "單字大冒險",
-    "storyLinkDescription": "用你從閱讀中收藏的單字玩 3D 遊戲。",
+    "storyLinkDescription": "用你讀到的單字玩 3D 遊戲。",
     "challengePanel": {
       "title": "班級挑戰",
       "tryAgain": "重試",
@@ -2902,14 +2902,14 @@
   },
   "StoryGames": {
     "title": "單字大冒險",
-    "description": "用你從閱讀中收藏的單字和句子玩 3D 遊戲。較舊的手機會玩 2D 版本。",
+    "description": "用你讀到的單字和句子玩 3D 遊戲。較舊的手機會玩 2D 版本。",
     "chooseGame": "選擇遊戲",
-    "loading": "正在載入你收藏的單字…",
-    "loadError": "無法載入你收藏的單字。請稍後再試。",
-    "saved": "這個練習組有你從閱讀中收藏的 {words, plural, other {# 個單字}}和 {sentences, plural, other {# 個句子}}。",
-    "needWords": "{count, plural, other {再收藏 # 個單字才能玩。}}",
+    "loading": "正在載入你的單字…",
+    "loadError": "無法載入你的單字。請稍後再試。",
+    "saved": "這個練習組有來自你閱讀的 {words, plural, other {# 個單字}}和 {sentences, plural, other {# 個句子}}。",
+    "needWords": "{count, plural, other {還差 # 個單字才能玩。}}",
     "needSentences": "{count, plural, other {再收藏 # 個句子才能玩。}}",
-    "readMore": "閱讀並收藏更多單字",
+    "readMore": "閱讀更多故事",
     "flat": "2D 模式（較舊的手機）",
     "save": {
       "saving": "正在儲存你的成績…",
@@ -3646,14 +3646,14 @@
   },
   "Flashcards": {
     "vocabularyTitle": "我的單字",
-    "vocabularySubtitle": "練習你從故事中收藏的單字。",
+    "vocabularySubtitle": "練習你讀過的故事裡的單字。",
     "sentencesTitle": "我的句子",
     "sentencesSubtitle": "練習你從故事中收藏的句子。",
     "practiceTabs": "練習類型",
     "loadError": "無法載入你的卡片。",
     "loadErrorHint": "請檢查網路連線，然後再試一次。",
-    "vocabularyEmpty": "還沒有收藏單字",
-    "vocabularyEmptyHint": "讀一則故事並收藏新單字。它們會顯示在這裡供你練習。",
+    "vocabularyEmpty": "這裡還沒有單字",
+    "vocabularyEmptyHint": "完成一堂課，或回答完一則故事或一個章節的所有問題。新單字會顯示在這裡供你練習。",
     "sentencesEmpty": "還沒有收藏句子",
     "sentencesEmptyHint": "讀一則故事並收藏句子。它們會顯示在這裡供你練習。",
     "findStory": "找故事"

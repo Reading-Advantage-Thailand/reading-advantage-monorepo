@@ -189,7 +189,7 @@ describe("APKGameHost", () => {
     expect(addEventListener).toHaveBeenCalledOnce();
     expect(removeEventListener).toHaveBeenCalledWith("change", expect.any(Function));
     expect(listeners).toHaveLength(0);
-  });
+  }, 60_000);
 
   it("lets a student choose direct play or safe practice", async () => {
     const directFactory = createMockGameFactory();

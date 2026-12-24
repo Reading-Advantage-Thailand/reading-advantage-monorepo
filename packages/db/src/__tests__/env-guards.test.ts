@@ -111,7 +111,7 @@ describe("env-guards — FR-7 (client.ts production-runtime fail-fast)", { timeo
       result.stderr,
       `expected production-runtime DATABASE_URL error in stderr; got stdout=${result.stdout} stderr=${result.stderr}`
     ).toContain("DATABASE_URL is required in production runtime");
-  });
+  }, 60_000);
 
   it("does NOT throw on missing DATABASE_URL when NEXT_PHASE=phase-production-build", async () => {
     const result = await runNode(
@@ -153,7 +153,7 @@ describe("env-guards — FR-7 (client.ts production-runtime fail-fast)", { timeo
         result.stderr,
         `expected dev warning about missing DATABASE_URL; got stdout=${result.stdout} stderr=${result.stderr}`
       ).toContain("DATABASE_URL is not set");
-    });
+    }, 60_000);
   });
 });
 

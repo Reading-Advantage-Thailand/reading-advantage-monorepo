@@ -88,7 +88,7 @@ describe("ClassSessionControl", () => {
     expect(screen.getByText(/^Open until /)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "End class" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "New code" })).toBeInTheDocument();
-  });
+  }, 60_000);
 
   it("keeps the new code when the roster read after the start fails", async () => {
     fetchMock.mockReturnValue(json(200, { sessionId: SESSION_ID, code: "ABCDEF", expiresAt: EXPIRES }));

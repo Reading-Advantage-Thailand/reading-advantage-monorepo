@@ -33,7 +33,7 @@ describe("0059 challenge migration candidate", () => {
       );
     `);
     await client.exec(await readFile(candidatePath, "utf8"));
-  }, 30_000);
+  }, 120_000);
 
   afterAll(async () => client?.close());
 

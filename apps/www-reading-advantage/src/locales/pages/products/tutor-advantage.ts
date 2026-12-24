@@ -167,7 +167,7 @@ export const en = {
         "eyebrow": "THE COMMISSION CALCULATOR",
         "heading": "See how one month's commission works",
         "description": "The calculator uses the same formula as our settlement system. Choose the price, your students, and your legs, and see the month. Every figure is an example, not a promise of income.",
-        "volumeNote": "Volume is the class package price times the students who paid in the month.",
+        "volumeNote": "Volume is the class package price times the students.",
         "rateNote": "The rate starts near 40% on a small volume. It passes 50% at 20,000 baht and approaches 71% at very high volume.",
         "payoutNote": "Your payout is the rate times the network volume, minus the commission of each leg. 3% withholding tax comes off a positive payout.",
         "inputs": {
@@ -261,7 +261,7 @@ export const en = {
             { title: "Reedy Voice Practice", description: "Reedy voice practice is open to students with an active class package, on lessons they finished." },
             { title: "Flashcards and Games", description: "Each class adds flashcards, two games, a pair conversation, and a wrap-up." },
             { title: "Local Tutors", description: "A tutor in your community teaches the class in person." },
-            { title: "Mastery Advantage", description: "Workbook content is tagged to the Mastery Advantage knowledge graph, which maps skills and schedules review." },
+            { title: "Mastery Advantage", description: "Workbook content is tagged to the Mastery Advantage knowledge graph, which maps skills." },
         ],
     },
     trustSignals: {
@@ -282,7 +282,7 @@ export const en = {
     adaptiveEngine: {
         eyebrow: "Workbook and Digital Twin",
         heading: "A printed workbook with a digital twin",
-        description: "Each workbook has a digital twin tagged to Mastery Advantage, the knowledge graph that uses KST and FSRS to map skills and schedule review.",
+        description: "Each workbook has a digital twin tagged to Mastery Advantage, the knowledge graph that uses KST to map skills.",
         alt: "Tutor Advantage workbook and digital twin visualization",
     },
     eyebrows: {
@@ -466,7 +466,7 @@ export const th = {
         "eyebrow": "เครื่องคำนวณค่าคอมมิชชัน",
         "heading": "ดูว่าค่าคอมมิชชันของหนึ่งเดือนคิดอย่างไร",
         "description": "เครื่องคำนวณนี้ใช้สูตรเดียวกับระบบสรุปยอดของเรา เลือกราคา จำนวนนักเรียนของคุณเอง และจำนวนสาย แล้วดูยอดของเดือนนั้น ตัวเลขทุกตัวเป็นตัวอย่าง ไม่ใช่คำสัญญาเรื่องรายได้",
-        "volumeNote": "ยอดรวม คือราคาแพ็กเกจคลาสคูณกับจำนวนนักเรียนที่จ่ายเงินในเดือนนั้น",
+        "volumeNote": "ยอดรวม คือราคาแพ็กเกจคลาสคูณกับจำนวนนักเรียน",
         "rateNote": "อัตราเริ่มต้นใกล้ 40% เมื่อยอดรวมยังน้อย ผ่าน 50% ที่ 20,000 บาท และเข้าใกล้ 71% เมื่อยอดรวมสูงมาก",
         "payoutNote": "เงินที่คุณได้รับ คืออัตราคูณกับยอดรวมของเครือข่าย หักด้วยค่าคอมมิชชันของแต่ละสาย แล้วหักภาษีหัก ณ ที่จ่าย 3% จากยอดที่เป็นบวก",
         "inputs": {
@@ -560,7 +560,7 @@ export const th = {
             { title: "ฝึกพูดกับ Reedy", description: "การฝึกพูดกับ Reedy เปิดให้นักเรียนที่มีแพ็กเกจคลาสที่ยังใช้งานอยู่ใช้ได้ ในบทเรียนที่เรียนจบแล้ว" },
             { title: "แฟลชการ์ดและเกม", description: "ทุกคลาสมีแฟลชการ์ด เกมสองเกม การสนทนาเป็นคู่ และช่วงสรุป" },
             { title: "ติวเตอร์ในพื้นที่", description: "ติวเตอร์ในชุมชนของคุณสอนในคลาสแบบพบหน้า" },
-            { title: "Mastery Advantage", description: "เนื้อหาในเวิร์กบุ๊กถูกติดแท็กกับกราฟความรู้ Mastery Advantage ซึ่งจัดทำแผนที่ทักษะและกำหนดเวลาทบทวน" },
+            { title: "Mastery Advantage", description: "เนื้อหาในเวิร์กบุ๊กถูกติดแท็กกับกราฟความรู้ Mastery Advantage ซึ่งจัดทำแผนที่ทักษะ" },
         ],
     },
     trustSignals: {
@@ -581,7 +581,7 @@ export const th = {
     adaptiveEngine: {
         eyebrow: "เวิร์กบุ๊กและเวอร์ชันดิจิทัล",
         heading: "เวิร์กบุ๊กที่พิมพ์เป็นเล่มพร้อมเวอร์ชันดิจิทัล",
-        description: "เวิร์กบุ๊กแต่ละเล่มมีเวอร์ชันดิจิทัลที่ติดแท็กกับ Mastery Advantage กราฟความรู้ที่ใช้ KST และ FSRS จัดทำแผนที่ทักษะและกำหนดเวลาทบทวน",
+        description: "เวิร์กบุ๊กแต่ละเล่มมีเวอร์ชันดิจิทัลที่ติดแท็กกับ Mastery Advantage กราฟความรู้ที่ใช้ KST จัดทำแผนที่ทักษะ",
         alt: "ภาพแสดงเวิร์กบุ๊กและเวอร์ชันดิจิทัลของ Tutor Advantage",
     },
     eyebrows: {
@@ -767,7 +767,7 @@ export const zh = {
         "eyebrow": "THE COMMISSION CALCULATOR",
         "heading": "See how one month's commission works",
         "description": "The calculator uses the same formula as our settlement system. Choose the price, your students, and your legs, and see the month. Every figure is an example, not a promise of income.",
-        "volumeNote": "Volume is the class package price times the students who paid in the month.",
+        "volumeNote": "Volume is the class package price times the students.",
         "rateNote": "The rate starts near 40% on a small volume. It passes 50% at 20,000 baht and approaches 71% at very high volume.",
         "payoutNote": "Your payout is the rate times the network volume, minus the commission of each leg. 3% withholding tax comes off a positive payout.",
         "inputs": {
@@ -862,7 +862,7 @@ export const zh = {
             { title: "Reedy 口语练习", description: "Reedy 口语练习面向持有有效课程包的学生，用于已完成的课程。" },
             { title: "单词卡与游戏", description: "每节课包含单词卡、两个游戏、双人对话和课堂总结。" },
             { title: "本地导师", description: "您所在社区的导师面对面授课。" },
-            { title: "Mastery Advantage", description: "练习册内容已标记到 Mastery Advantage 知识图谱，该图谱梳理技能并安排复习。" },
+            { title: "Mastery Advantage", description: "练习册内容已标记到 Mastery Advantage 知识图谱，该图谱梳理技能。" },
         ],
     },
     trustSignals: {
@@ -883,7 +883,7 @@ export const zh = {
     adaptiveEngine: {
         eyebrow: "练习册与数字版本",
         heading: "印刷练习册，配套数字版本",
-        description: "每本练习册都有数字版本，并标记到 Mastery Advantage 知识图谱，该图谱使用 KST 和 FSRS 梳理技能并安排复习。",
+        description: "每本练习册都有数字版本，并标记到 Mastery Advantage 知识图谱，该图谱使用 KST 梳理技能。",
         alt: "Tutor Advantage 练习册与数字版本示意图",
     },
     eyebrows: {

@@ -163,6 +163,28 @@ class FSRSService {
   }
 
   /**
+   * Rebuilds a card from its ratings: applies them in order to an empty card. A rating with a
+   * time before the one it follows counts at that earlier rating's time, because the scheduler
+   * refuses a negative interval.
+   * @param reviews The ratings (Again to Easy) with their times, oldest first.
+   * @returns The card after the last rating.
+   */
+  replayReviews(
+    reviews: ReadonlyArray<{ rating: Rating; reviewedAt: Date }>,
+  ): Partial<FlashcardCard> {
+    return reviews.reduce((card, { rating, reviewedAt }) => {
+      const at =
+        card.lastReview && card.lastReview > reviewedAt
+          ? card.lastReview
+          : reviewedAt;
+      return {
+        ...card,
+        ...this.processReview(card as FlashcardCard, rating, at).updatedCard,
+      };
+    }, this.createNewCard({}));
+  }
+
+  /**
    * Get cards that are due for review
    */
   getDueCards(cards: FlashcardCard[], limit?: number): FlashcardCard[] {

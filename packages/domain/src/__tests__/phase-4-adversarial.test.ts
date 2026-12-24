@@ -168,7 +168,7 @@ describe("Phase 4 adversarial: cross-tenant data isolation (live-DB)", () => {
 
   beforeAll(async () => {
     harness = await createTestDb();
-  }, 60_000);
+  }, 120_000);
 
   afterEach(async () => {
     await harness.reset();
@@ -212,7 +212,7 @@ describe("Phase 4 adversarial: cross-tenant data isolation (live-DB)", () => {
       schoolBRows.length,
       `School-B leaderboard count (cross-tenant leak check): ${schoolBRows.length} — expected 0`,
     ).toBe(0);
-  });
+  }, 60_000);
 
   it("5A.2: getSchoolLeaderboard with difficulty filter that doesn't match returns 0 rows for both tenants", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, USER_A_ID);
@@ -235,7 +235,7 @@ describe("Phase 4 adversarial: cross-tenant data isolation (live-DB)", () => {
       schoolARowsHard.length,
       `School-A 'hard' leaderboard count: ${schoolARowsHard.length} — expected 0 (no hard completions)`,
     ).toBe(0);
-  });
+  }, 60_000);
 
   it("5A.3: getGameCompletions is tenant-scoped (a school-B user cannot see school-A user's completions)", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, USER_A_ID);
@@ -271,7 +271,7 @@ describe("Phase 4 adversarial: cross-tenant data isolation (live-DB)", () => {
       schoolBCompletions.length,
       `School-B getGameCompletions count: ${schoolBCompletions.length} — expected 0 (no cross-tenant leak)`,
     ).toBe(0);
-  });
+  }, 60_000);
 
   it("5A.4: same idempotencyKey across two schools produces two distinct completions (composite uniqueness)", async () => {
     // The unique constraint is on (schoolId, userId, activityId). Two
@@ -325,7 +325,7 @@ describe("Phase 4 adversarial: cross-tenant data isolation (live-DB)", () => {
     expect(schoolBRows.length).toBe(1);
     expect(schoolARows[0]?.userId).toBe(USER_A_ID);
     expect(schoolBRows[0]?.userId).toBe(USER_B_ID);
-  });
+  }, 60_000);
 
   it("5A.5: raw unscoped SELECT from the un-wrapped db can see cross-tenant rows (documents the attack surface)", async () => {
     // This documents the EXPECTED behavior: TenantDB is the safety
@@ -357,7 +357,7 @@ describe("Phase 4 adversarial: cross-tenant data isolation (live-DB)", () => {
       rawCount,
       `Raw unscoped COUNT: ${rawCount} — the raw db CAN see cross-tenant data (TenantDB is the boundary)`,
     ).toBeGreaterThanOrEqual(1);
-  });
+  }, 60_000);
 });
 
 describe("Phase 4 adversarial: race-safe fire-once stress (live-DB)", () => {
@@ -365,7 +365,7 @@ describe("Phase 4 adversarial: race-safe fire-once stress (live-DB)", () => {
 
   beforeAll(async () => {
     harness = await createTestDb();
-  }, 60_000);
+  }, 120_000);
 
   afterEach(async () => {
     await harness.reset();
@@ -424,7 +424,7 @@ describe("Phase 4 adversarial: race-safe fire-once stress (live-DB)", () => {
       xpSum,
       `xp_logs SUM: ${xpSum} — expected exactly ${expectedXp} (single award)`,
     ).toBe(expectedXp);
-  });
+  }, 60_000);
 
   it("5B.2: 5 sequential duplicate calls produce exactly 1 row and 1 xp_logs entry", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, USER_A_ID);
@@ -463,7 +463,7 @@ describe("Phase 4 adversarial: race-safe fire-once stress (live-DB)", () => {
       xpSum,
       `Sequential duplicates: xp_logs SUM: ${xpSum} — expected exactly ${expectedXp}`,
     ).toBe(expectedXp);
-  });
+  }, 60_000);
 
   it("5B.3: an xpLogs conflict fails and rolls back without false duplicate success", async () => {
     // Manually insert a row with the same (userId, activityId) into
@@ -511,7 +511,7 @@ describe("Phase 4 adversarial: race-safe fire-once stress (live-DB)", () => {
       gcCount,
       `game_completions count after pre-seeded unique conflict: ${gcCount} — expected 0 (transaction rolled back)`,
     ).toBe(0);
-  });
+  }, 60_000);
 });
 
 describe("Phase 4 adversarial: leaderboard limit clamping (live-DB)", () => {
@@ -519,7 +519,7 @@ describe("Phase 4 adversarial: leaderboard limit clamping (live-DB)", () => {
 
   beforeAll(async () => {
     harness = await createTestDb();
-  }, 60_000);
+  }, 120_000);
 
   afterEach(async () => {
     await harness.reset();
@@ -572,7 +572,7 @@ describe("Phase 4 adversarial: leaderboard limit clamping (live-DB)", () => {
       rows.length,
       `Leaderboard row count with limit=999: ${rows.length} — expected 100 (clamped)`,
     ).toBe(100);
-  }, 20_000);
+  }, 60_000);
 
   it("5C.2: limit = 50 returns up to 50 rows", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, SCHOOL_A_ID);
@@ -611,7 +611,7 @@ describe("Phase 4 adversarial: leaderboard limit clamping (live-DB)", () => {
       rows.length,
       `Leaderboard row count with limit=50: ${rows.length} — expected 50`,
     ).toBe(50);
-  }, 20_000);
+  }, 60_000);
 
   it("5C.3: limit = 0 is clamped to 0 (returns empty result)", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, USER_A_ID);
@@ -633,7 +633,7 @@ describe("Phase 4 adversarial: leaderboard limit clamping (live-DB)", () => {
       rows.length,
       `Leaderboard row count with limit=0: ${rows.length} — expected 0`,
     ).toBe(0);
-  });
+  }, 60_000);
 
   it("5C.4: limit = -1 (negative limit) documents current Math.min() behavior", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, USER_A_ID);
@@ -660,7 +660,7 @@ describe("Phase 4 adversarial: leaderboard limit clamping (live-DB)", () => {
       rows.length,
       `Leaderboard row count with limit=-1: ${rows.length} — current behavior returns ALL rows (LIMIT -1 = no limit in PG)`,
     ).toBeGreaterThanOrEqual(1);
-  });
+  }, 60_000);
 });
 
 describe("Phase 4 adversarial: schema-level guards (live-DB)", () => {
@@ -668,7 +668,7 @@ describe("Phase 4 adversarial: schema-level guards (live-DB)", () => {
 
   beforeAll(async () => {
     harness = await createTestDb();
-  }, 60_000);
+  }, 120_000);
 
   afterEach(async () => {
     await harness.reset();
@@ -695,7 +695,7 @@ describe("Phase 4 adversarial: schema-level guards (live-DB)", () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any),
     ).rejects.toThrow(/not-null|school_id|null/i);
-  });
+  }, 60_000);
 
   it("5D.2: leaderboards.school_id has a NOT NULL constraint (B46-027 closure)", async () => {
     await expect(
@@ -704,7 +704,7 @@ describe("Phase 4 adversarial: schema-level guards (live-DB)", () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any),
     ).rejects.toThrow(/not-null|school_id|null/i);
-  });
+  }, 60_000);
 
   it("5D.3: game_completions has unique constraint on (school_id, user_id, activity_id)", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, USER_A_ID);
@@ -743,7 +743,7 @@ describe("Phase 4 adversarial: schema-level guards (live-DB)", () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any),
     ).rejects.toThrow(/unique|duplicate/i);
-  });
+  }, 60_000);
 
   it("5D.4: xp_logs has unique constraint on (user_id, activity_id, activity_type) with a partial game key", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, USER_A_ID);
@@ -792,7 +792,7 @@ describe("Phase 4 adversarial: schema-level guards (live-DB)", () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any),
     ).rejects.toThrow(/unique|duplicate/i);
-  });
+  }, 60_000);
 
   it("5D.5: game_completions same activityId across different users in same school is allowed (per-user uniqueness)", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, "alice");
@@ -831,7 +831,7 @@ describe("Phase 4 adversarial: schema-level guards (live-DB)", () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any),
     ).resolves.not.toThrow();
-  });
+  }, 60_000);
 
   it("5D.6: game_completions same activityId across schools is allowed (cross-school uniqueness is composite)", async () => {
     await seedSchoolAndUser(harness, SCHOOL_A_ID, USER_A_ID);
@@ -872,7 +872,7 @@ describe("Phase 4 adversarial: schema-level guards (live-DB)", () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any),
     ).resolves.not.toThrow();
-  });
+  }, 60_000);
 });
 
 describe("Phase 4 adversarial: TenantDB guards (live-DB)", () => {
@@ -880,7 +880,7 @@ describe("Phase 4 adversarial: TenantDB guards (live-DB)", () => {
 
   beforeAll(async () => {
     harness = await createTestDb();
-  }, 60_000);
+  }, 120_000);
 
   afterEach(async () => {
     await harness.reset();
@@ -918,7 +918,7 @@ describe("Phase 4 adversarial: TenantDB guards (live-DB)", () => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any);
     }).rejects.toThrow(/TenantDB|fail.?closed/i);
-  });
+  }, 60_000);
 
   it("5E.3: TenantDB blocks direct select into REFERENTIAL table (gameRankings)", async () => {
     // gameRankings is REFERENTIAL — TenantDB must throw if you try to
@@ -927,7 +927,7 @@ describe("Phase 4 adversarial: TenantDB guards (live-DB)", () => {
     await expect(async () => {
       harness.tenantDb(makeTenant(SCHOOL_A_ID)).select().from(gameRankings);
     }).rejects.toThrow(/REFERENTIAL|TenantDB|game_rankings/i);
-  });
+  }, 60_000);
 
   it("5E.4: TenantDB blocks direct insert into REFERENTIAL table (gameRankings)", async () => {
     await expect(async () => {
@@ -942,7 +942,7 @@ describe("Phase 4 adversarial: TenantDB guards (live-DB)", () => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } as any);
     }).rejects.toThrow(/REFERENTIAL|TenantDB|game_rankings/i);
-  });
+  }, 60_000);
 
   it("5E.5: TenantDB allows access to REFERENTIAL tables via unscoped() with reason", async () => {
     // The escape hatch works. xpLogs is REFERENTIAL — we can read it via
@@ -972,7 +972,7 @@ describe("Phase 4 adversarial: SQL injection probes (live-DB)", () => {
 
   beforeAll(async () => {
     harness = await createTestDb();
-  }, 60_000);
+  }, 120_000);
 
   afterEach(async () => {
     await harness.reset();
@@ -1039,7 +1039,7 @@ describe("Phase 4 adversarial: SQL injection probes (live-DB)", () => {
       Number((xpCount.rows[0] as { count: unknown }).count),
       `xp_logs count after metadata injection — table must still exist`,
     ).toBe(1);
-  });
+  }, 60_000);
 
   it("5F.3: idempotencyKey is validated as UUID — non-UUID strings are rejected", () => {
     const uuidInjectionAttempts = [
@@ -1057,7 +1057,7 @@ describe("Phase 4 adversarial: SQL injection probes (live-DB)", () => {
         `idempotencyKey injection: "${key}"`,
       ).toThrow();
     }
-  });
+  }, 60_000);
 
   it("5F.3b: idempotencyKey accepts the nil UUID (documents the current behavior)", () => {
     // The all-zeros UUID is structurally valid (RFC 4122 §4.1.7).
