@@ -58,7 +58,7 @@ export default async function AboutPage() {
             <span className="uppercase tracking-widest text-xs font-semibold text-sky-800 mb-4 block">
               {t("sections.labels.introduction")}
             </span>
-            <p className="text-lg text-site-body leading-relaxed">
+            <p className="text-lg text-site-body leading-relaxed whitespace-pre-line">
               {t("sections.introduction.description")}
             </p>
           </div>
