@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Link } from "@/locales/navigation";
 import Image from "next/image";
 import { ArrowRight, Target, Lightbulb, Heart, Shield } from "lucide-react";
@@ -6,6 +7,43 @@ import HeroSection from "@/components/marketing/hero-section";
 import { Button } from "@/components/ui/button";
 import { getScopedI18n } from "@/locales/server";
 import { buildMarketingMetadata } from "@/lib/seo";
+
+const NO_BREAK_PHRASES = ["หรือไม่?", "การบริหารการศึกษา", "ผู้เรียน"] as const;
+
+/**
+ * Wraps the listed Thai phrases in no-wrap spans without changing the text.
+ * @param text The text to render.
+ * @returns The rendered text.
+ */
+function keepPhrasesOnLine(text: string): ReactNode {
+  const parts: ReactNode[] = [];
+  let rest = text;
+  let key = 0;
+  while (rest.length > 0) {
+    let index = -1;
+    let phrase = "";
+    for (const candidate of NO_BREAK_PHRASES) {
+      const at = rest.indexOf(candidate);
+      if (at !== -1 && (index === -1 || at < index)) {
+        index = at;
+        phrase = candidate;
+      }
+    }
+    if (index === -1) {
+      parts.push(rest);
+      break;
+    }
+    if (index > 0) parts.push(rest.slice(0, index));
+    parts.push(
+      <span key={key++} className="whitespace-nowrap">
+        {phrase}
+      </span>,
+    );
+    rest = rest.slice(index + phrase.length);
+  }
+  if (parts.length === 1) return text;
+  return <span>{parts}</span>;
+}
 
 /**
  * Builds metadata for the public about route.
@@ -59,7 +97,7 @@ export default async function AboutPage() {
               {t("sections.labels.introduction")}
             </span>
             <p className="text-lg text-site-body leading-relaxed whitespace-pre-line">
-              {t("sections.introduction.description")}
+              {keepPhrasesOnLine(t("sections.introduction.description"))}
             </p>
           </div>
         </div>
@@ -105,7 +143,7 @@ export default async function AboutPage() {
                 {([0, 1, 2, 3, 4] as const).map((i) => (
                   <li key={i} className="flex items-start gap-3 text-site-body">
                     <span className="w-2 h-2 bg-sky-400 rounded-full mt-2 flex-shrink-0" />
-                    {t(`sections.vision.list.${i}`)}
+                    {keepPhrasesOnLine(t(`sections.vision.list.${i}`))}
                   </li>
                 ))}
               </ul>
@@ -212,7 +250,9 @@ export default async function AboutPage() {
                     {t(`sections.values.list.${i as 0 | 1 | 2}.title`)}
                   </h3>
                   <p className="text-site-body leading-relaxed">
-                    {t(`sections.values.list.${i as 0 | 1 | 2}.description`)}
+                    {keepPhrasesOnLine(
+                      t(`sections.values.list.${i as 0 | 1 | 2}.description`),
+                    )}
                   </p>
                 </div>
               ))}
@@ -295,7 +335,9 @@ export default async function AboutPage() {
       {/* CTA Section */}
       <section className="bg-sky-800 text-sky-50 py-16">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">{t("sections.cta.title")}</h2>
+          <h2 className="text-3xl font-bold mb-4">
+            {keepPhrasesOnLine(t("sections.cta.title"))}
+          </h2>
           <p className="text-xl mb-8">{t("sections.cta.description")}</p>
           <Button variant="white" size="lg" asChild>
             <Link href="/contact">
