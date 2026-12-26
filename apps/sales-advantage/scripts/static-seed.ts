@@ -51,11 +51,6 @@ type RubricCriterion = {
 /** Facts in the 2027 lessons that change over time (advantage-pr sales-training-scope-2027.md §8). */
 export const SALES_CURRICULUM_EXPIRING_FACTS = Object.freeze([
   {
-    fact: "Primary Advantage Origins 3.2 and Quest 4 on sale in Tutor Advantage",
-    text: "delivery, about 2026-11-23 to 2026-11-30",
-    checkIn: "advantage-pr 09-sales-enablement/sales-training-scope-2027.md §8",
-  },
-  {
     fact: "Primary Advantage Origins 3.2 and Quest 4 ordered on 2026-10-26",
     text: "on the night of 2026-10-26",
     checkIn: "advantage-pr 09-sales-enablement/sales-training-scope-2027.md §8",
@@ -1012,15 +1007,15 @@ Children use Primary Advantage books. Secondary students use Reading Advantage b
 | Book level | Primary Advantage (children) | CEFR | Reading Advantage (secondary students) | CEFR |
 |---|---|---|---|---|
 | 1 | Primary Advantage Origins 1: not printed → offer **Primary Advantage Origins 2** | Pre-A1 | Reading Advantage Origins 1: not printed → offer **Reading Advantage Origins 3.1** | A1 |
-| 2 | **Primary Advantage Origins 2**: printed | Pre-A1 | **Reading Advantage Origins 3.1**: printed | A1 |
-| 3 | **Primary Advantage Origins 3.1**: printed. Primary Advantage Origins 3.2: on sale after delivery, about 2026-11-23 to 2026-11-30 | Pre-A1 | Reading Advantage Origins 3.2: not printed → offer **Reading Advantage Origins 3.1** | A1 |
-| 4 | Primary Advantage Quest 4: on sale after delivery, about 2026-11-23 to 2026-11-30. Until then → offer **Primary Advantage Origins 3.1** | A1 | Reading Advantage Quest 4: not printed → offer **Reading Advantage Origins 3.1** | A2 |
+| 2 | **Primary Advantage Origins 2**: printed | Pre-A1 | Reading Advantage Origins 2: not printed → offer **Reading Advantage Origins 3.1** | A1 |
+| 3 | **Primary Advantage Origins 3.1**: printed. Primary Advantage Origins 3.2: printed | Pre-A1 | **Reading Advantage Origins 3.1**: printed. Reading Advantage Origins 3.2: not printed → offer **Reading Advantage Origins 3.1** | A1 |
+| 4 | **Primary Advantage Quest 4**: printed | A1 | Reading Advantage Quest 4: not printed → offer **Reading Advantage Origins 3.1** | A2 |
 
 A placement above book level 4 does not exist in the training. A tutor never offers a book that is not printed and never names a level above A2.
 
 ## Facts that expire
 
-The print status, the "on sale" dates, and the open decisions change. These lessons mark them: the books on sale after delivery, about 2026-11-23 to 2026-11-30, the Reading Advantage books that are not printed, the trial tool, the pilot terms, and the planned Science, Math, and Zhongwen apps. Before each sales week, ask Daniel or Phikul which of these facts changed.`,
+The print status and the open decisions change. These lessons mark them: the Reading Advantage books that are not printed, the trial tool, the pilot terms, and the planned Science, Math, and Zhongwen apps. Before each sales week, ask Daniel or Phikul which of these facts changed.`,
         order: 1,
       },
       {
@@ -1163,9 +1158,9 @@ In tutor recruitment, item 7 changes: commission talk is allowed, but a promise 
               "Primary Advantage Origins 3.1",
               "Reading Advantage Quest 4",
             ],
-            correctAnswer: "Reading Advantage Origins 2",
+            correctAnswer: "Reading Advantage Origins 3.1",
             explanation:
-              "Reading Advantage Origins 3.1 and 3.2 are not printed. The tutor offers the nearest printed book below the level: Reading Advantage Origins 2.",
+              "Reading Advantage Origins 3.1 is the printed Reading Advantage book at this level.",
           },
           {
             question: "Which statement about Reedy is correct today?",
@@ -1221,7 +1216,7 @@ In tutor recruitment, item 7 changes: commission talk is allowed, but a promise 
 - **Price:** from 3,000 baht per class package. The price adapts to the market.
 - **The app:** the LINE student app that matches the book: the lesson, flashcards, vocabulary games, progress, and class chat.
 - **Reedy:** Reedy voice practice is live in Tutor Advantage for students with an active class package, on lessons they completed. Read Along with Reedy is in development and not available.
-- The books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 3.1. Daniel ordered Primary Advantage Origins 3.2 and Primary Advantage Quest 4 on the night of 2026-10-26. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 go on sale after delivery, about 2026-11-23 to 2026-11-30. Children use Primary Advantage books. Secondary students use Reading Advantage books.
+- The books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 3.1. Daniel ordered Primary Advantage Origins 3.2 and Primary Advantage Quest 4 on the night of 2026-10-26. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 are printed and delivered. Children use Primary Advantage books. Secondary students use Reading Advantage books.
 
 Tutor Advantage is a tutor-led class network. It is not an AI tutor.
 
@@ -1272,9 +1267,9 @@ Never talk about tutor commission with a parent. Before you use any photo or vid
 | Book level | Primary Advantage (children) | Reading Advantage (secondary students) |
 |---|---|---|
 | 1 | Primary Advantage Origins 1 (Pre-A1): not printed → **Primary Advantage Origins 2** | Reading Advantage Origins 1 (A1): not printed → **Reading Advantage Origins 3.1** |
-| 2 | **Primary Advantage Origins 2** (Pre-A1): printed | **Reading Advantage Origins 3.1** (A1): printed |
-| 3 | **Primary Advantage Origins 3.1** (Pre-A1): printed. Primary Advantage Origins 3.2: on sale after delivery, about 2026-11-23 to 2026-11-30 | Reading Advantage Origins 3.2 (A1): not printed → **Reading Advantage Origins 3.1** |
-| 4 | Primary Advantage Quest 4 (A1): on sale after delivery, about 2026-11-23 to 2026-11-30. Until then → **Primary Advantage Origins 3.1** | Reading Advantage Quest 4 (A2): not printed → **Reading Advantage Origins 3.1** |
+| 2 | **Primary Advantage Origins 2** (Pre-A1): printed | Reading Advantage Origins 2 (A1): not printed → **Reading Advantage Origins 3.1** |
+| 3 | **Primary Advantage Origins 3.1** (Pre-A1): printed. Primary Advantage Origins 3.2: printed | **Reading Advantage Origins 3.1** (A1): printed. Reading Advantage Origins 3.2 (A1): not printed → **Reading Advantage Origins 3.1** |
+| 4 | **Primary Advantage Quest 4** (A1): printed | Reading Advantage Quest 4 (A2): not printed → **Reading Advantage Origins 3.1** |
 
 **Edition rule (strategy §3.1; trainer only).** Every book gets a graph-first rewrite, except Primary Advantage Origins 3.2 and Primary Advantage Quest 4, which need no rewrite. The printed Primary Advantage Origins 2 and Primary Advantage Origins 3.1 stay on sale until their stock is gone. Daniel confirms when the old stock is gone; there is no automatic cut-over date. Then Tutor Advantage and Primary Advantage cut over to the new editions. A trainee may say the rule and gives no cutover date. Reading Advantage Origins 3.1 follows the same edition handling. Keep this sentence trainer-only; do not put it in a line that a trainee says.
 
@@ -1402,8 +1397,8 @@ Never give a print date to a parent.
 | The child finishes | The next printed book | If the next book is not printed |
 |---|---|---|
 | Primary Advantage Origins 2 | Primary Advantage Origins 3.1 | — |
-| Primary Advantage Origins 3.1 | Primary Advantage Origins 3.2 (after delivery, about 2026-11-23 to 2026-11-30) | Before delivery: tell the parent you will send a LINE message when it is ready |
-| Primary Advantage Origins 3.2 | Primary Advantage Quest 4 (after delivery, about 2026-11-23 to 2026-11-30) | — |
+| Primary Advantage Origins 3.1 | Primary Advantage Origins 3.2 | — |
+| Primary Advantage Origins 3.2 | Primary Advantage Quest 4 | — |
 | Primary Advantage Quest 4 | Primary Advantage Quest 5: not printed, and no print date | Tell the parent the next book is not printed yet. Give no date. Promise no notice. |
 | Reading Advantage Origins 3.1 | Reading Advantage Origins 3.2: not printed (Q-WB-11) | Tell the parent that you will send a LINE message when it is ready |
 
@@ -1608,7 +1603,7 @@ Never give a parent a print date. A secondary student who finishes Reading Advan
             personaName: "คุณแม่ของน้องต้น (Ton's mother)",
             personaRole: "Parent of a Grade 7 (ม.1) student at lesson 12 of Reading Advantage Origins 3.1",
             situation: thaiFirst(
-              "น้องต้นอยู่ ม.1 และเรียนถึงบทที่ 12 ของ Reading Advantage Origins 3.1 แล้ว เล่มต่อไปคือ Reading Advantage Origins 3.2 ซึ่งยังไม่พิมพ์ คุณคุยกับคุณแม่ทาง LINE คุณแม่พูดว่า: \"ลูกใกล้เรียนจบเล่มนี้แล้ว เรียนต่อเล่มไหนดีคะ แล้วเล่มต่อไปมีเมื่อไหร่คะ\"",
+              "น้องต้นอยู่ ม.1 และเรียนถึงบทที่ 12 ของ Reading Advantage Origins 2 แล้ว เล่มต่อไปคือ Reading Advantage Origins 3.1 ซึ่งยังไม่พิมพ์ คุณคุยกับคุณแม่ทาง LINE คุณแม่พูดว่า: \"ลูกใกล้เรียนจบเล่มนี้แล้ว เรียนต่อเล่มไหนดีคะ แล้วเล่มต่อไปมีเมื่อไหร่คะ\"",
               "Ton, a Grade 7 student, is at lesson 12 of Reading Advantage Origins 3.1. The next book, Reading Advantage Origins 3.2, is not printed yet. You talk with his mother on LINE. She says: \"My child is nearly finished with this book. Which book comes next, and when is it available?\"",
             ),
             objective: thaiFirst(
@@ -1716,16 +1711,16 @@ Never give a parent a print date. A secondary student who finishes Reading Advan
         quizQuestions: [
           {
             question:
-              "A primary-school child places at book level 4, and Primary Advantage Quest 4 is not on sale yet. Which book does the tutor offer?",
+              "A primary-school child places at book level 4. Which book does the tutor offer?",
             options: [
               "Primary Advantage Quest 4",
               "Primary Advantage Origins 3.1",
               "Primary Advantage Origins 2",
               "Reading Advantage Origins 3.1",
             ],
-            correctAnswer: "Primary Advantage Origins 3.1",
+            correctAnswer: "Primary Advantage Quest 4",
             explanation:
-              "Until Primary Advantage Quest 4 is on sale, the tutor offers the nearest printed book below the level: Primary Advantage Origins 3.1.",
+              "Primary Advantage Quest 4 is the printed Primary Advantage book at this level.",
           },
           {
             question: "Which line explains the class correctly?",
@@ -1828,7 +1823,7 @@ What you do not do: write lesson plans, design the curriculum, or mark every dig
 | The LINE student app, online payment (PromptPay or card) | Read Along with Reedy (in development, not available) |
 | Reedy voice practice for students with an active class package, on lessons they completed | Automatic progress reports for parents |
 | Printed books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 3.1 | More books; Science, Math, and Zhongwen book lines (planned, no dates) |
-| After delivery, about 2026-11-23 to 2026-11-30: Primary Advantage Origins 3.2 and Primary Advantage Quest 4 | |
+| Printed and delivered: Primary Advantage Origins 3.2 and Primary Advantage Quest 4 | |
 | Monthly commission settlement | |
 
 ## What we provide
@@ -2298,7 +2293,7 @@ Give this number only when a director asks, and never inflate it. Never call us 
 
 1. **Agenda (5 minutes):** the Thai classroom problem, the workbook and the app, the research behind the method, and how the school can audit the quality.
 2. **Built for the Thai classroom reality (5 minutes):** scripted workbook lessons, so Thai teachers teach with confidence; classes of 30 or more; a Thai-language interface; a Khon Kaen team with sales and support in Thai.
-3. **The workbook and the app (5 minutes):** each lesson follows the same 13 printed steps, from Before You Read to Lesson Reflection, and has its twin in the app. Printed today: Primary Advantage Origins 2 and Primary Advantage Origins 3.1. Both stay on sale until their stock is gone. Then the new editions replace them. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027.
+3. **The workbook and the app (5 minutes):** each lesson follows the same 13 printed steps, from Before You Read to Lesson Reflection, and has its twin in the app. Printed today: Primary Advantage Origins 2 and Primary Advantage Origins 3.1. Both stay on sale until their stock is gone. Then the new editions replace them. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027. Both books are already printed and delivered.
 4. **Research-backed method (5 minutes):** use the Aka (2019) long form, word for word. Then say: "Rather than promise a specific number, we commit to transparent per-school reporting. You'll see pre/post benchmark deltas, total reading volume per student, and Big 4 fidelity scores every quarter."
 5. **Quality you can audit (5 minutes):** name the Big 4: Uninterrupted Reading, Student Agency, Data-Driven Consensus, Workbook-First Protocol. Put the observation form on the table.
 6. **App walkthrough (10 minutes):** live production screens only: a lesson with the article, audio, questions, and vocabulary; a game and the flashcards; the teacher view. Put the printed workbook next to the screen.
@@ -2315,7 +2310,7 @@ Give this number only when a director asks, and never inflate it. Never call us 
 **Objective:** give a school that plans a multi-grade adoption the complete picture. **Audience:** the school director, the academic leadership team, and the IT lead.
 
 1. **The problem (10 minutes):** foreign-teacher turnover, and materials from different publishers that do not match. Directors cannot see how English performs across grades.
-2. **The catalogue and the channels (15 minutes):** Primary Advantage for schools: CEFR-aligned levels; the active program covers Pre-A1 to A2. The same books reach families through Tutor Advantage. Printed today: Primary Advantage Origins 2 and Primary Advantage Origins 3.1. Both stay on sale until their stock is gone. Then the new editions replace them. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027. The school buys only printed books.
+2. **The catalogue and the channels (15 minutes):** Primary Advantage for schools: CEFR-aligned levels; the active program covers Pre-A1 to A2. The same books reach families through Tutor Advantage. Printed today: Primary Advantage Origins 2 and Primary Advantage Origins 3.1. Both stay on sale until their stock is gone. Then the new editions replace them. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027. Both books are already printed and delivered. The school buys only printed books.
 3. **Mastery Advantage, the engine (20 minutes):** Knowledge Space Theory and FSRS. It is in production for CodeCamp Advantage. It enters Primary Advantage through tagged content: shadow mode in semester 2 of 2026, adaptive features targeted for May 2027. Mastery Advantage is rolling out to all of our products.
 4. **Per-school data and reporting (15 minutes):** reading volume, comprehension accuracy, vocabulary progress, and Big 4 fidelity scores. Agree the method for baseline and end-of-semester checks with the school before the semester.
 5. **A phased plan (10 minutes):** semester 1 is the pilot (one grade level, Blended Learning); the next school year adds grades with printed books; later, further levels up to A2 as their books are printed.

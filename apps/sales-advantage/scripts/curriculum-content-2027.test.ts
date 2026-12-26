@@ -263,7 +263,7 @@ describe("S4 — product knowledge matches strategy v1.8", () => {
   it("shows the placement-to-book map and the print status of each book", () => {
     for (const row of [
       "| 1 | Primary Advantage Origins 1: not printed → offer **Primary Advantage Origins 2** | Pre-A1 | Reading Advantage Origins 1: not printed → offer **Reading Advantage Origins 3.1** | A1 |",
-      "| 2 | **Primary Advantage Origins 2**: printed | Pre-A1 | **Reading Advantage Origins 3.1**: printed | A1 |",
+      "| 2 | **Primary Advantage Origins 2**: printed | Pre-A1 | Reading Advantage Origins 2: not printed → offer **Reading Advantage Origins 3.1** | A1 |",
     ]) {
       expect(productLesson()).toContain(row);
     }
@@ -551,8 +551,8 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 2,
     id: "S2.1",
     source: "09-sales-enablement/battle-cards/vs-tutor.md",
-    newText: ["about 2026-11-23 to 2026-11-30"],
-    oldText: ["on sale from about 2026-11-22"],
+    newText: ["Primary Advantage Origins 3.2: printed"],
+    oldText: ["on sale from about 2026-11-22", "about 2026-11-23 to 2026-11-30"],
   },
   {
     section: 2,
@@ -831,21 +831,21 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 10,
     id: "S10.1",
     source: "09-sales-enablement/facilitator-recruitment-kit.md",
-    newText: ["After delivery, about 2026-11-23 to 2026-11-30: Primary Advantage Origins 3.2 and Primary Advantage Quest 4"],
+    newText: ["Printed and delivered: Primary Advantage Origins 3.2 and Primary Advantage Quest 4"],
     oldText: ["Primary Advantage Origins 3.2 and Quest 4: on sale from about 2026-11-22", "on sale from about 2026-11-22"],
   },
   {
     section: 11,
     id: "S11.1",
     source: "09-sales-enablement/line-trial-facilitator-script.md",
-    newText: ["| 3 | **Primary Advantage Origins 3.1** (Pre-A1): printed. Primary Advantage Origins 3.2: on sale after delivery, about 2026-11-23 to 2026-11-30 | Reading Advantage Origins 3.2 (A1): not printed → **Reading Advantage Origins 3.1** |"],
+    newText: ["| 3 | **Primary Advantage Origins 3.1** (Pre-A1): printed. Primary Advantage Origins 3.2: printed | **Reading Advantage Origins 3.1** (A1): printed. Reading Advantage Origins 3.2 (A1): not printed → **Reading Advantage Origins 3.1** |"],
     oldText: ["on sale from about 2026-11-22"],
   },
   {
     section: 11,
     id: "S11.2",
     source: "09-sales-enablement/line-trial-facilitator-script.md",
-    newText: ["| 4 | Primary Advantage Quest 4 (A1): on sale after delivery, about 2026-11-23 to 2026-11-30. Until then → **Primary Advantage Origins 3.1** | Reading Advantage Quest 4 (A2): not printed → **Reading Advantage Origins 3.1** |"],
+    newText: ["| 4 | **Primary Advantage Quest 4** (A1): printed | Reading Advantage Quest 4 (A2): not printed → **Reading Advantage Origins 3.1** |"],
     oldText: ["on sale from about 2026-11-22"],
   },
   {
@@ -902,8 +902,8 @@ export const REPIN_ROWS: RepinRow[] = [
     id: "S13.5",
     source: "09-sales-enablement/sales-training-scope-2027.md",
     newText: [
-      "| 3 | **Primary Advantage Origins 3.1**: printed. Primary Advantage Origins 3.2: on sale after delivery, about 2026-11-23 to 2026-11-30 | Pre-A1 | Reading Advantage Origins 3.2: not printed → offer **Reading Advantage Origins 3.1** | A1 |",
-      "| 4 | Primary Advantage Quest 4: on sale after delivery, about 2026-11-23 to 2026-11-30. Until then → offer **Primary Advantage Origins 3.1** | A1 | Reading Advantage Quest 4: not printed → offer **Reading Advantage Origins 3.1** | A2 |",
+      "| 3 | **Primary Advantage Origins 3.1**: printed. Primary Advantage Origins 3.2: printed | Pre-A1 | **Reading Advantage Origins 3.1**: printed. Reading Advantage Origins 3.2: not printed → offer **Reading Advantage Origins 3.1** | A1 |",
+      "| 4 | **Primary Advantage Quest 4**: printed | A1 | Reading Advantage Quest 4: not printed → offer **Reading Advantage Origins 3.1** | A2 |",
     ],
     oldText: ["on sale from about 2026-11-22"],
   },
@@ -939,7 +939,7 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 13,
     id: "S13.10",
     source: "09-sales-enablement/sales-training-scope-2027.md",
-    newText: ["since the cutover of 2026-10-20", "about 2026-11-23 to 2026-11-30"],
+    newText: ["since the cutover of 2026-10-20", "Primary Advantage Quest 4**: printed"],
     oldText: ["Primary Advantage cutover: target weekend of Oct 17/18, last date Oct 20", "Reedy Preview in Primary Advantage: only after the cutover passes", "on sale from about 2026-11-22"],
   },
   {
@@ -960,7 +960,7 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 14,
     id: "S14.3",
     source: "09-sales-enablement/tutor-family-sales-playbook.md",
-    newText: ["Primary Advantage Origins 3.2 (after delivery, about 2026-11-23 to 2026-11-30)", "Primary Advantage Quest 4 (after delivery, about 2026-11-23 to 2026-11-30)", "Before delivery: tell the parent you will send a LINE message when it is ready"],
+    newText: ["| Primary Advantage Origins 3.1 | Primary Advantage Origins 3.2 | — |", "| Primary Advantage Origins 3.2 | Primary Advantage Quest 4 | — |"],
     oldText: ["on sale from about 2026-11-22", "Before that date: tell the parent that you will send a LINE message when it is ready"],
   },
   {
@@ -981,7 +981,7 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 14,
     id: "S14.6",
     source: "09-sales-enablement/tutor-family-sales-playbook.md",
-    newText: ["Primary Advantage Origins 3.2 and Primary Advantage Quest 4 go on sale after delivery, about 2026-11-23 to 2026-11-30."],
+    newText: ["Primary Advantage Origins 3.2 and Primary Advantage Quest 4 are printed and delivered."],
     oldText: ["the books on sale from about 2026-11-22"],
   },
 ];
