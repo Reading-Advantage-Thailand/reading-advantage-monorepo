@@ -70,6 +70,18 @@ vi.mock("@reading-advantage/advantage-play-kit-3d/react", () => ({
       >
         finish-complete
       </button>
+      <button
+        type="button"
+        onClick={() =>
+          (mocks.awarded = props.onComplete(
+            { accuracy: 0.5, xp: 40, score: 400, correctAnswers: 4, totalAttempts: 8 },
+            "defeat",
+            { schemaVersion: 1, kind: "story-game", gameId: "hero-vs-zombie", inputId: "saved", level: "A1", seed: 1, durationMs: 1000, items: [], practice: [] },
+          ))
+        }
+      >
+        finish-defeat
+      </button>
       <button type="button" onClick={() => props.onPhase?.("results")}>results</button>
     </div>
   ),
@@ -118,6 +130,24 @@ describe("GameHost victory mapping (Red)", () => {
     await screen.findByTestId("kit");
     fireEvent.click(screen.getByRole("button", { name: "start" }));
     fireEvent.click(screen.getByRole("button", { name: "finish-complete" }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(postedBody().victory).toBe(false);
+    expect(onResult).toHaveBeenCalledWith(expect.objectContaining({ victory: false }));
+    await waitFor(() => expect(onCompleted).toHaveBeenCalledWith(expect.objectContaining({ victory: false })));
+  });
+
+  it("posts victory false when the run ends with outcome defeat", async () => {
+    const onResult = vi.fn();
+    const onCompleted = vi.fn();
+    renderWithMessages(
+      <GameHost gameId="hero-vs-zombie" locale="en" ownerKey="student-7" input={practice()} onResult={onResult} onCompleted={onCompleted} />,
+      { locale: "en" },
+    );
+
+    await screen.findByTestId("kit");
+    fireEvent.click(screen.getByRole("button", { name: "start" }));
+    fireEvent.click(screen.getByRole("button", { name: "finish-defeat" }));
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     expect(postedBody().victory).toBe(false);
