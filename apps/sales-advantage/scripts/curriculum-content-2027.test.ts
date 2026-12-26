@@ -315,8 +315,8 @@ describe("S5 — the Tutor family sale", () => {
     expect(content).toContain("**A new student starts at book level 1 or 2, unless the child has significant English.**");
     expect(content).toContain("2. Open lesson 1 of the start book: Primary Advantage Origins 2 or Reading Advantage Origins 3.1.");
     expect(content).not.toMatch(/interim|Daniel to confirm/);
-    expect(content).toContain("If no printed book is below the level, offer the **lowest printed book** in the program.");
-    expect(content).toContain("The result is the highest printed book that the child reads comfortably.");
+    expect(content).toContain("If no class book is below the level, offer the **lowest class book** in the program.");
+    expect(content).toContain("The result is the highest class book that the child reads comfortably.");
   });
 
   it("gives the class hours and the per-hour figure of Q-SE-14 (Daniel, 2026-10-16)", () => {
@@ -551,7 +551,7 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 2,
     id: "S2.1",
     source: "09-sales-enablement/battle-cards/vs-tutor.md",
-    newText: ["Primary Advantage Origins 3.2: printed"],
+    newText: ["Printed and delivered: Primary Advantage Origins 3.2 and Primary Advantage Quest 4"],
     oldText: ["on sale from about 2026-11-22", "about 2026-11-23 to 2026-11-30"],
   },
   {
@@ -628,7 +628,7 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 4,
     id: "S4.6",
     source: "09-sales-enablement/demo-scripts.md",
-    newText: ["Both stay on sale until their stock is gone. Then the new editions replace them.", "Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027."],
+    newText: ["Primary Advantage Origins 2 and Primary Advantage Origins 3.1 stay on sale until their stock is gone. Then the new editions replace them.", "Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027."],
     oldText: ["Primary Advantage Origins 3.2 and Quest 4 are in schools from May 2027."],
   },
   {
@@ -677,7 +677,7 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 5,
     id: "S5.2",
     source: "09-sales-enablement/distributor-launch-kit.md",
-    newText: ["Both stay on sale until their stock is gone. Then the new editions replace them.", "Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027."],
+    newText: ["Primary Advantage Origins 2 and Primary Advantage Origins 3.1 stay on sale until their stock is gone. Then the new editions replace them.", "Primary Advantage Origins 3.2 and Primary Advantage Quest 4 reach schools in May 2027."],
     oldText: ["Primary Advantage Origins 3.2 and Quest 4 are in schools from May 2027."],
   },
   {
@@ -838,14 +838,14 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 11,
     id: "S11.1",
     source: "09-sales-enablement/line-trial-facilitator-script.md",
-    newText: ["| 3 | **Primary Advantage Origins 3.1** (Pre-A1): printed. Primary Advantage Origins 3.2: printed | **Reading Advantage Origins 3.1** (A1): printed. Reading Advantage Origins 3.2 (A1): not printed → **Reading Advantage Origins 3.1** |"],
+    newText: ["| 3 | **Primary Advantage Origins 3.1** (Pre-A1): printed | **Reading Advantage Origins 3.1** (A1): printed. Reading Advantage Origins 3.2 (A1): not printed |"],
     oldText: ["on sale from about 2026-11-22"],
   },
   {
     section: 11,
     id: "S11.2",
     source: "09-sales-enablement/line-trial-facilitator-script.md",
-    newText: ["| 4 | **Primary Advantage Quest 4** (A1): printed | Reading Advantage Quest 4 (A2): not printed → **Reading Advantage Origins 3.1** |"],
+    newText: ["| 4 | **Primary Advantage Origins 3.1** (Pre-A1): the nearest class book below the level | Reading Advantage Quest 4 (A2): not printed → **Reading Advantage Origins 3.1** |"],
     oldText: ["on sale from about 2026-11-22"],
   },
   {
@@ -902,8 +902,8 @@ export const REPIN_ROWS: RepinRow[] = [
     id: "S13.5",
     source: "09-sales-enablement/sales-training-scope-2027.md",
     newText: [
-      "| 3 | **Primary Advantage Origins 3.1**: printed. Primary Advantage Origins 3.2: printed | Pre-A1 | **Reading Advantage Origins 3.1**: printed. Reading Advantage Origins 3.2: not printed → offer **Reading Advantage Origins 3.1** | A1 |",
-      "| 4 | **Primary Advantage Quest 4**: printed | A1 | Reading Advantage Quest 4: not printed → offer **Reading Advantage Origins 3.1** | A2 |",
+      "| 3 | **Primary Advantage Origins 3.1**: printed | Pre-A1 | **Reading Advantage Origins 3.1**: printed. Reading Advantage Origins 3.2: not printed | A1 |",
+      "| 4 | **Primary Advantage Origins 3.1**: the nearest class book below the level | Pre-A1 | Reading Advantage Quest 4: not printed → offer **Reading Advantage Origins 3.1** | A2 |",
     ],
     oldText: ["on sale from about 2026-11-22"],
   },
@@ -939,14 +939,14 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 13,
     id: "S13.10",
     source: "09-sales-enablement/sales-training-scope-2027.md",
-    newText: ["since the cutover of 2026-10-20", "Primary Advantage Quest 4**: printed"],
+    newText: ["since the cutover of 2026-10-20", "**Primary Advantage Origins 3.1**: the nearest class book below the level"],
     oldText: ["Primary Advantage cutover: target weekend of Oct 17/18, last date Oct 20", "Reedy Preview in Primary Advantage: only after the cutover passes", "on sale from about 2026-11-22"],
   },
   {
     section: 14,
     id: "S14.1",
     source: "09-sales-enablement/tutor-family-sales-playbook.md",
-    newText: ["Daniel ordered Primary Advantage Origins 3.2 and Primary Advantage Quest 4 on the night of 2026-10-26."],
+    newText: ["The books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 3.1. Children use Primary Advantage books."],
     oldText: ["Primary Advantage Origins 3.2 and Quest 4 go on sale from about 2026-11-22."],
   },
   {
@@ -960,8 +960,8 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 14,
     id: "S14.3",
     source: "09-sales-enablement/tutor-family-sales-playbook.md",
-    newText: ["| Primary Advantage Origins 3.1 | Primary Advantage Origins 3.2 | — |", "| Primary Advantage Origins 3.2 | Primary Advantage Quest 4 | — |"],
-    oldText: ["on sale from about 2026-11-22", "Before that date: tell the parent that you will send a LINE message when it is ready"],
+    newText: ["| Primary Advantage Origins 3.1 | Ask Daniel or Phikul before you name a book | Name no book, no date and no price to the parent before you have the answer. |"],
+    oldText: ["on sale from about 2026-11-22", "Before that date: tell the parent that you will send a LINE message when it is ready", "| Primary Advantage Origins 3.2 | Primary Advantage Quest 4 |"],
   },
   {
     section: 14,
@@ -981,8 +981,8 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 14,
     id: "S14.6",
     source: "09-sales-enablement/tutor-family-sales-playbook.md",
-    newText: ["Primary Advantage Origins 3.2 and Primary Advantage Quest 4 are printed and delivered."],
-    oldText: ["the books on sale from about 2026-11-22"],
+    newText: ["The books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 3.1. Children use Primary Advantage books."],
+    oldText: ["the books on sale from about 2026-11-22", "on the night of 2026-10-26"],
   },
 ];
 
