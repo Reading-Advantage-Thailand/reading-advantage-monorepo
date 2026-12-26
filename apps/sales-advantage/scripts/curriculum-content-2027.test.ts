@@ -551,8 +551,8 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 2,
     id: "S2.1",
     source: "09-sales-enablement/battle-cards/vs-tutor.md",
-    newText: ["Printed and delivered: Primary Advantage Origins 3.2 and Primary Advantage Quest 4"],
-    oldText: ["on sale from about 2026-11-22", "about 2026-11-23 to 2026-11-30"],
+    newText: ["Printed today: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, and Primary Advantage Quest 4."],
+    oldText: ["on sale from about 2026-11-22", "about 2026-11-23 to 2026-11-30", "Printed and delivered:"],
   },
   {
     section: 2,
@@ -831,8 +831,8 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 10,
     id: "S10.1",
     source: "09-sales-enablement/facilitator-recruitment-kit.md",
-    newText: ["Printed and delivered: Primary Advantage Origins 3.2 and Primary Advantage Quest 4"],
-    oldText: ["Primary Advantage Origins 3.2 and Quest 4: on sale from about 2026-11-22", "on sale from about 2026-11-22"],
+    newText: ["Printed books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 3.1"],
+    oldText: ["Primary Advantage Origins 3.2 and Quest 4: on sale from about 2026-11-22", "on sale from about 2026-11-22", "Printed and delivered:"],
   },
   {
     section: 11,
@@ -967,8 +967,8 @@ export const REPIN_ROWS: RepinRow[] = [
     section: 14,
     id: "S14.4",
     source: "09-sales-enablement/tutor-family-sales-playbook.md",
-    newText: ["Primary Advantage Quest 5: not printed, and no print date", "Tell the parent the next book is not printed yet. Give no date. Promise no notice."],
-    oldText: ["| Primary Advantage Quest 5: not printed |"],
+    newText: ["| Reading Advantage Origins 3.1 | Reading Advantage Origins 3.2: not printed (Q-WB-11) | Tell the parent that you will send a LINE message when it is ready |"],
+    oldText: ["| Primary Advantage Quest 5: not printed |", "Primary Advantage Quest 5"],
   },
   {
     section: 14,

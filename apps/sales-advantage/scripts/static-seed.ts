@@ -1393,7 +1393,6 @@ Never give a print date to a parent.
 |---|---|---|
 | Primary Advantage Origins 2 | Primary Advantage Origins 3.1 | — |
 | Primary Advantage Origins 3.1 | Ask Daniel or Phikul before you name a book | Name no book, no date and no price to the parent before you have the answer. |
-| Primary Advantage Quest 4 | Primary Advantage Quest 5: not printed, and no print date | Tell the parent the next book is not printed yet. Give no date. Promise no notice. |
 | Reading Advantage Origins 3.1 | Reading Advantage Origins 3.2: not printed (Q-WB-11) | Tell the parent that you will send a LINE message when it is ready |
 
 > "เล่มต่อไปของชุดนี้ยังไม่ได้พิมพ์ค่ะ ตอนนี้ยังไม่มีกำหนดค่ะ"
@@ -1817,7 +1816,6 @@ What you do not do: write lesson plans, design the curriculum, or mark every dig
 | The LINE student app, online payment (PromptPay or card) | Read Along with Reedy (in development, not available) |
 | Reedy voice practice for students with an active class package, on lessons they completed | Automatic progress reports for parents |
 | Printed books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 3.1 | More books; Science, Math, and Zhongwen book lines (planned, no dates) |
-| Printed and delivered: Primary Advantage Origins 3.2 and Primary Advantage Quest 4 | |
 | Monthly commission settlement | |
 
 ## What we provide
