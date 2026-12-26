@@ -52,7 +52,7 @@ describe("hostCompletionInput", () => {
     const body = hostCompletionInput(game, null, result, evidence, run);
     expect(body.gameType).toBe("hero-vs-zombie-story");
     expect(body.difficulty).toBe("medium");
-    expect(body.duration).toBe(61);
+    expect(body.duration).toBe(60_500);
     expect(body.metadata?.learningEvidence).toEqual(evidence);
     expect(body.challengeRunId).toBeUndefined();
   });
@@ -104,7 +104,7 @@ describe("hostCompletionInput", () => {
     const body = hostCompletionInput(game, null, { ...result, correctAnswers: 2, totalAttempts: 3 }, evidence, run, answerEvidence);
     expect(body.gameType).toBe("hero-vs-zombie");
     expect(body.difficulty).toBe("medium");
-    expect(body.duration).toBe(61);
+    expect(body.duration).toBe(60_500);
     expect(body.metadata).toEqual({ contentSource: "student-flashcards", inputMode: "vocabulary", host: "primary-advantage", learningEvidence: answerEvidence, storyEvidence: evidence });
     expect(body.challengeRunId).toBeUndefined();
   });
