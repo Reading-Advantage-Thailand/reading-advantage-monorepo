@@ -352,7 +352,7 @@ function expectedContentImages(locale: Locale): Array<{ file: string; alt: strin
     { file: "/images/tutor-advantage-hero-2026-11-06.webp", alt: text(locale, "heroExtra.imageAlt") },
     { file: "/images/products/primary-origins-2-cover.webp", alt: text(locale, "books.items.0.alt") },
     { file: "/images/products/primary-origins-3-1-cover.webp", alt: text(locale, "books.items.1.alt") },
-    { file: "/images/products/reading-origins-2-cover.webp", alt: text(locale, "books.items.2.alt") },
+    { file: "/images/products/reading-origins-3-1-cover.jpg", alt: text(locale, "books.items.2.alt") },
     { file: "/images/primary-advantage/reedy-preview.webp", alt: text(locale, "reedyBlock.alt") },
     { file: "/images/tutor-advantage-teach-class.webp", alt: text(locale, "tutorRole.alt") },
     ...[

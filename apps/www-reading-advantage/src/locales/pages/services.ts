@@ -16,7 +16,7 @@ export const en = {
         "Printed workbooks plus the app, with teacher training, for Thai classrooms.",
       features: [
         "CEFR-aligned workbooks for the Pre-A1 to A2 active program",
-        "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2",
+        "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 3.1",
         "Support Thai teachers to deliver structured, CEFR-aligned English lessons",
         "Lesson plans and teacher guides included",
         "2-day onboarding and support",
@@ -105,7 +105,7 @@ export const th = {
         "หนังสือแบบฝึกหัดที่พิมพ์เป็นเล่มคู่กับแอป พร้อมการอบรมครู สำหรับห้องเรียนไทย",
       features: [
         "หนังสือแบบฝึกหัดที่สอดคล้องกับ CEFR สำหรับโปรแกรมระดับ Pre-A1 ถึง A2",
-        "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2",
+        "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 3.1",
         "สนับสนุนครูไทยให้สอนภาษาอังกฤษอย่างเป็นขั้นตอนตามแนว CEFR",
         "มีแผนการสอนและคู่มือครูพร้อม",
         "การฝึกอบรมเริ่มต้น 2 วันและการสนับสนุน",
@@ -194,7 +194,7 @@ export const zh = {
         "印刷练习册加应用程序，并提供教师培训，服务泰国课堂。",
       features: [
         "符合CEFR标准的练习册，覆盖Pre-A1至A2的现行课程",
-        "Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 2",
+        "Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 3.1",
         "支持泰国教师开展结构化、符合CEFR标准的英语课程",
         "包含教案和教师指南",
         "2天入职和支持",

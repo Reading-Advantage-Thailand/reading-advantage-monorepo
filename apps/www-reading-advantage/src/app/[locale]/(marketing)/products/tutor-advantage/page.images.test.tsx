@@ -86,8 +86,8 @@ const BOOK_CARDS = [
     src: "/images/products/primary-origins-3-1-cover.webp",
   },
   {
-    name: "Reading Advantage Origins 2",
-    src: "/images/products/reading-origins-2-cover.webp",
+    name: "Reading Advantage Origins 3.1",
+    src: "/images/products/reading-origins-3-1-cover.jpg",
   },
 ] as const;
 
@@ -126,7 +126,11 @@ const BANNED = [
 
 /** The book cover alt of one locale (spec D-19 item 2). */
 function bookAlt(locale: Locale, name: string): string {
-  return locale === "th" ? `ปกหนังสือ ${name}` : `${name} book cover`;
+  if (locale === "th") return `ปกหนังสือ ${name}`;
+  if (locale === "en" && name === "Reading Advantage Origins 3.1") {
+    return `${name} workbook cover`;
+  }
+  return `${name} book cover`;
 }
 
 /**

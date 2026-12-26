@@ -84,14 +84,14 @@ const BOOK_TITLES = [
   "Primary Advantage Origins 3.1",
   "Primary Advantage Origins 3.2",
   "Primary Advantage Quest 4",
-  "Reading Advantage Origins 2",
+  "Reading Advantage Origins 3.1",
 ] as const;
 const FIVE_TITLES = BOOK_TITLES.join(", ");
 const ZH_FIVE_TITLES = BOOK_TITLES.join("、");
 const FIVE_TITLES_EN =
-  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, and Reading Advantage Origins 2";
+  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, and Reading Advantage Origins 3.1";
 const FIVE_TITLES_TH =
-  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4 และ Reading Advantage Origins 2";
+  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4 และ Reading Advantage Origins 3.1";
 const ZH_TITLES = "、Primary Advantage Origins 3.2、Primary Advantage Quest 4";
 
 type Locale = "en" | "th" | "zh";
@@ -323,13 +323,13 @@ describe("deleted sentences, English and Thai", () => {
       name: "home tutor books en",
       value: enHome.tutor.books,
       old: "On sale now:",
-      next: "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2.",
+      next: "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 3.1.",
     },
     {
       name: "home tutor books th",
       value: thHome.tutor.books,
       old: ":",
-      next: "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 2",
+      next: "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 3.1",
     },
     {
       name: "overview tutor description en",
@@ -368,12 +368,12 @@ describe("book lists on the product cards", () => {
     {
       name: "reading en",
       value: enOverview.gradeBands.reading.description,
-      suffix: " Books: Reading Advantage Origins 2.",
+      suffix: " Books: Reading Advantage Origins 3.1.",
     },
     {
       name: "reading zh",
       value: zhOverview.gradeBands.reading.description,
-      suffix: " Reading Advantage Origins 2",
+      suffix: " Reading Advantage Origins 3.1",
     },
   ] as const;
 
@@ -454,7 +454,10 @@ describe("Chinese text", () => {
 
   it("adds only the two book titles to each Chinese book list", () => {
     expectInsertionOnly(
-      zhBlended.levels.availabilityDate,
+      zhBlended.levels.availabilityDate.replace(
+        "Reading Advantage Origins 3.1",
+        "Reading Advantage Origins 2",
+      ),
       baseFile("src/locales/pages/blended-learning.ts"),
       ZH_TITLES,
     );
@@ -462,7 +465,10 @@ describe("Chinese text", () => {
 
   it("removes the sale label from the Chinese home books line", () => {
     expectLabelRemoved(
-      zhHome.tutor.books,
+      zhHome.tutor.books.replace(
+        "Reading Advantage Origins 3.1",
+        "Reading Advantage Origins 2",
+      ),
       baseFile("src/locales/pages/home.ts"),
       "Primary Advantage Origins 2、",
     );

@@ -57,10 +57,10 @@ const CARD_IMAGES: Partial<
     height: 622,
   },
   reading: {
-    src: "/images/products/ra-origins-2-cover.jpg",
-    alt: "Reading Advantage Origins 2 book cover",
-    width: 600,
-    height: 814,
+    src: "/images/products/ra-origins-3-1-cover.jpg",
+    alt: "Reading Advantage Origins 3.1 workbook cover",
+    width: 420,
+    height: 570,
     pictureClass: "max-h-[300px] [&>img]:max-h-[300px] [&>img]:object-contain",
   },
 };

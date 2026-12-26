@@ -20,7 +20,7 @@ export const en = {
             bookNames: {
                 primary2: "Primary Advantage Origins 2",
                 primary31: "Primary Advantage Origins 3.1",
-                reading2: "Reading Advantage Origins 2",
+                reading2: "Reading Advantage Origins 3.1",
             },
             reedyLabel: "Reedy voice practice",
         },
@@ -73,7 +73,7 @@ export const en = {
         title: "A local tutor. A printed workbook. One class package.",
         description:
             "Tutor Advantage is our direct-to-family channel. A local tutor teaches one workbook in 18 phases. Class packages start from 3,000 baht.",
-        books: "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2.",
+        books: "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 3.1.",
         reedy: "Students with an active class package practice speaking with Reedy on the lessons they finished.",
         cta: "Learn about Tutor Advantage",
     },
@@ -243,7 +243,7 @@ export const th = {
             bookNames: {
                 primary2: "Primary Advantage Origins 2",
                 primary31: "Primary Advantage Origins 3.1",
-                reading2: "Reading Advantage Origins 2",
+                reading2: "Reading Advantage Origins 3.1",
             },
             reedyLabel: "ฝึกพูดกับ Reedy",
         },
@@ -296,7 +296,7 @@ export const th = {
         title: "ติวเตอร์ในพื้นที่ สมุดงานที่พิมพ์ และหนึ่งแพ็กเกจคลาส",
         description:
             "Tutor Advantage คือช่องทางสำหรับครอบครัวโดยตรง ติวเตอร์ในพื้นที่สอนสมุดงานหนึ่งเล่มใน 18 เฟส แพ็กเกจคลาสเริ่มต้นที่ 3,000 บาท",
-        books: "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 2",
+        books: "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 3.1",
         reedy: "นักเรียนที่มีแพ็กเกจคลาสที่ใช้งานอยู่ฝึกพูดกับ Reedy ในบทเรียนที่เรียนจบแล้ว",
         cta: "ดูรายละเอียด Tutor Advantage",
     },
@@ -466,7 +466,7 @@ export const zh = {
             bookNames: {
                 primary2: "Primary Advantage Origins 2",
                 primary31: "Primary Advantage Origins 3.1",
-                reading2: "Reading Advantage Origins 2",
+                reading2: "Reading Advantage Origins 3.1",
             },
             reedyLabel: "Reedy 口语练习",
         },
@@ -519,7 +519,7 @@ export const zh = {
         title: "本地导师、纸质练习册、一个课程包。",
         description:
             "Tutor Advantage 是直接面向家庭的渠道。本地导师用 18 个阶段教完一本练习册。课程包 3,000 泰铢起。",
-        books: "Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 2。",
+        books: "Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 3.1。",
         reedy: "拥有有效课程包的学生可在已完成的课程上与 Reedy 练习口语。",
         cta: "了解 Tutor Advantage",
     },

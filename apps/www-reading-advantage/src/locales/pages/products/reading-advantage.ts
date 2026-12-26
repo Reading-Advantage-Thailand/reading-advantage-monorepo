@@ -198,7 +198,7 @@ export const en = {
     blendedLearningTeacher:
       "Teacher demonstrating blended learning approach with Reading Advantage materials",
     blendedLearningWorkbook:
-      "Reading Advantage student workbook with guided reading exercises and activities",
+      "Reading Advantage Origins 3.1 workbook cover",
     studentsAtBoard: "Students using Reading Advantage platform",
   },
 };
@@ -400,7 +400,7 @@ export const th = {
     blendedLearningTeacher:
       "ครูสาธิตวิธีการเรียนแบบผสมผสานด้วยสื่อ Reading Advantage",
     blendedLearningWorkbook:
-      "หนังสือนักเรียน Reading Advantage พร้อมแบบฝึกหัดการอ่านที่มีคำแนะนำ",
+      "หนังสือนักเรียน Reading Advantage Origins 3.1 พร้อมแบบฝึกหัดการอ่านที่มีคำแนะนำ",
     studentsAtBoard: "นักเรียนใช้แพลตฟอร์ม Reading Advantage",
   },
 };
@@ -579,7 +579,7 @@ export const zh = {
     mobile: "Reading Advantage 应用在手机上显示个性化学习界面",
     blendedLearningTeacher: "教师使用 Reading Advantage 教材演示混合学习方法",
     blendedLearningWorkbook:
-      "Reading Advantage 学生练习册包含引导性阅读练习和活动",
+      "Reading Advantage Origins 3.1 学生练习册包含引导性阅读练习和活动",
     studentsAtBoard: "学生使用 Reading Advantage 平台",
   },
 };

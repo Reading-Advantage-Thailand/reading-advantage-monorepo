@@ -67,3 +67,7 @@ Status: shelved, not done (PM 2026-11-27)
 ## Deploy traffic guard (2026-11-27)
 
 - [x] T.1 Write stub tests, add the shared guard, and connect the deploy workflows. Keep the manual release checks. Test: AC-10. Stub tests: 16 pass. CI tests: 235 pass. Bash syntax and marker lint pass.
+
+## Phase 1: Book name fix 2026-12-26
+
+- [~] Fix the book name on the home, products, Reading Advantage, Tutor Advantage, services, Blended Learning and features pages in en, th and zh, and the 21 December reel post. Replace "Reading Advantage Origins 2" with "Reading Advantage Origins 3.1", keep "Primary Advantage Origins 2", replace the Reading Advantage covers, and remove video 1EDfD2pKU7I. Test: AC-6.

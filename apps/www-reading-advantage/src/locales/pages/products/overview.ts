@@ -21,9 +21,9 @@ export const en = {
         reading: {
             title: "Reading Advantage",
             gradeRange: "Grades 7-12",
-            description: "Deliver college-ready comprehension practice with progress analytics, independent reading paths, and teacher dashboards. Books: Reading Advantage Origins 2.",
+            description: "Deliver college-ready comprehension practice with progress analytics, independent reading paths, and teacher dashboards. Books: Reading Advantage Origins 3.1.",
             ctaLabel: "Visit Reading",
-            imageAlt: "Printed Reading Advantage Origins 2 workbook cover with two drawn travelers at a village notice board",
+            imageAlt: "Reading Advantage Origins 3.1 workbook cover",
         },
         tutor: {
             title: "Tutor Advantage",
@@ -61,9 +61,9 @@ export const th = {
         reading: {
             title: "Reading Advantage",
             gradeRange: "มัธยมศึกษาตอนต้น-ปลาย (ม.1-ม.6)",
-            description: "เตรียมความพร้อมสู่มหาวิทยาลัยด้วยการฝึกการอ่านเชิงลึก ระบบวิเคราะห์ความก้าวหน้า และแดชบอร์ดสำหรับครู หนังสือ: Reading Advantage Origins 2",
+            description: "เตรียมความพร้อมสู่มหาวิทยาลัยด้วยการฝึกการอ่านเชิงลึก ระบบวิเคราะห์ความก้าวหน้า และแดชบอร์ดสำหรับครู หนังสือ: Reading Advantage Origins 3.1",
             ctaLabel: "เยี่ยมชม Reading",
-            imageAlt: "ปกหนังสือแบบฝึกหัด Reading Advantage Origins 2 ฉบับพิมพ์ พร้อมภาพวาดนักเดินทางสองคนที่หน้ากระดานประกาศของหมู่บ้าน",
+            imageAlt: "ปกหนังสือแบบฝึกหัด Reading Advantage Origins 3.1 ฉบับพิมพ์ พร้อมภาพวาดนักเดินทางสองคนที่หน้ากระดานประกาศของหมู่บ้าน",
         },
         tutor: {
             title: "Tutor Advantage",
@@ -101,9 +101,9 @@ export const zh = {
         reading: {
             title: "Reading Advantage",
             gradeRange: "七至十二年级",
-            description: "通过大学预备级别的阅读理解训练、进度分析和教师仪表板，支持自主阅读之旅。 Reading Advantage Origins 2",
+            description: "通过大学预备级别的阅读理解训练、进度分析和教师仪表板，支持自主阅读之旅。 Reading Advantage Origins 3.1",
             ctaLabel: "访问 Reading",
-            imageAlt: "Reading Advantage Origins 2 练习册印刷封面，画有两位旅行者站在村庄布告栏前",
+            imageAlt: "Reading Advantage Origins 3.1 练习册印刷封面，画有两位旅行者站在村庄布告栏前",
         },
         tutor: {
             title: "Tutor Advantage",

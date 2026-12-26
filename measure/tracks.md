@@ -691,7 +691,7 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   **STUB — scheduled 2026-06-10.** Largest known gap: **209** `app/**/route.ts` files import `db` directly, **0** route through `@reading-advantage/domain`/`assertCan`/`TenantDB` (~8× the science pilot's F-305 surface). Produces the audit artifact set + proposed migration tracks; reconciles `audit_20260526`.
   *Status: shelved, not done (PM 2026-11-27).*
 
-- [ ] **Track: www change list (standing)** — *created 2026-10-27*
+- [~] **Track: www change list (standing)** — *created 2026-10-27*
   *Link: [./tracks/www_change_list_20261027/](./tracks/www_change_list_20261027/)*
   *Status: active, standing (no end date); Phase 0 open | Priority: MEDIUM | Requested by Daniel 2026-10-26 (tracks page, row E8)*
   *Note: PR keeps one www change list in its repository. Each Monday the PM orchestrator sends the new entries to Monorepo. This standing track builds them weekly. It replaces the two archived July www tracks.*

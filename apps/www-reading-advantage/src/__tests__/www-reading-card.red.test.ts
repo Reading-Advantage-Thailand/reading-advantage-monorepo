@@ -13,9 +13,9 @@ import { computedForElement, computedFromClasses } from "./fixtures/real-css";
  * www_features_pricing_20261120). Pricing passed the PM look check; no
  * pricing pin is touched here.
  * (1) The Reading Advantage books card shows the printed cover of Reading
- * Advantage Origins 2, not the old grey "Article Selection" app screen.
+ * Advantage Origins 3.1, not the old grey "Article Selection" app screen.
  * Default D-R8-1: the new asset lives at
- * APP/public/images/products/ra-origins-2-cover.jpg (title band kept,
+ * APP/public/images/products/ra-origins-3-1-cover.jpg (title band kept,
  * cropped to the card ratio) with the English alt of D13.
  * (2) The body sentence "Reading Advantage books are taught through Tutor
  * Advantage, not presented as a school app." is deleted in en, th and zh;
@@ -37,8 +37,8 @@ const FEATURES_PAGE = resolve(
   "../app/[locale]/(marketing)/features/page.tsx",
 );
 
-const COVER_SRC = "/images/products/ra-origins-2-cover.jpg";
-const COVER_ALT = "Reading Advantage Origins 2 book cover";
+const COVER_SRC = "/images/products/ra-origins-3-1-cover.jpg";
+const COVER_ALT = "Reading Advantage Origins 3.1 workbook cover";
 const OLD_SRC = "/images/features/reading-article-selection.webp";
 const DELETED_EN =
   "Reading Advantage books are taught through Tutor Advantage, not presented as a school app.";
@@ -177,7 +177,7 @@ describe("control: reading-card scanners and the kept status line", () => {
   });
 });
 
-describe("PM(1): the reading card shows the Origins 2 printed cover", () => {
+describe("PM(1): the reading card shows the Origins 3.1 printed cover", () => {
   it("points the reading card at the new cover asset", async () => {
     hoisted.state.messages = enMessages;
     render(await FeaturesPage());

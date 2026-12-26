@@ -220,14 +220,14 @@ describe("control: cover scanners resolve the source, file and page", () => {
     hoisted.state.messages = enMessages;
     render(await FeaturesPage());
     expect(renderedReadingSize().alt, "reading alt").toBe(
-      "Reading Advantage Origins 2 book cover",
+      "Reading Advantage Origins 3.1 workbook cover",
     );
   });
 });
 
 describe("F4: the reading asset is the whole portrait cover", () => {
   it("keeps the file aspect within 1% of the source cover", () => {
-    const path = join(APP_DIR, "public/images/products/ra-origins-2-cover.jpg");
+    const path = join(APP_DIR, "public/images/products/ra-origins-3-1-cover.jpg");
     const size = jpegSize(readFileSync(path));
     expect(
       aspectDrift(size.width, size.height, SOURCE_WIDTH, SOURCE_HEIGHT),
@@ -237,7 +237,7 @@ describe("F4: the reading asset is the whole portrait cover", () => {
 
   it("declares portrait dims for the reading card image", async () => {
     await renderFeatures(enMessages);
-    const image = renderedImage("ra-origins-2-cover.jpg");
+    const image = renderedImage("ra-origins-3-1-cover.jpg");
     expect(image, "reading cover must render").not.toBeNull();
     expect(
       aspectDrift(image!.width, image!.height, SOURCE_WIDTH, SOURCE_HEIGHT),

@@ -15,5 +15,5 @@ export const APPROVED: Readonly<Record<number, { readonly en: string; readonly t
   11: { en: "Which books can my child use?", th: "ลูกของฉันใช้หนังสือเล่มไหนได้บ้าง" },
   12: { en: "Phases in each class", th: "ช่วงการเรียนในแต่ละคลาส" },
   13: { en: "Books: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, and Primary Advantage Quest 4.", th: "หนังสือ: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2 และ Primary Advantage Quest 4" },
-  14: { en: "Books: Reading Advantage Origins 2.", th: "หนังสือ: Reading Advantage Origins 2" },
+  14: { en: "Books: Reading Advantage Origins 3.1.", th: "หนังสือ: Reading Advantage Origins 3.1" },
 };

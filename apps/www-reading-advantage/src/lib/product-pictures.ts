@@ -47,9 +47,9 @@ export const productPictures = {
     portrait: false,
   },
   readingCover: {
-    src: "/images/products/reading-origins-2-cover.webp",
-    width: 480,
-    height: 651,
+    src: "/images/products/reading-origins-3-1-cover.jpg",
+    width: 420,
+    height: 570,
     portrait: true,
   },
   /** The hero picture (spec D-2). */

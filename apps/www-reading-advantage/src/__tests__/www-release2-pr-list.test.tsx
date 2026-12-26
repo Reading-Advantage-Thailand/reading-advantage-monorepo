@@ -214,7 +214,7 @@ describe("A4 pictures and one card", () => {
     const { container } = render(await ReadingAdvantage());
     const shown = pictures(container);
     expect(shown).toContain("/images/students-with-app.png");
-    expect(shown).toContain("/images/products/reading-origins-2-cover.webp");
+    expect(shown).toContain("/images/products/reading-origins-3-1-cover.jpg");
     expect(shown.join()).not.toMatch(/workbook-cover\.png|blended-learning\.png|students-at-board\.png/);
     // The hero has a product logo, so it draws no floating image.
     expect(shown.filter((path) => path === BOARD)).toHaveLength(1);

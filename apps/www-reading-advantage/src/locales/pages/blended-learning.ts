@@ -23,7 +23,7 @@ export const en = {
         badge: "KEY FEATURES",
         items: [
             "CEFR-aligned workbooks for the Pre-A1 to A2 active program",
-            "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2",
+            "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 3.1",
             "Support Thai teachers to deliver structured, CEFR-aligned English lessons",
             "Lesson plans and teacher guides included",
             "2-day onboarding and support",
@@ -46,7 +46,7 @@ export const en = {
         description: "Our active program covers CEFR levels Pre-A1 to A2. Workbooks are CEFR-aligned and are printed book by book.",
         levels: ["Pre-A1", "A1", "A2"],
         availabilityBadge: "",
-        availabilityDate: "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2",
+        availabilityDate: "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 3.1",
         ctaButton: "Request Sample",
     },
     onboarding: {
@@ -104,7 +104,7 @@ export const th = {
         badge: "คุณสมบัติหลัก",
         items: [
             "หนังสือแบบฝึกหัดที่สอดคล้องกับ CEFR สำหรับโปรแกรมระดับ Pre-A1 ถึง A2",
-            "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2",
+            "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 3.1",
             "สนับสนุนครูไทยให้สอนภาษาอังกฤษอย่างเป็นขั้นตอนตามแนว CEFR",
             "มีแผนการสอนและคู่มือครูพร้อม",
             "การฝึกอบรมเริ่มต้น 2 วันและการสนับสนุน",
@@ -127,7 +127,7 @@ export const th = {
         description: "โปรแกรมของเราครอบคลุมระดับ CEFR ตั้งแต่ Pre-A1 ถึง A2 หนังสือแบบฝึกหัดสอดคล้องกับ CEFR และพิมพ์ทีละเล่ม",
         levels: ["Pre-A1", "A1", "A2"],
         availabilityBadge: "",
-        availabilityDate: "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 2",
+        availabilityDate: "Primary Advantage Origins 2, Primary Advantage Origins 3.1, Primary Advantage Origins 3.2, Primary Advantage Quest 4, Reading Advantage Origins 3.1",
         ctaButton: "ขอตัวอย่าง",
     },
     onboarding: {
@@ -185,7 +185,7 @@ export const zh = {
         badge: "关键特性",
         items: [
             "符合CEFR标准的练习册，覆盖Pre-A1至A2的现行课程",
-            "Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 2",
+            "Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 3.1",
             "支持泰国教师开展结构化、符合CEFR标准的英语课程",
             "包含教案和教师指南",
             "2天入职和支持",
@@ -208,7 +208,7 @@ export const zh = {
         description: "我们的现行课程涵盖CEFR的Pre-A1至A2级别。练习册符合CEFR标准，按册逐步印刷。",
         levels: ["Pre-A1", "A1", "A2"],
         availabilityBadge: "",
-        availabilityDate: "Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 2",
+        availabilityDate: "Primary Advantage Origins 2、Primary Advantage Origins 3.1、Primary Advantage Origins 3.2、Primary Advantage Quest 4、Reading Advantage Origins 3.1",
         ctaButton: "请求样本",
     },
     onboarding: {

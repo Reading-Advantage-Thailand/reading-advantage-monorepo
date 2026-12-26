@@ -327,7 +327,7 @@ export default async function ReadingAdvantage() {
                     </div>
                     <div className="relative aspect-480/651 rounded-2xl overflow-hidden shadow-lg">
                       <Image
-                        src="/images/products/reading-origins-2-cover.webp"
+                        src="/images/products/reading-origins-3-1-cover.jpg"
                         alt={t("altText.blendedLearningWorkbook")}
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"

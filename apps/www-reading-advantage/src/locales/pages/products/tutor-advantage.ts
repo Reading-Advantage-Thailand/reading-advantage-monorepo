@@ -120,9 +120,9 @@ export const en = {
                 "alt": "Primary Advantage Origins 3.1 book cover"
             },
             {
-                "name": "Reading Advantage Origins 2",
+                "name": "Reading Advantage Origins 3.1",
                 "series": "Reading Advantage",
-                "alt": "Reading Advantage Origins 2 book cover"
+                "alt": "Reading Advantage Origins 3.1 workbook cover"
             }
         ],
         "note": "Each workbook has 14 lessons and a digital twin."
@@ -224,7 +224,7 @@ export const en = {
             },
             {
                 "question": "Which books can my child use?",
-                "answer": "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2."
+                "answer": "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 3.1."
             },
             {
                 "question": "Is Tutor Advantage an AI tutor app?",
@@ -419,9 +419,9 @@ export const th = {
                 "alt": "ปกหนังสือ Primary Advantage Origins 3.1"
             },
             {
-                "name": "Reading Advantage Origins 2",
+                "name": "Reading Advantage Origins 3.1",
                 "series": "Reading Advantage",
-                "alt": "ปกหนังสือ Reading Advantage Origins 2"
+                "alt": "ปกหนังสือ Reading Advantage Origins 3.1"
             }
         ],
         "note": "เวิร์กบุ๊กแต่ละเล่มมี 14 บทเรียนและเวอร์ชันดิจิทัล"
@@ -523,7 +523,7 @@ export const th = {
             },
             {
                 "question": "ลูกของฉันใช้หนังสือเล่มไหนได้บ้าง",
-                "answer": "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 2"
+                "answer": "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 3.1"
             },
             {
                 "question": "Tutor Advantage เป็นแอปติวเตอร์ AI หรือไม่",
@@ -718,9 +718,9 @@ export const zh = {
                 "alt": "Primary Advantage Origins 3.1 book cover"
             },
             {
-                "name": "Reading Advantage Origins 2",
+                "name": "Reading Advantage Origins 3.1",
                 "series": "Reading Advantage",
-                "alt": "Reading Advantage Origins 2 book cover"
+                "alt": "Reading Advantage Origins 3.1 book cover"
             }
         ],
         "note": "每本练习册有 14 节课和一个数字版本。"
@@ -825,7 +825,7 @@ export const zh = {
             },
             {
                 "question": "目前在售哪些图书？",
-                "answer": "Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 2。"
+                "answer": "Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 3.1。"
             },
             {
                 "question": "Tutor Advantage 是 AI 导师应用吗？",

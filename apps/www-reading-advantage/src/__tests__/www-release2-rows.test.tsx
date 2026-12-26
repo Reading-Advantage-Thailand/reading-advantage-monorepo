@@ -132,7 +132,7 @@ afterEach(() => {
 });
 
 const TITLES =
-  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2.";
+  "Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 3.1.";
 
 describe("approved Thai, items 4 to 14, character for character", () => {
   it.each([
@@ -180,7 +180,7 @@ describe("R2.1 the books section of the Tutor page", () => {
       "หนึ่งแพ็กเกจคลาสใช้หนึ่งเวิร์กบุ๊ก",
     );
     expect(lookup("pages.products.tutorAdvantage.faq.items.1.answer")).toBe(
-      "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 2",
+      "Primary Advantage Origins 2, Primary Advantage Origins 3.1 และ Reading Advantage Origins 3.1",
     );
     expect(lookup("pages.products.tutorAdvantage.stats.0.value")).toBe("18");
   });
@@ -220,7 +220,7 @@ describe("R2.3 Chinese, deletion only", () => {
       "一个课程包对应一本练习册。",
     );
     expect(lookup("pages.products.tutorAdvantage.faq.items.1.answer")).toBe(
-      "Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 2。",
+      "Primary Advantage Origins 2、Primary Advantage Origins 3.1 和 Reading Advantage Origins 3.1。",
     );
   });
 
