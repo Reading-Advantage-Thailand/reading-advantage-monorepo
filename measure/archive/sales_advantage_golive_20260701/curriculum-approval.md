@@ -2,7 +2,7 @@
 
 > Status: approved for production publication
 >
-> Curriculum graph: `547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2`
+> Curriculum graph: `2938ab7a8c6f4b66374381a7fa734227336619b1cc9ba8e199e38809f7b9e601`
 >
 > Source corpus: `advantage-pr@609f962e6577e6a4c468dafb758d0cce81526b53`
 
@@ -26,12 +26,13 @@ The reviewer must inspect the immutable graph represented by
 ## Approval record
 
 - Reviewer: owner (PM)
-- Reviewed at (UTC): 2026-12-08T13:35:00Z
+- Reviewed at (UTC): 2026-12-26T14:53:48Z
 - Decision: Approved for production publication
-- Notes: Approved on one check: the 7 modules and 44 lessons come from the
-  advantage-pr sales training source set at or after the T8.13 commit
-  (a6baff65e53c), with no other source. The approval is bound to the graph and
-  source fingerprints above.
+- Notes: PM, 2026-12-26. The approval covers the English text of the book title
+  and print status changes. Thai text is outside this approval. The four checks
+  come from the 2026-12-08 approval and did not run again. The source set did
+  not change and does not carry these changes. The approval is bound to the
+  graph and source fingerprints above.
 
 Only the human reviewer may replace the pending values and check the boxes.
 After review, the same reviewer must update `curriculum-approval.json` with the

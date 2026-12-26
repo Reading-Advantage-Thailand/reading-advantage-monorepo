@@ -3,8 +3,8 @@
   "curriculumId": "reading-advantage-sales-curriculum-v1",
   "decision": "approved",
   "reviewer": "owner (PM)",
-  "reviewedAt": "2026-12-08T13:35:00Z",
-  "graphSha256": "547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2",
+  "reviewedAt": "2026-12-26T14:53:48Z",
+  "graphSha256": "2938ab7a8c6f4b66374381a7fa734227336619b1cc9ba8e199e38809f7b9e601",
   "source": {
     "repository": "advantage-pr",
     "commit": "609f962e6577e6a4c468dafb758d0cce81526b53",
@@ -97,5 +97,5 @@
     "honestClaims": true,
     "roleplayRubrics": true
   },
-  "notes": "Approved on one check: the 7 modules and 44 lessons come from the advantage-pr sales training source set at or after the T8.13 commit (a6baff65e53c), with no other source."
+  "notes": "PM, 2026-12-26. The approval covers the English text of the book title and print status changes. Thai text is outside this approval. The four checks come from the 2026-12-08 approval and did not run again. The source set did not change and does not carry these changes."
 }
