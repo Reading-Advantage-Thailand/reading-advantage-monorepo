@@ -113,7 +113,7 @@ export const th = {
         readingAdvantage: {
             title: "Reading Advantage",
             gradeRange: "การอ่านภาษาอังกฤษ ขอบเขตหลัก CEFR A1 ถึง A2",
-            imageAlt: "ปกหนังสือแบบฝึกหัด Reading Advantage Origins 3.1 ฉบับพิมพ์ พร้อมภาพวาดนักเดินทางสองคนที่หน้ากระดานประกาศของหมู่บ้าน",
+            imageAlt: "ปกหนังสือแบบฝึกหัด Reading Advantage Origins 3.1",
             features: {
                 0: "พัฒนาความเข้าใจการอ่านภาษาอังกฤษผ่านกิจวัตรการอ่านแบบกว้างขวางอย่างต่อเนื่อง",
                 1: "งานวิจัยแสดงว่าการอ่านแบบกว้างขวางให้ผลดีกว่าการสอนไวยากรณ์แบบดั้งเดิม (Aka, 2019)",
@@ -208,7 +208,7 @@ export const zh = {
         readingAdvantage: {
             title: "Reading Advantage",
             gradeRange: "英语阅读，当前重点为 CEFR A1 至 A2",
-            imageAlt: "Reading Advantage Origins 3.1 练习册印刷封面，画有两位旅行者站在村庄布告栏前",
+            imageAlt: "Reading Advantage Origins 3.1 练习册印刷封面",
             features: {
                 0: "通过持续的泛读训练强化英语阅读理解",
                 1: "研究表明，泛读优于传统语法教学（Aka，2019）",

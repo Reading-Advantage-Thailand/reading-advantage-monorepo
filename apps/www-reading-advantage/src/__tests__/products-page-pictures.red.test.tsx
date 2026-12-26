@@ -118,6 +118,17 @@ describe("alt text in every locale", () => {
       }
     }
   });
+
+  it("names the new Reading Advantage cover in the Thai and Chinese card alts", () => {
+    const th = "ปกหนังสือแบบฝึกหัด Reading Advantage Origins 3.1";
+    const zh = "Reading Advantage Origins 3.1 练习册印刷封面";
+    expect([
+      overviewTh.gradeBands.reading.imageAlt,
+      b2b.th.products.readingAdvantage.imageAlt,
+      overviewZh.gradeBands.reading.imageAlt,
+      b2b.zh.products.readingAdvantage.imageAlt,
+    ]).toEqual([th, th, zh, zh]);
+  });
 });
 
 describe("hero photo at phone width", () => {

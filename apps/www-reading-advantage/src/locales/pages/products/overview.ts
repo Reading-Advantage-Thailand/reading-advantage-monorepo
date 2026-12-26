@@ -63,7 +63,7 @@ export const th = {
             gradeRange: "มัธยมศึกษาตอนต้น-ปลาย (ม.1-ม.6)",
             description: "เตรียมความพร้อมสู่มหาวิทยาลัยด้วยการฝึกการอ่านเชิงลึก ระบบวิเคราะห์ความก้าวหน้า และแดชบอร์ดสำหรับครู หนังสือ: Reading Advantage Origins 3.1",
             ctaLabel: "เยี่ยมชม Reading",
-            imageAlt: "ปกหนังสือแบบฝึกหัด Reading Advantage Origins 3.1 ฉบับพิมพ์ พร้อมภาพวาดนักเดินทางสองคนที่หน้ากระดานประกาศของหมู่บ้าน",
+            imageAlt: "ปกหนังสือแบบฝึกหัด Reading Advantage Origins 3.1",
         },
         tutor: {
             title: "Tutor Advantage",
@@ -103,7 +103,7 @@ export const zh = {
             gradeRange: "七至十二年级",
             description: "通过大学预备级别的阅读理解训练、进度分析和教师仪表板，支持自主阅读之旅。 Reading Advantage Origins 3.1",
             ctaLabel: "访问 Reading",
-            imageAlt: "Reading Advantage Origins 3.1 练习册印刷封面，画有两位旅行者站在村庄布告栏前",
+            imageAlt: "Reading Advantage Origins 3.1 练习册印刷封面",
         },
         tutor: {
             title: "Tutor Advantage",
