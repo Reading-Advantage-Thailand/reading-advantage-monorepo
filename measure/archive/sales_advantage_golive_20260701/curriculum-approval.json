@@ -3,8 +3,8 @@
   "curriculumId": "reading-advantage-sales-curriculum-v1",
   "decision": "approved",
   "reviewer": "owner (PM)",
-  "reviewedAt": "2026-12-26T14:53:48Z",
-  "graphSha256": "2938ab7a8c6f4b66374381a7fa734227336619b1cc9ba8e199e38809f7b9e601",
+  "reviewedAt": "2026-12-26T15:25:29Z",
+  "graphSha256": "57e2c54a00d187c6632383951c09ed91db1363203daecfe981cab17d672f59f8",
   "source": {
     "repository": "advantage-pr",
     "commit": "609f962e6577e6a4c468dafb758d0cce81526b53",
@@ -97,5 +97,5 @@
     "honestClaims": true,
     "roleplayRubrics": true
   },
-  "notes": "PM, 2026-12-26. The approval covers the English text of the book title and print status changes. Thai text is outside this approval. The four checks come from the 2026-12-08 approval and did not run again. The source set did not change and does not carry these changes."
+  "notes": "PM, 2026-12-26. The approval covers English text only: the book title, print status, and class book statements. Thai text is outside this approval. The four checks come from the 2026-12-08 approval and did not run again. The source set did not change and does not carry these changes."
 }

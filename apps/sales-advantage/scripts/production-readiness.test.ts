@@ -442,7 +442,7 @@ describe("Sales production readiness", () => {
       status: "approved",
       reviewer: "owner (PM)",
       evidenceSha256:
-        "2690779902daa4558ba69941f37c213a7c7fcd12008a7eb26a4e7b67826900ca",
+        "cab5f25ddf374086ae86639b91ef0520219160076a196b3c41aab9c9718ee85d",
     });
     expect(Object.values(releaseCandidate.approval.checks)).toEqual([
       true,
