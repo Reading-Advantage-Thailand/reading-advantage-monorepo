@@ -39,7 +39,7 @@ export const SALES_CURRICULUM_OWNER_APPROVAL_SHA256 =
 
 /** Exact canonical digest of the approved replacement curriculum graph. */
 export const SALES_CURRICULUM_APPROVED_GRAPH_SHA256 =
-  "57e2c54a00d187c6632383951c09ed91db1363203daecfe981cab17d672f59f8";
+  "5a2179893a68bfec69ec613393dd69d988ddc4cd2d91a8ba273e13f9d07e9719";
 
 type RubricCriterion = {
   criterion: string;

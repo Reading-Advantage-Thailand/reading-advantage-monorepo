@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "curriculumId": "reading-advantage-sales-curriculum-v1",
-  "graphSha256": "57e2c54a00d187c6632383951c09ed91db1363203daecfe981cab17d672f59f8",
+  "graphSha256": "5a2179893a68bfec69ec613393dd69d988ddc4cd2d91a8ba273e13f9d07e9719",
   "source": {
     "repository": "advantage-pr",
     "commit": "609f962e6577e6a4c468dafb758d0cce81526b53",
@@ -123,9 +123,9 @@
   "approval": {
     "status": "approved",
     "reviewer": "owner (PM)",
-    "reviewedAt": "2026-12-26T15:25:29Z",
+    "reviewedAt": "2026-12-26T15:41:04Z",
     "evidenceRef": "measure/archive/sales_advantage_golive_20260701/curriculum-approval.json",
-    "evidenceSha256": "cab5f25ddf374086ae86639b91ef0520219160076a196b3c41aab9c9718ee85d",
+    "evidenceSha256": "80e1206ebb2fe206e0ed5fda051b4d0e3aba79548f86b01b7449186402cbda95",
     "checks": {
       "pedagogy": true,
       "sourceTraceability": true,

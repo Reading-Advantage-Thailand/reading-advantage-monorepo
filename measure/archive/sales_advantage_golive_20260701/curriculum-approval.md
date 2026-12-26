@@ -2,7 +2,7 @@
 
 > Status: approved for production publication
 >
-> Curriculum graph: `57e2c54a00d187c6632383951c09ed91db1363203daecfe981cab17d672f59f8`
+> Curriculum graph: `5a2179893a68bfec69ec613393dd69d988ddc4cd2d91a8ba273e13f9d07e9719`
 >
 > Source corpus: `advantage-pr@609f962e6577e6a4c468dafb758d0cce81526b53`
 
@@ -26,7 +26,7 @@ The reviewer must inspect the immutable graph represented by
 ## Approval record
 
 - Reviewer: owner (PM)
-- Reviewed at (UTC): 2026-12-26T15:25:29Z
+- Reviewed at (UTC): 2026-12-26T15:41:04Z
 - Decision: Approved for production publication
 - Notes: PM, 2026-12-26. The approval covers English text only: the book title,
   print status, and class book statements. Thai text is outside this approval.
