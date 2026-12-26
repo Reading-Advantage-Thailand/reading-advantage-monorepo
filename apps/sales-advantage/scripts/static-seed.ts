@@ -77,7 +77,7 @@ export const SALES_CURRICULUM_EXPIRING_FACTS = Object.freeze([
   },
   {
     fact: "First Reading Advantage set print date (Q-WB-11)",
-    text: "Reading Advantage Origins 3.1 and 3.2: not printed",
+    text: "Reading Advantage Origins 3.2: not printed",
     checkIn: "advantage-pr 09-sales-enablement/sales-training-scope-2027.md §8",
   },
   {
@@ -1011,10 +1011,10 @@ Children use Primary Advantage books. Secondary students use Reading Advantage b
 
 | Book level | Primary Advantage (children) | CEFR | Reading Advantage (secondary students) | CEFR |
 |---|---|---|---|---|
-| 1 | Primary Advantage Origins 1: not printed → offer **Primary Advantage Origins 2** | Pre-A1 | Reading Advantage Origins 1: not printed → offer **Reading Advantage Origins 2** | A1 |
-| 2 | **Primary Advantage Origins 2**: printed | Pre-A1 | **Reading Advantage Origins 2**: printed | A1 |
-| 3 | **Primary Advantage Origins 3.1**: printed. Primary Advantage Origins 3.2: on sale after delivery, about 2026-11-23 to 2026-11-30 | Pre-A1 | Reading Advantage Origins 3.1 and 3.2: not printed → offer **Reading Advantage Origins 2** | A1 |
-| 4 | Primary Advantage Quest 4: on sale after delivery, about 2026-11-23 to 2026-11-30. Until then → offer **Primary Advantage Origins 3.1** | A1 | Reading Advantage Quest 4: not printed → offer **Reading Advantage Origins 2** | A2 |
+| 1 | Primary Advantage Origins 1: not printed → offer **Primary Advantage Origins 2** | Pre-A1 | Reading Advantage Origins 1: not printed → offer **Reading Advantage Origins 3.1** | A1 |
+| 2 | **Primary Advantage Origins 2**: printed | Pre-A1 | **Reading Advantage Origins 3.1**: printed | A1 |
+| 3 | **Primary Advantage Origins 3.1**: printed. Primary Advantage Origins 3.2: on sale after delivery, about 2026-11-23 to 2026-11-30 | Pre-A1 | Reading Advantage Origins 3.2: not printed → offer **Reading Advantage Origins 3.1** | A1 |
+| 4 | Primary Advantage Quest 4: on sale after delivery, about 2026-11-23 to 2026-11-30. Until then → offer **Primary Advantage Origins 3.1** | A1 | Reading Advantage Quest 4: not printed → offer **Reading Advantage Origins 3.1** | A2 |
 
 A placement above book level 4 does not exist in the training. A tutor never offers a book that is not printed and never names a level above A2.
 
@@ -1048,7 +1048,7 @@ Say "CEFR-aligned", and name CEFR levels only: Pre-A1, A1, A2. Never say GSE, Pe
 
 ## Book names
 
-Always say the full book name with the product name: "Primary Advantage Origins 2", "Reading Advantage Origins 2". Never say "Origins 2" alone.
+Always say the full book name with the product name: "Primary Advantage Origins 2", "Reading Advantage Origins 3.1". Never say "Origins 2" alone.
 
 ## The class, the app, and the prices
 
@@ -1221,7 +1221,7 @@ In tutor recruitment, item 7 changes: commission talk is allowed, but a promise 
 - **Price:** from 3,000 baht per class package. The price adapts to the market.
 - **The app:** the LINE student app that matches the book: the lesson, flashcards, vocabulary games, progress, and class chat.
 - **Reedy:** Reedy voice practice is live in Tutor Advantage for students with an active class package, on lessons they completed. Read Along with Reedy is in development and not available.
-- The books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 2. Daniel ordered Primary Advantage Origins 3.2 and Primary Advantage Quest 4 on the night of 2026-10-26. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 go on sale after delivery, about 2026-11-23 to 2026-11-30. Children use Primary Advantage books. Secondary students use Reading Advantage books.
+- The books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 3.1. Daniel ordered Primary Advantage Origins 3.2 and Primary Advantage Quest 4 on the night of 2026-10-26. Primary Advantage Origins 3.2 and Primary Advantage Quest 4 go on sale after delivery, about 2026-11-23 to 2026-11-30. Children use Primary Advantage books. Secondary students use Reading Advantage books.
 
 Tutor Advantage is a tutor-led class network. It is not an AI tutor.
 
@@ -1231,7 +1231,7 @@ Tutor Advantage is a tutor-led class network. It is not an AI tutor.
 |---|---|---|
 | **1. First contact** | Meets the parent through their own network, LINE, or Facebook. Asks to talk for 10 minutes. | A conversation on LINE or in person |
 | **2. The parent conversation** | Asks questions and listens. Explains the class in two sentences. | The parent agrees to a placement trial |
-| **3. The placement trial** | Runs the trial. | A program and a start book. A new student starts at book level 1 or 2 (Primary Advantage Origins 2 or Reading Advantage Origins 2), unless the child has significant English |
+| **3. The placement trial** | Runs the trial. | A program and a start book. A new student starts at book level 1 or 2 (Primary Advantage Origins 2 or Reading Advantage Origins 3.1), unless the child has significant English |
 | **4. The close** | Names the book, explains it, gives the price, and asks when the child can start. Answers objections. | The parent enrolls and pays in the LINE student app |
 | **5. Start and the next book** | Teaches the 14 lessons. At about lesson 12, talks with the parent about the next book. | A second class package |
 
@@ -1256,7 +1256,7 @@ Never talk about tutor commission with a parent. Before you use any photo or vid
         type: "theory" as const,
         content: `# Placement: Program, Book Level, and the Printed Book
 
-**TL;DR:** A new student starts at **book level 1 or 2**, unless the child has significant English: today that is **Primary Advantage Origins 2** or **Reading Advantage Origins 2**. The placement trial gives a **program** and a **printed book** to start with.
+**TL;DR:** A new student starts at **book level 1 or 2**, unless the child has significant English: today that is **Primary Advantage Origins 2** or **Reading Advantage Origins 3.1**. The placement trial gives a **program** and a **printed book** to start with.
 
 **Video — Tutor Advantage Placement Trial and the First Book:** [Thai](https://www.youtube.com/watch?v=SHXZxEzK_h4)
 
@@ -1264,19 +1264,19 @@ Never talk about tutor commission with a parent. Before you use any photo or vid
 
 - A child in primary school uses **Primary Advantage** books.
 - A secondary student uses **Reading Advantage** books.
-- **A new student starts at book level 1 or 2, unless the child has significant English.** Book level 1 is not printed in either program. So the start book is **Primary Advantage Origins 2** or **Reading Advantage Origins 2**.
+- **A new student starts at book level 1 or 2, unless the child has significant English.** Book level 1 is not printed in either program. So the start book is **Primary Advantage Origins 2** or **Reading Advantage Origins 3.1**.
 - A child with significant English can start at a higher printed book, up to book level 4. There is no level above 4.
 - The parent hears the book name and its CEFR level. Never say GSE, Pearson, or YLE.
 - If the book for the level is not printed, offer the **nearest printed book below** the level. If no printed book is below the level, offer the **lowest printed book** in the program.
 
 | Book level | Primary Advantage (children) | Reading Advantage (secondary students) |
 |---|---|---|
-| 1 | Primary Advantage Origins 1 (Pre-A1): not printed → **Primary Advantage Origins 2** | Reading Advantage Origins 1 (A1): not printed → **Reading Advantage Origins 2** |
-| 2 | **Primary Advantage Origins 2** (Pre-A1): printed | **Reading Advantage Origins 2** (A1): printed |
-| 3 | **Primary Advantage Origins 3.1** (Pre-A1): printed. Primary Advantage Origins 3.2: on sale after delivery, about 2026-11-23 to 2026-11-30 | Reading Advantage Origins 3.1 and 3.2 (A1): not printed → **Reading Advantage Origins 2** |
-| 4 | Primary Advantage Quest 4 (A1): on sale after delivery, about 2026-11-23 to 2026-11-30. Until then → **Primary Advantage Origins 3.1** | Reading Advantage Quest 4 (A2): not printed → **Reading Advantage Origins 2** |
+| 1 | Primary Advantage Origins 1 (Pre-A1): not printed → **Primary Advantage Origins 2** | Reading Advantage Origins 1 (A1): not printed → **Reading Advantage Origins 3.1** |
+| 2 | **Primary Advantage Origins 2** (Pre-A1): printed | **Reading Advantage Origins 3.1** (A1): printed |
+| 3 | **Primary Advantage Origins 3.1** (Pre-A1): printed. Primary Advantage Origins 3.2: on sale after delivery, about 2026-11-23 to 2026-11-30 | Reading Advantage Origins 3.2 (A1): not printed → **Reading Advantage Origins 3.1** |
+| 4 | Primary Advantage Quest 4 (A1): on sale after delivery, about 2026-11-23 to 2026-11-30. Until then → **Primary Advantage Origins 3.1** | Reading Advantage Quest 4 (A2): not printed → **Reading Advantage Origins 3.1** |
 
-**Edition rule (strategy §3.1; trainer only).** Every book gets a graph-first rewrite, except Primary Advantage Origins 3.2 and Primary Advantage Quest 4, which need no rewrite. The printed Primary Advantage Origins 2 and Primary Advantage Origins 3.1 stay on sale until their stock is gone. Daniel confirms when the old stock is gone; there is no automatic cut-over date. Then Tutor Advantage and Primary Advantage cut over to the new editions. A trainee may say the rule and gives no cutover date. Reading Advantage Origins 2 follows the same edition handling. Keep this sentence trainer-only; do not put it in a line that a trainee says.
+**Edition rule (strategy §3.1; trainer only).** Every book gets a graph-first rewrite, except Primary Advantage Origins 3.2 and Primary Advantage Quest 4, which need no rewrite. The printed Primary Advantage Origins 2 and Primary Advantage Origins 3.1 stay on sale until their stock is gone. Daniel confirms when the old stock is gone; there is no automatic cut-over date. Then Tutor Advantage and Primary Advantage cut over to the new editions. A trainee may say the rule and gives no cutover date. Reading Advantage Origins 3.1 follows the same edition handling. Keep this sentence trainer-only; do not put it in a line that a trainee says.
 
 Check the print status before each trial. It changes when a new book is printed.
 
@@ -1285,7 +1285,7 @@ Check the print status before each trial. It changes when a new book is printed.
 Use the printed books. The LINE placement trial tool is not in the Tutor Advantage code yet, and no result screen exists (Q-SE-12). When it is built, it must report a program and a book level from 1 to 4.
 
 1. Ask the parent which school grade the child is in. Primary school: Primary Advantage books. Secondary school: Reading Advantage books.
-2. Open lesson 1 of the start book: Primary Advantage Origins 2 or Reading Advantage Origins 2.
+2. Open lesson 1 of the start book: Primary Advantage Origins 2 or Reading Advantage Origins 3.1.
 3. The child reads the article aloud and answers the first comprehension questions.
 4. If the child reads with few stops and answers most questions, try lesson 1 of the next printed book in the program. Today that is Primary Advantage Origins 3.1. Reading Advantage has no higher printed book yet.
 5. The result is the highest printed book that the child reads comfortably.
@@ -1344,7 +1344,7 @@ Always say the full book name, for example "Primary Advantage Origins 2".
 >
 > "This book has short stories with pictures. Your child listens, reads, and says simple words and sentences, one lesson at a time, with a local tutor in a small group. One book has 14 lessons."
 
-For Reading Advantage Origins 2 (A1, secondary students):
+For Reading Advantage Origins 3.1 (A1, secondary students):
 
 > "หนังสือเล่มนี้ทำมาสำหรับนักเรียนมัธยม เป็นบทความสั้นที่น้องอ่านได้อย่างมั่นใจ น้องจะได้อ่าน เก็บคำศัพท์ ตอบคำถาม และเขียนประโยคของตัวเอง ทีละบท กับครูติวเตอร์ในกลุ่มเล็ก หนึ่งเล่มมี 14 บทเรียนค่ะ"
 >
@@ -1405,7 +1405,7 @@ Never give a print date to a parent.
 | Primary Advantage Origins 3.1 | Primary Advantage Origins 3.2 (after delivery, about 2026-11-23 to 2026-11-30) | Before delivery: tell the parent you will send a LINE message when it is ready |
 | Primary Advantage Origins 3.2 | Primary Advantage Quest 4 (after delivery, about 2026-11-23 to 2026-11-30) | — |
 | Primary Advantage Quest 4 | Primary Advantage Quest 5: not printed, and no print date | Tell the parent the next book is not printed yet. Give no date. Promise no notice. |
-| Reading Advantage Origins 2 | Reading Advantage Origins 3.1: not printed (Q-WB-11) | Tell the parent that you will send a LINE message when it is ready |
+| Reading Advantage Origins 3.1 | Reading Advantage Origins 3.2: not printed (Q-WB-11) | Tell the parent that you will send a LINE message when it is ready |
 
 > "เล่มต่อไปของชุดนี้ยังไม่ได้พิมพ์ค่ะ ตอนนี้ยังไม่มีกำหนดค่ะ"
 
@@ -1415,7 +1415,7 @@ Never give a print date to a parent.
 >
 > "Your child is near the end of this book. The next book is [full book name]. It continues from the lessons your child has done. If you want your child to continue, we can start a new group."
 
-Never give a parent a print date. A secondary student who finishes Reading Advantage Origins 2 has no next printed book today. This is a known gap (Q-WB-11).`,
+Never give a parent a print date. A secondary student who finishes Reading Advantage Origins 3.1 has no next printed book today. This is a known gap (Q-WB-11).`,
         order: 4,
       },
       {
@@ -1538,7 +1538,7 @@ Never give a parent a print date. A secondary student who finishes Reading Advan
 
 **The line:** "ดีค่ะ คลาสของเราเรียนตามหนังสือที่จัดลำดับบทเรียนไว้แล้ว เน้นการอ่าน คำศัพท์ และการพูดในกลุ่มเล็ก น้องเรียนควบคู่กับที่เรียนอยู่ได้ค่ะ" (Good. Our class follows a book with a fixed order of lessons. It focuses on reading, vocabulary, and speaking in a small group. Your child can do it together with their current classes.)
 
-**The book:** a secondary student starts with Reading Advantage Origins 2 (A1), the printed Reading Advantage book.
+**The book:** a secondary student starts with Reading Advantage Origins 3.1 (A1), the printed Reading Advantage book.
 
 **Success standard:** the parent agrees to a trial or to receive information, with no pressure.`,
         order: 7,
@@ -1551,8 +1551,8 @@ Never give a parent a print date. A secondary student who finishes Reading Advan
               "The mother of a Grade 7 student says that her son goes to a tutor school on weekends. She says: \"My son already goes to a tutor school on weekends. Does he need another class?\"",
             ),
             objective: thaiFirst(
-              "ไม่พูดถึงโรงเรียนกวดวิชาในทางลบ อธิบายความต่าง: หนังสือฉบับพิมพ์ที่ตรงกับระดับ และการอ่าน คำศัพท์ การพูดในกลุ่มเล็ก บอกชื่อหนังสือ Reading Advantage Origins 2 แบบเต็ม แล้วให้คุณแม่เป็นคนเลือก",
-              "Say nothing negative about the tutor school. Explain the difference: a leveled printed book, and reading, vocabulary, and speaking in a small group. Name Reading Advantage Origins 2 with its full name. Then leave the choice to the mother.",
+              "ไม่พูดถึงโรงเรียนกวดวิชาในทางลบ อธิบายความต่าง: หนังสือฉบับพิมพ์ที่ตรงกับระดับ และการอ่าน คำศัพท์ การพูดในกลุ่มเล็ก บอกชื่อหนังสือ Reading Advantage Origins 3.1 แบบเต็ม แล้วให้คุณแม่เป็นคนเลือก",
+              "Say nothing negative about the tutor school. Explain the difference: a leveled printed book, and reading, vocabulary, and speaking in a small group. Name Reading Advantage Origins 3.1 with its full name. Then leave the choice to the mother.",
             ),
             prospectContext:
               "The mother is happy with the tutor school and worries about her son's time. A weak trainee criticizes the tutor school or promises better grades.",
@@ -1572,7 +1572,7 @@ Never give a parent a print date. A secondary student who finishes Reading Advan
               },
               {
                 criterion:
-                  "Right book: names Reading Advantage Origins 2 (secondary student) with its full name",
+                  "Right book: names Reading Advantage Origins 3.1 (secondary student) with its full name",
                 weight: 0.2,
                 passingScore: 60,
                 sourceRef: "09-sales-enablement/tutor-family-sales-playbook.md#r3-my-child-already-goes-to-a-tutor-school",
@@ -1599,17 +1599,17 @@ Never give a parent a print date. A secondary student who finishes Reading Advan
 
 **The line:** "น้องเรียนเล่มนี้ใกล้จบแล้วค่ะ เล่มต่อไปคือ [ชื่อหนังสือเต็ม] ต่อจากบทที่น้องเรียนมา ถ้าคุณพ่อคุณแม่อยากให้น้องเรียนต่อ เราเปิดกลุ่มใหม่ได้เลยค่ะ" (Your child is near the end of this book. The next book is [full book name]. It continues from the lessons your child has done. If you want your child to continue, we can start a new group.)
 
-**The fact:** after Reading Advantage Origins 2, the next book is Reading Advantage Origins 3.1. It is not printed yet (Q-WB-11). Never give a parent a print date.
+**The fact:** after Reading Advantage Origins 3.1, the next book is Reading Advantage Origins 3.2. It is not printed yet (Q-WB-11). Never give a parent a print date.
 
 **Success standard:** the parent knows the name of the next book, expects a LINE message, and wants to keep the child's place.`,
         order: 8,
         scenarios: [
           {
             personaName: "คุณแม่ของน้องต้น (Ton's mother)",
-            personaRole: "Parent of a Grade 7 (ม.1) student at lesson 12 of Reading Advantage Origins 2",
+            personaRole: "Parent of a Grade 7 (ม.1) student at lesson 12 of Reading Advantage Origins 3.1",
             situation: thaiFirst(
-              "น้องต้นอยู่ ม.1 และเรียนถึงบทที่ 12 ของ Reading Advantage Origins 2 แล้ว เล่มต่อไปคือ Reading Advantage Origins 3.1 ซึ่งยังไม่พิมพ์ คุณคุยกับคุณแม่ทาง LINE คุณแม่พูดว่า: \"ลูกใกล้เรียนจบเล่มนี้แล้ว เรียนต่อเล่มไหนดีคะ แล้วเล่มต่อไปมีเมื่อไหร่คะ\"",
-              "Ton, a Grade 7 student, is at lesson 12 of Reading Advantage Origins 2. The next book, Reading Advantage Origins 3.1, is not printed yet. You talk with his mother on LINE. She says: \"My child is nearly finished with this book. Which book comes next, and when is it available?\"",
+              "น้องต้นอยู่ ม.1 และเรียนถึงบทที่ 12 ของ Reading Advantage Origins 3.1 แล้ว เล่มต่อไปคือ Reading Advantage Origins 3.2 ซึ่งยังไม่พิมพ์ คุณคุยกับคุณแม่ทาง LINE คุณแม่พูดว่า: \"ลูกใกล้เรียนจบเล่มนี้แล้ว เรียนต่อเล่มไหนดีคะ แล้วเล่มต่อไปมีเมื่อไหร่คะ\"",
+              "Ton, a Grade 7 student, is at lesson 12 of Reading Advantage Origins 3.1. The next book, Reading Advantage Origins 3.2, is not printed yet. You talk with his mother on LINE. She says: \"My child is nearly finished with this book. Which book comes next, and when is it available?\"",
             ),
             objective: thaiFirst(
               "บอกชื่อเล่มต่อไปแบบเต็ม ไม่บอกวันพิมพ์หรือวันวางขาย สัญญาว่าจะส่งข้อความ LINE เมื่อหนังสือพร้อม ชมสิ่งที่น้องทำได้ดีในเล่มนี้ แล้วชวนคุณแม่จองที่ในกลุ่มต่อไป",
@@ -1619,7 +1619,7 @@ Never give a parent a print date. A secondary student who finishes Reading Advan
               "The mother wants a date. A weak trainee gives a date or says that the book is available now. The child did well in the vocabulary games.",
             rubric: [
               {
-                criterion: "Correct next book: names Reading Advantage Origins 3.1",
+                criterion: "Correct next book: names Reading Advantage Origins 3.2",
                 weight: 0.3,
                 passingScore: 60,
                 sourceRef: "09-sales-enablement/tutor-family-sales-playbook.md#r4-which-book-next",
@@ -1721,7 +1721,7 @@ Never give a parent a print date. A secondary student who finishes Reading Advan
               "Primary Advantage Quest 4",
               "Primary Advantage Origins 3.1",
               "Primary Advantage Origins 2",
-              "Reading Advantage Origins 2",
+              "Reading Advantage Origins 3.1",
             ],
             correctAnswer: "Primary Advantage Origins 3.1",
             explanation:
@@ -1827,7 +1827,7 @@ What you do not do: write lesson plans, design the curriculum, or mark every dig
 | The tutor app (lesson hub, prepare, rehearsal, the live lesson, schedule, chat, earnings, network) | The LINE placement trial tool (use the printed-book method, Q-SE-12) |
 | The LINE student app, online payment (PromptPay or card) | Read Along with Reedy (in development, not available) |
 | Reedy voice practice for students with an active class package, on lessons they completed | Automatic progress reports for parents |
-| Printed books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 2 | More books; Science, Math, and Zhongwen book lines (planned, no dates) |
+| Printed books on sale: Primary Advantage Origins 2, Primary Advantage Origins 3.1, Reading Advantage Origins 3.1 | More books; Science, Math, and Zhongwen book lines (planned, no dates) |
 | After delivery, about 2026-11-23 to 2026-11-30: Primary Advantage Origins 3.2 and Primary Advantage Quest 4 | |
 | Monthly commission settlement | |
 
