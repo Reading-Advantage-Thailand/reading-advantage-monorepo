@@ -39,7 +39,7 @@ export const SALES_CURRICULUM_OWNER_APPROVAL_SHA256 =
 
 /** Exact canonical digest of the approved replacement curriculum graph. */
 export const SALES_CURRICULUM_APPROVED_GRAPH_SHA256 =
-  "5a2179893a68bfec69ec613393dd69d988ddc4cd2d91a8ba273e13f9d07e9719";
+  "9677e71cf762eab8318c24f3dc7a491cc60c12b6968c975138686e81a45383d0";
 
 type RubricCriterion = {
   criterion: string;
@@ -1336,13 +1336,13 @@ Always say the full book name, for example "Primary Advantage Origins 2".
 
 For Reading Advantage Origins 3.1 (A1, secondary students):
 
-> "หนังสือเล่มนี้ทำมาสำหรับนักเรียนมัธยม เป็นบทความสั้นที่น้องอ่านได้อย่างมั่นใจ น้องจะได้อ่าน เก็บคำศัพท์ ตอบคำถาม และเขียนประโยคของตัวเอง ทีละบท กับครูติวเตอร์ในกลุ่มเล็ก หนึ่งเล่มมี 14 บทเรียนค่ะ"
+> "หนังสือเล่มนี้ทำมาสำหรับนักเรียนมัธยม เป็นบทความสั้น น้องจะได้อ่าน เก็บคำศัพท์ ตอบคำถาม และเขียนประโยคของตัวเอง ทีละบท กับครูติวเตอร์ในกลุ่มเล็ก หนึ่งเล่มมี 14 บทเรียนค่ะ"
 >
 > "This book is for secondary students. It has short articles. Your child reads, collects words, answers questions, and writes their own sentences, one lesson at a time, with a local tutor in a small group. One book has 14 lessons."
 
 When the book for the level is not printed, add:
 
-> "หนังสือเล่มที่ตรงกับระดับของน้องยังพิมพ์ไม่เสร็จ เราจึงให้น้องเริ่มจากเล่มนี้ ซึ่งน้องอ่านได้อย่างมั่นใจ เมื่อเล่มต่อไปพร้อม เราจะแจ้งคุณพ่อคุณแม่ทาง LINE ค่ะ"
+> "หนังสือเล่มที่ตรงกับระดับของน้องยังพิมพ์ไม่เสร็จ เราจึงให้น้องเริ่มจากเล่มนี้ เมื่อเล่มต่อไปพร้อม เราจะแจ้งคุณพ่อคุณแม่ทาง LINE ค่ะ"
 >
 > "The book at your child's level is not printed yet. So your child starts with this book. When the next book is ready, we will tell you on LINE."
 
@@ -1596,7 +1596,7 @@ Never give a parent a print date. A secondary student who finishes Reading Advan
             personaName: "คุณแม่ของน้องต้น (Ton's mother)",
             personaRole: "Parent of a Grade 7 (ม.1) student at lesson 12 of Reading Advantage Origins 3.1",
             situation: thaiFirst(
-              "น้องต้นอยู่ ม.1 และเรียนถึงบทที่ 12 ของ Reading Advantage Origins 2 แล้ว เล่มต่อไปคือ Reading Advantage Origins 3.1 ซึ่งยังไม่พิมพ์ คุณคุยกับคุณแม่ทาง LINE คุณแม่พูดว่า: \"ลูกใกล้เรียนจบเล่มนี้แล้ว เรียนต่อเล่มไหนดีคะ แล้วเล่มต่อไปมีเมื่อไหร่คะ\"",
+              "น้องต้นอยู่ ม.1 และเรียนถึงบทที่ 12 ของ Reading Advantage Origins 3.1 แล้ว เล่มต่อไปคือ Reading Advantage Origins 3.2 ซึ่งยังไม่พิมพ์ คุณคุยกับคุณแม่ทาง LINE คุณแม่พูดว่า: \"ลูกใกล้เรียนจบเล่มนี้แล้ว เรียนต่อเล่มไหนดีคะ แล้วเล่มต่อไปมีเมื่อไหร่คะ\"",
               "Ton, a Grade 7 student, is at lesson 12 of Reading Advantage Origins 3.1. The next book, Reading Advantage Origins 3.2, is not printed yet. You talk with his mother on LINE. She says: \"My child is nearly finished with this book. Which book comes next, and when is it available?\"",
             ),
             objective: thaiFirst(

@@ -2,7 +2,7 @@
 
 > Status: approved for production publication
 >
-> Curriculum graph: `5a2179893a68bfec69ec613393dd69d988ddc4cd2d91a8ba273e13f9d07e9719`
+> Curriculum graph: `9677e71cf762eab8318c24f3dc7a491cc60c12b6968c975138686e81a45383d0`
 >
 > Source corpus: `advantage-pr@609f962e6577e6a4c468dafb758d0cce81526b53`
 
@@ -26,13 +26,14 @@ The reviewer must inspect the immutable graph represented by
 ## Approval record
 
 - Reviewer: owner (PM)
-- Reviewed at (UTC): 2026-12-26T15:41:04Z
+- Reviewed at (UTC): 2026-12-27T15:35:05Z
 - Decision: Approved for production publication
-- Notes: PM, 2026-12-26. The approval covers English text only: the book title,
-  print status, and class book statements. Thai text is outside this approval.
-  The four checks come from the 2026-12-08 approval and did not run again. The
-  source set did not change and does not carry these changes. The approval is
-  bound to the graph and source fingerprints above.
+- Notes: PM, 2026-12-27, Daniel approved the four lines. This approval covers
+  only the Thai text at lines 1339, 1345, 1542, and 1599 of static-seed.ts.
+  The English approval of 2026-12-26 still applies. The four checks come from
+  the 2026-12-08 approval and did not run again. The source set did not change
+  and does not carry these changes. The approval is bound to the graph and
+  source fingerprints above.
 
 Only the human reviewer may replace the pending values and check the boxes.
 After review, the same reviewer must update `curriculum-approval.json` with the
