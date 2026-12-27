@@ -969,8 +969,8 @@
         {
           "kind": "what",
           "ask": {
-            "en": "What can you see? Point and say it.",
-            "th": "เห็นอะไร? ให้ชี้ที่ภาพแล้วพูดตามครู"
+            "en": "Where is the fish? Point and say it.",
+            "th": "ปลาอยู่ที่ไหน? ให้ชี้ที่ภาพแล้วพูดตามครู"
           },
           "answer": {
             "page": 4,
