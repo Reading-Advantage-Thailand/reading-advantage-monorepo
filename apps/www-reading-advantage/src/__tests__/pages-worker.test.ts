@@ -71,7 +71,7 @@ describe("Pages worker", () => {
     expect(response.headers.get("location")).toContain("/en/nope");
   });
 
-  it.each(["/login", "/th/login", "/case-studies", "/zh/blog/the-1-percent-club", "/en/about/", "/en//about"])(
+  it.each(["/login", "/th/login", "/case-studies", "/zh/blog/the-1-percent-club", "/en/about/", "/en//about", "/en/blog/page/1"])(
     "passes the redirect of %s to vinext",
     async (path) => {
       render.mockClear();
