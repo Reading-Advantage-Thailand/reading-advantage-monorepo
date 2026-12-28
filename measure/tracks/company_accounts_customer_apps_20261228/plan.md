@@ -133,6 +133,8 @@ Green duel d-604 (2026-12-28): side b did not ship. Last commit of `duel/d-604-b
   - Architecture pins (2026-12-29, be33eec08): refreshed for the Phase 2 sources. No list entry changed.
   - Open: the CI boundary check (`architecture:check --skip-input-snapshot-pin --policy v2`) exits 1 on `bd1ed9c9e`.
     It reports 15 new entries, all in Phase 2 files of `packages/auth`. Resolve them before the pull request.
+- [~] Task 2.7a: Move the database access of the Phase 2 `auth` files to places the boundary rules allow.
+  - Accept: the CI boundary check exits 0. No rule or list changes. No behaviour changes.
 - [ ] Task 2.8: Security review by a model of another family, then phase acceptance.
   - Accept: the report names the reviewed commit. It covers token handling, the cache, role derivation, the cookie, and the link.
   - Accept: no open Critical or High finding. A fix gets a new test and a new review of that commit.
