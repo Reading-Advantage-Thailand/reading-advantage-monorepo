@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ReactNode } from "react";
 import { LocaleProvider } from "@/providers/locale-provider";
-import { getMessages } from "next-intl/server";
+import { getLocale, getMessages } from "next-intl/server";
 import { SITE_DESCRIPTION, SITE_ORIGIN } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -32,7 +32,8 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
   children: ReactNode;
 }) {
-  const { locale } = await params;
+  // vinext gives an unknown address this layout without a locale segment.
+  const locale = (await params).locale ?? (await getLocale());
   const messages = await getMessages();
   return (
     <html lang={locale} suppressHydrationWarning={true}>
