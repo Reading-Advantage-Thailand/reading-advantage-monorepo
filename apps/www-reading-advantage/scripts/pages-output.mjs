@@ -12,7 +12,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync("dist/client", site, { recursive: true });
 // One file: Wrangler does not load the build's module folder as a Pages `_worker.js` folder.
 await build({
-  entryPoints: ["dist/server/index.mjs"],
+  entryPoints: ["dist/server/index.js"],
   outfile: path.join(site, "_worker.js"),
   bundle: true,
   minify: true,
