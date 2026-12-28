@@ -47,9 +47,10 @@ const BASE_COMMIT = "3b757ea85";
 
 /**
  * The root ignore file at the pinned commit. Merge 8ba799214 added a second reading-advantage
- * re-include pair to it. The pin follows that merge, so row 4b holds the file as it stands.
+ * re-include pair to it, and commit 8b62a0a15 left one www video folder out of the upload.
+ * The pin follows that commit, so row 4b holds the file as it stands.
  */
-const ROOT_IGNORE_COMMIT = "8ba799214";
+const ROOT_IGNORE_COMMIT = "8b62a0a15";
 
 /** The three files of the round, relative to the repo root. */
 const NEW_FILES = {

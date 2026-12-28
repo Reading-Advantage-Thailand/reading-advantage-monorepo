@@ -2,7 +2,7 @@
 /** Lesson flow shell (FR-5, audit S3): rail before the task on phones, save errors with a retry. */
 import "@testing-library/jest-dom/vitest";
 import { act, cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderWithMessages, testMessages, withMessages } from "@/components/__tests__/helpers/render-with-messages";
 import { QuizContextProvider } from "@/contexts/question-context";
@@ -68,6 +68,11 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+});
+
+// The shell ends a step change 500 ms after a save. Let that timer run while the DOM exists.
+afterAll(async () => {
+  await new Promise((resolve) => setTimeout(resolve, 600));
 });
 
 describe("lesson shell", () => {

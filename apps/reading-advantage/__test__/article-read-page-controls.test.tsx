@@ -23,11 +23,19 @@ jest.mock("@/components/word-list", () => () => null);
 jest.mock("@/components/questions/laq-question-card", () => () => null);
 jest.mock("@/components/questions/mc-question-card", () => () => null);
 jest.mock("@/components/questions/sa-question-card", () => () => null);
-jest.mock("@/components/lesson/lesson-button", () => () => <div>lesson</div>);
+jest.mock("@/components/lesson/lesson-button", () => function LessonStub() {
+  return <div>lesson</div>;
+});
 jest.mock("@/components/chatbot-floating-button", () => () => null);
-jest.mock("@/components/teacher/print-article", () => () => <div>print</div>);
-jest.mock("@/components/teacher/export-workbook-button", () => () => <div>export</div>);
-jest.mock("@/components/teacher/assign-dialog", () => () => <div>assign</div>);
+jest.mock("@/components/teacher/print-article", () => function PrintStub() {
+  return <div>print</div>;
+});
+jest.mock("@/components/teacher/export-workbook-button", () => function ExportStub() {
+  return <div>export</div>;
+});
+jest.mock("@/components/teacher/assign-dialog", () => function AssignStub() {
+  return <div>assign</div>;
+});
 
 const controls = ["print", "export", "deleteButton", "appoveButton", "assign"];
 
