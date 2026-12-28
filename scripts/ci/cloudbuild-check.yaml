@@ -18,7 +18,8 @@ steps:
         corepack enable
         corepack prepare pnpm@11.8.0 --activate
         pnpm install --frozen-lockfile
-        pnpm turbo run check-types test build --continue $_FILTERS
+        # One task at a time: parallel tasks do not fit in the memory of the build machine.
+        pnpm turbo run check-types test build --continue --concurrency=1 $_FILTERS
 
 substitutions:
   _FILTERS: ""
