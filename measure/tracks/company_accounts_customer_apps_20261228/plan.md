@@ -131,10 +131,22 @@ Green duel d-604 (2026-12-28): side b did not ship. Last commit of `duel/d-604-b
       give no result: the head build stopped at the memory limit of the build machine.
   - Open: the pull request checks to `master` did not run. Nothing is pushed. Closeout gate item 2 holds them.
   - Architecture pins (2026-12-29, be33eec08): refreshed for the Phase 2 sources. No list entry changed.
-  - Open: the CI boundary check (`architecture:check --skip-input-snapshot-pin --policy v2`) exits 1 on `bd1ed9c9e`.
-    It reports 15 new entries, all in Phase 2 files of `packages/auth`. Resolve them before the pull request.
-- [~] Task 2.7a: Move the database access of the Phase 2 `auth` files to places the boundary rules allow.
+  - The CI boundary check found 15 new entries on `bd1ed9c9e`. Task 2.7a resolves them.
+- [x] Task 2.7a: Move the database access of the Phase 2 `auth` files to places the boundary rules allow.
   - Accept: the CI boundary check exits 0. No rule or list changes. No behaviour changes.
+  - Evidence (2026-12-29, commits 19a706894 and 668704239, pins 27605df96):
+    - `architecture:check --skip-input-snapshot-pin --policy v2`: exit 0, additions 0, removals 0, renames 0.
+    - `measure/doctor.sh`: exit 0. The focused `GREEN_TEST_COMMAND` groups and lint of changed files pass.
+    - Cloud Build `64ad4e5a-cec5-4e0f-bbe1-56053f0a3f59` on `19a706894`: `PROJECT_CHECKS` and `PROJECT_TESTS` pass.
+  - Placement:
+    - `packages/db/src/company-staff.ts`: `companyStaffStore` (drizzle access, session read) and `staffUserExclusion`.
+    - `packages/auth/src/session.ts` gives the store to the session check and to the sign-in handlers.
+    - `company-flow.test.ts` is now `company-sign-in-flow.test.ts` in `packages/backend`.
+  - Changed interfaces for Phases 3 to 5:
+    - The staff functions take a client with `transaction`, such as `companyStaffStore(db)`, not a drizzle database.
+    - Import `staffUserExclusion` from `@reading-advantage/db`.
+  - Remains in `auth`: `staff.ts` runs SQL text on the client it receives (ensure, revoke, link).
+    `staff.test.ts` requires this: it gives a raw PGlite client. The boundary check does not detect this SQL text.
 - [ ] Task 2.8: Security review by a model of another family, then phase acceptance.
   - Accept: the report names the reviewed commit. It covers token handling, the cache, role derivation, the cookie, and the link.
   - Accept: no open Critical or High finding. A fix gets a new test and a new review of that commit.
