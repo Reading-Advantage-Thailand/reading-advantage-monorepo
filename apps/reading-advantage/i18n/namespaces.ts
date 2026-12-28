@@ -74,6 +74,7 @@ export const layoutNamespaces: Readonly<Record<LayoutId, readonly string[]>> = {
     "components.sidebarNav",
     "components.themeSwitcher",
     "components.userAccountNav",
+    "components.widgetShell",
   ],
   "(student)/settings": [...SHELL],
   "(student)/student": [

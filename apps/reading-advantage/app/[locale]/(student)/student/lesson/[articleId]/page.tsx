@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import React from "react";
 import { getScopedI18n } from "@/locales/server";
 import CustomError from "./custom-error";
+import { articleNotFoundView } from "@/components/article-not-found";
+import { isUuid } from "@reading-advantage/db/legacy-ids";
 import ChatBotFloatingChatButton from "@/components/chatbot-floating-button";
 import { Article } from "@/components/models/article-model";
 import { getArticleForReader } from "@/server/services/article-service";
@@ -25,6 +27,7 @@ export default async function LessonPage({
     getCurrentUser(),
   ]);
   if (!user) return redirect("/auth/signin");
+  if (!isUuid(articleId)) return articleNotFoundView();
 
   // Run the article and classroom lookups in parallel. Failures resolve to a
   // real error state instead of an unhandled page crash.
@@ -32,6 +35,9 @@ export default async function LessonPage({
     getArticleForReader(articleId, user.id, user.level),
     getStudentClassroomId(user.id),
   ]);
+
+  if (!articleResponse.ok && articleResponse.status === 404)
+    return articleNotFoundView();
 
   if (!articleResponse.ok)
     return (

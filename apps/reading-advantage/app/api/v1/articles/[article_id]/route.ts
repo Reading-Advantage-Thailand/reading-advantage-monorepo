@@ -2,8 +2,9 @@ import {
   getArticleById,
   deleteArticle,
 } from "@/server/controllers/article-controller";
-import { protect } from "@/server/controllers/auth-controller";
+import { protect, restrictTo } from "@/server/controllers/auth-controller";
 import { logRequest } from "@/server/middleware";
+import { Role } from "@/lib/enums";
 import { createEdgeRouter } from "next-connect";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -18,7 +19,7 @@ const router = createEdgeRouter<NextRequest, RequestContext>();
 router.use(logRequest);
 router.use(protect);
 router.get(getArticleById) as any;
-router.delete(deleteArticle) as any;
+router.delete(restrictTo(Role.SYSTEM) as any, deleteArticle) as any;
 
 export async function GET(request: NextRequest, ctx: RequestContext) {
   const result = await router.run(request, ctx);

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import catchAsync from "../utils/catch-async";
-import { ExtendedNextRequest } from "./auth-controller";
+import { assertSelfOrAllowedStaff, ExtendedNextRequest } from "./auth-controller";
 import { db, eq, and, gte, lt, lte, inArray, isNotNull, ilike, sql } from "@reading-advantage/db";
 import { licenses, licenseOnUsers, users, xpLogs, userActivity } from "@reading-advantage/db/schema";
 import { LicenseType } from "@/lib/enums";
@@ -587,9 +587,16 @@ export const getXp30days = async (request: NextRequest) => {
   }
 };
 
-export const getLessonXp = async (req: NextRequest, ctx: Context) => {
+export const getLessonXp = async (req: ExtendedNextRequest, ctx: Context) => {
   const { userId } = await ctx.params;
   try {
+    if (!(await assertSelfOrAllowedStaff(req, userId))) {
+      return NextResponse.json(
+        { message: "Forbidden - Access denied to this resource" },
+        { status: 403 }
+      );
+    }
+
     const articleId = req.nextUrl.searchParams.get("articleId");
 
     if (!articleId) {

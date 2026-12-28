@@ -1,5 +1,5 @@
 import { ExtendedNextRequest } from "./auth-controller";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { db, eq, and, gte, lte, ne, inArray, sql } from "@reading-advantage/db";
 import {
   licenses,
@@ -16,7 +16,20 @@ interface RequestContext {
   }>;
 }
 
-export async function getAllRankingLeaderboard(req: NextRequest) {
+export async function getAllRankingLeaderboard(req: ExtendedNextRequest) {
+  const user = req.session?.user;
+  // SYSTEM reads every license; other callers read their own license.
+  let scope: ReturnType<typeof eq> | undefined;
+  if (user?.role !== "SYSTEM") {
+    if (!user?.license_id) {
+      return NextResponse.json(
+        { message: "Forbidden - Access denied to this resource" },
+        { status: 403 }
+      );
+    }
+    scope = eq(licenses.id, user.license_id);
+  }
+
   try {
     const now = new Date();
     const currentYear = now.getFullYear();
@@ -25,7 +38,7 @@ export async function getAllRankingLeaderboard(req: NextRequest) {
     const startOfMonth = new Date(currentYear, currentMonth, 1);
     const endOfMonth = new Date(currentYear, currentMonth + 1, 0, 23, 59, 59, 999);
 
-    const allLicenses = await db.select().from(licenses);
+    const allLicenses = await db.select().from(licenses).where(scope);
 
     const allLeaderboards = await Promise.all(
       allLicenses.map(async (license) => {
@@ -125,6 +138,14 @@ export async function getRankingLeaderboardById(
   ctx: RequestContext
 ) {
   const { id } = await ctx.params;
+  // The session license comes from the license link or the user record.
+  if (req.session?.user.license_id !== id) {
+    return NextResponse.json(
+      { message: "Forbidden - Access denied to this resource" },
+      { status: 403 }
+    );
+  }
+
   try {
     const now = new Date();
     const currentYear = now.getFullYear();

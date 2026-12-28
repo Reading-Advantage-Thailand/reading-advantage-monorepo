@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter as usePathRouter } from "next/navigation";
 import { Link, useRouter } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -9,12 +10,14 @@ import { Label } from "./ui/label";
 import { Input } from "./ui/input";
 import { useI18n } from "@/locales/client";
 import { useAuth } from "@reading-advantage/auth-client";
+import { safeReturnPath } from "@/lib/return-path";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export function UserSignInForm({ className, ...props }: UserAuthFormProps) {
   const t = useI18n();
   const router = useRouter();
+  const pathRouter = usePathRouter();
   const { login, isLoading } = useAuth();
   const [error, setError] = React.useState<string>("");
   const [username, setUsername] = React.useState<string>("");
@@ -25,7 +28,11 @@ export function UserSignInForm({ className, ...props }: UserAuthFormProps) {
     setError("");
     try {
       await login(username, password);
-      router.push("/");
+      const returnPath = safeReturnPath(
+        new URLSearchParams(window.location.search).get("redirect"),
+      );
+      if (returnPath) pathRouter.push(returnPath);
+      else router.push("/");
       router.refresh();
     } catch (err: unknown) {
       const message =

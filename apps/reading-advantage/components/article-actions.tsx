@@ -16,9 +16,10 @@ import { useScopedI18n } from "@/locales/client";
 type Props = {
   article: Article;
   articleId: string;
+  canDelete: boolean;
 };
 
-export default function ArticleActions({ article, articleId }: Props) {
+export default function ArticleActions({ article, articleId, canDelete }: Props) {
   const [open, setOpen] = useState(false);
   const t = useScopedI18n("components.article");
 
@@ -57,13 +58,15 @@ export default function ArticleActions({ article, articleId }: Props) {
 
   return (
     <div className="flex gap-2">
-      <Button
-        onClick={() => {
-          handleOpen();
-        }}
-      >
-        {t("deleteButton")}
-      </Button>
+      {canDelete && (
+        <Button
+          onClick={() => {
+            handleOpen();
+          }}
+        >
+          {t("deleteButton")}
+        </Button>
+      )}
       <Button onClick={() => handleApprove(articleId)}>
         {t("appoveButton")}
       </Button>

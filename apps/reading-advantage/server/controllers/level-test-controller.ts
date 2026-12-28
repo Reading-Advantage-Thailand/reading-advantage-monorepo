@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { ExtendedNextRequest } from "./auth-controller";
 import { z } from "zod";
 import { streamText } from "@reading-advantage/ai/internal-sdk";
-import { openai, openaiModel5 } from "@/utils/openai";
+import { openai, openaiModel } from "@/utils/openai";
 import { promptLevelTestChat } from "@/data/prompt-level-test-chat";
 import { db, and, eq } from "@reading-advantage/db";
 import { userActivity, xpLogs, users } from "@reading-advantage/db/schema";
@@ -401,7 +401,7 @@ export async function handleLevelTestChat(req: ExtendedNextRequest) {
     // Send to OpenAI with history
     const { textStream } = await streamText({
       temperature: 1,
-      model: openai(openaiModel5),
+      model: openai(openaiModel),
       messages: [systemMessage, ...chatMessages],
     });
 
@@ -414,6 +414,10 @@ export async function handleLevelTestChat(req: ExtendedNextRequest) {
     }
 
     const fullMessage = streamChunks.join("").trim();
+
+    if (!fullMessage) {
+      return NextResponse.json({ error: "Empty AI response" }, { status: 502 });
+    }
 
     // Check if this is the final assessment (contains JSON) and enforce the
     // contract: malformed/partial assessments are rejected with 400 rather

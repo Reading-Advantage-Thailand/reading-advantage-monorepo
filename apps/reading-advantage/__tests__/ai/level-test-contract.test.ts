@@ -22,7 +22,7 @@ jest.mock("@reading-advantage/ai/internal-sdk", () => ({
 
 jest.mock("@/utils/openai", () => ({
   openai: jest.fn(() => "mock-model"),
-  openaiModel5: "mock-model-5",
+  openaiModel: "mock-chat-model",
 }));
 
 jest.mock("@reading-advantage/db", () => ({
@@ -51,6 +51,7 @@ jest.mock("@reading-advantage/db", () => ({
 }));
 
 import { handleLevelTestChat } from "@/server/controllers/level-test-controller";
+import { openai } from "@/utils/openai";
 
 function makeRequest(body: object): ExtendedNextRequest {
   const req = new NextRequest("http://localhost:3000/api/v1/level-test/chat", {
@@ -141,6 +142,28 @@ describe("level test assessment contract (Red)", () => {
     } else {
       expect(res.status).toBeGreaterThanOrEqual(400);
     }
+  });
+
+  it("uses the shared chat model", async () => {
+    streamTextMock.mockResolvedValue(makeStream(["Hello"]));
+
+    await handleLevelTestChat(makeRequest({ messages: [], isInitial: true }));
+
+    expect(openai).toHaveBeenCalledWith("mock-chat-model");
+  });
+
+  it.each([
+    ["no chunks", []],
+    ["blank chunks", ["", "  \n"]],
+  ])("answers 502 with no reply text for %s", async (_name, chunks) => {
+    streamTextMock.mockResolvedValue(makeStream(chunks));
+
+    const res = await handleLevelTestChat(
+      makeRequest({ messages: [], isInitial: true })
+    );
+
+    expect(res.status).toBe(502);
+    expect(await res.json()).not.toHaveProperty("text");
   });
 
   it("accepts well-formed assessment JSON", async () => {

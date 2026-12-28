@@ -47,12 +47,28 @@ type Placement = {
   level: string;
 };
 
+type ErrorKey =
+  | "toast.initError"
+  | "toast.sendError"
+  | "toast.skipError"
+  | "toast.assessmentError";
+
+type ChatRequest = {
+  shown: Message[];
+  sent: Message[];
+  errorKey: ErrorKey;
+  isInitial?: boolean;
+  skipCount?: number;
+  forceAssessment?: boolean;
+};
+
 const SKIP_TIMEOUT_MS = 15000; // 15 seconds before showing skip button
 const MAX_SKIPS_BEFORE_WARNING = 3; // Warn user after 3 skips
 const MAX_SKIPS_BEFORE_END = 5; // End test early after 5 skips
 
 export default function LevelTestChat() {
   const t = useScopedI18n("components.levelTestChat");
+  const tWidget = useScopedI18n("components.widgetShell");
   const router = useRouter();
   const currentLocale = useCurrentLocale();
 
@@ -68,6 +84,7 @@ export default function LevelTestChat() {
   const [showSkipButton, setShowSkipButton] = useState(false);
   const [skipCount, setSkipCount] = useState(0);
   const [showSkipWarning, setShowSkipWarning] = useState(false);
+  const [failedRequest, setFailedRequest] = useState<ChatRequest | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -117,8 +134,12 @@ export default function LevelTestChat() {
     }
   }, [isInitialized]);
 
-  const initializeChat = async () => {
+  const requestReply = async (request: ChatRequest) => {
+    const { shown, sent, errorKey, ...options } = request;
+    setFailedRequest(null);
+    setMessages(shown);
     setIsLoading(true);
+
     try {
       const response = await fetch("/api/v1/level-test/chat", {
         method: "POST",
@@ -126,36 +147,49 @@ export default function LevelTestChat() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          messages: [],
-          isInitial: true,
+          messages: sent,
+          isInitial: false,
           preferredLanguage: currentLocale,
+          ...options,
         }),
       });
 
       if (!response.ok) {
-        throw new Error("Failed to initialize chat");
+        throw new Error(`Level test chat request failed: ${response.status}`);
       }
 
       const data = await response.json();
 
-      setMessages([
-        {
-          text: data.text,
-          sender: "bot",
-        },
-      ]);
-      setIsInitialized(true);
+      if (!data.text?.trim()) {
+        throw new Error("Level test chat reply is empty");
+      }
+
+      setMessages([...shown, { text: data.text, sender: "bot" }]);
+      if (options.isInitial) {
+        setIsInitialized(true);
+      }
+
+      // Check if assessment is complete
+      if (data.assessment) {
+        setAssessment(data.assessment);
+        setTestFinished(true);
+      }
     } catch (error) {
-      console.error("Error initializing chat:", error);
-      toast({
-        title: t("toast.errorTitle"),
-        description: t("toast.initError"),
-        variant: "destructive",
-      });
+      console.error("Error in level test chat:", error);
+      setFailedRequest(request);
     } finally {
       setIsLoading(false);
+      inputRef.current?.focus();
     }
   };
+
+  const initializeChat = () =>
+    requestReply({
+      shown: [],
+      sent: [],
+      isInitial: true,
+      errorKey: "toast.initError",
+    });
 
   const sendMessage = async () => {
     if (!inputValue.trim() || isLoading) return;
@@ -166,53 +200,12 @@ export default function LevelTestChat() {
     };
 
     const newMessages = [...messages, userMessage];
-    setMessages(newMessages);
     setInputValue("");
-    setIsLoading(true);
-
-    try {
-      const response = await fetch("/api/v1/level-test/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          messages: newMessages,
-          isInitial: false,
-          preferredLanguage: currentLocale,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to send message");
-      }
-
-      const data = await response.json();
-
-      setMessages([
-        ...newMessages,
-        {
-          text: data.text,
-          sender: "bot",
-        },
-      ]);
-
-      // Check if assessment is complete
-      if (data.assessment) {
-        setAssessment(data.assessment);
-        setTestFinished(true);
-      }
-    } catch (error) {
-      console.error("Error sending message:", error);
-      toast({
-        title: t("toast.errorTitle"),
-        description: t("toast.sendError"),
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-      inputRef.current?.focus();
-    }
+    await requestReply({
+      shown: newMessages,
+      sent: newMessages,
+      errorKey: "toast.sendError",
+    });
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -257,54 +250,12 @@ export default function LevelTestChat() {
       sender: "user",
     };
 
-    const displayMessages = [...messages, displayMessage];
-    const apiMessages = [...messages, apiMessage];
-    setMessages(displayMessages);
-    setIsLoading(true);
-
-    try {
-      const response = await fetch("/api/v1/level-test/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          messages: apiMessages,
-          isInitial: false,
-          preferredLanguage: currentLocale,
-          skipCount: newSkipCount,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to skip question");
-      }
-
-      const data = await response.json();
-
-      setMessages([
-        ...displayMessages,
-        {
-          text: data.text,
-          sender: "bot",
-        },
-      ]);
-
-      if (data.assessment) {
-        setAssessment(data.assessment);
-        setTestFinished(true);
-      }
-    } catch (error) {
-      console.error("Error skipping question:", error);
-      toast({
-        title: t("toast.errorTitle"),
-        description: t("toast.skipError"),
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-      inputRef.current?.focus();
-    }
+    await requestReply({
+      shown: [...messages, displayMessage],
+      sent: [...messages, apiMessage],
+      skipCount: newSkipCount,
+      errorKey: "toast.skipError",
+    });
   };
 
   const requestAssessmentDueToSkips = async (currentSkipCount: number) => {
@@ -314,52 +265,13 @@ export default function LevelTestChat() {
     };
 
     const newMessages = [...messages, assessmentMessage];
-    setMessages(newMessages);
-    setIsLoading(true);
-
-    try {
-      const response = await fetch("/api/v1/level-test/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          messages: newMessages,
-          isInitial: false,
-          preferredLanguage: currentLocale,
-          forceAssessment: true,
-          skipCount: currentSkipCount,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to get assessment");
-      }
-
-      const data = await response.json();
-
-      setMessages([
-        ...newMessages,
-        {
-          text: data.text,
-          sender: "bot",
-        },
-      ]);
-
-      if (data.assessment) {
-        setAssessment(data.assessment);
-        setTestFinished(true);
-      }
-    } catch (error) {
-      console.error("Error getting assessment due to skips:", error);
-      toast({
-        title: t("toast.errorTitle"),
-        description: t("toast.assessmentError"),
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-    }
+    await requestReply({
+      shown: newMessages,
+      sent: newMessages,
+      forceAssessment: true,
+      skipCount: currentSkipCount,
+      errorKey: "toast.assessmentError",
+    });
   };
 
   const saveAssessmentToDb = async (
@@ -548,6 +460,20 @@ export default function LevelTestChat() {
             <div ref={messagesEndRef} />
           </div>
         </ScrollArea>
+
+        {failedRequest && (
+          <div
+            role="alert"
+            className="border border-destructive rounded-lg p-3 flex items-center justify-between gap-2"
+          >
+            <p className="text-sm text-destructive">
+              {t(failedRequest.errorKey)}
+            </p>
+            <Button variant="outline" onClick={() => requestReply(failedRequest)}>
+              {tWidget("tryAgain")}
+            </Button>
+          </div>
+        )}
 
         {/* Skip Warning */}
         {showSkipWarning && (

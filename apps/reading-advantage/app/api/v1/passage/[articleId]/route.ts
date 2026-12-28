@@ -1,6 +1,7 @@
 import { deleteArticle } from "@/server/controllers/article-controller";
-import { protect } from "@/server/controllers/auth-controller";
+import { protect, restrictTo } from "@/server/controllers/auth-controller";
 import { logRequest } from "@/server/middleware";
+import { Role } from "@/lib/enums";
 import { createEdgeRouter } from "next-connect";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -22,7 +23,7 @@ const router = createEdgeRouter<NextRequest, ControllerContext>();
 
 router.use(logRequest);
 router.use(protect);
-router.delete(deleteArticle) as any;
+router.delete(restrictTo(Role.SYSTEM) as any, deleteArticle) as any;
 
 // Adapter function to transform articleId to article_id
 async function adaptContext(ctx: NextJsContext): Promise<ControllerContext> {

@@ -20,6 +20,7 @@ import { scanReadingApp } from "../../test-support/i18n-namespaces/scan";
 jest.mock("next-intl", () => jest.requireActual("next-intl"));
 jest.mock("next/navigation", () => ({
   ...jest.requireActual("next/navigation"),
+  useRouter: () => ({ push: jest.fn(), replace: jest.fn(), prefetch: jest.fn() }),
   useSearchParams: () => new URLSearchParams("error=session_error"),
 }));
 jest.mock("next-intl/server", () => ({

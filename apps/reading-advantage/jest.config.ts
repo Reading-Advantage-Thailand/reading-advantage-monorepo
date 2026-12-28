@@ -47,6 +47,7 @@ const config: Config = {
     "^@reading-advantage/auth-client$": "<rootDir>/../../packages/auth-client/src/index.ts",
     "^@reading-advantage/auth$": "<rootDir>/../../packages/auth/src/index.ts",
     "^@reading-advantage/db$": "<rootDir>/../../packages/db/src/index.ts",
+    "^@reading-advantage/db/legacy-ids$": "<rootDir>/../../packages/db/src/legacy-reading-transform/ids.ts",
     "^@reading-advantage/db/schema$": "<rootDir>/../../packages/db/src/schema/index.ts",
     "^@reading-advantage/db/seed$": "<rootDir>/../../packages/db/src/seed/index.ts",
     "^@reading-advantage/storage$": "<rootDir>/../../packages/storage/src/index.ts",
@@ -85,6 +86,7 @@ function readTsconfigOptions(tsConfigPath: string): Record<string, unknown> {
 }
 
 config.testPathIgnorePatterns?.push(
+  "<rootDir>/__tests__/controllers/helpers/",
   "<rootDir>/__tests__/xp-authority/helpers/",
   "<rootDir>/__tests__/proxy/proxy-entry.ts",
 );

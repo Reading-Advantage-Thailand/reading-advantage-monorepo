@@ -10,7 +10,7 @@
 
 jest.mock("@/utils/openai", () => ({
   openai: {},
-  openaiModel5: "test-model",
+  openaiModel: "test-model",
 }));
 
 jest.mock("@reading-advantage/ai/internal-sdk", () => ({

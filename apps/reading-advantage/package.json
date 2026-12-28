@@ -26,7 +26,8 @@
     "check:demo": "tsx scripts/check-demo-data.ts",
     "check:teacher": "tsx scripts/check-teacher-classrooms.ts",
     "smoke-user": "tsx scripts/create-smoke-user.ts",
-    "system-accounts": "tsx scripts/create-system-accounts.ts"
+    "system-accounts": "tsx scripts/create-system-accounts.ts",
+    "test:pglite-scope": "NODE_OPTIONS='--experimental-vm-modules' jest --runInBand __tests__/controllers/user-route-scope-pglite.test.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "catalog:",
@@ -161,6 +162,7 @@
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@types/react-gauge-chart": "^0.4.3",
+    "@electric-sql/pglite": "catalog:",
     "@playwright/test": "catalog:",
 
     "cross-env": "^10.1.0",

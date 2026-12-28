@@ -1,10 +1,13 @@
 import ArticleCard from "@/components/article-card";
 import { getCurrentUser } from "@/lib/session";
 import { isAtLeastTeacher } from "@/lib/roles";
+import { Role } from "@/lib/enums";
 import { redirect } from "next/navigation";
 import React from "react";
 import { getScopedI18n } from "@/locales/server";
 import CustomError from "./custom-error";
+import { articleNotFoundView } from "@/components/article-not-found";
+import { isUuid } from "@reading-advantage/db/legacy-ids";
 import { Article } from "@/components/models/article-model";
 import { getArticleForReader } from "@/server/services/article-service";
 import { db, and, eq } from "@reading-advantage/db";
@@ -69,6 +72,7 @@ export default async function ArticleQuizPage({
   ]);
 
   if (!user) return redirect("/auth/signin");
+  if (!isUuid(articleId)) return articleNotFoundView();
 
   const [articleResponse, initialRating] = await Promise.all([
     getArticle(articleId, user.id, user.level),
@@ -80,6 +84,9 @@ export default async function ArticleQuizPage({
 
   const isAboveTeacher = (role: string) =>
     role.includes("ADMIN") || role.includes("SYSTEM");
+
+  if (!articleResponse.ok && articleResponse.status === 404)
+    return articleNotFoundView();
 
   if (!articleResponse.ok)
     return (
@@ -115,6 +122,7 @@ export default async function ArticleQuizPage({
                 <ArticleActions
                   article={article}
                   articleId={articleId}
+                  canDelete={user.role === Role.SYSTEM}
                 />
               )}
               <AssignDialog

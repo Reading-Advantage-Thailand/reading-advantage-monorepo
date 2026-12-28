@@ -4,6 +4,7 @@ import createMiddleware from "next-intl/middleware";
 import { getSession } from "@reading-advantage/auth";
 import { db } from "@reading-advantage/db";
 import { routing } from "./i18n/routing";
+import { currentLessonPath, isLessonPath } from "./lib/lesson-address";
 
 interface ProxyUser {
   role: string;
@@ -88,6 +89,13 @@ async function middleware(req: NextRequest) {
     const newSegments = ["", ...segments.slice(2)];
     normalizedPath = newSegments.join("/") || "/";
     if (normalizedPath === "") normalizedPath = "/";
+  }
+
+  const lessonPath = currentLessonPath(normalizedPath);
+  if (lessonPath) {
+    return NextResponse.redirect(
+      new URL(`/${currentLocale}${lessonPath}${req.nextUrl.search}`, req.url),
+    );
   }
 
   // Handle specific auth API mocks
@@ -199,6 +207,9 @@ async function middleware(req: NextRequest) {
         const signinUrl = new URL(`/${currentLocale}/auth/signin`, req.url);
         if (sessionFailure !== null) {
           signinUrl.searchParams.set("reason", sessionFailure);
+        }
+        if (isLessonPath(normalizedPath)) {
+          signinUrl.searchParams.set("redirect", `/${currentLocale}${normalizedPath}`);
         }
         return NextResponse.redirect(signinUrl);
       }
