@@ -4,6 +4,8 @@ export * from "./schema/index.js";
 export { createPrivilegedDb } from "./privileged.js";
 export { buildPostgresOptions, normalizePostgresConnectionString } from "./connection-options.js";
 export { generateStudentUsername, isStudentUsername } from "./student-usernames.js";
+export { companyStaffStore, staffUserExclusion } from "./company-staff.js";
+export type { CompanyStaffSessionRow, CompanyStaffSqlClient } from "./company-staff.js";
 export * from "./standard-pack-successor-commitment-store.js";
 export * from "./standard-pack-successor-admission-persistence-store.js";
 export { eq, and, or, not, like, ilike, gt, gte, lt, lte, ne, isNull, isNotNull, inArray, notInArray, between, exists, asc, desc, sql, count, sum, avg, max, min } from "drizzle-orm";

@@ -17,6 +17,7 @@ export {
   isCompanySessionToken,
   readCompanySignInConfig,
   validateCompanySession,
+  type CompanySessionStore,
 } from "./company-session.js";
 export * from "./cookies.js";
 export * from "./environment.js";

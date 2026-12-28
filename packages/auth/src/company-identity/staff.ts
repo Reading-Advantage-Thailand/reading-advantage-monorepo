@@ -1,29 +1,21 @@
 /**
  * The local staff row of a company account. Every function takes the database as a
- * parameter, so an import of this module creates no database client.
+ * parameter. This module imports no database package: the caller gives the client, such as
+ * `companyStaffStore` of `@reading-advantage/db`.
  */
 import { randomUUID } from "node:crypto";
 
-import { companyProductPrincipals, users } from "@reading-advantage/db/schema";
-import type * as schema from "@reading-advantage/db/schema";
-import { sql, type AnyColumn, type SQL } from "drizzle-orm";
-import { PgDialect } from "drizzle-orm/pg-core";
-import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
-
 import { COMPANY_ORGANIZATION_KEY, findCompanyApplication } from "./applications.js";
 
-/** A `pg`-style client that runs parameterised SQL text, such as PGlite. */
+/** A client that runs SQL text with `$n` parameters. */
 export interface StaffSqlClient {
   query(text: string, params?: unknown[]): Promise<{ rows: unknown[] }>;
 }
 
-/** A `pg`-style client that can open a transaction. */
-export interface StaffSqlDatabase extends StaffSqlClient {
+/** The product database that holds the staff rows. */
+export interface StaffDatabase {
   transaction<T>(work: (tx: StaffSqlClient) => Promise<T>): Promise<T>;
 }
-
-/** The product database that holds the staff rows. */
-export type StaffDatabase = PostgresJsDatabase<typeof schema> | StaffSqlDatabase;
 
 /** The role key of a principal that lost its Accounts role. */
 const REVOKED_ROLE_KEY = "REVOKED";
@@ -38,36 +30,19 @@ export interface CompanyStaffAccount {
 }
 
 type Row = Record<string, unknown>;
-type Run = (statement: SQL) => Promise<Row[]>;
+type Run = (text: string, params: unknown[]) => Promise<Row[]>;
 
-/**
- * Runs statements in one transaction on either database form.
- * @param db The product database.
- * @param work The statements of the transaction.
- * @returns The result of the work.
- */
-async function inTransaction<T>(db: StaffDatabase, work: (run: Run) => Promise<T>): Promise<T> {
-  if (typeof (db as { query?: unknown }).query === "function") {
-    const dialect = new PgDialect();
-    return (db as StaffSqlDatabase).transaction((tx) =>
-      work(async (statement) => {
-        const query = dialect.sqlToQuery(statement);
-        return (await tx.query(query.sql, query.params)).rows as Row[];
-      }),
-    );
-  }
-  return (db as PostgresJsDatabase<typeof schema>).transaction((tx) =>
-    work(async (statement) => {
-      const result = (await tx.execute(statement)) as unknown as Row[] | { rows: Row[] };
-      return Array.isArray(result) ? result : result.rows;
-    }),
+/** Runs the work in one transaction. */
+function inTransaction<T>(db: StaffDatabase, work: (run: Run) => Promise<T>): Promise<T> {
+  return db.transaction((tx) =>
+    work(async (text, params) => (await tx.query(text, params)).rows as Row[]),
   );
 }
 
 /** Serializes the writes of one company account in one application until the transaction ends. */
 async function lockStaffAccount(run: Run, account: CompanyStaffAccount): Promise<void> {
   const key = `company-staff:${account.applicationKey}:${account.companyAccountId}`;
-  await run(sql`select pg_advisory_xact_lock(hashtextextended(${key}, 0))`);
+  await run("select pg_advisory_xact_lock(hashtextextended($1, 0))", [key]);
 }
 
 /** Writes the audit event of one staff row change. */
@@ -79,16 +54,21 @@ async function audit(
     readonly actorUserId: string | null;
   },
 ): Promise<void> {
-  await run(sql`
-    insert into audit_events (id, actor_user_id, action, target_type, target_id, metadata)
-    values (
-      ${randomUUID()}, ${event.actorUserId}, ${event.action}, 'user', ${event.localUserId},
-      jsonb_build_object(
-        'applicationKey', ${event.applicationKey}::text,
-        'companyAccountId', ${event.companyAccountId}::text
-      )
-    )
-  `);
+  await run(
+    `insert into audit_events (id, actor_user_id, action, target_type, target_id, metadata)
+     values (
+       $1, $2, $3, 'user', $4,
+       jsonb_build_object('applicationKey', $5::text, 'companyAccountId', $6::text)
+     )`,
+    [
+      randomUUID(),
+      event.actorUserId,
+      event.action,
+      event.localUserId,
+      event.applicationKey,
+      event.companyAccountId,
+    ],
+  );
 }
 
 /** Writes the mapping of one company account to one local user. */
@@ -100,15 +80,20 @@ async function insertPrincipal(
     readonly roleKey: string;
   },
 ): Promise<void> {
-  await run(sql`
-    insert into company_product_principals (
-      organization_id, organization_key, company_account_id,
-      application_key, local_user_id, role_key
-    ) values (
-      ${principal.companyOrganizationId}, ${COMPANY_ORGANIZATION_KEY}, ${principal.companyAccountId},
-      ${principal.applicationKey}, ${principal.localUserId}, ${principal.roleKey}
-    )
-  `);
+  await run(
+    `insert into company_product_principals (
+       organization_id, organization_key, company_account_id,
+       application_key, local_user_id, role_key
+     ) values ($1, $2, $3, $4, $5, $6)`,
+    [
+      principal.companyOrganizationId,
+      COMPANY_ORGANIZATION_KEY,
+      principal.companyAccountId,
+      principal.applicationKey,
+      principal.localUserId,
+      principal.roleKey,
+    ],
+  );
 }
 
 /**
@@ -130,24 +115,24 @@ export async function ensureCompanyStaffUser(
 ): Promise<{ readonly localUserId: string }> {
   return inTransaction(db, async (run) => {
     await lockStaffAccount(run, input);
-    const [principal] = await run(sql`
-      select organization_id, local_user_id, role_key from company_product_principals
-       where application_key = ${input.applicationKey}
-         and company_account_id = ${input.companyAccountId}
-       for update
-    `);
+    const [principal] = await run(
+      `select organization_id, local_user_id, role_key from company_product_principals
+        where application_key = $1 and company_account_id = $2
+        for update`,
+      [input.applicationKey, input.companyAccountId],
+    );
     if (principal) {
       const localUserId = String(principal.local_user_id);
       if (principal.organization_id !== input.companyOrganizationId) {
         throw new Error("COMPANY_STAFF_ORGANIZATION_MISMATCH");
       }
       if (principal.role_key !== input.mappedRole) {
-        await run(sql`
-          update company_product_principals
-             set role_key = ${input.mappedRole}, updated_at = now()
-           where application_key = ${input.applicationKey}
-             and company_account_id = ${input.companyAccountId}
-        `);
+        await run(
+          `update company_product_principals
+              set role_key = $1, updated_at = now()
+            where application_key = $2 and company_account_id = $3`,
+          [input.mappedRole, input.applicationKey, input.companyAccountId],
+        );
         await audit(run, {
           ...input,
           action: "identity:company-staff-restore",
@@ -161,10 +146,11 @@ export async function ensureCompanyStaffUser(
     const localUserId = `${input.applicationKey}:${input.companyAccountId}`;
     const username = `${COMPANY_STAFF_USERNAME_PREFIX}${input.companyAccountId}`;
     // No conflict clause: an existing ID or username stops the call, so no row is taken over.
-    await run(sql`
-      insert into users (id, username, display_username, name, role)
-      values (${localUserId}, ${username}, ${username}, ${input.displayName ?? null}, ${input.mappedRole})
-    `);
+    await run(
+      `insert into users (id, username, display_username, name, role)
+       values ($1, $2, $3, $4, $5)`,
+      [localUserId, username, username, input.displayName ?? null, input.mappedRole],
+    );
     await insertPrincipal(run, { ...input, localUserId, roleKey: input.mappedRole });
     await audit(run, {
       ...input,
@@ -188,14 +174,13 @@ export async function revokeCompanyStaffPrincipal(
 ): Promise<void> {
   await inTransaction(db, async (run) => {
     await lockStaffAccount(run, account);
-    const [revoked] = await run(sql`
-      update company_product_principals
-         set role_key = ${REVOKED_ROLE_KEY}, updated_at = now()
-       where application_key = ${account.applicationKey}
-         and company_account_id = ${account.companyAccountId}
-         and role_key <> ${REVOKED_ROLE_KEY}
-      returning local_user_id
-    `);
+    const [revoked] = await run(
+      `update company_product_principals
+          set role_key = $1, updated_at = now()
+        where application_key = $2 and company_account_id = $3 and role_key <> $4
+       returning local_user_id`,
+      [REVOKED_ROLE_KEY, account.applicationKey, account.companyAccountId, REVOKED_ROLE_KEY],
+    );
     if (revoked) {
       await audit(run, {
         ...account,
@@ -227,13 +212,14 @@ export async function linkCompanyStaffUser(
   if (!application) throw new Error("COMPANY_STAFF_APPLICATION_UNKNOWN");
   await inTransaction(db, async (run) => {
     await lockStaffAccount(run, input);
-    const [user] = await run(sql`
-      select role, school_id, license_id,
-             exists (select 1 from license_on_users where user_id = users.id) as has_licence
-        from users
-       where id = ${input.localUserId}
-       for update
-    `);
+    const [user] = await run(
+      `select role, school_id, license_id,
+              exists (select 1 from license_on_users where user_id = users.id) as has_licence
+         from users
+        where id = $1
+        for update`,
+      [input.localUserId],
+    );
     if (
       !user ||
       user.role !== application.localRole ||
@@ -243,27 +229,13 @@ export async function linkCompanyStaffUser(
     ) {
       throw new Error("COMPANY_STAFF_LINK_REFUSED");
     }
-    const [linked] = await run(sql`
-      select 1 as found from company_product_principals
-       where application_key = ${input.applicationKey}
-         and (company_account_id = ${input.companyAccountId} or local_user_id = ${input.localUserId})
-    `);
+    const [linked] = await run(
+      `select 1 as found from company_product_principals
+        where application_key = $1 and (company_account_id = $2 or local_user_id = $3)`,
+      [input.applicationKey, input.companyAccountId, input.localUserId],
+    );
     if (linked) throw new Error("COMPANY_STAFF_ALREADY_LINKED");
     await insertPrincipal(run, { ...input, roleKey: application.localRole });
     await audit(run, { ...input, action: "identity:company-staff-link", actorUserId: null });
   });
-}
-
-/**
- * Builds the condition that leaves staff out of a total of users.
- * @param applicationKey The application of the total.
- * @param userIdColumn The column that holds the local user ID in the query.
- * @returns A condition that is true for a user with no staff principal in the application.
- */
-export function staffUserExclusion(applicationKey: string, userIdColumn: AnyColumn = users.id): SQL {
-  return sql`not exists (
-    select 1 from ${companyProductPrincipals}
-     where ${companyProductPrincipals.localUserId} = ${userIdColumn}
-       and ${companyProductPrincipals.applicationKey} = ${applicationKey}
-  )`;
 }

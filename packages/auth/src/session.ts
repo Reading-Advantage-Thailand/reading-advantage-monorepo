@@ -1,6 +1,15 @@
 
 import { createHash } from "node:crypto";
-import { count, eq, and, gt, inArray, type PostgresJsDatabase } from "@reading-advantage/db";
+import {
+  companyStaffStore,
+  count,
+  db as productDb,
+  eq,
+  and,
+  gt,
+  inArray,
+  type PostgresJsDatabase,
+} from "@reading-advantage/db";
 import { sessions, users } from "@reading-advantage/db/schema";
 import type * as schema from "@reading-advantage/db/schema";
 import {
@@ -14,6 +23,14 @@ type Db = PostgresJsDatabase<typeof schema>;
 
 function sha256Hex(s: string): string {
   return createHash("sha256").update(s).digest("hex");
+}
+
+/**
+ * Gives the company sign-in handlers the product database of this process.
+ * @returns The database access of the staff rules.
+ */
+export function companySignInDatabase() {
+  return companyStaffStore(productDb);
 }
 
 /** How strongly the session proved identity. NULL in storage means `full`. */
@@ -193,7 +210,7 @@ export async function validateSession(
   db: Db,
   token: string
 ): Promise<Session | null> {
-  if (isCompanySessionToken(token)) return validateCompanySession(db, token);
+  if (isCompanySessionToken(token)) return validateCompanySession(companyStaffStore(db), token);
   // FR-1: hash the incoming token before lookup
   const tokenHash = sha256Hex(token);
   const [session] = await db

@@ -1,6 +1,6 @@
 /**
  * The company sign-in end to end: a fake Accounts server, a drizzle database over PGlite with
- * the product migrations, and the real handlers and session check.
+ * the product migrations, and the real handlers, `validateSession`, and database access.
  */
 import { generateKeyPairSync, sign as signBytes } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
@@ -8,24 +8,17 @@ import { join } from "node:path";
 
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { deleteSession, validateSession } from "@reading-advantage/auth";
+import {
+  createCompanyOidcClient,
+  createCompanySignInHandlers,
+  linkCompanyStaffUser,
+  revokeCompanyStaffPrincipal,
+} from "@reading-advantage/auth/company-identity";
+import { companyStaffStore, staffUserExclusion } from "@reading-advantage/db";
 import { users } from "@reading-advantage/db/schema";
 import { drizzle } from "drizzle-orm/pglite";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { createCompanyOidcClient } from "../client.js";
-import {
-  createCompanySignInHandlers,
-  deleteCompanySession,
-  linkCompanyStaffUser,
-  revokeCompanyStaffPrincipal,
-  staffUserExclusion,
-  validateCompanySession,
-} from "../index.js";
-
-// The barrel above must not create the product database client.
-vi.mock("@reading-advantage/db", () => {
-  throw new Error("The product database client was imported.");
-});
 
 const issuer = "https://accounts.reading-advantage.com";
 const redirectUri = "https://app.reading-advantage.com/api/auth/company/callback";
@@ -166,7 +159,7 @@ describe("company sign-in on a product database", () => {
   });
 
   async function signIn(returnTo = "/en/system") {
-    const handlers = createCompanySignInHandlers({ config, db, fetch: fakeAccounts });
+    const handlers = createCompanySignInHandlers({ config, db: companyStaffStore(db), fetch: fakeAccounts });
     const started = await handlers.start(
       new Request(`https://internal.invalid/api/auth/company/start?returnTo=${encodeURIComponent(returnTo)}`),
     );
@@ -244,7 +237,7 @@ describe("company sign-in on a product database", () => {
     const before = await userRow();
 
     accounts.roles = [];
-    await expect(validateCompanySession(db, "co.lost-role")).resolves.toBeNull();
+    await expect(validateSession(db, "co.lost-role")).resolves.toBeNull();
     expect((await principal(account(4)))[0]?.role_key).toBe("REVOKED");
 
     accounts.roles = ["SYSTEM"];
@@ -252,7 +245,7 @@ describe("company sign-in on a product database", () => {
     expect((await principal(account(4)))[0]?.role_key).toBe("SYSTEM");
     expect(await userRow()).toEqual(before);
 
-    await revokeCompanyStaffPrincipal(db, { applicationKey: "reading", companyAccountId: account(4) });
+    await revokeCompanyStaffPrincipal(companyStaffStore(db), { applicationKey: "reading", companyAccountId: account(4) });
     expect((await principal(account(4)))[0]?.role_key).toBe("REVOKED");
   });
 
@@ -268,7 +261,7 @@ describe("company sign-in on a product database", () => {
                ('free-system-2', 'free-system-2', 'free-system-2', 'SYSTEM');
     `);
     const link = (localUserId: string, n: number) =>
-      linkCompanyStaffUser(db, {
+      linkCompanyStaffUser(companyStaffStore(db), {
         applicationKey: "reading",
         companyAccountId: account(n),
         companyOrganizationId: organizationId,
@@ -285,7 +278,7 @@ describe("company sign-in on a product database", () => {
     ).toEqual([{ action: "identity:company-staff-link", actor_user_id: null }]);
 
     accounts.sub = account(10);
-    await expect(validateCompanySession(db, "co.linked")).resolves.toMatchObject({
+    await expect(validateSession(db, "co.linked")).resolves.toMatchObject({
       userId: "free-system",
       companyStaff: true,
       user: { id: "free-system", username: "free-system", role: "SYSTEM", schoolId: null },
@@ -307,9 +300,9 @@ describe("company sign-in on a product database", () => {
   it("ends the cached answer with the token and keeps it out after an overlapping sign-out", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     accounts.expiresAt = new Date(Date.now() + 10_000).toISOString();
-    await expect(validateCompanySession(db, "co.short")).resolves.not.toBeNull();
+    await expect(validateSession(db, "co.short")).resolves.not.toBeNull();
     vi.setSystemTime(Date.now() + 11_000);
-    await expect(validateCompanySession(db, "co.short")).resolves.toBeNull();
+    await expect(validateSession(db, "co.short")).resolves.toBeNull();
 
     accounts.expiresAt = new Date(Date.now() + 3_600_000).toISOString();
     let release!: () => void;
@@ -317,23 +310,23 @@ describe("company sign-in on a product database", () => {
       release = resolve;
     });
     accounts.introspections = 0;
-    const open = validateCompanySession(db, "co.overlap");
+    const open = validateSession(db, "co.overlap");
     await vi.waitFor(() => expect(accounts.introspections).toBe(1));
-    await deleteCompanySession("co.overlap");
+    await deleteSession(db, "co.overlap");
     release();
     await open;
     accounts.holdIntrospection = undefined;
-    await validateCompanySession(db, "co.overlap");
+    await validateSession(db, "co.overlap");
     expect(accounts.introspections).toBe(2);
   });
 
   it("drops the oldest inserted entry when the cache holds 1,000", async () => {
-    for (let n = 1; n <= 1_000; n += 1) await validateCompanySession(db, `co.fifo-${n}`);
+    for (let n = 1; n <= 1_000; n += 1) await validateSession(db, `co.fifo-${n}`);
     accounts.introspections = 0;
-    await validateCompanySession(db, "co.fifo-1");
+    await validateSession(db, "co.fifo-1");
     expect(accounts.introspections).toBe(0);
-    await validateCompanySession(db, "co.fifo-1001");
-    await validateCompanySession(db, "co.fifo-1");
+    await validateSession(db, "co.fifo-1001");
+    await validateSession(db, "co.fifo-1");
     expect(accounts.introspections).toBe(2);
   }, 120_000);
 

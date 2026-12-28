@@ -125,7 +125,8 @@ export function createCompanySignInHandlers(input: {
         if (identity.organizationKey !== COMPANY_ORGANIZATION_KEY) {
           throw new Error("COMPANY_SIGN_IN_ORGANIZATION_REFUSED");
         }
-        const db = input.db ?? (await import("@reading-advantage/db")).db;
+        // Loaded only here, so an import of this module creates no database client.
+        const db = input.db ?? (await import("../session.js")).companySignInDatabase();
         const account = {
           applicationKey: application.applicationKey,
           companyAccountId: identity.sub,

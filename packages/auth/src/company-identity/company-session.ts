@@ -1,12 +1,7 @@
 /**
  * The check of a company session. The session cookie holds `co.` plus the Accounts application
- * token. Every function takes the database as a parameter.
+ * token. Every function takes the database access as a parameter.
  */
-import { companyProductPrincipals, users } from "@reading-advantage/db/schema";
-import type * as schema from "@reading-advantage/db/schema";
-import { and, eq } from "drizzle-orm";
-import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
-
 import type { Session } from "../session.js";
 import {
   COMPANY_ORGANIZATION_KEY,
@@ -22,10 +17,31 @@ import {
   createCompanyIdentityServiceAuthConfig,
   type CompanyIdentityServiceAuthConfig,
 } from "./environment.js";
-import { COMPANY_STAFF_USERNAME_PREFIX, revokeCompanyStaffPrincipal } from "./staff.js";
+import {
+  COMPANY_STAFF_USERNAME_PREFIX,
+  revokeCompanyStaffPrincipal,
+  type StaffDatabase,
+} from "./staff.js";
 
 /** The prefix that marks a company session token. */
 export const COMPANY_SESSION_PREFIX = "co.";
+
+/** The database access of the session check, such as `companyStaffStore` of the database package. */
+export interface CompanySessionStore extends StaffDatabase {
+  findSessionUser(
+    applicationKey: string,
+    companyAccountId: string,
+  ): Promise<{
+    readonly localUserId: string;
+    readonly user?: {
+      readonly username: string;
+      readonly name: string | null;
+      readonly xp: number;
+      readonly level: number;
+      readonly cefrLevel: string;
+    };
+  } | null>;
+}
 
 const CACHE_LIFETIME_MS = 60_000;
 const CACHE_MAX_ENTRIES = 1_000;
@@ -105,35 +121,13 @@ function remember(token: string, check: CachedCheck): void {
 
 /** Builds the session of a verified identity from its local staff row. */
 async function companySession(
-  db: PostgresJsDatabase<typeof schema>,
+  store: CompanySessionStore,
   application: CompanyApplication,
   { identity, expiresAt }: CachedCheck,
 ): Promise<Session> {
-  const [principal] = await db
-    .select({ localUserId: companyProductPrincipals.localUserId })
-    .from(companyProductPrincipals)
-    .where(
-      and(
-        eq(companyProductPrincipals.applicationKey, application.applicationKey),
-        eq(companyProductPrincipals.companyAccountId, identity.sub),
-      ),
-    )
-    .limit(1);
-  const userId = principal?.localUserId ?? `${application.applicationKey}:${identity.sub}`;
-  // A user row without a principal belongs to no company account, so it is not read.
-  const [user] = principal
-    ? await db
-        .select({
-          username: users.username,
-          name: users.name,
-          xp: users.xp,
-          level: users.level,
-          cefrLevel: users.cefrLevel,
-        })
-        .from(users)
-        .where(eq(users.id, userId))
-        .limit(1)
-    : [];
+  const row = await store.findSessionUser(application.applicationKey, identity.sub);
+  const userId = row?.localUserId ?? `${application.applicationKey}:${identity.sub}`;
+  const user = row?.user;
   return {
     id: identity.sid,
     userId,
@@ -155,7 +149,7 @@ async function companySession(
 
 /** Asks Accounts about a token and returns the answer only when it gives access. */
 async function introspect(
-  db: PostgresJsDatabase<typeof schema>,
+  store: CompanySessionStore,
   config: CompanyIdentityServiceAuthConfig,
   application: CompanyApplication,
   token: string,
@@ -167,7 +161,7 @@ async function introspect(
   const expiresAt = new Date(result.expiresAt);
   if (expiresAt.getTime() <= Date.now()) return null;
   if (!result.identity.roles.includes(application.companyRole)) {
-    await revokeCompanyStaffPrincipal(db, {
+    await revokeCompanyStaffPrincipal(store, {
       applicationKey: application.applicationKey,
       companyAccountId: result.identity.sub,
     });
@@ -184,12 +178,12 @@ async function introspect(
 
 /**
  * Validates a company session token.
- * @param db The product database.
+ * @param store The database access of the session check.
  * @param token The session token with the company prefix.
  * @returns The session, or null when the application or Accounts gives no access.
  */
 export async function validateCompanySession(
-  db: PostgresJsDatabase<typeof schema>,
+  store: CompanySessionStore,
   token: string,
 ): Promise<Session | null> {
   const config = readSessionConfig();
@@ -200,9 +194,9 @@ export async function validateCompanySession(
     let check = cached && Date.now() < cached.validUntil ? cached : null;
     if (!check) {
       cache.delete(token);
-      check = await introspect(db, config, application, token);
+      check = await introspect(store, config, application, token);
     }
-    return check ? await companySession(db, application, check) : null;
+    return check ? await companySession(store, application, check) : null;
   } catch {
     console.warn(JSON.stringify({ level: "warn", event: "company_session_check_failed" }));
     return null;
