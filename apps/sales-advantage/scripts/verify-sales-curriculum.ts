@@ -21,7 +21,7 @@ export const PINNED_SALES_CURRICULUM_COUNTS = Object.freeze({
 
 /** SHA-256 of the reviewed canonical production curriculum graph. */
 export const PINNED_SALES_CURRICULUM_GRAPH_SHA256 =
-  "547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2";
+  "9677e71cf762eab8318c24f3dc7a491cc60c12b6968c975138686e81a45383d0";
 
 type SalesTransaction = Parameters<Parameters<DB["transaction"]>[0]>[0];
 

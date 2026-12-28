@@ -41,9 +41,9 @@ References describe repository evidence, not a live database inspection. `Workbo
 
 ### Scope and book identity
 
-The scope includes Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 2.
-Reading Advantage Origins 2 is a distinct printed book on sale, not an alias of the Primary book [S35].
-Reserve `ra-o2` and `ra-o2-e2` for its two editions.
+The scope includes Primary Advantage Origins 2, Primary Advantage Origins 3.1, and Reading Advantage Origins 3.1.
+Reading Advantage Origins 3.1 is a distinct printed book on sale, not an alias of the Primary book (Daniel, 2026-12-24). Reading Advantage Origins 2 is not printed.
+Reserve `ra-o3-1` and `ra-o3-1-e2` for its two editions.
 Its lesson location and any shared content remain unverified.
 Assumption: its lessons may live outside the Primary database, including in the Reading Advantage app.
 The inspected sources identify no article manifest or Primary catalogue row for that separate book.
@@ -204,7 +204,7 @@ Assumption: the October 31 plan includes the rewrite sequence, release criteria,
 ## Migration and rollout order
 
 1. Obtain Daniel's review of these defaults through the PM.
-2. Locate the Reading Advantage Origins 2 lessons through the Workbooks article manifest.
+2. Locate the Reading Advantage Origins 3.1 lessons through the Workbooks article manifest.
 3. Create the build track and its Zod contracts before implementation.
 4. Generate additive Drizzle migrations for the proposed fields and tables.
 5. Add nullable book links before backfilling existing edition rows.
@@ -245,7 +245,7 @@ This assignment changes only this note. The build track must run the tests below
 
 | Point | Owner | Default |
 |---|---|---|
-| Where do the Reading Advantage Origins 2 lessons live, and do they share content with Primary Advantage Origins 2? | Daniel, through the PM; Workbooks supplies the manifest | A separate book family; no rows until the manifest names its articles. |
+| Where do the Reading Advantage Origins 3.1 lessons live, and do they share content with Primary Advantage Origins 3.1? | Daniel, through the PM; Workbooks supplies the manifest | A separate book family; no rows until the manifest names its articles. |
 | Which legacy catalogue rows and lesson-12 insert mapping are live? | Monorepo programmer; Daniel authorizes inspection | Verify read-only during the build; preserve all existing printed IDs. |
 | Who operates the stock switch? | Daniel | The person whom Daniel names, with the `SYSTEM` role, after Daniel's sold-out word and both programs' readiness acknowledgments. Agents never operate it. |
 | Must a legacy class change mid-term? | Daniel | No; the teacher confirms a later transition. |
@@ -258,7 +258,7 @@ This assignment changes only this note. The build track must run the tests below
 ## Facts changed
 
 - A-30 now has a proposed edition design; implementation and Daniel's approval remain pending.
-- Reading Advantage Origins 2 is a distinct printed book on sale; its article manifest and lesson location remain unverified [S35].
+- Reading Advantage Origins 3.1 is a distinct printed book on sale, and Reading Advantage Origins 2 is not printed; its article manifest and lesson location remain unverified (Daniel, 2026-12-24).
 - The Tutor example maps to Primary's `o2/1`; the cutover spec probably uses the wrong book name [S10–S14].
 - Daniel names a SYSTEM user to operate the switch after his sold-out word; agents never operate the production switch.
 - No live status, stock count, release date, price, database record, or deployment changed.

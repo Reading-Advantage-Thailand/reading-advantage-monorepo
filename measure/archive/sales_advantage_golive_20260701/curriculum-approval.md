@@ -2,7 +2,7 @@
 
 > Status: approved for production publication
 >
-> Curriculum graph: `547e70e1ae98ae6324b1cfb80a2be388aaeb1f2b715194bed0d05e07d79c8aa2`
+> Curriculum graph: `9677e71cf762eab8318c24f3dc7a491cc60c12b6968c975138686e81a45383d0`
 >
 > Source corpus: `advantage-pr@609f962e6577e6a4c468dafb758d0cce81526b53`
 
@@ -26,11 +26,13 @@ The reviewer must inspect the immutable graph represented by
 ## Approval record
 
 - Reviewer: owner (PM)
-- Reviewed at (UTC): 2026-12-08T13:35:00Z
+- Reviewed at (UTC): 2026-12-27T15:35:05Z
 - Decision: Approved for production publication
-- Notes: Approved on one check: the 7 modules and 44 lessons come from the
-  advantage-pr sales training source set at or after the T8.13 commit
-  (a6baff65e53c), with no other source. The approval is bound to the graph and
+- Notes: PM, 2026-12-27, Daniel approved the four lines. This approval covers
+  only the Thai text at lines 1339, 1345, 1542, and 1599 of static-seed.ts.
+  The English approval of 2026-12-26 still applies. The four checks come from
+  the 2026-12-08 approval and did not run again. The source set did not change
+  and does not carry these changes. The approval is bound to the graph and
   source fingerprints above.
 
 Only the human reviewer may replace the pending values and check the boxes.
