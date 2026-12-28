@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createPostgresCompanyIdentityRepository } from "../postgres-repository.js";
@@ -79,7 +80,7 @@ describe("derived company administrator roles", () => {
   let repository: ReturnType<typeof createPostgresCompanyIdentityRepository>;
 
   beforeAll(async () => {
-    pg = new PGlite();
+    pg = new PGlite({ extensions: { pgcrypto } });
     await loadSchema(pg);
     sql = makeSql(pg);
     repository = createPostgresCompanyIdentityRepository(sql as never);
@@ -129,7 +130,7 @@ describe("derived company administrator roles", () => {
       insert into company_role_assignments (membership_id, organization_id, role_key)
       values ('${OTHER_MEMBERSHIP_ID}', '${OTHER_ORG_ID}', 'COMPANY_ADMIN');
     `);
-  }, 30000);
+  }, 60000);
 
   afterAll(async () => {
     await pg.close();

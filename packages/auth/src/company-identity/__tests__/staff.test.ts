@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 // @ts-ignore — Red phase: module does not exist yet
@@ -34,9 +35,9 @@ describe("company staff local row (FR-5/FR-6/FR-8)", () => {
   let pg: PGlite;
 
   beforeAll(async () => {
-    pg = new PGlite();
+    pg = new PGlite({ extensions: { pgcrypto } });
     await loadSchema(pg);
-  });
+  }, 60000);
 
   afterAll(async () => {
     await pg.close();
