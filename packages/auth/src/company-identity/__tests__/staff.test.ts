@@ -71,12 +71,12 @@ describe("company staff local row (FR-5/FR-6/FR-8)", () => {
       "select id, username, display_username, role, email, password, school_id from users where id = $1",
       ["reading:30000000-0000-4000-8000-000000000001"],
     );
-    const principals = await pg.query<{ company_account_id: string; status: string }>(
-      "select company_account_id, status from company_product_principals where application_key = $1 and company_account_id = $2",
+    const principals = await pg.query<{ company_account_id: string; role_key: string }>(
+      "select company_account_id, role_key from company_product_principals where application_key = $1 and company_account_id = $2",
       ["reading", "30000000-0000-4000-8000-000000000001"],
     );
     const audits = await pg.query<{ id: string }>(
-      "select id from audit_events where user_id = $1",
+      "select id from audit_events where actor_user_id = $1 or target_id = $1",
       ["reading:30000000-0000-4000-8000-000000000001"],
     );
 
@@ -189,23 +189,23 @@ describe("company staff local row (FR-5/FR-6/FR-8)", () => {
     await ensureCompanyStaffUser(db, input);
     await revokeCompanyStaffPrincipal(db, { applicationKey: "reading", companyAccountId: input.companyAccountId });
 
-    const principal = (await pg.query<{ status: string }>(
-      "select status from company_product_principals where company_account_id = $1 and application_key = $2",
+    const principal = (await pg.query<{ role_key: string }>(
+      "select role_key from company_product_principals where company_account_id = $1 and application_key = $2",
       [input.companyAccountId, "reading"],
     )).rows[0];
     const user = (await pg.query<{ role: string }>(
       "select role from users where id = $1",
       ["reading:30000000-0000-4000-8000-000000000005"],
     )).rows[0];
-    expect(principal?.status).toBe("REVOKED");
+    expect(principal?.role_key).toBe("REVOKED");
     expect(user?.role).toBe("SYSTEM");
 
     await ensureCompanyStaffUser(db, input);
-    const restored = (await pg.query<{ status: string }>(
-      "select status from company_product_principals where company_account_id = $1 and application_key = $2",
+    const restored = (await pg.query<{ role_key: string }>(
+      "select role_key from company_product_principals where company_account_id = $1 and application_key = $2",
       [input.companyAccountId, "reading"],
     )).rows[0];
-    expect(restored?.status).toBe("ACTIVE");
+    expect(restored?.role_key).toBe("SYSTEM");
   });
 
   it("stops when an existing id or username has no principal", async () => {
@@ -275,6 +275,74 @@ describe("company staff local row (FR-5/FR-6/FR-8)", () => {
         localUserId: "teacher-1",
       }),
     ).rejects.toThrow();
+
+    // SYSTEM row with a school
+    await pg.exec(`
+      insert into schools (id, name) values ('50000000-0000-4000-8000-000000000001', 'Test School')
+      on conflict (id) do nothing;
+      insert into users (id, username, display_username, role, school_id)
+      values ('sys-school-1', 'sys-school-1', 'sys-school-1', 'SYSTEM', '50000000-0000-4000-8000-000000000001')
+      on conflict (id) do nothing;
+    `);
+    await expect(
+      linkCompanyStaffUser(db, {
+        applicationKey: "reading",
+        companyAccountId: "30000000-0000-4000-8000-000000000011",
+        companyOrganizationId: "30000000-0000-4000-8000-000000000099",
+        localUserId: "sys-school-1",
+      }),
+    ).rejects.toThrow();
+
+    // SYSTEM row with a licence
+    await pg.exec(`
+      insert into users (id, username, display_username, role, license_id)
+      values ('sys-license-1', 'sys-license-1', 'sys-license-1', 'SYSTEM', 'lic-1')
+      on conflict (id) do nothing;
+    `);
+    await expect(
+      linkCompanyStaffUser(db, {
+        applicationKey: "reading",
+        companyAccountId: "30000000-0000-4000-8000-000000000012",
+        companyOrganizationId: "30000000-0000-4000-8000-000000000099",
+        localUserId: "sys-license-1",
+      }),
+    ).rejects.toThrow();
+
+    // Second link: same local user already linked
+    await pg.exec(`
+      insert into users (id, username, display_username, role)
+      values ('legacy-system-linked', 'legacy-system-linked', 'legacy-system-linked', 'SYSTEM')
+      on conflict (id) do nothing;
+    `);
+    await linkCompanyStaffUser(db, {
+      applicationKey: "reading",
+      companyAccountId: "30000000-0000-4000-8000-000000000013",
+      companyOrganizationId: "30000000-0000-4000-8000-000000000099",
+      localUserId: "legacy-system-linked",
+    });
+    await expect(
+      linkCompanyStaffUser(db, {
+        applicationKey: "reading",
+        companyAccountId: "30000000-0000-4000-8000-000000000014",
+        companyOrganizationId: "30000000-0000-4000-8000-000000000099",
+        localUserId: "legacy-system-linked",
+      }),
+    ).rejects.toThrow();
+
+    // Second link: same company account already linked in that application
+    await pg.exec(`
+      insert into users (id, username, display_username, role)
+      values ('legacy-system-other', 'legacy-system-other', 'legacy-system-other', 'SYSTEM')
+      on conflict (id) do nothing;
+    `);
+    await expect(
+      linkCompanyStaffUser(db, {
+        applicationKey: "reading",
+        companyAccountId: "30000000-0000-4000-8000-000000000013",
+        companyOrganizationId: "30000000-0000-4000-8000-000000000099",
+        localUserId: "legacy-system-other",
+      }),
+    ).rejects.toThrow();
   });
 
   it("does not change users row fields on link and writes one audit event", async () => {
@@ -294,7 +362,7 @@ describe("company staff local row (FR-5/FR-6/FR-8)", () => {
     const after = (await pg.query<Record<string, unknown>>("select * from users where id = $1", ["legacy-system-2"])).rows[0];
     expect(after).toEqual(before);
     const audits = await pg.query<{ id: string }>(
-      "select id from audit_events where user_id = $1",
+      "select id from audit_events where actor_user_id = $1 or target_id = $1",
       ["legacy-system-2"],
     );
     expect(audits.rows).toHaveLength(1);
