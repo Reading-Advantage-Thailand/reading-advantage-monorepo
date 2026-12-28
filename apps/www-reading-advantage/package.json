@@ -19,7 +19,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "build:pages": "vinext build && node scripts/pages-output.mjs"
+    "build:pages": "vinext build && node scripts/pages-output.mjs && node scripts/pages-snapshot.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
