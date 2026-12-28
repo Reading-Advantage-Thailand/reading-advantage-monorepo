@@ -131,6 +131,8 @@ Green duel d-604 (2026-12-28): side b did not ship. Last commit of `duel/d-604-b
       give no result: the head build stopped at the memory limit of the build machine.
   - Open: the pull request checks to `master` did not run. Nothing is pushed. Closeout gate item 2 holds them.
   - Architecture pins (2026-12-29, be33eec08): refreshed for the Phase 2 sources. No list entry changed.
+  - Open: the CI boundary check (`architecture:check --skip-input-snapshot-pin --policy v2`) exits 1 on `bd1ed9c9e`.
+    It reports 15 new entries, all in Phase 2 files of `packages/auth`. Resolve them before the pull request.
 - [ ] Task 2.8: Security review by a model of another family, then phase acceptance.
   - Accept: the report names the reviewed commit. It covers token handling, the cache, role derivation, the cookie, and the link.
   - Accept: no open Critical or High finding. A fix gets a new test and a new review of that commit.
