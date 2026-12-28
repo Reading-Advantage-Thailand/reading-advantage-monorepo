@@ -1,0 +1,29 @@
+# Type check, tests, and build of selected packages in Cloud Build. It deploys nothing.
+#
+#   gcloud builds submit --project=reading-advantage \
+#     --config=scripts/ci/cloudbuild-check.yaml \
+#     --substitutions=_FILTERS="--filter=@reading-advantage/auth --filter=accounts" .
+steps:
+  - name: "node:22"
+    id: "check"
+    entrypoint: "bash"
+    env:
+      - "NO_COLOR=1"
+      - "FORCE_COLOR=0"
+      - "NEXT_TELEMETRY_DISABLED=1"
+    args:
+      - "-c"
+      - |
+        set -euo pipefail
+        corepack enable
+        corepack prepare pnpm@11.8.0 --activate
+        pnpm install --frozen-lockfile
+        pnpm turbo run check-types test build --continue $_FILTERS
+
+substitutions:
+  _FILTERS: ""
+
+options:
+  machineType: "E2_HIGHCPU_8"
+
+timeout: "3600s"
