@@ -3,7 +3,11 @@ import { matchRedirect } from "vinext/config/config-matchers";
 import app from "vinext/server/app-router-entry";
 import localeMiddleware, { config } from "../src/proxy";
 
-type Env = { ASSETS: { fetch(request: Request): Promise<Response> } };
+type Env = {
+  ASSETS: { fetch(request: Request): Promise<Response> };
+  /** Set only by scripts/pages-snapshot.mjs, on the local server that renders each page once. */
+  SNAPSHOT?: string;
+};
 type Context = Parameters<typeof app.fetch>[2];
 type StoredIndex = Record<string, [number, Record<string, string>]>;
 
@@ -79,13 +83,14 @@ async function stored(
 
 /**
  * Serves a redirect, a static file, a stored page, or the stored 404 page.
- * No request renders a page.
+ * No request renders a page, except on the local server of the build.
  * @param request The incoming request.
  * @param env The Pages bindings.
  * @param ctx The execution context.
  * @returns The response.
  */
 async function route(request: Request, env: Env, ctx: Context): Promise<Response> {
+  if (env.SNAPSHOT) return app.fetch(request, env, ctx);
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
   }

@@ -33,7 +33,7 @@ function pageRoutes() {
 }
 
 fs.rmSync(store, { recursive: true, force: true });
-const server = spawn(path.resolve("../../node_modules/.bin/wrangler"), ["pages", "dev", "--port", "8788", "--ip", "127.0.0.1"], {
+const server = spawn(path.resolve("../../node_modules/.bin/wrangler"), ["pages", "dev", "--port", "8788", "--ip", "127.0.0.1", "--binding", "SNAPSHOT=1"], {
   cwd: out,
   stdio: "ignore",
   detached: true,

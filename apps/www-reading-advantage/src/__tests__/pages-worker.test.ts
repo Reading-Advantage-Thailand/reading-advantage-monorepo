@@ -85,6 +85,12 @@ describe("Pages worker", () => {
     expect((await get("/en/about", { method: "POST" })).status).toBe(405);
   });
 
+  it("renders each address on the local server of the build", async () => {
+    render.mockClear();
+    await worker.fetch(new Request("http://127.0.0.1:8788/en/about"), { ...env, SNAPSHOT: "1" }, {} as never);
+    expect(render).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps a pages.dev address out of search, and no other address", async () => {
     expect((await get("/en/about", undefined, "x.pages.dev")).headers.get("x-robots-tag")).toBe("noindex");
     expect((await get("/en/about")).headers.get("x-robots-tag")).toBeNull();
