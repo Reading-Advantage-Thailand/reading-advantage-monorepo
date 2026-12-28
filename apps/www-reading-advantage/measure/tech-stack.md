@@ -16,7 +16,7 @@
 - **i18n:** next-international (Multilingual routing and content)
 
 ## Infrastructure & Operations
-- **Deployment:** Google Cloud Run (Active)
+- **Deployment:** Google Cloud Run until the `www` DNS change (planned: 30 December 2026). From that day, Cloudflare Pages, published with `pnpm --filter www-reading-advantage deploy:pages`.
 - **CI/CD:** GitHub Actions (Operational, triggers on merge to main)
 - **Containerization:** Docker (Dockerfile and nginx.conf present)
 

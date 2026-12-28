@@ -1,3 +1,7 @@
+# This workflow deploys www to Cloud Run. From the www DNS change to Cloudflare
+# Pages (planned: 30 December 2026), Cloud Run is not the public site. Publish each
+# www change from the release laptop: pnpm --filter www-reading-advantage deploy:pages
+# Steps: apps/www-reading-advantage/README.md
 name: CD — www-reading-advantage
 
 on:

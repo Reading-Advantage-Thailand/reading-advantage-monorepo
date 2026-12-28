@@ -161,3 +161,14 @@ A wrong key, a wrong path, a missing file, or a file that is too large stops the
 names the element and the problem, for example:
 `Blog block "youtube": the id "abc" is not an 11-character YouTube video id.`
 In development, the post gives "page not found", and the terminal shows the error.
+
+## 7. Publish a post
+
+From the `www` DNS change to Cloudflare Pages (planned: 30 December 2026), a push does not put a post on the public site.
+After the push to `master`, run this command:
+
+```bash
+pnpm --filter www-reading-advantage deploy:pages
+```
+
+Follow the app `README.md`, section "Publish a change to the public site".

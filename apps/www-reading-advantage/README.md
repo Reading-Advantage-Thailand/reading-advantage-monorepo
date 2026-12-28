@@ -31,6 +31,26 @@ We follow a spec-driven git workflow. Before starting new work:
 
 See `CLAUDE.md` and `AGENTS.md` for collaboration expectations. Legacy `todo.md` items will be transitioned into specs/issues during the migration.
 
+## Publish a change to the public site
+These steps apply from the day of the `www` DNS change to Cloudflare Pages (planned: 30 December 2026). Before that day, a push to `master` publishes a change.
+
+From that day, a push does not update the public site. Each change needs this command, daily blog posts included:
+
+```bash
+pnpm --filter www-reading-advantage deploy:pages
+```
+
+1. Commit the change and push it to `master`.
+2. On the release laptop, update a clean checkout to `origin/master`.
+3. Run `pnpm install` if the lockfile changed.
+4. Run the photo test (see the next section). The publish command does not run it.
+5. Run the publish command.
+6. Open the changed page on `https://www.reading-advantage.com`.
+
+- The command publishes the files of the checkout, with its uncommitted changes. An old checkout removes newer posts from the public site.
+- The laptop needs a `wrangler` login. To renew it, run `pnpm --filter www-reading-advantage exec wrangler whoami`.
+- If the checkout has no `deploy:pages` script, stop and ask the PM.
+
 ## Before a push that deploys
 - The deploy runs the photo test (`e2e/photos.spec.ts`) first. A failed test stops the deploy.
 - Run the test here against a production build: `BASE_URL=http://localhost:<port> pnpm --filter www-reading-advantage exec playwright test e2e/photos.spec.ts`
