@@ -1,5 +1,5 @@
 import type { PlayableGame } from "@/lib/games/catalog";
-import { storyCompletionInput } from "@/lib/story-games/completion";
+import { runDurationMs, storyCompletionInput } from "@/lib/story-games/completion";
 import {
   mapGameResultsToCompletionInput,
   type GameCompletionInput,
@@ -67,7 +67,7 @@ export function hostCompletionInput(
   run: RunContext,
   answerEvidence?: ReadToSelectAudioEvidence,
 ): HostCompletion {
-  const duration = Math.max(0, Math.round((run.now - run.startedAt) / 1000));
+  const duration = runDurationMs(run.startedAt, run.now);
   if (!launch && answerEvidence) {
     return mapGameResultsToCompletionInput(result, {
       gameType: game.id,
