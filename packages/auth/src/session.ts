@@ -3,6 +3,11 @@ import { createHash } from "node:crypto";
 import { count, eq, and, gt, inArray, type PostgresJsDatabase } from "@reading-advantage/db";
 import { sessions, users } from "@reading-advantage/db/schema";
 import type * as schema from "@reading-advantage/db/schema";
+import {
+  deleteCompanySession,
+  isCompanySessionToken,
+  validateCompanySession,
+} from "./company-identity/company-session.js";
 import type { UserContext } from "./tenant.js";
 
 type Db = PostgresJsDatabase<typeof schema>;
@@ -32,6 +37,8 @@ export interface Session {
    * other apps that build Session objects keep compiling.
    */
   authStrength?: SessionAuthStrength;
+  /** True for a company sign-in. Such a session has no `sessions` row. */
+  companyStaff?: boolean;
   user: UserContext;
 }
 
@@ -165,6 +172,7 @@ export async function deleteSession(
   db: Db,
   token: string
 ): Promise<void> {
+  if (isCompanySessionToken(token)) return deleteCompanySession(token);
   // FR-1: hash the incoming token before deletion
   const tokenHash = sha256Hex(token);
   const deleted = await db
@@ -185,6 +193,7 @@ export async function validateSession(
   db: Db,
   token: string
 ): Promise<Session | null> {
+  if (isCompanySessionToken(token)) return validateCompanySession(db, token);
   // FR-1: hash the incoming token before lookup
   const tokenHash = sha256Hex(token);
   const [session] = await db

@@ -66,6 +66,9 @@ const jwksSchema = z.strictObject({
   })),
 });
 
+/** The longest wait for one request to Accounts. */
+const REQUEST_TIMEOUT_MS = 5_000;
+
 /**
  * Checks that a post-login path is host-relative and free of URL control characters.
  * @param value Candidate return path received from the product application.
@@ -175,7 +178,9 @@ export function createCompanyOidcClient(input: {
   readonly now?: () => Date;
   readonly createOpaqueValue?: () => string;
 }): CompanyOidcClient {
-  const request = input.fetch ?? fetch;
+  const fetchPort = input.fetch ?? fetch;
+  const request: typeof fetch = (url, init) =>
+    fetchPort(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   const now = input.now ?? (() => new Date());
   const createValue = input.createOpaqueValue ?? opaqueValue;
   let discoveryPromise: Promise<z.infer<typeof discoverySchema>> | undefined;
@@ -205,6 +210,10 @@ export function createCompanyOidcClient(input: {
         }
       }
       return parsed;
+    }).catch((error: unknown) => {
+      // A failed request is not kept, so the next call asks again.
+      discoveryPromise = undefined;
+      throw error;
     });
     return discoveryPromise;
   }

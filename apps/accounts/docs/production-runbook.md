@@ -27,6 +27,7 @@ they are never attached to the Accounts Cloud Run service:
 - `CODECAMP_COMPANY_AUTH_OIDC_CLIENT_SECRET`, owned centrally at
   `projects/reading-advantage/secrets/CODECAMP_COMPANY_AUTH_OIDC_CLIENT_SECRET`.
 - `ACCOUNTING_COMPANY_AUTH_OIDC_CLIENT_SECRET`
+- `READING_COMPANY_AUTH_OIDC_CLIENT_SECRET`
 
 The same central Codecamp secret is bound by its runtime manifest even though
 Codecamp is not part of today's deployment.
@@ -36,15 +37,16 @@ Codecamp is not part of today's deployment.
 `apps/accounts/cloudbuild.yaml` performs the exact production order:
 
 1. Apply company-identity migrations.
-2. Apply deterministic static bootstrap for exactly one organization, three
-   applications, and eight role definitions.
+2. Apply deterministic static bootstrap for exactly one organization, six
+   applications, and thirteen role definitions.
 3. Run the company-identity doctor.
-4. Idempotently create/verify the owner, its three application-admin grants,
-   and the exact Marketing, Sales, and Codecamp confidential clients.
+4. Idempotently create/verify the owner, its four application-admin grants,
+   and the exact Marketing, Sales, Codecamp, Accounting, and Reading
+   confidential clients.
 5. Prove the least-privilege runtime database contract, then deploy.
 
 The bootstrap step must print
-`owner=1 owner_app_admin_roles=3 clients=3 audit=immutable`. Client IDs and
+`owner=1 owner_app_admin_roles=4 clients=5 audit=immutable`. Client IDs and
 HTTPS callbacks are compiled into the reviewed bootstrap contract; arbitrary
 JSON cannot add or redirect a client. A changed owner password or client secret
 fails closed and requires an explicit audited reset or rotation operation.
