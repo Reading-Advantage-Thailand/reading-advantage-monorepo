@@ -35,7 +35,7 @@ export const SALES_CURRICULUM_PREDECESSOR_GRAPH_SHA256 =
 
 /** Exact owner-controlled approval evidence digest required for reconciliation. */
 export const SALES_CURRICULUM_OWNER_APPROVAL_SHA256 =
-  "b1939c27f7682ba971b0417554b6b69ce77b720e7faaaae209b5a1004a7eb6e6";
+  "09118c17dbd8edfe9fe5d9c1c04dadc0276657f0ca939db64580df5b17bbf58d";
 
 /** Exact canonical digest of the approved replacement curriculum graph. */
 export const SALES_CURRICULUM_APPROVED_GRAPH_SHA256 =
@@ -2850,8 +2850,17 @@ function lessonSemanticKey(moduleSlug: string, lessonTitle: string): string {
   return `${moduleSlug}\0${lessonTitle}`;
 }
 
+/** Exact graph of the previous release, under the same reconciliation gates. */
+export const SALES_CURRICULUM_RELEASE_PREDECESSOR_GRAPH_SHA256 =
+  "ccba5498f453f1e2982307ca29d9d56c8bf17aeb26e1d586de232b44416b8717";
+
+const reconcilableGraphSha256s: readonly string[] = [
+  SALES_CURRICULUM_PREDECESSOR_GRAPH_SHA256,
+  SALES_CURRICULUM_RELEASE_PREDECESSOR_GRAPH_SHA256,
+];
+
 /**
- * Plans the sole approved predecessor-to-current curriculum reconciliation.
+ * Plans an approved predecessor-to-current curriculum reconciliation.
  * @param input Verified predecessor identity, activity counts, and progress rows.
  * @returns Progress rows remapped to approved lesson identifiers without changing metadata.
  * @throws When approval, predecessor identity, activity safety, or semantic mapping fails.
@@ -2862,7 +2871,7 @@ export function buildSalesCurriculumReconciliationPlan(
   if (input.approvalSha256 !== SALES_CURRICULUM_OWNER_APPROVAL_SHA256) {
     throw new Error("SALES_CURRICULUM_RECONCILIATION_APPROVAL_MISMATCH");
   }
-  if (input.currentGraphSha256 !== SALES_CURRICULUM_PREDECESSOR_GRAPH_SHA256) {
+  if (!reconcilableGraphSha256s.includes(input.currentGraphSha256)) {
     throw new Error(
       `SALES_CURRICULUM_RECONCILIATION_PREDECESSOR_DIGEST_MISMATCH actual=${input.currentGraphSha256}`,
     );
@@ -3271,7 +3280,7 @@ export async function seedStaticSalesCurriculum(
       assertApprovedSalesCurriculumGraph(current);
       return "already-complete";
     }
-    if (currentGraphSha256 !== SALES_CURRICULUM_PREDECESSOR_GRAPH_SHA256) {
+    if (!reconcilableGraphSha256s.includes(currentGraphSha256)) {
       assertCompleteCurriculum(current);
       throw new Error("SALES_CURRICULUM_RECONCILIATION_UNREACHABLE");
     }

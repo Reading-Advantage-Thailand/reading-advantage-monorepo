@@ -33,7 +33,7 @@ const releasePredecessor = (): CurriculumRows => JSON.parse(readFileSync(
   "utf8",
 )) as CurriculumRows;
 
-const sharedLessonId = "2452d8f8-5904-5ecc-a0bb-1adfb4475f37";
+const sharedLessonTitle = "Universal Discovery Quiz";
 const unmatchedLessonTitle = "The Stated Objection is Almost Never the Real One";
 
 const curriculumTables: Record<string, keyof CurriculumRows> = {
@@ -99,8 +99,12 @@ describe("Sales curriculum upgrade from the previous release", () => {
       buildStaticSalesCurriculumRows(),
       { workspaceRoot, approvalSha256: approvalRecordSha256 },
     );
-    const { database } = fakeDatabase(releasePredecessor(), {
-      sales_progress: [{ lessonId: sharedLessonId }],
+    const rows = releasePredecessor();
+    const shared = rows.lessons.find(
+      (lesson) => lesson.title === sharedLessonTitle,
+    )!;
+    const { database } = fakeDatabase(rows, {
+      sales_progress: [{ lessonId: shared.id }],
     });
 
     await expect(seedStaticSalesCurriculum(database, {
