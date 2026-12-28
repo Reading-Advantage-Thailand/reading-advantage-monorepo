@@ -55,6 +55,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "catalog:",
     "@reading-advantage/config": "workspace:*",
     "@types/node": "catalog:",
     "@types/bcryptjs": "^2.4.6",
