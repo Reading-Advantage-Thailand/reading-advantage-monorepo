@@ -3,10 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { getTableName, type Table } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-
-import type { DB } from "@reading-advantage/db/client";
 
 import { assertCurriculumReleaseReady } from "./curriculum-release";
 import {
@@ -44,6 +41,10 @@ const curriculumTables: Record<string, keyof CurriculumRows> = {
   sales_quiz_questions: "quizQuestions",
 };
 
+/** Reads the SQL name of a table object; this test opens no database. */
+const tableName = (table: object): string =>
+  (table as Record<symbol, string>)[Symbol.for("drizzle:Name")]!;
+
 /** Holds curriculum rows in memory and records every delete; raw SQL is a no-op. */
 function fakeDatabase(
   initial: CurriculumRows,
@@ -62,22 +63,22 @@ function fakeDatabase(
   const transaction = {
     execute: async () => [],
     select: () => ({
-      from: async (table: Table) => tables.get(getTableName(table)),
+      from: async (table: object) => tables.get(tableName(table)),
     }),
-    insert: (table: Table) => ({
+    insert: (table: object) => ({
       values: async (rows: unknown[]) => {
-        tables.get(getTableName(table))!.push(...rows);
+        tables.get(tableName(table))!.push(...rows);
       },
     }),
-    delete: async (table: Table) => {
-      deleted.push(getTableName(table));
-      tables.set(getTableName(table), []);
+    delete: async (table: object) => {
+      deleted.push(tableName(table));
+      tables.set(tableName(table), []);
     },
   };
   const database = {
     transaction: async (run: (tx: typeof transaction) => unknown) =>
       run(transaction),
-  } as unknown as DB;
+  } as unknown as Parameters<typeof seedStaticSalesCurriculum>[0];
   return { database, deleted };
 }
 
