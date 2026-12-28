@@ -27,7 +27,7 @@ Status: design and track documents done. The build of Phases 2 and 3 is approved
 
 ## Phase 2: Shared package and Accounts (Accounts line)
 
-- [~] Task 2.1: Derive the administrator role (FR-1).
+- [x] Task 2.1: Derive the administrator role (FR-1).
   - Files: `packages/backend/src/modules/company-identity/derived-roles.ts` (new),
     `postgres-repository.ts` (`listApplicationRoles`), `__tests__/derived-roles.test.ts` (new).
   - Accept: a `COMPANY_ADMIN` with no assignment gets `["SYSTEM"]` for `reading` and for `primary`.
@@ -38,7 +38,8 @@ Status: design and track documents done. The build of Phases 2 and 3 is approved
   - Accept: a definition that is not `ACTIVE`, or an application with no entry, adds no role.
   - Test: `pnpm --filter @reading-advantage/backend exec vitest run src/modules/company-identity/__tests__/derived-roles.test.ts src/modules/company-identity/__tests__/postgres-repository.test.ts`
   - Red evidence (2026-12-28, HEAD 6c70ea9b0, `RED_TEST_COMMAND` group 1 / isolated rerun via `heavy-run.sh --maxWorkers=1`): value Red — expected `["SYSTEM"]` got `[]` for COMPANY_ADMIN with no assignment (reading/primary) and derived roles for marketing/codecamp/sales/accounting; 3 failed | 5 passed (8). Test fixture adjusted for schema constraints (single ACTIVE INTERNAL_COMPANY index, role_status enum, role_definitions.description, normalized_username, assignment.organization_id, beforeAll 30s).
-- [~] Task 2.2: Register the applications and the Reading client (FR-2).
+  - Green evidence (2026-12-28, b3aefdcad): backend group of `GREEN_TEST_COMMAND`, 5 files, 50 passed.
+- [x] Task 2.2: Register the applications and the Reading client (FR-2).
   - Files: `packages/db/src/company-identity/bootstrap.ts`,
     `apps/accounts/lib/server/application-catalogue.ts` and its test,
     `apps/accounts/scripts/bootstrap-contract.ts` and its test,
@@ -52,7 +53,10 @@ Status: design and track documents done. The build of Phases 2 and 3 is approved
   - Test: `pnpm --dir apps/accounts exec vitest run lib/server/application-catalogue.test.ts scripts/bootstrap-contract.test.ts scripts/production-readiness.test.ts`
   - Red evidence (2026-12-28, HEAD 6c70ea9b0, `RED_TEST_COMMAND` group 2 via `heavy-run.sh`): value Red — catalogue missing reading/primary (3 apps), bootstrap contract missing reading-web/absent-secret rejection (length 4), production-readiness missing `READING_COMPANY_AUTH_OIDC_CLIENT_SECRET` in traffic bootstrap; 6 failed | 10 passed (16).
   - The database test `packages/db/src/company-identity/__tests__/bootstrap.integration.test.ts` runs in the pull request checks.
-- [~] Task 2.3: Staff local row, link, and exclusion condition (FR-5, FR-6, FR-8).
+  - Green evidence (2026-12-28, b3aefdcad): accounts groups, 66 passed (39 and 27).
+    A temporary in-process test ran the bootstrap two times: one row for each new application and role.
+    `bootstrap.integration.test.ts` did not run here. It runs in the pull request checks.
+- [x] Task 2.3: Staff local row, link, and exclusion condition (FR-5, FR-6, FR-8).
   - Files: `packages/auth/src/company-identity/applications.ts`, `staff.ts`, `index.ts`,
     `__tests__/staff.test.ts` (new).
   - Accept: the first call creates one `users` row, one principal, and one audit event in one transaction.
@@ -65,7 +69,9 @@ Status: design and track documents done. The build of Phases 2 and 3 is approved
   - Accept: the link changes no `users` field and writes one audit event.
   - Test: `pnpm --filter @reading-advantage/auth exec vitest run src/company-identity/__tests__/staff.test.ts`
   - Red evidence (2026-12-28, HEAD 6c70ea9b0, `RED_TEST_COMMAND` group 3 via `heavy-run.sh`): missing-module Red (acceptable per strategy 2.3) — `Cannot find module '../applications.js'` from `staff.test.ts`.
-- [~] Task 2.4: Company session, 60-second cache, and sign-out (FR-4).
+  - Green evidence (2026-12-28, b3aefdcad): `staff.test.ts` passes in the auth group (5 files, 33 passed).
+    `company-flow.test.ts` (new) covers the drizzle database form: 13 passed.
+- [x] Task 2.4: Company session, 60-second cache, and sign-out (FR-4).
   - Files: `packages/auth/src/company-identity/company-session.ts` (new),
     `packages/auth/src/session.ts`, `packages/auth/src/company-identity/client.ts`,
     `__tests__/company-session.test.ts` (new).
@@ -79,7 +85,9 @@ Status: design and track documents done. The build of Phases 2 and 3 is approved
   - Accept: the cache holds 1,000 entries at most. A new entry in a full cache removes the oldest inserted entry (first in, first out).
   - Test: `pnpm --filter @reading-advantage/auth exec vitest run src/company-identity/__tests__/company-session.test.ts src/__tests__/auth-security-phase1-session-contracts.test.ts`
   - Red evidence (2026-12-28, HEAD 6c70ea9b0, `RED_TEST_COMMAND` group 4 via `heavy-run.sh`): value Red — `validateSession` returned null for valid `co.` token (no company-session handling), no cache/introspection reuse, no logout introspection; 3 failed | 5 passed (8).
-- [~] Task 2.5: Sign-in handlers (FR-3).
+  - Green evidence (2026-12-28, b3aefdcad): `company-session.test.ts` and
+    `auth-security-phase1-session-contracts.test.ts` pass (auth groups, 33 and 52 passed).
+- [x] Task 2.5: Sign-in handlers (FR-3).
   - Files: `packages/auth/src/company-identity/handlers.ts`, `__tests__/handlers.test.ts` (new).
   - Accept: `start` redirects to the issuer with PKCE `S256` and sets the transaction cookie `company_oidc_transaction`
     (`__Host-company_oidc_transaction` in production): `HttpOnly`, `SameSite=Lax`, `Path=/`, `Max-Age=600`, `Secure` in production, no `Domain`.
@@ -91,23 +99,28 @@ Status: design and track documents done. The build of Phases 2 and 3 is approved
   - Accept: with no configuration, `start` returns 404.
   - Test: `pnpm --filter @reading-advantage/auth exec vitest run src/company-identity/__tests__/handlers.test.ts src/company-identity/__tests__/client.test.ts`
   - Red evidence (2026-12-28, HEAD 6c70ea9b0, `RED_TEST_COMMAND` group 5 via `heavy-run.sh`): missing-module Red (acceptable per strategy 2.5) — `Cannot find module '../handlers.js'` from `handlers.test.ts`.
-- [~] Task 2.6: Refuse password sign-in for `staff-` usernames (FR-5).
+  - Green evidence (2026-12-28, b3aefdcad): `handlers.test.ts` and `client.test.ts` pass (auth group, 33 passed).
+- [x] Task 2.6: Refuse password sign-in for `staff-` usernames (FR-5).
   - Files: `packages/api/src/routes/auth/login.ts`, `packages/api/src/__tests__/login-company-staff.test.ts` (new).
   - Accept: a `staff-` username with a right password gets 401 and no cookie.
   - Accept: the other login tests pass with no change.
   - Test: `pnpm --filter @reading-advantage/api exec vitest run src/__tests__/login-company-staff.test.ts src/__tests__/login-real-password.test.ts`
   - Red evidence (2026-12-28, HEAD 6c70ea9b0, `RED_TEST_COMMAND` group 6 via `heavy-run.sh`): value Red — `staff-`/`Staff-`/email-resolved staff row returned 200 (expected 401); temporaryPasswordChange returned 403 (expected 401); 5 failed | 1 passed (6).
-- [ ] Task 2.6a: Exclude CI credential files from build uploads.
+  - Green evidence (2026-12-28, b3aefdcad): API login groups, 55 passed (28 and 27).
+- [x] Task 2.6a: Exclude CI credential files from build uploads.
   - Files: `.gcloudignore` (add the line `gha-creds-*.json`).
   - Accept: with an empty file `gha-creds-check.json` at the root, `gcloud meta list-files-for-upload .` does not list it. Then remove the file.
   - Accept: the same command lists the same other files as before the change.
   - Test: `touch gha-creds-check.json && gcloud meta list-files-for-upload . | grep -c gha-creds-check; rm gha-creds-check.json` prints `0`.
+  - Green evidence (2026-12-28, 5d5c2430e): the upload list does not hold `gha-creds-check.json`.
+    The only new name in the list is `scripts/ci/cloudbuild-check.yaml`, a new file of Task 2.7.
 - [ ] Task 2.7: Add the Cloud Build check and run it.
   - Files: `scripts/ci/cloudbuild-check.yaml` (new): install, then `pnpm turbo run check-types test build --continue $_FILTERS`
     with `NO_COLOR=1` and `FORCE_COLOR=0`. It deploys nothing.
   - Accept: a run on the Accounts line, with filters for `@reading-advantage/auth`, `@reading-advantage/backend`, `@reading-advantage/db`, `@reading-advantage/api`, and `accounts`, has no failure that the base commit does not have.
   - Accept: the pull request checks to `master` pass, with the database tests of the identity module.
   - Run: `gcloud builds submit --project=reading-advantage --config=scripts/ci/cloudbuild-check.yaml --substitutions=_FILTERS="<filters>" .` from a clean worktree.
+  - State (2026-12-28, 5d5c2430e): the check file exists. The Cloud Build run and the pull request checks did not run.
 - [ ] Task 2.8: Security review by a model of another family, then phase acceptance.
   - Accept: the report names the reviewed commit. It covers token handling, the cache, role derivation, the cookie, and the link.
   - Accept: no open Critical or High finding. A fix gets a new test and a new review of that commit.
