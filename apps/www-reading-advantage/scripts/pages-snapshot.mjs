@@ -79,6 +79,9 @@ try {
   }
   if (failures.length) throw new Error(`Pages failed: ${failures.join(", ")}`);
   fs.writeFileSync(path.join(store, "index.json"), JSON.stringify(index));
+  // Both change only with a build, so the Worker serves them as files.
+  fs.writeFileSync(path.join(out, "public/sitemap.xml"), sitemap);
+  fs.writeFileSync(path.join(out, "public/robots.txt"), await (await fetch(`${base}/robots.txt`)).text());
   const statuses = Object.values(index).map(([status]) => status);
   console.log(`stored ${statuses.length} files, ${statuses.filter((status) => status === 404).length} with status 404`);
 } finally {
