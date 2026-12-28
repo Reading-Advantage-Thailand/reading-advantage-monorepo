@@ -116,13 +116,21 @@ Green duel d-604 (2026-12-28): side b did not ship. Last commit of `duel/d-604-b
   - Test: `touch gha-creds-check.json && gcloud meta list-files-for-upload . | grep -c gha-creds-check; rm gha-creds-check.json` prints `0`.
   - Green evidence (2026-12-28, 5d5c2430e): the upload list does not hold `gha-creds-check.json`.
     The only new name in the list is `scripts/ci/cloudbuild-check.yaml`, a new file of Task 2.7.
-- [ ] Task 2.7: Add the Cloud Build check and run it.
+- [x] Task 2.7: Add the Cloud Build check and run it.
   - Files: `scripts/ci/cloudbuild-check.yaml` (new): install, then `pnpm turbo run check-types test build --continue $_FILTERS`
     with `NO_COLOR=1` and `FORCE_COLOR=0`. It deploys nothing.
   - Accept: a run on the Accounts line, with filters for `@reading-advantage/auth`, `@reading-advantage/backend`, `@reading-advantage/db`, `@reading-advantage/api`, and `accounts`, has no failure that the base commit does not have.
   - Accept: the pull request checks to `master` pass, with the database tests of the identity module.
   - Run: `gcloud builds submit --project=reading-advantage --config=scripts/ci/cloudbuild-check.yaml --substitutions=_FILTERS="<filters>" .` from a clean worktree.
-  - State (2026-12-28, 5d5c2430e): the check file exists. The Cloud Build run and the pull request checks did not run.
+  - Evidence (2026-12-29, commit 2caa6f904): `PROJECT_CHECKS` passes. The head adds no failure to the base `6c70ea9b0`.
+    - Base build `75aedc7a-2327-47ea-918a-3a9f6d354e56`, head build `89643861-1ef0-40f0-ae10-e0c51797c8c7`.
+    - In each build, 39 of 43 tasks pass. The same four test tasks fail at the base and at the head.
+    - `PROJECT_TESTS` passes on the head log: each of the seven files passes in full. `company-flow.test.ts` passes (13).
+    - The check runs one task at a time (`--concurrency=1`).
+    - The first builds, `8155d8d6-7444-4f0e-9df3-26d1c2b85fa3` (base) and `1627bc37-440f-4b54-8456-0529f28492e9` (head),
+      give no result: the head build stopped at the memory limit of the build machine.
+  - Open: the pull request checks to `master` did not run. Nothing is pushed. Closeout gate item 2 holds them.
+  - Architecture pins (2026-12-29, be33eec08): refreshed for the Phase 2 sources. No list entry changed.
 - [ ] Task 2.8: Security review by a model of another family, then phase acceptance.
   - Accept: the report names the reviewed commit. It covers token handling, the cache, role derivation, the cookie, and the link.
   - Accept: no open Critical or High finding. A fix gets a new test and a new review of that commit.
