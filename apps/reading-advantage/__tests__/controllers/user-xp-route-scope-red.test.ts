@@ -32,14 +32,16 @@ jest.mock("@reading-advantage/db", () => {
 jest.mock("@/lib/session", () => ({ getCurrentUser: jest.fn() }));
 
 import { getCurrentUser } from "@/lib/session";
-import {
+import * as schema from "@reading-advantage/db/schema";
+import * as xpRoute from "@/app/api/v1/xp/[userId]/route";
+
+const {
   classroomStudents,
   classroomTeachers,
   userActivity,
   users,
   xpLogs,
-} from "@reading-advantage/db/schema";
-import * as xpRoute from "@/app/api/v1/xp/[userId]/route";
+} = schema;
 
 const mockedGetCurrentUser = getCurrentUser as jest.MockedFunction<
   typeof getCurrentUser
