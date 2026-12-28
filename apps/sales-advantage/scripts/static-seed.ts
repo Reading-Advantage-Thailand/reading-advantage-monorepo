@@ -29,7 +29,7 @@ import {
   salesQuizQuestions,
 } from "@reading-advantage/db/schema";
 
-/** Exact reviewed-graph predecessor accepted by the one-time reconciler. */
+/** First accepted predecessor graph of the one-time reconciler. */
 export const SALES_CURRICULUM_PREDECESSOR_GRAPH_SHA256 =
   "f8b1391302650874154066d5a21189a71d3cbaf78b528f579642fc9fc696f0e7";
 

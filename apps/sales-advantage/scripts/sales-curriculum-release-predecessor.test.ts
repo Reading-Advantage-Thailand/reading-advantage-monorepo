@@ -25,6 +25,17 @@ const manifest = JSON.parse(readFileSync(
 const approvalRecordSha256 = createHash("sha256")
   .update(readFileSync(resolve(workspaceRoot, manifest.approval.evidenceRef)))
   .digest("hex");
+// The fixture is the curriculum graph of the seed code at release commit
+// 70beeb1580f4626616d685ff4c702d015b6debd3. To make it again, run these lines
+// at the repository root with Node 22. `cmp` prints nothing for an identical file.
+//   D=$(mktemp -d)
+//   git show 70beeb1580f4626616d685ff4c702d015b6debd3:apps/sales-advantage/scripts/static-seed.ts \
+//     | sed -e '/^import { sql } from "drizzle-orm";$/d' \
+//       -e '/^import { db, type DB } from "@reading-advantage\/db\/client";$/d' \
+//       -e '/^import {$/,/^} from "@reading-advantage\/db\/schema";$/d' > "$D/seed.mts"
+//   SEED="$D/seed.mts" node --experimental-strip-types --input-type=module -e \
+//     'const m = await import(process.env.SEED); process.stdout.write(JSON.stringify(m.buildStaticSalesCurriculumRows(), null, 2) + "\n")' \
+//     | cmp - apps/sales-advantage/curriculum/predecessor-ccba5498.json
 const releasePredecessor = (): CurriculumRows => JSON.parse(readFileSync(
   resolve(appRoot, "curriculum/predecessor-ccba5498.json"),
   "utf8",

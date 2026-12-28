@@ -23,6 +23,7 @@ import {
 import {
   SALES_CURRICULUM_OWNER_APPROVAL_SHA256,
   SALES_CURRICULUM_PREDECESSOR_GRAPH_SHA256,
+  SALES_CURRICULUM_RELEASE_PREDECESSOR_GRAPH_SHA256,
   buildStaticSalesCurriculumRows,
   curriculumRowsDigest,
   seedStaticSalesCurriculum,
@@ -49,15 +50,28 @@ const describeRealDatabase =
     ? describe
     : describe.skip;
 const appRoot = resolve(import.meta.dirname, "..");
-const predecessor = JSON.parse(readFileSync(
-  resolve(appRoot, "curriculum/predecessor-production.json"),
+const readGraph = (name: string) => JSON.parse(readFileSync(
+  resolve(appRoot, `curriculum/${name}.json`),
   "utf8",
 )) as ReturnType<typeof buildStaticSalesCurriculumRows>;
 const schoolId = "00000000-0000-4000-8000-000000000091";
 const userId = "curriculum-reconciliation-user";
 const progressId = "00000000-0000-4000-8000-000000000092";
-const predecessorLessonId = "2452d8f8-5904-5ecc-a0bb-1adfb4475f37";
 const targetLessonId = "3a356602-79ec-50ee-990c-9a3b800de598";
+const predecessors = [
+  {
+    name: "f8b13913",
+    graph: readGraph("predecessor-production"),
+    sha256: SALES_CURRICULUM_PREDECESSOR_GRAPH_SHA256,
+    lessonId: "2452d8f8-5904-5ecc-a0bb-1adfb4475f37",
+  },
+  {
+    name: "ccba5498",
+    graph: readGraph("predecessor-ccba5498"),
+    sha256: SALES_CURRICULUM_RELEASE_PREDECESSOR_GRAPH_SHA256,
+    lessonId: targetLessonId,
+  },
+];
 
 /** Removes all fixture rows in foreign-key-safe order. */
 async function cleanFixture(): Promise<void> {
@@ -82,8 +96,10 @@ async function cleanFixture(): Promise<void> {
   await db.delete(schools).where(eq(schools.id, schoolId));
 }
 
-/** Inserts the exact captured predecessor plus one microsecond-precise progress row. */
-async function insertPredecessor(): Promise<void> {
+/** Inserts one exact predecessor graph plus one microsecond-precise progress row. */
+async function insertPredecessor(
+  { graph, lessonId }: (typeof predecessors)[number],
+): Promise<void> {
   await db.insert(schools).values({ id: schoolId, name: "Reconciliation Test" });
   await db.insert(users).values({
     id: userId,
@@ -93,18 +109,18 @@ async function insertPredecessor(): Promise<void> {
     role: "SALES_REP",
     schoolId,
   });
-  await db.insert(salesModules).values(predecessor.modules);
-  await db.insert(salesLessons).values(predecessor.lessons);
-  await db.insert(salesRubrics).values(predecessor.rubrics);
-  await db.insert(salesRoleplayScenarios).values(predecessor.scenarios);
-  await db.insert(salesQuizQuestions).values(predecessor.quizQuestions);
+  await db.insert(salesModules).values(graph.modules);
+  await db.insert(salesLessons).values(graph.lessons);
+  await db.insert(salesRubrics).values(graph.rubrics);
+  await db.insert(salesRoleplayScenarios).values(graph.scenarios);
+  await db.insert(salesQuizQuestions).values(graph.quizQuestions);
   await db.execute(sql.raw(`
     INSERT INTO sales_progress
       (id, user_id, lesson_id, status, completed_at, score, created_at, updated_at)
     VALUES (
       '${progressId}',
       '${userId}',
-      '${predecessorLessonId}',
+      '${lessonId}',
       'completed',
       TIMESTAMP '2026-07-18 12:00:00.123456',
       12.30,
@@ -137,7 +153,6 @@ describeRealDatabase(
   () => {
     beforeEach(async () => {
       await cleanFixture();
-      await insertPredecessor();
     });
 
     afterAll(async () => {
@@ -149,10 +164,9 @@ describeRealDatabase(
       await cleanFixture();
     });
 
-    it("reconciles and rolls back with exact native numeric and timestamp values", async () => {
-      expect(curriculumRowsDigest(predecessor)).toBe(
-        SALES_CURRICULUM_PREDECESSOR_GRAPH_SHA256,
-      );
+    it.each(predecessors)("reconciles and rolls back $name with exact native numeric and timestamp values", async (start) => {
+      expect(curriculumRowsDigest(start.graph)).toBe(start.sha256);
+      await insertPredecessor(start);
       const originalProgress = await readNativeProgress();
 
       await expect(seedStaticSalesCurriculum(db, {
@@ -164,7 +178,7 @@ describeRealDatabase(
       });
 
       await cleanFixture();
-      await insertPredecessor();
+      await insertPredecessor(start);
       await db.execute(sql.raw(`
         CREATE FUNCTION sales_reconciliation_reject_restore()
         RETURNS trigger
