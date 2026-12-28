@@ -27,6 +27,8 @@ Status: design and track documents done. The build of Phases 2 and 3 is approved
 
 ## Phase 2: Shared package and Accounts (Accounts line)
 
+Green duel d-604 (2026-12-28): side b did not ship. Last commit of `duel/d-604-b`: `8369c07076371fa68c1e95dd4ba8237529b94659` (`git rev-parse`). It is an analyzer pin refresh, after which `measure/doctor.sh` passed; check this on the shipped side.
+
 - [x] Task 2.1: Derive the administrator role (FR-1).
   - Files: `packages/backend/src/modules/company-identity/derived-roles.ts` (new),
     `postgres-repository.ts` (`listApplicationRoles`), `__tests__/derived-roles.test.ts` (new).
