@@ -2443,6 +2443,9 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@8.1.7(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.22.4)(yaml@2.9.0))
+      wrangler:
+        specifier: 4.177.0
+        version: 4.177.0(@types/node@20.19.43)(vitest@5.1.2)
 
   packages/activity-react:
     dependencies:

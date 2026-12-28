@@ -3,7 +3,7 @@ import path from "node:path";
 import { build } from "esbuild";
 
 // Outside the app folder, so that Wrangler reads only the Pages configuration.
-const out = "../../.pages-trial";
+const out = "../../.pages-www";
 const site = path.join(out, "public");
 
 // The build leaves a pointer to its Worker configuration, which blocks a Pages deploy.
@@ -12,7 +12,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync("dist/client", site, { recursive: true });
 // One file: Wrangler does not load the build's module folder as a Pages `_worker.js` folder.
 await build({
-  entryPoints: ["dist/server/index.js"],
+  entryPoints: ["dist/server/index.mjs"],
   outfile: path.join(site, "_worker.js"),
   bundle: true,
   minify: true,
@@ -26,7 +26,7 @@ await build({
 const exclude = ["/_next/static/*", "/images/*", "/audio/*", "/media/*", "/marketing/*", "/experience/*"];
 fs.writeFileSync(path.join(site, "_routes.json"), JSON.stringify({ version: 1, include: ["/*"], exclude }));
 
-// The trial address stays out of search results. The rules match only pages.dev hosts.
+// The pages.dev addresses stay out of search results. The rules match only pages.dev hosts.
 fs.appendFileSync(
   path.join(site, "_headers"),
   "\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n",

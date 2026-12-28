@@ -3,6 +3,7 @@ import { Link } from "@/locales/navigation";
 import React from "react";
 import Image from "next/image";
 import { contactDetails } from "@/config/contact";
+import CurrentYear from "@/components/common/current-year";
 
 export default async function Footer() {
   const t = await getScopedI18n("components.common.footer");
@@ -100,8 +101,8 @@ export default async function Footer() {
           </div>
           <div className="border-t border-sky-100 mt-8 pt-8 text-center text-site-body ">
             <p>
-              &copy; {new Date().getFullYear()} Reading Advantage Thailand. All
-              rights reserved.
+              &copy; <CurrentYear built={new Date().getFullYear()} /> Reading
+              Advantage Thailand. All rights reserved.
             </p>
           </div>
         </div>
