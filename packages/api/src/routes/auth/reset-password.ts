@@ -11,6 +11,7 @@ import {
 } from "@reading-advantage/auth";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { getClientIp } from "./client-ip.js";
 
 export const resetPasswordSchema = z.object({
   userId: z.string().min(1),
@@ -177,7 +178,7 @@ async function resetWithOptions(
     }
 
     // FR-9: audit event
-    const ip = request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? null;
+    const ip = getClientIp(request) ?? null;
     const ua = request.headers.get("user-agent") ?? null;
     let auditRole: string = actor.role;
     try {

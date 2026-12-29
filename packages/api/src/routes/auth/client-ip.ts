@@ -3,14 +3,10 @@ import type { NextRequest } from "next/server";
 /**
  * Parses the trusted-proxy count from the environment.
  *
- * `TRUST_PROXY_COUNT` is the number of reverse proxies between the
- * application and the internet. The rightmost N entries of
- * X-Forwarded-For are treated as trusted proxies and are skipped when
- * determining the client IP.
+ * `TRUST_PROXY_COUNT` is the number of X-Forwarded-For entries that follow
+ * the client address. A service behind a load balancer sets it.
  *
- * When unset or invalid the function returns `undefined`, signalling that
- * the legacy leftmost-XFF behavior should be used for backward
- * compatibility. Production deployments SHOULD set this explicitly.
+ * @returns The count, or `undefined` when the variable is unset or invalid.
  */
 function getTrustProxyCount(): number | undefined {
   const raw = process.env.TRUST_PROXY_COUNT;
@@ -21,28 +17,17 @@ function getTrustProxyCount(): number | undefined {
 }
 
 /**
- * Extracts the client IP from a Next.js request in a proxy-aware way.
+ * Extracts the client IP from a Next.js request.
  *
- * When `CLIENT_IP_FROM` is `xff-rightmost`, the rightmost X-Forwarded-For
- * entry is used. Deployments whose front end appends the observed client IP
- * as the rightmost entry (for example Cloud Run with a domain mapping and
- * no load balancer) opt in to this mode; a single entry is returned as is.
- * Any other `CLIENT_IP_FROM` value (or an unset one) keeps the
- * `TRUST_PROXY_COUNT` behavior below.
+ * By default the last X-Forwarded-For entry is used. A Cloud Run domain
+ * mapping or `run.app` address adds the client address there.
  *
- * When `TRUST_PROXY_COUNT` is set, the rightmost N X-Forwarded-For entries
- * are treated as trusted proxies and the client IP is the entry
- * immediately to their left. This prevents an attacker from prepending
- * arbitrary IPs to X-Forwarded-For in order to spoof their address or
- * poison another client's rate-limit bucket.
- *
- * When neither is set, the legacy behavior is preserved: the leftmost
- * X-Forwarded-For entry is used. Production deployments should always
- * configure one of the two explicitly.
+ * When `TRUST_PROXY_COUNT` is set, that many entries are skipped from the
+ * right. `0` ignores X-Forwarded-For. `CLIENT_IP_FROM=xff-rightmost` uses
+ * the last entry whatever the count is.
  *
  * Falls back to X-Real-IP when X-Forwarded-For is absent or does not
- * contain enough entries. Returns undefined when no trustworthy IP can
- * be determined.
+ * contain enough entries.
  *
  * @param request - The incoming Next.js request.
  * @returns The client IP string, or undefined when unavailable.
@@ -57,20 +42,13 @@ export function getClientIp(request: NextRequest): string | undefined {
       .map((s) => s.trim())
       .filter(Boolean);
 
-    if (process.env.CLIENT_IP_FROM === "xff-rightmost" && ips.length > 0) {
+    const useLast = trustProxyCount === undefined || process.env.CLIENT_IP_FROM === "xff-rightmost";
+    if (useLast && ips.length > 0) {
       return ips[ips.length - 1];
     }
 
-    if (trustProxyCount === undefined) {
-      // Legacy behavior for backward compatibility.
-      return ips[0];
-    }
-
-    if (trustProxyCount === 0) {
-      // No proxies are trusted; ignore user-supplied XFF.
-      // Intentionally fall through to X-Real-IP / undefined.
-    } else if (ips.length > trustProxyCount) {
-      // The client is the entry just before the trusted proxies on the right.
+    // A count of 0 ignores the header.
+    if (trustProxyCount && ips.length > trustProxyCount) {
       return ips[ips.length - trustProxyCount - 1];
     }
   }
