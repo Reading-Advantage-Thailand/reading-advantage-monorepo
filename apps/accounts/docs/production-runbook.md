@@ -46,7 +46,9 @@ Codecamp is not part of today's deployment.
 5. Prove the least-privilege runtime database contract, then deploy.
 
 The bootstrap step must print
-`owner=1 owner_app_admin_roles=4 clients=5 audit=immutable`. Client IDs and
+`owner=1 owner_app_admin_roles=4 clients=5 audit=immutable`. When another active
+company administrator exists, the step gives the owner no role and prints
+`owner_app_admin_roles=unchanged`. Client IDs and
 HTTPS callbacks are compiled into the reviewed bootstrap contract; arbitrary
 JSON cannot add or redirect a client. A changed owner password or client secret
 fails closed and requires an explicit audited reset or rotation operation.

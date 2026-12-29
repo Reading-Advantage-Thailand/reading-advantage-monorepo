@@ -26,6 +26,7 @@ async function main(): Promise<void> {
   const sql = await createCompanyIdentityDirectClient({
     directDatabaseUrl: input.directDatabaseUrl,
   });
+  let ownerRolesGranted = true;
   try {
     await sql.begin(async (transaction) => {
       const normalized = normalizedUsername(input.ownerUsername);
@@ -63,45 +64,60 @@ async function main(): Promise<void> {
         returning id
       `;
       if (!membership) throw new Error("Bootstrap owner membership could not be created.");
-      for (const role of ["EMPLOYEE", "COMPANY_ADMIN"] as const) {
-        await transaction`
-          insert into company_role_assignments (
-            organization_id, membership_id, role_key, assigned_by_account_id
-          ) values (${organization.id}, ${membership.id}, ${role}, ${ownerId})
-          on conflict (membership_id, role_key) do nothing
-        `;
-      }
-      const ownerApplicationRoles = [
-        { applicationKey: "marketing", roleKey: "ADMIN" },
-        { applicationKey: "sales", roleKey: "SALES_ADMIN" },
-        { applicationKey: "codecamp", roleKey: "ADMIN" },
-        { applicationKey: "accounting", roleKey: "OWNER" },
-      ] as const;
-      for (const assignment of ownerApplicationRoles) {
-        const [application] = await transaction<Array<{ id: string }>>`
-          select id from company_applications
-           where stable_key = ${assignment.applicationKey} and status = 'ACTIVE'
-        `;
-        if (!application) throw new Error(`Bootstrap application is missing: ${assignment.applicationKey}`);
-        const [definition] = await transaction<Array<{ exists: boolean }>>`
-          select exists(
-            select 1 from company_application_role_definitions
-             where application_id = ${application.id}
-               and role_key = ${assignment.roleKey} and status = 'ACTIVE'
-          ) as exists
-        `;
-        if (!definition?.exists) throw new Error(
-          `Bootstrap role is missing: ${assignment.applicationKey}:${assignment.roleKey}`,
-        );
-        await transaction`
-          insert into company_application_role_assignments (
-            organization_id, membership_id, application_id, role_key,
-            assigned_by_account_id
-          ) values (
-            ${organization.id}, ${membership.id}, ${application.id},
-            ${assignment.roleKey}, ${ownerId}
-          ) on conflict (membership_id, application_id, role_key) do nothing
-        `;
+      const [otherAdministrator] = await transaction<Array<{ id: string }>>`
+        select account.id
+          from company_role_assignments role
+          join company_organization_memberships other
+            on other.id = role.membership_id and other.status = 'ACTIVE'
+          join company_accounts account
+            on account.id = other.account_id and account.status = 'ACTIVE'
+         where role.role_key = 'COMPANY_ADMIN'
+           and other.organization_id = ${organization.id}
+           and account.id <> ${ownerId}
+         limit 1
+      `;
+      ownerRolesGranted = !otherAdministrator;
+      if (ownerRolesGranted) {
+        for (const role of ["EMPLOYEE", "COMPANY_ADMIN"] as const) {
+          await transaction`
+            insert into company_role_assignments (
+              organization_id, membership_id, role_key, assigned_by_account_id
+            ) values (${organization.id}, ${membership.id}, ${role}, ${ownerId})
+            on conflict (membership_id, role_key) do nothing
+          `;
+        }
+        const ownerApplicationRoles = [
+          { applicationKey: "marketing", roleKey: "ADMIN" },
+          { applicationKey: "sales", roleKey: "SALES_ADMIN" },
+          { applicationKey: "codecamp", roleKey: "ADMIN" },
+          { applicationKey: "accounting", roleKey: "OWNER" },
+        ] as const;
+        for (const assignment of ownerApplicationRoles) {
+          const [application] = await transaction<Array<{ id: string }>>`
+            select id from company_applications
+             where stable_key = ${assignment.applicationKey} and status = 'ACTIVE'
+          `;
+          if (!application) throw new Error(`Bootstrap application is missing: ${assignment.applicationKey}`);
+          const [definition] = await transaction<Array<{ exists: boolean }>>`
+            select exists(
+              select 1 from company_application_role_definitions
+               where application_id = ${application.id}
+                 and role_key = ${assignment.roleKey} and status = 'ACTIVE'
+            ) as exists
+          `;
+          if (!definition?.exists) throw new Error(
+            `Bootstrap role is missing: ${assignment.applicationKey}:${assignment.roleKey}`,
+          );
+          await transaction`
+            insert into company_application_role_assignments (
+              organization_id, membership_id, application_id, role_key,
+              assigned_by_account_id
+            ) values (
+              ${organization.id}, ${membership.id}, ${application.id},
+              ${assignment.roleKey}, ${ownerId}
+            ) on conflict (membership_id, application_id, role_key) do nothing
+          `;
+        }
       }
       const [ownerAudit] = await transaction<Array<{ exists: boolean }>>`
         select exists(select 1 from company_identity_audit_events
@@ -170,7 +186,9 @@ async function main(): Promise<void> {
         }
       }
     });
-    process.stdout.write("Accounts bootstrap verified: owner=1 owner_app_admin_roles=4 clients=5 audit=immutable\n");
+    process.stdout.write(
+      `Accounts bootstrap verified: owner=1 owner_app_admin_roles=${ownerRolesGranted ? 4 : "unchanged"} clients=5 audit=immutable\n`,
+    );
   } finally {
     await sql.end({ timeout: 5 });
   }
