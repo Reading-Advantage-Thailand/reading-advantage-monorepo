@@ -40,12 +40,11 @@ export function SignInPanel({ returnTo }: Readonly<{ returnTo: string }>) {
         <p className="eyebrow">EMPLOYEE ACCESS / 01</p>
         <h1>One key.<br /><em>Clear boundaries.</em></h1>
         <p className="lede">
-          Sign in once to move between the company tools assigned to you. Company
-          administration does not grant automatic access to Marketing, Sales, or Codecamp.
+          Sign in once to move between the company tools open to you.
         </p>
         <div className="boundary-note">
           <b>Identity is shared.</b>
-          <span>Product authority is not.</span>
+          <span>Access follows your role.</span>
         </div>
       </div>
       <form className="signin-card" onSubmit={submit}>
