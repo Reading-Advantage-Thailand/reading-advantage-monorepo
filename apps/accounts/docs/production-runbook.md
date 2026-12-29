@@ -16,8 +16,8 @@ Cloud Build receives accessor on the direct/runtime database URLs and the exact
 bootstrap inputs listed below. Product runtime service accounts receive neither
 database bootstrap authority nor owner credentials.
 
-Each Accounts build reads these bootstrap secrets only in its pre-deploy step;
-they are never attached to the Accounts Cloud Run service:
+Each Accounts release reads these bootstrap secrets only in the database steps of
+the traffic file; they are never attached to the Accounts Cloud Run service:
 
 - `COMPANY_AUTH_BOOTSTRAP_OWNER_USERNAME`
 - `COMPANY_AUTH_BOOTSTRAP_OWNER_DISPLAY_NAME`
@@ -34,7 +34,9 @@ Codecamp is not part of today's deployment.
 
 ## Bootstrap
 
-`apps/accounts/cloudbuild.yaml` performs the exact production order:
+`apps/accounts/cloudbuild.yaml` builds the image and deploys a revision with no
+traffic. `apps/accounts/cloudbuild-traffic.yaml` then performs the exact
+production order:
 
 1. Apply company-identity migrations.
 2. Apply deterministic static bootstrap for exactly one organization, six
@@ -43,7 +45,7 @@ Codecamp is not part of today's deployment.
 4. Idempotently create/verify the owner, its four application-admin grants,
    and the exact Marketing, Sales, Codecamp, Accounting, and Reading
    confidential clients.
-5. Prove the least-privilege runtime database contract, then deploy.
+5. Prove the least-privilege runtime database contract, then move traffic.
 
 The bootstrap step must print
 `owner=1 owner_app_admin_roles=4 clients=5 audit=immutable`. When another active
@@ -58,6 +60,7 @@ fails closed and requires an explicit audited reset or rotation operation.
 ```bash
 gcloud builds submit --project reading-advantage \
   --config apps/accounts/cloudbuild.yaml .
+# Check the tagged revision. Then run apps/accounts/cloudbuild-traffic.yaml.
 SERVICE_URL="$(gcloud run services describe accounts --region asia-southeast1 --format='value(status.url)')"
 bash apps/accounts/scripts/accounts-smoke.sh "$SERVICE_URL"
 ```
@@ -68,8 +71,16 @@ Sales callback, role-isolation, suspension, and global-revocation smokes pass.
 
 ## Recovery
 
-If the last company administrator cannot sign in, use the direct migration role
-from a controlled operator environment. Verify database identity with the
-company-identity doctor, take a database backup, then use the bootstrap command
-with the same normalized owner username. Credential changes use the Accounts
-reset capability; bootstrap intentionally refuses silent credential rotation.
+If no company administrator can sign in, the bootstrap step does not help while
+another administrator account is active: it gives the owner no role. Use the
+operator command from a controlled operator environment. Verify database
+identity with the company-identity doctor and take a database backup first.
+
+```bash
+# COMPANY_AUTH_DIRECT_DATABASE_URL holds the direct migration role URL.
+pnpm --filter accounts company-admin:set --username <username> --operator <who runs it>
+```
+
+The target is an active employee who can sign in. The command writes an audit
+row with the operator name. Credential changes use the Accounts reset capability;
+bootstrap intentionally refuses silent credential rotation.
