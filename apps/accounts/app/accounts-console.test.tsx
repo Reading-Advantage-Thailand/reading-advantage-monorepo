@@ -246,7 +246,7 @@ describe("Accounts administration console", () => {
 
     fireEvent.click(toggle);
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Grant company administrator authority to Sales Representative?",
+      "Make Sales Representative a company administrator? This gives the top role in every application, including Owner in Accounting, and control of all accounts.",
     );
     expect(companyRoleCalls()).toHaveLength(0);
     expect(toggle).not.toBeChecked();
@@ -540,7 +540,8 @@ describe("Accounts administration console", () => {
   });
 
   it("states that an employee gets access from the assigned roles", () => {
-    render(<AccountsConsole employee={admin} initialEmployees={[employee]} applications={catalogue} />);
+    render(<AccountsConsole employee={admin} initialEmployees={[admin, employee]} applications={catalogue} />);
+    fireEvent.click(screen.getByRole("button", { name: "Select Sales Representative, active" }));
 
     expect(screen.getByText("Access comes from the roles below")).toBeInTheDocument();
     expect(screen.queryByText(/even when no box is checked/)).not.toBeInTheDocument();
@@ -564,6 +565,7 @@ describe("Accounts administration console", () => {
         : jsonResponse({ employee: target })));
 
     render(<AccountsConsole employee={admin} initialEmployees={[target]} applications={catalogue} />);
+    fireEvent.click(screen.getByRole("button", { name: `Select ${target.displayName}, active` }));
     fireEvent.click(screen.getByRole("checkbox", { name: /company administrator/i }));
 
     expect(screen.getByText(question)).toBeInTheDocument();

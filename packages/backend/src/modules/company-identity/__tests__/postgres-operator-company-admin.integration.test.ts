@@ -103,8 +103,8 @@ async function seed(sql: Sql) {
     `;
     await sql`
       insert into company_application_role_definitions
-        (application_id, role_key, display_name, status)
-      values (${applicationId}, ${roleKey}, ${roleKey}, 'ACTIVE')
+        (application_id, role_key, display_name, description, status)
+      values (${applicationId}, ${roleKey}, ${roleKey}, ${roleKey}, 'ACTIVE')
     `;
   }
   await sql`

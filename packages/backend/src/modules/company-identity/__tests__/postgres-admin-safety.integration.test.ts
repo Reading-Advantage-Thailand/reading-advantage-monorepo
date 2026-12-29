@@ -249,7 +249,7 @@ async function endedOrWaiting(work: Promise<unknown>, observer: Sql): Promise<vo
 /**
  * Starts a change to the second account, which is an employee, and pauses it before its write.
  * Then the operator makes that account an administrator and removes the first administrator.
- * @returns The number of active company administrators after both changes end.
+ * @returns The outcome of each change, and the number of active company administrators after both.
  */
 async function handOverDuringChange(
   context: ScratchDatabaseContext,
@@ -258,7 +258,7 @@ async function handOverDuringChange(
     repository: ReturnType<typeof createPostgresCompanyIdentityRepository>,
     accounts: { readonly firstAdminId: string; readonly secondAdminId: string },
   ) => Promise<unknown>,
-): Promise<number> {
+) {
   const connect = () =>
     postgres(context.directDatabaseUrl, { max: 1, prepare: false });
   const seedSql = connect();
@@ -289,7 +289,7 @@ async function handOverDuringChange(
     })();
     await endedOrWaiting(handover, seedSql);
     gate.release();
-    await Promise.allSettled([changed, handover]);
+    const [changeResult, handoverResult] = await Promise.allSettled([changed, handover]);
     const [count] = await seedSql<Array<{ active_admins: number }>>`
       select count(*)::int as active_admins
         from company_role_assignments role
@@ -299,7 +299,7 @@ async function handOverDuringChange(
          and membership.status = 'ACTIVE'
          and account.status = 'ACTIVE'
     `;
-    return count?.active_admins ?? 0;
+    return { changeResult, handoverResult, activeAdmins: count?.active_admins ?? 0 };
   } finally {
     await Promise.all(
       [seedSql, changeSql, operatorSql].map((connection) => connection.end({ timeout: 5 })),
@@ -314,7 +314,7 @@ describe("company-identity last-administrator and revocation safety", () => {
     async () => {
       await withScratchDatabase(async (context) => {
         await migrateScratchDatabase(context);
-        const active = await handOverDuringChange(
+        const { changeResult, handoverResult, activeAdmins } = await handOverDuringChange(
           context,
           "update company_accounts set status",
           (repository, accounts) =>
@@ -326,7 +326,9 @@ describe("company-identity last-administrator and revocation safety", () => {
               correlationId: randomUUID(),
             }),
         );
-        expect(`Active administrators: ${active}`).toBe("Active administrators: 1");
+        expect(changeResult).toMatchObject({ status: "fulfilled" });
+        expect(errorCode(handoverResult)).toBe("LAST_COMPANY_ADMIN_REQUIRED");
+        expect(`Active administrators: ${activeAdmins}`).toBe("Active administrators: 1");
       });
     },
   );
@@ -337,7 +339,7 @@ describe("company-identity last-administrator and revocation safety", () => {
     async () => {
       await withScratchDatabase(async (context) => {
         await migrateScratchDatabase(context);
-        const active = await handOverDuringChange(
+        const { changeResult, handoverResult, activeAdmins } = await handOverDuringChange(
           context,
           "delete from company_role_assignments",
           (repository, accounts) =>
@@ -349,7 +351,9 @@ describe("company-identity last-administrator and revocation safety", () => {
               correlationId: randomUUID(),
             }),
         );
-        expect(`Active administrators: ${active}`).toBe("Active administrators: 1");
+        expect(changeResult).toMatchObject({ status: "fulfilled" });
+        expect(handoverResult).toMatchObject({ status: "fulfilled" });
+        expect(`Active administrators: ${activeAdmins}`).toBe("Active administrators: 1");
       });
     },
   );
