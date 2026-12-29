@@ -82,9 +82,13 @@ export type DeckGameResult = {
  * Lock order: the transaction first locks the student's `users` row (`for update`) and only then
  * reads the XP of the day, so two plays at the same time cannot pass the limit together. After
  * that it writes `user_activity`, `xp_logs`, the GP ledger, and `users.xp`.
+ *
+ * The student row must match the user and the school. The lock and the XP update each need that
+ * one row, or nothing of the play is saved.
  * @param db A database handle that can start a transaction.
  * @param result The user, the game type, the deck, the timer, and the server-side XP award.
  * @returns The XP that was paid. It is already added to the user.
+ * @throws When no user row matches the user and the school.
  */
 export async function recordDeckGame(db: any, result: DeckGameResult): Promise<number> {
   return db.transaction(async (tx: any) => {
@@ -92,7 +96,8 @@ export async function recordDeckGame(db: any, result: DeckGameResult): Promise<n
       eq(users.id, result.userId),
       result.schoolId ? eq(users.schoolId, result.schoolId) : isNull(users.schoolId),
     );
-    await tx.select({ id: users.id }).from(users).where(student).for("update");
+    const locked = await tx.select({ id: users.id }).from(users).where(student).for("update");
+    if (locked.length !== 1) throw new Error("Student not found");
 
     const now = result.now ?? new Date();
     const [day] = await tx.select({ xp: sum(xpLogs.xpEarned) }).from(xpLogs).where(and(
@@ -130,7 +135,9 @@ export async function recordDeckGame(db: any, result: DeckGameResult): Promise<n
       xpEarned: paid,
       now,
     });
-    await tx.update(users).set({ xp: sql`${users.xp} + ${paid}` }).where(student);
+    const updated = await tx.update(users).set({ xp: sql`${users.xp} + ${paid}` }).where(student)
+      .returning({ id: users.id });
+    if (updated.length !== 1) throw new Error("Student not found");
     return paid;
   });
 }

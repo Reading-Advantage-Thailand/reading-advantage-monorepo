@@ -25,8 +25,9 @@ function chain(rows: unknown[] = mocks.queue.shift() ?? []) {
   return stub;
 }
 const fakeDb = () => ({
-  // The reads inside the save (the user row lock and the day's XP) take no queued rows.
-  transaction: async (run: (tx: unknown) => unknown) => run({ ...fakeDb(), select: () => chain([]) }),
+  // The reads inside the save take no queued rows: the user row lock finds the student, the day has no XP.
+  transaction: async (run: (tx: unknown) => unknown) =>
+    run({ ...fakeDb(), select: (fields: object) => chain("id" in fields ? [{ id: "u1" }] : []) }),
   select: () => chain(),
   insert: () => ({
     values: (v: Record<string, unknown>) => {
@@ -55,8 +56,9 @@ const fakeDb = () => ({
   }),
   update: () => ({
     set: () => ({
-      where: async () => {
+      where: () => {
         mocks.updates += 1;
+        return { returning: async () => [{ id: "u1" }] };
       },
     }),
   }),
