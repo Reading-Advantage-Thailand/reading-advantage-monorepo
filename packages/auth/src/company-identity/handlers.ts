@@ -107,10 +107,10 @@ export function createCompanySignInHandlers(input: {
     },
 
     async callback(request: Request) {
-      const current = settings();
-      if (!current) return new Response(null, { status: 404 });
-      const { application, origin } = current;
       const clear = cookie(transactionCookieName(), "", "Max-Age=0");
+      const current = settings();
+      if (!current) return new Response(null, { status: 404, headers: { "Set-Cookie": clear } });
+      const { application, origin } = current;
       const query = new URL(request.url).searchParams;
       const code = query.get("code");
       const state = query.get("state");
