@@ -9,6 +9,15 @@ import {
 export const storyGameType = (gameId: string): string => `${gameId}-story`;
 
 /**
+ * The play time of a run in milliseconds, the unit of the completion input and of the XP speed bonus.
+ * The upper limit is the largest value of the integer column `game_completions.duration`.
+ * @param startedAt The client time when play started.
+ * @param now The client time when play ended.
+ * @returns A whole number from 0 to 2147483647.
+ */
+export const runDurationMs = (startedAt: number, now: number): number => Math.min(2_147_483_647, Math.max(0, Math.round(now - startedAt)));
+
+/**
  * Maps a finished story game to the authoritative completion input of `/api/v1/apk/complete`.
  * The server computes XP from the counts; the story evidence rides in `metadata.learningEvidence`.
  * @param gameId The story game's cartridge id.
@@ -26,7 +35,7 @@ export function storyCompletionInput(
   return mapGameResultsToCompletionInput(result, {
     gameType: storyGameType(gameId),
     difficulty: run.helper ? "easy" : "medium",
-    duration: Math.max(0, Math.round((run.now - run.startedAt) / 1000)),
+    duration: runDurationMs(run.startedAt, run.now),
     victory: run.victory,
     idempotencyKey: run.idempotencyKey,
     clientTimestamp: run.now,

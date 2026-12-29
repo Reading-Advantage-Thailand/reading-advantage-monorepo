@@ -164,7 +164,7 @@ export function GameHost({ gameId, locale, ownerKey, challengeId, input, avatar 
 
   const onComplete = useCallback((result: GameResults, outcome: string, evidence: StoryGameEvidence, answerEvidence?: ReadToSelectAudioEvidence) => {
     if (!game) return;
-    const victory = outcome !== "defeat";
+    const victory = outcome === "victory";
     const body = hostCompletionInput(game, launch, result, evidence, { startedAt: startedAt.current, now: Date.now(), victory, idempotencyKey: crypto.randomUUID(), ...(articleId ? { articleId } : {}) }, answerEvidence);
     onResult?.({ correctAnswers: body.correctAnswers, totalAttempts: body.totalAttempts, victory });
     if (!save) return;
