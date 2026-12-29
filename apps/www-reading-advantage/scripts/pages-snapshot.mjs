@@ -4,6 +4,7 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { headFaults, oneTitle } from "./pages-head-check.mjs";
 
 const out = path.resolve("../../.pages-www");
 const store = path.join(out, "public/_prerender");
@@ -48,7 +49,7 @@ const index = {};
  * @returns The body text.
  */
 async function save(key, response) {
-  const body = await response.text();
+  const body = oneTitle(await response.text());
   if (body.includes("127.0.0.1")) throw new Error(`${key} holds the local address`);
   const headers = Object.fromEntries(
     [...response.headers].filter(([name]) => name === "content-type" || name.startsWith("x-vinext-")),
@@ -92,6 +93,7 @@ try {
     // Redirects stay with the server, which answers them without a render.
     if (page.status !== 200 && page.status !== 404) continue;
     const html = await save(`${url.pathname.slice(1)}${variant}.page`, page);
+    failures.push(...headFaults(html).map((fault) => `${address}: ${fault}`));
     const data = await fetch(url, { headers: { RSC: "1", Accept: "text/x-component" } });
     if (data.status >= 500) failures.push(`${address} data ${data.status}`);
     await save(`${url.pathname.slice(1)}${variant}.data`, data);

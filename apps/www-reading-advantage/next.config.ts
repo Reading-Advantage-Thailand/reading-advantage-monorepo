@@ -30,6 +30,8 @@ const PAGES_OFF = [
 const nextConfig: NextConfig = {
   transpilePackages: [],
   output: 'standalone' as const,
+  // Page metadata stays in <head> for each visitor. The Pages build saves each page one time.
+  htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
       {
