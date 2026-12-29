@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 
 import type postgres from "postgres";
+import { z } from "zod";
 
 import { getCapabilityRequestContext } from "../../kernel/contracts/request-context.js";
 import type { Employee } from "./contracts.js";
@@ -170,7 +171,10 @@ async function loadEmployee(
   };
 }
 
-async function appendAudit(sql: Sql, input: IdentityAuditInput): Promise<void> {
+async function appendAudit(
+  sql: Sql,
+  input: IdentityAuditInput & { readonly actorServiceKey?: string },
+): Promise<void> {
   const route = getCapabilityRequestContext();
   const metadata = projectSecretSafeAuditMetadata({
     ...input.metadata,
@@ -196,11 +200,13 @@ async function appendAudit(sql: Sql, input: IdentityAuditInput): Promise<void> {
   }
   await sql`
     insert into company_identity_audit_events (
-      correlation_id, actor_type, actor_account_id, organization_id,
+      correlation_id, actor_type, actor_account_id, actor_service_key, organization_id,
       application_id, target_account_id, operation, outcome, reason_code, metadata
     ) values (
-      ${input.correlationId}, ${input.actorAccountId ? "ACCOUNT" : "SYSTEM"},
-      ${input.actorAccountId ?? null}, ${input.organizationId ?? null},
+      ${input.correlationId},
+      ${input.actorServiceKey ? "SERVICE" : input.actorAccountId ? "ACCOUNT" : "SYSTEM"},
+      ${input.actorAccountId ?? null}, ${input.actorServiceKey ?? null},
+      ${input.organizationId ?? null},
       ${applicationId ?? null}, ${input.targetAccountId ?? null},
       ${input.operation}, ${input.outcome}, ${input.reasonCode ?? null},
       ${sql.json(metadata)}
@@ -396,6 +402,159 @@ async function revokeForAccount(
     `;
   }
   return sessions.length;
+}
+
+/**
+ * Replaces the company roles of one employee and keeps at least one active company administrator.
+ * @param tx Open transaction that also writes the audit row of the caller.
+ * @param input The loaded employee, the new roles, and the account that assigns them.
+ * @throws When the change would leave no active administrator, or the membership is not active.
+ */
+async function replaceCompanyRoles(
+  tx: Sql,
+  input: {
+    readonly organizationId: string;
+    readonly employee: Employee;
+    readonly roleKeys: readonly ("EMPLOYEE" | "COMPANY_ADMIN")[];
+    readonly assignedByAccountId: string | null;
+  },
+): Promise<void> {
+  const removesAdmin =
+    input.employee.companyRoles.includes("COMPANY_ADMIN") &&
+    !input.roleKeys.includes("COMPANY_ADMIN");
+  if (removesAdmin) {
+    await tx`
+      select account.id
+      from company_role_assignments role
+      join company_organization_memberships membership on membership.id = role.membership_id
+      join company_accounts account on account.id = membership.account_id
+       where role.role_key = 'COMPANY_ADMIN' and membership.status = 'ACTIVE'
+         and membership.organization_id = ${input.organizationId}
+      order by account.id
+      for update of account
+    `;
+    const [count] = await tx<Array<{ active_admins: number }>>`
+      select count(*)::int as active_admins
+      from company_role_assignments role
+      join company_organization_memberships membership on membership.id = role.membership_id
+      join company_accounts account on account.id = membership.account_id
+       where role.role_key = 'COMPANY_ADMIN' and membership.status = 'ACTIVE'
+         and membership.organization_id = ${input.organizationId}
+        and account.status = 'ACTIVE'
+    `;
+    if ((count?.active_admins ?? 0) <= 1) {
+      throw new CompanyIdentityError(
+        "LAST_COMPANY_ADMIN_REQUIRED",
+        "At least one active company administrator is required.",
+      );
+    }
+  }
+  const [membership] = await tx<Array<{ id: string }>>`
+    select id from company_organization_memberships
+      where account_id = ${input.employee.id}
+        and organization_id = ${input.organizationId}
+        and status = 'ACTIVE'
+     limit 1
+  `;
+  if (!membership) {
+    throw new CompanyIdentityError(
+      "EMPLOYEE_NOT_FOUND",
+      "Employee was not found.",
+    );
+  }
+  await tx`delete from company_role_assignments where membership_id = ${membership.id}`;
+  for (const roleKey of [...new Set(input.roleKeys)]) {
+    await tx`
+      insert into company_role_assignments (
+        organization_id, membership_id, role_key, assigned_by_account_id
+      ) values (${input.organizationId}, ${membership.id}, ${roleKey}, ${input.assignedByAccountId})
+    `;
+  }
+}
+
+const operatorCompanyAdminInputSchema = z.strictObject({
+  username: z.string().min(1).max(64),
+  companyAdmin: z.boolean(),
+  operator: z.string().trim().min(1).max(119),
+});
+
+/**
+ * Gives or removes the company administrator role for a release operator, with no
+ * signed-in administrator. The audit row names the operator as a service actor.
+ * A second run with the same request changes nothing and writes no audit row.
+ * The function is for an operator command with the direct database URL; no route uses it.
+ * @param sql Direct company identity connection.
+ * @param input Target username, the wanted state, and the person who runs the command.
+ * @returns The employee after the run, and whether the run changed a role.
+ * @throws When the input is not valid, the employee does not exist, or the change
+ * would leave no active company administrator.
+ */
+export async function setCompanyAdminByOperator(
+  sql: Sql,
+  input: unknown,
+): Promise<Employee & { readonly changed: boolean }> {
+  const parsed = operatorCompanyAdminInputSchema.parse(input);
+  const username = normalizeUsername(parsed.username);
+  const [target] = await sql<
+    Array<{ account_id: string; organization_id: string }>
+  >`
+    select account.id as account_id, organization.id as organization_id
+      from company_accounts account
+      join company_organization_memberships membership
+        on membership.account_id = account.id and membership.status = 'ACTIVE'
+      join company_organizations organization
+        on organization.id = membership.organization_id
+       and organization.stable_key = 'internal-company'
+       and organization.status = 'ACTIVE'
+     where account.normalized_username = ${username}
+  `;
+  if (!target) {
+    throw new CompanyIdentityError("EMPLOYEE_NOT_FOUND", "Employee was not found.");
+  }
+  const audit = {
+    correlationId: randomUUID(),
+    actorServiceKey: `operator:${parsed.operator}`,
+    organizationId: target.organization_id,
+    targetAccountId: target.account_id,
+    operation: "identity:company-roles",
+  };
+  const metadata = {
+    source: "accounts-operator",
+    roleKey: "COMPANY_ADMIN",
+    newStatus: parsed.companyAdmin ? "GRANTED" : "REMOVED",
+  };
+  try {
+    return await sql.begin(async (transaction) => {
+      const tx = asSql(transaction);
+      const employee = await loadEmployee(tx, target.account_id, target.organization_id);
+      if (!employee) {
+        throw new CompanyIdentityError("EMPLOYEE_NOT_FOUND", "Employee was not found.");
+      }
+      if (employee.companyRoles.includes("COMPANY_ADMIN") === parsed.companyAdmin) {
+        return { ...employee, changed: false };
+      }
+      await replaceCompanyRoles(tx, {
+        organizationId: target.organization_id,
+        employee,
+        roleKeys: parsed.companyAdmin ? ["EMPLOYEE", "COMPANY_ADMIN"] : ["EMPLOYEE"],
+        assignedByAccountId: null,
+      });
+      await appendAudit(tx, { ...audit, outcome: "SUCCEEDED", metadata });
+      const updated = await loadEmployee(tx, target.account_id, target.organization_id);
+      if (!updated) throw new Error("IDENTITY_EMPLOYEE_PROJECTION_FAILED");
+      return { ...updated, changed: true };
+    });
+  } catch (error) {
+    if (error instanceof CompanyIdentityError) {
+      await appendAudit(sql, {
+        ...audit,
+        outcome: "FAILED",
+        reasonCode: error.code,
+        metadata,
+      });
+    }
+    throw error;
+  }
 }
 
 async function runIdempotent<T extends Record<string, unknown>>(input: {
@@ -1225,63 +1384,16 @@ export function createPostgresCompanyIdentityRepository(
               "Employee was not found.",
             );
           }
-          const removesAdmin =
-            employee.companyRoles.includes("COMPANY_ADMIN") &&
-            !input.roleKeys.includes("COMPANY_ADMIN");
-          if (removesAdmin) {
-            await tx`
-              select account.id
-              from company_role_assignments role
-              join company_organization_memberships membership on membership.id = role.membership_id
-              join company_accounts account on account.id = membership.account_id
-               where role.role_key = 'COMPANY_ADMIN' and membership.status = 'ACTIVE'
-                 and membership.organization_id = ${organizationId}
-              order by account.id
-              for update of account
-            `;
-            const [count] = await tx<Array<{ active_admins: number }>>`
-              select count(*)::int as active_admins
-              from company_role_assignments role
-              join company_organization_memberships membership on membership.id = role.membership_id
-              join company_accounts account on account.id = membership.account_id
-               where role.role_key = 'COMPANY_ADMIN' and membership.status = 'ACTIVE'
-                 and membership.organization_id = ${organizationId}
-                and account.status = 'ACTIVE'
-            `;
-            if ((count?.active_admins ?? 0) <= 1) {
-              throw new CompanyIdentityError(
-                "LAST_COMPANY_ADMIN_REQUIRED",
-                "At least one active company administrator is required.",
-              );
-            }
-          }
-          const [membership] = await tx<
-            Array<{ id: string; organization_id: string }>
-          >`
-            select id, organization_id from company_organization_memberships
-              where account_id = ${input.targetAccountId}
-                and organization_id = ${organizationId}
-                and status = 'ACTIVE'
-             limit 1
-          `;
-          if (!membership) {
-            throw new CompanyIdentityError(
-              "EMPLOYEE_NOT_FOUND",
-              "Employee was not found.",
-            );
-          }
-          await tx`delete from company_role_assignments where membership_id = ${membership.id}`;
-          for (const roleKey of [...new Set(input.roleKeys)]) {
-            await tx`
-              insert into company_role_assignments (
-                organization_id, membership_id, role_key, assigned_by_account_id
-              ) values (${membership.organization_id}, ${membership.id}, ${roleKey}, ${input.actorAccountId})
-            `;
-          }
+          await replaceCompanyRoles(tx, {
+            organizationId,
+            employee,
+            roleKeys: input.roleKeys,
+            assignedByAccountId: input.actorAccountId,
+          });
           await appendAudit(tx, {
             correlationId: input.correlationId,
             actorAccountId: input.actorAccountId,
-            organizationId: membership.organization_id,
+            organizationId,
             targetAccountId: input.targetAccountId,
             operation: "identity:company-roles",
             outcome: "SUCCEEDED",
