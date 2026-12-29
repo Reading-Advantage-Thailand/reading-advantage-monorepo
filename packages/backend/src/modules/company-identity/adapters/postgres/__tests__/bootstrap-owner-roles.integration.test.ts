@@ -1,24 +1,29 @@
-import { bootstrapCompanyIdentity, migrateCompanyIdentity } from "@reading-advantage/db/company-identity";
-import postgres from "postgres";
-import { describe, expect, it, vi } from "vitest";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
-import { withCompanyIdentityScratchDatabase } from "../../../../../../../db/src/company-identity/__tests__/test-postgres.js";
+import { bootstrapCompanyIdentity, migrateCompanyIdentity } from "@reading-advantage/db/company-identity";
+import { withCompanyIdentityScratchDatabase } from "@reading-advantage/db/company-identity/testing";
+import postgres from "postgres";
+import { describe, expect, it } from "vitest";
+
 import { setCompanyAdminByOperator } from "../../../postgres-repository.js";
 
 const postgresSuite =
   process.env.COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL === undefined ? describe.skip : describe;
 
-/** Runs the production bootstrap script once against one database. */
+/** Runs the production bootstrap command once against one database. */
 async function runBootstrap(directDatabaseUrl: string): Promise<void> {
-  vi.stubEnv("COMPANY_AUTH_DIRECT_DATABASE_URL", directDatabaseUrl);
-  vi.stubEnv("COMPANY_AUTH_BOOTSTRAP_OWNER_USERNAME", "first-owner");
-  vi.stubEnv("COMPANY_AUTH_BOOTSTRAP_OWNER_DISPLAY_NAME", "First Owner");
-  vi.stubEnv("COMPANY_AUTH_BOOTSTRAP_OWNER_PASSWORD", "local-test-owner-password");
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    COMPANY_AUTH_DIRECT_DATABASE_URL: directDatabaseUrl,
+    COMPANY_AUTH_BOOTSTRAP_OWNER_USERNAME: "first-owner",
+    COMPANY_AUTH_BOOTSTRAP_OWNER_DISPLAY_NAME: "First Owner",
+    COMPANY_AUTH_BOOTSTRAP_OWNER_PASSWORD: "local-test-owner-password",
+  };
   for (const application of ["MARKETING", "SALES", "CODECAMP", "ACCOUNTING", "READING"]) {
-    vi.stubEnv(`${application}_COMPANY_AUTH_OIDC_CLIENT_SECRET`, `local-test-${application}-`.padEnd(40, "x"));
+    env[`${application}_COMPANY_AUTH_OIDC_CLIENT_SECRET`] = `local-test-${application}-`.padEnd(40, "x");
   }
-  vi.resetModules();
-  await import("../../../../../../../../apps/accounts/scripts/bootstrap-production.js");
+  await promisify(execFile)("pnpm", ["--filter", "accounts", "run", "bootstrap:production"], { env });
 }
 
 postgresSuite("production bootstrap owner roles", () => {
@@ -85,7 +90,6 @@ postgresSuite("production bootstrap owner roles", () => {
           await expect(ownerRoles()).resolves.toEqual({ company: 2, application: 4 });
         } finally {
           await sql.end({ timeout: 5 });
-          vi.unstubAllEnvs();
         }
       });
     },

@@ -39,6 +39,11 @@
       "import": "./dist/company-identity/runtime.js",
       "default": "./dist/company-identity/runtime.js"
     },
+    "./company-identity/testing": {
+      "types": "./dist/company-identity/testing.d.ts",
+      "import": "./dist/company-identity/testing.js",
+      "default": "./dist/company-identity/testing.js"
+    },
     "./accounting/schema": {
       "types": "./dist/accounting/schema/index.d.ts",
       "import": "./dist/accounting/schema/index.js",
