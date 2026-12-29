@@ -815,8 +815,8 @@
         {
           "kind": "what",
           "ask": {
-            "en": "What color is the paint on page 6? Point and say it.",
-            "th": "สีในหน้า 6 คือสีอะไร? ให้ชี้ที่ภาพแล้วพูดตามครู"
+            "en": "Where is the green paper? Point and say it.",
+            "th": "กระดาษสีเขียวอยู่ที่ไหน? ให้ชี้ที่ภาพแล้วพูดตามครู"
           },
           "answer": {
             "page": 4,
