@@ -530,4 +530,44 @@ describe("Accounts administration console", () => {
     fireEvent.click(screen.getByRole("button", { name: "CONFIRM" }));
     await waitFor(() => expect(employeeGets()).toHaveLength(3));
   });
+
+  it("states the access of a company administrator apart from the assigned roles", () => {
+    render(<AccountsConsole employee={admin} initialEmployees={[{ ...admin, appRoles: {} }]} applications={catalogue} />);
+
+    expect(screen.getByText("Top role in every application")).toBeInTheDocument();
+    expect(screen.getByText("A company administrator has the top role in an application even when no box is checked.")).toBeInTheDocument();
+    expect(screen.queryByText(/does not grant|remain unchanged/i)).not.toBeInTheDocument();
+  });
+
+  it("states that an employee gets access from the assigned roles", () => {
+    render(<AccountsConsole employee={admin} initialEmployees={[employee]} applications={catalogue} />);
+
+    expect(screen.getByText("Access comes from the roles below")).toBeInTheDocument();
+    expect(screen.queryByText(/even when no box is checked/)).not.toBeInTheDocument();
+  });
+
+  it.each([
+    [
+      employee,
+      "Make Sales Representative a company administrator? This gives the top role in every application, including Owner in Accounting, and control of all accounts.",
+      "Company administrator added. This account now has the top role in every application.",
+    ],
+    [
+      admin,
+      "Remove company administrator from Company Owner? The top roles from it end. Assigned roles stay.",
+      "Company administrator removed. Only the assigned roles remain.",
+    ],
+  ])("explains the access before and after an administrator change", async (target, question, notice) => {
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input) === "/api/admin/employees" && (init?.method ?? "GET") === "GET"
+        ? jsonResponse({ employees: [target] })
+        : jsonResponse({ employee: target })));
+
+    render(<AccountsConsole employee={admin} initialEmployees={[target]} applications={catalogue} />);
+    fireEvent.click(screen.getByRole("checkbox", { name: /company administrator/i }));
+
+    expect(screen.getByText(question)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "CONFIRM" }));
+    expect(await screen.findByText(notice)).toBeInTheDocument();
+  });
 });

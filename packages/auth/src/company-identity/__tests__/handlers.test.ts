@@ -70,6 +70,15 @@ describe("company sign-in handlers (FR-3)", () => {
     expect(setCookie).not.toMatch(/session_token=co\./);
   });
 
+  it("callback without configuration removes the transaction cookie", async () => {
+    const handlers = createCompanySignInHandlers({ config: null as never, fetch: globalThis.fetch });
+    const response = await handlers.callback(new Request("https://app.reading-advantage.com/api/auth/company/callback?code=abc&state=s"));
+    expect(response.status).toBe(404);
+    const setCookie = response.headers.get("set-cookie") ?? "";
+    expect(setCookie).toContain("__Host-company_oidc_transaction=;");
+    expect(setCookie).toMatch(/Max-Age=0/i);
+  });
+
   it("returns 404 when no configuration", async () => {
     const handlers = createCompanySignInHandlers({ config: null as never, fetch: globalThis.fetch });
     const response = await handlers.start(new Request("https://app.reading-advantage.com/api/auth/company/start"));
