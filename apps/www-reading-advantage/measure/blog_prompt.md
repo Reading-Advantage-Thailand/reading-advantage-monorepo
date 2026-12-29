@@ -33,7 +33,7 @@ This prompt runs unattended every morning on a cron loop. Your goal is to advanc
 5. **Finalize and Update Plan:**
    - Mark the day's generation as completed `[x]` in the track's `plan.md`.
    - Commit all changes with a descriptive git commit message (e.g., `feat(marketing): Generate Day X blog and video`).
-   - Execute `git push` to push the commit to the remote repository. Before the DNS change to Cloudflare Pages (planned: 30 December 2026), this push puts the post live. From that day, run `pnpm --filter www-reading-advantage deploy:pages` after the push. **The post is not live until this command passes.** Follow `README.md`, section "Publish a change to the public site".
+   - Execute `git push` to push the commit to the remote repository. The push does not put the post live. Run `pnpm --filter www-reading-advantage deploy:pages` after the push. **The post is not live until this command passes.** Follow `README.md`, section "Publish a change to the public site".
 
 CRITICAL UNATTENDED RULES:
 - Never wait for human input. Always make a decision and continue.

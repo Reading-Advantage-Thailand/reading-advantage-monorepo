@@ -1,7 +1,8 @@
-# This workflow deploys www to Cloud Run. From the www DNS change to Cloudflare
-# Pages (planned: 30 December 2026), Cloud Run is not the public site. Publish each
+# The public www site is on Cloudflare Pages since 29 December 2026. Publish each
 # www change from the release laptop: pnpm --filter www-reading-advantage deploy:pages
 # Steps: apps/www-reading-advantage/README.md
+# This workflow deploys the Google Cloud Run fallback, and only by a manual start
+# on master. A push does not deploy to Google.
 name: CD — www-reading-advantage
 
 on:
@@ -15,6 +16,7 @@ on:
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - "turbo.json"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,6 +24,7 @@ permissions:
 jobs:
   select:
     name: Select affected apps
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     outputs:
       www: ${{ steps.select.outputs.www }}
@@ -84,8 +87,7 @@ jobs:
 
   deploy:
     name: Deploy to Cloud Run 🚀
-    needs: select
-    if: needs.select.outputs.www == 'yes'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-www-reading-advantage

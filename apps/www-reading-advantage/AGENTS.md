@@ -22,7 +22,7 @@ The root `AGENTS.md` section "Measure Workflow" applies to this app. Follow it.
 
 ## Publish
 
-From the `www` DNS change to Cloudflare Pages (planned: 30 December 2026), a push does not update the public site.
+The public site is on Cloudflare Pages since 29 December 2026. A push does not update it.
 Each content or page change also needs `pnpm --filter www-reading-advantage deploy:pages`.
 Follow `README.md`, section "Publish a change to the public site".
 

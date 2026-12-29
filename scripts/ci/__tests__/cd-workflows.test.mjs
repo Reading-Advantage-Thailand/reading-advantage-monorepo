@@ -503,17 +503,23 @@ describe("W: per-app CD workflows", () => {
     must(text.includes("secrets.GCP_PROJECT_ID"), "GCP_PROJECT_ID missing");
   });
 
-  it("W-20 the www deploy runs only when www is affected", () => {
+  it("W-20 the www Google deploy starts only by hand, on master", () => {
     const doc = workflow(WWW);
-    must(doc.jobs?.select, `missing select step in .github/workflows/${WWW}`);
+    must(Object.keys(doc.on ?? {}).includes("workflow_dispatch"), "www has no manual start");
     const deploy = doc.jobs?.deploy;
     must(deploy, `missing deploy job in .github/workflows/${WWW}`);
-    const needs = Array.isArray(deploy.needs) ? deploy.needs : [deploy.needs];
-    must(needs.includes("select"), `www deploy job has no needs: select`);
     must(
-      String(deploy.if ?? "").includes("needs.select.outputs.www"),
-      `www deploy condition does not read the select output`,
+      deploy.if === "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'",
+      `www deploy condition=${deploy.if}`,
     );
+    must(!deploy.needs, "the manual www deploy must not wait for a push job");
+  });
+
+  it("W-27 the www push file keeps no instance warm", () => {
+    const step = cloudbuild("apps/www-reading-advantage/cloudbuild.yaml").steps
+      .find((entry) => entry.id === "deploy-cloudrun");
+    const minimums = (step?.args ?? []).map(String).filter((arg) => arg.startsWith("--min"));
+    must(minimums.sort().join(" ") === "--min-instances=0 --min=0", `minimum flags=${minimums.join(" ")}`);
   });
 
   it("W-21 the input-size guards", () => {

@@ -30,7 +30,7 @@ Generate one marketing blog post per day from the 30-Day "Advantage" Blog Market
    - Confirm duration alignment between narration and final video is within 1.0 second.
 10. Commit with a descriptive message referencing the day number and track.
 11. Push to `main`.
-    - From the DNS change to Cloudflare Pages (planned: 30 December 2026), then run `pnpm --filter www-reading-advantage deploy:pages`. A push alone does not publish the post. See `README.md`.
+    - Then run `pnpm --filter www-reading-advantage deploy:pages`. A push alone does not publish the post. See `README.md`.
 12. Update `measure/tracks/blog_marketing_generation_20260421/plan.md` to mark the day's task as complete.
 
 ## Quality Gates

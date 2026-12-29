@@ -32,9 +32,7 @@ We follow a spec-driven git workflow. Before starting new work:
 See `CLAUDE.md` and `AGENTS.md` for collaboration expectations. Legacy `todo.md` items will be transitioned into specs/issues during the migration.
 
 ## Publish a change to the public site
-These steps apply from the day of the `www` DNS change to Cloudflare Pages (planned: 30 December 2026). Before that day, a push to `master` publishes a change.
-
-From that day, a push does not update the public site. Each change needs this command, daily blog posts included:
+The public site is on Cloudflare Pages since 29 December 2026. A push does not update it. Each change needs this command, daily blog posts included:
 
 ```bash
 pnpm --filter www-reading-advantage deploy:pages
@@ -51,8 +49,12 @@ pnpm --filter www-reading-advantage deploy:pages
 - The laptop needs a `wrangler` login. To renew it, run `pnpm --filter www-reading-advantage exec wrangler whoami`.
 - If the checkout has no `deploy:pages` script, stop and ask the PM.
 
-## Before a push that deploys
-- The deploy runs the photo test (`e2e/photos.spec.ts`) first. A failed test stops the deploy.
+## Google fallback
+- The Google Cloud Run service is the fallback until 6 January 2027.
+- A push does not deploy it. To deploy it, start the workflow `CD — www-reading-advantage` by hand on `master`.
+
+## Photo test
+- Run the photo test (`e2e/photos.spec.ts`) before each publish.
+- The manual Google deploy runs it too. A failed test stops that deploy.
 - Run the test here against a production build: `BASE_URL=http://localhost:<port> pnpm --filter www-reading-advantage exec playwright test e2e/photos.spec.ts`
-- A change of only test files does not start a deploy.
 - The test counts the hero file that a page names, also with an empty alt.

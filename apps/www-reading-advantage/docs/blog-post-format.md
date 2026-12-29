@@ -164,7 +164,7 @@ In development, the post gives "page not found", and the terminal shows the erro
 
 ## 7. Publish a post
 
-From the `www` DNS change to Cloudflare Pages (planned: 30 December 2026), a push does not put a post on the public site.
+A push does not put a post on the public site.
 After the push to `master`, run this command:
 
 ```bash

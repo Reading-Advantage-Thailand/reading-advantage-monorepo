@@ -108,7 +108,7 @@ describe("A: per-app CD adversarial", () => {
       const doc = workflow(name);
       const keys = Object.keys(doc.on ?? {});
       must(
-        JSON.stringify(keys) === JSON.stringify(["push"]),
+        JSON.stringify(keys) === JSON.stringify(name === WWW ? ["push", "workflow_dispatch"] : ["push"]),
         `${name} on_keys=${keys.join(",")}`,
       );
       const branches = doc.on?.push?.branches ?? [];
