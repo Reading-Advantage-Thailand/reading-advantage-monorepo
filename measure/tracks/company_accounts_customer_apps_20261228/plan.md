@@ -109,13 +109,7 @@ Green duel d-604 (2026-12-28): side b did not ship. Last commit of `duel/d-604-b
   - Test: `pnpm --filter @reading-advantage/api exec vitest run src/__tests__/login-company-staff.test.ts src/__tests__/login-real-password.test.ts`
   - Red evidence (2026-12-28, HEAD 6c70ea9b0, `RED_TEST_COMMAND` group 6 via `heavy-run.sh`): value Red — `staff-`/`Staff-`/email-resolved staff row returned 200 (expected 401); temporaryPasswordChange returned 403 (expected 401); 5 failed | 1 passed (6).
   - Green evidence (2026-12-28, b3aefdcad): API login groups, 55 passed (28 and 27).
-- [x] Task 2.6a: Exclude CI credential files from build uploads.
-  - Files: `.gcloudignore` (add the line `gha-creds-*.json`).
-  - Accept: with an empty file `gha-creds-check.json` at the root, `gcloud meta list-files-for-upload .` does not list it. Then remove the file.
-  - Accept: the same command lists the same other files as before the change.
-  - Test: `touch gha-creds-check.json && gcloud meta list-files-for-upload . | grep -c gha-creds-check; rm gha-creds-check.json` prints `0`.
-  - Green evidence (2026-12-28, 5d5c2430e): the upload list does not hold `gha-creds-check.json`.
-    The only new name in the list is `scripts/ci/cloudbuild-check.yaml`, a new file of Task 2.7.
+- [ ] Task 2.6a: Build upload list change. Held back from the 30 December release; it returns after it with its test reference. Earlier commit: `5d5c2430e`.
 - [x] Task 2.7: Add the Cloud Build check and run it.
   - Files: `scripts/ci/cloudbuild-check.yaml` (new): install, then `pnpm turbo run check-types test build --continue $_FILTERS`
     with `NO_COLOR=1` and `FORCE_COLOR=0`. It deploys nothing.
@@ -161,7 +155,6 @@ Green duel d-604 (2026-12-28): side b did not ship. Last commit of `duel/d-604-b
 
 - [ ] Task 3.1: Port the shared package commits of Phase 2.
   - Accept: `git diff <accounts-line> <reading-line> -- packages/auth/src packages/api/src/routes/auth/login.ts` is empty.
-  - Accept: `.gcloudignore` on this line holds the line `gha-creds-*.json`.
   - Test: the commands of Tasks 2.3 to 2.6 pass on this line.
 - [ ] Task 3.2: Company sign-in routes and button (FR-7).
   - Files in `apps/reading-advantage/`: `app/api/auth/company/start/route.ts` (new),

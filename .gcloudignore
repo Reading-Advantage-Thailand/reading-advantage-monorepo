@@ -1,6 +1,5 @@
 .git
 .gitignore
-gha-creds-*.json
 apps/*
 !apps/accounting
 !apps/accounting/**
