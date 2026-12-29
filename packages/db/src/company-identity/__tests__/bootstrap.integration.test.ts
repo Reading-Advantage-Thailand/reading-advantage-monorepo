@@ -14,6 +14,8 @@ const BOOTSTRAP_NAMES = {
     "https://reading-advantage.com/company-identity/application/codecamp",
   accounting:
     "https://reading-advantage.com/company-identity/application/accounting",
+  reading: "https://reading-advantage.com/company-identity/application/reading",
+  primary: "https://reading-advantage.com/company-identity/application/primary",
 } as const;
 
 interface MigrationModule {
@@ -110,7 +112,14 @@ describe("company identity deterministic bootstrap", () => {
             },
           ]);
           expect(firstApplications).toEqual(
-            ["accounting", "codecamp", "marketing", "sales"].map(
+            [
+              "accounting",
+              "codecamp",
+              "marketing",
+              "primary",
+              "reading",
+              "sales",
+            ].map(
               (stableKey) => ({
                 id: uuidV5(
                   BOOTSTRAP_NAMES[stableKey as keyof typeof BOOTSTRAP_NAMES],
@@ -147,6 +156,8 @@ describe("company identity deterministic bootstrap", () => {
             "codecamp:TEACHER",
             "marketing:ADMIN",
             "marketing:MEMBER",
+            "primary:SYSTEM",
+            "reading:SYSTEM",
             "sales:SALES_ADMIN",
             "sales:SALES_REP",
           ]);

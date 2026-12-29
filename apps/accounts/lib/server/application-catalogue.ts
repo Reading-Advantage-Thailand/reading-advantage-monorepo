@@ -59,5 +59,23 @@ export function applicationCatalogue(): readonly CataloguedApplication[] {
       ),
       roles: ["STUDENT", "INTERN", "TEACHER", "ADMIN"],
     },
+    {
+      key: "reading",
+      label: "Reading Advantage",
+      href: configuredHost(
+        process.env.ACCOUNTS_READING_URL,
+        "https://app.reading-advantage.com",
+      ),
+      roles: ["SYSTEM"],
+    },
+    {
+      key: "primary",
+      label: "Primary Advantage",
+      href: configuredHost(
+        process.env.ACCOUNTS_PRIMARY_URL,
+        "https://primary.reading-advantage.com",
+      ),
+      roles: ["SYSTEM"],
+    },
   ];
 }

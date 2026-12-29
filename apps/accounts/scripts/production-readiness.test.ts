@@ -91,6 +91,7 @@ describe("Accounts production readiness", () => {
       "SALES_COMPANY_AUTH_OIDC_CLIENT_SECRET",
       "CODECAMP_COMPANY_AUTH_OIDC_CLIENT_SECRET",
       "ACCOUNTING_COMPANY_AUTH_OIDC_CLIENT_SECRET",
+      "READING_COMPANY_AUTH_OIDC_CLIENT_SECRET",
     ]) {
       expect(productionBootstrap).toContain(clientSecret);
     }
@@ -208,6 +209,7 @@ describe("Accounts production readiness", () => {
       "SALES_COMPANY_AUTH_OIDC_CLIENT_SECRET",
       "CODECAMP_COMPANY_AUTH_OIDC_CLIENT_SECRET",
       "ACCOUNTING_COMPANY_AUTH_OIDC_CLIENT_SECRET",
+      "READING_COMPANY_AUTH_OIDC_CLIENT_SECRET",
     ]) {
       expect(deploy).not.toContain(bootstrapSecret);
     }

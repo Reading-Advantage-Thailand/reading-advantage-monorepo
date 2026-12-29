@@ -4,6 +4,7 @@ import type postgres from "postgres";
 
 import { getCapabilityRequestContext } from "../../kernel/contracts/request-context.js";
 import type { Employee } from "./contracts.js";
+import { withDerivedAdministratorRole } from "./derived-roles.js";
 import { CompanyIdentityError } from "./errors.js";
 import { projectSecretSafeAuditMetadata } from "./protocol.js";
 import type {
@@ -703,7 +704,34 @@ export function createPostgresCompanyIdentityRepository(
           and (assignment.expires_at is null or assignment.expires_at > ${now})
         order by assignment.role_key
       `;
-      return rows.map((row) => row.role_key);
+      // Every active role of the application, only when the membership is a company administrator.
+      const administered = await sql<
+        Array<{ application_key: string; role_key: string }>
+      >`
+        select application.stable_key as application_key, definition.role_key
+        from company_organization_memberships membership
+        join company_organizations organization
+          on organization.id = membership.organization_id
+         and organization.stable_key = 'internal-company'
+         and organization.status = 'ACTIVE'
+        join company_role_assignments role
+          on role.membership_id = membership.id
+         and role.organization_id = membership.organization_id
+         and role.role_key = 'COMPANY_ADMIN'
+        join company_applications application on application.id = ${applicationId}
+        join company_application_role_definitions definition
+          on definition.application_id = application.id and definition.status = 'ACTIVE'
+        where membership.id = ${membershipId} and membership.status = 'ACTIVE'
+      `;
+      const assigned = rows.map((row) => row.role_key);
+      const [application] = administered;
+      return application
+        ? withDerivedAdministratorRole(
+            assigned,
+            application.application_key,
+            administered.map((row) => row.role_key),
+          )
+        : assigned;
     },
 
     async createAuthorizationCodeWithAudit(input) {

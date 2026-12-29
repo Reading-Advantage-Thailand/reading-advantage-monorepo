@@ -170,7 +170,7 @@ async function main(): Promise<void> {
         }
       }
     });
-    process.stdout.write("Accounts bootstrap verified: owner=1 owner_app_admin_roles=4 clients=4 audit=immutable\n");
+    process.stdout.write("Accounts bootstrap verified: owner=1 owner_app_admin_roles=4 clients=5 audit=immutable\n");
   } finally {
     await sql.end({ timeout: 5 });
   }
