@@ -1,10 +1,17 @@
-import { bootstrapCompanyIdentity, migrateCompanyIdentity } from "@reading-advantage/db/company-identity";
 import { setCompanyAdminByOperator } from "@reading-advantage/backend";
-import postgres from "postgres";
 import { describe, expect, it, vi } from "vitest";
 
 const postgresSuite =
   process.env.COMPANY_IDENTITY_TEST_ADMIN_DATABASE_URL === undefined ? describe.skip : describe;
+
+type Sql = Parameters<typeof setCompanyAdminByOperator>[0];
+
+/** Loads a source module of the database package, as the other company identity tests do. */
+async function loadDatabaseSource<T>(path: string): Promise<T> {
+  return (await import(
+    /* @vite-ignore */ new URL(`../../../packages/db/src/company-identity/${path}`, import.meta.url).href
+  )) as T;
+}
 
 /** Runs the production bootstrap script once against one database. */
 async function runBootstrap(directDatabaseUrl: string): Promise<void> {
@@ -24,20 +31,20 @@ postgresSuite("production bootstrap owner roles", () => {
     "gives the owner the roles, and gives none back once another administrator exists",
     { timeout: 120_000 },
     async () => {
-      const harness = (await import(
-        /* @vite-ignore */ new URL(
-          "../../../packages/db/src/company-identity/__tests__/test-postgres.js",
-          import.meta.url,
-        ).href
-      )) as {
+      const harness = await loadDatabaseSource<{
         withCompanyIdentityScratchDatabase(
-          body: (context: { directDatabaseUrl: string }) => Promise<void>,
+          body: (context: { directDatabaseUrl: string; adminSql: Sql }) => Promise<void>,
         ): Promise<void>;
-      };
-      await harness.withCompanyIdentityScratchDatabase(async ({ directDatabaseUrl }) => {
+      }>("__tests__/test-postgres.js");
+      const { migrateCompanyIdentity } = await loadDatabaseSource<{
+        migrateCompanyIdentity(input: { directDatabaseUrl: string }): Promise<void>;
+      }>("migration.js");
+      const { bootstrapCompanyIdentity } = await loadDatabaseSource<{
+        bootstrapCompanyIdentity(input: { directDatabaseUrl: string }): Promise<unknown>;
+      }>("bootstrap.js");
+      await harness.withCompanyIdentityScratchDatabase(async ({ directDatabaseUrl, adminSql: sql }) => {
         await migrateCompanyIdentity({ directDatabaseUrl });
         await bootstrapCompanyIdentity({ directDatabaseUrl });
-        const sql = postgres(directDatabaseUrl, { max: 2, prepare: false });
         const ownerRoles = async () => {
           const [row] = await sql<Array<{ company: number; application: number }>>`
             select
@@ -92,7 +99,6 @@ postgresSuite("production bootstrap owner roles", () => {
           await runBootstrap(directDatabaseUrl);
           await expect(ownerRoles()).resolves.toEqual({ company: 2, application: 4 });
         } finally {
-          await sql.end({ timeout: 5 });
           vi.unstubAllEnvs();
         }
       });

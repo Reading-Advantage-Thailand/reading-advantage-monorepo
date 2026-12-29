@@ -1,10 +1,11 @@
 import { parseArgs } from "node:util";
 
-import { setCompanyAdminByOperator } from "@reading-advantage/backend";
 import {
   createCompanyIdentityDirectClient,
   createCompanyIdentityDirectConfig,
 } from "@reading-advantage/db/company-identity";
+
+import { setCompanyAdminByOperator } from "../../postgres-repository.js";
 
 /**
  * Gives (or, with `--remove`, removes) the company administrator role of one account.

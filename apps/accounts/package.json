@@ -12,7 +12,7 @@
     "test:coverage": "vitest run --coverage",
     "check-types": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "bootstrap:production": "tsx scripts/bootstrap-production.ts",
-    "company-admin:set": "tsx scripts/set-company-admin.ts",
+    "company-admin:set": "tsx ../../packages/backend/src/modules/company-identity/adapters/postgres/set-company-admin.ts",
     "migrate:codecamp-identities": "tsx scripts/migrate-codecamp-identities.ts",
     "demo-accounts": "tsx scripts/demo-accounts.ts"
   },
