@@ -405,8 +405,19 @@ async function revokeForAccount(
 }
 
 /**
+ * Holds the administration lock of one organization until the transaction ends.
+ * A change of company roles or account status takes it before it reads roles.
+ * @param tx Open transaction of the change.
+ * @param organizationId Organization of the changed account.
+ */
+async function lockCompanyAdministration(tx: Sql, organizationId: string): Promise<void> {
+  const key = `company-administration:${organizationId}`;
+  await tx`select pg_advisory_xact_lock(hashtextextended(${key}, 0))`;
+}
+
+/**
  * Replaces the company roles of one employee and keeps at least one active company administrator.
- * @param tx Open transaction that also writes the audit row of the caller.
+ * @param tx Open transaction that holds the administration lock and writes the audit row of the caller.
  * @param input The loaded employee, the new roles, and the account that assigns them.
  * @throws When the change would leave no active administrator, or the membership is not active.
  */
@@ -526,6 +537,7 @@ export async function setCompanyAdminByOperator(
   try {
     return await sql.begin(async (transaction) => {
       const tx = asSql(transaction);
+      await lockCompanyAdministration(tx, target.organization_id);
       const employee = await loadEmployee(tx, target.account_id, target.organization_id);
       if (!employee) {
         throw new CompanyIdentityError("EMPLOYEE_NOT_FOUND", "Employee was not found.");
@@ -1186,7 +1198,7 @@ export function createPostgresCompanyIdentityRepository(
     },
 
     async setEmployeeStatus(input) {
-      await assertCompanyAdmin(
+      const lockOrganizationId = await assertCompanyAdmin(
         sql,
         input.actorAccountId,
         input.targetAccountId,
@@ -1198,6 +1210,7 @@ export function createPostgresCompanyIdentityRepository(
         idempotencyKey: input.idempotencyKey,
         request: { actorAccountId: input.actorAccountId, status: input.status },
         work: async (tx) => {
+          await lockCompanyAdministration(tx, lockOrganizationId);
           const transactionOrganizationId = await assertCompanyAdmin(
             tx,
             input.actorAccountId,
@@ -1357,7 +1370,11 @@ export function createPostgresCompanyIdentityRepository(
     },
 
     async setCompanyRoles(input) {
-      await assertCompanyAdmin(sql, input.actorAccountId, input.targetAccountId);
+      const lockOrganizationId = await assertCompanyAdmin(
+        sql,
+        input.actorAccountId,
+        input.targetAccountId,
+      );
       const result = await runIdempotent({
         sql,
         operation: "identity:company-roles",
@@ -1368,6 +1385,7 @@ export function createPostgresCompanyIdentityRepository(
           roleKeys: input.roleKeys,
         },
         work: async (tx) => {
+          await lockCompanyAdministration(tx, lockOrganizationId);
           const organizationId = await assertCompanyAdmin(
             tx,
             input.actorAccountId,
