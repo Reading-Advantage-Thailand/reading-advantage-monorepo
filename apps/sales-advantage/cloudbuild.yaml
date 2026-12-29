@@ -82,6 +82,7 @@ steps:
       - "candidate"
       - "asia-southeast1-docker.pkg.dev/$PROJECT_ID/sales-advantage/sales-advantage:$BUILD_ID"
       - "/workspace/.sales-company-candidate"
+      - "company"
 
   - name: "node:22-slim"
     id: "verify-company-candidate"

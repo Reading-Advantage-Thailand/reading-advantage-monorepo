@@ -50,7 +50,9 @@ credential is a rollback bridge, not an onboarding path.
 
 Every build runs owner-namespaced setup, company and compatibility probes, and
 owner-checked cleanup. The probe owner is the Cloud Build UUID, so concurrent or
-retried builds cannot delete one another's rows.
+retried builds cannot delete one another's rows. The probes use one seeded
+roleplay scenario inside rolled-back transactions, so they add no curriculum
+row. Each grant file runs in one transaction.
 
 ## Cutover order
 
@@ -91,11 +93,12 @@ gcloud builds submit \
 The helper itself is read from the exact reviewed commit, so dirty working-tree
 changes cannot alter the packaging procedure. It uses `git archive` for that
 commit and includes only the root build contracts, `apps/sales-advantage`,
-`packages`, and the exact graph-bound
+`packages`, the two traffic guard files in `scripts/ci`, and the exact graph-bound
 `measure/archive/sales_advantage_golive_20260701/curriculum-approval.json`
 review record required by the production seed gate. It then writes
 `apps/sales-advantage/release-source.json`, which binds the commit plus the
 path, executable mode, byte length, and SHA-256 of every other archive file.
+Files that `.gcloudignore` excludes from the upload are not in the archive.
 Dirty working-tree bytes are never copied into the archive.
 
 The first `node:22-slim` build step rejects a sentinel, uppercase, or

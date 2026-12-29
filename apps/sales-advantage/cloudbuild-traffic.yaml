@@ -5,8 +5,9 @@
 # --no-traffic. Daniel's word supplies _PUSH_BUILD_ID, the BUILD_ID of the push
 # build whose image the tagged revisions run. The move goes to the candidate revision of that build.
 #
-# Order: release source bind, curriculum backup guard, migrate, doctor check, curriculum seed and
-# check, runtime probe, legacy rollback capture and check, candidate capture, traffic move.
+# Order: release source bind, curriculum backup guard, check of both tagged revisions, migrate,
+# doctor check, curriculum seed and check, runtime probe, legacy rollback capture and check,
+# candidate capture, traffic move.
 # The first step compares the uploaded repository root with the release commit and stops the build
 # before any step that reads the source. See docs/runbooks/traffic-moves.md.
 steps:
@@ -24,7 +25,16 @@ steps:
     entrypoint: "bash"
     args:
       - "-c"
-      - 'set -euo pipefail && node apps/sales-advantage/scripts/verify-sales-release-inputs.mjs backup-live "$_RELEASE_COMMIT_SHA" "$_CURRICULUM_BACKUP_NOT_BEFORE" "$$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PROJECT_ID" cloud-sql "$_CURRICULUM_BACKUP_ID"'
+      - 'set -euo pipefail && test -s measure/archive/sales_advantage_golive_20260701/curriculum-approval.json && node apps/sales-advantage/scripts/verify-sales-release-inputs.mjs backup-live "$_RELEASE_COMMIT_SHA" "$_CURRICULUM_BACKUP_NOT_BEFORE" "$$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$PROJECT_ID" cloud-sql "$_CURRICULUM_BACKUP_ID"'
+
+  # Read only. Both tagged revisions must be right before the first database write.
+  - name: "gcr.io/cloud-builders/gcloud"
+    id: "verify-release-revisions"
+    entrypoint: "bash"
+    args:
+      - "apps/sales-advantage/scripts/verify-sales-release-revisions.sh"
+      - "asia-southeast1-docker.pkg.dev/$PROJECT_ID/sales-advantage/sales-advantage:${_PUSH_BUILD_ID}"
+      - "/workspace"
 
   - name: "node:22-slim"
     id: "migrate-db"
@@ -89,6 +99,7 @@ steps:
       - "legacy-rollback"
       - "asia-southeast1-docker.pkg.dev/$PROJECT_ID/sales-advantage/sales-advantage:${_PUSH_BUILD_ID}"
       - "/workspace/.sales-legacy-rollback"
+      - "legacy-school"
 
   - name: "node:22-slim"
     id: "verify-repair-verify-legacy-rollback"
@@ -110,6 +121,7 @@ steps:
       - "candidate"
       - "asia-southeast1-docker.pkg.dev/$PROJECT_ID/sales-advantage/sales-advantage:${_PUSH_BUILD_ID}"
       - "/workspace/.sales-company-candidate"
+      - "company"
 
   # The traffic move runs last. It sends all traffic to the captured candidate revision, not to a
   # tag that a later push can move.
@@ -121,6 +133,10 @@ steps:
       - |
         set -euo pipefail
         candidate_revision="$$(tr -d '\r\n' < /workspace/.sales-company-candidate.revision)"
+        [[ "$$candidate_revision" == "$$(cat /workspace/.sales-release-candidate.revision)" ]] || {
+          echo "The Sales candidate revision changed during this build" >&2
+          exit 1
+        }
         gcloud run services update-traffic sales-advantage \
           --region=asia-southeast1 \
           --platform=managed \

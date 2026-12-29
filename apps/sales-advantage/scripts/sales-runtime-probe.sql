@@ -142,6 +142,25 @@ BEGIN
 END
 $$;
 
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM sales_roleplay_scenarios) THEN
+    RAISE EXCEPTION 'Sales runtime probe needs a seeded roleplay scenario';
+  END IF;
+END
+$$;
+
+-- The probe uses one seeded scenario and its lesson. It commits no row, and
+-- learners share the curriculum, so the probe never adds curriculum rows.
+SELECT scenario.id AS probe_scenario_id,
+       scenario.lesson_id AS probe_lesson_id,
+       scenario.rubric_id AS probe_rubric_id,
+       lesson.module_id AS probe_module_id
+  FROM sales_roleplay_scenarios AS scenario
+  JOIN sales_lessons AS lesson ON lesson.id = scenario.lesson_id
+ ORDER BY scenario.id
+ LIMIT 1 \gset
+
 BEGIN;
 SELECT local_user_id, user_role::text, mapping_role_key
   FROM sync_sales_company_principal(
@@ -162,17 +181,17 @@ SELECT
   'sales:' || md5('source:' || :'probe_owner')::uuid::text,
   'deployment:runtime_probe';
 UPDATE sales_lessons
-   SET review_status = 'approved'
- WHERE id = md5('lesson:' || :'probe_owner')::uuid;
+   SET review_status = review_status
+ WHERE id = :'probe_lesson_id'::uuid;
 UPDATE sales_rubrics
-   SET review_status = 'approved'
- WHERE id = md5('rubric:' || :'probe_owner')::uuid;
+   SET review_status = review_status
+ WHERE id = :'probe_rubric_id'::uuid;
 INSERT INTO sales_roleplay_attempts (
   id, scenario_id, user_id, duration_ms, attempt_number
 )
 SELECT
   md5('attempt:' || :'probe_owner')::uuid,
-  md5('scenario:' || :'probe_owner')::uuid,
+  :'probe_scenario_id'::uuid,
   'sales:' || md5('source:' || :'probe_owner')::uuid::text,
   1,
   1;
@@ -183,7 +202,7 @@ INSERT INTO sales_progress (id, user_id, lesson_id, status)
 SELECT
   md5('progress:' || :'probe_owner')::uuid,
   'sales:' || md5('source:' || :'probe_owner')::uuid::text,
-  md5('lesson:' || :'probe_owner')::uuid,
+  :'probe_lesson_id'::uuid,
   'in_progress';
 UPDATE sales_progress
    SET score = 0
@@ -192,8 +211,8 @@ INSERT INTO sales_conversations (id, user_id, lesson_id, module_id)
 SELECT
   md5('conversation:' || :'probe_owner')::uuid,
   'sales:' || md5('source:' || :'probe_owner')::uuid::text,
-  md5('lesson:' || :'probe_owner')::uuid,
-  md5('module:' || :'probe_owner')::uuid;
+  :'probe_lesson_id'::uuid,
+  :'probe_module_id'::uuid;
 INSERT INTO sales_chat_messages (id, conversation_id, role, content)
 SELECT
   md5('message:' || :'probe_owner')::uuid,

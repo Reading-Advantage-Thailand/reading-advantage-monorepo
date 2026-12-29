@@ -590,28 +590,19 @@ function rulesText() {
   return readFileSync(join(ROOT, ".gcloudignore"), "utf8");
 }
 
-/**
- * Add a `measure/` line to rules text when the text lacks it (default D7).
- *
- * @param {string} text The rules text.
- * @returns {string} The text with the line.
- */
-function rulesWithMeasureLine(text) {
-  const lines = text.split(/\r?\n/).map((line) => line.trim());
-  if (lines.includes("measure/")) return text;
-  return text === "" || text.endsWith("\n") ? `${text}measure/\n` : `${text}\nmeasure/\n`;
-}
+/** The one Measure file that the traffic source needs (the curriculum approval record). */
+const APPROVAL_RECORD = "measure/archive/sales_advantage_golive_20260701/curriculum-approval.json";
 
 /**
- * Remove every `measure/` line from rules text (the control of default D7).
+ * Remove every `measure/` rule from rules text (the control of default D7).
  *
  * @param {string} text The rules text.
- * @returns {string} The text without the line.
+ * @returns {string} The text without the rules.
  */
-function rulesWithoutMeasureLine(text) {
+function rulesWithoutMeasureRules(text) {
   return text
     .split(/\r?\n/)
-    .filter((line) => line.trim() !== "measure/")
+    .filter((line) => !/^!?measure\//.test(line.trim()))
     .join("\n");
 }
 
@@ -1223,22 +1214,20 @@ describe("S: sales traffic source binding", () => {
     }
   });
 
-  it("S-31 the root .gcloudignore excludes the measure folder", () => {
+  it("S-31 the upload holds no measure file except the approval record", () => {
     assertDisk();
-    const text = rulesText();
-    const line = text.split(/\r?\n/).find((candidate) => candidate.trim() === "measure/");
-    if (!line) throw new Error("the root .gcloudignore holds no line measure/");
-    const { dir, file } = ignoreScratch(text);
-    const result = spawnSync(
-      "git",
-      ["-c", `core.excludesFile=${file}`, "check-ignore", "--no-index", "measure/tracks/x.md"],
-      { cwd: dir, env: gitEnv(), encoding: "utf8" },
-    );
-    const printed = (result.stdout ?? "").split("\n").filter((value) => value !== "");
-    if (result.status !== 0 || !printed.includes("measure/tracks/x.md")) {
-      throw new Error(
-        `check-ignore did not report measure/tracks/x.md (exit ${result.status}); stdout=${JSON.stringify(result.stdout)}`,
-      );
+    const kept = inScopePaths(rulesText(), [
+      APPROVAL_RECORD,
+      "measure/tracks.md",
+      "measure/tracks/x.md",
+      "measure/runs/x/review.json",
+      "measure/archive/x.md",
+      "measure/archive/other_20260101/curriculum-approval.json",
+      "measure/archive/sales_advantage_golive_20260701/plan.md",
+      "measure/archive/sales_advantage_golive_20260701/curriculum-approval.md",
+    ]);
+    if (kept.length !== 1 || kept[0] !== APPROVAL_RECORD) {
+      throw new Error(`measure_in_scope=${kept.length}; kept: ${kept.join(",")}`);
     }
   });
 
@@ -1275,7 +1264,7 @@ describe("S: sales traffic source binding", () => {
 
   it("S-33 ignored measure links and files match the upload", () => {
     requireScript();
-    const rules = rulesWithMeasureLine(REAL_GCLOUDIGNORE);
+    const rules = REAL_GCLOUDIGNORE;
     const main = fixture([
       { path: ".gcloudignore", content: rules },
       { path: "measure/tracks/old", link: "../archive/old" },
@@ -1295,7 +1284,7 @@ describe("S: sales traffic source binding", () => {
     if (mainMissing.length > 0) {
       throw new Error(`the ignored measure paths printed ${mainMissing.join("; ")}`);
     }
-    const controlRules = rulesWithoutMeasureLine(REAL_GCLOUDIGNORE);
+    const controlRules = rulesWithoutMeasureRules(REAL_GCLOUDIGNORE);
     const control = fixture([
       { path: ".gcloudignore", content: controlRules },
       { path: "measure/tracks/old", link: "../archive/old" },

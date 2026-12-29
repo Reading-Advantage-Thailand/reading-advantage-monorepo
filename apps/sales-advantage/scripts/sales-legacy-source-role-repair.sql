@@ -1,4 +1,6 @@
 \set ON_ERROR_STOP on
+\set VERBOSITY terse
+\set SHOW_CONTEXT never
 \if :{?repair_manifest}
 \else
   \echo 'repair_manifest is required'
@@ -21,6 +23,7 @@
 \endif
 
 BEGIN;
+\o /dev/null
 SELECT set_config(
   'reading_advantage.sales_source_role_repair_manifest',
   :'repair_manifest',
@@ -41,13 +44,11 @@ SELECT set_config(
   :'release_commit_sha',
   true
 );
+\o
 
 DO $$
 DECLARE
-  manifest jsonb :=
-    current_setting(
-      'reading_advantage.sales_source_role_repair_manifest'
-    )::jsonb;
+  manifest jsonb;
   manifest_sha256 text := current_setting(
     'reading_advantage.sales_source_role_repair_manifest_sha256'
   );
@@ -76,6 +77,13 @@ BEGIN
   IF release_commit_sha !~ '^[0-9a-f]{40}$' THEN
     RAISE EXCEPTION 'Sales source-role repair commit SHA is invalid';
   END IF;
+  BEGIN
+    manifest := current_setting(
+      'reading_advantage.sales_source_role_repair_manifest'
+    )::jsonb;
+  EXCEPTION WHEN OTHERS THEN
+    RAISE EXCEPTION 'Sales source-role repair manifest is not valid JSON';
+  END;
   IF jsonb_typeof(manifest) <> 'object'
     OR manifest - ARRAY[
       'accountId', 'expectedCurrentRole', 'targetRole'
@@ -88,7 +96,11 @@ BEGIN
     RAISE EXCEPTION 'Sales source-role repair manifest shape is invalid';
   END IF;
 
-  account_id := (manifest->>'accountId')::uuid;
+  BEGIN
+    account_id := (manifest->>'accountId')::uuid;
+  EXCEPTION WHEN OTHERS THEN
+    RAISE EXCEPTION 'Sales source-role repair manifest account is invalid';
+  END;
   expected_current_role := manifest->>'expectedCurrentRole';
   target_role := manifest->>'targetRole';
   IF expected_current_role NOT IN ('SALES_REP', 'SALES_ADMIN')

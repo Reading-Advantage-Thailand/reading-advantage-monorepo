@@ -38,4 +38,9 @@ apps/www-reading-advantage/blog-videos/
 Backup_*.sql
 a.out
 daily-reports
-measure/
+measure/*
+!measure/archive
+measure/archive/*
+!measure/archive/sales_advantage_golive_20260701
+measure/archive/sales_advantage_golive_20260701/*
+!measure/archive/sales_advantage_golive_20260701/curriculum-approval.json

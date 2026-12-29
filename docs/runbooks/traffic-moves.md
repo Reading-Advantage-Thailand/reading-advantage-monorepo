@@ -319,8 +319,8 @@ gcloud builds submit --project=reading-advantage --config=apps/sales-advantage/c
 
 The build id of that build is `_PUSH_BUILD_ID` of the traffic file.
 
-Steps, in order: `bind-release-source`, `verify-curriculum-backup`, `migrate-db`, `doctor-check`,
-`build-curriculum-workspace-deps`, `seed-production-curriculum`, `verify-production-curriculum`,
+Steps, in order: `bind-release-source`, `verify-curriculum-backup`, `verify-release-revisions`,
+`migrate-db`, `doctor-check`, `build-curriculum-workspace-deps`, `seed-production-curriculum`, `verify-production-curriculum`,
 `runtime-db-contract`, `capture-legacy-rollback`, `verify-repair-verify-legacy-rollback`,
 `capture-company-candidate`, `update-traffic`.
 
@@ -344,13 +344,19 @@ Steps, in order: `bind-release-source`, `verify-curriculum-backup`, `migrate-db`
 - If the step stops at its tool check, the log names the missing tool. The fix is another image
   that holds `git` and `bash`, written in the same quoted-tag form with no digest.
 - The upload is the repository root `.`, the folder where you run `gcloud builds submit`. The
-  script reads the scope from the `.gcloudignore` of the commit. The folder `measure/` is outside
-  the upload, and the script does not use `create-sales-release-archive.sh`.
+  script reads the scope from the `.gcloudignore` of the commit. The upload holds one file of the
+  folder `measure/`: `measure/archive/sales_advantage_golive_20260701/curriculum-approval.json`,
+  which the seed reads. `verify-curriculum-backup` stops the build when that file is absent. The
+  script does not use `create-sales-release-archive.sh`.
 - Start from a clean checkout of the release commit. An untracked file in the upload stops the
   build, because the script compares every uploaded file with the commit.
 - The step needs the release commit on the upstream `master`. A run passes only after the first
   push of that commit to `master`.
 - `verify-curriculum-backup` is the guard. It checks the curriculum backup before the seed.
+- `verify-release-revisions` runs before `migrate-db` and writes nothing. It requires two
+  different revisions for the tags `legacy-rollback` and `candidate`. Each must run the image of
+  `_PUSH_BUILD_ID`, in the mode `legacy-school` and `company`. The `candidate` revision must also
+  be the latest created revision.
 - `capture-company-candidate` runs after `verify-repair-verify-legacy-rollback`. It is the last
   step before the move.
 - `capture-legacy-rollback` runs before `verify-repair-verify-legacy-rollback`. The second step
@@ -389,11 +395,6 @@ the default `REQUIRED_...` for each, and the step refuses that default):
 ## Open limits (2026-11-07)
 
 - No traffic file has run. The files are checked as text only.
-- The step `capture-legacy-rollback` calls `capture-sales-cloud-run-tag.sh`. The script requires
-  that the tagged revision is the latest created revision. After the push deploys the candidate,
-  the tag `legacy-rollback` is no longer the latest created revision. The first run of the sales
-  traffic file can fail at this check. Daniel and the owner of the sales app decide how to change
-  the script.
 - The workbooks app has no Cloud Run service now. The push CD skips the app. The app returns when
   a Workbooks web app has a plan (PM decision, 2026-11-09).
 - The push CD skips `sales-advantage`. A push builds no sales revision, because the push file

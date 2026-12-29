@@ -1,4 +1,6 @@
 \set ON_ERROR_STOP on
+\set VERBOSITY terse
+\set SHOW_CONTEXT never
 \if :{?probe_session_id}
 \else
   \echo 'probe_session_id is required'
@@ -16,6 +18,7 @@
 \endif
 
 BEGIN;
+\o /dev/null
 SELECT set_config(
   'reading_advantage.sales_rollback_probe_session_id',
   :'probe_session_id',
@@ -31,6 +34,7 @@ SELECT set_config(
   :'repair_manifest',
   true
 );
+\o
 
 DO $$
 DECLARE
@@ -40,9 +44,7 @@ DECLARE
   token_hash text := current_setting(
     'reading_advantage.sales_rollback_probe_token_hash'
   );
-  manifest jsonb := current_setting(
-    'reading_advantage.sales_rollback_probe_manifest'
-  )::jsonb;
+  manifest jsonb;
   account_id uuid;
   expected_role text;
   target_role text;
@@ -57,6 +59,13 @@ BEGIN
   IF token_hash !~ '^[0-9a-f]{64}$' THEN
     RAISE EXCEPTION 'Sales rollback probe token hash is invalid';
   END IF;
+  BEGIN
+    manifest := current_setting(
+      'reading_advantage.sales_rollback_probe_manifest'
+    )::jsonb;
+  EXCEPTION WHEN OTHERS THEN
+    RAISE EXCEPTION 'Sales rollback probe manifest is not valid JSON';
+  END;
   IF jsonb_typeof(manifest) <> 'object'
     OR manifest - ARRAY[
       'accountId', 'expectedCurrentRole', 'targetRole'
@@ -69,7 +78,11 @@ BEGIN
     RAISE EXCEPTION 'Sales rollback probe manifest shape is invalid';
   END IF;
 
-  account_id := (manifest->>'accountId')::uuid;
+  BEGIN
+    account_id := (manifest->>'accountId')::uuid;
+  EXCEPTION WHEN OTHERS THEN
+    RAISE EXCEPTION 'Sales rollback probe manifest account is invalid';
+  END;
   expected_role := manifest->>'expectedCurrentRole';
   target_role := manifest->>'targetRole';
   IF expected_role NOT IN ('SALES_REP', 'SALES_ADMIN')

@@ -5,12 +5,13 @@ import {
   copyFileSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -56,11 +57,15 @@ function createReleaseRepository() {
     "apps/sales-advantage/scripts",
     "measure/archive/sales_advantage_golive_20260701",
     "packages/example",
+    "scripts/ci",
   ]) {
     mkdirSync(join(root, path), { recursive: true });
   }
+  copyFileSync(
+    resolve(appRoot, "../../.gcloudignore"),
+    join(root, ".gcloudignore"),
+  );
   for (const path of [
-    ".gcloudignore",
     ".pnpmfile.cjs",
     "package.json",
     "pnpm-lock.yaml",
@@ -68,7 +73,12 @@ function createReleaseRepository() {
     "turbo.json",
     "apps/sales-advantage/cloudbuild.yaml",
     "measure/archive/sales_advantage_golive_20260701/curriculum-approval.json",
+    "measure/archive/sales_advantage_golive_20260701/plan.md",
+    "apps/sales-advantage/.env.example",
+    "packages/example/.gitignore",
     "packages/example/index.ts",
+    "scripts/ci/ensure-traffic.sh",
+    "scripts/ci/traffic-hold.txt",
   ]) {
     writeFileSync(join(root, path), `committed:${path}\n`);
   }
@@ -178,6 +188,42 @@ describe("Sales exact release source archive", () => {
       manifestPath,
       sha,
     ], { encoding: "utf8" }).status).not.toBe(0);
+  });
+
+  it("holds exactly the files that the documented upload keeps", () => {
+    const { root, commit } = createReleaseRepository();
+    const archive = join(root, "archive");
+    expect(createArchiveFromCommit(root, commit, archive).status).toBe(0);
+    const paths = readdirSync(archive, { recursive: true, withFileTypes: true })
+      .filter((entry) => !entry.isDirectory())
+      .map((entry) => relative(archive, join(entry.parentPath, entry.name)));
+    // An ignore check in an empty repository reads only the upload rules.
+    const empty = mkdtempSync(join(tmpdir(), "sales-upload-rules-"));
+    temporaryRoots.push(empty);
+    execFileSync("git", ["init", "-q"], { cwd: empty });
+    const ignored = spawnSync(
+      "git",
+      [
+        "-c",
+        `core.excludesFile=${join(archive, ".gcloudignore")}`,
+        "check-ignore",
+        "--no-index",
+        "--stdin",
+      ],
+      { cwd: empty, input: paths.join("\n"), encoding: "utf8" },
+    );
+    expect(ignored.stdout).toBe("");
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        "scripts/ci/ensure-traffic.sh",
+        "scripts/ci/traffic-hold.txt",
+        "measure/archive/sales_advantage_golive_20260701/curriculum-approval.json",
+      ]),
+    );
+    expect(paths).not.toContain("apps/sales-advantage/.env.example");
+    expect(paths).not.toContain(
+      "measure/archive/sales_advantage_golive_20260701/plan.md",
+    );
   });
 
   it("rejects a manifest SHA or release commit mismatch", () => {

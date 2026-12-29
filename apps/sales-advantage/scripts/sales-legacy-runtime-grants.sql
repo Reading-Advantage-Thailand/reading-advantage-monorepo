@@ -1,5 +1,7 @@
 \set ON_ERROR_STOP on
 
+BEGIN;
+
 SELECT format(
   'GRANT CONNECT ON DATABASE %I TO sales_legacy_runtime',
   current_database()
@@ -158,3 +160,5 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public
   REVOKE ALL PRIVILEGES ON SEQUENCES FROM sales_legacy_runtime;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
   REVOKE ALL PRIVILEGES ON FUNCTIONS FROM sales_legacy_runtime;
+
+COMMIT;

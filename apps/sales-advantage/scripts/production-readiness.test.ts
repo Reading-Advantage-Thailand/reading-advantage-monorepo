@@ -600,6 +600,13 @@ describe("Sales production readiness", () => {
     expect(probe).toContain("representative forbidden operations");
   });
 
+  it("requires the approval record before the first database write", () => {
+    const beforeMigration = traffic.slice(0, traffic.indexOf('id: "migrate-db"'));
+    expect(beforeMigration).toContain(
+      "test -s measure/archive/sales_advantage_golive_20260701/curriculum-approval.json",
+    );
+  });
+
   it("requires the exact unauthenticated tRPC response", () => {
     expect(smoke).toContain('"$BASE_URL/en"');
     expect(smoke).toContain("/api/trpc/sales.dashboard?input=");

@@ -23,7 +23,23 @@ mkdir -p "$output_root"
   exit 2
 }
 
-git archive --format=tar "$release_commit_sha" -- .gcloudignore .pnpmfile.cjs package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json apps/sales-advantage packages measure/archive/sales_advantage_golive_20260701/curriculum-approval.json |
+git archive --format=tar "$release_commit_sha" -- .gcloudignore .pnpmfile.cjs package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json apps/sales-advantage packages scripts/ci/ensure-traffic.sh scripts/ci/traffic-hold.txt measure/archive/sales_advantage_golive_20260701/curriculum-approval.json |
   tar -xf - -C "$output_root"
+
+# The upload drops the paths that .gcloudignore excludes, so the manifest must not list them.
+# An empty scratch repository makes the Git ignore check read only the rules of that file.
+output_path="$(cd "$output_root" && pwd -P)"
+scratch="$(mktemp -d)"
+trap 'rm -rf -- "$scratch"' EXIT
+git init -q "$scratch/repo"
+(cd "$output_path" && find . \( -type f -o -type l \) -print0) | sed -z 's|^\./||' > "$scratch/paths.z"
+status=0
+git -C "$scratch/repo" -c "core.excludesFile=$output_path/.gcloudignore" \
+  check-ignore --no-index --stdin -z < "$scratch/paths.z" > "$scratch/ignored.z" || status=$?
+[[ "$status" -le 1 ]] || {
+  echo "release upload rules could not be read" >&2
+  exit 2
+}
+(cd "$output_path" && xargs -0 -r rm -f -- < "$scratch/ignored.z")
 
 node "$output_root/apps/sales-advantage/scripts/release-source-manifest.mjs" create "$release_commit_sha" "$output_root" "$output_root/apps/sales-advantage/release-source.json"

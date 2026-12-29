@@ -98,7 +98,7 @@ describeRealDatabase(
     it("performs company and compatibility writes without touching fixed-ID curriculum", () => {
       const fixedRows = runPsqlCommand(
         migrationUrl!,
-        `INSERT INTO sales_modules (id, slug, title, description, phase, "order") VALUES ('00000000-0000-0000-0000-000000000051', '__preexisting_fixed_probe__', 'Existing', 'Existing', 'Foundations', 999); INSERT INTO sales_rubrics (id, name, criteria_json, review_status) VALUES ('00000000-0000-0000-0000-000000000053', '__preexisting_fixed_probe__', '[]'::jsonb, 'approved');`,
+        `INSERT INTO sales_modules (id, slug, title, description, phase, "order") VALUES ('00000000-0000-0000-0000-000000000051', '__preexisting_fixed_probe__', 'Existing', 'Existing', 'Foundations', 999); INSERT INTO sales_rubrics (id, name, criteria_json, review_status) VALUES ('00000000-0000-0000-0000-000000000053', '__preexisting_fixed_probe__', '[]'::jsonb, 'approved'); INSERT INTO sales_lessons (id, module_id, title, type, content, "order", review_status) VALUES ('00000000-0000-0000-0000-000000000052', '00000000-0000-0000-0000-000000000051', 'Existing', 'roleplay', 'Existing', 1, 'approved'); INSERT INTO sales_roleplay_scenarios (id, lesson_id, persona_name, persona_role, situation, objective, rubric_id, "order") VALUES ('00000000-0000-0000-0000-000000000054', '00000000-0000-0000-0000-000000000052', 'Existing', 'Existing', 'Existing', 'Existing', '00000000-0000-0000-0000-000000000053', 1);`,
       );
       if (fixedRows.status !== 0) throw new Error(fixedRows.stderr);
       let runtimeError: Error | undefined;

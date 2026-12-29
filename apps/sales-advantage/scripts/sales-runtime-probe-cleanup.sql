@@ -25,14 +25,6 @@ BEGIN
     SELECT 1 FROM users
      WHERE id = local_id
        AND username <> '__sales_probe_local__:' || owner
-  ) OR EXISTS (
-    SELECT 1 FROM sales_modules
-     WHERE id = md5('module:' || owner)::uuid
-       AND slug <> '__runtime_probe__:' || owner
-  ) OR EXISTS (
-    SELECT 1 FROM sales_rubrics
-     WHERE id = md5('rubric:' || owner)::uuid
-       AND name <> '__runtime_probe__:' || owner
   ) THEN
     RAISE EXCEPTION 'Sales runtime probe cleanup ownership mismatch';
   END IF;
@@ -54,10 +46,4 @@ DELETE FROM users
      '__sales_probe_source__:' || :'probe_owner',
      '__sales_probe_local__:' || :'probe_owner'
    );
-DELETE FROM sales_modules
- WHERE id = md5('module:' || :'probe_owner')::uuid
-   AND slug = '__runtime_probe__:' || :'probe_owner';
-DELETE FROM sales_rubrics
- WHERE id = md5('rubric:' || :'probe_owner')::uuid
-   AND name = '__runtime_probe__:' || :'probe_owner';
 COMMIT;
