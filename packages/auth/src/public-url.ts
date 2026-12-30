@@ -12,6 +12,9 @@
 
 const LOCAL_HOSTNAMES = new Set(["127.0.0.1", "::1", "localhost"]);
 
+/** The company Accounts home, where a person without access goes back to. */
+export const COMPANY_ACCOUNTS_URL = "https://accounts.reading-advantage.com";
+
 /** Configuration used to approve browser-visible origins for one product. */
 export interface PublicOriginGuardConfig {
   /** Canonical production origin of the product. */
