@@ -137,27 +137,18 @@ decides how to enforce it.
 
 ### Client IP / Proxy Trust
 
-The login route extracts the client IP from `X-Forwarded-For` and
-`X-Real-IP` for per-IP rate limiting. By default it uses the leftmost
-XFF entry for backward compatibility, which is safe only when the app
-sits directly on the internet or a single trusted proxy always replaces
-the header.
+The login route reads the client address for the per-IP rate limit. By
+default it uses the last `X-Forwarded-For` entry. A Cloud Run service
+with a domain mapping or a `run.app` address needs no setting.
 
-For deployments behind multiple reverse proxies, set
-`TRUST_PROXY_COUNT` to the number of proxies between the internet and
-the application. The rightmost N XFF entries are then treated as trusted
-proxies and skipped, so an attacker cannot prepend arbitrary IPs to
-bypass the per-IP limit or poison another client's bucket.
+Behind a load balancer, set `TRUST_PROXY_COUNT` to the number of entries
+that follow the client address. A Google external Application Load
+Balancer adds one entry after the client address, so the value is `1`.
 
 | Env var | Default | Description |
 |---------|---------|-------------|
-| `TRUST_PROXY_COUNT` | unset | Number of trusted reverse proxies. Unset = legacy leftmost-XFF behavior. |
-
-Example for a Cloudflare → Vercel chain (two proxies):
-
-```bash
-TRUST_PROXY_COUNT=2
-```
+| `TRUST_PROXY_COUNT` | unset | Number of entries after the client address. Unset = use the last entry. `0` = ignore `X-Forwarded-For`. |
+| `CLIENT_IP_FROM` | unset | `xff-rightmost` uses the last entry, also when `TRUST_PROXY_COUNT` is set. |
 
 ### API Reference
 

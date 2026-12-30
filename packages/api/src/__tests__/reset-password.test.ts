@@ -622,3 +622,31 @@ describe("authorizeTarget path: atomic reset and no existence oracle", () => {
     expect(await unknown.json()).toEqual(await otherSchool.json());
   });
 });
+
+describe("reset-password audit client address", () => {
+  it("records the last forwarding entry", async () => {
+    setActorSession("admin-1", "ADMIN", null);
+    mockDb.select
+      .mockReturnValueOnce(
+        selectResult([{ id: "target-1", username: "target-student", role: "STUDENT", schoolId: "school-1" }])
+      )
+      .mockReturnValueOnce(selectResult([{ id: "target-1_credential" }]));
+    mockDb.update.mockReturnValueOnce({
+      set: vi.fn().mockReturnValue({ where: vi.fn().mockResolvedValue(undefined) }),
+    });
+    const request = jsonRequest(
+      "/api/auth/reset-password",
+      { userId: "target-1", newPassword: "NewPassword123!" },
+      "admin-1-token"
+    );
+    request.headers.set("x-forwarded-for", "192.0.2.7, 203.0.113.9");
+
+    const response = await handleResetPassword(request);
+
+    expect(response.status).toBe(200);
+    expect(vi.mocked(recordAuditEvent)).toHaveBeenCalledWith(
+      expect.objectContaining({ ipAddress: "203.0.113.9" }),
+      expect.anything()
+    );
+  });
+});

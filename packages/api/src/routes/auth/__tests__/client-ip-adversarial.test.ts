@@ -226,14 +226,14 @@ describe("getClientIp — adversarial probes", () => {
   // TRUST_PROXY_COUNT edge values
   // ───────────────────────────────────────────────────────────────────
 
-  it("treats a negative TRUST_PROXY_COUNT as undefined (legacy leftmost fallback)", () => {
+  it("treats a negative TRUST_PROXY_COUNT as unset", () => {
     process.env.TRUST_PROXY_COUNT = "-1";
     const req = makeRequest({
       "x-forwarded-for": "1.2.3.4, 5.6.7.8",
     });
     // getTrustProxyCount() returns undefined when the parsed value is
-    // < 0. The legacy leftmost path activates.
-    expect(getClientIp(req)).toBe("1.2.3.4");
+    // < 0. The default applies.
+    expect(getClientIp(req)).toBe("5.6.7.8");
   });
 
   it("treats a non-integer TRUST_PROXY_COUNT as undefined", () => {

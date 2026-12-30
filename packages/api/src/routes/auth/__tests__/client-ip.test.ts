@@ -22,9 +22,9 @@ describe("getClientIp", () => {
     process.env = originalEnv;
   });
 
-  it("uses the leftmost XFF entry by default (legacy behavior)", async () => {
+  it("uses the rightmost XFF entry by default", async () => {
     const req = makeRequest({ "x-forwarded-for": "1.2.3.4, 5.6.7.8" });
-    expect(getClientIp(req)).toBe("1.2.3.4");
+    expect(getClientIp(req)).toBe("5.6.7.8");
   });
 
   it("skips the rightmost trusted proxies", async () => {
@@ -63,10 +63,10 @@ describe("getClientIp", () => {
     expect(getClientIp(req)).toBeUndefined();
   });
 
-  it("treats invalid TRUST_PROXY_COUNT as legacy (leftmost XFF)", async () => {
+  it("uses the default for an invalid TRUST_PROXY_COUNT", async () => {
     process.env.TRUST_PROXY_COUNT = "not-a-number";
-    const req = makeRequest({ "x-forwarded-for": "1.2.3.4" });
-    expect(getClientIp(req)).toBe("1.2.3.4");
+    const req = makeRequest({ "x-forwarded-for": "1.2.3.4, 5.6.7.8" });
+    expect(getClientIp(req)).toBe("5.6.7.8");
   });
 
   it("trims whitespace from IP values", async () => {

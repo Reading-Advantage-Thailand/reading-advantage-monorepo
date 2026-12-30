@@ -76,10 +76,13 @@ export async function requireEmployee(): Promise<Employee> {
   return employee;
 }
 
-/** Extracts the first trusted request IP value supplied by Cloud Run. */
+/**
+ * Reads the client address that the Cloud Run front end adds as the last forwarding entry.
+ * @returns The client address, or `unknown` when the request names none.
+ */
 export async function requestIpAddress(): Promise<string> {
   const forwarded = (await headers()).get("x-forwarded-for");
-  return forwarded?.split(",")[0]?.trim() || "unknown";
+  return forwarded?.split(",").map((entry) => entry.trim()).filter(Boolean).at(-1) ?? "unknown";
 }
 
 /** Maps a boundary-safe identity error to a stable JSON response. */
