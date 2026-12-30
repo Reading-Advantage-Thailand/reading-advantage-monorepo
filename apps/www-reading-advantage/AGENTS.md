@@ -20,6 +20,12 @@ The root `AGENTS.md` section "Measure Workflow" applies to this app. Follow it.
 - Include testing notes in PRs (commands run, results, screenshots if UI).
 - Keep branch naming consistent (`feat/<issue>-description`, `fix/<issue>-description`).
 
+## Publish
+
+The public site is on Cloudflare Pages since 29 December 2026. A push does not update it.
+Each content or page change also needs `pnpm --filter www-reading-advantage deploy:pages`.
+Follow `README.md`, section "Publish a change to the public site".
+
 ## Design rules
 
 Before UI work, read `docs/design-rules.md`. After changes, run `pnpm --filter www-reading-advantage lint`

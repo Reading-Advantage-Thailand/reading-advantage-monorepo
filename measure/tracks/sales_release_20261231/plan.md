@@ -14,4 +14,6 @@
   - Evidence: commit e84310bbc; the same database test, one failure case for each grant file.
 - [x] F6: the runtime probe leaves shared curriculum unchanged.
   - Evidence: commit e84310bbc; the same database test and `scripts/sales-runtime-contract.real-db.test.ts`.
-- [~] Checks of the branch in the local heavy queue (Sales build, lint, types, tests, PostgreSQL 16, architecture boundary).
+- [x] Checks of the branch in the local heavy queue (Sales build, lint, types, tests, PostgreSQL 16, architecture boundary).
+  - Evidence: all steps passed at 754ea061d on 30 December, the architecture boundary after a pin refresh.
+  - The release moved to 2 January. Card `sales_release_2_january_20261230` holds the open steps.

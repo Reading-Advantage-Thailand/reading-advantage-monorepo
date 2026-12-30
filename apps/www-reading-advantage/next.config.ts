@@ -30,6 +30,8 @@ const PAGES_OFF = [
 const nextConfig: NextConfig = {
   transpilePackages: [],
   output: 'standalone' as const,
+  // Page metadata stays in <head> for each visitor. The Pages build saves each page one time.
+  htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
       {
@@ -59,6 +61,8 @@ const nextConfig: NextConfig = {
         destination: '/:locale',
         permanent: true,
       },
+      // Page 1 of the blog list has one address. The Pages worker renders no page to find this out.
+      { source: '/:locale(en|th|zh)/blog/page/1', destination: '/:locale/blog', permanent: true },
       ...PAGES_OFF.flatMap(({ from, to }) => [
         { source: from, destination: to, permanent: false },
         { source: `/:locale(en|th|zh)${from}`, destination: `/:locale${to}`, permanent: false },

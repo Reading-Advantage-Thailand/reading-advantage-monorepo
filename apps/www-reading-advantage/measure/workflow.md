@@ -312,7 +312,7 @@ A task is complete when:
 ### Deployment Steps
 1. Merge feature branch to main
 2. Tag release with version
-3. Push to deployment service
+3. Publish with `pnpm --filter www-reading-advantage deploy:pages`. A push does not update the public site. See `README.md`.
 4. Run database migrations
 5. Verify deployment
 6. Test critical paths

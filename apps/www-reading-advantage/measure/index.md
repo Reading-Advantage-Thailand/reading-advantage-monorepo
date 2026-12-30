@@ -53,7 +53,7 @@ measure/
 
 - **Completed:** Site-wide refactor addressing performance, accessibility, and code quality
 - **In Queue:** Services page finalization, Hero standardization, product page redesigns
-- **Platform:** 9 product landing pages live, multilingual (EN/TH/ZH), deployed to Cloud Run
+- **Platform:** 9 product landing pages live, multilingual (EN/TH/ZH), deployed to Cloudflare Pages (published with `pnpm --filter www-reading-advantage deploy:pages`)
 
 ## Key Constraints
 

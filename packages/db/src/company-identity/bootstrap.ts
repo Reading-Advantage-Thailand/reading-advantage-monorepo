@@ -54,6 +54,20 @@ const APPLICATIONS = [
     stableKey: "accounting",
     displayName: "Accounting",
   },
+  {
+    id: uuidV5(
+      "https://reading-advantage.com/company-identity/application/reading",
+    ),
+    stableKey: "reading",
+    displayName: "Reading Advantage",
+  },
+  {
+    id: uuidV5(
+      "https://reading-advantage.com/company-identity/application/primary",
+    ),
+    stableKey: "primary",
+    displayName: "Primary Advantage",
+  },
 ] as const;
 
 const APPLICATION_ROLES = [
@@ -122,6 +136,18 @@ const APPLICATION_ROLES = [
     roleKey: "ACCOUNTANT",
     displayName: "Accountant",
     description: "Reviews and exports Accounting records.",
+  },
+  {
+    applicationKey: "reading",
+    roleKey: "SYSTEM",
+    displayName: "System",
+    description: "Administers Reading Advantage.",
+  },
+  {
+    applicationKey: "primary",
+    roleKey: "SYSTEM",
+    displayName: "System",
+    description: "Administers Primary Advantage.",
   },
 ] as const;
 

@@ -1146,8 +1146,8 @@
         {
           "kind": "what",
           "ask": {
-            "en": "What is on page 1? Point and say it.",
-            "th": "หน้า 1 มีอะไร? ให้ชี้ที่ภาพแล้วพูดตามครู"
+            "en": "Where is the ball? Point and say it.",
+            "th": "ลูกบอลอยู่ที่ไหน? ให้ชี้ที่ภาพแล้วพูดตามครู"
           },
           "answer": {
             "page": 1,

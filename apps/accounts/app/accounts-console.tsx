@@ -156,7 +156,9 @@ export function AccountsConsole({ employee, initialEmployees, provisioning, appl
         idempotencyKey: getOperationKey("company-role-change"),
       });
       clearOperationKey("company-role-change");
-      setNotice("Company authority updated without changing product access.");
+      setNotice(enabled
+        ? "Company administrator added. This account now has the top role in every application."
+        : "Company administrator removed. Only the assigned roles remain.");
       setError("");
       await refresh();
     } catch (caught) { setError((caught as Error).message); }
@@ -166,8 +168,8 @@ export function AccountsConsole({ employee, initialEmployees, provisioning, appl
     if (!selected) return;
     setConfirmation({
       message: enabled
-        ? `Grant company administrator authority to ${selected.displayName}?`
-        : `Remove company administrator authority from ${selected.displayName}?`,
+        ? `Make ${selected.displayName} a company administrator? This gives the top role in every application, including Owner in Accounting, and control of all accounts.`
+        : `Remove company administrator from ${selected.displayName}? The top roles from it end. Assigned roles stay.`,
       perform: () => performCompanyRoleChange(enabled),
     });
   }
@@ -262,7 +264,7 @@ export function AccountsConsole({ employee, initialEmployees, provisioning, appl
         <div>
           <p className="eyebrow">IDENTITY CONTROL / {isAdmin ? "ADMIN" : "EMPLOYEE"}</p>
           <h1>Good day, <em>{employee.displayName}.</em></h1>
-          <p>Company authority and application authority remain separate by design.</p>
+          <p>A company administrator has the top role in every application. Other employees have the roles assigned to them.</p>
         </div>
         <button className="quiet-action" onClick={logout}>SIGN OUT ↗</button>
       </header>
@@ -319,7 +321,9 @@ export function AccountsConsole({ employee, initialEmployees, provisioning, appl
               <div className="authority-strip">
                 <span>Company authority</span>
                 <b>{selected.companyRoles.join(" · ")}</b>
-                <small>Does not grant product access</small>
+                <small>{selected.companyRoles.includes("COMPANY_ADMIN")
+                  ? "Top role in every application"
+                  : "Access comes from the roles below"}</small>
               </div>
               <label className="company-admin-toggle">
                 <input
@@ -328,10 +332,13 @@ export function AccountsConsole({ employee, initialEmployees, provisioning, appl
                   onChange={(event) => void setCompanyAdmin(event.target.checked)}
                 />
                 <span>Company administrator</span>
-                <small>Manages identities only; product roles remain unchanged.</small>
+                <small>Manages all accounts and has the top role in every application.</small>
               </label>
               <section className="role-matrix">
                 <div className="section-title"><span>02</span><h3>Application assignments</h3></div>
+                {selected.companyRoles.includes("COMPANY_ADMIN") && (
+                  <p className="provisioning-note">A company administrator has the top role in an application even when no box is checked.</p>
+                )}
                 {applications.map((app) => (
                   <fieldset key={app.key}>
                     <legend><a href={app.href}>{app.label} ↗</a></legend>

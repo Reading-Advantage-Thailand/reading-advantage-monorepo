@@ -187,6 +187,9 @@ async function loginWithOptions(request: NextRequest, options: LoginHandlerOptio
       );
     }
 
+    // A company staff row signs in through Accounts only. It gets the answer of an unknown user.
+    if (user?.username.toLowerCase().startsWith("staff-")) user = undefined;
+
     if (user && user.username.toLowerCase() !== lowerUsername) {
       accountKey = user.username.toLowerCase();
       const canonicalCheck = await checkRateLimit(accountKey);

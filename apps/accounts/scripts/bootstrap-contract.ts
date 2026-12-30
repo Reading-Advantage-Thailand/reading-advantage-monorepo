@@ -22,6 +22,7 @@ export const productionBootstrapSchema = z.strictObject({
     clientSchema("sales", "sales-web", "https://sales.reading-advantage.com/api/auth/callback"),
     clientSchema("codecamp", "codecamp-web", "https://codecamp.reading-advantage.com/api/auth/callback"),
     clientSchema("accounting", "accounting-web", "https://accounting.reading-advantage.com/api/auth/callback"),
+    clientSchema("reading", "reading-web", "https://app.reading-advantage.com/api/auth/company/callback"),
   ]),
 });
 
@@ -65,6 +66,12 @@ export function createProductionBootstrapInput(
         clientId: "accounting-web",
         clientSecret: environment.ACCOUNTING_COMPANY_AUTH_OIDC_CLIENT_SECRET,
         redirectUri: "https://accounting.reading-advantage.com/api/auth/callback",
+      },
+      {
+        applicationKey: "reading",
+        clientId: "reading-web",
+        clientSecret: environment.READING_COMPANY_AUTH_OIDC_CLIENT_SECRET,
+        redirectUri: "https://app.reading-advantage.com/api/auth/company/callback",
       },
     ],
   });

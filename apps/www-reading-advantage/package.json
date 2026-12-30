@@ -2,6 +2,7 @@
   "name": "www-reading-advantage",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "dev-turbo": "next dev --turbopack",
@@ -17,7 +18,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:pages": "vinext build && node scripts/pages-output.mjs && node scripts/pages-snapshot.mjs",
+    "deploy:pages": "pnpm build:pages && cd ../../.pages-www && wrangler pages deploy --project-name ra-www --branch main"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
@@ -49,9 +52,11 @@
     "remark-parse": "^11.0.0",
     "tailwind-merge": "catalog:",
     "tw-animate-css": "catalog:",
-    "unified": "^11.0.5"
+    "unified": "^11.0.5",
+    "vinext": "1.2.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.4",
     "@playwright/test": "catalog:",
     "@reading-advantage/config": "workspace:*",
     "@revideo/2d": "^0.10.4",
@@ -67,6 +72,7 @@
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@vitejs/plugin-react": "6.0.3",
+    "@vitejs/plugin-rsc": "^0.5.27",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",
     "eslint-config-next": "catalog:",
@@ -76,6 +82,8 @@
     "tailwindcss": "catalog:",
     "tsx": "catalog:",
     "typescript": "7.0.2",
-    "vitest": "5.1.2"
+    "vite": "catalog:",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   }
 }

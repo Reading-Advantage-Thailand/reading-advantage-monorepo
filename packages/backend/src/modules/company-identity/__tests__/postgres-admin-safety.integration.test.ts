@@ -3,7 +3,10 @@ import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 import { describe, expect, it } from "vitest";
 
-import { createPostgresCompanyIdentityRepository } from "../postgres-repository.js";
+import {
+  createPostgresCompanyIdentityRepository,
+  setCompanyAdminByOperator,
+} from "../postgres-repository.js";
 
 interface CompanyIdentityMigrationModule {
   migrateCompanyIdentity(input: { directDatabaseUrl: string }): Promise<void>;
@@ -200,7 +203,161 @@ function errorCode(result: PromiseSettledResult<unknown>): string | undefined {
     : undefined;
 }
 
+/**
+ * Wraps a connection so that a transaction waits before the first statement that holds the given
+ * text. The test then runs other changes between the role read and the write of that transaction.
+ */
+function pauseBefore(sql: Sql, text: string) {
+  let release!: () => void;
+  let reached!: () => void;
+  const released = new Promise<void>((resolve) => (release = resolve));
+  const paused = new Promise<void>((resolve) => (reached = resolve));
+  const wrap = (target: object): Sql =>
+    new Proxy(target, {
+      apply(statement, self, args: unknown[]) {
+        const run = () => Reflect.apply(statement as () => unknown, self, args);
+        const [parts] = args;
+        if (!Array.isArray(parts) || !parts.join("?").replace(/\s+/g, " ").includes(text)) return run();
+        reached();
+        return released.then(run);
+      },
+    }) as unknown as Sql;
+  const connection = new Proxy(sql, {
+    get(target, property) {
+      if (property !== "begin") return Reflect.get(target, property) as unknown;
+      return (work: (transaction: Sql) => Promise<unknown>) =>
+        target.begin((transaction) => work(wrap(transaction)));
+    },
+  });
+  return { connection, paused, release };
+}
+
+/** Waits until the work ends, or until a connection of this database waits for a lock. */
+async function endedOrWaiting(work: Promise<unknown>, observer: Sql): Promise<void> {
+  let ended = false;
+  void work.finally(() => (ended = true)).catch(() => undefined);
+  while (!ended) {
+    const [row] = await observer<Array<{ waiting: number }>>`
+      select count(*)::int as waiting from pg_stat_activity
+       where datname = current_database() and wait_event_type = 'Lock'
+    `;
+    if ((row?.waiting ?? 0) > 0) return;
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+}
+
+/**
+ * Starts a change to the second account, which is an employee, and pauses it before its write.
+ * Then the operator makes that account an administrator and removes the first administrator.
+ * @returns The outcome of each change, and the number of active company administrators after both.
+ */
+async function handOverDuringChange(
+  context: ScratchDatabaseContext,
+  pauseText: string,
+  change: (
+    repository: ReturnType<typeof createPostgresCompanyIdentityRepository>,
+    accounts: { readonly firstAdminId: string; readonly secondAdminId: string },
+  ) => Promise<unknown>,
+) {
+  const connect = () =>
+    postgres(context.directDatabaseUrl, { max: 1, prepare: false });
+  const seedSql = connect();
+  const changeSql = connect();
+  const operatorSql = connect();
+  try {
+    const accounts = await seedTwoAdministratorFixture(seedSql);
+    await seedSql`
+      delete from company_role_assignments role
+       using company_organization_memberships membership
+       where membership.id = role.membership_id
+         and membership.account_id = ${accounts.secondAdminId}
+    `;
+    const gate = pauseBefore(changeSql, pauseText);
+    const changed = change(createPostgresCompanyIdentityRepository(gate.connection), accounts);
+    await gate.paused;
+    const handover = (async () => {
+      await setCompanyAdminByOperator(operatorSql, {
+        username: "second-admin",
+        companyAdmin: true,
+        operator: "release-test",
+      });
+      await setCompanyAdminByOperator(operatorSql, {
+        username: "first-admin",
+        companyAdmin: false,
+        operator: "release-test",
+      });
+    })();
+    await endedOrWaiting(handover, seedSql);
+    gate.release();
+    const [changeResult, handoverResult] = await Promise.allSettled([changed, handover]);
+    const [count] = await seedSql<Array<{ active_admins: number }>>`
+      select count(*)::int as active_admins
+        from company_role_assignments role
+        join company_organization_memberships membership on membership.id = role.membership_id
+        join company_accounts account on account.id = membership.account_id
+       where role.role_key = 'COMPANY_ADMIN'
+         and membership.status = 'ACTIVE'
+         and account.status = 'ACTIVE'
+    `;
+    return { changeResult, handoverResult, activeAdmins: count?.active_admins ?? 0 };
+  } finally {
+    await Promise.all(
+      [seedSql, changeSql, operatorSql].map((connection) => connection.end({ timeout: 5 })),
+    );
+  }
+}
+
 describe("company-identity last-administrator and revocation safety", () => {
+  it(
+    "orders an administrator handover and a suspension of the same account",
+    { timeout: 60_000 },
+    async () => {
+      await withScratchDatabase(async (context) => {
+        await migrateScratchDatabase(context);
+        const { changeResult, handoverResult, activeAdmins } = await handOverDuringChange(
+          context,
+          "update company_accounts set status",
+          (repository, accounts) =>
+            repository.setEmployeeStatus({
+              actorAccountId: accounts.firstAdminId,
+              targetAccountId: accounts.secondAdminId,
+              status: "SUSPENDED",
+              idempotencyKey: "handover-with-suspension",
+              correlationId: randomUUID(),
+            }),
+        );
+        expect(changeResult).toMatchObject({ status: "fulfilled" });
+        expect(errorCode(handoverResult)).toBe("LAST_COMPANY_ADMIN_REQUIRED");
+        expect(`Active administrators: ${activeAdmins}`).toBe("Active administrators: 1");
+      });
+    },
+  );
+
+  it(
+    "orders an administrator handover and a role replacement of the same account",
+    { timeout: 60_000 },
+    async () => {
+      await withScratchDatabase(async (context) => {
+        await migrateScratchDatabase(context);
+        const { changeResult, handoverResult, activeAdmins } = await handOverDuringChange(
+          context,
+          "delete from company_role_assignments",
+          (repository, accounts) =>
+            repository.setCompanyRoles({
+              actorAccountId: accounts.firstAdminId,
+              targetAccountId: accounts.secondAdminId,
+              roleKeys: ["EMPLOYEE"],
+              idempotencyKey: "handover-with-replacement",
+              correlationId: randomUUID(),
+            }),
+        );
+        expect(changeResult).toMatchObject({ status: "fulfilled" });
+        expect(handoverResult).toMatchObject({ status: "fulfilled" });
+        expect(`Active administrators: ${activeAdmins}`).toBe("Active administrators: 1");
+      });
+    },
+  );
+
   it(
     "allows exactly one of two concurrent last-admin role removals",
     { timeout: 60_000 },
