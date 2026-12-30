@@ -34,6 +34,35 @@ describe("Sales Cloud Build secret isolation", () => {
     }
   });
 
+  it("mounts only secrets that the Sales project holds", () => {
+    const provisioned = new Set([
+      "SALES_AI_PROVIDER",
+      "SALES_AUDIO_EVAL_MODEL",
+      "SALES_AUTH_SECRET",
+      "SALES_CHAT_MODEL",
+      "SALES_COMPANY_AUTH_OIDC_CLIENT_SECRET",
+      "SALES_DATABASE_URL",
+      "SALES_LEGACY_DATABASE_URL",
+      "SALES_OPENROUTER_API_KEY",
+      "SALES_STORAGE_ACCESS_KEY",
+      "SALES_STORAGE_BUCKET",
+      "SALES_STORAGE_ENDPOINT",
+      "SALES_STORAGE_PUBLIC_BASE_URL",
+      "SALES_STORAGE_REGION",
+      "SALES_STORAGE_SECRET_KEY",
+    ]);
+    const mounted = [...cloudBuild.matchAll(/=(SALES_[A-Z0-9_]+):latest/g)].map(
+      (match) => match[1] ?? "",
+    );
+
+    expect(mounted.length).toBeGreaterThan(0);
+    expect(mounted.filter((name) => !provisioned.has(name))).toEqual([]);
+  });
+
+  it("leaves the audio models to the reviewed code defaults", () => {
+    expect(cloudBuild).not.toContain("SALES_AUDIO_EVAL_");
+  });
+
   it("uses a Sales-owned direct database secret for migration gates", () => {
     expect(traffic).toContain(
       "projects/$PROJECT_ID/secrets/SALES_DIRECT_DATABASE_URL/versions/latest",
