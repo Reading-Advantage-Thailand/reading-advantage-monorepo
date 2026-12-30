@@ -1,3 +1,4 @@
+import { companySignedInCookies } from "@reading-advantage/auth/company-identity";
 import { NextResponse } from "next/server";
 import { logStructuredError } from "@reading-advantage/utils/structured-error";
 
@@ -83,6 +84,9 @@ export async function GET(request: Request): Promise<NextResponse> {
       )),
     });
     expireHostCookie(response, SALES_TRANSACTION_COOKIE, secure);
+    for (const cookie of companySignedInCookies("sales")) {
+      response.headers.append("Set-Cookie", cookie);
+    }
     return response;
   } catch (error) {
     logStructuredError({

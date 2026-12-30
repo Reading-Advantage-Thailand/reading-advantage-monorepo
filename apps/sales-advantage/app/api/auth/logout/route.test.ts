@@ -87,5 +87,6 @@ describe("POST /api/auth/logout", () => {
     expect(response.headers.get("set-cookie")).toContain(
       "__Host-ra_sales_session=",
     );
+    expect(response.headers.get("set-cookie")).toContain("ra_sales_signed_out=1;");
   });
 });

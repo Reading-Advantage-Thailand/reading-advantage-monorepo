@@ -1,4 +1,5 @@
 import { handleLogout } from "@reading-advantage/api/routes/auth";
+import { companySignedOutCookie } from "@reading-advantage/auth/company-identity";
 import { logStructuredError } from "@reading-advantage/utils/structured-error";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
@@ -53,6 +54,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     if (token) await getSalesOidcClient().logout(token);
     const response = NextResponse.json({ success: true });
     expireSalesSessionCookie(response, publicOrigin.protocol === "https:");
+    response.headers.append("Set-Cookie", companySignedOutCookie("sales"));
     return response;
   } catch (error) {
     logStructuredError({ event: "sales_logout_error", error });

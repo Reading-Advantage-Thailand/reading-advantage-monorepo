@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { COMPANY_ACCOUNTS_URL } from "@reading-advantage/auth/public-url";
 import { useAuth } from "@reading-advantage/auth-client";
 import { trpc } from "@/lib/trpc";
 import { LoginForm } from "@/components/login-form";
@@ -11,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
+  Button,
 } from "@reading-advantage/ui";
 import { Badge } from "@reading-advantage/ui";
 import { BookOpen, Lock } from "lucide-react";
@@ -25,29 +27,24 @@ export default function HomePage() {
   const { data, isLoading, error } = trpc.sales.dashboard.useQuery(undefined, {
     enabled: isAuthenticated && !isForbidden,
   });
-  const messageKey =
-    signInError === "sso"
-      ? "errorSso"
-      : signInError === "forbidden"
-        ? "errorForbidden"
-        : null;
-
-  if (messageKey) {
+  if (signInError === "forbidden" || isForbidden) {
     return (
-      <>
-        <p role="alert" className="mx-auto mt-6 max-w-sm text-destructive">
-          {loginT(messageKey)}
+      <div className="mx-auto max-w-sm px-4 py-12 text-center">
+        <p role="alert" className="text-destructive">
+          {loginT("errorForbidden")}
         </p>
-        <LoginForm />
-      </>
+        <Button asChild className="mt-6">
+          <a href={COMPANY_ACCOUNTS_URL}>Reading Advantage Accounts</a>
+        </Button>
+      </div>
     );
   }
 
-  if (isForbidden) {
+  if (signInError === "sso") {
     return (
       <>
         <p role="alert" className="mx-auto mt-6 max-w-sm text-destructive">
-          {loginT("errorForbidden")}
+          {loginT("errorSso")}
         </p>
         <LoginForm />
       </>

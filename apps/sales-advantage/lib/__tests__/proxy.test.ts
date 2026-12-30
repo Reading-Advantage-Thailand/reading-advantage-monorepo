@@ -2,6 +2,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const introspect = vi.hoisted(() => vi.fn());
+
+vi.mock("../company-oidc", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../company-oidc")>()),
+  getSalesOidcClient: () => ({ introspect }),
+}));
+
 vi.mock("next-intl/middleware", () => ({
   default: () => () => NextResponse.next(),
 }));
@@ -120,5 +127,69 @@ describe("Sales browser proxy SSO redirects", () => {
     expect(Array.isArray(config.matcher)).toBe(true);
     expect(config.matcher[0]).toContain("api");
     expect(config.matcher[0]).toContain("\\.");
+  });
+});
+
+/** A top-level page load, as a browser sends it. */
+function pageLoad(pathname: string, cookie?: string): NextRequest {
+  return createRequest(pathname, cookie, { "sec-fetch-dest": "document" });
+}
+
+const SESSION = `${SALES_SESSION_COOKIE}=company-token`;
+
+describe("Sales one sign-in", () => {
+  beforeEach(() => {
+    process.env.SALES_AUTH_MODE = "company";
+    introspect.mockReset().mockResolvedValue({ identity: { roles: ["SALES_REP"] } });
+  });
+
+  afterEach(() => {
+    delete process.env.SALES_AUTH_MODE;
+  });
+
+  it.each(["/", "/th", "/th/lesson/1"])("starts the sign-in at once for %s", async (path) => {
+    const response = await proxy(pageLoad(path));
+    const location = new URL(response.headers.get("location")!);
+
+    expect(location.pathname).toBe("/api/auth/company/start");
+    expect(location.searchParams.get("returnTo")).toBe(path);
+  });
+
+  it("signs in again when the old session ended", async () => {
+    introspect.mockResolvedValue(null);
+    const response = await proxy(pageLoad("/th", SESSION));
+
+    expect(response.headers.get("location")).toContain("/api/auth/company/start");
+    expect(response.headers.get("set-cookie")).toContain(`${SALES_SESSION_COOKIE}=;`);
+  });
+
+  it("opens the page for a live session", async () => {
+    const response = await proxy(pageLoad("/th", SESSION));
+    expect(response.headers.get("location")).toBeNull();
+  });
+
+  it("shows the reason to a person without a role", async () => {
+    introspect.mockResolvedValue({ identity: { roles: [] } });
+    const response = await proxy(pageLoad("/th", SESSION));
+    expect(new URL(response.headers.get("location")!).search).toBe("?error=forbidden");
+  });
+
+  it.each(["/th?error=sso", "/th?error=forbidden"])("stays on %s", async (path) => {
+    const response = await proxy(pageLoad(path));
+    expect(response.headers.get("location")).toBeNull();
+  });
+
+  it("does not sign in again after sign-out", async () => {
+    const home = await proxy(pageLoad("/th", "ra_sales_signed_out=1"));
+    expect(home.headers.get("location")).toBeNull();
+
+    const protectedPage = await proxy(pageLoad("/th/module/1", "ra_sales_signed_out=1"));
+    expect(new URL(protectedPage.headers.get("location")!).pathname).toBe("/");
+  });
+
+  it("does not sign in by itself in legacy mode", async () => {
+    process.env.SALES_AUTH_MODE = "legacy-school";
+    const response = await proxy(pageLoad("/th"));
+    expect(response.headers.get("location")).toBeNull();
   });
 });

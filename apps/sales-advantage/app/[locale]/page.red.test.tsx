@@ -111,4 +111,16 @@ describe("Sales landing sign-in errors", () => {
       enabled: false,
     });
   });
+
+  it("gives a person without access a link to Accounts and no sign-in button", () => {
+    mocks.useSearchParams.mockReturnValue(new URLSearchParams("error=forbidden"));
+
+    render(<HomePage />);
+
+    expect(screen.getByRole("link", { name: "Reading Advantage Accounts" })).toHaveProperty(
+      "href",
+      "https://accounts.reading-advantage.com/",
+    );
+    expect(screen.queryByText("login-form")).toBeNull();
+  });
 });

@@ -85,5 +85,6 @@ describe("GET /api/auth/callback", () => {
     const cookies = response.headers.get("set-cookie") ?? "";
     expect(cookies).toContain("__Host-ra_sales_session=");
     expect(cookies).toContain("__Host-ra_sales_oidc_tx=");
+    expect(cookies).toContain("ra_sales_signed_in=1;");
   });
 });
