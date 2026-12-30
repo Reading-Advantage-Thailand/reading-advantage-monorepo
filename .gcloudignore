@@ -1,6 +1,6 @@
 .git
 .gitignore
-apps/*
+/apps/*
 !apps/accounting
 !apps/accounting/**
 !apps/accounting/scripts
@@ -15,7 +15,7 @@ apps/*
 !apps/accounts/**
 !apps/www-reading-advantage
 !apps/www-reading-advantage/**
-apps/www-reading-advantage/blog-videos/
+/apps/www-reading-advantage/blog-videos/
 !apps/reading-advantage
 !apps/reading-advantage/**
 !apps/primary-advantage
@@ -38,9 +38,9 @@ apps/www-reading-advantage/blog-videos/
 Backup_*.sql
 a.out
 daily-reports
-measure/*
-!measure/archive
-measure/archive/*
-!measure/archive/sales_advantage_golive_20260701
-measure/archive/sales_advantage_golive_20260701/*
-!measure/archive/sales_advantage_golive_20260701/curriculum-approval.json
+**/measure/*
+!/measure/archive
+/measure/archive/*
+!/measure/archive/sales_advantage_golive_20260701
+/measure/archive/sales_advantage_golive_20260701/*
+!/measure/archive/sales_advantage_golive_20260701/curriculum-approval.json

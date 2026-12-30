@@ -602,7 +602,7 @@ const APPROVAL_RECORD = "measure/archive/sales_advantage_golive_20260701/curricu
 function rulesWithoutMeasureRules(text) {
   return text
     .split(/\r?\n/)
-    .filter((line) => !/^!?measure\//.test(line.trim()))
+    .filter((line) => !/^!?(\*\*\/|\/)?measure\//.test(line.trim()))
     .join("\n");
 }
 
