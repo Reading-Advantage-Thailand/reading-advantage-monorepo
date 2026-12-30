@@ -1231,6 +1231,30 @@ describe("S: sales traffic source binding", () => {
     }
   });
 
+  it("S-34 every exclude rule with an inner slash is anchored", () => {
+    // gcloud applies `measure/*` at every depth; Git applies it at the root only.
+    const loose = rulesText()
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line !== "" && !line.startsWith("#") && !line.startsWith("!"))
+      .filter((line) => line.slice(0, -1).includes("/"))
+      .filter((line) => !line.startsWith("/") && !line.startsWith("**/"));
+    if (loose.length !== 0) throw new Error(`unanchored rules: ${loose.join(", ")}`);
+  });
+
+  it("S-35 nested measure and apps folders read as gcloud reads them", () => {
+    assertDisk();
+    const kept = inScopePaths(rulesText(), [
+      "apps/www-reading-advantage/measure/notes.md",
+      "apps/codecamp-advantage/measure/curriculum/course.md",
+      "packages/example/measure/notes.md",
+      "test-fixtures/example/apps/sales/src/client.ts",
+    ]);
+    if (kept.join(",") !== "test-fixtures/example/apps/sales/src/client.ts") {
+      throw new Error(`in scope: ${kept.join(", ")}`);
+    }
+  });
+
   it("S-32 every tracked link is outside the upload scope", () => {
     assertDisk();
     const index = spawnSync("git", ["ls-files", "-s", "-z"], {
