@@ -35,7 +35,7 @@ function expireSalesSessionCookie(
 /**
  * Revokes and clears the session selected by the explicit Sales auth mode.
  * @param request Same-origin browser logout request.
- * @returns Successful logout response with the active session cookie expired.
+ * @returns Logout response with the active session cookie expired, or 502 when Accounts did not confirm.
  */
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const publicOrigin = getPublicOrigin(request);
@@ -51,8 +51,22 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
 
     const token = readSalesCookie(request, SALES_SESSION_COOKIE);
-    if (token) await getSalesOidcClient().logout(token);
-    const response = NextResponse.json({ success: true });
+    let revocationFailed = false;
+    if (token) {
+      try {
+        if (!(await getSalesOidcClient().logout(token))) {
+          revocationFailed = true;
+          logStructuredError({ event: "sales_logout_revocation_failed" });
+        }
+      } catch (error) {
+        revocationFailed = true;
+        logStructuredError({ event: "sales_logout_revocation_error", error });
+      }
+    }
+    const response = NextResponse.json(
+      { success: !revocationFailed },
+      { status: revocationFailed ? 502 : 200 },
+    );
     expireSalesSessionCookie(response, publicOrigin.protocol === "https:");
     response.headers.append("Set-Cookie", companySignedOutCookie("sales"));
     return response;

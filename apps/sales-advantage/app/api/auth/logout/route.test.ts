@@ -89,4 +89,20 @@ describe("POST /api/auth/logout", () => {
     );
     expect(response.headers.get("set-cookie")).toContain("ra_sales_signed_out=1;");
   });
+
+  it.each([
+    ["throws", () => mocks.oidcLogout.mockRejectedValue(new Error("Accounts down"))],
+    ["refuses", () => mocks.oidcLogout.mockResolvedValue(false)],
+  ])("clears the local session when the Accounts logout %s", async (_case, fail) => {
+    fail();
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+    const response = await POST(request("__Host-ra_sales_session=company-token"));
+    const cookies = response.headers.getSetCookie().join("\n");
+
+    expect(response.status).toBe(502);
+    await expect(response.json()).resolves.toEqual({ success: false });
+    expect(cookies).toContain("__Host-ra_sales_session=;");
+    expect(cookies).toContain("ra_sales_signed_out=1;");
+  });
 });
