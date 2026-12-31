@@ -17,9 +17,11 @@ import {
 import { ActivityType } from "@/types/enum";
 import { calculateLevelAndCefrLevel } from "@/lib/utils";
 import { resolveXpAward } from "@/lib/authorization";
+import { isQuizXpPaid } from "@reading-advantage/domain/primary-lesson-attempts";
 
 /**
- * Records one completed activity with a server-derived XP award.
+ * Records one completed activity with a server-derived XP award. An article quiz that an earlier
+ * lesson attempt already paid is recorded and pays nothing.
  * @param articleId The article the activity belongs to.
  * @param type The completed activity type driving the award.
  * @param timer The elapsed study time in seconds.
@@ -97,6 +99,7 @@ export async function updateUserActivity(
 
   // Run the two writes in a Drizzle transaction (replaces Prisma $transaction([...]).
   await db.transaction(async (tx) => {
+    if (await isQuizXpPaid(tx, { schoolId: user.schoolId, studentId: user.id as string, articleId, activityType: type })) return;
     await tx.insert(xpLogs).values({
       userId: user.id as string,
       xpEarned: xpEarned,

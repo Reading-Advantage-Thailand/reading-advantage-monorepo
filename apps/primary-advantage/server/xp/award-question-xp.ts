@@ -13,6 +13,7 @@ import {
 } from '@reading-advantage/db';
 import { grantGpForXp } from "@reading-advantage/domain/primary-avatar";
 import { calculateLevelAndCefrLevel } from "@/lib/utils";
+import { isQuizXpPaid } from "@reading-advantage/domain/primary-lesson-attempts";
 
 /** A drizzle transaction of the app database, as passed to `db.transaction`. */
 export type QuestionXpTx = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -48,7 +49,8 @@ export type AwardQuestionXpInput = {
  * An already complete row (a double click) stays as it is and pays no second XP; with
  * `refreshDetails` its details are refreshed (a chapter MCQ retake resubmit shows the new
  * score) still with no second XP. A row that already has its XP log (a resubmit after a
- * retake) saves the new details and pays no second XP.
+ * retake) saves the new details and pays no second XP. So does a quiz that a restarted lesson
+ * attempt already paid.
  * @param tx The drizzle transaction.
  * @param input The user, the activity, the details, and the server-side award.
  * @returns The saved activity row id, `already-complete` for an existing complete row, or
@@ -95,6 +97,10 @@ export async function awardQuestionXp(
     return { status: "already-complete" };
   }
 
+
+  if (await isQuizXpPaid(tx, { schoolId: input.schoolId, studentId: input.userId, articleId: input.targetId, activityType: input.activityType })) {
+    return { status: "saved", activityId: userActivityRow.id };
+  }
 
   // The XP log is unique on the user, the row, and the type. A retake keeps the log on the
   // reopened row, so a resubmit finds it and pays nothing.

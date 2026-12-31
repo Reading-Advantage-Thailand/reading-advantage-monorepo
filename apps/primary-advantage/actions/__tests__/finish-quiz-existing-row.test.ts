@@ -138,3 +138,5 @@ describe("finishQuiz with an existing activity row", () => {
     (mod.db as unknown as Record<string, unknown>).insert = mocks.insert;
   });
 });
+
+vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({ isQuizXpPaid: vi.fn().mockResolvedValue(false) }));

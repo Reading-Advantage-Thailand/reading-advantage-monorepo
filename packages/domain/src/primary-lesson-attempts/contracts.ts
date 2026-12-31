@@ -70,3 +70,12 @@ export const restartLessonOutput = z.object({
   attemptNumber: z.number().int().nullable(),
 });
 export type RestartLessonOutput = z.infer<typeof restartLessonOutput>;
+
+/** Input of `isQuizXpPaid`: the school, the signed-in student, the article, and one article quiz type. */
+export const quizXpPaidInput = z.object({
+  schoolId: z.string().min(1),
+  studentId: z.string().min(1),
+  articleId: z.string().uuid(),
+  activityType: z.enum(["MC_QUESTION", "SA_QUESTION", "LA_QUESTION"]),
+});
+export type QuizXpPaidInput = { schoolId: string | null | undefined; studentId: string; articleId: string; activityType: string };
