@@ -41,6 +41,11 @@ export default async function RootLayout({
         <LocaleProvider locale={locale} messages={messages}>
           {children}
         </LocaleProvider>
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token":"9b24cdfe225a4afb8eb93a48ccfef735"}'
+        />
       </body>
     </html>
   );

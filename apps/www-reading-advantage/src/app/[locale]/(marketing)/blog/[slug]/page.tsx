@@ -162,7 +162,7 @@ async function BlogPost(props: Props) {
         title={post.title}
         description={`${post.author} • ${t("readingTime", { count: post.readingTime })}`}
         ctaButton={{
-          text: "Back to Blog",
+          text: effectiveLocale === "th" ? "กลับไปที่บล็อก" : "Back to Blog",
           href: "/blog",
           variant: "primary",
         }}

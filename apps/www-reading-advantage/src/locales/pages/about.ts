@@ -8,7 +8,7 @@ export const en = {
     },
     sections: {
         introduction: {
-            description: "Reading Advantage (Thailand) is a curriculum publisher based in Khon Kaen. We make printed workbooks and a digital twin, tagged to the Mastery Advantage knowledge graph. We were founded in January 2024 by Phikul Phookathin and Daniel Bo.",
+            description: "Reading Advantage (Thailand) is a curriculum publisher based in Khon Kaen. We make printed workbooks and a digital twin, tagged to the Mastery Advantage knowledge graph. We were founded in January 2024 by Phikul Phookathin and Daniel Bo. Phikul holds a master's degree in Educational Leadership. Daniel holds Harvard certificates in Leading Schools and Leading Learning.",
         },
         story: {
             title: "Our Story",
@@ -125,7 +125,7 @@ export const th = {
     },
     sections: {
         introduction: {
-            description: "Reading Advantage (Thailand) เป็นสำนักพิมพ์หลักสูตรที่ตั้งอยู่ในขอนแก่น เราผลิตแบบฝึกหัดเล่มพิมพ์และเวอร์ชันดิจิทัลที่เชื่อมกับกราฟความรู้ Mastery Advantage ก่อตั้งในเดือนมกราคม 2024 โดยพิกุล ภูกะฐิน และ Daniel Bo",
+            description: "Reading Advantage (Thailand) เป็นสำนักพิมพ์หลักสูตรที่ตั้งอยู่ในขอนแก่น เราผลิตแบบฝึกหัดเล่มพิมพ์และเวอร์ชันดิจิทัลที่เชื่อมกับกราฟความรู้ Mastery Advantage ก่อตั้งในเดือนมกราคม 2024 โดยพิกุล ภูกะฐิน และ Daniel Bo\nพิกุล ภูกะฐิน จบปริญญาโทด้านการบริหารการศึกษา จากวิทยาลัยบัณฑิตเอเชีย\nDaniel Bo มีประกาศนียบัตรหลักสูตร Leading Schools และ Leading Learning จาก Harvard",
         },
         story: {
             title: "เรื่องราวของเรา",
