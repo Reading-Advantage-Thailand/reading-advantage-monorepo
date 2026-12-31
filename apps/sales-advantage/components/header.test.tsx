@@ -28,6 +28,8 @@ vi.mock("./language-switcher", () => ({
   LanguageSwitcher: () => null,
 }));
 
+import en from "../messages/en.json";
+import th from "../messages/th.json";
 import { Header } from "./header";
 
 describe("Sales Header logout", () => {
@@ -46,5 +48,13 @@ describe("Sales Header logout", () => {
     await waitFor(() =>
       expect(screen.getByRole("alert").textContent).toBe("logoutError"),
     );
+  });
+
+  it("takes the text of the link to the other apps from the messages", () => {
+    render(<Header />);
+
+    expect(screen.getByRole("link", { name: "allApps" })).toBeTruthy();
+    expect(en.navigation).toMatchObject({ allApps: "All apps" });
+    expect(th.navigation).toMatchObject({ allApps: "แอปทั้งหมด" });
   });
 });

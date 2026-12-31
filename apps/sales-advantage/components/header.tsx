@@ -38,6 +38,7 @@ export function Header() {
       onSignOut={handleLogout}
       signOutLabel={t("logout")}
       appsHref={COMPANY_ACCOUNTS_URL}
+      appsLabel={t("allApps")}
     >
       {logoutError ? (
         <p role="alert" className="ra-header-notice">
