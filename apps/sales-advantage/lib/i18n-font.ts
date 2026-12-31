@@ -1,10 +1,7 @@
-import { Inter, Noto_Sans_Thai } from "next/font/google";
-
-const inter = Inter({ subsets: ["latin"] });
+import { Noto_Sans_Thai } from "next/font/google";
 
 const notoSansThai = Noto_Sans_Thai({
-  subsets: ["thai"],
-  weight: ["400", "700"],
+  subsets: ["latin", "thai"],
 });
 
 /**
@@ -12,8 +9,8 @@ const notoSansThai = Noto_Sans_Thai({
  * Thai font is always included because Thai content (chat tutor responses,
  * UI labels) appears on any locale page via next-intl.
  * @param _locale The current locale ("en" or "th").
- * @returns Space-separated CSS class names.
+ * @returns The CSS class of the font.
  */
 export function getBodyFontClass(_locale: string): string {
-  return `${inter.className} ${notoSansThai.className}`;
+  return notoSansThai.className;
 }

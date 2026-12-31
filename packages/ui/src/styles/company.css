@@ -66,6 +66,13 @@ html:root {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
+    min-width: 0;
+  }
+  .ra-nav a {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    min-height: 2rem;
   }
   .ra-header a:not(.ra-app-name) {
     color: hsl(var(--muted-foreground));
@@ -80,6 +87,7 @@ html:root {
     align-items: center;
     justify-content: flex-end;
     gap: 0.5rem 1rem;
+    min-width: 0;
     margin-left: auto;
   }
   .ra-language {
