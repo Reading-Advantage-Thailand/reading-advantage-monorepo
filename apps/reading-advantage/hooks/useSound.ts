@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 declare global {
   interface Window {
@@ -14,6 +14,16 @@ declare global {
  */
 export function useSound() {
   const ctxRef = useRef<AudioContext | null>(null);
+  const unmountedRef = useRef(false);
+
+  useEffect(() => {
+    unmountedRef.current = false;
+    return () => {
+      unmountedRef.current = true;
+      void ctxRef.current?.close();
+      ctxRef.current = null;
+    };
+  }, []);
 
   const playSynth = useCallback(
     (
@@ -26,6 +36,7 @@ export function useSound() {
         | "angry-grunt"
         | "cash-register",
     ) => {
+      if (unmountedRef.current) return;
       try {
         const AudioContextClass =
           window.AudioContext || window.webkitAudioContext;
@@ -110,8 +121,15 @@ export function useSound() {
       try {
         const audio = new Audio(`/games/sounds/${type}.mp3`);
         audio.volume = 0.5;
+        const release = () => {
+          audio.src = "";
+        };
+        audio.onended = release;
         const playback = audio.play();
-        void Promise.resolve(playback).catch(() => playSynth(type));
+        void Promise.resolve(playback).catch(() => {
+          release();
+          playSynth(type);
+        });
       } catch {
         playSynth(type);
       }

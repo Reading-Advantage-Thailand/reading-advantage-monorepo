@@ -166,14 +166,10 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
       setAudioLoadError(null);
       setAudioLoadProgress(0);
 
-      const cacheKey = new Date().getTime();
       // An absolute URL from article data is used unchanged.
-      let fullAudioUrl = effectiveAudioUrl.startsWith("http")
+      const fullAudioUrl = effectiveAudioUrl.startsWith("http")
         ? effectiveAudioUrl
         : resolveDemoMediaUrl(effectiveAudioUrl);
-
-      // Add cache buster
-      fullAudioUrl = `${fullAudioUrl}?v=${cacheKey}`;
 
       const audio = new Audio(fullAudioUrl);
       audio.preload = "auto"; // เปลี่ยนจาก metadata เป็น auto เพื่อโหลดทั้งหมด
@@ -276,6 +272,7 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
         audio.removeEventListener("ended", handleEnded);
         audio.removeEventListener("pause", handleAudioPause);
         audio.pause();
+        audio.src = "";
       };
     }
   }, [audioUrl, articleId, retryCount, timepoints.length]);
