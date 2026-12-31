@@ -48,11 +48,11 @@ async function settle(start: string): Promise<string | string[]> {
     );
     let next = res.headers.get("location");
     if (next === null) {
-      const [, , group] = path.split("/");
+      const [, locale, group] = path.split("/");
       const layout = LAYOUTS[group as keyof typeof LAYOUTS];
       if (!layout) return path;
       try {
-        await layout({ children: null });
+        await layout({ children: null, params: Promise.resolve({ locale }) });
         return path;
       } catch (error) {
         next = (error as { path?: string }).path ?? null;
