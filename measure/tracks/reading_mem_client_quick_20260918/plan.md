@@ -23,6 +23,8 @@ All file paths are relative to `apps/reading-advantage/` unless noted.
 
 ## Phase 3: Commit and closeout
 
+- [~] Merge `perf/reading-client-memory-20261231` at `f2b8640e2` after the lesson address changes.
+
 - [ ] Task: Commit and record
   - [ ] Commit subject (under 100 chars): `perf(reading): release audio buffers and reset game memory (track_id: reading_mem_client_quick_20260918)`
   - [ ] Attach the task summary with `git notes add`.
