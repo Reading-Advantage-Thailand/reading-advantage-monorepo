@@ -23,7 +23,8 @@ All file paths are relative to `apps/reading-advantage/` unless noted.
 
 ## Phase 3: Commit and closeout
 
-- [~] Merge `perf/reading-client-memory-20261231` at `f2b8640e2` after the lesson address changes.
+- [b] deferred:pm Merge `perf/reading-client-memory-20261231` at `f2b8640e2` after the lesson address changes.
+  - Reading passed the post-build type check and UTC Jest run (2,274 passed, 15 skipped). The two architecture checks below block the merge.
   - Run 3332: `072cb8f56` merged the reviewed branch without conflicts. The merge and the reviewed branch have identical patches.
   - ESLint found no errors and 22 warnings in the combined changes. The architecture suite failed its checkout name assertion at `architecture-reconciliation-cli.test.ts:225`.
   - The Reading build and the architecture type check passed. Policy v2 requires a baseline update for one import rename after the pin refresh at `53bf4df44`.
