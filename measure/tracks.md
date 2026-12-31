@@ -667,8 +667,8 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
   *Status: shelved, not done (PM 2026-11-27).*
 
-- [b] **Track: Keep the lesson address through the level test** *Link: [./tracks/reading_lesson_address_level_test_20261229/](./tracks/reading_lesson_address_level_test_20261229/)* deferred:pm
-- [b] **Track: Memory — Client Quick Wins** *Link: [./tracks/reading_mem_client_quick_20260918/](./tracks/reading_mem_client_quick_20260918/)* deferred:pm
+- [~] **Track: Keep the lesson address through the level test** *Link: [./tracks/reading_lesson_address_level_test_20261229/](./tracks/reading_lesson_address_level_test_20261229/)*
+- [~] **Track: Memory — Client Quick Wins** *Link: [./tracks/reading_mem_client_quick_20260918/](./tracks/reading_mem_client_quick_20260918/)*
   Release article audio buffers, stop the audio cache-buster, close the
   AudioContext, release per-sound Audio objects, reset the game store
   (audit item 8; C13, C14, C21).
