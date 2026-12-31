@@ -10,7 +10,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@reading-advantage/ui";
-import { Mic } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 import { buildSignInHref } from "@/lib/sign-in-href";
@@ -64,11 +63,10 @@ export function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-[80vh] items-center justify-center">
+    <div className="ra-center">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-center">
-            <Mic className="h-5 w-5 text-primary" />
+          <CardTitle className="text-xl">
             {t("title")}
           </CardTitle>
         </CardHeader>

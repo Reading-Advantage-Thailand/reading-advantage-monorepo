@@ -38,7 +38,7 @@ export default function ModulePage({
   if (error) {
     const locked = error.data?.code === "BAD_REQUEST";
     return (
-      <div className="mx-auto max-w-4xl p-8" role="alert">
+      <div className="mx-auto max-w-4xl px-4 py-8" role="alert">
         <Card>
           <CardHeader>
             <CardTitle>
@@ -57,14 +57,14 @@ export default function ModulePage({
 
   if (isLoading || !mod) {
     return (
-      <div className="mx-auto max-w-4xl p-8">
+      <div className="mx-auto max-w-4xl px-4 py-8">
         <div className="h-8 w-64 animate-pulse rounded bg-muted" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-4xl p-8">
+    <div className="mx-auto max-w-4xl px-4 py-8">
       <Link
         href="/"
         className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
@@ -73,7 +73,7 @@ export default function ModulePage({
       </Link>
       <div className="mb-8">
         <Badge variant="secondary">{mod.phase}</Badge>
-        <h1 className="mt-2 text-3xl font-bold">{mod.title}</h1>
+        <h1 className="mt-2 text-2xl font-semibold">{mod.title}</h1>
         <p className="mt-2 text-muted-foreground">{mod.description}</p>
       </div>
 
@@ -90,7 +90,7 @@ export default function ModulePage({
           const card = (
             <Card
               className={
-                locked ? "opacity-60" : "transition-shadow hover:shadow-md"
+                locked ? "opacity-60" : "transition-colors hover:border-primary"
               }
             >
               <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-3">
@@ -107,7 +107,7 @@ export default function ModulePage({
                   <CardTitle className="text-base">
                     {idx + 1}. {lesson.title}
                   </CardTitle>
-                  <CardDescription className="text-xs uppercase tracking-wide">
+                  <CardDescription className="text-xs">
                     {t(lesson.type)}
                   </CardDescription>
                 </div>

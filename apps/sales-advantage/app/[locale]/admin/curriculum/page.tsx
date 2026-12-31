@@ -30,14 +30,14 @@ export default function CurriculumPage() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl p-8">
+    <div className="mx-auto max-w-4xl px-4 py-8">
       <Link
         href="/admin"
         className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" /> {t("backToAdmin")}
       </Link>
-      <h1 className="mb-6 text-3xl font-bold">{t("curriculum")}</h1>
+      <h1 className="mb-6 text-2xl font-semibold">{t("curriculum")}</h1>
       {error ? (
         <p role="alert" className="text-sm text-destructive">
           {t("reportingUnavailable")}

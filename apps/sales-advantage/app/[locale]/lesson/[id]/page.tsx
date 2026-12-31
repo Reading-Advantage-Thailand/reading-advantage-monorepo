@@ -46,7 +46,7 @@ export default function LessonPage({
   if (error) {
     const locked = error.data?.code === "BAD_REQUEST";
     return (
-      <div className="mx-auto max-w-4xl p-8" role="alert">
+      <div className="mx-auto max-w-4xl px-4 py-8" role="alert">
         <Card>
           <CardHeader>
             <CardTitle>
@@ -65,14 +65,14 @@ export default function LessonPage({
 
   if (isLoading || !lesson) {
     return (
-      <div className="mx-auto max-w-4xl p-8">
+      <div className="mx-auto max-w-4xl px-4 py-8">
         <div className="h-8 w-64 animate-pulse rounded bg-muted" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-4xl p-8">
+    <div className="mx-auto max-w-4xl px-4 py-8">
       <Link
         href={`/module/${lesson.moduleSlug}`}
         className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
@@ -80,7 +80,7 @@ export default function LessonPage({
         <ArrowLeft className="h-4 w-4" /> {t("backToModule")}
       </Link>
       <div className="mb-6">
-        <h1 className="text-3xl font-bold">{lesson.title}</h1>
+        <h1 className="text-2xl font-semibold">{lesson.title}</h1>
       </div>
 
       {lesson.type === "theory" && (

@@ -22,7 +22,7 @@ export default function CreateRepPage() {
   const t = useTranslations("admin");
 
   return (
-    <div className="mx-auto max-w-md p-8">
+    <div className="mx-auto max-w-md px-4 py-8">
       <Link
         href="/admin"
         className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
