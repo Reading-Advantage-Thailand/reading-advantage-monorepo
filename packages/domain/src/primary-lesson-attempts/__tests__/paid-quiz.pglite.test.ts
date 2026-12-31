@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { randomUUID } from "node:crypto";
-import { articles, schools, userActivity, users, xpLogs } from "@reading-advantage/db/schema";
+import { eq } from "drizzle-orm";
+import { articles, primaryLessonAttempts, schools, userActivity, users, xpLogs } from "@reading-advantage/db/schema";
 import type { DB } from "@reading-advantage/db";
 import type { UserContext } from "@reading-advantage/auth";
 import { createTestDb } from "../../__tests__/helpers/testDb.js";
@@ -53,6 +54,42 @@ describe("isQuizXpPaid", () => {
     await h.db.transaction((tx) => closeAttemptInTx(tx as never, { schoolId, closedByUserId: studentId, input: { studentId, articleId, reason: "teacher_teach_again" } }));
 
     expect(await paid(studentId, articleId)).toBe(false);
+  });
+
+  it("gives one new award for each Teach again when the student has no open work", async () => {
+    const { studentId, articleId, user } = await paidQuiz();
+    const restart = () => restartLesson({ db: h.db as unknown as DB, user, input: { articleId } });
+    const teachAgain = () =>
+      h.db.transaction((tx) => closeAttemptInTx(tx as never, { schoolId, closedByUserId: studentId, input: { studentId, articleId, reason: "teacher_teach_again" } }));
+    const answerQuiz = async () => {
+      const activityId = randomUUID();
+      await h.db.insert(userActivity).values({ id: activityId, userId: studentId, activityType: "MC_QUESTION", targetId: articleId, completed: true });
+      if (!(await paid(studentId, articleId))) await h.db.insert(xpLogs).values({ userId: studentId, activityId, activityType: "MC_QUESTION", xpEarned: 10 });
+    };
+    const awards = async () => (await h.db.select().from(xpLogs).where(eq(xpLogs.userId, studentId))).length;
+    const attemptNumbers = async () =>
+      (await h.db.select().from(primaryLessonAttempts).where(eq(primaryLessonAttempts.studentId, studentId))).map((row) => row.attemptNumber).sort();
+
+    await restart();
+    await restart();
+    expect(await paid(studentId, articleId)).toBe(true);
+
+    expect(await teachAgain()).toEqual({ closed: false, attemptNumber: null });
+    await teachAgain();
+    expect(await paid(studentId, articleId)).toBe(false);
+    expect(await attemptNumbers()).toEqual([1]);
+
+    await answerQuiz();
+    await restart();
+    await answerQuiz();
+    expect(await awards()).toBe(2);
+    await restart();
+
+    await teachAgain();
+    await answerQuiz();
+    await restart();
+    await answerQuiz();
+    expect(await awards()).toBe(3);
   });
 
   it("is false for a type that is not an article quiz and for an id that is not a uuid", async () => {
