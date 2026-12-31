@@ -23,8 +23,12 @@ All file paths are relative to `apps/reading-advantage/` unless noted.
 
 ## Phase 3: Commit and closeout
 
-- [~] Merge `perf/reading-client-memory-20261231` at `f2b8640e2` after the lesson address changes.
-  - Reading passed the post-build type check and UTC Jest run (2,274 passed, 15 skipped). The two architecture checks below block the merge.
+- [b] deferred:pm Merge `perf/reading-client-memory-20261231` at `f2b8640e2` after the lesson address changes.
+  - Run 3332: ready for the orchestrator to push. Pin refresh and policy v2 passed after the reviewed rename at `f37ba2b35`. The cleanup tool kept the unused trial worktree because its branch has not merged.
+  - The unused trial branch `duel/d-3332-b` was `bdea915eb`.
+  - After the master merge at `e08955cd6`, Reading passed 2,274 tests and the type check. The six affected website suites passed 25 tests.
+  - The architecture CLI passed all six tests in `reading-advantage-monorepo` on both `e08955cd6` and `e2b7cbf49`.
+  - Earlier checks: Reading passed the post-build type check and UTC Jest run (2,274 passed, 15 skipped). The two architecture checks below failed before reconciliation and the named checkout test.
   - Run 3332: `072cb8f56` merged the reviewed branch without conflicts. The merge and the reviewed branch have identical patches.
   - ESLint found no errors and 22 warnings in the combined changes. The architecture suite failed its checkout name assertion at `architecture-reconciliation-cli.test.ts:225`.
   - The Reading build and the architecture type check passed. Policy v2 requires a baseline update for one import rename after the pin refresh at `53bf4df44`.
