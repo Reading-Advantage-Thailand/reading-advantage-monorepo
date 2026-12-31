@@ -85,7 +85,7 @@ export default function LessonPage({
 
       {lesson.type === "theory" && (
         <Card>
-          <CardContent className="prose prose-sm dark:prose-invert max-w-none pt-6">
+          <CardContent className="ra-text pt-6">
             <LessonContent content={lesson.content} />
             <div className="mt-6">
               {marked || lesson.completed ? (

@@ -53,7 +53,7 @@ export default function HomePage() {
 
   if (authLoading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="mx-auto max-w-6xl px-4 py-8">
         <div className="h-8 w-48 animate-pulse rounded bg-muted" />
       </div>
     );
@@ -65,7 +65,7 @@ export default function HomePage() {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-8" role="alert">
+      <div className="mx-auto max-w-6xl px-4 py-8" role="alert">
         <h1 className="text-2xl font-bold">{t("unavailableTitle")}</h1>
         <p className="mt-2 text-muted-foreground">
           {t("unavailableDescription")}
@@ -76,7 +76,7 @@ export default function HomePage() {
 
   if (isLoading || !data) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="mx-auto max-w-6xl px-4 py-8">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <div
@@ -107,7 +107,7 @@ export default function HomePage() {
       : t("noProgress");
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="mb-8">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="mt-2 text-muted-foreground">{dashboardSummary}</p>
