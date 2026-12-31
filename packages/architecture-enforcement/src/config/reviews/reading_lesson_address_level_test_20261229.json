@@ -1,0 +1,58 @@
+{
+  "role": "baseline-change",
+  "maker": "run-3332",
+  "reviewer": "ses-d324224f0ffe5p41whf5kilcsw",
+  "result": "accepted",
+  "reviewedCommit": "e08955cd6a5c0d0c9c81424362321f20e05a370c",
+  "v1ManifestSha256": "4c95113cfff50d9e92f0770e1f18ef7d195dd50b5201f108e90990771ca46ec0",
+  "v2Artifacts": [
+    {
+      "path": "packages/architecture-enforcement/src/config/ownership-map.v2.json",
+      "sha256": "361fe1a887d38f558032d9ef55198abc622af12c7cda5c201ce42fe648111677"
+    },
+    {
+      "path": "packages/architecture-enforcement/src/config/baselines/database.v2.json",
+      "sha256": "5db8611cd2b82c1bfe36cd13daf09846aec70e639bdc02b7ad63a9d5cfcfaaa0"
+    },
+    {
+      "path": "packages/architecture-enforcement/src/config/baselines/provider.v2.json",
+      "sha256": "3e2f22738f7b10d05b1183293a90411397cee3fe72ac4778aba6722c976f9eb0"
+    }
+  ],
+  "baselineAdditions": [],
+  "baselineRemovals": [],
+  "baselineRenames": [
+    {
+      "previous": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/reading-advantage/lib/lesson-address.ts",
+        "line": 1,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db/legacy-ids",
+        "resolvedTarget": "packages/db/src/legacy-reading-transform/ids.ts",
+        "semanticKey": "17c5964b26bfb3a4dde8bcd2f364f93e8ba0a43bde3a0d54fefdd289602e65a7",
+        "instanceKey": "f225e5c6de46919500f36fe3d8d9a5965fd767a2b22d004b57bb70f1a2198049",
+        "owner": "reading-advantage-platform",
+        "rationale": "Recorded for the Reading release source of 2026-12-28 (reading_master_source_20261228): database package imports in release code and its tests. Product imports move behind a shared package under reading_database_boundary_20261228."
+      },
+      "entry": {
+        "schemaVersion": 1,
+        "ruleId": "DATABASE_BOUNDARY",
+        "domain": "database",
+        "sourcePath": "apps/reading-advantage/lib/older-lesson-address.ts",
+        "line": 1,
+        "column": 1,
+        "evidenceKind": "static-import",
+        "importSpecifier": "@reading-advantage/db/legacy-ids",
+        "resolvedTarget": "packages/db/src/legacy-reading-transform/ids.ts",
+        "semanticKey": "17c5964b26bfb3a4dde8bcd2f364f93e8ba0a43bde3a0d54fefdd289602e65a7",
+        "instanceKey": "fbde7b750f3f1904c52f73cba7f187522e96f6a012e6709b8b3c12f492aa26d6",
+        "owner": "reading-advantage-platform",
+        "rationale": "Recorded for the Reading release source of 2026-12-28 (reading_master_source_20261228): database package imports in release code and its tests. Product imports move behind a shared package under reading_database_boundary_20261228."
+      }
+    }
+  ]
+}

@@ -27,7 +27,7 @@
     },
     {
       "path": "packages/architecture-enforcement/src/config/baselines/database.v2.json",
-      "sha256": "6a042c4578c94d7afd36320f9fdf00a22d81273b608ca02d1d6babf7114065d7"
+      "sha256": "5db8611cd2b82c1bfe36cd13daf09846aec70e639bdc02b7ad63a9d5cfcfaaa0"
     },
     {
       "path": "packages/architecture-enforcement/src/config/baselines/provider.v2.json",
@@ -36,19 +36,19 @@
   ],
   "analyzerImplementationTreeSha256": "97b110117c03ba46fa94fbbb0647b716d9c3ce8f8b5a00a41557973a24aded69",
   "implementationAndTestTreeSha256": "f5c0063e432549cfd5d76a4c6add273c75a0171aac876b9bc8232a3961c44f97",
-  "analyzerInputSnapshotSha256": "08f0c8f4a753db7bfe69a733ba93702e43401e3ec296ab95d702885d2568b437",
+  "analyzerInputSnapshotSha256": "c54990bf1053610babc6af39eae81e9fa158b071440a2fcb576dd3cc8a93aeff",
   "reportSha256s": [
-    "b8173243e3e7d5582bec92c3936e9150684d4b5b51c7306d125d6198f4bd0e53",
-    "b8173243e3e7d5582bec92c3936e9150684d4b5b51c7306d125d6198f4bd0e53"
+    "94e0d5a5fe1b84a9b2f01efee876971d7564d3f8cd4b5387e2fcc4303e18ae89",
+    "94e0d5a5fe1b84a9b2f01efee876971d7564d3f8cd4b5387e2fcc4303e18ae89"
   ],
-  "reviewSubjectSha256": "16294f9856899e665d5079d509e7d1fc362fed1b6759efd6717137adfcf0261e",
+  "reviewSubjectSha256": "373833462db1ff5d158b9fd0889906f333b4d59162fde59cab55da666696f036",
   "reviews": [
     {
       "role": "baseline-change",
-      "reviewer": "run-613",
+      "reviewer": "ses-d324224f0ffe5p41whf5kilcsw",
       "result": "accepted",
-      "evidencePath": "packages/architecture-enforcement/src/config/reviews/reading_master_source_20261228.json",
-      "evidenceSha256": "287897fd0df6e9404f89f9472f4b2353c9e0ee68f2c2ce429fed8d3a9b5719dc",
+      "evidencePath": "packages/architecture-enforcement/src/config/reviews/reading_lesson_address_level_test_20261229.json",
+      "evidenceSha256": "2905884335ae56c65fbe5a5e71b299a2bfaf8ad8930df925918d21c77b886ce5",
       "v1ManifestSha256": "4c95113cfff50d9e92f0770e1f18ef7d195dd50b5201f108e90990771ca46ec0",
       "v2Artifacts": [
         {
@@ -57,7 +57,7 @@
         },
         {
           "path": "packages/architecture-enforcement/src/config/baselines/database.v2.json",
-          "sha256": "6a042c4578c94d7afd36320f9fdf00a22d81273b608ca02d1d6babf7114065d7"
+          "sha256": "5db8611cd2b82c1bfe36cd13daf09846aec70e639bdc02b7ad63a9d5cfcfaaa0"
         },
         {
           "path": "packages/architecture-enforcement/src/config/baselines/provider.v2.json",
@@ -5104,21 +5104,6 @@
       "schemaVersion": 1,
       "ruleId": "DATABASE_BOUNDARY",
       "domain": "database",
-      "sourcePath": "apps/reading-advantage/lib/lesson-address.ts",
-      "line": 1,
-      "column": 1,
-      "evidenceKind": "static-import",
-      "importSpecifier": "@reading-advantage/db/legacy-ids",
-      "resolvedTarget": "packages/db/src/legacy-reading-transform/ids.ts",
-      "semanticKey": "17c5964b26bfb3a4dde8bcd2f364f93e8ba0a43bde3a0d54fefdd289602e65a7",
-      "instanceKey": "f225e5c6de46919500f36fe3d8d9a5965fd767a2b22d004b57bb70f1a2198049",
-      "owner": "reading-advantage-platform",
-      "rationale": "Recorded for the Reading release source of 2026-12-28 (reading_master_source_20261228): database package imports in release code and its tests. Product imports move behind a shared package under reading_database_boundary_20261228."
-    },
-    {
-      "schemaVersion": 1,
-      "ruleId": "DATABASE_BOUNDARY",
-      "domain": "database",
       "sourcePath": "apps/primary-advantage/app/[locale]/(student)/student/reedy/page.tsx",
       "line": 3,
       "column": 1,
@@ -5433,6 +5418,21 @@
       "instanceKey": "fb9dcceeadc9de06bcc1c8c5138749b5b01812231376ad62bc9f472ac5874708",
       "owner": "daniel",
       "rationale": "pre-existing debt of other tracks, baselined by D-11 on the v2 route (option 1, default taken, no PM answer in 20 min)"
+    },
+    {
+      "schemaVersion": 1,
+      "ruleId": "DATABASE_BOUNDARY",
+      "domain": "database",
+      "sourcePath": "apps/reading-advantage/lib/older-lesson-address.ts",
+      "line": 1,
+      "column": 1,
+      "evidenceKind": "static-import",
+      "importSpecifier": "@reading-advantage/db/legacy-ids",
+      "resolvedTarget": "packages/db/src/legacy-reading-transform/ids.ts",
+      "semanticKey": "17c5964b26bfb3a4dde8bcd2f364f93e8ba0a43bde3a0d54fefdd289602e65a7",
+      "instanceKey": "fbde7b750f3f1904c52f73cba7f187522e96f6a012e6709b8b3c12f492aa26d6",
+      "owner": "reading-advantage-platform",
+      "rationale": "Recorded for the Reading release source of 2026-12-28 (reading_master_source_20261228): database package imports in release code and its tests. Product imports move behind a shared package under reading_database_boundary_20261228."
     },
     {
       "schemaVersion": 1,
