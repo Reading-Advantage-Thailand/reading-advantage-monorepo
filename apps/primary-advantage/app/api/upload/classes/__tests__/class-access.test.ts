@@ -28,26 +28,19 @@ vi.mock("fs", async (importOriginal) => ({
   existsSync: mocks.existsSync,
   unlink: mocks.unlink,
 }));
-// The route reads its db handle from getTenantDB/getUnscopedDB in
-// @reading-advantage/domain, which import the shared client from this barrel.
-// The factory spreads the real schema so the tenant registry (which imports
-// its tables from this barrel) and the route (which imports from the /schema
-// submodule) share one table identity. The session mocks carry a schoolId,
-// so the TenantDB path with school enforcement is the one under test.
-vi.mock("@reading-advantage/db", async () => {
-  const schema = await import("@reading-advantage/db/schema");
-  return {
-    db: { select: mocks.select, insert: mocks.insert },
-    ...schema,
-    eq: vi.fn(() => ({})),
-    and: vi.fn(() => ({})),
-    inArray: vi.fn(() => ({})),
-    or: vi.fn(() => ({})),
-    ilike: vi.fn(() => ({})),
-    gt: vi.fn(() => ({})),
-    count: vi.fn(() => ({})),
-  };
-});
+// The real barrel stays, so the tenant registry and the route share one table identity and the
+// TenantDB path with school enforcement is under test. Only the client and the operators are fakes.
+vi.mock("@reading-advantage/db", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  db: { select: mocks.select, insert: mocks.insert },
+  eq: vi.fn(() => ({})),
+  and: vi.fn(() => ({})),
+  inArray: vi.fn(() => ({})),
+  or: vi.fn(() => ({})),
+  ilike: vi.fn(() => ({})),
+  gt: vi.fn(() => ({})),
+  count: vi.fn(() => ({})),
+}));
 
 import { POST } from "../route";
 

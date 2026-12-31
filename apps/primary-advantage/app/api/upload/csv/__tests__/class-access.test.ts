@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { NextRequest } from "next/server";
 
 const mocks = vi.hoisted(() => ({
+  tables: {} as Record<"classrooms" | "classroomStudents" | "users", unknown>,
   currentUser: vi.fn(),
   select: vi.fn(),
   insert: vi.fn(),
@@ -28,18 +29,14 @@ vi.mock("fs", async (importOriginal) => ({
   existsSync: mocks.existsSync,
   unlink: mocks.unlink,
 }));
-// The route reads its db handle from getTenantDB/getUnscopedDB in
-// @reading-advantage/domain, which import the shared client from this
-// barrel. The factory spreads the real schema so the tenant registry
-// (which imports its tables from this barrel) and the route (which
-// imports from the /schema submodule) share one table identity. The
-// TenantDB then classifies users as FLAT and enforces the session school
-// on the insert, which this suite relies on.
-vi.mock("@reading-advantage/db", async () => {
-  const schema = await import("@reading-advantage/db/schema");
+// The real barrel stays, so the tenant registry and the route share one table identity and the
+// TenantDB enforces the session school on the insert. Only the client and the operators are fakes.
+vi.mock("@reading-advantage/db", async (importOriginal) => {
+  const actual = await importOriginal<Record<string, unknown>>();
+  Object.assign(mocks.tables, { classrooms: actual.classrooms, classroomStudents: actual.classroomStudents, users: actual.users });
   return {
+    ...actual,
     db: { select: mocks.select, insert: mocks.insert },
-    ...schema,
     eq: vi.fn(() => ({})),
     and: vi.fn(() => ({})),
     inArray: vi.fn(() => ({})),
@@ -50,7 +47,6 @@ vi.mock("@reading-advantage/db", async () => {
   };
 });
 
-import { classrooms, classroomStudents, users } from "@reading-advantage/db/schema";
 import { POST } from "../route";
 
 const SESSION_SCHOOL = "00000000-0000-0000-0000-00000000000a";
@@ -97,9 +93,9 @@ function recordingInserts(): Write[] {
     });
     chain.returning = vi.fn(() =>
       Promise.resolve(
-        table === users
+        table === mocks.tables.users
           ? write.values.map((v) => ({ id: v.id }))
-          : table === classrooms
+          : table === mocks.tables.classrooms
             ? [{ id: "class-1", name: "Class A", schoolId: SESSION_SCHOOL }]
             : [],
       ),
@@ -163,6 +159,6 @@ describe("CSV upload class access", () => {
     const response = await POST(uploadRequest("students.csv"));
 
     expect(response.status).toBe(200);
-    expect(writes.find((write) => write.table === classroomStudents)?.values[0]).toMatchObject({ classroomId: "class-1" });
+    expect(writes.find((write) => write.table === mocks.tables.classroomStudents)?.values[0]).toMatchObject({ classroomId: "class-1" });
   });
 });

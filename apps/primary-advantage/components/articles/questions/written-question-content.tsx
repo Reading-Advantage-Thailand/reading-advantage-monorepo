@@ -234,6 +234,7 @@ function WrittenQuestionView({
   const locale = useLocale();
   const t = useTranslations("Question");
   const tc = useTranslations("Components");
+  const te = useTranslations("Error");
   const tfq = useTranslations("Question.LAQuestion.feedbackModal");
   const { isPreview, notSaved } = usePreviewSave();
 
@@ -284,6 +285,11 @@ function WrittenQuestionView({
         },
         activityType: config.activityType,
       }).then((res) => {
+        // A refused request (bad input or the limit) carries an error and no feedback.
+        if (res && "error" in res && res.error) {
+          toast.error(te("description"));
+          return;
+        }
         setFeedback(res as unknown as FeedbackData & SAQFeedback);
         setOpenModal(true);
       });

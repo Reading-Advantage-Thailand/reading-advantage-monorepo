@@ -47,7 +47,8 @@ export type AwardQuestionXpInput = {
  * and the user XP, level, and CEFR. A migrated `completed = false` row becomes complete.
  * An already complete row (a double click) stays as it is and pays no second XP; with
  * `refreshDetails` its details are refreshed (a chapter MCQ retake resubmit shows the new
- * score) still with no second XP.
+ * score) still with no second XP. A row that already has its XP log (a resubmit after a
+ * retake) saves the new details and pays no second XP.
  * @param tx The drizzle transaction.
  * @param input The user, the activity, the details, and the server-side award.
  * @returns The saved activity row id, `already-complete` for an existing complete row, or
@@ -73,7 +74,8 @@ export async function awardQuestionXp(
     completed: true,
   }).onConflictDoUpdate({
     target: [userActivity.userId, userActivity.activityType, userActivity.targetId],
-    set: { details: input.details, timer: input.timer, completed: true, updatedAt: new Date() },
+    // A reopened row counts on the day of its resubmit.
+    set: { details: input.details, timer: input.timer, completed: true, createdAt: new Date(), updatedAt: new Date() },
     setWhere: or(eq(userActivity.completed, false), isNull(userActivity.completed)),
   }).returning();
 
@@ -94,12 +96,16 @@ export async function awardQuestionXp(
   }
 
 
-  await tx.insert(xpLogs).values({
+  // The XP log is unique on the user, the row, and the type. A retake keeps the log on the
+  // reopened row, so a resubmit finds it and pays nothing.
+  const [xpLog] = await tx.insert(xpLogs).values({
     userId: input.userId,
     xpEarned: input.xpEarned,
     activityId: userActivityRow.id,
     activityType: input.activityType,
-  });
+  }).onConflictDoNothing().returning({ id: xpLogs.id });
+  if (!xpLog) return { status: "saved", activityId: userActivityRow.id };
+
   await grantGpForXp({ tx, schoolId: input.schoolId, userId: input.userId, sourceKey: `xp:${userActivityRow.id}`, activityType: input.activityType, xpEarned: input.xpEarned });
 
   // The XP total is added in SQL so a parallel award is not lost. The update locks the row, so

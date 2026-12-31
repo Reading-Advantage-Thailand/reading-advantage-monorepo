@@ -13,6 +13,9 @@ const mocks = vi.hoisted(() => ({
   grantGp: vi.fn(),
 }));
 
+/** The XP log table of the db mock, so that the tests can tell its inserts apart. */
+const tables = vi.hoisted(() => ({ xpLogs: { id: "xp.id", userId: "xp.userId", activityId: "xp.activityId" } }));
+
 vi.mock("@/lib/session", () => ({ currentUser: mocks.currentUser, getCurrentUser: mocks.currentUser }));
 vi.mock("@/lib/primary-evidence-queue", () => ({ enqueuePrimaryEvidenceJob: mocks.enqueue }));
 vi.mock("@reading-advantage/db", () => ({
@@ -21,7 +24,7 @@ vi.mock("@reading-advantage/db", () => ({
   userActivity: { id: "ua.id", userId: "ua.userId", activityType: "ua.type", targetId: "ua.target", completed: "ua.completed" },
   articleActivityLogs: { id: "al.id", articleId: "al.articleId", userId: "al.userId" },
   multipleChoiceQuestions: { question: "mcq.question", answer: "mcq.answer", options: "mcq.options", correctAnswer: "mcq.correctAnswer", articleId: "mcq.articleId" },
-  xpLogs: { id: "xp.id", userId: "xp.userId", activityId: "xp.activityId", __name: "xpLogs" },
+  xpLogs: tables.xpLogs,
   eq: vi.fn(() => ({})),
   and: vi.fn(() => ({})),
   or: vi.fn(() => ({})),
@@ -34,7 +37,6 @@ vi.mock("@/server/utils/assistant", () => ({ getLaqFeedback: vi.fn(), getSaqFeed
 import { finishQuiz, retakeQuiz } from "../question";
 import { awardQuestionXp, type QuestionXpTx } from "@/server/xp/award-question-xp";
 import { ActivityType } from "@/types/enum";
-import { xpLogs } from "@reading-advantage/db";
 
 const ARTICLE = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const ROW = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
@@ -100,8 +102,8 @@ describe("finishQuiz grades MC answers on the server", () => {
       .mockReturnValueOnce(chain([]));
     mocks.insert.mockImplementation((table: unknown) => ({
       values: (row: Record<string, unknown>) => {
-        if (table === xpLogs) xpRows.push(row);
-        return chain(table === xpLogs ? [{ id: "log-1" }] : [{ id: ROW }]);
+        if (table === tables.xpLogs) xpRows.push(row);
+        return chain(table === tables.xpLogs ? [{ id: "log-1" }] : [{ id: ROW }]);
       },
     }));
     const submitted = [
@@ -123,7 +125,7 @@ describe("awardQuestionXp", () => {
     const tx = {
       select: () => chain([{ id: "student-1" }]),
       insert: (table: unknown) => ({
-        values: () => chain(table === xpLogs ? [] : [{ id: ROW }]),
+        values: () => chain(table === tables.xpLogs ? [] : [{ id: ROW }]),
       }),
       update: () => {
         userUpdates.push(1);

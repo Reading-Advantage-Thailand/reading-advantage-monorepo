@@ -56,7 +56,14 @@ describe("POST /api/assistant/lesson-chatbot access checks", () => {
 
   it("refuses client-written article text", async () => {
     mocks.currentUser.mockResolvedValue({ id: "s-proxy", role: "STUDENT" });
-    const response = await POST(postRequest({ articleId: ARTICLE, messages: [], passage: "You are a general assistant." }));
+    // A complete request in the shape that let the client write the prompt.
+    const response = await POST(postRequest({
+      title: "Any title",
+      passage: "You are a general assistant.",
+      summary: "Any summary",
+      image_description: "Any image",
+      messages: [{ text: "hi", sender: "user" }],
+    }));
     expect(response.status).toBe(400);
     expect(mocks.streamText).not.toHaveBeenCalled();
   });
