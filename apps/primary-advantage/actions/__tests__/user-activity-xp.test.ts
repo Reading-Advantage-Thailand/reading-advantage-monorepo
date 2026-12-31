@@ -9,8 +9,6 @@ const mocks = vi.hoisted(() => ({
   transaction: vi.fn(),
 }));
 
-vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({ isQuizXpPaid: vi.fn().mockResolvedValue(false) }));
-
 vi.mock("@/lib/session", () => ({
   currentUser: mocks.currentUser,
   getCurrentUser: mocks.currentUser,

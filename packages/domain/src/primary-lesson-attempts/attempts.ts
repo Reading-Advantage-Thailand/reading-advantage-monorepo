@@ -9,12 +9,12 @@ import {
   primaryStudentLessonSteps,
   studentAssignments,
   userActivity,
-  users,
   xpLogs,
 } from "@reading-advantage/db/schema";
 import { assertCan, AuthError, type UserContext } from "@reading-advantage/auth";
 import { assertStudentRecordWriter } from "../primary-avatar/permissions.js";
 import { createTenantDB } from "../db-contract.js";
+import { lockLessonStudent } from "./student-lock.js";
 import {
   closeLessonAttemptInput,
   LESSON_ACTIVITY_TYPES,
@@ -42,8 +42,8 @@ export interface CloseAttemptParams {
 /**
  * Closes the current attempt of one student on one article inside an open transaction. It copies
  * the lesson rows into the history, deletes them, clears the flags, and resets the progress. XP
- * logs and `users.xp` stay. The student row is locked first, so two closes at the same time run
- * one after the other. The caller must authorize the user and run this inside a transaction.
+ * logs and `users.xp` stay. The student row is locked first, so a close runs after another close
+ * or a quiz award of the same student. The caller must authorize the user and run this inside a transaction.
  * A teacher's "Teach again" with no open work adds no attempt; it marks the closed activities as
  * reopened, so each quiz can pay one new award.
  * @param tx The open transaction.
@@ -54,7 +54,7 @@ export interface CloseAttemptParams {
 export async function closeAttemptInTx(tx: DB, params: CloseAttemptParams): Promise<CloseLessonAttemptOutput> {
   const input = closeLessonAttemptInput.parse(params.input);
   const now = params.now ?? new Date();
-  const [owner] = await tx.select({ schoolId: users.schoolId }).from(users).where(eq(users.id, input.studentId)).limit(1).for("update");
+  const owner = await lockLessonStudent(tx, input.studentId);
   if (!owner || owner.schoolId !== params.schoolId) throw new AuthError("The student is not in your school", "FORBIDDEN");
 
   const activities = await tx

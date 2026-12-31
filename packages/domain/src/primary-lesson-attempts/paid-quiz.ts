@@ -10,7 +10,7 @@ import { quizXpPaidInput, type QuizXpPaidInput } from "./contracts.js";
  * again" opens one new award, so only the attempts after the last one count, and activities that a
  * later "Teach again" marked as reopened do not count. A student without a school cannot close an
  * attempt, so nothing was paid before. The caller gives the signed-in student.
- * @param tx The open award transaction. Call this after the activity row is written.
+ * @param tx The open award transaction. Call `lockLessonStudent` first, then write the activity row, then call this.
  * @param input The student's school, the student, the article, and the quiz type.
  * @returns True when the quiz was paid in an earlier attempt.
  */

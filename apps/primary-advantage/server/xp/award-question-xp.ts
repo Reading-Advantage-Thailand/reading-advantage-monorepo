@@ -13,7 +13,7 @@ import {
 } from '@reading-advantage/db';
 import { grantGpForXp } from "@reading-advantage/domain/primary-avatar";
 import { calculateLevelAndCefrLevel } from "@/lib/utils";
-import { isQuizXpPaid } from "@reading-advantage/domain/primary-lesson-attempts";
+import { isQuizXpPaid, lockLessonStudent } from "@reading-advantage/domain/primary-lesson-attempts";
 
 /** A drizzle transaction of the app database, as passed to `db.transaction`. */
 export type QuestionXpTx = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -45,7 +45,8 @@ export type AwardQuestionXpInput = {
 /**
  * Saves one question answer and pays its XP in a single transaction: the activity row
  * (inserted once on the unique key of user, type, and target), the XP log, the GP grant,
- * and the user XP, level, and CEFR. A migrated `completed = false` row becomes complete.
+ * and the user XP, level, and CEFR. The transaction takes the lock of a lesson close first, so
+ * a close and this award run one after the other. A migrated `completed = false` row becomes complete.
  * An already complete row (a double click) stays as it is and pays no second XP; with
  * `refreshDetails` its details are refreshed (a chapter MCQ retake resubmit shows the new
  * score) still with no second XP. A row that already has its XP log (a resubmit after a
@@ -60,12 +61,7 @@ export async function awardQuestionXp(
   tx: QuestionXpTx,
   input: AwardQuestionXpInput,
 ): Promise<{ status: "saved"; activityId: string } | { status: "already-complete" } | null> {
-  const [userData] = await tx.select({ id: users.id })
-    .from(users)
-    .where(eq(users.id, input.userId))
-    .limit(1);
-
-  if (!userData) return null;
+  if (!(await lockLessonStudent(tx, input.userId))) return null;
 
   const [userActivityRow] = await tx.insert(userActivity).values({
     userId: input.userId,

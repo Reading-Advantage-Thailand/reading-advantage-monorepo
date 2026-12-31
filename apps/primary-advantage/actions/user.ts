@@ -17,16 +17,27 @@ import {
 import { ActivityType } from "@/types/enum";
 import { calculateLevelAndCefrLevel } from "@/lib/utils";
 import { resolveXpAward } from "@/lib/authorization";
-import { isQuizXpPaid } from "@reading-advantage/domain/primary-lesson-attempts";
+import { z } from "zod";
+
+/** Quiz types. Only the quiz actions save them and award their XP, after they grade the answers. */
+const QUIZ_TYPES: ReadonlySet<ActivityType> = new Set([
+  ActivityType.MC_QUESTION,
+  ActivityType.SA_QUESTION,
+  ActivityType.LA_QUESTION,
+  ActivityType.STORIES_MC_QUESTION,
+  ActivityType.STORIES_SA_QUESTION,
+  ActivityType.STORIES_LA_QUESTION,
+]);
+
+const activityTypeSchema = z.nativeEnum(ActivityType).refine((type) => !QUIZ_TYPES.has(type));
 
 /**
- * Records one completed activity with a server-derived XP award. An article quiz that an earlier
- * lesson attempt already paid is recorded and pays nothing.
+ * Records one completed activity that is not a quiz, with a server-derived XP award.
  * @param articleId The article the activity belongs to.
  * @param type The completed activity type driving the award.
  * @param timer The elapsed study time in seconds.
  * @param data The optional score and details payload.
- * @returns The write result.
+ * @returns The write result; an error for a quiz type or an unknown type.
  */
 export async function updateUserActivity(
   articleId: string,
@@ -45,6 +56,10 @@ export async function updateUserActivity(
 
   const preview = guardStudentAction(user, "update_user_activity");
   if (preview) return preview;
+
+  if (!activityTypeSchema.safeParse(type).success) {
+    return { error: "Invalid activity type" };
+  }
 
   const [userData] = await db.select({ xp: users.xp })
     .from(users)
@@ -99,7 +114,6 @@ export async function updateUserActivity(
 
   // Run the two writes in a Drizzle transaction (replaces Prisma $transaction([...]).
   await db.transaction(async (tx) => {
-    if (await isQuizXpPaid(tx, { schoolId: user.schoolId, studentId: user.id as string, articleId, activityType: type })) return;
     await tx.insert(xpLogs).values({
       userId: user.id as string,
       xpEarned: xpEarned,
