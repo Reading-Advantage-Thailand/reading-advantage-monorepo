@@ -7,7 +7,10 @@ const mocks = vi.hoisted(() => ({
   insert: vi.fn(),
   update: vi.fn(),
   transaction: vi.fn(),
+  isQuizXpPaid: vi.fn(),
 }));
+
+vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({ isQuizXpPaid: mocks.isQuizXpPaid }));
 
 vi.mock("@/lib/session", () => ({
   currentUser: mocks.currentUser,
@@ -94,7 +97,10 @@ function primeDb(userXp: number, capture: TxCapture) {
 }
 
 describe("updateUserActivity server XP authority", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.isQuizXpPaid.mockResolvedValue(false);
+  });
 
   it("awards the server table value, not the legacy client value", async () => {
     mocks.currentUser.mockResolvedValue({ id: "student-1", role: "STUDENT" });
@@ -134,13 +140,27 @@ describe("updateUserActivity server XP authority", () => {
     // After "Start again" the closed attempt left no user_activity row, so the existing-row lookup is empty.
     primeDb(158, capture);
 
-    const result = await updateUserActivity("article-1", ActivityType.MC_QUESTION, 30, {});
+    const result = await updateUserActivity("article-1", ActivityType.SENTENCE_FLASHCARDS, 30, {});
 
     expect(result).toEqual({ success: true });
     expect(mocks.insert).toHaveBeenCalledTimes(2);
     expect(capture.xpRows).toHaveLength(1);
-    expect(capture.xpRows[0]?.xpEarned).toBe(UserXpEarned.MCQuestion);
-    expect(capture.userRows[0]?.xp).toBe(158 + UserXpEarned.MCQuestion);
+    expect(capture.xpRows[0]?.xpEarned).toBe(UserXpEarned.SENTENCE_FLASHCARDS);
+    expect(capture.userRows[0]?.xp).toBe(158 + UserXpEarned.SENTENCE_FLASHCARDS);
+  });
+
+  it("pays no second XP for a quiz that an earlier attempt paid", async () => {
+    mocks.currentUser.mockResolvedValue({ id: "student-1", role: "STUDENT", schoolId: "school-1" });
+    mocks.isQuizXpPaid.mockResolvedValue(true);
+    const capture: TxCapture = { xpRows: [], userRows: [] };
+    primeDb(158, capture);
+
+    const result = await updateUserActivity("article-1", ActivityType.MC_QUESTION, 30, {});
+
+    expect(result).toEqual({ success: true });
+    expect(capture.xpRows).toHaveLength(0);
+    expect(capture.userRows).toHaveLength(0);
+    expect(mocks.isQuizXpPaid).toHaveBeenCalledWith(expect.anything(), { schoolId: "school-1", studentId: "student-1", articleId: "article-1", activityType: ActivityType.MC_QUESTION });
   });
 
   it("rejects anonymous callers without writing", async () => {

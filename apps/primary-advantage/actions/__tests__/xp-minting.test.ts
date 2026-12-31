@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   transaction: vi.fn(),
   enqueue: vi.fn(),
   grantGp: vi.fn(),
+  isQuizXpPaid: vi.fn(),
 }));
 
 /** The XP log table of the db mock, so that the tests can tell its inserts apart. */
@@ -32,6 +33,7 @@ vi.mock("@reading-advantage/db", () => ({
   sql: vi.fn(() => ({})),
 }));
 vi.mock("@reading-advantage/domain/primary-avatar", () => ({ grantGpForXp: mocks.grantGp }));
+vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({ isQuizXpPaid: mocks.isQuizXpPaid }));
 vi.mock("@/server/utils/assistant", () => ({ getLaqFeedback: vi.fn(), getSaqFeedback: vi.fn() }));
 
 import { finishQuiz, retakeQuiz } from "../question";
@@ -56,6 +58,7 @@ beforeEach(() => {
   mocks.delete.mockReturnValue(chain([{ id: ROW }]));
   mocks.enqueue.mockResolvedValue(true);
   mocks.grantGp.mockResolvedValue(0);
+  mocks.isQuizXpPaid.mockResolvedValue(false);
   mocks.transaction.mockImplementation(async (fn: (tx: unknown) => Promise<unknown>) =>
     fn({ select: mocks.select, insert: mocks.insert, update: mocks.update }),
   );
@@ -120,6 +123,33 @@ describe("finishQuiz grades MC answers on the server", () => {
 });
 
 describe("awardQuestionXp", () => {
+  it("saves the answer and pays nothing for a quiz that an earlier attempt paid", async () => {
+    mocks.isQuizXpPaid.mockResolvedValue(true);
+    const inserted: unknown[] = [];
+    const tx = {
+      select: () => chain([{ id: "student-1" }]),
+      insert: (table: unknown) => ({
+        values: () => {
+          inserted.push(table);
+          return chain([{ id: ROW }]);
+        },
+      }),
+      update: vi.fn(),
+    } as unknown as QuestionXpTx;
+    const result = await awardQuestionXp(tx, {
+      userId: "student-1",
+      schoolId: "s1",
+      activityType: ActivityType.MC_QUESTION,
+      targetId: ARTICLE,
+      details: {},
+      xpEarned: 5,
+    });
+    expect(result).toEqual({ status: "saved", activityId: ROW });
+    expect(inserted).toHaveLength(1);
+    expect(mocks.isQuizXpPaid).toHaveBeenCalledWith(tx, { schoolId: "s1", studentId: "student-1", articleId: ARTICLE, activityType: ActivityType.MC_QUESTION });
+    expect(mocks.grantGp).not.toHaveBeenCalled();
+  });
+
   it("refuses a second award for the same user, type, and target", async () => {
     const userUpdates: unknown[] = [];
     const tx = {
