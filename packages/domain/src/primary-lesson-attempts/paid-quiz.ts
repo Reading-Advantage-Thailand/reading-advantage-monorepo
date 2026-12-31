@@ -7,8 +7,9 @@ import { quizXpPaidInput, type QuizXpPaidInput } from "./contracts.js";
 /**
  * Tells whether a closed attempt of the student already paid the XP of this article quiz. A close
  * moves the activity rows into the attempt history and keeps their XP logs. A teacher's "Teach
- * again" opens one new award, so only the attempts after the last one count. A student without a
- * school cannot close an attempt, so nothing was paid before. The caller gives the signed-in student.
+ * again" opens one new award, so only the attempts after the last one count, and activities that a
+ * later "Teach again" marked as reopened do not count. A student without a school cannot close an
+ * attempt, so nothing was paid before. The caller gives the signed-in student.
  * @param tx The open award transaction. Call this after the activity row is written.
  * @param input The student's school, the student, the article, and the quiz type.
  * @returns True when the quiz was paid in an earlier attempt.
@@ -35,6 +36,7 @@ export async function isQuizXpPaid(tx: Pick<DB, "select">, input: QuizXpPaidInpu
         eq(xpLogs.activityType, activityType),
         eq(primaryLessonAttempts.articleId, articleId),
         sql`${primaryLessonAttempts.attemptNumber} > coalesce((select max(t.attempt_number) from primary_lesson_attempts t where t.student_id = ${studentId} and t.article_id = ${articleId} and t.close_reason = 'teacher_teach_again'), 0)`,
+        sql`not ${primaryLessonAttempts.activities} @> jsonb_build_array(jsonb_build_object('id', ${xpLogs.activityId}, 'quizReopened', true))`,
       ),
     )
     .limit(1);
