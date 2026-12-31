@@ -27,6 +27,7 @@ describe('useSound', () => {
   class FakeAudioContext {
     currentTime = 0;
     destination = {};
+    close = jest.fn(async () => undefined);
 
     createOscillator() {
       lastOscillator = {

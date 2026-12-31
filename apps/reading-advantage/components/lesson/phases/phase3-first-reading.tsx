@@ -79,9 +79,6 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
   // Generate storage key for this specific article and user
   const completionStorageKey = `phase3_completed_${userId}_${articleId}`;
 
-  // Create cache busting key
-  const cacheKey = useMemo(() => Date.now(), [articleId]);
-
   // Load completion status from localStorage on component mount
   useEffect(() => {
     const savedCompletionStatus = localStorage.getItem(completionStorageKey);
@@ -134,7 +131,7 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
 
       // เพิ่มการตรวจสอบ URL format
       if (!fullAudioUrl.startsWith("http")) {
-        fullAudioUrl = getGcsTtsAudioUrl(sourceAudio, cacheKey);
+        fullAudioUrl = getGcsTtsAudioUrl(sourceAudio);
       }
 
       const audio = new Audio(fullAudioUrl);
@@ -259,9 +256,10 @@ const Phase3FirstReading: React.FC<Phase3FirstReadingProps> = ({
         audio.removeEventListener("ended", handleEnded);
         audio.removeEventListener("pause", handlePause);
         audio.pause();
+        audio.src = "";
       };
     }
-  }, [audioUrl, articleId, cacheKey, article, retryCount]);
+  }, [audioUrl, articleId, article, retryCount]);
 
   useEffect(() => {
     // Only mark as complete when audio has finished reading the last sentence

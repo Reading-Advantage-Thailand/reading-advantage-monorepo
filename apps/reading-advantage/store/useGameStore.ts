@@ -42,9 +42,10 @@ export interface GameState {
   addMana: (amount: number) => void;
   spendMana: (amount: number) => void;
   endGame: () => void;
+  resetStore: () => void;
 }
 
-export const useGameStore = create<GameState>((set) => ({
+export const useGameStore = create<GameState>((set, _get, store) => ({
   vocabulary: [],
   score: 0,
   castles: { ...DEFAULT_CASTLES },
@@ -109,4 +110,5 @@ export const useGameStore = create<GameState>((set) => ({
   spendMana: (amount) =>
     set((state) => ({ mana: Math.max(0, state.mana - amount) })),
   endGame: () => set({ status: "game-over" }),
+  resetStore: () => set(store.getInitialState(), true),
 }));
