@@ -9,8 +9,8 @@ jest.mock("@/locales/client", () => ({
   useCurrentLocale: () => "en",
 }));
 jest.mock("@/store/useGameStore", () => ({
-  useGameStore: (selector: (state: { setVocabulary: jest.Mock }) => unknown) =>
-    selector({ setVocabulary: jest.fn() }),
+  useGameStore: (selector: (state: { setVocabulary: jest.Mock; quitGame: jest.Mock }) => unknown) =>
+    selector({ setVocabulary: jest.fn(), quitGame: jest.fn() }),
 }));
 jest.mock("next/image", () => ({
   __esModule: true,

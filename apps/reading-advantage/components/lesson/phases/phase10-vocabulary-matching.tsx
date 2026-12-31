@@ -162,6 +162,7 @@ const Phase10VocabularyMatching: React.FC<Phase10VocabularyMatchingProps> = ({
   // Magic Defense Store Helper
   const setStoreVocabulary = useGameStore((state) => state.setVocabulary);
   const resetStore = useGameStore((state) => state.resetStore);
+  const quitGame = useGameStore((state) => state.quitGame);
   useEffect(() => resetStore, [resetStore]);
 
   // Buffer onCompleteChange to avoid re-triggering effect
@@ -280,6 +281,7 @@ const Phase10VocabularyMatching: React.FC<Phase10VocabularyMatchingProps> = ({
 
   const handlePlayGame = (gameId: GameId) => {
     if (gameId === "magic-defense") {
+      quitGame();
       setStoreVocabulary(lessonVocabulary);
     }
     setActiveGame(gameId);
