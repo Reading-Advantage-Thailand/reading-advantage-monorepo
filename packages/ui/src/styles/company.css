@@ -1,0 +1,283 @@
+/* One calm look for the company apps: Accounts, Accounting, CodeCamp, Marketing and Sales. */
+@import "@fontsource-variable/noto-sans-thai/wght.css";
+@layer theme, base, components, utilities;
+
+/* HSL channels, so that the Tailwind themes of the apps can use hsl(var(--name)). */
+html:root {
+  color-scheme: light;
+  --background: 220 14% 97%;
+  --foreground: 214 22% 16%;
+  --card: 0 0% 100%;
+  --card-foreground: 214 22% 16%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 214 22% 16%;
+  --primary: 213 67% 34%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 13% 93%;
+  --secondary-foreground: 214 22% 16%;
+  --muted: 220 13% 94%;
+  --muted-foreground: 215 12% 39%;
+  --accent: 214 45% 94%;
+  --accent-foreground: 213 67% 26%;
+  --destructive: 4 76% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 217 15% 87%;
+  --input: 217 15% 78%;
+  --ring: 213 67% 40%;
+  --radius: 0.375rem;
+  --ra-font: "Noto Sans Thai Variable", "Noto Sans Thai", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--ra-font);
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  .ra-header {
+    background: hsl(var(--card));
+    border-bottom: 1px solid hsl(var(--border));
+    font-size: 0.875rem;
+  }
+  .ra-header-inner {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    max-width: 72rem;
+    min-height: 3.5rem;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+  }
+  .ra-app-name {
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ra-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .ra-header a:not(.ra-app-name) {
+    color: hsl(var(--muted-foreground));
+    text-decoration: none;
+  }
+  .ra-header a:hover {
+    color: hsl(var(--foreground));
+  }
+  .ra-header-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem 1rem;
+    margin-left: auto;
+  }
+  .ra-language {
+    display: flex;
+    gap: 0.125rem;
+  }
+  .ra-language button,
+  .ra-menu summary,
+  .ra-menu-panel button {
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .ra-language button {
+    min-width: 2.25rem;
+    min-height: 2rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .ra-language button[aria-current="true"] {
+    background: hsl(var(--secondary));
+    color: hsl(var(--foreground));
+    font-weight: 600;
+  }
+  .ra-menu {
+    position: relative;
+  }
+  .ra-menu summary {
+    display: block;
+    max-width: 14rem;
+    padding: 0.25rem 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 1px solid hsl(var(--border));
+  }
+  .ra-menu summary::after {
+    content: " ▾";
+    color: hsl(var(--muted-foreground));
+  }
+  .ra-menu-panel {
+    position: absolute;
+    right: 0;
+    z-index: 60;
+    min-width: 10rem;
+    margin-top: 0.25rem;
+    padding: 0.25rem;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+  }
+  .ra-menu-panel button {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+  .ra-menu-panel button:hover {
+    background: hsl(var(--secondary));
+  }
+  .ra-header :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .ra-header-notice {
+    margin: 0;
+    color: hsl(var(--destructive));
+  }
+
+  /* A single card in the middle of the page: sign-in and refusal pages. */
+  .ra-center {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 3rem 1rem;
+  }
+  .ra-signin {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 24rem;
+    padding: 1.5rem;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+  }
+  .ra-signin h1 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .ra-signin p {
+    margin: 0;
+  }
+}
+
+/* Bare elements, for the apps that do not use Tailwind. Put class "ra-plain" on <body>. */
+@layer base {
+  .ra-plain {
+    font-size: 0.9375rem;
+  }
+  .ra-plain h1,
+  .ra-plain h2,
+  .ra-plain h3 {
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .ra-plain h1 {
+    font-size: 1.5rem;
+  }
+  .ra-plain h2 {
+    font-size: 1.125rem;
+  }
+  .ra-plain h3 {
+    font-size: 1rem;
+  }
+  .ra-plain p {
+    margin: 0 0 0.75rem;
+  }
+  .ra-plain a {
+    color: hsl(var(--primary));
+  }
+  .ra-plain input:not([type="checkbox"], [type="radio"]),
+  .ra-plain select,
+  .ra-plain textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.625rem;
+    background: hsl(var(--card));
+    color: inherit;
+    font: inherit;
+    border: 1px solid hsl(var(--input));
+    border-radius: var(--radius);
+  }
+  .ra-plain button:not(.ra-header button) {
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    background: hsl(var(--card));
+    color: inherit;
+    font: inherit;
+    border: 1px solid hsl(var(--input));
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .ra-plain button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .ra-plain :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .ra-plain table {
+    width: 100%;
+    border-collapse: collapse;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+  .ra-plain th,
+  .ra-plain td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .ra-plain th {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .ra-plain button.ra-primary,
+  .ra-plain a.ra-primary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid hsl(var(--primary));
+    border-radius: var(--radius);
+  }
+}
+
+@media print {
+  .ra-header {
+    display: none;
+  }
+}

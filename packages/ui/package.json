@@ -14,10 +14,17 @@
     "./client": {
       "types": "./dist/client.d.ts",
       "import": "./dist/client.js"
-    }
+    },
+    "./company-header": {
+      "types": "./dist/company-header.d.ts",
+      "import": "./dist/company-header.js"
+    },
+    "./company.css": "./src/styles/company.css",
+    "./company-tailwind.css": "./src/styles/company-tailwind.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "src/styles"
   ],
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json --emitDeclarationOnly",
@@ -26,6 +33,7 @@
     "lint": "eslint src/"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-thai": "^5.2.8",
     "@reading-advantage/utils": "workspace:*",
     "@radix-ui/react-alert-dialog": "catalog:",
     "@radix-ui/react-avatar": "catalog:",
