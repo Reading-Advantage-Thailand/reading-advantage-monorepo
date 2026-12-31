@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   enqueue: vi.fn(),
   grantGp: vi.fn(),
   isQuizXpPaid: vi.fn(),
+  lockLessonStudent: vi.fn(),
 }));
 
 /** The XP log table of the db mock, so that the tests can tell its inserts apart. */
@@ -33,7 +34,7 @@ vi.mock("@reading-advantage/db", () => ({
   sql: vi.fn(() => ({})),
 }));
 vi.mock("@reading-advantage/domain/primary-avatar", () => ({ grantGpForXp: mocks.grantGp }));
-vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({ isQuizXpPaid: mocks.isQuizXpPaid }));
+vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({ isQuizXpPaid: mocks.isQuizXpPaid, lockLessonStudent: mocks.lockLessonStudent }));
 vi.mock("@/server/utils/assistant", () => ({ getLaqFeedback: vi.fn(), getSaqFeedback: vi.fn() }));
 
 import { finishQuiz, retakeQuiz } from "../question";
@@ -59,6 +60,7 @@ beforeEach(() => {
   mocks.enqueue.mockResolvedValue(true);
   mocks.grantGp.mockResolvedValue(0);
   mocks.isQuizXpPaid.mockResolvedValue(false);
+  mocks.lockLessonStudent.mockImplementation(async (tx: any) => (await tx.select().from().where().limit(1))[0]);
   mocks.transaction.mockImplementation(async (fn: (tx: unknown) => Promise<unknown>) =>
     fn({ select: mocks.select, insert: mocks.insert, update: mocks.update }),
   );
@@ -173,5 +175,38 @@ describe("awardQuestionXp", () => {
     expect(result).toEqual({ status: "saved", activityId: ROW });
     expect(mocks.grantGp).not.toHaveBeenCalled();
     expect(userUpdates).toHaveLength(0);
+  });
+});
+
+describe("awardQuestionXp and a lesson close", () => {
+  const input = { userId: "student-1", schoolId: "s1", activityType: ActivityType.MC_QUESTION, targetId: ARTICLE, details: {}, xpEarned: 5 };
+
+  it("takes the lock of a lesson close before the first write", async () => {
+    const steps: string[] = [];
+    mocks.lockLessonStudent.mockImplementation(async () => {
+      steps.push("lock");
+      return { schoolId: "s1" };
+    });
+    const tx = {
+      select: () => chain([{ id: "student-1" }]),
+      insert: () => ({
+        values: () => {
+          steps.push("insert");
+          return chain([{ id: ROW }]);
+        },
+      }),
+      update: () => chain([{ xp: 10 }]),
+    } as unknown as QuestionXpTx;
+    await awardQuestionXp(tx, input);
+    expect(steps).toEqual(["lock", "insert", "insert"]);
+    expect(mocks.lockLessonStudent).toHaveBeenCalledWith(tx, "student-1");
+  });
+
+  it("writes nothing when the student is gone", async () => {
+    mocks.lockLessonStudent.mockResolvedValue(undefined);
+    const insert = vi.fn();
+    const tx = { select: () => chain([]), insert, update: vi.fn() } as unknown as QuestionXpTx;
+    expect(await awardQuestionXp(tx, input)).toBeNull();
+    expect(insert).not.toHaveBeenCalled();
   });
 });

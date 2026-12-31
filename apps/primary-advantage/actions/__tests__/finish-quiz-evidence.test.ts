@@ -25,7 +25,10 @@ vi.mock("@reading-advantage/db", () => ({
   isNull: vi.fn(() => ({})),
   sql: vi.fn(() => ({})),
 }));
-vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({ isQuizXpPaid: vi.fn().mockResolvedValue(false) }));
+vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({
+  isQuizXpPaid: vi.fn().mockResolvedValue(false),
+  lockLessonStudent: async (tx: any) => (await tx.select().from().where().limit(1))[0],
+}));
 vi.mock("@reading-advantage/domain/primary-avatar", () => ({ grantGpForXp: vi.fn().mockResolvedValue(0) }));
 vi.mock("@/server/utils/assistant", () => ({ getLaqFeedback: vi.fn(), getSaqFeedback: vi.fn() }));
 

@@ -139,4 +139,7 @@ describe("finishQuiz with an existing activity row", () => {
   });
 });
 
-vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({ isQuizXpPaid: vi.fn().mockResolvedValue(false) }));
+vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({
+  isQuizXpPaid: vi.fn().mockResolvedValue(false),
+  lockLessonStudent: async (tx: any) => (await tx.select().from().where().limit(1))[0],
+}));

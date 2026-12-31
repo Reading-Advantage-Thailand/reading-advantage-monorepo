@@ -1,7 +1,10 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({ isQuizXpPaid: vi.fn().mockResolvedValue(false) }));
+vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({
+  isQuizXpPaid: vi.fn().mockResolvedValue(false),
+  lockLessonStudent: async (tx: any) => (await tx.select().from().where().limit(1))[0],
+}));
 vi.mock("@reading-advantage/domain/primary-avatar", () => ({ grantGpForXp: vi.fn() }));
 
 import { awardQuestionXp, type QuestionXpTx } from "../award-question-xp";
