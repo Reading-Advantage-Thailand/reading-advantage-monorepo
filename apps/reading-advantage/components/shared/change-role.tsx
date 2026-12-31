@@ -25,6 +25,7 @@ enum Role {
 }
 
 type Props = {
+  destination?: string;
   userId: string;
   userRole: string; // Changed from Role to string for broader compatibility
   className?: string;
@@ -42,7 +43,7 @@ const ROLE_COLOR_CLASSES: Record<string, { idle: string; selected: string }> = {
   },
 };
 
-export default function ChangeRole({ userId, userRole, className }: Props) {
+export default function ChangeRole({ userId, userRole, className, destination = "/level" }: Props) {
   const roles: Array<{
     title: string;
     description: string;
@@ -110,7 +111,7 @@ export default function ChangeRole({ userId, userRole, className }: Props) {
 
       // Redirect to appropriate page based on role
       if (selectedRole === Role.STUDENT) {
-        router.push("/level");
+        router.push(destination);
       } else if (selectedRole === Role.TEACHER) {
         router.push("/teacher/my-classes");
       } else if (selectedRole === Role.ADMIN) {

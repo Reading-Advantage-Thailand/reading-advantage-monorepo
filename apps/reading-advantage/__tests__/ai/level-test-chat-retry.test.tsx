@@ -32,7 +32,7 @@ const retry = () =>
 
 async function renderChat() {
   await act(async () => {
-    render(<LevelTestChat />);
+    render(<LevelTestChat destination="/student/read" />);
   });
 }
 

@@ -66,7 +66,7 @@ const SKIP_TIMEOUT_MS = 15000; // 15 seconds before showing skip button
 const MAX_SKIPS_BEFORE_WARNING = 3; // Warn user after 3 skips
 const MAX_SKIPS_BEFORE_END = 5; // End test early after 5 skips
 
-export default function LevelTestChat() {
+export default function LevelTestChat({ destination }: { destination: string }) {
   const t = useScopedI18n("components.levelTestChat");
   const tWidget = useScopedI18n("components.widgetShell");
   const router = useRouter();
@@ -339,7 +339,7 @@ export default function LevelTestChat() {
         description: t("toast.successUpdateDescription"),
       });
       // Force refresh before navigation to ensure middleware sees new level
-      router.push("/student/read");
+      router.push(destination);
       router.refresh();
       return;
     }
@@ -352,7 +352,7 @@ export default function LevelTestChat() {
           description: t("toast.successUpdateDescription"),
         });
         // Force refresh before navigation to ensure middleware sees new level
-        router.push("/student/read");
+        router.push(destination);
         router.refresh();
       }
     }
