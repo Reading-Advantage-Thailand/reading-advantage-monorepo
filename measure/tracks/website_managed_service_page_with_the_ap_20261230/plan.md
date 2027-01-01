@@ -5,6 +5,10 @@ Added by the PM on 2026-12-30.
 ## Phase 1
 
 - [~] Release English and Thai lines 1–35 only. Check all three pages and report to PR. Exclude the Sofa story.
+  - Evidence: `65cabcee2`. All 70 strings matched. Types, lint, build, pin checks, 124 targeted tests and 48 photo tests passed.
+  - Exception: `ff16483b2` reproduced the same three Primary failures. The fixture retains four old alt strings and four preview labels. The hash check counts 531 lines from local master to origin/master. This change adds none.
+  - All 22 images loaded and matched clean master and production byte for byte. Chinese rendering matched production at 390 and 1280 px.
+  - Rollback: Cloudflare Pages `ra-www` deployment `b9fa1453-30fd-4231-a675-d0e27cb109d6` (`e2b7cbf`).
 - [b] deferred:public The Chinese page still offers full English department outsourcing. Should we replace that offer with teacher placement, training and observation? Recommendation: approve the exact Chinese text before release.
   - PR, run 3416: `advantage-pr/measure/tracks/managed_service_page_20261222/plan.md` task 1.4 records Daniel's approval on 2026-12-23 at 13:07. It covers English and Thai lines 1–35 in `page-text.md` v1.1.
   - Task 1.5 lists `zh.json`. Tasks 1.6 and 1.9 request checks after release. None records approval of the exact Chinese text.
