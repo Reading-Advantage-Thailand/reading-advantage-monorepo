@@ -508,8 +508,13 @@ export async function getUserLessonProgress(
       )
       .limit(1);
 
+    // Return the empty first-step progress before the first save, like getStandaloneLessonProgress.
     if (!userLessonProgress) {
-      throw new Error("User lesson progress not found");
+      return {
+        progress: 0,
+        timeSpent: 0,
+        isCompleted: false,
+      };
     }
 
     return userLessonProgress;
