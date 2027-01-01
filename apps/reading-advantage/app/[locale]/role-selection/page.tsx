@@ -5,8 +5,15 @@ import { Role } from "@/lib/enums";
 import React from "react";
 import { SessionSyncRedirect } from "@/components/session-sync-redirect";
 
-export default async function FirstRoleSelectionPage() {
+import { lessonDestination } from "@/lib/lesson-address";
+
+export default async function FirstRoleSelectionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ redirect?: string | string[] }>;
+}) {
   const user = await getCurrentUser();
+  const lesson = (await searchParams).redirect;
 
   if (!user) {
     return redirect("/auth/signin");
@@ -18,7 +25,7 @@ export default async function FirstRoleSelectionPage() {
   else if (user.role === Role.STUDENT) {
     return (
       <div className="flex justify-center pt-20">
-        <SessionSyncRedirect />
+        <SessionSyncRedirect destination={lessonDestination("complete", lesson, "/student/read")} />
       </div>
     );
   } else if (user.role === Role.TEACHER) {
@@ -35,6 +42,7 @@ export default async function FirstRoleSelectionPage() {
   return (
     <div className="flex justify-center">
       <ChangeRole
+        destination={lessonDestination("level", lesson, "/level")}
         className="md:w-[40rem]"
         userRole={user.role}
         userId={user.id}

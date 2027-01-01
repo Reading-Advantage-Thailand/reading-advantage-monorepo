@@ -253,6 +253,7 @@ function WrittenPanel({
   preferredLanguage: string;
 }) {
   const t = useTranslations("Stories");
+  const te = useTranslations("Error");
   const { isPreview, notSaved } = usePreviewSave();
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<FeedbackState>(null);
@@ -277,7 +278,8 @@ function WrittenPanel({
     setBusy(false);
     if (!res || typeof res !== "object" || !("success" in res)) {
       const err = (res as { error?: string; minChars?: number } | null)?.error;
-      setError(err === "too_short" ? t("tooShort", { min: (res as { minChars?: number })?.minChars ?? minChars }) : t("chapterLoadError"));
+      if (err === "rate_limited") setError(te("description"));
+      else setError(err === "too_short" ? t("tooShort", { min: (res as { minChars?: number })?.minChars ?? minChars }) : t("chapterLoadError"));
       return;
     }
     const ok = res as unknown as { feedback: string; score: number };

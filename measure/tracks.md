@@ -42,6 +42,8 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
+- [b] deferred:public [Website: Managed Service page with the approved text](./tracks/website_managed_service_page_with_the_ap_20261230/) (light card)
+
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 
 
@@ -670,7 +672,8 @@ Multiple programs are in flight. Use this portfolio order when selecting work:
   *Status: parked 2026-10-26 (Daniel, check E10): no work since 2026-09-23; the Lane G browser check shows which fixes still matter*
   *Status: shelved, not done (PM 2026-11-27).*
 
-- [ ] **Track: Memory — Client Quick Wins** *Link: [./tracks/reading_mem_client_quick_20260918/](./tracks/reading_mem_client_quick_20260918/)*
+- [b] **Track: Keep the lesson address through the level test** *Link: [./tracks/reading_lesson_address_level_test_20261229/](./tracks/reading_lesson_address_level_test_20261229/)* deferred:pm
+- [b] **Track: Memory — Client Quick Wins** *Link: [./tracks/reading_mem_client_quick_20260918/](./tracks/reading_mem_client_quick_20260918/)* deferred:pm
   Release article audio buffers, stop the audio cache-buster, close the
   AudioContext, release per-sound Audio objects, reset the game store
   (audit item 8; C13, C14, C21).

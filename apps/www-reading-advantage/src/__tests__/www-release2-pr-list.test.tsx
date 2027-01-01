@@ -162,7 +162,7 @@ describe("new picture files", () => {
 describe("A3 managed service picture", () => {
   it.each(LOCALES)("%s shows the students with the app", async (locale) => {
     use(locale);
-    const { container } = render(await ManagedService());
+    const { container } = render(await ManagedService({ params: Promise.resolve({ locale }) }));
     const image = container.querySelector('img[src="/images/students-with-app.png"]');
     expect(image).not.toBeNull();
     expect(pictures(container)).not.toContain("/images/teacher-assisting-students.png");

@@ -102,8 +102,16 @@ describe.each(LOCALES)("%s Managed Service words", (locale) => {
       "secondaryCta",
     ]);
     expect(managed[locale].hero.secondaryCta).toBe(REGISTER[locale]);
-    expect(managed[locale].cta.title).toBe(REGISTER[locale]);
-    expect(managed[locale].cta.button2).toBe(REGISTER[locale]);
+    expect(managed[locale].cta.title).toBe({
+      en: "Talk with us about your school",
+      th: "มาคุยกันเรื่องโรงเรียนของคุณ",
+      zh: REGISTER.zh,
+    }[locale]);
+    expect(managed[locale].cta.button2).toBe({
+      en: "Contact us",
+      th: "ติดต่อเรา",
+      zh: REGISTER.zh,
+    }[locale]);
   });
 
   it("keeps only the roadmap description", () => {
@@ -126,7 +134,7 @@ describe.each(LOCALES)("%s Managed Service words", (locale) => {
 describe.each(LOCALES)("%s Managed Service page", (locale) => {
   it("shows no status word and no empty element", async () => {
     hoisted.locale = locale;
-    const { container } = render(await ManagedService());
+    const { container } = render(await ManagedService({ params: Promise.resolve({ locale }) }));
     for (const words of GONE[locale]) expect(container.textContent).not.toContain(words);
     expect(container.textContent).not.toContain("pages.managedService");
     expect(emptyElements(container)).toEqual([]);
@@ -137,8 +145,9 @@ describe.each(LOCALES)("%s Managed Service page", (locale) => {
 
     const sentence = screen.getByText(managed[locale].roadmap.description);
     const section = sentence.closest("section") as HTMLElement;
-    expect(section.querySelector("h2")).toBeNull();
-    expect(sentence.parentElement?.children).toHaveLength(2);
+    if (locale === "zh") expect(section.querySelector("h2")).toBeNull();
+    else expect(section.querySelector("h2")?.textContent).toBe(managed[locale].cta.title);
+    expect(sentence.parentElement?.children).toHaveLength(locale === "zh" ? 2 : 3);
     expect(sentence.previousElementSibling).toBeNull();
     expect(section.querySelectorAll("a")).toHaveLength(2);
   });

@@ -13,6 +13,7 @@ import { assertCan, AuthError } from '@reading-advantage/auth';
 import { getCurrentUser } from "@/lib/session";
 import { generateRandomClassCode } from "@/lib/utils";
 import { recordSystemImportAudit, resolveImportSchool } from "@/server/utils/import-school";
+import { mayImportTeachers, unmanagedClassNames } from "@/server/utils/import-access";
 
 // Zod validation schemas
 const classroomCsvRowSchema = z.object({
@@ -97,20 +98,20 @@ const validateClassroomNameFormat = (className: string): boolean => {
  * Validates classroom names exist using the caller's query handle.
  * @param classroomDb Scoped handle for school staff, global for SYSTEM actors.
  * @param classroomNames Classroom names to validate.
- * @returns The valid and invalid names.
+ * @returns The valid and invalid names, and the id and name of each existing class.
  */
 const validateClassroomNames = async (
   classroomDb: DB,
   classroomNames: string[],
-): Promise<{ valid: string[]; invalid: string[] }> => {
+): Promise<{ valid: string[]; invalid: string[]; rows: Array<{ id: string; name: string }> }> => {
   if (classroomNames.length === 0) {
-    return { valid: [], invalid: [] };
+    return { valid: [], invalid: [], rows: [] };
   }
 
   // Batch fetch all classrooms at once (replaces Prisma `classroom.findMany`).
   // classrooms is FLAT; the scoped handle enforces the school filter, so no
   // manual school check is needed here.
-  const existingClassroomRows = await classroomDb.select({ name: classrooms.name })
+  const existingClassroomRows = await classroomDb.select({ id: classrooms.id, name: classrooms.name })
     .from(classrooms)
     .where(inArray(classrooms.name, classroomNames));
 
@@ -127,7 +128,7 @@ const validateClassroomNames = async (
     }
   }
 
-  return { valid, invalid };
+  return { valid, invalid, rows: existingClassroomRows };
 };
 
 // Timing utility
@@ -258,6 +259,14 @@ export async function POST(request: NextRequest) {
     }
 
     const filename = file.name.toLowerCase();
+
+    // Teacher rows create TEACHER accounts, so they need ADMIN.
+    if (filename !== "classes.csv" && !(await mayImportTeachers(authUser))) {
+      return NextResponse.json(
+        { error: "Insufficient permissions", details: ["Only Admin or System roles can import teachers"] },
+        { status: 403 },
+      );
+    }
 
     // Create temp directory if it doesn't exist
     const tempDir = path.join(process.cwd(), "temp");
@@ -462,14 +471,24 @@ export async function POST(request: NextRequest) {
       }
 
       // Batch validate all classroom names at once
-      let classroomValidationResult: { valid: string[]; invalid: string[] } = {
+      let classroomValidationResult: Awaited<ReturnType<typeof validateClassroomNames>> = {
         valid: [],
         invalid: [],
+        rows: [],
       };
       if (allClassroomNames.size > 0) {
         classroomValidationResult = await validateClassroomNames(
           staffDb,
           Array.from(allClassroomNames),
+        );
+      }
+
+      // Every existing class that a row joins must be one the caller manages; refuse before any write.
+      const unmanaged = await unmanagedClassNames(authUser, classroomValidationResult.rows);
+      if (unmanaged.length > 0) {
+        return NextResponse.json(
+          { error: "Insufficient permissions", details: [`You do not manage these classes: ${unmanaged.join(", ")}`] },
+          { status: 403 },
         );
       }
 

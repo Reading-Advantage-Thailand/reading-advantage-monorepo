@@ -14,6 +14,7 @@ import {
   useCurrentLocale,
   useScopedI18n,
 } from "@/locales/client";
+import { languageChangePath } from "@/lib/lesson-address";
 
 export function LocaleSwitcher() {
   const t = useScopedI18n("components.localeSwitcher");
@@ -39,7 +40,11 @@ export function LocaleSwitcher() {
           {sortedLocales.map((locale) => (
             <DropdownMenuItem
               key={locale}
-              onClick={() => router.replace(pathname, { locale: locale as Locale })}
+              onClick={() =>
+                router.replace(languageChangePath(pathname, window.location.search, locale), {
+                  locale: locale as Locale,
+                })
+              }
             >
               <span
                 className={`text-sm ${

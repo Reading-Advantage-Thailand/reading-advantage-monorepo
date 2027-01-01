@@ -2,23 +2,23 @@ import { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import z from "zod";
 import { chatbotClient, loggedAiCall } from "@/lib/ai/models";
+import { takeAiAllowance } from "@/lib/ai/usage-limits";
 import { logger } from "@/lib/observability/logger";
 import { currentUser } from "@/lib/session";
+import { getLessonChatbotContext } from "@/server/models/articleModel";
 
-const createLessonChatbotQuestionSchema = z.object({
-  messages: z.array(
-    z.object({
-      text: z.string().max(4000),
-      sender: z.enum(["user", "bot"]),
-    }),
-  ).max(60),
-  title: z.string().max(500),
-  passage: z.string().max(20000),
-  summary: z.string().max(5000),
-  image_description: z.string().max(2000),
-  blacklistedQuestions: z.array(z.string().max(1000)).max(100).optional().default([]),
-  isInitial: z.boolean().optional().default(false),
-});
+const createLessonChatbotQuestionSchema = z
+  .object({
+    articleId: z.string().uuid(),
+    messages: z.array(
+      z.object({
+        text: z.string().max(4000),
+        sender: z.enum(["user", "bot"]),
+      }),
+    ).max(60),
+    isInitial: z.boolean().optional().default(false),
+  })
+  .strict();
 
 export async function POST(request: NextRequest) {
   try {
@@ -28,17 +28,19 @@ export async function POST(request: NextRequest) {
     }
 
     const param = await request.json();
-    const validatedData = createLessonChatbotQuestionSchema.parse(param);
+    const { articleId, messages, isInitial } = createLessonChatbotQuestionSchema.parse(param);
 
-    const {
-      messages,
-      title,
-      passage,
-      summary,
-      image_description,
-      blacklistedQuestions,
-      isInitial,
-    } = validatedData;
+    if (!(await takeAiAllowance("chatbot", user.id))) {
+      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    }
+
+    const context = await getLessonChatbotContext(articleId);
+    if (!context) {
+      return NextResponse.json({ error: "Article not found" }, { status: 404 });
+    }
+    const { title, passage, summary, imageDescription } = context;
+    // The bot gets the question list on the opening call and on each later turn.
+    const blacklistedQuestions = context.questions;
 
     // เตรียม system prompt ตามว่าเริ่มบทสนทนาใหม่หรือไม่
     const blacklistedQuestionsText =
@@ -62,7 +64,7 @@ export async function POST(request: NextRequest) {
     Title: "${title}"
     Summary: "${summary}"
     Passage: "${passage}"
-    Image Description: "${image_description}"${blacklistedQuestionsText}`
+    Image Description: "${imageDescription}"${blacklistedQuestionsText}`
         : `You are an AI English tutor helping with conversation practice and language learning about a specific article. You are here to help students improve their English skills.
     
     **IMPORTANT RULES:**
@@ -97,7 +99,7 @@ export async function POST(request: NextRequest) {
     Title: "${title}"
     Summary: "${summary}"
     Passage: "${passage}"
-    Image Description: "${image_description}"${blacklistedQuestionsText}`;
+    Image Description: "${imageDescription}"${blacklistedQuestionsText}`;
 
 
     // แปลงข้อความทั้งหมดจาก frontend เป็น messages สำหรับ OpenAI

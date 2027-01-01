@@ -17,14 +17,27 @@ import {
 import { ActivityType } from "@/types/enum";
 import { calculateLevelAndCefrLevel } from "@/lib/utils";
 import { resolveXpAward } from "@/lib/authorization";
+import { z } from "zod";
+
+/** Quiz types. Only the quiz actions save them and award their XP, after they grade the answers. */
+const QUIZ_TYPES: ReadonlySet<ActivityType> = new Set([
+  ActivityType.MC_QUESTION,
+  ActivityType.SA_QUESTION,
+  ActivityType.LA_QUESTION,
+  ActivityType.STORIES_MC_QUESTION,
+  ActivityType.STORIES_SA_QUESTION,
+  ActivityType.STORIES_LA_QUESTION,
+]);
+
+const activityTypeSchema = z.nativeEnum(ActivityType).refine((type) => !QUIZ_TYPES.has(type));
 
 /**
- * Records one completed activity with a server-derived XP award.
+ * Records one completed activity that is not a quiz, with a server-derived XP award.
  * @param articleId The article the activity belongs to.
  * @param type The completed activity type driving the award.
  * @param timer The elapsed study time in seconds.
  * @param data The optional score and details payload.
- * @returns The write result.
+ * @returns The write result; an error for a quiz type or an unknown type.
  */
 export async function updateUserActivity(
   articleId: string,
@@ -43,6 +56,10 @@ export async function updateUserActivity(
 
   const preview = guardStudentAction(user, "update_user_activity");
   if (preview) return preview;
+
+  if (!activityTypeSchema.safeParse(type).success) {
+    return { error: "Invalid activity type" };
+  }
 
   const [userData] = await db.select({ xp: users.xp })
     .from(users)

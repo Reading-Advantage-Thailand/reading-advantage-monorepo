@@ -4,7 +4,8 @@ import createMiddleware from "next-intl/middleware";
 import { getSession } from "@reading-advantage/auth";
 import { db } from "@reading-advantage/db";
 import { routing } from "./i18n/routing";
-import { currentLessonPath, isLessonPath } from "./lib/lesson-address";
+import { isLessonPath, lessonDestination } from "./lib/lesson-address";
+import { currentLessonPath } from "./lib/older-lesson-address";
 
 interface ProxyUser {
   role: string;
@@ -125,7 +126,7 @@ async function middleware(req: NextRequest) {
     if (userRole === ROLES.USER) {
       if (!normalizedPath.startsWith("/role-selection")) {
         return NextResponse.redirect(
-          new URL(`/${currentLocale}/role-selection`, req.url),
+          new URL(lessonDestination("role-selection", `/${currentLocale}${normalizedPath}`, `/${currentLocale}/role-selection`), req.url),
         );
       }
       return I18nMiddleware(req);
@@ -145,14 +146,14 @@ async function middleware(req: NextRequest) {
     if (needsLevelTest) {
       if (!normalizedPath.startsWith("/level")) {
         return NextResponse.redirect(
-          new URL(`/${currentLocale}/level`, req.url),
+          new URL(lessonDestination("level", userRole === ROLES.STUDENT ? `/${currentLocale}${normalizedPath}` : null, `/${currentLocale}/level`), req.url),
         );
       }
       return I18nMiddleware(req);
     }
 
     // If at /level but don't need it? Allow for now.
-    if (normalizedPath.startsWith("/level")) {
+    if (normalizedPath.startsWith("/level") || normalizedPath === "/contact") {
       return I18nMiddleware(req);
     }
 
@@ -208,8 +209,12 @@ async function middleware(req: NextRequest) {
         if (sessionFailure !== null) {
           signinUrl.searchParams.set("reason", sessionFailure);
         }
-        if (isLessonPath(normalizedPath)) {
-          signinUrl.searchParams.set("redirect", `/${currentLocale}${normalizedPath}`);
+        let lesson = isLessonPath(normalizedPath) ? `/${currentLocale}${normalizedPath}` : "";
+        if (normalizedPath === "/level" || normalizedPath === "/role-selection") {
+          lesson = lessonDestination("complete", req.nextUrl.searchParams.get("redirect"), "");
+        }
+        if (lesson) {
+          signinUrl.searchParams.set("redirect", lesson);
         }
         return NextResponse.redirect(signinUrl);
       }

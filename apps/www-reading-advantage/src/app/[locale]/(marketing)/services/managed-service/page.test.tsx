@@ -18,7 +18,7 @@ afterEach(cleanup);
 
 describe("Managed Service overview layout", () => {
   it("uses the specified asymmetric desktop split", async () => {
-    const rendered = render(await ManagedService());
+    const rendered = render(await ManagedService({ params: Promise.resolve({ locale: "en" }) }));
     const grid = rendered.container.querySelector("#overview .grid");
     const columns = grid ? Array.from(grid.children) : [];
 
