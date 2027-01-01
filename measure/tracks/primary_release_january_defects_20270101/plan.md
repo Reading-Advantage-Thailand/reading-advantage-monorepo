@@ -6,6 +6,14 @@ Status (2027-01-01): both defects are confirmed and pre-existing on released mas
 
 ## Phase 1
 
+Baseline at `2ed92eb851e0de0847de9dae3eb4d924a50f77b0` on 2027-01-02, before Red edits:
+
+- Package prerequisite: workspace packages were not built, so tests and tsc could not resolve `@reading-advantage/*` dists. `pnpm -r --filter './packages/**' run build` exited 0 (`measure/runs/primary_release_january_defects_20270101/package-build-2ed92eb85.log`). `dist/` is gitignored; tracked files stayed unchanged.
+- `PROJECT_LINT` (`pnpm --filter primary-advantage lint`): exit 0, 517 warnings, 0 errors (`baseline-lint-2ed92eb85.log`).
+- `PROJECT_CHECKS` (`pnpm --filter primary-advantage check-types`): exit 1. Before the package build, 1121 errors came from missing workspace package declarations (`baseline-check-types-before-build-2ed92eb85.log`), owner build prerequisite. After the package build at base, 2 errors remain: `app/[locale]/(student)/student/assignments/page.tsx(60,9)` and `(65,11)` TS7006 Parameter 'row' implicitly has an 'any' type (`baseline-check-types-2ed92eb85.log`), owner pre-existing base, not this track.
+- `PROJECT_TESTS` (`CI=true pnpm --filter primary-advantage test`): exit 1 before the package build, 372 failed files and 80 failed tests from missing package dists (`baseline-tests-before-build-2ed92eb85.log`), owner build prerequisite. After the package build at base: exit 0, 471 files passed, 3711 tests passed (`baseline-tests-2ed92eb85.log`).
+- Affected strict `toEqual` files named by the strategy all passed in the base suite. The RED_TEST_COMMAND does not run them; Green owns naming the new field there.
+
 - [~] urgent:fault Task: Fix the first assignment progress HTTP 500 when no progress row exists yet (first priority). Pre-existing; reproduced in local run 3303 on the same code.
   - The initial `GET /api/assignments/<id>/progress` returns 500 before the first save, then 200 after the first save.
   - Cause: `getUserLessonProgress` in `apps/primary-advantage/server/models/assignmentModel.ts` throws when no row exists; `fetchUserLessonProgress` in `apps/primary-advantage/server/controllers/assignmentController.ts` returns 500.
@@ -16,8 +24,9 @@ Status (2027-01-01): both defects are confirmed and pre-existing on released mas
   - Verified by read-only inspection of released master `2c4a316d6` on 2027-01-01: `getUserLessonProgress` (`assignmentModel.ts:497-522`) has one caller, `fetchUserLessonProgress` (`assignmentController.ts:444-469`). The controller requires a session and returns 401 without one. The query filters by the session user id, so no other student's row can appear. The consumer (`lesson-progress-bar.tsx:156-200`) falls back to step 1 on a non-ok response, and `getLessonTaskFromProgress(0)` (`lib/lesson-progress.ts:24`) maps to step 1.
   - Test cases: normal, first read with no row returns 200 with the empty progress and writes no error log; normal, read with a saved row returns it unchanged; edge, another student's row for the same assignment never appears in the response (AC-4, cross-student); edge, no session returns 401; edge, a database failure still logs and returns 500.
   - Status 2027-01-01: spec review 4070 F3 closed by the named cross-student test case. Not implemented.
+  - Red 2027-01-02 (commit `9e5e18fdf545205fa8e6dcac33f8b523dff9d819`): added `server/models/__tests__/assignmentModel.lesson-progress.test.ts` and `server/controllers/__tests__/assignmentController.progress.test.ts`. RED_TEST_COMMAND exited 1 with behavioral failures (no setup failure): model case `returns the empty first-step progress when no row exists` throws `User lesson progress not found` at `assignmentModel.ts:512`; controller case `returns 200 with the empty first-step progress and no error log before the first save` returns 500 instead of 200. Controls for saved row, cross-student isolation, 401, and DB failure 500 pass. Evidence: `red-2ed92eb85.log`, `mid-red-2ed92eb85.log`. No production edit.
 
-- [ ] urgent:fault Task: Fix the quiz result label double count. Pre-existing; both released versions have the same constants.
+- [~] urgent:fault Task: Fix the quiz result label double count. Pre-existing; both released versions have the same constants.
   - The multiple choice result label shows `+10` for five correct answers while `resolveQuestionXpAward` in `apps/primary-advantage/lib/authorization.ts:243-270` awards `5` (`XP_PER_CORRECT_MC_ANSWER = 1`, `lib/authorization.ts:206`). The label also shows a local number when the server adds no XP.
   - The card's `UserXpEarned.MCQuestion = 5` is wrong (F4): the value is 2 (`apps/primary-advantage/types/enum.ts:89`), and the MC award path reads no enum. The enum stays out of this track.
   - Cause: `apps/primary-advantage/components/articles/questions/mc-question-content.tsx:519` computes `correct * 2`, and `finishQuiz` returns `{ success: true }` for every success branch (`actions/question.ts:217`).
@@ -30,6 +39,7 @@ Status (2027-01-01): both defects are confirmed and pre-existing on released mas
   - Payment cases: first finish pays the award; double finish pays 0; Retake then resubmit pays 0; Start again then resubmit pays 0; teacher Teach again then finish pays a new award.
   - Test cases: normal, first attempt returns the paid amount and the label shows `+5` for five correct answers, not `+10`; edge, double finish on a complete row returns `xpDelta` 0 and the label shows `+0`; edge, Retake then resubmit returns 0 and the label shows `+0`; edge, Start again then resubmit returns 0 and the label shows `+0`; edge, teacher Teach again then finish returns the fresh award and the label shows it; edge, preview finish saves nothing and the label shows 0; guard, the label renders only the returned `xpDelta` and fails on a local `correct * 2` value.
   - Status 2027-01-01: spec review 4070 F1, F2 and F4 corrected in spec.md and in this plan. Not implemented.
+  - Red 2027-01-02 (commit `9e5e18fdf545205fa8e6dcac33f8b523dff9d819`): added `actions/__tests__/finish-quiz-xp-delta.test.ts` and `components/articles/questions/__tests__/mc-question-xp-label.test.tsx`. RED_TEST_COMMAND exited 1 with 14 behavioral failures in these files: finishQuiz first finish, duplicate finish, Retake resubmit, Start again resubmit, Teach again finish, and the three awardQuestionXp no-pay branches plus paying branch all lack `xpDelta`; the label shows `+10` for five correct answers instead of `+5` or `+0`. Preview refusal, award-rule guard, and missing-student controls pass. Evidence: `red-2ed92eb85.log`, `mid-red-2ed92eb85.log`. No production edit.
 
 ## Review failure and gate infrastructure (recorded separately)
 
