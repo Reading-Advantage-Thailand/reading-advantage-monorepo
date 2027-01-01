@@ -54,13 +54,17 @@ export type AwardQuestionXpInput = {
  * attempt already paid.
  * @param tx The drizzle transaction.
  * @param input The user, the activity, the details, and the server-side award.
- * @returns The saved activity row id, `already-complete` for an existing complete row, or
- * null when the user is gone.
+ * @returns The saved activity row id and the XP delta this call added, `already-complete`
+ * with a zero XP delta for an existing complete row, or null when the user is gone.
  */
 export async function awardQuestionXp(
   tx: QuestionXpTx,
   input: AwardQuestionXpInput,
-): Promise<{ status: "saved"; activityId: string } | { status: "already-complete" } | null> {
+): Promise<
+  | { status: "saved"; activityId: string; xpDelta: number }
+  | { status: "already-complete"; xpDelta: number }
+  | null
+> {
   if (!(await lockLessonStudent(tx, input.userId))) return null;
 
   const [userActivityRow] = await tx.insert(userActivity).values({
@@ -90,12 +94,12 @@ export async function awardQuestionXp(
           ),
         );
     }
-    return { status: "already-complete" };
+    return { status: "already-complete", xpDelta: 0 };
   }
 
 
   if (await isQuizXpPaid(tx, { schoolId: input.schoolId, studentId: input.userId, articleId: input.targetId, activityType: input.activityType })) {
-    return { status: "saved", activityId: userActivityRow.id };
+    return { status: "saved", activityId: userActivityRow.id, xpDelta: 0 };
   }
 
   // The XP log is unique on the user, the row, and the type. A retake keeps the log on the
@@ -106,7 +110,7 @@ export async function awardQuestionXp(
     activityId: userActivityRow.id,
     activityType: input.activityType,
   }).onConflictDoNothing().returning({ id: xpLogs.id });
-  if (!xpLog) return { status: "saved", activityId: userActivityRow.id };
+  if (!xpLog) return { status: "saved", activityId: userActivityRow.id, xpDelta: 0 };
 
   await grantGpForXp({ tx, schoolId: input.schoolId, userId: input.userId, sourceKey: `xp:${userActivityRow.id}`, activityType: input.activityType, xpEarned: input.xpEarned });
 
@@ -121,5 +125,5 @@ export async function awardQuestionXp(
     .set({ level: raLevel, cefrLevel })
     .where(eq(users.id, input.userId));
 
-  return { status: "saved", activityId: userActivityRow.id };
+  return { status: "saved", activityId: userActivityRow.id, xpDelta: input.xpEarned };
 }
