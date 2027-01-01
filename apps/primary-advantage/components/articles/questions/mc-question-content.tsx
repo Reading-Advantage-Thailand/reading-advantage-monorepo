@@ -333,6 +333,7 @@ function MCQuestionContentView({
 function LessonMCQContentView({ article }: { article: Article }) {
   const t = useTranslations("LessonMCQ");
   const [state, setState] = useState(QuestionState.LOADING);
+  const [xpDelta, setXpDelta] = useState(0);
   const [questions, setQuestions] = useState<MCQuestion[]>([]);
   const [isPanding, startTransition] = useTransition();
   const { timer, setPaused } = useContext(QuizContext);
@@ -378,6 +379,7 @@ function LessonMCQContentView({ article }: { article: Article }) {
 
     if (!isPreview) await retakeQuiz(article.id, ActivityType.MC_QUESTION);
     setState(QuestionState.INCOMPLETE);
+    setXpDelta(0);
     setProgress(Array(5).fill(AnswerStatus.UNANSWERED));
     setCurrentIndex(0);
     setActiveQuestion(null);
@@ -398,6 +400,7 @@ function LessonMCQContentView({ article }: { article: Article }) {
 
     if (isPreview) {
       // Preview mode: finish the quiz on screen and save nothing.
+      setXpDelta(0);
       notSaved();
       setState(QuestionState.COMPLETED);
       return;
@@ -407,9 +410,11 @@ function LessonMCQContentView({ article }: { article: Article }) {
       await finishQuiz(article.id, data, ActivityType.MC_QUESTION).then(
         async (res) => {
           if (isPreviewResult(res)) {
+            setXpDelta(0);
             notSaved();
             setState(QuestionState.COMPLETED);
           } else if (res.success) {
+            setXpDelta(res.xpDelta ?? 0);
             setState(QuestionState.COMPLETED);
             await refresh();
           }
@@ -513,10 +518,7 @@ function LessonMCQContentView({ article }: { article: Article }) {
                 </div>
                 <div className="space-y-2">
                   <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                    +
-                    {progress.filter(
-                      (status) => status === AnswerStatus.CORRECT,
-                    ).length * 2}
+                    +{xpDelta}
                   </div>
                   <div className="text-sm text-purple-700 dark:text-purple-300">
                     {t("completed.xpEarned")}
