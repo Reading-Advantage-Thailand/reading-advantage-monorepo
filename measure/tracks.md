@@ -42,6 +42,8 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
+- [~] **Track: Primary defects found by the 1 January release checks** (primary_release_january_defects_20270101) — *created 2027-01-01* *Link: [plan](./tracks/primary_release_january_defects_20270101/)* — two confirmed pre-existing defects on released master `2c4a316d6`: `urgent:fault` first assignment progress 500 when no row exists yet (reproduced in local run 3303); `urgent:fault` quiz result label double count (+10 vs server +5 first attempt; 0 when the server adds no XP). Spec and plan corrected for spec review 4070 (F1–F5) on 2027-01-01. First task `[~]`, second task `[ ]`. Not implemented.
+
 - [b] deferred:public [Website: Managed Service page with the approved text](./tracks/website_managed_service_page_with_the_ap_20261230/) (light card)
 
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
