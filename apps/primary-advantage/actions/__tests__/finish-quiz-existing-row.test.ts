@@ -94,7 +94,7 @@ describe("finishQuiz with an existing activity row", () => {
   it("completes a not-complete row: one XP log, the GP grant, the user update, and the evidence job", async () => {
     const inserts = setup([{ id: ROW }]);
     const result = await finishQuiz(ARTICLE, { responses: [], score: 1, timer: 9 }, ActivityType.MC_QUESTION);
-    expect(result).toEqual({ success: true });
+    expect(result).toEqual({ success: true, xpDelta: 0 });
     expect(inserts.filter((i) => i.table === xpLogs)).toHaveLength(1);
     expect(mocks.grantGp).toHaveBeenCalledTimes(1);
     expect(mocks.update).toHaveBeenCalled();
@@ -114,7 +114,7 @@ describe("finishQuiz with an existing activity row", () => {
   it("returns success and writes no XP log, no XP, and no job for an already complete row", async () => {
     const inserts = setup([]);
     const result = await finishQuiz(ARTICLE, { responses: [], score: 1, timer: 9 }, ActivityType.MC_QUESTION);
-    expect(result).toEqual({ success: true });
+    expect(result).toEqual({ success: true, xpDelta: 0 });
     expect(inserts.filter((i) => i.table === xpLogs)).toHaveLength(0);
     expect(mocks.grantGp).not.toHaveBeenCalled();
     expect(mocks.update).not.toHaveBeenCalled();
