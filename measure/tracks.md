@@ -42,6 +42,8 @@ This file tracks all major tracks for the project.
 
 ## Active Tracks (created 2026-09-19)
 
+- [~] [Website: Managed Service page with the approved text](./tracks/website_managed_service_page_with_the_ap_20261230/) (light card)
+
 - Backlog (not a card): Thai UI strings for typing-duel (strings.th.ts in game-cartridges-3d); the Thai text goes through Daniel's gate when the game ships in Thai. (PM 2026-12-10)
 
 
