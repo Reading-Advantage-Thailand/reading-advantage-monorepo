@@ -1,14 +1,14 @@
 import {
   AUDIO_WORDS_URL,
   AVAILABLE_VOICES,
-  BASE_TEXT_TO_SPEECH_URL,
 } from "../../constants";
-import base64 from "base64-js";
+import {
+  synthesizeSpeech,
+} from "@/utils/speech";
 import fs from "fs";
-import uploadToBucket from "@/utils/uploadToBucket";
 import { db, eq } from "@reading-advantage/db";
 import { articles } from "@reading-advantage/db/schema";
-import { env } from "@/lib/env";
+import uploadToBucket from "@/utils/uploadToBucket";
 
 export type WordListResponse = {
   vocabulary: string;
@@ -100,55 +100,24 @@ export async function generateAudioForWord({
     const ssmlContent = contentToSSML(vocabulary);
     console.log(`📝 SSML content length: ${ssmlContent.length}`);
 
-    const response = await fetch(
-      `${BASE_TEXT_TO_SPEECH_URL}/v1beta1/text:synthesize?key=${env.GOOGLE_TEXT_TO_SPEECH_API_KEY}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          input: { ssml: ssmlContent },
-          voice: {
-            languageCode: "en-US",
-            name: voice,
-          },
-          audioConfig: {
-            audioEncoding: "MP3",
-          },
-          enableTimePointing: ["SSML_MARK"],
-        }),
-      }
-    );
+    const speech = await synthesizeSpeech({
+      ssml: ssmlContent,
+      voice,
+      languageCode: "en-US",
+    });
 
-    if (!response.ok) {
-      console.error(
-        `❌ Text-to-speech API error: ${response.status} ${response.statusText}`
-      );
-      const errorText = await response.text();
-      console.error(`❌ Error response: ${errorText}`);
-      throw new Error(
-        `Text-to-speech API error: ${response.status} ${response.statusText}`
-      );
-    }
-
-    const data = await response.json();
-    console.log(`📝 API response keys: ${Object.keys(data)}`);
-
-    // Check if data exists and has required properties
-    if (!data || !data.audioContent) {
-      console.error("❌ Text-to-speech API response:", data);
+    if (!speech.audioContent || speech.audioContent.length === 0) {
+      console.error("❌ Text-to-speech API response:", speech);
       throw new Error(
         "Invalid response from text-to-speech API - missing audioContent"
       );
     }
 
-    const audio = data.audioContent;
-    allTimePoints = data?.timepoints || [];
-    const MP3 = base64.toByteArray(audio);
+    const audio = speech.audioContent;
+    allTimePoints = speech.timepoints;
 
     const localPath = `${process.cwd()}/data/audios-words/${articleId}.mp3`;
-    fs.writeFileSync(localPath, MP3);
+    fs.writeFileSync(localPath, audio);
 
     await uploadToBucket(localPath, `${AUDIO_WORDS_URL}/${articleId}.mp3`);
 
@@ -208,38 +177,17 @@ export async function generateChapterAudioForWord({
 
       let allTimePoints: TimePoint[] = [];
 
-      const response = await fetch(
-        `${BASE_TEXT_TO_SPEECH_URL}/v1beta1/text:synthesize?key=${env.GOOGLE_TEXT_TO_SPEECH_API_KEY}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            input: { ssml: contentToSSML(vocabulary) },
-            voice: {
-              languageCode: "en-US",
-              name: voice,
-            },
-            audioConfig: {
-              audioEncoding: "MP3",
-            },
-            enableTimePointing: ["SSML_MARK"],
-          }),
-        }
-      );
+      const speech = await synthesizeSpeech({
+        ssml: contentToSSML(vocabulary),
+        voice,
+        languageCode: "en-US",
+      });
 
-      if (!response.ok) {
-        throw new Error(`Error: ${response.statusText}`);
-      }
-
-      const data = await response.json();
-      const audio = data.audioContent;
-      allTimePoints = data?.timepoints;
-      const MP3 = base64.toByteArray(audio);
+      const audio = speech.audioContent;
+      allTimePoints = speech.timepoints;
 
       const localPath = `${process.cwd()}/data/audios-words/${storyId}-${chapterNumber}.mp3`;
-      fs.writeFileSync(localPath, MP3);
+      fs.writeFileSync(localPath, audio);
 
       await uploadToBucket(
         localPath,
@@ -252,7 +200,7 @@ export async function generateChapterAudioForWord({
       );
     } catch (error: any) {
       throw `failed to generate audio: ${error} \n\n error: ${JSON.stringify(
-        error.response.data
+        error?.response?.data || error
       )}`;
     }
   }
