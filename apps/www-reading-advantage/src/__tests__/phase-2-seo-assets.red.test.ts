@@ -156,7 +156,9 @@ const COMPLETED_ROUTE_METADATA = [
       import("@/app/[locale]/(marketing)/services/managed-service/page"),
     expected: (messages: LocaleMessages) => ({
       title: messages.pages.managedService.hero.title,
-      description: messages.pages.managedService.hero.description,
+      description: "metaDescription" in messages.pages.managedService
+        ? messages.pages.managedService.metaDescription
+        : messages.pages.managedService.hero.description,
     }),
   },
   {

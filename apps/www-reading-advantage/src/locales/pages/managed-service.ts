@@ -2,128 +2,134 @@ export const en = {
   hero: {
     title: "Managed Service",
     description:
-      "We provide the technology and the teachers for complete English department outsourcing.",
-    primaryCta: "Learn More",
+      "Picture Monday morning at your school. A trained English teacher stands in every class, and the children open their books.",
+    primaryCta: "See how it works",
     secondaryCta: "Register Interest",
   },
   overview: {
-    badge: "LOW-RISK ONBOARDING",
-    title: "Fully Outsourced English Department",
-    heading: "Technology + Teachers",
+    badge: "Your English teacher",
+    title: "A trained English teacher for your classes",
+    heading: "",
     description:
-      "We take complete responsibility for your English program. From curriculum planning to teaching delivery to progress tracking - Reading Advantage handles everything.",
-    strong: "The only thing you need to manage:",
-    strongText: "Student enrollment and scheduling. We handle the rest.",
+      "Finding an English teacher, and keeping one, can take much of a school director's time. With Managed Service, you bring the search to us. In your P4 room, the children can open their workbooks while a trained teacher begins step one.",
+    strong: "Your teacher keeps learning.",
+    strongText:
+      "We visit their lessons and agree with them what to practise next.",
     items: [
-      "No recruiting headaches - we provide certified teachers",
-      "No curriculum gaps - standardized, CEFR-aligned materials",
-      "No technology worries - complete platform included",
-      "No training burden - comprehensive support provided",
+      "We recruit and hire the teacher for your school.",
+      "We train the teacher in our teaching system.",
+      "We place the teacher in your classes.",
+      "We look after the teacher's work and growth.",
     ],
   },
   features: {
-    badge: "WHAT'S INCLUDED",
-    title: "Everything You Need",
+    badge: "Teacher training",
+    title: "Your teacher learns each step of the lesson",
     description:
-      "Complete English department management with certified Reading Advantage teachers",
+      "Your teacher joins our two-day teacher training. Every printed lesson has the same 13 steps, so they learn one order and teach from it.",
     items: [
-      "Complete curriculum and materials",
-      "Certified Reading Advantage teachers",
-      "Progress tracking and reporting",
-      "Regular quality assurance",
-      "Low-risk implementation with structured onboarding",
+      "The method behind each lesson",
+      "One full lesson, all 13 steps",
+      "A session with the app",
+      "Practice of each step with feedback",
+      "Their own printed Teacher's Manual",
     ],
   },
   benefits: {
-    badge: "PROGRESS TRACKING",
-    title: "Progress and Quality Review",
+    badge: "Class observation",
+    title: "Our observer sits in your classroom",
     description:
-      "Every managed service program includes progress tracking and scheduled quality assurance reviews.",
+      "Our observer sits in your class with a written form. Then the observer talks with the teacher and a school leader, and your school gets the report. Here are some things the observer looks for.",
     items: [
-      "Progress tracking with detailed dashboards",
-      "Regular quality assurance observations",
-      "Parent/guardian progress reports",
-      "CEFR-aligned",
+      "The first reading of the story runs with no interruption.",
+      "The children choose their own words and sentences.",
+      "The children use the story to prove their answers.",
+      "Later in the lesson, the children work on their own.",
     ],
   },
   roadmap: {
     description:
-      "Our school programs bring printed workbooks and digital apps together.",
+      "The children in your classes work with our printed workbooks and our app.",
   },
   cta: {
-    title: "Register Interest",
+    title: "Talk with us about your school",
     button1: "View All Services",
-    button2: "Register Interest",
+    button2: "Contact us",
   },
   images: {
-    dashboardAlt: "Teacher Dashboard",
-    teacherAssistAlt: "Teacher assisting students",
-    smallGroupAlt: "Students in small group",
+    dashboardAlt: "A teacher with a primary class in Thailand",
+    teacherAssistAlt: "Children use an app together in class",
+    smallGroupAlt: "Children work together in a small group",
   },
+  metaDescription:
+    "We place a trained English teacher in your classes and observe their lessons. Talk with us about your school.",
 };
 
 export const th = {
   hero: {
-    title: "บริการจัดการแบบครบวงจร",
+    title: "บริการครูภาษาอังกฤษพร้อมดูแลการสอน",
     description:
-      "เรามอบทั้งเทคโนโลยีและครูสำหรับการจัดการแผนกวิชาภาษาอังกฤษแบบครบวงจรภายนอก",
-    primaryCta: "เรียนรู้เพิ่มเติม",
+      "ลองนึกภาพเช้าวันจันทร์ที่โรงเรียนของคุณ ทุกห้องเรียนมีครูภาษาอังกฤษที่ผ่านการอบรมยืนอยู่หน้าชั้น และเด็ก ๆ กำลังเปิดหนังสือ",
+    primaryCta: "ดูว่าเราทำงานอย่างไร",
     secondaryCta: "ลงทะเบียนความสนใจ",
   },
   overview: {
-    badge: "ความเสี่ยงต่ำในการเริ่มต้น",
-    title: "แผนกวิชาภาษาอังกฤษแบบจัดการภายนอกทั้งหมด",
-    heading: "เทคโนโลยีและครู",
+    badge: "ครูภาษาอังกฤษของคุณ",
+    title: "ครูภาษาอังกฤษที่ผ่านการอบรม สำหรับชั้นเรียนของคุณ",
+    heading: "",
     description:
-      "เรารับผิดชอบในทุกอย่างของโปรแกรมภาษาอังกฤษของคุณ ตั้งแต่การวางแผนจนถึงการส่งมอบผลและการติดตามความก้าวหน้า เราจัดการทุกอย่างให้",
-    strong: "สิ่งที่เดียวที่คุณต้องจัดการ:",
-    strongText: "การลงทะเบียนนักเรียนและตารางเรียน เราดูแลที่ส่วนที่เหลือ",
+      "การหาครูภาษาอังกฤษสักคน และรักษาครูไว้กับโรงเรียน อาจใช้เวลาของผู้อำนวยการไปไม่น้อย ด้วยบริการนี้ คุณฝากเรื่องการหาครูไว้กับเราได้ แล้วที่ห้อง ป.4 เด็ก ๆ ก็เปิดหนังสือแบบฝึกหัดได้ ขณะที่ครูซึ่งผ่านการอบรมเริ่มสอนขั้นตอนแรก",
+    strong: "ครูของคุณเรียนรู้อยู่เสมอ",
+    strongText:
+      "เราเข้าไปดูการสอนในคาบเรียน แล้วคุยกับครูเพื่อตกลงร่วมกันว่าจะฝึกเรื่องไหนต่อ",
     items: [
-      "ไม่ต้องปวดหัวกับการสรรหาครู - เราจัดหาครูที่ได้รับการรับรอง",
-      "ไม่มีช่องว่างในหลักสูตร - วัสดุมาตรฐานที่สอดคล้องกับ CEFR",
-      "ไม่ต้องกังวลเรื่องเทคโนโลยี - มีแพลตฟอร์มครบถ้วน",
-      "ไม่มีภาระการฝึกอบรม - การสนับสนุนแบบครบวงจร",
+      "เราสรรหาและจ้างครูให้โรงเรียนของคุณ",
+      "เราอบรมครูตามระบบการสอนของเรา",
+      "เราจัดครูเข้าสอนในชั้นเรียนของคุณ",
+      "เราดูแลทั้งการทำงานและการพัฒนาของครู",
     ],
   },
   features: {
-    badge: "สิ่งที่รวมอยู่",
-    title: "ทุกสิ่งที่คุณต้องการ",
+    badge: "การอบรมครู",
+    title: "ครูของคุณได้เรียนรู้ทุกขั้นตอนของบทเรียน",
     description:
-      "การจัดการแผนกภาษาอังกฤษครบวงจรด้วยครู Reading Advantage ที่ได้รับการรับรอง",
+      "ครูของคุณจะเข้าอบรมกับเราเป็นเวลา 2 วัน บทเรียนในหนังสือทุกบทมี 13 ขั้นตอนเหมือนกัน ครูจึงจำลำดับเดียว แล้วสอนตามได้เลย",
     items: [
-      "หลักสูตรและวัสดุครบถ้วน",
-      "ครู Reading Advantage ที่ได้รับการรับรอง",
-      "การติดตามความก้าวหน้าและรายงาน",
-      "การรับรองคุณภาพอย่างสม่ำเสมอ",
-      "การเริ่มต้นที่มีโครงสร้างและความเสี่ยงต่ำ",
+      "วิธีสอนที่อยู่เบื้องหลังแต่ละบทเรียน",
+      "ตัวอย่างบทเรียนเต็มหนึ่งบท ทั้ง 13 ขั้นตอน",
+      "ช่วงฝึกใช้แอป",
+      "ฝึกสอนทีละขั้นตอน พร้อมรับคำแนะนำ",
+      "คู่มือครูฉบับพิมพ์สำหรับครูโดยเฉพาะ",
     ],
   },
   benefits: {
-    badge: "การติดตามความก้าวหน้า",
-    title: "การติดตามความก้าวหน้าและการทบทวนคุณภาพ",
+    badge: "การสังเกตการสอน",
+    title: "ผู้สังเกตการสอนของเรามานั่งในห้องเรียนด้วย",
     description:
-      "โปรแกรมบริการจัดการแบบครบวงจรมีการติดตามความก้าวหน้าและการรับรองคุณภาพตามกำหนดเวลา",
+      "ผู้สังเกตการสอนของเรานั่งอยู่ในชั้นเรียนพร้อมแบบบันทึก หลังจากนั้นจะพูดคุยกับครูและผู้บริหารโรงเรียน และโรงเรียนของคุณจะได้รับรายงาน ตัวอย่างสิ่งที่ผู้สังเกตคอยดู มีดังนี้",
     items: [
-      "การติดตามความก้าวหน้าด้วยแดชบอร์ดที่ละเอียด",
-      "การสังเกตคุณภาพอย่างสม่ำเสมอ",
-      "รายงานความก้าวหน้าให้ผู้ปกครอง/นักเรียน",
-      "สอดคล้องกับ CEFR",
+      "เด็กได้อ่านเรื่องรอบแรกต่อเนื่องจนจบ ไม่ถูกขัดจังหวะ",
+      "เด็ก ๆ ได้เลือกคำศัพท์และประโยคด้วยตัวเอง",
+      "เด็ก ๆ ยกข้อความจากเรื่องมายืนยันคำตอบของตัวเอง",
+      "ช่วงหลังของคาบ เด็ก ๆ ลงมือทำงานได้ด้วยตัวเอง",
     ],
   },
   roadmap: {
     description:
-      "โปรแกรมสำหรับโรงเรียนของเราใช้เวิร์กบุ๊กฉบับพิมพ์ควบคู่กับแอปดิจิทัล",
+      "เด็ก ๆ ในชั้นเรียนของคุณเรียนด้วยหนังสือแบบฝึกหัดฉบับพิมพ์และแอปของเรา",
   },
   cta: {
-    title: "ลงทะเบียนความสนใจ",
+    title: "มาคุยกันเรื่องโรงเรียนของคุณ",
     button1: "ดูบริการทั้งหมด",
-    button2: "ลงทะเบียนความสนใจ",
+    button2: "ติดต่อเรา",
   },
   images: {
-    dashboardAlt: "แดชบอร์ดครูผู้สอน",
-    teacherAssistAlt: "ครูกำลังช่วยเหลือนักเรียน",
-    smallGroupAlt: "นักเรียนในกลุ่มย่อย",
+    dashboardAlt: "ครูกับนักเรียนชั้นประถมในประเทศไทย",
+    teacherAssistAlt: "นักเรียนใช้แอปด้วยกันในชั้นเรียน",
+    smallGroupAlt: "นักเรียนทำงานร่วมกันเป็นกลุ่มเล็ก",
   },
+  metaDescription:
+    "เราจัดครูภาษาอังกฤษที่ผ่านการอบรมเข้าสอนในชั้นเรียนของคุณ พร้อมเข้าไปสังเกตการสอน มาคุยกันเรื่องโรงเรียนของคุณ",
 };
 
 export const zh = {

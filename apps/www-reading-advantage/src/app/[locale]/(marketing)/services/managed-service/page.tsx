@@ -24,7 +24,7 @@ export async function generateMetadata(props: {
   const { locale } = await props.params;
   const t = await getScopedI18n("pages.managedService");
   const title = t("hero.title");
-  const description = t("hero.description");
+  const description = t(locale === "zh" ? "hero.description" : "metaDescription");
 
   return buildMarketingMetadata({
     description,
@@ -38,7 +38,11 @@ export async function generateMetadata(props: {
  * Renders the public managed service page.
  * @returns The rendered managed service page.
  */
-export default async function ManagedService() {
+export default async function ManagedService(props: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await props.params;
+  const showOffer = locale === "en" || locale === "th";
   const t = await getScopedI18n("pages.managedService");
 
   const managedFeatures = [
@@ -150,6 +154,9 @@ export default async function ManagedService() {
                 {t("features.title")}
               </h2>
 
+              {showOffer && (
+                <p className="text-site-body mb-6">{t("features.description")}</p>
+              )}
               <div className="flex flex-col gap-4">
                 {managedFeatures.map((feature, i) => (
                   <div
@@ -214,6 +221,9 @@ export default async function ManagedService() {
             {t("roadmap.description")}
           </p>
 
+          {showOffer && (
+            <h2 className="text-3xl font-bold mb-6">{t("cta.title")}</h2>
+          )}
           <div className="flex flex-wrap justify-center gap-6">
             <Button
               variant="white"

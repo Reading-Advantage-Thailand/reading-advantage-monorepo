@@ -141,8 +141,8 @@ export const PRICING_META = {
 
 /** managed-service roadmap.description pair (TH-FP-95, spec section 5). */
 export const MANAGED_ROADMAP = {
-  en: `Our school programs bring printed workbooks and digital apps together.`,
-  th: `โปรแกรมสำหรับโรงเรียนของเราใช้เวิร์กบุ๊กฉบับพิมพ์ควบคู่กับแอปดิจิทัล`,
+  en: `The children in your classes work with our printed workbooks and our app.`,
+  th: `เด็ก ๆ ในชั้นเรียนของคุณเรียนด้วยหนังสือแบบฝึกหัดฉบับพิมพ์และแอปของเรา`,
 };
 
 /** Price-table columns (TH-FP-61), split on " | ". */

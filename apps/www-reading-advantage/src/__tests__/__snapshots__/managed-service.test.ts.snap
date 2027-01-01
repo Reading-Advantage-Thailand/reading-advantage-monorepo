@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keeps Chinese text, metadata and images unchanged 1`] = `
+{
+  "description": "我们同时提供技术和教师，实现完整的英语部门外包。",
+  "images": [
+    [
+      "/_next/image?url=%2Fimages%2Fteacher-and-dashboard.png&w=1080&q=75",
+      "教师仪表板",
+    ],
+    [
+      "/_next/image?url=%2Fimages%2Fstudents-with-app.png&w=1200&q=75",
+      "教师协助学生",
+    ],
+    [
+      "/_next/image?url=%2Fimages%2Fsmall-group.png&w=1200&q=75",
+      "小组学习的学生",
+    ],
+  ],
+  "text": "托管服务我们同时提供技术和教师，实现完整的英语部门外包。了解更多结构化实施支持完全外包的英语部门我们对您的英语项目承担完全责任。从课程规划到教学交付再到进度跟踪 - 阅读优势处理一切。您唯一需要管理的是： 学生注册和排程。我们处理其余部分。无需头疼招聘 - 我们提供认证教师没有课程缺口 - 标准化且符合CEFR标准的材料无需担心技术 - 提供完整平台无需培训负担 - 提供全面支持包含内容您所需的一切完整的课程和材料经过认证的阅读优势教师进度跟踪和报告定期质量保证结构化、低风险的入门流程进度跟踪进度与质量审查每个托管服务项目都包括进度跟踪和定期质量保证审查。通过详细仪表板进行进度跟踪定期质量保证观察家长/监护人进度报告符合CEFR标准我们的学校项目将纸质练习册与数字应用结合。查看所有服务登记兴趣",
+}
+`;

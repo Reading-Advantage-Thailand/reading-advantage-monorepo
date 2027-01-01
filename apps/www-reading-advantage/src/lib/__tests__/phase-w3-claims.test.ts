@@ -390,9 +390,10 @@ describe("1G — Unverifiable stats and absolute claims", () => {
     }
   });
 
-  it("positive control: managed-service copy keeps a non-absolute risk qualifier", () => {
+  it("describes teacher observation without promising zero risk", () => {
     expect(/ZERO RISK/g.test(lines(MANAGED_LEAVES))).toBe(false);
-    expect(/low.risk|risk|onboarding/gi.test(lines(MANAGED_LEAVES))).toBe(true);
+    expect(managedService.en.benefits.title).toBe("Our observer sits in your classroom");
+    expect(managedService.th.benefits.title).toBe("ผู้สังเกตการสอนของเรามานั่งในห้องเรียนด้วย");
   });
 });
 
