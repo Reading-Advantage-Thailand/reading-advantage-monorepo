@@ -94,7 +94,9 @@ function primeDb(userXp: number, capture: TxCapture) {
 }
 
 describe("updateUserActivity server XP authority", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it("awards the server table value, not the legacy client value", async () => {
     mocks.currentUser.mockResolvedValue({ id: "student-1", role: "STUDENT" });
@@ -117,30 +119,39 @@ describe("updateUserActivity server XP authority", () => {
     expect(capture.userRows[0]?.xp).toBe(115);
   });
 
-  it("awards the MC award for multiple-choice activities", async () => {
-    mocks.currentUser.mockResolvedValue({ id: "student-1", role: "STUDENT" });
-    const capture: TxCapture = { xpRows: [], userRows: [] };
-    primeDb(0, capture);
-
-    await updateUserActivity("article-1", ActivityType.MC_QUESTION, 30, {});
-
-    expect(capture.xpRows[0]?.xpEarned).toBe(UserXpEarned.MCQuestion);
-    expect(capture.userRows[0]?.xp).toBe(UserXpEarned.MCQuestion);
-  });
-
   it("gives the task XP again on a second pass: a new activity row and one new XP log (legacy rule)", async () => {
     mocks.currentUser.mockResolvedValue({ id: "student-1", role: "STUDENT" });
     const capture: TxCapture = { xpRows: [], userRows: [] };
     // After "Start again" the closed attempt left no user_activity row, so the existing-row lookup is empty.
     primeDb(158, capture);
 
-    const result = await updateUserActivity("article-1", ActivityType.MC_QUESTION, 30, {});
+    const result = await updateUserActivity("article-1", ActivityType.SENTENCE_FLASHCARDS, 30, {});
 
     expect(result).toEqual({ success: true });
     expect(mocks.insert).toHaveBeenCalledTimes(2);
     expect(capture.xpRows).toHaveLength(1);
-    expect(capture.xpRows[0]?.xpEarned).toBe(UserXpEarned.MCQuestion);
-    expect(capture.userRows[0]?.xp).toBe(158 + UserXpEarned.MCQuestion);
+    expect(capture.xpRows[0]?.xpEarned).toBe(UserXpEarned.SENTENCE_FLASHCARDS);
+    expect(capture.userRows[0]?.xp).toBe(158 + UserXpEarned.SENTENCE_FLASHCARDS);
+  });
+
+  it.each([
+    ActivityType.MC_QUESTION,
+    ActivityType.SA_QUESTION,
+    ActivityType.LA_QUESTION,
+    ActivityType.STORIES_MC_QUESTION,
+    ActivityType.STORIES_SA_QUESTION,
+    ActivityType.STORIES_LA_QUESTION,
+    [ActivityType.MC_QUESTION] as unknown as ActivityType,
+  ])("refuses the quiz type %s without writing", async (type) => {
+    mocks.currentUser.mockResolvedValue({ id: "student-1", role: "STUDENT", schoolId: "school-1" });
+    const capture: TxCapture = { xpRows: [], userRows: [] };
+    primeDb(158, capture);
+
+    const result = await updateUserActivity("article-1", type, 30, {});
+
+    expect(result).toEqual({ error: "Invalid activity type" });
+    expect(mocks.insert).not.toHaveBeenCalled();
+    expect(mocks.transaction).not.toHaveBeenCalled();
   });
 
   it("rejects anonymous callers without writing", async () => {

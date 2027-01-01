@@ -46,14 +46,13 @@ export default function LessonLanguageQuestion({
         const res = await fetch(`/api/assistant/lesson-chatbot`, {
           method: "POST",
           body: JSON.stringify({
+            articleId: article.id,
             messages: updatedMessages,
-            title: article.title,
-            passage: article.passage,
-            summary: article.summary,
-            image_description: article.imageDescription,
             isInitial: false,
           }),
         });
+
+        if (!res.ok) throw new Error(`chatbot ${res.status}`);
 
         const data = await res.json();
 
@@ -79,30 +78,16 @@ export default function LessonLanguageQuestion({
     const initBotMessage = async () => {
       setLoading(true);
       try {
-        const questionListMAQ =
-          article.multipleChoiceQuestions?.map((item) => item.question) || [];
-        const questionListSAQ =
-          article.shortAnswerQuestions?.map((item) => item.question) || [];
-        const questionListLAQ =
-          article.longAnswerQuestions?.map((item) => item.question) || [];
-        const blacklistedQuestions = [
-          ...questionListMAQ,
-          ...questionListSAQ,
-          ...questionListLAQ,
-        ];
-
         const res = await fetch(`/api/assistant/lesson-chatbot`, {
           method: "POST",
           body: JSON.stringify({
+            articleId: article.id,
             messages: [],
-            title: article.title,
-            passage: article.passage,
-            summary: article.summary,
-            image_description: article.imageDescription,
-            blacklistedQuestions,
             isInitial: true,
           }),
         });
+
+        if (!res.ok) throw new Error(`chatbot ${res.status}`);
 
         const data = await res.json();
         const initialMessage: Message = {

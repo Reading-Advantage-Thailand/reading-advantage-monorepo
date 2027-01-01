@@ -10,6 +10,7 @@ import {
   resolveChapterWritten as resolveWritten,
   storyLaMinChars,
 } from "@reading-advantage/domain/stories";
+import { takeAiAllowance } from "@/lib/ai/usage-limits";
 import { currentUser } from "@/lib/session";
 import { guardStudentAction } from "@/lib/student-view";
 import { awardQuestionXp } from "@/server/xp/award-question-xp";
@@ -141,6 +142,8 @@ export async function getChapterWrittenFeedback(
     const minChars = storyLaMinChars(user.level);
     if (parsed.data.answer.length < minChars) return { error: "too_short", minChars };
   }
+
+  if (!(await takeAiAllowance("feedback", user.id as string))) return { error: "rate_limited" };
 
   try {
     const tenant = { schoolId: user.schoolId };

@@ -12,6 +12,7 @@ import { getCurrentUser } from "@/lib/session";
 import { CsvUploadSummary } from "./schema";
 import { logger } from "@/lib/observability/logger";
 import { recordSystemImportAudit, resolveImportSchool } from "@/server/utils/import-school";
+import { mayImportTeachers, unmanagedClassNames } from "@/server/utils/import-access";
 /**
  * CSV Upload API Route
  *
@@ -138,6 +139,14 @@ export async function POST(request: NextRequest) {
           allowedFiles: allowedFilenames,
         },
         { status: 400 },
+      );
+    }
+
+    // Teacher rows create TEACHER accounts, so they need ADMIN.
+    if (filename !== "students.csv" && !(await mayImportTeachers(authUser))) {
+      return NextResponse.json(
+        { error: "Insufficient permissions", details: ["Only Admin or System roles can import teachers"] },
+        { status: 403 },
       );
     }
 
@@ -383,6 +392,27 @@ export async function POST(request: NextRequest) {
         : !existingStudentKeys.has(studentKey(userData.name, classroomOf.get(userData.id) ?? "")),
     );
 
+    // Every existing class that a new row joins must be one the caller manages. This runs before
+    // any write, so a refused import writes nothing. classrooms is FLAT; TenantDB scopes the lookup.
+    const existingClassrooms = new Map<string, typeof classrooms.$inferSelect>();
+    const insertIds = new Set(rowsToInsert.map((userData) => userData.id));
+    const joinedNames = new Set(
+      classroomAssignments.filter((a) => insertIds.has(a.userId)).map((a) => a.classroomName),
+    );
+    for (const classroomName of joinedNames) {
+      const [existingClassroom] = await staffDb.select().from(classrooms)
+        .where(eq(classrooms.name, classroomName))
+        .limit(1);
+      if (existingClassroom) existingClassrooms.set(classroomName, existingClassroom);
+    }
+    const unmanaged = await unmanagedClassNames(authUser, [...existingClassrooms.values()]);
+    if (unmanaged.length > 0) {
+      return NextResponse.json(
+        { error: "Insufficient permissions", details: [`You do not manage these classes: ${unmanaged.join(", ")}`] },
+        { status: 403 },
+      );
+    }
+
     // Process users in batches
     const max = 500;
     let batch: any[] = [];
@@ -467,16 +497,8 @@ export async function POST(request: NextRequest) {
 
       // Process each classroom
       for (const [classroomName, assignments] of classroomGroups) {
-        // Find or create classroom (replaces Prisma `classroom.findFirst`).
-        // classrooms is FLAT; TenantDB enforces the school scope, so the
-        // duplicate manual school check is removed.
-        const [existingClassroom] = await staffDb.select().from(classrooms)
-          .where(
-            eq(classrooms.name, classroomName),
-          )
-          .limit(1);
-
-        let classroom = existingClassroom;
+        // Find or create classroom. An existing class was read and checked before the user writes.
+        let classroom = existingClassrooms.get(classroomName);
 
         if (!classroom) {
           const ownerId =

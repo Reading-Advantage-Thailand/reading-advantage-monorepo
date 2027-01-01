@@ -10,14 +10,33 @@ import {
 import {
   userActivity,
   articleActivityLogs,
+  multipleChoiceQuestions,
+  xpLogs,
 } from '@reading-advantage/db';
+import { z } from "zod";
 import { currentUser } from "@/lib/session";
 import { guardStudentAction } from "@/lib/student-view";
-import { resolveQuestionXpAward } from "@/lib/authorization";
+import { gradeMcResponses, resolveQuestionXpAward } from "@/lib/authorization";
+import { takeAiAllowance } from "@/lib/ai/usage-limits";
+import { feedbackRequestSchema } from "@/lib/zod";
 import { awardQuestionXp } from "@/server/xp/award-question-xp";
 import { getLaqFeedback, getSaqFeedback } from "@/server/utils/assistant";
 import { ActivityType } from "@/types/enum";
 
+/** A retake reopens one article quiz; other activity types have no retake. */
+const retakeSchema = z.object({
+  articleId: z.string().uuid(),
+  type: z.enum([ActivityType.MC_QUESTION, ActivityType.SA_QUESTION, ActivityType.LA_QUESTION]),
+});
+
+/**
+ * Reopens the caller's article quiz for a retake. The activity row is marked not complete
+ * under a new id, and its XP log moves with it. A resubmit so saves new evidence and pays
+ * no second XP.
+ * @param articleId The article id.
+ * @param type The quiz type: MC, SA, or LA.
+ * @returns Success; a preview refusal for staff; or an error.
+ */
 export async function retakeQuiz(articleId: string, type: ActivityType) {
   try {
     const user = await currentUser();
@@ -28,6 +47,10 @@ export async function retakeQuiz(articleId: string, type: ActivityType) {
 
     const preview = guardStudentAction(user, "retake_quiz");
     if (preview) return preview;
+
+    if (!retakeSchema.safeParse({ articleId, type }).success) {
+      return { error: "Invalid retake" };
+    }
 
     const [userActivityRow] = await db.select({ id: userActivity.id })
       .from(userActivity)
@@ -44,12 +67,21 @@ export async function retakeQuiz(articleId: string, type: ActivityType) {
       return { error: "User activity not found" };
     }
 
-    const deletedRows = await db.delete(userActivity)
-      .where(eq(userActivity.id, userActivityRow.id))
-      .returning();
+    const nextId = crypto.randomUUID();
+    const reopened = await db.transaction(async (tx) => {
+      const rows = await tx.update(userActivity)
+        .set({ id: nextId, completed: false, updatedAt: new Date() })
+        .where(eq(userActivity.id, userActivityRow.id))
+        .returning({ id: userActivity.id });
+      if (!rows.length) return false;
+      await tx.update(xpLogs)
+        .set({ activityId: nextId })
+        .where(and(eq(xpLogs.userId, user.id as string), eq(xpLogs.activityId, userActivityRow.id)));
+      return true;
+    });
 
-    if (!deletedRows.length) {
-      return { error: "Failed to delete user activity" };
+    if (!reopened) {
+      return { error: "Failed to reopen user activity" };
     }
 
     return { success: true };
@@ -85,6 +117,20 @@ export async function finishQuiz(
 
   const preview = guardStudentAction(user, "finish_quiz");
   if (preview) return preview;
+
+  // MC answers are graded against the stored key; the client's own key is ignored.
+  if (type === ActivityType.MC_QUESTION && Array.isArray(data.responses) && data.responses.length) {
+    // A non-uuid id has no stored questions, so it grades against an empty key.
+    const keyRows = !z.string().uuid().safeParse(articleId).success ? [] : await db.select({
+      question: multipleChoiceQuestions.question,
+      answer: multipleChoiceQuestions.answer,
+      options: multipleChoiceQuestions.options,
+      correctAnswer: multipleChoiceQuestions.correctAnswer,
+    })
+      .from(multipleChoiceQuestions)
+      .where(eq(multipleChoiceQuestions.articleId, articleId));
+    data = { ...data, responses: gradeMcResponses(data.responses, keyRows) as unknown as string[] };
+  }
 
   // The award is derived server-side from the submission; callers cannot set XP.
   const xpEarned = resolveQuestionXpAward(type, data);
@@ -171,6 +217,12 @@ export async function finishQuiz(
   return { success: true };
 }
 
+/**
+ * Asks the AI for SAQ or LAQ feedback on an article answer, without saving.
+ * @param value The answer request and its activity type.
+ * @returns The AI feedback; `{ error: "invalid" }` for a bad or oversized request;
+ * `{ error: "rate_limited" }` over the per-user limit; or an error when signed out.
+ */
 export async function getFeedback(value: {
   data: {
     articleId: string;
@@ -185,6 +237,14 @@ export async function getFeedback(value: {
 
   if (!user) {
     return { error: "User not found" };
+  }
+
+  if (!feedbackRequestSchema.safeParse(value?.data).success) {
+    return { error: "invalid" };
+  }
+
+  if (!(await takeAiAllowance("feedback", user.id as string))) {
+    return { error: "rate_limited" };
   }
 
   if (value.activityType === ActivityType.LA_QUESTION) {
