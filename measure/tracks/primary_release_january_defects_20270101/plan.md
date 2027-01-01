@@ -14,7 +14,8 @@ Baseline at `2ed92eb851e0de0847de9dae3eb4d924a50f77b0` on 2027-01-02, before Red
 - `PROJECT_TESTS` (`CI=true pnpm --filter primary-advantage test`): exit 1 before the package build, 372 failed files and 80 failed tests from missing package dists (`baseline-tests-before-build-2ed92eb85.log`), owner build prerequisite. After the package build at base: exit 0, 471 files passed, 3711 tests passed (`baseline-tests-2ed92eb85.log`).
 - Affected strict `toEqual` files named by the strategy all passed in the base suite. The RED_TEST_COMMAND does not run them; Green owns naming the new field there.
 
-- [x] urgent:fault Task: Fix the first assignment progress HTTP 500 when no progress row exists yet (first priority). Pre-existing; reproduced in local run 3303 on the same code. Commit ebdbc2c59.
+- [x] urgent:fault Task: Fix the first assignment progress HTTP 500 when no progress row exists yet (first priority). Green run 4406; commit ebdbc2c59.
+  - Reproduction: pre-existing fault; reproduced in local run 3303 on the same code.
   - The initial `GET /api/assignments/<id>/progress` returns 500 before the first save, then 200 after the first save.
   - Cause: `getUserLessonProgress` in `apps/primary-advantage/server/models/assignmentModel.ts` throws when no row exists; `fetchUserLessonProgress` in `apps/primary-advantage/server/controllers/assignmentController.ts` returns 500.
   - The fix returns an empty first-step progress instead of 500. The UX is unchanged: the initial load already falls back to step 1.
