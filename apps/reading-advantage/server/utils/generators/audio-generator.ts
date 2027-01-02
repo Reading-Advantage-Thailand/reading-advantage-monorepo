@@ -2,13 +2,13 @@ import { splitTextIntoSentences } from "@/lib/utils";
 import {
   AUDIO_URL,
   AVAILABLE_VOICES,
-  BASE_TEXT_TO_SPEECH_URL,
   NEW_MODEL_VOICES,
 } from "../../constants";
-import base64 from "base64-js";
 import fs from "fs";
 import { execSync } from "child_process";
-import { env } from "@/lib/env";
+import {
+  synthesizeSpeech,
+} from "@/utils/speech";
 import uploadToBucket from "@/utils/uploadToBucket";
 import { generateObject } from "@reading-advantage/ai/internal-sdk";
 import { openai, openaiModel } from "@/utils/openai";
@@ -144,46 +144,21 @@ export async function generateAudio({
 
     for (let i = 0; i < chunks.length; i++) {
       const ssml = chunks[i];
-      const response = await fetch(
-        `${BASE_TEXT_TO_SPEECH_URL}/v1beta1/text:synthesize?key=${env.GOOGLE_TEXT_TO_SPEECH_API_KEY}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            input: {
-              ssml: ssml,
-            },
-            voice: {
-              languageCode: "en-US",
-              name: voice,
-            },
-            audioConfig: {
-              audioEncoding: "MP3",
-            },
-            enableTimePointing: ["SSML_MARK"],
-          }),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`Error: ${response.statusText}`);
-      }
-
-      const data = await response.json();
-      const audio = data.audioContent;
-      const MP3 = base64.toByteArray(audio);
+      const { audioContent, timepoints } = await synthesizeSpeech({
+        ssml,
+        voice,
+        languageCode: "en-US",
+      });
 
       const localPath = `${process.cwd()}/data/audios/${articleId}_${i}.mp3`;
-      fs.writeFileSync(localPath, MP3);
+      fs.writeFileSync(localPath, audioContent);
       audioPaths.push(localPath);
 
       // Process timepoints and build the result array
-      data.timepoints.forEach((tp: any) => {
+      timepoints.forEach((tp) => {
         result.push({
           markName: `sentence${currentIndex++}`,
-          timeSeconds: tp.timeSeconds + cumulativeTime,
+          timeSeconds: (tp.timeSeconds ?? 0) + cumulativeTime,
           index: currentIndex - 1,
           file: `${articleId}.mp3`, // Final combined file name
           sentences: sentences[currentIndex - 1],

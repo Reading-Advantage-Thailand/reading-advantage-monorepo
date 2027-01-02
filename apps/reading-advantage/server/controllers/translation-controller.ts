@@ -265,8 +265,7 @@ async function translatePassageWithGoogle(
   targetLanguage: string
 ): Promise<Record<string, string[]>> {
   const translate = new Translate({
-    projectId: env.GOOGLE_PROJECT_ID,
-    key: env.GOOGLE_TEXT_TO_SPEECH_API_KEY,
+    ...(env.GOOGLE_PROJECT_ID ? { projectId: env.GOOGLE_PROJECT_ID } : {}),
   });
 
   const result: Record<string, string[]> = {
