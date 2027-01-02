@@ -118,7 +118,7 @@ describe("finishQuiz grades MC answers on the server", () => {
       { question: "Made up", answer: "X", isCorrect: "X" },
     ];
     const result = await finishQuiz(ARTICLE, { responses: submitted as unknown as string[], score: 52, timer: 5 }, ActivityType.MC_QUESTION);
-    expect(result).toEqual({ success: true });
+    expect(result).toEqual({ success: true, xpDelta: 1 });
     expect(xpRows).toHaveLength(1);
     expect(xpRows[0].xpEarned).toBe(1);
   });
@@ -146,7 +146,7 @@ describe("awardQuestionXp", () => {
       details: {},
       xpEarned: 5,
     });
-    expect(result).toEqual({ status: "saved", activityId: ROW });
+    expect(result).toEqual({ status: "saved", activityId: ROW, xpDelta: 0 });
     expect(inserted).toHaveLength(1);
     expect(mocks.isQuizXpPaid).toHaveBeenCalledWith(tx, { schoolId: "s1", studentId: "student-1", articleId: ARTICLE, activityType: ActivityType.MC_QUESTION });
     expect(mocks.grantGp).not.toHaveBeenCalled();
@@ -172,7 +172,7 @@ describe("awardQuestionXp", () => {
       details: {},
       xpEarned: 25,
     });
-    expect(result).toEqual({ status: "saved", activityId: ROW });
+    expect(result).toEqual({ status: "saved", activityId: ROW, xpDelta: 0 });
     expect(mocks.grantGp).not.toHaveBeenCalled();
     expect(userUpdates).toHaveLength(0);
   });

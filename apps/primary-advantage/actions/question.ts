@@ -164,7 +164,7 @@ export async function finishQuiz(
   };
 
   // One transaction: the activity row, the article log, the XP log, the GP grant, and the user XP.
-  const changedRowId = await db.transaction(async (tx) => {
+  const outcome = await db.transaction(async (tx) => {
     const saved = await awardQuestionXp(tx, {
       userId: user.id as string,
       schoolId: user.schoolId ?? null,
@@ -177,7 +177,7 @@ export async function finishQuiz(
     if (!saved) return null;
 
     // Already complete (a double click): success, with no second XP log and no XP.
-    if (saved.status !== "saved") return undefined;
+    if (saved.status !== "saved") return { changedRowId: null, xpDelta: saved.xpDelta };
 
     const [activityLog] = await tx.select({ id: articleActivityLogs.id })
       .from(articleActivityLogs)
@@ -201,20 +201,20 @@ export async function finishQuiz(
       });
     }
 
-    return saved.activityId;
+    return { changedRowId: saved.activityId, xpDelta: saved.xpDelta };
   });
 
-  if (changedRowId === null) {
+  if (outcome === null) {
     return { error: "User not found" };
   }
 
   // Off the request path: the worker resolves the objectives and commits the evidence.
   // Only a changed row needs it.
-  if (changedRowId) {
-    await enqueuePrimaryEvidenceJob({ sourceTable: "user_activity", rowId: changedRowId }, user.schoolId);
+  if (outcome.changedRowId) {
+    await enqueuePrimaryEvidenceJob({ sourceTable: "user_activity", rowId: outcome.changedRowId }, user.schoolId);
   }
 
-  return { success: true };
+  return { success: true, xpDelta: outcome.xpDelta };
 }
 
 /**

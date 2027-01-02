@@ -78,7 +78,7 @@ describe("finishQuiz evidence keys (track primary_mastery_evidence_20261006, FR-
       { responses: [{ question: "What is in the box?", answer: "A puppy", isCorrect: "A puppy" }] as unknown as string[], score: 1, timer: 30, questions: [{ questionId: Q1, questionType: "mcq", correct: true, firstTry: true }], mode: "independent", audioPlayed: true },
       ActivityType.MC_QUESTION,
     );
-    expect(result).toEqual({ success: true });
+    expect(result).toEqual({ success: true, xpDelta: 1 });
     expect(inserted[0]).toMatchObject({ details: { score: 1, questions: [{ questionId: Q1, questionType: "mcq", correct: true, firstTry: true }], mode: "independent", audioPlayed: true } });
     expect(mocks.enqueue).toHaveBeenCalledTimes(1);
     expect(mocks.enqueue).toHaveBeenCalledWith({ sourceTable: "user_activity", rowId: ROW }, "55555555-5555-4555-8555-555555555555");

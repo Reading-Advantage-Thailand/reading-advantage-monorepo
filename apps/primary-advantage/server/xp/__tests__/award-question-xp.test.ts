@@ -54,7 +54,7 @@ describe("awardQuestionXp", () => {
       details: {},
       xpEarned: 5,
     });
-    expect(res).toEqual({ status: "saved", activityId: "act1" });
+    expect(res).toEqual({ status: "saved", activityId: "act1", xpDelta: 5 });
     // An absolute value (stale read + 5) would overwrite a parallel award.
     expect(typeof sets[0].xp).not.toBe("number");
   });
