@@ -666,8 +666,9 @@ async function translatePassageWithGoogle(
   targetLanguage: string,
 ): Promise<string[]> {
   const translate = new Translate({
-projectId: env.GOOGLE_CLOUD_PROJECT_ID,
-   keyFilename: env.GOOGLE_APPLICATION_CREDENTIALS,
+    ...(env.GOOGLE_CLOUD_PROJECT_ID
+      ? { projectId: env.GOOGLE_CLOUD_PROJECT_ID }
+      : {}),
   });
 
   const translatedSentences: string[] = [];
