@@ -1,6 +1,6 @@
 // @vitest-environment node
 /** FR-2: finishQuiz and awardQuestionXp report the XP delta that the transaction actually added. */
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   currentUser: vi.fn(),
@@ -12,6 +12,13 @@ const mocks = vi.hoisted(() => ({
   grantGp: vi.fn(),
   isQuizXpPaid: vi.fn(),
   lockLessonStudent: vi.fn(),
+}));
+
+const tables = vi.hoisted(() => ({
+  users: undefined as unknown,
+  userActivity: undefined as unknown,
+  xpLogs: undefined as unknown,
+  articleActivityLogs: undefined as unknown,
 }));
 
 vi.mock("@/lib/session", () => ({ currentUser: mocks.currentUser, getCurrentUser: mocks.currentUser }));
@@ -49,6 +56,10 @@ vi.mock("@reading-advantage/db", async () => {
     correctAnswer: pg.integer("correct_answer"),
     articleId: pg.text("article_id"),
   });
+  tables.users = users;
+  tables.userActivity = userActivity;
+  tables.xpLogs = xpLogs;
+  tables.articleActivityLogs = articleActivityLogs;
   return {
     db: { select: mocks.select, insert: mocks.insert, update: mocks.update, transaction: mocks.transaction },
     users,
@@ -70,13 +81,13 @@ vi.mock("@reading-advantage/domain/primary-lesson-attempts", () => ({
 }));
 vi.mock("@/server/utils/assistant", () => ({ getLaqFeedback: vi.fn(), getSaqFeedback: vi.fn() }));
 
-import { PgDialect } from "drizzle-orm/pg-core";
-import type { SQL } from "drizzle-orm";
 import { finishQuiz } from "../question";
 import { awardQuestionXp, type QuestionXpTx } from "@/server/xp/award-question-xp";
 import { resolveQuestionXpAward, XP_PER_CORRECT_MC_ANSWER } from "@/lib/authorization";
 import { ActivityType } from "@/types/enum";
-import { articleActivityLogs, userActivity, users, xpLogs } from "@reading-advantage/db";
+import { createTestDb, type TestDb } from "@/server/models/__tests__/helpers/testDb";
+
+const { articleActivityLogs, userActivity, users, xpLogs } = tables;
 
 const ARTICLE = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const ROW = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
@@ -195,9 +206,21 @@ const awardInput = {
   xpEarned: 5,
 };
 
+type CompiledSql = Parameters<TestDb["db"]["dialect"]["sqlToQuery"]>[0];
+
+let h: TestDb;
+
+beforeAll(async () => {
+  h = await createTestDb();
+}, 60_000);
+
+afterAll(async () => {
+  await h.close();
+});
+
 /** Compiles the SQL XP increment statement from one users update. */
 function compileXpIncrement(set: Record<string, unknown>) {
-  return new PgDialect().sqlToQuery(set.xp as SQL);
+  return h.db.dialect.sqlToQuery(set.xp as CompiledSql);
 }
 
 beforeEach(() => {
